@@ -3042,6 +3042,11 @@ class ChapmanEnskogDiffusivityResult:
     warnings: list[Warning]
 
 @final
+class ChuehPrausnitzBipResult:
+    kij: float
+    warnings: list[Warning]
+
+@final
 class ChungConductivityResult:
     k: Qty
     warnings: list[Warning]
@@ -3534,6 +3539,11 @@ class InterfacePropertiesResult:
     warnings: list[Warning]
 
 @final
+class KatzFiroozabadiBipResult:
+    kij: float
+    warnings: list[Warning]
+
+@final
 class KentEisenbergPhaseResult:
     gamma: list[float]
     ln_gamma: list[float]
@@ -3588,6 +3598,12 @@ class MatcopPrumrAlphaResult:
 @final
 class MatcopPrumrNewAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class MercuryHydrocarbonBipResult:
+    kij: float
+    eligible: bool
     warnings: list[Warning]
 
 @final
@@ -4138,6 +4154,18 @@ class SiddiqiLucasDiffusivityResult:
 @final
 class SolidFugacityResult:
     fugacity_coefficient: float
+    warnings: list[Warning]
+
+@final
+class SoreideWhitson2026AqueousKijResult:
+    kij: float
+    dkij_dt: Qty
+    d2kij_dt2: Qty
+    warnings: list[Warning]
+
+@final
+class SoreideWhitson2026NonAqueousKijResult:
+    kij: float
     warnings: list[Warning]
 
 @final
@@ -7869,6 +7897,11 @@ def chapman_enskog_diffusivity(
     T: float,
     P: float,
 ) -> ChapmanEnskogDiffusivityResult: ...
+def chueh_prausnitz_bip(
+    Vc1: float,
+    Vc2: float,
+    exponent: float | None = None,
+) -> ChuehPrausnitzBipResult: ...
 def chung_conductivity(
     Cv0: float,
     M: float,
@@ -8399,6 +8432,11 @@ def interface_properties(
     P: float,
     z: list[float],
 ) -> InterfacePropertiesResult: ...
+def katz_firoozabadi_bip(
+    molar_mass: float,
+    Vc_methane: float,
+    Vc_heavy: float,
+) -> KatzFiroozabadiBipResult: ...
 def kent_eisenberg_phase(
     components: list[str],
     T: float,
@@ -8486,6 +8524,12 @@ def matcop_prumr_new_alpha(
     mc5: float,
     Tr: float,
 ) -> MatcopPrumrNewAlphaResult: ...
+def mercury_hydrocarbon_bip(
+    normal_boiling_point: float,
+    molar_mass: float,
+    hydrocarbon_type: str,
+    cubic: str,
+) -> MercuryHydrocarbonBipResult: ...
 def molar_enthalpy_entropy(
     Tc: list[float],
     Pc: list[float],
@@ -8981,6 +9025,12 @@ def solid_fugacity(
     P: float,
     eos: str | None = None,
 ) -> SolidFugacityResult: ...
+def soreide_whitson_2026_aqueous_kij(
+    gas: str,
+    T: float,
+    salinity: float,
+) -> SoreideWhitson2026AqueousKijResult: ...
+def soreide_whitson_2026_non_aqueous_kij(gas: str) -> SoreideWhitson2026NonAqueousKijResult: ...
 def soreide_whitson_alpha(salinity: float, Tr: float) -> SoreideWhitsonAlphaResult: ...
 def soreide_whitson_phase(
     components: list[str],

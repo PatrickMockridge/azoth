@@ -85,6 +85,7 @@ from azoth.core.result import (
     CapillaryDewPointResult,
     CdftSurfaceTensionResult,
     ChapmanEnskogDiffusivityResult,
+    ChuehPrausnitzBipResult,
     ChungConductivityResult,
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
@@ -141,6 +142,7 @@ from azoth.core.result import (
     IapwsSaturationPressureResult,
     IdealGasCpResult,
     InterfacePropertiesResult,
+    KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult,
     LgtSurfaceTensionResult,
     LiquidConductivityPolynomResult,
@@ -152,6 +154,7 @@ from azoth.core.result import (
     MatcopPrAlphaResult,
     MatcopPrumrAlphaResult,
     MatcopPrumrNewAlphaResult,
+    MercuryHydrocarbonBipResult,
     MolarEnthalpyEntropyResult,
     MollerupAlphaResult,
     MultiflashStabilityTestResult,
@@ -211,6 +214,8 @@ from azoth.core.result import (
     SchwartzentruberAlphaResult,
     SiddiqiLucasDiffusivityResult,
     SolidFugacityResult,
+    SoreideWhitson2026AqueousKijResult,
+    SoreideWhitson2026NonAqueousKijResult,
     SoreideWhitsonAlphaResult,
     SoreideWhitsonPhaseResult,
     SoundSpeedResult,
@@ -556,6 +561,11 @@ _TWU_KAPPA = "eos.twu_kappa"
 _TWUCOON_ALPHA = "eos.twucoon_alpha"
 _TWUCOON_PARAM_ALPHA = "eos.twucoon_param_alpha"
 _TWUCOON_STATOIL_ALPHA = "eos.twucoon_statoil_alpha"
+_CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
+_KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
+_MERCURY_HYDROCARBON_BIP = "eos.mercury_hydrocarbon_bip"
+_SOREIDE_WHITSON_2026_AQUEOUS_KIJ = "eos.soreide_whitson_2026_aqueous_kij"
+_SOREIDE_WHITSON_2026_NON_AQUEOUS_KIJ = "eos.soreide_whitson_2026_non_aqueous_kij"
 _TYN_CALUS_DIFFUSIVITY = "eos.tyn_calus_diffusivity"
 _UMRPR_ALPHA = "eos.umrpr_alpha"
 _UNIFAC_ACTIVITY_COEFFICIENTS = "eos.unifac_activity_coefficients"
@@ -1804,6 +1814,77 @@ def schwartzentruber_alpha(
     See :func:`azoth.eos.reference.schwartzentruber_alpha`.
     """
     return resolve(_SCHWARTZENTRUBER_ALPHA)(omega=omega, p1=p1, p2=p2, p3=p3, Tr=Tr)  # type: ignore[no-any-return]
+
+
+def chueh_prausnitz_bip(Vc1: Q, Vc2: Q, exponent: float | None = None) -> ChuehPrausnitzBipResult:
+    """The Chueh-Prausnitz binary interaction parameter for a pair of components.
+
+    ``Vc1`` and ``Vc2`` are the pair's critical volumes; ``exponent`` is the
+    correlation's ``n`` and ``None`` is the source's two-argument form, ``3.0``.
+
+    See :func:`azoth.eos.reference.chueh_prausnitz_bip`.
+    """
+    return resolve(_CHUEH_PRAUSNITZ_BIP)(Vc1=Vc1, Vc2=Vc2, exponent=exponent)  # type: ignore[no-any-return]
+
+
+def katz_firoozabadi_bip(molar_mass: Q, Vc_methane: Q, Vc_heavy: Q) -> KatzFiroozabadiBipResult:
+    """The Katz-Firoozabadi methane-heavy interaction parameter.
+
+    ``molar_mass`` is the heavy component's; the two critical volumes feed the
+    source's fixed-exponent Chueh-Prausnitz fallback.
+
+    See :func:`azoth.eos.reference.katz_firoozabadi_bip`.
+    """
+    return resolve(_KATZ_FIROOZABADI_BIP)(  # type: ignore[no-any-return]
+        molar_mass=molar_mass, Vc_methane=Vc_methane, Vc_heavy=Vc_heavy
+    )
+
+
+def mercury_hydrocarbon_bip(
+    normal_boiling_point: Q,
+    molar_mass: Q,
+    hydrocarbon_type: str,
+    cubic: str,
+) -> MercuryHydrocarbonBipResult:
+    """The mercury-hydrocarbon interaction parameter from the Tb/MW correlation.
+
+    ``hydrocarbon_type`` is ``paraffinic``, ``naphthenic`` or ``aromatic``; ``cubic``
+    is ``srk_twu`` or ``pr_mc``. An ineligible pair returns zero with ``eligible``
+    false, which is the source's own gate.
+
+    See :func:`azoth.eos.reference.mercury_hydrocarbon_bip`.
+    """
+    return resolve(_MERCURY_HYDROCARBON_BIP)(  # type: ignore[no-any-return]
+        normal_boiling_point=normal_boiling_point,
+        molar_mass=molar_mass,
+        hydrocarbon_type=hydrocarbon_type,
+        cubic=cubic,
+    )
+
+
+def soreide_whitson_2026_aqueous_kij(
+    gas: str, T: Q, salinity: float
+) -> SoreideWhitson2026AqueousKijResult:
+    """The Burgoyne-Nielsen (2026) aqueous gas-water kij and its two derivatives.
+
+    ``gas`` is one of the eight supported pairs; ``salinity`` is the salt molality in
+    mol per kg of water.
+
+    See :func:`azoth.eos.reference.soreide_whitson_2026_aqueous_kij`.
+    """
+    return resolve(_SOREIDE_WHITSON_2026_AQUEOUS_KIJ)(gas=gas, T=T, salinity=salinity)  # type: ignore[no-any-return]
+
+
+def soreide_whitson_2026_non_aqueous_kij(
+    gas: str,
+) -> SoreideWhitson2026NonAqueousKijResult:
+    """The Burgoyne-Nielsen (2026) published non-aqueous gas-water constant.
+
+    ``gas`` is one of the eight supported pairs.
+
+    See :func:`azoth.eos.reference.soreide_whitson_2026_non_aqueous_kij`.
+    """
+    return resolve(_SOREIDE_WHITSON_2026_NON_AQUEOUS_KIJ)(gas=gas)  # type: ignore[no-any-return]
 
 
 def soreide_whitson_alpha(salinity: float, Tr: float) -> SoreideWhitsonAlphaResult:

@@ -1707,6 +1707,49 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             push_values(&mut columns, "rho", "kg/m**3", rho);
         }
 
+        "eos.chueh_prausnitz_bip" => {
+            let (vc1, vc2) = (take(&inputs, "Vc1")?, take(&inputs, "Vc2")?);
+            // The exponent is optional; a sweep that does not carry the column is the
+            // source's two-argument form, `3.0`.
+            let exponent = take_optional(&inputs, "exponent");
+            let mut kij = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::chueh_prausnitz_bip(
+                        cubic_meters_per_mole(vc1[i]),
+                        cubic_meters_per_mole(vc2[i]),
+                        exponent.as_ref().map(|column| column[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                kij.push(r.kij);
+            }
+            push_values(&mut columns, "kij", "dimensionless", kij);
+        }
+
+        "eos.katz_firoozabadi_bip" => {
+            let (molar_mass, vc_methane, vc_heavy) = (
+                take(&inputs, "molar_mass")?,
+                take(&inputs, "Vc_methane")?,
+                take(&inputs, "Vc_heavy")?,
+            );
+            let mut kij = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::katz_firoozabadi_bip(
+                        kilograms_per_mole(molar_mass[i]),
+                        cubic_meters_per_mole(vc_methane[i]),
+                        cubic_meters_per_mole(vc_heavy[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                kij.push(r.kij);
+            }
+            push_values(&mut columns, "kij", "dimensionless", kij);
+        }
+
         "eos.pr_peneloux_shift" => {
             let (omega, tc, pc) = (
                 take(&inputs, "omega")?,

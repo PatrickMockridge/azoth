@@ -1,0 +1,133 @@
+id = "eos.katz_firoozabadi_bip"
+name = "Katz-Firoozabadi methane-C7+ binary interaction parameter"
+summary = "Katz-Firoozabadi binary interaction parameter. Use it to estimate methane's kij with a heavy hydrocarbon from the heavy component's molar mass."
+equation = "kij = 0.0289 + 0.0429*sqrt(MW - 86),  MW > 86 g/mol;  else the Chueh-Prausnitz correlation at n = 3.0"
+latex = '''k_{ij} = 0.0289 + 0.0429\sqrt{M_W - 86}, \qquad M_W > 86\ \mathrm{g/mol}'''
+assumptions = ["the heavy component is the non-methane one, and methane's critical volume is supplied beside the heavy component's. The source's own argument swap and its methane-name check are the caller's contract here, not inputs.\n", "the heavy component's molar mass is the one read; a value at or below 86 g/mol takes the source's Chueh-Prausnitz fallback, which fixes its exponent at `3.0`. There is no caller exponent on this calc.\n", "`86` is hexane's molar mass, the boundary the correlation is written about; 0.0289 and 0.0429 are the source's two coefficients.\n"]
+notes = ["**the fallback's exponent is fixed at `3.0`** because the source calls its two-argument `estimateChuehPrausnitz`, which is `DEFAULT_CHUEH_PRAUSNITZ_EXPONENT`. A caller exponent here would be an extension the source does not make.\n", "**a null component or a non-positive critical volume returns `0.0` in the source**; this calc refuses a non-positive `Vc` and a non-positive molar mass as non-states. The `MW <= 86` branch is a value, not a refusal, and is pinned at exactly 86 g/mol.\n", "the source's `getMolarMass()` is kg/mol; the correlation's `MW` is g/mol, so the kernel multiplies by 1000. The capture prints both."]
+references = ["Katz, D. L.; Firoozabadi, A. (1978). \"Predicting phase behavior of condensate/crude-oil systems using methane interaction coefficients.\" Journal of Petroleum Technology, paper SPE-6721-PA.", "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/mixingrule/BIPEstimator.estimateKatzFiroozabadi` and its fallback `estimateChuehPrausnitz` are the port sources.", "`validation/neqsim/captures/bip_estimator_probe.tsv` - the pinned values, including the 86 g/mol boundary on both sides and the propane fallback."]
+[source]
+standard = "Katz & Firoozabadi (1978)"
+edition = "Predicting phase behavior of condensate/crude-oil systems using methane interaction coefficients. JPT, paper SPE-6721-PA"
+
+[source.neqsim]
+class = "BIPEstimator"
+members = ["BIPEstimator.estimateKatzFiroozabadi", "BIPEstimator.estimateChuehPrausnitz"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.molar_mass]
+unit = "kg/mol"
+description = "Molar mass of the heavy (non-methane) component. The correlation reads it in g/mol.\n"
+[inputs.Vc_methane]
+unit = "m**3/mol"
+description = "Critical volume of methane, for the fallback branch.\n"
+[inputs.Vc_heavy]
+unit = "m**3/mol"
+description = "Critical volume of the heavy component, for the fallback branch.\n"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "The estimated methane-heavy binary interaction parameter.\n"
+[[valid_range]]
+quantity = "molar_mass"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the correlation's `MW - 86` radicand and the fallback's component identity both read it; a non-positive molar mass is not a substance\n"
+[[valid_range]]
+quantity = "Vc_methane"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the fallback's cube root and denominator both read it\n"
+[[valid_range]]
+quantity = "Vc_heavy"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the fallback's cube root and denominator both read it\n"
+[worked_example]
+source = "validation/neqsim/captures/bip_estimator_probe.tsv, `katz.methane_C10`"
+derivation = """\
+    The C10 cut from the upstream test's fluid: molar mass 140.0 g/mol, critical
+    volume 510.92534967992185 cm**3/mol.
+
+      MW = 0.14 * 1000 = 140.0 g/mol
+      MW > 86, so the Katz-Firoozabadi branch:
+      sqrt(MW - 86) = sqrt(54.0) = 7.3484692283495345
+      kij = 0.0289 + 0.0429*7.3484692283495345 = 0.344149329896195
+    """
+tolerance = 1e-12
+[worked_example.inputs]
+molar_mass = 0.14
+Vc_methane = 9.9e-5
+Vc_heavy = 5.1092534967992185e-4
+[worked_example.expected]
+kij = 0.344149329896195
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BIPEstimator.estimateKatzFiroozabadi"
+
+[implementations]
+python = "azoth.eos.katz_firoozabadi_bip"
+rust = "azoth_eos::katz_firoozabadi_bip"
+[[tests]]
+id = "methane_c10_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "propane_takes_the_chueh_fallback"
+type = "reference"
+status = "active"
+source = "The capture's `katz.methane_propane_fallback` and its `chueh` row. Propane's 44.097 g/mol is below 86, so the source returns the two-argument Chueh-Prausnitz value; the upstream test asserts that equality at 1e-10.\n"
+tolerance = 1e-12
+[tests.inputs]
+molar_mass = 0.044097
+Vc_methane = 9.9e-5
+Vc_heavy = 2.03e-4
+[tests.expected]
+kij = 0.021206143914764608
+[[tests]]
+id = "exactly_86_takes_the_fallback"
+type = "reference"
+status = "active"
+source = "The capture's `katz.boundary_86`: a TBP cut at exactly 86.0 g/mol. The source's `molarMass <= 86.0` sends it to the Chueh-Prausnitz fallback, giving 0.0408899661551847 rather than the Katz branch's 0.0289.\n"
+tolerance = 1e-12
+[tests.inputs]
+molar_mass = 0.086
+Vc_methane = 9.9e-5
+Vc_heavy = 2.700038866843108e-4
+[tests.expected]
+kij = 0.0408899661551847
+[[tests]]
+id = "just_above_86_takes_the_katz_branch"
+type = "reference"
+status = "active"
+source = "The capture's `katz.boundary_above_86`: 86.001 g/mol takes the Katz branch, `0.0289 + 0.0429*sqrt(0.001)`.\n"
+tolerance = 1e-12
+[tests.inputs]
+molar_mass = 0.086001
+Vc_methane = 9.9e-5
+Vc_heavy = 2.700087171136081e-4
+[tests.expected]
+kij = 0.030256617116205833
+[[tests]]
+id = "heavy_200_g_per_mol"
+type = "reference"
+status = "active"
+source = "The capture's `katz.heavy_200`.\n"
+tolerance = 1e-12
+[tests.inputs]
+molar_mass = 0.2
+Vc_methane = 9.9e-5
+Vc_heavy = 6.701246373987182e-4
+[tests.expected]
+kij = 0.48694665701214324
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -1,0 +1,129 @@
+id = "eos.chueh_prausnitz_bip"
+name = "Chueh-Prausnitz binary interaction parameter"
+summary = "Chueh-Prausnitz binary interaction parameter. Use it to estimate a cubic's kij from two components' critical volumes."
+equation = "kij = 1 - (2*sqrt(Vc1**(1/3)*Vc2**(1/3))/(Vc1**(1/3) + Vc2**(1/3)))**n"
+latex = '''k_{ij} = 1 - \left(\frac{2\sqrt{V_{c1}^{1/3}V_{c2}^{1/3}}}{V_{c1}^{1/3}+V_{c2}^{1/3}}\right)^n'''
+assumptions = ["the two critical volumes are the caller's, for the pair the interaction parameter is wanted for. They are taken at face value; this calc reads no databank.\n", "the exponent `n` is the caller's; the two-argument form of the correlation fixes it at `3.0`, which is this calc's default when `exponent` is absent.\n", "the correlation gives a single temperature-independent kij. The cubic whose mixing rule reads it is the caller's choice.\n"]
+notes = ["**a null component or a non-positive critical volume returns `0.0` in the source**; this calc refuses a non-positive `Vc` as a non-state.\n", "`0.0` is also a legitimate kij for a pair of identical volumes, so the sentinel must not read as physics. The source's own test exercises the null pair and the same-component pair at `0.0`.\n", "the cube-root ratio is invariant to the volume unit, so any consistent unit gives the same kij; the input is declared in `m**3/mol`, which is the databank's column.\n", "`Vc` is `Component.getCriticalVolume()` in the source, which is cm**3/mol; the capture prints both units and the spec takes the m**3/mol column."]
+references = ["Chueh, P. L.; Prausnitz, J. M. (1967). \"Vapor-liquid equilibria at high pressures: calculation of partial molar volumes in nonpolar liquid mixtures.\" AIChE Journal 13(6), 1099-1107.", "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/mixingrule/BIPEstimator.estimateChuehPrausnitz` is the port source.", "`validation/neqsim/captures/bip_estimator_probe.tsv` - the pinned values, including the same-component zero and the two-argument default."]
+[source]
+standard = "Chueh & Prausnitz (1967)"
+edition = "Vapor-liquid equilibria at high pressures: calculation of partial molar volumes in nonpolar liquid mixtures. AIChE Journal 13(6), 1099-1107"
+
+[source.neqsim]
+class = "BIPEstimator"
+members = ["BIPEstimator.estimateChuehPrausnitz"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.Vc1]
+unit = "m**3/mol"
+description = "Critical volume of the first component.\n"
+[inputs.Vc2]
+unit = "m**3/mol"
+description = "Critical volume of the second component.\n"
+[inputs.exponent]
+unit = "dimensionless"
+optional = true
+default = 3.0
+description = "The exponent `n` of the correlation. Absent means the source's two-argument form, `3.0`.\n"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "The estimated binary interaction parameter. Zero for a pair of identical critical volumes.\n"
+[[valid_range]]
+quantity = "Vc1"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the cube root and the denominator both read it; zero is not a critical volume and the source's `0.0` is a sentinel rather than a state\n"
+[[valid_range]]
+quantity = "Vc2"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the cube root and the denominator both read it; zero is not a critical volume and the source's `0.0` is a sentinel rather than a state\n"
+[worked_example]
+source = "validation/neqsim/captures/bip_estimator_probe.tsv, `chueh.methane_n_heptane`"
+derivation = """\
+    Methane's `Vc` is 99.0 cm**3/mol and n-heptane's 432.0, from the same table:
+
+      Vc1 = 9.9e-5 m**3/mol, Vc2 = 4.32e-4 m**3/mol
+      r1 = Vc1**(1/3) = 0.04626065009182743
+      r2 = Vc2**(1/3) = 0.07559526299369240
+      ratio = 2*sqrt(r1*r2)/(r1 + r2) = 0.9705916355558648
+      kij = 1 - ratio**3 = 0.08565597151441284
+
+    The capture prints 0.08565597151441284; a decimal recomputation of the same
+    expression lands 3e-16 away, which is the JVM's `Math.pow` against a raised-to-a-
+    power decimal and is far inside the case's tolerance.
+    """
+tolerance = 1e-12
+[worked_example.inputs]
+Vc1 = 9.9e-5
+Vc2 = 4.32e-4
+[worked_example.expected]
+kij = 0.08565597151441284
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BIPEstimator.estimateChuehPrausnitz"
+
+[implementations]
+python = "azoth.eos.chueh_prausnitz_bip"
+rust = "azoth_eos::chueh_prausnitz_bip"
+[[tests]]
+id = "methane_n_heptane_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "ethane_propane_symmetry"
+type = "reference"
+status = "active"
+source = "The capture's `chueh.ethane_propane`: the two critical volumes in the order the pair is named. The source's own test asserts this pair at 1e-10 symmetry against the reverse order.\n"
+tolerance = 1e-12
+[tests.inputs]
+Vc1 = 1.48e-4
+Vc2 = 2.03e-4
+[tests.expected]
+kij = 0.004149944105199976
+[[tests]]
+id = "propane_ethane_reverse_order"
+type = "reference"
+status = "active"
+source = "The same capture pair with the arguments reversed. The correlation is symmetric, so the number is the same.\n"
+tolerance = 1e-12
+[tests.inputs]
+Vc1 = 2.03e-4
+Vc2 = 1.48e-4
+[tests.expected]
+kij = 0.004149944105199976
+[[tests]]
+id = "same_component"
+type = "reference"
+status = "active"
+source = "The capture's `chueh.methane_methane`: one critical volume twice. `ratio` is 1 and the kij is zero, which is the source's own assertion (1e-10).\n"
+tolerance = 1e-12
+[tests.inputs]
+Vc1 = 9.9e-5
+Vc2 = 9.9e-5
+[tests.expected]
+kij = 0.0
+[[tests]]
+id = "exponent_2_5"
+type = "reference"
+status = "active"
+source = "The capture's `chueh.methane_n_heptane.exponent_2_5`, the source's three-argument overload with `n = 2.5`.\n"
+tolerance = 1e-12
+[tests.inputs]
+Vc1 = 9.9e-5
+Vc2 = 4.32e-4
+exponent = 2.5
+[tests.expected]
+kij = 0.07190729136515062
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

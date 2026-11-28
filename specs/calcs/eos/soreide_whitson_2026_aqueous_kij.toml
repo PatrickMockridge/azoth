@@ -1,0 +1,211 @@
+id = "eos.soreide_whitson_2026_aqueous_kij"
+name = "Soreide-Whitson 2026 aqueous gas-water interaction parameter"
+summary = "Soreide-Whitson 2026 aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's kij and its two temperature derivatives."
+equation = "kij = freshwater_kij(T) + (A0 + A1*Tr + A2*Tr**2)*S + (B0 + B1*Tr)*S**2,  Tr = T/Tc_gas"
+latex = '''k_{ij} = k^{\mathrm{fresh}}_{g}(T) + \left(A_0 + A_1 T_r + A_2 T_r^2\right)S + \left(B_0 + B_1 T_r\right)S^2, \qquad T_r = T/T_{c,g}'''
+assumptions = ["the gas is one of the eight supported water-gas pairs: CO2, H2S, methane, nitrogen, hydrogen, ethane, propane and n-butane. The water half of the pair is implicit; the enum is the supported set.\n", "the salinity is the caller's, in mol per kg of water. Zero is fresh water and is the value the four upstream reference conditions use at two of their four points.\n", "the three outputs are the source's three methods: the kij, its first temperature derivative and its second. The derivatives are analytic, not finite differences; the case set and the kernel test check both against the source's own centered differences.\n", "the eight-row table and the seven global constants are the published Burgoyne-Nielsen refit, transcribed from the source. The calc reads no databank and no component identity.\n"]
+notes = ["**the source class is package-private**; `validation/neqsim/SoreideWhitson2026ParameterSetProbe.java` declares the source's package to read it, and the capture is its output.\n", "`SoreideWhitson2026ParameterSetTest` carries the 4x8 expected matrix at 2e-15 and the finite-difference derivative check at 2e-10/2e-8; the capture reproduces the matrix within 5e-16.\n", "the source does not validate the salinity; a negative molality is a non-state and this calc refuses it, the same refusal the Soreide-Whitson mixture resolver makes. The source divides by `T`, so a non-positive absolute temperature is refused as well.\n", "the non-aqueous constants are a second id (`eos.soreide_whitson_2026_non_aqueous_kij`), not an output of this one: that is a constant lookup and this is a temperature and salinity correlation."]
+references = ["Burgoyne-Nielsen (2026). Fluid Phase Equilibria 114824. DOI 10.1016/j.fluid.2026.114824, the coupled refit whose tagged procedure-1 coefficients the source carries.", "Soreide, I.; Whitson, C. H. (1992). \"Peng-Robinson predictions for hydrocarbons, CO2, N2, and H2S with pure water and NaCl brine.\" Fluid Phase Equilibria 77, 217-240. The original parameterisation this refits.", "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/mixingrule/SoreideWhitson2026ParameterSet.aqueousKij`, `.aqueousKijdT` and `.aqueousKijdTdT` are the port sources.", "`validation/neqsim/captures/soreide_whitson_2026_probe.tsv` - the 4x8 matrix, the analytic derivatives, the finite differences and the non-aqueous constants."]
+[source]
+standard = "Burgoyne-Nielsen (2026), the Soreide-Whitson parameter set"
+edition = "The aqueous kij, its first and second temperature derivatives, over the eight supported water-gas pairs. Fluid Phase Equilibria 114824"
+doi = "10.1016/j.fluid.2026.114824"
+
+[source.neqsim]
+class = "SoreideWhitson2026ParameterSet"
+members = ["SoreideWhitson2026ParameterSet.aqueousKij", "SoreideWhitson2026ParameterSet.aqueousKijdT", "SoreideWhitson2026ParameterSet.aqueousKijdTdT"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.gas]
+type = "enum"
+values = ["co2", "h2s", "methane", "nitrogen", "hydrogen", "ethane", "propane", "n_butane"]
+description = "The gas half of the water-gas pair, one of the eight the refit supports.\n"
+[inputs.T]
+unit = "K"
+description = "Absolute temperature. The gas's critical temperature is the reduced temperature's denominator.\n"
+[inputs.salinity]
+unit = "mol/kg"
+description = "Salt molality, in mol per kg of water. Zero is fresh water.\n"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "The aqueous gas-water interaction parameter.\n"
+[outputs.dkij_dt]
+unit = "1/K"
+description = "The first temperature derivative, `dkij/dT`, analytic.\n"
+[outputs.d2kij_dt2]
+unit = "1/K**2"
+description = "The second temperature derivative, `d2kij/dT2`, analytic.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the source divides by `T` and evaluates `exp(-A/T)`; zero and below are not states\n"
+[[valid_range]]
+quantity = "salinity"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "a molality cannot be negative; zero is fresh water and is a state the source's reference conditions use\n"
+[worked_example]
+source = "validation/neqsim/captures/soreide_whitson_2026_probe.tsv, `aqueous.CO2.353.15.0.0`"
+derivation = """\
+    CO2 at 353.15 K and zero salinity. The CO2 fresh-water polynomial is
+
+      fresh = -1.5502105835458762 + 0.009322719516912797*T
+              - 1.977702057788579e-5*T**2 + 1.527732067553674e-8*T**3
+
+    At T = 353.15 K:
+
+      0.009322719516912797*T        =  3.292318397397754
+      -1.977702057788579e-5*T**2    = -2.4664895886519314
+      1.527732067553674e-8*T**3     =  0.6728601784918042
+      fresh                         = -0.05152159630824915
+
+    The salinity term is zero at S = 0, so kij is that value. The two derivatives
+    are the polynomial's own:
+
+      dkij/dT   = c1 + 2*c2*T + 3*c3*T**2 = 0.0010701394749236997 1/K
+      d2kij/dT2 = 2*c2 + 6*c3*T           = -7.182926376376786e-06 1/K**2
+    """
+tolerance = 2e-15
+[worked_example.inputs]
+gas = "co2"
+T = 353.15
+salinity = 0.0
+[worked_example.expected]
+kij = -0.05152159630824915
+dkij_dt = 0.0010701394749236997
+d2kij_dt2 = -7.182926376376786e-6
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SoreideWhitson2026ParameterSet"
+
+[implementations]
+python = "azoth.eos.soreide_whitson_2026_aqueous_kij"
+rust = "azoth_eos::soreide_whitson_2026_aqueous_kij"
+[[tests]]
+id = "co2_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "h2s_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.H2S.353.15.0.0`: the exponential H2S branch at the upstream test's first condition.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "h2s"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = 0.017471369354653155
+dkij_dt = 6.670772471174716e-4
+d2kij_dt2 = -3.5496303110328634e-6
+[[tests]]
+id = "methane_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.methane.353.15.0.0`: the rational methane branch.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "methane"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = -0.14535827383779654
+dkij_dt = 0.002499080623075493
+d2kij_dt2 = -9.887463074073955e-6
+[[tests]]
+id = "nitrogen_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.nitrogen.353.15.0.0`: the linear nitrogen branch, whose second derivative is exactly zero.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "nitrogen"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = -0.457370912038235
+dkij_dt = 0.003295272503921554
+d2kij_dt2 = 0.0
+[[tests]]
+id = "hydrogen_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.hydrogen.353.15.0.0`.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "hydrogen"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = -0.6714009498253152
+dkij_dt = 0.005502786914329054
+d2kij_dt2 = -2.8312259104317333e-5
+[[tests]]
+id = "ethane_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.ethane.353.15.0.0`.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "ethane"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = -0.061696555426724864
+dkij_dt = 0.0019342005506454748
+d2kij_dt2 = -1.112601508196444e-5
+[[tests]]
+id = "propane_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.propane.353.15.0.0`.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "propane"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = -0.1041245441287401
+dkij_dt = 0.0016583342053346753
+d2kij_dt2 = -8.379149446273437e-6
+[[tests]]
+id = "n_butane_353_15_fresh"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.n-butane.353.15.0.0`: the quadratic n-butane branch.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "n_butane"
+T = 353.15
+salinity = 0.0
+[tests.expected]
+kij = -0.14255971679421342
+dkij_dt = 0.0015230283483219453
+d2kij_dt2 = -4.0885887134956804e-6
+[[tests]]
+id = "co2_473_15_four_molal"
+type = "reference"
+status = "active"
+source = "The capture's `aqueous.CO2.473.15.4.0`: the upstream test's high-temperature, high-salinity corner.\n"
+tolerance = 2e-15
+[tests.inputs]
+gas = "co2"
+T = 473.15
+salinity = 4.0
+[tests.expected]
+kij = 0.13527130028086098
+dkij_dt = 0.0014991740479988647
+d2kij_dt2 = 8.16314593901785e-6
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -2228,6 +2228,42 @@ impl From<&azoth_eos::results::ChapmanEnskogDiffusivityResult>
         }
     }
 }
+/// Result of `eos.chueh_prausnitz_bip`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ChuehPrausnitzBipResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyChuehPrausnitzBipResult {
+    /// The estimated binary interaction parameter. Zero for a pair of identical critical volumes.
+    #[pyo3(get)]
+    pub kij: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyChuehPrausnitzBipResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ChuehPrausnitzBipResult(kij={:?}, {} warning(s))",
+            self.kij,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ChuehPrausnitzBipResult> for PyChuehPrausnitzBipResult {
+    fn from(r: &azoth_eos::results::ChuehPrausnitzBipResult) -> Self {
+        Self {
+            kij: r.kij,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.chung_conductivity`, transported.
 #[pyclass(
     frozen,
@@ -5721,6 +5757,42 @@ impl From<&azoth_eos::results::InterfacePropertiesResult> for PyInterfacePropert
         }
     }
 }
+/// Result of `eos.katz_firoozabadi_bip`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "KatzFiroozabadiBipResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyKatzFiroozabadiBipResult {
+    /// The estimated methane-heavy binary interaction parameter.
+    #[pyo3(get)]
+    pub kij: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyKatzFiroozabadiBipResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "KatzFiroozabadiBipResult(kij={:?}, {} warning(s))",
+            self.kij,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::KatzFiroozabadiBipResult> for PyKatzFiroozabadiBipResult {
+    fn from(r: &azoth_eos::results::KatzFiroozabadiBipResult) -> Self {
+        Self {
+            kij: r.kij,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.kent_eisenberg_phase`, transported.
 #[pyclass(
     frozen,
@@ -6140,6 +6212,47 @@ impl From<&azoth_eos::results::MatcopPrumrNewAlphaResult> for PyMatcopPrumrNewAl
     fn from(r: &azoth_eos::results::MatcopPrumrNewAlphaResult) -> Self {
         Self {
             alpha: r.alpha,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.mercury_hydrocarbon_bip`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryHydrocarbonBipResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryHydrocarbonBipResult {
+    /// The estimated mercury-hydrocarbon interaction parameter. Zero when the pair is ineligible.
+    #[pyo3(get)]
+    pub kij: f64,
+    /// Whether the pair satisfies the source's `MW > 30.07 g/mol` and `Tb > 0` gates. False makes `kij` the sentinel `0.0` rather than an estimate.
+    #[pyo3(get)]
+    pub eligible: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryHydrocarbonBipResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryHydrocarbonBipResult(kij={:?}, eligible={:?}, {} warning(s))",
+            self.kij,
+            self.eligible,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MercuryHydrocarbonBipResult> for PyMercuryHydrocarbonBipResult {
+    fn from(r: &azoth_eos::results::MercuryHydrocarbonBipResult) -> Self {
+        Self {
+            kij: r.kij,
+            eligible: r.eligible,
             warnings: transport(&r.warnings),
         }
     }
@@ -9965,6 +10078,98 @@ impl From<&azoth_eos::results::SolidFugacityResult> for PySolidFugacityResult {
     fn from(r: &azoth_eos::results::SolidFugacityResult) -> Self {
         Self {
             fugacity_coefficient: r.fugacity_coefficient,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.soreide_whitson_2026_aqueous_kij`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SoreideWhitson2026AqueousKijResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySoreideWhitson2026AqueousKijResult {
+    /// The aqueous gas-water interaction parameter.
+    #[pyo3(get)]
+    pub kij: f64,
+    /// The first temperature derivative, `dkij/dT`, analytic.
+    #[pyo3(get)]
+    pub dkij_dt: PyQty,
+    /// The second temperature derivative, `d2kij/dT2`, analytic.
+    #[pyo3(get)]
+    pub d2kij_dt2: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySoreideWhitson2026AqueousKijResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SoreideWhitson2026AqueousKijResult(kij={:?}, dkij_dt={:?}, d2kij_dt2={:?}, {} warning(s))",
+            self.kij,
+            self.dkij_dt,
+            self.d2kij_dt2,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SoreideWhitson2026AqueousKijResult>
+    for PySoreideWhitson2026AqueousKijResult
+{
+    fn from(r: &azoth_eos::results::SoreideWhitson2026AqueousKijResult) -> Self {
+        Self {
+            kij: r.kij,
+            dkij_dt: PyQty {
+                magnitude_si: r.dkij_dt,
+                unit: "1/K".to_string(),
+            },
+            d2kij_dt2: PyQty {
+                magnitude_si: r.d2kij_dt2,
+                unit: "1/K**2".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.soreide_whitson_2026_non_aqueous_kij`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SoreideWhitson2026NonAqueousKijResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySoreideWhitson2026NonAqueousKijResult {
+    /// The published non-aqueous gas-water interaction parameter.
+    #[pyo3(get)]
+    pub kij: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySoreideWhitson2026NonAqueousKijResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SoreideWhitson2026NonAqueousKijResult(kij={:?}, {} warning(s))",
+            self.kij,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SoreideWhitson2026NonAqueousKijResult>
+    for PySoreideWhitson2026NonAqueousKijResult
+{
+    fn from(r: &azoth_eos::results::SoreideWhitson2026NonAqueousKijResult) -> Self {
+        Self {
+            kij: r.kij,
             warnings: transport(&r.warnings),
         }
     }

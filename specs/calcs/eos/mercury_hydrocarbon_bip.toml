@@ -1,0 +1,173 @@
+id = "eos.mercury_hydrocarbon_bip"
+name = "Mercury-hydrocarbon binary interaction parameter"
+summary = "Mercury-hydrocarbon binary interaction parameter. Use it to estimate mercury's kij with a hydrocarbon from the hydrocarbon's normal boiling point and molar mass."
+equation = "kij = A*Tb + B*MW + C,  with (A, B, C) from the hydrocarbon type and the cubic set"
+latex = '''k_{ij} = A\,T_b + B\,M_W + C'''
+assumptions = ["the pair is mercury and one hydrocarbon. The source's mercury identity test and its `isHydrocarbon` gate are caller preconditions here; the calc is not given the substances, only the heavy end's `Tb` and molar mass.\n", "the hydrocarbon's category - paraffinic, naphthenic or aromatic - is the caller's. The source classifies it from the component's name; that name rule is a caller precondition, not an input to this calc.\n", "**ineligibility is a returned value, not a refusal**: a pair with `MW <= 30.07 g/mol` or `Tb <= 0` answers `kij = 0.0` with `eligible = false`, the source's own gate. `0.0` is also a legitimate kij, so the boolean distinguishes the sentinel from a number.\n", "the two cubic sets are the source's: `srk_twu` is the SRK-Twu coefficient set and `pr_mc` the PR-Mathias-Copeman set; they are not a choice of the cubic's alpha.\n"]
+notes = ["the six coefficient rows are `BIPEstimator.java`'s private constants (`HG_SRK_*`/`HG_PR_*`). The source's own test pins the paraffinic C10 SRK and PR values at 1e-12.\n", "the source requires one component be named `mercury`, `hg` or `hg0`; the calc states the contract and does not read a name. The water row in the capture (`can_estimate = false`) is the source's `isHydrocarbon` gate, not a value this calc can be asked for.\n", "`getMolarMass()` is kg/mol and `getNormalBoilingPoint()` is K; the correlation's `MW` is g/mol, so the kernel multiplies by 1000. The capture prints both."]
+references = ["The mercury-solubility thesis, Eq. 7.2 and Table 7.3, as `BIPEstimator.estimateMercuryHydrocarbonKij`'s javadoc names them.", "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/mixingrule/BIPEstimator.canEstimateMercuryHydrocarbonKij`, `estimateMercuryHydrocarbonKij` and `classifyHydrocarbonType` are the port sources; the Whitson wiki (`wiki.whitson.com/eos/bips/`) is the class's own reference.", "`validation/neqsim/captures/bip_estimator_probe.tsv` - the paraffinic, naphthenic and aromatic rows, both cubic sets, and the two ineligible `0.0` rows."]
+[source]
+standard = "the mercury-solubility thesis, Eq. 7.2 and Table 7.3"
+edition = "The Tb/MW correlation with separate paraffinic, naphthenic and aromatic coefficients, and separate SRK-Twu and PR-Mathias-Copeman sets; NeqSim `BIPEstimator.estimateMercuryHydrocarbonKij`"
+
+[source.neqsim]
+class = "BIPEstimator"
+members = ["BIPEstimator.canEstimateMercuryHydrocarbonKij", "BIPEstimator.estimateMercuryHydrocarbonKij"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.normal_boiling_point]
+unit = "K"
+description = "Normal boiling point of the hydrocarbon. The source's eligibility gate is `> 0`.\n"
+[inputs.molar_mass]
+unit = "kg/mol"
+description = "Molar mass of the hydrocarbon. The source's eligibility gate is `> 30.07` g/mol, ethane's.\n"
+[inputs.hydrocarbon_type]
+type = "enum"
+values = ["paraffinic", "naphthenic", "aromatic"]
+description = "The hydrocarbon's category, which selects the coefficient row.\n"
+[inputs.cubic]
+type = "enum"
+values = ["srk_twu", "pr_mc"]
+description = "The coefficient set: SRK with Twu's alpha, or Peng-Robinson with Mathias-Copeman's.\n"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "The estimated mercury-hydrocarbon interaction parameter. Zero when the pair is ineligible.\n"
+[outputs.eligible]
+type = "boolean"
+description = "Whether the pair satisfies the source's `MW > 30.07 g/mol` and `Tb > 0` gates. False makes `kij` the sentinel `0.0` rather than an estimate.\n"
+[[valid_range]]
+quantity = "normal_boiling_point"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "the source's gate is `> 0`; zero is the ineligibility boundary and must remain returnable, while a negative boiling point is not a state\n"
+[[valid_range]]
+quantity = "molar_mass"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a non-positive molar mass is not a substance, and the correlation's `MW` is read directly\n"
+[worked_example]
+source = "validation/neqsim/captures/bip_estimator_probe.tsv, `mercury.C10_paraffinic`"
+derivation = """\
+    The paraffinic C10 cut, SRK-Twu coefficients:
+
+      Tb = 444.67 K, MW = 0.14*1000 = 140.0 g/mol
+      eligible = (140.0 > 30.07) and (444.67 > 0) = true
+      kij = -0.00041*444.67 + -0.00025*140.0 + 0.17611
+          = -0.1823147 - 0.035 + 0.17611
+          = -0.0412047
+    """
+tolerance = 1e-12
+[worked_example.inputs]
+normal_boiling_point = 444.67
+molar_mass = 0.14
+hydrocarbon_type = "paraffinic"
+cubic = "srk_twu"
+[worked_example.expected]
+kij = -0.04120470000000001
+eligible = true
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BIPEstimator.estimateMercuryHydrocarbonKij"
+
+[implementations]
+python = "azoth.eos.mercury_hydrocarbon_bip"
+rust = "azoth_eos::mercury_hydrocarbon_bip"
+[[tests]]
+id = "c10_paraffinic_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "benzene_aromatic_srk_twu"
+type = "reference"
+status = "active"
+source = "The capture's `mercury.benzene_aromatic`, the source's name classifier reading `benzene` as aromatic. The capture's `classify.benzene` row is the same reading.\n"
+tolerance = 1e-12
+[tests.inputs]
+normal_boiling_point = 353.3
+molar_mass = 0.078114
+hydrocarbon_type = "aromatic"
+cubic = "srk_twu"
+[tests.expected]
+kij = 0.07524897999999985
+eligible = true
+[[tests]]
+id = "benzene_aromatic_pr_mc"
+type = "reference"
+status = "active"
+source = "The same capture row's PR-Mathias-Copeman set.\n"
+tolerance = 1e-12
+[tests.inputs]
+normal_boiling_point = 353.3
+molar_mass = 0.078114
+hydrocarbon_type = "aromatic"
+cubic = "pr_mc"
+[tests.expected]
+kij = 0.0626487599999998
+eligible = true
+[[tests]]
+id = "cyclohexane_naphthenic_srk_twu"
+type = "reference"
+status = "active"
+source = "The capture's `mercury.c_hexane_naphthenic`; `classify.c_hexane` reads it as naphthenic.\n"
+tolerance = 1e-12
+[tests.inputs]
+normal_boiling_point = 353.9
+molar_mass = 0.084161
+hydrocarbon_type = "naphthenic"
+cubic = "srk_twu"
+[tests.expected]
+kij = 0.05123227999999995
+eligible = true
+[[tests]]
+id = "n_heptane_paraffinic_pr_mc"
+type = "reference"
+status = "active"
+source = "The capture's `mercury.n_heptane_paraffinic`, PR-Mathias-Copeman set.\n"
+tolerance = 1e-12
+[tests.inputs]
+normal_boiling_point = 371.6
+molar_mass = 0.100205
+hydrocarbon_type = "paraffinic"
+cubic = "pr_mc"
+[tests.expected]
+kij = -0.015303899999999981
+eligible = true
+[[tests]]
+id = "ethane_below_the_molar_mass_gate"
+type = "reference"
+status = "active"
+source = "The capture's `mercury.ethane_ineligible_mw`: ethane is exactly 30.07 g/mol, and the source's `>` gate rejects it. The result is the sentinel `0.0`, not a refusal.\n"
+tolerance = 1e-12
+[tests.inputs]
+normal_boiling_point = 184.6
+molar_mass = 0.03007
+hydrocarbon_type = "paraffinic"
+cubic = "srk_twu"
+[tests.expected]
+kij = 0.0
+eligible = false
+[[tests]]
+id = "zero_boiling_point_is_ineligible_not_a_refusal"
+type = "reference"
+status = "active"
+source = "The capture's `mercury.n_heptane_ineligible_tb`: `Tb` set to zero. The source's gate is `> 0`, so this is an ineligible pair with `kij = 0.0`, and zero is therefore a returnable boundary rather than a range error.\n"
+tolerance = 1e-12
+[tests.inputs]
+normal_boiling_point = 0.0
+molar_mass = 0.100205
+hydrocarbon_type = "paraffinic"
+cubic = "srk_twu"
+[tests.expected]
+kij = 0.0
+eligible = false
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

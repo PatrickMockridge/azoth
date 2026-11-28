@@ -32,6 +32,7 @@ __all__ = [
     "BukacekWaterDewPointBatch",
     "BukacekWaterInGasBatch",
     "ChapmanEnskogDiffusivityBatch",
+    "ChuehPrausnitzBipBatch",
     "ChungConductivityBatch",
     "ChungViscosityBatch",
     "Co2WaterDiffusivityBatch",
@@ -44,6 +45,7 @@ __all__ = [
     "HeatOfVaporizationBatch",
     "IapwsSaturationPressureBatch",
     "IdealGasCpBatch",
+    "KatzFiroozabadiBipBatch",
     "LiquidHeatCapacityBatch",
     "Matcop5PrumrAlphaBatch",
     "MatcopAlphaBatch",
@@ -89,6 +91,7 @@ __all__ = [
     "bukacek_water_dew_point",
     "bukacek_water_in_gas",
     "chapman_enskog_diffusivity",
+    "chueh_prausnitz_bip",
     "chung_conductivity",
     "chung_viscosity",
     "co2_water_diffusivity",
@@ -100,6 +103,7 @@ __all__ = [
     "heat_of_vaporization",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
+    "katz_firoozabadi_bip",
     "liquid_heat_capacity",
     "matcop5_prumr_alpha",
     "matcop_alpha",
@@ -171,6 +175,8 @@ _PR_MOLAR_VOLUME = "eos.pr_molar_volume"
 _IDEAL_GAS_CP = "eos.ideal_gas_cp"
 _PR_MASS_DENSITY = "eos.pr_mass_density"
 _PR_PENELOUX_SHIFT = "eos.pr_peneloux_shift"
+_CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
+_KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
 _SRK_PENELOUX_SHIFT = "eos.srk_peneloux_shift"
 _HEAT_OF_VAPORIZATION = "eos.heat_of_vaporization"
 _LIQUID_HEAT_CAPACITY = "eos.liquid_heat_capacity"
@@ -1373,6 +1379,83 @@ def pr_mass_density(*, M: Sequence[float], v: Sequence[float]) -> PrMassDensityB
         _PR_MASS_DENSITY,
         {"M": sequence(M, "M"), "v": sequence(v, "v")},
         _build_mass_density,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ChuehPrausnitzBipBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.chueh_prausnitz_bip`."""
+
+    #: The estimated binary interaction parameter per element. Dimensionless.
+    kij: array[float]
+
+
+def _build_chueh_prausnitz_bip(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ChuehPrausnitzBipBatch:
+    return ChuehPrausnitzBipBatch(warnings=warnings, units=units, kij=columns["kij"])  # type: ignore[arg-type]
+
+
+def chueh_prausnitz_bip(
+    *,
+    Vc1: Sequence[float],
+    Vc2: Sequence[float],
+    exponent: Sequence[float] | None = None,
+) -> ChuehPrausnitzBipBatch:
+    """The Chueh-Prausnitz binary interaction parameter, over arrays.
+
+    ``exponent`` is optional; a sweep that does not carry the column is the source's
+    two-argument form, ``3.0``.
+    """
+    inputs = {
+        "Vc1": sequence(Vc1, "Vc1"),
+        "Vc2": sequence(Vc2, "Vc2"),
+    }
+    if exponent is not None:
+        inputs["exponent"] = sequence(exponent, "exponent")
+    result: ChuehPrausnitzBipBatch = run(
+        _CHUEH_PRAUSNITZ_BIP,
+        inputs,
+        _build_chueh_prausnitz_bip,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class KatzFiroozabadiBipBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.katz_firoozabadi_bip`."""
+
+    #: The estimated methane-heavy interaction parameter per element. Dimensionless.
+    kij: array[float]
+
+
+def _build_katz_firoozabadi_bip(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> KatzFiroozabadiBipBatch:
+    return KatzFiroozabadiBipBatch(warnings=warnings, units=units, kij=columns["kij"])  # type: ignore[arg-type]
+
+
+def katz_firoozabadi_bip(
+    *,
+    molar_mass: Sequence[float],
+    Vc_methane: Sequence[float],
+    Vc_heavy: Sequence[float],
+) -> KatzFiroozabadiBipBatch:
+    """The Katz-Firoozabadi methane-heavy interaction parameter, over arrays."""
+    inputs = {
+        "molar_mass": sequence(molar_mass, "molar_mass"),
+        "Vc_methane": sequence(Vc_methane, "Vc_methane"),
+        "Vc_heavy": sequence(Vc_heavy, "Vc_heavy"),
+    }
+    result: KatzFiroozabadiBipBatch = run(
+        _KATZ_FIROOZABADI_BIP,
+        inputs,
+        _build_katz_firoozabadi_bip,
     )
     return result
 

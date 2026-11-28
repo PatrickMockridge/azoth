@@ -287,6 +287,13 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         # The design calculator carries designation, class and material-grade strings, the tube
         # size and shell-side method enums, and two boolean switches.
         "thermal.shell_and_tube_design",
+        # `hydrocarbon_type` and `cubic` are categorical choices, the same kind `form` is: the
+        # coefficient row changes with them rather than scaling anything.
+        "eos.mercury_hydrocarbon_bip",
+        # `gas` names one of the eight supported water-gas pairs, a categorical input with no
+        # float-array column to vary it down.
+        "eos.soreide_whitson_2026_aqueous_kij",
+        "eos.soreide_whitson_2026_non_aqueous_kij",
     }, sorted(excluded)
 
 

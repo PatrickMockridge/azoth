@@ -53,6 +53,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCapillaryDewPointResult>()?;
     m.add_class::<crate::transport_gen::PyCdftSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyChapmanEnskogDiffusivityResult>()?;
+    m.add_class::<crate::transport_gen::PyChuehPrausnitzBipResult>()?;
     m.add_class::<crate::transport_gen::PyChungConductivityResult>()?;
     m.add_class::<crate::transport_gen::PyChungViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyClosedLoopDepositionSolverResult>()?;
@@ -109,6 +110,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyIapwsSaturationPressureResult>()?;
     m.add_class::<crate::transport_gen::PyIdealGasCpResult>()?;
     m.add_class::<crate::transport_gen::PyInterfacePropertiesResult>()?;
+    m.add_class::<crate::transport_gen::PyKatzFiroozabadiBipResult>()?;
     m.add_class::<crate::transport_gen::PyKentEisenbergPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyLiquidConductivityPolynomResult>()?;
@@ -120,6 +122,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMatcopPrAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMatcopPrumrAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMatcopPrumrNewAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyMercuryHydrocarbonBipResult>()?;
     m.add_class::<crate::transport_gen::PyMolarEnthalpyEntropyResult>()?;
     m.add_class::<crate::transport_gen::PyMollerupAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMultiMineralScaleEquilibriumResult>()?;
@@ -179,6 +182,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySchwartzentruberAlphaResult>()?;
     m.add_class::<crate::transport_gen::PySiddiqiLucasDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PySolidFugacityResult>()?;
+    m.add_class::<crate::transport_gen::PySoreideWhitson2026AqueousKijResult>()?;
+    m.add_class::<crate::transport_gen::PySoreideWhitson2026NonAqueousKijResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitsonAlphaResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitsonPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySoundSpeedResult>()?;
@@ -653,6 +658,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::chueh_prausnitz_bip,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::chung_conductivity,
         m
     )?)?;
@@ -793,6 +802,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ideal_gas_cp, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::interface_properties, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::katz_firoozabadi_bip,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::kent_eisenberg_phase,
         m
     )?)?;
@@ -825,6 +838,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::matcop_prumr_new_alpha,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::mercury_hydrocarbon_bip,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
@@ -964,6 +981,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::solid_fugacity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::soreide_whitson_2026_aqueous_kij,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::soreide_whitson_2026_non_aqueous_kij,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::soreide_whitson_alpha,
         m
