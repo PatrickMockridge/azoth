@@ -1,0 +1,101 @@
+# azoth BIPEstimatorProbe - NeqSim's thermo.mixingrule.BIPEstimator at b40bb113.
+# Critical volume is cm^3/mol as the class stores it; m^3/mol is that / 1e6.
+# Molar mass is kg/mol as the class stores it; g/mol is that * 1000.
+# Tb is K; kij is dimensionless.
+
+# Chueh-Prausnitz (1967): kij = 1 - (2*sqrt(r1*r2)/(r1+r2))^n, n default 3.0
+chueh.methane_n_heptane.Vc1_cm3 = 99.0
+chueh.methane_n_heptane.Vc2_cm3 = 432.0
+chueh.methane_n_heptane.Vc1_m3 = 9.9E-5
+chueh.methane_n_heptane.Vc2_m3 = 4.32E-4
+chueh.methane_n_heptane.kij = 0.08565597151441284
+chueh.methane_n_heptane.kij_reverse = 0.08565597151441284
+chueh.ethane_propane.Vc1_cm3 = 148.0
+chueh.ethane_propane.Vc2_cm3 = 203.0
+chueh.ethane_propane.Vc1_m3 = 1.48E-4
+chueh.ethane_propane.Vc2_m3 = 2.03E-4
+chueh.ethane_propane.kij = 0.004149944105199976
+chueh.ethane_propane.kij_reverse = 0.004149944105199976
+chueh.methane_methane.kij = 0.0
+chueh.methane_n_heptane.exponent_2_5.kij = 0.07190729136515062
+chueh.null_pair.kij = 0.0
+chueh.zero_vc.kij = 0.0
+
+# Katz-Firoozabadi (1978): A + B*sqrt(MW - 86) for MW > 86 g/mol, else Chueh-Prausnitz
+katz.methane_C10.Tb_K = 444.67
+katz.methane_C10.MW_g_per_mol = 140.0
+katz.methane_C10.Vc_methane_cm3 = 99.0
+katz.methane_C10.Vc_heavy_cm3 = 510.92534967992185
+katz.methane_C10.kij = 0.344149329896195
+katz.methane_propane_fallback.Tb_K = 231.09999999999997
+katz.methane_propane_fallback.MW_g_per_mol = 44.097
+katz.methane_propane_fallback.Vc_methane_cm3 = 99.0
+katz.methane_propane_fallback.Vc_heavy_cm3 = 203.0
+katz.methane_propane_fallback.kij = 0.021206143914764608
+katz.methane_propane_fallback.chueh = 0.021206143914764608
+katz.boundary_86.Tb_K = 353.551912
+katz.boundary_86.MW_g_per_mol = 86.0
+katz.boundary_86.Vc_methane_cm3 = 99.0
+katz.boundary_86.Vc_heavy_cm3 = 270.0038866843108
+katz.boundary_86.kij = 0.0408899661551847
+katz.boundary_above_86.Tb_K = 353.553754673016
+katz.boundary_above_86.MW_g_per_mol = 86.00099999999999
+katz.boundary_above_86.Vc_methane_cm3 = 99.0
+katz.boundary_above_86.Vc_heavy_cm3 = 270.0087171136081
+katz.boundary_above_86.kij = 0.030256617116205833
+katz.heavy_200.Tb_K = 527.8
+katz.heavy_200.MW_g_per_mol = 200.0
+katz.heavy_200.Vc_methane_cm3 = 99.0
+katz.heavy_200.Vc_heavy_cm3 = 670.1246373987182
+katz.heavy_200.kij = 0.48694665701214324
+katz.null_pair.kij = 0.0
+
+# Mercury-hydrocarbon (mercury-solubility thesis Eq. 7.2): A*Tb + B*MW + C
+# eligibility: MW > 30.07 g/mol and Tb > 0; an ineligible pair returns 0.0
+mercury.C10_paraffinic.Tb_K = 444.67
+mercury.C10_paraffinic.MW_g_per_mol = 140.0
+mercury.C10_paraffinic.type = paraffinic
+mercury.C10_paraffinic.can_estimate = true
+mercury.C10_paraffinic.kij_srk_twu = -0.04120470000000001
+mercury.C10_paraffinic.kij_pr_mc = -0.060384699999999986
+mercury.benzene_aromatic.Tb_K = 353.29999999999995
+mercury.benzene_aromatic.MW_g_per_mol = 78.114
+mercury.benzene_aromatic.type = aromatic
+mercury.benzene_aromatic.can_estimate = true
+mercury.benzene_aromatic.kij_srk_twu = 0.07524897999999985
+mercury.benzene_aromatic.kij_pr_mc = 0.0626487599999998
+mercury.c_hexane_naphthenic.Tb_K = 353.9
+mercury.c_hexane_naphthenic.MW_g_per_mol = 84.161
+mercury.c_hexane_naphthenic.type = naphthenic
+mercury.c_hexane_naphthenic.can_estimate = true
+mercury.c_hexane_naphthenic.kij_srk_twu = 0.05123227999999995
+mercury.c_hexane_naphthenic.kij_pr_mc = 0.04075747999999997
+mercury.n_heptane_paraffinic.Tb_K = 371.59999999999997
+mercury.n_heptane_paraffinic.MW_g_per_mol = 100.205
+mercury.n_heptane_paraffinic.type = paraffinic
+mercury.n_heptane_paraffinic.can_estimate = true
+mercury.n_heptane_paraffinic.kij_srk_twu = -0.0012972499999999998
+mercury.n_heptane_paraffinic.kij_pr_mc = -0.015303899999999981
+mercury.ethane_ineligible_mw.Tb_K = 184.59999999999997
+mercury.ethane_ineligible_mw.MW_g_per_mol = 30.07
+mercury.ethane_ineligible_mw.type = paraffinic
+mercury.ethane_ineligible_mw.can_estimate = false
+mercury.ethane_ineligible_mw.kij_srk_twu = 0.0
+mercury.ethane_ineligible_mw.kij_pr_mc = 0.0
+mercury.water_ineligible_hydrocarbon.Tb_K = 373.15
+mercury.water_ineligible_hydrocarbon.MW_g_per_mol = 18.015
+mercury.water_ineligible_hydrocarbon.type = paraffinic
+mercury.water_ineligible_hydrocarbon.can_estimate = false
+mercury.water_ineligible_hydrocarbon.kij_srk_twu = 0.0
+mercury.water_ineligible_hydrocarbon.kij_pr_mc = 0.0
+mercury.n_heptane_ineligible_tb.Tb_K = 0.0
+mercury.n_heptane_ineligible_tb.MW_g_per_mol = 100.205
+mercury.n_heptane_ineligible_tb.type = paraffinic
+mercury.n_heptane_ineligible_tb.can_estimate = false
+mercury.n_heptane_ineligible_tb.kij_srk_twu = 0.0
+mercury.n_heptane_ineligible_tb.kij_pr_mc = 0.0
+
+# classifyHydrocarbonType: the name rule the mercury correlation dispatches on
+classify.benzene = aromatic
+classify.c_hexane = naphthenic
+classify.n_heptane = paraffinic

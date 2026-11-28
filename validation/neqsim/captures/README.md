@@ -19,9 +19,11 @@ and the file's plastic ring is reachable as `Pall-Ring-50-plastic` (`111.1`, `0.
 
 **A probe that declares NeqSim's own package compiles with `-d .` and runs under that
 package's name**, because what it needs is package-private; `WaxReferenceProbe`,
-`PcsaftCompositionProbe` and `WaterDewPointSeedProbe` are the three, and each says in its
-header why - the last one for `TPmultiflash.multiPhaseTest`, which is the flag its whole
-chain of seeding hinges on and which no probe outside the package can read.
+`PcsaftCompositionProbe`, `WaterDewPointSeedProbe` and
+`SoreideWhitson2026ParameterSetProbe` are the four, and each says in its header why -
+`WaterDewPointSeedProbe` for `TPmultiflash.multiPhaseTest`, which is the flag its whole
+chain of seeding hinges on and which no probe outside the package can read, and
+`SoreideWhitson2026ParameterSetProbe` for the 2026 parameter set's package-private class.
 
 ```bash
 ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar -d . PcsaftCompositionProbe.java
@@ -58,6 +60,24 @@ writes - `IapwsIf97Probe` prints its whole state grid and reads nothing.
 
 ```bash
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar IapwsIf97Probe > captures/iapws_if97_probe.tsv
+```
+
+**`BIPEstimatorProbe` and `SoreideWhitson2026ParameterSetProbe` are the mixing-rule
+correlations.** The first prints the Chueh-Prausnitz and Katz-Firoozabadi pairs, the
+86 g/mol Katz boundary, the mercury Tb/MW coefficients over paraffinic, naphthenic and
+aromatic hydrocarbons and both cubic coefficient sets, the ineligible `0.0` rows, and the
+name classifier. The second prints the 2026 eight-gas table over the upstream test's four
+conditions with both temperature derivatives, the analytic derivatives beside the centered
+finite differences, the non-aqueous constants and the two unsupported pairs. **The
+parameter-set class is package-private**, so its probe declares NeqSim's package and is
+compiled with `-d .`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar BIPEstimatorProbe.java
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar BIPEstimatorProbe > captures/bip_estimator_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar -d . SoreideWhitson2026ParameterSetProbe.java
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar neqsim.thermo.mixingrule.SoreideWhitson2026ParameterSetProbe > captures/soreide_whitson_2026_probe.tsv
 ```
 
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
