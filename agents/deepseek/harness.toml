@@ -35,6 +35,10 @@ resolve_requires_clean_calc = false
 # command; `allow` treats the launch as the approval. Headless maps ask to deny unless
 # `--allow-external-compute` is passed.
 external_compute = "ask"
+# `ask` puts a proposed dispensation to the user on the host card, with the typed
+# "grant X1" / "decline X1" reply as the fallback. Headless maps ask to deny: the case is
+# recorded and carried into the report, and no grant is available.
+dispensation = "ask"
 gate_sanctioned_bridge = true
 # The wall-clock checkpoint, and the failures with one signature that trip a path.
 review_after_minutes = 30

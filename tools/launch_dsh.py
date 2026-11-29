@@ -587,6 +587,14 @@ def _plan_config(
         # The headless profile has no approval card: an unapproved external computation is a
         # launch decision, not a runtime prompt.
         external = "deny"
+    dispensation = str(plan.get("dispensation", "ask"))
+    if dispensation not in ("ask", "deny"):
+        raise SystemExit(
+            f"launch_dsh: [plan].dispensation must be ask or deny, not {dispensation!r}"
+        )
+    if mode == "headless":
+        # No approval card: a case is recorded and carried into the report, never granted.
+        dispensation = "deny"
     return {
         "policy": prompt.read_text(encoding="utf-8").strip(),
         "requirePlanAfter": int(plan.get("require_plan_after", 1)),
@@ -596,6 +604,7 @@ def _plan_config(
         "warningCategories": {str(code): str(category) for code, category in categories.items()},
         "resolveRequiresCleanCalc": bool(plan.get("resolve_requires_clean_calc", False)),
         "externalCompute": external,
+        "dispensation": dispensation,
         "gateSanctionedBridge": bool(plan.get("gate_sanctioned_bridge", True)),
         "reviewAfterMinutes": int(plan.get("review_after_minutes", 30)),
         "failureTripAfter": int(plan.get("failure_trip_after", 3)),

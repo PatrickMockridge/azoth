@@ -247,6 +247,24 @@ The approval is the web UI's Allow once / Reject card; the plugin remembers a `s
 plan's register. Read-only commands pass; the `azoth` CLI and `python -m azoth.harness` are
 azoth and pass the same holds as `azoth_calc`.
 
+`dispense` is the halt protocol. When a gap has no available calculation — a missing
+capability, an input azoth cannot construct, a limit that blocks a primary question — the
+agent records the case instead of inventing a number: the gap and its evidence, the blocked
+steps or questions, and 2–4 options from the ladder. `input` supplies a missing input from a
+named source or a judgment with a band and a sensitivity; `route` answers by another azoth
+calculation, or an external one under a permit, including a bound; `reduce` answers a
+narrower or lower-fidelity question; `omit` does not deliver the quantity. The recommended
+option is the lowest level that answers a primary question, and every lower option records
+why it does not. A proposed case holds calculations.
+
+The user grants or declines it: the web Allow / Reject card where DSH offers one, or a typed
+"grant X1" / "decline X1" that the guard matches to a user event after the proposal. A grant
+is not a red result made green: the agent reopens, chooses a path that names the grant, and
+every calculation under it is bannered and logged. The grant's falsifier is checked like an
+assumption's and trips the plan if it fires. `close` refuses an undispositioned grant and
+returns a `dispensations.toml` register for the report's assumptions table. In a headless
+session `[plan].dispensation = "deny"` records a policy decline and grants nothing.
+
 ## The bridge contract
 
 `python -m azoth.harness` is the process boundary between DSH and the library:
@@ -289,7 +307,7 @@ and is tested with `node --test`.
 | overlay row | what it configures |
 |---|---|
 | `azoth-calc` | the plugin, mounted by absolute path with the Python path and caps |
-| `azoth-plan` | the planning guard, its prompt and the `[plan]` thresholds |
+| `azoth-plan` | the planning guard, its prompt, the `[plan]` thresholds and the dispensation mode |
 | `azoth-ui` | the plain-JS welcome card and starters; engineer web mode only |
 | `mcp-azoth-flowsheet` | the flowsheet server; omitted by `--no-flowsheet` or a missing CLI |
 | `llm-deepseek` | the hosted DeepSeek route: `DEEPSEEK_API_KEY` and the model ids |

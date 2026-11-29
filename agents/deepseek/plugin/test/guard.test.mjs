@@ -211,6 +211,111 @@ async function runBash(h, s, command, { approve = true, result } = {}) {
   return { exec, gate, result: outcome, decision }
 }
 
+async function runPlanTool(h, s, args, { approve = true } = {}) {
+  const exec = {
+    name: 'azoth_plan',
+    arguments: args,
+    callId: `plan-${++callId}`,
+    agent: { session: s },
+  }
+  const pre = h.handlers.get('tools/pre-execute')?.[0]
+  const gate = pre ? await pre(exec, async () => ({ kind: 'allow' })) : { kind: 'allow' }
+  if (gate.kind === 'deny') return { exec, gate, result: null, decision: null }
+  if (gate.kind === 'ask' && !approve) {
+    const rejected = {
+      isError: true,
+      error: { type: 'ApprovalRejected', message: 'the user rejected the tool call' },
+      content: [],
+    }
+    const post = h.handlers.get('tools/post-execute')?.[0]
+    const decision = post
+      ? await post(exec, rejected, async () => ({ kind: 'accept', content: [] }))
+      : { kind: 'accept', content: [] }
+    return { exec, gate, result: rejected, decision }
+  }
+  const result = await h.tools.get('azoth_plan').execute(args, exec)
+  const post = h.handlers.get('tools/post-execute')?.[0]
+  const decision = post
+    ? await post(exec, result, async () => ({ kind: 'accept', content: [] }))
+    : { kind: 'accept', content: [] }
+  return { exec, gate, result, decision }
+}
+
+function userEvent(text, offset = 60_000) {
+  return {
+    role: 'user',
+    timestamp: new Date(Date.now() + offset).toISOString(),
+    content: [{ type: 'text', text }],
+  }
+}
+
+function dispensationCase(overrides = {}) {
+  return {
+    action: 'dispense',
+    dispensation: {
+      stage: 'propose',
+      decision: 'D1',
+      gap: 'no caloric closure is exposed to a caller',
+      evidence: 'eos.vu_flash -> AttributeError; catalogue has no ideal_gas_model',
+      blocks: ['Q1'],
+      options: [
+        {
+          id: 'O1',
+          level: 'input',
+          path: 'supply cp from a published table',
+          answers: ['Q1'],
+          evidence: { source_kind: 'published', source: 'NASA Glenn 7-coefficient polynomials' },
+          assumption: 'cp_a..cp_e from NASA Glenn',
+          impact: 'temperature history',
+          falsifier: 'hard_warning',
+          calc: 'eos.pt_flash',
+          scrutiny: 'at close-out; re-run when a caloric closure lands',
+          scope: ['*'],
+        },
+        {
+          id: 'O2',
+          level: 'omit',
+          path: 'omit the temperature history',
+          evidence: { questions: ['Q1'], impact: 'no temperature history is delivered' },
+          assumption: 'temperature is not delivered',
+          impact: 'Q1 is unanswered',
+          falsifier: 'manual',
+          scrutiny: 'at close-out',
+          scope: ['*'],
+        },
+      ],
+      recommended: 'O1',
+      ...overrides,
+    },
+  }
+}
+
+function studyCandidatesNaming(grant = 'X1') {
+  const base = studyCandidates()
+  return [
+    {
+      ...base[0],
+      assumptions: base[0].assumptions.map((assumption) => ({
+        ...assumption,
+        dispensation: grant,
+      })),
+    },
+    base[1],
+  ]
+}
+
+async function openStudyNaming(h, s, grant = 'X1') {
+  await plan(h.tools, s, {
+    action: 'open',
+    problem: 'when and where does liquid form',
+    criteria: ['accuracy'],
+    candidates: studyCandidatesNaming(grant),
+    questions: [
+      { text: 'where and how much liquid', fidelity: 'steady', answer_by: 'C1' },
+    ],
+  })
+}
+
 test('concept selection needs two candidates and a chosen path', async () => {
   const h = harness()
   const s = session()
@@ -1275,4 +1380,411 @@ test('an estimate over the time box is refused unless accepted', async () => {
   })
   const state = internals.planFor(s)
   assert.match(state.steps[0].budget_note, /accepted overrun/)
+})
+
+test('a dispensation case recommends the minimum level and holds calculations', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await assert.rejects(
+    plan(h.tools, s, dispensationCase({ recommended: 'O2' })),
+    /minimum level/,
+  )
+  const { result } = await runPlanTool(h, s, dispensationCase())
+  assert.match(result.message, /DISPENSATION X1/)
+  const state = internals.planFor(s)
+  assert.equal(state.dispensations[0].status, 'proposed')
+  const gate = h.guards[0]({
+    name: 'azoth_calc',
+    arguments: { id: 'eos.pt_flash' },
+    agent: { session: s },
+  })
+  assert.equal(gate.info.code, 'AZOTH_DISPENSATION_PROPOSED')
+})
+
+test('a host card grants and a rejected card declines', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  const grant = { action: 'dispense', dispensation: { stage: 'grant', id: 'X1' } }
+  const approved = await runPlanTool(h, s, grant)
+  assert.equal(approved.gate.kind, 'ask')
+  assert.match(approved.result.message, /granted X1/)
+  const state = internals.planFor(s)
+  assert.equal(state.dispensations[0].granted_by, 'user-card')
+
+  await plan(
+    h.tools,
+    s,
+    dispensationCase({ gap: 'a second gap', blocks: ['Q1'] }),
+  )
+  const rejected = await runPlanTool(
+    h,
+    s,
+    { action: 'dispense', dispensation: { stage: 'grant', id: 'X2' } },
+    { approve: false },
+  )
+  assert.equal(rejected.gate.kind, 'ask')
+  assert.equal(state.dispensations[1].status, 'declined')
+  assert.equal(state.dispensations[1].denied_by, 'user-card')
+})
+
+test('a typed grant needs a user message naming the dispensation', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  const grant = { action: 'dispense', dispensation: { stage: 'grant', id: 'X1' } }
+  await assert.rejects(plan(h.tools, s, grant), /no user message/)
+  const typed = session(s.id, [userEvent('grant X1')])
+  const result = await plan(h.tools, typed, grant)
+  assert.match(result.message, /granted X1/)
+  assert.equal(internals.planFor(s).dispensations[0].granted_by, 'user-chat')
+})
+
+test('a granted omit drops a primary question for choose', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  const args = dispensationCase({
+    options: [
+      {
+        id: 'O1',
+        level: 'route',
+        path: 'direct flashes',
+        evidence: {
+          calc_ids: ['eos.pt_flash'],
+          difference: 'bisection instead of the envelope tracer',
+        },
+        assumption: 'direct flashes',
+        impact: 'envelope',
+        falsifier: 'manual',
+        scrutiny: 'at close-out',
+        scope: ['*'],
+      },
+      {
+        id: 'O2',
+        level: 'omit',
+        path: 'omit Q1',
+        evidence: { questions: ['Q1'], impact: 'Q1 is unanswered' },
+        assumption: 'Q1 is omitted',
+        impact: 'Q1 is unanswered',
+        falsifier: 'manual',
+        scrutiny: 'at close-out',
+        scope: ['*'],
+      },
+    ],
+    recommended: 'O2',
+  })
+  await plan(h.tools, s, args)
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await plan(h.tools, s, {
+    action: 'reopen',
+    decision: 'D1',
+    reason: 'Q1 is dropped',
+    evidence: 'X1',
+  })
+  await plan(h.tools, s, {
+    action: 'choose',
+    decision: 'D1',
+    candidate: 'C2',
+    rationale: 'Q1 is dropped by the grant',
+  })
+  assert.equal(internals.planFor(s).decisions[0].choice.candidate, 'C2')
+})
+
+test('a candidate cannot be chosen on an ungranted dispensation', async () => {
+  const h = harness()
+  const s = session()
+  await openStudyNaming(h, s)
+  await assert.rejects(
+    plan(h.tools, s, {
+      action: 'choose',
+      decision: 'D1',
+      candidate: 'C1',
+      rationale: 'the labelled path',
+    }),
+    /unknown dispensation/,
+  )
+})
+
+test('a granted dispensation holds calculations outside its scope', async () => {
+  const h = harness()
+  const s = session()
+  await openStudyNaming(h, s)
+  const scoped = dispensationCase()
+  scoped.dispensation.options[0].scope = ['S1']
+  await plan(h.tools, s, scoped)
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await plan(h.tools, s, {
+    action: 'choose',
+    decision: 'D1',
+    candidate: 'C1',
+    rationale: 'the granted path',
+  })
+  const gate = h.guards[0]({
+    name: 'azoth_calc',
+    arguments: { id: 'eos.pt_flash' },
+    agent: { session: s },
+  })
+  assert.equal(gate.info.code, 'AZOTH_DISPENSATION_SCOPE')
+})
+
+test('a calculation under a grant is marked and logged', async () => {
+  const h = harness()
+  const s = session()
+  await openStudyNaming(h, s)
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await plan(h.tools, s, {
+    action: 'choose',
+    decision: 'D1',
+    candidate: 'C1',
+    rationale: 'the granted path',
+  })
+  const { decision } = await calc(h, s, { id: 'eos.pt_flash' })
+  const banner =
+    decision.additionalContexts?.[0]?.content?.[0]?.text ??
+    decision.content?.[0]?.text ??
+    ''
+  assert.match(banner, /AZOTH DISPENSATION/)
+  const state = internals.planFor(s)
+  assert.deepEqual(state.calcLog.at(-1).dispensations, ['X1'])
+})
+
+test('a grant whose falsifier fires trips and holds', async () => {
+  const h = harness()
+  const s = session()
+  await openStudyNaming(h, s)
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await plan(h.tools, s, {
+    action: 'choose',
+    decision: 'D1',
+    candidate: 'C1',
+    rationale: 'the granted path',
+  })
+  await calc(h, s, {
+    id: 'eos.pt_flash',
+    value: {
+      id: 'eos.pt_flash',
+      result: { provenance: { warning_codes: ['SOLVER_NOT_CONVERGED'] }, warnings: [] },
+    },
+  })
+  const state = internals.planFor(s)
+  assert.ok(state.trips.some((trip) => trip.dispensation === 'X1'))
+  const gate = h.guards[0]({
+    name: 'azoth_calc',
+    arguments: { id: 'eos.pt_flash' },
+    agent: { session: s },
+  })
+  assert.match(gate.reason, /dispensation "X1"/)
+})
+
+test('a grant is not evidence for an automatic trip', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await calc(h, s, {
+    id: 'eos.pt_flash',
+    value: {
+      id: 'eos.pt_flash',
+      result: { provenance: { warning_codes: ['SOLVER_NOT_CONVERGED'] }, warnings: [] },
+    },
+  })
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await assert.rejects(
+    plan(h.tools, s, {
+      action: 'resolve',
+      assumption: 'A1',
+      evidence: 'X1 says the assumption is fine',
+    }),
+    /not a clean calculation/,
+  )
+})
+
+test('close refuses a silent grant and emits a TOML register', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(
+    h.tools,
+    s,
+    dispensationCase({ gap: 'a "quoted" gap\nsecond line' }),
+  )
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await assert.rejects(
+    plan(h.tools, s, { action: 'close', reason: 'done' }),
+    /need a decision or disposition/,
+  )
+  await plan(h.tools, s, {
+    action: 'dispense',
+    dispensation: {
+      stage: 'close',
+      id: 'X1',
+      disposition: 'carried',
+      report: 'report/screening_report.md §7',
+    },
+  })
+  const { message } = await plan(h.tools, s, { action: 'close', reason: 'done' })
+  assert.match(message, /\[\[dispensation\]\]/)
+  assert.match(message, /id = "X1"/)
+  assert.match(message, /disposition = "carried"/)
+  assert.match(message, /\\"/)
+  assert.match(message, /\\n/)
+  const state = internals.planFor(s)
+  assert.equal(state.dispensations.length, 1)
+  await plan(h.tools, s, {
+    action: 'open',
+    problem: 'a new plan',
+    criteria: ['a new criterion'],
+    candidates: studyCandidates(),
+  })
+  assert.equal(state.dispensations.length, 0)
+})
+
+test('a headless session records a policy decline and closes', async () => {
+  const h = harness({ dispensation: 'deny' })
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  const state = internals.planFor(s)
+  assert.equal(state.dispensations[0].status, 'declined')
+  assert.equal(state.dispensations[0].denied_by, 'policy')
+  const gate = h.guards[0]({
+    name: 'azoth_calc',
+    arguments: { id: 'eos.pt_flash' },
+    agent: { session: s },
+  })
+  assert.equal(gate, undefined)
+  await plan(h.tools, s, { action: 'close', reason: 'done' })
+})
+
+test('a simple plan tests the blocked step, not a question', async () => {
+  const h = harness()
+  const s = session()
+  await openAndChoose(h, s)
+  await plan(h.tools, s, {
+    action: 'step',
+    description: 'try the caloric route',
+    kind: 'check',
+    depends_on: ['D1'],
+  })
+  const simple = (scope) => ({
+    action: 'dispense',
+    dispensation: {
+      stage: 'propose',
+      decision: 'D1',
+      gap: 'no caloric closure',
+      evidence: 'eos.vu_flash -> AttributeError',
+      blocks: ['S1'],
+      options: [
+        {
+          id: 'O1',
+          level: 'input',
+          path: 'cp from a published table',
+          evidence: { source_kind: 'published', source: 'NASA Glenn polynomials' },
+          assumption: 'cp from NASA Glenn',
+          impact: 'the energy step',
+          falsifier: 'manual',
+          scrutiny: 'at close-out',
+          scope,
+        },
+        {
+          id: 'O2',
+          level: 'route',
+          path: 'direct flashes',
+          evidence: { calc_ids: ['eos.pt_flash'], difference: 'bisection' },
+          assumption: 'direct flashes',
+          impact: 'the energy step',
+          falsifier: 'manual',
+          scrutiny: 'at close-out',
+          scope: ['S1'],
+        },
+      ],
+      recommended: 'O1',
+    },
+  })
+  await assert.rejects(plan(h.tools, s, simple(['S2'])), /does not cover a blocked step/)
+  const { result } = await runPlanTool(h, s, simple(['S1']))
+  assert.match(result.message, /DISPENSATION X1/)
+})
+
+test('a forced close records the grant as forced', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  const { message } = await plan(h.tools, s, {
+    action: 'close',
+    reason: 'abandon the plan',
+    force: true,
+  })
+  assert.match(message, /disposition = "forced"/)
+})
+
+test('a granted dispensation survives the plan record', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  const line = internals.snapshotLine(internals.planFor(s))
+  const restored = internals.planFor(session('restored-session', [line]))
+  assert.equal(restored.dispensations[0].status, 'granted')
+  assert.equal(restored.dispensations[0].granted_by, 'user-card')
+})
+
+test('a grant blocks a write to a protected path but not a study file', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  const pre = h.handlers.get('tools/pre-execute')[0]
+  const write = (path) => ({
+    name: 'write',
+    arguments: { file_path: path },
+    callId: `write-${++callId}`,
+    agent: { session: s },
+  })
+  const denied = await pre(write('crates/azoth-eos/src/pt_flash.rs'), async () => ({
+    kind: 'allow',
+  }))
+  assert.equal(denied.kind, 'deny')
+  assert.equal(denied.info.code, 'AZOTH_DISPENSATION_WRITE')
+  const allowed = await pre(write('richgas-study/dispensations.toml'), async () => ({
+    kind: 'allow',
+  }))
+  assert.equal(allowed.kind, 'allow')
 })
