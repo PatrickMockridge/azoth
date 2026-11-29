@@ -258,15 +258,36 @@ The approval is the web UI's Allow once / Reject card; the plugin remembers a `s
 plan's register. Read-only commands pass; the `azoth` CLI and `python -m azoth.harness` are
 azoth and pass the same holds as `azoth_calc`.
 
-`dispense` is the halt protocol. When a gap has no available calculation — a missing
-capability, an input azoth cannot construct, a limit that blocks a primary question — the
-agent records the case instead of inventing a number: the gap and its evidence, the blocked
-steps or questions, and 2–4 options from the ladder. `input` supplies a missing input from a
+`dispense` is the halt protocol. When a calculation is blocked — a missing capability, an
+input azoth cannot construct, a solver that does not converge, a state outside its range, a
+branch, a balance, a cost or a budget — the agent records the case instead of inventing a
+number: the gap, its class, its evidence, the blocked steps or questions, and 2–4 options
+from the ladder. `input` supplies a missing input from a
 named source or a judgment with a band and a sensitivity; `route` answers by another azoth
 calculation, or an external one under a permit, including a bound; `reduce` answers a
 narrower or lower-fidelity question; `omit` does not deliver the quantity. The recommended
 option is the lowest level that answers a primary question, and every lower option records
 why it does not. A proposed case holds calculations.
+
+The case names the class of the block, and the class gates the response:
+
+| class | what it is | admissible | forbidden shortcut |
+|---|---|---|---|
+| `requirement` | no id, model or route expresses the calculation | `input`, `route`, `reduce`, `omit` | a kernel edit or a new id under the study |
+| `evidence` | data missing, conflicting or unlicensed | `input`, `route`, `reduce`, `omit` | an invented coefficient |
+| `judgment` | an engineering choice | `input`, `route`, `reduce`, `omit` | an unstated value |
+| `numerical` | non-convergence, non-finite, a residual or iteration limit | `route`, `reduce`, `omit` | loosening a tolerance or adding an input to force convergence |
+| `validity` | outside a declared range or model domain | `route`, `reduce`, `omit` | clamping or extrapolating silently |
+| `applicability` | the model's basis, regime or branch does not match | `route` naming a branch or bound, `reduce`, `omit` | an unnamed default branch |
+| `consistency` | a balance, unit or gauge check does not close | `route`, `reduce`, `omit` | papering over the residual |
+| `feasibility` | the solver step cannot run within its cost or conditioning | `route`, `reduce`, `omit` | ignoring `dt` or cost |
+| `budget` | points, iterations or the tool box are exhausted | `route`, `reduce`, `omit` | a wall-clock budget in the library, or an unbounded run |
+
+The class is the class of the block, not of the preferred answer, and the case evidence
+supports it; misclassifying a block to reach an `input` rescue is a false record. A
+numerical seed supplied through the call is a `route`; a genuinely missing input is
+`evidence`. More time is `review extend_minutes`/`accept_overrun` or a `requirement` change,
+not a `budget` dispensation.
 
 The user grants or declines it: the web Allow / Reject card where DSH offers one, or a typed
 "grant X1" / "decline X1" that the guard matches to a user event after the proposal. A grant

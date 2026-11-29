@@ -64,6 +64,21 @@ const MAX_JOBS = 30
 const MAX_DISPENSATIONS = 10
 const PERMIT_SCOPES = ['once', 'step', 'session']
 const DISPENSATION_LEVELS = ['input', 'route', 'reduce', 'omit']
+// The class of the block decides which responses are admissible. An `input` is
+// information a source can supply; it cannot rescue a numerical, validity,
+// consistency, feasibility or budget block without being the shortcut the class
+// forbids. An applicability route must name its branch or give a bound.
+const DISPENSATION_MATRIX = {
+  numerical: ['route', 'reduce', 'omit'],
+  validity: ['route', 'reduce', 'omit'],
+  evidence: ['input', 'route', 'reduce', 'omit'],
+  applicability: ['route', 'reduce', 'omit'],
+  consistency: ['route', 'reduce', 'omit'],
+  feasibility: ['route', 'reduce', 'omit'],
+  requirement: ['input', 'route', 'reduce', 'omit'],
+  budget: ['route', 'reduce', 'omit'],
+  judgment: ['input', 'route', 'reduce', 'omit'],
+}
 const DISPENSATION_STAGES = ['propose', 'grant', 'decline', 'close']
 const DISPENSATION_DISPOSITIONS = ['closed', 'carried', 'falsified']
 const SOURCE_KINDS = ['published', 'databank', 'measured', 'user', 'judgment']
@@ -456,6 +471,10 @@ function assumptionStatus(state, id) {
 
 function findDispensation(state, id) {
   return state.dispensations.find((item) => item.id === id) ?? null
+}
+
+function admissibleLevels(category) {
+  return DISPENSATION_MATRIX[category] ?? []
 }
 
 function dispensationStatus(state, id) {
@@ -964,7 +983,7 @@ function applySignals(state, signals, options) {
         assumption: null,
         dispensation: dispensation.id,
         text: dispensation.assumption,
-        category: dispensation.category ?? 'applicability',
+        category: dispensation.category ?? dispensation.case_category ?? 'applicability',
         signal: signal.signal,
         evidence: signal.evidence ?? '',
         severity: 'trip',
@@ -2493,7 +2512,7 @@ function dispensationQuestions(state, ids, field, decisionId) {
   return list
 }
 
-function parseDispensationOptions(state, raw, decisionId) {
+function parseDispensationOptions(state, raw, decisionId, caseCategory) {
   if (!Array.isArray(raw)) throw new Error('azoth_plan: `dispensation.options` must be an array')
   if (raw.length < 2 || raw.length > DISPENSATION_LEVELS.length) {
     throw new Error(
@@ -2519,6 +2538,12 @@ function parseDispensationOptions(state, raw, decisionId) {
       throw new Error(`azoth_plan: option "${id}" repeats level "${item.level}"`)
     }
     seenLevels.add(item.level)
+    if (!admissibleLevels(caseCategory).includes(item.level)) {
+      throw new Error(
+        `azoth_plan: option "${id}" is ${item.level}, which a ${caseCategory} case does not ` +
+          `admit (allowed: ${admissibleLevels(caseCategory).join(', ')})`,
+      )
+    }
     const path = text(item.path, `option ${id}.path`, 1000)
     const answers =
       item.answers === undefined
@@ -2568,6 +2593,15 @@ function parseDispensationOptions(state, raw, decisionId) {
       }
       if (evidence.bound !== undefined) {
         parsed.bound = text(evidence.bound, `option ${id}.evidence.bound`, 600)
+      }
+      if (evidence.branch !== undefined) {
+        parsed.branch = text(evidence.branch, `option ${id}.evidence.branch`, 600)
+      }
+      if (caseCategory === 'applicability' && !parsed.branch && !parsed.bound) {
+        throw new Error(
+          `azoth_plan: option "${id}" is a route in an applicability case and needs ` +
+            'evidence.branch or evidence.bound',
+        )
       }
     } else if (item.level === 'reduce') {
       parsed = {
@@ -2620,7 +2654,7 @@ function parseDispensationOptions(state, raw, decisionId) {
       item.scope === undefined
         ? []
         : stringList(item.scope, `option ${id}.scope`, 0, 30, 120)
-    let category = 'applicability'
+    let category = caseCategory
     if (item.category !== undefined) {
       if (!CATEGORIES.includes(item.category)) {
         throw new Error(`azoth_plan: option "${id}" category must be ${CATEGORIES.join(', ')}`)
@@ -2655,7 +2689,7 @@ function copyOption(record, option) {
   record.calc = option.calc ?? null
   record.scrutiny = option.scrutiny ?? null
   record.scope = option.scope ?? []
-  record.category = option.category ?? 'applicability'
+  record.category = option.category ?? record.case_category ?? 'applicability'
   record.questions = option.evidence.questions ?? []
   record.source_kind = option.evidence.source_kind ?? null
   record.source = option.evidence.source ?? null
@@ -2666,6 +2700,7 @@ function copyOption(record, option) {
   record.permit = option.evidence.permit ?? null
   record.difference = option.evidence.difference ?? null
   record.bound = option.evidence.bound ?? null
+  record.branch = option.evidence.branch ?? null
   record.fidelity = option.evidence.fidelity ?? null
 }
 
@@ -2686,6 +2721,12 @@ function proposeDispensation(state, payload, context, cfg) {
   if (state.dispensations.length >= MAX_DISPENSATIONS) {
     throw new Error(`azoth_plan: a plan is limited to ${MAX_DISPENSATIONS} dispensations`)
   }
+  if (!CATEGORIES.includes(payload.category)) {
+    throw new Error(
+      `azoth_plan: dispensation case needs category (${CATEGORIES.join(', ')})`,
+    )
+  }
+  const caseCategory = payload.category
   const gap = text(payload.gap, 'dispensation.gap', 2000)
   const evidence = text(payload.evidence, 'dispensation.evidence', 4000)
   const blocks = stringList(payload.blocks, 'dispensation.blocks', 1, 20, 80)
@@ -2705,7 +2746,7 @@ function proposeDispensation(state, payload, context, cfg) {
   ) {
     throw new Error('azoth_plan: a dispensation with that gap is already open')
   }
-  const options = parseDispensationOptions(state, payload.options, decisionId)
+  const options = parseDispensationOptions(state, payload.options, decisionId, caseCategory)
   const recommended = options.find((option) => option.id === payload.recommended)
   if (!recommended) {
     throw new Error('azoth_plan: `recommended` must name one of the options')
@@ -2783,6 +2824,7 @@ function proposeDispensation(state, payload, context, cfg) {
     id: nextId(state.dispensations, 'X'),
     status: 'proposed',
     decision: decisionId,
+    case_category: caseCategory,
     gap,
     evidence,
     blocks,
@@ -2930,7 +2972,7 @@ function closeDispensation(state, payload) {
         assumption: null,
         dispensation: record.id,
         text: record.assumption,
-        category: record.category ?? 'applicability',
+        category: record.category ?? record.case_category ?? 'applicability',
         signal: 'dispensation_falsified',
         evidence: closure,
         severity: 'trip',
@@ -2993,11 +3035,13 @@ function grantTarget(args) {
 }
 
 function renderDispensationCase(record) {
+  const caseCategory = record.case_category ?? record.category ?? '?'
   const lines = [
-    `DISPENSATION ${record.id} — ${record.status}`,
+    `DISPENSATION ${record.id} — ${record.status} [${caseCategory}]`,
     `Gap: ${record.gap}`,
     `Evidence: ${record.evidence}`,
     `Blocks: ${record.blocks.join(', ')}`,
+    `Allowed: ${admissibleLevels(caseCategory).join(', ')}`,
     'Options (least waiver first):',
   ]
   for (const option of record.options) {
@@ -3010,6 +3054,7 @@ function renderDispensationCase(record) {
   lines.push(`Assumption: ${record.assumption ?? '(none)'}`)
   if (record.source) lines.push(`Source: ${record.source_kind}: ${record.source}`)
   if (record.band != null) lines.push(`Band: ${record.band}% (sensitivity: ${record.sensitivity ?? 'not stated'})`)
+  if (record.branch) lines.push(`Branch: ${record.branch}`)
   lines.push(`Impact: ${record.impact ?? '(not stated)'}`)
   lines.push(`Later check: ${record.falsifier ?? 'manual'}${record.calc ? ` on ${record.calc}` : ''}`)
   lines.push(`Scrutiny: ${record.scrutiny ?? '(not stated)'}`)
@@ -3073,6 +3118,7 @@ function renderRegister(state) {
     const fields = {
       id: record.id,
       status: record.status,
+      category: record.case_category ?? record.category,
       level: record.level,
       gap: record.gap,
       evidence: record.evidence,
@@ -3099,6 +3145,14 @@ function renderRegister(state) {
       if (value.length) lines.push(`${key} = ${tomlValue(value)}`)
     }
     if (record.band != null) lines.push(`band = ${tomlValue(record.band)}`)
+    if (
+      record.case_category &&
+      record.category &&
+      record.category !== record.case_category
+    ) {
+      lines.push(`assumption_category = ${tomlValue(record.category)}`)
+    }
+    if (record.branch) lines.push(`branch = ${tomlValue(record.branch)}`)
   }
   return lines.join('\n') + '\n'
 }
@@ -3228,6 +3282,7 @@ function serialize(state) {
     dispensations: state.dispensations.slice(-MAX_DISPENSATIONS).map((record) => ({
       id: record.id,
       status: record.status,
+      category: record.case_category ?? record.category ?? null,
       level: record.level,
       gap: record.gap,
       assumption: record.assumption,
@@ -3377,7 +3432,8 @@ function renderState(state) {
     for (const record of state.dispensations) {
       const disposition = record.disposition ? `; disposition: ${record.disposition}` : ''
       lines.push(
-        `  ${record.id} ${record.status} ${record.level} [${record.blocks.join(', ')}] — ` +
+        `  ${record.id} ${record.status} ${record.case_category ?? record.category ?? '?'} ` +
+          `${record.level} [${record.blocks.join(', ')}] — ` +
           `${record.gap}; scrutiny: ${record.scrutiny ?? '(none)'}${disposition}`,
       )
     }
@@ -3791,6 +3847,11 @@ export function apply(ctx, config = {}) {
             stage: { type: 'string', enum: DISPENSATION_STAGES },
             id: { type: 'string' },
             decision: { type: 'string' },
+            category: {
+              type: 'string',
+              enum: CATEGORIES,
+              description: 'the class of the block; it gates the admissible levels',
+            },
             gap: { type: 'string' },
             evidence: { type: 'string' },
             blocks: { type: 'array', items: { type: 'string' } },
@@ -3807,7 +3868,13 @@ export function apply(ctx, config = {}) {
                   path: { type: 'string' },
                   answers: { type: 'array', items: { type: 'string' } },
                   why_not: { type: 'string' },
-                  evidence: { type: 'object', additionalProperties: true },
+                  evidence: {
+                    type: 'object',
+                    additionalProperties: true,
+                    description:
+                      'level-specific: source for input, calc_ids/permit/difference and ' +
+                      'branch or bound for route, questions for reduce and omit',
+                  },
                   assumption: { type: 'string' },
                   impact: { type: 'string' },
                   falsifier: { type: 'string', enum: FALSIFIERS },
@@ -4148,6 +4215,8 @@ export const internals = {
   AUTOMATIC,
   PERMIT_SCOPES,
   DISPENSATION_LEVELS,
+  DISPENSATION_MATRIX,
+  admissibleLevels,
   DISPENSATION_STAGES,
   SOURCE_KINDS,
   dispense,

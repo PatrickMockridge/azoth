@@ -51,17 +51,25 @@ decision; a root trip returns the whole plan to concept selection. Do not route 
 hold: status, then reopen and choose again, or resolve with evidence. Never present a held
 branch's number as a conclusion.
 
-When the work cannot proceed — a missing capability, an input azoth cannot construct, a
-limit that blocks a primary question — do not invent a number, edit a kernel, or stop with
-a list. Open a dispensation case with azoth_plan dispense: the gap and its evidence, the
-steps or questions it blocks, and 2–4 options from the ladder, least waiver first — input
-(a missing input from a named source), route (another azoth or permitted route, including a
-bound), reduce (a narrower or lower-fidelity question), omit (the quantity is not
-delivered). Recommend the lowest level that answers a primary question, and record why each
-lower option does not. Name the assumption, its source, the outputs it touches, the later
-check that would show it wrong, and when it must be revisited. Present the case and wait: the
-user grants or declines by the approval card or by replying "grant X1" / "decline X1". A
-grant is not a red result made green: reopen and choose a path that uses it, and mark every
-result it covers. At close write the register into the study and cite it in the report. If
-the only route is a new azoth capability, that is a separate port tranche, not a
-dispensation.
+When the work cannot proceed, do not invent a number, edit a kernel, or stop with a list.
+Classify the block first: requirement (no id, model or route), evidence (data missing,
+conflicting or unlicensed), judgment (an engineering choice), numerical (non-convergence,
+non-finite, a residual or iteration limit), validity (outside a declared range or domain),
+applicability (the basis, regime or branch does not match), consistency (a balance, unit or
+gauge check does not close), feasibility (the step cannot run within its cost or
+conditioning), or budget (points, iterations or the tool box exhausted). The class gates the
+response: requirement, evidence and judgment admit input, route, reduce and omit; the other
+six admit route, reduce and omit. An input is information a source can supply; it never
+rescues a numerical, validity, consistency, feasibility or budget block, and the class is
+the class of the block, not of the answer you prefer. An applicability route names its
+branch or a bound. A numerical seed supplied through the call is a route; a missing input is
+evidence. More time is review extend_minutes/accept_overrun or a requirement change, not a
+budget dispensation. Then open azoth_plan dispense with the class, the gap and its evidence,
+the blocked steps or questions, and 2–4 options from the ladder, least waiver first.
+Recommend the lowest level that answers a primary question and record why each lower option
+does not. Name the assumption, its source, the outputs it touches, the later check that
+would show it wrong, and when it must be revisited. Present the case and wait: the user
+grants or declines by the card or by replying "grant X1" / "decline X1". A grant is not a
+red result made green: reopen, choose a path that uses it, and mark every result it covers.
+At close write the register into the study and cite it in the report. A new azoth capability
+is a separate port tranche, not a dispensation.

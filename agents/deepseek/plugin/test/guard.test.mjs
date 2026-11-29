@@ -255,29 +255,30 @@ function dispensationCase(overrides = {}) {
     dispensation: {
       stage: 'propose',
       decision: 'D1',
-      gap: 'no caloric closure is exposed to a caller',
-      evidence: 'eos.vu_flash -> AttributeError; catalogue has no ideal_gas_model',
+      category: 'requirement',
+      gap: 'no closure for the requested quantity is exposed to a caller',
+      evidence: 'azoth_catalogue returns no id; the direct call raises AttributeError',
       blocks: ['Q1'],
       options: [
         {
           id: 'O1',
           level: 'input',
-          path: 'supply cp from a published table',
+          path: 'supply the missing coefficients from a published table',
           answers: ['Q1'],
-          evidence: { source_kind: 'published', source: 'NASA Glenn 7-coefficient polynomials' },
-          assumption: 'cp_a..cp_e from NASA Glenn',
-          impact: 'temperature history',
+          evidence: { source_kind: 'published', source: 'a published coefficient table' },
+          assumption: 'coefficients from a published table',
+          impact: 'the requested quantity',
           falsifier: 'hard_warning',
           calc: 'eos.pt_flash',
-          scrutiny: 'at close-out; re-run when a caloric closure lands',
+          scrutiny: 'at close-out; re-run when a closure lands',
           scope: ['*'],
         },
         {
           id: 'O2',
           level: 'omit',
-          path: 'omit the temperature history',
-          evidence: { questions: ['Q1'], impact: 'no temperature history is delivered' },
-          assumption: 'temperature is not delivered',
+          path: 'omit the requested quantity',
+          evidence: { questions: ['Q1'], impact: 'the quantity is not delivered' },
+          assumption: 'the quantity is not delivered',
           impact: 'Q1 is unanswered',
           falsifier: 'manual',
           scrutiny: 'at close-out',
@@ -286,6 +287,50 @@ function dispensationCase(overrides = {}) {
       ],
       recommended: 'O1',
       ...overrides,
+    },
+  }
+}
+
+function dispensationOption(id, level, extra = {}) {
+  const base = {
+    id,
+    level,
+    path: `the ${level} path`,
+    evidence: {},
+    assumption: 'an assumption',
+    impact: 'the requested quantity',
+    falsifier: 'manual',
+    scrutiny: 'at close-out',
+    scope: ['*'],
+  }
+  if (level === 'input') {
+    base.evidence = { source_kind: 'published', source: 'a published table' }
+  } else if (level === 'route') {
+    base.evidence = { calc_ids: ['eos.pt_flash'], difference: 'a direct route' }
+  } else if (level === 'reduce') {
+    base.evidence = { questions: ['Q1'], fidelity: 'steady' }
+  } else {
+    base.evidence = { questions: ['Q1'], impact: 'the quantity is not delivered' }
+  }
+  return {
+    ...base,
+    ...extra,
+    evidence: { ...base.evidence, ...(extra.evidence ?? {}) },
+  }
+}
+
+function dispensationFor(category, options, recommended) {
+  return {
+    action: 'dispense',
+    dispensation: {
+      stage: 'propose',
+      decision: 'D1',
+      category,
+      gap: 'a blocked calculation',
+      evidence: 'the calculation reports the block',
+      blocks: ['Q1'],
+      options,
+      recommended,
     },
   }
 }
@@ -1455,10 +1500,10 @@ test('a granted omit drops a primary question for choose', async () => {
         path: 'direct flashes',
         evidence: {
           calc_ids: ['eos.pt_flash'],
-          difference: 'bisection instead of the envelope tracer',
+          difference: 'a direct route instead of the tracer',
         },
-        assumption: 'direct flashes',
-        impact: 'envelope',
+        assumption: 'the direct route',
+        impact: 'the boundary',
         falsifier: 'manual',
         scrutiny: 'at close-out',
         scope: ['*'],
@@ -1686,7 +1731,7 @@ test('a simple plan tests the blocked step, not a question', async () => {
   await openAndChoose(h, s)
   await plan(h.tools, s, {
     action: 'step',
-    description: 'try the caloric route',
+    description: 'try the direct route',
     kind: 'check',
     depends_on: ['D1'],
   })
@@ -1695,17 +1740,18 @@ test('a simple plan tests the blocked step, not a question', async () => {
     dispensation: {
       stage: 'propose',
       decision: 'D1',
-      gap: 'no caloric closure',
-      evidence: 'eos.vu_flash -> AttributeError',
+      category: 'requirement',
+      gap: 'no closure for the requested quantity',
+      evidence: 'the direct call raises AttributeError',
       blocks: ['S1'],
       options: [
         {
           id: 'O1',
           level: 'input',
-          path: 'cp from a published table',
-          evidence: { source_kind: 'published', source: 'NASA Glenn polynomials' },
-          assumption: 'cp from NASA Glenn',
-          impact: 'the energy step',
+          path: 'coefficients from a published table',
+          evidence: { source_kind: 'published', source: 'a published table' },
+          assumption: 'coefficients from a published table',
+          impact: 'the requested quantity',
           falsifier: 'manual',
           scrutiny: 'at close-out',
           scope,
@@ -1713,10 +1759,10 @@ test('a simple plan tests the blocked step, not a question', async () => {
         {
           id: 'O2',
           level: 'route',
-          path: 'direct flashes',
-          evidence: { calc_ids: ['eos.pt_flash'], difference: 'bisection' },
-          assumption: 'direct flashes',
-          impact: 'the energy step',
+          path: 'a direct route',
+          evidence: { calc_ids: ['eos.pt_flash'], difference: 'a direct route' },
+          assumption: 'the direct route',
+          impact: 'the requested quantity',
           falsifier: 'manual',
           scrutiny: 'at close-out',
           scope: ['S1'],
@@ -1783,8 +1829,267 @@ test('a grant blocks a write to a protected path but not a study file', async ()
   }))
   assert.equal(denied.kind, 'deny')
   assert.equal(denied.info.code, 'AZOTH_DISPENSATION_WRITE')
-  const allowed = await pre(write('richgas-study/dispensations.toml'), async () => ({
+  const allowed = await pre(write('study/dispensations.toml'), async () => ({
     kind: 'allow',
   }))
   assert.equal(allowed.kind, 'allow')
+})
+
+test('a numerical block refuses an input rescue', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await assert.rejects(
+    plan(
+      h.tools,
+      s,
+      dispensationFor(
+        'numerical',
+        [
+          dispensationOption('O1', 'input', { answers: ['Q1'] }),
+          dispensationOption('O2', 'route', { answers: ['Q1'] }),
+        ],
+        'O2',
+      ),
+    ),
+    /does not admit/,
+  )
+  const { result } = await runPlanTool(
+    h,
+    s,
+    dispensationFor(
+      'numerical',
+      [
+        dispensationOption('O1', 'route', { answers: ['Q1'] }),
+        dispensationOption('O2', 'omit'),
+      ],
+      'O1',
+    ),
+  )
+  assert.match(result.message, /\[numerical\]/)
+  assert.match(result.message, /Allowed: route, reduce, omit/)
+})
+
+test('a hydraulics capability gap takes a published input', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  const { result } = await runPlanTool(
+    h,
+    s,
+    dispensationFor(
+      'evidence',
+      [
+        dispensationOption('O1', 'input', {
+          answers: ['Q1'],
+          evidence: {
+            source_kind: 'published',
+            source: 'Crane TP-410 fitting losses',
+          },
+        }),
+        dispensationOption('O2', 'omit'),
+      ],
+      'O1',
+    ),
+  )
+  assert.match(result.message, /DISPENSATION X1/)
+  assert.match(result.message, /\[evidence\]/)
+})
+
+test('an applicability route names its branch or gives a bound', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await assert.rejects(
+    plan(
+      h.tools,
+      s,
+      dispensationFor(
+        'applicability',
+        [
+          dispensationOption('O1', 'route', { answers: ['Q1'] }),
+          dispensationOption('O2', 'omit'),
+        ],
+        'O1',
+      ),
+    ),
+    /evidence.branch or evidence.bound/,
+  )
+  const branch = await runPlanTool(
+    h,
+    s,
+    dispensationFor(
+      'applicability',
+      [
+        dispensationOption('O1', 'route', {
+          answers: ['Q1'],
+          evidence: { branch: 'turbulent, Gnielinski' },
+        }),
+        dispensationOption('O2', 'omit'),
+      ],
+      'O1',
+    ),
+  )
+  assert.match(branch.result.message, /Branch: turbulent, Gnielinski/)
+  const boundCase = dispensationFor(
+    'applicability',
+    [
+      dispensationOption('O1', 'route', {
+        answers: ['Q1'],
+        evidence: { bound: 'a lower bound on the duty' },
+      }),
+      dispensationOption('O2', 'omit'),
+    ],
+    'O1',
+  )
+  boundCase.dispensation.gap = 'a second blocked calculation'
+  const bound = await runPlanTool(h, s, boundCase)
+  assert.match(bound.result.message, /DISPENSATION X2/)
+})
+
+test('a validity block refuses an input and admits a reduce', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await assert.rejects(
+    plan(
+      h.tools,
+      s,
+      dispensationFor(
+        'validity',
+        [
+          dispensationOption('O1', 'input', { answers: ['Q1'] }),
+          dispensationOption('O2', 'reduce'),
+        ],
+        'O2',
+      ),
+    ),
+    /does not admit/,
+  )
+  const { result } = await runPlanTool(
+    h,
+    s,
+    dispensationFor(
+      'validity',
+      [dispensationOption('O1', 'reduce'), dispensationOption('O2', 'omit')],
+      'O1',
+    ),
+  )
+  assert.match(result.message, /\[validity\]/)
+  assert.match(result.message, /Allowed: route, reduce, omit/)
+})
+
+test('a budget block refuses an input and admits a reduce', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await assert.rejects(
+    plan(
+      h.tools,
+      s,
+      dispensationFor(
+        'budget',
+        [
+          dispensationOption('O1', 'input', { answers: ['Q1'] }),
+          dispensationOption('O2', 'reduce'),
+        ],
+        'O2',
+      ),
+    ),
+    /does not admit/,
+  )
+  const { result } = await runPlanTool(
+    h,
+    s,
+    dispensationFor(
+      'budget',
+      [dispensationOption('O1', 'reduce'), dispensationOption('O2', 'omit')],
+      'O1',
+    ),
+  )
+  assert.match(result.message, /\[budget\]/)
+})
+
+test('an evidence judgment needs a band and a sensitivity', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await assert.rejects(
+    plan(
+      h.tools,
+      s,
+      dispensationFor(
+        'evidence',
+        [
+          dispensationOption('O1', 'input', {
+            answers: ['Q1'],
+            evidence: { source_kind: 'judgment', source: 'an engineering estimate' },
+          }),
+          dispensationOption('O2', 'omit'),
+        ],
+        'O1',
+      ),
+    ),
+    /positive band/,
+  )
+  const { result } = await runPlanTool(
+    h,
+    s,
+    dispensationFor(
+      'evidence',
+      [
+        dispensationOption('O1', 'input', {
+          answers: ['Q1'],
+          evidence: {
+            source_kind: 'judgment',
+            source: 'an engineering estimate',
+            band: 10,
+            sensitivity: 'S1',
+          },
+        }),
+        dispensationOption('O2', 'omit'),
+      ],
+      'O1',
+    ),
+  )
+  assert.match(result.message, /Band: 10%/)
+})
+
+test('the dispensation matrix covers every category and level', () => {
+  const matrix = internals.DISPENSATION_MATRIX
+  assert.deepEqual(Object.keys(matrix).sort(), [...internals.CATEGORIES].sort())
+  for (const [category, levels] of Object.entries(matrix)) {
+    assert.ok(levels.length >= 2, `${category} needs at least two levels`)
+    for (const level of levels) {
+      assert.ok(
+        internals.DISPENSATION_LEVELS.includes(level),
+        `${category} names unknown level ${level}`,
+      )
+    }
+  }
+})
+
+test('the case class survives the register and a snapshot', async () => {
+  const h = harness()
+  const s = session()
+  await openStudy(h, s)
+  await plan(h.tools, s, dispensationCase())
+  await runPlanTool(h, s, {
+    action: 'dispense',
+    dispensation: { stage: 'grant', id: 'X1' },
+  })
+  await plan(h.tools, s, {
+    action: 'dispense',
+    dispensation: {
+      stage: 'close',
+      id: 'X1',
+      disposition: 'carried',
+      report: 'report/x.md',
+    },
+  })
+  const { message } = await plan(h.tools, s, { action: 'close', reason: 'done' })
+  assert.match(message, /category = "requirement"/)
+  const line = internals.snapshotLine(internals.planFor(s))
+  const restored = internals.planFor(session('case-class-session', [line]))
+  assert.equal(restored.dispensations[0].case_category, 'requirement')
 })
