@@ -55,15 +55,16 @@ RANGE_CHECK_SKIPPED = "validity"
 TRANSITIONAL_FLOW = "validity"
 MISSING_EVIDENCE = "evidence"
 
-# The providers every launch mounts. The model selector chooses among them;
-# `--provider` sets the session default, and `--model` overrides the id.
+# The provider routes the startup dialog and headless launches configure. A web
+# launch mounts the base adapters with no default; `--provider` is the headless
+# route and `--model` overrides its id.
 [providers.deepseek]
 label = "DeepSeek"
 route = "llm-deepseek"
 provider = "deepseek-official"
 api_key_env = "DEEPSEEK_API_KEY"
-default_model = "deepseek-v4-flash"
-models = ["deepseek-v4-flash", "deepseek-v4-pro"]
+default_model = "deepseek-flash"
+models = ["deepseek-flash", "deepseek-v4-pro"]
 
 [providers.openai]
 label = "OpenAI"

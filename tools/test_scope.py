@@ -172,7 +172,7 @@ CLOSE_OUT: tuple[Command, ...] = (
         SCRIPT,
         "python tools/audit_manifest.py --check",
     ),
-    Command("the two version numbers", SCRIPT, "python tools/check_versions.py"),
+    Command("every stated product version", SCRIPT, "python tools/check_versions.py"),
     Command("the vendored MCP schemas", SCRIPT, "python tools/check_mcp_schema.py"),
     Command("the numbers the normative pages state", SCRIPT, "python tools/check_doc_claims.py"),
     Command("the porting refusals, in all three places", SCRIPT, "python tools/check_unported.py"),

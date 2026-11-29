@@ -36,8 +36,8 @@ writes, and neither exports the skills.
 | `--skills full\|hazop\|intake\|none` | export all 90 catalog skills, a curated study subset, or none |
 | `--permission-mode read-only\|workspace-write` | required for a launch; no default |
 | `--workspace PATH` | open (and create) this workspace instead of the checkout |
-| `--provider NAME` | the default route: `deepseek`, `openai`, `anthropic`, `kimi` or `minimax`; the first provider whose key is set when omitted |
-| `--model ID` | the model id; defaults to the provider's declared default |
+| `--provider NAME` | the headless route and default: `deepseek`, `openai`, `anthropic`, `kimi` or `minimax`; a web launch has no default and the setup dialog chooses |
+| `--model ID` | the model id; needs `--provider` and defaults to that provider's declared default |
 | `--base-url URL`, `--api`, `--api-key-env` | use an OpenAI-compatible gateway instead of the native provider routes |
 | `--reasoning-effort` | `off`, `low`, `high` or `max`; hosted route only |
 | `--port`, `--no-open`, `--host`, `--allow-remote` | the web UI's binding; a non-loopback host needs `--allow-remote` |
@@ -76,37 +76,48 @@ instead; the headless one-shot composes no preset roster and refuses it.
 The first time the page opens, the welcome card says what azoth is, distinguishes FEED
 from a browser front end, and names the screening boundary. Three starter buttons fill
 the composer with engineer questions: a pump sizing, the demo separator, and relief and
-fire calculations. When the default route's key is absent, the launcher prints the env var
-and the **Settings → Models** page before starting, and the card repeats it; the key is
-saved there or exported as the selected provider's environment variable. A key saved in
-the DSH credential store counts even when its env var is unset. DSH's own onboarding
-dialog only appears when no provider route has a key at all.
+fire calculations. When the model selector is empty — because no provider profile, key or
+endpoint is configured — a setup dialog opens on start and asks for the provider, its API
+key, filling in the provider's standard endpoint automatically (an override is available
+for a proxy or gateway). The key is written to the DSH credential store and the endpoint
+to that provider's settings; an already configured key may be left blank. Until a model
+is chosen the composer is frozen, and before setup it offers no models. The key is never
+printed or logged. A key exported or saved in the credential store counts even when no
+profile has been written yet.
 
 ## Providers
 
-Every launch without `--base-url` mounts the routes whose key is exported or stored in the
-DSH credential store, so the model selector matches the keys that are actually available.
-With no key at all the launcher mounts the official DeepSeek route so DSH's onboarding step
-can ask for one. The table is declared in `harness.toml` and rendered into the overlay:
+A web launch leaves the shipped base adapters mounted: `llm-pi-ai` dormant and
+`llm-deepseek` with the runtime's catalog. The setup dialog and Settings → Models write
+the chosen profile into the user settings layer; the launcher deliberately does not
+configure those rows in its overlay, because an overlay config shadows every later
+settings write. A headless launch configures exactly the route named by `--provider`.
+
+A route whose named credential is missing advertises no models: the adapter returns an
+empty catalog, and DSH drops empty providers from the selector. With no profile or key at
+all the selector is empty and the composer stays frozen. No configured default model is
+written (`agent-default-model` is empty); once a key resolves, the azoth UI selects that
+provider's declared default model automatically, and the user can change it in the
+selector. The DeepSeek account route is disabled, so only API-key routes can supply models.
 
 | `--provider` | Provider route | Model default | Key |
 |---|---|---|---|
-| `deepseek` | `deepseek-official` | `deepseek-v4-flash` | `DEEPSEEK_API_KEY` |
+| `deepseek` | `deepseek-official` | `deepseek-flash` | `DEEPSEEK_API_KEY` |
 | `openai` | OpenAI catalog | `gpt-5.5` | `OPENAI_API_KEY` |
 | `anthropic` | Anthropic catalog | `claude-sonnet-5` | `ANTHROPIC_API_KEY` |
 | `kimi` | Moonshot catalog | `kimi-k2.6` | `MOONSHOT_API_KEY` |
 | `minimax` | MiniMax catalog | `MiniMax-M2.7` | `MINIMAX_API_KEY` |
 
-`--provider` sets the session's default; the selector can choose another route or model.
-When it is omitted the launcher picks the first provider in the table whose key is exported
-or stored in the DSH credential store, and falls back to `deepseek`; a launch whose default
-has no key prints one warning naming that env var. `--model` overrides the provider's
-default id. OpenAI speaks the Responses API
+`--provider` names the headless route and sets that route and model as its default. A web
+launch starts with no configured default; the setup dialog chooses the provider and the
+azoth UI selects that provider's default model once the key resolves. `--model` requires `--provider` and overrides the provider's default
+id. A headless launch requires `--provider` and that provider's key; a web launch with no
+key still starts so the setup dialog can collect one. OpenAI speaks the Responses API
 through the catalog; Anthropic, Kimi and MiniMax use their catalog protocols. The
 `--base-url` route is the escape hatch for an OpenAI-compatible gateway, an enterprise
 endpoint or a model the catalog does not list; it replaces the native routes for that
-launch. No open-weight deployment is required. The selector offers the routes whose
-credentials are available; `--check` names which provider keys are set.
+launch and needs `--model`. No open-weight deployment is required. `--check` names which
+provider keys are set without reading their values.
 
 The environment carries the same choices: `AZOTH_DSH` and `AZOTH_BIN` name the runtime and
 the CLI, `AZOTH_PYTHON` names the interpreter, `DSH_HOME` or `AZOTH_DSH_HOME` sets the
@@ -140,10 +151,10 @@ warns, unless `--require-flowsheet` makes that a failure.
 | `workspace` | the checkout (or `--workspace`) is registered without reordering the store; a missing store is a warning because a launch seeds it |
 | `preset` | the `azoth-engineer` prompt and `harness.toml` row exist in engineer mode |
 | `ui` | the welcome UI's `client.js` and `dsh.client` manifest exist in engineer web mode |
-| `provider` | the selected provider route and model are declared |
+| `provider` | the selected provider route and model are declared, or `none` when the app will choose |
 | `providers` | which provider key variables are set, without reading their values |
 | `skills` | the exported skills are present, current and not orphaned in the workspace and the `$DSH_HOME/skills` user root |
-| `api-key` | the selected provider's key environment variable is set; its value is never read |
+| `api-key` | the selected provider's key is set, or whether any provider key is set when there is no selection; its value is never read |
 
 Each probe is `ok`, `warn` or `fail`; one line each, or `--json` for a report of the form
 `{"schema":"azoth.launch-check/1","ok":true,"checks":[{"name":"repo","status":"ok","detail":"…"}]}`.

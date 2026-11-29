@@ -25,39 +25,52 @@ generated overlay; `--dry-run` adds the exact argv. A real launch exports the sk
 when absent) without reordering the store, and starts the shipped `web` or `headless`
 profile with `--patch`.
 
-Defaults: the first provider whose key is exported or stored in the DSH credential store
-(`deepseek` when none is), the provider's `DEEPSEEK_API_KEY`/`default_model`,
+Defaults: no model on a web launch. When the model selector is empty — no provider
+profile, key or endpoint configured — a setup dialog asks for the provider and its API
+key, filling in the endpoint automatically, and the selector offers only routes whose key
+resolves. Once a key resolves, that provider's default model is selected automatically.
+An already configured key may be left blank. `--provider` names the headless route and its default,
+and `--model` needs it; headless launches require that provider's key. Other defaults are
 `DSH_HOME=<root>/.dsh-home`, the demo flowsheet `specs/flowsheets/demo.toml`, and
-`--persona engineer`. A launch whose default route has no key prints the env var and the
-Settings → Models remedy. `--persona software` leaves DSH's coding preset in place.
+`--persona engineer`. A web launch with no key still starts so the dialog can collect one;
+the key goes to the DSH credential store, never to stdout or the log. `--persona software`
+leaves DSH's coding preset in place.
 `--no-flowsheet` starts without a case. `--permission-mode` is required for a launch:
 `read-only` keeps calculations and in-memory flowsheet edits available while refusing
 file writes; `workspace-write` permits them. `--dsh`/`AZOTH_DSH` names an installed
 runtime; the Python SDK's bundled runtime is the fallback; `npx` is the last resort and
 the only path that needs Node.
 
-The launcher mounts five provider routes so the model selector can switch without a
-relaunch:
+A web launch leaves the shipped base adapters mounted: `llm-pi-ai` dormant and
+`llm-deepseek` with the runtime catalog. The setup dialog writes the chosen profile into
+the user settings layer, as does Settings → Models; the launcher does not configure those
+rows in its overlay, because that would shadow later settings writes. A headless launch
+configures exactly the `--provider` route.
 
 | `--provider` | Route | Model default | Key |
 |---|---|---|---|
-| `deepseek` | `deepseek-official` | `deepseek-v4-flash` | `DEEPSEEK_API_KEY` |
+| `deepseek` | `deepseek-official` | `deepseek-flash` | `DEEPSEEK_API_KEY` |
 | `openai` | OpenAI catalog | `gpt-5.5` | `OPENAI_API_KEY` |
 | `anthropic` | Anthropic catalog | `claude-sonnet-5` | `ANTHROPIC_API_KEY` |
 | `kimi` | Moonshot catalog | `kimi-k2.6` | `MOONSHOT_API_KEY` |
 | `minimax` | MiniMax catalog | `MiniMax-M2.7` | `MINIMAX_API_KEY` |
 
-`--provider` sets the session default; when omitted, the first provider with an exported
-or stored key is the default. `--model` overrides the id. Only providers with a key are
-mounted, so the selector matches the available keys; with no key at all the official
-DeepSeek route is mounted for DSH's onboarding step. `--base-url` replaces the native
-routes with an OpenAI-compatible gateway, vLLM/SGLang endpoint or any model the catalog
-does not list.
+A route whose `apiKeyEnv` does not resolve advertises no models: the adapter returns an
+empty catalog and DSH drops the empty provider from the selector. A web launch has no
+default; the composer asks for a model instead of choosing one. `--provider` is the
+headless route and default; `--model` overrides its declared id and needs it. The DeepSeek
+account route is disabled so only API-key routes supply models. `--base-url` replaces the
+native routes with an OpenAI-compatible gateway, vLLM/SGLang endpoint or any model the
+catalog does not list.
 
 The first web session shows a compact card: azoth is a chemical-engineering calculation
 library, FEED means Front-End Engineering Design (not a browser front end), the demo
 flowsheet is loaded, and results are screening values. Three buttons fill the composer
-with a pump sizing, the demo separator, and relief and fire questions.
+with a pump sizing, the demo separator, and relief and fire questions. When no key is
+configured, a provider setup dialog opens first and asks for the provider and API key (the
+endpoint is filled in automatically); the composer stays frozen with no key. Once a key
+resolves, that provider's default model is selected and the composer opens; the model can
+be changed in the composer's model menu.
 
 ## The tool surfaces
 

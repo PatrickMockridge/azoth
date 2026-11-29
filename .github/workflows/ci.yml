@@ -146,11 +146,13 @@ jobs:
       # `LJEPS` and the three `LIQUIDCONDUCTIVITY` columns were each corrected by hand after
       # going false, and this is what reads the claim.
       - run: python tools/audit_manifest.py --check
-      # The two version numbers, held to each other: `pyproject.toml`'s is what the wheel
-      # is published as, `Cargo.toml`'s is what every binary reports - and it reaches a
-      # client as `azoth mcp`'s `serverInfo.version`. Each is correct for the file it was
-      # written in, so nothing in the build notices a release that bumped one and not the
-      # other: it ships a wheel whose own MCP server names a different number.
+      # Every stated copy of the product version, held to `pyproject.toml`'s: `Cargo.toml`'s
+      # (what every binary reports, reaching a client as `azoth mcp`'s `serverInfo.version`),
+      # `azoth.__version__`, the editor's `ui/package.json` and lockfile, the two DSH plugin
+      # manifests the Plugins surface reads, the Lean package, and both resolved locks. Each
+      # is correct for the file it was written in, so nothing in the build notices a release
+      # that bumped one and not the others - that is how the DSH plugins sat at 0.1.0 while
+      # the wheel was 0.1.4.
       - run: python tools/check_versions.py
       # The vendored MCP schemas against the digests `NOTICE` pins for them - the half of that
       # pin a push can check. The other half, re-fetching the URLs, needs the network and runs

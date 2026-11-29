@@ -113,12 +113,15 @@ a browser front end. `--persona software` leaves DSH's coding preset in place.
 The HAZOP and intake teams are web-profile experiences; the headless one-shot composes no
 preset roster, so either study is refused there. Intake checks the supplied evidence
 before a calculation: hard gaps refuse the target and soft gaps are flagged with the data
-requests that would close them. Five provider routes are mounted by default
-for the model selector — DeepSeek (default), OpenAI, Anthropic, Kimi and MiniMax — so a user with
-any one of those keys can choose a model without relaunching. `--provider` sets the
-default and `--model` the id; `--base-url` remains the escape to an OpenAI-compatible
-gateway or open-weight endpoint. `--permission-mode` is required: `read-only` allows
-calculations and in-memory flowsheet edits but refuses file writes. The full interface —
+requests that would close them. The five provider routes — DeepSeek, OpenAI, Anthropic,
+Kimi and MiniMax — are mounted for Settings → Models and the model selector. A route with
+no API key advertises no models: on a web start with no key a setup dialog asks for the
+provider and its API key, filling in the endpoint automatically, and the composer stays
+frozen. Once a key resolves, that provider's default model is selected automatically and
+the composer opens. `--provider` is the headless route and default; a web
+launch always starts with none. `--model` needs `--provider`; `--base-url` remains the
+escape to an OpenAI-compatible gateway or open-weight endpoint. `--permission-mode` is required: `read-only` allows calculations and in-memory
+flowsheet edits but refuses file writes. The full interface —
 modes, flags, provider keys, the bridge's JSON envelopes and the check report — is
 [the DeepSeek Harness chapter](docs/src/agentic/harness.md).
 

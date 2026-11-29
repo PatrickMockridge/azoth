@@ -292,27 +292,29 @@ def available_providers(config: dict[str, Any], home: Path | None = None) -> lis
     return available
 
 
-def default_provider(config: dict[str, Any], home: Path | None = None) -> str:
-    """The first provider with an exported or stored key, else the shipped default."""
-    available = available_providers(config, home)
-    return available[0] if available else "deepseek"
-
-
 def key_warning(
     args: argparse.Namespace, config: dict[str, Any], home: Path | None = None
 ) -> str | None:
-    """The one warning a launch owes when its default route has no credential."""
+    """The one warning a launch owes when no route can serve a request."""
     if args.base_url:
         key_env = args.api_key_env or "AZOTH_DSH_API_KEY"
     else:
         meta = config.get("providers", {}).get(args.provider)
-        key_env = args.api_key_env or (
-            str(meta["api_key_env"]) if isinstance(meta, dict) else "DEEPSEEK_API_KEY"
-        )
+        if not isinstance(meta, dict):
+            if available_providers(config, home):
+                return None
+            return (
+                "no provider API key is set; the app will ask for a provider and key on "
+                "start (the endpoint is filled in automatically)"
+            )
+        key_env = args.api_key_env or str(meta["api_key_env"])
     stored = stored_key_refs(home) if home is not None else set()
     if os.environ.get(key_env) or key_env in stored:
         return None
-    return f"{key_env} is not set; save a key in DSH Settings -> Models or export it"
+    return (
+        f"{key_env} is not set; save a key in DSH Settings -> Models, or let the app ask "
+        "for one on start"
+    )
 
 
 def workspace_path(args: argparse.Namespace) -> Path | None:
@@ -778,7 +780,8 @@ def build_overlay(
     inserts: list[dict[str, Any]] = []
     mode = "headless" if args.headless else "web" if args.web else args.mode
     study = _study(config, args.study)
-    available = set(available_providers(config, tc.dsh_home))
+    provider = ""
+    selected = ""
     plugin = tc.root / "agents" / "deepseek" / "plugin" / "index.js"
     if plugin.is_file():
         inserts.append(
@@ -837,43 +840,61 @@ def build_overlay(
         )
     else:
         providers = config["providers"]
-        routes: dict[str, Any] = {}
-        for slug, meta in providers.items():
-            if meta["route"] != "llm-pi-ai":
-                continue
-            if slug not in available and slug != args.provider:
-                continue
-            key_env = (
-                args.api_key_env
-                if slug == args.provider and args.api_key_env
-                else str(meta["api_key_env"])
-            )
-            routes[str(meta["provider"])] = {
-                "displayName": str(meta["label"]),
-                "apiKeyEnv": key_env,
-                "models": [{"id": str(model)} for model in meta["models"]],
+        if mode == "web":
+            # The shipped base profile mounts `llm-pi-ai` (dormant) and
+            # `llm-deepseek` (schema defaults). Leaving their config unset keeps
+            # the user settings layer writable for the setup dialog and
+            # Settings -> Models; an overlay config would shadow every write.
+            provider = ""
+            selected = ""
+        elif args.provider is None:
+            provider = ""
+            selected = ""
+        else:
+            meta = providers[args.provider]
+            if meta["route"] == "llm-pi-ai":
+                key_env = args.api_key_env or str(meta["api_key_env"])
+                rows.append(
+                    {
+                        "id": "llm-pi-ai",
+                        "config": {
+                            "providers": {
+                                str(meta["provider"]): {
+                                    "displayName": str(meta["label"]),
+                                    "apiKeyEnv": key_env,
+                                    "models": [{"id": str(model)} for model in meta["models"]],
+                                }
+                            }
+                        },
+                    }
+                )
+                rows.append({"id": "llm-deepseek", "disabled": True})
+            else:
+                deepseek_key = args.api_key_env or str(meta["api_key_env"])
+                model: dict[str, Any] = {
+                    "apiKeyEnv": deepseek_key,
+                    "models": [{"id": str(item)} for item in meta["models"]],
+                }
+                if args.reasoning_effort:
+                    model["reasoningEffort"] = args.reasoning_effort
+                rows.append({"id": "llm-deepseek", "config": model})
+            provider = str(meta["provider"])
+            selected = str(args.model)
+        rows.append({"id": "llm-deepseek-account", "disabled": True})
+    if args.base_url:
+        provider = "azoth-gateway"
+        selected = str(args.model)
+        rows.append({"id": "llm-deepseek", "disabled": True})
+        rows.append({"id": "llm-deepseek-account", "disabled": True})
+    rows.append({"id": "agent-default-model", "config": {"provider": provider, "model": selected}})
+    if mode == "web":
+        rows.append({"id": "ui-settings-models", "config": {"credentialOnboarding": False}})
+        rows.append(
+            {
+                "id": "ui-settings-general",
+                "config": {"welcomeNoticeVersion": "2026-09-28.1"},
             }
-        if routes:
-            rows.append({"id": "llm-pi-ai", "config": {"providers": routes}})
-
-        deepseek = providers["deepseek"]
-        deepseek_key = (
-            args.api_key_env
-            if args.provider == "deepseek" and args.api_key_env
-            else str(deepseek["api_key_env"])
         )
-        model: dict[str, Any] = {
-            "apiKeyEnv": deepseek_key,
-            "models": [{"id": str(item)} for item in deepseek["models"]],
-        }
-        if args.reasoning_effort:
-            model["reasoningEffort"] = args.reasoning_effort
-        if not available or "deepseek" in available or args.provider == "deepseek":
-            rows.append({"id": "llm-deepseek", "config": model})
-        provider = str(providers[args.provider]["provider"])
-    rows.append(
-        {"id": "agent-default-model", "config": {"provider": provider, "model": args.model}}
-    )
 
     if args.persona == "engineer" and study is None:
         engineer = str(config["presets"]["engineer"]["id"])
@@ -1388,6 +1409,8 @@ def _probe_ui(args: argparse.Namespace, tc: Toolchain) -> Check | None:
 
 
 def _probe_provider(args: argparse.Namespace, config: dict[str, Any]) -> Check:
+    if args.provider is None:
+        return Check("provider", "ok", "none (chosen in the app)")
     meta = config["providers"].get(args.provider)
     if not isinstance(meta, dict):
         return Check("provider", "fail", f"harness.toml has no [providers.{args.provider}]")
@@ -1409,19 +1432,22 @@ def _probe_providers(config: dict[str, Any], home: Path | None = None) -> Check:
 
 
 def _probe_key(args: argparse.Namespace, config: dict[str, Any], home: Path | None = None) -> Check:
+    stored = stored_key_refs(home) if home is not None else set()
     if args.base_url:
         key_env = args.api_key_env or "AZOTH_DSH_API_KEY"
-    else:
-        meta = config["providers"].get(args.provider)
-        key_env = args.api_key_env or (
-            str(meta["api_key_env"]) if isinstance(meta, dict) else "DEEPSEEK_API_KEY"
-        )
-    stored = stored_key_refs(home) if home is not None else set()
+        if os.environ.get(key_env) or key_env in stored:
+            return Check("api-key", "ok", f"{key_env} is set")
+        return Check("api-key", "warn", f"{key_env} is not set (only needed by the gateway)")
+    meta = config["providers"].get(args.provider)
+    if not isinstance(meta, dict):
+        available = available_providers(config, home)
+        if available:
+            return Check("api-key", "ok", f"set for {', '.join(available)}; chosen in the app")
+        return Check("api-key", "warn", "no provider key is set; the app will ask on start")
+    key_env = args.api_key_env or str(meta["api_key_env"])
     if os.environ.get(key_env) or key_env in stored:
         return Check("api-key", "ok", f"{key_env} is set")
-    if args.base_url:
-        return Check("api-key", "warn", f"{key_env} is not set (only needed by the gateway)")
-    return Check("api-key", "warn", f"{key_env} is not set; save a key in DSH or export it")
+    return Check("api-key", "warn", f"{key_env} is not set; save a key in DSH or let the app ask")
 
 
 def run_checks(args: argparse.Namespace, config: dict[str, Any]) -> list[Check]:
@@ -1578,7 +1604,10 @@ def parser() -> argparse.ArgumentParser:
         "--provider",
         choices=("deepseek", "openai", "anthropic", "kimi", "minimax"),
         default=None,
-        help="default model route; the first provider with a key when omitted",
+        help=(
+            "headless provider route and model default; a web launch starts with no "
+            "default and the setup dialog chooses the provider"
+        ),
     )
     p.add_argument("--model")
     p.add_argument("--base-url")
@@ -1643,13 +1672,30 @@ def main(argv: list[str] | None = None) -> int:
     _study(config, args.study)
     if args.skills not in ("full", "none") and args.skills not in config.get("skills", {}):
         raise SystemExit(f"launch_dsh: harness.toml has no [skills.{args.skills}]")
-    if args.provider is None:
-        args.provider = default_provider(config, dsh_home(args, Path(args.root)))
-    provider_meta = config["providers"].get(args.provider)
-    if not isinstance(provider_meta, dict):
-        raise SystemExit(f"launch_dsh: harness.toml has no [providers.{args.provider}]")
-    if args.model is None:
-        args.model = str(provider_meta["default_model"])
+    if args.model is not None and args.provider is None and not args.base_url:
+        raise SystemExit("launch_dsh: --model needs --provider")
+    if args.provider is not None:
+        provider_meta = config["providers"].get(args.provider)
+        if not isinstance(provider_meta, dict):
+            raise SystemExit(f"launch_dsh: harness.toml has no [providers.{args.provider}]")
+        if args.model is None:
+            args.model = str(provider_meta["default_model"])
+    if args.base_url and args.model is None:
+        raise SystemExit("launch_dsh: --base-url needs --model (the gateway model id)")
+    inspecting = args.mode == "check" or args.print_config or args.dry_run
+    if args.mode == "headless" and not args.base_url and not inspecting:
+        if args.provider is None:
+            raise SystemExit(
+                "launch_dsh: --provider is required for a headless launch "
+                "(deepseek, openai, anthropic, kimi or minimax)"
+            )
+        key_env = args.api_key_env or str(config["providers"][args.provider]["api_key_env"])
+        stored = stored_key_refs(dsh_home(args, Path(args.root)))
+        if not os.environ.get(key_env) and key_env not in stored:
+            raise SystemExit(
+                f"launch_dsh: {key_env} is not set for --provider {args.provider}; save a "
+                "key in DSH Settings -> Models or export it"
+            )
     if args.flowsheet and args.no_flowsheet:
         raise SystemExit("launch_dsh: --flowsheet and --no-flowsheet are mutually exclusive")
     if args.flowsheet is None and not args.no_flowsheet:
