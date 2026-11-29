@@ -680,7 +680,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         spec_path: "specs/calcs/eos/cooling_water_transport.toml",
         spec_sha256: "f0ca71392b82acb5b0ab333c859465029102c01c771c8edd646f7eed24281d08",
         python_path: "python/src/azoth/eos/reference/cooling_water_transport.py",
-        python_sha256: "0316647d5a4a5289dc4ae60326c6b314b1881f551c29c3ba1634e93a8a1414c6",
+        python_sha256: "1c2ecef7350200b956c493ffb23294185bf7e894932762965c6fa0ac559cad74",
         rust_path: "crates/azoth-eos/src/cooling_water_transport.rs",
         rust_sha256: "1645a9a0ae9441da01e1f86463d85e3e5cbc75abc82915c7c99f333af2cddb0d",
         source: "IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015)",

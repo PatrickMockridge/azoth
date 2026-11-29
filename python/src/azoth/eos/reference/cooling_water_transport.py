@@ -108,7 +108,7 @@ def _conductivity_increment(
     b = (0.1463375 + 9.208586e-4 * pressure_mpa) * math.exp(
         (-3.086908e-3 + 1.798489e-5 * pressure_mpa) * t
     )
-    return a * salinity_g_per_kg ** (1.0 + b)
+    return float(a * salinity_g_per_kg ** (1.0 + b))
 
 
 def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTransportResult:
