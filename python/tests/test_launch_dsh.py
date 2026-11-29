@@ -9,6 +9,7 @@ manifest, and a check that does not touch the tree. The real boot is `launch_dsh
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tomllib
 from pathlib import Path
@@ -255,6 +256,14 @@ def _args(root: Path, *extra: str) -> tuple[Any, dict[str, Any]]:
     return args, config
 
 
+def _selection_args(root: Path, *extra: str) -> tuple[Any, dict[str, Any]]:
+    """Parser output without the overlay helper's DeepSeek fallback."""
+    args = launch_dsh.parser().parse_args([*extra])
+    args.root = str(root)
+    config = tomllib.loads((root / "agents" / "deepseek" / "harness.toml").read_text())
+    return args, config
+
+
 def _toolchain(root: Path) -> launch_dsh.Toolchain:
     return launch_dsh.Toolchain(
         python=Path(sys.executable),
@@ -397,13 +406,14 @@ def test_study_overlays_leave_the_team_pipeline_alone(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("choice", "provider", "model"),
     [
+        ("deepseek", "deepseek-official", "deepseek-v4-flash"),
         ("openai", "openai", "gpt-5.5"),
         ("anthropic", "anthropic", "claude-sonnet-5"),
         ("kimi", "moonshotai", "kimi-k2.6"),
         ("minimax", "minimax", "MiniMax-M2.7"),
     ],
 )
-def test_a_provider_choice_sets_the_default_and_mounts_the_routes(
+def test_a_provider_choice_sets_the_default_and_mounts_all_routes(
     tmp_path: Path, choice: str, provider: str, model: str
 ) -> None:
     rows = _rows(_root(tmp_path), "--provider", choice, "--flowsheet", "case.toml")
@@ -412,80 +422,219 @@ def test_a_provider_choice_sets_the_default_and_mounts_the_routes(
     assert default["config"] == {"provider": provider, "model": model}
     routes = _find(rows, "llm-pi-ai")
     assert routes is not None
-    assert set(routes["config"]["providers"]) == {provider}
-    assert _find(rows, "llm-deepseek") is not None
+    assert set(routes["config"]["providers"]) == {
+        "openai",
+        "anthropic",
+        "moonshotai",
+        "minimax",
+    }
+    deepseek = _find(rows, "llm-deepseek")
+    assert deepseek is not None
+    assert [model["id"] for model in deepseek["config"]["models"]] == [
+        "deepseek-v4-flash",
+        "deepseek-v4-pro",
+    ]
 
 
-def test_the_default_provider_is_the_first_with_a_key(
+def test_key_status_reports_exported_and_stored(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _, config = _args(_root(tmp_path))
-    for name in (
-        "DEEPSEEK_API_KEY",
-        "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
-        "MOONSHOT_API_KEY",
-        "MINIMAX_API_KEY",
-    ):
-        monkeypatch.delenv(name, raising=False)
+    root = _root(tmp_path)
+    _, config = _args(root)
+    home = tmp_path / "home"
+    _store_credentials(home, "DEEPSEEK_API_KEY")
     monkeypatch.setenv("OPENAI_API_KEY", "x")
-    assert launch_dsh.default_provider(config) == "openai"
-    monkeypatch.delenv("OPENAI_API_KEY")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
-    assert launch_dsh.default_provider(config) == "anthropic"
+    statuses = launch_dsh.key_status(config, home)
+    assert statuses["deepseek"].stored and not statuses["deepseek"].exported
+    assert statuses["openai"].exported and not statuses["openai"].stored
+    assert not statuses["anthropic"].available
+    assert launch_dsh.available_providers(config, home) == ["deepseek", "openai"]
 
 
-def test_the_default_provider_falls_back_to_deepseek(
+def test_an_ambient_key_is_never_a_silent_provider_default(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _, config = _args(_root(tmp_path))
-    for name in (
-        "DEEPSEEK_API_KEY",
-        "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
-        "MOONSHOT_API_KEY",
-        "MINIMAX_API_KEY",
-    ):
-        monkeypatch.delenv(name, raising=False)
-    assert launch_dsh.default_provider(config) == "deepseek"
+    root = _root(tmp_path)
+    args, config = _selection_args(root)
+    monkeypatch.setenv("OPENAI_API_KEY", "x")
+    with pytest.raises(SystemExit, match="--provider"):
+        launch_dsh.select_provider(args, config, None, interactive=False)
 
 
 def test_a_stored_key_is_available(tmp_path: Path) -> None:
     root = _root(tmp_path)
-    _, config = _args(root)
+    _, config = _selection_args(root)
     home = tmp_path / "home"
     _store_credentials(home, "DEEPSEEK_API_KEY")
     assert launch_dsh.available_providers(config, home) == ["deepseek"]
-    assert launch_dsh.default_provider(config, home) == "deepseek"
 
 
-def test_a_stored_key_outranks_a_later_env_key(
+def test_inspection_without_provider_does_not_prompt(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _selection_args(root, "check")
+    choice = launch_dsh.select_provider(
+        args,
+        config,
+        None,
+        interactive=False,
+        reader=lambda _prompt: pytest.fail("inspection must not read stdin"),
+    )
+    assert choice == "deepseek"
+
+
+def test_every_provider_route_is_mounted_without_keys(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root)
+    routes = _find(rows, "llm-pi-ai")
+    assert routes is not None
+    assert set(routes["config"]["providers"]) == {
+        "openai",
+        "anthropic",
+        "moonshotai",
+        "minimax",
+    }
+    assert _find(rows, "llm-deepseek") is not None
+    assert _find(rows, "azoth-ui") is not None
+
+
+def test_mounting_is_the_same_with_every_key_present(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = _root(tmp_path)
-    _, config = _args(root)
-    home = tmp_path / "home"
-    _store_credentials(home, "DEEPSEEK_API_KEY")
-    monkeypatch.setenv("OPENAI_API_KEY", "x")
-    assert launch_dsh.available_providers(config, home) == ["deepseek", "openai"]
-    assert launch_dsh.default_provider(config, home) == "deepseek"
-
-
-def test_routes_follow_the_available_keys(tmp_path: Path) -> None:
-    root = _root(tmp_path)
-    _store_credentials(root / ".dsh-home", "DEEPSEEK_API_KEY")
+    for name in (
+        "DEEPSEEK_API_KEY",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "MOONSHOT_API_KEY",
+        "MINIMAX_API_KEY",
+    ):
+        monkeypatch.setenv(name, "x")
     rows = _rows(root)
+    routes = _find(rows, "llm-pi-ai")
+    assert routes is not None
+    assert set(routes["config"]["providers"]) == {
+        "openai",
+        "anthropic",
+        "moonshotai",
+        "minimax",
+    }
     assert _find(rows, "llm-deepseek") is not None
-    assert _find(rows, "llm-pi-ai") is None
-    assert _find(rows, "azoth-ui") is not None
 
 
-def test_no_key_mounts_the_official_route_for_onboarding(tmp_path: Path) -> None:
+def test_an_interactive_choice_returns_the_provider(tmp_path: Path) -> None:
     root = _root(tmp_path)
-    rows = _rows(root)
-    assert _find(rows, "llm-deepseek") is not None
-    assert _find(rows, "llm-pi-ai") is None
-    assert _find(rows, "azoth-ui") is not None
+    args, config = _selection_args(root, "web")
+    out: list[str] = []
+    answers = iter(["4"])
+    choice = launch_dsh.select_provider(
+        args,
+        config,
+        None,
+        interactive=True,
+        reader=lambda _prompt: next(answers),
+        writer=out.append,
+    )
+    assert choice == "kimi"
+    assert any("MOONSHOT_API_KEY" in line for line in out)
+
+
+def test_an_invalid_provider_answer_reprompts(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _selection_args(root, "web")
+    answers = iter(["9", "x", "2"])
+    choice = launch_dsh.select_provider(
+        args,
+        config,
+        None,
+        interactive=True,
+        reader=lambda _prompt: next(answers),
+        writer=lambda _line: None,
+    )
+    assert choice == "openai"
+
+
+def test_a_blank_provider_answer_selects_deepseek(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _selection_args(root, "web")
+    choice = launch_dsh.select_provider(
+        args,
+        config,
+        None,
+        interactive=True,
+        reader=lambda _prompt: "",
+        writer=lambda _line: None,
+    )
+    assert choice == "deepseek"
+
+
+def test_a_missing_key_is_asked_for_on_an_interactive_launch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _selection_args(root, "web", "--provider", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    session_key, warning = launch_dsh.ensure_credential(
+        args, config, None, interactive=True, ask=lambda _prompt: "sk-test"
+    )
+    assert session_key == ("OPENAI_API_KEY", "sk-test")
+    assert warning is None
+    assert "OPENAI_API_KEY" not in os.environ
+
+
+def test_a_blank_key_prompt_continues_to_settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _selection_args(root, "web", "--provider", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    session_key, warning = launch_dsh.ensure_credential(
+        args, config, None, interactive=True, ask=lambda _prompt: ""
+    )
+    assert session_key is None
+    assert warning is not None
+    assert "OPENAI_API_KEY" in warning
+    assert "Settings -> Models" in warning
+
+
+def test_a_missing_key_fails_a_non_interactive_launch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _selection_args(root, "headless", "--provider", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(SystemExit, match="OPENAI_API_KEY"):
+        launch_dsh.ensure_credential(args, config, None, interactive=False)
+
+
+def test_child_env_carries_the_session_key_without_mutating_the_parent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, _config = _selection_args(root, "web", "--provider", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    env = launch_dsh.child_env(args, root, session_key=("OPENAI_API_KEY", "sk-test"))
+    assert env["OPENAI_API_KEY"] == "sk-test"
+    assert "OPENAI_API_KEY" not in os.environ
+
+
+def test_api_key_env_overrides_only_the_selected_route(tmp_path: Path) -> None:
+    rows = _rows(
+        _root(tmp_path),
+        "--provider",
+        "openai",
+        "--api-key-env",
+        "CUSTOM_KEY",
+        "--flowsheet",
+        "case.toml",
+    )
+    routes = _find(rows, "llm-pi-ai")
+    assert routes is not None
+    providers = routes["config"]["providers"]
+    assert providers["openai"]["apiKeyEnv"] == "CUSTOM_KEY"
+    assert providers["anthropic"]["apiKeyEnv"] == "ANTHROPIC_API_KEY"
+    deepseek = _find(rows, "llm-deepseek")
+    assert deepseek is not None
+    assert deepseek["config"]["apiKeyEnv"] == "DEEPSEEK_API_KEY"
 
 
 def test_a_missing_key_names_the_env_and_settings(
@@ -673,6 +822,23 @@ def test_print_config_does_not_write(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "azoth-ui" in output
     assert "mcp-azoth-flowsheet" in output
     assert not (root / ".dsh" / "patches").exists()
+
+
+def test_print_config_does_not_read_stdin(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class NoStdin:
+        def isatty(self) -> bool:
+            raise AssertionError("print-config must not inspect stdin")
+
+        def read(self, *_args: object, **_kwargs: object) -> str:
+            raise AssertionError("print-config must not read stdin")
+
+    root = _root(tmp_path)
+    monkeypatch.setattr(sys, "stdin", NoStdin())
+    code = launch_dsh.main(["--print-config", "--root", str(root)])
+    assert code == 0
+    assert "- id:" in capsys.readouterr().out
 
 
 def test_print_config_can_leave_out_the_demo_and_the_engineer_ui(

@@ -25,19 +25,22 @@ generated overlay; `--dry-run` adds the exact argv. A real launch exports the sk
 when absent) without reordering the store, and starts the shipped `web` or `headless`
 profile with `--patch`.
 
-Defaults: the first provider whose key is exported or stored in the DSH credential store
-(`deepseek` when none is), the provider's `DEEPSEEK_API_KEY`/`default_model`,
+Defaults: on an interactive web launch without `--provider`, the launcher asks which of the
+five providers to use; a headless or other non-interactive launch requires `--provider`.
+If the chosen provider's key is not exported or stored, an interactive launch asks for it
+in a masked prompt (blank goes to Settings → Models), and a non-interactive launch fails
+with the env var and the Settings remedy. A key typed at launch is session-only.
 `DSH_HOME=<root>/.dsh-home`, the demo flowsheet `specs/flowsheets/demo.toml`, and
-`--persona engineer`. A launch whose default route has no key prints the env var and the
-Settings → Models remedy. `--persona software` leaves DSH's coding preset in place.
+`--persona engineer` are the other defaults. `--persona software` leaves DSH's coding
+preset in place.
 `--no-flowsheet` starts without a case. `--permission-mode` is required for a launch:
 `read-only` keeps calculations and in-memory flowsheet edits available while refusing
 file writes; `workspace-write` permits them. `--dsh`/`AZOTH_DSH` names an installed
 runtime; the Python SDK's bundled runtime is the fallback; `npx` is the last resort and
 the only path that needs Node.
 
-The launcher mounts five provider routes so the model selector can switch without a
-relaunch:
+The launcher always mounts all five provider routes, so the model selector can switch
+without a relaunch, keyed or not:
 
 | `--provider` | Route | Model default | Key |
 |---|---|---|---|
@@ -47,12 +50,13 @@ relaunch:
 | `kimi` | Moonshot catalog | `kimi-k2.6` | `MOONSHOT_API_KEY` |
 | `minimax` | MiniMax catalog | `MiniMax-M2.7` | `MINIMAX_API_KEY` |
 
-`--provider` sets the session default; when omitted, the first provider with an exported
-or stored key is the default. `--model` overrides the id. Only providers with a key are
-mounted, so the selector matches the available keys; with no key at all the official
-DeepSeek route is mounted for DSH's onboarding step. `--base-url` replaces the native
-routes with an OpenAI-compatible gateway, vLLM/SGLang endpoint or any model the catalog
-does not list.
+`--provider` sets the session default; when omitted, an interactive web launch asks which
+provider to use and a non-interactive launch requires the flag. `--model` overrides the
+id. All five routes are mounted regardless of keys; a keyless route is selectable and fails
+at send time with `MISSING_CREDENTIAL`, and the Settings → Models card says which key is
+missing. `--base-url` replaces the native routes with an OpenAI-compatible gateway,
+vLLM/SGLang endpoint or any model the catalog does not list; it never prompts for a
+provider.
 
 The first web session shows a compact card: azoth is a chemical-engineering calculation
 library, FEED means Front-End Engineering Design (not a browser front end), the demo

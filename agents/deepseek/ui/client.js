@@ -6,6 +6,14 @@ const STARTERS = [
   'What can azoth calculate for relief and fire cases?',
 ]
 
+const PROVIDER_KEY_ENV = {
+  'deepseek-official': 'DEEPSEEK_API_KEY',
+  openai: 'OPENAI_API_KEY',
+  anthropic: 'ANTHROPIC_API_KEY',
+  moonshotai: 'MOONSHOT_API_KEY',
+  minimax: 'MINIMAX_API_KEY',
+}
+
 const CARD = {
   title: 'Azoth · process engineering',
   body:
@@ -83,6 +91,24 @@ function AzothHero({ hero, children, setup }) {
       ),
     ),
     children,
+  )
+}
+
+function KeyPrompt({ provider, configured, keyConfigured }) {
+  if (configured === false || keyConfigured !== false) return null
+  const route = provider && typeof provider === 'object' ? provider.provider : undefined
+  const name =
+    (provider && typeof provider === 'object' && (provider.displayName || provider.provider)) ||
+    (typeof provider === 'string' ? provider : 'this provider')
+  const env = PROVIDER_KEY_ENV[route]
+  const suffix = env ? ' (' + env + ')' : ''
+  return React.createElement(
+    'p',
+    { style: MUTED_STYLE, role: 'note' },
+    'No API key is saved for ' +
+      name +
+      suffix +
+      '. Save one on Settings -> Models; a key typed at launch lasts for this session only.',
   )
 }
 
@@ -178,6 +204,14 @@ window.__ModuleLoader__.load({
             AzothStarters,
           ),
         )
+        for (const namespace of ['llm-pi-ai', 'llm-deepseek']) {
+          ctx.slots.inject('settings.models.provider-card', () =>
+            ctx.slots.register(
+              { name: 'settings.models.provider-card', key: namespace },
+              KeyPrompt,
+            ),
+          )
+        }
       },
     }
   },

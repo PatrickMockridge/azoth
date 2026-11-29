@@ -32,8 +32,9 @@ The launcher exports the skills to `.dsh/skills/`, pins the checkout as the DSH 
 generates the overlay, and mounts the engineering preset, the welcome card, the calculation
 plugin and the demo flowsheet. `--check` is the read-only probe; `--study hazop` and
 `--study intake` (web profile) enable the four role presets and Agent Teams; `--persona
-software` uses DSH's coding preset. DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are mounted for the
-model selector; `--provider` sets the default.
+software` uses DSH's coding preset. DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are
+always mounted for the model selector; an interactive web launch without `--provider` asks
+which to use and for a missing key, and a non-interactive launch requires `--provider`.
 [DeepSeek Harness](./harness.md) is the interface reference — modes, flags, the tools the
 model is handed, the bridge's JSON envelopes and the check report — and
 [`agents/deepseek/README.md`](../../../agents/deepseek/README.md) is the setup page.

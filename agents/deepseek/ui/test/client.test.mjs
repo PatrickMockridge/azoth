@@ -12,24 +12,37 @@ const React = {
   },
 }
 
-function load(config) {
+function load() {
   let module
   const window = { __ModuleLoader__: { load: (loaded) => (module = loaded) } }
   vm.runInNewContext(SOURCE, { window, console })
   assert.equal(module.id, 'azoth-dsh-ui')
   const slots = new Map()
-  const ctx = {
-    config,
-    slots: {
-      inject(_name, register) {
-        register()
+  const ctx = new Proxy(
+    {
+      slots: {
+        inject(_name, register) {
+          register()
+        },
+        register(meta, component) {
+          const key = meta.key === undefined ? meta.name : meta.name + ':' + meta.key
+          slots.set(key, { meta, component })
+          return meta
+        },
       },
-      register(meta, component) {
-        slots.set(meta.name, { meta, component })
-        return meta
+      uiWorkspace: {
+        startSession() {},
       },
     },
-  }
+    {
+      get(target, prop) {
+        if (prop === 'config') {
+          throw new Error('ctx.config is not injectable into a browser plugin')
+        }
+        return target[prop]
+      },
+    },
+  )
   module.factory(() => React).apply(ctx)
   return slots
 }
@@ -53,9 +66,48 @@ function buttons(node, found = []) {
 
 test('the UI registers a welcome card and a starter list', () => {
   const slots = load()
-  assert.deepEqual([...slots.keys()], ['conversation.hero.frame', 'conversation.hero.options'])
+  assert.deepEqual([...slots.keys()], [
+    'conversation.hero.frame',
+    'conversation.hero.options',
+    'settings.models.provider-card:llm-pi-ai',
+    'settings.models.provider-card:llm-deepseek',
+  ])
   assert.equal(slots.get('conversation.hero.frame').meta.id, 'azoth-welcome')
   assert.equal(slots.get('conversation.hero.options').meta.id, 'azoth-starters')
+})
+
+test('the key prompt names the provider and its env var when keyConfigured is false', () => {
+  const prompt = load().get('settings.models.provider-card:llm-pi-ai').component
+  const tree = prompt({
+    provider: { provider: 'openai', displayName: 'OpenAI' },
+    configured: true,
+    keyConfigured: false,
+  })
+  const words = text(tree)
+  assert.match(words, /OpenAI/)
+  assert.match(words, /OPENAI_API_KEY/)
+  assert.match(words, /Settings -> Models/)
+})
+
+test('the key prompt is absent when the key is configured or the card is a draft', () => {
+  const prompt = load().get('settings.models.provider-card:llm-deepseek').component
+  assert.equal(
+    prompt({
+      provider: { provider: 'deepseek-official', displayName: 'DeepSeek' },
+      configured: true,
+      keyConfigured: true,
+    }),
+    null,
+  )
+  assert.equal(
+    prompt({
+      provider: { provider: 'deepseek-official', displayName: 'DeepSeek' },
+      configured: false,
+      keyConfigured: false,
+    }),
+    null,
+  )
+  assert.equal(prompt({}), null)
 })
 
 test('the hero card names the domain, FEED and the screening boundary', () => {

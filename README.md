@@ -113,10 +113,12 @@ a browser front end. `--persona software` leaves DSH's coding preset in place.
 The HAZOP and intake teams are web-profile experiences; the headless one-shot composes no
 preset roster, so either study is refused there. Intake checks the supplied evidence
 before a calculation: hard gaps refuse the target and soft gaps are flagged with the data
-requests that would close them. Five provider routes are mounted by default
-for the model selector — DeepSeek (default), OpenAI, Anthropic, Kimi and MiniMax — so a user with
-any one of those keys can choose a model without relaunching. `--provider` sets the
-default and `--model` the id; `--base-url` remains the escape to an OpenAI-compatible
+requests that would close them. Five provider routes are always mounted
+for the model selector — DeepSeek, OpenAI, Anthropic, Kimi and MiniMax — so a user with
+any one of those keys can choose a model without relaunching. An interactive web launch
+without `--provider` asks which provider to use and for a missing key; a non-interactive
+launch requires `--provider`; `--model` sets the id. `--base-url` remains the escape to an
+OpenAI-compatible
 gateway or open-weight endpoint. `--permission-mode` is required: `read-only` allows
 calculations and in-memory flowsheet edits but refuses file writes. The full interface —
 modes, flags, provider keys, the bridge's JSON envelopes and the check report — is
