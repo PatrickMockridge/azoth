@@ -83,7 +83,7 @@ def seawater_phase(T: Q, P: Q, salinity: float | None = None) -> SeawaterPhaseRe
         else "gas"
     )
 
-    apply_checks(checks.derived, lambda name: None, warnings)
+    apply_checks(checks.derived, lambda _name: None, warnings)
 
     return SeawaterPhaseResult(
         density=from_si(density, "kg/m**3"),

@@ -24,7 +24,8 @@ from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import CoolingWaterTransportResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
-from azoth.eos.reference.water_phase import R as IF97_R, _properties
+from azoth.eos.reference.water_phase import R as IF97_R
+from azoth.eos.reference.water_phase import _properties
 
 CALC_ID = "eos.cooling_water_transport"
 
@@ -159,7 +160,7 @@ def cooling_water_transport(
         values["T"], pressure_mpa, salinity_g_per_kg
     )
 
-    apply_checks(checks.derived, lambda name: None, warnings)
+    apply_checks(checks.derived, lambda _name: None, warnings)
 
     return CoolingWaterTransportResult(
         viscosity=from_si(viscosity, "Pa*s"),

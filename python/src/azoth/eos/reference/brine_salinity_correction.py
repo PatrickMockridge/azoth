@@ -90,7 +90,7 @@ def brine_salinity_correction(T: Q, P: Q, salinity: float) -> BrineSalinityCorre
     density_ratio = _brine_density(t_celsius, p_mpa, salinity) / _fresh_density(t_celsius, p_mpa)
     viscosity_ratio = _brine_viscosity(t_celsius, salinity) / _brine_viscosity(t_celsius, 0.0)
 
-    apply_checks(checks.derived, lambda name: None, warnings)
+    apply_checks(checks.derived, lambda _name: None, warnings)
 
     return BrineSalinityCorrectionResult(
         density_ratio=density_ratio,

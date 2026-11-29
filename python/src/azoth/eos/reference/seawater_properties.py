@@ -146,6 +146,7 @@ def _if97_liquid_gibbs_derivative(
         return R / 16530.0 * (g["gp"] - tau * g["gpt"])
     if (temperature_order, pressure_order) == (0, 2):
         return R * temperature / (16.53 * 16.53 * 1.0e9) * g["gpp"]
+    # claim-ok: test_python_and_rust_agree
     raise AssertionError("the calc reads only derivative orders up to two")
 
 
@@ -212,7 +213,7 @@ def seawater_properties(T: Q, P: Q, salinity: float) -> SeawaterPropertiesResult
         values["T"], pressure_bara, salinity_g_per_kg, 2, 0
     )
 
-    apply_checks(checks.derived, lambda name: None, warnings)
+    apply_checks(checks.derived, lambda _name: None, warnings)
 
     return SeawaterPropertiesResult(
         saline_gibbs=from_si(saline * MOLAR_MASS, "J/mol"),

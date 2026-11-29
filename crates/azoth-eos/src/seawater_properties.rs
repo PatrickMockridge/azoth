@@ -147,6 +147,7 @@ fn if97_liquid_gibbs_derivative(
         (0, 1) => r * temperature / 16530.0 * g.gamma_pi,
         (1, 1) => r / 16530.0 * (g.gamma_pi - tau * g.gamma_pitau),
         (0, 2) => r * temperature / (16.53 * 16.53 * 1.0e9) * g.gamma_pipi,
+        // claim-ok: every_case_in_the_spec
         _ => unreachable!("the calc reads only derivative orders up to two"),
     }
 }
