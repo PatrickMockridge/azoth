@@ -2,6 +2,10 @@
 
 **Status: partial · corrected phase study · 29 November 2026 · screening study, not an operating procedure or design verification**
 
+The brief was set by **Even Solbraa** ([@EvenSol](https://github.com/EvenSol)), the NeqSim lead
+developer, as a benchmark challenge: an example of the known upper limit of AI on a
+process-engineering problem.
+
 This package is two things: a screening study of retrograde condensation and revaporisation in a
 707 km rich-gas line, and a case study of one DeepSeek Harness (DSH) session on that brief — what
 it produced, what it missed, what examining the output required, and how the application performed
@@ -22,6 +26,9 @@ the preset `azoth-engineer`, and the workspace this repository worktree. The ope
 > "Use Azoth to develop and execute a screening-level dynamic study of depressurisation and
 > restart of a rich-gas pipeline … investigate retrograde condensation … followed by
 > revaporisation … during controlled restart and repressurisation."
+
+The full original brief and the follow-up FIX prompt are reproduced verbatim in
+[`PROMPTS.md`](PROMPTS.md).
 
 The opening pass is recorded at roughly **35 minutes and 57.3M tokens**; the session's wall clock
 to the review was longer because of the long tool runs. It produced a coherent phase study, but it
@@ -176,6 +183,7 @@ screen, this package is usable with the caveats above.
 | Document | File |
 |---|---|
 | Engineering report | `report/README.md` |
+| Session prompts (original brief and FIX prompt) | [`PROMPTS.md`](PROMPTS.md) |
 | P–T envelope and operating path | `figures/phase_diagram.png` |
 | CVD liquid-volume plot | `figures/cvd_liquid_volume.png` |
 | Phase/CVD/C6+/UMR data | `data/phase_study.json` |
