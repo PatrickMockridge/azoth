@@ -6800,3 +6800,63 @@ impl CalcResult for SoreideWhitson2026NonAqueousKijResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.seawater_properties`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SeawaterPropertiesResult {
+    /// The saline part of the Gibbs energy. J/mol.
+    pub saline_gibbs: MolarEnergy,
+    /// The total Gibbs energy, saline plus IF97 water. J/mol.
+    pub gibbs: MolarEnergy,
+    /// The specific enthalpy, `g - T*dg/dT`. J/mol.
+    pub enthalpy: MolarEnergy,
+    /// The isobaric heat capacity, `-T*d2g/dT2`. J/(mol*K).
+    pub heat_capacity: MolarHeatCapacity,
+    /// Whether the state is inside IAPWS-08's oceanographic pressure-reference range.
+    pub within_pressure_reference_range: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SeawaterPropertiesResult {
+    const CALC_ID: &'static str = "eos.seawater_properties";
+    const FIELDS: &'static [&'static str] = &[
+        "saline_gibbs",
+        "gibbs",
+        "enthalpy",
+        "heat_capacity",
+        "within_pressure_reference_range",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.cooling_water_transport`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoolingWaterTransportResult {
+    /// The dynamic viscosity of the solution. Pa*s.
+    pub viscosity: DynamicViscosity,
+    /// The thermal conductivity of the solution. W/(m*K).
+    pub thermal_conductivity: ThermalConductivity,
+    /// The pure-water density IF97 answers at the state. kg/m**3.
+    pub reference_water_density: MassDensity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CoolingWaterTransportResult {
+    const CALC_ID: &'static str = "eos.cooling_water_transport";
+    const FIELDS: &'static [&'static str] = &[
+        "viscosity",
+        "thermal_conductivity",
+        "reference_water_density",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

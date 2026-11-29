@@ -90,6 +90,7 @@ from azoth.core.result import (
     ConvergenceReason,
     CooldownVerdict,
     CoolerResult,
+    CoolingWaterTransportResult,
     CorrosionSeverity,
     CostaldMolarVolumeResult,
     CostBomRow,
@@ -435,6 +436,7 @@ from azoth.core.result import (
     ScenarioChangeRow,
     ScenarioIndexRow,
     SchwartzentruberAlphaResult,
+    SeawaterPropertiesResult,
     SelfHeatingGeometry,
     SelfHeatingInductionResult,
     SelfHeatingTimePoint,
@@ -671,6 +673,7 @@ __all__ = [
     "control_valve_cv",
     "control_valve_failure_relief",
     "cooler",
+    "cooling_water_transport",
     "cost_estimation",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
@@ -915,6 +918,7 @@ __all__ = [
     "scale_remediation_advisor",
     "scale_saturation_ratio",
     "schwartzentruber_alpha",
+    "seawater_properties",
     "self_heating_induction",
     "semenov_self_heating",
     "separator",
@@ -1850,6 +1854,22 @@ def co2_water_diffusivity(T: Q) -> Co2WaterDiffusivityResult:
     )
     return Co2WaterDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTransportResult:
+    """``eos.cooling_water_transport``, computed in Rust."""
+    spec = _spec_for("eos.cooling_water_transport")
+    result = _core.cooling_water_transport(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        salinity,
+    )
+    return CoolingWaterTransportResult(
+        viscosity=from_si(result.viscosity.magnitude_si, result.viscosity.unit),
+        thermal_conductivity=from_si(result.thermal_conductivity.magnitude_si, result.thermal_conductivity.unit),
+        reference_water_density=from_si(result.reference_water_density.magnitude_si, result.reference_water_density.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4452,6 +4472,24 @@ def schwartzentruber_alpha(omega: float, p1: float, p2: float, p3: float, Tr: fl
     )
     return SchwartzentruberAlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def seawater_properties(T: Q, P: Q, salinity: float) -> SeawaterPropertiesResult:
+    """``eos.seawater_properties``, computed in Rust."""
+    spec = _spec_for("eos.seawater_properties")
+    result = _core.seawater_properties(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        salinity,
+    )
+    return SeawaterPropertiesResult(
+        saline_gibbs=from_si(result.saline_gibbs.magnitude_si, result.saline_gibbs.unit),
+        gibbs=from_si(result.gibbs.magnitude_si, result.gibbs.unit),
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        within_pressure_reference_range=result.within_pressure_reference_range,
         warnings=_warnings(result.warnings),
     )
 

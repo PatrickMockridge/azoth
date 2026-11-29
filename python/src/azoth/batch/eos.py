@@ -36,6 +36,7 @@ __all__ = [
     "ChungConductivityBatch",
     "ChungViscosityBatch",
     "Co2WaterDiffusivityBatch",
+    "CoolingWaterTransportBatch",
     "CostaldMolarVolumeBatch",
     "CpaWaterCaloricAlphaBatch",
     "DeWaardMilliamsCorrosionBatch",
@@ -73,6 +74,7 @@ __all__ = [
     "RkDepartureBatch",
     "ScaleKineticsBatch",
     "SchwartzentruberAlphaBatch",
+    "SeawaterPropertiesBatch",
     "SoreideWhitsonAlphaBatch",
     "SrkAlphaAbBatch",
     "SrkDepartureBatch",
@@ -175,6 +177,8 @@ _PR_MOLAR_VOLUME = "eos.pr_molar_volume"
 _IDEAL_GAS_CP = "eos.ideal_gas_cp"
 _PR_MASS_DENSITY = "eos.pr_mass_density"
 _PR_PENELOUX_SHIFT = "eos.pr_peneloux_shift"
+_SEAWATER_PROPERTIES = "eos.seawater_properties"
+_COOLING_WATER_TRANSPORT = "eos.cooling_water_transport"
 _CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
 _KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
 _SRK_PENELOUX_SHIFT = "eos.srk_peneloux_shift"
@@ -2810,5 +2814,99 @@ def bukacek_water_dew_point(
             "pressure": sequence(pressure, "pressure"),
         },
         _build_bukacek_water_dew_point,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class SeawaterPropertiesBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.seawater_properties`."""
+
+    #: The saline and total Gibbs energies, the enthalpy and the heat capacity, J/mol
+    #: and J/(mol*K), and the oceanographic pressure-reference flag as 0/1.
+    saline_gibbs: array[float]
+    gibbs: array[float]
+    enthalpy: array[float]
+    heat_capacity: array[float]
+    within_pressure_reference_range: array[float]
+
+
+def _build_seawater_properties(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> SeawaterPropertiesBatch:
+    return SeawaterPropertiesBatch(
+        warnings=warnings,
+        units=units,
+        saline_gibbs=columns["saline_gibbs"],  # type: ignore[arg-type]
+        gibbs=columns["gibbs"],  # type: ignore[arg-type]
+        enthalpy=columns["enthalpy"],  # type: ignore[arg-type]
+        heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
+        within_pressure_reference_range=columns[
+            "within_pressure_reference_range"
+        ],  # type: ignore[arg-type]
+    )
+
+
+def seawater_properties(
+    *,
+    T: Sequence[float],
+    P: Sequence[float],
+    salinity: Sequence[float],
+) -> SeawaterPropertiesBatch:
+    """The seawater Gibbs energy, enthalpy and heat capacity, over arrays."""
+    result: SeawaterPropertiesBatch = run(
+        _SEAWATER_PROPERTIES,
+        {
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+            "salinity": sequence(salinity, "salinity"),
+        },
+        _build_seawater_properties,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class CoolingWaterTransportBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.cooling_water_transport`."""
+
+    #: The viscosity (Pa*s), the thermal conductivity (W/(m*K)) and the IF97 pure-water
+    #: density (kg/m**3), per element.
+    viscosity: array[float]
+    thermal_conductivity: array[float]
+    reference_water_density: array[float]
+
+
+def _build_cooling_water_transport(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> CoolingWaterTransportBatch:
+    return CoolingWaterTransportBatch(
+        warnings=warnings,
+        units=units,
+        viscosity=columns["viscosity"],  # type: ignore[arg-type]
+        thermal_conductivity=columns["thermal_conductivity"],  # type: ignore[arg-type]
+        reference_water_density=columns["reference_water_density"],  # type: ignore[arg-type]
+    )
+
+
+def cooling_water_transport(
+    *,
+    T: Sequence[float],
+    P: Sequence[float],
+    salinity: Sequence[float],
+) -> CoolingWaterTransportBatch:
+    """The cooling-water and seawater viscosity and thermal conductivity, over arrays."""
+    result: CoolingWaterTransportBatch = run(
+        _COOLING_WATER_TRANSPORT,
+        {
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+            "salinity": sequence(salinity, "salinity"),
+        },
+        _build_cooling_water_transport,
     )
     return result

@@ -1082,6 +1082,24 @@ pub fn co2_water_diffusivity(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Cooling-water and seawater viscosity and thermal conductivity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, salinity))]
+#[pyo3(text_signature = "(T, P, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn cooling_water_transport(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    salinity: f64,
+) -> PyResult<crate::transport_gen::PyCoolingWaterTransportResult> {
+    azoth_eos::cooling_water_transport::cooling_water_transport(kelvins(T), pascals(P), salinity)
+        .map(|r| crate::transport_gen::PyCoolingWaterTransportResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Saturated liquid molar volume from the COSTALD equation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3975,6 +3993,24 @@ pub fn schwartzentruber_alpha(
 ) -> PyResult<crate::transport_gen::PySchwartzentruberAlphaResult> {
     azoth_eos::schwartzentruber_alpha::schwartzentruber_alpha(omega, p1, p2, p3, Tr)
         .map(|r| crate::transport_gen::PySchwartzentruberAlphaResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Seawater properties from the IAPWS-08 saline Gibbs energy.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, salinity))]
+#[pyo3(text_signature = "(T, P, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn seawater_properties(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    salinity: f64,
+) -> PyResult<crate::transport_gen::PySeawaterPropertiesResult> {
+    azoth_eos::seawater_properties::seawater_properties(kelvins(T), pascals(P), salinity)
+        .map(|r| crate::transport_gen::PySeawaterPropertiesResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 

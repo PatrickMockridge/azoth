@@ -60,6 +60,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCo2BrinePhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyCo2PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyCo2WaterDiffusivityResult>()?;
+    m.add_class::<crate::transport_gen::PyCoolingWaterTransportResult>()?;
     m.add_class::<crate::transport_gen::PyCostaldMolarVolumeResult>()?;
     m.add_class::<crate::transport_gen::PyCpaWaterCaloricAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
@@ -180,6 +181,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyScaleRemediationAdvisorResult>()?;
     m.add_class::<crate::transport_gen::PyScaleSaturationRatioResult>()?;
     m.add_class::<crate::transport_gen::PySchwartzentruberAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PySeawaterPropertiesResult>()?;
     m.add_class::<crate::transport_gen::PySiddiqiLucasDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PySolidFugacityResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026AqueousKijResult>()?;
@@ -682,6 +684,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::cooling_water_transport,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::costald_molar_volume,
         m
     )?)?;
@@ -976,6 +982,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::schwartzentruber_alpha,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::seawater_properties,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

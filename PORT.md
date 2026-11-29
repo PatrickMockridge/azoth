@@ -41,7 +41,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 2 — batch 2.2 (1052 loc)
 
-- [ ] [M] The water EOS — `BrineSalinityCorrection`, `CoolingWaterTransport`, `CpaWaterPhaseBoundaryCalculator`, `SeawaterProperties`, `SystemSeawater`, `WaterPhaseBoundaryResult`
+- [ ] [M] The water EOS — `BrineSalinityCorrection`, `CoolingWaterTransport`, `CpaWaterPhaseBoundaryCalculator`, `SeawaterProperties`, `SystemSeawater`, `WaterPhaseBoundaryResult` (2/6 covered)
 
 ## Tier 3 — batch 3.1 (1233 loc)
 

@@ -11,6 +11,7 @@
 //!   - specs/calcs/eos/chung_conductivity.toml
 //!   - specs/calcs/eos/chung_viscosity.toml
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
+//!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/calcs/eos/de_waard_milliams_corrosion.toml
@@ -60,6 +61,7 @@
 //!   - specs/calcs/eos/scale_prediction.toml
 //!   - specs/calcs/eos/scale_saturation_ratio.toml
 //!   - specs/calcs/eos/schwartzentruber_alpha.toml
+//!   - specs/calcs/eos/seawater_properties.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
@@ -1801,6 +1803,182 @@ pub static CO2_WATER_DIFFUSIVITY_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: CO2_WATER_DIFFUSIVITY_TESTS,
+};
+
+/// Registry entry for `eos.cooling_water_transport`.
+static COOLING_WATER_TRANSPORT_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(273.15),
+            min_inclusive: true,
+            max: Some(353.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope; outside it the background functions and the salinity multiplier are not the ones this calc states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(100000.0),
+            min_inclusive: true,
+            max: Some(12000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope in SI; 1-120 bara.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "salinity",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(0.12),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope; 0-120 g/kg solution.",
+        },
+    },
+];
+
+static COOLING_WATER_TRANSPORT_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "concentrated_seawater_at_the_top_of_the_envelope",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 353.0), ("P", 12000000.0), ("salinity", 0.12)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("viscosity", 0.0004920397757130859),
+            ("thermal_conductivity", 0.6567775584899569),
+            ("reference_water_density", 977.1394334889852),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "fresh_water_has_no_salinity_multiplier",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("salinity", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("viscosity", 0.0008900223669649679),
+            ("thermal_conductivity", 0.6065165774657686),
+            ("reference_water_density", 997.0480319717386),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "salinity_only_moves_the_viscosity_and_conductivity",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("salinity", 0.12)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("viscosity", 0.001183344723145717),
+            ("thermal_conductivity", 0.5895935225543016),
+            ("reference_water_density", 997.0480319717386),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.cooling_water_transport`.
+///
+/// Public and addressable directly, so a calc can hold `&COOLING_WATER_TRANSPORT_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static COOLING_WATER_TRANSPORT_SPEC: CalcSpec = CalcSpec {
+    id: "eos.cooling_water_transport",
+    checks: COOLING_WATER_TRANSPORT_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 288.15), ("P", 300000.0), ("salinity", 0.035)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("viscosity", 0.0012195634270031502),
+            ("thermal_conductivity", 0.5847257240165026),
+            ("reference_water_density", 999.1937750760102),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: COOLING_WATER_TRANSPORT_TESTS,
 };
 
 /// Registry entry for `eos.costald_molar_volume`.
@@ -11863,6 +12041,186 @@ pub static SCHWARTZENTRUBER_ALPHA_SPEC: CalcSpec = CalcSpec {
     tests: SCHWARTZENTRUBER_ALPHA_TESTS,
 };
 
+/// Registry entry for `eos.seawater_properties`.
+static SEAWATER_PROPERTIES_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(273.15),
+            min_inclusive: true,
+            max: Some(353.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope; outside it the correlation is not the one this calc states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(100000.0),
+            min_inclusive: true,
+            max: Some(12000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope in SI; 1-120 bara.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "salinity",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(0.12),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope; 0-120 g/kg solution.",
+        },
+    },
+];
+
+static SEAWATER_PROPERTIES_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "seawater_at_five_bara",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 500000.0), ("salinity", 0.035)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("saline_gibbs", 1.91679923769044),
+            ("gibbs", -73.041418993094),
+            ("enthalpy", 1804.8719215399644),
+            ("heat_capacity", 72.05114842680649),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "concentrated_seawater_outside_the_pressure_reference_range",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 353.0), ("P", 101325.0), ("salinity", 0.1)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("saline_gibbs", 271.79966408547165),
+            ("gibbs", -531.8464171962156),
+            ("enthalpy", 5301.895909753104),
+            ("heat_capacity", 67.44600011196422),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "zero_salinity_returns_the_saline_part_as_zero",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("salinity", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("saline_gibbs", 0.0),
+            ("gibbs", -82.16107633325088),
+            ("enthalpy", 1890.330623188308),
+            ("heat_capacity", 75.33803157784374),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.seawater_properties`.
+///
+/// Public and addressable directly, so a calc can hold `&SEAWATER_PROPERTIES_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SEAWATER_PROPERTIES_SPEC: CalcSpec = CalcSpec {
+    id: "eos.seawater_properties",
+    checks: SEAWATER_PROPERTIES_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 273.15), ("P", 101325.0), ("salinity", 0.03516504)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("saline_gibbs", -1.825717868222664),
+            ("gibbs", 0.0003009391245763561),
+            ("enthalpy", -3.587865835948684e-05),
+            ("heat_capacity", 71.8173969827609),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SEAWATER_PROPERTIES_TESTS,
+};
+
 /// Registry entry for `eos.siddiqi_lucas_diffusivity`.
 static SIDDIQI_LUCAS_DIFFUSIVITY_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
@@ -14356,6 +14714,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &CHUNG_CONDUCTIVITY_SPEC,
     &CHUNG_VISCOSITY_SPEC,
     &CO2_WATER_DIFFUSIVITY_SPEC,
+    &COOLING_WATER_TRANSPORT_SPEC,
     &COSTALD_MOLAR_VOLUME_SPEC,
     &CPA_WATER_CALORIC_ALPHA_SPEC,
     &DE_WAARD_MILLIAMS_CORROSION_SPEC,
@@ -14405,6 +14764,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &SCALE_PREDICTION_SPEC,
     &SCALE_SATURATION_RATIO_SPEC,
     &SCHWARTZENTRUBER_ALPHA_SPEC,
+    &SEAWATER_PROPERTIES_SPEC,
     &SIDDIQI_LUCAS_DIFFUSIVITY_SPEC,
     &SOLID_FUGACITY_SPEC,
     &SOREIDE_WHITSON_2026_AQUEOUS_KIJ_SPEC,

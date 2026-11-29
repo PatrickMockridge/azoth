@@ -92,6 +92,7 @@ from azoth.core.result import (
     Co2BrinePhaseEquilibriumResult,
     Co2PhaseResult,
     Co2WaterDiffusivityResult,
+    CoolingWaterTransportResult,
     CostaldMolarVolumeResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
@@ -212,6 +213,7 @@ from azoth.core.result import (
     ScaleRemediationAdvisorResult,
     ScaleSaturationRatioResult,
     SchwartzentruberAlphaResult,
+    SeawaterPropertiesResult,
     SiddiqiLucasDiffusivityResult,
     SolidFugacityResult,
     SoreideWhitson2026AqueousKijResult,
@@ -318,6 +320,7 @@ __all__ = [
     "co2_brine_phase_equilibrium",
     "co2_phase",
     "component",
+    "cooling_water_transport",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
     "critical_point",
@@ -397,6 +400,7 @@ __all__ = [
     "salt_precipitation",
     "saturate_with_water",
     "scale_saturation_ratio",
+    "seawater_properties",
     "siddiqi_lucas_diffusivity",
     "solid_fugacity",
     "soreide_whitson_phase",
@@ -583,9 +587,11 @@ _WILSON_ACTIVITY_COEFFICIENTS = "eos.wilson_activity_coefficients"
 _WILKE_CHANG_DIFFUSIVITY = "eos.wilke_chang_diffusivity"
 _HAYDUK_MINHAS_DIFFUSIVITY = "eos.hayduk_minhas_diffusivity"
 _SCHWARTZENTRUBER_ALPHA = "eos.schwartzentruber_alpha"
+_SEAWATER_PROPERTIES = "eos.seawater_properties"
 _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
 _CO2_WATER_DIFFUSIVITY = "eos.co2_water_diffusivity"
+_COOLING_WATER_TRANSPORT = "eos.cooling_water_transport"
 _PARACHOR_MIXTURE_SURFACE_TENSION = "eos.parachor_mixture_surface_tension"
 _PARACHOR_SURFACE_TENSION = "eos.parachor_surface_tension"
 _FIROZABADI_RAMLEY_INTERFACE_TENSION = "eos.firozabadi_ramley_interface_tension"
@@ -1142,6 +1148,30 @@ def sound_speed(components: list[str], T: Q, P: Q, z: list[float]) -> SoundSpeed
     """
     return resolve(_SOUND_SPEED)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z
+    )
+
+
+def seawater_properties(T: Q, P: Q, salinity: float) -> SeawaterPropertiesResult:
+    """The seawater Gibbs energy, enthalpy and heat capacity on the IAPWS-08 surface.
+
+    The saline Gibbs energy of IAPWS R13-08 Table 2 over the IF97 liquid-water
+    reference. ``salinity`` is Reference-Composition Salinity as a mass fraction,
+    kg/kg solution; the source's g/kg and bara are converted at the boundary.
+    ``within_pressure_reference_range`` marks the states where the saline pressure
+    derivatives are extrapolations; it does not refuse them.
+
+    Args:
+        T: absolute temperature, 273.15-353 K.
+        P: absolute pressure, 1e5-1.2e7 Pa.
+        salinity: Reference-Composition Salinity, kg/kg solution, 0-0.12.
+
+    Raises:
+        OutOfRangeError: outside the cooling envelope or for a non-finite input.
+
+    See :func:`azoth.eos.reference.seawater_properties`.
+    """
+    return resolve(_SEAWATER_PROPERTIES)(  # type: ignore[no-any-return]
+        T=T, P=P, salinity=salinity
     )
 
 
@@ -1943,6 +1973,29 @@ def co2_water_diffusivity(T: Q) -> Co2WaterDiffusivityResult:
     See :func:`azoth.eos.reference.co2_water_diffusivity`.
     """
     return resolve(_CO2_WATER_DIFFUSIVITY)(T=T)  # type: ignore[no-any-return]
+
+
+def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTransportResult:
+    """The cooling-water and seawater viscosity and thermal conductivity.
+
+    The pure-water reference is IF97 at the actual pressure; the salinity multiplier is
+    Sharqawy et al. (2010) and the conductivity increment is IAPWS G10-15. The density
+    is derived from the state, not supplied, so a state whose IF97 density leaves
+    900-1200 kg/m3 is refused.
+
+    Args:
+        T: absolute temperature, 273.15-353 K.
+        P: absolute pressure, 1e5-1.2e7 Pa.
+        salinity: Reference-Composition Salinity, kg/kg solution, 0-0.12.
+
+    Raises:
+        OutOfRangeError: outside the cooling envelope or for a non-finite input.
+
+    See :func:`azoth.eos.reference.cooling_water_transport`.
+    """
+    return resolve(_COOLING_WATER_TRANSPORT)(  # type: ignore[no-any-return]
+        T=T, P=P, salinity=salinity
+    )
 
 
 def parachor_mixture_surface_tension(

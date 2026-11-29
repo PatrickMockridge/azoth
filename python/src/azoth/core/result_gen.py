@@ -1147,6 +1147,25 @@ class Co2WaterDiffusivityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class CoolingWaterTransportResult(_HasWarnings):
+    """Result of ``eos.cooling_water_transport``."""
+
+    CALC_ID: ClassVar[str] = "eos.cooling_water_transport"
+
+    #: The dynamic viscosity of the solution.
+    viscosity: Q
+
+    #: The thermal conductivity of the solution.
+    thermal_conductivity: Q
+
+    #: The pure-water density IF97 answers at the state; the transport functions' density argument.
+    reference_water_density: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class CostaldMolarVolumeResult(_HasWarnings):
     """Result of ``eos.costald_molar_volume``."""
 
@@ -4054,6 +4073,31 @@ class SchwartzentruberAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SeawaterPropertiesResult(_HasWarnings):
+    """Result of ``eos.seawater_properties``."""
+
+    CALC_ID: ClassVar[str] = "eos.seawater_properties"
+
+    #: The saline part of the Gibbs energy. Zero at zero salinity.
+    saline_gibbs: Q
+
+    #: The total specific Gibbs energy, saline plus IF97 water, at `(0,0)`.
+    gibbs: Q
+
+    #: The specific enthalpy, `g - T*dg/dT`.
+    enthalpy: Q
+
+    #: The isobaric heat capacity, `-T*d2g/dT2`.
+    heat_capacity: Q
+
+    #: Whether the state is inside IAPWS-08's oceanographic pressure-reference range: zero salinity, or at most 313 K and 42 g/kg. False marks the saline pressure derivatives as extrapolations; it does not refuse the state.
+    within_pressure_reference_range: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]

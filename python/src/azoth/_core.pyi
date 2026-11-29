@@ -3096,6 +3096,13 @@ class Co2WaterDiffusivityResult:
     warnings: list[Warning]
 
 @final
+class CoolingWaterTransportResult:
+    viscosity: Qty
+    thermal_conductivity: Qty
+    reference_water_density: Qty
+    warnings: list[Warning]
+
+@final
 class CostaldMolarVolumeResult:
     v: Qty
     warnings: list[Warning]
@@ -4144,6 +4151,15 @@ class ScaleSaturationRatioResult:
 @final
 class SchwartzentruberAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class SeawaterPropertiesResult:
+    saline_gibbs: Qty
+    gibbs: Qty
+    enthalpy: Qty
+    heat_capacity: Qty
+    within_pressure_reference_range: bool
     warnings: list[Warning]
 
 @final
@@ -7968,6 +7984,7 @@ def co2_brine_phase_equilibrium(
 ) -> Co2BrinePhaseEquilibriumResult: ...
 def co2_phase(T: float, P: float) -> Co2PhaseResult: ...
 def co2_water_diffusivity(T: float) -> Co2WaterDiffusivityResult: ...
+def cooling_water_transport(T: float, P: float, salinity: float) -> CoolingWaterTransportResult: ...
 def costald_molar_volume(
     omega: float,
     Tc: float,
@@ -9018,6 +9035,7 @@ def schwartzentruber_alpha(
     p3: float,
     Tr: float,
 ) -> SchwartzentruberAlphaResult: ...
+def seawater_properties(T: float, P: float, salinity: float) -> SeawaterPropertiesResult: ...
 def siddiqi_lucas_diffusivity(
     form: str,
     VA: float,

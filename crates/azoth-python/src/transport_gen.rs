@@ -2630,6 +2630,61 @@ impl From<&azoth_eos::results::Co2WaterDiffusivityResult> for PyCo2WaterDiffusiv
         }
     }
 }
+/// Result of `eos.cooling_water_transport`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CoolingWaterTransportResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCoolingWaterTransportResult {
+    /// The dynamic viscosity of the solution.
+    #[pyo3(get)]
+    pub viscosity: PyQty,
+    /// The thermal conductivity of the solution.
+    #[pyo3(get)]
+    pub thermal_conductivity: PyQty,
+    /// The pure-water density IF97 answers at the state; the transport functions' density argument.
+    #[pyo3(get)]
+    pub reference_water_density: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCoolingWaterTransportResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CoolingWaterTransportResult(viscosity={:?}, thermal_conductivity={:?}, reference_water_density={:?}, {} warning(s))",
+            self.viscosity,
+            self.thermal_conductivity,
+            self.reference_water_density,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CoolingWaterTransportResult> for PyCoolingWaterTransportResult {
+    fn from(r: &azoth_eos::results::CoolingWaterTransportResult) -> Self {
+        Self {
+            viscosity: PyQty {
+                magnitude_si: r.viscosity.value,
+                unit: "Pa*s".to_string(),
+            },
+            thermal_conductivity: PyQty {
+                magnitude_si: r.thermal_conductivity.value,
+                unit: "W/(m*K)".to_string(),
+            },
+            reference_water_density: PyQty {
+                magnitude_si: r.reference_water_density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.costald_molar_volume`, transported.
 #[pyclass(
     frozen,
@@ -10003,6 +10058,74 @@ impl From<&azoth_eos::results::SchwartzentruberAlphaResult> for PySchwartzentrub
     fn from(r: &azoth_eos::results::SchwartzentruberAlphaResult) -> Self {
         Self {
             alpha: r.alpha,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.seawater_properties`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SeawaterPropertiesResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySeawaterPropertiesResult {
+    /// The saline part of the Gibbs energy. Zero at zero salinity.
+    #[pyo3(get)]
+    pub saline_gibbs: PyQty,
+    /// The total specific Gibbs energy, saline plus IF97 water, at `(0,0)`.
+    #[pyo3(get)]
+    pub gibbs: PyQty,
+    /// The specific enthalpy, `g - T*dg/dT`.
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// The isobaric heat capacity, `-T*d2g/dT2`.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// Whether the state is inside IAPWS-08's oceanographic pressure-reference range: zero salinity, or at most 313 K and 42 g/kg. False marks the saline pressure derivatives as extrapolations; it does not refuse the state.
+    #[pyo3(get)]
+    pub within_pressure_reference_range: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySeawaterPropertiesResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SeawaterPropertiesResult(saline_gibbs={:?}, gibbs={:?}, enthalpy={:?}, heat_capacity={:?}, within_pressure_reference_range={:?}, {} warning(s))",
+            self.saline_gibbs,
+            self.gibbs,
+            self.enthalpy,
+            self.heat_capacity,
+            self.within_pressure_reference_range,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SeawaterPropertiesResult> for PySeawaterPropertiesResult {
+    fn from(r: &azoth_eos::results::SeawaterPropertiesResult) -> Self {
+        Self {
+            saline_gibbs: PyQty {
+                magnitude_si: r.saline_gibbs.value,
+                unit: "J/mol".to_string(),
+            },
+            gibbs: PyQty {
+                magnitude_si: r.gibbs.value,
+                unit: "J/mol".to_string(),
+            },
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            within_pressure_reference_range: r.within_pressure_reference_range,
             warnings: transport(&r.warnings),
         }
     }
