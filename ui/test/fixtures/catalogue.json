@@ -1139,6 +1139,106 @@
     },
     {
       "assumptions": [
+        "the two critical volumes are the caller's, for the pair the interaction parameter is wanted for. They are taken at face value; this calc reads no databank.\n",
+        "the exponent `n` is the caller's; the two-argument form of the correlation fixes it at `3.0`, which is this calc's default when `exponent` is absent.\n",
+        "the correlation gives a single temperature-independent kij. The cubic whose mixing rule reads it is the caller's choice.\n"
+      ],
+      "available": true,
+      "equation": "kij = 1 - (2*sqrt(Vc1**(1/3)*Vc2**(1/3))/(Vc1**(1/3) + Vc2**(1/3)))**n",
+      "id": "eos.chueh_prausnitz_bip",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Critical volume of the first component.\n",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "Vc1",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the cube root and the denominator both read it; zero is not a critical volume and the source's `0.0` is a sentinel rather than a state\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m**3/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Critical volume of the second component.\n",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "Vc2",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the cube root and the denominator both read it; zero is not a critical volume and the source's `0.0` is a sentinel rather than a state\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m**3/mol",
+          "values": []
+        },
+        {
+          "default": 3.0,
+          "description": "The exponent `n` of the correlation. Absent means the source's two-argument form, `3.0`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "exponent",
+          "range": [],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Chueh-Prausnitz binary interaction parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The estimated binary interaction parameter. Zero for a pair of identical critical volumes.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "0fce0ed746a84c59c7f549ef87aca8704665f23cb3a1e8b2af46ba6f895153aa",
+        "rust_sha256": "b2818d739de20cebe4ba813063473c3f7cd64dbbff924c0d743b8fced7311ee9",
+        "spec_sha256": "b7105bea774408d3539fb42dea6f7744e1da77c5abffb252aca4900e2a4ff317",
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Chueh, P. L.; Prausnitz, J. M. (1967). \"Vapor-liquid equilibria at high pressures: calculation of partial molar volumes in nonpolar liquid mixtures.\" AIChE Journal 13(6), 1099-1107."
+      ],
+      "refusal": null,
+      "summary": "Chueh-Prausnitz binary interaction parameter. Use it to estimate a cubic's kij from two components' critical volumes.",
+      "worked_example": {
+        "Vc1": 0.000099,
+        "Vc2": 0.000432
+      }
+    },
+    {
+      "assumptions": [
         "the ideal-gas constant-volume heat capacity, molar mass, critical constants and correction factors are those of the gas whose conductivity is wanted. NOT CHECKED - they come from the caller.\n",
         "`Cv0` is the ideal-gas heat capacity at constant volume at `T`, i.e. `Cp0 - R`; the caller gets `Cp0` from `eos.ideal_gas_cp`.\n"
       ],
@@ -4251,6 +4351,119 @@
     },
     {
       "assumptions": [
+        "the heavy component is the non-methane one, and methane's critical volume is supplied beside the heavy component's. The source's own argument swap and its methane-name check are the caller's contract here, not inputs.\n",
+        "the heavy component's molar mass is the one read; a value at or below 86 g/mol takes the source's Chueh-Prausnitz fallback, which fixes its exponent at `3.0`. There is no caller exponent on this calc.\n",
+        "`86` is hexane's molar mass, the boundary the correlation is written about; 0.0289 and 0.0429 are the source's two coefficients.\n"
+      ],
+      "available": true,
+      "equation": "kij = 0.0289 + 0.0429*sqrt(MW - 86),  MW > 86 g/mol;  else the Chueh-Prausnitz correlation at n = 3.0",
+      "id": "eos.katz_firoozabadi_bip",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Molar mass of the heavy (non-methane) component. The correlation reads it in g/mol.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the correlation's `MW - 86` radicand and the fallback's component identity both read it; a non-positive molar mass is not a substance\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Critical volume of methane, for the fallback branch.\n",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "Vc_methane",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the fallback's cube root and denominator both read it\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m**3/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Critical volume of the heavy component, for the fallback branch.\n",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "Vc_heavy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the fallback's cube root and denominator both read it\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m**3/mol",
+          "values": []
+        }
+      ],
+      "name": "Katz-Firoozabadi methane-C7+ binary interaction parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The estimated methane-heavy binary interaction parameter.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "33c81db07227f319e11421929f42fc655462bdb4fa1d42fcd0559756fd279da5",
+        "rust_sha256": "25222d2212a25113daed41a02b606f882574966888febeb2456c3a51b7c85d19",
+        "spec_sha256": "01f925966b559057f99bd72db0b32f233a18fc9f161f4b97fce01bba8d258209",
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Katz, D. L.; Firoozabadi, A. (1978). \"Predicting phase behavior of condensate/crude-oil systems using methane interaction coefficients.\" Journal of Petroleum Technology, paper SPE-6721-PA."
+      ],
+      "refusal": null,
+      "summary": "Katz-Firoozabadi binary interaction parameter. Use it to estimate methane's kij with a heavy hydrocarbon from the heavy component's molar mass.",
+      "worked_example": {
+        "Vc_heavy": 0.0005109253496799218,
+        "Vc_methane": 0.000099,
+        "molar_mass": 0.14
+      }
+    },
+    {
+      "assumptions": [
         "the polynomial is a fit of limited range; it is zero for most hydrocarbons in the library, which carry only an ideal-gas heat capacity.\n",
         "this calc returns a pure-component property and says nothing about a mixture.\n"
       ],
@@ -5176,6 +5389,136 @@
         "mc4": 0.05,
         "mc5": 0.01,
         "omega": 0.1
+      }
+    },
+    {
+      "assumptions": [
+        "the pair is mercury and one hydrocarbon. The source's mercury identity test and its `isHydrocarbon` gate are caller preconditions here; the calc is not given the substances, only the heavy end's `Tb` and molar mass.\n",
+        "the hydrocarbon's category - paraffinic, naphthenic or aromatic - is the caller's. The source classifies it from the component's name; that name rule is a caller precondition, not an input to this calc.\n",
+        "**ineligibility is a returned value, not a refusal**: a pair with `MW <= 30.07 g/mol` or `Tb <= 0` answers `kij = 0.0` with `eligible = false`, the source's own gate. `0.0` is also a legitimate kij, so the boolean distinguishes the sentinel from a number.\n",
+        "the two cubic sets are the source's: `srk_twu` is the SRK-Twu coefficient set and `pr_mc` the PR-Mathias-Copeman set; they are not a choice of the cubic's alpha.\n"
+      ],
+      "available": true,
+      "equation": "kij = A*Tb + B*MW + C,  with (A, B, C) from the hydrocarbon type and the cubic set",
+      "id": "eos.mercury_hydrocarbon_bip",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Normal boiling point of the hydrocarbon. The source's eligibility gate is `> 0`.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "normal_boiling_point",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "the source's gate is `> 0`; zero is the ineligibility boundary and must remain returnable, while a negative boiling point is not a state\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Molar mass of the hydrocarbon. The source's eligibility gate is `> 30.07` g/mol, ethane's.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "a non-positive molar mass is not a substance, and the correlation's `MW` is read directly\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The hydrocarbon's category, which selects the coefficient row.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "hydrocarbon_type",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "paraffinic",
+            "naphthenic",
+            "aromatic"
+          ]
+        },
+        {
+          "default": null,
+          "description": "The coefficient set: SRK with Twu's alpha, or Peng-Robinson with Mathias-Copeman's.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "cubic",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "srk_twu",
+            "pr_mc"
+          ]
+        }
+      ],
+      "name": "Mercury-hydrocarbon binary interaction parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The estimated mercury-hydrocarbon interaction parameter. Zero when the pair is ineligible.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "Whether the pair satisfies the source's `MW > 30.07 g/mol` and `Tb > 0` gates. False makes `kij` the sentinel `0.0` rather than an estimate.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "eligible",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "44105f5ce9ac94b1461f14af3c8b5f7dae8a65073c4b6a30b51c4279b91f3032",
+        "rust_sha256": "a4943bdbbd3b89e2ca561af846cfdac3f0c0bd56d4f60dedbbc49ea8deecbd88",
+        "spec_sha256": "061325ed29cfd6e4c3ddc067ae4374104e7bf6633700535f8ad6e3c99e949511",
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "The mercury-solubility thesis, Eq. 7.2 and Table 7.3, as `BIPEstimator.estimateMercuryHydrocarbonKij`'s javadoc names them."
+      ],
+      "refusal": null,
+      "summary": "Mercury-hydrocarbon binary interaction parameter. Use it to estimate mercury's kij with a hydrocarbon from the hydrocarbon's normal boiling point and molar mass.",
+      "worked_example": {
+        "cubic": "srk_twu",
+        "hydrocarbon_type": "paraffinic",
+        "molar_mass": 0.14,
+        "normal_boiling_point": 444.67
       }
     },
     {
@@ -9340,6 +9683,198 @@
         "pc": 22089000.0,
         "tc": 647.3,
         "triple_point_temperature": 273.16
+      }
+    },
+    {
+      "assumptions": [
+        "the gas is one of the eight supported water-gas pairs: CO2, H2S, methane, nitrogen, hydrogen, ethane, propane and n-butane. The water half of the pair is implicit; the enum is the supported set.\n",
+        "the salinity is the caller's, in mol per kg of water. Zero is fresh water and is the value the four upstream reference conditions use at two of their four points.\n",
+        "the three outputs are the source's three methods: the kij, its first temperature derivative and its second. The derivatives are analytic, not finite differences; the case set and the kernel test check both against the source's own centered differences.\n",
+        "the eight-row table and the seven global constants are the published Burgoyne-Nielsen refit, transcribed from the source. The calc reads no databank and no component identity.\n"
+      ],
+      "available": true,
+      "equation": "kij = freshwater_kij(T) + (A0 + A1*Tr + A2*Tr**2)*S + (B0 + B1*Tr)*S**2,  Tr = T/Tc_gas",
+      "id": "eos.soreide_whitson_2026_aqueous_kij",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The gas half of the water-gas pair, one of the eight the refit supports.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "gas",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "co2",
+            "h2s",
+            "methane",
+            "nitrogen",
+            "hydrogen",
+            "ethane",
+            "propane",
+            "n_butane"
+          ]
+        },
+        {
+          "default": null,
+          "description": "Absolute temperature. The gas's critical temperature is the reduced temperature's denominator.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the source divides by `T` and evaluates `exp(-A/T)`; zero and below are not states\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Salt molality, in mol per kg of water. Zero is fresh water.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "salinity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "a molality cannot be negative; zero is fresh water and is a state the source's reference conditions use\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "mol/kg",
+          "values": []
+        }
+      ],
+      "name": "Soreide-Whitson 2026 aqueous gas-water interaction parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The aqueous gas-water interaction parameter.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The first temperature derivative, `dkij/dT`, analytic.\n",
+          "dimension": "per_temperature",
+          "kind": "quantity",
+          "name": "dkij_dt",
+          "optional": false,
+          "unit": "1/K",
+          "values": []
+        },
+        {
+          "description": "The second temperature derivative, `d2kij/dT2`, analytic.\n",
+          "dimension": "per_temperature_squared",
+          "kind": "quantity",
+          "name": "d2kij_dt2",
+          "optional": false,
+          "unit": "1/K**2",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "3074a8253613eb603383c5215d27b50b0eb830ed58e71d04ce82348c6f15d4ae",
+        "rust_sha256": "b89fee1a9f0d1ea9efde3aef1d1135e1b7ad9f0fdbe60865e9f078e71cd27fbc",
+        "spec_sha256": "ef96cfb0efa16e76362a07d448e2670b7ddd41026ef66994693f75de8b52392f",
+        "tests_active": 10,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Burgoyne-Nielsen (2026). Fluid Phase Equilibria 114824. DOI 10.1016/j.fluid.2026.114824, the coupled refit whose tagged procedure-1 coefficients the source carries.",
+        "Soreide, I.; Whitson, C. H. (1992). \"Peng-Robinson predictions for hydrocarbons, CO2, N2, and H2S with pure water and NaCl brine.\" Fluid Phase Equilibria 77, 217-240. The original parameterisation this refits."
+      ],
+      "refusal": null,
+      "summary": "Soreide-Whitson 2026 aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's kij and its two temperature derivatives.",
+      "worked_example": {
+        "T": 353.15,
+        "gas": "co2",
+        "salinity": 0.0
+      }
+    },
+    {
+      "assumptions": [
+        "the gas is one of the eight supported water-gas pairs: CO2, H2S, methane, nitrogen, hydrogen, ethane, propane and n-butane. The water half of the pair is implicit.\n",
+        "the value is the published constant for that pair. It does not depend on temperature, salinity or composition; those are the aqueous parameterisation's variables and belong to the other id.\n",
+        "every enum value is supported, so the source's unsupported-pair throw is unreachable here; a name outside the enum is refused at the boundary.\n"
+      ],
+      "available": true,
+      "equation": "kij = non_aqueous_kij(gas)",
+      "id": "eos.soreide_whitson_2026_non_aqueous_kij",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The gas half of the water-gas pair, one of the eight the refit supports.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "gas",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "co2",
+            "h2s",
+            "methane",
+            "nitrogen",
+            "hydrogen",
+            "ethane",
+            "propane",
+            "n_butane"
+          ]
+        }
+      ],
+      "name": "Soreide-Whitson 2026 non-aqueous gas-water interaction parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The published non-aqueous gas-water interaction parameter.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "7552f1c32a9c120acfeb6cacbe2703d21be47ca6a8d53db270a97462cc4b3cd3",
+        "rust_sha256": "f30629b7b05d751f9ee39705abe50e27a17d821f820a341fa19b9fd89979bb48",
+        "spec_sha256": "90f54a0b9531824a83e4d08c49fdf1f6b3c8a6f9cb27dd82709df6aa8e0419d0",
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Burgoyne-Nielsen (2026). Fluid Phase Equilibria 114824. DOI 10.1016/j.fluid.2026.114824, the source of the published non-aqueous constants."
+      ],
+      "refusal": null,
+      "summary": "Soreide-Whitson 2026 non-aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's published constant BIP.",
+      "worked_example": {
+        "gas": "co2"
       }
     },
     {

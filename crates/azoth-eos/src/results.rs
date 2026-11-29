@@ -6664,3 +6664,99 @@ impl CalcResult for BukacekWaterDewPointResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.chueh_prausnitz_bip`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ChuehPrausnitzBipResult {
+    /// The estimated binary interaction parameter. Dimensionless.
+    pub kij: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ChuehPrausnitzBipResult {
+    const CALC_ID: &'static str = "eos.chueh_prausnitz_bip";
+    const FIELDS: &'static [&'static str] = &["kij", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.katz_firoozabadi_bip`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct KatzFiroozabadiBipResult {
+    /// The estimated methane-heavy binary interaction parameter. Dimensionless.
+    pub kij: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for KatzFiroozabadiBipResult {
+    const CALC_ID: &'static str = "eos.katz_firoozabadi_bip";
+    const FIELDS: &'static [&'static str] = &["kij", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.mercury_hydrocarbon_bip`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MercuryHydrocarbonBipResult {
+    /// The estimated mercury-hydrocarbon interaction parameter. Dimensionless.
+    pub kij: f64,
+    /// Whether the pair satisfies the source's molar-mass and boiling-point gates.
+    pub eligible: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for MercuryHydrocarbonBipResult {
+    const CALC_ID: &'static str = "eos.mercury_hydrocarbon_bip";
+    const FIELDS: &'static [&'static str] = &["kij", "eligible", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.soreide_whitson_2026_aqueous_kij`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SoreideWhitson2026AqueousKijResult {
+    /// The aqueous gas-water interaction parameter. Dimensionless.
+    pub kij: f64,
+    /// `dkij/dT`. 1/K.
+    pub dkij_dt: f64,
+    /// `d2kij/dT2`. 1/K**2.
+    pub d2kij_dt2: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SoreideWhitson2026AqueousKijResult {
+    const CALC_ID: &'static str = "eos.soreide_whitson_2026_aqueous_kij";
+    const FIELDS: &'static [&'static str] = &["kij", "dkij_dt", "d2kij_dt2", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.soreide_whitson_2026_non_aqueous_kij`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SoreideWhitson2026NonAqueousKijResult {
+    /// The published non-aqueous gas-water interaction parameter. Dimensionless.
+    pub kij: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SoreideWhitson2026NonAqueousKijResult {
+    const CALC_ID: &'static str = "eos.soreide_whitson_2026_non_aqueous_kij";
+    const FIELDS: &'static [&'static str] = &["kij", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

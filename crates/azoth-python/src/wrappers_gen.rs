@@ -871,6 +871,28 @@ pub fn chapman_enskog_diffusivity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Chueh-Prausnitz binary interaction parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Vc1, Vc2, exponent))]
+#[pyo3(text_signature = "(Vc1, Vc2, exponent)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn chueh_prausnitz_bip(
+    py: Python<'_>,
+    Vc1: f64,
+    Vc2: f64,
+    exponent: Option<f64>,
+) -> PyResult<crate::transport_gen::PyChuehPrausnitzBipResult> {
+    azoth_eos::chueh_prausnitz_bip::chueh_prausnitz_bip(
+        cubic_meters_per_mole(Vc1),
+        cubic_meters_per_mole(Vc2),
+        exponent,
+    )
+    .map(|r| crate::transport_gen::PyChuehPrausnitzBipResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Gas thermal conductivity from the Chung correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -2063,6 +2085,28 @@ pub fn ideal_gas_cp(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Katz-Firoozabadi methane-C7+ binary interaction parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (molar_mass, Vc_methane, Vc_heavy))]
+#[pyo3(text_signature = "(molar_mass, Vc_methane, Vc_heavy)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn katz_firoozabadi_bip(
+    py: Python<'_>,
+    molar_mass: f64,
+    Vc_methane: f64,
+    Vc_heavy: f64,
+) -> PyResult<crate::transport_gen::PyKatzFiroozabadiBipResult> {
+    azoth_eos::katz_firoozabadi_bip::katz_firoozabadi_bip(
+        kilograms_per_mole(molar_mass),
+        cubic_meters_per_mole(Vc_methane),
+        cubic_meters_per_mole(Vc_heavy),
+    )
+    .map(|r| crate::transport_gen::PyKatzFiroozabadiBipResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Fugacity coefficients of a Kent-Eisenberg phase.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -2303,6 +2347,36 @@ pub fn matcop_prumr_new_alpha(
     azoth_eos::matcop_prumr_new_alpha::matcop_prumr_new_alpha(omega, mc1, mc2, mc3, mc4, mc5, Tr)
         .map(|r| crate::transport_gen::PyMatcopPrumrNewAlphaResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Mercury-hydrocarbon binary interaction parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (normal_boiling_point, molar_mass, hydrocarbon_type, cubic))]
+#[pyo3(text_signature = "(normal_boiling_point, molar_mass, hydrocarbon_type, cubic)")]
+pub fn mercury_hydrocarbon_bip(
+    py: Python<'_>,
+    normal_boiling_point: f64,
+    molar_mass: f64,
+    hydrocarbon_type: &str,
+    cubic: &str,
+) -> PyResult<crate::transport_gen::PyMercuryHydrocarbonBipResult> {
+    let hydrocarbon_type_parsed: azoth_eos::mercury_hydrocarbon_bip::HydrocarbonType =
+        hydrocarbon_type
+            .parse()
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let cubic_parsed: azoth_eos::mercury_hydrocarbon_bip::CubicSet = cubic
+        .parse()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::mercury_hydrocarbon_bip::mercury_hydrocarbon_bip(
+        kelvins(normal_boiling_point),
+        kilograms_per_mole(molar_mass),
+        hydrocarbon_type_parsed,
+        cubic_parsed,
+    )
+    .map(|r| crate::transport_gen::PyMercuryHydrocarbonBipResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Molar enthalpy and entropy of a mixture.
@@ -3930,6 +4004,51 @@ pub fn siddiqi_lucas_diffusivity(
         pascal_seconds(eta),
     )
     .map(|r| crate::transport_gen::PySiddiqiLucasDiffusivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Soreide-Whitson 2026 aqueous gas-water interaction parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (gas, T, salinity))]
+#[pyo3(text_signature = "(gas, T, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn soreide_whitson_2026_aqueous_kij(
+    py: Python<'_>,
+    gas: &str,
+    T: f64,
+    salinity: f64,
+) -> PyResult<crate::transport_gen::PySoreideWhitson2026AqueousKijResult> {
+    let gas_parsed: azoth_eos::soreide_whitson_2026_aqueous_kij::Gas = gas
+        .parse()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::soreide_whitson_2026_aqueous_kij::soreide_whitson_2026_aqueous_kij(
+        gas_parsed,
+        kelvins(T),
+        salinity,
+    )
+    .map(|r| crate::transport_gen::PySoreideWhitson2026AqueousKijResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Soreide-Whitson 2026 non-aqueous gas-water interaction parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (gas))]
+#[pyo3(text_signature = "(gas)")]
+pub fn soreide_whitson_2026_non_aqueous_kij(
+    py: Python<'_>,
+    gas: &str,
+) -> PyResult<crate::transport_gen::PySoreideWhitson2026NonAqueousKijResult> {
+    let gas_parsed: azoth_eos::soreide_whitson_2026_non_aqueous_kij::Gas = gas
+        .parse()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::soreide_whitson_2026_non_aqueous_kij::soreide_whitson_2026_non_aqueous_kij(
+        gas_parsed,
+    )
+    .map(|r| crate::transport_gen::PySoreideWhitson2026NonAqueousKijResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

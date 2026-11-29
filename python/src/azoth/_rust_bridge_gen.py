@@ -67,6 +67,7 @@ from azoth.core.result import (
     ChemicalEquilibriumResult,
     ChemicalWarningRow,
     ChokedFlowAreaResult,
+    ChuehPrausnitzBipResult,
     ChungConductivityResult,
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
@@ -240,6 +241,7 @@ from azoth.core.result import (
     InterfacePropertiesResult,
     Iso6976Result,
     JetFireResult,
+    KatzFiroozabadiBipResult,
     KComponent,
     KentEisenbergPhaseResult,
     KFactorsResult,
@@ -272,6 +274,7 @@ from azoth.core.result import (
     MatcopPrumrAlphaResult,
     MatcopPrumrNewAlphaResult,
     MdmtResult,
+    MercuryHydrocarbonBipResult,
     MineralEquilibriumRow,
     MinimalCutSet,
     MixerResult,
@@ -456,6 +459,8 @@ from azoth.core.result import (
     SilIssue,
     SilVerificationResult,
     SolidFugacityResult,
+    SoreideWhitson2026AqueousKijResult,
+    SoreideWhitson2026NonAqueousKijResult,
     SoreideWhitsonAlphaResult,
     SoreideWhitsonPhaseResult,
     SoundSpeedResult,
@@ -646,6 +651,7 @@ __all__ = [
     "check_valve_leak_relief",
     "chemical_equilibrium",
     "choked_flow_area",
+    "chueh_prausnitz_bip",
     "chung_conductivity",
     "chung_viscosity",
     "closed_loop_deposition_solver",
@@ -769,6 +775,7 @@ __all__ = [
     "interface_properties",
     "iso6976",
     "jet_fire",
+    "katz_firoozabadi_bip",
     "kent_eisenberg_phase",
     "kinetic_rate_law",
     "kinetics",
@@ -792,6 +799,7 @@ __all__ = [
     "matcop_prumr_alpha",
     "matcop_prumr_new_alpha",
     "mdmt",
+    "mercury_hydrocarbon_bip",
     "mixer",
     "mmp",
     "molar_enthalpy_entropy",
@@ -922,6 +930,8 @@ __all__ = [
     "siddiqi_lucas_diffusivity",
     "sil_verification",
     "solid_fugacity",
+    "soreide_whitson_2026_aqueous_kij",
+    "soreide_whitson_2026_non_aqueous_kij",
     "soreide_whitson_alpha",
     "soreide_whitson_phase",
     "sound_speed",
@@ -1690,6 +1700,20 @@ def chapman_enskog_diffusivity(MA: Q, MB: Q, sigma: Q, eps: Q, T: Q, P: Q) -> Ch
     )
     return ChapmanEnskogDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def chueh_prausnitz_bip(Vc1: Q, Vc2: Q, exponent: float | None=None) -> ChuehPrausnitzBipResult:
+    """``eos.chueh_prausnitz_bip``, computed in Rust."""
+    spec = _spec_for("eos.chueh_prausnitz_bip")
+    result = _core.chueh_prausnitz_bip(
+        input_to_si(spec, "Vc1", Vc1),
+        input_to_si(spec, "Vc2", Vc2),
+        None if exponent is None else exponent,
+    )
+    return ChuehPrausnitzBipResult(
+        kij=result.kij,
         warnings=_warnings(result.warnings),
     )
 
@@ -2939,6 +2963,20 @@ def interface_properties(components: list[str], eos: str, influence_parameters: 
     )
 
 
+def katz_firoozabadi_bip(molar_mass: Q, Vc_methane: Q, Vc_heavy: Q) -> KatzFiroozabadiBipResult:
+    """``eos.katz_firoozabadi_bip``, computed in Rust."""
+    spec = _spec_for("eos.katz_firoozabadi_bip")
+    result = _core.katz_firoozabadi_bip(
+        input_to_si(spec, "molar_mass", molar_mass),
+        input_to_si(spec, "Vc_methane", Vc_methane),
+        input_to_si(spec, "Vc_heavy", Vc_heavy),
+    )
+    return KatzFiroozabadiBipResult(
+        kij=result.kij,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def kent_eisenberg_phase(components: Sequence[str], T: Q, P: Q, x: Sequence[float]) -> KentEisenbergPhaseResult:
     """``eos.kent_eisenberg_phase``, computed in Rust."""
     spec = _models_gen.model("eos.kent_eisenberg_phase")
@@ -3123,6 +3161,22 @@ def matcop_prumr_new_alpha(omega: float, mc1: float, mc2: float, mc3: float, mc4
     )
     return MatcopPrumrNewAlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def mercury_hydrocarbon_bip(normal_boiling_point: Q, molar_mass: Q, hydrocarbon_type: str, cubic: str) -> MercuryHydrocarbonBipResult:
+    """``eos.mercury_hydrocarbon_bip``, computed in Rust."""
+    spec = _spec_for("eos.mercury_hydrocarbon_bip")
+    result = _core.mercury_hydrocarbon_bip(
+        input_to_si(spec, "normal_boiling_point", normal_boiling_point),
+        input_to_si(spec, "molar_mass", molar_mass),
+        hydrocarbon_type,
+        cubic,
+    )
+    return MercuryHydrocarbonBipResult(
+        kij=result.kij,
+        eligible=result.eligible,
         warnings=_warnings(result.warnings),
     )
 
@@ -4431,6 +4485,33 @@ def solid_fugacity(heat_of_fusion: Q, triple_point_temperature: Q, delta_cp_sl: 
     )
     return SolidFugacityResult(
         fugacity_coefficient=result.fugacity_coefficient,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def soreide_whitson_2026_aqueous_kij(gas: str, T: Q, salinity: float) -> SoreideWhitson2026AqueousKijResult:
+    """``eos.soreide_whitson_2026_aqueous_kij``, computed in Rust."""
+    spec = _spec_for("eos.soreide_whitson_2026_aqueous_kij")
+    result = _core.soreide_whitson_2026_aqueous_kij(
+        gas,
+        input_to_si(spec, "T", T),
+        _si(spec, "salinity", salinity),
+    )
+    return SoreideWhitson2026AqueousKijResult(
+        kij=result.kij,
+        dkij_dt=from_si(result.dkij_dt.magnitude_si, result.dkij_dt.unit),
+        d2kij_dt2=from_si(result.d2kij_dt2.magnitude_si, result.d2kij_dt2.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def soreide_whitson_2026_non_aqueous_kij(gas: str) -> SoreideWhitson2026NonAqueousKijResult:
+    """``eos.soreide_whitson_2026_non_aqueous_kij``, computed in Rust."""
+    result = _core.soreide_whitson_2026_non_aqueous_kij(
+        gas,
+    )
+    return SoreideWhitson2026NonAqueousKijResult(
+        kij=result.kij,
         warnings=_warnings(result.warnings),
     )
 

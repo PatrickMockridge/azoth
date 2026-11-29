@@ -588,21 +588,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.mixing_rules.port"
-tier = 1
-title = "Mixing rules"
-state = "port"
-loc = 751
-deps = 3
-capture = ""
-new_solver = false
-size = "M"
-classes = [
-    "BIPEstimator",
-    "SoreideWhitson2026ParameterSet",
-]
-
-[[package]]
 id = "tier1.petroleum_fraction_characterisation.port"
 tier = 1
 title = "Petroleum-fraction characterisation"

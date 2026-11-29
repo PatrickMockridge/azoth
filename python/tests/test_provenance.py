@@ -197,8 +197,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # permeability table; 399: the CVD material balance; 400: the gas-density consistency;
     # 401: the separator path; 402: the transient drift-flux pipe. The EOS block also
     # carries the GERG and caloric CPA water alpha terms and the two Bukacek water
-    # calculations.
-    assert len(registered) == 406
+    # calculations. 403-407: the Chueh-Prausnitz and Katz-Firoozabadi BIPs, the
+    # mercury-hydrocarbon BIP, and the two Soreide-Whitson 2026 gas-water parameters.
+    assert len(registered) == 411
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

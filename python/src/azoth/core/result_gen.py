@@ -999,6 +999,19 @@ class ChapmanEnskogDiffusivityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class ChuehPrausnitzBipResult(_HasWarnings):
+    """Result of ``eos.chueh_prausnitz_bip``."""
+
+    CALC_ID: ClassVar[str] = "eos.chueh_prausnitz_bip"
+
+    #: The estimated binary interaction parameter. Zero for a pair of identical critical volumes.
+    kij: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ChungConductivityResult(_HasWarnings):
     """Result of ``eos.chung_conductivity``."""
 
@@ -2363,6 +2376,19 @@ class InterfacePropertiesResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class KatzFiroozabadiBipResult(_HasWarnings):
+    """Result of ``eos.katz_firoozabadi_bip``."""
+
+    CALC_ID: ClassVar[str] = "eos.katz_firoozabadi_bip"
+
+    #: The estimated methane-heavy binary interaction parameter.
+    kij: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class KentEisenbergPhaseResult(_HasWarnings):
     """Result of ``eos.kent_eisenberg_phase``."""
 
@@ -2506,6 +2532,22 @@ class MatcopPrumrNewAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryHydrocarbonBipResult(_HasWarnings):
+    """Result of ``eos.mercury_hydrocarbon_bip``."""
+
+    CALC_ID: ClassVar[str] = "eos.mercury_hydrocarbon_bip"
+
+    #: The estimated mercury-hydrocarbon interaction parameter. Zero when the pair is ineligible.
+    kij: float
+
+    #: Whether the pair satisfies the source's `MW > 30.07 g/mol` and `Tb > 0` gates. False makes `kij` the sentinel `0.0` rather than an estimate.
+    eligible: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -4038,6 +4080,38 @@ class SolidFugacityResult(_HasWarnings):
 
     #: The solid's fugacity coefficient for this component, `f_i^solid/(P x_i)`, which is `phi_liq exp(...)` because the `x` cancels.
     fugacity_coefficient: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SoreideWhitson2026AqueousKijResult(_HasWarnings):
+    """Result of ``eos.soreide_whitson_2026_aqueous_kij``."""
+
+    CALC_ID: ClassVar[str] = "eos.soreide_whitson_2026_aqueous_kij"
+
+    #: The aqueous gas-water interaction parameter.
+    kij: float
+
+    #: The first temperature derivative, `dkij/dT`, analytic.
+    dkij_dt: Q
+
+    #: The second temperature derivative, `d2kij/dT2`, analytic.
+    d2kij_dt2: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SoreideWhitson2026NonAqueousKijResult(_HasWarnings):
+    """Result of ``eos.soreide_whitson_2026_non_aqueous_kij``."""
+
+    CALC_ID: ClassVar[str] = "eos.soreide_whitson_2026_non_aqueous_kij"
+
+    #: The published non-aqueous gas-water interaction parameter.
+    kij: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]

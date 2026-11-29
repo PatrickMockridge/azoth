@@ -492,6 +492,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "mass_criterion_met",
         "fire_rate_configured",
         "fire_rate_criterion_met",
+        # `mercury_hydrocarbon_bip`'s eligibility flag, a boolean with no slot in
+        # `TestCase`. The calc's own test asserts it from the inputs' `MW > 30.07` and
+        # `Tb > 0` gates, and `test_cross_impl` compares it on both results.
+        "eligible",
     }
 )
 
@@ -791,7 +795,7 @@ def emit_rust(specs: list[dict[str, Any]], source_files: list[str], namespace: s
         inputs = spec["inputs"]
 
         checks: list[str] = []
-        for check in spec["valid_range"]:
+        for check in spec.get("valid_range", []):
             on_input = check["quantity"] in inputs
             checks.append("        SpecCheck {\n")
             checks.append(f"            on_input: {str(on_input).lower()},\n")
@@ -953,7 +957,7 @@ CALCS: Final[tuple[dict[str, Any], ...]] = (
         out.append(f'        "source": {spec["source"]!r},\n')
         out.append(f'        "inputs": { {k: dict(v) for k, v in spec["inputs"].items()}!r},\n')
         out.append(f'        "outputs": { {k: dict(v) for k, v in spec["outputs"].items()}!r},\n')
-        out.append(f'        "valid_range": {spec["valid_range"]!r},\n')
+        out.append(f'        "valid_range": {spec.get("valid_range", [])!r},\n')
         out.append(f'        "assumptions": {spec["assumptions"]!r},\n')
         out.append(f'        "references": {spec["references"]!r},\n')
         out.append(f'        "solver": {spec.get("solver")!r},\n')

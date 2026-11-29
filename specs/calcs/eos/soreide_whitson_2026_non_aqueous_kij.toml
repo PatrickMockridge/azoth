@@ -1,0 +1,121 @@
+id = "eos.soreide_whitson_2026_non_aqueous_kij"
+name = "Soreide-Whitson 2026 non-aqueous gas-water interaction parameter"
+summary = "Soreide-Whitson 2026 non-aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's published constant BIP."
+equation = "kij = non_aqueous_kij(gas)"
+latex = '''k_{ij} = k^{\mathrm{non\text{-}aqueous}}_{g}'''
+assumptions = ["the gas is one of the eight supported water-gas pairs: CO2, H2S, methane, nitrogen, hydrogen, ethane, propane and n-butane. The water half of the pair is implicit.\n", "the value is the published constant for that pair. It does not depend on temperature, salinity or composition; those are the aqueous parameterisation's variables and belong to the other id.\n", "every enum value is supported, so the source's unsupported-pair throw is unreachable here; a name outside the enum is refused at the boundary.\n"]
+notes = ["the eight constants are the last column of the source's `Gas` enum: `CO2 0.1896`, `H2S 0.1610`, `methane 0.4850`, `nitrogen 0.4778`, `hydrogen 0.4680`, `ethane 0.4920`, `propane 0.5525`, `n-butane 0.5091`.\n", "the source's `supportsWaterGasPair` answers false for `n-pentane`/water and for `methane`/ethane; the capture prints both. The enum is the supported set, so neither is an input path here.\n", "`nonAqueousKij` takes the two component names and returns the gas's constant once the pair is routed; this calc states the routing as the enum boundary."]
+references = ["Burgoyne-Nielsen (2026). Fluid Phase Equilibria 114824. DOI 10.1016/j.fluid.2026.114824, the source of the published non-aqueous constants.", "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/mixingrule/SoreideWhitson2026ParameterSet.nonAqueousKij` is the port source.", "`validation/neqsim/captures/soreide_whitson_2026_probe.tsv` - the eight constants and the two unsupported pairs."]
+[source]
+standard = "Burgoyne-Nielsen (2026), the Soreide-Whitson parameter set"
+edition = "The published non-aqueous gas-water constants. Fluid Phase Equilibria 114824"
+doi = "10.1016/j.fluid.2026.114824"
+
+[source.neqsim]
+class = "SoreideWhitson2026ParameterSet"
+members = ["SoreideWhitson2026ParameterSet.nonAqueousKij"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.gas]
+type = "enum"
+values = ["co2", "h2s", "methane", "nitrogen", "hydrogen", "ethane", "propane", "n_butane"]
+description = "The gas half of the water-gas pair, one of the eight the refit supports.\n"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "The published non-aqueous gas-water interaction parameter.\n"
+[worked_example]
+source = "validation/neqsim/captures/soreide_whitson_2026_probe.tsv, `non_aqueous.CO2.kij`"
+derivation = """\
+    The published CO2 constant is `0.1896`; the non-aqueous value is a table lookup and
+    does not read a temperature or a salinity.
+    """
+tolerance = 1e-15
+[worked_example.inputs]
+gas = "co2"
+[worked_example.expected]
+kij = 0.1896
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SoreideWhitson2026ParameterSet.nonAqueousKij"
+
+[implementations]
+python = "azoth.eos.soreide_whitson_2026_non_aqueous_kij"
+rust = "azoth_eos::soreide_whitson_2026_non_aqueous_kij"
+[[tests]]
+id = "co2_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "h2s_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.H2S.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "h2s"
+[tests.expected]
+kij = 0.1610
+[[tests]]
+id = "methane_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.methane.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "methane"
+[tests.expected]
+kij = 0.4850
+[[tests]]
+id = "nitrogen_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.nitrogen.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "nitrogen"
+[tests.expected]
+kij = 0.4778
+[[tests]]
+id = "hydrogen_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.hydrogen.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "hydrogen"
+[tests.expected]
+kij = 0.4680
+[[tests]]
+id = "ethane_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.ethane.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "ethane"
+[tests.expected]
+kij = 0.4920
+[[tests]]
+id = "propane_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.propane.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "propane"
+[tests.expected]
+kij = 0.5525
+[[tests]]
+id = "n_butane_constant"
+type = "reference"
+status = "active"
+source = "The capture's `non_aqueous.n-butane.kij`.\n"
+tolerance = 1e-15
+[tests.inputs]
+gas = "n_butane"
+[tests.expected]
+kij = 0.5091

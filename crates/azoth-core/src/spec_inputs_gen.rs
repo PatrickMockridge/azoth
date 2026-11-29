@@ -35,6 +35,7 @@
 //!   - specs/models/eos/capillary_dew_point.toml
 //!   - specs/models/eos/cdft_surface_tension.toml
 //!   - specs/calcs/eos/chapman_enskog_diffusivity.toml
+//!   - specs/calcs/eos/chueh_prausnitz_bip.toml
 //!   - specs/calcs/eos/chung_conductivity.toml
 //!   - specs/calcs/eos/chung_viscosity.toml
 //!   - specs/models/eos/closed_loop_deposition_solver.toml
@@ -91,6 +92,7 @@
 //!   - specs/calcs/eos/iapws_saturation_pressure.toml
 //!   - specs/calcs/eos/ideal_gas_cp.toml
 //!   - specs/models/eos/interface_properties.toml
+//!   - specs/calcs/eos/katz_firoozabadi_bip.toml
 //!   - specs/models/eos/kent_eisenberg_phase.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
@@ -102,6 +104,7 @@
 //!   - specs/calcs/eos/matcop_pr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_new_alpha.toml
+//!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/calcs/eos/mollerup_alpha.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
@@ -161,6 +164,8 @@
 //!   - specs/calcs/eos/schwartzentruber_alpha.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
+//!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
+//!   - specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_alpha.toml
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
@@ -771,6 +776,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.chapman_enskog_diffusivity", "P", "pressure"),
+    ("eos.chueh_prausnitz_bip", "Vc1", "molar_volume"),
+    ("eos.chueh_prausnitz_bip", "Vc2", "molar_volume"),
+    ("eos.chueh_prausnitz_bip", "exponent", "dimensionless"),
     ("eos.chung_conductivity", "Cv0", "molar_heat_capacity"),
     ("eos.chung_conductivity", "M", "molar_mass"),
     ("eos.chung_conductivity", "omega", "dimensionless"),
@@ -1443,6 +1451,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.interface_properties", "T", "thermodynamic_temperature"),
     ("eos.interface_properties", "P", "pressure"),
     ("eos.interface_properties", "z", "dimensionless"),
+    ("eos.katz_firoozabadi_bip", "molar_mass", "molar_mass"),
+    ("eos.katz_firoozabadi_bip", "Vc_methane", "molar_volume"),
+    ("eos.katz_firoozabadi_bip", "Vc_heavy", "molar_volume"),
     ("eos.kent_eisenberg_phase", "T", "thermodynamic_temperature"),
     ("eos.kent_eisenberg_phase", "P", "pressure"),
     ("eos.kent_eisenberg_phase", "x", "dimensionless"),
@@ -1553,6 +1564,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.matcop_prumr_new_alpha", "mc4", "dimensionless"),
     ("eos.matcop_prumr_new_alpha", "mc5", "dimensionless"),
     ("eos.matcop_prumr_new_alpha", "Tr", "dimensionless"),
+    (
+        "eos.mercury_hydrocarbon_bip",
+        "normal_boiling_point",
+        "thermodynamic_temperature",
+    ),
+    ("eos.mercury_hydrocarbon_bip", "molar_mass", "molar_mass"),
     (
         "eos.molar_enthalpy_entropy",
         "T",
@@ -2197,6 +2214,16 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.solid_fugacity", "omega", "dimensionless"),
     ("eos.solid_fugacity", "T", "thermodynamic_temperature"),
     ("eos.solid_fugacity", "P", "pressure"),
+    (
+        "eos.soreide_whitson_2026_aqueous_kij",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.soreide_whitson_2026_aqueous_kij",
+        "salinity",
+        "molality",
+    ),
     ("eos.soreide_whitson_alpha", "salinity", "dimensionless"),
     ("eos.soreide_whitson_alpha", "Tr", "dimensionless"),
     (
