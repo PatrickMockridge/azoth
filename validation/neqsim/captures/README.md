@@ -80,6 +80,23 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar neqsim.thermo.mixingrule.SoreideWhitson2026ParameterSetProbe > captures/soreide_whitson_2026_probe.tsv
 ```
 
+**`TwuCoonProbe` is the two SRK Twu-Coon systems.** It prints, for
+`SystemSrkTwuCoonParamEos` and `SystemSrkTwuCoonStatoilEos`, the term each component
+actually gets, its `attractiveTermNumber` and `TwuCoon1..3`, and the two phases a TP
+flash produces at their own compositions. The grid pins the three facts the class names
+hide: term 12 gives every component `AttractiveTermTwuCoonParam`; term 18 gives
+`AttractiveTermTwuCoonStatoil` to **mercury alone** and `AttractiveTermSrk` to
+everything else, so a mercury-free Statoil fluid is the plain `SystemSrkEos` block
+printed beside it; and methanol's `0,0,0` triple is `alpha = 1`, not an absent set. The
+derivative block prints `alpha`, `diffalphaT` and `diffdiffalphaT` on a temperature
+grid, which is the check on the alpha term's `psi` and `psi_t`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TwuCoonProbe.java
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TwuCoonProbe > captures/twu_coon_probe.tsv
+```
+
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
 argument it prints the default pair - Parachor for gas/oil and gas/aqueous, Firozabadi-Ramley
 for liquid/liquid - and calls both calculators directly on the same states. The `solvers`

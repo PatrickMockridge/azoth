@@ -625,28 +625,46 @@ disposition = "dropped"
 reason = "empty-upstream: zero over all 348 rows kept"
 [[upstreams.files.columns]]
 name = "TwuCoon1"
-disposition = "vendored"
+disposition = "used"
 as = "twucoon1"
 unit = "dimensionless"
 reason = """\
-    not-ported: the Twu alpha function; NeqSim's `SystemSrkTwuCoonEos` and \
-    `AttractiveTermTwuCoonStatoil`"""
+    used: `Entry::twucoon`, the `TwuCoon1..3` triple as `(a, b, c)` of \
+    `alpha = Tr**(c*(b-1)) exp(a(1 - Tr**(b*c)))`, read by \
+    `eos.srk_twucoon_param_phase` and `eos.srk_twucoon_statoil_phase` through \
+    `Alpha::TwuCoonParam` and `Alpha::TwuCoonStatoil`. **The Statoil model gives the term \
+    to mercury alone**, which is the only component `ComponentEos.selectAttractiveTerm` \
+    case 18 gives `AttractiveTermTwuCoonStatoil`; every other component is Soave, so a \
+    mercury-free fluid is plain SRK. 205 of the 349 rows carry `0, 0, 0`, and that is \
+    `alpha = 1` rather than an absent set."""
 [[upstreams.files.columns]]
 name = "TwuCoon2"
-disposition = "vendored"
+disposition = "used"
 as = "twucoon2"
 unit = "dimensionless"
 reason = """\
-    not-ported: the Twu alpha function; NeqSim's `SystemSrkTwuCoonEos` and \
-    `AttractiveTermTwuCoonStatoil`"""
+    used: `Entry::twucoon`, the `TwuCoon1..3` triple as `(a, b, c)` of \
+    `alpha = Tr**(c*(b-1)) exp(a(1 - Tr**(b*c)))`, read by \
+    `eos.srk_twucoon_param_phase` and `eos.srk_twucoon_statoil_phase` through \
+    `Alpha::TwuCoonParam` and `Alpha::TwuCoonStatoil`. **The Statoil model gives the term \
+    to mercury alone**, which is the only component `ComponentEos.selectAttractiveTerm` \
+    case 18 gives `AttractiveTermTwuCoonStatoil`; every other component is Soave, so a \
+    mercury-free fluid is plain SRK. 205 of the 349 rows carry `0, 0, 0`, and that is \
+    `alpha = 1` rather than an absent set."""
 [[upstreams.files.columns]]
 name = "TwuCoon3"
-disposition = "vendored"
+disposition = "used"
 as = "twucoon3"
 unit = "dimensionless"
 reason = """\
-    not-ported: the Twu alpha function; NeqSim's `SystemSrkTwuCoonEos` and \
-    `AttractiveTermTwuCoonStatoil`"""
+    used: `Entry::twucoon`, the `TwuCoon1..3` triple as `(a, b, c)` of \
+    `alpha = Tr**(c*(b-1)) exp(a(1 - Tr**(b*c)))`, read by \
+    `eos.srk_twucoon_param_phase` and `eos.srk_twucoon_statoil_phase` through \
+    `Alpha::TwuCoonParam` and `Alpha::TwuCoonStatoil`. **The Statoil model gives the term \
+    to mercury alone**, which is the only component `ComponentEos.selectAttractiveTerm` \
+    case 18 gives `AttractiveTermTwuCoonStatoil`; every other component is Soave, so a \
+    mercury-free fluid is plain SRK. 205 of the 349 rows carry `0, 0, 0`, and that is \
+    `alpha = 1` rather than an absent set."""
 [[upstreams.files.columns]]
 name = "associationsites"
 disposition = "used"

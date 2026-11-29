@@ -192,6 +192,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySrkDepartureResult>()?;
     m.add_class::<crate::transport_gen::PySrkKappaResult>()?;
     m.add_class::<crate::transport_gen::PySrkPenelouxShiftResult>()?;
+    m.add_class::<crate::transport_gen::PySrkTwucoonParamPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkTwucoonStatoilPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkZFactorResult>()?;
     m.add_class::<crate::transport_gen::PyStabilityTestResult>()?;
     m.add_class::<crate::transport_gen::PyStreamScaleAnalyzerResult>()?;
@@ -1004,6 +1006,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_kappa, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::srk_peneloux_shift,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_twucoon_param_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_twucoon_statoil_phase,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_z_factor, m)?)?;

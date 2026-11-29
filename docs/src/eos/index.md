@@ -179,6 +179,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_twucoon_param_phase`](./srk_twucoon_param_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonParamEos` |
+| [`eos.srk_twucoon_statoil_phase`](./srk_twucoon_statoil_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonStatoilEos` |
 | [`eos.stability_test`](./stability_test.md) | `tangent_plane_stability` | Michelsen, M. L. (1982), "The isothermal flash problem. Part I. Stability" |
 | [`eos.stream_scale_analyzer`](./stream_scale_analyzer.md) | `direct composition` | NeqSim master `StreamScaleAnalyzer` |
 | [`eos.surf_cooldown`](./surf_cooldown.md) | `direct composition` | NeqSim master `SurfCooldownAnalyzer` |

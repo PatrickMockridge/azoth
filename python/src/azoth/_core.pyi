@@ -4220,6 +4220,18 @@ class SrkPenelouxShiftResult:
     warnings: list[Warning]
 
 @final
+class SrkTwucoonParamPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    warnings: list[Warning]
+
+@final
+class SrkTwucoonStatoilPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    warnings: list[Warning]
+
+@final
 class SrkZFactorResult:
     z_min: float
     z_max: float
@@ -9063,6 +9075,20 @@ def srk_peneloux_shift(
     Pc: float,
     z_ra: float | None = None,
 ) -> SrkPenelouxShiftResult: ...
+def srk_twucoon_param_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkTwucoonParamPhaseResult: ...
+def srk_twucoon_statoil_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkTwucoonStatoilPhaseResult: ...
 def srk_z_factor(a_reduced: float, b_reduced: float) -> SrkZFactorResult: ...
 def stability_test(
     Tc: list[float],

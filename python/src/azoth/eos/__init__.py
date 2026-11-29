@@ -224,6 +224,8 @@ from azoth.core.result import (
     SrkDepartureResult,
     SrkKappaResult,
     SrkPenelouxShiftResult,
+    SrkTwucoonParamPhaseResult,
+    SrkTwucoonStatoilPhaseResult,
     SrkZFactorResult,
     StabilityTestResult,
     StreamScaleAnalyzerResult,
@@ -404,6 +406,8 @@ __all__ = [
     "srk_departure",
     "srk_kappa",
     "srk_peneloux_shift",
+    "srk_twucoon_param_phase",
+    "srk_twucoon_statoil_phase",
     "srk_z_factor",
     "stability_test",
     "th_flash",
@@ -492,6 +496,8 @@ _TP_FLASH_SAFT = "eos.tp_flash_saft"
 _PR_CPA_PHASE = "eos.pr_cpa_phase"
 _UMR_CPA_PHASE = "eos.umr_cpa_phase"
 _SOREIDE_WHITSON_PHASE = "eos.soreide_whitson_phase"
+_SRK_TWUCOON_PARAM_PHASE = "eos.srk_twucoon_param_phase"
+_SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
 _CO2_BRINE_PHASE_EQUILIBRIUM = "eos.co2_brine_phase_equilibrium"
 _SATURATE_WITH_WATER = "eos.saturate_with_water"
@@ -5329,6 +5335,72 @@ def soreide_whitson_phase(
         P=P,
         x=x,
         salinity=salinity,
+        compressed_phase=compressed_phase,
+    )
+
+
+def srk_twucoon_param_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkTwucoonParamPhaseResult:
+    """One SRK Twu-Coon parameter phase's state at a temperature, pressure and composition.
+
+    Soave-Redlich-Kwong with the classic ``KIJSRK`` matrix and ``attractiveTermNumber = 12``,
+    which is NeqSim's ``SystemSrkTwuCoonParamEos``. Every component takes
+    ``AttractiveTermTwuCoonParam`` with its own ``TwuCoon1..3`` triple; a zero triple is the
+    value ``alpha = 1``, not an absent set.
+
+    **There is no flash.** The caller supplies the phase composition and the root.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or no volume root exists above
+            the mixture's covolume.
+        InvalidInputError: if ``x`` is not a composition, a name is not in the databank, an
+            ion is named, or ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.srk_twucoon_param_phase`.
+    """
+    return resolve(_SRK_TWUCOON_PARAM_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        x=x,
+        compressed_phase=compressed_phase,
+    )
+
+
+def srk_twucoon_statoil_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkTwucoonStatoilPhaseResult:
+    """One SRK Twu-Coon Statoil phase's state at a temperature, pressure and composition.
+
+    Soave-Redlich-Kwong with ``attractiveTermNumber = 18``, which is NeqSim's
+    ``SystemSrkTwuCoonStatoilEos``. **The Twu-Coon term is mercury-only**:
+    ``ComponentEos.selectAttractiveTerm`` case 18 gives ``AttractiveTermSrk`` to every
+    other component, so a mercury-free Statoil fluid is numerically plain SRK.
+
+    **There is no flash.** The caller supplies the phase composition and the root.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or no volume root exists above
+            the mixture's covolume.
+        InvalidInputError: if ``x`` is not a composition, a name is not in the databank, an
+            ion is named, or ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.srk_twucoon_statoil_phase`.
+    """
+    return resolve(_SRK_TWUCOON_STATOIL_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        x=x,
         compressed_phase=compressed_phase,
     )
 

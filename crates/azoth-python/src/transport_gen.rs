@@ -10532,6 +10532,88 @@ impl From<&azoth_eos::results::SrkPenelouxShiftResult> for PySrkPenelouxShiftRes
         }
     }
 }
+/// Result of `eos.srk_twucoon_param_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkTwucoonParamPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkTwucoonParamPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkTwucoonParamPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkTwucoonParamPhaseResult(z_factor={:?}, ln_phi={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkTwucoonParamPhaseResult> for PySrkTwucoonParamPhaseResult {
+    fn from(r: &azoth_eos::results::SrkTwucoonParamPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.srk_twucoon_statoil_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkTwucoonStatoilPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkTwucoonStatoilPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkTwucoonStatoilPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkTwucoonStatoilPhaseResult(z_factor={:?}, ln_phi={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkTwucoonStatoilPhaseResult> for PySrkTwucoonStatoilPhaseResult {
+    fn from(r: &azoth_eos::results::SrkTwucoonStatoilPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.srk_z_factor`, transported.
 #[pyclass(
     frozen,

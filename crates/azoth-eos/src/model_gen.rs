@@ -89,6 +89,8 @@
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
+//!   - specs/models/eos/srk_twucoon_param_phase.toml
+//!   - specs/models/eos/srk_twucoon_statoil_phase.toml
 //!   - specs/models/eos/stability_test.toml
 //!   - specs/models/eos/stream_scale_analyzer.toml
 //!   - specs/models/eos/surf_cooldown.toml
@@ -23690,6 +23692,265 @@ pub static SRK_CPA_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: SRK_CPA_PHASE_CASES,
 };
 
+static SRK_TWUCOON_PARAM_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_TWUCOON_PARAM_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_vapour_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "CO2", "n-heptane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[(
+            "x",
+            &[0.865994054747866, 0.129883220698008, 0.00412272455412695],
+        )],
+        matrices: &[],
+        expected: &[("z_factor", 0.91887161840966)],
+        expected_vectors: &[(
+            "ln_phi",
+            &[-0.0645629312740439, -0.189682163617593, -1.06777727952657],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "CO2", "n-heptane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[(
+            "x",
+            &[0.168742361905511, 0.0729529893213763, 0.758304648773112],
+        )],
+        matrices: &[],
+        expected: &[("z_factor", 0.283581726970224)],
+        expected_vectors: &[(
+            "ln_phi",
+            &[1.57094204609567, 0.387138328959786, -6.28234825142562],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methanol_zero_triple_vapour_at_350_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 350.0), ("P", 1000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "methanol"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.9, 0.1])],
+        matrices: &[],
+        expected: &[("z_factor", 0.990938624165496)],
+        expected_vectors: &[("ln_phi", &[-0.00442087112490085, -0.0521054894733754])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_twucoon_param_phase`.
+pub static SRK_TWUCOON_PARAM_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_twucoon_param_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_TWUCOON_PARAM_PHASE_CHECKS,
+    cases: SRK_TWUCOON_PARAM_PHASE_CASES,
+};
+
+static SRK_TWUCOON_STATOIL_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_TWUCOON_STATOIL_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "mercury_vapour_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["mercury", "methane", "n-heptane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[(
+            "x",
+            &[1.79748681851382e-05, 0.995817340817365, 0.00416468431445021],
+        )],
+        matrices: &[],
+        expected: &[("z_factor", 0.919897081851785)],
+        expected_vectors: &[(
+            "ln_phi",
+            &[-0.386913746391307, -0.0798691917997032, -1.06505528286601],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_liquid_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["mercury", "methane", "n-heptane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[(
+            "x",
+            &[0.000178790046568525, 0.219793762891836, 0.780027447061595],
+        )],
+        matrices: &[],
+        expected: &[("z_factor", 0.288363303618648)],
+        expected_vectors: &[(
+            "ln_phi",
+            &[-2.68415136927266, 1.43100499093409, -6.29774391257472],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_free_vapour_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "CO2", "n-heptane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[(
+            "x",
+            &[0.864544323556013, 0.131249974394123, 0.00420570204986387],
+        )],
+        matrices: &[],
+        expected: &[("z_factor", 0.90522624409678)],
+        expected_vectors: &[(
+            "ln_phi",
+            &[-0.0781881905071899, -0.194712109679936, -1.13265854111141],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_free_liquid_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "CO2", "n-heptane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[(
+            "x",
+            &[0.19284166555844, 0.0736693470011871, 0.733488987440373],
+        )],
+        matrices: &[],
+        expected: &[("z_factor", 0.278263393837589)],
+        expected_vectors: &[(
+            "ln_phi",
+            &[1.42214491754654, 0.382804799880145, -6.29402988940548],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_twucoon_statoil_phase`.
+pub static SRK_TWUCOON_STATOIL_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_twucoon_statoil_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_TWUCOON_STATOIL_PHASE_CHECKS,
+    cases: SRK_TWUCOON_STATOIL_PHASE_CASES,
+};
+
 static STABILITY_TEST_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -30109,6 +30370,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SOREIDE_WHITSON_PHASE_SPEC,
     &SOUND_SPEED_SPEC,
     &SRK_CPA_PHASE_SPEC,
+    &SRK_TWUCOON_PARAM_PHASE_SPEC,
+    &SRK_TWUCOON_STATOIL_PHASE_SPEC,
     &STABILITY_TEST_SPEC,
     &STREAM_SCALE_ANALYZER_SPEC,
     &SURF_COOLDOWN_SPEC,

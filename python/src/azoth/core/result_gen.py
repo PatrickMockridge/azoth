@@ -4255,6 +4255,38 @@ class SrkPenelouxShiftResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SrkTwucoonParamPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_twucoon_param_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_twucoon_param_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SrkTwucoonStatoilPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_twucoon_statoil_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_twucoon_statoil_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SrkZFactorResult(_HasWarnings):
     """Result of ``eos.srk_z_factor``."""
 

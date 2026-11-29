@@ -248,6 +248,8 @@ mod cpa_phase;
 pub mod pr_cpa_phase;
 pub mod srk_kappa;
 pub mod srk_peneloux_shift;
+pub mod srk_twucoon_param_phase;
+pub mod srk_twucoon_statoil_phase;
 pub mod srk_z_factor;
 pub mod stability_test;
 pub mod stream_scale_analyzer;
@@ -455,16 +457,16 @@ pub use results::{
     SchwartzentruberAlphaResult, SiddiqiLucasDiffusivityResult, SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
     SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkPenelouxShiftResult,
-    SrkZFactorResult, StabilityTestResult, StabilityVerdict, StreamScaleAnalyzerResult,
-    StreamScaleMineralRow, SurfCooldownResult, ThFlashResult, ThermalConductivityResult,
-    TransientPipeResult, TsFlashResult, TuFlashResult, TwuKappaResult, TwucoonAlphaResult,
-    TwucoonParamAlphaResult, TwucoonStatoilAlphaResult, TynCalusDiffusivityResult,
-    UmrCpaPhaseResult, UmrPruFlashResult, UmrprAlphaResult, UnifacActivityCoefficientsResult,
-    UnifacPsrkActivityCoefficientsResult, UnifacUmrpruActivityCoefficientsResult,
-    UniquacActivityCoefficientsResult, ValveScaleDriftResult,
-    VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult, VhFlashResult, ViscosityResult,
-    VuFlashResult, VuFlashSingleCompResult, WaterPhaseResult, WilkeChangDiffusivityResult,
-    WilkeViscosityResult, WilsonActivityCoefficientsResult,
+    SrkTwucoonParamPhaseResult, SrkTwucoonStatoilPhaseResult, SrkZFactorResult,
+    StabilityTestResult, StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow,
+    SurfCooldownResult, ThFlashResult, ThermalConductivityResult, TransientPipeResult,
+    TsFlashResult, TuFlashResult, TwuKappaResult, TwucoonAlphaResult, TwucoonParamAlphaResult,
+    TwucoonStatoilAlphaResult, TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult,
+    UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
+    UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
+    ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
+    VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult, WaterPhaseResult,
+    WilkeChangDiffusivityResult, WilkeViscosityResult, WilsonActivityCoefficientsResult,
 };
 pub use rk_alpha_ab::rk_alpha_ab;
 pub use rk_departure::rk_departure;
@@ -486,6 +488,8 @@ pub use srk_cpa_phase::{srk_cpa_phase, srk_cpa_phase_of};
 pub use srk_departure::srk_departure;
 pub use srk_kappa::srk_kappa;
 pub use srk_peneloux_shift::srk_peneloux_shift;
+pub use srk_twucoon_param_phase::srk_twucoon_param_phase;
+pub use srk_twucoon_statoil_phase::srk_twucoon_statoil_phase;
 pub use srk_z_factor::srk_z_factor;
 pub use stability_test::stability_test;
 pub use tbp_fraction_properties::tbp_fraction_properties;

@@ -540,21 +540,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.cubic_eos_breadth_system.port"
-tier = 1
-title = "Cubic EOS breadth (system)"
-state = "port"
-loc = 115
-deps = 1
-capture = "validation/neqsim/FreezingProbe.java"
-new_solver = false
-size = "S"
-classes = [
-    "SystemSrkTwuCoonParamEos",
-    "SystemSrkTwuCoonStatoilEos",
-]
-
-[[package]]
 id = "tier1.flash_breadth.port"
 tier = 1
 title = "Flash breadth"

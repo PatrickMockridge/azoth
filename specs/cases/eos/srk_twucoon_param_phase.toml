@@ -1,0 +1,49 @@
+model = "eos.srk_twucoon_param_phase"
+[[cases]]
+id = "ternary_vapour_at_300_k"
+tolerance = 1e-08
+source = """The probe's `param_ternary` at 300 K and 50 bara. Methane / CO2 / n-heptane at
+`0.50 / 0.10 / 0.40` flashes to two phases; this case is the vapour's own composition,
+`Z = 0.918871618409660`, and its `ln phi` per component. The model is fed the phase, it
+does not flash, and every component's term is `AttractiveTermTwuCoonParam` with term 12
+and its own `TwuCoon1..3` - `validation/neqsim/TwuCoonProbe.java`, captured in
+`validation/neqsim/captures/twu_coon_probe.tsv`."""
+[cases.inputs]
+components = ["methane", "CO2", "n-heptane"]
+T = 300.0
+P = 5000000.0
+x = [0.865994054747866, 0.129883220698008, 0.00412272455412695]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.918871618409660
+ln_phi = [-0.0645629312740439, -0.189682163617593, -1.06777727952657]
+[[cases]]
+id = "ternary_liquid_at_300_k"
+tolerance = 1e-08
+source = """The same flash's liquid phase: `Z = 0.283581726970224` at the composition below.
+The two cases together are what pin root selection; a model that returned the stable root
+for both would pass one and fail the other."""
+[cases.inputs]
+components = ["methane", "CO2", "n-heptane"]
+T = 300.0
+P = 5000000.0
+x = [0.168742361905511, 0.0729529893213763, 0.758304648773112]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.283581726970224
+ln_phi = [1.57094204609567, 0.387138328959786, -6.28234825142562]
+[[cases]]
+id = "methanol_zero_triple_vapour_at_350_k"
+tolerance = 1e-08
+source = """The probe's `param_methanol` at 350 K and 10 bara, a single gas phase. Methanol's
+row carries `TwuCoon1..3 = 0, 0, 0`, and the probe prints its `alpha = 1`; the case is what
+says a zero triple is a value rather than an absent parameter and is not refused."""
+[cases.inputs]
+components = ["methane", "methanol"]
+T = 350.0
+P = 1000000.0
+x = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.990938624165496
+ln_phi = [-0.00442087112490085, -0.0521054894733754]

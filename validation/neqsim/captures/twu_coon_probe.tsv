@@ -1,0 +1,256 @@
+system=SystemSrkTwuCoonParamEos
+param_ternary_model	TwuCoonRKparam-EOS
+param_ternary_phases	2
+param_ternary_p0_phase_type	gas
+param_ternary_p0_beta	0.475090475220425
+param_ternary_p0_T	300.000000000000
+param_ternary_p0_P	50.0000000000000
+param_ternary_p0_Z	0.918871618409660
+param_ternary_p0_term_methane	AttractiveTermTwuCoonParam
+param_ternary_p0_term_number_methane	12
+param_ternary_p0_params_methane	[0.122841598, 0.914470789, 2.741978611]
+param_ternary_p0_alpha_methane	0.692887690633025
+param_ternary_p0_x_methane	0.865994054747866
+param_ternary_p0_lnphi_methane	-0.0645629312740439
+param_ternary_p0_term_CO2	AttractiveTermTwuCoonParam
+param_ternary_p0_term_number_CO2	12
+param_ternary_p0_params_CO2	[1.413601068, -0.605965449, 1.101814948]
+param_ternary_p0_alpha_CO2	1.01145638652600
+param_ternary_p0_x_CO2	0.129883220698008
+param_ternary_p0_lnphi_CO2	-0.189682163617593
+param_ternary_p0_term_n-heptane	AttractiveTermTwuCoonParam
+param_ternary_p0_term_number_n-heptane	12
+param_ternary_p0_params_n-heptane	[0.423359, 0.83515, 1.98292]
+param_ternary_p0_alpha_n-heptane	1.57739096125106
+param_ternary_p0_x_n-heptane	0.00412272455412695
+param_ternary_p0_lnphi_n-heptane	-1.06777727952657
+param_ternary_p1_phase_type	oil
+param_ternary_p1_beta	0.524909524779575
+param_ternary_p1_T	300.000000000000
+param_ternary_p1_P	50.0000000000000
+param_ternary_p1_Z	0.283581726970224
+param_ternary_p1_term_methane	AttractiveTermTwuCoonParam
+param_ternary_p1_term_number_methane	12
+param_ternary_p1_params_methane	[0.122841598, 0.914470789, 2.741978611]
+param_ternary_p1_alpha_methane	0.692887690633025
+param_ternary_p1_x_methane	0.168742361905511
+param_ternary_p1_lnphi_methane	1.57094204609567
+param_ternary_p1_term_CO2	AttractiveTermTwuCoonParam
+param_ternary_p1_term_number_CO2	12
+param_ternary_p1_params_CO2	[1.413601068, -0.605965449, 1.101814948]
+param_ternary_p1_alpha_CO2	1.01145638652600
+param_ternary_p1_x_CO2	0.0729529893213763
+param_ternary_p1_lnphi_CO2	0.387138328959786
+param_ternary_p1_term_n-heptane	AttractiveTermTwuCoonParam
+param_ternary_p1_term_number_n-heptane	12
+param_ternary_p1_params_n-heptane	[0.423359, 0.83515, 1.98292]
+param_ternary_p1_alpha_n-heptane	1.57739096125106
+param_ternary_p1_x_n-heptane	0.758304648773112
+param_ternary_p1_lnphi_n-heptane	-6.28234825142562
+param_methanol_model	TwuCoonRKparam-EOS
+param_methanol_phases	1
+param_methanol_p0_phase_type	gas
+param_methanol_p0_beta	1.00000000000000
+param_methanol_p0_T	350.000000000000
+param_methanol_p0_P	10.0000000000000
+param_methanol_p0_Z	0.990938624165496
+param_methanol_p0_term_methane	AttractiveTermTwuCoonParam
+param_methanol_p0_term_number_methane	12
+param_methanol_p0_params_methane	[0.122841598, 0.914470789, 2.741978611]
+param_methanol_p0_alpha_methane	0.557717541834238
+param_methanol_p0_x_methane	0.900000000000000
+param_methanol_p0_lnphi_methane	-0.00442087112490085
+param_methanol_p0_term_methanol	AttractiveTermTwuCoonParam
+param_methanol_p0_term_number_methanol	12
+param_methanol_p0_params_methanol	[0.0, 0.0, 0.0]
+param_methanol_p0_alpha_methanol	1.00000000000000
+param_methanol_p0_x_methanol	0.100000000000000
+param_methanol_p0_lnphi_methanol	-0.0521054894733754
+param_methane_derivatives_term	AttractiveTermTwuCoonParam
+param_methane_derivatives_alpha_250.00	0.832362277207087
+param_methane_derivatives_diffalphaT_250.00	-0.00280664492670758
+param_methane_derivatives_diffdiffalphaT_250.00	3.71619465759564e-07
+param_methane_derivatives_psi_250.00	-0.842975770155336
+param_methane_derivatives_psi_t_250.00	0.0279039755236219
+param_methane_derivatives_alpha_300.00	0.692887690633025
+param_methane_derivatives_diffalphaT_300.00	-0.00276145700963543
+param_methane_derivatives_diffdiffalphaT_300.00	1.65688498034725e-06
+param_methane_derivatives_psi_300.00	-1.19562970173964
+param_methane_derivatives_psi_t_300.00	0.215214745834229
+param_methane_derivatives_alpha_350.00	0.557717541834238
+param_methane_derivatives_diffalphaT_350.00	-0.00262786751059783
+param_methane_derivatives_diffdiffalphaT_350.00	3.74101714956083e-06
+param_methane_derivatives_psi_350.00	-1.64913878391619
+param_methane_derivatives_psi_t_350.00	0.821696587333463
+param_methane_derivatives_alpha_400.00	0.431890242581994
+param_methane_derivatives_diffalphaT_400.00	-0.00238805726631581
+param_methane_derivatives_diffdiffalphaT_400.00	5.79189808333073e-06
+param_methane_derivatives_psi_400.00	-2.21172606451042
+param_methane_derivatives_psi_t_400.00	2.14569259030431
+system=SystemSrkTwuCoonStatoilEos
+statoil_mercury_model	TwuCoonStatoil-EOS
+statoil_mercury_phases	2
+statoil_mercury_p0_phase_type	gas
+statoil_mercury_p0_beta	0.489941604769972
+statoil_mercury_p0_T	300.000000000000
+statoil_mercury_p0_P	50.0000000000000
+statoil_mercury_p0_Z	0.919897081851785
+statoil_mercury_p0_term_mercury	AttractiveTermTwuCoonStatoil
+statoil_mercury_p0_term_number_mercury	18
+statoil_mercury_p0_params_mercury	[0.09245, 0.9784, 2.244]
+statoil_mercury_p0_alpha_mercury	1.19191106373101
+statoil_mercury_p0_x_mercury	1.79748681851382e-05
+statoil_mercury_p0_lnphi_mercury	-0.386913746391307
+statoil_mercury_p0_term_methane	AttractiveTermSrk
+statoil_mercury_p0_term_number_methane	18
+statoil_mercury_p0_params_methane	[0.122841598, 0.914470789, 2.741978611]
+statoil_mercury_p0_alpha_methane	0.762360561869740
+statoil_mercury_p0_x_methane	0.995817340817365
+statoil_mercury_p0_lnphi_methane	-0.0798691917997032
+statoil_mercury_p0_term_n-heptane	AttractiveTermSrk
+statoil_mercury_p0_term_number_n-heptane	18
+statoil_mercury_p0_params_n-heptane	[0.423359, 0.83515, 1.98292]
+statoil_mercury_p0_alpha_n-heptane	1.57999075580290
+statoil_mercury_p0_x_n-heptane	0.00416468431445021
+statoil_mercury_p0_lnphi_n-heptane	-1.06505528286601
+statoil_mercury_p1_phase_type	oil
+statoil_mercury_p1_beta	0.510058395230028
+statoil_mercury_p1_T	300.000000000000
+statoil_mercury_p1_P	50.0000000000000
+statoil_mercury_p1_Z	0.288363303618648
+statoil_mercury_p1_term_mercury	AttractiveTermTwuCoonStatoil
+statoil_mercury_p1_term_number_mercury	18
+statoil_mercury_p1_params_mercury	[0.09245, 0.9784, 2.244]
+statoil_mercury_p1_alpha_mercury	1.19191106373101
+statoil_mercury_p1_x_mercury	0.000178790046568525
+statoil_mercury_p1_lnphi_mercury	-2.68415136927266
+statoil_mercury_p1_term_methane	AttractiveTermSrk
+statoil_mercury_p1_term_number_methane	18
+statoil_mercury_p1_params_methane	[0.122841598, 0.914470789, 2.741978611]
+statoil_mercury_p1_alpha_methane	0.762360561869740
+statoil_mercury_p1_x_methane	0.219793762891836
+statoil_mercury_p1_lnphi_methane	1.43100499093409
+statoil_mercury_p1_term_n-heptane	AttractiveTermSrk
+statoil_mercury_p1_term_number_n-heptane	18
+statoil_mercury_p1_params_n-heptane	[0.423359, 0.83515, 1.98292]
+statoil_mercury_p1_alpha_n-heptane	1.57999075580290
+statoil_mercury_p1_x_n-heptane	0.780027447061595
+statoil_mercury_p1_lnphi_n-heptane	-6.29774391257472
+statoil_mercury_derivatives_term	AttractiveTermTwuCoonStatoil
+statoil_mercury_derivatives_alpha_250.00	1.20326895686853
+statoil_mercury_derivatives_diffalphaT_250.00	-0.000247177061576372
+statoil_mercury_derivatives_diffdiffalphaT_250.00	9.17540880796675e-07
+statoil_mercury_derivatives_psi_250.00	-0.0513553225497571
+statoil_mercury_derivatives_psi_t_250.00	0.0476587588522473
+statoil_mercury_derivatives_alpha_300.00	1.19191106373101
+statoil_mercury_derivatives_diffalphaT_300.00	-0.000209678837831344
+statoil_mercury_derivatives_diffdiffalphaT_300.00	6.10640214577553e-07
+statoil_mercury_derivatives_psi_300.00	-0.0527754572161598
+statoil_mercury_derivatives_psi_t_300.00	0.0461088255527618
+statoil_mercury_derivatives_alpha_350.00	1.18210466561810
+statoil_mercury_derivatives_diffalphaT_350.00	-0.000184102216840586
+statoil_mercury_derivatives_diffdiffalphaT_350.00	4.26734074980126e-07
+statoil_mercury_derivatives_psi_350.00	-0.0545093660217584
+statoil_mercury_derivatives_psi_t_350.00	0.0442219083516874
+statoil_mercury_derivatives_alpha_400.00	1.17337838554093
+statoil_mercury_derivatives_diffalphaT_400.00	-0.000165935304762107
+statoil_mercury_derivatives_diffdiffalphaT_400.00	3.07944685638798e-07
+statoil_mercury_derivatives_psi_400.00	-0.0565666819184201
+statoil_mercury_derivatives_psi_t_400.00	0.0419908448198435
+statoil_nomercury_model	TwuCoonStatoil-EOS
+statoil_nomercury_phases	2
+statoil_nomercury_p0_phase_type	gas
+statoil_nomercury_p0_beta	0.457283190388492
+statoil_nomercury_p0_T	300.000000000000
+statoil_nomercury_p0_P	50.0000000000000
+statoil_nomercury_p0_Z	0.905226244096780
+statoil_nomercury_p0_term_methane	AttractiveTermSrk
+statoil_nomercury_p0_term_number_methane	18
+statoil_nomercury_p0_params_methane	[0.122841598, 0.914470789, 2.741978611]
+statoil_nomercury_p0_alpha_methane	0.762360561869740
+statoil_nomercury_p0_x_methane	0.864544323556013
+statoil_nomercury_p0_lnphi_methane	-0.0781881905071899
+statoil_nomercury_p0_term_CO2	AttractiveTermSrk
+statoil_nomercury_p0_term_number_CO2	18
+statoil_nomercury_p0_params_CO2	[1.413601068, -0.605965449, 1.101814948]
+statoil_nomercury_p0_alpha_CO2	1.01149304371167
+statoil_nomercury_p0_x_CO2	0.131249974394123
+statoil_nomercury_p0_lnphi_CO2	-0.194712109679936
+statoil_nomercury_p0_term_n-heptane	AttractiveTermSrk
+statoil_nomercury_p0_term_number_n-heptane	18
+statoil_nomercury_p0_params_n-heptane	[0.423359, 0.83515, 1.98292]
+statoil_nomercury_p0_alpha_n-heptane	1.57999075580290
+statoil_nomercury_p0_x_n-heptane	0.00420570204986387
+statoil_nomercury_p0_lnphi_n-heptane	-1.13265854111141
+statoil_nomercury_p1_phase_type	oil
+statoil_nomercury_p1_beta	0.542716809611508
+statoil_nomercury_p1_T	300.000000000000
+statoil_nomercury_p1_P	50.0000000000000
+statoil_nomercury_p1_Z	0.278263393837589
+statoil_nomercury_p1_term_methane	AttractiveTermSrk
+statoil_nomercury_p1_term_number_methane	18
+statoil_nomercury_p1_params_methane	[0.122841598, 0.914470789, 2.741978611]
+statoil_nomercury_p1_alpha_methane	0.762360561869740
+statoil_nomercury_p1_x_methane	0.192841665558440
+statoil_nomercury_p1_lnphi_methane	1.42214491754654
+statoil_nomercury_p1_term_CO2	AttractiveTermSrk
+statoil_nomercury_p1_term_number_CO2	18
+statoil_nomercury_p1_params_CO2	[1.413601068, -0.605965449, 1.101814948]
+statoil_nomercury_p1_alpha_CO2	1.01149304371167
+statoil_nomercury_p1_x_CO2	0.0736693470011871
+statoil_nomercury_p1_lnphi_CO2	0.382804799880145
+statoil_nomercury_p1_term_n-heptane	AttractiveTermSrk
+statoil_nomercury_p1_term_number_n-heptane	18
+statoil_nomercury_p1_params_n-heptane	[0.423359, 0.83515, 1.98292]
+statoil_nomercury_p1_alpha_n-heptane	1.57999075580290
+statoil_nomercury_p1_x_n-heptane	0.733488987440373
+statoil_nomercury_p1_lnphi_n-heptane	-6.29402988940548
+system=SystemSrkEos
+srk_reference_model	SRK-EOS
+srk_reference_phases	2
+srk_reference_p0_phase_type	gas
+srk_reference_p0_beta	0.457283190388492
+srk_reference_p0_T	300.000000000000
+srk_reference_p0_P	50.0000000000000
+srk_reference_p0_Z	0.905226244096780
+srk_reference_p0_term_methane	AttractiveTermSrk
+srk_reference_p0_term_number_methane	0
+srk_reference_p0_params_methane	[0.122841598, 0.914470789, 2.741978611]
+srk_reference_p0_alpha_methane	0.762360561869740
+srk_reference_p0_x_methane	0.864544323556013
+srk_reference_p0_lnphi_methane	-0.0781881905071899
+srk_reference_p0_term_CO2	AttractiveTermSrk
+srk_reference_p0_term_number_CO2	0
+srk_reference_p0_params_CO2	[1.413601068, -0.605965449, 1.101814948]
+srk_reference_p0_alpha_CO2	1.01149304371167
+srk_reference_p0_x_CO2	0.131249974394123
+srk_reference_p0_lnphi_CO2	-0.194712109679936
+srk_reference_p0_term_n-heptane	AttractiveTermSrk
+srk_reference_p0_term_number_n-heptane	0
+srk_reference_p0_params_n-heptane	[0.423359, 0.83515, 1.98292]
+srk_reference_p0_alpha_n-heptane	1.57999075580290
+srk_reference_p0_x_n-heptane	0.00420570204986387
+srk_reference_p0_lnphi_n-heptane	-1.13265854111141
+srk_reference_p1_phase_type	oil
+srk_reference_p1_beta	0.542716809611508
+srk_reference_p1_T	300.000000000000
+srk_reference_p1_P	50.0000000000000
+srk_reference_p1_Z	0.278263393837589
+srk_reference_p1_term_methane	AttractiveTermSrk
+srk_reference_p1_term_number_methane	0
+srk_reference_p1_params_methane	[0.122841598, 0.914470789, 2.741978611]
+srk_reference_p1_alpha_methane	0.762360561869740
+srk_reference_p1_x_methane	0.192841665558440
+srk_reference_p1_lnphi_methane	1.42214491754654
+srk_reference_p1_term_CO2	AttractiveTermSrk
+srk_reference_p1_term_number_CO2	0
+srk_reference_p1_params_CO2	[1.413601068, -0.605965449, 1.101814948]
+srk_reference_p1_alpha_CO2	1.01149304371167
+srk_reference_p1_x_CO2	0.0736693470011871
+srk_reference_p1_lnphi_CO2	0.382804799880145
+srk_reference_p1_term_n-heptane	AttractiveTermSrk
+srk_reference_p1_term_number_n-heptane	0
+srk_reference_p1_params_n-heptane	[0.423359, 0.83515, 1.98292]
+srk_reference_p1_alpha_n-heptane	1.57999075580290
+srk_reference_p1_x_n-heptane	0.733488987440373
+srk_reference_p1_lnphi_n-heptane	-6.29402988940548

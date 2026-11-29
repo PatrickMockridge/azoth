@@ -4211,6 +4211,58 @@ pub fn srk_peneloux_shift(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Phase state of an SRK Twu-Coon parameter fluid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_twucoon_param_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkTwucoonParamPhaseResult> {
+    azoth_eos::srk_twucoon_param_phase::srk_twucoon_param_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkTwucoonParamPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Phase state of an SRK Twu-Coon Statoil fluid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_twucoon_statoil_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkTwucoonStatoilPhaseResult> {
+    azoth_eos::srk_twucoon_statoil_phase::srk_twucoon_statoil_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkTwucoonStatoilPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Soave-Redlich-Kwong compressibility factor.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

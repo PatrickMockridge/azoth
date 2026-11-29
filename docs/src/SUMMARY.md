@@ -196,6 +196,8 @@
   - [Phase state of a Soreide-Whitson fluid](./eos/soreide_whitson_phase.md)
   - [Speed of sound of a mixture](./eos/sound_speed.md)
   - [Soave-Redlich-Kwong CPA phase state](./eos/srk_cpa_phase.md)
+  - [Phase state of an SRK Twu-Coon parameter fluid](./eos/srk_twucoon_param_phase.md)
+  - [Phase state of an SRK Twu-Coon Statoil fluid](./eos/srk_twucoon_statoil_phase.md)
   - [Tangent-plane stability test](./eos/stability_test.md)
   - [Scale mass rates of an aqueous stream from its coupled mineral equilibrium](./eos/stream_scale_analyzer.md)
   - [Surface flowline cooldown and no-touch time](./eos/surf_cooldown.md)
