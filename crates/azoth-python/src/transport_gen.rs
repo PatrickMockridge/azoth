@@ -1672,6 +1672,42 @@ impl From<&azoth_eos::results::BeggsBrillSegmentResult> for PyBeggsBrillSegmentR
         }
     }
 }
+/// Result of `eos.brine_mass_fraction`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BrineMassFractionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBrineMassFractionResult {
+    /// NaCl mass fraction, kg/kg solution, 0-0.35.
+    #[pyo3(get)]
+    pub mass_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBrineMassFractionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BrineMassFractionResult(mass_fraction={:?}, {} warning(s))",
+            self.mass_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BrineMassFractionResult> for PyBrineMassFractionResult {
+    fn from(r: &azoth_eos::results::BrineMassFractionResult) -> Self {
+        Self {
+            mass_fraction: r.mass_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.brine_mixing_scale_evaluator`, transported.
 #[pyclass(
     frozen,
@@ -1721,6 +1757,47 @@ impl From<&azoth_eos::results::BrineMixingScaleEvaluatorResult>
             worst_fraction_a: r.worst_fraction_a,
             worst_mineral: r.worst_mineral.clone(),
             worst_saturation_index: r.worst_saturation_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.brine_salinity_correction`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BrineSalinityCorrectionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBrineSalinityCorrectionResult {
+    /// Brine density over fresh-water density at the same T and P.
+    #[pyo3(get)]
+    pub density_ratio: f64,
+    /// Brine viscosity over fresh-water viscosity at the same T.
+    #[pyo3(get)]
+    pub viscosity_ratio: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBrineSalinityCorrectionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BrineSalinityCorrectionResult(density_ratio={:?}, viscosity_ratio={:?}, {} warning(s))",
+            self.density_ratio,
+            self.viscosity_ratio,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BrineSalinityCorrectionResult> for PyBrineSalinityCorrectionResult {
+    fn from(r: &azoth_eos::results::BrineSalinityCorrectionResult) -> Self {
+        Self {
+            density_ratio: r.density_ratio,
+            viscosity_ratio: r.viscosity_ratio,
             warnings: transport(&r.warnings),
         }
     }
@@ -2062,6 +2139,125 @@ impl From<&azoth_eos::results::CalcIonicCompositionResult> for PyCalcIonicCompos
                 .collect(),
             mass_ratio: r.mass_ratio.clone(),
             activity_coefficient: r.activity_coefficient.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.calcium_sulfate_phase_boundary_qualification`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CalciumSulfatePhaseBoundaryQualificationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCalciumSulfatePhaseBoundaryQualificationResult {
+    /// The pure-water anhydrite/gypsum transition at 1 bara.
+    #[pyo3(get)]
+    pub predicted_pure_water_transition: PyQty,
+    /// The same transition at the evaluated pressure, or the 1 bara answer when the pressure is within the class's shortcut.
+    #[pyo3(get)]
+    pub predicted_transition_at_pressure: PyQty,
+    /// `exp(0.5 (ln Ksp_G - ln Ksp_A))` at 298.15 K and 1 bara.
+    #[pyo3(get)]
+    pub required_water_activity_25: f64,
+    /// The same at 313.15 K.
+    #[pyo3(get)]
+    pub required_water_activity_40: f64,
+    /// The COMPSALT `Vdelta` of CaSO4_A, -52.4 cm3/mol in SI.
+    #[pyo3(get)]
+    pub anhydrite_lumped_volume: PyQty,
+    /// The COMPSALT `Vdelta` of CaSO4_G, -33.0 cm3/mol in SI.
+    #[pyo3(get)]
+    pub gypsum_lumped_volume: PyQty,
+    /// The anhydrite logarithmic pressure correction at the evaluated state.
+    #[pyo3(get)]
+    pub anhydrite_log_ksp_pressure_correction: f64,
+    /// The gypsum logarithmic pressure correction at the evaluated state.
+    #[pyo3(get)]
+    pub gypsum_log_ksp_pressure_correction: f64,
+    /// `V_anhydrite + 2 V_water - V_gypsum` from the published unit cells.
+    #[pyo3(get)]
+    pub crystallographic_transition_volume: PyQty,
+    /// `Vdelta_gypsum - Vdelta_anhydrite`, 19.4 cm3/mol in SI.
+    #[pyo3(get)]
+    pub compsalt_transition_volume: PyQty,
+    /// COMPSALT minus crystallographic transition volume.
+    #[pyo3(get)]
+    pub transition_volume_difference: PyQty,
+    /// COMPSALT over crystallographic transition volume.
+    #[pyo3(get)]
+    pub transition_volume_ratio: f64,
+    /// `ACCEPTED` only when all four evidence envelopes pass; otherwise `REJECTED`.
+    #[pyo3(get)]
+    pub decision: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCalciumSulfatePhaseBoundaryQualificationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CalciumSulfatePhaseBoundaryQualificationResult(predicted_pure_water_transition={:?}, predicted_transition_at_pressure={:?}, required_water_activity_25={:?}, required_water_activity_40={:?}, anhydrite_lumped_volume={:?}, gypsum_lumped_volume={:?}, anhydrite_log_ksp_pressure_correction={:?}, gypsum_log_ksp_pressure_correction={:?}, crystallographic_transition_volume={:?}, compsalt_transition_volume={:?}, transition_volume_difference={:?}, transition_volume_ratio={:?}, decision={:?}, {} warning(s))",
+            self.predicted_pure_water_transition,
+            self.predicted_transition_at_pressure,
+            self.required_water_activity_25,
+            self.required_water_activity_40,
+            self.anhydrite_lumped_volume,
+            self.gypsum_lumped_volume,
+            self.anhydrite_log_ksp_pressure_correction,
+            self.gypsum_log_ksp_pressure_correction,
+            self.crystallographic_transition_volume,
+            self.compsalt_transition_volume,
+            self.transition_volume_difference,
+            self.transition_volume_ratio,
+            self.decision,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CalciumSulfatePhaseBoundaryQualificationResult>
+    for PyCalciumSulfatePhaseBoundaryQualificationResult
+{
+    fn from(r: &azoth_eos::results::CalciumSulfatePhaseBoundaryQualificationResult) -> Self {
+        Self {
+            predicted_pure_water_transition: PyQty {
+                magnitude_si: r.predicted_pure_water_transition.value,
+                unit: "K".to_string(),
+            },
+            predicted_transition_at_pressure: PyQty {
+                magnitude_si: r.predicted_transition_at_pressure.value,
+                unit: "K".to_string(),
+            },
+            required_water_activity_25: r.required_water_activity_25,
+            required_water_activity_40: r.required_water_activity_40,
+            anhydrite_lumped_volume: PyQty {
+                magnitude_si: r.anhydrite_lumped_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            gypsum_lumped_volume: PyQty {
+                magnitude_si: r.gypsum_lumped_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            anhydrite_log_ksp_pressure_correction: r.anhydrite_log_ksp_pressure_correction,
+            gypsum_log_ksp_pressure_correction: r.gypsum_log_ksp_pressure_correction,
+            crystallographic_transition_volume: PyQty {
+                magnitude_si: r.crystallographic_transition_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            compsalt_transition_volume: PyQty {
+                magnitude_si: r.compsalt_transition_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            transition_volume_difference: PyQty {
+                magnitude_si: r.transition_volume_difference.value,
+                unit: "m**3/mol".to_string(),
+            },
+            transition_volume_ratio: r.transition_volume_ratio,
+            decision: r.decision.clone(),
             warnings: transport(&r.warnings),
         }
     }
@@ -10058,6 +10254,92 @@ impl From<&azoth_eos::results::SchwartzentruberAlphaResult> for PySchwartzentrub
     fn from(r: &azoth_eos::results::SchwartzentruberAlphaResult) -> Self {
         Self {
             alpha: r.alpha,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.seawater_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SeawaterPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySeawaterPhaseResult {
+    /// The solution density, `M/v`.
+    #[pyo3(get)]
+    pub density: PyQty,
+    /// The molar volume in SI; the class's stored `1e5` scale is not exposed.
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// `P v_m/(R T)` with the molar volume.
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// `(g - T g_T) M`.
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// `-T g_TT M`.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// The total Gibbs surface's adiabatic sound speed, including the saline part.
+    #[pyo3(get)]
+    pub sound_speed: PyQty,
+    /// `aqueous` or `gas`, the class's region label; within the envelope it is `aqueous`.
+    #[pyo3(get)]
+    pub phase: String,
+    /// The salinity the state was evaluated at, kg/kg solution.
+    #[pyo3(get)]
+    pub salinity: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySeawaterPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SeawaterPhaseResult(density={:?}, molar_volume={:?}, z_factor={:?}, enthalpy={:?}, heat_capacity={:?}, sound_speed={:?}, phase={:?}, salinity={:?}, {} warning(s))",
+            self.density,
+            self.molar_volume,
+            self.z_factor,
+            self.enthalpy,
+            self.heat_capacity,
+            self.sound_speed,
+            self.phase,
+            self.salinity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SeawaterPhaseResult> for PySeawaterPhaseResult {
+    fn from(r: &azoth_eos::results::SeawaterPhaseResult) -> Self {
+        Self {
+            density: PyQty {
+                magnitude_si: r.density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            z_factor: r.z_factor,
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            sound_speed: PyQty {
+                magnitude_si: r.sound_speed.value,
+                unit: "m/s".to_string(),
+            },
+            phase: r.phase.clone(),
+            salinity: r.salinity,
             warnings: transport(&r.warnings),
         }
     }

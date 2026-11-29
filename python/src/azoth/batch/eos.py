@@ -29,6 +29,8 @@ from azoth.core.warnings import Warning
 
 __all__ = [
     "BeggsBrillSegmentBatch",
+    "BrineMassFractionBatch",
+    "BrineSalinityCorrectionBatch",
     "BukacekWaterDewPointBatch",
     "BukacekWaterInGasBatch",
     "ChapmanEnskogDiffusivityBatch",
@@ -179,6 +181,8 @@ _PR_MASS_DENSITY = "eos.pr_mass_density"
 _PR_PENELOUX_SHIFT = "eos.pr_peneloux_shift"
 _SEAWATER_PROPERTIES = "eos.seawater_properties"
 _COOLING_WATER_TRANSPORT = "eos.cooling_water_transport"
+_BRINE_SALINITY_CORRECTION = "eos.brine_salinity_correction"
+_BRINE_MASS_FRACTION = "eos.brine_mass_fraction"
 _CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
 _KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
 _SRK_PENELOUX_SHIFT = "eos.srk_peneloux_shift"
@@ -2908,5 +2912,85 @@ def cooling_water_transport(
             "salinity": sequence(salinity, "salinity"),
         },
         _build_cooling_water_transport,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class BrineSalinityCorrectionBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.brine_salinity_correction`."""
+
+    #: Brine-to-fresh density and viscosity ratios, dimensionless.
+    density_ratio: array[float]
+    viscosity_ratio: array[float]
+
+
+def _build_brine_salinity_correction(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> BrineSalinityCorrectionBatch:
+    return BrineSalinityCorrectionBatch(
+        warnings=warnings,
+        units=units,
+        density_ratio=columns["density_ratio"],  # type: ignore[arg-type]
+        viscosity_ratio=columns["viscosity_ratio"],  # type: ignore[arg-type]
+    )
+
+
+def brine_salinity_correction(
+    *,
+    T: Sequence[float],
+    P: Sequence[float],
+    salinity: Sequence[float],
+) -> BrineSalinityCorrectionBatch:
+    """The brine-to-fresh density and viscosity ratios, over arrays."""
+    result: BrineSalinityCorrectionBatch = run(
+        _BRINE_SALINITY_CORRECTION,
+        {
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+            "salinity": sequence(salinity, "salinity"),
+        },
+        _build_brine_salinity_correction,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class BrineMassFractionBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.brine_mass_fraction`."""
+
+    #: NaCl mass fraction per element, dimensionless.
+    mass_fraction: array[float]
+
+
+def _build_brine_mass_fraction(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> BrineMassFractionBatch:
+    return BrineMassFractionBatch(
+        warnings=warnings,
+        units=units,
+        mass_fraction=columns["mass_fraction"],  # type: ignore[arg-type]
+    )
+
+
+def brine_mass_fraction(
+    *,
+    concentration: Sequence[float],
+    T: Sequence[float],
+    P: Sequence[float],
+) -> BrineMassFractionBatch:
+    """The NaCl mass fraction of a concentration, over arrays."""
+    result: BrineMassFractionBatch = run(
+        _BRINE_MASS_FRACTION,
+        {
+            "concentration": sequence(concentration, "concentration"),
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+        },
+        _build_brine_mass_fraction,
     )
     return result

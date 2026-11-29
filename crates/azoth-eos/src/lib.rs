@@ -52,7 +52,9 @@ pub mod argon_solid_phase;
 pub mod association;
 pub mod barite_celestite_solid_solution;
 pub mod beggs_brill_segment;
+pub mod brine_mass_fraction;
 pub mod brine_mixing_scale_evaluator;
+pub mod brine_salinity_correction;
 pub mod bubble_pressure;
 pub mod bubble_temperature;
 pub mod bukacek_water_dew_point;
@@ -61,6 +63,7 @@ pub mod bwrs;
 pub mod bwrs_mixture;
 pub mod bwrs_phase;
 pub mod calc_ionic_composition;
+pub mod calcium_sulfate_phase_boundary_qualification;
 pub mod capillary_dew_point;
 pub mod card;
 pub mod cdft_surface_tension;
@@ -229,6 +232,7 @@ pub mod scale_prediction;
 pub mod scale_remediation_advisor;
 pub mod scale_saturation_ratio;
 pub mod schwartzentruber_alpha;
+pub mod seawater_phase;
 pub mod seawater_properties;
 pub mod siddiqi_lucas_diffusivity;
 pub mod solid_fugacity;
@@ -304,12 +308,15 @@ pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_
 pub use aqueous_viscosity::aqueous_viscosity;
 pub use argon_solid_phase::argon_solid_phase;
 pub use barite_celestite_solid_solution::barite_celestite_solid_solution;
+pub use brine_mass_fraction::brine_mass_fraction;
+pub use brine_salinity_correction::brine_salinity_correction;
 pub use bubble_pressure::bubble_pressure;
 pub use bubble_temperature::bubble_temperature;
 pub use bukacek_water_dew_point::bukacek_water_dew_point;
 pub use bukacek_water_in_gas::bukacek_water_in_gas;
 pub use bwrs_phase::bwrs_phase;
 pub use calc_ionic_composition::calc_ionic_composition;
+pub use calcium_sulfate_phase_boundary_qualification::calcium_sulfate_phase_boundary_qualification;
 pub use capillary_dew_point::capillary_dew_point;
 pub use cdft_surface_tension::cdft_surface_tension;
 pub use chapman_enskog_diffusivity::chapman_enskog_diffusivity;
@@ -419,10 +426,12 @@ pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
     AmmoniaPhaseResult, AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
-    BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BubblePressureResult,
-    BubbleTemperatureResult, BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
-    CalcIonicCompositionResult, CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult,
-    ChemicalWarningRow, ChuehPrausnitzBipResult, ChungConductivityResult, ChungViscosityResult,
+    BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
+    BrineSalinityCorrectionResult, BubblePressureResult, BubbleTemperatureResult,
+    BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
+    CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
+    CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
+    ChuehPrausnitzBipResult, ChungConductivityResult, ChungViscosityResult,
     ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult, Co2PhaseResult,
     Co2WaterDiffusivityResult, CooldownVerdict, CoolingWaterTransportResult, CorrosionSeverity,
     CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult,
@@ -458,16 +467,16 @@ pub use results::{
     ScaleControlAssessorResult, ScaleControlRiskRow, ScaleControlRow,
     ScaleDepositionAccumulatorResult, ScaleInhibitorPerformanceResult, ScaleKineticsResult,
     ScaleRemediationAdvisorResult, ScenarioChangeRow, ScenarioIndexRow,
-    SchwartzentruberAlphaResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
-    SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
-    SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
-    SrkDepartureResult, SrkKappaResult, SrkPenelouxShiftResult, SrkTwucoonParamPhaseResult,
-    SrkTwucoonStatoilPhaseResult, SrkZFactorResult, StabilityTestResult, StabilityVerdict,
-    StreamScaleAnalyzerResult, StreamScaleMineralRow, SurfCooldownResult, ThFlashResult,
-    ThermalConductivityResult, TransientPipeResult, TsFlashResult, TuFlashResult, TwuKappaResult,
-    TwucoonAlphaResult, TwucoonParamAlphaResult, TwucoonStatoilAlphaResult,
-    TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult, UmrprAlphaResult,
-    UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
+    SchwartzentruberAlphaResult, SeawaterPhaseResult, SeawaterPropertiesResult,
+    SiddiqiLucasDiffusivityResult, SoreideWhitson2026AqueousKijResult,
+    SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
+    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkPenelouxShiftResult,
+    SrkTwucoonParamPhaseResult, SrkTwucoonStatoilPhaseResult, SrkZFactorResult,
+    StabilityTestResult, StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow,
+    SurfCooldownResult, ThFlashResult, ThermalConductivityResult, TransientPipeResult,
+    TsFlashResult, TuFlashResult, TwuKappaResult, TwucoonAlphaResult, TwucoonParamAlphaResult,
+    TwucoonStatoilAlphaResult, TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult,
+    UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
     ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
     VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult, WaterPhaseResult,
@@ -481,6 +490,7 @@ pub use scale_mass::scale_mass;
 pub use scale_prediction::scale_prediction;
 pub use scale_saturation_ratio::scale_saturation_ratio;
 pub use schwartzentruber_alpha::schwartzentruber_alpha;
+pub use seawater_phase::seawater_phase;
 pub use seawater_properties::seawater_properties;
 pub use siddiqi_lucas_diffusivity::{SiddiqiLucasForm, siddiqi_lucas_diffusivity};
 pub use solid_fugacity::solid_fugacity;

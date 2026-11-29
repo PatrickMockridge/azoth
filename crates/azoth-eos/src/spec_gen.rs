@@ -4,6 +4,8 @@
 //!
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
+//!   - specs/calcs/eos/brine_mass_fraction.toml
+//!   - specs/calcs/eos/brine_salinity_correction.toml
 //!   - specs/calcs/eos/bukacek_water_dew_point.toml
 //!   - specs/calcs/eos/bukacek_water_in_gas.toml
 //!   - specs/calcs/eos/chapman_enskog_diffusivity.toml
@@ -762,6 +764,350 @@ pub static BEGGS_BRILL_SEGMENT_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: BEGGS_BRILL_SEGMENT_TESTS,
+};
+
+/// Registry entry for `eos.brine_mass_fraction`.
+static BRINE_MASS_FRACTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "concentration",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A negative concentration is not a solution; the class refuses it before the inversion.",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "mass_fraction",
+            min: None,
+            min_inclusive: true,
+            max: Some(0.35),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's MAX_MASS_FRACTION; a concentration that inverts above it is outside the correlation's basis.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(273.15),
+            min_inclusive: true,
+            max: Some(623.15),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The published range is 0-350 C; the class does not refuse a temperature outside it.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(100000.0),
+            min_inclusive: true,
+            max: Some(100000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The published range is 0-100 MPa; the class does not refuse a pressure outside it.",
+        },
+    },
+];
+
+static BRINE_MASS_FRACTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "one_kg_per_cubic_metre",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("concentration", 1.0), ("T", 298.15), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mass_fraction", 0.0010033262460347157)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "one_hundred_kg_per_cubic_metre",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("concentration", 100.0), ("T", 298.15), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mass_fraction", 0.09412504252305932)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "three_hundred_fifty_kg_per_cubic_metre",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("concentration", 350.0), ("T", 298.15), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mass_fraction", 0.2872416288063294)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.brine_mass_fraction`.
+///
+/// Public and addressable directly, so a calc can hold `&BRINE_MASS_FRACTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static BRINE_MASS_FRACTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.brine_mass_fraction",
+    checks: BRINE_MASS_FRACTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("concentration", 35.0), ("T", 298.15), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mass_fraction", 0.03433064412073336)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: BRINE_MASS_FRACTION_TESTS,
+};
+
+/// Registry entry for `eos.brine_salinity_correction`.
+static BRINE_SALINITY_CORRECTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "salinity",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(0.35),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's MAX_MASS_FRACTION; above it the correlation is outside its stated basis.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(273.15),
+            min_inclusive: true,
+            max: Some(623.15),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The published range is 0-350 C; the class does not refuse a temperature outside it.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(100000.0),
+            min_inclusive: true,
+            max: Some(100000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The published range is 0-100 MPa; the class does not refuse a pressure outside it.",
+        },
+    },
+];
+
+static BRINE_SALINITY_CORRECTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "cold_brine_at_ten_bara",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 273.15), ("P", 1000000.0), ("salinity", 0.05)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density_ratio", 1.0344921448270636),
+            ("viscosity_ratio", 1.0160785714285714),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "concentrated_brine_at_high_pressure",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 373.15), ("P", 100000000.0), ("salinity", 0.35)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density_ratio", 1.2539989189405616),
+            ("viscosity_ratio", 1.9019721951743884),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "zero_salinity_is_the_fresh_water_ratio",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 323.15), ("P", 1000000.0), ("salinity", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("density_ratio", 1.0), ("viscosity_ratio", 1.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.brine_salinity_correction`.
+///
+/// Public and addressable directly, so a calc can hold `&BRINE_SALINITY_CORRECTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static BRINE_SALINITY_CORRECTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.brine_salinity_correction",
+    checks: BRINE_SALINITY_CORRECTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 323.15), ("P", 1000000.0), ("salinity", 0.05)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density_ratio", 1.0350516248506676),
+            ("viscosity_ratio", 1.2362013411466206),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: BRINE_SALINITY_CORRECTION_TESTS,
 };
 
 /// Registry entry for `eos.bukacek_water_dew_point`.
@@ -14707,6 +15053,8 @@ pub static WILKE_CHANG_DIFFUSIVITY_SPEC: CalcSpec = CalcSpec {
 static ALL_SPECS: &[&CalcSpec] = &[
     &ANTOINE_VAPOR_PRESSURE_SPEC,
     &BEGGS_BRILL_SEGMENT_SPEC,
+    &BRINE_MASS_FRACTION_SPEC,
+    &BRINE_SALINITY_CORRECTION_SPEC,
     &BUKACEK_WATER_DEW_POINT_SPEC,
     &BUKACEK_WATER_IN_GAS_SPEC,
     &CHAPMAN_ENSKOG_DIFFUSIVITY_SPEC,

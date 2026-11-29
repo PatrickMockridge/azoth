@@ -804,6 +804,243 @@
     },
     {
       "assumptions": [
+        "**the concentration is per cubic metre of solution**, not per cubic metre of water, and the answer is the NaCl mass fraction the Batzle-Wang density is written in. The class takes mg/L; this takes kg/m3 and converts with `1e-3` to g/cm3.\n",
+        "**the inversion is the class's fixed point**: the first guess uses the fresh-water density and the iteration replaces the density with the brine one, up to 50 steps or `1e-12` in the fraction. The correlation is evaluated at the state's temperature and pressure.\n",
+        "**a result above 0.35 is refused**, as the class's `validate` refuses it; a negative concentration is refused as an input.\n",
+        "the source's own units are mg/L, Celsius and MPa; the calc takes kg/m3, K and Pa, and converts at the boundary.\n"
+      ],
+      "available": true,
+      "equation": "s = c / rho_b(T,P,s), solved by fixed-point iteration from s0 = c/rho_f(T,P), with c in g/cm3 and rho_b from Batzle-Wang Eq. 27b",
+      "id": "eos.brine_mass_fraction",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Salt mass concentration, kg per cubic metre of solution; non-negative.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "concentration",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A negative concentration is not a solution; the class refuses it before the inversion.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Temperature at which the concentration is defined.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 623.15,
+              "max_inclusive": true,
+              "min": 273.15,
+              "min_inclusive": true,
+              "rationale": "The published range is 0-350 C; the class does not refuse a temperature outside it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Pressure at which the concentration is defined.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 100000000.0,
+              "max_inclusive": true,
+              "min": 100000.0,
+              "min_inclusive": true,
+              "rationale": "The published range is 0-100 MPa; the class does not refuse a pressure outside it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Brine mass fraction from a salt concentration",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "NaCl mass fraction, kg/kg solution, 0-0.35.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "mass_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "ea47e3bd02c2ecca1ea54237ee39bec00ced3bd5383ce83629d36b761d1d9ab4",
+        "rust_sha256": "765bb23d3acafe29ca1fae84a365120acb19fd721d65d03ce13be40db1f558db",
+        "spec_sha256": "479d2f03aaaec2f7e9ffc7d9318cd00dc8330d84f870bd3131c93f74a5e452ff",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Batzle, M.; Wang, Z. (1992). \"Seismic properties of pore fluids.\" Geophysics 57(11), 1396-1408. DOI 10.1190/1.1443207."
+      ],
+      "refusal": null,
+      "summary": "Converts a salt mass concentration in kg per cubic metre of solution to a NaCl mass fraction, inverting the Batzle-Wang brine density. Use it before a brine correction that takes a mass fraction.",
+      "worked_example": {
+        "P": 101325.0,
+        "T": 298.15,
+        "concentration": 35.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the salt is NaCl and the ratios are brine/fresh evaluated with the same correlation**, as the class applies them. Multiplying a fresh-water value by the ratio avoids inheriting the correlation's absolute error, which is the class's stated reason for returning a ratio.\n",
+        "**the input is T [K], P [Pa] and the NaCl mass fraction [kg/kg]**, where the class takes T [K], P [bara] and the same fraction. The temperature is converted to Celsius and the pressure to MPa inside the correlation, which is written in those units.\n",
+        "**the viscosity ratio has no pressure dependence** and holds the Celsius temperature at `max(t, 0)`, so a state below 0 C takes the 0 C value.\n",
+        "**the published range is up to 350 C, 100 MPa and a NaCl mass fraction of about 0.32**; the class validates only the fraction. The temperature and pressure checks warn rather than refuse, and the fraction is refused above 0.35.\n"
+      ],
+      "available": true,
+      "equation": "rho_f = 1 + 1e-6*(-80 t - 3.3 t^2 + 0.00175 t^3 + 489 p - 2 t p + 0.016 t^2 p - 1.3e-5 t^3 p - 0.333 p^2 - 0.002 t p^2), rho_b = rho_f + s*(0.668 + 0.44 s + 1e-6*(300 p - 2400 p s + t*(80 + 3 t - 3300 s - 13 p + 47 p s))), density_ratio = rho_b/rho_f, mu_b = 0.1 + 0.333 s + (1.65 + 91.9 s^3)*exp(-(0.42*((s^0.8 - 0.17)^2) + 0.045)*max(t,0)^0.8), viscosity_ratio = mu_b(s)/mu_b(0)",
+      "id": "eos.brine_salinity_correction",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 623.15,
+              "max_inclusive": true,
+              "min": 273.15,
+              "min_inclusive": true,
+              "rationale": "The published range is 0-350 C; the class does not refuse a temperature outside it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Absolute pressure.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 100000000.0,
+              "max_inclusive": true,
+              "min": 100000.0,
+              "min_inclusive": true,
+              "rationale": "The published range is 0-100 MPa; the class does not refuse a pressure outside it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "NaCl mass fraction, kg/kg solution, 0-0.35.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "salinity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 0.35,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The class's MAX_MASS_FRACTION; above it the correlation is outside its stated basis.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Batzle-Wang brine density and viscosity ratios",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Brine density over fresh-water density at the same T and P.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "density_ratio",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "Brine viscosity over fresh-water viscosity at the same T.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "viscosity_ratio",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "095f2a82cb7c3c39a9b093951816b0d520db080bee36f828245fae3218bb9903",
+        "rust_sha256": "feac066521db3e7801976849232ecca3aac858c47367ab026f6a5b7c99ec86e0",
+        "spec_sha256": "134664c31f026ea1ecad8047bb68e9100d036f8dbeb6aa40b2ccaae9cbad3bd2",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Batzle, M.; Wang, Z. (1992). \"Seismic properties of pore fluids.\" Geophysics 57(11), 1396-1408. DOI 10.1190/1.1443207."
+      ],
+      "refusal": null,
+      "summary": "Brine-to-fresh-water density and viscosity ratios after Batzle and Wang (1992), on a NaCl basis. Use it to correct a fresh-water density or viscosity for salinity.",
+      "worked_example": {
+        "P": 1000000.0,
+        "T": 323.15,
+        "salinity": 0.05
+      }
+    },
+    {
+      "assumptions": [
         "**the loop is the class's own fixed step, with no bracket and no convergence flag.** It tests the pre-update `x_k`, updates `T`, and returns the post-update iterate; a converged state therefore returns the temperature after one more (tiny) step.\n",
         "**the step is dimensionally large.** `1e5` is K per unit mole fraction, so the map is coarse and is not contractive at every state.\n",
         "**the forward calculation is `eos.bukacek_water_in_gas`.** Its constants and its bar convention are that id's, not repeated here.\n"
@@ -1773,7 +2010,7 @@
       ],
       "provenance": {
         "python_sha256": "6f7469e07977e743e3bafc8511b561dd9e84ffaa244ebbae33bc614d892480ff",
-        "rust_sha256": "f1e7daaf2df4c59a34d379231352296e318193b752719f68a23a63668b0cdf16",
+        "rust_sha256": "1645a9a0ae9441da01e1f86463d85e3e5cbc75abc82915c7c99f333af2cddb0d",
         "spec_sha256": "f0ca71392b82acb5b0ab333c859465029102c01c771c8edd646f7eed24281d08",
         "tests_active": 5,
         "tests_skipped": 0,
@@ -9630,7 +9867,7 @@
       ],
       "provenance": {
         "python_sha256": "e16ac65303d1d80c1379d208d4c8c826704384e4d3ef1db9a9e003e7edce2a22",
-        "rust_sha256": "28ec4c94a488191a01e83280341823be86383c9806abe4dfa9842eb039c822dc",
+        "rust_sha256": "c788a6291c2544d414b38a986ea02e16272ee3b446e4f21bc2f240a0e9d26078",
         "spec_sha256": "764942336d73f30c7f9adac1c14b5ee32990d2fa7319c5e6e9f01708f83cbc12",
         "tests_active": 5,
         "tests_skipped": 0,

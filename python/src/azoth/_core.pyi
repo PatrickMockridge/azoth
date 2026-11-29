@@ -2961,11 +2961,22 @@ class BeggsBrillSegmentResult:
     warnings: list[Warning]
 
 @final
+class BrineMassFractionResult:
+    mass_fraction: float
+    warnings: list[Warning]
+
+@final
 class BrineMixingScaleEvaluatorResult:
     points: list[BrineMixingPointRow]
     worst_fraction_a: float
     worst_mineral: str
     worst_saturation_index: float
+    warnings: list[Warning]
+
+@final
+class BrineSalinityCorrectionResult:
+    density_ratio: float
+    viscosity_ratio: float
     warnings: list[Warning]
 
 @final
@@ -3016,6 +3027,23 @@ class CalcIonicCompositionResult:
     molality: list[Qty]
     mass_ratio: list[float]
     activity_coefficient: list[float]
+    warnings: list[Warning]
+
+@final
+class CalciumSulfatePhaseBoundaryQualificationResult:
+    predicted_pure_water_transition: Qty
+    predicted_transition_at_pressure: Qty
+    required_water_activity_25: float
+    required_water_activity_40: float
+    anhydrite_lumped_volume: Qty
+    gypsum_lumped_volume: Qty
+    anhydrite_log_ksp_pressure_correction: float
+    gypsum_log_ksp_pressure_correction: float
+    crystallographic_transition_volume: Qty
+    compsalt_transition_volume: Qty
+    transition_volume_difference: Qty
+    transition_volume_ratio: float
+    decision: str
     warnings: list[Warning]
 
 @final
@@ -4151,6 +4179,18 @@ class ScaleSaturationRatioResult:
 @final
 class SchwartzentruberAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class SeawaterPhaseResult:
+    density: Qty
+    molar_volume: Qty
+    z_factor: float
+    enthalpy: Qty
+    heat_capacity: Qty
+    sound_speed: Qty
+    phase: str
+    salinity: float
     warnings: list[Warning]
 
 @final
@@ -7840,6 +7880,7 @@ def beggs_brill_segment(
     elevation: float,
     roughness: float,
 ) -> BeggsBrillSegmentResult: ...
+def brine_mass_fraction(concentration: float, T: float, P: float) -> BrineMassFractionResult: ...
 def brine_mixing_scale_evaluator(
     brine_a: list[BrineAnalysis],
     brine_b: list[BrineAnalysis],
@@ -7848,6 +7889,11 @@ def brine_mixing_scale_evaluator(
     ph: float,
     steps: float,
 ) -> BrineMixingScaleEvaluatorResult: ...
+def brine_salinity_correction(
+    T: float,
+    P: float,
+    salinity: float,
+) -> BrineSalinityCorrectionResult: ...
 def bubble_pressure(
     Tc: list[float],
     Pc: list[float],
@@ -7892,6 +7938,10 @@ def calc_ionic_composition(
     P: float,
     x: list[float],
 ) -> CalcIonicCompositionResult: ...
+def calcium_sulfate_phase_boundary_qualification(
+    T: float,
+    P: float,
+) -> CalciumSulfatePhaseBoundaryQualificationResult: ...
 def capillary_dew_point(
     Tc: list[float],
     Pc: list[float],
@@ -9035,6 +9085,7 @@ def schwartzentruber_alpha(
     p3: float,
     Tr: float,
 ) -> SchwartzentruberAlphaResult: ...
+def seawater_phase(T: float, P: float, salinity: float | None = None) -> SeawaterPhaseResult: ...
 def seawater_properties(T: float, P: float, salinity: float) -> SeawaterPropertiesResult: ...
 def siddiqi_lucas_diffusivity(
     form: str,

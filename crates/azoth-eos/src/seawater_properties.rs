@@ -152,7 +152,7 @@ fn if97_liquid_gibbs_derivative(
 }
 
 /// The total Gibbs derivative, saline plus the IF97 water reference.
-fn gibbs_derivative(
+pub(crate) fn gibbs_derivative(
     temperature: f64,
     pressure_bara: f64,
     salinity_g_per_kg: f64,

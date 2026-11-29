@@ -1840,6 +1840,60 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             );
         }
 
+        "eos.brine_salinity_correction" => {
+            let (t, p, salinity) = (
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+                take(&inputs, "salinity")?,
+            );
+            let mut density_ratio = Vec::with_capacity(n);
+            let mut viscosity_ratio = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::brine_salinity_correction(kelvins(t[i]), pascals(p[i]), salinity[i]),
+                    &mut warnings,
+                )?;
+                density_ratio.push(r.density_ratio);
+                viscosity_ratio.push(r.viscosity_ratio);
+            }
+            push_values(
+                &mut columns,
+                "density_ratio",
+                "dimensionless",
+                density_ratio,
+            );
+            push_values(
+                &mut columns,
+                "viscosity_ratio",
+                "dimensionless",
+                viscosity_ratio,
+            );
+        }
+
+        "eos.brine_mass_fraction" => {
+            let (concentration, t, p) = (
+                take(&inputs, "concentration")?,
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+            );
+            let mut mass_fraction = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::brine_mass_fraction(concentration[i], kelvins(t[i]), pascals(p[i])),
+                    &mut warnings,
+                )?;
+                mass_fraction.push(r.mass_fraction);
+            }
+            push_values(
+                &mut columns,
+                "mass_fraction",
+                "dimensionless",
+                mass_fraction,
+            );
+        }
+
         "eos.cooling_water_transport" => {
             let (t, p, salinity) = (
                 take(&inputs, "T")?,

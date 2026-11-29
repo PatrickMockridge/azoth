@@ -1,0 +1,49 @@
+model = "eos.seawater_phase"
+[[cases]]
+id = "grid_278_k_1_atm"
+tolerance = 1e-09
+[cases.inputs]
+T = 278.15
+P = 101325.0
+salinity = 0.035
+[cases.expected]
+density = 1027.5456828557085
+molar_volume = 1.7532067236109178e-05
+z_factor = 0.0007681331667646629
+enthalpy = 359.24236357261674
+heat_capacity = 71.85103854054441
+sound_speed = 1470.4604396925085
+phase = "aqueous"
+salinity = 0.035
+[[cases]]
+id = "grid_298_k_5_bara"
+tolerance = 1e-09
+[cases.inputs]
+T = 298.15
+P = 500000.0
+salinity = 0.035
+[cases.expected]
+density = 1023.3915290508095
+molar_volume = 1.7603233453289204e-05
+z_factor = 0.003550532409417688
+enthalpy = 1804.8438695675259
+heat_capacity = 72.05002858178828
+sound_speed = 1536.448302865846
+phase = "aqueous"
+salinity = 0.035
+[[cases]]
+id = "grid_308_k_50_bara"
+tolerance = 1e-09
+[cases.inputs]
+T = 308.15
+P = 5000000.0
+salinity = 0.035
+[cases.expected]
+density = 1021.8747537081225
+molar_volume = 1.7629362047186474e-05
+z_factor = 0.03440410552415364
+enthalpy = 2596.110216227872
+heat_capacity = 71.96402706037446
+sound_speed = 1564.7756429965132
+phase = "aqueous"
+salinity = 0.035

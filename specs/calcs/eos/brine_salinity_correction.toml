@@ -1,0 +1,137 @@
+id = "eos.brine_salinity_correction"
+name = "Batzle-Wang brine density and viscosity ratios"
+summary = "Brine-to-fresh-water density and viscosity ratios after Batzle and Wang (1992), on a NaCl basis. Use it to correct a fresh-water density or viscosity for salinity."
+equation = "rho_f = 1 + 1e-6*(-80 t - 3.3 t^2 + 0.00175 t^3 + 489 p - 2 t p + 0.016 t^2 p - 1.3e-5 t^3 p - 0.333 p^2 - 0.002 t p^2), rho_b = rho_f + s*(0.668 + 0.44 s + 1e-6*(300 p - 2400 p s + t*(80 + 3 t - 3300 s - 13 p + 47 p s))), density_ratio = rho_b/rho_f, mu_b = 0.1 + 0.333 s + (1.65 + 91.9 s^3)*exp(-(0.42*((s^0.8 - 0.17)^2) + 0.045)*max(t,0)^0.8), viscosity_ratio = mu_b(s)/mu_b(0)"
+latex = '''\rho_b = \rho_f + s\left(0.668 + 0.44s + 10^{-6}\left[300p - 2400ps + t(80 + 3t - 3300s - 13p + 47ps)\right]\right),\qquad \mu_b = 0.1 + 0.333s + (1.65 + 91.9s^3)e^{-\left[0.42\left(s^{0.8}-0.17\right)^2 + 0.045\right]\max(t,0)^{0.8}}'''
+assumptions = [
+    "**the salt is NaCl and the ratios are brine/fresh evaluated with the same correlation**, as the class applies them. Multiplying a fresh-water value by the ratio avoids inheriting the correlation's absolute error, which is the class's stated reason for returning a ratio.\n",
+    "**the input is T [K], P [Pa] and the NaCl mass fraction [kg/kg]**, where the class takes T [K], P [bara] and the same fraction. The temperature is converted to Celsius and the pressure to MPa inside the correlation, which is written in those units.\n",
+    "**the viscosity ratio has no pressure dependence** and holds the Celsius temperature at `max(t, 0)`, so a state below 0 C takes the 0 C value.\n",
+    "**the published range is up to 350 C, 100 MPa and a NaCl mass fraction of about 0.32**; the class validates only the fraction. The temperature and pressure checks warn rather than refuse, and the fraction is refused above 0.35.\n",
+]
+notes = [
+    "the fresh-water density is Batzle-Wang Eq. 27a, the brine density Eq. 27b and the viscosity Eq. 32, all in g/cm3, MPa and Celsius as published.\n",
+    "**the pressure and temperature derivatives are carried by name and not exposed**: no azoth consumer reads them, and `1/Pa` is not in the unit vocabulary. Their finite-difference steps are 0.01 bara and 0.01 K.\n",
+]
+references = [
+    "Batzle, M.; Wang, Z. (1992). \"Seismic properties of pore fluids.\" Geophysics 57(11), 1396-1408. DOI 10.1190/1.1443207.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/steam/BrineSalinityCorrection.java` is the port source.",
+]
+[source]
+standard = "Batzle, M.; Wang, Z. (1992)"
+edition = "Seismic properties of pore fluids. Geophysics 57(11), 1396-1408"
+doi = "10.1190/1.1443207"
+
+[source.neqsim]
+class = "BrineSalinityCorrection"
+members = [
+    "BrineSalinityCorrection.densityRatio",
+    "BrineSalinityCorrection.viscosityRatio",
+    "BrineSalinityCorrection.densityRatioPressureDerivative",
+    "BrineSalinityCorrection.densityRatioTemperatureDerivative",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature.\n"
+[inputs.P]
+unit = "Pa"
+description = "Absolute pressure.\n"
+[inputs.salinity]
+unit = "dimensionless"
+description = "NaCl mass fraction, kg/kg solution, 0-0.35.\n"
+[outputs]
+[outputs.density_ratio]
+unit = "dimensionless"
+description = "Brine density over fresh-water density at the same T and P.\n"
+[outputs.viscosity_ratio]
+unit = "dimensionless"
+description = "Brine viscosity over fresh-water viscosity at the same T.\n"
+[[valid_range]]
+quantity = "salinity"
+min = 0.0
+max = 0.35
+severity = "error"
+rationale = "The class's MAX_MASS_FRACTION; above it the correlation is outside its stated basis.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 623.15
+severity = "warning"
+rationale = "The published range is 0-350 C; the class does not refuse a temperature outside it.\n"
+[[valid_range]]
+quantity = "P"
+min = 100000.0
+max = 100000000.0
+severity = "warning"
+rationale = "The published range is 0-100 MPa; the class does not refuse a pressure outside it.\n"
+[worked_example]
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, ratio_01_00_01 and viscosity_02_01"
+derivation = "T = 323.15 K (50 C), P = 1e6 Pa (10 bara), s = 0.05:\n\n  t = 50 C, p = 10 MPa, rho_f = 1.0 g/cm3 scale\n  rho_b/rho_f = 1.0350516248506676\n  mu_b(s)/mu_b(0) = 1.2362013411466206\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 323.15
+P = 1000000.0
+salinity = 0.05
+[worked_example.expected]
+density_ratio = 1.0350516248506676
+viscosity_ratio = 1.2362013411466206
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BrineSalinityCorrection"
+
+[implementations]
+python = "azoth.eos.brine_salinity_correction"
+rust = "azoth_eos::brine_salinity_correction"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "cold_brine_at_ten_bara"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, ratio_00_00_01 and viscosity_01_01: 273.15 K, 10 bara, 0.05."
+tolerance = 1e-12
+[tests.inputs]
+T = 273.15
+P = 1000000.0
+salinity = 0.05
+[tests.expected]
+density_ratio = 1.0344921448270636
+viscosity_ratio = 1.0160785714285714
+[[tests]]
+id = "concentrated_brine_at_high_pressure"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, ratio_02_04_04 and viscosity_03_04: 373.15 K, 1000 bara, 0.35."
+tolerance = 1e-12
+[tests.inputs]
+T = 373.15
+P = 100000000.0
+salinity = 0.35
+[tests.expected]
+density_ratio = 1.2539989189405616
+viscosity_ratio = 1.9019721951743884
+[[tests]]
+id = "zero_salinity_is_the_fresh_water_ratio"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, ratio_01_00_00: both ratios are one by construction."
+tolerance = 1e-12
+[tests.inputs]
+T = 323.15
+P = 1000000.0
+salinity = 0.0
+[tests.expected]
+density_ratio = 1.0
+viscosity_ratio = 1.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

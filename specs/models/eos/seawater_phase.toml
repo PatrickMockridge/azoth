@@ -1,0 +1,89 @@
+id = "eos.seawater_phase"
+name = "Seawater utility phase state"
+kind = "direct"
+assumptions = [
+    "**one nominal water component stands for the whole solution mass**, as `SystemSeawater` does; this model reports molar values on the class phase's `M = 0.018015` kg/mol, not the IAPWS-08 0.01801528.\n",
+    "**the Gibbs surface is IF97 water plus the IAPWS-08 saline part**, the same `SeawaterProperties` surface `eos.seawater_properties` exposes. The density and molar volume are `1/g_P` and `M*g_P`; `h = (g - T g_T) M`; `cp = -T g_TT M`.\n",
+    "**the speed of sound is the total Gibbs surface's identity**, `w^2 = -v^2/(g_PP + g_TP^2/g_TT)` with `v = g_P`, which includes the saline contribution rather than returning IF97's pure-water value.\n",
+    "**the phase label is `AQUEOUS` when `T <= T4_p(P)` or the salinity is positive, else `GAS`.** Within the class's 273.15-353 K and 1-120 bara envelope the saturation temperature is at least 373 K, so the gas branch is unreachable here; the label is the region's, not a flash's.\n",
+    "**there is no flash.** The class's utility fluid sets every fugacity coefficient to one and the phase split is composition-independent; this is a state at `(T,P,S)`, not an equilibrium.\n",
+    "**the class's stored `molarVolume` is SI times `1e5`**; this model divides it back and reports only SI. `density = M/v`, the same value the class's `getDensity()` returns.\n",
+    "the defaults are the class's: 298.15 K, 1.01325 bara and 35.16504 g/kg when the salinity is omitted.\n",
+]
+references = [
+    "IAPWS (2007). \"Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam.\"",
+    "IAPWS (2008). \"Release on the IAPWS Formulation 2008 for the Thermodynamic Properties of Seawater.\" R13-08.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/system/SystemSeawater.java` is the port source; its phase is `PhaseWaterIAPWS` over `SeawaterProperties`.",
+]
+[source]
+standard = "IAPWS-IF97 (2007) + IAPWS-08 (2008)"
+edition = "A fixed-salinity bulk seawater utility fluid: one nominal water component over the IF97 water and IAPWS-08 saline Gibbs surface."
+
+[source.neqsim]
+class = "SystemSeawater"
+members = ["SystemSeawater.setSalinity", "SystemSeawater.getSalinity"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature, 273.15-353 K.\n"
+[inputs.P]
+unit = "Pa"
+description = "Absolute pressure, 1e5-1.2e7 Pa (1-120 bara).\n"
+[inputs.salinity]
+unit = "dimensionless"
+optional = true
+description = "Reference-Composition Salinity, kg/kg solution, 0-0.12. Omitted is the class's default 0.03516504 kg/kg (35.16504 g/kg).\n"
+[outputs]
+[outputs.density]
+unit = "kg/m**3"
+description = "The solution density, `M/v`.\n"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "The molar volume in SI; the class's stored `1e5` scale is not exposed.\n"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "`P v_m/(R T)` with the molar volume.\n"
+[outputs.enthalpy]
+unit = "J/mol"
+description = "`(g - T g_T) M`.\n"
+[outputs.heat_capacity]
+unit = "J/(mol*K)"
+description = "`-T g_TT M`.\n"
+[outputs.sound_speed]
+unit = "m/s"
+description = "The total Gibbs surface's adiabatic sound speed, including the saline part.\n"
+[outputs.phase]
+type = "string"
+description = "`aqueous` or `gas`, the class's region label; within the envelope it is `aqueous`.\n"
+[outputs.salinity]
+unit = "dimensionless"
+description = "The salinity the state was evaluated at, kg/kg solution.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 353.0
+severity = "error"
+rationale = "The class's cooling envelope; outside it the surface is not the one this model states.\n"
+[[valid_range]]
+quantity = "P"
+min = 100000.0
+max = 12000000.0
+severity = "error"
+rationale = "The class's cooling envelope in SI; 1-120 bara.\n"
+[[valid_range]]
+quantity = "salinity"
+min = 0.0
+max = 0.12
+severity = "error"
+rationale = "The class's cooling envelope; 0-120 g/kg solution.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemSeawater over SeawaterProperties"
+
+[implementations]
+python = "azoth.eos.seawater_phase"
+rust = "azoth_eos::seawater_phase"

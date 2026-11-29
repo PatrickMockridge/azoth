@@ -1,0 +1,41 @@
+model = "eos.calcium_sulfate_phase_boundary_qualification"
+[[cases]]
+id = "atmospheric_reference_state"
+tolerance = 1e-09
+[cases.inputs]
+T = 298.15
+P = 101325.0
+[cases.expected]
+predicted_pure_water_transition = 333.5951895721468
+predicted_transition_at_pressure = 333.5951895721468
+required_water_activity_25 = 0.7736299101000285
+required_water_activity_40 = 0.8437837040469729
+anhydrite_lumped_volume = -5.24e-05
+gypsum_lumped_volume = -3.3e-05
+anhydrite_log_ksp_pressure_correction = 0.0
+gypsum_log_ksp_pressure_correction = 0.0
+crystallographic_transition_volume = 7.675280683649547e-06
+compsalt_transition_volume = 1.94e-05
+transition_volume_difference = 1.1724719316350452e-05
+transition_volume_ratio = 2.527594859342059
+decision = "REJECTED"
+[[cases]]
+id = "five_hundred_bara"
+tolerance = 1e-09
+[cases.inputs]
+T = 313.15
+P = 50000000.0
+[cases.expected]
+predicted_pure_water_transition = 333.5951895721468
+predicted_transition_at_pressure = 349.0699652698953
+required_water_activity_25 = 0.7736299101000285
+required_water_activity_40 = 0.8437837040469729
+anhydrite_lumped_volume = -5.24e-05
+gypsum_lumped_volume = -3.3e-05
+anhydrite_log_ksp_pressure_correction = 1.0042314915772863
+gypsum_log_ksp_pressure_correction = 0.6324358630162299
+crystallographic_transition_volume = 7.675280683649547e-06
+compsalt_transition_volume = 1.94e-05
+transition_volume_difference = 1.1724719316350452e-05
+transition_volume_ratio = 2.527594859342059
+decision = "REJECTED"
