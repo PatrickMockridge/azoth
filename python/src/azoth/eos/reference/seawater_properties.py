@@ -202,9 +202,7 @@ def seawater_properties(T: Q, P: Q, salinity: float) -> SeawaterPropertiesResult
 
     pressure_bara = values["P"] / 1.0e5
     salinity_g_per_kg = salinity * 1000.0
-    saline = _saline_gibbs_derivative(
-        values["T"], pressure_bara, salinity_g_per_kg, 0, 0
-    )
+    saline = _saline_gibbs_derivative(values["T"], pressure_bara, salinity_g_per_kg, 0, 0)
     gibbs = _gibbs_derivative(values["T"], pressure_bara, salinity_g_per_kg, 0, 0)
     enthalpy = gibbs - values["T"] * _gibbs_derivative(
         values["T"], pressure_bara, salinity_g_per_kg, 1, 0

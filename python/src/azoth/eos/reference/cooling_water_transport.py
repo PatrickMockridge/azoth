@@ -111,9 +111,7 @@ def _conductivity_increment(
     return a * salinity_g_per_kg ** (1.0 + b)
 
 
-def cooling_water_transport(
-    T: Q, P: Q, salinity: float
-) -> CoolingWaterTransportResult:
+def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTransportResult:
     """The cooling-water and seawater viscosity and thermal conductivity.
 
     Args:

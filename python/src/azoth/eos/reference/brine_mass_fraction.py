@@ -24,9 +24,7 @@ from azoth.eos.reference.brine_salinity_correction import _brine_density, _fresh
 CALC_ID = "eos.brine_mass_fraction"
 
 
-def brine_mass_fraction(
-    concentration: Q, T: Q, P: Q
-) -> BrineMassFractionResult:
+def brine_mass_fraction(concentration: Q, T: Q, P: Q) -> BrineMassFractionResult:
     """The NaCl mass fraction of a concentration, by the class's fixed point.
 
     Args:

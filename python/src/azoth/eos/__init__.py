@@ -511,9 +511,7 @@ _SOREIDE_WHITSON_PHASE = "eos.soreide_whitson_phase"
 _SRK_TWUCOON_PARAM_PHASE = "eos.srk_twucoon_param_phase"
 _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
-_CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION = (
-    "eos.calcium_sulfate_phase_boundary_qualification"
-)
+_CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION = "eos.calcium_sulfate_phase_boundary_qualification"
 _CO2_BRINE_PHASE_EQUILIBRIUM = "eos.co2_brine_phase_equilibrium"
 _SATURATE_WITH_WATER = "eos.saturate_with_water"
 _ELECTROLYTE_CPA_STATOIL_PHASE = "eos.electrolyte_cpa_statoil_phase"
@@ -1165,9 +1163,7 @@ def sound_speed(components: list[str], T: Q, P: Q, z: list[float]) -> SoundSpeed
     )
 
 
-def seawater_phase(
-    T: Q, P: Q, salinity: float | None = None
-) -> SeawaterPhaseResult:
+def seawater_phase(T: Q, P: Q, salinity: float | None = None) -> SeawaterPhaseResult:
     """The seawater utility state at a temperature, pressure and salinity.
 
     The IF97 water plus IAPWS-08 saline Gibbs surface, with no flash. The density and
@@ -2711,9 +2707,7 @@ def vu_flash_single_comp(
     )
 
 
-def brine_salinity_correction(
-    T: Q, P: Q, salinity: float
-) -> BrineSalinityCorrectionResult:
+def brine_salinity_correction(T: Q, P: Q, salinity: float) -> BrineSalinityCorrectionResult:
     """The brine-to-fresh density and viscosity ratios.
 
     Batzle and Wang (1992) on a NaCl basis. ``salinity`` is the mass fraction, kg/kg
@@ -2735,9 +2729,7 @@ def brine_salinity_correction(
     )
 
 
-def brine_mass_fraction(
-    concentration: Q, T: Q, P: Q
-) -> BrineMassFractionResult:
+def brine_mass_fraction(concentration: Q, T: Q, P: Q) -> BrineMassFractionResult:
     """The NaCl mass fraction of a salt concentration.
 
     ``concentration`` is kg per cubic metre of solution; the inversion uses the

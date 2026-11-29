@@ -2847,9 +2847,7 @@ def _build_seawater_properties(
         gibbs=columns["gibbs"],  # type: ignore[arg-type]
         enthalpy=columns["enthalpy"],  # type: ignore[arg-type]
         heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
-        within_pressure_reference_range=columns[
-            "within_pressure_reference_range"
-        ],  # type: ignore[arg-type]
+        within_pressure_reference_range=columns["within_pressure_reference_range"],  # type: ignore[arg-type]
     )
 
 
