@@ -114,6 +114,8 @@ Five sections, and the difference between them is the point:
 
 - [`eos.antoine_vapor_pressure`](./eos/antoine_vapor_pressure.md)
 - [`eos.beggs_brill_segment`](./eos/beggs_brill_segment.md)
+- [`eos.brine_mass_fraction`](./eos/brine_mass_fraction.md)
+- [`eos.brine_salinity_correction`](./eos/brine_salinity_correction.md)
 - [`eos.bukacek_water_dew_point`](./eos/bukacek_water_dew_point.md)
 - [`eos.bukacek_water_in_gas`](./eos/bukacek_water_in_gas.md)
 - [`eos.chapman_enskog_diffusivity`](./eos/chapman_enskog_diffusivity.md)
@@ -121,6 +123,7 @@ Five sections, and the difference between them is the point:
 - [`eos.chung_conductivity`](./eos/chung_conductivity.md)
 - [`eos.chung_viscosity`](./eos/chung_viscosity.md)
 - [`eos.co2_water_diffusivity`](./eos/co2_water_diffusivity.md)
+- [`eos.cooling_water_transport`](./eos/cooling_water_transport.md)
 - [`eos.costald_molar_volume`](./eos/costald_molar_volume.md)
 - [`eos.cpa_water_caloric_alpha`](./eos/cpa_water_caloric_alpha.md)
 - [`eos.de_waard_milliams_corrosion`](./eos/de_waard_milliams_corrosion.md)
@@ -170,6 +173,7 @@ Five sections, and the difference between them is the point:
 - [`eos.scale_prediction`](./eos/scale_prediction.md)
 - [`eos.scale_saturation_ratio`](./eos/scale_saturation_ratio.md)
 - [`eos.schwartzentruber_alpha`](./eos/schwartzentruber_alpha.md)
+- [`eos.seawater_properties`](./eos/seawater_properties.md)
 - [`eos.siddiqi_lucas_diffusivity`](./eos/siddiqi_lucas_diffusivity.md)
 - [`eos.solid_fugacity`](./eos/solid_fugacity.md)
 - [`eos.soreide_whitson_2026_aqueous_kij`](./eos/soreide_whitson_2026_aqueous_kij.md)
@@ -202,6 +206,7 @@ Five sections, and the difference between them is the point:
 - [`eos.bubble_temperature`](./eos/bubble_temperature.md) — Bubble-point temperature
 - [`eos.bwrs_phase`](./eos/bwrs_phase.md) — BWRS (MBWR-32) phase state
 - [`eos.calc_ionic_composition`](./eos/calc_ionic_composition.md) — Molalities and activity coefficients of a phase
+- [`eos.calcium_sulfate_phase_boundary_qualification`](./eos/calcium_sulfate_phase_boundary_qualification.md) — Calcium-sulfate phase-boundary qualification
 - [`eos.capillary_dew_point`](./eos/capillary_dew_point.md) — Capillary dew point
 - [`eos.cdft_surface_tension`](./eos/cdft_surface_tension.md) — Surface tension from the classical density functional theory
 - [`eos.closed_loop_deposition_solver`](./eos/closed_loop_deposition_solver.md) — Closed-loop deposition and flow solver over a Beggs-and-Brills line
@@ -278,6 +283,7 @@ Five sections, and the difference between them is the point:
 - [`eos.scale_control_assessor`](./eos/scale_control_assessor.md) — Residual scaling risk after threshold inhibition
 - [`eos.scale_deposition_accumulator`](./eos/scale_deposition_accumulator.md) — Segmented pipeline scale deposition from a temperature and pressure profile
 - [`eos.scale_remediation_advisor`](./eos/scale_remediation_advisor.md) — Dissolver and solvent recommendations for a scaled or fouled deposit
+- [`eos.seawater_phase`](./eos/seawater_phase.md) — Seawater utility phase state
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state

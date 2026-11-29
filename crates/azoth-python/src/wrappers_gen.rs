@@ -595,6 +595,24 @@ pub fn beggs_brill_segment(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Brine mass fraction from a salt concentration.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (concentration, T, P))]
+#[pyo3(text_signature = "(concentration, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn brine_mass_fraction(
+    py: Python<'_>,
+    concentration: f64,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyBrineMassFractionResult> {
+    azoth_eos::brine_mass_fraction::brine_mass_fraction(concentration, kelvins(T), pascals(P))
+        .map(|r| crate::transport_gen::PyBrineMassFractionResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Mineral-scale risk of mixing two incompatible brines.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -651,6 +669,28 @@ pub fn brine_mixing_scale_evaluator(
         steps,
     )
     .map(|r| crate::transport_gen::PyBrineMixingScaleEvaluatorResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Batzle-Wang brine density and viscosity ratios.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, salinity))]
+#[pyo3(text_signature = "(T, P, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn brine_salinity_correction(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    salinity: f64,
+) -> PyResult<crate::transport_gen::PyBrineSalinityCorrectionResult> {
+    azoth_eos::brine_salinity_correction::brine_salinity_correction(
+        kelvins(T),
+        pascals(P),
+        salinity,
+    )
+    .map(|r| crate::transport_gen::PyBrineSalinityCorrectionResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 
@@ -790,6 +830,23 @@ pub fn calc_ionic_composition(
     )
     .map(|r| crate::transport_gen::PyCalcIonicCompositionResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// Calcium-sulfate phase-boundary qualification.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P))]
+#[pyo3(text_signature = "(T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn calcium_sulfate_phase_boundary_qualification(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyCalciumSulfatePhaseBoundaryQualificationResult> {
+    azoth_eos::calcium_sulfate_phase_boundary_qualification::calcium_sulfate_phase_boundary_qualification(kelvins(T), pascals(P))
+        .map(|r| crate::transport_gen::PyCalciumSulfatePhaseBoundaryQualificationResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Capillary dew point.
@@ -1079,6 +1136,24 @@ pub fn co2_water_diffusivity(
 ) -> PyResult<crate::transport_gen::PyCo2WaterDiffusivityResult> {
     azoth_eos::co2_water_diffusivity::co2_water_diffusivity(kelvins(T))
         .map(|r| crate::transport_gen::PyCo2WaterDiffusivityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Cooling-water and seawater viscosity and thermal conductivity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, salinity))]
+#[pyo3(text_signature = "(T, P, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn cooling_water_transport(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    salinity: f64,
+) -> PyResult<crate::transport_gen::PyCoolingWaterTransportResult> {
+    azoth_eos::cooling_water_transport::cooling_water_transport(kelvins(T), pascals(P), salinity)
+        .map(|r| crate::transport_gen::PyCoolingWaterTransportResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -3975,6 +4050,42 @@ pub fn schwartzentruber_alpha(
 ) -> PyResult<crate::transport_gen::PySchwartzentruberAlphaResult> {
     azoth_eos::schwartzentruber_alpha::schwartzentruber_alpha(omega, p1, p2, p3, Tr)
         .map(|r| crate::transport_gen::PySchwartzentruberAlphaResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Seawater utility phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, salinity))]
+#[pyo3(text_signature = "(T, P, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn seawater_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    salinity: Option<f64>,
+) -> PyResult<crate::transport_gen::PySeawaterPhaseResult> {
+    azoth_eos::seawater_phase::seawater_phase(kelvins(T), pascals(P), salinity)
+        .map(|r| crate::transport_gen::PySeawaterPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Seawater properties from the IAPWS-08 saline Gibbs energy.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, salinity))]
+#[pyo3(text_signature = "(T, P, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn seawater_properties(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    salinity: f64,
+) -> PyResult<crate::transport_gen::PySeawaterPropertiesResult> {
+    azoth_eos::seawater_properties::seawater_properties(kelvins(T), pascals(P), salinity)
+        .map(|r| crate::transport_gen::PySeawaterPropertiesResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 

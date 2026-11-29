@@ -214,6 +214,14 @@ reaches equilibrium through.
   refuses the `d ln phi / d n` Jacobian a flash needs, while the other three have never been
   wired. The one class in the family whose phase model really is not a cubic is
   `SystemWaterIF97`. Owed, with this reason.
+  **The water row's live classes are ported**: `SeawaterProperties` (`eos.seawater_properties`),
+  `CoolingWaterTransport` (`eos.cooling_water_transport`), `BrineSalinityCorrection`
+  (`eos.brine_salinity_correction`, `eos.brine_mass_fraction`) and `SystemSeawater`
+  (`eos.seawater_phase`). **`CpaWaterPhaseBoundaryCalculator` and its
+  `WaterPhaseBoundaryResult` stay owed**: the calculator needs a Statoil-CPA fluid and runs a
+  dew-point, a freezing-point and a hydrate flash on it, while this tree's freezing, hydrate
+  and dew-point models build a plain cubic, so the row is gated on `tier4.cpa.port` plus those
+  three CPA-capable operations.
 - **Water content and dehydration.** Two of the four classes in this bullet are ids now.
   `WaterDewPointTemperatureFlash` is `eos.water_dew_point_temperature`: it **prescribes** its
   incipient phase - `1e-30` on every component but one `water`-or-`MEG` at `1.0` - and walks the
@@ -343,7 +351,10 @@ reaches equilibrium through.
   `pvtsimulation/flowassurance/` scale set is the other route and is ported too, its seven ids
   named in Tier 1's flow-assurance bullet: the water-analysis screen, its Pitzer coefficients,
   the solid solution, the mass estimate, the coupled equilibrium and the two composers.
-  **Not ported**: `AddIonToScaleSaturation` and `CalciumSulfatePhaseBoundaryQualification`.
+  **`CalciumSulfatePhaseBoundaryQualification` is `eos.calcium_sulfate_phase_boundary_qualification`**,
+  the class's fail-closed evidence view. **`AddIonToScaleSaturation` is unreachable at the pin**:
+  its query reads `Ksp-water`..`Ksp-water5` where `COMPSALT.csv` spells `Kspwater`..`Kspwater5`,
+  and the swallowed `SQLException` leaves a header-only table (equinor/neqsim#5353).
   **All eleven `process/chemistry/scale/` classes are ported**, each with the id that carries it:
   `ElectrolyteScaleCalculator` (`eos.electrolyte_scale_calculator`),
   `BrineMixingScaleEvaluator` (`eos.brine_mixing_scale_evaluator`),

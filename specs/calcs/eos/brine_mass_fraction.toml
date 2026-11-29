@@ -1,0 +1,130 @@
+id = "eos.brine_mass_fraction"
+name = "Brine mass fraction from a salt concentration"
+summary = "Converts a salt mass concentration in kg per cubic metre of solution to a NaCl mass fraction, inverting the Batzle-Wang brine density. Use it before a brine correction that takes a mass fraction."
+equation = "s = c / rho_b(T,P,s), solved by fixed-point iteration from s0 = c/rho_f(T,P), with c in g/cm3 and rho_b from Batzle-Wang Eq. 27b"
+latex = '''s = \frac{c}{\rho_b(T,p,s)},\qquad c = 10^{-3}\,C_{\mathrm{kg/m^3}}\ \mathrm{g/cm^3}'''
+assumptions = [
+    "**the concentration is per cubic metre of solution**, not per cubic metre of water, and the answer is the NaCl mass fraction the Batzle-Wang density is written in. The class takes mg/L; this takes kg/m3 and converts with `1e-3` to g/cm3.\n",
+    "**the inversion is the class's fixed point**: the first guess uses the fresh-water density and the iteration replaces the density with the brine one, up to 50 steps or `1e-12` in the fraction. The correlation is evaluated at the state's temperature and pressure.\n",
+    "**a result above 0.35 is refused**, as the class's `validate` refuses it; a negative concentration is refused as an input.\n",
+    "the source's own units are mg/L, Celsius and MPa; the calc takes kg/m3, K and Pa, and converts at the boundary.\n",
+]
+notes = [
+    "the fresh and brine densities are Batzle-Wang Eqs. 27a and 27b, in g/cm3, MPa and Celsius.\n",
+    "the iteration is a contraction here: the density rises with salinity, so the next fraction is smaller than the guess the fresh density gave, and the fixed point is reached from above.\n",
+    "**the source's controls are 50 steps and `1e-12` in the fraction**, with the fresh-water density as the first guess; both kernels carry those literals, as the class does.\n",
+]
+references = [
+    "Batzle, M.; Wang, Z. (1992). \"Seismic properties of pore fluids.\" Geophysics 57(11), 1396-1408. DOI 10.1190/1.1443207.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/steam/BrineSalinityCorrection.massFractionFromConcentration` is the port source.",
+]
+[source]
+standard = "Batzle, M.; Wang, Z. (1992)"
+edition = "Seismic properties of pore fluids. Geophysics 57(11), 1396-1408"
+doi = "10.1190/1.1443207"
+
+[source.neqsim]
+class = "BrineSalinityCorrection"
+members = ["BrineSalinityCorrection.massFractionFromConcentration"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.concentration]
+unit = "kg/m**3"
+description = "Salt mass concentration, kg per cubic metre of solution; non-negative.\n"
+[inputs.T]
+unit = "K"
+description = "Temperature at which the concentration is defined.\n"
+[inputs.P]
+unit = "Pa"
+description = "Pressure at which the concentration is defined.\n"
+[outputs]
+[outputs.mass_fraction]
+unit = "dimensionless"
+description = "NaCl mass fraction, kg/kg solution, 0-0.35.\n"
+[[valid_range]]
+quantity = "concentration"
+min = 0.0
+severity = "error"
+rationale = "A negative concentration is not a solution; the class refuses it before the inversion.\n"
+[[valid_range]]
+quantity = "mass_fraction"
+max = 0.35
+severity = "error"
+rationale = "The class's MAX_MASS_FRACTION; a concentration that inverts above it is outside the correlation's basis.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 623.15
+severity = "warning"
+rationale = "The published range is 0-350 C; the class does not refuse a temperature outside it.\n"
+[[valid_range]]
+quantity = "P"
+min = 100000.0
+max = 100000000.0
+severity = "warning"
+rationale = "The published range is 0-100 MPa; the class does not refuse a pressure outside it.\n"
+[worked_example]
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, concentration_02"
+derivation = "C = 35 kg/m3 (35000 mg/L), T = 298.15 K, P = 101325 Pa:\n\n  c = 0.035 g/cm3\n  s = c / rho_b(T,P,s) = 0.034330644120733360 kg/kg\n"
+tolerance = 1e-12
+[worked_example.inputs]
+concentration = 35.0
+T = 298.15
+P = 101325.0
+[worked_example.expected]
+mass_fraction = 0.034330644120733360
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BrineSalinityCorrection.massFractionFromConcentration"
+
+[implementations]
+python = "azoth.eos.brine_mass_fraction"
+rust = "azoth_eos::brine_mass_fraction"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "one_kg_per_cubic_metre"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, concentration_01: 1000 mg/L at 298.15 K and 1.01325 bara."
+tolerance = 1e-12
+[tests.inputs]
+concentration = 1.0
+T = 298.15
+P = 101325.0
+[tests.expected]
+mass_fraction = 0.0010033262460347157
+[[tests]]
+id = "one_hundred_kg_per_cubic_metre"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, concentration_03: 100000 mg/L."
+tolerance = 1e-12
+[tests.inputs]
+concentration = 100.0
+T = 298.15
+P = 101325.0
+[tests.expected]
+mass_fraction = 0.09412504252305932
+[[tests]]
+id = "three_hundred_fifty_kg_per_cubic_metre"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/brine_salinity_correction_probe.tsv, concentration_04: 350000 mg/L, near the 0.35 mass-fraction limit."
+tolerance = 1e-12
+[tests.inputs]
+concentration = 350.0
+T = 298.15
+P = 101325.0
+[tests.expected]
+mass_fraction = 0.2872416288063294
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

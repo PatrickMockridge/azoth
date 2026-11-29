@@ -75,13 +75,16 @@ from azoth.core.result import (
     ArgonSolidPhaseResult,
     BariteCelestiteSolidSolutionResult,
     BeggsBrillSegmentResult,
+    BrineMassFractionResult,
     BrineMixingScaleEvaluatorResult,
+    BrineSalinityCorrectionResult,
     BubblePressureResult,
     BubbleTemperatureResult,
     BukacekWaterDewPointResult,
     BukacekWaterInGasResult,
     BwrsPhaseResult,
     CalcIonicCompositionResult,
+    CalciumSulfatePhaseBoundaryQualificationResult,
     CapillaryDewPointResult,
     CdftSurfaceTensionResult,
     ChapmanEnskogDiffusivityResult,
@@ -92,6 +95,7 @@ from azoth.core.result import (
     Co2BrinePhaseEquilibriumResult,
     Co2PhaseResult,
     Co2WaterDiffusivityResult,
+    CoolingWaterTransportResult,
     CostaldMolarVolumeResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
@@ -212,6 +216,8 @@ from azoth.core.result import (
     ScaleRemediationAdvisorResult,
     ScaleSaturationRatioResult,
     SchwartzentruberAlphaResult,
+    SeawaterPhaseResult,
+    SeawaterPropertiesResult,
     SiddiqiLucasDiffusivityResult,
     SolidFugacityResult,
     SoreideWhitson2026AqueousKijResult,
@@ -304,6 +310,8 @@ __all__ = [
     "antoine_vapor_pressure",
     "argon_solid_phase",
     "available_components",
+    "brine_mass_fraction",
+    "brine_salinity_correction",
     "bubble_pressure",
     "bubble_temperature",
     "bukacek_water_dew_point",
@@ -311,6 +319,7 @@ __all__ = [
     "bwrs_coefficients",
     "bwrs_phase",
     "calc_ionic_composition",
+    "calcium_sulfate_phase_boundary_qualification",
     "capillary_dew_point",
     "chapman_enskog_diffusivity",
     "chung_conductivity",
@@ -318,6 +327,7 @@ __all__ = [
     "co2_brine_phase_equilibrium",
     "co2_phase",
     "component",
+    "cooling_water_transport",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
     "critical_point",
@@ -397,6 +407,8 @@ __all__ = [
     "salt_precipitation",
     "saturate_with_water",
     "scale_saturation_ratio",
+    "seawater_phase",
+    "seawater_properties",
     "siddiqi_lucas_diffusivity",
     "solid_fugacity",
     "soreide_whitson_phase",
@@ -499,6 +511,7 @@ _SOREIDE_WHITSON_PHASE = "eos.soreide_whitson_phase"
 _SRK_TWUCOON_PARAM_PHASE = "eos.srk_twucoon_param_phase"
 _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
+_CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION = "eos.calcium_sulfate_phase_boundary_qualification"
 _CO2_BRINE_PHASE_EQUILIBRIUM = "eos.co2_brine_phase_equilibrium"
 _SATURATE_WITH_WATER = "eos.saturate_with_water"
 _ELECTROLYTE_CPA_STATOIL_PHASE = "eos.electrolyte_cpa_statoil_phase"
@@ -521,6 +534,8 @@ _THERMAL_CONDUCTIVITY = "eos.thermal_conductivity"
 _NITRIC_SULFURIC_ACID_VAPOR_PRESSURE = "eos.nitric_sulfuric_acid_vapor_pressure"
 _NRTL_ACTIVITY_COEFFICIENTS = "eos.nrtl_activity_coefficients"
 _BUBBLE_PRESSURE = "eos.bubble_pressure"
+_BRINE_MASS_FRACTION = "eos.brine_mass_fraction"
+_BRINE_SALINITY_CORRECTION = "eos.brine_salinity_correction"
 _BUBBLE_TEMPERATURE = "eos.bubble_temperature"
 _CHAPMAN_ENSKOG_DIFFUSIVITY = "eos.chapman_enskog_diffusivity"
 _CHUNG_CONDUCTIVITY = "eos.chung_conductivity"
@@ -583,9 +598,12 @@ _WILSON_ACTIVITY_COEFFICIENTS = "eos.wilson_activity_coefficients"
 _WILKE_CHANG_DIFFUSIVITY = "eos.wilke_chang_diffusivity"
 _HAYDUK_MINHAS_DIFFUSIVITY = "eos.hayduk_minhas_diffusivity"
 _SCHWARTZENTRUBER_ALPHA = "eos.schwartzentruber_alpha"
+_SEAWATER_PHASE = "eos.seawater_phase"
+_SEAWATER_PROPERTIES = "eos.seawater_properties"
 _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
 _CO2_WATER_DIFFUSIVITY = "eos.co2_water_diffusivity"
+_COOLING_WATER_TRANSPORT = "eos.cooling_water_transport"
 _PARACHOR_MIXTURE_SURFACE_TENSION = "eos.parachor_mixture_surface_tension"
 _PARACHOR_SURFACE_TENSION = "eos.parachor_surface_tension"
 _FIROZABADI_RAMLEY_INTERFACE_TENSION = "eos.firozabadi_ramley_interface_tension"
@@ -1142,6 +1160,52 @@ def sound_speed(components: list[str], T: Q, P: Q, z: list[float]) -> SoundSpeed
     """
     return resolve(_SOUND_SPEED)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z
+    )
+
+
+def seawater_phase(T: Q, P: Q, salinity: float | None = None) -> SeawaterPhaseResult:
+    """The seawater utility state at a temperature, pressure and salinity.
+
+    The IF97 water plus IAPWS-08 saline Gibbs surface, with no flash. The density and
+    molar volume are the surface's own; the class's stored ``molarVolume * 1e5``
+    convention is not exposed. Omitted salinity is the class's 0.03516504 kg/kg.
+
+    Args:
+        T: absolute temperature, 273.15-353 K.
+        P: absolute pressure, 1e5-1.2e7 Pa.
+        salinity: Reference-Composition Salinity, kg/kg solution, 0-0.12.
+
+    Raises:
+        OutOfRangeError: outside the cooling envelope or for a non-finite input.
+
+    See :func:`azoth.eos.reference.seawater_phase`.
+    """
+    return resolve(_SEAWATER_PHASE)(  # type: ignore[no-any-return]
+        T=T, P=P, salinity=salinity
+    )
+
+
+def seawater_properties(T: Q, P: Q, salinity: float) -> SeawaterPropertiesResult:
+    """The seawater Gibbs energy, enthalpy and heat capacity on the IAPWS-08 surface.
+
+    The saline Gibbs energy of IAPWS R13-08 Table 2 over the IF97 liquid-water
+    reference. ``salinity`` is Reference-Composition Salinity as a mass fraction,
+    kg/kg solution; the source's g/kg and bara are converted at the boundary.
+    ``within_pressure_reference_range`` marks the states where the saline pressure
+    derivatives are extrapolations; it does not refuse them.
+
+    Args:
+        T: absolute temperature, 273.15-353 K.
+        P: absolute pressure, 1e5-1.2e7 Pa.
+        salinity: Reference-Composition Salinity, kg/kg solution, 0-0.12.
+
+    Raises:
+        OutOfRangeError: outside the cooling envelope or for a non-finite input.
+
+    See :func:`azoth.eos.reference.seawater_properties`.
+    """
+    return resolve(_SEAWATER_PROPERTIES)(  # type: ignore[no-any-return]
+        T=T, P=P, salinity=salinity
     )
 
 
@@ -1945,6 +2009,29 @@ def co2_water_diffusivity(T: Q) -> Co2WaterDiffusivityResult:
     return resolve(_CO2_WATER_DIFFUSIVITY)(T=T)  # type: ignore[no-any-return]
 
 
+def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTransportResult:
+    """The cooling-water and seawater viscosity and thermal conductivity.
+
+    The pure-water reference is IF97 at the actual pressure; the salinity multiplier is
+    Sharqawy et al. (2010) and the conductivity increment is IAPWS G10-15. The density
+    is derived from the state, not supplied, so a state whose IF97 density leaves
+    900-1200 kg/m3 is refused.
+
+    Args:
+        T: absolute temperature, 273.15-353 K.
+        P: absolute pressure, 1e5-1.2e7 Pa.
+        salinity: Reference-Composition Salinity, kg/kg solution, 0-0.12.
+
+    Raises:
+        OutOfRangeError: outside the cooling envelope or for a non-finite input.
+
+    See :func:`azoth.eos.reference.cooling_water_transport`.
+    """
+    return resolve(_COOLING_WATER_TRANSPORT)(  # type: ignore[no-any-return]
+        T=T, P=P, salinity=salinity
+    )
+
+
 def parachor_mixture_surface_tension(
     parachors: Sequence[float],
     rho_gas: Q,
@@ -2617,6 +2704,49 @@ def vu_flash_single_comp(
     """
     return resolve(_VU_FLASH_SINGLE_COMP)(  # type: ignore[no-any-return]
         mixture=mixture, ideal_gas=ideal_gas, P=P, V=V, U=U
+    )
+
+
+def brine_salinity_correction(T: Q, P: Q, salinity: float) -> BrineSalinityCorrectionResult:
+    """The brine-to-fresh density and viscosity ratios.
+
+    Batzle and Wang (1992) on a NaCl basis. ``salinity`` is the mass fraction, kg/kg
+    solution; the published pressure and temperature ranges warn but do not refuse, and
+    a fraction above 0.35 is refused.
+
+    Args:
+        T: absolute temperature.
+        P: absolute pressure.
+        salinity: NaCl mass fraction, kg/kg solution, 0-0.35.
+
+    Raises:
+        OutOfRangeError: if the mass fraction leaves 0-0.35.
+
+    See :func:`azoth.eos.reference.brine_salinity_correction`.
+    """
+    return resolve(_BRINE_SALINITY_CORRECTION)(  # type: ignore[no-any-return]
+        T=T, P=P, salinity=salinity
+    )
+
+
+def brine_mass_fraction(concentration: Q, T: Q, P: Q) -> BrineMassFractionResult:
+    """The NaCl mass fraction of a salt concentration.
+
+    ``concentration`` is kg per cubic metre of solution; the inversion uses the
+    Batzle-Wang brine density and the class's 50-step, ``1e-12`` fixed point.
+
+    Args:
+        concentration: salt mass concentration, kg per cubic metre of solution.
+        T: temperature at which the concentration is defined.
+        P: pressure at which the concentration is defined.
+
+    Raises:
+        OutOfRangeError: for a negative concentration or a result above 0.35.
+
+    See :func:`azoth.eos.reference.brine_mass_fraction`.
+    """
+    return resolve(_BRINE_MASS_FRACTION)(  # type: ignore[no-any-return]
+        concentration=concentration, T=T, P=P
     )
 
 
@@ -5522,6 +5652,32 @@ def calc_ionic_composition(
     """
     return resolve(_CALC_IONIC_COMPOSITION)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, x=x
+    )
+
+
+def calcium_sulfate_phase_boundary_qualification(
+    T: Q, P: Q
+) -> CalciumSulfatePhaseBoundaryQualificationResult:
+    """The COMPSALT gypsum/anhydrite qualification at a state.
+
+    The class's evidence view: the pure-water transition, the required water activities
+    at 25 C and 40 C, the COMPSALT and crystallographic transition volumes, and the
+    fail-closed ``ACCEPTED``/``REJECTED`` decision. **The atmospheric answer is
+    ``REJECTED``** - the 60.445 C transition is outside the 41-43 C envelope - and it is
+    reproduced rather than repaired.
+
+    Args:
+        T: the evaluated temperature, positive.
+        P: the evaluated pressure, positive.
+
+    Raises:
+        OutOfRangeError: for a non-positive or non-finite input.
+        SolverNotConvergedError: if the 0-100 C residuals share a sign.
+
+    See :func:`azoth.eos.reference.calcium_sulfate_phase_boundary_qualification`.
+    """
+    return resolve(_CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION)(  # type: ignore[no-any-return]
+        T=T, P=P
     )
 
 

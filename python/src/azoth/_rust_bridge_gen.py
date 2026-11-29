@@ -45,8 +45,10 @@ from azoth.core.result import (
     BlowdownPressureProfileResult,
     BoilingHeatTransferResult,
     BowTieResult,
+    BrineMassFractionResult,
     BrineMixingPointRow,
     BrineMixingScaleEvaluatorResult,
+    BrineSalinityCorrectionResult,
     BubblePressureResult,
     BubbleTemperatureResult,
     BubbleTransferZoneReleaseResult,
@@ -55,6 +57,7 @@ from azoth.core.result import (
     BukacekWaterInGasResult,
     BwrsPhaseResult,
     CalcIonicCompositionResult,
+    CalciumSulfatePhaseBoundaryQualificationResult,
     CapillaryDewPointResult,
     CcePoint,
     CdftSurfaceTensionResult,
@@ -90,6 +93,7 @@ from azoth.core.result import (
     ConvergenceReason,
     CooldownVerdict,
     CoolerResult,
+    CoolingWaterTransportResult,
     CorrosionSeverity,
     CostaldMolarVolumeResult,
     CostBomRow,
@@ -435,6 +439,8 @@ from azoth.core.result import (
     ScenarioChangeRow,
     ScenarioIndexRow,
     SchwartzentruberAlphaResult,
+    SeawaterPhaseResult,
+    SeawaterPropertiesResult,
     SelfHeatingGeometry,
     SelfHeatingInductionResult,
     SelfHeatingTimePoint,
@@ -636,7 +642,9 @@ __all__ = [
     "blowdown_pressure_profile",
     "boiling_heat_transfer",
     "bow_tie",
+    "brine_mass_fraction",
     "brine_mixing_scale_evaluator",
+    "brine_salinity_correction",
     "bubble_pressure",
     "bubble_temperature",
     "bubble_transfer_zone_release",
@@ -644,6 +652,7 @@ __all__ = [
     "bukacek_water_in_gas",
     "bwrs_phase",
     "calc_ionic_composition",
+    "calcium_sulfate_phase_boundary_qualification",
     "capillary_dew_point",
     "cdft_surface_tension",
     "chapman_enskog_diffusivity",
@@ -671,6 +680,7 @@ __all__ = [
     "control_valve_cv",
     "control_valve_failure_relief",
     "cooler",
+    "cooling_water_transport",
     "cost_estimation",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
@@ -915,6 +925,8 @@ __all__ = [
     "scale_remediation_advisor",
     "scale_saturation_ratio",
     "schwartzentruber_alpha",
+    "seawater_phase",
+    "seawater_properties",
     "self_heating_induction",
     "semenov_self_heating",
     "separator",
@@ -1499,6 +1511,20 @@ def beggs_brill_segment(gas_flow: Q, liquid_flow: Q, gas_density: Q, liquid_dens
     )
 
 
+def brine_mass_fraction(concentration: Q, T: Q, P: Q) -> BrineMassFractionResult:
+    """``eos.brine_mass_fraction``, computed in Rust."""
+    spec = _spec_for("eos.brine_mass_fraction")
+    result = _core.brine_mass_fraction(
+        input_to_si(spec, "concentration", concentration),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return BrineMassFractionResult(
+        mass_fraction=result.mass_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def brine_mixing_scale_evaluator(brine_a: list[dict[str, Q]], brine_b: list[dict[str, Q]], temperature: Q, pressure: Q, ph: float, steps: int) -> BrineMixingScaleEvaluatorResult:
     """``eos.brine_mixing_scale_evaluator``, computed in Rust."""
     spec = _models_gen.model("eos.brine_mixing_scale_evaluator")
@@ -1515,6 +1541,21 @@ def brine_mixing_scale_evaluator(brine_a: list[dict[str, Q]], brine_b: list[dict
         worst_fraction_a=result.worst_fraction_a,
         worst_mineral=result.worst_mineral,
         worst_saturation_index=result.worst_saturation_index,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def brine_salinity_correction(T: Q, P: Q, salinity: float) -> BrineSalinityCorrectionResult:
+    """``eos.brine_salinity_correction``, computed in Rust."""
+    spec = _spec_for("eos.brine_salinity_correction")
+    result = _core.brine_salinity_correction(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        salinity,
+    )
+    return BrineSalinityCorrectionResult(
+        density_ratio=result.density_ratio,
+        viscosity_ratio=result.viscosity_ratio,
         warnings=_warnings(result.warnings),
     )
 
@@ -1636,6 +1677,31 @@ def calc_ionic_composition(components: list[str], T: Q, P: Q, x: list[float]) ->
         molality=tuple(from_si(q.magnitude_si, q.unit) for q in result.molality),
         mass_ratio=tuple(result.mass_ratio),
         activity_coefficient=tuple(result.activity_coefficient),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def calcium_sulfate_phase_boundary_qualification(T: Q, P: Q) -> CalciumSulfatePhaseBoundaryQualificationResult:
+    """``eos.calcium_sulfate_phase_boundary_qualification``, computed in Rust."""
+    spec = _models_gen.model("eos.calcium_sulfate_phase_boundary_qualification")
+    result = _core.calcium_sulfate_phase_boundary_qualification(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return CalciumSulfatePhaseBoundaryQualificationResult(
+        predicted_pure_water_transition=from_si(result.predicted_pure_water_transition.magnitude_si, result.predicted_pure_water_transition.unit),
+        predicted_transition_at_pressure=from_si(result.predicted_transition_at_pressure.magnitude_si, result.predicted_transition_at_pressure.unit),
+        required_water_activity_25=result.required_water_activity_25,
+        required_water_activity_40=result.required_water_activity_40,
+        anhydrite_lumped_volume=from_si(result.anhydrite_lumped_volume.magnitude_si, result.anhydrite_lumped_volume.unit),
+        gypsum_lumped_volume=from_si(result.gypsum_lumped_volume.magnitude_si, result.gypsum_lumped_volume.unit),
+        anhydrite_log_ksp_pressure_correction=result.anhydrite_log_ksp_pressure_correction,
+        gypsum_log_ksp_pressure_correction=result.gypsum_log_ksp_pressure_correction,
+        crystallographic_transition_volume=from_si(result.crystallographic_transition_volume.magnitude_si, result.crystallographic_transition_volume.unit),
+        compsalt_transition_volume=from_si(result.compsalt_transition_volume.magnitude_si, result.compsalt_transition_volume.unit),
+        transition_volume_difference=from_si(result.transition_volume_difference.magnitude_si, result.transition_volume_difference.unit),
+        transition_volume_ratio=result.transition_volume_ratio,
+        decision=result.decision,
         warnings=_warnings(result.warnings),
     )
 
@@ -1850,6 +1916,22 @@ def co2_water_diffusivity(T: Q) -> Co2WaterDiffusivityResult:
     )
     return Co2WaterDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTransportResult:
+    """``eos.cooling_water_transport``, computed in Rust."""
+    spec = _spec_for("eos.cooling_water_transport")
+    result = _core.cooling_water_transport(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        salinity,
+    )
+    return CoolingWaterTransportResult(
+        viscosity=from_si(result.viscosity.magnitude_si, result.viscosity.unit),
+        thermal_conductivity=from_si(result.thermal_conductivity.magnitude_si, result.thermal_conductivity.unit),
+        reference_water_density=from_si(result.reference_water_density.magnitude_si, result.reference_water_density.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4452,6 +4534,45 @@ def schwartzentruber_alpha(omega: float, p1: float, p2: float, p3: float, Tr: fl
     )
     return SchwartzentruberAlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def seawater_phase(T: Q, P: Q, salinity: float | None=None) -> SeawaterPhaseResult:
+    """``eos.seawater_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.seawater_phase")
+    result = _core.seawater_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        None if salinity is None else salinity,
+    )
+    return SeawaterPhaseResult(
+        density=from_si(result.density.magnitude_si, result.density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        z_factor=result.z_factor,
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
+        phase=result.phase,
+        salinity=result.salinity,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def seawater_properties(T: Q, P: Q, salinity: float) -> SeawaterPropertiesResult:
+    """``eos.seawater_properties``, computed in Rust."""
+    spec = _spec_for("eos.seawater_properties")
+    result = _core.seawater_properties(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        salinity,
+    )
+    return SeawaterPropertiesResult(
+        saline_gibbs=from_si(result.saline_gibbs.magnitude_si, result.saline_gibbs.unit),
+        gibbs=from_si(result.gibbs.magnitude_si, result.gibbs.unit),
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        within_pressure_reference_range=result.within_pressure_reference_range,
         warnings=_warnings(result.warnings),
     )
 
