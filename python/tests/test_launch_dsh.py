@@ -73,6 +73,7 @@ def _root(tmp_path: Path) -> Path:
                 '"TRIVIAL_SOLUTION", "FALLBACK_TO_INPUT"]',
                 "resolve_requires_clean_calc = false",
                 'external_compute = "ask"',
+                'dispensation = "ask"',
                 "gate_sanctioned_bridge = true",
                 "review_after_minutes = 30",
                 "failure_trip_after = 3",
@@ -327,6 +328,7 @@ def test_headless_engineer_sets_the_deployment_persona(tmp_path: Path) -> None:
     plan = _find(rows, "azoth-plan")
     assert plan is not None
     assert plan["config"]["externalCompute"] == "deny"
+    assert plan["config"]["dispensation"] == "deny"
 
 
 def test_allow_external_compute_is_the_launch_permission(tmp_path: Path) -> None:
@@ -350,6 +352,7 @@ def test_overlay_mounts_the_planning_guard_once(tmp_path: Path) -> None:
     assert "SOLVER_NOT_CONVERGED" in config["hardWarningCodes"]
     assert config["warningCategories"]["OUT_OF_VALID_RANGE"] == "validity"
     assert config["externalCompute"] == "ask"
+    assert config["dispensation"] == "ask"
     assert config["gateSanctionedBridge"] is True
     assert config["reviewAfterMinutes"] == 30
     assert config["failureTripAfter"] == 3
@@ -371,6 +374,19 @@ def test_planning_guard_can_be_disabled(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert _find(_rows(root), "azoth-plan") is None
+
+
+def test_an_unknown_dispensation_mode_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    path = root / "agents" / "deepseek" / "harness.toml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            'dispensation = "ask"', 'dispensation = "maybe"', 1
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit, match="dispensation"):
+        _rows(root, "--flowsheet", "case.toml")
 
 
 def test_job_tools_can_be_disabled(tmp_path: Path) -> None:

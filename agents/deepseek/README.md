@@ -97,9 +97,17 @@ be changed in the composer's model menu.
   reason. A trip holds the calculation until `reopen` returns to the decision or `resolve`
   records evidence that the assumption survived. `permit` records an external bash
   calculation — command, scope, purpose and verification — and a matching command is
-  refused until the user approves it. `review` is the periodic checkpoint; `job` records a
-  background job; `status` returns the record. The thresholds and the warning-category map
-  are `[plan]` in [`harness.toml`](harness.toml).
+  refused until the user approves it. `dispense` records the minimum departure from the
+  requested method or scope when no available calculation resolves a gap — an input from a
+  named source, another route, a narrower question or an omitted quantity — and holds
+  calculations until the user grants or declines it; a grant is bannered on every result it
+  covers and close returns a `dispensations.toml` register for the report. The case names the
+  class of the block — `requirement`, `evidence`, `judgment`, `numerical`, `validity`,
+  `applicability`, `consistency`, `feasibility` or `budget` — and the class gates the
+  admissible levels; the [harness chapter](../../docs/src/agentic/harness.md#the-planning-guard)
+  carries the table. `review` is the periodic checkpoint; `job` records a background job;
+  `status` returns the record. The thresholds and the warning-category map are `[plan]` in
+  [`harness.toml`](harness.toml).
 - **`mcp__azoth__*`** — the existing `azoth mcp --flowsheet F` server, mounted through
   `@deepseek-ai/dsh-mcp-client`. It exposes the 20 flowsheet edit commands and the
   `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue`
