@@ -41,6 +41,7 @@ from azoth.eos.alpha_term import (
     Soave,
     SoreideWhitsonWater,
     TwuCoon,
+    TwuCoonParam,
     matcop_kappa,
     umr_kappa,
 )
@@ -461,6 +462,46 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
             a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
                 mixture.cubic, TwuCoon(omega=component.omega), reduced_temperature, reduced_pressure
             )
+        elif mixture.alpha == "twucoon_param":
+            if len(component.alpha_params) != 3:
+                raise InvalidInputError(
+                    "alpha_params",
+                    f"component {index} takes the Twu-Coon parameter alpha and carries "
+                    f"{len(component.alpha_params)} parameters; it needs the three "
+                    "TwuCoon1..3 values, and term 12 has no fallback",
+                )
+            a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
+                mixture.cubic,
+                TwuCoonParam(*component.alpha_params),
+                reduced_temperature,
+                reduced_pressure,
+            )
+        elif mixture.alpha == "twucoon_statoil":
+            if len(component.alpha_params) == 3:
+                a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
+                    mixture.cubic,
+                    TwuCoonParam(*component.alpha_params),
+                    reduced_temperature,
+                    reduced_pressure,
+                )
+            elif not component.alpha_params:
+                # NeqSim's `ComponentEos.selectAttractiveTerm` case 18 gives every
+                # component but mercury `AttractiveTermSrk`; the builder clears the set on
+                # those, so the cubic's own Soave form is what remains.
+                kappa_value, kappa_warnings = _soave_kappa(
+                    "srk" if mixture.cubic.name == "srk" else "pr", component.omega
+                )
+                warnings.extend(kappa_warnings)
+                a_reduced, b_reduced, psi_value, psi_t_value = _soave_ab(
+                    mixture.cubic, kappa_value, reduced_temperature, reduced_pressure, warnings
+                )
+            else:
+                raise InvalidInputError(
+                    "alpha_params",
+                    f"component {index} takes the Twu-Coon Statoil alpha and carries "
+                    f"{len(component.alpha_params)} parameters; the term is selected by a "
+                    "three-entry set (mercury) or an empty one (every other component)",
+                )
         elif mixture.alpha == "gassem2001":
             a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
                 mixture.cubic,

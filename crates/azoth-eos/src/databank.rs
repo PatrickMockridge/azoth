@@ -346,6 +346,13 @@ pub struct Entry {
     /// alpha 2.56% high - which is 0.34% on the phase's compressibility factor, and was the
     /// whole of this model's divergence from NeqSim.
     pub schwartzentruber: [f64; 3],
+    /// `TwuCoon1..3`, the fitted parameters of the Twu-Coon alpha function, as `(a, b, c)`.
+    ///
+    /// Read by `eos.srk_twucoon_param_phase` and `eos.srk_twucoon_statoil_phase`, the
+    /// systems NeqSim calls `SystemSrkTwuCoonParamEos` and `SystemSrkTwuCoonStatoilEos`.
+    /// **205 of the 349 rows carry `0, 0, 0`, and the formula then gives `alpha = 1`** -
+    /// a value rather than an absent set, so a zero triple must not be refused.
+    pub twucoon: [f64; 3],
     /// The hydrate Langmuir constants' fitted pair, `[structure][cavity]`: `C = A/T exp(B/T)`.
     /// Read by NeqSim's `ComponentHydratePVTsim`, the class `PhaseHydrate` builds; `A` is in
     /// K and so is `B`.
@@ -1574,6 +1581,9 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
         "schwartzentruber1",
         "schwartzentruber2",
         "schwartzentruber3",
+        "twucoon1",
+        "twucoon2",
+        "twucoon3",
         "umrcpa_a0",
         "umrcpa_b",
         "umrcpa_assocenergy",
@@ -1803,6 +1813,14 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                     let mut fitted = [0.0; 3];
                     for (k, slot) in fitted.iter_mut().enumerate() {
                         let column = format!("schwartzentruber{}", k + 1);
+                        *slot = number(&record, index[column.as_str()], &column, row)?;
+                    }
+                    fitted
+                },
+                twucoon: {
+                    let mut fitted = [0.0; 3];
+                    for (k, slot) in fitted.iter_mut().enumerate() {
+                        let column = format!("twucoon{}", k + 1);
                         *slot = number(&record, index[column.as_str()], &column, row)?;
                     }
                     fitted
@@ -2170,6 +2188,10 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 epsik_saft: 0.0,
                 umrcpa_mc: [0.0; 5],
                 schwartzentruber: [0.0; 3],
+                // A card states no Twu-Coon set either. Zero is the table's spelling of
+                // the parameter set the formula renders as `alpha = 1`, and the Statoil
+                // builder clears it for every component but mercury.
+                twucoon: [0.0; 3],
                 // A card states what a cubic reads, and a hydrate model reading these would
                 // refuse rather than treat a card's substance as a guest of a cage.
                 hydrate_langmuir_a: [[0.0; 2]; 2],
@@ -2271,6 +2293,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             epsik_saft: base.epsik_saft,
             umrcpa_mc: base.umrcpa_mc,
             schwartzentruber: base.schwartzentruber,
+            // The table's, for the reason above: `ComponentOverride` is a closed list and
+            // carries no Twu-Coon triple, so a card correcting `Tc` does not change it.
+            twucoon: base.twucoon,
             hydrate_langmuir_a: base.hydrate_langmuir_a,
             hydrate_langmuir_b: base.hydrate_langmuir_b,
             hydrate_guo_finch_a: base.hydrate_guo_finch_a,
@@ -4509,6 +4534,55 @@ fn assemble(
             .with_names(entries.iter().map(|entry| entry.name.clone()).collect()),
         ideal_gas,
     ))
+}
+
+/// The `SystemSrkTwuCoonParamEos` fluid: SRK with term 12 on every component.
+///
+/// The components, the cubic and the `KIJSRK` matrix are [`mixture_of`]'s; this only
+/// attaches each component's `TwuCoon1..3` as `(a, b, c)` and selects
+/// [`crate::Alpha::TwuCoonParam`]. Term 12 has no fallback: a component without a
+/// three-entry set is refused by the reduced-parameter pass rather than given Soave's
+/// alpha. A zero triple is a value - the formula gives `alpha = 1` - and is attached.
+///
+/// # Errors
+/// As [`mixture_of`], plus a name the databank does not have.
+pub fn srk_twucoon_param_mixture_of(
+    names: &[&str],
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let (mut mixture, ideal_gas) = mixture_of(names, Cubic::Srk, overlay)?;
+    for (index, name) in names.iter().enumerate() {
+        let resolved = entry(name, overlay)?;
+        mixture = mixture.with_alpha_params_at(index, resolved.twucoon.to_vec());
+    }
+    Ok((mixture.with_alpha(Alpha::TwuCoonParam), ideal_gas))
+}
+
+/// The `SystemSrkTwuCoonStatoilEos` fluid: SRK, with term 18 on **mercury alone**.
+///
+/// `ComponentEos.selectAttractiveTerm` case 18 gives `AttractiveTermTwuCoonStatoil` only
+/// when the component's name is `mercury`; every other component gets
+/// `AttractiveTermSrk`. The eligibility is carried by the three-entry set, so this builder
+/// attaches the triple to mercury and clears every other component - a mercury-free fluid
+/// is then numerically plain SRK, which is what the probe records.
+///
+/// # Errors
+/// As [`mixture_of`], plus a name the databank does not have.
+pub fn srk_twucoon_statoil_mixture_of(
+    names: &[&str],
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let (mut mixture, ideal_gas) = mixture_of(names, Cubic::Srk, overlay)?;
+    for (index, name) in names.iter().enumerate() {
+        let resolved = entry(name, overlay)?;
+        let params = if resolved.name == "mercury" {
+            resolved.twucoon.to_vec()
+        } else {
+            Vec::new()
+        };
+        mixture = mixture.with_alpha_params_at(index, params);
+    }
+    Ok((mixture.with_alpha(Alpha::TwuCoonStatoil), ideal_gas))
 }
 
 /// The Soreide-Whitson fluid: Peng-Robinson 1978, its rule, and its brine.

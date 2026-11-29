@@ -1,0 +1,63 @@
+model = "eos.srk_twucoon_statoil_phase"
+[[cases]]
+id = "mercury_vapour_at_300_k"
+tolerance = 1e-08
+source = """The probe's `statoil_mercury` at 300 K and 50 bara. Mercury / methane / n-heptane
+at `1e-4 / 0.60 / 0.3999` flashes to two phases; this case is the vapour's own
+composition, `Z = 0.919897081851785`. Mercury carries `AttractiveTermTwuCoonStatoil` with
+`0.09245, 0.9784, 2.244`; methane and n-heptane carry `AttractiveTermSrk`. The model is
+fed the phase, it does not flash - `validation/neqsim/TwuCoonProbe.java`, captured in
+`validation/neqsim/captures/twu_coon_probe.tsv`."""
+[cases.inputs]
+components = ["mercury", "methane", "n-heptane"]
+T = 300.0
+P = 5000000.0
+x = [1.79748681851382e-05, 0.995817340817365, 0.00416468431445021]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.919897081851785
+ln_phi = [-0.386913746391307, -0.0798691917997032, -1.06505528286601]
+[[cases]]
+id = "mercury_liquid_at_300_k"
+tolerance = 1e-08
+source = """The same flash's liquid phase: `Z = 0.288363303618648` at the composition below.
+The two mercury cases pin both the term selection and root selection."""
+[cases.inputs]
+components = ["mercury", "methane", "n-heptane"]
+T = 300.0
+P = 5000000.0
+x = [0.000178790046568525, 0.219793762891836, 0.780027447061595]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.288363303618648
+ln_phi = [-2.68415136927266, 1.43100499093409, -6.29774391257472]
+[[cases]]
+id = "mercury_free_vapour_at_300_k"
+tolerance = 1e-08
+source = """The probe's `statoil_nomercury` at the same state, with the ternary fluid. Every
+component is `AttractiveTermSrk`, and the numbers are the plain `SystemSrkEos` reference's
+to the last printed digit - `Z = 0.905226244096780`. This is the case that says the Statoil
+class is not a Twu-Coon fluid when no component is mercury."""
+[cases.inputs]
+components = ["methane", "CO2", "n-heptane"]
+T = 300.0
+P = 5000000.0
+x = [0.864544323556013, 0.131249974394123, 0.00420570204986387]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.905226244096780
+ln_phi = [-0.0781881905071899, -0.194712109679936, -1.13265854111141]
+[[cases]]
+id = "mercury_free_liquid_at_300_k"
+tolerance = 1e-08
+source = """The mercury-free flash's liquid phase, `Z = 0.278263393837589`, again identical to
+the plain SRK reference."""
+[cases.inputs]
+components = ["methane", "CO2", "n-heptane"]
+T = 300.0
+P = 5000000.0
+x = [0.192841665558440, 0.0736693470011871, 0.733488987440373]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.278263393837589
+ln_phi = [1.42214491754654, 0.382804799880145, -6.29402988940548]

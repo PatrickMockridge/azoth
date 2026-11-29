@@ -401,3 +401,33 @@ class SoreideWhitsonWater:
         # The `2` is `psi`'s: `psi = Tr 2A'/A` because `alpha = A**2`, so its derivative
         # carries the same factor. Without it this returns exactly half.
         return 2.0 * tr * (d1 / a + tr * (d2 / a - (d1 / a) ** 2))
+
+
+class TwuCoonParam:
+    """Twu-Coon's three-parameter alpha function, ``alpha = Tr**p exp(a(1 - Tr**q))``.
+
+    ``p = c(b - 1)`` and ``q = b c``. NeqSim's ``AttractiveTermTwuCoonParam`` and
+    ``AttractiveTermTwuCoonStatoil`` are this one expression; the two classes differ only
+    in which components receive it. A zero triple is a value - the formula gives
+    ``alpha = 1`` - not an absent set.
+    """
+
+    def __init__(self, a: float, b: float, c: float) -> None:
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def _powers(self) -> tuple[float, float]:
+        return self.c * (self.b - 1.0), self.b * self.c
+
+    def alpha(self, tr: float) -> float:
+        p, q = self._powers()
+        return math.pow(tr, p) * math.exp(self.a * (1.0 - math.pow(tr, q)))
+
+    def psi(self, tr: float) -> float:
+        p, q = self._powers()
+        return p - self.a * q * math.pow(tr, q)
+
+    def psi_t(self, tr: float) -> float:
+        _, q = self._powers()
+        return -self.a * q * q * math.pow(tr, q)

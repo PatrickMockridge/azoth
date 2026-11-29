@@ -664,6 +664,11 @@ class DatabankEntry:
         if alpha is not None:
             if alpha == "delft1998":
                 params = (1.0,) if self.name == "methane" else ()
+            elif alpha == "twucoon_statoil":
+                # NeqSim's `ComponentEos.selectAttractiveTerm` case 18 gives the Twu-Coon
+                # term to mercury alone; every other component takes `AttractiveTermSrk`,
+                # which the empty set selects in the mixture state.
+                params = self.alpha_params.get(alpha, ()) if self.name == "mercury" else ()
             else:
                 params = self.alpha_params.get(alpha, ())
         return Component(
@@ -871,6 +876,8 @@ def _table() -> dict[str, DatabankEntry]:
                     float(row["umrcpa_mc4"]),
                     float(row["umrcpa_mc5"]),
                 ),
+                "twucoon_param": _three(row, "twucoon1", "twucoon2", "twucoon3"),
+                "twucoon_statoil": _three(row, "twucoon1", "twucoon2", "twucoon3"),
             },
             antoine=(
                 float(row["antoinea"]),
@@ -3302,6 +3309,8 @@ _ALPHAS: frozenset[str] = frozenset(
         "pr78",
         "twu",
         "twucoon",
+        "twucoon_param",
+        "twucoon_statoil",
         "gassem2001",
         "danesh",
         "schwartzentruber",

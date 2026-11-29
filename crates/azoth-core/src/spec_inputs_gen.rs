@@ -174,6 +174,8 @@
 //!   - specs/calcs/eos/srk_departure.toml
 //!   - specs/calcs/eos/srk_kappa.toml
 //!   - specs/calcs/eos/srk_peneloux_shift.toml
+//!   - specs/models/eos/srk_twucoon_param_phase.toml
+//!   - specs/models/eos/srk_twucoon_statoil_phase.toml
 //!   - specs/calcs/eos/srk_z_factor.toml
 //!   - specs/models/eos/stability_test.toml
 //!   - specs/models/eos/stream_scale_analyzer.toml
@@ -2253,6 +2255,20 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.srk_peneloux_shift", "Tc", "thermodynamic_temperature"),
     ("eos.srk_peneloux_shift", "Pc", "pressure"),
     ("eos.srk_peneloux_shift", "z_ra", "dimensionless"),
+    (
+        "eos.srk_twucoon_param_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_twucoon_param_phase", "P", "pressure"),
+    ("eos.srk_twucoon_param_phase", "x", "dimensionless"),
+    (
+        "eos.srk_twucoon_statoil_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_twucoon_statoil_phase", "P", "pressure"),
+    ("eos.srk_twucoon_statoil_phase", "x", "dimensionless"),
     ("eos.srk_z_factor", "a_reduced", "dimensionless"),
     ("eos.srk_z_factor", "b_reduced", "dimensionless"),
     ("eos.stability_test", "T", "thermodynamic_temperature"),

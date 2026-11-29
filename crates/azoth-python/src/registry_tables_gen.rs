@@ -193,6 +193,8 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.srk_departure" => azoth_eos::results::SrkDepartureResult::FIELDS.to_vec(),
         "eos.srk_kappa" => azoth_eos::results::SrkKappaResult::FIELDS.to_vec(),
         "eos.srk_peneloux_shift" => azoth_eos::results::SrkPenelouxShiftResult::FIELDS.to_vec(),
+        "eos.srk_twucoon_param_phase" => azoth_eos::results::SrkTwucoonParamPhaseResult::FIELDS.to_vec(),
+        "eos.srk_twucoon_statoil_phase" => azoth_eos::results::SrkTwucoonStatoilPhaseResult::FIELDS.to_vec(),
         "eos.srk_z_factor" => azoth_eos::results::SrkZFactorResult::FIELDS.to_vec(),
         "eos.stability_test" => azoth_eos::results::StabilityTestResult::FIELDS.to_vec(),
         "eos.stream_scale_analyzer" => azoth_eos::results::StreamScaleAnalyzerResult::FIELDS.to_vec(),

@@ -63,6 +63,21 @@ pub enum Alpha {
     Twu,
     /// Twu-Coon's non-Soave correlation, with `m = omega`.
     TwuCoon,
+    /// Twu-Coon's three-parameter correlation, from `TwuCoon1..3`.
+    ///
+    /// This is NeqSim's `AttractiveTermTwuCoonParam`, term 12, which
+    /// `SystemSrkTwuCoonParamEos` installs on every component. The three parameters are
+    /// [`crate::mixture::Component::alpha_params`]'s first three entries, in the order
+    /// `(a, b, c)`; a component without them is refused, because term 12 has no fallback.
+    TwuCoonParam,
+    /// The same correlation with the eligibility NeqSim gives term 18.
+    ///
+    /// `SystemSrkTwuCoonStatoilEos` sets `attractiveTermNumber = 18`, but
+    /// `ComponentEos.selectAttractiveTerm` installs `AttractiveTermTwuCoonStatoil` **only
+    /// for a component named `mercury`**; every other component gets `AttractiveTermSrk`.
+    /// So a three-entry `alpha_params` selects the Twu-Coon term, an empty one selects the
+    /// cubic's own Soave form, and any other length is a resolver bug.
+    TwuCoonStatoil,
     /// Gassem et al. (2001)'s non-Soave exponential correlation.
     Gassem2001,
     /// Danesh's Soave form with `m` scaled by 1.21 above the critical temperature.
@@ -103,6 +118,8 @@ impl Alpha {
             Alpha::Pr78 => "pr78",
             Alpha::Twu => "twu",
             Alpha::TwuCoon => "twucoon",
+            Alpha::TwuCoonParam => "twucoon_param",
+            Alpha::TwuCoonStatoil => "twucoon_statoil",
             Alpha::Gassem2001 => "gassem2001",
             Alpha::Danesh => "danesh",
             Alpha::Schwartzentruber => "schwartzentruber",
@@ -128,6 +145,8 @@ impl std::str::FromStr for Alpha {
             "pr78" => Ok(Alpha::Pr78),
             "twu" => Ok(Alpha::Twu),
             "twucoon" => Ok(Alpha::TwuCoon),
+            "twucoon_param" => Ok(Alpha::TwuCoonParam),
+            "twucoon_statoil" => Ok(Alpha::TwuCoonStatoil),
             "gassem2001" => Ok(Alpha::Gassem2001),
             "danesh" => Ok(Alpha::Danesh),
             "schwartzentruber" => Ok(Alpha::Schwartzentruber),
@@ -140,8 +159,9 @@ impl std::str::FromStr for Alpha {
             "soreide_whitson" => Ok(Alpha::SoreideWhitson),
             other => Err(format!(
                 "unknown alpha `{other}`; expected `pr`, `srk`, `pr78`, `twu`, `twucoon`, \
-                 `gassem2001`, `danesh`, `schwartzentruber`, `mollerup`, `matcop`, \
-                 `matcop_pr`, `matcop_prumr`, `matcop_5prumr`, `delft1998` or `srk_fitted`"
+                 `twucoon_param`, `twucoon_statoil`, `gassem2001`, `danesh`, \
+                 `schwartzentruber`, `mollerup`, `matcop`, `matcop_pr`, `matcop_prumr`, \
+                 `matcop_5prumr`, `delft1998`, `soreide_whitson` or `srk_fitted`"
             )),
         }
     }
@@ -642,5 +662,47 @@ impl AlphaTerm for Delft1998 {
         } else {
             Soave { kappa: self.kappa }.psi_t(tr)
         }
+    }
+}
+
+/// Twu-Coon's three-parameter alpha function: `alpha = Tr**p exp(a(1 - Tr**q))` with
+/// `p = c(b-1)` and `q = bc`.
+///
+/// NeqSim's `AttractiveTermTwuCoonParam.alpha` and `AttractiveTermTwuCoonStatoil.alpha`
+/// are this one expression; the two classes differ only in which components NeqSim
+/// gives them to. The derivatives are analytic:
+///
+/// ```text
+/// psi   = p - a q Tr**q
+/// psi_t = -a q**2 Tr**q
+/// ```
+///
+/// `tr` is positive at every call site: the reduced temperature is `T/Tc`, both are
+/// checked positive, and `alpha` is not defined at zero for a non-integer `q`.
+#[derive(Debug, Clone, Copy)]
+pub struct TwuCoonParam {
+    /// The first fitted parameter, `TwuCoon1`.
+    pub a: f64,
+    /// The second fitted parameter, `TwuCoon2`.
+    pub b: f64,
+    /// The third fitted parameter, `TwuCoon3`.
+    pub c: f64,
+}
+
+impl AlphaTerm for TwuCoonParam {
+    fn alpha(&self, tr: f64) -> f64 {
+        let p = self.c * (self.b - 1.0);
+        let q = self.b * self.c;
+        tr.powf(p) * (self.a * (1.0 - tr.powf(q))).exp()
+    }
+
+    fn psi(&self, tr: f64) -> f64 {
+        let q = self.b * self.c;
+        self.c * (self.b - 1.0) - self.a * q * tr.powf(q)
+    }
+
+    fn psi_t(&self, tr: f64) -> f64 {
+        let q = self.b * self.c;
+        -self.a * q * q * tr.powf(q)
     }
 }

@@ -281,6 +281,8 @@ Five sections, and the difference between them is the point:
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state
+- [`eos.srk_twucoon_param_phase`](./eos/srk_twucoon_param_phase.md) — Phase state of an SRK Twu-Coon parameter fluid
+- [`eos.srk_twucoon_statoil_phase`](./eos/srk_twucoon_statoil_phase.md) — Phase state of an SRK Twu-Coon Statoil fluid
 - [`eos.stability_test`](./eos/stability_test.md) — Tangent-plane stability test
 - [`eos.stream_scale_analyzer`](./eos/stream_scale_analyzer.md) — Scale mass rates of an aqueous stream from its coupled mineral equilibrium
 - [`eos.surf_cooldown`](./eos/surf_cooldown.md) — Surface flowline cooldown and no-touch time

@@ -470,6 +470,8 @@ from azoth.core.result import (
     SrkDepartureResult,
     SrkKappaResult,
     SrkPenelouxShiftResult,
+    SrkTwucoonParamPhaseResult,
+    SrkTwucoonStatoilPhaseResult,
     SrkZFactorResult,
     StabilityTestResult,
     SterileRadius,
@@ -941,6 +943,8 @@ __all__ = [
     "srk_departure",
     "srk_kappa",
     "srk_peneloux_shift",
+    "srk_twucoon_param_phase",
+    "srk_twucoon_statoil_phase",
     "srk_z_factor",
     "stability_test",
     "stirred_tank_reactor",
@@ -4637,6 +4641,40 @@ def srk_peneloux_shift(omega: float, Tc: Q, Pc: Q, z_ra: float | None=None) -> S
     )
     return SrkPenelouxShiftResult(
         c=from_si(result.c.magnitude_si, result.c.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_twucoon_param_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkTwucoonParamPhaseResult:
+    """``eos.srk_twucoon_param_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_twucoon_param_phase")
+    result = _core.srk_twucoon_param_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkTwucoonParamPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_twucoon_statoil_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkTwucoonStatoilPhaseResult:
+    """``eos.srk_twucoon_statoil_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_twucoon_statoil_phase")
+    result = _core.srk_twucoon_statoil_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkTwucoonStatoilPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
         warnings=_warnings(result.warnings),
     )
 

@@ -13,7 +13,7 @@ use azoth_core::{AzothError, Result, Warning};
 
 use crate::alpha_term::{
     Alpha, AlphaTerm, Danesh, Delft1998, Gassem2001, MatCop, MatCopFallback, Mollerup, RkAlpha,
-    Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, matcop_kappa, umr_kappa,
+    Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, TwuCoonParam, matcop_kappa, umr_kappa,
 };
 use crate::association::{
     Association, AssociationCubic, AssociationRecord, NON_ASSOCIATING, R, SiteDerivatives,
@@ -693,6 +693,21 @@ impl Mixture {
         self
     }
 
+    /// This mixture, with one component's fitted alpha parameters replaced.
+    ///
+    /// The alpha terms that read a per-component set take it from
+    /// [`Component::alpha_params`]; a databank mixture is assembled before the model has
+    /// decided which correlation it is, so the model attaches the set here rather than
+    /// rebuilding the components and the interaction matrix.
+    ///
+    /// # Panics
+    /// If `index` is past the last component, which is a caller's indexing error.
+    #[must_use]
+    pub fn with_alpha_params_at(mut self, index: usize, params: Vec<f64>) -> Self {
+        self.components[index].alpha_params = params;
+        self
+    }
+
     /// How many components there are.
     #[must_use]
     pub fn len(&self) -> usize {
@@ -846,6 +861,61 @@ impl Mixture {
                     Alpha::TwuCoon => non_soave(&TwuCoon {
                         omega: component.omega,
                     }),
+                    Alpha::TwuCoonParam => {
+                        let [a, b, c] = component.alpha_params.as_slice() else {
+                            return Err(AzothError::invalid_input(
+                                "alpha_params",
+                                format!(
+                                    "component {index} takes the Twu-Coon parameter alpha \
+                                     and carries {} parameters; it needs the three \
+                                     TwuCoon1..3 values, and term 12 has no fallback",
+                                    component.alpha_params.len()
+                                ),
+                            ));
+                        };
+                        non_soave(&TwuCoonParam {
+                            a: *a,
+                            b: *b,
+                            c: *c,
+                        })
+                    }
+                    Alpha::TwuCoonStatoil => match component.alpha_params.as_slice() {
+                        [] => {
+                            // NeqSim's `ComponentEos.selectAttractiveTerm` case 18 gives
+                            // `AttractiveTermSrk` to every component but mercury. The
+                            // builder clears the set on those, and the cubic's own Soave
+                            // form is what remains.
+                            let (kappa, kappa_warnings) = match self.cubic {
+                                Cubic::Pr => {
+                                    let result = pr_kappa(component.omega)?;
+                                    (result.kappa, result.warnings)
+                                }
+                                Cubic::Srk | Cubic::Rk | Cubic::Tst => {
+                                    let result = srk_kappa(component.omega)?;
+                                    (result.kappa, result.warnings)
+                                }
+                            };
+                            warnings.extend(kappa_warnings);
+                            non_soave(&Soave { kappa })
+                        }
+                        [a, b, c] => non_soave(&TwuCoonParam {
+                            a: *a,
+                            b: *b,
+                            c: *c,
+                        }),
+                        _ => {
+                            return Err(AzothError::invalid_input(
+                                "alpha_params",
+                                format!(
+                                    "component {index} takes the Twu-Coon Statoil alpha and \
+                                     carries {} parameters; the term is selected by a \
+                                     three-entry set (mercury) or an empty one (every \
+                                     other component)",
+                                    component.alpha_params.len()
+                                ),
+                            ));
+                        }
+                    },
                     Alpha::Gassem2001 => non_soave(&Gassem2001 {
                         omega: component.omega,
                     }),
