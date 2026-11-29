@@ -92,8 +92,8 @@ def _root(tmp_path: Path) -> Path:
                 'route = "llm-deepseek"',
                 'provider = "deepseek-official"',
                 'api_key_env = "DEEPSEEK_API_KEY"',
-                'default_model = "deepseek-v4-flash"',
-                'models = ["deepseek-v4-flash", "deepseek-v4-pro"]',
+                'default_model = "deepseek-flash"',
+                'models = ["deepseek-flash", "deepseek-v4-pro"]',
                 "",
                 "[providers.openai]",
                 'label = "OpenAI"',
@@ -248,9 +248,7 @@ def _args(root: Path, *extra: str) -> tuple[Any, dict[str, Any]]:
     args = launch_dsh.parser().parse_args([*extra])
     args.root = str(root)
     config = tomllib.loads((root / "agents" / "deepseek" / "harness.toml").read_text())
-    if args.provider is None:
-        args.provider = "deepseek"
-    if args.model is None:
+    if args.provider is not None and args.model is None:
         args.model = str(config["providers"][args.provider]["default_model"])
     return args, config
 
@@ -304,7 +302,7 @@ def _store_credentials(home: Path, *refs: str) -> None:
 def test_engineer_web_overlay_has_the_engineer_preset_but_no_team(tmp_path: Path) -> None:
     rows = _rows(_root(tmp_path), "--flowsheet", "case.toml")
     assert _find(rows, "mcp-azoth-flowsheet") is not None
-    assert _find(rows, "llm-deepseek") is not None
+    assert _find(rows, "llm-deepseek") is None
     assert _find(rows, "azoth-ui") is not None
     registry = _find(rows, "agent-preset-registry")
     assert registry is not None
@@ -395,59 +393,102 @@ def test_study_overlays_leave_the_team_pipeline_alone(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    ("choice", "provider", "model"),
+    ("choice", "provider", "model", "key_env"),
     [
-        ("openai", "openai", "gpt-5.5"),
-        ("anthropic", "anthropic", "claude-sonnet-5"),
-        ("kimi", "moonshotai", "kimi-k2.6"),
-        ("minimax", "minimax", "MiniMax-M2.7"),
+        ("openai", "openai", "gpt-5.5", "OPENAI_API_KEY"),
+        ("anthropic", "anthropic", "claude-sonnet-5", "ANTHROPIC_API_KEY"),
+        ("kimi", "moonshotai", "kimi-k2.6", "MOONSHOT_API_KEY"),
+        ("minimax", "minimax", "MiniMax-M2.7", "MINIMAX_API_KEY"),
     ],
 )
-def test_a_provider_choice_sets_the_default_and_mounts_the_routes(
-    tmp_path: Path, choice: str, provider: str, model: str
+def test_a_headless_provider_choice_sets_the_default_and_mounts_only_its_route(
+    tmp_path: Path, choice: str, provider: str, model: str, key_env: str
 ) -> None:
-    rows = _rows(_root(tmp_path), "--provider", choice, "--flowsheet", "case.toml")
+    rows = _rows(
+        _root(tmp_path),
+        "--headless",
+        "--provider",
+        choice,
+        "--flowsheet",
+        "case.toml",
+    )
     default = _find(rows, "agent-default-model")
     assert default is not None
     assert default["config"] == {"provider": provider, "model": model}
     routes = _find(rows, "llm-pi-ai")
     assert routes is not None
     assert set(routes["config"]["providers"]) == {provider}
-    assert _find(rows, "llm-deepseek") is not None
+    assert routes["config"]["providers"][provider]["apiKeyEnv"] == key_env
+    deepseek = _find(rows, "llm-deepseek")
+    assert deepseek is not None
+    assert deepseek["disabled"] is True
+    account = _find(rows, "llm-deepseek-account")
+    assert account is not None
+    assert account["disabled"] is True
 
 
-def test_the_default_provider_is_the_first_with_a_key(
+def test_headless_deepseek_mounts_the_native_route_only(tmp_path: Path) -> None:
+    rows = _rows(
+        _root(tmp_path),
+        "--headless",
+        "--provider",
+        "deepseek",
+        "--flowsheet",
+        "case.toml",
+    )
+    default = _find(rows, "agent-default-model")
+    assert default is not None
+    assert default["config"] == {"provider": "deepseek-official", "model": "deepseek-flash"}
+    assert _find(rows, "llm-pi-ai") is None
+    deepseek = _find(rows, "llm-deepseek")
+    assert deepseek is not None
+    assert deepseek["config"]["models"] == [
+        {"id": "deepseek-flash"},
+        {"id": "deepseek-v4-pro"},
+    ]
+    account = _find(rows, "llm-deepseek-account")
+    assert account is not None
+    assert account["disabled"] is True
+
+
+def test_a_web_overlay_leaves_provider_settings_writable(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path))
+    default = _find(rows, "agent-default-model")
+    assert default is not None
+    assert default["config"] == {"provider": "", "model": ""}
+    assert _find(rows, "llm-pi-ai") is None
+    assert _find(rows, "llm-deepseek") is None
+    account = _find(rows, "llm-deepseek-account")
+    assert account is not None
+    assert account["disabled"] is True
+    assert _find(rows, "azoth-ui") is not None
+    onboarding = _find(rows, "ui-settings-models")
+    assert onboarding is not None
+    assert onboarding["config"] == {"credentialOnboarding": False}
+    general = _find(rows, "ui-settings-general")
+    assert general is not None
+    assert general["config"] == {"welcomeNoticeVersion": "2026-09-28.1"}
+
+
+def test_a_web_launch_ignores_the_provider_choice_for_the_default(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path), "--provider", "openai", "--model", "gpt-5.5")
+    default = _find(rows, "agent-default-model")
+    assert default is not None
+    assert default["config"] == {"provider": "", "model": ""}
+    assert _find(rows, "llm-pi-ai") is None
+
+
+def test_an_ambient_key_never_becomes_a_default(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _, config = _args(_root(tmp_path))
-    for name in (
-        "DEEPSEEK_API_KEY",
-        "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
-        "MOONSHOT_API_KEY",
-        "MINIMAX_API_KEY",
-    ):
-        monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "x")
-    assert launch_dsh.default_provider(config) == "openai"
-    monkeypatch.delenv("OPENAI_API_KEY")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
-    assert launch_dsh.default_provider(config) == "anthropic"
-
-
-def test_the_default_provider_falls_back_to_deepseek(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    _, config = _args(_root(tmp_path))
-    for name in (
-        "DEEPSEEK_API_KEY",
-        "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
-        "MOONSHOT_API_KEY",
-        "MINIMAX_API_KEY",
-    ):
-        monkeypatch.delenv(name, raising=False)
-    assert launch_dsh.default_provider(config) == "deepseek"
+    rows = _rows(_root(tmp_path))
+    default = _find(rows, "agent-default-model")
+    assert default is not None
+    assert default["config"] == {
+        "provider": "",
+        "model": "",
+    }
 
 
 def test_a_stored_key_is_available(tmp_path: Path) -> None:
@@ -456,10 +497,9 @@ def test_a_stored_key_is_available(tmp_path: Path) -> None:
     home = tmp_path / "home"
     _store_credentials(home, "DEEPSEEK_API_KEY")
     assert launch_dsh.available_providers(config, home) == ["deepseek"]
-    assert launch_dsh.default_provider(config, home) == "deepseek"
 
 
-def test_a_stored_key_outranks_a_later_env_key(
+def test_stored_and_exported_keys_keep_harness_order(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = _root(tmp_path)
@@ -468,30 +508,12 @@ def test_a_stored_key_outranks_a_later_env_key(
     _store_credentials(home, "DEEPSEEK_API_KEY")
     monkeypatch.setenv("OPENAI_API_KEY", "x")
     assert launch_dsh.available_providers(config, home) == ["deepseek", "openai"]
-    assert launch_dsh.default_provider(config, home) == "deepseek"
-
-
-def test_routes_follow_the_available_keys(tmp_path: Path) -> None:
-    root = _root(tmp_path)
-    _store_credentials(root / ".dsh-home", "DEEPSEEK_API_KEY")
-    rows = _rows(root)
-    assert _find(rows, "llm-deepseek") is not None
-    assert _find(rows, "llm-pi-ai") is None
-    assert _find(rows, "azoth-ui") is not None
-
-
-def test_no_key_mounts_the_official_route_for_onboarding(tmp_path: Path) -> None:
-    root = _root(tmp_path)
-    rows = _rows(root)
-    assert _find(rows, "llm-deepseek") is not None
-    assert _find(rows, "llm-pi-ai") is None
-    assert _find(rows, "azoth-ui") is not None
 
 
 def test_a_missing_key_names_the_env_and_settings(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    args, config = _args(_root(tmp_path))
+    args, config = _args(_root(tmp_path), "--provider", "deepseek")
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     warning = launch_dsh.key_warning(args, config)
     assert warning is not None
@@ -499,6 +521,23 @@ def test_a_missing_key_names_the_env_and_settings(
     assert "Settings -> Models" in warning
     monkeypatch.setenv("DEEPSEEK_API_KEY", "x")
     assert launch_dsh.key_warning(args, config) is None
+
+
+def test_no_provider_key_points_at_the_startup_setup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    args, config = _args(_root(tmp_path))
+    for name in (
+        "DEEPSEEK_API_KEY",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "MOONSHOT_API_KEY",
+        "MINIMAX_API_KEY",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    warning = launch_dsh.key_warning(args, config)
+    assert warning is not None
+    assert "will ask" in warning
 
 
 def test_export_writes_the_user_root_too(tmp_path: Path) -> None:
@@ -517,7 +556,7 @@ def test_software_persona_leaves_the_shipped_standard_root(tmp_path: Path) -> No
     assert _find(rows, "azoth-ui") is None
     assert _find(rows, "agent-preset-registry") is None
     assert _find(rows, "preset-azoth-engineer") is None
-    assert _find(rows, "llm-deepseek") is not None
+    assert _find(rows, "llm-deepseek") is None
 
 
 def test_study_overlay_wires_the_team_and_four_presets(tmp_path: Path) -> None:
@@ -580,6 +619,37 @@ def test_headless_study_is_refused(tmp_path: Path) -> None:
         )
 
 
+def test_headless_requires_a_provider(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    with pytest.raises(SystemExit, match="--provider is required"):
+        launch_dsh.main(
+            ["headless", "--permission-mode", "read-only", "--root", str(root), "size a pump"]
+        )
+
+
+def test_headless_requires_the_selected_providers_key(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    with pytest.raises(SystemExit, match="OPENAI_API_KEY"):
+        launch_dsh.main(
+            [
+                "headless",
+                "--permission-mode",
+                "read-only",
+                "--provider",
+                "openai",
+                "--root",
+                str(root),
+                "size a pump",
+            ]
+        )
+
+
+def test_model_needs_a_provider(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    with pytest.raises(SystemExit, match="--provider"):
+        launch_dsh.main(["--print-config", "--model", "gpt-5.5", "--root", str(root)])
+
+
 def test_a_gateway_replaces_the_hosted_provider(tmp_path: Path) -> None:
     rows = _rows(
         _root(tmp_path),
@@ -596,7 +666,12 @@ def test_a_gateway_replaces_the_hosted_provider(tmp_path: Path) -> None:
     default = _find(rows, "agent-default-model")
     assert default is not None
     assert default["config"] == {"provider": "azoth-gateway", "model": "local-model"}
-    assert _find(rows, "llm-deepseek") is None
+    deepseek = _find(rows, "llm-deepseek")
+    assert deepseek is not None
+    assert deepseek["disabled"] is True
+    account = _find(rows, "llm-deepseek-account")
+    assert account is not None
+    assert account["disabled"] is True
 
 
 def test_render_yaml_quotes_names_and_keeps_prompts_as_blocks(tmp_path: Path) -> None:
@@ -672,6 +747,8 @@ def test_print_config_does_not_write(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "preset-azoth-engineer" in output
     assert "azoth-ui" in output
     assert "mcp-azoth-flowsheet" in output
+    assert "credentialOnboarding: false" in output
+    assert "azoth-none" not in output
     assert not (root / ".dsh" / "patches").exists()
 
 
