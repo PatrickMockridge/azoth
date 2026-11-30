@@ -1,15 +1,17 @@
 # DeepSeek Harness
 
 The engineering entry point for azoth: a launcher, a calculation plugin, a planning guard,
-a welcome card, the skill catalog and two engineering teams, HAZOP and intake. DeepSeek
-Harness (`dsh`) is a developer preview from DeepSeek AI, built on Cordis; this directory
-holds the azoth side of it.
+a welcome card, the skill catalog, a default planning hierarchy and two studies, HAZOP and
+intake. DeepSeek Harness (`dsh`) is a developer preview from DeepSeek AI, built on Cordis;
+this directory holds the azoth side of it.
 
 ## Run it
 
 ```bash
 python tools/launch_dsh.py --check
 python tools/launch_dsh.py web --permission-mode read-only
+python tools/launch_dsh.py web --permission-mode read-only --max-agents 8
+python tools/launch_dsh.py web --permission-mode read-only --no-team
 python tools/launch_dsh.py web --permission-mode read-only --provider openai --model gpt-5.5
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 python tools/launch_dsh.py web --permission-mode read-only --study hazop --flowsheet F
@@ -17,7 +19,7 @@ python tools/launch_dsh.py web --permission-mode read-only --study hazop --flows
 
 `--check` is read-only. It probes the Python bridge, the `azoth` CLI and the flowsheet MCP
 handshake, the Node plugin and welcome UI, the exported skill hashes, the DSH workspace,
-the engineering preset, the selected provider, and which provider keys are set.
+the planner hierarchy, the selected provider, and which provider keys are set.
 `--print-config` prints the
 generated overlay; `--dry-run` adds the exact argv. A real launch exports the skills to
 `.dsh/skills/` and `$DSH_HOME/skills`, writes the overlay to
@@ -131,14 +133,27 @@ malformed dossier, `4` for a calculation error and `5` for an internal failure. 
 at 1 MB and the CLI's output at 8 MB. [The harness
 chapter](../../docs/src/agentic/harness.md) states the full contract.
 
-## Skills and the two teams
+## Skills, the hierarchy and the studies
 
 `tools/export_skills.py` writes the 90 catalog skills to `.dsh/skills/`, the project root
 DSH scans at rank 100 once the checkout is the session workspace. `--skills hazop` or
-`--skills intake` exports the curated subset in [`harness.toml`](harness.toml) instead.
+`--skills intake` exports the curated subset in [`harness.toml`](harness.toml) instead; the
+default hierarchy requires `full`.
 [`skills/azoth-hazop.md`](skills/azoth-hazop.md) and
 [`skills/azoth-intake.md`](skills/azoth-intake.md) are harness-only procedures, not catalog
 skills: they are what `/azoth-hazop` and `/intake` load.
+
+The default is a planning hierarchy: `azoth-planner` as the root, seven `azoth-lead-*`
+presets, one preset per catalog skill, and `azoth-reviewer`. The planner sees the full
+catalog and routes each question to a lead; a lead sees its domains' skills and either
+answers a one-skill task itself or spawns one specialist per skill. A specialist sees only
+its own skill and mounts no delegation tool, so the tree is two levels deep. The live pool
+is `[hierarchy] max_active_subagents` (64), overridden by `--max-agents`; DSH queues nothing
+at the cap, so the planner works in waves. The launcher writes each scoped catalog to
+`.dsh/agent-skills/<preset-id>/`. `--no-team` restores the single `azoth-engineer` preset.
+In headless, `plugin/preset-root.js` selects the planner at `agent/created`; a headless
+hierarchy session cannot be resumed. The group table is `[hierarchy.groups]`; every catalog
+domain must be assigned exactly once.
 
 `--study hazop` (web only) enables Agent Teams and sets the root preset to
 `azoth-hazop-chair`. The chair creates one Team task per node × guideword, spawns the

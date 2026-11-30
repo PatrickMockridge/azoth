@@ -51,6 +51,50 @@ RANGE_CHECK_SKIPPED = "validity"
 TRANSITIONAL_FLOW = "validity"
 MISSING_EVIDENCE = "evidence"
 
+# The default agent hierarchy: a planner root, one lead per group, one specialist
+# per catalog skill, and a reviewer. Every catalog domain must be assigned to
+# exactly one group. `--no-team` restores the single engineer.
+[hierarchy]
+enabled = true
+planner = "planner"
+reviewer = "reviewer"
+lead_prompt = "prompts/leader.md"
+specialist_prompt = "prompts/specialist.md"
+# planner -> lead -> specialist; a depth-3 spawn is refused.
+max_depth = 2
+# Live children in one study tree; the root consumes no slot.
+max_active_subagents = 64
+lead_order_start = 100
+specialist_order_start = 1000
+
+[hierarchy.groups.core]
+label = "core thermodynamics, EOS, hydraulics and heat transfer"
+domains = ["library", "eos", "hydraulics", "thermal"]
+
+[hierarchy.groups.pvt]
+label = "PVT and subsurface"
+domains = ["pvt", "subsurface"]
+
+[hierarchy.groups.process]
+label = "process equipment and unit operations"
+domains = ["process"]
+
+[hierarchy.groups.safety]
+label = "safety, relief and consequence"
+domains = ["safety"]
+
+[hierarchy.groups.flow]
+label = "flow assurance, pipelines and subsea"
+domains = ["flow-assurance", "subsea"]
+
+[hierarchy.groups.field]
+label = "field development and environment"
+domains = ["field-development", "environment"]
+
+[hierarchy.groups.data]
+label = "engineering data and reporting"
+domains = ["engineering-data", "reporting"]
+
 # The provider routes the startup dialog and headless launches configure. A web
 # launch mounts the base adapters with no default; `--provider` is the headless
 # route and `--model` overrides its id.
@@ -154,6 +198,16 @@ root_asks_user = true
 id = "azoth-engineer"
 order = 5
 prompt = "prompts/engineer.md"
+
+[presets.planner]
+id = "azoth-planner"
+order = 2
+prompt = "prompts/planner.md"
+
+[presets.reviewer]
+id = "azoth-reviewer"
+order = 90
+prompt = "prompts/reviewer.md"
 
 [presets.chair]
 id = "azoth-hazop-chair"

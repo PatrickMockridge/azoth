@@ -71,15 +71,21 @@ the same review.
 
 ## The agents
 
+The default composition is the planning hierarchy in
+[`agents/hierarchy/`](../../../agents/hierarchy/README.md): a planner maps each question to
+one of seven group leads, a lead answers a one-skill task itself or spawns one specialist
+per catalog skill, and a reviewer checks the assembly. It is two levels deep — planner (0),
+lead (1), specialist (2) — and a specialist mounts no delegation tool. HAZOP and intake in
 [`agents/hazop/`](../../../agents/hazop/README.md) and
-[`agents/intake/`](../../../agents/intake/README.md) are the two agents: the roles above,
-the skills each chains, and the pipeline, in the terms this page fixes. HAZOP runs through
-`tools/launch_dsh.py web --permission-mode read-only --study hazop`, which mounts the chair
-as the root preset and the process, safety and scribe roles as subagent presets over the
-DeepSeek Harness Team board. Intake runs with `--study intake`, mounting the clerk and the
-reader, assessor and auditor. The web profile is required: the headless one-shot composes
-no preset roster. The tool schema a model is handed — `@tool` and `*tool`, the same
-reflection surface a GUI side panel or a notebook offers — is
+[`agents/intake/`](../../../agents/intake/README.md) are the study compositions: the roles
+above, the skills each chains, and the pipeline, in the terms this page fixes. HAZOP runs
+through `tools/launch_dsh.py web --permission-mode read-only --study hazop`, which mounts
+the chair as the root preset and the process, safety and scribe roles as subagent presets
+over the DeepSeek Harness Team board. Intake runs with `--study intake`, mounting the clerk
+and the reader, assessor and auditor. A study requires the web profile; the default
+hierarchy also runs headless, where `preset-root.js` selects the planner at `agent/created`
+and a recorded preset cannot be resumed. The tool schema a model is handed — `@tool` and
+`*tool`, the same reflection surface a GUI side panel or a notebook offers — is
 [the middleware](../architecture/middleware.md), served by `azoth mcp`.
 
 ## What is not here

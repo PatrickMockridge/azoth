@@ -100,18 +100,23 @@ python tools/launch_dsh.py web --permission-mode read-only --provider openai --m
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 ```
 
-The default engineering experience mounts an azoth persona, the `AGENTS.md` instructions,
-the 90 skills and the demo flowsheet, and shows a welcome card that distinguishes FEED from
-a browser front end. `--persona software` leaves DSH's coding preset in place.
+The default experience mounts the planning hierarchy: a planner root, seven group leads,
+one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 90
+skills and the demo flowsheet. It shows a welcome card that distinguishes FEED from a
+browser front end. `--max-agents` sets the live pool (64 by default); `--no-team` restores
+the single `azoth-engineer` persona; `--persona software` leaves DSH's coding preset in
+place.
 
 | Surface | Names | What it exposes |
 |---|---|---|
 | calculation plugin | `azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc` | the glossary, an intake review of the supplied evidence, then every registered id — 106 calculations and 307 models — through `python -m azoth.harness`; a result carries warnings and provenance, and a dossier adds a sibling intake block |
 | flowsheet MCP | `mcp__azoth__*` | the 20 `azoth mcp --flowsheet F` edit commands, and the `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue` resources |
-| skills and teams | `/azoth-hazop` and `/intake`, four presets each | the 90 catalog skills, a curated subset, over the Agent Teams board (web profile) |
+| skills and teams | the planner hierarchy, `/azoth-hazop` and `/intake` | the 90 catalog skills: the planner routes each question to a group lead, and a lead to one skill specialist, over the Agent Teams board; a study uses four presets (web profile) |
 
-The HAZOP and intake teams are web-profile experiences; the headless one-shot composes no
-preset roster, so either study is refused there. Intake checks the supplied evidence
+The HAZOP and intake studies are web-profile experiences; the headless one-shot composes
+no study roster, so either study is refused there. The default hierarchy runs in both
+profiles; headless selects the planner at `agent/created`, and a headless hierarchy
+session cannot be resumed. Intake checks the supplied evidence
 before a calculation: hard gaps refuse the target and soft gaps are flagged with the data
 requests that would close them. The five provider routes — DeepSeek, OpenAI, Anthropic,
 Kimi and MiniMax — are mounted for Settings → Models and the model selector. A route with

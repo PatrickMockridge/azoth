@@ -27,24 +27,45 @@ def _root(tmp_path: Path) -> Path:
     root = tmp_path / "repo"
     (root / "python" / "src" / "azoth").mkdir(parents=True)
     (root / "Cargo.toml").write_text("", encoding="utf-8")
-    (root / "skills.toml").write_text(
-        "\n".join(
-            [
-                "[[skill]]",
-                'name = "azoth-test"',
-                'version = "0.1.0"',
-                'description = "A test skill. USE WHEN: testing."',
-                'calculation_basis = "advisory"',
-                'path = "skills/library/test/SKILL.md"',
-                'tags = ["test"]',
-                "",
-            ]
+    catalog = [
+        ("azoth-eos-flash", "eos", "azoth", "A cubic EOS flash. USE WHEN: a flash is wanted."),
+        (
+            "azoth-hydraulics-pipe-flow",
+            "hydraulics",
+            "azoth",
+            "A pipe pressure drop. USE WHEN: a pressure drop is wanted.",
         ),
-        encoding="utf-8",
-    )
-    body = root / "skills" / "library" / "test" / "SKILL.md"
-    body.parent.mkdir(parents=True)
-    body.write_text("# Test\n", encoding="utf-8")
+        (
+            "azoth-psv-orifice-screening",
+            "safety",
+            "screening",
+            "A PSV orifice screen. USE WHEN: a relief orifice is screened.",
+        ),
+        (
+            "azoth-provenance-verification",
+            "library",
+            "advisory",
+            "Verification of a result. USE WHEN: a claim is checked.",
+        ),
+    ]
+    catalog_lines: list[str] = []
+    for name, domain, basis, description in catalog:
+        catalog_lines += [
+            "[[skill]]",
+            f'name = "{name}"',
+            'version = "0.1.0"',
+            f'description = "{description}"',
+            f'calculation_basis = "{basis}"',
+            f'path = "skills/{domain}/{name}/SKILL.md"',
+            f'tags = ["{domain}"]',
+        ]
+        if basis == "screening":
+            catalog_lines.append('tranche = "P11"')
+        catalog_lines.append("")
+        body = root / "skills" / domain / name / "SKILL.md"
+        body.parent.mkdir(parents=True)
+        body.write_text(f"# {name}\n", encoding="utf-8")
+    (root / "skills.toml").write_text("\n".join(catalog_lines), encoding="utf-8")
     harness = root / "agents" / "deepseek"
     (harness / "skills").mkdir(parents=True)
     (harness / "prompts").mkdir()
@@ -86,6 +107,25 @@ def _root(tmp_path: Path) -> Path:
                 'RANGE_CHECK_SKIPPED = "validity"',
                 'TRANSITIONAL_FLOW = "validity"',
                 'MISSING_EVIDENCE = "evidence"',
+                "",
+                "[hierarchy]",
+                "enabled = true",
+                'planner = "planner"',
+                'reviewer = "reviewer"',
+                'lead_prompt = "prompts/leader.md"',
+                'specialist_prompt = "prompts/specialist.md"',
+                "max_depth = 2",
+                "max_active_subagents = 64",
+                "lead_order_start = 100",
+                "specialist_order_start = 1000",
+                "",
+                "[hierarchy.groups.core]",
+                'label = "core"',
+                'domains = ["library", "eos", "hydraulics"]',
+                "",
+                "[hierarchy.groups.safety]",
+                'label = "safety"',
+                'domains = ["safety"]',
                 "",
                 "[providers.deepseek]",
                 'label = "DeepSeek"',
@@ -133,8 +173,8 @@ def _root(tmp_path: Path) -> Path:
                 "close_timeout_ms = 5000",
                 "",
                 "[skills]",
-                'hazop = ["azoth-test"]',
-                'intake = ["azoth-test"]',
+                'hazop = ["azoth-eos-flash"]',
+                'intake = ["azoth-eos-flash"]',
                 "",
                 "[studies.hazop]",
                 'root = "chair"',
@@ -157,6 +197,16 @@ def _root(tmp_path: Path) -> Path:
                 'id = "azoth-engineer"',
                 "order = 5",
                 'prompt = "prompts/engineer.md"',
+                "",
+                "[presets.planner]",
+                'id = "azoth-planner"',
+                "order = 2",
+                'prompt = "prompts/planner.md"',
+                "",
+                "[presets.reviewer]",
+                'id = "azoth-reviewer"',
+                "order = 90",
+                'prompt = "prompts/reviewer.md"',
                 "",
                 "[presets.chair]",
                 'id = "azoth-hazop-chair"',
@@ -208,6 +258,10 @@ def _root(tmp_path: Path) -> Path:
         )
     for name in (
         "engineer",
+        "planner",
+        "reviewer",
+        "leader",
+        "specialist",
         "chair",
         "process",
         "safety",
@@ -279,6 +333,10 @@ def _find(rows: list[dict[str, Any]], row_id: str) -> dict[str, Any] | None:
     return None
 
 
+def _plugins(preset: dict[str, Any]) -> dict[str, Any]:
+    return {plugin["id"]: plugin for plugin in preset["config"]["plugins"]}
+
+
 @pytest.fixture(autouse=True)
 def _no_provider_keys(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in (
@@ -299,34 +357,224 @@ def _store_credentials(home: Path, *refs: str) -> None:
     )
 
 
-def test_engineer_web_overlay_has_the_engineer_preset_but_no_team(tmp_path: Path) -> None:
+def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> None:
     rows = _rows(_root(tmp_path), "--flowsheet", "case.toml")
     assert _find(rows, "mcp-azoth-flowsheet") is not None
-    assert _find(rows, "llm-deepseek") is None
     assert _find(rows, "azoth-ui") is not None
+    assert _find(rows, "azoth-plan") is not None
     registry = _find(rows, "agent-preset-registry")
     assert registry is not None
-    assert registry["config"]["default"] == "azoth-engineer"
-    preset = _find(rows, "preset-azoth-engineer")
-    assert preset is not None
-    plugins = {plugin["id"]: plugin for plugin in preset["config"]["plugins"]}
-    assert plugins["tool-fs-search"]["config"]["sampleOverCapGlobResults"] is False
-    assert plugins["tool-todo"]["config"]["allowParallelInProgress"] is True
-    assert "tool-jobs" in plugins
-    assert _find(rows, "agent-team") is None
+    assert registry["config"]["default"] == "azoth-planner"
+    team = _find(rows, "agent-team")
+    assert team is not None
+    assert team["config"]["defaultEnabled"] is True
+    host = _find(rows, "subagent")
+    assert host is not None
+    assert host["config"] == {"maxDepth": 2, "maxActiveSubagents": 64}
+    for row_id in (
+        "skill-filesystem",
+        "tool-skill",
+        "tool-subagent",
+        "tool-subagent-control",
+        "tool-subagent-fork",
+    ):
+        row = _find(rows, row_id)
+        assert row is not None and row["disabled"] is True
+    planner = _find(rows, "preset-azoth-planner")
+    assert planner is not None
+    plugins = _plugins(planner)
+    subagent = plugins["tool-subagent"]["config"]
+    assert subagent["agentPreset"] == "azoth-lead-core"
+    assert subagent["allowedAgentPresets"] == [
+        "azoth-lead-core",
+        "azoth-lead-safety",
+        "azoth-reviewer",
+    ]
+    assert subagent["maxDepth"] == 2
+    assert "tool-ask-user" in plugins
+    for preset in (
+        "azoth-lead-core",
+        "azoth-lead-safety",
+        "azoth-eos-flash",
+        "azoth-psv-orifice-screening",
+        "azoth-reviewer",
+        "azoth-engineer",
+    ):
+        assert _find(rows, f"preset-{preset}") is not None
     assert _find(rows, "preset-azoth-hazop-chair") is None
 
 
-def test_headless_engineer_sets_the_deployment_persona(tmp_path: Path) -> None:
+def test_headless_hierarchy_mounts_presets_and_disables_the_host_plane(
+    tmp_path: Path,
+) -> None:
     rows = _rows(_root(tmp_path), "--headless", "--flowsheet", "case.toml")
     persona = _find(rows, "system-prompt")
     assert persona is not None
-    assert "process-engineering assistant" in persona["config"]["personaPrefix"]
-    assert _find(rows, "agent-preset-registry") is None
+    assert "chemical-engineering calculation library" in persona["config"]["personaPrefix"]
+    registry = _find(rows, "agent-preset-registry")
+    assert registry is not None
+    assert registry["config"]["default"] == "azoth-planner"
+    root = _find(rows, "azoth-preset-root")
+    assert root is not None
+    assert root["config"]["preset"] == "azoth-planner"
+    assert _find(rows, "preset-azoth-planner") is not None
+    assert _find(rows, "preset-azoth-eos-flash") is not None
     assert _find(rows, "preset-azoth-engineer") is None
+    for row_id in (
+        "skill-filesystem",
+        "tool-skill",
+        "tool-subagent",
+        "tool-subagent-control",
+        "tool-subagent-fork",
+    ):
+        row = _find(rows, row_id)
+        assert row is not None and row["disabled"] is True
+    for row in rows:
+        for inserted in row.get("insert", []):
+            preset_id = str(inserted.get("id", ""))
+            if not preset_id.startswith("preset-"):
+                continue
+            ids = {plugin["id"] for plugin in inserted["config"]["plugins"]}
+            assert "tool-ask-user" not in ids
     plan = _find(rows, "azoth-plan")
     assert plan is not None
     assert plan["config"]["externalCompute"] == "deny"
+
+
+def test_lead_presets_scope_their_group_skills(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--flowsheet", "case.toml")
+    lead = _find(rows, "preset-azoth-lead-core")
+    assert lead is not None
+    plugins = _plugins(lead)
+    filesystem = plugins["skill-filesystem"]["config"]
+    assert filesystem["includeDefaultRoots"] is False
+    assert filesystem["customSkillDirs"] == [
+        str(root / ".dsh" / "agent-skills" / "azoth-lead-core")
+    ]
+    subagent = plugins["tool-subagent"]["config"]
+    assert subagent["agentPreset"] == "azoth-eos-flash"
+    assert subagent["allowedAgentPresets"] == [
+        "azoth-eos-flash",
+        "azoth-hydraulics-pipe-flow",
+        "azoth-provenance-verification",
+    ]
+    assert subagent["maxDepth"] == 2
+
+
+def test_specialist_presets_scope_one_skill_and_cannot_delegate(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--flowsheet", "case.toml")
+    specialist = _find(rows, "preset-azoth-psv-orifice-screening")
+    assert specialist is not None
+    plugins = _plugins(specialist)
+    assert "tool-subagent" not in plugins
+    assert "tool-subagent-control" not in plugins
+    filesystem = plugins["skill-filesystem"]["config"]
+    assert filesystem["customSkillDirs"] == [
+        str(root / ".dsh" / "agent-skills" / "azoth-psv-orifice-screening")
+    ]
+    prefix = plugins["persona"]["config"]["prefix"]
+    assert "azoth-psv-orifice-screening" in prefix
+    assert "screening" in prefix
+
+
+def test_reviewer_preset_is_scoped_and_leaf(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--flowsheet", "case.toml")
+    reviewer = _find(rows, "preset-azoth-reviewer")
+    assert reviewer is not None
+    plugins = _plugins(reviewer)
+    assert "tool-subagent" not in plugins
+    assert "tool-subagent-control" not in plugins
+    assert plugins["skill-filesystem"]["config"]["customSkillDirs"] == [
+        str(root / ".dsh" / "agent-skills" / "azoth-reviewer")
+    ]
+    assert "azoth-provenance-verification" in plugins["persona"]["config"]["prefix"]
+
+
+def test_hierarchy_skill_scopes_are_written_with_manifests(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root, "--skills", "full")
+    assert launch_dsh.export_agent_skills_for_launch(args, config) > 0
+    base = root / ".dsh" / "agent-skills"
+    lead = base / "azoth-lead-core"
+    assert (lead / "azoth-eos-flash.md").is_file()
+    assert (lead / ".manifest.json").is_file()
+    specialist = base / "azoth-eos-flash"
+    assert (specialist / "azoth-eos-flash.md").is_file()
+    assert not (specialist / "azoth-hydraulics-pipe-flow.md").exists()
+    manifest = json.loads((base / ".manifest.json").read_text())
+    assert "azoth-eos-flash" in manifest["dirs"]
+    stale = base / "stale" / "x.md"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("x", encoding="utf-8")
+    manifest["dirs"]["stale"] = 1
+    (base / ".manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    launch_dsh.export_agent_skills_for_launch(args, config)
+    assert not (base / "stale").exists()
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "match"),
+    [
+        ('domains = ["safety"]', 'domains = ["safety", "nope"]', "unknown domain"),
+        ('domains = ["safety"]', 'domains = ["eos"]', "more than once"),
+    ],
+)
+def test_hierarchy_group_coverage_is_validated(
+    tmp_path: Path, old: str, new: str, match: str
+) -> None:
+    root = _root(tmp_path)
+    path = root / "agents" / "deepseek" / "harness.toml"
+    path.write_text(path.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+    with pytest.raises(SystemExit, match=match):
+        _rows(root)
+
+
+def test_an_unassigned_domain_fails(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    path = root / "agents" / "deepseek" / "harness.toml"
+    text = path.read_text(encoding="utf-8")
+    start = text.index("[hierarchy.groups.safety]")
+    end = text.index("[providers.deepseek]")
+    path.write_text(text[:start] + text[end:], encoding="utf-8")
+    with pytest.raises(SystemExit, match="unassigned"):
+        _rows(root)
+
+
+def test_max_agents_overrides_the_host_pool(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path), "--max-agents", "32", "--flowsheet", "case.toml")
+    host = _find(rows, "subagent")
+    assert host is not None
+    assert host["config"]["maxActiveSubagents"] == 32
+
+
+def test_hierarchy_requires_the_full_catalog(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    with pytest.raises(SystemExit, match="needs --skills full"):
+        launch_dsh.main(["--print-config", "--skills", "hazop", "--root", str(root)])
+
+
+def test_no_team_restores_the_single_engineer(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path), "--no-team", "--flowsheet", "case.toml")
+    registry = _find(rows, "agent-preset-registry")
+    assert registry is not None
+    assert registry["config"]["default"] == "azoth-engineer"
+    assert _find(rows, "agent-team") is None
+    assert _find(rows, "preset-azoth-planner") is None
+    assert _find(rows, "subagent") is None
+
+
+def test_prompt_templates_leave_no_placeholder(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path), "--flowsheet", "case.toml")
+    for row in rows:
+        for inserted in row.get("insert", []):
+            if not str(inserted.get("id", "")).startswith("preset-"):
+                continue
+            for plugin in inserted["config"]["plugins"]:
+                if plugin["id"] == "persona":
+                    assert "{{" not in plugin["config"]["prefix"]
 
 
 def test_allow_external_compute_is_the_launch_permission(tmp_path: Path) -> None:
@@ -547,8 +795,8 @@ def test_export_writes_the_user_root_too(tmp_path: Path) -> None:
     home = tmp_path / "home"
     written = launch_dsh.export_skills_for_launch(args, config, home)
     assert written >= 1
-    assert (home / "skills" / "azoth-test.md").is_file()
-    assert (root / ".dsh" / "skills" / "azoth-test.md").is_file()
+    assert (home / "skills" / "azoth-eos-flash.md").is_file()
+    assert (root / ".dsh" / "skills" / "azoth-eos-flash.md").is_file()
 
 
 def test_software_persona_leaves_the_shipped_standard_root(tmp_path: Path) -> None:
@@ -687,11 +935,15 @@ def test_skill_export_writes_a_manifest_and_removes_a_stale_entry(tmp_path: Path
     args, config = _args(root, "--skills", "hazop")
     assert launch_dsh.export_skills_for_launch(args, config) == 3
     skills = root / ".dsh" / "skills"
-    assert (skills / "azoth-test.md").is_file()
+    assert (skills / "azoth-eos-flash.md").is_file()
     assert (skills / "azoth-hazop.md").is_file()
     assert (skills / "azoth-intake.md").is_file()
     manifest = json.loads((skills / ".manifest.json").read_text())
-    assert set(manifest["skills"]) == {"azoth-test", "azoth-hazop", "azoth-intake"}
+    assert set(manifest["skills"]) == {
+        "azoth-eos-flash",
+        "azoth-hazop",
+        "azoth-intake",
+    }
 
     stale = skills / "old-skill.md"
     stale.write_text("# old\n", encoding="utf-8")
@@ -717,7 +969,7 @@ def test_check_is_read_only_and_reports_the_fake_runtime(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = _root(tmp_path)
-    args, config = _args(root, "--skills", "hazop")
+    args, config = _args(root, "--skills", "full")
     launch_dsh.export_skills_for_launch(args, config)
 
     fake = tmp_path / "dsh"
@@ -726,7 +978,7 @@ def test_check_is_read_only_and_reports_the_fake_runtime(
 
     before = {path.relative_to(root) for path in root.rglob("*")}
     code = launch_dsh.main(
-        ["--check", "--json", "--root", str(root), "--dsh", str(fake), "--skills", "hazop"]
+        ["--check", "--json", "--root", str(root), "--dsh", str(fake), "--skills", "full"]
     )
     after = {path.relative_to(root) for path in root.rglob("*")}
     assert before == after, "the check wrote into the tree"
@@ -745,6 +997,7 @@ def test_print_config_does_not_write(tmp_path: Path, capsys: pytest.CaptureFixtu
     output = capsys.readouterr().out
     assert "- id:" in output
     assert "preset-azoth-engineer" in output
+    assert "preset-azoth-planner" in output
     assert "azoth-ui" in output
     assert "mcp-azoth-flowsheet" in output
     assert "credentialOnboarding: false" in output
