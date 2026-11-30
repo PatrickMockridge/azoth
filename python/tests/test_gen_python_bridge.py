@@ -39,7 +39,9 @@ BRIDGE = REPO_ROOT / "python" / "src" / "azoth" / "_rust_bridge.py"
 #: Lowering this is still the point; raising it needs a reason in the diff.
 # 2 -> 3 for `process.trapped_liquid_fire_rupture`, whose optional flange class is a
 # name-to-count conversion the generator cannot place in its expression.
-KNOWN_HAND_WRITTEN = 3
+# 3 -> 4 for `eos.ge_uniquac_phase`, whose `#[pyfunction]` is hand-written to carry the
+# UNIQUAC variant, so the generator has no spec-ordered wrapper to read its call order from.
+KNOWN_HAND_WRITTEN = 4
 
 
 def _tools_module(name: str) -> ModuleType:

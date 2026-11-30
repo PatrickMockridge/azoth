@@ -5,7 +5,7 @@
 # everywhere. `lean-units` is vendored rather than fetched so that what this
 # development is written against is what is in the tree.
 name = "azoth"
-version = "0.1.4"
+version = "0.1.5"
 defaultTargets = ["Azoth"]
 keywords = ["chemistry", "thermodynamics", "units"]
 
