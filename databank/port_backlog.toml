@@ -786,18 +786,18 @@ classes = [
 ]
 
 [[package]]
-id = "tier2.salts_and_scale.port"
+id = "tier2.salts_and_scale.unreachable"
 tier = 2
 title = "Salts and scale"
-state = "port"
-loc = 718
+state = "unreachable"
+loc = 177
 deps = 6
 capture = ""
 new_solver = false
-size = "M"
+size = "S"
+blocked_by = "upstream defect: AddIonToScaleSaturation reads Ksp-water columns absent from COMPSALT.csv (equinor/neqsim#5353)"
 classes = [
     "AddIonToScaleSaturation",
-    "CalciumSulfatePhaseBoundaryQualification",
 ]
 
 [[package]]

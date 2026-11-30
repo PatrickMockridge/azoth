@@ -165,6 +165,8 @@ test('the hero card names the domain, FEED, the screening boundary and the setup
   assert.match(words, /Azoth · process engineering/)
   assert.match(words, /FEED here means Front-End Engineering Design/)
   assert.match(words, /screening values, not design deliverables/)
+  assert.match(words, /Engineer — paired/)
+  assert.match(words, /new-session mode selector/)
   assert.match(words, /paste its API key/)
   assert.match(words, /endpoint is filled in automatically/)
   assert.match(words, /setup dialog/)

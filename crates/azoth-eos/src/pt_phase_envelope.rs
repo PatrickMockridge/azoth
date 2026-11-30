@@ -880,6 +880,15 @@ pub fn pt_phase_envelope(
              vapour-pressure curve, which `eos.pure_saturation` computes.",
         ));
     }
+    // A NaN passes every check below: `nan < 0.0` is false and
+    // `(nan - 1.0).abs() > 1e-9` is false. Refuse it here, as the Python
+    // reference does, rather than letting it reach the trace.
+    if let Some(bad) = z.iter().position(|value| !value.is_finite()) {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!("z[{bad}] is {} but a mole fraction must be finite", z[bad]),
+        ));
+    }
     phase_boundary::check_composition(z, n, "z")?;
 
     let (bubble, dew, grid_used, grid_evaluations) = match (

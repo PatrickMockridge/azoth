@@ -1801,6 +1801,128 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             push_values(&mut columns, "c", "m**3/mol", c);
         }
 
+        "eos.seawater_properties" => {
+            let (t, p, salinity) = (
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+                take(&inputs, "salinity")?,
+            );
+            let mut saline_gibbs = Vec::with_capacity(n);
+            let mut gibbs = Vec::with_capacity(n);
+            let mut enthalpy = Vec::with_capacity(n);
+            let mut heat_capacity = Vec::with_capacity(n);
+            let mut reference_range = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::seawater_properties(kelvins(t[i]), pascals(p[i]), salinity[i]),
+                    &mut warnings,
+                )?;
+                saline_gibbs.push(r.saline_gibbs.value);
+                gibbs.push(r.gibbs.value);
+                enthalpy.push(r.enthalpy.value);
+                heat_capacity.push(r.heat_capacity.value);
+                reference_range.push(if r.within_pressure_reference_range {
+                    1.0
+                } else {
+                    0.0
+                });
+            }
+            push_values(&mut columns, "saline_gibbs", "J/mol", saline_gibbs);
+            push_values(&mut columns, "gibbs", "J/mol", gibbs);
+            push_values(&mut columns, "enthalpy", "J/mol", enthalpy);
+            push_values(&mut columns, "heat_capacity", "J/(mol*K)", heat_capacity);
+            push_values(
+                &mut columns,
+                "within_pressure_reference_range",
+                "dimensionless",
+                reference_range,
+            );
+        }
+
+        "eos.brine_salinity_correction" => {
+            let (t, p, salinity) = (
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+                take(&inputs, "salinity")?,
+            );
+            let mut density_ratio = Vec::with_capacity(n);
+            let mut viscosity_ratio = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::brine_salinity_correction(kelvins(t[i]), pascals(p[i]), salinity[i]),
+                    &mut warnings,
+                )?;
+                density_ratio.push(r.density_ratio);
+                viscosity_ratio.push(r.viscosity_ratio);
+            }
+            push_values(
+                &mut columns,
+                "density_ratio",
+                "dimensionless",
+                density_ratio,
+            );
+            push_values(
+                &mut columns,
+                "viscosity_ratio",
+                "dimensionless",
+                viscosity_ratio,
+            );
+        }
+
+        "eos.brine_mass_fraction" => {
+            let (concentration, t, p) = (
+                take(&inputs, "concentration")?,
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+            );
+            let mut mass_fraction = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::brine_mass_fraction(concentration[i], kelvins(t[i]), pascals(p[i])),
+                    &mut warnings,
+                )?;
+                mass_fraction.push(r.mass_fraction);
+            }
+            push_values(
+                &mut columns,
+                "mass_fraction",
+                "dimensionless",
+                mass_fraction,
+            );
+        }
+
+        "eos.cooling_water_transport" => {
+            let (t, p, salinity) = (
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+                take(&inputs, "salinity")?,
+            );
+            let mut viscosity = Vec::with_capacity(n);
+            let mut conductivity = Vec::with_capacity(n);
+            let mut density = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::cooling_water_transport(kelvins(t[i]), pascals(p[i]), salinity[i]),
+                    &mut warnings,
+                )?;
+                viscosity.push(r.viscosity.value);
+                conductivity.push(r.thermal_conductivity.value);
+                density.push(r.reference_water_density.value);
+            }
+            push_values(&mut columns, "viscosity", "Pa*s", viscosity);
+            push_values(
+                &mut columns,
+                "thermal_conductivity",
+                "W/(m*K)",
+                conductivity,
+            );
+            push_values(&mut columns, "reference_water_density", "kg/m**3", density);
+        }
+
         "eos.costald_molar_volume" => {
             let (omega, tc, vc, m, rho, t) = (
                 take(&inputs, "omega")?,

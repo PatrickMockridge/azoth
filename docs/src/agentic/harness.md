@@ -34,7 +34,7 @@ writes, and neither exports the skills.
 | `--palette P`, `--no-run` | passed to `azoth mcp`; the palette defaults to `specs/unit_ops` |
 | `--study hazop\|intake` | web only; enable Agent Teams, mount the four presets, make the study's root preset the root |
 | `--max-agents N` | live children in the hierarchy pool; defaults to `[hierarchy] max_active_subagents` (64) |
-| `--no-team`, `--solo` | restore the single `azoth-engineer` preset |
+| `--no-team`, `--solo` | restore the engineer presets, solo by default |
 | `--skills full\|hazop\|intake\|none` | export all 90 catalog skills, a curated study subset, or none; the hierarchy requires `full` |
 | `--permission-mode read-only\|workspace-write` | required for a launch; no default |
 | `--workspace PATH` | open (and create) this workspace instead of the checkout |
@@ -71,12 +71,22 @@ root, seven `azoth-lead-*` presets, one preset per catalog skill, and `azoth-rev
 The planner sees the full catalog and delegates to the leads and the reviewer; a lead sees
 its group's domains and delegates to that group's skills; a specialist sees one skill and
 mounts no delegation tool. The pool is `[hierarchy] max_active_subagents` (64) and
-delegation is two deep. `--no-team` restores the single `azoth-engineer` preset. Web also
-mounts the azoth welcome card. `--persona software` leaves DSH's shipped coding persona in
-place. In headless the runner composes no preset roster, so the overlay inserts the registry
-and presets and mounts `preset-root.js`, which selects the planner at `agent/created`; a
-headless hierarchy session records the preset and cannot be resumed. A `--study` (web only)
-keeps precedence over all of these and mounts the study's four role presets instead.
+delegation is two deep. Web also registers the three engineer presets — `azoth-engineer`
+(solo), `azoth-engineer-checker` (paired) and `azoth-engineer-originator` (the pair member)
+— still selectable through the new-session chip; each carries the engineering persona,
+`agent-instructions` for `AGENTS.md`, the skill catalog, file and shell tools, ask-user and
+compaction, and the pair's checker is the root that spawns the originator. `--no-team`
+makes the solo engineer the registry default and drops the hierarchy. The agent-preset
+chip selects solo or paired per session, and the choice locks after the first turn. Web
+also mounts the azoth welcome card. `--persona software` leaves DSH's shipped coding
+persona in place. In headless the runner composes no preset roster, so the overlay inserts
+the registry and presets and mounts `preset-root.js`, which selects the planner at
+`agent/created`; a headless hierarchy session records the preset and cannot be resumed.
+Under `--no-team` in headless, the solo prompt is written to the deployment
+`system-prompt`, where the base's `agent-instructions` and skill rows read the same
+workspace.
+A `--study` (web only) keeps precedence over all of these and mounts the study's four role
+presets instead; the headless one-shot refuses it.
 
 The first time the page opens, the welcome card says what azoth is, distinguishes FEED
 from a browser front end, and names the screening boundary. Three starter buttons fill
@@ -154,7 +164,7 @@ warns, unless `--require-flowsheet` makes that a failure.
 | `bridge` | `python -m azoth.harness version` prints JSON, and `review` checks the worked dossier |
 | `plugin` | `node --check` and `node --test` for the calculation plugin, the planning guard, `preset-root.js` and the welcome UI |
 | `workspace` | the checkout (or `--workspace`) is registered without reordering the store; a missing store is a warning because a launch seeds it |
-| `preset` | the planner hierarchy's group coverage and prompts, with the lead and specialist counts; in `--no-team` mode, the `azoth-engineer` prompt and row |
+| `preset` | the planner hierarchy's group coverage and prompts, with the lead and specialist counts; in `--no-team` mode, the three engineer presets, their prompts and the checker's member |
 | `ui` | the welcome UI's `client.js` and `dsh.client` manifest exist in engineer web mode |
 | `provider` | the selected provider route and model are declared, or `none` when the app will choose |
 | `providers` | which provider key variables are set, without reading their values |
@@ -263,6 +273,45 @@ The approval is the web UI's Allow once / Reject card; the plugin remembers a `s
 plan's register. Read-only commands pass; the `azoth` CLI and `python -m azoth.harness` are
 azoth and pass the same holds as `azoth_calc`.
 
+`dispense` is the halt protocol. When a calculation is blocked — a missing capability, an
+input azoth cannot construct, a solver that does not converge, a state outside its range, a
+branch, a balance, a cost or a budget — the agent records the case instead of inventing a
+number: the gap, its class, its evidence, the blocked steps or questions, and 2–4 options
+from the ladder. `input` supplies a missing input from a
+named source or a judgment with a band and a sensitivity; `route` answers by another azoth
+calculation, or an external one under a permit, including a bound; `reduce` answers a
+narrower or lower-fidelity question; `omit` does not deliver the quantity. The recommended
+option is the lowest level that answers a primary question, and every lower option records
+why it does not. A proposed case holds calculations.
+
+The case names the class of the block, and the class gates the response:
+
+| class | what it is | admissible | forbidden shortcut |
+|---|---|---|---|
+| `requirement` | no id, model or route expresses the calculation | `input`, `route`, `reduce`, `omit` | a kernel edit or a new id under the study |
+| `evidence` | data missing, conflicting or unlicensed | `input`, `route`, `reduce`, `omit` | an invented coefficient |
+| `judgment` | an engineering choice | `input`, `route`, `reduce`, `omit` | an unstated value |
+| `numerical` | non-convergence, non-finite, a residual or iteration limit | `route`, `reduce`, `omit` | loosening a tolerance or adding an input to force convergence |
+| `validity` | outside a declared range or model domain | `route`, `reduce`, `omit` | clamping or extrapolating silently |
+| `applicability` | the model's basis, regime or branch does not match | `route` naming a branch or bound, `reduce`, `omit` | an unnamed default branch |
+| `consistency` | a balance, unit or gauge check does not close | `route`, `reduce`, `omit` | papering over the residual |
+| `feasibility` | the solver step cannot run within its cost or conditioning | `route`, `reduce`, `omit` | ignoring `dt` or cost |
+| `budget` | points, iterations or the tool box are exhausted | `route`, `reduce`, `omit` | a wall-clock budget in the library, or an unbounded run |
+
+The class is the class of the block, not of the preferred answer, and the case evidence
+supports it; misclassifying a block to reach an `input` rescue is a false record. A
+numerical seed supplied through the call is a `route`; a genuinely missing input is
+`evidence`. More time is `review extend_minutes`/`accept_overrun` or a `requirement` change,
+not a `budget` dispensation.
+
+The user grants or declines it: the web Allow / Reject card where DSH offers one, or a typed
+"grant X1" / "decline X1" that the guard matches to a user event after the proposal. A grant
+is not a red result made green: the agent reopens, chooses a path that names the grant, and
+every calculation under it is bannered and logged. The grant's falsifier is checked like an
+assumption's and trips the plan if it fires. `close` refuses an undispositioned grant and
+returns a `dispensations.toml` register for the report's assumptions table. In a headless
+session `[plan].dispensation = "deny"` records a policy decline and grants nothing.
+
 ## The bridge contract
 
 `python -m azoth.harness` is the process boundary between DSH and the library:
@@ -305,7 +354,7 @@ and is tested with `node --test`.
 | overlay row | what it configures |
 |---|---|
 | `azoth-calc` | the plugin, mounted by absolute path with the Python path and caps |
-| `azoth-plan` | the planning guard, its prompt and the `[plan]` thresholds |
+| `azoth-plan` | the planning guard, its prompt, the `[plan]` thresholds and the dispensation mode |
 | `azoth-ui` | the plain-JS welcome card and starters; engineer web mode only |
 | `mcp-azoth-flowsheet` | the flowsheet server; omitted by `--no-flowsheet` or a missing CLI |
 | `llm-deepseek` | the hosted DeepSeek route: `DEEPSEEK_API_KEY` and the model ids |
@@ -317,12 +366,15 @@ and is tested with `node --test`.
 | `preset-azoth-lead-*` | one per group: its domains' scoped catalog and its skills' delegation tool |
 | `preset-<skill>` | one per catalog skill: scoped to that skill, no delegation tool |
 | `preset-azoth-reviewer` | the crosscutting verification skills, no delegation tool |
-| `preset-azoth-engineer` | the solo engineering persona, still selectable under the default |
+| `preset-azoth-engineer` | the solo engineering persona, instructions, skills and tools; still selectable under the hierarchy, and the `--no-team` default |
+| `preset-azoth-engineer-checker` | the paired mode's root: the checker persona and the `subagent` tool limited to the originator |
+| `preset-azoth-engineer-originator` | the pair member: the originator persona, without ask-user or a subagent tool |
 | `agent-team` | the Team board, `maxTasks` from `harness.toml`, enabled by the hierarchy or a `--study` |
 | four preset rows per study | HAZOP: `azoth-hazop-chair`, `azoth-process`, `azoth-safety`, `azoth-scribe`; intake: `azoth-intake-clerk`, `azoth-intake-reader`, `azoth-intake-assessor`, `azoth-intake-auditor` |
 
-The planning hierarchy, the planning guard and the welcome UI are rendered only outside a
-study; the guard is also mounted in headless. The team and the study's preset rows are
+The planning hierarchy, the engineer presets, the planning guard and the welcome UI are
+rendered only outside a study; the guard is also mounted in headless, and its state is per
+session, so the pair's two agents each have one. The team and the study's preset rows are
 rendered only under a study. The plugin config carries `requireDossier`, which is `false`
 in this tranche.
 
@@ -336,7 +388,7 @@ hierarchy overlay disables the same host-plane rows in both profiles, and in hea
 inserts the registry, the presets and `preset-root.js`, which selects the planner at
 `agent/created`.
 
-## Skills and the teams
+## Skills, the pair and the teams
 
 The 90 catalog skills export with `name` and `description` frontmatter over their unchanged
 bodies to the checkout's `.dsh/skills/`, which is the project root DSH scans once the
@@ -350,7 +402,14 @@ catalog skill and the reviewer. The planner keeps `includeDefaultRoots`; a lead 
 specialist mount `skill-filesystem` with `includeDefaultRoots: false` and a
 `customSkillDirs` entry at `.dsh/agent-skills/<preset-id>/`. A launch writes both the global
 catalog and the scoped trees. `--skills` must be `full`, because every catalog skill gets a
-specialist; `--no-team` is the escape to the single engineer.
+specialist; `--no-team` is the escape to the engineer presets.
+
+The engineer pair is not a `--study`: its three presets are registered in engineer web mode
+and selected per session with DSH's new-session chip. `azoth-engineer-checker` owns the
+brief's numbered scope, spawns `azoth-engineer-originator` and signs; the originator plans
+and calculates. The role prompts carry the procedure, and
+[`agents/engineer/README.md`](../../../agents/engineer/README.md) defines the agent. The
+planning guard is per session, so the checker and the originator each have one.
 
 `--study hazop` (web profile) enables the Team board and mounts four presets:
 `azoth-hazop-chair` as the root, and `azoth-process`, `azoth-safety` and `azoth-scribe` as

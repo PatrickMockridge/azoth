@@ -29,6 +29,8 @@ const HELP = {
       'a review of the supplied inputs: sources, claims, and how each input is bound.',
     'hard gap': 'an input that cannot be constructed from the evidence; the target is refused.',
     'soft gap': 'an input constructed by a licensed inference or a lower source rung; flagged.',
+    dispensation:
+      'a user-granted, recorded departure from the requested method or scope; not a waiver of a failed result.',
   },
   order: [
     'azoth_catalogue finds a calculation from plant words or an id.',

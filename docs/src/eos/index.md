@@ -8,6 +8,8 @@ Every calculation in this section is generated from its specification. Each page
 |---|---|---|
 | [`eos.antoine_vapor_pressure`](./antoine_vapor_pressure.md) | Saturation pressure of a pure component from an Antoine-type correlation. Use it for boiling, flash and relief screening when a fitted vapour-pressure curve is available. | NeqSim's `getAntoineVaporPressure` |
 | [`eos.beggs_brill_segment`](./beggs_brill_segment.md) | Liquid holdup and pressure gradient for one pipe segment from the Beggs-and-Brill correlation. Use it for multiphase line pressure-drop screening. | NeqSim master `PipeBeggsAndBrills` |
+| [`eos.brine_mass_fraction`](./brine_mass_fraction.md) | Converts a salt mass concentration in kg per cubic metre of solution to a NaCl mass fraction, inverting the Batzle-Wang brine density. Use it before a brine correction that takes a mass fraction. | Batzle, M.; Wang, Z. (1992) |
+| [`eos.brine_salinity_correction`](./brine_salinity_correction.md) | Brine-to-fresh-water density and viscosity ratios after Batzle and Wang (1992), on a NaCl basis. Use it to correct a fresh-water density or viscosity for salinity. | Batzle, M.; Wang, Z. (1992) |
 | [`eos.bukacek_water_dew_point`](./bukacek_water_dew_point.md) | The water dew-point temperature of a gas from its water mole fraction and pressure. Use it for a gas dehydration screen. | NeqSim master `BukacekWaterInGas` |
 | [`eos.bukacek_water_in_gas`](./bukacek_water_in_gas.md) | The water content of a gas at its water dew point, as a mole fraction. Use it for a gas-water content screen. | NeqSim master `BukacekWaterInGas` |
 | [`eos.chapman_enskog_diffusivity`](./chapman_enskog_diffusivity.md) | Gas binary diffusivity from the Chapman-Enskog kinetic theory. Use it for gas mixing and mass-transfer estimates when no measured diffusivity is available. | Chapman, S.; Enskog, D. (1917) |
@@ -15,6 +17,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.chung_conductivity`](./chung_conductivity.md) | Gas thermal conductivity from the Chung correlation. Use it for gas heat-transfer and insulation screening when composition and properties are known. | Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988) |
 | [`eos.chung_viscosity`](./chung_viscosity.md) | Gas viscosity from the Chung correlation. Use it for gas pressure-drop and heat-transfer screening when no measured viscosity is available. | Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988) |
 | [`eos.co2_water_diffusivity`](./co2_water_diffusivity.md) | Diffusivity of carbon dioxide in water from the Tammi correlation. Use it for CO2 absorption and stripping mass-transfer screening. | NeqSim master `CO2water` |
+| [`eos.cooling_water_transport`](./cooling_water_transport.md) | Viscosity and thermal conductivity of liquid water and seawater at a stated temperature, pressure and salinity. Use it for cooling-water and seawater utility transport properties. | IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015) |
 | [`eos.costald_molar_volume`](./costald_molar_volume.md) | Saturated liquid molar volume from the COSTALD equation. Use it for liquid density and volumetric-flow estimates when critical properties and an acentric factor are known. | Hankinson, R. W.; Thomson, G. H. (1979) |
 | [`eos.cpa_water_caloric_alpha`](./cpa_water_caloric_alpha.md) | The caloric-data-fitted five-parameter alpha function for SRK-CPA water. Use it when an SRK-CPA water phase carries the calibration. | NeqSim master `AttractiveTermCPAWaterCaloric` |
 | [`eos.de_waard_milliams_corrosion`](./de_waard_milliams_corrosion.md) | CO2, H2S and elemental-sulfur corrosion rate from the De Waard-Milliams correlation. Use it to screen a wet-gas or multiphase line for corrosion allowance. | NeqSim master `DeWaardMilliamsCorrosion` |
@@ -64,6 +67,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.scale_prediction`](./scale_prediction.md) | Mineral-scale saturation indices from a water analysis, with ionic-strength activity coefficients. Use it to screen a produced or injection water for scaling. | NeqSim master `ScalePredictionCalculator` |
 | [`eos.scale_saturation_ratio`](./scale_saturation_ratio.md) | Saturation ratio of one scale-forming salt from its ion concentrations and solubility product. Use it to decide whether a brine is supersaturated. | NeqSim master `CheckScalePotential` |
 | [`eos.schwartzentruber_alpha`](./schwartzentruber_alpha.md) | Schwartzentruber-Renon alpha function for a cubic equation of state. Use it when the attraction term follows this temperature form. | NeqSim master `AttractiveTermSchwartzentruber` |
+| [`eos.seawater_properties`](./seawater_properties.md) | Seawater Gibbs energy, enthalpy and heat capacity on the IAPWS-08 saline Gibbs surface over IF97 water. Use it for cooling-water and seawater utility screening. | IAPWS R13-08 (2008) |
 | [`eos.siddiqi_lucas_diffusivity`](./siddiqi_lucas_diffusivity.md) | Liquid binary diffusivity from the Siddiqi-Lucas correlation. Use it for liquid-phase mass-transfer screening with an aqueous or organic solvent. | Siddiqi, M. A.; Lucas, K. (1986) |
 | [`eos.solid_fugacity`](./solid_fugacity.md) | Pure solid fugacity coefficient from fusion properties. Use it for wax and solid-formation screening. | NeqSim master `ComponentSolid.fugcoef2` |
 | [`eos.soreide_whitson_2026_aqueous_kij`](./soreide_whitson_2026_aqueous_kij.md) | Soreide-Whitson 2026 aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's kij and its two temperature derivatives. | Burgoyne-Nielsen (2026), the Soreide-Whitson parameter set |
@@ -100,6 +104,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.bubble_temperature`](./bubble_temperature.md) | `bubble_temperature_successive_substitution` | Michelsen, M. L. (1982) |
 | [`eos.bwrs_phase`](./bwrs_phase.md) | `newton_density_solve` | Younglove, B. A.; Ely, J. F. (1987) |
 | [`eos.calc_ionic_composition`](./calc_ionic_composition.md) | `direct composition` | NeqSim master `CalcIonicComposition` |
+| [`eos.calcium_sulfate_phase_boundary_qualification`](./calcium_sulfate_phase_boundary_qualification.md) | `bisection` | Voigt & Freyer (2023); Bock (1961) |
 | [`eos.capillary_dew_point`](./capillary_dew_point.md) | `capillary_dew_point_newton` | NeqSim master `CapillaryDewPointFlash` |
 | [`eos.cdft_surface_tension`](./cdft_surface_tension.md) | `cdft_tanh_variational` | NeqSim master `CDFTSurfaceTension` |
 | [`eos.closed_loop_deposition_solver`](./closed_loop_deposition_solver.md) | `direct composition` | NeqSim master `ClosedLoopDepositionSolver` |
@@ -176,6 +181,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.scale_control_assessor`](./scale_control_assessor.md) | `direct composition` | NeqSim master `ScaleControlAssessor` |
 | [`eos.scale_deposition_accumulator`](./scale_deposition_accumulator.md) | `direct composition` | NeqSim master `ScaleDepositionAccumulator` |
 | [`eos.scale_remediation_advisor`](./scale_remediation_advisor.md) | `direct composition` | NeqSim master `ScaleRemediationAdvisor` |
+| [`eos.seawater_phase`](./seawater_phase.md) | `direct composition` | IAPWS-IF97 (2007) + IAPWS-08 (2008) |
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |

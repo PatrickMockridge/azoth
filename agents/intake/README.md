@@ -1,6 +1,6 @@
 # Intake orchestrator
 
-One of the three compositions: four roles checking the supplied evidence before a
+One of the four compositions: four roles checking the supplied evidence before a
 calculation runs,
 through the pipeline
 

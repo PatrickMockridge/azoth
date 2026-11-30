@@ -61,7 +61,37 @@ const MAX_FAILURES = 100
 const MAX_TARGETS = 10
 const MAX_COMPARISONS = 50
 const MAX_JOBS = 30
+const MAX_DISPENSATIONS = 10
 const PERMIT_SCOPES = ['once', 'step', 'session']
+const DISPENSATION_LEVELS = ['input', 'route', 'reduce', 'omit']
+// The class of the block decides which responses are admissible. An `input` is
+// information a source can supply; it cannot rescue a numerical, validity,
+// consistency, feasibility or budget block without being the shortcut the class
+// forbids. An applicability route must name its branch or give a bound.
+const DISPENSATION_MATRIX = {
+  numerical: ['route', 'reduce', 'omit'],
+  validity: ['route', 'reduce', 'omit'],
+  evidence: ['input', 'route', 'reduce', 'omit'],
+  applicability: ['route', 'reduce', 'omit'],
+  consistency: ['route', 'reduce', 'omit'],
+  feasibility: ['route', 'reduce', 'omit'],
+  requirement: ['input', 'route', 'reduce', 'omit'],
+  budget: ['route', 'reduce', 'omit'],
+  judgment: ['input', 'route', 'reduce', 'omit'],
+}
+const DISPENSATION_STAGES = ['propose', 'grant', 'decline', 'close']
+const DISPENSATION_DISPOSITIONS = ['closed', 'carried', 'falsified']
+const SOURCE_KINDS = ['published', 'databank', 'measured', 'user', 'judgment']
+const DISPENSATION_MODES = ['ask', 'deny']
+const FILE_WRITE_TOOLS = new Set(['write', 'edit', 'apply_patch', 'multi_edit'])
+const PROTECTED_WRITE_PREFIXES = [
+  'crates/',
+  'python/src/azoth/',
+  'specs/models/',
+  'specs/schema/',
+  'data/components/',
+  'validation/neqsim/',
+]
 const STEP_KINDS = [
   'lookup',
   'thermo',
@@ -102,6 +132,8 @@ let sequence = 0
 const plans = new Map()
 //: exec -> {permitId, command, mode} for a bash call the pre-execute stage let through.
 const externalRuns = new WeakMap()
+//: exec -> {id} for an azoth_plan grant the pre-execute stage asked the user to approve.
+const dispensationAsks = new WeakMap()
 
 function nextSequence() {
   sequence += 1
@@ -158,6 +190,9 @@ function normalizeConfig(config = {}) {
     resolveRequiresCleanCalc: config.resolveRequiresCleanCalc === true,
     externalCompute: ['ask', 'deny', 'allow'].includes(config.externalCompute)
       ? config.externalCompute
+      : 'ask',
+    dispensation: DISPENSATION_MODES.includes(config.dispensation)
+      ? config.dispensation
       : 'ask',
     gateSanctionedBridge: config.gateSanctionedBridge !== false,
     reviewAfterMinutes: integer(config.reviewAfterMinutes, 30, 0, 10_080),
@@ -315,6 +350,7 @@ function createState() {
     targets: [],
     comparisons: [],
     jobs: [],
+    dispensations: [],
     activeStepId: null,
     ceremony: 'simple',
     reviewWindowStartedAt: Date.now(),
@@ -415,6 +451,10 @@ function holdingTrips(state) {
       }
     }
   }
+  for (const trip of state.trips) {
+    if (trip.severity !== 'trip' || trip.status !== 'open') continue
+    if (trip.dispensation && !found.includes(trip)) found.push(trip)
+  }
   return found
 }
 
@@ -427,6 +467,71 @@ function assumptionStatus(state, id) {
   }
   if (trips.length) return 'resolved'
   return 'open'
+}
+
+function findDispensation(state, id) {
+  return state.dispensations.find((item) => item.id === id) ?? null
+}
+
+function admissibleLevels(category) {
+  return DISPENSATION_MATRIX[category] ?? []
+}
+
+function dispensationStatus(state, id) {
+  const dispensation = findDispensation(state, id)
+  if (!dispensation) return 'missing'
+  const trips = state.trips.filter(
+    (trip) => trip.dispensation === id && trip.severity === 'trip',
+  )
+  if (trips.some((trip) => trip.status === 'open' || trip.status === 'reopened')) {
+    return 'falsified'
+  }
+  return dispensation.status
+}
+
+// Questions a granted reduce/omit has dropped. The questions stay in the record;
+// choose and recordStep skip them.
+function dispensedQuestions(state) {
+  const dropped = new Map()
+  for (const dispensation of state.dispensations) {
+    if (dispensation.status !== 'granted') continue
+    for (const id of dispensation.questions ?? []) dropped.set(id, dispensation.id)
+  }
+  return dropped
+}
+
+// The granted dispensations the chosen candidate names, with a scope check for
+// one calculation.
+function chosenDispensations(state) {
+  const active = activeDecision(state)
+  const candidate = chosenCandidate(active)
+  if (!candidate) return []
+  return candidate.assumptions
+    .map((assumption) => assumption.dispensation)
+    .filter(Boolean)
+    .map((id) => findDispensation(state, id))
+    .filter((dispensation) => dispensation && dispensation.status === 'granted')
+}
+
+function activeDispensationsFor(state, calcId) {
+  const step = activeStep(state)?.id ?? state.activeStepId
+  return chosenDispensations(state).filter((dispensation) =>
+    (dispensation.scope ?? []).some(
+      (item) => item === '*' || (calcId && item === calcId) || (step && item === step),
+    ),
+  )
+}
+
+function dispensationBanner(grants) {
+  return [
+    'AZOTH DISPENSATION',
+    ...grants.map(
+      (dispensation) =>
+        `${dispensation.id} (${dispensation.level}, ${dispensation.granted_by ?? 'granted'}): ` +
+        `${dispensation.assumption ?? dispensation.gap}; scrutiny: ` +
+        `${dispensation.scrutiny ?? '(none)'}`,
+    ),
+  ].join('\n')
 }
 
 function ancestorIds(state, decision) {
@@ -711,12 +816,17 @@ function validateCandidates(
         }
         automatic = true
       }
+      const dispensation =
+        entry.dispensation === undefined
+          ? null
+          : text(entry.dispensation, `assumption ${assumptionId}.dispensation`, 40)
       assumptions.push({
         id: assumptionId,
         text: body,
         category: entry.category,
         falsifier,
         ...(calc ? { calc } : {}),
+        ...(dispensation ? { dispensation } : {}),
       })
     }
     candidates.push({
@@ -746,6 +856,7 @@ function addTrip(state, trip) {
     (item) =>
       item.decision === trip.decision &&
       item.assumption === (trip.assumption ?? null) &&
+      item.dispensation === (trip.dispensation ?? null) &&
       item.signal === trip.signal &&
       item.category === trip.category &&
       (item.status === 'open' || item.status === 'reopened'),
@@ -762,6 +873,7 @@ function addTrip(state, trip) {
     id: nextId(state.trips, 'T'),
     decision: trip.decision,
     assumption: trip.assumption ?? null,
+    dispensation: trip.dispensation ?? null,
     text: trip.text ?? '',
     category: trip.category,
     signal: trip.signal,
@@ -850,6 +962,28 @@ function applySignals(state, signals, options) {
         assumption: null,
         text: `the chosen path in ${active.id}`,
         category: signal.category ?? 'numerical',
+        signal: signal.signal,
+        evidence: signal.evidence ?? '',
+        severity: 'trip',
+        automatic: true,
+        calcId,
+        callId,
+        codes: signal.codes ?? [],
+        detail: signal.detail ?? {},
+      })
+      if (!created.includes(trip)) created.push(trip)
+    }
+    for (const dispensation of state.dispensations) {
+      if (dispensation.status !== 'granted') continue
+      if (!dispensation.falsifier || dispensation.falsifier === 'manual') continue
+      if (!bound({ calc: dispensation.calc ?? '*' }, signal, calcId)) continue
+      if (!falsifierMatches(dispensation.falsifier, signal)) continue
+      const trip = addTrip(state, {
+        decision: dispensation.decision,
+        assumption: null,
+        dispensation: dispensation.id,
+        text: dispensation.assumption,
+        category: dispensation.category ?? dispensation.case_category ?? 'applicability',
         signal: signal.signal,
         evidence: signal.evidence ?? '',
         severity: 'trip',
@@ -1007,7 +1141,7 @@ function walk(value, visit, state) {
 // ---------------------------------------------------------------------------------------
 // holds
 
-function holdReason(state, cfg) {
+function holdReason(state, cfg, calcId = null) {
   if (!state) return undefined
   const active = state.decisions.filter((decision) => decision.status !== 'closed')
   if (!active.length) {
@@ -1023,22 +1157,42 @@ function holdReason(state, cfg) {
     }
     return undefined
   }
+  const proposed = state.dispensations.filter((item) => item.status === 'proposed')
+  if (proposed.length) {
+    const first = proposed[0]
+    const more = proposed.length > 1 ? ` (and ${proposed.length - 1} more)` : ''
+    return {
+      reason: [
+        `azoth_calc is held: dispensation ${first.id} is proposed${more} and the user has not decided.`,
+        'Present this case and ask for "grant X" or "decline X":',
+        '',
+        renderDispensationCase(first),
+      ].join('\n'),
+      info: { name: 'AzothDispensationProposed', code: 'AZOTH_DISPENSATION_PROPOSED' },
+    }
+  }
   const trips = holdingTrips(state)
   if (trips.length) {
     const lines = trips.slice(0, 6).map((trip) => {
       const subject = trip.assumption
         ? `assumption "${trip.assumption}"${trip.text ? ` (${trip.text})` : ''}`
-        : `the chosen path in ${trip.decision}`
+        : trip.dispensation
+          ? `dispensation "${trip.dispensation}"${trip.text ? ` (${trip.text})` : ''}`
+          : `the chosen path in ${trip.decision}`
       return `- ${trip.id} ${trip.category}: ${subject} was falsified by ${trip.signal}${
         trip.calcId ? ` in ${trip.calcId}` : ''
       }.`
     })
     const decision = trips[0].decision
     const assumption = trips.find((trip) => trip.assumption)?.assumption
-    const recovery = assumption
-      ? `Call azoth_plan reopen {"decision":"${decision}","reason":...,"evidence":...} and choose ` +
-        `again, or azoth_plan resolve {"assumption":"${assumption}","evidence":...} if it survived.`
-      : `Call azoth_plan reopen {"decision":"${decision}","reason":...,"evidence":...} and choose again.`
+    const dispensation = trips.find((trip) => trip.dispensation)?.dispensation
+    const recovery = dispensation
+      ? `Call azoth_plan dispense {"dispensation":{"stage":"close","id":"${dispensation}",` +
+        `"disposition":"falsified","closure":...}}, then reopen the decision and choose again.`
+      : assumption
+        ? `Call azoth_plan reopen {"decision":"${decision}","reason":...,"evidence":...} and choose ` +
+          `again, or azoth_plan resolve {"assumption":"${assumption}","evidence":...} if it survived.`
+        : `Call azoth_plan reopen {"decision":"${decision}","reason":...,"evidence":...} and choose again.`
     return {
       reason: [
         `azoth_calc is held: decision "${decision}" is tripped.`,
@@ -1049,6 +1203,8 @@ function holdReason(state, cfg) {
       info: { name: 'AzothPlanHeld', code: 'AZOTH_PLAN_HELD' },
     }
   }
+  const scopeHold = dispensationScopeHold(state, calcId)
+  if (scopeHold) return scopeHold
   const overrun = stepOverrun(state)
   if (overrun) {
     return {
@@ -1078,6 +1234,28 @@ function holdReason(state, cfg) {
     }
   }
   return undefined
+}
+
+function dispensationScopeHold(state, calcId) {
+  const grants = chosenDispensations(state)
+  if (!grants.length) return null
+  const step = activeStep(state)?.id ?? state.activeStepId
+  const inScope = grants.some((dispensation) =>
+    (dispensation.scope ?? []).some(
+      (item) => item === '*' || (calcId && item === calcId) || (step && item === step),
+    ),
+  )
+  if (inScope) return null
+  const scopes = grants
+    .map((dispensation) => `${dispensation.id}: ${(dispensation.scope ?? []).join(', ') || '(none)'}`)
+    .join('; ')
+  return {
+    reason:
+      `azoth_calc is held: ${calcId ?? 'this calculation'} is outside the scope of the ` +
+      `granted dispensation (${scopes}). Record a step inside the scope, run the calculation ` +
+      'the grant covers, or close the grant.',
+    info: { name: 'AzothDispensationScope', code: 'AZOTH_DISPENSATION_SCOPE' },
+  }
 }
 
 function activeStep(state) {
@@ -1207,7 +1385,7 @@ function bashGate(exec, cfg) {
   const kind = classifyCommand(command)
   if (kind === 'readonly' || kind === 'neutral' || kind === 'sanctioned-read') return null
   const state = planFor(session)
-  const hold = holdReason(state, cfg)
+  const hold = holdReason(state, cfg, null)
   if (kind === 'sanctioned-compute') {
     if (cfg.gateSanctionedBridge && !state.decisions.length) {
       return {
@@ -1321,6 +1499,8 @@ function reduce(state, args, context) {
       return review(state, args, context, cfg)
     case 'permit':
       return recordPermit(state, args, context)
+    case 'dispense':
+      return dispense(state, args, context, cfg)
     case 'close':
       return closePlan(state, args, context)
     case 'status':
@@ -1328,7 +1508,7 @@ function reduce(state, args, context) {
     default:
       throw new Error(
         'azoth_plan: `action` must be open, add, choose, step, basis, feasibility, fail, ' +
-          'target, compare, job, trip, reopen, resolve, review, permit, close or status',
+          'target, compare, job, trip, reopen, resolve, review, permit, dispense, close or status',
       )
   }
 }
@@ -1358,6 +1538,7 @@ function openPlan(state, args, context, cfg) {
   state.targets = []
   state.comparisons = []
   state.jobs = []
+  state.dispensations = []
   state.activeStepId = null
   state.ceremony = questions.length ? 'study' : 'simple'
   state.reviewWindowStartedAt = Date.now()
@@ -1434,10 +1615,43 @@ function choose(state, args, context) {
         `choose another path or resolve "${bad.id}" with evidence`,
     )
   }
+  const references = candidate.assumptions
+    .map((assumption) => assumption.dispensation)
+    .filter(Boolean)
+  for (const reference of references) {
+    const dispensation = findDispensation(state, reference)
+    if (!dispensation) {
+      throw new Error(
+        `azoth_plan: candidate "${candidateId}" names unknown dispensation "${reference}"`,
+      )
+    }
+    if (dispensation.status !== 'granted') {
+      throw new Error(
+        `azoth_plan: candidate "${candidateId}" names dispensation "${reference}", which is ` +
+          `${dispensation.status}; only a granted dispensation can be chosen`,
+      )
+    }
+  }
+  if (references.length) {
+    const automatic =
+      candidate.assumptions.some((assumption) => AUTOMATIC.has(assumption.falsifier)) ||
+      references.some((reference) => {
+        const dispensation = findDispensation(state, reference)
+        return dispensation && dispensation.falsifier && dispensation.falsifier !== 'manual'
+      })
+    if (!automatic) {
+      throw new Error(
+        `azoth_plan: candidate "${candidateId}" rests on a dispensation but carries no ` +
+          'automatic falsifier; add one or name a grant whose falsifier is automatic',
+      )
+    }
+  }
+  const dropped = dispensedQuestions(state)
   const questions = state.questions.filter(
     (item) => item.decision === id && item.priority === 'primary',
   )
   for (const item of questions) {
+    if (dropped.has(item.id)) continue
     if (item.answer_by !== candidateId) {
       throw new Error(
         `azoth_plan: candidate "${candidateId}" does not answer ${item.id} ("${item.text}"); ` +
@@ -1600,17 +1814,19 @@ function recordStep(state, args, context) {
           `azoth_plan: a ${kind} step needs a question of ${active.id} that it answers`,
         )
       }
-      if (!KIND_FIDELITY[kind].includes(question.fidelity)) {
-        throw new Error(
-          `azoth_plan: ${question.id} is a ${question.fidelity} question; a ${kind} step ` +
-            `answers ${KIND_FIDELITY[kind].join(', ')}`,
-        )
-      }
-      if (question.answer_by !== active.choice.candidate) {
-        throw new Error(
-          `azoth_plan: the chosen candidate "${active.choice.candidate}" does not answer ` +
-            `${question.id} (${question.answer_by} does)`,
-        )
+      if (!dispensedQuestions(state).has(question.id)) {
+        if (!KIND_FIDELITY[kind].includes(question.fidelity)) {
+          throw new Error(
+            `azoth_plan: ${question.id} is a ${question.fidelity} question; a ${kind} step ` +
+              `answers ${KIND_FIDELITY[kind].join(', ')}`,
+          )
+        }
+        if (question.answer_by !== active.choice.candidate) {
+          throw new Error(
+            `azoth_plan: the chosen candidate "${active.choice.candidate}" does not answer ` +
+              `${question.id} (${question.answer_by} does)`,
+          )
+        }
       }
     }
   }
@@ -2125,6 +2341,16 @@ function resolve(state, args, context, cfg) {
   )
   if (!open.length) throw new Error(`azoth_plan: assumption "${id}" has no open trip`)
   const evidence = text(args.evidence, 'evidence', 4000)
+  const grants = state.dispensations.filter((item) => item.status === 'granted')
+  if (
+    open.some((trip) => trip.automatic) &&
+    grants.some((grant) => new RegExp(`\\b${grant.id}\\b`).test(evidence))
+  ) {
+    throw new Error(
+      'azoth_plan: a dispensation is not a clean calculation; an automatic trip needs a later ' +
+        'clean calc_call, or reopen the decision and choose again',
+    )
+  }
   if (cfg.resolveRequiresCleanCalc) {
     const callId = text(args.calc_call, 'calc_call', 80)
     const latest = Math.max(...open.map((trip) => trip.calcSeq))
@@ -2253,6 +2479,684 @@ function review(state, args, context, cfg) {
   return { message: `review confirmed ${id}; checkpoint reset` }
 }
 
+// ---------------------------------------------------------------------------------------
+// dispensations
+
+const ASSUME_WORDS = new Set(['assume', 'assumed', 'guess', 'typical', 'none', 'n/a', 'na'])
+
+function dispense(state, args, context, cfg) {
+  const payload = args?.dispensation
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new Error('azoth_plan: dispense needs a `dispensation` object with a stage')
+  }
+  const stage = payload.stage
+  if (!DISPENSATION_STAGES.includes(stage)) {
+    throw new Error(
+      `azoth_plan: dispensation stage must be one of ${DISPENSATION_STAGES.join(', ')}`,
+    )
+  }
+  if (stage === 'propose') return proposeDispensation(state, payload, context, cfg)
+  if (stage === 'grant') return grantDispensation(state, payload, context, cfg)
+  if (stage === 'decline') return declineDispensation(state, payload, context, cfg)
+  return closeDispensation(state, payload)
+}
+
+function dispensationQuestions(state, ids, field, decisionId) {
+  const list = stringList(ids, field, 1, MAX_QUESTIONS, 40)
+  for (const id of list) {
+    const question = state.questions.find(
+      (item) => item.id === id && item.decision === decisionId,
+    )
+    if (!question) throw new Error(`azoth_plan: ${field} names unknown question "${id}"`)
+  }
+  return list
+}
+
+function parseDispensationOptions(state, raw, decisionId, caseCategory) {
+  if (!Array.isArray(raw)) throw new Error('azoth_plan: `dispensation.options` must be an array')
+  if (raw.length < 2 || raw.length > DISPENSATION_LEVELS.length) {
+    throw new Error(
+      `azoth_plan: a dispensation case needs 2..${DISPENSATION_LEVELS.length} options`,
+    )
+  }
+  const seenIds = new Set()
+  const seenLevels = new Set()
+  const options = []
+  for (const item of raw) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new Error('azoth_plan: each dispensation option must be an object')
+    }
+    const id = text(item.id, 'dispensation.option.id', 40)
+    if (seenIds.has(id)) throw new Error(`azoth_plan: duplicate dispensation option "${id}"`)
+    seenIds.add(id)
+    if (!DISPENSATION_LEVELS.includes(item.level)) {
+      throw new Error(
+        `azoth_plan: option "${id}" needs level (${DISPENSATION_LEVELS.join(', ')})`,
+      )
+    }
+    if (seenLevels.has(item.level)) {
+      throw new Error(`azoth_plan: option "${id}" repeats level "${item.level}"`)
+    }
+    seenLevels.add(item.level)
+    if (!admissibleLevels(caseCategory).includes(item.level)) {
+      throw new Error(
+        `azoth_plan: option "${id}" is ${item.level}, which a ${caseCategory} case does not ` +
+          `admit (allowed: ${admissibleLevels(caseCategory).join(', ')})`,
+      )
+    }
+    const path = text(item.path, `option ${id}.path`, 1000)
+    const answers =
+      item.answers === undefined
+        ? []
+        : dispensationQuestions(state, item.answers, `option ${id}.answers`, decisionId)
+    const whyNot = optionalText(item.why_not, `option ${id}.why_not`, 1000)
+    const evidence = item.evidence
+    if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
+      throw new Error(`azoth_plan: option "${id}" needs an evidence object`)
+    }
+    let parsed = {}
+    if (item.level === 'input') {
+      if (!SOURCE_KINDS.includes(evidence.source_kind)) {
+        throw new Error(
+          `azoth_plan: option "${id}" needs source_kind (${SOURCE_KINDS.join(', ')})`,
+        )
+      }
+      const source = text(evidence.source, `option ${id}.evidence.source`, 600)
+      if (ASSUME_WORDS.has(source.trim().toLowerCase())) {
+        throw new Error(`azoth_plan: option "${id}" needs a real source, not "${source}"`)
+      }
+      parsed = { source_kind: evidence.source_kind, source }
+      if (evidence.source_kind === 'judgment') {
+        const band = Number(evidence.band)
+        if (!Number.isFinite(band) || band <= 0) {
+          throw new Error(`azoth_plan: option "${id}" is a judgment and needs a positive band`)
+        }
+        parsed.band = band
+        parsed.sensitivity = text(evidence.sensitivity, `option ${id}.evidence.sensitivity`, 600)
+      }
+      if (evidence.keycard !== undefined) {
+        parsed.keycard = text(evidence.keycard, `option ${id}.evidence.keycard`, 300)
+      }
+    } else if (item.level === 'route') {
+      const calcIds =
+        evidence.calc_ids === undefined
+          ? []
+          : stringList(evidence.calc_ids, `option ${id}.evidence.calc_ids`, 0, 20, 120)
+      const permit = optionalText(evidence.permit, `option ${id}.evidence.permit`, 40)
+      if (!calcIds.length && !permit) {
+        throw new Error(`azoth_plan: option "${id}" needs calc_ids or a permit`)
+      }
+      parsed = {
+        ...(calcIds.length ? { calc_ids: calcIds } : {}),
+        ...(permit ? { permit } : {}),
+        difference: text(evidence.difference, `option ${id}.evidence.difference`, 1000),
+      }
+      if (evidence.bound !== undefined) {
+        parsed.bound = text(evidence.bound, `option ${id}.evidence.bound`, 600)
+      }
+      if (evidence.branch !== undefined) {
+        parsed.branch = text(evidence.branch, `option ${id}.evidence.branch`, 600)
+      }
+      if (caseCategory === 'applicability' && !parsed.branch && !parsed.bound) {
+        throw new Error(
+          `azoth_plan: option "${id}" is a route in an applicability case and needs ` +
+            'evidence.branch or evidence.bound',
+        )
+      }
+    } else if (item.level === 'reduce') {
+      parsed = {
+        questions: dispensationQuestions(
+          state,
+          evidence.questions,
+          `option ${id}.evidence.questions`,
+          decisionId,
+        ),
+        fidelity: evidence.fidelity,
+      }
+      if (!FIDELITIES.includes(parsed.fidelity)) {
+        throw new Error(
+          `azoth_plan: option "${id}" needs fidelity (${FIDELITIES.join(', ')})`,
+        )
+      }
+    } else {
+      parsed = {
+        questions: dispensationQuestions(
+          state,
+          evidence.questions,
+          `option ${id}.evidence.questions`,
+          decisionId,
+        ),
+        impact: text(evidence.impact, `option ${id}.evidence.impact`, 1000),
+      }
+    }
+    const assumption = optionalText(item.assumption, `option ${id}.assumption`, 1000)
+    const impact = optionalText(item.impact, `option ${id}.impact`, 1000)
+    const falsifier = item.falsifier
+    let calc = null
+    if (falsifier !== undefined) {
+      if (!FALSIFIERS.includes(falsifier)) {
+        throw new Error(`azoth_plan: option "${id}" falsifier must be ${FALSIFIERS.join(', ')}`)
+      }
+      if (falsifier !== 'manual') {
+        calc = text(item.calc, `option ${id}.calc`, 120)
+        if (falsifier.startsWith('intake_') && calc !== 'intake') {
+          throw new Error(`azoth_plan: option "${id}" is an intake falsifier; set calc to "intake"`)
+        }
+      }
+    }
+    if (parsed.permit && falsifier !== 'manual') {
+      throw new Error(
+        `azoth_plan: option "${id}" rests on an external permit and needs a manual falsifier`,
+      )
+    }
+    const scrutiny = optionalText(item.scrutiny, `option ${id}.scrutiny`, 600)
+    const scope =
+      item.scope === undefined
+        ? []
+        : stringList(item.scope, `option ${id}.scope`, 0, 30, 120)
+    let category = caseCategory
+    if (item.category !== undefined) {
+      if (!CATEGORIES.includes(item.category)) {
+        throw new Error(`azoth_plan: option "${id}" category must be ${CATEGORIES.join(', ')}`)
+      }
+      category = item.category
+    }
+    options.push({
+      id,
+      level: item.level,
+      path,
+      answers,
+      ...(whyNot ? { why_not: whyNot } : {}),
+      evidence: parsed,
+      ...(assumption ? { assumption } : {}),
+      ...(impact ? { impact } : {}),
+      ...(falsifier ? { falsifier } : {}),
+      ...(calc ? { calc } : {}),
+      ...(scrutiny ? { scrutiny } : {}),
+      scope,
+      category,
+    })
+  }
+  return options
+}
+
+function copyOption(record, option) {
+  record.level = option.level
+  record.path = option.path
+  record.assumption = option.assumption ?? null
+  record.impact = option.impact ?? null
+  record.falsifier = option.falsifier ?? 'manual'
+  record.calc = option.calc ?? null
+  record.scrutiny = option.scrutiny ?? null
+  record.scope = option.scope ?? []
+  record.category = option.category ?? record.case_category ?? 'applicability'
+  record.questions = option.evidence.questions ?? []
+  record.source_kind = option.evidence.source_kind ?? null
+  record.source = option.evidence.source ?? null
+  record.band = option.evidence.band ?? null
+  record.sensitivity = option.evidence.sensitivity ?? null
+  record.keycard = option.evidence.keycard ?? null
+  record.calc_ids = option.evidence.calc_ids ?? []
+  record.permit = option.evidence.permit ?? null
+  record.difference = option.evidence.difference ?? null
+  record.bound = option.evidence.bound ?? null
+  record.branch = option.evidence.branch ?? null
+  record.fidelity = option.evidence.fidelity ?? null
+}
+
+function proposeDispensation(state, payload, context, cfg) {
+  if (!state.decisions.some((decision) => decision.status !== 'closed')) {
+    throw new Error('azoth_plan: open a plan before proposing a dispensation')
+  }
+  const active = activeDecision(state)
+  const fallback = state.decisions.find((decision) => decision.status !== 'closed')
+  const decisionId =
+    payload.decision === undefined
+      ? (active ?? fallback)?.id
+      : text(payload.decision, 'dispensation.decision', 40)
+  const decision = findDecision(state, decisionId)
+  if (!decision || decision.status === 'closed') {
+    throw new Error(`azoth_plan: no open decision "${decisionId}"`)
+  }
+  if (state.dispensations.length >= MAX_DISPENSATIONS) {
+    throw new Error(`azoth_plan: a plan is limited to ${MAX_DISPENSATIONS} dispensations`)
+  }
+  if (!CATEGORIES.includes(payload.category)) {
+    throw new Error(
+      `azoth_plan: dispensation case needs category (${CATEGORIES.join(', ')})`,
+    )
+  }
+  const caseCategory = payload.category
+  const gap = text(payload.gap, 'dispensation.gap', 2000)
+  const evidence = text(payload.evidence, 'dispensation.evidence', 4000)
+  const blocks = stringList(payload.blocks, 'dispensation.blocks', 1, 20, 80)
+  for (const block of blocks) {
+    if (
+      !state.steps.some((step) => step.id === block) &&
+      !state.questions.some((question) => question.id === block)
+    ) {
+      throw new Error(`azoth_plan: dispensation blocks unknown step or question "${block}"`)
+    }
+  }
+  if (
+    state.dispensations.some(
+      (item) =>
+        (item.status === 'proposed' || item.status === 'granted') && item.gap === gap,
+    )
+  ) {
+    throw new Error('azoth_plan: a dispensation with that gap is already open')
+  }
+  const options = parseDispensationOptions(state, payload.options, decisionId, caseCategory)
+  const recommended = options.find((option) => option.id === payload.recommended)
+  if (!recommended) {
+    throw new Error('azoth_plan: `recommended` must name one of the options')
+  }
+  for (const [field, label] of [
+    ['assumption', 'assumption'],
+    ['impact', 'impact'],
+    ['falsifier', 'falsifier'],
+    ['scrutiny', 'scrutiny'],
+  ]) {
+    if (!recommended[field]) {
+      throw new Error(`azoth_plan: the recommended option needs a ${label}`)
+    }
+  }
+  if (!(recommended.scope ?? []).length) {
+    throw new Error('azoth_plan: the recommended option needs a scope')
+  }
+  const primary = new Set(
+    state.questions
+      .filter((question) => question.decision === decisionId && question.priority === 'primary')
+      .map((question) => question.id),
+  )
+  const levelIndex = (level) => DISPENSATION_LEVELS.indexOf(level)
+  if (!primary.size) {
+    // A simple plan has no questions: the blocked step is the test.
+    const covers = (option) =>
+      (option.scope ?? []).some((item) => item === '*' || blocks.includes(item))
+    if (!covers(recommended)) {
+      throw new Error(
+        `azoth_plan: option "${recommended.id}" does not cover a blocked step; ` +
+          'name one in scope or use "*"',
+      )
+    }
+  } else {
+    const resolves = (option) => {
+      const ids = new Set([...(option.answers ?? []), ...(option.evidence.questions ?? [])])
+      return [...ids].some((id) => primary.has(id))
+    }
+    const resolving = options.filter(resolves)
+    if (resolving.length) {
+      if (!resolving.includes(recommended)) {
+        throw new Error(
+          'azoth_plan: the recommended option must resolve a primary question; ' +
+            'name the option that does',
+        )
+      }
+      const lowest = Math.min(...resolving.map((option) => levelIndex(option.level)))
+      if (levelIndex(recommended.level) !== lowest) {
+        throw new Error(
+          `azoth_plan: option "${recommended.id}" is not the minimum level; ` +
+            'a lower option resolves a primary question',
+        )
+      }
+      for (const option of resolving) {
+        if (levelIndex(option.level) < levelIndex(recommended.level) && !option.why_not) {
+          throw new Error(
+            `azoth_plan: option "${option.id}" is below the recommendation and resolves a ` +
+              'primary question; record why_not',
+          )
+        }
+      }
+    } else {
+      if (!['reduce', 'omit'].includes(recommended.level)) {
+        throw new Error(
+          'azoth_plan: no option resolves a primary question; the recommendation must be a ' +
+            'reduce or omit that drops the blocked one',
+        )
+      }
+      if (!(recommended.evidence.questions ?? []).length) {
+        throw new Error('azoth_plan: a reduce or omit recommendation needs the questions it drops')
+      }
+    }
+  }
+  const record = {
+    id: nextId(state.dispensations, 'X'),
+    status: 'proposed',
+    decision: decisionId,
+    case_category: caseCategory,
+    gap,
+    evidence,
+    blocks,
+    options,
+    recommended: recommended.id,
+    proposedAt: now(),
+    approval: null,
+    granted_by: null,
+    granted_at: null,
+    denied_by: null,
+    denied_at: null,
+    disposition: null,
+    closure: null,
+    report: null,
+  }
+  copyOption(record, recommended)
+  if (cfg.dispensation === 'deny') {
+    record.status = 'declined'
+    record.denied_by = 'policy'
+    record.denied_at = now()
+  }
+  state.dispensations.push(record)
+  state.updatedAt = now()
+  return {
+    message:
+      renderDispensationCase(record) +
+      (record.status === 'declined'
+        ? '\n\nNo grant is available in this session: the case is recorded and must be carried ' +
+          'into the report.'
+        : ''),
+  }
+}
+
+function grantDispensation(state, payload, context, cfg) {
+  const id = text(payload.id, 'dispensation.id', 40)
+  const record = findDispensation(state, id)
+  if (!record) throw new Error(`azoth_plan: no dispensation "${id}"`)
+  if (record.status !== 'proposed') {
+    throw new Error(`azoth_plan: dispensation "${id}" is ${record.status}; only a proposed one can be granted`)
+  }
+  if (cfg.dispensation === 'deny') {
+    throw new Error('azoth_plan: grants are disabled for this session ([plan].dispensation = "deny")')
+  }
+  const optionId =
+    payload.option === undefined
+      ? record.recommended
+      : text(payload.option, 'dispensation.option', 40)
+  const option = record.options.find((item) => item.id === optionId)
+  if (!option) throw new Error(`azoth_plan: dispensation "${id}" has no option "${optionId}"`)
+  copyOption(record, option)
+  const channel = context.exec && dispensationAsks.has(context.exec) ? 'user-card' : null
+  let approval = null
+  if (channel === 'user-card') {
+    approval = optionalText(payload.approval, 'dispensation.approval', 2000) ?? 'approved on the host card'
+  } else {
+    const found = findUserGrant(
+      context.session,
+      id,
+      Date.parse(record.proposedAt) || 0,
+      'grant',
+    )
+    if (!found) {
+      throw new Error(
+        `azoth_plan: no user message naming "${id}" and granting it after the proposal. ` +
+          `Present the case and ask the user to reply "grant ${id}" or "decline ${id}".`,
+      )
+    }
+    approval = found.text
+  }
+  record.status = 'granted'
+  record.granted_by = channel ?? 'user-chat'
+  record.granted_at = now()
+  record.approval = approval
+  state.updatedAt = now()
+  return {
+    message:
+      `granted ${id} (${record.level}${option.id !== record.recommended ? `, option ${option.id}` : ''}). ` +
+      `Reopen ${record.decision} and choose a candidate that names "${id}". ` +
+      `Scope: ${(record.scope ?? []).join(', ') || '(none)'}. Scrutiny: ${record.scrutiny ?? '(none)'}.`,
+  }
+}
+
+function declineDispensation(state, payload, context, cfg) {
+  const id = text(payload.id, 'dispensation.id', 40)
+  const record = findDispensation(state, id)
+  if (!record) throw new Error(`azoth_plan: no dispensation "${id}"`)
+  if (record.status !== 'proposed') {
+    throw new Error(`azoth_plan: dispensation "${id}" is ${record.status}; only a proposed one can be declined`)
+  }
+  let approval = optionalText(payload.approval, 'dispensation.approval', 2000)
+  let channel = 'user-chat'
+  if (context.exec && dispensationAsks.has(context.exec)) {
+    channel = 'user-card'
+    approval = approval ?? 'rejected on the host card'
+  } else if (cfg.dispensation === 'deny') {
+    channel = 'policy'
+    approval = approval ?? 'no approval channel in this session'
+  } else {
+    const found = findUserGrant(
+      context.session,
+      id,
+      Date.parse(record.proposedAt) || 0,
+      'decline',
+    )
+    if (!found) {
+      throw new Error(
+        `azoth_plan: no user message naming "${id}" and declining it after the proposal. ` +
+          `Ask the user to reply "grant ${id}" or "decline ${id}".`,
+      )
+    }
+    approval = found.text
+  }
+  record.status = 'declined'
+  record.denied_by = channel
+  record.denied_at = now()
+  record.approval = approval
+  state.updatedAt = now()
+  return { message: `declined ${id}; the case stays in the record for the report` }
+}
+
+function closeDispensation(state, payload) {
+  const id = text(payload.id, 'dispensation.id', 40)
+  const record = findDispensation(state, id)
+  if (!record) throw new Error(`azoth_plan: no dispensation "${id}"`)
+  if (record.status !== 'granted') {
+    throw new Error(`azoth_plan: dispensation "${id}" is ${record.status}; only a granted one can be closed`)
+  }
+  if (!DISPENSATION_DISPOSITIONS.includes(payload.disposition)) {
+    throw new Error(
+      `azoth_plan: dispensation disposition must be ${DISPENSATION_DISPOSITIONS.join(', ')}`,
+    )
+  }
+  if (payload.disposition === 'carried') {
+    record.disposition = 'carried'
+    record.report = text(payload.report, 'dispensation.report', 500)
+    record.scrutiny = optionalText(payload.scrutiny, 'dispensation.scrutiny', 600) ?? record.scrutiny
+  } else {
+    const closure = text(payload.closure, 'dispensation.closure', 2000)
+    record.closure = closure
+    if (payload.disposition === 'falsified') {
+      record.disposition = 'falsified'
+      record.status = 'falsified'
+      addTrip(state, {
+        decision: record.decision,
+        assumption: null,
+        dispensation: record.id,
+        text: record.assumption,
+        category: record.category ?? record.case_category ?? 'applicability',
+        signal: 'dispensation_falsified',
+        evidence: closure,
+        severity: 'trip',
+        automatic: false,
+      })
+    } else {
+      record.disposition = 'closed'
+      record.status = 'closed'
+    }
+  }
+  state.updatedAt = now()
+  return { message: `dispensation ${id}: ${record.disposition}` }
+}
+
+function contentText(content) {
+  if (typeof content === 'string') return content
+  if (Array.isArray(content)) {
+    return content
+      .map((part) => (typeof part === 'string' ? part : part?.text ?? ''))
+      .filter(Boolean)
+      .join('\n')
+  }
+  if (content && typeof content === 'object' && typeof content.text === 'string') {
+    return content.text
+  }
+  return ''
+}
+
+function findUserGrant(session, id, since, verb) {
+  if (typeof session?.snapshotEvents !== 'function') return null
+  const events = session.snapshotEvents()
+  if (!Array.isArray(events)) return null
+  const name = new RegExp(`\\b${id}\\b`, 'i')
+  const word = verb === 'grant' ? /\bgrant\b/i : /\b(decline|reject|no)\b/i
+  let found = null
+  for (const event of events) {
+    walk(
+      event,
+      (node) => {
+        if (found) return
+        if (node?.role !== 'user') return
+        const body = contentText(node.content)
+        if (!body || !name.test(body) || !word.test(body)) return
+        const stamp = Date.parse(node.timestamp ?? event?.timestamp ?? '')
+        if (Number.isFinite(since) && Number.isFinite(stamp) && stamp <= since) return
+        found = { text: body.slice(0, 2000), at: Number.isFinite(stamp) ? node.timestamp : null }
+      },
+      { depth: 0, nodes: 20_000 },
+    )
+    if (found) break
+  }
+  return found
+}
+
+function grantTarget(args) {
+  if (args?.action !== 'dispense') return null
+  const payload = args.dispensation
+  if (!payload || payload.stage !== 'grant') return null
+  return typeof payload.id === 'string' ? payload.id : null
+}
+
+function renderDispensationCase(record) {
+  const caseCategory = record.case_category ?? record.category ?? '?'
+  const lines = [
+    `DISPENSATION ${record.id} — ${record.status} [${caseCategory}]`,
+    `Gap: ${record.gap}`,
+    `Evidence: ${record.evidence}`,
+    `Blocks: ${record.blocks.join(', ')}`,
+    `Allowed: ${admissibleLevels(caseCategory).join(', ')}`,
+    'Options (least waiver first):',
+  ]
+  for (const option of record.options) {
+    lines.push(
+      `  ${option.id} ${option.level} — ${option.path}` +
+        (option.why_not ? ` (not: ${option.why_not})` : ''),
+    )
+  }
+  lines.push(`Recommended: ${record.recommended} (${record.level})`)
+  lines.push(`Assumption: ${record.assumption ?? '(none)'}`)
+  if (record.source) lines.push(`Source: ${record.source_kind}: ${record.source}`)
+  if (record.band != null) lines.push(`Band: ${record.band}% (sensitivity: ${record.sensitivity ?? 'not stated'})`)
+  if (record.branch) lines.push(`Branch: ${record.branch}`)
+  lines.push(`Impact: ${record.impact ?? '(not stated)'}`)
+  lines.push(`Later check: ${record.falsifier ?? 'manual'}${record.calc ? ` on ${record.calc}` : ''}`)
+  lines.push(`Scrutiny: ${record.scrutiny ?? '(not stated)'}`)
+  if (record.status === 'proposed') {
+    lines.push(`Reply "grant ${record.id}" or "decline ${record.id}" (or name another option).`)
+  }
+  return lines.join('\n')
+}
+
+function pathOf(exec) {
+  const args = exec?.arguments ?? {}
+  const value = args.file_path ?? args.path ?? args.filePath
+  return typeof value === 'string' && value.trim() ? value.trim() : null
+}
+
+function fileWriteGate(exec, state) {
+  if (!state || state.closedAt) return null
+  if (!state.dispensations.some((item) => item.status === 'granted')) return null
+  const raw = pathOf(exec)
+  if (!raw) {
+    const patch = String(exec?.arguments?.patch ?? exec?.arguments?.diff ?? '')
+    if (PROTECTED_WRITE_PREFIXES.some((prefix) => patch.includes(prefix))) {
+      return {
+        reason:
+          'a dispensation does not authorise a library change; the patch reaches a protected ' +
+          'path. File the port as a separate tranche.',
+        info: { name: 'AzothDispensationWrite', code: 'AZOTH_DISPENSATION_WRITE' },
+      }
+    }
+    return null
+  }
+  const path = raw.replace(/^\.\//, '').replaceAll('\\', '/')
+  if (PROTECTED_WRITE_PREFIXES.some((prefix) => path.startsWith(prefix))) {
+    return {
+      reason:
+        `a dispensation does not authorise a library change: ${path} is protected. ` +
+        'File the port as a separate tranche; the grant only covers the study calculation.',
+      info: { name: 'AzothDispensationWrite', code: 'AZOTH_DISPENSATION_WRITE' },
+    }
+  }
+  return null
+}
+
+function tomlValue(value) {
+  if (Array.isArray(value)) return `[${value.map(tomlValue).join(', ')}]`
+  if (typeof value === 'string') return JSON.stringify(value)
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  if (typeof value === 'boolean') return String(value)
+  return JSON.stringify(String(value))
+}
+
+function renderRegister(state) {
+  if (!state.dispensations.length) return ''
+  const lines = [
+    '# Dispensations granted in this study. Each is a user-approved departure from the',
+    '# requested method or scope, with the check that would show it wrong.',
+    'schema_version = 1',
+  ]
+  for (const record of state.dispensations) {
+    lines.push('', '[[dispensation]]')
+    const fields = {
+      id: record.id,
+      status: record.status,
+      category: record.case_category ?? record.category,
+      level: record.level,
+      gap: record.gap,
+      evidence: record.evidence,
+      assumption: record.assumption,
+      source_kind: record.source_kind,
+      source: record.source,
+      impact: record.impact,
+      falsifier: record.falsifier,
+      calc: record.calc,
+      scrutiny: record.scrutiny,
+      approval: record.approval,
+      granted_by: record.granted_by,
+      granted_at: record.granted_at,
+      denied_by: record.denied_by,
+      disposition: record.disposition,
+      closure: record.closure,
+      report: record.report,
+    }
+    for (const [key, value] of Object.entries(fields)) {
+      if (value !== null && value !== undefined) lines.push(`${key} = ${tomlValue(value)}`)
+    }
+    for (const key of ['blocks', 'scope', 'questions', 'calc_ids']) {
+      const value = record[key] ?? []
+      if (value.length) lines.push(`${key} = ${tomlValue(value)}`)
+    }
+    if (record.band != null) lines.push(`band = ${tomlValue(record.band)}`)
+    if (
+      record.case_category &&
+      record.category &&
+      record.category !== record.case_category
+    ) {
+      lines.push(`assumption_category = ${tomlValue(record.category)}`)
+    }
+    if (record.branch) lines.push(`branch = ${tomlValue(record.branch)}`)
+  }
+  return lines.join('\n') + '\n'
+}
+
 function closePlan(state, args) {
   const reason = text(args.reason, 'reason', 4000)
   const open = holdingTrips(state)
@@ -2260,6 +3164,17 @@ function closePlan(state, args) {
     throw new Error(
       `azoth_plan: ${open.length} trip(s) hold the plan; resolve or reopen first, or pass ` +
         'force: true with a reason to abandon it',
+    )
+  }
+  const proposed = state.dispensations.filter((item) => item.status === 'proposed')
+  const undispositioned = state.dispensations.filter(
+    (item) => item.status === 'granted' && !item.disposition,
+  )
+  if ((proposed.length || undispositioned.length) && args.force !== true) {
+    throw new Error(
+      `azoth_plan: ${proposed.length} proposed and ${undispositioned.length} granted ` +
+        'dispensation(s) need a decision or disposition; close them first, or pass force: true ' +
+        'with a reason to abandon the plan',
     )
   }
   if (args.force !== true) {
@@ -2270,12 +3185,34 @@ function closePlan(state, args) {
       }
     }
   }
+  if (args.force === true) {
+    for (const record of proposed) {
+      record.status = 'declined'
+      record.denied_by = 'force'
+      record.denied_at = now()
+      record.approval = reason
+    }
+    for (const record of undispositioned) {
+      record.disposition = 'forced'
+      record.closure = reason
+    }
+  }
   for (const trip of open) trip.status = 'superseded'
   for (const decision of state.decisions) decision.status = 'closed'
   state.closedAt = now()
   state.closeReason = reason
   state.updatedAt = now()
-  return { message: 'plan closed; a later azoth_plan open starts a new record' }
+  const register = renderRegister(state)
+  return {
+    message: [
+      'plan closed; a later azoth_plan open starts a new record',
+      register
+        ? `write this register under the study and cite it in the report:\n\n${register}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
+  }
 }
 
 // ---------------------------------------------------------------------------------------
@@ -2309,6 +3246,7 @@ function serialize(state) {
           category: assumption.category,
           falsifier: assumption.falsifier,
           ...(assumption.calc ? { calc: assumption.calc } : {}),
+          ...(assumption.dispensation ? { dispensation: assumption.dispensation } : {}),
           status: assumptionStatus(state, assumption.id),
         })),
       })),
@@ -2323,6 +3261,7 @@ function serialize(state) {
       id: trip.id,
       decision: trip.decision,
       assumption: trip.assumption,
+      ...(trip.dispensation ? { dispensation: trip.dispensation } : {}),
       category: trip.category,
       signal: trip.signal,
       evidence: trip.evidence,
@@ -2340,6 +3279,18 @@ function serialize(state) {
     targets: state.targets,
     comparisons: state.comparisons.slice(-MAX_COMPARISONS),
     jobs: state.jobs,
+    dispensations: state.dispensations.slice(-MAX_DISPENSATIONS).map((record) => ({
+      id: record.id,
+      status: record.status,
+      category: record.case_category ?? record.category ?? null,
+      level: record.level,
+      gap: record.gap,
+      assumption: record.assumption,
+      scope: record.scope,
+      questions: record.questions,
+      scrutiny: record.scrutiny,
+      disposition: record.disposition,
+    })),
     ceremony: state.ceremony,
     activeStepId: state.activeStepId,
     calcCount: state.calcCount,
@@ -2378,6 +3329,23 @@ function compactState(state) {
     })),
     comparisons: state.comparisons.slice(-10),
     jobs: state.jobs.slice(-10),
+    dispensations: state.dispensations.slice(-MAX_DISPENSATIONS).map((record) => ({
+      ...record,
+      gap: record.gap.slice(0, 400),
+      evidence: record.evidence.slice(0, 600),
+      assumption: record.assumption ? record.assumption.slice(0, 300) : null,
+      impact: record.impact ? record.impact.slice(0, 300) : null,
+      scrutiny: record.scrutiny ? record.scrutiny.slice(0, 300) : null,
+      closure: record.closure ? record.closure.slice(0, 300) : null,
+      approval: record.approval ? record.approval.slice(0, 300) : null,
+      difference: record.difference ? record.difference.slice(0, 300) : null,
+      options: record.options.map((option) => ({
+        id: option.id,
+        level: option.level,
+        path: option.path.slice(0, 200),
+        ...(option.why_not ? { why_not: option.why_not.slice(0, 200) } : {}),
+      })),
+    })),
     decisions: state.decisions.map((decision) => ({
       ...decision,
       revisions: decision.revisions.slice(-5),
@@ -2427,9 +3395,10 @@ function renderState(state) {
       lines.push(`${indent}  ${candidate.id} ${candidate.path} (${candidate.cost})`)
       for (const assumption of candidate.assumptions) {
         const binding = assumption.calc ? ` on ${assumption.calc}` : ''
+        const grant = assumption.dispensation ? ` via ${assumption.dispensation}` : ''
         lines.push(
           `${indent}    ${assumption.id} ${assumption.text} ` +
-            `(${assumption.category}/${assumption.falsifier}${binding}: ${assumptionStatus(
+            `(${assumption.category}/${assumption.falsifier}${binding}${grant}: ${assumptionStatus(
               state,
               assumption.id,
             )})`,
@@ -2451,19 +3420,32 @@ function renderState(state) {
   if (trips.length) {
     lines.push('trips:')
     for (const trip of trips) {
-      const subject = trip.assumption ?? trip.decision
+      const subject = trip.assumption ?? (trip.dispensation ? `dispensation ${trip.dispensation}` : trip.decision)
       lines.push(
         `  ${trip.id} ${trip.decision}/${subject} ${trip.category} ${trip.signal} ` +
           `[${trip.status}/${trip.severity}] ${trip.evidence}`,
       )
     }
   }
+  if (state.dispensations.length) {
+    lines.push('dispensations:')
+    for (const record of state.dispensations) {
+      const disposition = record.disposition ? `; disposition: ${record.disposition}` : ''
+      lines.push(
+        `  ${record.id} ${record.status} ${record.case_category ?? record.category ?? '?'} ` +
+          `${record.level} [${record.blocks.join(', ')}] — ` +
+          `${record.gap}; scrutiny: ${record.scrutiny ?? '(none)'}${disposition}`,
+      )
+    }
+  }
   if (state.questions.length) {
+    const dropped = dispensedQuestions(state)
     lines.push('questions:')
     for (const question of state.questions) {
+      const by = dropped.has(question.id) ? ` [dropped by ${dropped.get(question.id)}]` : ''
       lines.push(
         `  ${question.id} ${question.text} ` +
-          `(${question.fidelity}/${question.priority} -> ${question.answer_by})`,
+          `(${question.fidelity}/${question.priority} -> ${question.answer_by})${by}`,
       )
     }
   }
@@ -2526,17 +3508,25 @@ function renderState(state) {
 function statusFor(session) {
   const state = session ? planFor(session) : null
   if (!state || !state.decisions.length) return 'No plan is open.'
+  const proposed = state.dispensations.find((item) => item.status === 'proposed')
+  if (proposed) {
+    return `PLAN HELD: dispensation ${proposed.id} is proposed — present the case, then call azoth_plan dispense with stage grant or decline.`
+  }
   const trips = holdingTrips(state)
   if (trips.length) {
     const trip = trips[0]
-    return `PLAN HELD: ${trip.decision} ${trip.category} — ${trip.assumption ?? 'the chosen path'} (${trip.signal}). Call azoth_plan status, then reopen or resolve.`
+    const subject =
+      trip.assumption ?? (trip.dispensation ? `dispensation ${trip.dispensation}` : 'the chosen path')
+    return `PLAN HELD: ${trip.decision} ${trip.category} — ${subject} (${trip.signal}). Call azoth_plan status, then reopen or resolve.`
   }
   const active = activeDecision(state)
   const current = state.decisions.find((decision) => decisionState(state, decision) === 'open')
   if (current) return `Plan: ${current.id} ${current.question} is open; call azoth_plan choose.`
   if (active) {
     const choice = active.choice?.candidate ?? '?'
-    return `Plan: ${active.id} chose ${choice}; ${state.calcSinceReview} calculations since the last review.`
+    const grants = state.dispensations.filter((item) => item.status === 'granted').length
+    const grantText = grants ? `; ${grants} dispensation(s) granted` : ''
+    return `Plan: ${active.id} chose ${choice}; ${state.calcSinceReview} calculations since the last review${grantText}.`
   }
   return 'Plan: no decision is chosen; call azoth_plan status.'
 }
@@ -2572,6 +3562,7 @@ function normalizeState(value) {
     'targets',
     'comparisons',
     'jobs',
+    'dispensations',
   ]) {
     if (!Array.isArray(state[key])) state[key] = []
   }
@@ -2673,7 +3664,9 @@ function tripBanner(trips) {
   for (const trip of trips.slice(0, 6)) {
     const subject = trip.assumption
       ? `assumption ${trip.assumption}${trip.text ? ` (${trip.text})` : ''}`
-      : `the chosen path in ${trip.decision}`
+      : trip.dispensation
+        ? `dispensation ${trip.dispensation}${trip.text ? ` (${trip.text})` : ''}`
+        : `the chosen path in ${trip.decision}`
     lines.push(
       `- ${trip.category}: ${subject} was falsified by ${trip.signal}${
         trip.calcId ? ` in ${trip.calcId}` : ''
@@ -2682,11 +3675,15 @@ function tripBanner(trips) {
     if (trip.evidence) lines.push(`  ${trip.evidence}`)
   }
   const assumption = trips.find((trip) => trip.assumption)?.assumption
+  const dispensation = trips.find((trip) => trip.dispensation)?.dispensation
   lines.push(
-    assumption
-      ? `Call azoth_plan status, then azoth_plan reopen with the decision, or azoth_plan resolve ` +
-          `{"assumption":"${assumption}","evidence":...} if it survived.`
-      : 'Call azoth_plan status, then azoth_plan reopen with the decision.',
+    dispensation
+      ? `Call azoth_plan dispense with stage close, id "${dispensation}" and disposition ` +
+          '"falsified", then reopen the decision and choose again.'
+      : assumption
+        ? `Call azoth_plan status, then azoth_plan reopen with the decision, or azoth_plan resolve ` +
+            `{"assumption":"${assumption}","evidence":...} if it survived.`
+        : 'Call azoth_plan status, then azoth_plan reopen with the decision.',
   )
   lines.push('Further azoth_calc calls are held until the decision is re-chosen.')
   return lines.join('\n')
@@ -2719,8 +3716,10 @@ export function apply(ctx, config = {}) {
       'subordinate decision when a later choice matters; step records ordered work. Automatic ' +
       'checks watch azoth_calc and azoth_intake for numerical, validity and evidence failures. ' +
       'For any other reason — a model outside its physical basis, a balance that does not close, ' +
-      'a missing capability, a changed requirement, a budget overrun, judgement — call trip with ' +
-      'the category and evidence. A trip holds azoth_calc and reopens its decision. permit records ' +
+      'a changed requirement, a budget overrun, judgement — call trip with the category and ' +
+      'evidence. When a missing capability or a limit blocks a primary question, call dispense ' +
+      'with the minimum case (input, route, reduce or omit); it holds calculations until the ' +
+      'user grants or declines. A trip holds azoth_calc and reopens its decision. permit records ' +
       'an external bash calculation (command, scope, purpose, verification); an interpreter run ' +
       'outside azoth is refused until its permit is approved. review is the periodic checkpoint; ' +
       'status returns the record.',
@@ -2746,6 +3745,7 @@ export function apply(ctx, config = {}) {
             'resolve',
             'review',
             'permit',
+            'dispense',
             'close',
             'status',
           ],
@@ -2787,6 +3787,10 @@ export function apply(ctx, config = {}) {
                     calc: {
                       type: 'string',
                       description: 'an azoth_calc id, "*" for any calculation, or "intake"',
+                    },
+                    dispensation: {
+                      type: 'string',
+                      description: 'the id of a granted dispensation this assumption rests on',
                     },
                   },
                   required: ['id', 'text', 'category', 'falsifier'],
@@ -2835,6 +3839,61 @@ export function apply(ctx, config = {}) {
             },
             required: ['text', 'fidelity', 'answer_by'],
           },
+        },
+        dispensation: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            stage: { type: 'string', enum: DISPENSATION_STAGES },
+            id: { type: 'string' },
+            decision: { type: 'string' },
+            category: {
+              type: 'string',
+              enum: CATEGORIES,
+              description: 'the class of the block; it gates the admissible levels',
+            },
+            gap: { type: 'string' },
+            evidence: { type: 'string' },
+            blocks: { type: 'array', items: { type: 'string' } },
+            options: {
+              type: 'array',
+              minItems: 2,
+              maxItems: 4,
+              items: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  id: { type: 'string' },
+                  level: { type: 'string', enum: DISPENSATION_LEVELS },
+                  path: { type: 'string' },
+                  answers: { type: 'array', items: { type: 'string' } },
+                  why_not: { type: 'string' },
+                  evidence: {
+                    type: 'object',
+                    additionalProperties: true,
+                    description:
+                      'level-specific: source for input, calc_ids/permit/difference and ' +
+                      'branch or bound for route, questions for reduce and omit',
+                  },
+                  assumption: { type: 'string' },
+                  impact: { type: 'string' },
+                  falsifier: { type: 'string', enum: FALSIFIERS },
+                  calc: { type: 'string' },
+                  scrutiny: { type: 'string' },
+                  scope: { type: 'array', items: { type: 'string' } },
+                  category: { type: 'string', enum: CATEGORIES },
+                },
+                required: ['id', 'level', 'path', 'evidence'],
+              },
+            },
+            recommended: { type: 'string' },
+            option: { type: 'string' },
+            approval: { type: 'string' },
+            disposition: { type: 'string', enum: DISPENSATION_DISPOSITIONS },
+            closure: { type: 'string' },
+            report: { type: 'string' },
+          },
+          required: ['stage'],
         },
         kind: { type: 'string', enum: STEP_KINDS },
         time_box_minutes: { type: 'number' },
@@ -2903,7 +3962,12 @@ export function apply(ctx, config = {}) {
       if (!session) throw new Error('azoth_plan: no calling session')
       const state = planFor(session)
       if (!state) throw new Error('azoth_plan: no calling session')
-      const result = reduce(state, args ?? {}, { cfg, callId: exec?.callId })
+      const result = reduce(state, args ?? {}, {
+        cfg,
+        callId: exec?.callId,
+        exec,
+        session,
+      })
       return {
         ok: true,
         action: args?.action,
@@ -2919,7 +3983,7 @@ export function apply(ctx, config = {}) {
     const session = exec.agent?.session
     if (!session) return undefined
     try {
-      return holdReason(planFor(session), cfg)
+      return holdReason(planFor(session), cfg, exec.arguments?.id ?? null)
     } catch (error) {
       ctx.logger?.warn?.(`azoth-plan: cannot read state: ${String(error)}`)
       return {
@@ -2941,6 +4005,27 @@ export function apply(ctx, config = {}) {
       if (exec.name === 'azoth_calc' && typeof ctx.tools.guard !== 'function') {
         const denial = gate(exec)
         return denial ? { kind: 'deny', ...denial } : next()
+      }
+      if (FILE_WRITE_TOOLS.has(exec.name)) {
+        const denial = fileWriteGate(exec, planFor(exec.agent?.session))
+        return denial ? { kind: 'deny', ...denial } : next()
+      }
+      if (exec.name === 'azoth_plan' && cfg.dispensation === 'ask') {
+        const id = grantTarget(exec.arguments)
+        if (id) {
+          const state = planFor(exec.agent?.session)
+          const record = state ? findDispensation(state, id) : null
+          if (record && record.status === 'proposed') {
+            dispensationAsks.set(exec, { id })
+            return {
+              kind: 'ask',
+              reason: renderDispensationCase(record),
+              displayReason: {
+                en: `Grant dispensation ${record.id}? ${record.assumption ?? record.gap}`,
+              },
+            }
+          }
+        }
       }
       return next()
     })
@@ -2984,6 +4069,26 @@ export function apply(ctx, config = {}) {
 
     ctx.on('tools/post-execute', async (exec, result, next) => {
       const decision = await next()
+      if (exec.name === 'azoth_plan') {
+        const ask = dispensationAsks.get(exec)
+        if (ask) {
+          const state = planFor(exec.agent?.session)
+          if (state && result?.isError) {
+            try {
+              declineDispensation(
+                state,
+                { id: ask.id },
+                { exec, session: exec.agent?.session },
+                cfg,
+              )
+            } catch (error) {
+              ctx.logger?.warn?.(`azoth-plan: cannot record the rejected card: ${String(error)}`)
+            }
+          }
+          dispensationAsks.delete(exec)
+        }
+        return decision
+      }
       if (exec.name === 'bash') {
         const external = externalRuns.get(exec)
         if (!external || !bodyRan.has(exec)) return decision
@@ -3055,6 +4160,8 @@ export function apply(ctx, config = {}) {
         callId: exec.callId ?? null,
         cfg,
       })
+      const active =
+        exec.name === 'azoth_calc' ? activeDispensationsFor(state, calcId) : []
       if (exec.name === 'azoth_calc') {
         state.calcLog.push({
           callId: exec.callId ?? null,
@@ -3063,11 +4170,13 @@ export function apply(ctx, config = {}) {
           calcSeq: state.calcCount,
           isError: result?.isError === true,
           falsified: outcome.falsified,
+          dispensations: active.map((dispensation) => dispensation.id),
         })
         if (state.calcLog.length > 100) state.calcLog = state.calcLog.slice(-100)
       }
       const sections = []
       if (outcome.trips.length) sections.push(tripBanner(outcome.trips))
+      if (active.length) sections.push(dispensationBanner(active))
       const checkpoint = exec.name === 'azoth_calc' ? checkpointBanner(state, cfg) : ''
       if (checkpoint) sections.push(checkpoint)
       if (!sections.length) return decision
@@ -3105,6 +4214,17 @@ export const internals = {
   FALSIFIERS,
   AUTOMATIC,
   PERMIT_SCOPES,
+  DISPENSATION_LEVELS,
+  DISPENSATION_MATRIX,
+  admissibleLevels,
+  DISPENSATION_STAGES,
+  SOURCE_KINDS,
+  dispense,
+  findDispensation,
+  dispensedQuestions,
+  findUserGrant,
+  fileWriteGate,
+  renderRegister,
   normalizeConfig,
   classifyCommand,
   bashGate,

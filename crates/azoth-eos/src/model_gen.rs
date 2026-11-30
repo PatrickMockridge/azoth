@@ -10,6 +10,7 @@
 //!   - specs/models/eos/bubble_temperature.toml
 //!   - specs/models/eos/bwrs_phase.toml
 //!   - specs/models/eos/calc_ionic_composition.toml
+//!   - specs/models/eos/calcium_sulfate_phase_boundary_qualification.toml
 //!   - specs/models/eos/capillary_dew_point.toml
 //!   - specs/models/eos/cdft_surface_tension.toml
 //!   - specs/models/eos/closed_loop_deposition_solver.toml
@@ -86,6 +87,7 @@
 //!   - specs/models/eos/scale_control_assessor.toml
 //!   - specs/models/eos/scale_deposition_accumulator.toml
 //!   - specs/models/eos/scale_remediation_advisor.toml
+//!   - specs/models/eos/seawater_phase.toml
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
@@ -2569,6 +2571,127 @@ pub static CALC_IONIC_COMPOSITION_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: CALC_IONIC_COMPOSITION_CHECKS,
     cases: CALC_IONIC_COMPOSITION_CASES,
+};
+
+static CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a finite positive temperature.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a finite positive pressure.",
+        },
+    },
+];
+
+static CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "atmospheric_reference_state",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("predicted_pure_water_transition", 333.5951895721468),
+            ("predicted_transition_at_pressure", 333.5951895721468),
+            ("required_water_activity_25", 0.7736299101000285),
+            ("required_water_activity_40", 0.8437837040469729),
+            ("anhydrite_lumped_volume", -5.24e-05),
+            ("gypsum_lumped_volume", -3.3e-05),
+            ("anhydrite_log_ksp_pressure_correction", 0.0),
+            ("gypsum_log_ksp_pressure_correction", 0.0),
+            ("crystallographic_transition_volume", 7.675280683649548e-06),
+            ("compsalt_transition_volume", 1.94e-05),
+            ("transition_volume_difference", 1.1724719316350451e-05),
+            ("transition_volume_ratio", 2.527594859342059),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("decision", "REJECTED")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "five_hundred_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 313.15), ("P", 50000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("predicted_pure_water_transition", 333.5951895721468),
+            ("predicted_transition_at_pressure", 349.0699652698953),
+            ("required_water_activity_25", 0.7736299101000285),
+            ("required_water_activity_40", 0.8437837040469729),
+            ("anhydrite_lumped_volume", -5.24e-05),
+            ("gypsum_lumped_volume", -3.3e-05),
+            ("anhydrite_log_ksp_pressure_correction", 1.0042314915772863),
+            ("gypsum_log_ksp_pressure_correction", 0.6324358630162299),
+            ("crystallographic_transition_volume", 7.675280683649548e-06),
+            ("compsalt_transition_volume", 1.94e-05),
+            ("transition_volume_difference", 1.1724719316350451e-05),
+            ("transition_volume_ratio", 2.527594859342059),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("decision", "REJECTED")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bisection",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("bracket_0_100_celsius"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.calcium_sulfate_phase_boundary_qualification`.
+pub static CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.calcium_sulfate_phase_boundary_qualification",
+    kind: "procedure",
+    algorithm: Some(&CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_ALGORITHM),
+    checks: CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_CHECKS,
+    cases: CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_CASES,
 };
 
 static CAPILLARY_DEW_POINT_CHECKS: &[SpecCheck] = &[
@@ -23243,6 +23366,147 @@ pub static SCALE_REMEDIATION_ADVISOR_SPEC: ModelSpec = ModelSpec {
     cases: SCALE_REMEDIATION_ADVISOR_CASES,
 };
 
+static SEAWATER_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(273.15),
+            min_inclusive: true,
+            max: Some(353.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope; outside it the surface is not the one this model states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(100000.0),
+            min_inclusive: true,
+            max: Some(12000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope in SI; 1-120 bara.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "salinity",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(0.12),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class's cooling envelope; 0-120 g/kg solution.",
+        },
+    },
+];
+
+static SEAWATER_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "grid_278_k_1_atm",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 278.15), ("P", 101325.0), ("salinity", 0.035)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density", 1027.5456828557085),
+            ("molar_volume", 1.7532067236109178e-05),
+            ("z_factor", 0.0007681331667646629),
+            ("enthalpy", 359.24236357261674),
+            ("heat_capacity", 71.85103854054441),
+            ("sound_speed", 1470.4604396925085),
+            ("salinity", 0.035),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase", "aqueous")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "grid_298_k_5_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 500000.0), ("salinity", 0.035)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density", 1023.3915290508095),
+            ("molar_volume", 1.7603233453289205e-05),
+            ("z_factor", 0.003550532409417688),
+            ("enthalpy", 1804.8438695675259),
+            ("heat_capacity", 72.05002858178828),
+            ("sound_speed", 1536.448302865846),
+            ("salinity", 0.035),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase", "aqueous")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "grid_308_k_50_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 308.15), ("P", 5000000.0), ("salinity", 0.035)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density", 1021.8747537081225),
+            ("molar_volume", 1.7629362047186475e-05),
+            ("z_factor", 0.03440410552415364),
+            ("enthalpy", 2596.110216227872),
+            ("heat_capacity", 71.96402706037446),
+            ("sound_speed", 1564.7756429965132),
+            ("salinity", 0.035),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase", "aqueous")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.seawater_phase`.
+pub static SEAWATER_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.seawater_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SEAWATER_PHASE_CHECKS,
+    cases: SEAWATER_PHASE_CASES,
+};
+
 static SOREIDE_WHITSON_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -30291,6 +30555,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &BUBBLE_TEMPERATURE_SPEC,
     &BWRS_PHASE_SPEC,
     &CALC_IONIC_COMPOSITION_SPEC,
+    &CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_SPEC,
     &CAPILLARY_DEW_POINT_SPEC,
     &CDFT_SURFACE_TENSION_SPEC,
     &CLOSED_LOOP_DEPOSITION_SOLVER_SPEC,
@@ -30367,6 +30632,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SCALE_CONTROL_ASSESSOR_SPEC,
     &SCALE_DEPOSITION_ACCUMULATOR_SPEC,
     &SCALE_REMEDIATION_ADVISOR_SPEC,
+    &SEAWATER_PHASE_SPEC,
     &SOREIDE_WHITSON_PHASE_SPEC,
     &SOUND_SPEED_SPEC,
     &SRK_CPA_PHASE_SPEC,

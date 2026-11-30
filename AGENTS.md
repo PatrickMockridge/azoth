@@ -5,11 +5,12 @@ azoth is a chemical-engineering calculation library with an agentic layer on top
 - **Skills** (90) live in [`skills/`](skills/README.md): self-contained specialisms,
   each a `SKILL.md`. To load them into a tool, run `python tools/export_skills.py
   --target <dsh|claude|opencode>`; the default, `all`, writes all three.
-- **Orchestration** is in [`agents/README.md`](agents/README.md). Three compositions run:
+- **Orchestration** is in [`agents/README.md`](agents/README.md). Four compositions run:
   the default planning hierarchy (`agents/hierarchy/README.md`), a HAZOP team of four roles
-  (`agents/hazop/README.md`) and an intake team of four roles (`agents/intake/README.md`);
-  HAZOP and intake are exported to `.claude/agents/` and `.opencode/agents/`, and
-  `/hazop` or `/intake` starts one.
+  (`agents/hazop/README.md`), an intake team of four roles (`agents/intake/README.md`) and a
+  paired engineer with an originator and a checker (`agents/engineer/README.md`); HAZOP,
+  intake and the pair are exported to `.claude/agents/` and `.opencode/agents/`, and
+  `/hazop`, `/intake` or `/engineer-pair` starts one.
 
 Setup, from a checkout:
 
@@ -22,7 +23,7 @@ python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for
 
 The launcher exports the skills, pins the checkout as DSH's workspace, loads the demo
 flowsheet, and mounts the planning hierarchy, the calculation plugin and the flowsheet MCP
-server; `--no-team` restores the single engineer, and `--persona software` uses DSH's
+server; `--no-team` restores the engineer presets, and `--persona software` uses DSH's
 coding preset instead. It mounts DeepSeek, OpenAI,
 Anthropic, Kimi and MiniMax routes for Settings → Models and the selector; a route with no
 key advertises no models. A web start with no configured provider opens a setup dialog for

@@ -79,11 +79,12 @@ Every `SKILL.md` carries these headings, in this order:
 ## Skill vs agent
 
 A **skill** is a reusable method or body of knowledge. An **agent** is an
-orchestrator that chains skills and carries no method of its own. Three compositions run
+orchestrator that chains skills and carries no method of its own. Four compositions run
 today: the default planning hierarchy under
 [`agents/hierarchy/`](../../../agents/hierarchy/README.md), the HAZOP team under
-[`agents/hazop/`](../../../agents/hazop/README.md) and the intake team under
-[`agents/intake/`](../../../agents/intake/README.md); their formal statement is
+[`agents/hazop/`](../../../agents/hazop/README.md), the intake team under
+[`agents/intake/`](../../../agents/intake/README.md) and the paired engineer under
+[`agents/engineer/`](../../../agents/engineer/README.md); their formal statement is
 [Orchestration](./orchestration.md).
 
 ## The skills today

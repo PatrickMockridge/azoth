@@ -123,7 +123,13 @@ fn a_single_component_is_refused() {
 #[test]
 fn a_malformed_composition_is_refused() {
     let mixture = methane_butane();
-    for z in [vec![0.5, 0.6], vec![0.6, -0.1], vec![0.5, 0.4, 0.1]] {
+    for z in [
+        vec![0.5, 0.6],
+        vec![0.6, -0.1],
+        vec![0.5, 0.4, 0.1],
+        vec![f64::NAN, 0.5],
+        vec![f64::INFINITY, 0.5],
+    ] {
         assert!(
             pt_phase_envelope(&mixture, pascals(1.0e5), &z).is_err(),
             "z = {z:?}"

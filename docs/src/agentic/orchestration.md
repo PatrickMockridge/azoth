@@ -69,23 +69,47 @@ the same review.
 
 *Status: **specified**, and it is the round-trip claim at the process `intake`.*
 
+## An engineering study is a process
+
+An engineering study passes the brief through a fixed pipeline:
+
+```
+brief → scope → plan → calculate → challenge → sign
+```
+
+as a process `engineer`: the checker numbers the brief and owns the scope register, the
+originator plans and calculates, and the checker challenges the scope, the method and the
+plan before it signs or returns a finding. A returned finding re-enters at the correction it
+names. The scope-coverage table is the serialisation of the run: `@engineer` turns the
+procedure into data, and `*` re-enters it.
+
+**Claim (an engineering study round-trips).** Quoting an engineering study and dropping it
+back is the same study.
+
+*Status: **specified**; the DSH preset pair executes it, and the proof would still be the
+Lean layer.*
+
 ## The agents
 
 The default composition is the planning hierarchy in
 [`agents/hierarchy/`](../../../agents/hierarchy/README.md): a planner maps each question to
 one of seven group leads, a lead answers a one-skill task itself or spawns one specialist
 per catalog skill, and a reviewer checks the assembly. It is two levels deep — planner (0),
-lead (1), specialist (2) — and a specialist mounts no delegation tool. HAZOP and intake in
-[`agents/hazop/`](../../../agents/hazop/README.md) and
-[`agents/intake/`](../../../agents/intake/README.md) are the study compositions: the roles
-above, the skills each chains, and the pipeline, in the terms this page fixes. HAZOP runs
-through `tools/launch_dsh.py web --permission-mode read-only --study hazop`, which mounts
-the chair as the root preset and the process, safety and scribe roles as subagent presets
-over the DeepSeek Harness Team board. Intake runs with `--study intake`, mounting the clerk
-and the reader, assessor and auditor. A study requires the web profile; the default
-hierarchy also runs headless, where `preset-root.js` selects the planner at `agent/created`
-and a recorded preset cannot be resumed. The tool schema a model is handed — `@tool` and
-`*tool`, the same reflection surface a GUI side panel or a notebook offers — is
+lead (1), specialist (2) — and a specialist mounts no delegation tool. HAZOP, intake and the
+engineer pair — [`agents/hazop/`](../../../agents/hazop/README.md),
+[`agents/intake/`](../../../agents/intake/README.md) and
+[`agents/engineer/`](../../../agents/engineer/README.md) — are the other compositions: the
+roles above, the skills each chains, and the pipeline, in the terms this page fixes. HAZOP
+runs through `tools/launch_dsh.py web --permission-mode read-only --study hazop`, which
+mounts the chair as the root preset and the process, safety and scribe roles as subagent
+presets over the DeepSeek Harness Team board. Intake runs with `--study intake`, mounting
+the clerk and the reader, assessor and auditor. The engineer pair is not a `--study`: the
+web app registers the solo and paired presets, and the new-session agent-preset chip selects
+one per session. The web profile is required for the studies and the pair: the headless
+one-shot composes no preset roster. The default hierarchy also runs headless, where
+`preset-root.js` selects the planner at `agent/created` and a recorded preset cannot be
+resumed. The tool schema a model is handed — `@tool` and `*tool`, the same reflection
+surface a GUI side panel or a notebook offers — is
 [the middleware](../architecture/middleware.md), served by `azoth mcp`.
 
 ## What is not here

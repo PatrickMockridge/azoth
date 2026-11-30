@@ -35,6 +35,10 @@ resolve_requires_clean_calc = false
 # command; `allow` treats the launch as the approval. Headless maps ask to deny unless
 # `--allow-external-compute` is passed.
 external_compute = "ask"
+# `ask` puts a proposed dispensation to the user on the host card, with the typed
+# "grant X1" / "decline X1" reply as the fallback. Headless maps ask to deny: the case is
+# recorded and carried into the report, and no grant is available.
+dispensation = "ask"
 gate_sanctioned_bridge = true
 # The wall-clock checkpoint, and the failures with one signature that trip a path.
 review_after_minutes = 30
@@ -53,7 +57,7 @@ MISSING_EVIDENCE = "evidence"
 
 # The default agent hierarchy: a planner root, one lead per group, one specialist
 # per catalog skill, and a reviewer. Every catalog domain must be assigned to
-# exactly one group. `--no-team` restores the single engineer.
+# exactly one group. `--no-team` restores the engineer presets.
 [hierarchy]
 enabled = true
 planner = "planner"
@@ -197,7 +201,26 @@ root_asks_user = true
 [presets.engineer]
 id = "azoth-engineer"
 order = 5
+name = "Engineer — solo"
+description = "One engineer for a lookup, a calculation or a small task. No second signature."
 prompt = "prompts/engineer.md"
+asks_user = true
+
+[presets.engineer-checker]
+id = "azoth-engineer-checker"
+order = 6
+name = "Engineer — paired (checker + originator)"
+description = "A checked engineering study: the checker owns the brief's scope and signs; the originator plans and calculates."
+prompt = "prompts/engineer-checker.md"
+members = ["engineer-originator"]
+asks_user = true
+
+[presets.engineer-originator]
+id = "azoth-engineer-originator"
+order = 7
+name = "Engineer — originator (paired mode member)"
+description = "The originator spawned by the paired checker. Do not select it as a session root."
+prompt = "prompts/engineer-originator.md"
 
 [presets.planner]
 id = "azoth-planner"

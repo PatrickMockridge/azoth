@@ -14,6 +14,9 @@ const CARD = {
   note:
     'FEED here means Front-End Engineering Design. The demo flowsheet is loaded; ' +
     'results are screening values, not design deliverables.',
+  mode:
+    'For a brief-driven study, choose Engineer — paired in the new-session mode selector; ' +
+    'the checker owns the scope and signs the deliverable.',
   setup:
     'First run: choose your model provider and paste its API key in the setup dialog. ' +
     'The endpoint is filled in automatically and the provider’s default model is ' +
@@ -375,6 +378,7 @@ function AzothHero({ hero, children, setup }) {
       React.createElement('strong', { className: 'azoth-hero-title' }, CARD.title),
       React.createElement('p', { className: 'azoth-hero-body' }, CARD.body),
       React.createElement('p', { className: 'azoth-muted' }, CARD.note),
+      React.createElement('p', { className: 'azoth-muted' }, CARD.mode),
       React.createElement('p', { className: 'azoth-muted' }, setup || CARD.setup),
       React.createElement(
         'ul',

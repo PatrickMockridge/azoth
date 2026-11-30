@@ -31,8 +31,8 @@ its domains, and a specialist's to its one skill; the launcher writes those tree
 
 Runnable through the default `tools/launch_dsh.py web --permission-mode read-only`, and
 in headless: the `preset-root.js` plugin selects the planner at `agent/created`, and a
-headless hierarchy session cannot be resumed. `--no-team` restores the single
-`azoth-engineer` preset. The group table is `[hierarchy.groups]` in
+headless hierarchy session cannot be resumed. `--no-team` restores the engineer presets,
+solo by default. The group table is `[hierarchy.groups]` in
 [`agents/deepseek/harness.toml`](../deepseek/harness.toml); every catalog domain must be
 assigned exactly once or the launch fails.
 

@@ -1,6 +1,6 @@
 # HAZOP orchestrator
 
-One of the three compositions: four roles chaining the `safety` and `process` skills
+One of the four compositions: four roles chaining the `safety` and `process` skills
 through the
 HAZOP pipeline `guideword → deviation → cause → consequence → safeguard`, specified
 in [`docs/src/agentic/orchestration.md`](../../docs/src/agentic/orchestration.md).

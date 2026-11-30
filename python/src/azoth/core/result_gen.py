@@ -776,6 +776,19 @@ class BeggsBrillSegmentResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class BrineMassFractionResult(_HasWarnings):
+    """Result of ``eos.brine_mass_fraction``."""
+
+    CALC_ID: ClassVar[str] = "eos.brine_mass_fraction"
+
+    #: NaCl mass fraction, kg/kg solution, 0-0.35.
+    mass_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class BrineMixingScaleEvaluatorResult(_HasWarnings):
     """Result of ``eos.brine_mixing_scale_evaluator``."""
 
@@ -792,6 +805,22 @@ class BrineMixingScaleEvaluatorResult(_HasWarnings):
 
     #: the worst index itself.
     worst_saturation_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BrineSalinityCorrectionResult(_HasWarnings):
+    """Result of ``eos.brine_salinity_correction``."""
+
+    CALC_ID: ClassVar[str] = "eos.brine_salinity_correction"
+
+    #: Brine density over fresh-water density at the same T and P.
+    density_ratio: float
+
+    #: Brine viscosity over fresh-water viscosity at the same T.
+    viscosity_ratio: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -930,6 +959,55 @@ class CalcIonicCompositionResult(_HasWarnings):
 
     #: `gamma_i` at the component's own reference state: symmetric (pure component) for a `solvent`, unsymmetric (infinite dilution in water) for everything else. An ion's is therefore well below one at a brine's ionic strength, and water's is at one.
     activity_coefficient: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CalciumSulfatePhaseBoundaryQualificationResult(_HasWarnings):
+    """Result of ``eos.calcium_sulfate_phase_boundary_qualification``."""
+
+    CALC_ID: ClassVar[str] = "eos.calcium_sulfate_phase_boundary_qualification"
+
+    #: The pure-water anhydrite/gypsum transition at 1 bara.
+    predicted_pure_water_transition: Q
+
+    #: The same transition at the evaluated pressure, or the 1 bara answer when the pressure is within the class's shortcut.
+    predicted_transition_at_pressure: Q
+
+    #: `exp(0.5 (ln Ksp_G - ln Ksp_A))` at 298.15 K and 1 bara.
+    required_water_activity_25: float
+
+    #: The same at 313.15 K.
+    required_water_activity_40: float
+
+    #: The COMPSALT `Vdelta` of CaSO4_A, -52.4 cm3/mol in SI.
+    anhydrite_lumped_volume: Q
+
+    #: The COMPSALT `Vdelta` of CaSO4_G, -33.0 cm3/mol in SI.
+    gypsum_lumped_volume: Q
+
+    #: The anhydrite logarithmic pressure correction at the evaluated state.
+    anhydrite_log_ksp_pressure_correction: float
+
+    #: The gypsum logarithmic pressure correction at the evaluated state.
+    gypsum_log_ksp_pressure_correction: float
+
+    #: `V_anhydrite + 2 V_water - V_gypsum` from the published unit cells.
+    crystallographic_transition_volume: Q
+
+    #: `Vdelta_gypsum - Vdelta_anhydrite`, 19.4 cm3/mol in SI.
+    compsalt_transition_volume: Q
+
+    #: COMPSALT minus crystallographic transition volume.
+    transition_volume_difference: Q
+
+    #: COMPSALT over crystallographic transition volume.
+    transition_volume_ratio: float
+
+    #: `ACCEPTED` only when all four evidence envelopes pass; otherwise `REJECTED`.
+    decision: str
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -1141,6 +1219,25 @@ class Co2WaterDiffusivityResult(_HasWarnings):
 
     #: The binary diffusion coefficient, the published equation's D.
     d: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CoolingWaterTransportResult(_HasWarnings):
+    """Result of ``eos.cooling_water_transport``."""
+
+    CALC_ID: ClassVar[str] = "eos.cooling_water_transport"
+
+    #: The dynamic viscosity of the solution.
+    viscosity: Q
+
+    #: The thermal conductivity of the solution.
+    thermal_conductivity: Q
+
+    #: The pure-water density IF97 answers at the state; the transport functions' density argument.
+    reference_water_density: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -4054,6 +4151,65 @@ class SchwartzentruberAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SeawaterPhaseResult(_HasWarnings):
+    """Result of ``eos.seawater_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.seawater_phase"
+
+    #: The solution density, `M/v`.
+    density: Q
+
+    #: The molar volume in SI; the class's stored `1e5` scale is not exposed.
+    molar_volume: Q
+
+    #: `P v_m/(R T)` with the molar volume.
+    z_factor: float
+
+    #: `(g - T g_T) M`.
+    enthalpy: Q
+
+    #: `-T g_TT M`.
+    heat_capacity: Q
+
+    #: The total Gibbs surface's adiabatic sound speed, including the saline part.
+    sound_speed: Q
+
+    #: `aqueous` or `gas`, the class's region label; within the envelope it is `aqueous`.
+    phase: str
+
+    #: The salinity the state was evaluated at, kg/kg solution.
+    salinity: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SeawaterPropertiesResult(_HasWarnings):
+    """Result of ``eos.seawater_properties``."""
+
+    CALC_ID: ClassVar[str] = "eos.seawater_properties"
+
+    #: The saline part of the Gibbs energy. Zero at zero salinity.
+    saline_gibbs: Q
+
+    #: The total specific Gibbs energy, saline plus IF97 water, at `(0,0)`.
+    gibbs: Q
+
+    #: The specific enthalpy, `g - T*dg/dT`.
+    enthalpy: Q
+
+    #: The isobaric heat capacity, `-T*d2g/dT2`.
+    heat_capacity: Q
+
+    #: Whether the state is inside IAPWS-08's oceanographic pressure-reference range: zero salinity, or at most 313 K and 42 g/kg. False marks the saline pressure derivatives as extrapolations; it does not refuse the state.
+    within_pressure_reference_range: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]

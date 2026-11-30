@@ -218,6 +218,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         # and `test_cross_impl` compares them on both results.
         "pressure_rating_exceeded",
         "temp_rise_exceeded",
+        # `seawater_properties`' oceanographic pressure-reference flag, a boolean with
+        # no slot in `TestCase`. `crates/azoth-eos/tests/seawater_properties.rs` asserts
+        # it against the same predicate the class documents.
+        "within_pressure_reference_range",
         # `runaway_reaction`'s two flags, booleans with no slot in `TestCase`.
         # `crates/azoth-process/tests/runaway_reaction.rs` asserts them against the capture,
         # and `test_cross_impl` compares them on both results.

@@ -94,6 +94,7 @@ def _root(tmp_path: Path) -> Path:
                 '"TRIVIAL_SOLUTION", "FALLBACK_TO_INPUT"]',
                 "resolve_requires_clean_calc = false",
                 'external_compute = "ask"',
+                'dispensation = "ask"',
                 "gate_sanctioned_bridge = true",
                 "review_after_minutes = 30",
                 "failure_trip_after = 3",
@@ -196,7 +197,26 @@ def _root(tmp_path: Path) -> Path:
                 "[presets.engineer]",
                 'id = "azoth-engineer"',
                 "order = 5",
+                'name = "Engineer — solo"',
+                'description = "One engineer."',
                 'prompt = "prompts/engineer.md"',
+                "asks_user = true",
+                "",
+                "[presets.engineer-checker]",
+                'id = "azoth-engineer-checker"',
+                "order = 6",
+                'name = "Engineer — paired (checker + originator)"',
+                'description = "A checked engineering study."',
+                'prompt = "prompts/engineer-checker.md"',
+                'members = ["engineer-originator"]',
+                "asks_user = true",
+                "",
+                "[presets.engineer-originator]",
+                'id = "azoth-engineer-originator"',
+                "order = 7",
+                'name = "Engineer — originator (paired mode member)"',
+                'description = "A pair member."',
+                'prompt = "prompts/engineer-originator.md"',
                 "",
                 "[presets.planner]",
                 'id = "azoth-planner"',
@@ -262,6 +282,8 @@ def _root(tmp_path: Path) -> Path:
         "reviewer",
         "leader",
         "specialist",
+        "engineer-checker",
+        "engineer-originator",
         "chair",
         "process",
         "safety",
@@ -399,8 +421,43 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
         "azoth-psv-orifice-screening",
         "azoth-reviewer",
         "azoth-engineer",
+        "azoth-engineer-checker",
+        "azoth-engineer-originator",
     ):
         assert _find(rows, f"preset-{preset}") is not None
+
+    solo = _find(rows, "preset-azoth-engineer")
+    assert solo is not None
+    assert solo["config"]["name"] == "Engineer — solo"
+    solo_plugins = {plugin["id"]: plugin for plugin in solo["config"]["plugins"]}
+    assert solo_plugins["tool-fs-search"]["config"]["sampleOverCapGlobResults"] is False
+    assert solo_plugins["tool-todo"]["config"]["allowParallelInProgress"] is True
+    assert "tool-jobs" in solo_plugins
+    assert "tool-ask-user" in solo_plugins
+
+    checker = _find(rows, "preset-azoth-engineer-checker")
+    assert checker is not None
+    assert checker["config"]["name"] == "Engineer — paired (checker + originator)"
+    checker_plugins = {plugin["id"]: plugin for plugin in checker["config"]["plugins"]}
+    assert checker_plugins["tool-subagent-control"]["config"]["interrupt"] is False
+    assert checker_plugins["tool-subagent"]["config"]["allowedAgentPresets"] == [
+        "azoth-engineer-originator"
+    ]
+    assert checker_plugins["tool-subagent"]["config"]["maxDepth"] == 1
+    assert "tool-ask-user" in checker_plugins
+    assert "tool-jobs" in checker_plugins
+    assert "time-context" in checker_plugins
+    assert "compaction" in checker_plugins
+
+    originator = _find(rows, "preset-azoth-engineer-originator")
+    assert originator is not None
+    originator_plugins = {plugin["id"]: plugin for plugin in originator["config"]["plugins"]}
+    assert "tool-subagent" not in originator_plugins
+    assert "tool-subagent-control" not in originator_plugins
+    assert "tool-ask-user" not in originator_plugins
+    assert "tool-jobs" in originator_plugins
+    assert "time-context" in originator_plugins
+    assert "compaction" in originator_plugins
     assert _find(rows, "preset-azoth-hazop-chair") is None
 
 
@@ -436,9 +493,12 @@ def test_headless_hierarchy_mounts_presets_and_disables_the_host_plane(
                 continue
             ids = {plugin["id"] for plugin in inserted["config"]["plugins"]}
             assert "tool-ask-user" not in ids
+    assert _find(rows, "preset-azoth-engineer-checker") is None
+    assert _find(rows, "preset-azoth-engineer-originator") is None
     plan = _find(rows, "azoth-plan")
     assert plan is not None
     assert plan["config"]["externalCompute"] == "deny"
+    assert plan["config"]["dispensation"] == "deny"
 
 
 def test_lead_presets_scope_their_group_skills(tmp_path: Path) -> None:
@@ -598,6 +658,7 @@ def test_overlay_mounts_the_planning_guard_once(tmp_path: Path) -> None:
     assert "SOLVER_NOT_CONVERGED" in config["hardWarningCodes"]
     assert config["warningCategories"]["OUT_OF_VALID_RANGE"] == "validity"
     assert config["externalCompute"] == "ask"
+    assert config["dispensation"] == "ask"
     assert config["gateSanctionedBridge"] is True
     assert config["reviewAfterMinutes"] == 30
     assert config["failureTripAfter"] == 3
@@ -619,6 +680,19 @@ def test_planning_guard_can_be_disabled(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert _find(_rows(root), "azoth-plan") is None
+
+
+def test_an_unknown_dispensation_mode_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    path = root / "agents" / "deepseek" / "harness.toml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            'dispensation = "ask"', 'dispensation = "maybe"', 1
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit, match="dispensation"):
+        _rows(root, "--flowsheet", "case.toml")
 
 
 def test_job_tools_can_be_disabled(tmp_path: Path) -> None:
@@ -804,6 +878,8 @@ def test_software_persona_leaves_the_shipped_standard_root(tmp_path: Path) -> No
     assert _find(rows, "azoth-ui") is None
     assert _find(rows, "agent-preset-registry") is None
     assert _find(rows, "preset-azoth-engineer") is None
+    assert _find(rows, "preset-azoth-engineer-checker") is None
+    assert _find(rows, "preset-azoth-engineer-originator") is None
     assert _find(rows, "llm-deepseek") is None
 
 
@@ -817,6 +893,8 @@ def test_study_overlay_wires_the_team_and_four_presets(tmp_path: Path) -> None:
     assert registry["config"]["default"] == "azoth-hazop-chair"
     assert _find(rows, "azoth-ui") is None
     assert _find(rows, "preset-azoth-engineer") is None
+    assert _find(rows, "preset-azoth-engineer-checker") is None
+    assert _find(rows, "preset-azoth-engineer-originator") is None
     chair = _find(rows, "preset-azoth-hazop-chair")
     assert chair is not None
     subagent = next(

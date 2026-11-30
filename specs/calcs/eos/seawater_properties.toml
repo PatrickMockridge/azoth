@@ -1,0 +1,164 @@
+id = "eos.seawater_properties"
+name = "Seawater properties from the IAPWS-08 saline Gibbs energy"
+summary = "Seawater Gibbs energy, enthalpy and heat capacity on the IAPWS-08 saline Gibbs surface over IF97 water. Use it for cooling-water and seawater utility screening."
+equation = "x = sqrt(S/S_scale), tau = (T - 273.15)/40, pi = (P*1e5 - 101325)/1e8, g_saline = sum over the 64 rows of N * x**i * tau**j * pi**k, g = g_saline + g_IF97, h = g - T*dg/dT, cp = -T*d2g/dT2"
+latex = '''g_{\mathrm{saline}} = \sum_r N_r\, x^{i_r} \tau^{j_r} \pi^{k_r},\qquad x = \sqrt{S/S_{\mathrm{scale}}},\ \tau = \frac{T-273.15}{40},\ \pi = \frac{P-101325}{10^8},\qquad h = g - T\,\partial_T g,\quad c_p = -T\,\partial_{TT} g'''
+assumptions = [
+    "**the source speaks bara and g/kg; this speaks Pa and kg/kg solution.** The pressure is divided by 1e5 and the salinity multiplied by 1000 at the boundary, and the IAPWS-08 reduced variables are formed from those source units.\n",
+    "**the saline part is added to IF97's liquid Gibbs derivative**, exactly as `SeawaterProperties.gibbsDerivative` calls `Iapws_if97.liquidGibbsDerivative(P/10, T, i, j)`; the total `gibbs` output is the `(0,0)` derivative, so it includes the water contribution.\n",
+    "**the class's values are specific and this calc reports molar values**: `h`, `cp` and `g` are J/kg and J/(kg*K) upstream and J/mol and J/(mol*K) here, multiplied by `M_water = 0.01801528` kg/mol. The flag `within_pressure_reference_range` is not multiplied.\n",
+    "**the implemented envelope is the cooling envelope**, 273.15-353 K, 1-120 bara and 0-120 g/kg solution. The pressure derivatives outside the oceanographic reference range are extrapolations, which is what `within_pressure_reference_range` reports rather than refuses.\n",
+    "**`S = 0` is the fresh-water limit**: the class returns `0` from `salineGibbsDerivative` before its sum, so `saline_gibbs` is zero and `gibbs` is IF97's own.\n",
+    "**the derivative orders are 0-2 with a sum of at most 2**, as the class refuses anything else. This calc exposes the total and its first two temperature derivatives through `enthalpy` and `heat_capacity`; the pressure derivatives are carried for the phase model that consumes them.\n",
+]
+notes = [
+    "the 64 rows are IAPWS R13-08 Table 2, carried in `SeawaterProperties.COEFFICIENTS`; `SALINITY_SCALE = 0.03516504*40/35` is the class's reduced-salinity scale.\n",
+    "the source's `validate` is the envelope: temperature 273.15-353 K, pressure 1-120 bara, salinity 0-120 g/kg, all finite. A value outside it is refused rather than extrapolated.\n",
+    "**`within_pressure_reference_range` is the class's oceanographic predicate**: `S = 0`, or `T <= 313 K` and `S <= 42 g/kg`. It is false at the concentrated high-temperature point (353 K, 100 g/kg), where the saline pressure derivatives are extrapolations.\n",
+]
+references = [
+    "IAPWS (2008). \"Release on the IAPWS Formulation 2008 for the Thermodynamic Properties of Seawater.\" International Association for the Properties of Water and Steam, R13-08.",
+    "IAPWS (2016). \"Advisory Note No. 5: Industrial Calculation of the Thermodynamic Properties of Seawater.\" 2016 revision.",
+    "Kretzschmar, H.-J.; Feistel, R.; Wagner, W. (2015). \"Industrial calculation of the thermodynamic properties of seawater.\" Desalination and Water Treatment 55(3), 559-571. DOI 10.1080/19443994.2014.925838.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/steam/SeawaterProperties.java` is the port source, with `Iapws_if97.liquidGibbsDerivative` as its water reference.",
+]
+[source]
+standard = "IAPWS R13-08 (2008)"
+edition = "The saline Gibbs energy of IAPWS-08 Table 2 over the IAPWS-IF97 liquid-water reference, on the industrial cooling envelope."
+
+[source.neqsim]
+class = "SeawaterProperties"
+members = [
+    "SeawaterProperties.salineGibbsDerivative",
+    "SeawaterProperties.gibbsDerivative",
+    "SeawaterProperties.specificEnthalpy",
+    "SeawaterProperties.specificHeatCapacity",
+    "SeawaterProperties.isWithinPressureReferenceRange",
+    "SeawaterProperties.validate",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature, 273.15-353 K.\n"
+[inputs.P]
+unit = "Pa"
+description = "Absolute pressure, 1e5-1.2e7 Pa (1-120 bara).\n"
+[inputs.salinity]
+unit = "dimensionless"
+description = "Reference-Composition Salinity as a mass fraction, kg/kg solution, 0-0.12. The source takes g/kg and this takes kg/kg; multiply by 1000 at the boundary.\n"
+[outputs]
+[outputs.saline_gibbs]
+unit = "J/mol"
+description = "The saline part of the Gibbs energy. Zero at zero salinity.\n"
+[outputs.gibbs]
+unit = "J/mol"
+description = "The total specific Gibbs energy, saline plus IF97 water, at `(0,0)`.\n"
+[outputs.enthalpy]
+unit = "J/mol"
+description = "The specific enthalpy, `g - T*dg/dT`.\n"
+[outputs.heat_capacity]
+unit = "J/(mol*K)"
+description = "The isobaric heat capacity, `-T*d2g/dT2`.\n"
+[outputs.within_pressure_reference_range]
+type = "boolean"
+description = "Whether the state is inside IAPWS-08's oceanographic pressure-reference range: zero salinity, or at most 313 K and 42 g/kg. False marks the saline pressure derivatives as extrapolations; it does not refuse the state.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 353.0
+severity = "error"
+rationale = "The class's cooling envelope; outside it the correlation is not the one this calc states.\n"
+[[valid_range]]
+quantity = "P"
+min = 100000.0
+max = 12000000.0
+severity = "error"
+rationale = "The class's cooling envelope in SI; 1-120 bara.\n"
+[[valid_range]]
+quantity = "salinity"
+min = 0.0
+max = 0.12
+severity = "error"
+rationale = "The class's cooling envelope; 0-120 g/kg solution.\n"
+[worked_example]
+source = "validation/neqsim/captures/seawater_properties_probe.tsv, state_00, converted from J/kg to J/mol"
+derivation = "T = 273.15 K, P = 101325 Pa, S = 0.03516504 kg/kg (35.16504 g/kg), M_water = 0.01801528 kg/mol:\n\n  saline_gibbs  = -101.34274172939104 J/kg * M = -1.825717868222664 J/mol\n  gibbs         =    0.016704659854099190 J/kg * M = 0.0003009391245763561 J/mol\n  enthalpy      =   -0.0019915681776517950 J/kg * M = -3.587865835948684e-05 J/mol\n  heat_capacity = 3986.4713167245190 J/(kg*K) * M = 71.8173969827609 J/(mol*K)\n\nThe state is inside the pressure-reference range, so the flag is true.\n"
+tolerance = 1e-6
+[worked_example.inputs]
+T = 273.15
+P = 101325.0
+salinity = 0.03516504
+[worked_example.expected]
+saline_gibbs = -1.825717868222664
+gibbs = 0.0003009391245763561
+enthalpy = -3.587865835948684e-05
+heat_capacity = 71.8173969827609
+within_pressure_reference_range = true
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SeawaterProperties"
+
+[implementations]
+python = "azoth.eos.seawater_properties"
+rust = "azoth_eos::seawater_properties"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "seawater_at_five_bara"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/seawater_properties_probe.tsv, state_01: 298.15 K, 5 bara, 35 g/kg. Converted from J/kg to J/mol with M_water."
+tolerance = 1e-9
+[tests.inputs]
+T = 298.15
+P = 500000.0
+salinity = 0.035
+[tests.expected]
+saline_gibbs = 1.91679923769044
+gibbs = -73.041418993094
+enthalpy = 1804.8719215399644
+heat_capacity = 72.05114842680649
+within_pressure_reference_range = true
+[[tests]]
+id = "concentrated_seawater_outside_the_pressure_reference_range"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/seawater_properties_probe.tsv, state_03: 353 K, 1.01325 bara, 100 g/kg. The class's own AN5-13 Table A1 concentrated point; the flag is false because the pressure derivatives are extrapolations."
+tolerance = 1e-6
+[tests.inputs]
+T = 353.0
+P = 101325.0
+salinity = 0.1
+[tests.expected]
+saline_gibbs = 271.79966408547165
+gibbs = -531.8464171962156
+enthalpy = 5301.895909753104
+heat_capacity = 67.44600011196422
+within_pressure_reference_range = false
+[[tests]]
+id = "zero_salinity_returns_the_saline_part_as_zero"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/seawater_properties_probe.tsv, state_04: 298.15 K, 1.01325 bara, S = 0. The saline derivative is zero and the total is IF97 water."
+tolerance = 1e-9
+[tests.inputs]
+T = 298.15
+P = 101325.0
+salinity = 0.0
+[tests.expected]
+saline_gibbs = 0.0
+gibbs = -82.16107633325088
+enthalpy = 1890.330623188308
+heat_capacity = 75.33803157784374
+within_pressure_reference_range = true
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

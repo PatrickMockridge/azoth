@@ -92,7 +92,13 @@ def test_a_single_component_is_refused() -> None:
 
 def test_a_malformed_composition_is_refused() -> None:
     fluid = methane_butane()
-    for z in ([0.5, 0.6], [0.6, -0.1], [0.5, 0.4, 0.1]):
+    for z in (
+        [0.5, 0.6],
+        [0.6, -0.1],
+        [0.5, 0.4, 0.1],
+        [float("nan"), 0.5],
+        [float("inf"), 0.5],
+    ):
         with pytest.raises(InvalidInputError):
             pt_phase_envelope(fluid, P=Q(1.0e5, "Pa"), z=z)
 

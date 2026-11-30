@@ -25,13 +25,16 @@
 //!   - specs/models/eos/argon_solid_phase.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
+//!   - specs/calcs/eos/brine_mass_fraction.toml
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
+//!   - specs/calcs/eos/brine_salinity_correction.toml
 //!   - specs/models/eos/bubble_pressure.toml
 //!   - specs/models/eos/bubble_temperature.toml
 //!   - specs/calcs/eos/bukacek_water_dew_point.toml
 //!   - specs/calcs/eos/bukacek_water_in_gas.toml
 //!   - specs/models/eos/bwrs_phase.toml
 //!   - specs/models/eos/calc_ionic_composition.toml
+//!   - specs/models/eos/calcium_sulfate_phase_boundary_qualification.toml
 //!   - specs/models/eos/capillary_dew_point.toml
 //!   - specs/models/eos/cdft_surface_tension.toml
 //!   - specs/calcs/eos/chapman_enskog_diffusivity.toml
@@ -42,6 +45,7 @@
 //!   - specs/models/eos/co2_brine_phase_equilibrium.toml
 //!   - specs/models/eos/co2_phase.toml
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
+//!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/models/eos/critical_point.toml
@@ -162,6 +166,8 @@
 //!   - specs/models/eos/scale_remediation_advisor.toml
 //!   - specs/calcs/eos/scale_saturation_ratio.toml
 //!   - specs/calcs/eos/schwartzentruber_alpha.toml
+//!   - specs/models/eos/seawater_phase.toml
+//!   - specs/calcs/eos/seawater_properties.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
@@ -708,6 +714,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.beggs_brill_segment", "length", "length"),
     ("eos.beggs_brill_segment", "elevation", "length"),
     ("eos.beggs_brill_segment", "roughness", "length"),
+    ("eos.brine_mass_fraction", "concentration", "mass_density"),
+    ("eos.brine_mass_fraction", "T", "thermodynamic_temperature"),
+    ("eos.brine_mass_fraction", "P", "pressure"),
     (
         "eos.brine_mixing_scale_evaluator",
         "temperature",
@@ -716,6 +725,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.brine_mixing_scale_evaluator", "pressure", "pressure"),
     ("eos.brine_mixing_scale_evaluator", "ph", "dimensionless"),
     ("eos.brine_mixing_scale_evaluator", "steps", "dimensionless"),
+    (
+        "eos.brine_salinity_correction",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.brine_salinity_correction", "P", "pressure"),
+    ("eos.brine_salinity_correction", "salinity", "dimensionless"),
     ("eos.bubble_pressure", "T", "thermodynamic_temperature"),
     ("eos.bubble_pressure", "x", "dimensionless"),
     ("eos.bubble_temperature", "P", "pressure"),
@@ -742,6 +758,16 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.calc_ionic_composition", "P", "pressure"),
     ("eos.calc_ionic_composition", "x", "dimensionless"),
+    (
+        "eos.calcium_sulfate_phase_boundary_qualification",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.calcium_sulfate_phase_boundary_qualification",
+        "P",
+        "pressure",
+    ),
     ("eos.capillary_dew_point", "P", "pressure"),
     ("eos.capillary_dew_point", "y", "dimensionless"),
     ("eos.capillary_dew_point", "pore_radius", "length"),
@@ -885,6 +911,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "T",
         "thermodynamic_temperature",
     ),
+    (
+        "eos.cooling_water_transport",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.cooling_water_transport", "P", "pressure"),
+    ("eos.cooling_water_transport", "salinity", "dimensionless"),
     ("eos.costald_molar_volume", "omega", "dimensionless"),
     (
         "eos.costald_molar_volume",
@@ -2195,6 +2228,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.schwartzentruber_alpha", "p2", "dimensionless"),
     ("eos.schwartzentruber_alpha", "p3", "dimensionless"),
     ("eos.schwartzentruber_alpha", "Tr", "dimensionless"),
+    ("eos.seawater_phase", "T", "thermodynamic_temperature"),
+    ("eos.seawater_phase", "P", "pressure"),
+    ("eos.seawater_phase", "salinity", "dimensionless"),
+    ("eos.seawater_properties", "T", "thermodynamic_temperature"),
+    ("eos.seawater_properties", "P", "pressure"),
+    ("eos.seawater_properties", "salinity", "dimensionless"),
     ("eos.siddiqi_lucas_diffusivity", "VA", "molar_volume"),
     ("eos.siddiqi_lucas_diffusivity", "VB", "molar_volume"),
     (

@@ -6800,3 +6800,200 @@ impl CalcResult for SoreideWhitson2026NonAqueousKijResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.seawater_properties`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SeawaterPropertiesResult {
+    /// The saline part of the Gibbs energy. J/mol.
+    pub saline_gibbs: MolarEnergy,
+    /// The total Gibbs energy, saline plus IF97 water. J/mol.
+    pub gibbs: MolarEnergy,
+    /// The specific enthalpy, `g - T*dg/dT`. J/mol.
+    pub enthalpy: MolarEnergy,
+    /// The isobaric heat capacity, `-T*d2g/dT2`. J/(mol*K).
+    pub heat_capacity: MolarHeatCapacity,
+    /// Whether the state is inside IAPWS-08's oceanographic pressure-reference range.
+    pub within_pressure_reference_range: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SeawaterPropertiesResult {
+    const CALC_ID: &'static str = "eos.seawater_properties";
+    const FIELDS: &'static [&'static str] = &[
+        "saline_gibbs",
+        "gibbs",
+        "enthalpy",
+        "heat_capacity",
+        "within_pressure_reference_range",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.cooling_water_transport`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoolingWaterTransportResult {
+    /// The dynamic viscosity of the solution. Pa*s.
+    pub viscosity: DynamicViscosity,
+    /// The thermal conductivity of the solution. W/(m*K).
+    pub thermal_conductivity: ThermalConductivity,
+    /// The pure-water density IF97 answers at the state. kg/m**3.
+    pub reference_water_density: MassDensity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CoolingWaterTransportResult {
+    const CALC_ID: &'static str = "eos.cooling_water_transport";
+    const FIELDS: &'static [&'static str] = &[
+        "viscosity",
+        "thermal_conductivity",
+        "reference_water_density",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.calcium_sulfate_phase_boundary_qualification`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CalciumSulfatePhaseBoundaryQualificationResult {
+    /// The pure-water anhydrite/gypsum transition at 1 bara. K.
+    pub predicted_pure_water_transition: ThermodynamicTemperature,
+    /// The same transition at the evaluated pressure. K.
+    pub predicted_transition_at_pressure: ThermodynamicTemperature,
+    /// The required water activity at 298.15 K and 1 bara. Dimensionless.
+    pub required_water_activity_25: f64,
+    /// The required water activity at 313.15 K. Dimensionless.
+    pub required_water_activity_40: f64,
+    /// The COMPSALT Vdelta of CaSO4_A. m**3/mol.
+    pub anhydrite_lumped_volume: MolarVolume,
+    /// The COMPSALT Vdelta of CaSO4_G. m**3/mol.
+    pub gypsum_lumped_volume: MolarVolume,
+    /// The anhydrite logarithmic pressure correction. Dimensionless.
+    pub anhydrite_log_ksp_pressure_correction: f64,
+    /// The gypsum logarithmic pressure correction. Dimensionless.
+    pub gypsum_log_ksp_pressure_correction: f64,
+    /// The crystallographic transition volume. m**3/mol.
+    pub crystallographic_transition_volume: MolarVolume,
+    /// The COMPSALT transition volume. m**3/mol.
+    pub compsalt_transition_volume: MolarVolume,
+    /// The COMPSALT minus crystallographic transition volume. m**3/mol.
+    pub transition_volume_difference: MolarVolume,
+    /// The COMPSALT over crystallographic transition volume. Dimensionless.
+    pub transition_volume_ratio: f64,
+    /// `ACCEPTED` or `REJECTED`, the class's fail-closed decision.
+    pub decision: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CalciumSulfatePhaseBoundaryQualificationResult {
+    const CALC_ID: &'static str = "eos.calcium_sulfate_phase_boundary_qualification";
+    const FIELDS: &'static [&'static str] = &[
+        "predicted_pure_water_transition",
+        "predicted_transition_at_pressure",
+        "required_water_activity_25",
+        "required_water_activity_40",
+        "anhydrite_lumped_volume",
+        "gypsum_lumped_volume",
+        "anhydrite_log_ksp_pressure_correction",
+        "gypsum_log_ksp_pressure_correction",
+        "crystallographic_transition_volume",
+        "compsalt_transition_volume",
+        "transition_volume_difference",
+        "transition_volume_ratio",
+        "decision",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.seawater_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SeawaterPhaseResult {
+    /// The solution density. kg/m**3.
+    pub density: MassDensity,
+    /// The molar volume in SI. m**3/mol.
+    pub molar_volume: MolarVolume,
+    /// `P v_m/(R T)`. Dimensionless.
+    pub z_factor: f64,
+    /// `(g - T g_T) M`. J/mol.
+    pub enthalpy: MolarEnergy,
+    /// `-T g_TT M`. J/(mol*K).
+    pub heat_capacity: MolarHeatCapacity,
+    /// The total Gibbs surface's adiabatic sound speed. m/s.
+    pub sound_speed: Velocity,
+    /// The class's region label: `aqueous` or `gas`.
+    pub phase: String,
+    /// The salinity the state was evaluated at. Dimensionless.
+    pub salinity: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SeawaterPhaseResult {
+    const CALC_ID: &'static str = "eos.seawater_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "density",
+        "molar_volume",
+        "z_factor",
+        "enthalpy",
+        "heat_capacity",
+        "sound_speed",
+        "phase",
+        "salinity",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.brine_salinity_correction`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BrineSalinityCorrectionResult {
+    /// Brine density over fresh-water density. Dimensionless.
+    pub density_ratio: f64,
+    /// Brine viscosity over fresh-water viscosity. Dimensionless.
+    pub viscosity_ratio: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BrineSalinityCorrectionResult {
+    const CALC_ID: &'static str = "eos.brine_salinity_correction";
+    const FIELDS: &'static [&'static str] = &["density_ratio", "viscosity_ratio", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.brine_mass_fraction`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BrineMassFractionResult {
+    /// NaCl mass fraction, kg/kg solution. Dimensionless.
+    pub mass_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BrineMassFractionResult {
+    const CALC_ID: &'static str = "eos.brine_mass_fraction";
+    const FIELDS: &'static [&'static str] = &["mass_fraction", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

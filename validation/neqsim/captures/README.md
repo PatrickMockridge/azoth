@@ -97,6 +97,43 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TwuCoonProbe > captures/twu_coon_probe.tsv
 ```
 
+## The water and brine families
+
+**`SeawaterPropertiesProbe`, `CoolingWaterTransportProbe`, `BrineSalinityCorrectionProbe`,
+`SystemSeawaterProbe`, `CalciumSulfateProbe` and `AddIonScaleSaturationProbe` are the tier-2
+water rows.** The first three print the published IAPWS and Batzle-Wang checks and their
+refusals; `SystemSeawaterProbe` prints the nine-state independent-implementation grid, the
+default fluid, a `setSalinity(20)` re-init and the invalid states; `CalciumSulfateProbe`
+prints every getter of the COMPSALT gypsum/anhydrite qualification, whose atmospheric answer
+is `REJECTED` on its own evidence envelope; and `AddIonScaleSaturationProbe` prints the
+`COMPSALT` column names and the table `AddIonToScaleSaturation` returns.
+
+**The AddIon capture is the measurement behind a refusal.** The class reads `Ksp-water` ..
+`Ksp-water5`; the H2 table's columns are `KSPWATER` .. `KSPWATER5`, the `SQLException` is
+swallowed by the outer `catch`, and both the no-MEG and MEG rows come back with a
+header-only table and the Fe++ moles unchanged. The port does not repair that.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar SeawaterPropertiesProbe.java \
+  CoolingWaterTransportProbe.java BrineSalinityCorrectionProbe.java SystemSeawaterProbe.java \
+  CalciumSulfateProbe.java AddIonScaleSaturationProbe.java
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar SeawaterPropertiesProbe \
+  > captures/seawater_properties_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CoolingWaterTransportProbe \
+  > captures/cooling_water_transport_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar BrineSalinityCorrectionProbe \
+  > captures/brine_salinity_correction_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar SystemSeawaterProbe \
+  > captures/system_seawater_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CalciumSulfateProbe \
+  > captures/calcium_sulfate_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar AddIonScaleSaturationProbe \
+  > captures/add_ion_scale_saturation_probe.tsv
+```
+
+## Transport and surface tension
+
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
 argument it prints the default pair - Parachor for gas/oil and gas/aqueous, Firozabadi-Ramley
 for liquid/liquid - and calls both calculators directly on the same states. The `solvers`
