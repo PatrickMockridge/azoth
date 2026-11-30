@@ -47,7 +47,7 @@ pub fn refinery_viscosity_blend(
     let mut minimum = f64::INFINITY;
     let mut maximum = f64::NEG_INFINITY;
     for (index, (weight, source)) in weights.iter().zip(sources).enumerate() {
-        if !(*weight > 0.0) {
+        if *weight <= 0.0 {
             source_numbers.push(RefinerySourceBlendingNumber {
                 source_index: index as f64,
                 blending_number: None,

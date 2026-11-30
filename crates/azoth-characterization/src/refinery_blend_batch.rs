@@ -38,7 +38,7 @@ pub fn refinery_blend_batch(
     unit_cost_per_mass: Option<f64>,
 ) -> Result<RefineryBlendBatchResult> {
     let total = total_mass.value;
-    if !total.is_finite() || !(total > 0.0) {
+    if !total.is_finite() || total <= 0.0 {
         return Err(AzothError::invalid_input(
             "total_mass",
             "the total blend mass must be finite and positive",
@@ -71,7 +71,7 @@ pub fn refinery_blend_batch(
             ));
         }
     }
-    if !(fraction_sum > 0.0) || (fraction_sum - 1.0).abs() > FRACTION_CLOSURE_TOLERANCE {
+    if fraction_sum <= 0.0 || (fraction_sum - 1.0).abs() > FRACTION_CLOSURE_TOLERANCE {
         return Err(AzothError::invalid_input(
             "sources",
             "source mass fractions must sum to one",

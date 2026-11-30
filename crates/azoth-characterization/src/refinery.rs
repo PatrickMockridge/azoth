@@ -38,7 +38,7 @@ pub(crate) fn require_non_negative(value: f64, field: impl Into<String>) -> Resu
 
 /// A finite, strictly positive value.
 pub(crate) fn require_positive(value: f64, field: impl Into<String>) -> Result<()> {
-    if !value.is_finite() || !(value > 0.0) {
+    if !value.is_finite() || value <= 0.0 {
         return Err(AzothError::invalid_input(
             field,
             format!("{value} must be finite and positive"),
@@ -77,7 +77,7 @@ pub(crate) fn normalised_masses(masses: &[f64]) -> Result<(f64, Vec<f64>)> {
             ));
         }
     }
-    if !(total > 0.0) {
+    if total <= 0.0 {
         return Err(AzothError::invalid_input(
             "sources",
             "the blend must contain positive source mass",
@@ -89,7 +89,7 @@ pub(crate) fn normalised_masses(masses: &[f64]) -> Result<(f64, Vec<f64>)> {
 /// `RefineryViscosityBlend.calculateViscosityBlendingNumber`, taking SI.
 pub(crate) fn viscosity_blending_number(viscosity: DiffusionCoefficient) -> Result<f64> {
     let cst = viscosity.value * CST_PER_SI;
-    if !viscosity.value.is_finite() || !(cst > MINIMUM_KINEMATIC_VISCOSITY_CST) {
+    if !viscosity.value.is_finite() || cst <= MINIMUM_KINEMATIC_VISCOSITY_CST {
         return Err(AzothError::invalid_input(
             "kinematic_viscosity",
             "kinematic viscosity must be finite and greater than 0.2 cSt",
@@ -115,7 +115,7 @@ pub(crate) fn kinematic_viscosity(number: f64) -> Result<DiffusionCoefficient> {
     }
     let cst =
         ((number - REFUTAS_OFFSET) / REFUTAS_SCALE).exp().exp() - REFUTAS_VISCOSITY_OFFSET_CST;
-    if !cst.is_finite() || !(cst > MINIMUM_KINEMATIC_VISCOSITY_CST) {
+    if !cst.is_finite() || cst <= MINIMUM_KINEMATIC_VISCOSITY_CST {
         return Err(AzothError::invalid_input(
             "kinematic_viscosity",
             "the calculated kinematic viscosity must be finite and greater than 0.2 cSt",
@@ -131,7 +131,7 @@ pub(crate) fn kinematic_viscosity(number: f64) -> Result<DiffusionCoefficient> {
 pub(crate) fn blend_specific_gravity(weights: &[f64], gravities: &[f64]) -> Result<f64> {
     let mut additive_volume = 0.0;
     for (index, (weight, gravity)) in weights.iter().zip(gravities).enumerate() {
-        if !(*weight > 0.0) {
+        if *weight <= 0.0 {
             continue;
         }
         require_positive(*gravity, format!("sources[{index}].specific_gravity"))?;
@@ -209,7 +209,7 @@ pub(crate) fn validate_binary_bounds(
     require_mass_fraction(maximum_nitrogen, "maximum_nitrogen_mass_fraction")?;
     if !minimum_viscosity.value.is_finite()
         || !maximum_viscosity.value.is_finite()
-        || !(minimum_viscosity.value > MINIMUM_KINEMATIC_VISCOSITY_CST / CST_PER_SI)
+        || minimum_viscosity.value <= MINIMUM_KINEMATIC_VISCOSITY_CST / CST_PER_SI
         || maximum_viscosity.value < minimum_viscosity.value
     {
         return Err(AzothError::invalid_input(

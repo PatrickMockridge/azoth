@@ -73,9 +73,7 @@ pub fn refinery_binary_blend_plan(
             require_non_negative(second_cost, "second_source_cost_per_mass")?;
             let fraction = if first_cost < second_cost {
                 envelope.maximum
-            } else if first_cost > second_cost {
-                envelope.minimum
-            } else if envelope.minimum == envelope.maximum {
+            } else if first_cost > second_cost || envelope.minimum == envelope.maximum {
                 envelope.minimum
             } else {
                 return Err(AzothError::invalid_input(

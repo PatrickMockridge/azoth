@@ -97,8 +97,12 @@ fn solve(matrix: &[Vec<f64>], rhs: &[f64]) -> Option<Vec<f64>> {
         a.swap(column, pivot);
         for row in (column + 1)..n {
             let factor = a[row][column] / a[column][column];
-            for k in column..=n {
-                a[row][k] -= factor * a[column][k];
+            // The pivot row and the row being eliminated are disjoint, so one split borrow
+            // is enough and no index arithmetic is needed.
+            let (before, after) = a.split_at_mut(row);
+            let pivot_row = &before[column][column..=n];
+            for (target, source) in after[0][column..=n].iter_mut().zip(pivot_row) {
+                *target -= factor * source;
             }
         }
     }

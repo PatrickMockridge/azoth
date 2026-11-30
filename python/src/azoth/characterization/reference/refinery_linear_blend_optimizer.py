@@ -8,9 +8,8 @@ Mirrors ``crates/azoth-characterization/src/refinery_linear_blend_optimizer.rs``
 
 from __future__ import annotations
 
-import itertools
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from typing import Any
 
 from azoth import _models_gen
@@ -103,6 +102,21 @@ def _objective(costs: Sequence[float], point: Sequence[float]) -> float:
 
 def _same_point(one: Sequence[float], other: Sequence[float]) -> bool:
     return all(abs(a - b) <= PROPERTY_TOLERANCE for a, b in zip(one, other, strict=True))
+
+
+def _active_subsets(row_count: int, n: int) -> Iterator[list[int]]:
+    """Every `n`-row subset in **bitmask order**, the order the Rust loop makes.
+
+    `itertools.combinations` enumerates lexicographically by position, which is a
+    different order: on a degenerate face the first optimal subset it reaches can be a
+    different vertex from the first the port visits, and the two then disagree about the
+    fractions of an optimum that is not unique. Both implementations must break the tie
+    the same way.
+    """
+    for mask in range(1 << row_count):
+        if mask.bit_count() != n:
+            continue
+        yield [bit for bit in range(row_count) if mask & (1 << bit)]
 
 
 def refinery_linear_blend_optimizer(
@@ -198,7 +212,7 @@ def refinery_linear_blend_optimizer(
 
     best = math.inf
     best_point: list[float] | None = None
-    for active in itertools.combinations(range(len(rows)), n):
+    for active in _active_subsets(len(rows), n):
         point = _vertex(rows, active, n)
         if point is None:
             continue
@@ -212,7 +226,7 @@ def refinery_linear_blend_optimizer(
         )
 
     optimal: list[list[float]] = []
-    for active in itertools.combinations(range(len(rows)), n):
+    for active in _active_subsets(len(rows), n):
         point = _vertex(rows, active, n)
         if point is None:
             continue

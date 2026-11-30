@@ -50,7 +50,7 @@ pub fn refinery_assay_blend(sources: &[RefineryBlendSource]) -> Result<RefineryA
     let mut sulfur_total = 0.0;
     let mut nitrogen_total = 0.0;
     for (index, (weight, source)) in weights.iter().zip(sources).enumerate() {
-        if !(*weight > 0.0) {
+        if *weight <= 0.0 {
             continue;
         }
         match (source.sulfur_mass_fraction, source.nitrogen_mass_fraction) {

@@ -219,7 +219,7 @@ pub fn assay_mass_fractions(
     let mut bulk_sulfur = Some(0.0);
     let mut bulk_nitrogen = Some(0.0);
     for (index, (mass, cut)) in mass_fraction.iter().zip(cuts).enumerate() {
-        if !(*mass > 0.0) {
+        if *mass <= 0.0 {
             continue;
         }
         match (cut.sulfur_mass_fraction, cut.nitrogen_mass_fraction) {
