@@ -896,6 +896,18 @@ def test_a_generated_file_asks_its_own_generator_and_no_other() -> None:
     assert "gen_python_bridge.py --check" not in joined
 
 
+def test_a_generated_rust_file_asks_its_own_generator_and_no_other() -> None:
+    """`provenance_gen.rs` is `gen_registry`'s output, not a `crates/` source.
+
+    Recognised only by its directory it asked every generator - most of the commit lane's
+    budget for one regenerated line, which is how a mirror fix that hashed a changed source
+    found its lane over time.
+    """
+    joined = " ".join(commands_for(["crates/azoth-core/src/provenance_gen.rs"]))
+    assert "gen_registry.py --check" in joined
+    assert "gen_models.py --check" not in joined
+
+
 def test_a_reference_module_asks_only_the_provenance_generator() -> None:
     joined = " ".join(commands_for(["python/src/azoth/eos/reference/ge_nrtl_phase.py"]))
     assert "gen_registry.py --check" in joined
