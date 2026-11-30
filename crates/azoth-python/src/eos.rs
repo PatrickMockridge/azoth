@@ -796,7 +796,7 @@ pub fn ge_uniquac_phase(
         names,
         references,
     };
-    azoth_eos::ge_uniquac_phase::ge_uniquac_phase(&params, T, P, &x, &aij)
+    azoth_eos::ge_uniquac_phase::ge_uniquac_phase(&params, T, P, &x, &aij, None)
         .map(|res| PyGeUniquacPhaseResult::from(&res))
         .map_err(|e| to_pyerr(py, e))
 }

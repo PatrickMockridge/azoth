@@ -34,6 +34,7 @@ def ge_uniquac_phase(
     P: Q,
     x: Sequence[float],
     aij: Sequence[Sequence[Q]],
+    variant: str | None = None,
 ) -> GeUniquacPhaseResult:
     """The fugacity coefficients of a liquid whose non-ideality is UNIQUAC's.
 
@@ -74,6 +75,11 @@ def ge_uniquac_phase(
         >>> round(r.gamma[0], 12)
         1.218544184873
     """
+    # `PhaseGEUniquacmodifiedHV`'s constructor throws `UnsupportedOperationException`; the
+    # port's refusal carries the same sentence rather than a plausible number.
+    if variant == "modified_hv":
+        raise InvalidInputError("variant", "Modified-HV UNIQUAC is not implemented.")
+
     spec = _models_gen.model(MODEL_ID)
     checks = checks_for(spec)
     warnings: list[Warning] = []

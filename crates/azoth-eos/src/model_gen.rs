@@ -36,9 +36,13 @@
 //!   - specs/models/eos/ge_nrtl_flash.toml
 //!   - specs/models/eos/ge_nrtl_phase.toml
 //!   - specs/models/eos/ge_unifac_phase.toml
+//!   - specs/models/eos/ge_unifac_psrk_phase.toml
+//!   - specs/models/eos/ge_unifac_umrpru_phase.toml
 //!   - specs/models/eos/ge_uniquac_phase.toml
 //!   - specs/models/eos/ge_van_laar_acid_phase.toml
 //!   - specs/models/eos/ge_wilson_phase.toml
+//!   - specs/models/eos/genrtl_modified_activity_coefficients.toml
+//!   - specs/models/eos/genrtl_modified_phase.toml
 //!   - specs/models/eos/gerg2008_phase.toml
 //!   - specs/models/eos/gt_surface_tension.toml
 //!   - specs/models/eos/gt_surface_tension_simple.toml
@@ -7599,6 +7603,25 @@ static GE_FLASH_CASES: &[TestCase] = &[
         records: &[],
         expected_records: &[],
     },
+    TestCase {
+        id: "unifac_psrk_methanol_water_single_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 298.15), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["methanol", "water"])],
+        strings: &[("liquid_model", "unifac_psrk"), ("cubic", "srk")],
+        vectors: &[("z", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[("x", &[0.5, 0.5])],
+        expected_strings: &[("phase", "all_liquid")],
+        records: &[],
+        expected_records: &[],
+    },
 ];
 
 static GE_FLASH_INNER: ModelAlgorithm = ModelAlgorithm {
@@ -8162,6 +8185,136 @@ pub static GE_UNIFAC_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: GE_UNIFAC_PHASE_CASES,
 };
 
+static GE_UNIFAC_PSRK_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static GE_UNIFAC_PSRK_PHASE_CASES: &[TestCase] = &[TestCase {
+    id: "methanol_water_equimolar_at_298_15_k",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-09,
+    numbers: &[("T", 298.15), ("P", 100000.0)],
+    flags: &[],
+    lists: &[("components", &["methanol", "water"])],
+    strings: &[],
+    vectors: &[("x", &[0.5, 0.5])],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[
+        ("ln_gamma", &[0.109465434560284, 0.18285472222380844]),
+        ("gamma", &[1.1156815062468024, 1.200639969105366]),
+    ],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `eos.ge_unifac_psrk_phase`.
+pub static GE_UNIFAC_PSRK_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ge_unifac_psrk_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: GE_UNIFAC_PSRK_PHASE_CHECKS,
+    cases: GE_UNIFAC_PSRK_PHASE_CASES,
+};
+
+static GE_UNIFAC_UMRPRU_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static GE_UNIFAC_UMRPRU_PHASE_CASES: &[TestCase] = &[TestCase {
+    id: "methanol_water_umr_at_the_reference_temperature",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-09,
+    numbers: &[("T", 298.15), ("P", 100000.0)],
+    flags: &[],
+    lists: &[("components", &["methanol", "water"])],
+    strings: &[("parameters", "umr")],
+    vectors: &[("x", &[0.5, 0.5])],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[
+        ("ln_gamma", &[0.1301457842119748, 0.21058484854616538]),
+        ("gamma", &[1.138994418625428, 1.23439978580613]),
+    ],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `eos.ge_unifac_umrpru_phase`.
+pub static GE_UNIFAC_UMRPRU_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ge_unifac_umrpru_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: GE_UNIFAC_UMRPRU_PHASE_CHECKS,
+    cases: GE_UNIFAC_UMRPRU_PHASE_CASES,
+};
+
 static GE_UNIQUAC_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -8588,6 +8741,189 @@ pub static GE_WILSON_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: GE_WILSON_PHASE_CHECKS,
     cases: GE_WILSON_PHASE_CASES,
+};
+
+static GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute temperature; zero and below are not states",
+    },
+}];
+
+static GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS_CASES: &[TestCase] = &[
+    TestCase {
+        id: "huron_vidal_water_ethanol",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[("components", &["water", "ethanol"])],
+        strings: &[("rule", "huron_vidal")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[
+            ("ln_gamma", &[0.7037598649120568, 0.5099361951072947]),
+            ("gamma", &[2.0213383972649903, 1.6651849446095515]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "huron_vidal_co2_water",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 350.0)],
+        flags: &[],
+        lists: &[("components", &["CO2", "water"])],
+        strings: &[("rule", "huron_vidal")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[
+            ("ln_gamma", &[1.3117413880259408, 0.8943368257405854]),
+            ("gamma", &[3.712633221358305, 2.445713317412909]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "wong_sandler_co2_water",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 350.0)],
+        flags: &[],
+        lists: &[("components", &["CO2", "water"])],
+        strings: &[("rule", "wong_sandler")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[
+            ("ln_gamma", &[2.9589427251536327, 2.2321445185372717]),
+            ("gamma", &[19.27757927750639, 9.319831214835041]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.genrtl_modified_activity_coefficients`.
+pub static GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS_SPEC: ModelSpec = ModelSpec {
+    id: "eos.genrtl_modified_activity_coefficients",
+    kind: "direct",
+    algorithm: None,
+    checks: GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS_CHECKS,
+    cases: GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS_CASES,
+};
+
+static GENRTL_MODIFIED_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static GENRTL_MODIFIED_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "huron_vidal_water_ethanol",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "ethanol"])],
+        strings: &[("rule", "huron_vidal")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[
+            ("ln_gamma", &[0.7037598649120568, 0.5099361951072947]),
+            ("gamma", &[2.0213383972649903, 1.6651849446095515]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "wong_sandler_co2_water",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 350.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["CO2", "water"])],
+        strings: &[("rule", "wong_sandler")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[
+            ("ln_gamma", &[2.9589427251536327, 2.2321445185372717]),
+            ("gamma", &[19.27757927750639, 9.319831214835041]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.genrtl_modified_phase`.
+pub static GENRTL_MODIFIED_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.genrtl_modified_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: GENRTL_MODIFIED_PHASE_CHECKS,
+    cases: GENRTL_MODIFIED_PHASE_CASES,
 };
 
 static GERG2008_PHASE_CHECKS: &[SpecCheck] = &[
@@ -30978,9 +31314,13 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &GE_NRTL_FLASH_SPEC,
     &GE_NRTL_PHASE_SPEC,
     &GE_UNIFAC_PHASE_SPEC,
+    &GE_UNIFAC_PSRK_PHASE_SPEC,
+    &GE_UNIFAC_UMRPRU_PHASE_SPEC,
     &GE_UNIQUAC_PHASE_SPEC,
     &GE_VAN_LAAR_ACID_PHASE_SPEC,
     &GE_WILSON_PHASE_SPEC,
+    &GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS_SPEC,
+    &GENRTL_MODIFIED_PHASE_SPEC,
     &GERG2008_PHASE_SPEC,
     &GT_SURFACE_TENSION_SPEC,
     &GT_SURFACE_TENSION_SIMPLE_SPEC,

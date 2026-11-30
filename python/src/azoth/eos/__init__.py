@@ -122,10 +122,14 @@ from azoth.core.result import (
     FurstElectrolytePhaseResult,
     GeFlashResult,
     GeNrtlFlashResult,
+    GenrtlModifiedActivityCoefficientsResult,
+    GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
     Gerg2008PhaseResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
+    GeUnifacPsrkPhaseResult,
+    GeUnifacUmrpruPhaseResult,
     GeUniquacPhaseResult,
     GeVanLaarAcidPhaseResult,
     GeWilsonPhaseResult,
@@ -351,9 +355,13 @@ __all__ = [
     "ge_nrtl_flash",
     "ge_nrtl_phase",
     "ge_unifac_phase",
+    "ge_unifac_psrk_phase",
+    "ge_unifac_umrpru_phase",
     "ge_uniquac_phase",
     "ge_van_laar_acid_phase",
     "ge_wilson_phase",
+    "genrtl_modified_activity_coefficients",
+    "genrtl_modified_phase",
     "gerg2008_phase",
     "gerg_water_alpha",
     "hayduk_minhas_diffusivity",
@@ -533,6 +541,10 @@ _GE_UNIQUAC_PHASE = "eos.ge_uniquac_phase"
 _GE_VAN_LAAR_ACID_PHASE = "eos.ge_van_laar_acid_phase"
 _GE_WILSON_PHASE = "eos.ge_wilson_phase"
 _GE_NRTL_PHASE = "eos.ge_nrtl_phase"
+_GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS = "eos.genrtl_modified_activity_coefficients"
+_GENRTL_MODIFIED_PHASE = "eos.genrtl_modified_phase"
+_GE_UNIFAC_PSRK_PHASE = "eos.ge_unifac_psrk_phase"
+_GE_UNIFAC_UMRPRU_PHASE = "eos.ge_unifac_umrpru_phase"
 _GERG2008_PHASE = "eos.gerg2008_phase"
 _CDFT_SURFACE_TENSION = "eos.cdft_surface_tension"
 _GT_SURFACE_TENSION = "eos.gt_surface_tension"
@@ -4466,6 +4478,7 @@ def ge_uniquac_phase(
     P: Q,
     x: Sequence[float],
     aij: Sequence[Sequence[Q]] | None = None,
+    variant: str | None = None,
     *,
     card: keycard.Keycard | None = None,
 ) -> GeUniquacPhaseResult:
@@ -4494,6 +4507,7 @@ def ge_uniquac_phase(
         P=P,
         x=x,
         aij=keycard.coefficient_value(_GE_UNIQUAC_PHASE, "aij", aij, card=card),
+        variant=variant,
     )
 
 
@@ -6218,4 +6232,88 @@ def bukacek_water_dew_point(
     """
     return resolve(_BUKACEK_WATER_DEW_POINT)(  # type: ignore[no-any-return]
         water_mole_fraction=water_mole_fraction, pressure=pressure
+    )
+
+
+def genrtl_modified_activity_coefficients(
+    components: list[str],
+    rule: str,
+    T: Q,
+    x: list[float],
+) -> GenrtlModifiedActivityCoefficientsResult:
+    """The modified-NRTL activity coefficients of a GE-to-EOS mixing rule.
+
+    ``rule`` is ``huron_vidal`` or ``wong_sandler``; the component names resolve the
+    rule's matrices through the same databank function the mixing-rule flash uses.
+
+    See :func:`azoth.eos.reference.genrtl_modified_activity_coefficients`.
+    """
+    return resolve(_GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS)(  # type: ignore[no-any-return]
+        components=components,
+        rule=rule,
+        T=T,
+        x=x,
+    )
+
+
+def genrtl_modified_phase(
+    components: list[str],
+    rule: str,
+    T: Q,
+    P: Q,
+    x: list[float],
+) -> GenrtlModifiedPhaseResult:
+    """The fugacity coefficients of a liquid whose non-ideality is the modified NRTL.
+
+    ``rule`` is ``huron_vidal`` or ``wong_sandler``. The gamma is the activity model's;
+    the reference states and their composition are the shared GE phase's.
+
+    See :func:`azoth.eos.reference.genrtl_modified_phase`.
+    """
+    return resolve(_GENRTL_MODIFIED_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        rule=rule,
+        T=T,
+        P=P,
+        x=x,
+    )
+
+
+def ge_unifac_psrk_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+) -> GeUnifacPsrkPhaseResult:
+    """The fugacity coefficients of a liquid whose non-ideality is UNIFAC-PSRK's.
+
+    See :func:`azoth.eos.reference.ge_unifac_psrk_phase`.
+    """
+    return resolve(_GE_UNIFAC_PSRK_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        x=x,
+    )
+
+
+def ge_unifac_umrpru_phase(
+    components: list[str],
+    parameters: str,
+    T: Q,
+    P: Q,
+    x: list[float],
+) -> GeUnifacUmrpruPhaseResult:
+    """The fugacity coefficients of a liquid whose non-ideality is UNIFAC-UMR-PRU's.
+
+    ``parameters`` is ``umr``, ``umrmc`` or ``umrcpa``.
+
+    See :func:`azoth.eos.reference.ge_unifac_umrpru_phase`.
+    """
+    return resolve(_GE_UNIFAC_UMRPRU_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        parameters=parameters,
+        T=T,
+        P=P,
+        x=x,
     )

@@ -44,9 +44,19 @@ pub fn ge_uniquac_phase(
     P: f64,
     x: &[f64],
     aij: &[Vec<f64>],
+    variant: Option<&str>,
 ) -> Result<GeUniquacPhaseResult> {
     let spec = &model_gen::GE_UNIQUAC_PHASE_SPEC;
     let mut warnings = Vec::new();
+
+    // `PhaseGEUniquacmodifiedHV`'s constructor throws `UnsupportedOperationException`; the
+    // port's refusal carries the same sentence rather than a plausible number.
+    if variant == Some("modified_hv") {
+        return Err(AzothError::invalid_input(
+            "variant",
+            "Modified-HV UNIQUAC is not implemented.",
+        ));
+    }
 
     apply_checks(
         spec.input_checks(),

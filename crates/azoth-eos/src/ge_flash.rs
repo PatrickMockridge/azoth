@@ -32,6 +32,7 @@ use crate::flash_iteration::{
 };
 use crate::ge_nrtl_phase::ge_nrtl_phase;
 use crate::ge_unifac_phase::ge_unifac_phase;
+use crate::ge_unifac_psrk_phase::ge_unifac_psrk_phase;
 use crate::ge_van_laar_acid_phase::ge_van_laar_acid_phase;
 use crate::ge_wilson_phase::ge_wilson_phase;
 use crate::mixture::{Mixture, RootSide, wilson_k};
@@ -56,6 +57,8 @@ pub enum LiquidModel {
     /// `eos.ge_wilson_phase`, whose Wilson correlation reads the cubic's critical
     /// properties as well as the databank's `lambda`.
     Wilson,
+    /// `eos.ge_unifac_psrk_phase` - `SystemUNIFACpsrk`'s liquid.
+    UnifacPsrk,
     /// `eos.ge_van_laar_acid_phase` - the one NeqSim's direct gamma-phi route is reachable
     /// through.
     VanLaarAcid,
@@ -72,11 +75,13 @@ impl LiquidModel {
             "nrtl" => Ok(Self::Nrtl),
             "unifac" => Ok(Self::Unifac),
             "wilson" => Ok(Self::Wilson),
+            "unifac_psrk" => Ok(Self::UnifacPsrk),
             "van_laar_acid" => Ok(Self::VanLaarAcid),
             other => Err(AzothError::invalid_input(
                 "liquid_model",
                 format!(
-                    "`{other}` is not an activity-coefficient phase this library carries;                      the four are nrtl, unifac, wilson and van_laar_acid"
+                    "`{other}` is not an activity-coefficient phase this library carries; \
+                     the five are nrtl, unifac, wilson, unifac_psrk and van_laar_acid"
                 ),
             )),
         }
@@ -132,6 +137,12 @@ pub fn ge_flash(
             let params = ge_wilson_phase_parameters(names, None)?;
             let mut liquid =
                 |x: &[f64]| Ok(ge_wilson_phase(&params, mixture, T.value, P.value, x)?.ln_phi);
+            ge_flash_with(&mut liquid, mixture, T, P, z)
+        }
+        LiquidModel::UnifacPsrk => {
+            let components: Vec<String> = names.iter().map(|name| (*name).to_owned()).collect();
+            let mut liquid =
+                |x: &[f64]| Ok(ge_unifac_psrk_phase(&components, T.value, P.value, x)?.ln_phi);
             ge_flash_with(&mut liquid, mixture, T, P, z)
         }
         LiquidModel::VanLaarAcid => {

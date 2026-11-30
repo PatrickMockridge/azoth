@@ -193,11 +193,14 @@ from azoth.core.result import (
     GeFlashResult,
     GeneralizedMaterialBalanceResult,
     GeNrtlFlashResult,
+    GenrtlModifiedActivityCoefficientsResult,
+    GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
     Gerg2008PhaseResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
-    GeUniquacPhaseResult,
+    GeUnifacPsrkPhaseResult,
+    GeUnifacUmrpruPhaseResult,
     GeVanLaarAcidPhaseResult,
     GeWilsonPhaseResult,
     GibbsReactorResult,
@@ -619,7 +622,6 @@ from azoth.eos.components import (
     BwrsCoefficients,
     GeNrtlPhaseParameters,
     GeUnifacPhaseParameters,
-    GeUniquacPhaseParameters,
     GeVanLaarAcidPhaseParameters,
     GeWilsonPhaseParameters,
     NrtlParameters,
@@ -765,10 +767,13 @@ __all__ = [
     "ge_nrtl_flash",
     "ge_nrtl_phase",
     "ge_unifac_phase",
-    "ge_uniquac_phase",
+    "ge_unifac_psrk_phase",
+    "ge_unifac_umrpru_phase",
     "ge_van_laar_acid_phase",
     "ge_wilson_phase",
     "generalized_material_balance",
+    "genrtl_modified_activity_coefficients",
+    "genrtl_modified_phase",
     "gerg2008_phase",
     "gerg_water_alpha",
     "gibbs_reactor",
@@ -2832,28 +2837,37 @@ def ge_unifac_phase(params: GeUnifacPhaseParameters, T: Q, P: Q, x: Sequence[flo
     )
 
 
-def ge_uniquac_phase(params: GeUniquacPhaseParameters, T: Q, P: Q, x: Sequence[float], aij: Sequence[Sequence[Q]]) -> GeUniquacPhaseResult:
-    """``eos.ge_uniquac_phase``, computed in Rust."""
-    spec = _models_gen.model("eos.ge_uniquac_phase")
-    result = _core.ge_uniquac_phase(
-        list(params.r),
-        list(params.q),
-        list(params.names),
-        list(params.reference_kind),
-        list(params.antoine_type),
-        list(params.antoine_coefficients),
-        list(params.antoine_tc),
-        list(params.antoine_pc),
-        list(params.henry_h0),
-        list(params.henry_h1),
-        list(params.henry_h2),
-        list(params.henry_h3),
+def ge_unifac_psrk_phase(components: list[str], T: Q, P: Q, x: list[float]) -> GeUnifacPsrkPhaseResult:
+    """``eos.ge_unifac_psrk_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.ge_unifac_psrk_phase")
+    result = _core.ge_unifac_psrk_phase(
+        list(components),
         input_to_si(spec, "T", T),
         input_to_si(spec, "P", P),
         list(x),
-        [[input_to_si(spec, "aij", v) for v in row] for row in aij],
     )
-    return GeUniquacPhaseResult(
+    return GeUnifacPsrkPhaseResult(
+        gamma=tuple(result.gamma),
+        ln_gamma=tuple(result.ln_gamma),
+        ln_phi=tuple(result.ln_phi),
+        p_sat=tuple(from_si(q.magnitude_si, q.unit) for q in result.p_sat),
+        henry=tuple(from_si(q.magnitude_si, q.unit) for q in result.henry),
+        gamma_inf=tuple(result.gamma_inf),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ge_unifac_umrpru_phase(components: list[str], parameters: str, T: Q, P: Q, x: list[float]) -> GeUnifacUmrpruPhaseResult:
+    """``eos.ge_unifac_umrpru_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.ge_unifac_umrpru_phase")
+    result = _core.ge_unifac_umrpru_phase(
+        list(components),
+        parameters,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+    )
+    return GeUnifacUmrpruPhaseResult(
         gamma=tuple(result.gamma),
         ln_gamma=tuple(result.ln_gamma),
         ln_phi=tuple(result.ln_phi),
@@ -2915,6 +2929,43 @@ def ge_wilson_phase(params: GeWilsonPhaseParameters, mixture: Mixture, T: Q, P: 
         [list(c.alpha_params) for c in mixture.components],
     )
     return GeWilsonPhaseResult(
+        gamma=tuple(result.gamma),
+        ln_gamma=tuple(result.ln_gamma),
+        ln_phi=tuple(result.ln_phi),
+        p_sat=tuple(from_si(q.magnitude_si, q.unit) for q in result.p_sat),
+        henry=tuple(from_si(q.magnitude_si, q.unit) for q in result.henry),
+        gamma_inf=tuple(result.gamma_inf),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def genrtl_modified_activity_coefficients(components: list[str], rule: str, T: Q, x: list[float]) -> GenrtlModifiedActivityCoefficientsResult:
+    """``eos.genrtl_modified_activity_coefficients``, computed in Rust."""
+    spec = _models_gen.model("eos.genrtl_modified_activity_coefficients")
+    result = _core.genrtl_modified_activity_coefficients(
+        list(components),
+        rule,
+        input_to_si(spec, "T", T),
+        list(x),
+    )
+    return GenrtlModifiedActivityCoefficientsResult(
+        gamma=tuple(result.gamma),
+        ln_gamma=tuple(result.ln_gamma),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def genrtl_modified_phase(components: list[str], rule: str, T: Q, P: Q, x: list[float]) -> GenrtlModifiedPhaseResult:
+    """``eos.genrtl_modified_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.genrtl_modified_phase")
+    result = _core.genrtl_modified_phase(
+        list(components),
+        rule,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+    )
+    return GenrtlModifiedPhaseResult(
         gamma=tuple(result.gamma),
         ln_gamma=tuple(result.ln_gamma),
         ln_phi=tuple(result.ln_phi),

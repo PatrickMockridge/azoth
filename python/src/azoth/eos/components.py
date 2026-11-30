@@ -2301,6 +2301,81 @@ def huron_vidal_parameters(names: tuple[str, ...], *, eos: str = "srk") -> Huron
     )
 
 
+@dataclass(frozen=True, slots=True)
+class WongSandlerParameters:
+    """The resolved Wong-Sandler parameters for a mixture, each matrix flattened row-major."""
+
+    #: The interaction matrix the rule's `b_mix` reads, from `KIJWSunifac`.
+    kij: tuple[float, ...]
+    #: The fitted NRTL energy `Dij` in kelvin. Directional.
+    hv_gij: tuple[float, ...]
+    #: The fitted temperature coefficient `DijT`. Directional.
+    hv_gij_t: tuple[float, ...]
+    #: The fitted non-randomness `alpha`. Symmetric.
+    hv_alpha: tuple[float, ...]
+    #: One flag per interaction: `true` where `WSTYPE` says `WS`.
+    hv_pairs: tuple[bool, ...]
+
+
+def wong_sandler_parameters(names: tuple[str, ...]) -> WongSandlerParameters:
+    """The Wong-Sandler matrices for a list of components, by index.
+
+    Mirrors ``crates/azoth-eos/src/databank.rs``'s resolver: ``WSTYPE`` selects the pairs,
+    ``KIJWSunifac`` is the interaction and ``WSGIJT``/``WSGJIT`` the temperature
+    coefficient. ``KIJWS`` is not read, because NeqSim overwrites it from `KIJWSunifac` on
+    the next line.
+    """
+    resolved = tuple(name.strip().lower() for name in names)
+    n = len(resolved)
+    stored = _ws_rows(resolved)
+    kij = [0.0] * (n * n)
+    gij = [0.0] * (n * n)
+    gij_t = [0.0] * (n * n)
+    alpha = [0.0] * (n * n)
+    pairs = [False] * (n * n)
+    for i, a in enumerate(resolved):
+        for j in range(n):
+            at = i * n + j
+            row = stored.get((a, resolved[j]))
+            if row is None:
+                continue
+            pairs[at] = row["ws"]
+            alpha[at] = row["alpha"]
+            kij[at] = row["kij"]
+            gij[at] = row["gij"]
+            gij_t[at] = row["gijt"]
+    return WongSandlerParameters(
+        kij=tuple(kij),
+        hv_gij=tuple(gij),
+        hv_gij_t=tuple(gij_t),
+        hv_alpha=tuple(alpha),
+        hv_pairs=tuple(pairs),
+    )
+
+
+@cache
+def _ws_rows(names: tuple[str, ...]) -> dict[tuple[str, str], dict[str, Any]]:
+    """The Wong-Sandler columns, keyed by the ordered pair both ways round."""
+    wanted = set(names)
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in _rows(find(KIJ_CSV).read_text(encoding="utf-8")):
+        a, b = row["component_a"], row["component_b"]
+        if a not in wanted or b not in wanted:
+            continue
+        ws = row["wstype"].strip().upper() == "WS"
+        alpha = _absent_is_zero(row["hvalpha"])
+        kij = _absent_is_zero(row["kijwsunifac"])
+        # `WSGIJ` is not a column: NeqSim's WS rule reads `HVGIJ`/`HVGJI` for the energy
+        # and only `WSGIJT`/`WSGJIT` for the temperature coefficient.
+        forward = _absent_is_zero(row["hvgij"])
+        backward = _absent_is_zero(row["hvgji"])
+        forward_t = _absent_is_zero(row["wsgijt"])
+        backward_t = _absent_is_zero(row["wsgjit"])
+        out[(a, b)] = {"ws": ws, "alpha": alpha, "kij": kij, "gij": forward, "gijt": forward_t}
+        out[(b, a)] = {"ws": ws, "alpha": alpha, "kij": kij, "gij": backward, "gijt": backward_t}
+    return out
+
+
 @cache
 def _hv_rows(names: tuple[str, ...]) -> dict[tuple[str, str], dict[str, Any]]:
     """The Huron-Vidal columns, keyed by the ordered pair **both ways round**.

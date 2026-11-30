@@ -2252,6 +2252,62 @@ class GeUnifacPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class GeUnifacPsrkPhaseResult(_HasWarnings):
+    """Result of ``eos.ge_unifac_psrk_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.ge_unifac_psrk_phase"
+
+    #: each component's activity coefficient
+    gamma: tuple[float, ...]
+
+    #: the natural logarithm of each activity coefficient
+    ln_gamma: tuple[float, ...]
+
+    #: the natural logarithm of each component's fugacity coefficient
+    ln_phi: tuple[float, ...]
+
+    #: the pure-component saturation pressure, zero on the Henry arm.
+    p_sat: tuple[Q, ...]
+
+    #: the Henry coefficient each Henry arm read, zero on the solvent arm.
+    henry: tuple[Q, ...]
+
+    #: the infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    gamma_inf: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class GeUnifacUmrpruPhaseResult(_HasWarnings):
+    """Result of ``eos.ge_unifac_umrpru_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.ge_unifac_umrpru_phase"
+
+    #: each component's activity coefficient
+    gamma: tuple[float, ...]
+
+    #: the natural logarithm of each activity coefficient
+    ln_gamma: tuple[float, ...]
+
+    #: the natural logarithm of each component's fugacity coefficient
+    ln_phi: tuple[float, ...]
+
+    #: the pure-component saturation pressure, zero on the Henry arm.
+    p_sat: tuple[Q, ...]
+
+    #: the Henry coefficient each Henry arm read, zero on the solvent arm.
+    henry: tuple[Q, ...]
+
+    #: the infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    gamma_inf: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class GeUniquacPhaseResult(_HasWarnings):
     """Result of ``eos.ge_uniquac_phase``."""
 
@@ -2323,6 +2379,50 @@ class GeWilsonPhaseResult(_HasWarnings):
     henry: tuple[Q, ...]
 
     #: the infinite-dilution activity coefficient each component's Henry arm divided by, and **one where the arm does not divide by one**
+    gamma_inf: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class GenrtlModifiedActivityCoefficientsResult(_HasWarnings):
+    """Result of ``eos.genrtl_modified_activity_coefficients``."""
+
+    CALC_ID: ClassVar[str] = "eos.genrtl_modified_activity_coefficients"
+
+    #: each component's activity coefficient
+    gamma: tuple[float, ...]
+
+    #: the natural logarithm of each activity coefficient
+    ln_gamma: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class GenrtlModifiedPhaseResult(_HasWarnings):
+    """Result of ``eos.genrtl_modified_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.genrtl_modified_phase"
+
+    #: each component's activity coefficient
+    gamma: tuple[float, ...]
+
+    #: the natural logarithm of each activity coefficient
+    ln_gamma: tuple[float, ...]
+
+    #: the natural logarithm of each component's fugacity coefficient
+    ln_phi: tuple[float, ...]
+
+    #: the pure-component saturation pressure of each component, zero where the arm reads a Henry coefficient instead.
+    p_sat: tuple[Q, ...]
+
+    #: the Henry coefficient each Henry arm read, zero on the solvent arm.
+    henry: tuple[Q, ...]
+
+    #: the infinite-dilution activity coefficient each Henry arm divided by, one where the arm does not divide by one.
     gamma_inf: tuple[float, ...]
 
     #: Caveats.

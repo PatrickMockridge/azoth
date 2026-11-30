@@ -5342,6 +5342,156 @@ impl From<&azoth_eos::results::GeUnifacPhaseResult> for PyGeUnifacPhaseResult {
         }
     }
 }
+/// Result of `eos.ge_unifac_psrk_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "GeUnifacPsrkPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGeUnifacPsrkPhaseResult {
+    /// each component's activity coefficient
+    #[pyo3(get)]
+    pub gamma: Vec<f64>,
+    /// the natural logarithm of each activity coefficient
+    #[pyo3(get)]
+    pub ln_gamma: Vec<f64>,
+    /// the natural logarithm of each component's fugacity coefficient
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the pure-component saturation pressure, zero on the Henry arm.
+    #[pyo3(get)]
+    pub p_sat: Vec<PyQty>,
+    /// the Henry coefficient each Henry arm read, zero on the solvent arm.
+    #[pyo3(get)]
+    pub henry: Vec<PyQty>,
+    /// the infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    #[pyo3(get)]
+    pub gamma_inf: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGeUnifacPsrkPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "GeUnifacPsrkPhaseResult(gamma={:?}, ln_gamma={:?}, ln_phi={:?}, p_sat={:?}, henry={:?}, gamma_inf={:?}, {} warning(s))",
+            self.gamma,
+            self.ln_gamma,
+            self.ln_phi,
+            self.p_sat,
+            self.henry,
+            self.gamma_inf,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::GeUnifacPsrkPhaseResult> for PyGeUnifacPsrkPhaseResult {
+    fn from(r: &azoth_eos::results::GeUnifacPsrkPhaseResult) -> Self {
+        Self {
+            gamma: r.gamma.clone(),
+            ln_gamma: r.ln_gamma.clone(),
+            ln_phi: r.ln_phi.clone(),
+            p_sat: r
+                .p_sat
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            henry: r
+                .henry
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            gamma_inf: r.gamma_inf.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.ge_unifac_umrpru_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "GeUnifacUmrpruPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGeUnifacUmrpruPhaseResult {
+    /// each component's activity coefficient
+    #[pyo3(get)]
+    pub gamma: Vec<f64>,
+    /// the natural logarithm of each activity coefficient
+    #[pyo3(get)]
+    pub ln_gamma: Vec<f64>,
+    /// the natural logarithm of each component's fugacity coefficient
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the pure-component saturation pressure, zero on the Henry arm.
+    #[pyo3(get)]
+    pub p_sat: Vec<PyQty>,
+    /// the Henry coefficient each Henry arm read, zero on the solvent arm.
+    #[pyo3(get)]
+    pub henry: Vec<PyQty>,
+    /// the infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    #[pyo3(get)]
+    pub gamma_inf: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGeUnifacUmrpruPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "GeUnifacUmrpruPhaseResult(gamma={:?}, ln_gamma={:?}, ln_phi={:?}, p_sat={:?}, henry={:?}, gamma_inf={:?}, {} warning(s))",
+            self.gamma,
+            self.ln_gamma,
+            self.ln_phi,
+            self.p_sat,
+            self.henry,
+            self.gamma_inf,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::GeUnifacUmrpruPhaseResult> for PyGeUnifacUmrpruPhaseResult {
+    fn from(r: &azoth_eos::results::GeUnifacUmrpruPhaseResult) -> Self {
+        Self {
+            gamma: r.gamma.clone(),
+            ln_gamma: r.ln_gamma.clone(),
+            ln_phi: r.ln_phi.clone(),
+            p_sat: r
+                .p_sat
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            henry: r
+                .henry
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            gamma_inf: r.gamma_inf.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.ge_uniquac_phase`, transported.
 #[pyclass(
     frozen,
@@ -5525,6 +5675,124 @@ impl PyGeWilsonPhaseResult {
 
 impl From<&azoth_eos::results::GeWilsonPhaseResult> for PyGeWilsonPhaseResult {
     fn from(r: &azoth_eos::results::GeWilsonPhaseResult) -> Self {
+        Self {
+            gamma: r.gamma.clone(),
+            ln_gamma: r.ln_gamma.clone(),
+            ln_phi: r.ln_phi.clone(),
+            p_sat: r
+                .p_sat
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            henry: r
+                .henry
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            gamma_inf: r.gamma_inf.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.genrtl_modified_activity_coefficients`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "GenrtlModifiedActivityCoefficientsResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGenrtlModifiedActivityCoefficientsResult {
+    /// each component's activity coefficient
+    #[pyo3(get)]
+    pub gamma: Vec<f64>,
+    /// the natural logarithm of each activity coefficient
+    #[pyo3(get)]
+    pub ln_gamma: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGenrtlModifiedActivityCoefficientsResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "GenrtlModifiedActivityCoefficientsResult(gamma={:?}, ln_gamma={:?}, {} warning(s))",
+            self.gamma,
+            self.ln_gamma,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::GenrtlModifiedActivityCoefficientsResult>
+    for PyGenrtlModifiedActivityCoefficientsResult
+{
+    fn from(r: &azoth_eos::results::GenrtlModifiedActivityCoefficientsResult) -> Self {
+        Self {
+            gamma: r.gamma.clone(),
+            ln_gamma: r.ln_gamma.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.genrtl_modified_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "GenrtlModifiedPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGenrtlModifiedPhaseResult {
+    /// each component's activity coefficient
+    #[pyo3(get)]
+    pub gamma: Vec<f64>,
+    /// the natural logarithm of each activity coefficient
+    #[pyo3(get)]
+    pub ln_gamma: Vec<f64>,
+    /// the natural logarithm of each component's fugacity coefficient
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the pure-component saturation pressure of each component, zero where the arm reads a Henry coefficient instead.
+    #[pyo3(get)]
+    pub p_sat: Vec<PyQty>,
+    /// the Henry coefficient each Henry arm read, zero on the solvent arm.
+    #[pyo3(get)]
+    pub henry: Vec<PyQty>,
+    /// the infinite-dilution activity coefficient each Henry arm divided by, one where the arm does not divide by one.
+    #[pyo3(get)]
+    pub gamma_inf: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGenrtlModifiedPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "GenrtlModifiedPhaseResult(gamma={:?}, ln_gamma={:?}, ln_phi={:?}, p_sat={:?}, henry={:?}, gamma_inf={:?}, {} warning(s))",
+            self.gamma,
+            self.ln_gamma,
+            self.ln_phi,
+            self.p_sat,
+            self.henry,
+            self.gamma_inf,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::GenrtlModifiedPhaseResult> for PyGenrtlModifiedPhaseResult {
+    fn from(r: &azoth_eos::results::GenrtlModifiedPhaseResult) -> Self {
         Self {
             gamma: r.gamma.clone(),
             ln_gamma: r.ln_gamma.clone(),

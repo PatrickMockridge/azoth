@@ -1,0 +1,40 @@
+model = "eos.genrtl_modified_activity_coefficients"
+
+[[cases]]
+id = "huron_vidal_water_ethanol"
+tolerance = 1.0e-09
+source = "Water/ethanol equimolar at 300 K under NeqSim's rule 4, Huron-Vidal with `DijT`, from `validation/neqsim/captures/ge_gamma_probe.tsv`. The `HV` pair carries the fitted NRTL energy and its temperature coefficient.\n"
+[cases.inputs]
+components = ["water", "ethanol"]
+rule = "huron_vidal"
+T = 300.0
+x = [0.5, 0.5]
+[cases.expected]
+ln_gamma = [0.7037598649120568, 0.5099361951072947]
+gamma = [2.0213383972649903, 1.6651849446095515]
+
+[[cases]]
+id = "huron_vidal_co2_water"
+tolerance = 1.0e-09
+source = "CO2/water equimolar at 350 K under NeqSim's rule 4, from `validation/neqsim/captures/ge_gamma_probe.tsv`.\n"
+[cases.inputs]
+components = ["CO2", "water"]
+rule = "huron_vidal"
+T = 350.0
+x = [0.5, 0.5]
+[cases.expected]
+ln_gamma = [1.3117413880259408, 0.8943368257405854]
+gamma = [3.712633221358305, 2.445713317412909]
+
+[[cases]]
+id = "wong_sandler_co2_water"
+tolerance = 1.0e-09
+source = "The same pair under NeqSim's rule 5, Wong-Sandler, from `validation/neqsim/captures/ge_gamma_probe.tsv`. The `DijT` there is `WSGIJT`, not the Huron-Vidal column.\n"
+[cases.inputs]
+components = ["CO2", "water"]
+rule = "wong_sandler"
+T = 350.0
+x = [0.5, 0.5]
+[cases.expected]
+ln_gamma = [2.9589427251536327, 2.2321445185372717]
+gamma = [19.27757927750639, 9.319831214835041]

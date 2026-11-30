@@ -82,9 +82,13 @@
 //!   - specs/models/eos/ge_nrtl_flash.toml
 //!   - specs/models/eos/ge_nrtl_phase.toml
 //!   - specs/models/eos/ge_unifac_phase.toml
+//!   - specs/models/eos/ge_unifac_psrk_phase.toml
+//!   - specs/models/eos/ge_unifac_umrpru_phase.toml
 //!   - specs/models/eos/ge_uniquac_phase.toml
 //!   - specs/models/eos/ge_van_laar_acid_phase.toml
 //!   - specs/models/eos/ge_wilson_phase.toml
+//!   - specs/models/eos/genrtl_modified_activity_coefficients.toml
+//!   - specs/models/eos/genrtl_modified_phase.toml
 //!   - specs/models/eos/gerg2008_phase.toml
 //!   - specs/calcs/eos/gerg_water_alpha.toml
 //!   - specs/models/eos/gt_surface_tension.toml
@@ -1541,6 +1545,16 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ge_unifac_phase", "T", "thermodynamic_temperature"),
     ("eos.ge_unifac_phase", "P", "pressure"),
     ("eos.ge_unifac_phase", "x", "dimensionless"),
+    ("eos.ge_unifac_psrk_phase", "T", "thermodynamic_temperature"),
+    ("eos.ge_unifac_psrk_phase", "P", "pressure"),
+    ("eos.ge_unifac_psrk_phase", "x", "dimensionless"),
+    (
+        "eos.ge_unifac_umrpru_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.ge_unifac_umrpru_phase", "P", "pressure"),
+    ("eos.ge_unifac_umrpru_phase", "x", "dimensionless"),
     ("eos.ge_uniquac_phase", "T", "thermodynamic_temperature"),
     ("eos.ge_uniquac_phase", "P", "pressure"),
     ("eos.ge_uniquac_phase", "x", "dimensionless"),
@@ -1555,6 +1569,23 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ge_wilson_phase", "T", "thermodynamic_temperature"),
     ("eos.ge_wilson_phase", "P", "pressure"),
     ("eos.ge_wilson_phase", "x", "dimensionless"),
+    (
+        "eos.genrtl_modified_activity_coefficients",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.genrtl_modified_activity_coefficients",
+        "x",
+        "dimensionless",
+    ),
+    (
+        "eos.genrtl_modified_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.genrtl_modified_phase", "P", "pressure"),
+    ("eos.genrtl_modified_phase", "x", "dimensionless"),
     ("eos.gerg2008_phase", "T", "thermodynamic_temperature"),
     ("eos.gerg2008_phase", "P", "pressure"),
     ("eos.gerg2008_phase", "z", "dimensionless"),

@@ -3559,6 +3559,26 @@ class GeUnifacPhaseResult:
     warnings: list[Warning]
 
 @final
+class GeUnifacPsrkPhaseResult:
+    gamma: list[float]
+    ln_gamma: list[float]
+    ln_phi: list[float]
+    p_sat: list[Qty]
+    henry: list[Qty]
+    gamma_inf: list[float]
+    warnings: list[Warning]
+
+@final
+class GeUnifacUmrpruPhaseResult:
+    gamma: list[float]
+    ln_gamma: list[float]
+    ln_phi: list[float]
+    p_sat: list[Qty]
+    henry: list[Qty]
+    gamma_inf: list[float]
+    warnings: list[Warning]
+
+@final
 class GeUniquacPhaseResult:
     gamma: list[float]
     ln_gamma: list[float]
@@ -3578,6 +3598,22 @@ class GeVanLaarAcidPhaseResult:
 
 @final
 class GeWilsonPhaseResult:
+    gamma: list[float]
+    ln_gamma: list[float]
+    ln_phi: list[float]
+    p_sat: list[Qty]
+    henry: list[Qty]
+    gamma_inf: list[float]
+    warnings: list[Warning]
+
+@final
+class GenrtlModifiedActivityCoefficientsResult:
+    gamma: list[float]
+    ln_gamma: list[float]
+    warnings: list[Warning]
+
+@final
+class GenrtlModifiedPhaseResult:
     gamma: list[float]
     ln_gamma: list[float]
     ln_phi: list[float]
@@ -8585,6 +8621,19 @@ def ge_unifac_phase(
     P: float,
     x: list[float],
 ) -> GeUnifacPhaseResult: ...
+def ge_unifac_psrk_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+) -> GeUnifacPsrkPhaseResult: ...
+def ge_unifac_umrpru_phase(
+    components: list[str],
+    parameters: str,
+    T: float,
+    P: float,
+    x: list[float],
+) -> GeUnifacUmrpruPhaseResult: ...
 def ge_uniquac_phase(
     r: list[float],
     q: list[float],
@@ -8602,6 +8651,7 @@ def ge_uniquac_phase(
     P: float,
     x: list[float],
     aij: list[list[float]],
+    variant: str | None = None,
 ) -> GeUniquacPhaseResult: ...
 def ge_van_laar_acid_phase(
     acid_index: list[int],
@@ -8638,6 +8688,19 @@ def ge_wilson_phase(
     cubic_alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> GeWilsonPhaseResult: ...
+def genrtl_modified_activity_coefficients(
+    components: list[str],
+    rule: str,
+    T: float,
+    x: list[float],
+) -> GenrtlModifiedActivityCoefficientsResult: ...
+def genrtl_modified_phase(
+    components: list[str],
+    rule: str,
+    T: float,
+    P: float,
+    x: list[float],
+) -> GenrtlModifiedPhaseResult: ...
 def gerg2008_phase(
     components: list[str],
     T: float,

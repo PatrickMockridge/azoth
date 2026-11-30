@@ -50,6 +50,7 @@ from azoth.eos.reference._mixture_state import (
 )
 from azoth.eos.reference.ge_nrtl_phase import ge_nrtl_phase
 from azoth.eos.reference.ge_unifac_phase import ge_unifac_phase
+from azoth.eos.reference.ge_unifac_psrk_phase import ge_unifac_psrk_phase
 from azoth.eos.reference.ge_van_laar_acid_phase import ge_van_laar_acid_phase
 from azoth.eos.reference.ge_wilson_phase import ge_wilson_phase
 
@@ -132,6 +133,10 @@ def ge_flash(
     elif liquid_model == "wilson":
         wilson = ge_wilson_phase_parameters(names)
         liquid_ln_phi = lambda x: ge_wilson_phase(wilson, mixture, T, P, x).ln_phi  # noqa: E731
+    elif liquid_model == "unifac_psrk":
+
+        def liquid_ln_phi(x: list[float]) -> Sequence[float]:
+            return ge_unifac_psrk_phase(list(names), T, P, x).ln_phi
     elif liquid_model == "van_laar_acid":
         acid = ge_van_laar_acid_phase_parameters(names)
         liquid_ln_phi = lambda x: ge_van_laar_acid_phase(acid, T, P, x).ln_phi  # noqa: E731
@@ -139,7 +144,7 @@ def ge_flash(
         raise InvalidInputError(
             "liquid_model",
             f"`{liquid_model}` is not an activity-coefficient phase this library carries; "
-            "the four are nrtl, unifac, wilson and van_laar_acid",
+            "the five are nrtl, unifac, wilson, unifac_psrk and van_laar_acid",
         )
     z = list(z)
     if len(z) != n:

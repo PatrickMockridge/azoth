@@ -7099,3 +7099,131 @@ impl CalcResult for BrineMassFractionResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.genrtl_modified_activity_coefficients`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GenrtlModifiedActivityCoefficientsResult {
+    /// Each component's activity coefficient.
+    pub gamma: Vec<f64>,
+    /// The natural logarithm of each activity coefficient.
+    pub ln_gamma: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for GenrtlModifiedActivityCoefficientsResult {
+    const CALC_ID: &'static str = "eos.genrtl_modified_activity_coefficients";
+    const FIELDS: &'static [&'static str] = &["gamma", "ln_gamma", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.genrtl_modified_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GenrtlModifiedPhaseResult {
+    /// Each component's activity coefficient.
+    pub gamma: Vec<f64>,
+    /// The natural logarithm of each activity coefficient.
+    pub ln_gamma: Vec<f64>,
+    /// The natural logarithm of each fugacity coefficient.
+    pub ln_phi: Vec<f64>,
+    /// The pure-component saturation pressure, zero on the Henry arm.
+    pub p_sat: Vec<Pressure>,
+    /// The Henry coefficient each Henry arm read, zero on the solvent arm.
+    pub henry: Vec<Pressure>,
+    /// The infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    pub gamma_inf: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for GenrtlModifiedPhaseResult {
+    const CALC_ID: &'static str = "eos.genrtl_modified_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "gamma",
+        "ln_gamma",
+        "ln_phi",
+        "p_sat",
+        "henry",
+        "gamma_inf",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ge_unifac_psrk_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GeUnifacPsrkPhaseResult {
+    /// Each component's activity coefficient.
+    pub gamma: Vec<f64>,
+    /// The natural logarithm of each activity coefficient.
+    pub ln_gamma: Vec<f64>,
+    /// The natural logarithm of each fugacity coefficient.
+    pub ln_phi: Vec<f64>,
+    /// The pure-component saturation pressure, zero on the Henry arm.
+    pub p_sat: Vec<Pressure>,
+    /// The Henry coefficient each Henry arm read, zero on the solvent arm.
+    pub henry: Vec<Pressure>,
+    /// The infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    pub gamma_inf: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for GeUnifacPsrkPhaseResult {
+    const CALC_ID: &'static str = "eos.ge_unifac_psrk_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "gamma",
+        "ln_gamma",
+        "ln_phi",
+        "p_sat",
+        "henry",
+        "gamma_inf",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ge_unifac_umrpru_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GeUnifacUmrpruPhaseResult {
+    /// Each component's activity coefficient.
+    pub gamma: Vec<f64>,
+    /// The natural logarithm of each activity coefficient.
+    pub ln_gamma: Vec<f64>,
+    /// The natural logarithm of each fugacity coefficient.
+    pub ln_phi: Vec<f64>,
+    /// The pure-component saturation pressure, zero on the Henry arm.
+    pub p_sat: Vec<Pressure>,
+    /// The Henry coefficient each Henry arm read, zero on the solvent arm.
+    pub henry: Vec<Pressure>,
+    /// The infinite-dilution activity coefficient each Henry arm divided by, one elsewhere.
+    pub gamma_inf: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for GeUnifacUmrpruPhaseResult {
+    const CALC_ID: &'static str = "eos.ge_unifac_umrpru_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "gamma",
+        "ln_gamma",
+        "ln_phi",
+        "p_sat",
+        "henry",
+        "gamma_inf",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

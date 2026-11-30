@@ -2266,6 +2266,93 @@ pub fn ge_flash(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Fugacity coefficients of a UNIFAC-PSRK activity-coefficient liquid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x))]
+#[pyo3(text_signature = "(components, T, P, x)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ge_unifac_psrk_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyGeUnifacPsrkPhaseResult> {
+    azoth_eos::ge_unifac_psrk_phase::ge_unifac_psrk_phase(&components, T, P, &x)
+        .map(|r| crate::transport_gen::PyGeUnifacPsrkPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Fugacity coefficients of a UNIFAC-UMR-PRU activity-coefficient liquid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, parameters, T, P, x))]
+#[pyo3(text_signature = "(components, parameters, T, P, x)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ge_unifac_umrpru_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    parameters: &str,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyGeUnifacUmrpruPhaseResult> {
+    azoth_eos::ge_unifac_umrpru_phase::ge_unifac_umrpru_phase(&components, parameters, T, P, &x)
+        .map(|r| crate::transport_gen::PyGeUnifacUmrpruPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// The modified NRTL activity coefficients of a GE-to-EOS mixing rule.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, rule, T, x))]
+#[pyo3(text_signature = "(components, rule, T, x)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn genrtl_modified_activity_coefficients(
+    py: Python<'_>,
+    components: Vec<String>,
+    rule: &str,
+    T: f64,
+    x: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyGenrtlModifiedActivityCoefficientsResult> {
+    let rule_parsed: azoth_eos::genrtl_modified_activity_coefficients::GenrtlRule =
+        rule.parse().unwrap_or_default();
+    azoth_eos::genrtl_modified_activity_coefficients::genrtl_modified_activity_coefficients(
+        &components,
+        rule_parsed,
+        T,
+        &x,
+    )
+    .map(|r| crate::transport_gen::PyGenrtlModifiedActivityCoefficientsResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Fugacity coefficients of a modified-NRTL activity-coefficient liquid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, rule, T, P, x))]
+#[pyo3(text_signature = "(components, rule, T, P, x)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn genrtl_modified_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    rule: &str,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyGenrtlModifiedPhaseResult> {
+    let rule_parsed: azoth_eos::genrtl_modified_activity_coefficients::GenrtlRule =
+        rule.parse().unwrap_or_default();
+    azoth_eos::genrtl_modified_phase::genrtl_modified_phase(&components, rule_parsed, T, P, &x)
+        .map(|r| crate::transport_gen::PyGenrtlModifiedPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// GERG-2008 phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
