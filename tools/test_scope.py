@@ -1176,11 +1176,15 @@ def generated_file(path: str) -> bool:
     (`len(parts) == 4`), so `core/result_gen.py` - a generated file if there ever was one -
     fell through to the `core` namespace and selected the whole suite. A generated file's
     proof is its generator's `--check`: it is not asked to have run a line under coverage.
+
+    **Rust's generated files count too.** `crates/azoth-core/src/provenance_gen.rs` is
+    `gen_registry`'s output; recognised only as a `crates/` path it asked every generator,
+    which is most of the commit lane's budget for one regenerated line.
     """
     name = Path(path).name
-    if name.endswith(".pyi") or name.removesuffix(".py").endswith("_gen"):
+    if name.endswith(".pyi") or name.removesuffix(".py").removesuffix(".rs").endswith("_gen"):
         return True
-    if not name.endswith(".py"):
+    if not name.endswith((".py", ".rs")):
         return False
     try:
         with (ROOT / path).open(encoding="utf-8", errors="replace") as handle:

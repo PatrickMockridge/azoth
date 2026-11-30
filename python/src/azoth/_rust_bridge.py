@@ -20,7 +20,7 @@ guarantee was being verified by nothing.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from typing import Any, cast
 
 from azoth import _core, _models_gen
@@ -41,12 +41,14 @@ from azoth.core.bridge_support import _si as _si
 from azoth.core.bridge_support import _warnings as _warnings
 from azoth.core.result import (
     FailureMode,
+    GeUniquacPhaseResult,
     HydrogenPhaseResult,
     PureSaturationResult,
     RupturePoint,
     TrappedLiquidFireRuptureResult,
 )
 from azoth.core.units import Q, from_si, input_to_si
+from azoth.eos.components import GeUniquacPhaseParameters
 
 
 def pure_saturation(Tc: Q, Pc: Q, omega: float, T: Q) -> PureSaturationResult:
@@ -139,6 +141,51 @@ def hydrogen_phase(
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ge_uniquac_phase(
+    params: GeUniquacPhaseParameters,
+    T: Q,
+    P: Q,
+    x: Sequence[float],
+    aij: Sequence[Sequence[Q]],
+    variant: str | None = None,
+) -> GeUniquacPhaseResult:
+    """``eos.ge_uniquac_phase``, computed in Rust.
+
+    Hand-written because the extension's binding is: `gen_python_bridge` reads the call's
+    order from the generated wrapper, and this id's `#[pyfunction]` takes the parameter
+    record's fields directly so it can carry `variant`, which no spec-ordered wrapper does.
+    """
+    spec = _models_gen.model("eos.ge_uniquac_phase")
+    result = _core.ge_uniquac_phase(
+        list(params.r),
+        list(params.q),
+        list(params.names),
+        list(params.reference_kind),
+        list(params.antoine_type),
+        list(params.antoine_coefficients),
+        list(params.antoine_tc),
+        list(params.antoine_pc),
+        list(params.henry_h0),
+        list(params.henry_h1),
+        list(params.henry_h2),
+        list(params.henry_h3),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        [[input_to_si(spec, "aij", value) for value in row] for row in aij],
+        variant,
+    )
+    return GeUniquacPhaseResult(
+        gamma=tuple(result.gamma),
+        ln_gamma=tuple(result.ln_gamma),
+        ln_phi=tuple(result.ln_phi),
+        p_sat=tuple(from_si(q.magnitude_si, q.unit) for q in result.p_sat),
+        henry=tuple(from_si(q.magnitude_si, q.unit) for q in result.henry),
+        gamma_inf=tuple(result.gamma_inf),
         warnings=_warnings(result.warnings),
     )
 

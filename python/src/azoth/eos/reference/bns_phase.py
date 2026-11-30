@@ -64,16 +64,19 @@ def _spec() -> dict[str, Any]:
     return _models_gen.model(MODEL_ID)
 
 
-def _vector_si(values: Sequence[Any], unit: str) -> list[float]:
+def _vector_si(values: Sequence[Any], spec: dict[str, Any], name: str) -> list[float]:
     """A vector in SI magnitudes, accepting quantities or already-SI floats.
 
     The public wrapper hands quantities to the reference backend and the generated
-    model cases hand SI magnitudes to both; one reader takes both.
+    model cases hand SI magnitudes to both; one reader takes both. **A quantity entry
+    goes through `input_to_si`, the same boundary the generated Rust bridge uses for
+    that vector** - so a non-finite entry is refused with the same error and the same
+    input name on both backends rather than reaching arithmetic that cannot carry it.
     """
     out: list[float] = []
     for value in values:
         if isinstance(value, ureg.Quantity):
-            out.append(float(value.to(unit).to_base_units().magnitude))
+            out.append(input_to_si(spec, name, value))
         else:
             out.append(float(value))
     return out
@@ -100,7 +103,8 @@ def bns_phase(
     Raises:
         InvalidInputError: for vectors of differing lengths, a composition of the wrong
             length or sum, or a root spelling the model does not have.
-        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or a vector entry is not
+            finite.
     """
     spec = _spec()
     warnings: list[Warning] = []
@@ -108,13 +112,13 @@ def bns_phase(
     p_si = input_to_si(spec, "P", P)
     apply_checks(checks_for(spec).on_input, {"T": t_si, "P": p_si}.get, warnings)
 
-    tc_si = _vector_si(tc, "K")
-    pc_si = _vector_si(pc, "Pa")
-    acf = _vector_si(acentric_factor, "dimensionless")
-    omega_a_si = _vector_si(omega_a, "dimensionless")
-    omega_b_si = _vector_si(omega_b, "dimensionless")
-    volume_shift_si = _vector_si(volume_shift, "dimensionless")
-    x_si = _vector_si(x, "dimensionless")
+    tc_si = _vector_si(tc, spec, "tc")
+    pc_si = _vector_si(pc, spec, "pc")
+    acf = _vector_si(acentric_factor, spec, "acentric_factor")
+    omega_a_si = _vector_si(omega_a, spec, "omega_a")
+    omega_b_si = _vector_si(omega_b, spec, "omega_b")
+    volume_shift_si = _vector_si(volume_shift, spec, "volume_shift")
+    x_si = _vector_si(x, spec, "x")
 
     n = len(tc_si)
     for name, values in (

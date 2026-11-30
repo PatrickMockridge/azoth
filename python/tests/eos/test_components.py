@@ -14,11 +14,13 @@ does on the same numbers.
 
 from __future__ import annotations
 
+import math
 from typing import ClassVar
 
 import pytest
 
-from azoth.core.errors import InvalidInputError, PropertyUnavailableError
+from azoth.core.errors import InvalidInputError, OutOfRangeError, PropertyUnavailableError
+from azoth.core.units import ureg
 from azoth.eos import Component, available_components, component, from_names
 from azoth.eos import components as databank
 
@@ -508,3 +510,27 @@ def test_a_cpa_mixture_reads_the_cpa_parachor_column() -> None:
     assert [component.parachor for component in cpa.components] == pytest.approx(
         [87.543852818, 52.419867266]
     )
+
+
+@pytest.mark.parametrize("field", ["Tc", "Pc"])
+@pytest.mark.parametrize("magnitude", [0.0, -1.0, math.nan, math.inf])
+def test_a_component_refuses_a_critical_constant_the_reduced_variables_cannot_divide(
+    field: str, magnitude: float
+) -> None:
+    """**The same rule and the same error as Rust's ``Component::new``.**
+
+    ``Tr = T/Tc`` and ``Pr = P/Pc`` divide by these, so a zero, a negative or an infinity
+    has no reduced variable. The degenerate sweep compares the two implementations' error
+    class and field, and ``eos.bns_phase`` takes its critical constants as inputs - so a
+    Python arm that called a zero an invalid *shape*, or let an infinity through to fail
+    later on ``Tr``, is a cross-language disagreement rather than a message.
+    """
+    units = {"Tc": "K", "Pc": "Pa"}
+    constants = {
+        "Tc": ureg.Quantity(190.564, "K"),
+        "Pc": ureg.Quantity(4.5992e6, "Pa"),
+    }
+    constants[field] = ureg.Quantity(magnitude, units[field])
+    with pytest.raises(OutOfRangeError) as raised:
+        Component(Tc=constants["Tc"], Pc=constants["Pc"], omega=0.0115)
+    assert raised.value.field() == field
