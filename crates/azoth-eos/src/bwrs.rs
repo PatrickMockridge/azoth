@@ -462,10 +462,12 @@ pub fn d_pressure_drho(rho: f64, b: &[f64; 9], e: &[f64; 6], gamma: f64) -> f64 
 #[must_use]
 pub fn solve_density(t: f64, p_target: f64, b: &[f64; 9], e: &[f64; 6], gamma: f64) -> f64 {
     let mut rho = p_target / (R_MPA * t);
-    for _ in 0..100 {
-        let step = (pressure(rho, b, e, gamma) - p_target) / d_pressure_drho(rho, b, e, gamma);
+    let mut p_calc = pressure(rho, b, e, gamma);
+    for _ in 0..10000 {
+        let step = (p_calc - p_target) / d_pressure_drho(rho, b, e, gamma);
         rho -= step;
-        if step.abs() < 1e-12 * rho.abs() {
+        p_calc = pressure(rho, b, e, gamma);
+        if ((p_calc - p_target) / p_target).abs() <= 1e-10 {
             break;
         }
     }

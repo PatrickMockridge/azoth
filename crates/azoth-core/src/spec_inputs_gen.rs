@@ -25,6 +25,7 @@
 //!   - specs/models/eos/argon_solid_phase.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
+//!   - specs/models/eos/bns_phase.toml
 //!   - specs/calcs/eos/brine_mass_fraction.toml
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
 //!   - specs/calcs/eos/brine_salinity_correction.toml
@@ -179,6 +180,7 @@
 //!   - specs/models/eos/srk_cpa_phase.toml
 //!   - specs/calcs/eos/srk_departure.toml
 //!   - specs/calcs/eos/srk_kappa.toml
+//!   - specs/models/eos/srk_peneloux_phase.toml
 //!   - specs/calcs/eos/srk_peneloux_shift.toml
 //!   - specs/models/eos/srk_twucoon_param_phase.toml
 //!   - specs/models/eos/srk_twucoon_statoil_phase.toml
@@ -195,6 +197,7 @@
 //!   - specs/models/eos/tp_solid_flash.toml
 //!   - specs/models/eos/transient_pipe.toml
 //!   - specs/models/eos/ts_flash.toml
+//!   - specs/models/eos/tst_phase.toml
 //!   - specs/models/eos/tu_flash.toml
 //!   - specs/models/eos/tv_flash.toml
 //!   - specs/models/eos/tv_fraction_flash.toml
@@ -714,6 +717,15 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.beggs_brill_segment", "length", "length"),
     ("eos.beggs_brill_segment", "elevation", "length"),
     ("eos.beggs_brill_segment", "roughness", "length"),
+    ("eos.bns_phase", "tc", "thermodynamic_temperature"),
+    ("eos.bns_phase", "pc", "pressure"),
+    ("eos.bns_phase", "acentric_factor", "dimensionless"),
+    ("eos.bns_phase", "omega_a", "dimensionless"),
+    ("eos.bns_phase", "omega_b", "dimensionless"),
+    ("eos.bns_phase", "volume_shift", "dimensionless"),
+    ("eos.bns_phase", "T", "thermodynamic_temperature"),
+    ("eos.bns_phase", "P", "pressure"),
+    ("eos.bns_phase", "x", "dimensionless"),
     ("eos.brine_mass_fraction", "concentration", "mass_density"),
     ("eos.brine_mass_fraction", "T", "thermodynamic_temperature"),
     ("eos.brine_mass_fraction", "P", "pressure"),
@@ -2290,6 +2302,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.srk_departure", "kappa", "dimensionless"),
     ("eos.srk_departure", "Tr", "dimensionless"),
     ("eos.srk_kappa", "omega", "dimensionless"),
+    ("eos.srk_peneloux_phase", "T", "thermodynamic_temperature"),
+    ("eos.srk_peneloux_phase", "P", "pressure"),
+    ("eos.srk_peneloux_phase", "x", "dimensionless"),
     ("eos.srk_peneloux_shift", "omega", "dimensionless"),
     ("eos.srk_peneloux_shift", "Tc", "thermodynamic_temperature"),
     ("eos.srk_peneloux_shift", "Pc", "pressure"),
@@ -2423,6 +2438,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ts_flash", "T", "thermodynamic_temperature"),
     ("eos.ts_flash", "S", "molar_heat_capacity"),
     ("eos.ts_flash", "z", "dimensionless"),
+    ("eos.tst_phase", "T", "thermodynamic_temperature"),
+    ("eos.tst_phase", "P", "pressure"),
+    ("eos.tst_phase", "x", "dimensionless"),
     ("eos.tu_flash", "T", "thermodynamic_temperature"),
     ("eos.tu_flash", "U", "molar_energy"),
     ("eos.tu_flash", "z", "dimensionless"),

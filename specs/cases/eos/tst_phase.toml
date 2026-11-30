@@ -1,0 +1,35 @@
+model = "eos.tst_phase"
+# 1e-4: NeqSim's volume solve is iterative, both mirrors take the analytic root; the
+# mirrors themselves are held to 1e-12 by python/tests/eos/test_tst_phase.py.
+[[cases]]
+id = "methane_ethane_propane_vapour_300k_50bar"
+tolerance = 1e-04
+[cases.inputs]
+components = ["methane", "ethane", "propane"]
+T = 300.0
+P = 5000000.0
+x = [0.5, 0.3, 0.2]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7537640201707927
+ln_phi = [-0.013332579990419037, -0.3734436090138769, -0.6647138344079101]
+h_res = -2272.469069361025
+s_res = -5.482627865561325
+cp_res = 19.94370306209683
+molar_volume = 0.0003760285426832216
+[[cases]]
+id = "methane_ethane_propane_liquid_250k_50bar"
+tolerance = 1e-04
+[cases.inputs]
+components = ["methane", "ethane", "propane"]
+T = 250.0
+P = 5000000.0
+x = [0.5, 0.3, 0.2]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.36435678960514123
+ln_phi = [0.16284962588290747, -0.8585109034367213, -1.673897278820296]
+h_res = -5212.963049177158
+s_res = -16.603927710382628
+cp_res = 222.54323760267448
+molar_volume = 0.00015147153590248106

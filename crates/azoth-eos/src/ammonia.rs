@@ -272,9 +272,9 @@ pub fn properties(t: f64, rho: f64) -> Properties {
     let u = R * t * tau * (id.alpha_tau + res.alpha_tau);
     let h = R * t * (1.0 + tau * (id.alpha_tau + res.alpha_tau) + delta * res.alpha_delta);
     let s = R * (tau * (id.alpha_tau + res.alpha_tau) - id.alpha - res.alpha);
-    // `g = h - T s`, so `g/(R T) = 1 + alpha + delta alpha^r_delta`. NeqSim's Ammonia2023
-    // subtracts an extra `tau alpha_tau`, which is `u/(R T)`, so its `g` is the correct
-    // value less the internal energy - reproduced here as the physical Gibbs energy.
+    // `g = h - T s`, so `g/(R T) = 1 + alpha + delta alpha^r_delta`. This is the same
+    // expression `Ammonia2023.properties()` returns as `res[12]` at the pin; there is no
+    // extra internal-energy subtraction.
     let g = R * t * (1.0 + id.alpha + res.alpha + delta * res.alpha_delta);
 
     let dpdrho = R * t * denom;
@@ -336,7 +336,7 @@ pub fn solve_density(t: f64, p: f64, liquid: bool) -> f64 {
             R * t * (1.0 + 2.0 * delta * res.alpha_delta + delta * delta * res.alpha_delta_delta);
         let step = (p_calc - p) / dpdrho;
         rho -= step;
-        if step.abs() < 1e-8 * rho.abs() {
+        if step.abs() < 1e-8 {
             break;
         }
     }

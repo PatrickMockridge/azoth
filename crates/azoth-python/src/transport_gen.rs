@@ -1672,6 +1672,63 @@ impl From<&azoth_eos::results::BeggsBrillSegmentResult> for PyBeggsBrillSegmentR
         }
     }
 }
+/// Result of `eos.bns_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BnsPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBnsPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root, with the volume-translation offset applied
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the phase's molar volume, `Z R T / P`, before the translation (which the class does not subtract from it)
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the mixture volume translation, `sum_i x_i vshift_i b_i`
+    #[pyo3(get)]
+    pub translation: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBnsPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BnsPhaseResult(z_factor={:?}, ln_phi={:?}, molar_volume={:?}, translation={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.molar_volume,
+            self.translation,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BnsPhaseResult> for PyBnsPhaseResult {
+    fn from(r: &azoth_eos::results::BnsPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            translation: PyQty {
+                magnitude_si: r.translation.value,
+                unit: "m**3/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.brine_mass_fraction`, transported.
 #[pyclass(
     frozen,
@@ -10898,6 +10955,79 @@ impl From<&azoth_eos::results::SrkKappaResult> for PySrkKappaResult {
         }
     }
 }
+/// Result of `eos.srk_peneloux_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkPenelouxPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkPenelouxPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// the residual isobaric heat capacity
+    #[pyo3(get)]
+    pub cp_res: PyQty,
+    /// the phase's molar volume, `Z R T / P`
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkPenelouxPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkPenelouxPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, cp_res={:?}, molar_volume={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.cp_res,
+            self.molar_volume,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkPenelouxPhaseResult> for PySrkPenelouxPhaseResult {
+    fn from(r: &azoth_eos::results::SrkPenelouxPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cp_res: PyQty {
+                magnitude_si: r.cp_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.srk_peneloux_shift`, transported.
 #[pyclass(
     frozen,
@@ -12031,6 +12161,79 @@ impl From<&azoth_eos::results::TsFlashResult> for PyTsFlashResult {
             z_vapour: r.z_vapour,
             iterations: r.iterations,
             residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.tst_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "TstPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyTstPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// the residual isobaric heat capacity
+    #[pyo3(get)]
+    pub cp_res: PyQty,
+    /// the phase's molar volume, `Z R T / P`
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyTstPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "TstPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, cp_res={:?}, molar_volume={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.cp_res,
+            self.molar_volume,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::TstPhaseResult> for PyTstPhaseResult {
+    fn from(r: &azoth_eos::results::TstPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cp_res: PyQty {
+                magnitude_si: r.cp_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
