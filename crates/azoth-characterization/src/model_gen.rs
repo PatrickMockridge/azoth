@@ -10,6 +10,14 @@
 //!   - specs/models/characterization/lumping.toml
 //!   - specs/models/characterization/oil_assay_derivation.toml
 //!   - specs/models/characterization/pedersen_plus_split.toml
+//!   - specs/models/characterization/refinery_assay_blend.toml
+//!   - specs/models/characterization/refinery_binary_blend_envelope.toml
+//!   - specs/models/characterization/refinery_binary_blend_plan.toml
+//!   - specs/models/characterization/refinery_blend_batch.toml
+//!   - specs/models/characterization/refinery_blend_source_ledger.toml
+//!   - specs/models/characterization/refinery_linear_blend_optimizer.toml
+//!   - specs/models/characterization/refinery_viscosity_binary_target.toml
+//!   - specs/models/characterization/refinery_viscosity_blend.toml
 //!   - specs/models/characterization/set_heavy_tbp_to_plus.toml
 //!   - specs/models/characterization/tbp_closure.toml
 //!   - specs/models/characterization/tbp_cut_boundaries.toml
@@ -216,6 +224,197 @@ static ASSAY_MASS_FRACTIONS_CASES: &[TestCase] = &[
                     RecordField {
                         name: "density",
                         value: FieldValue::Number(850.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "sulfur_nitrogen_mass_basis",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[("basis", "mass")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("total_declared_fraction", 1.0),
+            ("bulk_sulfur_mass_fraction", 0.013),
+            ("bulk_nitrogen_mass_fraction", 0.00095),
+        ],
+        expected_vectors: &[("mass_fraction", &[0.5, 0.3, 0.2])],
+        expected_strings: &[],
+        records: &[(
+            "cuts",
+            &[
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.005),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0005),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.015),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.001),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.2),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.03),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "zero_yield_cut_without_qualities",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[("basis", "mass")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("total_declared_fraction", 1.0),
+            ("bulk_sulfur_mass_fraction", 0.018),
+            ("bulk_nitrogen_mass_fraction", 0.0014),
+        ],
+        expected_vectors: &[("mass_fraction", &[0.6, 0.0, 0.4])],
+        expected_strings: &[],
+        records: &[(
+            "cuts",
+            &[
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.6),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.01),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.001),
+                    },
+                ],
+                &[RecordField {
+                    name: "declared_fraction",
+                    value: FieldValue::Number(0.0),
+                }],
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.4),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.03),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "volume_basis_with_qualities",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[("basis", "volume")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("total_declared_fraction", 1.0),
+            ("bulk_sulfur_mass_fraction", 0.0134375),
+            ("bulk_nitrogen_mass_fraction", 0.0010625),
+        ],
+        expected_vectors: &[("mass_fraction", &[0.4375, 0.5625])],
+        expected_strings: &[],
+        records: &[(
+            "cuts",
+            &[
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(700.0),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.005),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0005),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "declared_fraction",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(900.0),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.02),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0015),
                     },
                 ],
             ],
@@ -14812,6 +15011,1488 @@ pub static PEDERSEN_PLUS_SPLIT_SPEC: ModelSpec = ModelSpec {
     cases: PEDERSEN_PLUS_SPLIT_CASES,
 };
 
+static REFINERY_ASSAY_BLEND_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_ASSAY_BLEND_CASES: &[TestCase] = &[
+    TestCase {
+        id: "sg_only",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("specific_gravity", 0.8721189591078068),
+            ("api_gravity", 30.748508098891705),
+            ("density", 871.2607940520447),
+        ],
+        expected_vectors: &[(
+            "mass_fraction",
+            &[0.6666666666666666, 0.3333333333333333, 0.0],
+        )],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(1000.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(500.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.92),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.75),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "with_qualities",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("specific_gravity", 0.8721189591078068),
+            ("api_gravity", 30.748508098891705),
+            ("density", 871.2607940520447),
+            ("sulfur_mass_fraction", 0.013333333333333332),
+            ("nitrogen_mass_fraction", 0.001),
+            ("sulfur_mass_percent", 1.3333333333333333),
+            ("nitrogen_mass_percent", 0.1),
+        ],
+        expected_vectors: &[(
+            "mass_fraction",
+            &[0.6666666666666666, 0.3333333333333333, 0.0],
+        )],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(1000.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.005),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0005),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(500.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.92),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.03),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.75),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `characterization.refinery_assay_blend`.
+pub static REFINERY_ASSAY_BLEND_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_assay_blend",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_ASSAY_BLEND_CHECKS,
+    cases: REFINERY_ASSAY_BLEND_CASES,
+};
+
+static REFINERY_BINARY_BLEND_ENVELOPE_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_BINARY_BLEND_ENVELOPE_CASES: &[TestCase] = &[TestCase {
+    id: "feasible_interval",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[
+        ("temperature", 313.15),
+        ("minimum_api_gravity", 25.0),
+        ("maximum_api_gravity", 40.0),
+        ("maximum_sulfur_mass_fraction", 0.02),
+        ("maximum_nitrogen_mass_fraction", 0.0015),
+        ("minimum_kinematic_viscosity", 2.5e-06),
+        ("maximum_kinematic_viscosity", 1.2e-05),
+    ],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[
+        ("specific_gravity", &[0.85, 0.92]),
+        ("sulfur_mass_fraction", &[0.005, 0.03]),
+        ("nitrogen_mass_fraction", &[0.0005, 0.002]),
+        ("kinematic_viscosity", &[3e-06, 2e-05]),
+    ],
+    matrices: &[],
+    expected: &[
+        ("minimum_first_source_mass_fraction", 0.39999999999999997),
+        ("maximum_first_source_mass_fraction", 1.0),
+        ("temperature", 313.15),
+    ],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `characterization.refinery_binary_blend_envelope`.
+pub static REFINERY_BINARY_BLEND_ENVELOPE_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_binary_blend_envelope",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_BINARY_BLEND_ENVELOPE_CHECKS,
+    cases: REFINERY_BINARY_BLEND_ENVELOPE_CASES,
+};
+
+static REFINERY_BINARY_BLEND_PLAN_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_BINARY_BLEND_PLAN_CASES: &[TestCase] = &[
+    TestCase {
+        id: "evaluated_point",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 25.0),
+            ("maximum_api_gravity", 40.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 1.2e-05),
+            ("first_source_mass_fraction", 0.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[
+            ("specific_gravity", &[0.85, 0.92]),
+            ("sulfur_mass_fraction", &[0.005, 0.03]),
+            ("nitrogen_mass_fraction", &[0.0005, 0.002]),
+            ("kinematic_viscosity", &[3e-06, 2e-05]),
+        ],
+        matrices: &[],
+        expected: &[
+            ("first_source_mass_fraction", 0.7),
+            ("second_source_mass_fraction", 0.30000000000000004),
+            ("specific_gravity", 0.8698553948832035),
+            ("api_gravity", 31.170716112531977),
+            ("sulfur_mass_fraction", 0.0125),
+            ("nitrogen_mass_fraction", 0.0009500000000000001),
+            ("kinematic_viscosity", 4.717802911105759e-06),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "minimum_cost_first_cheaper",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 25.0),
+            ("maximum_api_gravity", 40.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 1.2e-05),
+            ("first_source_cost_per_mass", 1.0),
+            ("second_source_cost_per_mass", 2.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[
+            ("specific_gravity", &[0.85, 0.92]),
+            ("sulfur_mass_fraction", &[0.005, 0.03]),
+            ("nitrogen_mass_fraction", &[0.0005, 0.002]),
+            ("kinematic_viscosity", &[3e-06, 2e-05]),
+        ],
+        matrices: &[],
+        expected: &[
+            ("first_source_mass_fraction", 1.0),
+            ("second_source_mass_fraction", 0.0),
+            ("specific_gravity", 0.85),
+            ("api_gravity", 34.970588235294116),
+            ("sulfur_mass_fraction", 0.005),
+            ("nitrogen_mass_fraction", 0.0005),
+            ("kinematic_viscosity", 3e-06),
+            ("unit_cost_per_mass", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "minimum_cost_second_cheaper",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 25.0),
+            ("maximum_api_gravity", 40.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 1.2e-05),
+            ("first_source_cost_per_mass", 2.0),
+            ("second_source_cost_per_mass", 1.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[
+            ("specific_gravity", &[0.85, 0.92]),
+            ("sulfur_mass_fraction", &[0.005, 0.03]),
+            ("nitrogen_mass_fraction", &[0.0005, 0.002]),
+            ("kinematic_viscosity", &[3e-06, 2e-05]),
+        ],
+        matrices: &[],
+        expected: &[
+            ("first_source_mass_fraction", 0.39999999999999997),
+            ("second_source_mass_fraction", 0.6),
+            ("api_gravity", 27.37084398976984),
+            ("unit_cost_per_mass", 1.4),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `characterization.refinery_binary_blend_plan`.
+pub static REFINERY_BINARY_BLEND_PLAN_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_binary_blend_plan",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_BINARY_BLEND_PLAN_CHECKS,
+    cases: REFINERY_BINARY_BLEND_PLAN_CASES,
+};
+
+static REFINERY_BLEND_BATCH_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_BLEND_BATCH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "from_mass_fractions",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("total_mass", 1000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("total_additive_volume", 1.1456061205919095),
+            ("specific_gravity", 0.8737601442741206),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.6),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.95),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.6000000000000001),
+                    },
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(600.0000000000001),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                    RecordField {
+                        name: "additive_volume",
+                        value: FieldValue::Number(0.706577625324496),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.30000000000000004),
+                    },
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(300.00000000000006),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "additive_volume",
+                        value: FieldValue::Number(0.3336616564032342),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(2.0),
+                    },
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.10000000000000002),
+                    },
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(100.00000000000001),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.95),
+                    },
+                    RecordField {
+                        name: "additive_volume",
+                        value: FieldValue::Number(0.10536683886417922),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "zero_mass_source",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("total_mass", 1000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("total_additive_volume", 1.1580022192818125),
+            ("specific_gravity", 0.864406779661017),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.7),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.95),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.7),
+                    },
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(700.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                    RecordField {
+                        name: "additive_volume",
+                        value: FieldValue::Number(0.8243405628785784),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.30000000000000004),
+                    },
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(300.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "additive_volume",
+                        value: FieldValue::Number(0.33366165640323414),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(2.0),
+                    },
+                    RecordField {
+                        name: "mass_fraction",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.95),
+                    },
+                    RecordField {
+                        name: "additive_volume",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+    },
+];
+
+/// Registry entry for `characterization.refinery_blend_batch`.
+pub static REFINERY_BLEND_BATCH_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_blend_batch",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_BLEND_BATCH_CHECKS,
+    cases: REFINERY_BLEND_BATCH_CASES,
+};
+
+static REFINERY_BLEND_SOURCE_LEDGER_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_BLEND_SOURCE_LEDGER_CASES: &[TestCase] = &[TestCase {
+    id: "receipts",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[
+        ("batch_total_mass", 1000.0),
+        ("batch_total_additive_volume", 1.1456061205919095),
+    ],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[(
+        "sources",
+        &[
+            &[
+                RecordField {
+                    name: "identifier",
+                    value: FieldValue::Name("A"),
+                },
+                RecordField {
+                    name: "mass_fraction",
+                    value: FieldValue::Number(0.6000000000000001),
+                },
+                RecordField {
+                    name: "mass",
+                    value: FieldValue::Number(600.0000000000001),
+                },
+                RecordField {
+                    name: "specific_gravity",
+                    value: FieldValue::Number(0.85),
+                },
+                RecordField {
+                    name: "additive_volume",
+                    value: FieldValue::Number(0.706577625324496),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "identifier",
+                    value: FieldValue::Name("B"),
+                },
+                RecordField {
+                    name: "mass_fraction",
+                    value: FieldValue::Number(0.30000000000000004),
+                },
+                RecordField {
+                    name: "mass",
+                    value: FieldValue::Number(300.00000000000006),
+                },
+                RecordField {
+                    name: "specific_gravity",
+                    value: FieldValue::Number(0.9),
+                },
+                RecordField {
+                    name: "additive_volume",
+                    value: FieldValue::Number(0.3336616564032342),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "identifier",
+                    value: FieldValue::Name("C"),
+                },
+                RecordField {
+                    name: "mass_fraction",
+                    value: FieldValue::Number(0.10000000000000002),
+                },
+                RecordField {
+                    name: "mass",
+                    value: FieldValue::Number(100.00000000000001),
+                },
+                RecordField {
+                    name: "specific_gravity",
+                    value: FieldValue::Number(0.95),
+                },
+                RecordField {
+                    name: "additive_volume",
+                    value: FieldValue::Number(0.10536683886417922),
+                },
+            ],
+        ],
+    )],
+    expected_records: &[(
+        "receipts",
+        &[
+            &[
+                RecordField {
+                    name: "source_index",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "identifier",
+                    value: FieldValue::Name("A"),
+                },
+                RecordField {
+                    name: "mass_fraction",
+                    value: FieldValue::Number(0.6000000000000001),
+                },
+                RecordField {
+                    name: "mass",
+                    value: FieldValue::Number(600.0000000000001),
+                },
+                RecordField {
+                    name: "specific_gravity",
+                    value: FieldValue::Number(0.85),
+                },
+                RecordField {
+                    name: "additive_volume",
+                    value: FieldValue::Number(0.706577625324496),
+                },
+                RecordField {
+                    name: "contributing",
+                    value: FieldValue::Flag(true),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "source_index",
+                    value: FieldValue::Number(1.0),
+                },
+                RecordField {
+                    name: "identifier",
+                    value: FieldValue::Name("B"),
+                },
+                RecordField {
+                    name: "mass_fraction",
+                    value: FieldValue::Number(0.30000000000000004),
+                },
+                RecordField {
+                    name: "mass",
+                    value: FieldValue::Number(300.00000000000006),
+                },
+                RecordField {
+                    name: "specific_gravity",
+                    value: FieldValue::Number(0.9),
+                },
+                RecordField {
+                    name: "additive_volume",
+                    value: FieldValue::Number(0.3336616564032342),
+                },
+                RecordField {
+                    name: "contributing",
+                    value: FieldValue::Flag(true),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "source_index",
+                    value: FieldValue::Number(2.0),
+                },
+                RecordField {
+                    name: "identifier",
+                    value: FieldValue::Name("C"),
+                },
+                RecordField {
+                    name: "mass_fraction",
+                    value: FieldValue::Number(0.10000000000000002),
+                },
+                RecordField {
+                    name: "mass",
+                    value: FieldValue::Number(100.00000000000001),
+                },
+                RecordField {
+                    name: "specific_gravity",
+                    value: FieldValue::Number(0.95),
+                },
+                RecordField {
+                    name: "additive_volume",
+                    value: FieldValue::Number(0.10536683886417922),
+                },
+                RecordField {
+                    name: "contributing",
+                    value: FieldValue::Flag(true),
+                },
+            ],
+        ],
+    )],
+}];
+
+/// Registry entry for `characterization.refinery_blend_source_ledger`.
+pub static REFINERY_BLEND_SOURCE_LEDGER_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_blend_source_ledger",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_BLEND_SOURCE_LEDGER_CHECKS,
+    cases: REFINERY_BLEND_SOURCE_LEDGER_CASES,
+};
+
+static REFINERY_LINEAR_BLEND_OPTIMIZER_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_LINEAR_BLEND_OPTIMIZER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "three_sources_unique",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 20.0),
+            ("maximum_api_gravity", 40.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 1.5e-05),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("specific_gravity", 0.8999999999999999),
+            ("api_gravity", 25.72222222222223),
+            ("sulfur_mass_fraction", 0.01),
+            ("nitrogen_mass_fraction", 0.001),
+            ("kinematic_viscosity", 8.000000000000005e-06),
+            ("unit_cost_per_mass", 1.0),
+            ("temperature", 313.15),
+            ("api_lower_margin", 5.7222222222222285),
+            ("api_upper_margin", 14.277777777777771),
+            ("sulfur_margin", 0.01),
+            ("nitrogen_margin", 0.0005),
+            ("viscosity_lower_margin", 5.500000000000005e-06),
+            ("viscosity_upper_margin", 6.999999999999995e-06),
+        ],
+        expected_vectors: &[("source_mass_fraction", &[0.0, 1.0, 0.0])],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(3.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.005),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0005),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(3e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.01),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.001),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(8e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(2.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.95),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.03),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(2e-05),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "four_sources_active_viscosity",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 15.0),
+            ("maximum_api_gravity", 45.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 6e-06),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("specific_gravity", 0.8791961426080022),
+            ("api_gravity", 29.44247135828155),
+            ("sulfur_mass_fraction", 0.012361290160548434),
+            ("nitrogen_mass_fraction", 0.001107855776038713),
+            ("kinematic_viscosity", 6.000000000000001e-06),
+            ("unit_cost_per_mass", 2.486907039935478),
+            ("temperature", 313.15),
+            ("api_lower_margin", 14.442471358281551),
+            ("api_upper_margin", 15.557528641718449),
+            ("sulfur_margin", 0.007638709839451566),
+            ("nitrogen_margin", 0.0003921442239612871),
+            ("viscosity_lower_margin", 3.500000000000001e-06),
+            ("viscosity_upper_margin", 0.0),
+        ],
+        expected_vectors: &[(
+            "source_mass_fraction",
+            &[
+                1.310861383932137e-16,
+                0.7434535199677395,
+                0.0,
+                0.25654648003226055,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(4.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.82),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0002),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(2.5e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(3.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.86),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.008),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0008),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(4e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(2.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.015),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0012),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(1e-05),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.94),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.025),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(3e-05),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "api_bound",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 33.0),
+            ("maximum_api_gravity", 34.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 1.5e-05),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("specific_gravity", 0.8601823708206686),
+            ("api_gravity", 33.00000000000003),
+            ("sulfur_mass_fraction", 0.006065371024734983),
+            ("nitrogen_mass_fraction", 0.0006065371024734983),
+            ("kinematic_viscosity", 3.598585135286797e-06),
+            ("unit_cost_per_mass", 2.5738515901060066),
+            ("temperature", 313.15),
+            ("api_lower_margin", 2.842170943040401e-14),
+            ("api_upper_margin", 0.9999999999999716),
+            ("sulfur_margin", 0.013934628975265017),
+            ("nitrogen_margin", 0.0008934628975265017),
+            ("viscosity_lower_margin", 1.0985851352867968e-06),
+            ("viscosity_upper_margin", 1.1401414864713204e-05),
+        ],
+        expected_vectors: &[(
+            "source_mass_fraction",
+            &[0.7869257950530033, 0.21307420494699675, 0.0],
+        )],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(3.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.005),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0005),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(3e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.01),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.001),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(8e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(2.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.95),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.03),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.002),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(2e-05),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "degenerate_equal_costs",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 313.15),
+            ("minimum_api_gravity", 0.0),
+            ("maximum_api_gravity", 60.0),
+            ("maximum_sulfur_mass_fraction", 0.02),
+            ("maximum_nitrogen_mass_fraction", 0.0015),
+            ("minimum_kinematic_viscosity", 2.5e-06),
+            ("maximum_kinematic_viscosity", 3e-05),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("unit_cost_per_mass", 1.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.85),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.005),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.0005),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(3e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "cost_per_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "specific_gravity",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "sulfur_mass_fraction",
+                        value: FieldValue::Number(0.01),
+                    },
+                    RecordField {
+                        name: "nitrogen_mass_fraction",
+                        value: FieldValue::Number(0.001),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(5e-06),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `characterization.refinery_linear_blend_optimizer`.
+pub static REFINERY_LINEAR_BLEND_OPTIMIZER_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_linear_blend_optimizer",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_LINEAR_BLEND_OPTIMIZER_CHECKS,
+    cases: REFINERY_LINEAR_BLEND_OPTIMIZER_CASES,
+};
+
+static REFINERY_VISCOSITY_BINARY_TARGET_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_VISCOSITY_BINARY_TARGET_CASES: &[TestCase] = &[
+    TestCase {
+        id: "inside_the_interval",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("first_kinematic_viscosity", 2e-06),
+            ("second_kinematic_viscosity", 2e-05),
+            ("target_kinematic_viscosity", 5e-06),
+            ("temperature", 313.15),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("first_source_mass_fraction", 0.505177220053534),
+            ("second_source_mass_fraction", 0.49482277994646595),
+            ("viscosity_blending_number", 19.173570907799643),
+            ("kinematic_viscosity", 5e-06),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_the_first_source",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("first_kinematic_viscosity", 2e-06),
+            ("second_kinematic_viscosity", 2e-05),
+            ("target_kinematic_viscosity", 2e-06),
+            ("temperature", 313.15),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("first_source_mass_fraction", 1.0),
+            ("second_source_mass_fraction", 0.0),
+            ("viscosity_blending_number", 11.399236357157807),
+            ("kinematic_viscosity", 2e-06),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `characterization.refinery_viscosity_binary_target`.
+pub static REFINERY_VISCOSITY_BINARY_TARGET_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_viscosity_binary_target",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_VISCOSITY_BINARY_TARGET_CHECKS,
+    cases: REFINERY_VISCOSITY_BINARY_TARGET_CASES,
+};
+
+static REFINERY_VISCOSITY_BLEND_CHECKS: &[SpecCheck] = &[];
+
+static REFINERY_VISCOSITY_BLEND_CASES: &[TestCase] = &[
+    TestCase {
+        id: "mass_basis",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 313.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("viscosity_blending_number", 25.04663833738985),
+            ("kinematic_viscosity", 1.311778801188466e-05),
+        ],
+        expected_vectors: &[("mass_fraction", &[0.25, 0.75, 0.0])],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(100.0),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(2.5e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(300.0),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(3e-05),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(5e-06),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[(
+            "source_blending_numbers",
+            &[
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "blending_number",
+                        value: FieldValue::Number(13.55106543814561),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "source_index",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "blending_number",
+                        value: FieldValue::Number(28.878495970471263),
+                    },
+                ],
+                &[RecordField {
+                    name: "source_index",
+                    value: FieldValue::Number(2.0),
+                }],
+            ],
+        )],
+    },
+    TestCase {
+        id: "equal_sources",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 313.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("viscosity_blending_number", 19.173570907799643),
+            ("kinematic_viscosity", 5e-06),
+        ],
+        expected_vectors: &[("mass_fraction", &[0.25, 0.75])],
+        expected_strings: &[],
+        records: &[(
+            "sources",
+            &[
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(5e-06),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "mass",
+                        value: FieldValue::Number(3.0),
+                    },
+                    RecordField {
+                        name: "kinematic_viscosity",
+                        value: FieldValue::Number(5e-06),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `characterization.refinery_viscosity_blend`.
+pub static REFINERY_VISCOSITY_BLEND_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.refinery_viscosity_blend",
+    kind: "direct",
+    algorithm: None,
+    checks: REFINERY_VISCOSITY_BLEND_CHECKS,
+    cases: REFINERY_VISCOSITY_BLEND_CASES,
+};
+
 static SET_HEAVY_TBP_TO_PLUS_CHECKS: &[SpecCheck] = &[];
 
 static SET_HEAVY_TBP_TO_PLUS_CASES: &[TestCase] = &[
@@ -17900,6 +19581,14 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &LUMPING_SPEC,
     &OIL_ASSAY_DERIVATION_SPEC,
     &PEDERSEN_PLUS_SPLIT_SPEC,
+    &REFINERY_ASSAY_BLEND_SPEC,
+    &REFINERY_BINARY_BLEND_ENVELOPE_SPEC,
+    &REFINERY_BINARY_BLEND_PLAN_SPEC,
+    &REFINERY_BLEND_BATCH_SPEC,
+    &REFINERY_BLEND_SOURCE_LEDGER_SPEC,
+    &REFINERY_LINEAR_BLEND_OPTIMIZER_SPEC,
+    &REFINERY_VISCOSITY_BINARY_TARGET_SPEC,
+    &REFINERY_VISCOSITY_BLEND_SPEC,
     &SET_HEAVY_TBP_TO_PLUS_SPEC,
     &TBP_CLOSURE_SPEC,
     &TBP_CUT_BOUNDARIES_SPEC,

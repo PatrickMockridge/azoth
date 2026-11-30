@@ -1,0 +1,15 @@
+model = "eos.ge_unifac_umrpru_phase"
+
+[[cases]]
+id = "methanol_water_umr_at_the_reference_temperature"
+tolerance = 1.0e-09
+source = "The gamma of `specs/cases/eos/unifac_umrpru_activity_coefficients.toml`'s UMR case at methanol/water 0.5/0.5 and 298.15 K. The phase's reference composition is the shared GE path `eos.ge_nrtl_phase` already pins.\n"
+[cases.inputs]
+components = ["methanol", "water"]
+parameters = "umr"
+T = 298.15
+P = 100000.0
+x = [0.5, 0.5]
+[cases.expected]
+ln_gamma = [0.1301457842119748, 0.21058484854616538]
+gamma = [1.138994418625428, 1.23439978580613]

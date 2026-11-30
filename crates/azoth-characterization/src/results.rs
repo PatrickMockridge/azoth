@@ -10,8 +10,8 @@ use azoth_core::{CalcResult, Warning};
 use crate::characterise_plus_fraction::PlusModel;
 use crate::component_row::CharacterizationComponent;
 use uom::si::f64::{
-    DynamicViscosity, Length, MassDensity, MolarEnergy, MolarMass, MolarVolume, Pressure,
-    ThermodynamicTemperature,
+    DiffusionCoefficient, DynamicViscosity, Length, Mass, MassDensity, MolarEnergy, MolarMass,
+    MolarVolume, Pressure, ThermodynamicTemperature, Volume,
 };
 
 /// Result of `characterization.characterise_plus_fraction`.
@@ -84,6 +84,12 @@ pub struct AssayMassFractionsResult {
     /// The assay's bulk density, the mass-weighted harmonic mean, present only when every cut
     /// carries a density.
     pub bulk_density: Option<MassDensity>,
+    /// The bulk total-sulfur mass fraction, present only when every positive-yield cut states
+    /// sulfur.
+    pub bulk_sulfur_mass_fraction: Option<f64>,
+    /// The bulk total-nitrogen mass fraction, present only when every positive-yield cut states
+    /// nitrogen.
+    pub bulk_nitrogen_mass_fraction: Option<f64>,
     /// Caveats.
     pub warnings: Vec<Warning>,
 }
@@ -94,6 +100,8 @@ impl CalcResult for AssayMassFractionsResult {
         "mass_fraction",
         "total_declared_fraction",
         "bulk_density",
+        "bulk_sulfur_mass_fraction",
+        "bulk_nitrogen_mass_fraction",
         "warnings",
     ];
 
@@ -592,6 +600,361 @@ impl CalcResult for TbpFractionComponentResult {
         "cp_d",
         "lennard_jones_diameter",
         "lennard_jones_energy",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `characterization.refinery_assay_blend`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryAssayBlendResult {
+    /// Each source's normalised mass fraction, in caller order.
+    pub mass_fraction: Vec<f64>,
+    /// The ideal-additive-volume blend specific gravity.
+    pub specific_gravity: f64,
+    /// The blend API gravity, unclamped.
+    pub api_gravity: f64,
+    /// The blend density at 60 degrees Fahrenheit.
+    pub density: MassDensity,
+    /// Whether every positive-mass source stated sulfur and nitrogen.
+    pub qualities_available: bool,
+    /// The blend total-sulfur mass fraction, present only when answerable.
+    pub sulfur_mass_fraction: Option<f64>,
+    /// The blend total-nitrogen mass fraction, present only when answerable.
+    pub nitrogen_mass_fraction: Option<f64>,
+    /// The blend total sulfur in mass percent.
+    pub sulfur_mass_percent: Option<f64>,
+    /// The blend total nitrogen in mass percent.
+    pub nitrogen_mass_percent: Option<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryAssayBlendResult {
+    const CALC_ID: &'static str = "characterization.refinery_assay_blend";
+    const FIELDS: &'static [&'static str] = &[
+        "mass_fraction",
+        "specific_gravity",
+        "api_gravity",
+        "density",
+        "qualities_available",
+        "sulfur_mass_fraction",
+        "nitrogen_mass_fraction",
+        "sulfur_mass_percent",
+        "nitrogen_mass_percent",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// One source's Refutas blending number in a viscosity blend.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefinerySourceBlendingNumber {
+    /// The source's zero-based index.
+    pub source_index: f64,
+    /// Its blending number, absent for a zero-mass source.
+    pub blending_number: Option<f64>,
+}
+
+/// Result of `characterization.refinery_viscosity_blend`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryViscosityBlendResult {
+    /// Each source's normalised mass fraction.
+    pub mass_fraction: Vec<f64>,
+    /// The source blending numbers, in caller order.
+    pub source_blending_numbers: Vec<RefinerySourceBlendingNumber>,
+    /// The mass-weighted blend number, clamped to the contributors' interval.
+    pub viscosity_blending_number: f64,
+    /// The blend kinematic viscosity at the common temperature.
+    pub kinematic_viscosity: DiffusionCoefficient,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryViscosityBlendResult {
+    const CALC_ID: &'static str = "characterization.refinery_viscosity_blend";
+    const FIELDS: &'static [&'static str] = &[
+        "mass_fraction",
+        "source_blending_numbers",
+        "viscosity_blending_number",
+        "kinematic_viscosity",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `characterization.refinery_viscosity_binary_target`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryViscosityBinaryTargetResult {
+    /// The first source's mass fraction.
+    pub first_source_mass_fraction: f64,
+    /// The second source's mass fraction.
+    pub second_source_mass_fraction: f64,
+    /// The blend Refutas number.
+    pub viscosity_blending_number: f64,
+    /// The reconstructed blend viscosity.
+    pub kinematic_viscosity: DiffusionCoefficient,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryViscosityBinaryTargetResult {
+    const CALC_ID: &'static str = "characterization.refinery_viscosity_binary_target";
+    const FIELDS: &'static [&'static str] = &[
+        "first_source_mass_fraction",
+        "second_source_mass_fraction",
+        "viscosity_blending_number",
+        "kinematic_viscosity",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `characterization.refinery_binary_blend_envelope`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryBinaryBlendEnvelopeResult {
+    /// The inclusive minimum first-source mass fraction.
+    pub minimum_first_source_mass_fraction: f64,
+    /// The inclusive maximum first-source mass fraction.
+    pub maximum_first_source_mass_fraction: f64,
+    /// The common viscosity temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryBinaryBlendEnvelopeResult {
+    const CALC_ID: &'static str = "characterization.refinery_binary_blend_envelope";
+    const FIELDS: &'static [&'static str] = &[
+        "minimum_first_source_mass_fraction",
+        "maximum_first_source_mass_fraction",
+        "temperature",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `characterization.refinery_binary_blend_plan`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryBinaryBlendPlanResult {
+    /// The selected first-source mass fraction.
+    pub first_source_mass_fraction: f64,
+    /// The second source's mass fraction.
+    pub second_source_mass_fraction: f64,
+    /// The plan's blend specific gravity.
+    pub specific_gravity: f64,
+    /// The plan's blend API gravity.
+    pub api_gravity: f64,
+    /// The plan's blend sulfur mass fraction.
+    pub sulfur_mass_fraction: f64,
+    /// The plan's blend nitrogen mass fraction.
+    pub nitrogen_mass_fraction: f64,
+    /// The plan's Refutas blend viscosity.
+    pub kinematic_viscosity: DiffusionCoefficient,
+    /// Whether the plan came from the minimum-cost mode.
+    pub has_unit_cost: bool,
+    /// The plan's unit cost, present only in the minimum-cost mode.
+    pub unit_cost_per_mass: Option<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryBinaryBlendPlanResult {
+    const CALC_ID: &'static str = "characterization.refinery_binary_blend_plan";
+    const FIELDS: &'static [&'static str] = &[
+        "first_source_mass_fraction",
+        "second_source_mass_fraction",
+        "specific_gravity",
+        "api_gravity",
+        "sulfur_mass_fraction",
+        "nitrogen_mass_fraction",
+        "kinematic_viscosity",
+        "has_unit_cost",
+        "unit_cost_per_mass",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// One source's receipt in a batch.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryBatchSourceReceipt {
+    /// The zero-based source index.
+    pub source_index: f64,
+    /// The source's normalized mass fraction.
+    pub mass_fraction: f64,
+    /// The source's mass in the batch.
+    pub mass: Mass,
+    /// The source's specific gravity, absent where the caller stated none.
+    pub specific_gravity: Option<f64>,
+    /// The source's ideal additive volume at 60 degrees Fahrenheit.
+    pub additive_volume: Volume,
+}
+
+/// Result of `characterization.refinery_blend_batch`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryBlendBatchResult {
+    /// One receipt per source, in caller order.
+    pub sources: Vec<RefineryBatchSourceReceipt>,
+    /// The batch's total ideal additive volume at 60 degrees Fahrenheit.
+    pub total_additive_volume: Volume,
+    /// The batch's ideal-additive-volume specific gravity.
+    pub specific_gravity: f64,
+    /// Whether the batch carries optimizer cost evidence.
+    pub has_cost: bool,
+    /// The stated unit cost, present only when costed.
+    pub unit_cost_per_mass: Option<f64>,
+    /// The batch's total cost, present only when costed.
+    pub total_cost: Option<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryBlendBatchResult {
+    const CALC_ID: &'static str = "characterization.refinery_blend_batch";
+    const FIELDS: &'static [&'static str] = &[
+        "sources",
+        "total_additive_volume",
+        "specific_gravity",
+        "has_cost",
+        "unit_cost_per_mass",
+        "total_cost",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// One source's receipt in a label-addressable ledger.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryLedgerReceipt {
+    /// The zero-based source index.
+    pub source_index: f64,
+    /// The exact caller identifier.
+    pub identifier: String,
+    /// The source's normalized mass fraction.
+    pub mass_fraction: f64,
+    /// The source's mass in the batch.
+    pub mass: Mass,
+    /// The source's specific gravity.
+    pub specific_gravity: f64,
+    /// The source's ideal additive volume at 60 degrees Fahrenheit.
+    pub additive_volume: Volume,
+    /// Whether the source contributes positive mass.
+    pub contributing: bool,
+}
+
+/// Result of `characterization.refinery_blend_source_ledger`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryBlendSourceLedgerResult {
+    /// One receipt per source, in batch order.
+    pub receipts: Vec<RefineryLedgerReceipt>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryBlendSourceLedgerResult {
+    const CALC_ID: &'static str = "characterization.refinery_blend_source_ledger";
+    const FIELDS: &'static [&'static str] = &["receipts", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `characterization.refinery_linear_blend_optimizer`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefineryLinearBlendOptimizerResult {
+    /// The selected source mass fractions, in caller order.
+    pub source_mass_fraction: Vec<f64>,
+    /// The recipe's ideal-additive-volume specific gravity.
+    pub specific_gravity: f64,
+    /// The recipe's blend API gravity.
+    pub api_gravity: f64,
+    /// The recipe's blend sulfur mass fraction.
+    pub sulfur_mass_fraction: f64,
+    /// The recipe's blend nitrogen mass fraction.
+    pub nitrogen_mass_fraction: f64,
+    /// The recipe's Refutas blend viscosity.
+    pub kinematic_viscosity: DiffusionCoefficient,
+    /// The recipe's unit cost.
+    pub unit_cost_per_mass: f64,
+    /// Whether exactly one feasible vertex attains the minimum objective.
+    pub unique_optimum: bool,
+    /// The common viscosity temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// The realised API gravity minus its lower bound.
+    pub api_lower_margin: f64,
+    /// The upper API bound minus the realised gravity.
+    pub api_upper_margin: f64,
+    /// The sulfur upper bound minus the realised fraction.
+    pub sulfur_margin: f64,
+    /// The nitrogen upper bound minus the realised fraction.
+    pub nitrogen_margin: f64,
+    /// The realised viscosity minus its lower bound.
+    pub viscosity_lower_margin: DiffusionCoefficient,
+    /// The upper viscosity bound minus the realised viscosity.
+    pub viscosity_upper_margin: DiffusionCoefficient,
+    /// Whether the minimum API constraint is active.
+    pub is_minimum_api_binding: bool,
+    /// Whether the maximum API constraint is active.
+    pub is_maximum_api_binding: bool,
+    /// Whether the sulfur constraint is active.
+    pub is_sulfur_binding: bool,
+    /// Whether the nitrogen constraint is active.
+    pub is_nitrogen_binding: bool,
+    /// Whether the minimum viscosity constraint is active.
+    pub is_minimum_viscosity_binding: bool,
+    /// Whether the maximum viscosity constraint is active.
+    pub is_maximum_viscosity_binding: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefineryLinearBlendOptimizerResult {
+    const CALC_ID: &'static str = "characterization.refinery_linear_blend_optimizer";
+    const FIELDS: &'static [&'static str] = &[
+        "source_mass_fraction",
+        "specific_gravity",
+        "api_gravity",
+        "sulfur_mass_fraction",
+        "nitrogen_mass_fraction",
+        "kinematic_viscosity",
+        "unit_cost_per_mass",
+        "unique_optimum",
+        "temperature",
+        "api_lower_margin",
+        "api_upper_margin",
+        "sulfur_margin",
+        "nitrogen_margin",
+        "viscosity_lower_margin",
+        "viscosity_upper_margin",
+        "is_minimum_api_binding",
+        "is_maximum_api_binding",
+        "is_sulfur_binding",
+        "is_nitrogen_binding",
+        "is_minimum_viscosity_binding",
+        "is_maximum_viscosity_binding",
         "warnings",
     ];
 

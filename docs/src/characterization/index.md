@@ -23,6 +23,14 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`characterization.lumping`](./lumping.md) | `direct composition` | NeqSim master `LumpingModel.StandardLumpingModel` |
 | [`characterization.oil_assay_derivation`](./oil_assay_derivation.md) | `direct composition` | NeqSim master `OilAssayCharacterisation.apply` |
 | [`characterization.pedersen_plus_split`](./pedersen_plus_split.md) | `plus_fraction_split_newton` | NeqSim master `PlusFractionModel.PedersenPlusModel` with `PedersenPlusModelSolver` |
+| [`characterization.refinery_assay_blend`](./refinery_assay_blend.md) | `direct composition` | NeqSim master `RefineryAssayBlend` |
+| [`characterization.refinery_binary_blend_envelope`](./refinery_binary_blend_envelope.md) | `direct composition` | NeqSim master `RefineryBinaryBlendEnvelope` |
+| [`characterization.refinery_binary_blend_plan`](./refinery_binary_blend_plan.md) | `direct composition` | NeqSim master `RefineryBinaryBlendEnvelope.Plan` |
+| [`characterization.refinery_blend_batch`](./refinery_blend_batch.md) | `direct composition` | NeqSim master `RefineryBlendBatch` |
+| [`characterization.refinery_blend_source_ledger`](./refinery_blend_source_ledger.md) | `direct composition` | NeqSim master `RefineryBlendSourceLedger` |
+| [`characterization.refinery_linear_blend_optimizer`](./refinery_linear_blend_optimizer.md) | `direct composition` | NeqSim master `RefineryLinearBlendOptimizer.optimizeMinimumCost` |
+| [`characterization.refinery_viscosity_binary_target`](./refinery_viscosity_binary_target.md) | `direct composition` | NeqSim master `RefineryViscosityBlend.fromBinaryTargetKinematicViscosity` |
+| [`characterization.refinery_viscosity_blend`](./refinery_viscosity_blend.md) | `direct composition` | NeqSim master `RefineryViscosityBlend` |
 | [`characterization.set_heavy_tbp_to_plus`](./set_heavy_tbp_to_plus.md) | `direct composition` | NeqSim master `PlusCharacterize.setHeavyTBPtoPlus` |
 | [`characterization.tbp_closure`](./tbp_closure.md) | `molar_mass_bisection` | NeqSim master `TbpClosure` |
 | [`characterization.tbp_cut_boundaries`](./tbp_cut_boundaries.md) | `direct composition` | NeqSim master `OilAssayCharacterisation.addTBPCutBoundariesKelvin` |

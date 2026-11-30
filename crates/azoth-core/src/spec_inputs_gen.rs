@@ -10,6 +10,14 @@
 //!   - specs/models/characterization/lumping.toml
 //!   - specs/models/characterization/oil_assay_derivation.toml
 //!   - specs/models/characterization/pedersen_plus_split.toml
+//!   - specs/models/characterization/refinery_assay_blend.toml
+//!   - specs/models/characterization/refinery_binary_blend_envelope.toml
+//!   - specs/models/characterization/refinery_binary_blend_plan.toml
+//!   - specs/models/characterization/refinery_blend_batch.toml
+//!   - specs/models/characterization/refinery_blend_source_ledger.toml
+//!   - specs/models/characterization/refinery_linear_blend_optimizer.toml
+//!   - specs/models/characterization/refinery_viscosity_binary_target.toml
+//!   - specs/models/characterization/refinery_viscosity_blend.toml
 //!   - specs/models/characterization/set_heavy_tbp_to_plus.toml
 //!   - specs/models/characterization/tbp_closure.toml
 //!   - specs/models/characterization/tbp_cut_boundaries.toml
@@ -74,9 +82,13 @@
 //!   - specs/models/eos/ge_nrtl_flash.toml
 //!   - specs/models/eos/ge_nrtl_phase.toml
 //!   - specs/models/eos/ge_unifac_phase.toml
+//!   - specs/models/eos/ge_unifac_psrk_phase.toml
+//!   - specs/models/eos/ge_unifac_umrpru_phase.toml
 //!   - specs/models/eos/ge_uniquac_phase.toml
 //!   - specs/models/eos/ge_van_laar_acid_phase.toml
 //!   - specs/models/eos/ge_wilson_phase.toml
+//!   - specs/models/eos/genrtl_modified_activity_coefficients.toml
+//!   - specs/models/eos/genrtl_modified_phase.toml
 //!   - specs/models/eos/gerg2008_phase.toml
 //!   - specs/calcs/eos/gerg_water_alpha.toml
 //!   - specs/models/eos/gt_surface_tension.toml
@@ -521,6 +533,211 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "characterization.pedersen_plus_split",
         "last_carbon_number",
         "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "specific_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "sulfur_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "nitrogen_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "minimum_api_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "maximum_api_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "maximum_sulfur_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "maximum_nitrogen_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "minimum_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_binary_blend_envelope",
+        "maximum_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "specific_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "sulfur_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "nitrogen_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "minimum_api_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "maximum_api_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "maximum_sulfur_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "maximum_nitrogen_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "minimum_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "maximum_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "first_source_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "first_source_cost_per_mass",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_binary_blend_plan",
+        "second_source_cost_per_mass",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_blend_batch",
+        "total_mass",
+        "mass",
+    ),
+    (
+        "characterization.refinery_blend_batch",
+        "unit_cost_per_mass",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_blend_source_ledger",
+        "batch_total_mass",
+        "mass",
+    ),
+    (
+        "characterization.refinery_blend_source_ledger",
+        "batch_total_additive_volume",
+        "volume",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "minimum_api_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "maximum_api_gravity",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "maximum_sulfur_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "maximum_nitrogen_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "minimum_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_linear_blend_optimizer",
+        "maximum_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_viscosity_binary_target",
+        "first_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_viscosity_binary_target",
+        "second_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_viscosity_binary_target",
+        "target_kinematic_viscosity",
+        "diffusion_coefficient",
+    ),
+    (
+        "characterization.refinery_viscosity_binary_target",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "characterization.refinery_viscosity_blend",
+        "temperature",
+        "thermodynamic_temperature",
     ),
     (
         "characterization.set_heavy_tbp_to_plus",
@@ -1328,6 +1545,16 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ge_unifac_phase", "T", "thermodynamic_temperature"),
     ("eos.ge_unifac_phase", "P", "pressure"),
     ("eos.ge_unifac_phase", "x", "dimensionless"),
+    ("eos.ge_unifac_psrk_phase", "T", "thermodynamic_temperature"),
+    ("eos.ge_unifac_psrk_phase", "P", "pressure"),
+    ("eos.ge_unifac_psrk_phase", "x", "dimensionless"),
+    (
+        "eos.ge_unifac_umrpru_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.ge_unifac_umrpru_phase", "P", "pressure"),
+    ("eos.ge_unifac_umrpru_phase", "x", "dimensionless"),
     ("eos.ge_uniquac_phase", "T", "thermodynamic_temperature"),
     ("eos.ge_uniquac_phase", "P", "pressure"),
     ("eos.ge_uniquac_phase", "x", "dimensionless"),
@@ -1342,6 +1569,23 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ge_wilson_phase", "T", "thermodynamic_temperature"),
     ("eos.ge_wilson_phase", "P", "pressure"),
     ("eos.ge_wilson_phase", "x", "dimensionless"),
+    (
+        "eos.genrtl_modified_activity_coefficients",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.genrtl_modified_activity_coefficients",
+        "x",
+        "dimensionless",
+    ),
+    (
+        "eos.genrtl_modified_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.genrtl_modified_phase", "P", "pressure"),
+    ("eos.genrtl_modified_phase", "x", "dimensionless"),
     ("eos.gerg2008_phase", "T", "thermodynamic_temperature"),
     ("eos.gerg2008_phase", "P", "pressure"),
     ("eos.gerg2008_phase", "z", "dimensionless"),

@@ -28,6 +28,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyLumpingResult>()?;
     m.add_class::<crate::transport_gen::PyOilAssayDerivationResult>()?;
     m.add_class::<crate::transport_gen::PyPedersenPlusSplitResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryAssayBlendResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryBinaryBlendEnvelopeResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryBinaryBlendPlanResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryBlendBatchResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryBlendSourceLedgerResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryLinearBlendOptimizerResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryViscosityBinaryTargetResult>()?;
+    m.add_class::<crate::transport_gen::PyRefineryViscosityBlendResult>()?;
     m.add_class::<crate::transport_gen::PySetHeavyTbpToPlusResult>()?;
     m.add_class::<crate::transport_gen::PyTbpClosureResult>()?;
     m.add_class::<crate::transport_gen::PyTbpCutBoundariesResult>()?;
@@ -92,9 +100,13 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGeNrtlFlashResult>()?;
     m.add_class::<crate::transport_gen::PyGeNrtlPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGeUnifacPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGeUnifacPsrkPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGeUnifacUmrpruPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGeUniquacPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGeVanLaarAcidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGeWilsonPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGenrtlModifiedActivityCoefficientsResult>()?;
+    m.add_class::<crate::transport_gen::PyGenrtlModifiedPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGergWaterAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionResult>()?;
@@ -522,6 +534,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyPulsationModeResult>()?;
     m.add_class::<crate::record_outputs_gen::PyRanzMarshallReleaseStation>()?;
     m.add_class::<crate::record_outputs_gen::PyRealGasFannoReleaseStation>()?;
+    m.add_class::<crate::record_outputs_gen::PyRefineryBatchSourceReceipt>()?;
+    m.add_class::<crate::record_outputs_gen::PyRefineryLedgerReceipt>()?;
+    m.add_class::<crate::record_outputs_gen::PyRefinerySourceBlendingNumber>()?;
     m.add_class::<crate::record_outputs_gen::PyRegisterFinding>()?;
     m.add_class::<crate::record_outputs_gen::PyRegressionObjectiveRow>()?;
     m.add_class::<crate::record_outputs_gen::PyRelativePermeabilityRow>()?;
@@ -593,6 +608,38 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pedersen_plus_split,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_assay_blend,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_binary_blend_envelope,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_binary_blend_plan,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_blend_batch,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_blend_source_ledger,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_linear_blend_optimizer,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_viscosity_binary_target,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refinery_viscosity_blend,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
@@ -788,9 +835,25 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::eos::ge_nrtl_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::ge_nrtl_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::ge_unifac_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::ge_unifac_psrk_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::ge_unifac_umrpru_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::ge_uniquac_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::ge_van_laar_acid_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::ge_wilson_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::genrtl_modified_activity_coefficients,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::genrtl_modified_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg_water_alpha, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::gt_surface_tension, m)?)?;

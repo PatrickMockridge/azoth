@@ -10,6 +10,14 @@
 //!   - specs/models/characterization/lumping.toml
 //!   - specs/models/characterization/oil_assay_derivation.toml
 //!   - specs/models/characterization/pedersen_plus_split.toml
+//!   - specs/models/characterization/refinery_assay_blend.toml
+//!   - specs/models/characterization/refinery_binary_blend_envelope.toml
+//!   - specs/models/characterization/refinery_binary_blend_plan.toml
+//!   - specs/models/characterization/refinery_blend_batch.toml
+//!   - specs/models/characterization/refinery_blend_source_ledger.toml
+//!   - specs/models/characterization/refinery_linear_blend_optimizer.toml
+//!   - specs/models/characterization/refinery_viscosity_binary_target.toml
+//!   - specs/models/characterization/refinery_viscosity_blend.toml
 //!   - specs/models/characterization/set_heavy_tbp_to_plus.toml
 //!   - specs/models/characterization/tbp_closure.toml
 //!   - specs/models/characterization/tbp_cut_boundaries.toml

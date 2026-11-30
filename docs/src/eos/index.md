@@ -130,9 +130,13 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.ge_nrtl_flash`](./ge_nrtl_flash.md) | `successive_substitution_flash` | NeqSim master `SystemEosGE` |
 | [`eos.ge_nrtl_phase`](./ge_nrtl_phase.md) | `direct composition` | NeqSim master `PhaseGENRTL` |
 | [`eos.ge_unifac_phase`](./ge_unifac_phase.md) | `direct composition` | NeqSim master `PhaseGEUnifac` |
+| [`eos.ge_unifac_psrk_phase`](./ge_unifac_psrk_phase.md) | `direct composition` | NeqSim master `PhaseGEUnifacPSRK` |
+| [`eos.ge_unifac_umrpru_phase`](./ge_unifac_umrpru_phase.md) | `direct composition` | NeqSim master `PhaseGEUnifacUMRPRU` |
 | [`eos.ge_uniquac_phase`](./ge_uniquac_phase.md) | `direct composition` | NeqSim master `PhaseGEUniquac` |
 | [`eos.ge_van_laar_acid_phase`](./ge_van_laar_acid_phase.md) | `direct composition` | NeqSim master `PhaseGEVanLaarAcid` |
 | [`eos.ge_wilson_phase`](./ge_wilson_phase.md) | `direct composition` | NeqSim master `PhaseGEWilson` |
+| [`eos.genrtl_modified_activity_coefficients`](./genrtl_modified_activity_coefficients.md) | `direct composition` | NeqSim master `ComponentGENRTLmodifiedHV.getGamma` and `ComponentGENRTLmodifiedWS.getGamma` |
+| [`eos.genrtl_modified_phase`](./genrtl_modified_phase.md) | `direct composition` | NeqSim master `PhaseGENRTLmodifiedHV` and `PhaseGENRTLmodifiedWS` |
 | [`eos.gerg2008_phase`](./gerg2008_phase.md) | `log_volume_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gt_surface_tension`](./gt_surface_tension.md) | `gt_full_density_newton` | NeqSim master `GTSurfaceTensionFullGT` |
 | [`eos.gt_surface_tension_simple`](./gt_surface_tension_simple.md) | `gt_simple_density_newton` | NeqSim master `GTSurfaceTensionSimple` |

@@ -188,6 +188,8 @@ pub fn oil_assay_derivation(
             // The assay kernel's own resolution is over SI densities; a cut that states no gravity
             // passes none, which its mass branch never reads and its volume branch refuses.
             density: gravity.map(|value| kilograms_per_cubic_meter(value * 1000.0)),
+            sulfur_mass_fraction: None,
+            nitrogen_mass_fraction: None,
         });
     }
     let assay = assay_mass_fractions(basis, &rows)?;

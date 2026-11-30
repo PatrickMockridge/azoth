@@ -119,9 +119,13 @@ pub mod ge_nrtl_flash;
 pub mod ge_nrtl_phase;
 pub mod ge_phase;
 pub mod ge_unifac_phase;
+pub mod ge_unifac_psrk_phase;
+pub mod ge_unifac_umrpru_phase;
 pub mod ge_uniquac_phase;
 pub mod ge_van_laar_acid_phase;
 pub mod ge_wilson_phase;
+pub mod genrtl_modified_activity_coefficients;
+pub mod genrtl_modified_phase;
 pub mod gerg2008;
 mod gerg2008_data;
 pub mod gerg2008_phase;
@@ -355,9 +359,15 @@ pub use furst_electrolyte_mod2004_phase::furst_electrolyte_mod2004_phase;
 pub use furst_electrolyte_phase::furst_electrolyte_phase;
 pub use ge_nrtl_phase::ge_nrtl_phase;
 pub use ge_unifac_phase::ge_unifac_phase;
+pub use ge_unifac_psrk_phase::ge_unifac_psrk_phase;
+pub use ge_unifac_umrpru_phase::ge_unifac_umrpru_phase;
 pub use ge_uniquac_phase::ge_uniquac_phase;
 pub use ge_van_laar_acid_phase::ge_van_laar_acid_phase;
 pub use ge_wilson_phase::ge_wilson_phase;
+pub use genrtl_modified_activity_coefficients::{
+    GenrtlRule, genrtl_modified_activity_coefficients,
+};
+pub use genrtl_modified_phase::genrtl_modified_phase;
 pub use gerg_water_alpha::gerg_water_alpha;
 pub use gerg2008_phase::gerg2008_phase;
 pub use gt_surface_tension::gt_surface_tension;
@@ -446,13 +456,14 @@ pub use results::{
     FirozabadiRamleyInterfaceTensionResult, FreezingPointResult, FrictionTheoryConductivityResult,
     FrictionTheoryViscosityResult, FullerSchettlerGiddingsDiffusivityResult,
     FurstElectrolyteMod2004PhaseResult, FurstElectrolytePhaseResult, GeFlashResult,
-    GeNrtlFlashResult, GeNrtlPhaseResult, GeUnifacPhaseResult, GeUniquacPhaseResult,
-    GeVanLaarAcidPhaseResult, GeWilsonPhaseResult, Gerg2008PhaseResult, GergWaterAlphaResult,
-    GtSurfaceTensionResult, GtSurfaceTensionSimpleResult, HaydukMinhasDiffusivityResult,
-    HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus, HybridEosGeFlashResult,
-    HydrateFormationTemperatureResult, HydrateFractionResult, HydrateRiskLevel,
-    HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrogenPhaseResult,
-    IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
+    GeNrtlFlashResult, GeNrtlPhaseResult, GeUnifacPhaseResult, GeUnifacPsrkPhaseResult,
+    GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult, GeVanLaarAcidPhaseResult, GeWilsonPhaseResult,
+    GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhaseResult,
+    GergWaterAlphaResult, GtSurfaceTensionResult, GtSurfaceTensionSimpleResult,
+    HaydukMinhasDiffusivityResult, HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus,
+    HybridEosGeFlashResult, HydrateFormationTemperatureResult, HydrateFractionResult,
+    HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure,
+    HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
     InterfacePropertiesResult, KatzFiroozabadiBipResult, KentEisenbergPhaseResult,
     LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
     LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,

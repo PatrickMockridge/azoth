@@ -1,0 +1,98 @@
+id = "characterization.refinery_blend_batch"
+name = "A normalized refinery recipe scaled to a batch receipt"
+kind = "direct"
+assumptions = [
+    "**a normalized source recipe is scaled to one positive batch mass.** The fractions must close on one within `1e-12` and are renormalised by their own sum.\n",
+    "**a source volume is `m / (SG * 999.016)` m3**, ideal additive at 60 degF. A zero-contribution source's gravity is never read and its volume is zero.\n",
+    "**mass and additive volume close to the batch within `1e-12 * max(1, |expected|)`**, and the batch gravity is cross-checked against the assay blend within the same relative tolerance.\n",
+    "**cost is optional.** A stated unit cost must be finite and non-negative, and total cost is `total * unit`; absent is the uncosted `fromMassFractions` path.\n",
+    "**it is bookkeeping only**: no temperature correction, blend contraction, tank gauging, phase behaviour or compatibility.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryBlendBatch.java` is the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - a three-source batch, a zero-mass source and the closure/gravity refusals, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryBlendBatch`"
+edition = "Its constructor's scaling, closure and gravity checks, `fromMassFractions`, and the receipt getters. The costed `fromOptimization` arm is the optional unit cost.\n"
+
+[source.neqsim]
+class = "RefineryBlendBatch"
+members = [
+    "RefineryBlendBatch.fromMassFractions",
+    "RefineryBlendBatch.fromOptimization",
+    "RefineryBlendBatch.getSourceMassFractions",
+    "RefineryBlendBatch.getSourceMassesKg",
+    "RefineryBlendBatch.getSourceSpecificGravities",
+    "RefineryBlendBatch.getSourceVolumesM3At60F",
+    "RefineryBlendBatch.getTotalAdditiveVolumeM3At60F",
+    "RefineryBlendBatch.getSpecificGravity",
+    "RefineryBlendBatch.getTotalCost",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.total_mass]
+unit = "kg"
+description = "The requested positive total batch mass.\n"
+[inputs.sources]
+type = "record_list"
+row_type = "RefineryBatchSource"
+description = "The source recipe, in caller order: each source's mass fraction and its specific gravity.\n"
+[inputs.sources.fields.mass_fraction]
+unit = "dimensionless"
+description = "The source's mass fraction. The row must sum to one within `1e-12`; it is then renormalised by its own sum.\n"
+[inputs.sources.fields.specific_gravity]
+unit = "dimensionless"
+optional = true
+description = "The source's specific gravity on the 60 degF basis. A positive-contribution source must state a finite, positive one; a zero-contribution source's is never read.\n"
+[inputs.unit_cost_per_mass]
+unit = "dimensionless"
+optional = true
+description = "The optimizer's unit cost in a common currency per mass unit. Present makes the receipt costed; absent is the uncosted path.\n"
+[outputs]
+[outputs.sources]
+type = "record_list"
+description = "One receipt per source, in caller order.\n"
+[outputs.sources.fields.source_index]
+unit = "dimensionless"
+description = "The zero-based source index.\n"
+[outputs.sources.fields.mass_fraction]
+unit = "dimensionless"
+description = "The source's normalized mass fraction.\n"
+[outputs.sources.fields.mass]
+unit = "kg"
+description = "The source's mass in the batch.\n"
+[outputs.sources.fields.specific_gravity]
+unit = "dimensionless"
+optional = true
+description = "The source's specific gravity, absent where the caller did not state one.\n"
+[outputs.sources.fields.additive_volume]
+unit = "m**3"
+description = "The source's ideal additive volume at 60 degF; zero for a zero-mass source.\n"
+[outputs.total_additive_volume]
+unit = "m**3"
+description = "The batch's total ideal additive volume at 60 degF.\n"
+[outputs.specific_gravity]
+unit = "dimensionless"
+description = "The batch's ideal-additive-volume specific gravity.\n"
+[outputs.has_cost]
+type = "boolean"
+description = "Whether the batch carries optimizer cost evidence.\n"
+[outputs.unit_cost_per_mass]
+unit = "dimensionless"
+optional = true
+description = "The stated unit cost, present only when the receipt is costed.\n"
+[outputs.total_cost]
+unit = "dimensionless"
+optional = true
+description = "The batch's total cost in the same currency, present only when the receipt is costed.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryBlendBatch"
+
+[implementations]
+python = "azoth.characterization.refinery_blend_batch"
+rust = "azoth_characterization::refinery_blend_batch"

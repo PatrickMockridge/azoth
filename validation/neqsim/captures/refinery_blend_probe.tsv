@@ -1,0 +1,166 @@
+=== assay_blend_sg_only
+mass_fraction = [0.66666666666666660, 0.33333333333333330, 0.0000000000000000]
+specific_gravity = 0.87211895910780680
+api_gravity = 30.748508098891705
+density_kg_per_m3_at_60f = 871.26079405204470
+has_assay_qualities = false
+qualities_refused = absent
+
+=== assay_blend_with_qualities
+mass_fraction = [0.66666666666666660, 0.33333333333333330, 0.0000000000000000]
+specific_gravity = 0.87211895910780680
+api_gravity = 30.748508098891705
+density_kg_per_m3_at_60f = 871.26079405204470
+has_assay_qualities = true
+sulfur_mass_fraction = 0.013333333333333332
+nitrogen_mass_fraction = 0.0010000000000000000
+sulfur_mass_percent = 1.3333333333333333
+nitrogen_mass_percent = 0.10000000000000000
+
+=== assay_blend_length_mismatch
+refused = Source mass and specific-gravity arrays must be non-empty and equal length
+
+=== assay_blend_negative_mass
+refused = Source masses must be finite and non-negative
+
+=== assay_blend_zero_total_mass
+refused = Blend must contain positive source mass
+
+=== assay_blend_zero_gravity_on_positive_mass
+refused = Source specific gravity must be finite and positive
+
+=== assay_blend_sulfur_without_nitrogen
+refused = Sulfur and nitrogen arrays must be supplied together
+
+=== assay_blend_sulfur_out_of_range
+refused = Source sulfur mass fraction must be finite and between 0 and 1
+
+=== viscosity_blending_number
+vbn_of_2_cst = 11.399236357157807
+vbn_of_2_5_cst = 13.551065438145610
+vbn_of_5_cst = 19.173570907799643
+vbn_of_30_cst = 28.878495970471263
+inverse_of_vbn_2_5 = 2.5000000000000000
+
+=== viscosity_below_minimum
+refused = Kinematic viscosity must be finite and greater than 0.2 cSt
+
+=== viscosity_blend_mass_basis
+mass_fraction = [0.25000000000000000, 0.75000000000000000, 0.0000000000000000]
+source_viscosity_blending_number = [13.551065438145610, 28.878495970471263, NaN]
+temperature_celsius = 40.000000000000000
+viscosity_blending_number = 25.046638337389850
+kinematic_viscosity_cst = 13.117788011884661
+
+=== viscosity_blend_equal_sources
+viscosity_blending_number = 19.173570907799643
+kinematic_viscosity_cst = 5.0000000000000000
+
+=== viscosity_binary_target
+mass_fraction = [0.50517722005353400, 0.49482277994646595]
+viscosity_blending_number = 19.173570907799643
+kinematic_viscosity_cst = 5.0000000000000000
+
+=== viscosity_binary_target_at_first_source
+mass_fraction = [1.0000000000000000, 0.0000000000000000]
+
+=== viscosity_binary_target_outside
+refused = Target viscosity must be bounded by the two source viscosities
+
+=== viscosity_binary_equal_sources
+refused = Distinct source viscosities are required for a unique binary blend ratio
+
+=== envelope_interval
+minimum_first_mass_fraction = 0.39999999999999997
+maximum_first_mass_fraction = 1.0000000000000000
+
+=== envelope_point
+first_mass_fraction = 0.70000000000000000
+second_mass_fraction = 0.30000000000000004
+specific_gravity = 0.86985539488320350
+api_gravity = 31.170716112531977
+sulfur_mass_fraction = 0.012500000000000000
+nitrogen_mass_fraction = 0.00095000000000000010
+kinematic_viscosity_cst = 4.7178029111057590
+has_unit_cost = false
+
+=== envelope_min_cost_first_cheaper
+first_mass_fraction = 1.0000000000000000
+unit_cost_per_mass = 1.0000000000000000
+api_gravity = 34.970588235294116
+
+=== envelope_min_cost_second_cheaper
+first_mass_fraction = 0.39999999999999997
+unit_cost_per_mass = 1.4000000000000000
+api_gravity = 27.370843989769840
+
+=== envelope_equal_costs
+refused = Equal source costs do not define a unique minimum-cost blend inside this envelope
+
+=== envelope_empty_interval
+refused = No feasible binary blend satisfies the sulfur constraint
+
+=== envelope_wrong_source_count
+refused = Exactly two source specific gravities are required
+
+=== batch_from_mass_fractions
+total_mass_kg = 1000.0000000000000
+source_mass_fraction = [0.60000000000000010, 0.30000000000000004, 0.10000000000000002]
+source_mass_kg = [600.00000000000010, 300.00000000000006, 100.00000000000001]
+source_specific_gravity = [0.85000000000000000, 0.90000000000000000, 0.95000000000000000]
+source_volume_m3_at_60f = [0.70657762532449600, 0.33366165640323420, 0.10536683886417922]
+total_additive_volume_m3_at_60f = 1.1456061205919095
+specific_gravity = 0.87376014427412060
+has_cost = false
+
+=== batch_zero_mass_source
+source_mass_kg = [700.00000000000000, 300.00000000000000, 0.0000000000000000]
+source_volume_m3_at_60f = [0.82434056287857840, 0.33366165640323414, 0.0000000000000000]
+specific_gravity = 0.86440677966101700
+
+=== batch_bad_closure
+refused = Source mass fractions must sum to one
+
+=== batch_zero_total_mass
+refused = Total blend mass must be finite and positive
+
+=== batch_zero_gravity_on_positive_mass
+refused = Positive-mass source specific gravities must be finite and positive
+
+=== ledger_receipts
+source_identifiers = [A, B, C]
+receipt.0.source_index = 0.0000000000000000
+receipt.0.identifier = A
+receipt.0.mass_fraction = 0.60000000000000010
+receipt.0.mass_kg = 600.00000000000010
+receipt.0.specific_gravity = 0.85000000000000000
+receipt.0.additive_volume_m3_at_60f = 0.70657762532449600
+receipt.0.contributing = true
+receipt.1.source_index = 1.0000000000000000
+receipt.1.identifier = B
+receipt.1.mass_fraction = 0.30000000000000004
+receipt.1.mass_kg = 300.00000000000006
+receipt.1.specific_gravity = 0.90000000000000000
+receipt.1.additive_volume_m3_at_60f = 0.33366165640323420
+receipt.1.contributing = true
+receipt.2.source_index = 2.0000000000000000
+receipt.2.identifier = C
+receipt.2.mass_fraction = 0.10000000000000002
+receipt.2.mass_kg = 100.00000000000001
+receipt.2.specific_gravity = 0.95000000000000000
+receipt.2.additive_volume_m3_at_60f = 0.10536683886417922
+receipt.2.contributing = true
+lookup_b.mass_kg = 300.00000000000006
+
+=== ledger_unknown_identifier
+refused = Unknown blend source identifier: Z
+
+=== ledger_blank_identifier
+refused = Source identifiers must be nonblank and have no surrounding whitespace
+
+=== ledger_duplicate_identifier
+refused = Source identifiers must be unique
+
+=== ledger_padded_identifier
+refused = Source identifiers must be nonblank and have no surrounding whitespace
+

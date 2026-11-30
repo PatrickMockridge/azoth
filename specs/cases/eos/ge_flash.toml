@@ -52,3 +52,18 @@ x = [0.8859828228036695, 0.11400148521308928, 1.569198324125851e-05]
 k = [0.43366603932472586, 4.7465721553078675, 4758.038662465487]
 ln_phi_liquid = [-0.8459090026307653, 1.5416855200372517, 8.468627959334642]
 phase = "two_phase"
+
+[[cases]]
+id = "unifac_psrk_methanol_water_single_liquid"
+tolerance = 1.0e-09
+source = "`SystemUNIFACpsrk` on methanol/water 0.5/0.5 at 298.15 K and 1 bar, from `validation/neqsim/captures/unifac_psrk_system_probe.tsv`. NeqSim's flash finds **one aqueous phase**, so the port's `all_liquid` is the same state and its `x` is the feed.\n"
+[cases.inputs]
+components = ["methanol", "water"]
+liquid_model = "unifac_psrk"
+cubic = "srk"
+T = 298.15
+P = 100000.0
+z = [0.5, 0.5]
+[cases.expected]
+x = [0.5, 0.5]
+phase = "all_liquid"

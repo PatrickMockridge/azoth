@@ -27,6 +27,10 @@ pub struct AssayCut {
     pub declared_fraction: f64,
     #[pyo3(item)]
     pub density: Option<f64>,
+    #[pyo3(item)]
+    pub sulfur_mass_fraction: Option<f64>,
+    #[pyo3(item)]
+    pub nitrogen_mass_fraction: Option<f64>,
 }
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
@@ -1398,6 +1402,67 @@ pub struct ReferenceRow {
     pub moles: Option<f64>,
     #[pyo3(item)]
     pub density: Option<f64>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct RefineryBatchSource {
+    #[pyo3(item)]
+    pub mass_fraction: f64,
+    #[pyo3(item)]
+    pub specific_gravity: Option<f64>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct RefineryBlendSource {
+    #[pyo3(item)]
+    pub mass: f64,
+    #[pyo3(item)]
+    pub specific_gravity: Option<f64>,
+    #[pyo3(item)]
+    pub sulfur_mass_fraction: Option<f64>,
+    #[pyo3(item)]
+    pub nitrogen_mass_fraction: Option<f64>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct RefineryLedgerSource {
+    #[pyo3(item)]
+    pub identifier: String,
+    #[pyo3(item)]
+    pub mass_fraction: f64,
+    #[pyo3(item)]
+    pub mass: f64,
+    #[pyo3(item)]
+    pub specific_gravity: f64,
+    #[pyo3(item)]
+    pub additive_volume: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct RefineryOptimizerSource {
+    #[pyo3(item)]
+    pub cost_per_mass: f64,
+    #[pyo3(item)]
+    pub specific_gravity: f64,
+    #[pyo3(item)]
+    pub sulfur_mass_fraction: f64,
+    #[pyo3(item)]
+    pub nitrogen_mass_fraction: f64,
+    #[pyo3(item)]
+    pub kinematic_viscosity: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct RefineryViscositySource {
+    #[pyo3(item)]
+    pub mass: f64,
+    #[pyo3(item)]
+    pub kinematic_viscosity: Option<f64>,
 }
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.

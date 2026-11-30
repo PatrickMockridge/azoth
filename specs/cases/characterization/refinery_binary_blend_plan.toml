@@ -1,0 +1,82 @@
+model = "characterization.refinery_binary_blend_plan"
+
+[[cases]]
+id = "evaluated_point"
+tolerance = 1.0e-12
+source = "The envelope's midpoint, evaluated without cost, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`envelope_point`).\n"
+[cases.inputs]
+specific_gravity = [0.85, 0.92]
+sulfur_mass_fraction = [0.005, 0.03]
+nitrogen_mass_fraction = [0.0005, 0.002]
+kinematic_viscosity = [3.0e-06, 2.0e-05]
+temperature = 313.15
+minimum_api_gravity = 25.0
+maximum_api_gravity = 40.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 1.2e-05
+first_source_mass_fraction = 0.7
+[cases.expected]
+first_source_mass_fraction = 0.7
+second_source_mass_fraction = 0.30000000000000004
+specific_gravity = 0.8698553948832035
+api_gravity = 31.170716112531977
+sulfur_mass_fraction = 0.0125
+nitrogen_mass_fraction = 0.0009500000000000001
+kinematic_viscosity = 4.7178029111057590e-06
+has_unit_cost = false
+
+[[cases]]
+id = "minimum_cost_first_cheaper"
+tolerance = 1.0e-12
+source = "The first source cheaper, so the interval's maximum fraction, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`envelope_min_cost_first_cheaper`).\n"
+[cases.inputs]
+specific_gravity = [0.85, 0.92]
+sulfur_mass_fraction = [0.005, 0.03]
+nitrogen_mass_fraction = [0.0005, 0.002]
+kinematic_viscosity = [3.0e-06, 2.0e-05]
+temperature = 313.15
+minimum_api_gravity = 25.0
+maximum_api_gravity = 40.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 1.2e-05
+first_source_cost_per_mass = 1.0
+second_source_cost_per_mass = 2.0
+[cases.expected]
+first_source_mass_fraction = 1.0
+second_source_mass_fraction = 0.0
+specific_gravity = 0.85
+api_gravity = 34.970588235294116
+sulfur_mass_fraction = 0.005
+nitrogen_mass_fraction = 0.0005
+kinematic_viscosity = 3.0e-06
+has_unit_cost = true
+unit_cost_per_mass = 1.0
+
+[[cases]]
+id = "minimum_cost_second_cheaper"
+tolerance = 1.0e-12
+source = "The second source cheaper, so the interval's minimum fraction, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`envelope_min_cost_second_cheaper`).\n"
+[cases.inputs]
+specific_gravity = [0.85, 0.92]
+sulfur_mass_fraction = [0.005, 0.03]
+nitrogen_mass_fraction = [0.0005, 0.002]
+kinematic_viscosity = [3.0e-06, 2.0e-05]
+temperature = 313.15
+minimum_api_gravity = 25.0
+maximum_api_gravity = 40.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 1.2e-05
+first_source_cost_per_mass = 2.0
+second_source_cost_per_mass = 1.0
+[cases.expected]
+first_source_mass_fraction = 0.39999999999999997
+second_source_mass_fraction = 0.6
+api_gravity = 27.370843989769840
+has_unit_cost = true
+unit_cost_per_mass = 1.4

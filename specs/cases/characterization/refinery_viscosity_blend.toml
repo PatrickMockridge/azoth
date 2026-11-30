@@ -1,0 +1,44 @@
+model = "characterization.refinery_viscosity_blend"
+
+[[cases]]
+id = "mass_basis"
+tolerance = 1.0e-12
+source = "Three sources, the third zero-mass, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`viscosity_blend_mass_basis`). The zero-mass source's blending number is absent, not a NaN the caller has to test.\n"
+[cases.inputs]
+temperature = 313.15
+sources = [
+    { mass = 100.0, kinematic_viscosity = 2.5e-06 },
+    { mass = 300.0, kinematic_viscosity = 3.0e-05 },
+    { mass = 0.0, kinematic_viscosity = 5.0e-06 },
+]
+[cases.expected]
+mass_fraction = [
+    0.25, 0.75, 0.0,
+]
+viscosity_blending_number = 25.04663833738985
+kinematic_viscosity = 1.3117788011884661e-05
+[[cases.expected.source_blending_numbers]]
+source_index = 0.0
+blending_number = 13.551065438145610
+[[cases.expected.source_blending_numbers]]
+source_index = 1.0
+blending_number = 28.878495970471263
+[[cases.expected.source_blending_numbers]]
+source_index = 2.0
+
+[[cases]]
+id = "equal_sources"
+tolerance = 1.0e-12
+source = "Two sources of the same 5 cSt viscosity, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`viscosity_blend_equal_sources`). The blend number is the source's own, which is what the clamp preserves.\n"
+[cases.inputs]
+temperature = 313.15
+sources = [
+    { mass = 1.0, kinematic_viscosity = 5.0e-06 },
+    { mass = 3.0, kinematic_viscosity = 5.0e-06 },
+]
+[cases.expected]
+mass_fraction = [
+    0.25, 0.75,
+]
+viscosity_blending_number = 19.173570907799643
+kinematic_viscosity = 5.0e-06

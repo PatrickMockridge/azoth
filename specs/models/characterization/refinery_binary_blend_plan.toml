@@ -1,0 +1,122 @@
+id = "characterization.refinery_binary_blend_plan"
+name = "A point or a minimum-cost endpoint of a binary blend envelope"
+kind = "direct"
+assumptions = [
+    "**two modes.** State an evaluation fraction and no costs, or state both costs and no fraction. Stating neither or both is refused: the class has one method for each and no arithmetic that combines them.\n",
+    "**the evaluated point must lie inside the closed envelope interval**, and its plan carries no unit cost.\n",
+    "**minimum cost takes the maximum first fraction when the first source is cheaper**, the minimum when it is dearer, and refuses equal costs unless the interval is a single point.\n",
+    "**the plan's blend is the full assay blend with qualities and the viscosity blend** at `[w1, 1-w1]`, so a plan and a direct blend of the same recipe cannot disagree.\n",
+    "**costs are finite and non-negative in one common currency per mass unit**; the result is that currency per unit mass, with no currency conversion.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryBinaryBlendEnvelope.java`'s `Plan`, `evaluateAtFirstSourceMassFraction` and `planMinimumCost` are the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - an uncosted midpoint, both cost orders and the equal-cost refusal, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryBinaryBlendEnvelope.Plan`"
+edition = "`evaluateAtFirstSourceMassFraction`, `planMinimumCost`, and the plan's assay-blend, viscosity-blend and cost getters.\n"
+
+[source.neqsim]
+class = "RefineryBinaryBlendEnvelope"
+members = [
+    "RefineryBinaryBlendEnvelope.evaluateAtFirstSourceMassFraction",
+    "RefineryBinaryBlendEnvelope.planMinimumCost",
+    "RefineryBinaryBlendEnvelope.Plan.getFirstSourceMassFraction",
+    "RefineryBinaryBlendEnvelope.Plan.getSecondSourceMassFraction",
+    "RefineryBinaryBlendEnvelope.Plan.hasUnitCost",
+    "RefineryBinaryBlendEnvelope.Plan.getUnitCostPerMass",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.specific_gravity]
+type = "vector"
+unit = "dimensionless"
+length = "exactly two, first source then second"
+description = "The two sources' whole-assay specific gravities.\n"
+[inputs.sulfur_mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "exactly two, first source then second"
+description = "The two sources' bulk sulfur mass fractions, each in [0,1].\n"
+[inputs.nitrogen_mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "exactly two, first source then second"
+description = "The two sources' bulk nitrogen mass fractions, each in [0,1].\n"
+[inputs.kinematic_viscosity]
+type = "vector"
+unit = "m**2/s"
+length = "exactly two, first source then second"
+description = "The two sources' kinematic viscosities at `temperature`.\n"
+[inputs.temperature]
+unit = "K"
+description = "The common temperature at which the source viscosities are resolved.\n"
+[inputs.minimum_api_gravity]
+unit = "dimensionless"
+description = "The inclusive lower API-gravity bound.\n"
+[inputs.maximum_api_gravity]
+unit = "dimensionless"
+description = "The inclusive upper API-gravity bound.\n"
+[inputs.maximum_sulfur_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive upper sulfur mass-fraction bound.\n"
+[inputs.maximum_nitrogen_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive upper nitrogen mass-fraction bound.\n"
+[inputs.minimum_kinematic_viscosity]
+unit = "m**2/s"
+description = "The inclusive lower viscosity bound.\n"
+[inputs.maximum_kinematic_viscosity]
+unit = "m**2/s"
+description = "The inclusive upper viscosity bound.\n"
+[inputs.first_source_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "The evaluation point. Absent selects the minimum-cost mode, which requires both costs.\n"
+[inputs.first_source_cost_per_mass]
+unit = "dimensionless"
+optional = true
+description = "The first source's unit cost in a common currency per mass unit. Required for the minimum-cost mode.\n"
+[inputs.second_source_cost_per_mass]
+unit = "dimensionless"
+optional = true
+description = "The second source's unit cost in the same currency per mass unit.\n"
+[outputs]
+[outputs.first_source_mass_fraction]
+unit = "dimensionless"
+description = "The selected first-source mass fraction.\n"
+[outputs.second_source_mass_fraction]
+unit = "dimensionless"
+description = "The second source's mass fraction, `1 - w1`.\n"
+[outputs.specific_gravity]
+unit = "dimensionless"
+description = "The plan's ideal-volume blend specific gravity.\n"
+[outputs.api_gravity]
+unit = "dimensionless"
+description = "The plan's blend API gravity.\n"
+[outputs.sulfur_mass_fraction]
+unit = "dimensionless"
+description = "The plan's blend sulfur mass fraction.\n"
+[outputs.nitrogen_mass_fraction]
+unit = "dimensionless"
+description = "The plan's blend nitrogen mass fraction.\n"
+[outputs.kinematic_viscosity]
+unit = "m**2/s"
+description = "The plan's Refutas blend viscosity.\n"
+[outputs.has_unit_cost]
+type = "boolean"
+description = "Whether the plan came from the minimum-cost mode.\n"
+[outputs.unit_cost_per_mass]
+unit = "dimensionless"
+optional = true
+description = "The plan's unit cost, present only in the minimum-cost mode.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryBinaryBlendEnvelope.Plan"
+
+[implementations]
+python = "azoth.characterization.refinery_binary_blend_plan"
+rust = "azoth_characterization::refinery_binary_blend_plan"

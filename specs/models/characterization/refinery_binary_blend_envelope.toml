@@ -1,0 +1,90 @@
+id = "characterization.refinery_binary_blend_envelope"
+name = "The feasible mass-fraction interval of a quality-constrained binary blend"
+kind = "direct"
+assumptions = [
+    "**the interval is the intersection of four affine constraints on the first source's mass fraction**: API gravity, sulfur, nitrogen and the Refutas number.\n",
+    "**API is linear in reciprocal specific gravity**, which is what the ideal-additive-volume rule makes it; sulfur and nitrogen are linear in the mass fraction and the blend number is too.\n",
+    "**a zero slope tests the constant against its bounds and leaves the interval unchanged**; a non-zero slope intersects its two endpoints and clamps the update to `[0,1]`.\n",
+    "**a gap between the updated bounds of at most `1e-14` is a shared boundary**, not an empty set; a larger gap is refused naming the constraint.\n",
+    "**the sources are validated through the same domains as the full blend**: positive gravities, qualities in `[0,1]`, viscosities above `0.2` cSt.\n",
+    "**the envelope carries no cost**; `characterization.refinery_binary_blend_plan` takes the costs and selects an endpoint.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryBinaryBlendEnvelope.java` is the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - a feasible interval, a binding sulfur constraint, an empty interval and the two-source count refusal, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryBinaryBlendEnvelope`"
+edition = "Its constructor's validation, its four `intersectLinearConstraint` calls, the `1e-14` collapse and the interval getters.\n"
+
+[source.neqsim]
+class = "RefineryBinaryBlendEnvelope"
+members = [
+    "RefineryBinaryBlendEnvelope.fromQualityConstraints",
+    "RefineryBinaryBlendEnvelope.getMinimumFirstSourceMassFraction",
+    "RefineryBinaryBlendEnvelope.getMaximumFirstSourceMassFraction",
+    "RefineryBinaryBlendEnvelope.getTemperatureCelsius",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.specific_gravity]
+type = "vector"
+unit = "dimensionless"
+length = "exactly two, first source then second"
+description = "The two sources' whole-assay specific gravities, each finite and positive.\n"
+[inputs.sulfur_mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "exactly two, first source then second"
+description = "The two sources' bulk sulfur mass fractions, each in [0,1].\n"
+[inputs.nitrogen_mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "exactly two, first source then second"
+description = "The two sources' bulk nitrogen mass fractions, each in [0,1].\n"
+[inputs.kinematic_viscosity]
+type = "vector"
+unit = "m**2/s"
+length = "exactly two, first source then second"
+description = "The two sources' kinematic viscosities at `temperature`, each strictly above `2e-7` m2/s.\n"
+[inputs.temperature]
+unit = "K"
+description = "The common temperature at which the source viscosities are resolved.\n"
+[inputs.minimum_api_gravity]
+unit = "dimensionless"
+description = "The inclusive lower API-gravity bound.\n"
+[inputs.maximum_api_gravity]
+unit = "dimensionless"
+description = "The inclusive upper API-gravity bound.\n"
+[inputs.maximum_sulfur_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive upper sulfur mass-fraction bound, in [0,1].\n"
+[inputs.maximum_nitrogen_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive upper nitrogen mass-fraction bound, in [0,1].\n"
+[inputs.minimum_kinematic_viscosity]
+unit = "m**2/s"
+description = "The inclusive lower viscosity bound, strictly above `2e-7` m2/s.\n"
+[inputs.maximum_kinematic_viscosity]
+unit = "m**2/s"
+description = "The inclusive upper viscosity bound, at least the minimum.\n"
+[outputs]
+[outputs.minimum_first_source_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive minimum first-source mass fraction of the feasible interval.\n"
+[outputs.maximum_first_source_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive maximum first-source mass fraction of the feasible interval.\n"
+[outputs.temperature]
+unit = "K"
+description = "The common viscosity temperature, returned unchanged.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryBinaryBlendEnvelope"
+
+[implementations]
+python = "azoth.characterization.refinery_binary_blend_envelope"
+rust = "azoth_characterization::refinery_binary_blend_envelope"

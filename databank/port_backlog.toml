@@ -453,29 +453,17 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.activity_coefficient_ge_models.port"
+id = "tier1.activity_coefficient_ge_models_sysge.port"
 tier = 1
-title = "Activity-coefficient / GE models"
+title = "Activity-coefficient / GE models, system carriers"
 state = "port"
-loc = 3313
-deps = 28
-capture = "validation/neqsim/GeGamma.java"
+loc = 1120
+deps = 12
+capture = ""
 new_solver = false
-size = "L"
+size = "M"
 classes = [
-    "ComponentGENRTLmodifiedHV",
-    "ComponentGENRTLmodifiedWS",
-    "ComponentGeNRTL",
-    "PhaseGENRTLmodifiedHV",
-    "PhaseGENRTLmodifiedWS",
-    "PhaseGEUnifacPSRK",
-    "PhaseGEUnifacUMRPRU",
-    "PhaseGEUniquacmodifiedHV",
-    "SystemGEWilson",
-    "SystemNRTL",
     "SystemPsrkEos",
-    "SystemUNIFAC",
-    "SystemUNIFACpsrk",
     "SystemVanLaarActivitySRK",
 ]
 
@@ -565,25 +553,6 @@ classes = [
     "VUflashPureEOSCG",
     "VUflashQfunc",
     "dTPflash",
-]
-
-[[package]]
-id = "tier1.petroleum_fraction_characterisation.port"
-tier = 1
-title = "Petroleum-fraction characterisation"
-state = "port"
-loc = 1606
-deps = 1
-capture = "validation/neqsim/InheritReferenceProbe.java"
-new_solver = false
-size = "M"
-classes = [
-    "RefineryAssayBlend",
-    "RefineryBinaryBlendEnvelope",
-    "RefineryBlendBatch",
-    "RefineryBlendSourceLedger",
-    "RefineryLinearBlendOptimizer",
-    "RefineryViscosityBlend",
 ]
 
 [[package]]

@@ -752,12 +752,13 @@ pub(crate) fn build_mixture_with_mass(
     T,
     P,
     x,
-    aij
+    aij,
+    variant = None
 ))]
 #[pyo3(
     text_signature = "(r, q, names, reference_kind, antoine_type, antoine_coefficients, \
                          antoine_tc, antoine_pc, henry_h0, henry_h1, henry_h2, henry_h3, \
-                         T, P, x, aij)"
+                         T, P, x, aij, variant=None)"
 )]
 #[allow(non_snake_case)] // `T`, `P` and `x` are the symbols in the chemistry
 #[allow(clippy::too_many_arguments)] // The signature is the resolved record's own fields.
@@ -779,6 +780,7 @@ pub fn ge_uniquac_phase(
     P: f64,
     x: Vec<f64>,
     aij: Vec<Vec<f64>>,
+    variant: Option<String>,
 ) -> PyResult<PyGeUniquacPhaseResult> {
     let references = ge_references(
         &names,
@@ -796,7 +798,7 @@ pub fn ge_uniquac_phase(
         names,
         references,
     };
-    azoth_eos::ge_uniquac_phase::ge_uniquac_phase(&params, T, P, &x, &aij)
+    azoth_eos::ge_uniquac_phase::ge_uniquac_phase(&params, T, P, &x, &aij, variant.as_deref())
         .map(|res| PyGeUniquacPhaseResult::from(&res))
         .map_err(|e| to_pyerr(py, e))
 }

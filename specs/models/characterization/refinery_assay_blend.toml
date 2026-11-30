@@ -1,0 +1,95 @@
+id = "characterization.refinery_assay_blend"
+name = "A refinery mass blend's ideal-volume gravity and linear qualities"
+kind = "direct"
+assumptions = [
+    "**the blend is a mass basis with ideal additive liquid volumes.** `SG = 1 / sum(w_i / SG_i)`; a zero-mass source's gravity is never read, but its mass fraction is still reported.\n",
+    "**sulfur and nitrogen are linear mass mixing**, `sum(w_i S_i)` and `sum(w_i N_i)`, answerable only when every positive-mass source states both. A zero-mass source's fields are ignored.\n",
+    "**a quality stated without its pair is a hole**, refused by source index, because the class's two parallel arrays carry both or neither.\n",
+    "**API is `141.5/SG - 131.5`, unclamped.** Density is `SG * 999.016` kg/m3 at 60 degF, the same water density the assay layer uses.\n",
+    "**it is screening bookkeeping, not a measurement**: no temperature correction, excess volume, blend contraction or compatibility model.\n",
+    "**`fromAssays` is composition.** The caller supplies each source's resolved bulk SG, sulfur and nitrogen, which `characterization.assay_mass_fractions` answers; this id is the blend arithmetic after that step.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryAssayBlend.java` is the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - the ideal-volume blend with and without qualities, a zero-mass source, and each refusal, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryAssayBlend`"
+edition = "Its constructor's validation and mixing, `fromBulkProperties`' two overloads, and the API, density and quality getters.\n"
+
+[source.neqsim]
+class = "RefineryAssayBlend"
+members = [
+    "RefineryAssayBlend.fromBulkProperties",
+    "RefineryAssayBlend.getSpecificGravity",
+    "RefineryAssayBlend.getApiGravity",
+    "RefineryAssayBlend.getDensityKgPerCubicMetreAt60F",
+    "RefineryAssayBlend.hasAssayQualities",
+    "RefineryAssayBlend.getSulfurMassFraction",
+    "RefineryAssayBlend.getNitrogenMassFraction",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.sources]
+type = "record_list"
+row_type = "RefineryBlendSource"
+description = "The sources, in caller order. Each is a mass, its whole-assay specific gravity, and optionally its bulk sulfur and nitrogen mass fractions.\n"
+[inputs.sources.fields.mass]
+unit = "kg"
+description = "The source mass, in any common mass unit. It is normalised by the total, so only the ratios between the sources matter.\n"
+[inputs.sources.fields.specific_gravity]
+unit = "dimensionless"
+optional = true
+description = "The source's whole-assay specific gravity. A positive-mass source must state a finite, positive one; a zero-mass source's is never read.\n"
+[inputs.sources.fields.sulfur_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "The source's bulk total-sulfur mass fraction on a 0-1 basis, required on every positive-mass source once any source states qualities.\n"
+[inputs.sources.fields.nitrogen_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "The source's bulk total-nitrogen mass fraction on a 0-1 basis, on the same rule as sulfur.\n"
+[outputs]
+[outputs.mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "one per source, in caller order"
+description = "Each source's normalised mass fraction, which sums to one.\n"
+[outputs.specific_gravity]
+unit = "dimensionless"
+description = "The ideal-additive-volume blend specific gravity.\n"
+[outputs.api_gravity]
+unit = "dimensionless"
+description = "The blend API gravity, `141.5/SG - 131.5`, unclamped.\n"
+[outputs.density]
+unit = "kg/m**3"
+description = "The blend density at 60 degrees Fahrenheit, `SG * 999.016`.\n"
+[outputs.qualities_available]
+type = "boolean"
+description = "Whether every positive-mass source stated sulfur and nitrogen.\n"
+[outputs.sulfur_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "The blend total-sulfur mass fraction, present only when the qualities are answerable.\n"
+[outputs.nitrogen_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "The blend total-nitrogen mass fraction, present only when the qualities are answerable.\n"
+[outputs.sulfur_mass_percent]
+unit = "dimensionless"
+optional = true
+description = "The blend total sulfur in mass percent.\n"
+[outputs.nitrogen_mass_percent]
+unit = "dimensionless"
+optional = true
+description = "The blend total nitrogen in mass percent.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryAssayBlend"
+
+[implementations]
+python = "azoth.characterization.refinery_assay_blend"
+rust = "azoth_characterization::refinery_assay_blend"

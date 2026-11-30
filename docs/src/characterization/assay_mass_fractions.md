@@ -30,6 +30,8 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `mass_fraction` | dimensionless | Each cut's resolved mass fraction, which sums to one. |
 | `total_declared_fraction` | dimensionless | The declared fractions' own sum, before normalisation, which the closure test is taken on. |
 | `bulk_density` | kg/m**3 | *Optional.* The assay's bulk density, `1 / sum(w_i / rho_i)`, present only when a density is supplied for every cut. |
+| `bulk_sulfur_mass_fraction` | dimensionless | *Optional.* The assay's bulk total-sulfur mass fraction, `sum(w_i S_i)` over the positive-yield cuts, present only when every such cut states sulfur. |
+| `bulk_nitrogen_mass_fraction` | dimensionless | *Optional.* The assay's bulk total-nitrogen mass fraction, `sum(w_i N_i)`, on the same rule as sulfur. |
 
 | Bound | On violation | Why |
 |---|---|---|
@@ -45,6 +47,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - **the bulk density is the mass-weighted harmonic mean**, `1 / sum(w_i / rho_i)`, on the resolved mass fractions. The class calls it a bulk specific gravity because it carries the cuts' gravities in g/cm3; a density in kg/m3 is the same number a thousand larger, and SI is what this declares.
 - **it is a screening property.** The class states it as ideal additive liquid volumes with no temperature correction, no excess volume and no blend contraction.
 - **a cut is a record, and its density is optional per cut.** NeqSim's `AssayCut` holds twelve nullable Doubles; a parallel vector can say "absent" per *vector* and not per entry, so the density - the field this id reads - had no vector form.
+- **sulfur and nitrogen are linear mass mixing**, `sum(w_i S_i)` and `sum(w_i N_i)` over the positive-yield cuts. A zero-yield cut may omit them; a positive-yield cut may not, and the bulk value is absent until every such cut states one.
 - **a volume basis needs every cut's density, and a mass basis needs none.** Without one there is no mass to weight by, so a cut that states none is refused by position. With a mass basis the densities are read for the bulk density alone, so any cut may leave its own out.
 - **the derivation `apply` does next is another id.** `characterization.oil_assay_derivation` turns each cut into a molar mass and a mole amount. **What is owed is the step after both**: adding each component to a fluid, which needs a fluid one can be added to.
 - **`AssayCut.resolveMolarMass` is not new arithmetic**: `5.805e-5 * Tb^2.3776 / SG^0.9371` is `characterization.tbp_cut_properties`' `TBPBaseModel.calcTB` fallback rearranged, in closed form where that id bisects it.
@@ -58,11 +61,14 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `tbp_volume_basis` | basis = volume, cuts = [{'declared_fraction': 0.25, 'density': 680.0}, {'declared_fraction': 0.3, 'density': 780.0}, {'declared_fraction': 0.25, 'density': 850.0}, {'declared_fraction': 0.2, 'density': 920.0}] | mass_fraction = [0.212367270455965, 0.292317301686446, 0.265459088069956, 0.229856339787633], total_declared_fraction = 1.0, bulk_density = 800.5 |
 | `mass_basis` | basis = mass, cuts = [{'declared_fraction': 0.4, 'density': 700.0}, {'declared_fraction': 0.35, 'density': 820.0}, {'declared_fraction': 0.25, 'density': 900.0}] | mass_fraction = [0.4, 0.35, 0.25], total_declared_fraction = 1.0, bulk_density = 783.677184466019 |
 | `inside_the_closure_tolerance` | basis = mass, cuts = [{'declared_fraction': 0.5, 'density': 750.0}, {'declared_fraction': 0.5005, 'density': 850.0}] | mass_fraction = [0.499750124937531, 0.500249875062469], total_declared_fraction = 1.0005, bulk_density = 796.899890676245 |
+| `sulfur_nitrogen_mass_basis` | basis = mass, cuts = [{'declared_fraction': 0.5, 'sulfur_mass_fraction': 0.005, 'nitrogen_mass_fraction': 0.0005}, {'declared_fraction': 0.3, 'sulfur_mass_fraction': 0.015, 'nitrogen_mass_fraction': 0.001}, {'declared_fraction': 0.2, 'sulfur_mass_fraction': 0.03, 'nitrogen_mass_fraction': 0.002}] | mass_fraction = [0.5, 0.3, 0.2], total_declared_fraction = 1.0, bulk_sulfur_mass_fraction = 0.013, bulk_nitrogen_mass_fraction = 0.00095 |
+| `zero_yield_cut_without_qualities` | basis = mass, cuts = [{'declared_fraction': 0.6, 'sulfur_mass_fraction': 0.01, 'nitrogen_mass_fraction': 0.001}, {'declared_fraction': 0.0}, {'declared_fraction': 0.4, 'sulfur_mass_fraction': 0.03, 'nitrogen_mass_fraction': 0.002}] | mass_fraction = [0.6, 0.0, 0.4], total_declared_fraction = 1.0, bulk_sulfur_mass_fraction = 0.018, bulk_nitrogen_mass_fraction = 0.0014 |
+| `volume_basis_with_qualities` | basis = volume, cuts = [{'declared_fraction': 0.5, 'density': 700.0, 'sulfur_mass_fraction': 0.005, 'nitrogen_mass_fraction': 0.0005}, {'declared_fraction': 0.5, 'density': 900.0, 'sulfur_mass_fraction': 0.02, 'nitrogen_mass_fraction': 0.0015}] | mass_fraction = [0.4375, 0.5625], total_declared_fraction = 1.0, bulk_sulfur_mass_fraction = 0.0134375, bulk_nitrogen_mass_fraction = 0.0010625 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 3 declared, every one run
+- Tests: 6 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
@@ -71,5 +77,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/OilAssayCharacterisation.java`'s `resolveMassFractions` is the port source; `getBulkSpecificGravity` is the other method ported from it.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/OilAssayCharacterisation.java`'s `resolveMassFractions` is the port source; `getBulkSpecificGravity`, `getBulkSulfurMassFraction` and `getBulkNitrogenMassFraction` are the other methods ported from it.
 - `validation/neqsim/captures/oil_assay_probe.tsv` - six assays from `validation/neqsim/OilAssayProbe.java`, two of them resolved and four refused by name.
