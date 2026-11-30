@@ -20,7 +20,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from azoth.core.errors import InvalidInputError
+from azoth.core.errors import InvalidInputError, OutOfRangeError
 from azoth.eos.cubic import PR, Cubic
 
 if TYPE_CHECKING:
@@ -117,13 +117,20 @@ class Component:
     liquid_density_coefs: tuple[float, ...] = ()
 
     def __post_init__(self) -> None:
+        """Refuse a critical constant the reduced variables cannot divide by.
+
+        Written as an explicit finiteness-and-positivity test, the same rule and the same
+        error as the Rust ``Component::new``: an infinity would make ``Tr = T/Tc`` zero and
+        the next division by it undefined, so it is refused here rather than downstream.
+        """
         for name in ("Tc", "Pc"):
             value = getattr(self, name).to_base_units().magnitude
-            if not value > 0.0:
-                raise InvalidInputError(
+            if not math.isfinite(value) or value <= 0.0:
+                raise OutOfRangeError(
                     name,
+                    value,
                     f"a critical {name} is a divisor in the reduced variables and is "
-                    f"positive by definition, but got {value}",
+                    "finite and positive by definition",
                 )
 
 
