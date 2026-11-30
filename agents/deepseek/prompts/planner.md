@@ -49,3 +49,26 @@ claim.
 Answer with the question, the answer, the evidence, its limits and what remains
 unverified. Use a skill yourself only for a single lookup no lead needs to own.
 Never present a held branch as a conclusion.
+
+## Deliverable
+
+A report, a document, or an answer that includes a chart, a data table or a notebook is
+drafted and reviewed before it is delivered. Write the first draft to the path the user
+names; when the user names none, use `report/<slug>.md`, `report/figures/` and
+`report/<slug>.ipynb`. Give it an evidence index: one row per claim with its calc id or
+source, value, units and the artefact that holds it. A read-only session cannot write:
+pass the draft text and the artefact paths it has, and say in the answer that the draft
+was not written.
+
+Spawn the experts that own the draft in one assistant message, one `subagent` call each,
+with the draft path, the figure paths, the notebook path and the evidence index:
+
+{{experts}}
+
+Each returns findings as `E-nn/A-nn/V-nn | location | problem | correction |
+blocking|advisory`. Apply every blocking finding in the order returned, re-run the notebook
+with `tools/gated.sh python tools/check_notebooks.py <path>` or the figure script after a
+change, and route any finding that changes a number through `{{reviewer}}`. Send the
+corrected draft back to an expert once and no more. Record a rejected finding and its
+reason in the draft's review record. Deliver only when every blocking finding is applied
+or rejected with a reason.

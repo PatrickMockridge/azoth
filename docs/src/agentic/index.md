@@ -26,8 +26,11 @@ originator who plans and calculates and a checker who owns the brief's numbered 
 signs — chained through `brief → scope → plan → calculate → challenge → sign`; its
 definition is [`agents/engineer/README.md`](../../../agents/engineer/README.md). HAZOP,
 intake and the pair are exported to `.claude/agents/` and `.opencode/agents/`; the
-hierarchy is composed by the launcher as DSH presets. The formal statement of a team as a
-composition of role-processes is [Orchestration](./orchestration.md).
+hierarchy is composed by the launcher as DSH presets. A report, data table or notebook
+also passes through three deliverable experts — `azoth-report-editor`,
+`azoth-data-scientist` and `azoth-data-visualiser` — spawned by the planner or the paired
+checker. The formal statement of a team as a composition of role-processes is
+[Orchestration](./orchestration.md).
 
 ## Run it
 

@@ -95,7 +95,11 @@ The default composition is the planning hierarchy in
 [`agents/hierarchy/`](../../../agents/hierarchy/README.md): a planner maps each question to
 one of seven group leads, a lead answers a one-skill task itself or spawns one specialist
 per catalog skill, and a reviewer checks the assembly. It is two levels deep — planner (0),
-lead (1), specialist (2) — and a specialist mounts no delegation tool. HAZOP, intake and the
+lead (1), specialist (2) — and a specialist mounts no delegation tool. A deliverable that
+is a report, or carries a chart, data table or notebook, also passes through three leaf
+experts at level one — `azoth-report-editor`, `azoth-data-scientist` and
+`azoth-data-visualiser` — which the planner spawns after assembly and the paired checker
+spawns before it signs. HAZOP, intake and the
 engineer pair — [`agents/hazop/`](../../../agents/hazop/README.md),
 [`agents/intake/`](../../../agents/intake/README.md) and
 [`agents/engineer/`](../../../agents/engineer/README.md) — are the other compositions: the

@@ -35,7 +35,7 @@ writes, and neither exports the skills.
 | `--study hazop\|intake` | web only; enable Agent Teams, mount the four presets, make the study's root preset the root |
 | `--max-agents N` | live children in the hierarchy pool; defaults to `[hierarchy] max_active_subagents` (64) |
 | `--no-team`, `--solo` | restore the engineer presets, solo by default |
-| `--skills full\|hazop\|intake\|none` | export all 90 catalog skills, a curated study subset, or none; the hierarchy requires `full` |
+| `--skills full\|hazop\|intake\|none` | export all 92 catalog skills, a curated study subset, or none; the hierarchy requires `full` |
 | `--permission-mode read-only\|workspace-write` | required for a launch; no default |
 | `--workspace PATH` | open (and create) this workspace instead of the checkout |
 | `--provider NAME` | the headless route and default: `deepseek`, `openai`, `anthropic`, `kimi` or `minimax`; a web launch has no default and the setup dialog chooses |
@@ -78,10 +78,15 @@ delegation is two deep. Web also registers the three engineer presets — `azoth
 compaction, and the pair's checker is the root that spawns the originator. `--no-team`
 makes the solo engineer the registry default and drops the hierarchy. The agent-preset
 chip selects solo or paired per session, and the choice locks after the first turn. Web
-also mounts the azoth welcome card. `--persona software` leaves DSH's shipped coding
-persona in place. In headless the runner composes no preset roster, so the overlay inserts
-the registry and presets and mounts `preset-root.js`, which selects the planner at
-`agent/created`; a headless hierarchy session records the preset and cannot be resumed.
+also mounts the azoth welcome card. Three deliverable experts — `azoth-report-editor`,
+`azoth-data-scientist` and `azoth-data-visualiser` — are leaves spawned by the planner or
+the paired checker after assembly; they review a report, data table or notebook first
+draft and return numbered findings. `[deliverables]` names them, and their scoped trees
+are written under `.dsh/agent-skills/` in both the hierarchy and the `--no-team` web
+launch. `--persona software` leaves DSH's shipped coding persona in place. In headless the
+runner composes no preset roster, so the overlay inserts the registry and presets and
+mounts `preset-root.js`, which selects the planner at `agent/created`; a headless
+hierarchy session records the preset and cannot be resumed.
 Under `--no-team` in headless, the solo prompt is written to the deployment
 `system-prompt`, where the base's `agent-instructions` and skill rows read the same
 workspace.
@@ -164,7 +169,7 @@ warns, unless `--require-flowsheet` makes that a failure.
 | `bridge` | `python -m azoth.harness version` prints JSON, and `review` checks the worked dossier |
 | `plugin` | `node --check` and `node --test` for the calculation plugin, the planning guard, `preset-root.js` and the welcome UI |
 | `workspace` | the checkout (or `--workspace`) is registered without reordering the store; a missing store is a warning because a launch seeds it |
-| `preset` | the planner hierarchy's group coverage and prompts, with the lead and specialist counts; in `--no-team` mode, the three engineer presets, their prompts and the checker's member |
+| `preset` | the planner hierarchy's group coverage and prompts, with the lead, specialist and deliverable-expert counts; in `--no-team` mode, the three engineer presets, their prompts, the checker's members and the deliverable experts |
 | `ui` | the welcome UI's `client.js` and `dsh.client` manifest exist in engineer web mode |
 | `provider` | the selected provider route and model are declared, or `none` when the app will choose |
 | `providers` | which provider key variables are set, without reading their values |
@@ -366,8 +371,11 @@ and is tested with `node --test`.
 | `preset-azoth-lead-*` | one per group: its domains' scoped catalog and its skills' delegation tool |
 | `preset-<skill>` | one per catalog skill: scoped to that skill, no delegation tool |
 | `preset-azoth-reviewer` | the crosscutting verification skills, no delegation tool |
+| `preset-azoth-report-editor` | the three reporting skills, no delegation tool; reviews prose, evidence tables, captions and carried limits |
+| `preset-azoth-data-scientist` | the data-analysis skill, no delegation tool; reviews data handling, statistics and notebook reproducibility |
+| `preset-azoth-data-visualiser` | the data-visualisation skill, no delegation tool; reviews chart choice, axes, palette, labels and export |
 | `preset-azoth-engineer` | the solo engineering persona, instructions, skills and tools; still selectable under the hierarchy, and the `--no-team` default |
-| `preset-azoth-engineer-checker` | the paired mode's root: the checker persona and the `subagent` tool limited to the originator |
+| `preset-azoth-engineer-checker` | the paired mode's root: the checker persona and the `subagent` tool limited to the originator and the three deliverable experts |
 | `preset-azoth-engineer-originator` | the pair member: the originator persona, without ask-user or a subagent tool |
 | `agent-team` | the Team board, `maxTasks` from `harness.toml`, enabled by the hierarchy or a `--study` |
 | four preset rows per study | HAZOP: `azoth-hazop-chair`, `azoth-process`, `azoth-safety`, `azoth-scribe`; intake: `azoth-intake-clerk`, `azoth-intake-reader`, `azoth-intake-assessor`, `azoth-intake-auditor` |
@@ -390,7 +398,7 @@ inserts the registry, the presets and `preset-root.js`, which selects the planne
 
 ## Skills, the pair and the teams
 
-The 90 catalog skills export with `name` and `description` frontmatter over their unchanged
+The 92 catalog skills export with `name` and `description` frontmatter over their unchanged
 bodies to the checkout's `.dsh/skills/`, which is the project root DSH scans once the
 workspace is pinned; `--skills hazop` or `--skills intake` writes the curated subset named
 in `harness.toml`. `agents/deepseek/skills/azoth-hazop.md` and
@@ -398,16 +406,18 @@ in `harness.toml`. `agents/deepseek/skills/azoth-hazop.md` and
 and are what `/azoth-hazop` and `/intake` load.
 
 The default mounts the planner, one lead per `[hierarchy.groups]` entry, one preset per
-catalog skill and the reviewer. The planner keeps `includeDefaultRoots`; a lead and a
-specialist mount `skill-filesystem` with `includeDefaultRoots: false` and a
-`customSkillDirs` entry at `.dsh/agent-skills/<preset-id>/`. A launch writes both the global
-catalog and the scoped trees. `--skills` must be `full`, because every catalog skill gets a
-specialist; `--no-team` is the escape to the engineer presets.
+catalog skill, the reviewer and the deliverable experts named by `[deliverables]`. The
+planner keeps `includeDefaultRoots`; a lead, a specialist, the reviewer and an expert mount
+`skill-filesystem` with `includeDefaultRoots: false` and a `customSkillDirs` entry at
+`.dsh/agent-skills/<preset-id>/`. A launch writes both the global catalog and the scoped
+trees. `--skills` must be `full`, because every catalog skill gets a specialist;
+`--no-team` is the escape to the engineer presets, and the web launch still mounts the
+three deliverable experts.
 
 The engineer pair is not a `--study`: its three presets are registered in engineer web mode
 and selected per session with DSH's new-session chip. `azoth-engineer-checker` owns the
-brief's numbered scope, spawns `azoth-engineer-originator` and signs; the originator plans
-and calculates. The role prompts carry the procedure, and
+brief's numbered scope, spawns `azoth-engineer-originator` and the deliverable experts, and
+signs; the originator plans and calculates. The role prompts carry the procedure, and
 [`agents/engineer/README.md`](../../../agents/engineer/README.md) defines the agent. The
 planning guard is per session, so the checker and the originator each have one.
 

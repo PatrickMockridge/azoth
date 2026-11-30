@@ -29,6 +29,16 @@ The planner sees the full catalog for routing. A lead's skill filesystem is scop
 its domains, and a specialist's to its one skill; the launcher writes those trees to
 `.dsh/agent-skills/<preset-id>/`.
 
+A deliverable goes through a second, editorial pass. After the claims pass the reviewer,
+the planner writes a report, data table or notebook to its first draft and spawns the
+deliverable experts: `azoth-report-editor` for prose, structure, evidence tables,
+captions and carried limits; `azoth-data-scientist` for data handling, statistics and
+notebook reproducibility; and `azoth-data-visualiser` for every chart. They are leaves at
+depth one, like the reviewer, and return numbered findings rather than a rewrite. The
+planner applies the blocking findings, re-runs the notebook or figure script and re-sends
+the draft once. The list is `[deliverables] experts`, independent of `[hierarchy]`,
+because the paired checker spawns the same three.
+
 Runnable through the default `tools/launch_dsh.py web --permission-mode read-only`, and
 in headless: the `preset-root.js` plugin selects the planner at `agent/created`, and a
 headless hierarchy session cannot be resumed. `--no-team` restores the engineer presets,
