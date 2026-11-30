@@ -157,7 +157,26 @@ root_asks_user = true
 [presets.engineer]
 id = "azoth-engineer"
 order = 5
+name = "Engineer — solo"
+description = "One engineer for a lookup, a calculation or a small task. No second signature."
 prompt = "prompts/engineer.md"
+asks_user = true
+
+[presets.engineer-checker]
+id = "azoth-engineer-checker"
+order = 6
+name = "Engineer — paired (checker + originator)"
+description = "A checked engineering study: the checker owns the brief's scope and signs; the originator plans and calculates."
+prompt = "prompts/engineer-checker.md"
+members = ["engineer-originator"]
+asks_user = true
+
+[presets.engineer-originator]
+id = "azoth-engineer-originator"
+order = 7
+name = "Engineer — originator (paired mode member)"
+description = "The originator spawned by the paired checker. Do not select it as a session root."
+prompt = "prompts/engineer-originator.md"
 
 [presets.chair]
 id = "azoth-hazop-chair"

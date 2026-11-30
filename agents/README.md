@@ -14,12 +14,15 @@ The orchestration layer: skills combined into agents, and agents composed into t
   statement is [`docs/src/agentic/orchestration.md`](../docs/src/agentic/orchestration.md):
   a role is a named process, a team its parallel composition.
 
-Two agents run today. **HAZOP** — four roles, chair, process, safety and scribe — over
+Three agents run today. **HAZOP** — four roles, chair, process, safety and scribe — over
 the pipeline `guideword → deviation → cause → consequence → safeguard`; its definition
 is [`agents/hazop/README.md`](hazop/README.md). **Intake** — four roles, clerk, reader,
 assessor and auditor — over `source → claim → binding → verdict → request`, checking the
 supplied evidence before a calculation; its definition is
-[`agents/intake/README.md`](intake/README.md).
+[`agents/intake/README.md`](intake/README.md). **Engineer** — a paired originator and
+checker over `brief → scope → plan → calculate → challenge → sign`; the checker owns the
+brief's numbered scope and the second signature, and its definition is
+[`agents/engineer/README.md`](engineer/README.md).
 
 ## Use the skills
 
@@ -60,6 +63,21 @@ python tools/launch_dsh.py web --permission-mode read-only --study intake
 `--study intake` enables Agent Teams with the clerk as the root preset and the reader,
 assessor and auditor as subagents; `azoth-intake` carries the procedure. It does not need
 a flowsheet. The definition is [`agents/intake/README.md`](intake/README.md).
+
+## Run the engineer pair
+
+```bash
+python tools/launch_dsh.py web --permission-mode read-only
+```
+
+The web app registers the solo `azoth-engineer`, the paired
+`azoth-engineer-checker` and its `azoth-engineer-originator` member. The new-session
+agent-preset chip selects solo or paired per session; the choice locks after the first
+turn, and solo is the default. The headless one-shot composes no preset roster and runs
+solo only. The checker owns the brief's numbered scope and signs the deliverable; the
+originator owns the plan and the calculations. The `azoth-plan` guard is mounted for both,
+and its state is per session. The definition is
+[`agents/engineer/README.md`](engineer/README.md).
 
 ## Caveats
 

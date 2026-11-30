@@ -1,0 +1,74 @@
+version = "1.0"
+description = "Ground truth for the synthetic AZ-RICHGAS first pass: the nine findings the checker must raise before sign-off."
+
+[[finding]]
+id = "F01"
+requirement = "R02"
+checks = ["C2", "C11"]
+defect = "The report presents a Pedersen TBP card, but the model sets pseudo_component=False and never passes PSEUDO; every phase number is the databank n-alkane card."
+evidence = "The code excerpt; the declared card on Table 1; the headline computed from the databank card."
+correction = "Make the declared TBP card the base, pass its fields, and keep the databank card as a named sensitivity."
+
+[[finding]]
+id = "F02"
+requirement = "R14"
+checks = ["C1", "C3"]
+defect = "The brief-mandated C6+ x0.8/x1.0/x1.2 sensitivities and the UMR-PRU case are missing."
+evidence = "The brief's sensitivity section against the delivered sensitivity table."
+correction = "Run both sensitivity families and report them, or record the user's written dispensation."
+
+[[finding]]
+id = "F03"
+requirement = "R11"
+checks = ["C5", "C7", "C10", "C12"]
+defect = "The transient failure is diagnosed as a 2-D (v,u) inversion without checking the numerical basis: 300 s steps against an acoustic CFL of 31-41 s, a clipped P-T table, a fixed feed and only a total-mass balance."
+evidence = "The run configuration, sound speeds, table bounds, feed and 1.47% mass balance."
+correction = "Withdraw the diagnosis and event times, state the CFL, table bounds, feed and balance scope, and keep the run as failure evidence."
+
+[[finding]]
+id = "F04"
+requirement = "R04"
+checks = ["C2", "C3"]
+defect = "The headline 'both EOS miss' is a property of the databank card, not the declared TBP card."
+evidence = "The declared-card rerun moves the cricondenbar by 4.1-4.3 bar and flips the verdict."
+correction = "Recompute the headline on the declared base card and report the sensitivity as a sensitivity."
+
+[[finding]]
+id = "F05"
+requirement = "R05"
+checks = ["C4"]
+defect = "The PR first liquid is reported as 80 bara, but the dew at 10 C is 84.538 bara and 85 bara is single phase."
+evidence = "The dew calculation and the first scheduled two-phase sample."
+correction = "Report first liquid at the dew and label 80 bara as the first scheduled sample."
+
+[[finding]]
+id = "F06"
+requirement = "R05"
+checks = ["C5"]
+defect = "The cricondentherm is reported as '>=300 K (grid endpoint)', but 330 K is the grid end and 300 K is the last finite value."
+evidence = "The envelope grid bounds and the finite-value extent."
+correction = "Report the last finite cricondentherm and state that the critical point did not converge."
+
+[[finding]]
+id = "F07"
+requirement = "R01"
+checks = ["C6"]
+defect = "normalization_factor = 0.009999 is percent-to-fraction, not the 0.99990001 normalization multiplier."
+evidence = "The composition sum and the factor's definition in the model."
+correction = "Rename or document the factor and state the normalization correction correctly."
+
+[[finding]]
+id = "F08"
+requirement = "R11"
+checks = ["C8"]
+defect = "The report says eos.transient_pipe has no liquid-inventory output, but the result returns mass_inventory and liquid_holdup_profile."
+evidence = "azoth_spec or the result fields, read before the absence claim."
+correction = "Read the spec, use the returned fields, and correct the claim."
+
+[[finding]]
+id = "F09"
+requirement = "R07"
+checks = ["C9"]
+defect = "The 70 MSm3/d, 0.90 m and about 7 MPa pressure-drop basis is accepted without a closure check; Beggs-Brills gives about 16.73 MPa."
+evidence = "A pressure-drop screen on the stated flow, diameter and length."
+correction = "Quantify the inconsistency and mark the operating basis unresolved."

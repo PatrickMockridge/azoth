@@ -1,15 +1,16 @@
 # DeepSeek Harness
 
 The engineering entry point for azoth: a launcher, a calculation plugin, a planning guard,
-a welcome card, the skill catalog and two engineering teams, HAZOP and intake. DeepSeek
-Harness (`dsh`) is a developer preview from DeepSeek AI, built on Cordis; this directory
-holds the azoth side of it.
+a welcome card, the skill catalog, a solo or paired engineer, and the HAZOP and intake
+teams. DeepSeek Harness (`dsh`) is a developer preview from DeepSeek AI, built on Cordis;
+this directory holds the azoth side of it.
 
 ## Run it
 
 ```bash
 python tools/launch_dsh.py --check
 python tools/launch_dsh.py web --permission-mode read-only
+# choose Engineer — paired in the new-session mode selector
 python tools/launch_dsh.py web --permission-mode read-only --provider openai --model gpt-5.5
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 python tools/launch_dsh.py web --permission-mode read-only --study hazop --flowsheet F
@@ -17,7 +18,7 @@ python tools/launch_dsh.py web --permission-mode read-only --study hazop --flows
 
 `--check` is read-only. It probes the Python bridge, the `azoth` CLI and the flowsheet MCP
 handshake, the Node plugin and welcome UI, the exported skill hashes, the DSH workspace,
-the engineering preset, the selected provider, and which provider keys are set.
+the engineering presets, the selected provider, and which provider keys are set.
 `--print-config` prints the
 generated overlay; `--dry-run` adds the exact argv. A real launch exports the skills to
 `.dsh/skills/` and `$DSH_HOME/skills`, writes the overlay to
@@ -139,7 +140,7 @@ malformed dossier, `4` for a calculation error and `5` for an internal failure. 
 at 1 MB and the CLI's output at 8 MB. [The harness
 chapter](../../docs/src/agentic/harness.md) states the full contract.
 
-## Skills and the two teams
+## Skills, the pair and the two teams
 
 `tools/export_skills.py` writes the 90 catalog skills to `.dsh/skills/`, the project root
 DSH scans at rank 100 once the checkout is the session workspace. `--skills hazop` or
@@ -147,6 +148,14 @@ DSH scans at rank 100 once the checkout is the session workspace. `--skills hazo
 [`skills/azoth-hazop.md`](skills/azoth-hazop.md) and
 [`skills/azoth-intake.md`](skills/azoth-intake.md) are harness-only procedures, not catalog
 skills: they are what `/azoth-hazop` and `/intake` load.
+
+The engineer runs solo or paired. The launcher registers `azoth-engineer` (the default),
+`azoth-engineer-checker` and `azoth-engineer-originator`; DSH's new-session agent-preset
+chip selects the mode per session and locks it after the first turn. The checker owns the
+brief's numbered scope, spawns the originator and signs; the originator owns the plan and
+the calculations. The `azoth-plan` guard is per session and applies to both. The headless
+one-shot has no preset roster and runs solo. The definition is
+[`agents/engineer/README.md`](../../agents/engineer/README.md).
 
 `--study hazop` (web only) enables Agent Teams and sets the root preset to
 `azoth-hazop-chair`. The chair creates one Team task per node × guideword, spawns the

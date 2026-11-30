@@ -746,11 +746,14 @@ ROOT_CLAIMS: dict[str, Claim] = {
     # The DeepSeek Harness overlay and role prompts are read by the launcher, so a change
     # to them reaches the launcher's test rather than being prompt-layer prose.
     "agents/deepseek/": Claim(
-        files=(f"{TESTS}/test_launch_dsh.py",),
+        files=(f"{TESTS}/test_launch_dsh.py", f"{TESTS}/test_engineer_pair.py"),
         jobs=("dsh-plugin",),
     ),
     "agents/intake/": Claim(files=(f"{TESTS}/intake",)),
+    "agents/engineer/": Claim(files=(f"{TESTS}/test_engineer_pair.py",)),
     "agents/": Claim(inert="prompt-layer prose; no test reads it"),
+    ".opencode/agents/": Claim(files=(f"{TESTS}/test_engineer_pair.py",)),
+    ".opencode/commands/": Claim(files=(f"{TESTS}/test_engineer_pair.py",)),
     ".opencode/": Claim(inert="an export target for the agent definitions; no test reads it"),
     ".editorconfig": Claim(inert="editor settings; no test reads it"),
     ".gitignore": Claim(inert="which files git ignores; no test reads it"),
@@ -1121,6 +1124,10 @@ def claims(path: str) -> Claim:
         # to a workflow changes what the sweep runs - which is the drift job's business.
         return Claim(config=True, jobs=("docs-drift",))
 
+    if len(parts) > 1 and parts[0] == ".claude" and parts[1] in ("agents", "commands"):
+        # The native twins are read by the pair contract test; the rest of `.claude/` is
+        # prompt or policy and nothing in the suite reads it.
+        return Claim(files=(f"{TESTS}/test_engineer_pair.py",))
     if parts[0] == ".claude" or path == "CLAUDE.md":
         # Nothing in the suite reads a prompt or a policy page. Claimed, placed nowhere, and it
         # says so rather than emitting a `true` no job runs.

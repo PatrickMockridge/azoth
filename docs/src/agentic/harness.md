@@ -64,14 +64,17 @@ the workspace row last clicked rather than the current one. The skill catalog is
 to both `<checkout>/.dsh/skills` and `$DSH_HOME/skills`, DSH's user root, so switching
 workspace does not lose the catalog.
 
-`--persona engineer` (the default) mounts `azoth-engineer` as the web root preset: the
-engineering persona, `agent-instructions` for `AGENTS.md`, the skill catalog, file and
-shell tools, ask-user and compaction. Headless composes no preset roster, so there the
-same prompt is written to the deployment `system-prompt`, where the base's
-`agent-instructions` and skill rows read the same workspace. Web also mounts the azoth
-welcome card. `--persona software` leaves DSH's shipped coding persona in place.
-A `--study` (web only) keeps precedence over both and mounts the study's four role presets
-instead; the headless one-shot composes no preset roster and refuses it.
+`--persona engineer` (the default) registers three web presets: `azoth-engineer` (solo,
+the registry default), `azoth-engineer-checker` (paired) and `azoth-engineer-originator`
+(the pair member). Each carries the engineering persona, `agent-instructions` for
+`AGENTS.md`, the skill catalog, file and shell tools, ask-user and compaction; the pair's
+checker is the root and spawns the originator. DSH's new-session agent-preset chip selects
+solo or paired per session, and the choice locks after the first turn. Headless composes
+no preset roster, so there the solo prompt is written to the deployment `system-prompt`,
+where the base's `agent-instructions` and skill rows read the same workspace. Web also
+mounts the azoth welcome card. `--persona software` leaves DSH's shipped coding persona in
+place. A `--study` (web only) keeps precedence over both and mounts the study's four role
+presets instead; the headless one-shot composes no preset roster and refuses it.
 
 The first time the page opens, the welcome card says what azoth is, distinguishes FEED
 from a browser front end, and names the screening boundary. Three starter buttons fill
@@ -149,7 +152,7 @@ warns, unless `--require-flowsheet` makes that a failure.
 | `bridge` | `python -m azoth.harness version` prints JSON, and `review` checks the worked dossier |
 | `plugin` | `node --check` and `node --test` for the calculation plugin, the planning guard and the welcome UI |
 | `workspace` | the checkout (or `--workspace`) is registered without reordering the store; a missing store is a warning because a launch seeds it |
-| `preset` | the `azoth-engineer` prompt and `harness.toml` row exist in engineer mode |
+| `preset` | the three engineer presets, their prompts and the checker's member exist in engineer mode |
 | `ui` | the welcome UI's `client.js` and `dsh.client` manifest exist in engineer web mode |
 | `provider` | the selected provider route and model are declared, or `none` when the app will choose |
 | `providers` | which provider key variables are set, without reading their values |
@@ -345,15 +348,17 @@ and is tested with `node --test`.
 | `llm-deepseek` | the hosted DeepSeek route: `DEEPSEEK_API_KEY` and the model ids |
 | `llm-pi-ai` | OpenAI, Anthropic, Kimi and MiniMax catalog routes, or the `--base-url` gateway |
 | `agent-default-model` | the provider and model every agent starts from |
-| `agent-preset-registry` | the root preset; `azoth-engineer` in engineer mode |
-| `preset-azoth-engineer` | the engineering persona, instructions, skills and tools |
+| `agent-preset-registry` | the default preset; `azoth-engineer` in engineer mode, and the new-session chip selects any registered preset |
+| `preset-azoth-engineer` | the solo engineering persona, instructions, skills and tools |
+| `preset-azoth-engineer-checker` | the paired mode's root: the checker persona and the `subagent` tool limited to the originator |
+| `preset-azoth-engineer-originator` | the pair member: the originator persona, without ask-user or a subagent tool |
 | `agent-team` | the Team board, `maxTasks` from `harness.toml`, enabled by a `--study` |
 | four preset rows per study | HAZOP: `azoth-hazop-chair`, `azoth-process`, `azoth-safety`, `azoth-scribe`; intake: `azoth-intake-clerk`, `azoth-intake-reader`, `azoth-intake-assessor`, `azoth-intake-auditor` |
 
-The engineer preset, the planning guard and the welcome UI are rendered only outside a
-study; the guard is also mounted for the headless engineer. The team and the study's
-preset rows are rendered only under it. The plugin config carries `requireDossier`, which
-is `false` in this tranche.
+The engineer presets, the planning guard and the welcome UI are rendered only outside a
+study; the guard is also mounted for the headless engineer, and its state is per session, so
+the pair's two agents each have one. The team and the study's preset rows are rendered only
+under it. The plugin config carries `requireDossier`, which is `false` in this tranche.
 
 The values the generator reads are declared in
 [`agents/deepseek/harness.toml`](../../../agents/deepseek/harness.toml): the tested DSH
@@ -362,7 +367,7 @@ study tables, the preset ids and the `[plan]` thresholds and warning-category ma
 ships the preset registry and disables the host's skill and subagent tools, headless does
 not — so the launcher renders by mode rather than committing one patch.
 
-## Skills and the teams
+## Skills, the pair and the teams
 
 The 90 catalog skills export with `name` and `description` frontmatter over their unchanged
 bodies to the checkout's `.dsh/skills/`, which is the project root DSH scans once the
@@ -370,6 +375,13 @@ workspace is pinned; `--skills hazop` or `--skills intake` writes the curated su
 in `harness.toml`. `agents/deepseek/skills/azoth-hazop.md` and
 `agents/deepseek/skills/azoth-intake.md` are harness-only procedures, not catalog skills,
 and are what `/azoth-hazop` and `/intake` load.
+
+The engineer pair is not a `--study`: its three presets are registered in engineer web mode
+and selected per session with DSH's new-session chip. `azoth-engineer-checker` owns the
+brief's numbered scope, spawns `azoth-engineer-originator` and signs; the originator plans
+and calculates. The role prompts carry the procedure, and
+[`agents/engineer/README.md`](../../../agents/engineer/README.md) defines the agent. The
+planning guard is per session, so the checker and the originator each have one.
 
 `--study hazop` (web profile) enables the Team board and mounts four presets:
 `azoth-hazop-chair` as the root, and `azoth-process`, `azoth-safety` and `azoth-scribe` as
