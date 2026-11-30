@@ -1,0 +1,14 @@
+model = "eos.ge_unifac_psrk_phase"
+
+[[cases]]
+id = "methanol_water_equimolar_at_298_15_k"
+tolerance = 1.0e-09
+source = "The gamma of `validation/neqsim/captures`'s UNIFAC-PSRK activity case at methanol/water 0.5/0.5 and 298.15 K, from `specs/cases/eos/unifac_psrk_activity_coefficients.toml`. The phase's reference composition is the shared GE path `eos.ge_nrtl_phase` already pins.\n"
+[cases.inputs]
+components = ["methanol", "water"]
+T = 298.15
+P = 100000.0
+x = [0.5, 0.5]
+[cases.expected]
+ln_gamma = [0.109465434560284, 0.18285472222380844]
+gamma = [1.1156815062468024, 1.200639969105366]

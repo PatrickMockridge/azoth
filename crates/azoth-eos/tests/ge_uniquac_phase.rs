@@ -26,6 +26,7 @@ fn call(case: &azoth_core::spec::TestCase) -> azoth_eos::GeUniquacPhaseResult {
         common::input(case, "P"),
         case.vector("x").expect("x"),
         &aij_of(case),
+        None,
     )
     .unwrap_or_else(|e| panic!("case `{}` should compute but failed: {e}", case.id))
 }
@@ -98,7 +99,7 @@ fn the_fugacity_coefficient_is_gamma_times_p0_over_p() {
     let params = ge_uniquac_phase_parameters(&["methanol", "water"], None).unwrap();
     let (t, p) = (298.15, 100_000.0);
     let aij: Vec<Vec<f64>> = AIJ.iter().map(|row| row.to_vec()).collect();
-    let r = ge_uniquac_phase(&params, t, p, &[0.5, 0.5], &aij).unwrap();
+    let r = ge_uniquac_phase(&params, t, p, &[0.5, 0.5], &aij, None).unwrap();
     for i in 0..2 {
         let composed = r.gamma[i].ln() + (r.p_sat[i].value / p).ln();
         assert!(
@@ -116,7 +117,7 @@ fn the_activity_coefficients_are_the_uniquac_models() {
     let names = ["methanol", "water"];
     let params = ge_uniquac_phase_parameters(&names, None).unwrap();
     let aij: Vec<Vec<f64>> = AIJ.iter().map(|row| row.to_vec()).collect();
-    let r = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &aij).unwrap();
+    let r = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &aij, None).unwrap();
 
     let activity = azoth_eos::uniquac_activity_coefficients::uniquac_activity_coefficients(
         &azoth_eos::databank::uniquac_parameters(&names).unwrap(),
@@ -142,8 +143,9 @@ fn the_interaction_matrix_is_directional() {
         .map(|i| (0..2).map(|j| AIJ[j][i]).collect())
         .collect();
 
-    let forward = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &aij).unwrap();
-    let reversed = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &transposed).unwrap();
+    let forward = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &aij, None).unwrap();
+    let reversed =
+        ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &transposed, None).unwrap();
     assert_ne!(
         forward.gamma, reversed.gamma,
         "transposing aij must change the activity coefficients"
@@ -174,7 +176,8 @@ fn a_matrix_that_is_not_n_by_n_is_refused() {
         vec![vec![0.0, 1.0], vec![1.0]], // a short row
         vec![vec![0.0], vec![1.0, 0.0]], // a short first row
     ] {
-        let err = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &bad).unwrap_err();
+        let err =
+            ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.5, 0.5], &bad, None).unwrap_err();
         assert!(
             matches!(err, AzothError::InvalidInput { .. }),
             "{bad:?}: {err:?}"
@@ -186,7 +189,7 @@ fn a_matrix_that_is_not_n_by_n_is_refused() {
 fn a_composition_that_does_not_sum_to_one_is_refused() {
     let params = ge_uniquac_phase_parameters(&["methanol", "water"], None).unwrap();
     let aij: Vec<Vec<f64>> = AIJ.iter().map(|row| row.to_vec()).collect();
-    let err = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.6, 0.6], &aij).unwrap_err();
+    let err = ge_uniquac_phase(&params, 298.15, 100_000.0, &[0.6, 0.6], &aij, None).unwrap_err();
     assert!(matches!(err, AzothError::InvalidInput { .. }), "{err:?}");
     assert_eq!(err.field(), Some("x"));
 }
@@ -232,6 +235,7 @@ fn four_ge_phases_share_the_vapour_pressure_and_not_the_activity() {
         p,
         &x,
         &aij,
+        None,
     )
     .unwrap();
 
@@ -241,4 +245,20 @@ fn four_ge_phases_share_the_vapour_pressure_and_not_the_activity() {
     assert_ne!(uniquac.gamma, nrtl.gamma);
     assert_ne!(uniquac.gamma, unifac.gamma);
     assert_ne!(uniquac.gamma, wilson.gamma);
+}
+
+#[test]
+fn the_modified_hv_variant_is_refused_by_name() {
+    let params = ge_uniquac_phase_parameters(&["methanol", "water"], None).unwrap();
+    let aij = vec![vec![0.0, -71.0], vec![209.0, 0.0]];
+    let error = ge_uniquac_phase(
+        &params,
+        298.15,
+        100_000.0,
+        &[0.5, 0.5],
+        &aij,
+        Some("modified_hv"),
+    )
+    .expect_err("the class's constructor throws");
+    assert!(error.to_string().contains("Modified-HV UNIQUAC"), "{error}");
 }

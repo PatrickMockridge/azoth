@@ -47,6 +47,8 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 - `x` is checked (non-negative, sums to one) rather than renormalised.
 
+- **`ComponentGeNRTL.getGamma` is the same formula at component level.** `PhaseGENRTL`'s component class calls it, so the member claim is one arithmetic, not a second model.
+
 
 ## Cases
 

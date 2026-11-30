@@ -49,6 +49,10 @@ pub struct AssayCut {
     pub declared_fraction: f64,
     /// The cut's own normal liquid density, absent when the assay does not state one.
     pub density: Option<MassDensity>,
+    /// The cut's total-sulfur mass fraction, absent when the assay does not state one.
+    pub sulfur_mass_fraction: Option<f64>,
+    /// The cut's total-nitrogen mass fraction, absent when the assay does not state one.
+    pub nitrogen_mass_fraction: Option<f64>,
 }
 
 /// Whether a cut's declared yield is a fraction of the assay's mass or of its liquid volume.
@@ -92,10 +96,14 @@ impl std::str::FromStr for AssayBasis {
 ///         AssayCut {
 ///             declared_fraction: 0.5,
 ///             density: Some(kilograms_per_cubic_meter(700.0)),
+///             sulfur_mass_fraction: None,
+///             nitrogen_mass_fraction: None,
 ///         },
 ///         AssayCut {
 ///             declared_fraction: 0.5,
 ///             density: Some(kilograms_per_cubic_meter(900.0)),
+///             sulfur_mass_fraction: None,
+///             nitrogen_mass_fraction: None,
 ///         },
 ///     ],
 /// )?;
@@ -205,10 +213,67 @@ pub fn assay_mass_fractions(
         ));
     }
 
+    // Bulk sulfur and nitrogen are the same linear mass mixing, over the positive-yield cuts.
+    // A zero-yield cut is not read; a positive-yield cut that states one quality but not the
+    // other is a hole, and one that states neither makes the bulk value unanswerable.
+    let mut bulk_sulfur = Some(0.0);
+    let mut bulk_nitrogen = Some(0.0);
+    for (index, (mass, cut)) in mass_fraction.iter().zip(cuts).enumerate() {
+        if *mass <= 0.0 {
+            continue;
+        }
+        match (cut.sulfur_mass_fraction, cut.nitrogen_mass_fraction) {
+            (Some(sulfur), Some(nitrogen)) => {
+                for (name, value) in [
+                    ("sulfur_mass_fraction", sulfur),
+                    ("nitrogen_mass_fraction", nitrogen),
+                ] {
+                    if !value.is_finite() || !(0.0..=1.0).contains(&value) {
+                        return Err(AzothError::invalid_input(
+                            format!("cuts[{index}].{name}"),
+                            format!("{name} must be finite and between 0 and 1"),
+                        ));
+                    }
+                }
+                if let Some(total) = &mut bulk_sulfur {
+                    *total += mass * sulfur;
+                }
+                if let Some(total) = &mut bulk_nitrogen {
+                    *total += mass * nitrogen;
+                }
+            }
+            (None, None) => {
+                bulk_sulfur = None;
+                bulk_nitrogen = None;
+            }
+            _ => {
+                return Err(AzothError::invalid_input(
+                    format!("cuts[{index}]"),
+                    "sulfur and nitrogen must be stated together",
+                ));
+            }
+        }
+    }
+    for (name, value) in [
+        ("bulk_sulfur_mass_fraction", bulk_sulfur),
+        ("bulk_nitrogen_mass_fraction", bulk_nitrogen),
+    ] {
+        if let Some(value) = value
+            && (!value.is_finite() || !(0.0..=1.0).contains(&value))
+        {
+            return Err(AzothError::invalid_input(
+                name,
+                format!("the bulk {name} of these fractions and cuts is {value}"),
+            ));
+        }
+    }
+
     Ok(AssayMassFractionsResult {
         mass_fraction,
         total_declared_fraction: total,
         bulk_density,
+        bulk_sulfur_mass_fraction: bulk_sulfur,
+        bulk_nitrogen_mass_fraction: bulk_nitrogen,
         warnings,
     })
 }

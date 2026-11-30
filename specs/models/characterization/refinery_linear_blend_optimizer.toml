@@ -1,0 +1,152 @@
+id = "characterization.refinery_linear_blend_optimizer"
+name = "The minimum-cost refinery blend under quality constraints"
+kind = "direct"
+assumptions = [
+    "**the decision variables are non-negative source mass fractions summing to one**, and the objective is unit cost in one common currency per mass unit.\n",
+    "**API is linear in reciprocal specific gravity**, sulfur and nitrogen are linear in mass, and the Refutas number is linear at the common temperature, so all seven quality rows are linear.\n",
+    "**the simplex is replaced by deterministic vertex enumeration** over the active rows. The optimum is the least objective, ties broken by the lowest bitmask in the fixed row order.\n",
+    "**a fraction-pinning case must have one optimal vertex.** A degenerate face pins only the objective and reports `unique_optimum = false`; it never pins a selected vertex.\n",
+    "**the enumeration is capped at twelve sources**, an azoth computational bound (`C(n+7, n)`), not a NeqSim limit, and more is refused by name.\n",
+    "**margins are `value - lower` for API and viscosity and `upper - value` for the other rows**, clamped at zero; binding means a margin at or below `1e-9 * max(1, |value|, |bound|)`.\n",
+    "**reconstruction re-checks every quality at `1e-9` relative**; a violation is a refusal, because a recipe that misses a constraint is not a result.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryLinearBlendOptimizer.java` is the port source; its solver is Apache Commons Math3's `SimplexSolver`.",
+    "`validation/neqsim/captures/refinery_linear_blend_probe.tsv` - three unique optima, an infeasible case and a degenerate equal-cost face with two optimal vertices, from `validation/neqsim/RefineryLinearBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryLinearBlendOptimizer.optimizeMinimumCost`"
+edition = "Its constraint list, its objective, `normalizeAndValidateFractions`, `validateReconstructedProperties` and the `QualityConstraintReceipt`. The selected optimum is reproduced by enumeration.\n"
+
+[source.neqsim]
+class = "RefineryLinearBlendOptimizer"
+members = [
+    "RefineryLinearBlendOptimizer.optimizeMinimumCost",
+    "RefineryLinearBlendOptimizer.Result.getSourceMassFractions",
+    "RefineryLinearBlendOptimizer.Result.getUnitCostPerMass",
+    "RefineryLinearBlendOptimizer.Result.getQualityConstraintReceipt",
+    "RefineryLinearBlendOptimizer.QualityConstraintReceipt.getApiLowerMargin",
+    "RefineryLinearBlendOptimizer.QualityConstraintReceipt.getApiUpperMargin",
+    "RefineryLinearBlendOptimizer.QualityConstraintReceipt.getSulfurMargin",
+    "RefineryLinearBlendOptimizer.QualityConstraintReceipt.getNitrogenMargin",
+    "RefineryLinearBlendOptimizer.QualityConstraintReceipt.getViscosityLowerMarginCSt",
+    "RefineryLinearBlendOptimizer.QualityConstraintReceipt.getViscosityUpperMarginCSt",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.sources]
+type = "record_list"
+row_type = "RefineryOptimizerSource"
+description = "The blend sources, in caller order. At least two and at most twelve.\n"
+[inputs.sources.fields.cost_per_mass]
+unit = "dimensionless"
+description = "The source's unit cost in one common currency per mass unit, finite and non-negative.\n"
+[inputs.sources.fields.specific_gravity]
+unit = "dimensionless"
+description = "The source's whole-assay specific gravity, finite and positive.\n"
+[inputs.sources.fields.sulfur_mass_fraction]
+unit = "dimensionless"
+description = "The source's bulk sulfur mass fraction, in [0,1].\n"
+[inputs.sources.fields.nitrogen_mass_fraction]
+unit = "dimensionless"
+description = "The source's bulk nitrogen mass fraction, in [0,1].\n"
+[inputs.sources.fields.kinematic_viscosity]
+unit = "m**2/s"
+description = "The source's kinematic viscosity at the common temperature, strictly above `2e-7` m2/s.\n"
+[inputs.temperature]
+unit = "K"
+description = "The common temperature at which every source viscosity is resolved.\n"
+[inputs.minimum_api_gravity]
+unit = "dimensionless"
+description = "The inclusive lower API-gravity bound.\n"
+[inputs.maximum_api_gravity]
+unit = "dimensionless"
+description = "The inclusive upper API-gravity bound.\n"
+[inputs.maximum_sulfur_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive upper sulfur mass-fraction bound.\n"
+[inputs.maximum_nitrogen_mass_fraction]
+unit = "dimensionless"
+description = "The inclusive upper nitrogen mass-fraction bound.\n"
+[inputs.minimum_kinematic_viscosity]
+unit = "m**2/s"
+description = "The inclusive lower viscosity bound.\n"
+[inputs.maximum_kinematic_viscosity]
+unit = "m**2/s"
+description = "The inclusive upper viscosity bound.\n"
+[outputs]
+[outputs.source_mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "one per source, in caller order"
+description = "The selected source mass fractions, which sum to one.\n"
+[outputs.specific_gravity]
+unit = "dimensionless"
+description = "The recipe's ideal-additive-volume specific gravity.\n"
+[outputs.api_gravity]
+unit = "dimensionless"
+description = "The recipe's blend API gravity.\n"
+[outputs.sulfur_mass_fraction]
+unit = "dimensionless"
+description = "The recipe's blend sulfur mass fraction.\n"
+[outputs.nitrogen_mass_fraction]
+unit = "dimensionless"
+description = "The recipe's blend nitrogen mass fraction.\n"
+[outputs.kinematic_viscosity]
+unit = "m**2/s"
+description = "The recipe's Refutas blend viscosity.\n"
+[outputs.unit_cost_per_mass]
+unit = "dimensionless"
+description = "The recipe's unit cost in the caller's currency per mass unit.\n"
+[outputs.unique_optimum]
+type = "boolean"
+description = "Whether exactly one feasible vertex attains the minimum objective. A false value means the fractions are one optimum on a face, not the unique answer.\n"
+[outputs.temperature]
+unit = "K"
+description = "The common viscosity temperature, returned unchanged.\n"
+[outputs.api_lower_margin]
+unit = "dimensionless"
+description = "The realised API gravity minus its lower bound, clamped at zero.\n"
+[outputs.api_upper_margin]
+unit = "dimensionless"
+description = "The upper API bound minus the realised gravity, clamped at zero.\n"
+[outputs.sulfur_margin]
+unit = "dimensionless"
+description = "The sulfur upper bound minus the realised fraction, clamped at zero.\n"
+[outputs.nitrogen_margin]
+unit = "dimensionless"
+description = "The nitrogen upper bound minus the realised fraction, clamped at zero.\n"
+[outputs.viscosity_lower_margin]
+unit = "m**2/s"
+description = "The realised viscosity minus its lower bound, clamped at zero.\n"
+[outputs.viscosity_upper_margin]
+unit = "m**2/s"
+description = "The upper viscosity bound minus the realised viscosity, clamped at zero.\n"
+[outputs.is_minimum_api_binding]
+type = "boolean"
+description = "Whether the minimum API constraint is active within solver tolerance.\n"
+[outputs.is_maximum_api_binding]
+type = "boolean"
+description = "Whether the maximum API constraint is active within solver tolerance.\n"
+[outputs.is_sulfur_binding]
+type = "boolean"
+description = "Whether the sulfur constraint is active within solver tolerance.\n"
+[outputs.is_nitrogen_binding]
+type = "boolean"
+description = "Whether the nitrogen constraint is active within solver tolerance.\n"
+[outputs.is_minimum_viscosity_binding]
+type = "boolean"
+description = "Whether the minimum viscosity constraint is active within solver tolerance.\n"
+[outputs.is_maximum_viscosity_binding]
+type = "boolean"
+description = "Whether the maximum viscosity constraint is active within solver tolerance.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryLinearBlendOptimizer"
+
+[implementations]
+python = "azoth.characterization.refinery_linear_blend_optimizer"
+rust = "azoth_characterization::refinery_linear_blend_optimizer"

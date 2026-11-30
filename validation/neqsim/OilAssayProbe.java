@@ -61,6 +61,37 @@ public class OilAssayProbe {
     System.out.println();
   }
 
+  /**
+   * The same assay resolution, plus the two bulk quality getters: linear mass mixing over the
+   * positive-yield cuts, with a refusal when such a cut states neither.
+   */
+  private static void sweepQualities(String label, String basis, OilAssayCharacterisation assay,
+      double[] declared) {
+    System.out.printf("# assay = %s%n", label);
+    System.out.printf("# basis = %s%n", basis);
+    System.out.printf("declared_fraction = [%s]%n", vector(declared));
+    try {
+      System.out.printf("mass_fraction = [%s]%n", vector(assay.getResolvedMassFractions()));
+      System.out.printf("total_declared_fraction = %.15g%n", Arrays.stream(declared).sum());
+      System.out.printf("bulk_specific_gravity = %.15g%n", assay.getBulkSpecificGravity());
+    } catch (RuntimeException e) {
+      System.out.printf("# refused: %s%n",
+          e.getMessage() == null ? e.toString() : e.getMessage().split("\n")[0]);
+    }
+    try {
+      System.out.printf("bulk_sulfur_mass_fraction = %.15g%n", assay.getBulkSulfurMassFraction());
+      System.out.printf("bulk_nitrogen_mass_fraction = %.15g%n",
+          assay.getBulkNitrogenMassFraction());
+      System.out.printf("bulk_sulfur_mass_percent = %.15g%n", assay.getBulkSulfurMassPercent());
+      System.out.printf("bulk_nitrogen_mass_percent = %.15g%n",
+          assay.getBulkNitrogenMassPercent());
+    } catch (RuntimeException e) {
+      System.out.printf("# qualities refused: %s%n",
+          e.getMessage() == null ? e.toString() : e.getMessage().split("\n")[0]);
+    }
+    System.out.println();
+  }
+
   public static void main(String[] args) {
     // A four-cut TBP assay on a volume basis, which is the shape an atmospheric assay arrives in.
     OilAssayCharacterisation tbp = new OilAssayCharacterisation(empty());
@@ -103,5 +134,41 @@ public class OilAssayProbe {
     neither.addCut(new AssayCut("N1").withSpecificGravity(0.8));
     neither.addCut(new AssayCut("N2").withMassFraction(1.0).withSpecificGravity(0.8));
     sweep("a_cut_with_neither_basis", "mass", neither, new double[] {0.0, 1.0});
+
+    // Bulk sulfur and nitrogen: linear mass mixing over the positive-yield cuts. A zero-yield
+    // cut may omit both; a positive-yield cut may not.
+    OilAssayCharacterisation qualities = new OilAssayCharacterisation(empty());
+    qualities.addCut(new AssayCut("Q1").withMassFraction(0.5).withSpecificGravity(0.85)
+        .withSulfurMassFraction(0.005).withNitrogenMassFraction(0.0005));
+    qualities.addCut(new AssayCut("Q2").withMassFraction(0.3).withSpecificGravity(0.90)
+        .withSulfurMassFraction(0.015).withNitrogenMassFraction(0.001));
+    qualities.addCut(new AssayCut("Q3").withMassFraction(0.2).withSpecificGravity(0.95)
+        .withSulfurMassFraction(0.03).withNitrogenMassFraction(0.002));
+    sweepQualities("sulfur_nitrogen_mass_basis", "mass", qualities,
+        new double[] {0.5, 0.3, 0.2});
+
+    OilAssayCharacterisation zeroYield = new OilAssayCharacterisation(empty());
+    zeroYield.addCut(new AssayCut("Z1").withMassFraction(0.6).withSpecificGravity(0.85)
+        .withSulfurMassFraction(0.01).withNitrogenMassFraction(0.001));
+    zeroYield.addCut(new AssayCut("Z2").withMassFraction(0.0).withSpecificGravity(0.90));
+    zeroYield.addCut(new AssayCut("Z3").withMassFraction(0.4).withSpecificGravity(0.95)
+        .withSulfurMassFraction(0.03).withNitrogenMassFraction(0.002));
+    sweepQualities("zero_yield_cut_without_qualities", "mass", zeroYield,
+        new double[] {0.6, 0.0, 0.4});
+
+    OilAssayCharacterisation missing = new OilAssayCharacterisation(empty());
+    missing.addCut(new AssayCut("M1").withMassFraction(0.5).withSpecificGravity(0.85));
+    missing.addCut(new AssayCut("M2").withMassFraction(0.5).withSpecificGravity(0.95)
+        .withSulfurMassFraction(0.01).withNitrogenMassFraction(0.001));
+    sweepQualities("positive_yield_cut_without_qualities", "mass", missing,
+        new double[] {0.5, 0.5});
+
+    OilAssayCharacterisation volumeQualities = new OilAssayCharacterisation(empty());
+    volumeQualities.addCut(new AssayCut("V1").withVolumeFraction(0.5).withSpecificGravity(0.70)
+        .withSulfurMassFraction(0.005).withNitrogenMassFraction(0.0005));
+    volumeQualities.addCut(new AssayCut("V2").withVolumeFraction(0.5).withSpecificGravity(0.90)
+        .withSulfurMassFraction(0.02).withNitrogenMassFraction(0.0015));
+    sweepQualities("volume_basis_with_qualities", "volume", volumeQualities,
+        new double[] {0.5, 0.5});
   }
 }

@@ -6222,6 +6222,172 @@ impl From<&azoth_process::models::real_gas_fanno_release::RealGasFannoReleaseSta
     }
 }
 
+/// One receipt per source, in caller order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryBatchSourceReceipt"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryBatchSourceReceipt {
+    /// The zero-based source index.
+    #[pyo3(get)]
+    pub source_index: f64,
+    /// The source's normalized mass fraction.
+    #[pyo3(get)]
+    pub mass_fraction: f64,
+    /// The source's mass in the batch.
+    #[pyo3(get)]
+    pub mass: PyQty,
+    /// The source's specific gravity, absent where the caller did not state one.
+    #[pyo3(get)]
+    pub specific_gravity: Option<f64>,
+    /// The source's ideal additive volume at 60 degF; zero for a zero-mass source.
+    #[pyo3(get)]
+    pub additive_volume: PyQty,
+}
+
+#[pymethods]
+impl PyRefineryBatchSourceReceipt {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryBatchSourceReceipt(source_index={}, mass_fraction={}, mass={:?}, specific_gravity={:?}, additive_volume={:?})",
+            self.source_index,
+            self.mass_fraction,
+            self.mass,
+            self.specific_gravity,
+            self.additive_volume
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryBatchSourceReceipt>
+    for PyRefineryBatchSourceReceipt
+{
+    fn from(row: &azoth_characterization::results::RefineryBatchSourceReceipt) -> Self {
+        Self {
+            source_index: row.source_index,
+            mass_fraction: row.mass_fraction,
+            mass: PyQty {
+                magnitude_si: row.mass.value,
+                unit: "kg".to_string(),
+            },
+            specific_gravity: row.specific_gravity,
+            additive_volume: PyQty {
+                magnitude_si: row.additive_volume.value,
+                unit: "m**3".to_string(),
+            },
+        }
+    }
+}
+
+/// One receipt per source, in batch order, addressable by its identifier.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryLedgerReceipt"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryLedgerReceipt {
+    /// The zero-based source index in batch order.
+    #[pyo3(get)]
+    pub source_index: f64,
+    /// The exact caller identifier.
+    #[pyo3(get)]
+    pub identifier: String,
+    /// The source's normalized mass fraction.
+    #[pyo3(get)]
+    pub mass_fraction: f64,
+    /// The source's mass in the batch.
+    #[pyo3(get)]
+    pub mass: PyQty,
+    /// The source's specific gravity.
+    #[pyo3(get)]
+    pub specific_gravity: f64,
+    /// The source's ideal additive volume at 60 degF.
+    #[pyo3(get)]
+    pub additive_volume: PyQty,
+    /// Whether the source contributes positive mass.
+    #[pyo3(get)]
+    pub contributing: bool,
+}
+
+#[pymethods]
+impl PyRefineryLedgerReceipt {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryLedgerReceipt(source_index={}, identifier={}, mass_fraction={}, mass={:?}, specific_gravity={}, additive_volume={:?}, contributing={:?})",
+            self.source_index,
+            self.identifier,
+            self.mass_fraction,
+            self.mass,
+            self.specific_gravity,
+            self.additive_volume,
+            self.contributing
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryLedgerReceipt> for PyRefineryLedgerReceipt {
+    fn from(row: &azoth_characterization::results::RefineryLedgerReceipt) -> Self {
+        Self {
+            source_index: row.source_index,
+            identifier: row.identifier.clone(),
+            mass_fraction: row.mass_fraction,
+            mass: PyQty {
+                magnitude_si: row.mass.value,
+                unit: "kg".to_string(),
+            },
+            specific_gravity: row.specific_gravity,
+            additive_volume: PyQty {
+                magnitude_si: row.additive_volume.value,
+                unit: "m**3".to_string(),
+            },
+            contributing: row.contributing,
+        }
+    }
+}
+
+/// The source blending numbers, in caller order. A zero-mass source has none.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefinerySourceBlendingNumber"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefinerySourceBlendingNumber {
+    /// The zero-based source index.
+    #[pyo3(get)]
+    pub source_index: f64,
+    /// The source's Refutas viscosity blending number, absent for a zero-mass source.
+    #[pyo3(get)]
+    pub blending_number: Option<f64>,
+}
+
+#[pymethods]
+impl PyRefinerySourceBlendingNumber {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefinerySourceBlendingNumber(source_index={}, blending_number={:?})",
+            self.source_index, self.blending_number
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefinerySourceBlendingNumber>
+    for PyRefinerySourceBlendingNumber
+{
+    fn from(row: &azoth_characterization::results::RefinerySourceBlendingNumber) -> Self {
+        Self {
+            source_index: row.source_index,
+            blending_number: row.blending_number,
+        }
+    }
+}
+
 /// one row per finding, in the class's order and with its duplicates.
 #[pyclass(
     frozen,

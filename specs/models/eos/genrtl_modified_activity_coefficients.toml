@@ -1,0 +1,72 @@
+id = "eos.genrtl_modified_activity_coefficients"
+name = "The modified NRTL activity coefficients of a GE-to-EOS mixing rule"
+kind = "direct"
+assumptions = [
+    "**the rule is one of two**: `huron_vidal` reads the `HV` matrices and `wong_sandler` the `WS` ones; both mix fitted NRTL pairs with the cubic's own excess energy on the pairs the table does not mark.\n",
+    "**the gamma is the co-volume-weighted NRTL**, `G_ij = b_i exp(-alpha_ij tau_ij)`, over the SRK reduced attraction and co-volume at the state; pressure cancels from every ratio.\n",
+    "**the mixture is built from the names with the databank's own rule resolver**, so this id cannot disagree with the mixing-rule flash that uses the same rule.\n",
+    "**the Wong-Sandler `DijT` is `WSGIJT`/`WSGJIT`**, not the Huron-Vidal column; the capture's CO2/water gamma settles which reading is in force.\n",
+    "**`x` is checked rather than renormalised**: non-negative, summing to one within `1e-9`. A composition error made invisible here would be invisible in every number downstream.\n",
+    "**the reference pressure is one bar and does not matter**: every term the gamma reads is homogeneous of degree zero in the reduced pair, so the value is pressure-free.\n",
+]
+references = [
+    "Huron, M.-J.; Vidal, J. (1979). \"New mixing rules in simple equations of state for representing vapour-liquid equilibria of strongly non-ideal mixtures.\" Fluid Phase Equilibria 3, 255-271.",
+    "Wong, D. S. H.; Sandler, S. I. (1992). \"A theoretically correct mixing rule for cubic equations of state.\" AIChE Journal 38(5), 671-680.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/component/ComponentGENRTLmodifiedHV.java` and `ComponentGENRTLmodifiedWS.java` are the port source.",
+    "`validation/neqsim/captures/ge_gamma_probe.tsv` - water/ethanol and CO2/water under the HV and WS rules, from `validation/neqsim/GeGamma.java`.",
+]
+[source]
+standard = "NeqSim master `ComponentGENRTLmodifiedHV.getGamma` and `ComponentGENRTLmodifiedWS.getGamma`"
+edition = "The co-volume-weighted NRTL sums, the fitted-pair/cubic-pair split, and the rule matrices the components resolve to.\n"
+
+[source.neqsim]
+class = "ComponentGENRTLmodifiedHV"
+members = [
+    "ComponentGENRTLmodifiedHV.getGamma",
+    "ComponentGENRTLmodifiedWS.getGamma",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against NeqSim's `INTER.csv` for the rule's matrices and `COMP.csv` for the pure-component constants.\n"
+[inputs.rule]
+type = "enum"
+values = ["huron_vidal", "wong_sandler"]
+description = "which modified-NRTL rule supplies the matrices: the Huron-Vidal `HV` columns or the Wong-Sandler `WS` columns.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature\n"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the liquid's mole fractions; non-negative and summing to one.\n"
+[outputs]
+[outputs.gamma]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "each component's activity coefficient\n"
+[outputs.ln_gamma]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the natural logarithm of each activity coefficient\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ComponentGENRTLmodifiedHV.getGamma"
+
+[implementations]
+python = "azoth.eos.genrtl_modified_activity_coefficients"
+rust = "azoth_eos::genrtl_modified_activity_coefficients"

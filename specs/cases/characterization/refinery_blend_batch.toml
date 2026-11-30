@@ -1,0 +1,69 @@
+model = "characterization.refinery_blend_batch"
+
+[[cases]]
+id = "from_mass_fractions"
+tolerance = 1.0e-12
+source = "A three-source 1000 kg batch, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`batch_from_mass_fractions`). The row sums to `0.9999999999999999`, so the receipts are the fractions divided by their own sum.\n"
+[cases.inputs]
+total_mass = 1000.0
+sources = [
+    { mass_fraction = 0.6, specific_gravity = 0.85 },
+    { mass_fraction = 0.3, specific_gravity = 0.9 },
+    { mass_fraction = 0.1, specific_gravity = 0.95 },
+]
+[cases.expected]
+total_additive_volume = 1.1456061205919095
+specific_gravity = 0.8737601442741206
+has_cost = false
+[[cases.expected.sources]]
+source_index = 0.0
+mass_fraction = 0.6000000000000001
+mass = 600.0000000000001
+specific_gravity = 0.85
+additive_volume = 0.70657762532449600
+[[cases.expected.sources]]
+source_index = 1.0
+mass_fraction = 0.30000000000000004
+mass = 300.00000000000006
+specific_gravity = 0.9
+additive_volume = 0.33366165640323420
+[[cases.expected.sources]]
+source_index = 2.0
+mass_fraction = 0.10000000000000002
+mass = 100.00000000000001
+specific_gravity = 0.95
+additive_volume = 0.10536683886417922
+
+[[cases]]
+id = "zero_mass_source"
+tolerance = 1.0e-12
+source = "A zero-mass third source, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`batch_zero_mass_source`). Its gravity is never read and its volume is zero.\n"
+[cases.inputs]
+total_mass = 1000.0
+sources = [
+    { mass_fraction = 0.7, specific_gravity = 0.85 },
+    { mass_fraction = 0.3, specific_gravity = 0.9 },
+    { mass_fraction = 0.0, specific_gravity = 0.95 },
+]
+[cases.expected]
+total_additive_volume = 1.1580022192818125
+specific_gravity = 0.864406779661017
+has_cost = false
+[[cases.expected.sources]]
+source_index = 0.0
+mass_fraction = 0.7
+mass = 700.0
+specific_gravity = 0.85
+additive_volume = 0.82434056287857840
+[[cases.expected.sources]]
+source_index = 1.0
+mass_fraction = 0.30000000000000004
+mass = 300.0
+specific_gravity = 0.9
+additive_volume = 0.33366165640323414
+[[cases.expected.sources]]
+source_index = 2.0
+mass_fraction = 0.0
+mass = 0.0
+specific_gravity = 0.95
+additive_volume = 0.0

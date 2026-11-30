@@ -1,0 +1,126 @@
+model = "characterization.refinery_linear_blend_optimizer"
+
+[[cases]]
+id = "three_sources_unique"
+tolerance = 1.0e-9
+source = "Three sources with distinct costs under wide quality bounds, from `validation/neqsim/captures/refinery_linear_blend_probe.tsv` (`three_sources_unique`). The cheapest source alone satisfies every bound, and the enumeration has one optimal vertex.\n"
+[cases.inputs]
+temperature = 313.15
+minimum_api_gravity = 20.0
+maximum_api_gravity = 40.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 1.5e-05
+sources = [
+    { cost_per_mass = 3.0, specific_gravity = 0.85, sulfur_mass_fraction = 0.005, nitrogen_mass_fraction = 0.0005, kinematic_viscosity = 3.0e-06 },
+    { cost_per_mass = 1.0, specific_gravity = 0.90, sulfur_mass_fraction = 0.010, nitrogen_mass_fraction = 0.0010, kinematic_viscosity = 8.0e-06 },
+    { cost_per_mass = 2.0, specific_gravity = 0.95, sulfur_mass_fraction = 0.030, nitrogen_mass_fraction = 0.0020, kinematic_viscosity = 2.0e-05 },
+]
+[cases.expected]
+source_mass_fraction = [
+    0.0, 1.0, 0.0,
+]
+specific_gravity = 0.89999999999999990
+api_gravity = 25.722222222222230
+sulfur_mass_fraction = 0.010000000000000000
+nitrogen_mass_fraction = 0.0010000000000000000
+kinematic_viscosity = 8.0000000000000050e-06
+unit_cost_per_mass = 1.0
+temperature = 313.15
+api_lower_margin = 5.7222222222222285
+api_upper_margin = 14.277777777777771
+sulfur_margin = 0.010000000000000000
+nitrogen_margin = 0.00050000000000000000
+viscosity_lower_margin = 5.5000000000000050e-06
+viscosity_upper_margin = 6.9999999999999950e-06
+
+[[cases]]
+id = "four_sources_active_viscosity"
+tolerance = 1.0e-9
+source = "Four sources with a binding upper viscosity bound, from `validation/neqsim/captures/refinery_linear_blend_probe.tsv` (`four_sources_active_viscosity`). The cheapest source is too viscous, so the optimum mixes it with the next one.\n"
+[cases.inputs]
+temperature = 313.15
+minimum_api_gravity = 15.0
+maximum_api_gravity = 45.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 6.0e-06
+sources = [
+    { cost_per_mass = 4.0, specific_gravity = 0.82, sulfur_mass_fraction = 0.002, nitrogen_mass_fraction = 0.0002, kinematic_viscosity = 2.5e-06 },
+    { cost_per_mass = 3.0, specific_gravity = 0.86, sulfur_mass_fraction = 0.008, nitrogen_mass_fraction = 0.0008, kinematic_viscosity = 4.0e-06 },
+    { cost_per_mass = 2.0, specific_gravity = 0.90, sulfur_mass_fraction = 0.015, nitrogen_mass_fraction = 0.0012, kinematic_viscosity = 1.0e-05 },
+    { cost_per_mass = 1.0, specific_gravity = 0.94, sulfur_mass_fraction = 0.025, nitrogen_mass_fraction = 0.0020, kinematic_viscosity = 3.0e-05 },
+]
+[cases.expected]
+source_mass_fraction = [
+    1.3108613839321370e-16, 0.74345351996773950, 0.0, 0.25654648003226055,
+]
+specific_gravity = 0.87919614260800220
+api_gravity = 29.442471358281550
+sulfur_mass_fraction = 0.012361290160548434
+nitrogen_mass_fraction = 0.0011078557760387130
+kinematic_viscosity = 6.0000000000000010e-06
+unit_cost_per_mass = 2.4869070399354780
+temperature = 313.15
+api_lower_margin = 14.442471358281551
+api_upper_margin = 15.557528641718449
+sulfur_margin = 0.0076387098394515660
+nitrogen_margin = 0.00039214422396128710
+viscosity_lower_margin = 3.5000000000000010e-06
+viscosity_upper_margin = 0.0
+
+[[cases]]
+id = "api_bound"
+tolerance = 1.0e-9
+source = "A narrow API band makes the lower bound binding, from `validation/neqsim/captures/refinery_linear_blend_probe.tsv` (`api_bound`). Only the lightest source alone is too light, so the recipe mixes it with the middle source.\n"
+[cases.inputs]
+temperature = 313.15
+minimum_api_gravity = 33.0
+maximum_api_gravity = 34.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 1.5e-05
+sources = [
+    { cost_per_mass = 3.0, specific_gravity = 0.85, sulfur_mass_fraction = 0.005, nitrogen_mass_fraction = 0.0005, kinematic_viscosity = 3.0e-06 },
+    { cost_per_mass = 1.0, specific_gravity = 0.90, sulfur_mass_fraction = 0.010, nitrogen_mass_fraction = 0.0010, kinematic_viscosity = 8.0e-06 },
+    { cost_per_mass = 2.0, specific_gravity = 0.95, sulfur_mass_fraction = 0.030, nitrogen_mass_fraction = 0.0020, kinematic_viscosity = 2.0e-05 },
+]
+[cases.expected]
+source_mass_fraction = [
+    0.78692579505300330, 0.21307420494699675, 0.0,
+]
+specific_gravity = 0.86018237082066860
+api_gravity = 33.000000000000030
+sulfur_mass_fraction = 0.0060653710247349830
+nitrogen_mass_fraction = 0.00060653710247349830
+kinematic_viscosity = 3.5985851352867970e-06
+unit_cost_per_mass = 2.5738515901060066
+temperature = 313.15
+api_lower_margin = 2.8421709430404010e-14
+api_upper_margin = 0.99999999999997160
+sulfur_margin = 0.013934628975265017
+nitrogen_margin = 0.00089346289752650170
+viscosity_lower_margin = 1.0985851352867968e-06
+viscosity_upper_margin = 1.1401414864713203e-05
+
+[[cases]]
+id = "degenerate_equal_costs"
+tolerance = 1.0e-9
+source = "Two equal-cost sources under wide bounds, from `validation/neqsim/captures/refinery_linear_blend_probe.tsv` (`degenerate_equal_costs`). **Two vertices attain the same objective**, so only the objective is pinned; the fractions are not.\n"
+[cases.inputs]
+temperature = 313.15
+minimum_api_gravity = 0.0
+maximum_api_gravity = 60.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 3.0e-05
+sources = [
+    { cost_per_mass = 1.0, specific_gravity = 0.85, sulfur_mass_fraction = 0.005, nitrogen_mass_fraction = 0.0005, kinematic_viscosity = 3.0e-06 },
+    { cost_per_mass = 1.0, specific_gravity = 0.90, sulfur_mass_fraction = 0.010, nitrogen_mass_fraction = 0.0010, kinematic_viscosity = 5.0e-06 },
+]
+[cases.expected]
+unit_cost_per_mass = 1.0

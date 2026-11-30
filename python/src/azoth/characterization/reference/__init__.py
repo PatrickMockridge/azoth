@@ -21,6 +21,26 @@ from azoth.characterization.reference.delumping import delumping
 from azoth.characterization.reference.lumping import lumping
 from azoth.characterization.reference.oil_assay_derivation import oil_assay_derivation
 from azoth.characterization.reference.pedersen_plus_split import pedersen_plus_split
+from azoth.characterization.reference.refinery_assay_blend import refinery_assay_blend
+from azoth.characterization.reference.refinery_binary_blend_envelope import (
+    refinery_binary_blend_envelope,
+)
+from azoth.characterization.reference.refinery_binary_blend_plan import (
+    refinery_binary_blend_plan,
+)
+from azoth.characterization.reference.refinery_blend_batch import refinery_blend_batch
+from azoth.characterization.reference.refinery_blend_source_ledger import (
+    refinery_blend_source_ledger,
+)
+from azoth.characterization.reference.refinery_linear_blend_optimizer import (
+    refinery_linear_blend_optimizer,
+)
+from azoth.characterization.reference.refinery_viscosity_binary_target import (
+    refinery_viscosity_binary_target,
+)
+from azoth.characterization.reference.refinery_viscosity_blend import (
+    refinery_viscosity_blend,
+)
 from azoth.characterization.reference.set_heavy_tbp_to_plus import set_heavy_tbp_to_plus
 from azoth.characterization.reference.tbp_closure import tbp_closure
 from azoth.characterization.reference.tbp_cut_boundaries import tbp_cut_boundaries
@@ -37,6 +57,14 @@ __all__ = [
     "lumping",
     "oil_assay_derivation",
     "pedersen_plus_split",
+    "refinery_assay_blend",
+    "refinery_binary_blend_envelope",
+    "refinery_binary_blend_plan",
+    "refinery_blend_batch",
+    "refinery_blend_source_ledger",
+    "refinery_linear_blend_optimizer",
+    "refinery_viscosity_binary_target",
+    "refinery_viscosity_blend",
     "set_heavy_tbp_to_plus",
     "tbp_closure",
     "tbp_cut_boundaries",

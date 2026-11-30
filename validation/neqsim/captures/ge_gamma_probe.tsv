@@ -1,0 +1,20 @@
+water/ethanol, CLASSIC_HV
+  water/ethanol  T=300.0 P=1.0  rule=3
+  ln_gamma   [-0.8641699926544146, -2.733576199101879]
+  HValpha[0][1]=0.2245  HVgij[0][1]=-2612.51  HVgijT[0][1]=7.3  HVgijT[1][0]=-4.6
+water/ethanol, Huron-Vidal with DijT
+  water/ethanol  T=300.0 P=1.0  rule=4
+  ln_gamma   [0.7037598649120568, 0.5099361951072947]
+  HValpha[0][1]=0.2245  HVgij[0][1]=-2612.51  HVgijT[0][1]=7.3  HVgijT[1][0]=-4.6
+CO2/water, CLASSIC_HV
+  CO2/water  T=350.0 P=5.0  rule=3
+  ln_gamma   [1.6711808766525502, 1.1266767804843818]
+  HValpha[0][1]=0.03  HVgij[0][1]=5251.737437198  HVgijT[0][1]=-0.842025353  HVgijT[1][0]=-0.512331604
+CO2/water, Huron-Vidal with DijT
+  CO2/water  T=350.0 P=5.0  rule=4
+  ln_gamma   [1.3117413880259408, 0.8943368257405854]
+  HValpha[0][1]=0.03  HVgij[0][1]=5251.737437198  HVgijT[0][1]=-0.842025353  HVgijT[1][0]=-0.512331604
+CO2/water, Wong-Sandler
+  CO2/water  T=350.0 P=5.0  rule=5
+  ln_gamma   [2.9589427251536327, 2.2321445185372717]
+  HValpha[0][1]=0.03  HVgij[0][1]=5251.737437198  HVgijT[0][1]=-0.842025353  HVgijT[1][0]=-0.512331604

@@ -49,6 +49,14 @@ from azoth.core.result import (
     LumpingResult,
     OilAssayDerivationResult,
     PedersenPlusSplitResult,
+    RefineryAssayBlendResult,
+    RefineryBinaryBlendEnvelopeResult,
+    RefineryBinaryBlendPlanResult,
+    RefineryBlendBatchResult,
+    RefineryBlendSourceLedgerResult,
+    RefineryLinearBlendOptimizerResult,
+    RefineryViscosityBinaryTargetResult,
+    RefineryViscosityBlendResult,
     SetHeavyTbpToPlusResult,
     TbpClosureResult,
     TbpCutBoundariesResult,
@@ -137,6 +145,14 @@ __all__ = [
     "lumping",
     "oil_assay_derivation",
     "pedersen_plus_split",
+    "refinery_assay_blend",
+    "refinery_binary_blend_envelope",
+    "refinery_binary_blend_plan",
+    "refinery_blend_batch",
+    "refinery_blend_source_ledger",
+    "refinery_linear_blend_optimizer",
+    "refinery_viscosity_binary_target",
+    "refinery_viscosity_blend",
     "set_heavy_tbp_to_plus",
     "tbp_closure",
     "tbp_cut_boundaries",
@@ -164,6 +180,14 @@ _DELUMPING = "characterization.delumping"
 _COMBINE_RESERVOIR_FLUIDS = "characterization.combine_reservoir_fluids"
 _CHARACTERIZE_TO_COMMON_SLATE = "characterization.characterize_to_common_slate"
 _TRANSFER_BINARY_INTERACTION_PARAMETERS = "characterization.transfer_binary_interaction_parameters"
+_REFINERY_ASSAY_BLEND = "characterization.refinery_assay_blend"
+_REFINERY_VISCOSITY_BLEND = "characterization.refinery_viscosity_blend"
+_REFINERY_VISCOSITY_BINARY_TARGET = "characterization.refinery_viscosity_binary_target"
+_REFINERY_BINARY_BLEND_ENVELOPE = "characterization.refinery_binary_blend_envelope"
+_REFINERY_BINARY_BLEND_PLAN = "characterization.refinery_binary_blend_plan"
+_REFINERY_BLEND_BATCH = "characterization.refinery_blend_batch"
+_REFINERY_BLEND_SOURCE_LEDGER = "characterization.refinery_blend_source_ledger"
+_REFINERY_LINEAR_BLEND_OPTIMIZER = "characterization.refinery_linear_blend_optimizer"
 
 
 def tbp_cut_boundaries(
@@ -721,4 +745,191 @@ def lumping(
         cut_molar_mass=cut_molar_mass,
         cut_density=cut_density,
         number_of_lumps=number_of_lumps,
+    )
+
+
+def refinery_assay_blend(
+    sources: Sequence[Mapping[str, Any]],
+) -> RefineryAssayBlendResult:
+    """A refinery mass blend's ideal-volume gravity and linear qualities.
+
+    ``sources`` is one mapping per source, keyed by ``mass``, optionally ``specific_gravity``,
+    ``sulfur_mass_fraction`` and ``nitrogen_mass_fraction``. A zero-mass source is retained in
+    the fraction vector but its properties are never read.
+
+    See :func:`azoth.characterization.reference.refinery_assay_blend`.
+    """
+    return resolve(_REFINERY_ASSAY_BLEND)(  # type: ignore[no-any-return]
+        sources=sources,
+    )
+
+
+def refinery_viscosity_blend(
+    sources: Sequence[Mapping[str, Any]],
+    temperature: Q,
+) -> RefineryViscosityBlendResult:
+    """A refinery mass blend's Refutas kinematic viscosity.
+
+    ``sources`` is one mapping per source, keyed by ``mass`` and optionally
+    ``kinematic_viscosity``; ``temperature`` is the common temperature every viscosity was
+    resolved at and is never used by the correlation.
+
+    See :func:`azoth.characterization.reference.refinery_viscosity_blend`.
+    """
+    return resolve(_REFINERY_VISCOSITY_BLEND)(  # type: ignore[no-any-return]
+        sources=sources,
+        temperature=temperature,
+    )
+
+
+def refinery_viscosity_binary_target(
+    first_kinematic_viscosity: Q,
+    second_kinematic_viscosity: Q,
+    target_kinematic_viscosity: Q,
+    temperature: Q,
+) -> RefineryViscosityBinaryTargetResult:
+    """The unique binary mass blend that reaches a target viscosity.
+
+    See :func:`azoth.characterization.reference.refinery_viscosity_binary_target`.
+    """
+    return resolve(_REFINERY_VISCOSITY_BINARY_TARGET)(  # type: ignore[no-any-return]
+        first_kinematic_viscosity=first_kinematic_viscosity,
+        second_kinematic_viscosity=second_kinematic_viscosity,
+        target_kinematic_viscosity=target_kinematic_viscosity,
+        temperature=temperature,
+    )
+
+
+def refinery_binary_blend_envelope(
+    specific_gravity: Sequence[float],
+    sulfur_mass_fraction: Sequence[float],
+    nitrogen_mass_fraction: Sequence[float],
+    kinematic_viscosity: Sequence[Q],
+    temperature: Q,
+    minimum_api_gravity: float,
+    maximum_api_gravity: float,
+    maximum_sulfur_mass_fraction: float,
+    maximum_nitrogen_mass_fraction: float,
+    minimum_kinematic_viscosity: Q,
+    maximum_kinematic_viscosity: Q,
+) -> RefineryBinaryBlendEnvelopeResult:
+    """The feasible mass-fraction interval of a quality-constrained binary blend.
+
+    See :func:`azoth.characterization.reference.refinery_binary_blend_envelope`.
+    """
+    return resolve(_REFINERY_BINARY_BLEND_ENVELOPE)(  # type: ignore[no-any-return]
+        specific_gravity=specific_gravity,
+        sulfur_mass_fraction=sulfur_mass_fraction,
+        nitrogen_mass_fraction=nitrogen_mass_fraction,
+        kinematic_viscosity=kinematic_viscosity,
+        temperature=temperature,
+        minimum_api_gravity=minimum_api_gravity,
+        maximum_api_gravity=maximum_api_gravity,
+        maximum_sulfur_mass_fraction=maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction=maximum_nitrogen_mass_fraction,
+        minimum_kinematic_viscosity=minimum_kinematic_viscosity,
+        maximum_kinematic_viscosity=maximum_kinematic_viscosity,
+    )
+
+
+def refinery_binary_blend_plan(
+    specific_gravity: Sequence[float],
+    sulfur_mass_fraction: Sequence[float],
+    nitrogen_mass_fraction: Sequence[float],
+    kinematic_viscosity: Sequence[Q],
+    temperature: Q,
+    minimum_api_gravity: float,
+    maximum_api_gravity: float,
+    maximum_sulfur_mass_fraction: float,
+    maximum_nitrogen_mass_fraction: float,
+    minimum_kinematic_viscosity: Q,
+    maximum_kinematic_viscosity: Q,
+    first_source_mass_fraction: float | None = None,
+    first_source_cost_per_mass: float | None = None,
+    second_source_cost_per_mass: float | None = None,
+) -> RefineryBinaryBlendPlanResult:
+    """A point or a minimum-cost endpoint of a binary blend envelope.
+
+    State ``first_source_mass_fraction`` with no costs, or both costs with no point.
+
+    See :func:`azoth.characterization.reference.refinery_binary_blend_plan`.
+    """
+    return resolve(_REFINERY_BINARY_BLEND_PLAN)(  # type: ignore[no-any-return]
+        specific_gravity=specific_gravity,
+        sulfur_mass_fraction=sulfur_mass_fraction,
+        nitrogen_mass_fraction=nitrogen_mass_fraction,
+        kinematic_viscosity=kinematic_viscosity,
+        temperature=temperature,
+        minimum_api_gravity=minimum_api_gravity,
+        maximum_api_gravity=maximum_api_gravity,
+        maximum_sulfur_mass_fraction=maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction=maximum_nitrogen_mass_fraction,
+        minimum_kinematic_viscosity=minimum_kinematic_viscosity,
+        maximum_kinematic_viscosity=maximum_kinematic_viscosity,
+        first_source_mass_fraction=first_source_mass_fraction,
+        first_source_cost_per_mass=first_source_cost_per_mass,
+        second_source_cost_per_mass=second_source_cost_per_mass,
+    )
+
+
+def refinery_blend_batch(
+    total_mass: Q,
+    sources: Sequence[Mapping[str, Any]],
+    unit_cost_per_mass: float | None = None,
+) -> RefineryBlendBatchResult:
+    """A normalized refinery recipe scaled to a batch receipt.
+
+    See :func:`azoth.characterization.reference.refinery_blend_batch`.
+    """
+    return resolve(_REFINERY_BLEND_BATCH)(  # type: ignore[no-any-return]
+        total_mass=total_mass,
+        sources=sources,
+        unit_cost_per_mass=unit_cost_per_mass,
+    )
+
+
+def refinery_blend_source_ledger(
+    batch_total_mass: Q,
+    batch_total_additive_volume: Q,
+    sources: Sequence[Mapping[str, Any]],
+) -> RefineryBlendSourceLedgerResult:
+    """A batch's source receipts under caller labels.
+
+    See :func:`azoth.characterization.reference.refinery_blend_source_ledger`.
+    """
+    return resolve(_REFINERY_BLEND_SOURCE_LEDGER)(  # type: ignore[no-any-return]
+        batch_total_mass=batch_total_mass,
+        batch_total_additive_volume=batch_total_additive_volume,
+        sources=sources,
+    )
+
+
+def refinery_linear_blend_optimizer(
+    sources: Sequence[Mapping[str, Any]],
+    temperature: Q,
+    minimum_api_gravity: float,
+    maximum_api_gravity: float,
+    maximum_sulfur_mass_fraction: float,
+    maximum_nitrogen_mass_fraction: float,
+    minimum_kinematic_viscosity: Q,
+    maximum_kinematic_viscosity: Q,
+) -> RefineryLinearBlendOptimizerResult:
+    """The minimum-cost refinery blend under quality constraints.
+
+    ``sources`` is one mapping per source, keyed by ``cost_per_mass``,
+    ``specific_gravity``, ``sulfur_mass_fraction``, ``nitrogen_mass_fraction`` and
+    ``kinematic_viscosity``. ``unique_optimum`` is false where a degenerate face has more than
+    one optimal vertex, in which case the fractions are one optimum and not the unique answer.
+
+    See :func:`azoth.characterization.reference.refinery_linear_blend_optimizer`.
+    """
+    return resolve(_REFINERY_LINEAR_BLEND_OPTIMIZER)(  # type: ignore[no-any-return]
+        sources=sources,
+        temperature=temperature,
+        minimum_api_gravity=minimum_api_gravity,
+        maximum_api_gravity=maximum_api_gravity,
+        maximum_sulfur_mass_fraction=maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction=maximum_nitrogen_mass_fraction,
+        minimum_kinematic_viscosity=minimum_kinematic_viscosity,
+        maximum_kinematic_viscosity=maximum_kinematic_viscosity,
     )

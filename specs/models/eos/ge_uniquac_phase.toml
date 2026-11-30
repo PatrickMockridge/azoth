@@ -27,7 +27,7 @@ doi = "10.1002/aic.690210115"
 
 [source.neqsim]
 class = "PhaseGEUniquac"
-members = ["PhaseGEUniquac.gamma"]
+members = ["PhaseGEUniquac.gamma", "PhaseGEUniquacmodifiedHV"]
 commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
 
 [inputs]
@@ -35,6 +35,11 @@ commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
 type = "components"
 length = "one entry per component"
 description = "the substances the mixture is made of, by name. `r` and `q` resolve as the UNIFAC group sums over the same decomposition `eos.unifac_activity_coefficients` uses, and each component's Antoine vapour-pressure correlation with them."
+[inputs.variant]
+type = "enum"
+values = ["classic", "modified_hv"]
+optional = true
+description = "the UNIQUAC phase variant. Absent is `classic`; `modified_hv` is NeqSim's `PhaseGEUniquacmodifiedHV`, whose constructor refuses it, so the port refuses it by name too.\n"
 [inputs.T]
 unit = "K"
 description = "absolute temperature"

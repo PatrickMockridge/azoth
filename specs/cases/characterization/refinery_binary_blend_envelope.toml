@@ -1,0 +1,22 @@
+model = "characterization.refinery_binary_blend_envelope"
+
+[[cases]]
+id = "feasible_interval"
+tolerance = 1.0e-12
+source = "Two sources under API, sulfur, nitrogen and viscosity bounds, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`envelope_interval`). The sulfur bound is the binding one: the interval starts at the fraction where the high-sulfur source's share reaches 2 percent.\n"
+[cases.inputs]
+specific_gravity = [0.85, 0.92]
+sulfur_mass_fraction = [0.005, 0.03]
+nitrogen_mass_fraction = [0.0005, 0.002]
+kinematic_viscosity = [3.0e-06, 2.0e-05]
+temperature = 313.15
+minimum_api_gravity = 25.0
+maximum_api_gravity = 40.0
+maximum_sulfur_mass_fraction = 0.02
+maximum_nitrogen_mass_fraction = 0.0015
+minimum_kinematic_viscosity = 2.5e-06
+maximum_kinematic_viscosity = 1.2e-05
+[cases.expected]
+minimum_first_source_mass_fraction = 0.39999999999999997
+maximum_first_source_mass_fraction = 1.0
+temperature = 313.15

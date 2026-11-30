@@ -1,0 +1,6 @@
+=== unifac_psrk_methanol_water_298_15_k_1_bar
+phases = 1
+phase.0.type = aqueous
+phase.0.x = [0.50000000000000000, 0.50000000000000000]
+phase.0.k = [0.097756448271619390, 0.023469943040309582]
+phase.0.beta = 1.0000000000000000

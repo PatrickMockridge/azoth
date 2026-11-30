@@ -1,0 +1,89 @@
+id = "characterization.refinery_blend_source_ledger"
+name = "A batch's source receipts under caller labels"
+kind = "direct"
+assumptions = [
+    "**the ledger pairs caller labels with an already-qualified batch receipt.** It computes no blend, infers no source identity and attests no provenance.\n",
+    "**identifiers are non-empty, carry no leading or trailing whitespace, and are unique**, and their count is the batch's source count.\n",
+    "**the copied receipts' masses and additive volumes must close to the batch totals** within `1e-12 * max(1, |expected|)`.\n",
+    "**a receipt is contributing exactly when its mass fraction is positive**, the class's own `isContributing`.\n",
+    "**lookup is by exact identifier** over the output rows; a null, empty or unknown identifier is a caller-side miss, not a calculation.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryBlendSourceLedger.java` is the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - receipts in order, lookup by identifier and the blank, duplicate and padded identifier refusals, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryBlendSourceLedger`"
+edition = "Its `fromBatch` validation and closure checks, the `SourceReceipt` fields and `isContributing`.\n"
+
+[source.neqsim]
+class = "RefineryBlendSourceLedger"
+members = [
+    "RefineryBlendSourceLedger.fromBatch",
+    "RefineryBlendSourceLedger.getSourceIdentifiers",
+    "RefineryBlendSourceLedger.getSourceReceipts",
+    "RefineryBlendSourceLedger.getSourceReceipt",
+    "RefineryBlendSourceLedger.SourceReceipt.isContributing",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.batch_total_mass]
+unit = "kg"
+description = "The qualified batch's total mass, against which the receipts are closed.\n"
+[inputs.batch_total_additive_volume]
+unit = "m**3"
+description = "The qualified batch's total ideal additive volume at 60 degF.\n"
+[inputs.sources]
+type = "record_list"
+row_type = "RefineryLedgerSource"
+description = "The batch's source receipts in batch order, each paired with its caller identifier.\n"
+[inputs.sources.fields.identifier]
+type = "string"
+description = "The caller's source label: non-empty, with no surrounding whitespace, unique across the batch.\n"
+[inputs.sources.fields.mass_fraction]
+unit = "dimensionless"
+description = "The source's normalized mass fraction from the batch.\n"
+[inputs.sources.fields.mass]
+unit = "kg"
+description = "The source's mass in the batch.\n"
+[inputs.sources.fields.specific_gravity]
+unit = "dimensionless"
+description = "The source's specific gravity on the batch's 60 degF basis.\n"
+[inputs.sources.fields.additive_volume]
+unit = "m**3"
+description = "The source's ideal additive volume at 60 degF.\n"
+[outputs]
+[outputs.receipts]
+type = "record_list"
+description = "One receipt per source, in batch order, addressable by its identifier.\n"
+[outputs.receipts.fields.source_index]
+unit = "dimensionless"
+description = "The zero-based source index in batch order.\n"
+[outputs.receipts.fields.identifier]
+type = "string"
+description = "The exact caller identifier.\n"
+[outputs.receipts.fields.mass_fraction]
+unit = "dimensionless"
+description = "The source's normalized mass fraction.\n"
+[outputs.receipts.fields.mass]
+unit = "kg"
+description = "The source's mass in the batch.\n"
+[outputs.receipts.fields.specific_gravity]
+unit = "dimensionless"
+description = "The source's specific gravity.\n"
+[outputs.receipts.fields.additive_volume]
+unit = "m**3"
+description = "The source's ideal additive volume at 60 degF.\n"
+[outputs.receipts.fields.contributing]
+type = "boolean"
+description = "Whether the source contributes positive mass.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryBlendSourceLedger"
+
+[implementations]
+python = "azoth.characterization.refinery_blend_source_ledger"
+rust = "azoth_characterization::refinery_blend_source_ledger"

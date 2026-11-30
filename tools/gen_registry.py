@@ -190,6 +190,20 @@ def camel_variant(screaming_snake: str) -> str:
 #: claim that somewhere does read it, and the test named beside each is where.
 SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
     {
+        # The refinery blend models' flags. A boolean is deliberately not a number in
+        # `collect_numbers`, so each model's own test reads the case and asserts it.
+        "qualities_available",
+        "has_unit_cost",
+        "has_cost",
+        "contributing",
+        # The optimizer's flags, asserted by its own test and by the case ids.
+        "unique_optimum",
+        "is_minimum_api_binding",
+        "is_maximum_api_binding",
+        "is_sulfur_binding",
+        "is_nitrogen_binding",
+        "is_minimum_viscosity_binding",
+        "is_maximum_viscosity_binding",
         # `stability_test`'s per-trial phase compositions, which are a matrix and have no
         # field in `TestCase`. `crates/azoth-eos/tests/stability_test.rs` asserts their
         # structure and `python/tests/models/test_stability_test.py` reads this same spec

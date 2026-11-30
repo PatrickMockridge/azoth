@@ -22,6 +22,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | Name | Unit | Description |
 |---|---|---|
 | `components` | - | the substances the mixture is made of, by name. `r` and `q` resolve as the UNIFAC group sums over the same decomposition `eos.unifac_activity_coefficients` uses, and each component's Antoine vapour-pressure correlation with them. |
+| `variant` | classic / modified_hv | *Optional.* the UNIQUAC phase variant. Absent is `classic`; `modified_hv` is NeqSim's `PhaseGEUniquacmodifiedHV`, whose constructor refuses it, so the port refuses it by name too. |
 | `T` | K | absolute temperature |
 | `P` | Pa | absolute pressure |
 | `x` | dimensionless | the liquid's mole fractions; non-negative and summing to one. |
