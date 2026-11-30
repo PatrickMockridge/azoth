@@ -612,7 +612,7 @@ tags = ["pvt"]
 [[skill]]
 name = "azoth-final-report-writing-style"
 version = "0.1.0"
-description = "Select and apply prose_english or standard_engineering_english only when generating a final engineering report or summary. USE WHEN: the reporting step is ready to compose final narrative content, or the user explicitly requests either writing style for a generated document. Do not activate during analysis, working notes, ordinary chat, code generation, or source extraction."
+description = "Assemble and review a final engineering report, summary or decision record, selecting prose_english or standard_engineering_english for each part. USE WHEN: a report, summary, decision record or engineering package is being drafted or reviewed, or the user explicitly requests either writing style for a generated document. Do not activate during analysis, working notes, ordinary chat, code generation, or source extraction."
 calculation_basis = "advisory"
 path = "skills/reporting/final-report-writing-style/SKILL.md"
 tags = ["reporting"]
@@ -777,3 +777,19 @@ calculation_basis = "screening"
 path = "skills/subsurface/near-well-and-injectivity/SKILL.md"
 tranche = "P4"
 tags = ["subsurface"]
+
+[[skill]]
+name = "azoth-data-analysis"
+version = "0.1.0"
+description = "Build and review the data handling behind a table, dataframe, statistic or notebook: the source contract, joins, aggregation, uncertainty and reproducibility. USE WHEN: a deliverable contains a data table, dataframe, join, aggregation, regression, statistic, uncertainty or Jupyter notebook, or a reported number must be reproduced from source data. Do not activate for a single scalar calculation whose inputs are already explicit in the evidence."
+calculation_basis = "advisory"
+path = "skills/reporting/data-analysis/SKILL.md"
+tags = ["reporting"]
+
+[[skill]]
+name = "azoth-data-visualisation"
+version = "0.1.0"
+description = "Choose, build and review charts that state a quantitative relationship honestly and survive the medium they are read in. USE WHEN: a deliverable contains a chart, figure, plot, dashboard or plotting script, or a Jupyter notebook that produces an image. Do not activate for a flowsheet drawing, a P&ID, a process diagram or a DEXPI exchange; those are drawings, not data visuals."
+calculation_basis = "advisory"
+path = "skills/reporting/data-visualisation/SKILL.md"
+tags = ["reporting"]

@@ -21,13 +21,60 @@ def _read(relative: str) -> str:
 
 
 def test_the_native_twins_are_byte_identical() -> None:
-    for name in ("agents/engineer-checker.md", "agents/engineer-originator.md"):
+    for name in (
+        "agents/engineer-checker.md",
+        "agents/engineer-originator.md",
+        "agents/report-editor.md",
+        "agents/data-scientist.md",
+        "agents/data-visualiser.md",
+    ):
         claude = ROOT / ".claude" / name
         opencode = ROOT / ".opencode" / name
         assert claude.read_bytes() == opencode.read_bytes(), name
     command = ROOT / ".claude" / "commands" / "engineer-pair.md"
     twin = ROOT / ".opencode" / "commands" / "engineer-pair.md"
     assert command.read_bytes() == twin.read_bytes()
+
+
+def test_the_deliverable_experts_match_the_config() -> None:
+    config = tomllib.loads(_read("agents/deepseek/harness.toml"))
+    slugs = config["deliverables"]["experts"]
+    assert slugs == ["report-editor", "data-scientist", "data-visualiser"]
+    ids = [config["presets"][slug]["id"] for slug in slugs]
+    assert ids == [
+        "azoth-report-editor",
+        "azoth-data-scientist",
+        "azoth-data-visualiser",
+    ]
+    for slug in slugs:
+        assert slug in config["presets"]["engineer-checker"]["members"], slug
+    checker = _read("agents/deepseek/prompts/engineer-checker.md")
+    for preset_id in ids:
+        assert preset_id in checker, preset_id
+    native = _read(".claude/agents/engineer-checker.md")
+    for name in ("report-editor", "data-scientist", "data-visualiser"):
+        assert name in native, name
+
+
+def test_the_planner_carries_the_deliverable_stage() -> None:
+    text = _read("agents/deepseek/prompts/planner.md")
+    assert "## Deliverable" in text
+    assert "{{experts}}" in text
+    assert "| location | problem | correction |" in text
+
+
+def test_every_expert_prompt_carries_its_finding_format() -> None:
+    config = tomllib.loads(_read("agents/deepseek/harness.toml"))
+    for slug, prefix in (
+        ("report-editor", "E"),
+        ("data-scientist", "A"),
+        ("data-visualiser", "V"),
+    ):
+        text = _read(f"agents/deepseek/{config['presets'][slug]['prompt']}")
+        assert f"{prefix}-nn" in text, slug
+        assert "| location | problem | correction |" in text, slug
+        assert "blocking" in text and "advisory" in text, slug
+        assert "{{skills}}" in text, slug
 
 
 def test_the_checker_carries_every_check_and_plan_question() -> None:

@@ -85,13 +85,17 @@ today: the default planning hierarchy under
 [`agents/hazop/`](../../../agents/hazop/README.md), the intake team under
 [`agents/intake/`](../../../agents/intake/README.md) and the paired engineer under
 [`agents/engineer/`](../../../agents/engineer/README.md); their formal statement is
-[Orchestration](./orchestration.md).
+[Orchestration](./orchestration.md). A report, data table or notebook also passes through
+three deliverable experts — `azoth-report-editor`, `azoth-data-scientist` and
+`azoth-data-visualiser` — spawned by the planner or the paired checker. They are leaves,
+like the reviewer, and return findings rather than a rewrite.
 
 ## The skills today
 
-Fifteen `azoth`-basis skills cover what the library implements: four under
-`library/`, four under `eos/`, four under `flow-assurance/`, two under `hydraulics/` and one
-under `thermal/`. [`azoth-run-calculation`](../../../skills/library/run-calculation/SKILL.md)
-is the first and the pattern the rest follow; the four `flow-assurance/` ones were promoted
+Thirty-one `azoth`-basis skills cover what the library implements: four under
+`library/`, four under `eos/`, five under `flow-assurance/`, two under `hydraulics/`, five
+under `process/`, nine under `safety/`, one under `pvt/` and one under `thermal/`.
+[`azoth-run-calculation`](../../../skills/library/run-calculation/SKILL.md)
+is the first and the pattern the rest follow; the `flow-assurance/` ones were promoted
 when P9 landed the physics they had been waiting on. The remainder of NeqSim's catalog is mapped,
 tranche by tranche, on [The roadmap](./roadmap.md).

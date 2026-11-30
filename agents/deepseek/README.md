@@ -146,7 +146,7 @@ chapter](../../docs/src/agentic/harness.md) states the full contract.
 
 ## Skills, the hierarchy, the pair and the two teams
 
-`tools/export_skills.py` writes the 90 catalog skills to `.dsh/skills/`, the project root
+`tools/export_skills.py` writes the 92 catalog skills to `.dsh/skills/`, the project root
 DSH scans at rank 100 once the checkout is the session workspace. `--skills hazop` or
 `--skills intake` exports the curated subset in [`harness.toml`](harness.toml) instead; the
 default hierarchy requires `full`.
@@ -166,12 +166,23 @@ In headless, `plugin/preset-root.js` selects the planner at `agent/created`; a h
 hierarchy session cannot be resumed. The group table is `[hierarchy.groups]`; every catalog
 domain must be assigned exactly once.
 
+A deliverable that is a report, or carries a chart, data table or notebook, goes through
+three leaf experts: `azoth-report-editor` (prose, structure, evidence tables, captions and
+carried limits), `azoth-data-scientist` (data handling, statistics and notebook
+reproducibility) and `azoth-data-visualiser` (chart choice, axes, palette, labels and
+export). The planner spawns them after assembly; the paired checker spawns them before it
+signs. They return numbered findings, the drafting agent applies the blocking ones and
+re-sends once, and the deliverable is not issued with an unapplied finding. The list is
+`[deliverables] experts`; each preset's `skills` key scopes its catalog tree, written even
+under `--no-team` web.
+
 The engineer runs solo or paired. The launcher registers `azoth-engineer` (the solo
 default under `--no-team`), `azoth-engineer-checker` and `azoth-engineer-originator`; DSH's
 new-session agent-preset chip selects the mode per session and locks it after the first
-turn. The checker owns the brief's numbered scope, spawns the originator and signs; the
-originator owns the plan and the calculations. The `azoth-plan` guard is per session and
-applies to both. The headless one-shot has no preset roster and runs solo. The definition is
+turn. The checker owns the brief's numbered scope, spawns the originator and the three
+deliverable experts, and signs; the originator owns the plan and the calculations. The
+`azoth-plan` guard is per session and applies to both. The headless one-shot has no preset
+roster and runs solo. The definition is
 [`agents/engineer/README.md`](../../agents/engineer/README.md).
 
 `--study hazop` (web only) enables Agent Teams and sets the root preset to

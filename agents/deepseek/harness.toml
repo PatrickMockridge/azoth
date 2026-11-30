@@ -149,7 +149,7 @@ close_timeout_ms = 5000
 
 [skills]
 # `--skills hazop` writes these catalog skills plus the harness-only `azoth-hazop`
-# procedure. `--skills full` writes all 90 catalog skills.
+# procedure. `--skills full` writes all 92 catalog skills.
 hazop = [
   "azoth-run-calculation",
   "azoth-keycard",
@@ -198,6 +198,12 @@ requires_flowsheet = false
 web_only = true
 root_asks_user = true
 
+# The expert pass a report, figure, data table or notebook goes through before it is
+# delivered. The list is independent of `[hierarchy]`: the planner and the paired checker
+# both spawn these leaves.
+[deliverables]
+experts = ["report-editor", "data-scientist", "data-visualiser"]
+
 [presets.engineer]
 id = "azoth-engineer"
 order = 5
@@ -212,7 +218,7 @@ order = 6
 name = "Engineer — paired (checker + originator)"
 description = "A checked engineering study: the checker owns the brief's scope and signs; the originator plans and calculates."
 prompt = "prompts/engineer-checker.md"
-members = ["engineer-originator"]
+members = ["engineer-originator", "report-editor", "data-scientist", "data-visualiser"]
 asks_user = true
 
 [presets.engineer-originator]
@@ -231,6 +237,34 @@ prompt = "prompts/planner.md"
 id = "azoth-reviewer"
 order = 90
 prompt = "prompts/reviewer.md"
+
+[presets.report-editor]
+id = "azoth-report-editor"
+order = 91
+name = "Report editor"
+description = "Review a report's structure, prose, evidence, captions and carried limits. Spawned by the planner or paired checker; do not select as a session root."
+prompt = "prompts/report-editor.md"
+skills = [
+  "azoth-final-report-writing-style",
+  "azoth-prose-english",
+  "azoth-standard-engineering-english",
+]
+
+[presets.data-scientist]
+id = "azoth-data-scientist"
+order = 92
+name = "Data scientist"
+description = "Review the data handling, statistics and reproducibility behind a table or notebook. Spawned by the planner or paired checker; do not select as a session root."
+prompt = "prompts/data-scientist.md"
+skills = ["azoth-data-analysis"]
+
+[presets.data-visualiser]
+id = "azoth-data-visualiser"
+order = 93
+name = "Data visualiser"
+description = "Review every chart's choice, axes, units, palette, labels and export. Spawned by the planner or paired checker; do not select as a session root."
+prompt = "prompts/data-visualiser.md"
+skills = ["azoth-data-visualisation"]
 
 [presets.chair]
 id = "azoth-hazop-chair"

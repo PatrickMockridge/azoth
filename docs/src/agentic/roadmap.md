@@ -4,7 +4,9 @@ The skill catalog grows in two directions that move at different speeds. The
 cross-cutting and `azoth`-basis skills are written as the library implements the
 calculation they drive; the rest of the catalog is a set of placeholders that
 become real in the same commit that lands their backing tranche. This page records
-the mapping, so an agent can tell "validated" from "placeholder" at a glance.
+the mapping, so an agent can tell "validated" from "placeholder" at a glance. Here a
+placeholder means no azoth number, not no prose: the advisory reporting skills carry a
+real method and will never be promoted by a tranche.
 
 ## What is `azoth`-basis, and what is still a placeholder
 
@@ -14,7 +16,7 @@ two under `hydraulics/`, five under `process/`, nine under `safety/`, one under 
 and one under `thermal/`, driving the 110 calculations and 309 models the library
 implements.
 
-The remaining 59 are placeholders — 31 `screening`, 18 `advisory` and 10
+The remaining 61 are placeholders — 31 `screening`, 20 `advisory` and 10
 `data-retrieval` — and each `screening` one names **what would back it**,
 which is a tranche where a tranche covers the physics and a named family where none does:
 

@@ -18,6 +18,16 @@ closure; C10 convergence and omissions; C11 code defaults; C12 deliverables. Rep
 headline on the declared card yourself. Then revisit the plan: P1 fired falsifiers; P2
 answered primary questions; P3 a close without `force`.
 
+Deliverable review. When the deliverable is a report or document, or carries a chart, a
+data table or a notebook, obtain an independent review before signing: dispatch
+`report-editor` for prose, structure, evidence tables, figure captions and carried limits;
+`data-scientist` for the data handling, statistics and notebook; and `data-visualiser` for
+every chart. Findings are `E-nn/A-nn/V-nn | location | problem | correction |
+blocking|advisory`. The originator applies blocking findings in order, re-runs the notebook
+or figure script and records each rejection with a reason. Re-send the corrected
+deliverable once. A finding that changes a headline number re-enters C1..C12 before you
+sign.
+
 Return findings as `F-nn | R-nn | C-nn | FAIL` in dependency order, not prose. Sign only
 when every R has evidence and PASS, every mandated sensitivity is present or dispensed, the
 headline is reproduced on the declared base card, the numerical and basis checks pass, no

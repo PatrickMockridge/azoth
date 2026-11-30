@@ -568,6 +568,7 @@ MAX_SAFE_INTEGER = 9007199254740991
 PROMPT_DESCRIPTION_MAX = 240
 AGENT_MANIFEST = "azoth.agent-skills/1"
 GROUP_SLUG_RE = re.compile(r"^[a-z][a-z0-9-]{0,20}$")
+PRESET_ID_RE = re.compile(r"^azoth-[a-z0-9]+(-[a-z0-9]+)*$")
 TOKEN_RE = re.compile(r"\{\{([a-z_]+)\}\}")
 #: The crosscutting skills a reviewer loads. The reviewer is a leaf.
 REVIEW_SKILLS = (
@@ -618,6 +619,17 @@ class LeadGroup:
 
 
 @dataclass(frozen=True)
+class ExpertPlan:
+    slug: str
+    preset_id: str
+    name: str
+    description: str
+    prompt: Path
+    order: int
+    skills: tuple[SkillMeta, ...]
+
+
+@dataclass(frozen=True)
 class HierarchyPlan:
     planner_id: str
     reviewer_id: str
@@ -631,6 +643,7 @@ class HierarchyPlan:
     skills: tuple[SkillMeta, ...]
     leads: tuple[LeadGroup, ...]
     reviewer_skills: tuple[SkillMeta, ...]
+    experts: tuple[ExpertPlan, ...]
 
 
 def _harness_path(root: Path, value: str) -> Path:
@@ -685,6 +698,125 @@ def _named_preset(config: dict[str, Any], slug: str) -> dict[str, Any]:
     if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
         raise SystemExit(f"launch_dsh: [presets.{slug}] is not a preset")
     return meta
+
+
+def _expert_plan(
+    args: argparse.Namespace,
+    config: dict[str, Any],
+    skills: tuple[SkillMeta, ...] | None = None,
+) -> tuple[ExpertPlan, ...]:
+    """The leaf presets that review a first draft before it is delivered.
+
+    The list is independent of `[hierarchy]`: the planner and the paired checker both
+    spawn these presets, so the launcher mounts them in either composition.
+    """
+    section = config.get("deliverables")
+    if section is None:
+        return ()
+    if not isinstance(section, dict):
+        raise SystemExit("launch_dsh: [deliverables] is not a table")
+    slugs = section.get("experts")
+    if not isinstance(slugs, list) or not slugs:
+        raise SystemExit("launch_dsh: [deliverables] needs at least one deliverable expert")
+    slugs = [str(slug) for slug in slugs]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit("launch_dsh: [deliverables] names an expert twice")
+    root = Path(args.root).resolve()
+    if skills is None:
+        skills = tuple(_skill_meta(root, entry) for entry in _catalog_entries(root))
+    by_name = {skill.name: skill for skill in skills}
+    presets = config.get("presets")
+    if not isinstance(presets, dict):
+        raise SystemExit("launch_dsh: harness.toml's [presets] is not a table")
+    reserved_ids: dict[str, str] = {}
+    reserved_orders: dict[int, str] = {}
+    for slug, meta in presets.items():
+        if slug in slugs or not isinstance(meta, dict):
+            continue
+        preset_id = str(meta.get("id", "")).strip()
+        if preset_id:
+            reserved_ids[preset_id] = f"[presets.{slug}]"
+        order = meta.get("order")
+        if isinstance(order, int) and not isinstance(order, bool):
+            reserved_orders[order] = f"[presets.{slug}]"
+    hierarchy = config.get("hierarchy")
+    hierarchy = hierarchy if isinstance(hierarchy, dict) else {}
+    groups = hierarchy.get("groups")
+    groups = groups if isinstance(groups, dict) else {}
+    lead_start = int(hierarchy.get("lead_order_start", 100))
+    for index, slug in enumerate(groups):
+        reserved_ids[f"azoth-lead-{slug}"] = f"[hierarchy.groups.{slug}]"
+        reserved_orders[lead_start + index] = f"[hierarchy.groups.{slug}]"
+    specialist_start = int(hierarchy.get("specialist_order_start", 1000))
+    for index, skill in enumerate(skills):
+        reserved_orders[specialist_start + index] = f"specialist {skill.name}"
+    experts: list[ExpertPlan] = []
+    seen_ids: set[str] = set()
+    seen_orders: set[int] = set()
+    for slug in slugs:
+        meta = _named_preset(config, slug)
+        preset_id = str(meta["id"])
+        if not PRESET_ID_RE.match(preset_id):
+            raise SystemExit(
+                f"launch_dsh: [presets.{slug}].id {preset_id!r} must match azoth-<kebab>"
+            )
+        if preset_id in by_name:
+            raise SystemExit(f"launch_dsh: expert id {preset_id!r} collides with a catalog skill")
+        if preset_id in reserved_ids:
+            raise SystemExit(
+                f"launch_dsh: expert id {preset_id!r} collides with {reserved_ids[preset_id]}"
+            )
+        if preset_id in seen_ids:
+            raise SystemExit(f"launch_dsh: expert id {preset_id!r} is declared twice")
+        seen_ids.add(preset_id)
+        order = meta.get("order")
+        if not isinstance(order, int) or isinstance(order, bool):
+            raise SystemExit(f"launch_dsh: [presets.{slug}] needs an integer order")
+        if order in reserved_orders:
+            raise SystemExit(
+                f"launch_dsh: expert order {order} collides with {reserved_orders[order]}"
+            )
+        if order in seen_orders:
+            raise SystemExit(f"launch_dsh: expert order {order} is declared twice")
+        seen_orders.add(order)
+        name = str(meta.get("name", "")).strip()
+        description = str(meta.get("description", "")).strip()
+        if not name or not description:
+            raise SystemExit(f"launch_dsh: [presets.{slug}] needs a name and description")
+        skill_names = meta.get("skills")
+        if not isinstance(skill_names, list) or not skill_names:
+            raise SystemExit(f"launch_dsh: [presets.{slug}].skills must be a non-empty list")
+        skill_names = [str(name) for name in skill_names]
+        if len(set(skill_names)) != len(skill_names):
+            raise SystemExit(f"launch_dsh: [presets.{slug}].skills names a skill twice")
+        unknown = [name for name in skill_names if name not in by_name]
+        if unknown:
+            raise SystemExit(
+                f"launch_dsh: [presets.{slug}].skills names unknown skill {unknown[0]!r}"
+            )
+        prompt = _harness_path(root, str(meta["prompt"]))
+        _read_prompt(prompt, f"[presets.{slug}].prompt")
+        experts.append(
+            ExpertPlan(
+                slug=slug,
+                preset_id=preset_id,
+                name=name,
+                description=description,
+                prompt=prompt,
+                order=order,
+                skills=tuple(by_name[skill] for skill in skill_names),
+            )
+        )
+    checker = presets.get("engineer-checker")
+    members = checker.get("members") if isinstance(checker, dict) else None
+    members = [str(member) for member in members] if isinstance(members, list) else []
+    for slug in slugs:
+        if slug not in members:
+            raise SystemExit(
+                "launch_dsh: [presets.engineer-checker].members must name every "
+                f"deliverable expert; missing {slug!r}"
+            )
+    return tuple(experts)
 
 
 def _hierarchy_active(
@@ -791,11 +923,13 @@ def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> Hierarc
     reviewer_skills = tuple(skill for skill in skills if skill.name in REVIEW_SKILLS)
     if not reviewer_skills:
         raise SystemExit("launch_dsh: [hierarchy] reviewer has none of its crosscutting skills")
+    experts = _expert_plan(args, config, skills)
     ids = [
         str(planner_meta["id"]),
         str(reviewer_meta["id"]),
         *(lead.preset_id for lead in leads),
         *(skill.name for skill in skills),
+        *(expert.preset_id for expert in experts),
     ]
     if len(set(ids)) != len(ids):
         raise SystemExit("launch_dsh: the hierarchy declares a preset id twice")
@@ -812,6 +946,7 @@ def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> Hierarc
         skills=skills,
         leads=tuple(leads),
         reviewer_skills=reviewer_skills,
+        experts=experts,
     )
 
 
@@ -829,6 +964,10 @@ def _lead_bullet(lead: LeadGroup) -> str:
         f"- `{lead.preset_id}` — {lead.label}; domains: {', '.join(lead.domains)}; "
         f"{len(lead.skills)} skills"
     )
+
+
+def _expert_bullet(expert: ExpertPlan) -> str:
+    return f"- `{expert.preset_id}` — {_capped(expert.description)}"
 
 
 def _render_prompt(path: Path, values: dict[str, str], label: str) -> str:
@@ -916,6 +1055,44 @@ def _agent_skill_scopes(root: Path, plan: HierarchyPlan) -> dict[str, dict[str, 
     return scopes
 
 
+def _expert_skill_scopes(root: Path, experts: tuple[ExpertPlan, ...]) -> dict[str, dict[str, str]]:
+    return {
+        expert.preset_id: _scope_skill_texts(root, tuple(skill.name for skill in expert.skills))
+        for expert in experts
+    }
+
+
+def _launch_scopes(
+    args: argparse.Namespace, config: dict[str, Any]
+) -> dict[str, dict[str, str]] | None:
+    """The scoped skill trees this launch owns, or None when it has none.
+
+    Studies and the headless solo engineer mount no presets, so they own no scoped tree.
+    The no-team web launch mounts the engineer pair and the deliverable experts; only the
+    experts are scoped.
+    """
+    study = _study(config, args.study)
+    if study is not None:
+        return None
+    root = Path(args.root).resolve()
+    if _hierarchy_active(args, config, study):
+        plan = _hierarchy_plan(args, config)
+        scopes = _agent_skill_scopes(root, plan)
+        scopes.update(_expert_skill_scopes(root, plan.experts))
+        return scopes
+    if bool(getattr(args, "no_team", False)) and getattr(args, "persona", "engineer") == "engineer":
+        mode = (
+            "headless"
+            if getattr(args, "headless", False)
+            else "web"
+            if getattr(args, "web", False)
+            else getattr(args, "mode", "web")
+        )
+        if mode == "web":
+            return _expert_skill_scopes(root, _expert_plan(args, config))
+    return None
+
+
 def _write_agent_skill_roots(base: Path, scopes: dict[str, dict[str, str]]) -> int:
     base.mkdir(parents=True, exist_ok=True)
     manifest_path = base / ".manifest.json"
@@ -948,20 +1125,19 @@ def _write_agent_skill_roots(base: Path, scopes: dict[str, dict[str, str]]) -> i
 
 
 def export_agent_skills_for_launch(args: argparse.Namespace, config: dict[str, Any]) -> int:
-    study = _study(config, args.study)
-    if not _hierarchy_active(args, config, study):
+    scopes = _launch_scopes(args, config)
+    if scopes is None:
         return 0
-    plan = _hierarchy_plan(args, config)
     root = Path(args.root).resolve()
-    scopes = _agent_skill_scopes(root, plan)
     return _write_agent_skill_roots(_agent_skill_root(root), scopes)
 
 
 def agent_skills_report(args: argparse.Namespace, config: dict[str, Any]) -> tuple[str, str]:
     """A read-only currentness report for the scoped skill trees."""
-    plan = _hierarchy_plan(args, config)
+    scopes = _launch_scopes(args, config)
+    if scopes is None:
+        return "ok", "no scoped skill trees for this launch"
     root = Path(args.root).resolve()
-    scopes = _agent_skill_scopes(root, plan)
     base = _agent_skill_root(root)
     if not base.is_dir():
         return "warn", f"{base} is not exported yet; a launch writes it"
@@ -984,7 +1160,7 @@ def agent_skills_report(args: argparse.Namespace, config: dict[str, Any]) -> tup
         return "fail", "; ".join(stale[:5])
     if orphans:
         return "warn", f"orphaned scopes: {', '.join(orphans[:5])}"
-    return "ok", f"{len(scopes)} hierarchy skill scopes current"
+    return "ok", f"{len(scopes)} scoped skill trees current"
 
 
 # ---------------------------------------------------------------------------------------
@@ -1197,12 +1373,21 @@ def _planner_preset(config: dict[str, Any], plan: HierarchyPlan, mode: str) -> d
         "reviewer": plan.reviewer_id,
         "max_agents": str(plan.max_active),
         "max_depth": str(plan.max_depth),
+        "experts": (
+            "\n".join(_expert_bullet(expert) for expert in plan.experts)
+            if plan.experts
+            else "- none configured; do the deliverable checks yourself."
+        ),
     }
     prompt = _render_prompt(plan.planner_prompt, values, "[presets.planner].prompt")
     plugins = _preset_plugins(config, prompt)
     plugins.extend(
         _delegation_plugins(
-            [*(lead.preset_id for lead in plan.leads), plan.reviewer_id],
+            [
+                *(lead.preset_id for lead in plan.leads),
+                plan.reviewer_id,
+                *(expert.preset_id for expert in plan.experts),
+            ],
             plan.leads[0].preset_id,
             plan.max_depth,
         )
@@ -1296,6 +1481,34 @@ def _reviewer_preset(
             "plugins": _preset_plugins(config, prompt, _scope_config(args, plan.reviewer_id)),
         },
     }
+
+
+def _expert_preset(
+    args: argparse.Namespace, config: dict[str, Any], expert: ExpertPlan
+) -> dict[str, Any]:
+    values = {"skills": "\n".join(_skill_bullet(skill) for skill in expert.skills)}
+    prompt = _render_prompt(expert.prompt, values, f"[presets.{expert.slug}].prompt")
+    return {
+        "id": f"preset-{expert.preset_id}",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+            "id": expert.preset_id,
+            "order": expert.order,
+            "name": expert.name,
+            "description": _capped(expert.description),
+            "plugins": _preset_plugins(config, prompt, _scope_config(args, expert.preset_id)),
+        },
+    }
+
+
+def _expert_presets(
+    args: argparse.Namespace,
+    config: dict[str, Any],
+    experts: tuple[ExpertPlan, ...] | None = None,
+) -> list[dict[str, Any]]:
+    if experts is None:
+        experts = _expert_plan(args, config)
+    return [_expert_preset(args, config, expert) for expert in experts]
 
 
 def _hierarchy_presets(
@@ -1502,7 +1715,15 @@ def build_overlay(
                     "config": {"default": hierarchy_plan.planner_id},
                 }
             )
-            rows.append({"insert": [*presets, *_engineer_presets(args, config)]})
+            rows.append(
+                {
+                    "insert": [
+                        *presets,
+                        *_engineer_presets(args, config),
+                        *_expert_presets(args, config, hierarchy_plan.experts),
+                    ]
+                }
+            )
         else:
             # Headless composes no preset roster; select the planner at agent/created.
             preset_root = tc.root / "agents" / "deepseek" / "plugin" / "preset-root.js"
@@ -1515,6 +1736,7 @@ def build_overlay(
                             "config": {"default": hierarchy_plan.planner_id},
                         },
                         *presets,
+                        *_expert_presets(args, config, hierarchy_plan.experts),
                         {
                             "id": "azoth-preset-root",
                             "name": str(preset_root),
@@ -1539,7 +1761,14 @@ def build_overlay(
         engineer = str(config["presets"]["engineer"]["id"])
         if mode == "web":
             rows.append({"id": "agent-preset-registry", "config": {"default": engineer}})
-            rows.append({"insert": _engineer_presets(args, config)})
+            rows.append(
+                {
+                    "insert": [
+                        *_engineer_presets(args, config),
+                        *_expert_presets(args, config),
+                    ]
+                }
+            )
         else:
             # Headless composes no preset roster; its deployment persona is the hook.
             prompt = (
@@ -1668,41 +1897,48 @@ def skills_report(
         files = _skill_files(args, config)
     except (KeyError, OSError) as exc:
         return "fail", str(exc)
-    if not files:
+    scopes = _launch_scopes(args, config)
+    if not files and scopes is None:
         return "ok", "skill export disabled"
-    roots = [Path(args.root).resolve() / ".dsh" / "skills"]
-    if home is not None:
-        roots.append(Path(home) / "skills")
-    missing = [root for root in roots if not root.is_dir()]
-    if missing:
-        return "warn", f"{missing[0]} is not exported yet; a launch writes it"
-    stale: list[str] = []
-    orphans: list[str] = []
-    expected_names = {path.stem for path in files}
-    for out in roots:
-        for path, text in files.items():
-            target = out / path.name
-            if not target.is_file():
-                stale.append(f"missing {target}")
-            elif target.read_text(encoding="utf-8") != text:
-                stale.append(f"stale {target}")
-        orphans.extend(
-            sorted(path.stem for path in out.glob("*.md") if path.stem not in expected_names)
+    summary = "skill export disabled"
+    if files:
+        roots = [Path(args.root).resolve() / ".dsh" / "skills"]
+        if home is not None:
+            roots.append(Path(home) / "skills")
+        missing = [root for root in roots if not root.is_dir()]
+        if missing:
+            return "warn", f"{missing[0]} is not exported yet; a launch writes it"
+        stale: list[str] = []
+        orphans: list[str] = []
+        expected_names = {path.stem for path in files}
+        for out in roots:
+            for path, text in files.items():
+                target = out / path.name
+                if not target.is_file():
+                    stale.append(f"missing {target}")
+                elif target.read_text(encoding="utf-8") != text:
+                    stale.append(f"stale {target}")
+            orphans.extend(
+                sorted(path.stem for path in out.glob("*.md") if path.stem not in expected_names)
+            )
+        if stale:
+            return "fail", "; ".join(stale[:5])
+        if orphans:
+            return "warn", f"orphaned skills: {', '.join(orphans[:5])}"
+        store_home = home or Path(
+            args.dsh_home
+            or os.environ.get("AZOTH_DSH_HOME")
+            or str(Path(args.root).resolve() / ".dsh-home")
         )
-    if stale:
-        return "fail", "; ".join(stale[:5])
-    if orphans:
-        return "warn", f"orphaned skills: {', '.join(orphans[:5])}"
-    store_home = home or Path(
-        args.dsh_home
-        or os.environ.get("AZOTH_DSH_HOME")
-        or str(Path(args.root).resolve() / ".dsh-home")
-    )
-    workspace = ensure_workspace(
-        Path(args.root), store_home, write=False, workspace=workspace_path(args)
-    )
-    summary = f"{len(files)} skills in {workspace.detail}"
-    if _hierarchy_active(args, config, _study(config, args.study)):
+        workspace = ensure_workspace(
+            Path(args.root), store_home, write=False, workspace=workspace_path(args)
+        )
+        summary = f"{len(files)} skills in {workspace.detail}"
+        if workspace.status == "fail":
+            return "fail", f"{len(files)} skills exported, but {workspace.detail}"
+        if workspace.status == "warn":
+            return "warn", f"{len(files)} skills exported; {workspace.detail}"
+    if scopes is not None:
         try:
             status, detail = agent_skills_report(args, config)
         except (SystemExit, OSError, KeyError) as exc:
@@ -1712,10 +1948,6 @@ def skills_report(
         if status == "warn":
             return "warn", f"{summary}; {detail}"
         return "ok", f"{summary}; {detail}"
-    if workspace.status == "fail":
-        return "fail", f"{len(files)} skills exported, but {workspace.detail}"
-    if workspace.status == "warn":
-        return "warn", f"{len(files)} skills exported; {workspace.detail}"
     return "ok", summary
 
 
@@ -2035,7 +2267,8 @@ def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any
             "preset",
             "ok",
             f"{plan.planner_id}; {len(plan.leads)} leads; "
-            f"{len(plan.skills)} specialists; {plan.reviewer_id}",
+            f"{len(plan.skills)} specialists; {plan.reviewer_id}; "
+            f"{len(plan.experts)} deliverable experts",
         )
     if args.persona != "engineer":
         return None
@@ -2059,7 +2292,15 @@ def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any
                 missing.append(f"{slug}->{member}")
     if missing:
         return Check("preset", "fail", f"missing or empty presets/members for {missing}")
-    return Check("preset", "ok", f"{len(ids)} presets ({', '.join(ids)})")
+    try:
+        experts = _expert_plan(args, config)
+    except SystemExit as exc:
+        return Check("preset", "fail", str(exc))
+    detail = f"{len(ids)} presets ({', '.join(ids)})"
+    mode = "headless" if args.headless else "web" if args.web else args.mode
+    if mode == "web":
+        detail += f"; {len(experts)} deliverable experts"
+    return Check("preset", "ok", detail)
 
 
 def _probe_ui(args: argparse.Namespace, tc: Toolchain) -> Check | None:
@@ -2239,7 +2480,7 @@ def _launch(args: argparse.Namespace, config: dict[str, Any]) -> int:
     scoped = export_agent_skills_for_launch(args, config)
     if scoped:
         print(
-            f"launch_dsh: wrote {scoped} hierarchy skill file(s) to "
+            f"launch_dsh: wrote {scoped} scoped skill file(s) to "
             f"{_agent_skill_root(Path(args.root).resolve())}"
         )
 
@@ -2380,6 +2621,8 @@ def main(argv: list[str] | None = None) -> int:
             "launch_dsh: --max-agents needs the default hierarchy (not with --study, "
             "--persona software or --no-team)"
         )
+    if args.persona == "engineer" and study is None:
+        _expert_plan(args, config)
     if args.skills not in ("full", "none") and args.skills not in config.get("skills", {}):
         raise SystemExit(f"launch_dsh: harness.toml has no [skills.{args.skills}]")
     if args.model is not None and args.provider is None and not args.base_url:
