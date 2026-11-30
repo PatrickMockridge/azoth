@@ -5,13 +5,15 @@ heat transfer) with an agentic layer on top.
 
 - **Skills** (90) live in `skills/`, each a `SKILL.md`. To load them into Claude Code,
   run `python tools/export_skills.py --target claude` (writes `.claude/skills/`).
-- **Orchestration** is in `agents/README.md`. Three agents run: a HAZOP team of four roles
-  (`agents/hazop/README.md`), an intake team of four roles (`agents/intake/README.md`), and
-  a paired engineer with an originator and a checker (`agents/engineer/README.md`), exported
-  to `.claude/agents/` and `.opencode/agents/`; run `/hazop`, `/intake` or `/engineer-pair`
-  to start one.
+- **Orchestration** is in `agents/README.md`. Four compositions run: the default
+  planning hierarchy (`agents/hierarchy/README.md`), a HAZOP team of four roles
+  (`agents/hazop/README.md`), an intake team of four roles (`agents/intake/README.md`) and a
+  paired engineer with an originator and a checker (`agents/engineer/README.md`); HAZOP,
+  intake and the pair are exported to `.claude/agents/` and `.opencode/agents/`, and
+  `/hazop`, `/intake` or `/engineer-pair` starts one.
 - **Runtime**: `python tools/launch_dsh.py` starts DeepSeek Harness with the skills, the
-  engineering persona, the calculation plugin and the demo flowsheet; `--check` is the
+  planner hierarchy (or `--no-team` for the engineer presets), the calculation plugin and
+  the demo flowsheet; `--check` is the
   read-only probe, and a launch requires `--permission-mode read-only|workspace-write`.
   DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are mounted; keyed models only — a
   web start with no configured provider opens a provider/key setup dialog (the endpoint is

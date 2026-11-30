@@ -1,6 +1,7 @@
 # Intake orchestrator
 
-One of the agents: four roles checking the supplied evidence before a calculation runs,
+One of the four compositions: four roles checking the supplied evidence before a
+calculation runs,
 through the pipeline
 
 `source → claim → binding → verdict → request`

@@ -12,17 +12,22 @@ The layer is native to the repository rather than an external project. Skills li
 [`tools/validate_skills.py`](../../../tools/validate_skills.py) holds every skill to the
 shape.
 
-**Three agents run.** HAZOP is a team of four roles (chair, process, safety, scribe) chained
-through `guideword → deviation → cause → consequence → safeguard`; its definition is
+**Four compositions run.** The default is a planning hierarchy: a planner root maps
+each question to one of seven group leads, a lead answers a one-skill task itself or
+spawns one specialist per catalog skill, and a reviewer checks the assembly; its
+definition is [`agents/hierarchy/README.md`](../../../agents/hierarchy/README.md). HAZOP
+is a team of four roles (chair, process, safety, scribe) chained through
+`guideword → deviation → cause → consequence → safeguard`; its definition is
 [`agents/hazop/README.md`](../../../agents/hazop/README.md). Intake is a team of four roles
 (clerk, reader, assessor, auditor) chained through
 `source → claim → binding → verdict → request`, and its definition is
 [`agents/intake/README.md`](../../../agents/intake/README.md). Engineer is a pair — an
 originator who plans and calculates and a checker who owns the brief's numbered scope and
 signs — chained through `brief → scope → plan → calculate → challenge → sign`; its
-definition is [`agents/engineer/README.md`](../../../agents/engineer/README.md). All three
-are exported to `.claude/agents/` and `.opencode/agents/`; the formal statement of a team as
-a composition of role-processes is [Orchestration](./orchestration.md).
+definition is [`agents/engineer/README.md`](../../../agents/engineer/README.md). HAZOP,
+intake and the pair are exported to `.claude/agents/` and `.opencode/agents/`; the
+hierarchy is composed by the launcher as DSH presets. The formal statement of a team as a
+composition of role-processes is [Orchestration](./orchestration.md).
 
 ## Run it
 
@@ -32,11 +37,13 @@ python tools/launch_dsh.py web --permission-mode read-only
 ```
 
 The launcher exports the skills to `.dsh/skills/`, pins the checkout as the DSH workspace,
-generates the overlay, and mounts the engineering presets, the welcome card, the calculation
-plugin and the demo flowsheet. The new-session agent-preset chip selects the engineer solo
-or paired per session, and the choice locks after the first turn. `--check` is the read-only
-probe; `--study hazop` and `--study intake` (web profile) enable the four role presets and
-Agent Teams; `--persona software` uses DSH's coding preset. DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are
+generates the overlay, and mounts the planning hierarchy, the engineer presets, the welcome
+card, the calculation plugin and the demo flowsheet. The new-session agent-preset chip
+selects the engineer solo or paired per session, and the choice locks after the first turn.
+`--check` is the read-only probe; `--max-agents` sets the live pool, `--no-team` restores
+the engineer presets, `--study hazop` and `--study intake` (web profile) enable the four
+role presets and Agent Teams, and `--persona software` uses DSH's coding preset. DeepSeek,
+OpenAI, Anthropic, Kimi and MiniMax routes are
 mounted for Settings → Models and the selector; a route with no key advertises no models,
 and no configured default. A web start with no key opens a setup dialog for the provider
 and API key, filling in the endpoint automatically, and the composer stays frozen. Once a

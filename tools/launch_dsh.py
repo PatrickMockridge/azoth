@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch DeepSeek Harness with azoth's skills, tools and HAZOP team.
+"""Launch DeepSeek Harness with azoth's skills, tools, planner hierarchy and studies.
 
 The launcher does four things:
 
@@ -562,6 +562,432 @@ def ensure_workspace(
 
 
 # ---------------------------------------------------------------------------------------
+# the hierarchy
+
+MAX_SAFE_INTEGER = 9007199254740991
+PROMPT_DESCRIPTION_MAX = 240
+AGENT_MANIFEST = "azoth.agent-skills/1"
+GROUP_SLUG_RE = re.compile(r"^[a-z][a-z0-9-]{0,20}$")
+TOKEN_RE = re.compile(r"\{\{([a-z_]+)\}\}")
+#: The crosscutting skills a reviewer loads. The reviewer is a leaf.
+REVIEW_SKILLS = (
+    "azoth-run-calculation",
+    "azoth-keycard",
+    "azoth-units-vocabulary",
+    "azoth-provenance-verification",
+)
+#: The host-plane rows a preset owns. Web disables these already; headless keeps
+#: them enabled, so the hierarchy overlay disables both to make the presets
+#: authoritative and to keep host and preset registrations from colliding.
+HOST_PLANE_ROWS = (
+    "agent-instructions",
+    "tool-bash",
+    "tool-fs",
+    "tool-fs-search",
+    "tool-jobs",
+    "tool-todo",
+    "skill-filesystem",
+    "tool-skill",
+    "tool-subagent-control",
+    "tool-subagent",
+    "tool-subagent-fork",
+    "compaction-basic",
+    "command-compact",
+    "tool-result-pruner",
+)
+
+
+@dataclass(frozen=True)
+class SkillMeta:
+    name: str
+    description: str
+    basis: str
+    domain: str
+    path: Path
+
+
+@dataclass(frozen=True)
+class LeadGroup:
+    slug: str
+    preset_id: str
+    label: str
+    prompt: Path
+    order: int
+    domains: tuple[str, ...]
+    skills: tuple[SkillMeta, ...]
+
+
+@dataclass(frozen=True)
+class HierarchyPlan:
+    planner_id: str
+    reviewer_id: str
+    planner_prompt: Path
+    reviewer_prompt: Path
+    specialist_prompt: Path
+    planner_order: int
+    reviewer_order: int
+    max_depth: int
+    max_active: int
+    skills: tuple[SkillMeta, ...]
+    leads: tuple[LeadGroup, ...]
+    reviewer_skills: tuple[SkillMeta, ...]
+
+
+def _harness_path(root: Path, value: str) -> Path:
+    return (root / "agents" / "deepseek" / value).resolve()
+
+
+def _read_prompt(path: Path, label: str) -> str:
+    if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+        raise SystemExit(f"launch_dsh: {label} {path} is missing or empty")
+    return path.read_text(encoding="utf-8")
+
+
+def _catalog_entries(root: Path) -> list[dict[str, Any]]:
+    path = root / "skills.toml"
+    if not path.is_file():
+        raise SystemExit(f"launch_dsh: {path} does not exist")
+    document = tomllib.loads(path.read_text(encoding="utf-8"))
+    entries = document.get("skill")
+    if not isinstance(entries, list):
+        raise SystemExit(f"launch_dsh: {path} has no [[skill]] entries")
+    return entries
+
+
+def _skill_domain(entry: dict[str, Any]) -> str:
+    path = str(entry.get("path", ""))
+    parts = Path(path).parts
+    if len(parts) < 4 or parts[0] != "skills":
+        raise SystemExit(
+            f"launch_dsh: skill {entry.get('name')!r} path {path!r} is not "
+            "skills/<domain>/<skill>/SKILL.md"
+        )
+    return parts[1]
+
+
+def _skill_meta(root: Path, entry: dict[str, Any]) -> SkillMeta:
+    name = str(entry.get("name", "")).strip()
+    description = str(entry.get("description", "")).strip()
+    basis = str(entry.get("calculation_basis", "")).strip()
+    if not name or not description or not basis:
+        raise SystemExit(
+            f"launch_dsh: skill {name or entry.get('path')!r} needs name, description "
+            "and calculation_basis"
+        )
+    path = root / str(entry.get("path", ""))
+    if not path.is_file():
+        raise SystemExit(f"launch_dsh: skill {name!r} body {path} is missing")
+    return SkillMeta(name, description, basis, _skill_domain(entry), path)
+
+
+def _named_preset(config: dict[str, Any], slug: str) -> dict[str, Any]:
+    meta = config.get("presets", {}).get(slug)
+    if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
+        raise SystemExit(f"launch_dsh: [presets.{slug}] is not a preset")
+    return meta
+
+
+def _hierarchy_active(
+    args: argparse.Namespace, config: dict[str, Any], study: dict[str, Any] | None
+) -> bool:
+    if bool(getattr(args, "no_team", False)):
+        return False
+    if getattr(args, "persona", "engineer") != "engineer":
+        return False
+    if study is not None:
+        return False
+    section = config.get("hierarchy")
+    return isinstance(section, dict) and bool(section.get("enabled", False))
+
+
+def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> HierarchyPlan:
+    root = Path(args.root).resolve()
+    section = config.get("hierarchy")
+    if not isinstance(section, dict):
+        raise SystemExit("launch_dsh: harness.toml has no [hierarchy] table")
+    depth = int(section.get("max_depth", 2))
+    if depth != 2:
+        raise SystemExit(
+            "launch_dsh: [hierarchy] max_depth must be 2 (planner -> lead -> specialist)"
+        )
+    max_active = section.get("max_active_subagents", 64)
+    if getattr(args, "max_agents", None) is not None:
+        max_active = args.max_agents
+    if (
+        not isinstance(max_active, int)
+        or isinstance(max_active, bool)
+        or not 1 <= max_active <= MAX_SAFE_INTEGER
+    ):
+        raise SystemExit(
+            f"launch_dsh: [hierarchy] max_active_subagents must be an integer from 1 "
+            f"to {MAX_SAFE_INTEGER}"
+        )
+    skills = tuple(_skill_meta(root, entry) for entry in _catalog_entries(root))
+    if len({skill.name for skill in skills}) != len(skills):
+        raise SystemExit("launch_dsh: skills.toml declares a duplicate skill name")
+    domains = sorted({skill.domain for skill in skills})
+    groups = section.get("groups")
+    if not isinstance(groups, dict) or not groups:
+        raise SystemExit("launch_dsh: [hierarchy.groups] needs at least one group")
+    assigned: dict[str, str] = {}
+    leads: list[LeadGroup] = []
+    lead_start = int(section.get("lead_order_start", 100))
+    for index, (slug, meta) in enumerate(groups.items()):
+        if not GROUP_SLUG_RE.match(slug):
+            raise SystemExit(
+                f"launch_dsh: [hierarchy.groups] slug {slug!r} must match [a-z][a-z0-9-]{{0,20}}"
+            )
+        if not isinstance(meta, dict):
+            raise SystemExit(f"launch_dsh: [hierarchy.groups.{slug}] is not a table")
+        label = str(meta.get("label", slug))
+        group_domains = meta.get("domains")
+        if not isinstance(group_domains, list) or not group_domains:
+            raise SystemExit(f"launch_dsh: [hierarchy.groups.{slug}] has no domains")
+        group_domains = tuple(str(domain) for domain in group_domains)
+        unknown = [domain for domain in group_domains if domain not in domains]
+        if unknown:
+            raise SystemExit(
+                f"launch_dsh: [hierarchy.groups.{slug}] names unknown domain "
+                f"{unknown[0]!r} (catalog domains: {', '.join(domains)})"
+            )
+        for domain in group_domains:
+            if domain in assigned:
+                raise SystemExit(
+                    f"launch_dsh: [hierarchy.groups] assigns domain {domain!r} more than once"
+                )
+            assigned[domain] = slug
+        prompt_value = str(meta.get("prompt", section.get("lead_prompt", "prompts/leader.md")))
+        prompt = _harness_path(root, prompt_value)
+        _read_prompt(prompt, f"[hierarchy.groups.{slug}].prompt")
+        group_skills = tuple(skill for skill in skills if skill.domain in group_domains)
+        if not group_skills:
+            raise SystemExit(f"launch_dsh: [hierarchy.groups.{slug}] has no skills")
+        leads.append(
+            LeadGroup(
+                slug=slug,
+                preset_id=f"azoth-lead-{slug}",
+                label=label,
+                prompt=prompt,
+                order=lead_start + index,
+                domains=group_domains,
+                skills=group_skills,
+            )
+        )
+    unassigned = [domain for domain in domains if domain not in assigned]
+    if unassigned:
+        raise SystemExit(
+            f"launch_dsh: [hierarchy.groups] leaves catalog domain {unassigned[0]!r} unassigned"
+        )
+    planner_meta = _named_preset(config, str(section.get("planner", "planner")))
+    reviewer_meta = _named_preset(config, str(section.get("reviewer", "reviewer")))
+    planner_prompt = _harness_path(root, str(planner_meta["prompt"]))
+    reviewer_prompt = _harness_path(root, str(reviewer_meta["prompt"]))
+    _read_prompt(planner_prompt, "[presets.planner].prompt")
+    _read_prompt(reviewer_prompt, "[presets.reviewer].prompt")
+    specialist_prompt = _harness_path(
+        root, str(section.get("specialist_prompt", "prompts/specialist.md"))
+    )
+    _read_prompt(specialist_prompt, "[hierarchy].specialist_prompt")
+    reviewer_skills = tuple(skill for skill in skills if skill.name in REVIEW_SKILLS)
+    if not reviewer_skills:
+        raise SystemExit("launch_dsh: [hierarchy] reviewer has none of its crosscutting skills")
+    ids = [
+        str(planner_meta["id"]),
+        str(reviewer_meta["id"]),
+        *(lead.preset_id for lead in leads),
+        *(skill.name for skill in skills),
+    ]
+    if len(set(ids)) != len(ids):
+        raise SystemExit("launch_dsh: the hierarchy declares a preset id twice")
+    return HierarchyPlan(
+        planner_id=str(planner_meta["id"]),
+        reviewer_id=str(reviewer_meta["id"]),
+        planner_prompt=planner_prompt,
+        reviewer_prompt=reviewer_prompt,
+        specialist_prompt=specialist_prompt,
+        planner_order=int(planner_meta.get("order", 2)),
+        reviewer_order=int(reviewer_meta.get("order", 90)),
+        max_depth=depth,
+        max_active=max_active,
+        skills=skills,
+        leads=tuple(leads),
+        reviewer_skills=reviewer_skills,
+    )
+
+
+def _capped(text: str, limit: int = PROMPT_DESCRIPTION_MAX) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."
+
+
+def _skill_bullet(skill: SkillMeta) -> str:
+    return f"- `{skill.name}` [{skill.basis}] — {_capped(skill.description)}"
+
+
+def _lead_bullet(lead: LeadGroup) -> str:
+    return (
+        f"- `{lead.preset_id}` — {lead.label}; domains: {', '.join(lead.domains)}; "
+        f"{len(lead.skills)} skills"
+    )
+
+
+def _render_prompt(path: Path, values: dict[str, str], label: str) -> str:
+    text = _read_prompt(path, label)
+    unknown = sorted(set(TOKEN_RE.findall(text)) - set(values))
+    if unknown:
+        raise SystemExit(f"launch_dsh: {path}: unknown placeholder {{{{ {unknown[0]} }}}}")
+    rendered = TOKEN_RE.sub(lambda match: values[match.group(1)], text)
+    remaining = sorted(set(TOKEN_RE.findall(rendered)))
+    if remaining:
+        raise SystemExit(f"launch_dsh: {path}: unresolved placeholder {remaining[0]}")
+    return rendered.rstrip("\n")
+
+
+def _persona_text(text: str) -> dict[str, Any]:
+    return {
+        "id": "persona",
+        "name": "@deepseek-ai/dsh-persona",
+        "config": {"prefix": text, "suffix": ""},
+    }
+
+
+def _compaction_plugins() -> dict[str, Any]:
+    return {
+        "id": "compaction",
+        "name": "cordis:group",
+        "group": True,
+        "isolate": {"compaction": True, "toolResultPruner": True},
+        "config": [
+            {"id": "compaction-basic", "name": "@deepseek-ai/dsh-compaction-basic"},
+            {"id": "command-compact", "name": "@deepseek-ai/dsh-command-compact"},
+            {
+                "id": "tool-result-pruner",
+                "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                "config": {"thresholdChars": 8192, "headChars": 4096, "tailChars": 1024},
+            },
+        ],
+    }
+
+
+def _delegation_plugins(allowed: list[str], default: str, depth: int) -> list[dict[str, Any]]:
+    if not allowed or default not in allowed:
+        raise SystemExit("launch_dsh: a delegation tool needs a default inside its allowlist")
+    return [
+        {
+            "id": "tool-subagent-control",
+            "name": "@deepseek-ai/dsh-tool-subagent-control",
+            "config": {"interrupt": False},
+        },
+        {
+            "id": "tool-subagent",
+            "name": "@deepseek-ai/dsh-tool-subagent",
+            "config": {
+                "provider": "spawn",
+                "toolName": "subagent",
+                "modelSelection": False,
+                "agentPreset": default,
+                "allowedAgentPresets": list(allowed),
+                "maxDepth": depth,
+            },
+        },
+    ]
+
+
+def _agent_skill_root(root: Path) -> Path:
+    return root / ".dsh" / "agent-skills"
+
+
+def _scope_skill_texts(root: Path, names: tuple[str, ...]) -> dict[str, str]:
+    files = export_skills.expected(root, ["dsh"], names, source_root=root)
+    return {path.stem: text for path, text in files.items()}
+
+
+def _agent_skill_scopes(root: Path, plan: HierarchyPlan) -> dict[str, dict[str, str]]:
+    scopes: dict[str, dict[str, str]] = {}
+    for lead in plan.leads:
+        scopes[lead.preset_id] = _scope_skill_texts(
+            root, tuple(skill.name for skill in lead.skills)
+        )
+    for skill in plan.skills:
+        scopes[skill.name] = _scope_skill_texts(root, (skill.name,))
+    scopes[plan.reviewer_id] = _scope_skill_texts(
+        root, tuple(skill.name for skill in plan.reviewer_skills)
+    )
+    return scopes
+
+
+def _write_agent_skill_roots(base: Path, scopes: dict[str, dict[str, str]]) -> int:
+    base.mkdir(parents=True, exist_ok=True)
+    manifest_path = base / ".manifest.json"
+    previous: dict[str, Any] = {}
+    if manifest_path.is_file():
+        try:
+            previous = dict(json.loads(manifest_path.read_text(encoding="utf-8")).get("dirs", {}))
+        except (json.JSONDecodeError, AttributeError, TypeError):
+            previous = {}
+    for preset_id, files in scopes.items():
+        _write_skill_root(base / preset_id, files)
+    for preset_id in previous:
+        if preset_id not in scopes:
+            stale = base / preset_id
+            if stale.is_dir():
+                shutil.rmtree(stale)
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "schema": AGENT_MANIFEST,
+                "dirs": {name: len(files) for name, files in scopes.items()},
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return sum(len(files) for files in scopes.values())
+
+
+def export_agent_skills_for_launch(args: argparse.Namespace, config: dict[str, Any]) -> int:
+    study = _study(config, args.study)
+    if not _hierarchy_active(args, config, study):
+        return 0
+    plan = _hierarchy_plan(args, config)
+    root = Path(args.root).resolve()
+    scopes = _agent_skill_scopes(root, plan)
+    return _write_agent_skill_roots(_agent_skill_root(root), scopes)
+
+
+def agent_skills_report(args: argparse.Namespace, config: dict[str, Any]) -> tuple[str, str]:
+    """A read-only currentness report for the scoped skill trees."""
+    plan = _hierarchy_plan(args, config)
+    root = Path(args.root).resolve()
+    scopes = _agent_skill_scopes(root, plan)
+    base = _agent_skill_root(root)
+    if not base.is_dir():
+        return "warn", f"{base} is not exported yet; a launch writes it"
+    stale: list[str] = []
+    for preset_id, files in scopes.items():
+        out = base / preset_id
+        if not out.is_dir():
+            stale.append(f"missing {out}")
+            continue
+        for name, text in files.items():
+            target = out / f"{name}.md"
+            if not target.is_file():
+                stale.append(f"missing {target}")
+            elif target.read_text(encoding="utf-8") != text:
+                stale.append(f"stale {target}")
+    orphans = sorted(
+        path.name for path in base.iterdir() if path.is_dir() and path.name not in scopes
+    )
+    if stale:
+        return "fail", "; ".join(stale[:5])
+    if orphans:
+        return "warn", f"orphaned scopes: {', '.join(orphans[:5])}"
+    return "ok", f"{len(scopes)} hierarchy skill scopes current"
+
+
+# ---------------------------------------------------------------------------------------
 # the overlay
 
 
@@ -641,14 +1067,11 @@ def _mcp_config(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any])
 
 
 def _persona(prompt: Path) -> dict[str, Any]:
-    return {
-        "id": "persona",
-        "name": "@deepseek-ai/dsh-persona",
-        "config": {"prefix": prompt.read_text(encoding="utf-8").rstrip("\n"), "suffix": ""},
-    }
+    return _persona_text(prompt.read_text(encoding="utf-8").rstrip("\n"))
 
 
-def _role_plugins() -> list[dict[str, Any]]:
+def _role_plugins(skill_config: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    skill = skill_config or {"includeDefaultRoots": True}
     return [
         {
             "id": "agent-instructions",
@@ -658,7 +1081,7 @@ def _role_plugins() -> list[dict[str, Any]]:
         {
             "id": "skill-filesystem",
             "name": "@deepseek-ai/dsh-skill-filesystem",
-            "config": {"includeDefaultRoots": True},
+            "config": skill,
         },
         {
             "id": "tool-skill",
@@ -678,6 +1101,27 @@ def _role_plugins() -> list[dict[str, Any]]:
             "config": {"allowParallelInProgress": True},
         },
     ]
+
+
+def _scope_config(args: argparse.Namespace, preset_id: str) -> dict[str, Any]:
+    root = _agent_skill_root(Path(args.root).resolve())
+    return {
+        "includeDefaultRoots": False,
+        "customSkillDirs": [str(root / preset_id)],
+    }
+
+
+def _preset_plugins(
+    config: dict[str, Any],
+    prompt: str,
+    skill_config: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    plugins = [_persona_text(prompt), *_role_plugins(skill_config)]
+    plugins.insert(1, {"id": "time-context", "name": "@deepseek-ai/dsh-time-context"})
+    if bool((config.get("plan") or {}).get("job_tools", True)):
+        plugins.append({"id": "tool-jobs", "name": "@deepseek-ai/dsh-tool-jobs"})
+    plugins.append(_compaction_plugins())
+    return plugins
 
 
 def _engineer_plugins(
@@ -717,23 +1161,7 @@ def _engineer_plugins(
         plugins.append({"id": "tool-ask-user", "name": "@deepseek-ai/dsh-tool-ask-user"})
     if bool((config.get("plan") or {}).get("job_tools", True)):
         plugins.append({"id": "tool-jobs", "name": "@deepseek-ai/dsh-tool-jobs"})
-    plugins.append(
-        {
-            "id": "compaction",
-            "name": "cordis:group",
-            "group": True,
-            "isolate": {"compaction": True, "toolResultPruner": True},
-            "config": [
-                {"id": "compaction-basic", "name": "@deepseek-ai/dsh-compaction-basic"},
-                {"id": "command-compact", "name": "@deepseek-ai/dsh-command-compact"},
-                {
-                    "id": "tool-result-pruner",
-                    "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
-                    "config": {"thresholdChars": 8192, "headChars": 4096, "tailChars": 1024},
-                },
-            ],
-        }
-    )
+    plugins.append(_compaction_plugins())
     return [_persona(prompt), *plugins]
 
 
@@ -763,6 +1191,127 @@ def _engineer_presets(args: argparse.Namespace, config: dict[str, Any]) -> list[
     return rows
 
 
+def _planner_preset(config: dict[str, Any], plan: HierarchyPlan, mode: str) -> dict[str, Any]:
+    values = {
+        "leads": "\n".join(_lead_bullet(lead) for lead in plan.leads),
+        "reviewer": plan.reviewer_id,
+        "max_agents": str(plan.max_active),
+        "max_depth": str(plan.max_depth),
+    }
+    prompt = _render_prompt(plan.planner_prompt, values, "[presets.planner].prompt")
+    plugins = _preset_plugins(config, prompt)
+    plugins.extend(
+        _delegation_plugins(
+            [*(lead.preset_id for lead in plan.leads), plan.reviewer_id],
+            plan.leads[0].preset_id,
+            plan.max_depth,
+        )
+    )
+    if mode == "web":
+        plugins.append({"id": "tool-ask-user", "name": "@deepseek-ai/dsh-tool-ask-user"})
+    return {
+        "id": f"preset-{plan.planner_id}",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+            "id": plan.planner_id,
+            "order": plan.planner_order,
+            "name": "Planner",
+            "description": "Plan the work, coordinate the group leads and assemble the answer.",
+            "plugins": plugins,
+        },
+    }
+
+
+def _lead_preset(
+    args: argparse.Namespace, config: dict[str, Any], plan: HierarchyPlan, lead: LeadGroup
+) -> dict[str, Any]:
+    values = {
+        "group": lead.label,
+        "domains": ", ".join(lead.domains),
+        "lead": lead.preset_id,
+        "count": str(len(lead.skills)),
+        "skills": "\n".join(_skill_bullet(skill) for skill in lead.skills),
+        "skills_ids": ", ".join(skill.name for skill in lead.skills),
+    }
+    prompt = _render_prompt(lead.prompt, values, f"[hierarchy.groups.{lead.slug}].prompt")
+    plugins = _preset_plugins(config, prompt, _scope_config(args, lead.preset_id))
+    plugins.extend(
+        _delegation_plugins(
+            [skill.name for skill in lead.skills], lead.skills[0].name, plan.max_depth
+        )
+    )
+    return {
+        "id": f"preset-{lead.preset_id}",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+            "id": lead.preset_id,
+            "order": lead.order,
+            "name": lead.label,
+            "description": f"Lead the {lead.label} group.",
+            "plugins": plugins,
+        },
+    }
+
+
+def _specialist_preset(
+    args: argparse.Namespace,
+    config: dict[str, Any],
+    plan: HierarchyPlan,
+    skill: SkillMeta,
+    order: int,
+) -> dict[str, Any]:
+    values = {
+        "skill": skill.name,
+        "domain": skill.domain,
+        "basis": skill.basis,
+        "description": _capped(skill.description),
+    }
+    prompt = _render_prompt(plan.specialist_prompt, values, "[hierarchy].specialist_prompt")
+    return {
+        "id": f"preset-{skill.name}",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+            "id": skill.name,
+            "order": order,
+            "name": skill.name,
+            "description": _capped(skill.description),
+            "plugins": _preset_plugins(config, prompt, _scope_config(args, skill.name)),
+        },
+    }
+
+
+def _reviewer_preset(
+    args: argparse.Namespace, config: dict[str, Any], plan: HierarchyPlan
+) -> dict[str, Any]:
+    values = {"skills": "\n".join(_skill_bullet(skill) for skill in plan.reviewer_skills)}
+    prompt = _render_prompt(plan.reviewer_prompt, values, "[presets.reviewer].prompt")
+    return {
+        "id": f"preset-{plan.reviewer_id}",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+            "id": plan.reviewer_id,
+            "order": plan.reviewer_order,
+            "name": "Reviewer",
+            "description": "Verify units, provenance and claims independently.",
+            "plugins": _preset_plugins(config, prompt, _scope_config(args, plan.reviewer_id)),
+        },
+    }
+
+
+def _hierarchy_presets(
+    args: argparse.Namespace, config: dict[str, Any], plan: HierarchyPlan, mode: str
+) -> list[dict[str, Any]]:
+    start = int(config["hierarchy"].get("specialist_order_start", 1000))
+    rows = [_planner_preset(config, plan, mode)]
+    rows.extend(_lead_preset(args, config, plan, lead) for lead in plan.leads)
+    rows.extend(
+        _specialist_preset(args, config, plan, skill, start + index)
+        for index, skill in enumerate(plan.skills)
+    )
+    rows.append(_reviewer_preset(args, config, plan))
+    return rows
+
+
 def _presets(
     args: argparse.Namespace, config: dict[str, Any], study: dict[str, Any]
 ) -> list[dict[str, Any]]:
@@ -771,6 +1320,8 @@ def _presets(
     root = str(study["root"])
     root_id = str(roles[root]["id"])
     member_ids = [str(roles[slug]["id"]) for slug in slugs if slug != root]
+    if not member_ids:
+        raise SystemExit(f"launch_dsh: [studies] root {root!r} has no member roles")
     rows: list[dict[str, Any]] = []
     for slug in slugs:
         meta = roles.get(slug)
@@ -779,26 +1330,7 @@ def _presets(
         prompt = Path(args.root).resolve() / "agents" / "deepseek" / str(meta["prompt"])
         plugins = [_persona(prompt), *_role_plugins()]
         if str(meta["id"]) == root_id:
-            plugins.extend(
-                [
-                    {
-                        "id": "tool-subagent-control",
-                        "name": "@deepseek-ai/dsh-tool-subagent-control",
-                        "config": {"interrupt": False},
-                    },
-                    {
-                        "id": "tool-subagent",
-                        "name": "@deepseek-ai/dsh-tool-subagent",
-                        "config": {
-                            "provider": "spawn",
-                            "toolName": "subagent",
-                            "modelSelection": False,
-                            "allowedAgentPresets": member_ids,
-                            "maxDepth": 1,
-                        },
-                    },
-                ]
-            )
+            plugins.extend(_delegation_plugins(member_ids, member_ids[0], 1))
             if study.get("root_asks_user") is True:
                 plugins.append({"id": "tool-ask-user", "name": "@deepseek-ai/dsh-tool-ask-user"})
         rows.append(
@@ -822,6 +1354,7 @@ def build_overlay(
     inserts: list[dict[str, Any]] = []
     mode = "headless" if args.headless else "web" if args.web else args.mode
     study = _study(config, args.study)
+    hierarchy = _hierarchy_active(args, config, study)
     provider = ""
     selected = ""
     plugin = tc.root / "agents" / "deepseek" / "plugin" / "index.js"
@@ -938,7 +1471,71 @@ def build_overlay(
             }
         )
 
-    if args.persona == "engineer" and study is None:
+    if hierarchy:
+        hierarchy_plan = _hierarchy_plan(args, config)
+        rows.append(
+            {
+                "id": "agent-team",
+                "config": {
+                    "maxTasks": int(config["harness"]["max_tasks"]),
+                    "defaultEnabled": True,
+                },
+            }
+        )
+        rows.append(
+            {
+                "id": "subagent",
+                "config": {
+                    "maxDepth": hierarchy_plan.max_depth,
+                    "maxActiveSubagents": hierarchy_plan.max_active,
+                },
+            }
+        )
+        # Preset-scoped tools are authoritative in both profiles.
+        for row_id in HOST_PLANE_ROWS:
+            rows.append({"id": row_id, "disabled": True})
+        presets = _hierarchy_presets(args, config, hierarchy_plan, mode)
+        if mode == "web":
+            rows.append(
+                {
+                    "id": "agent-preset-registry",
+                    "config": {"default": hierarchy_plan.planner_id},
+                }
+            )
+            rows.append({"insert": [*presets, *_engineer_presets(args, config)]})
+        else:
+            # Headless composes no preset roster; select the planner at agent/created.
+            preset_root = tc.root / "agents" / "deepseek" / "plugin" / "preset-root.js"
+            rows.append(
+                {
+                    "insert": [
+                        {
+                            "id": "agent-preset-registry",
+                            "name": "@deepseek-ai/dsh-agent-preset-registry",
+                            "config": {"default": hierarchy_plan.planner_id},
+                        },
+                        *presets,
+                        {
+                            "id": "azoth-preset-root",
+                            "name": str(preset_root),
+                            "config": {"preset": hierarchy_plan.planner_id},
+                        },
+                    ]
+                }
+            )
+            rows.append(
+                {
+                    "id": "system-prompt",
+                    "config": {
+                        "personaPrefix": (
+                            "azoth is a chemical-engineering calculation library. The root "
+                            "agent plans and delegates; every number comes from azoth_calc or "
+                            "azoth_intake."
+                        )
+                    },
+                }
+            )
+    elif args.persona == "engineer" and study is None:
         engineer = str(config["presets"]["engineer"]["id"])
         if mode == "web":
             rows.append({"id": "agent-preset-registry", "config": {"default": engineer}})
@@ -1104,11 +1701,22 @@ def skills_report(
     workspace = ensure_workspace(
         Path(args.root), store_home, write=False, workspace=workspace_path(args)
     )
+    summary = f"{len(files)} skills in {workspace.detail}"
+    if _hierarchy_active(args, config, _study(config, args.study)):
+        try:
+            status, detail = agent_skills_report(args, config)
+        except (SystemExit, OSError, KeyError) as exc:
+            return "fail", f"{summary}; {exc}"
+        if status == "fail":
+            return "fail", f"{summary}; {detail}"
+        if status == "warn":
+            return "warn", f"{summary}; {detail}"
+        return "ok", f"{summary}; {detail}"
     if workspace.status == "fail":
         return "fail", f"{len(files)} skills exported, but {workspace.detail}"
     if workspace.status == "warn":
         return "warn", f"{len(files)} skills exported; {workspace.detail}"
-    return "ok", f"{len(files)} skills in {workspace.detail}"
+    return "ok", summary
 
 
 # ---------------------------------------------------------------------------------------
@@ -1361,9 +1969,11 @@ def _probe_plugin(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) 
     if tc.node is None:
         return Check("plugin", "warn", "node not found; plugin not checked")
     guard = plugin / "guard.js"
+    preset_root = plugin / "preset-root.js"
     sources = [index, bridge]
-    if guard.is_file():
-        sources.append(guard)
+    for extra in (guard, preset_root):
+        if extra.is_file():
+            sources.append(extra)
     tests = sorted((plugin / "test").glob("*.test.mjs"))
     if ui.is_dir():
         sources.extend([ui / "index.js", ui / "client.js"])
@@ -1385,7 +1995,8 @@ def _probe_plugin(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) 
     except (OSError, subprocess.TimeoutExpired) as exc:
         return Check("plugin", "fail", str(exc))
     suffix = f", {len(tests)} node tests" if tests else ""
-    detail = f"{index.name}, guard.js{suffix}" if guard.is_file() else f"{index.name}{suffix}"
+    extras = [path.name for path in (guard, preset_root) if path.is_file()]
+    detail = ", ".join([index.name, *extras]) + suffix
     return Check("plugin", "ok", detail)
 
 
@@ -1415,13 +2026,24 @@ def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any
         if missing:
             return Check("preset", "fail", f"missing or empty prompts for {missing}")
         return Check("preset", "ok", f"{len(ids)} presets ({', '.join(ids)})")
+    if _hierarchy_active(args, config, study):
+        try:
+            plan = _hierarchy_plan(args, config)
+        except SystemExit as exc:
+            return Check("preset", "fail", str(exc))
+        return Check(
+            "preset",
+            "ok",
+            f"{plan.planner_id}; {len(plan.leads)} leads; "
+            f"{len(plan.skills)} specialists; {plan.reviewer_id}",
+        )
     if args.persona != "engineer":
         return None
     roles = config.get("presets", {})
     if not isinstance(roles, dict):
         return Check("preset", "fail", "harness.toml's [presets] is not a table")
-    missing: list[str] = []
-    ids: list[str] = []
+    missing = []
+    ids = []
     for slug in ("engineer", "engineer-checker", "engineer-originator"):
         meta = roles.get(slug)
         if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
@@ -1614,6 +2236,12 @@ def _launch(args: argparse.Namespace, config: dict[str, Any]) -> int:
             f"launch_dsh: exported {written} skill(s) to "
             f"{tc.root / '.dsh' / 'skills'} and {tc.dsh_home / 'skills'}"
         )
+    scoped = export_agent_skills_for_launch(args, config)
+    if scoped:
+        print(
+            f"launch_dsh: wrote {scoped} hierarchy skill file(s) to "
+            f"{_agent_skill_root(Path(args.root).resolve())}"
+        )
 
     patch_dir = tc.root / ".dsh" / "patches"
     patch_dir.mkdir(parents=True, exist_ok=True)
@@ -1674,6 +2302,19 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--reasoning-effort", choices=("off", "low", "high", "max"))
     p.add_argument("--persona", choices=("engineer", "software"), default="engineer")
     p.add_argument("--study", default="none")
+    p.add_argument(
+        "--max-agents",
+        type=int,
+        default=None,
+        help="live children in the hierarchy's pool (default from [hierarchy])",
+    )
+    p.add_argument(
+        "--no-team",
+        "--solo",
+        dest="no_team",
+        action="store_true",
+        help="engineer presets instead of the planner hierarchy",
+    )
     p.add_argument("--skills", choices=("full", "hazop", "intake", "none"), default="full")
     p.add_argument("--permission-mode", choices=("read-only", "workspace-write"), default=None)
     p.add_argument(
@@ -1725,7 +2366,20 @@ def main(argv: list[str] | None = None) -> int:
     if not config_path.is_file():
         raise SystemExit(f"launch_dsh: {config_path} does not exist")
     config = tomllib.loads(config_path.read_text(encoding="utf-8"))
-    _study(config, args.study)
+    study = _study(config, args.study)
+    hierarchy = _hierarchy_active(args, config, study)
+    if hierarchy:
+        _hierarchy_plan(args, config)
+        if args.skills != "full":
+            raise SystemExit(
+                "launch_dsh: the agent hierarchy scopes one specialist per catalog skill "
+                "and needs --skills full; pass --no-team for the single-agent engineer"
+            )
+    elif args.max_agents is not None:
+        raise SystemExit(
+            "launch_dsh: --max-agents needs the default hierarchy (not with --study, "
+            "--persona software or --no-team)"
+        )
     if args.skills not in ("full", "none") and args.skills not in config.get("skills", {}):
         raise SystemExit(f"launch_dsh: harness.toml has no [skills.{args.skills}]")
     if args.model is not None and args.provider is None and not args.base_url:

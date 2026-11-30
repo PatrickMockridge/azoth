@@ -14,11 +14,14 @@ The orchestration layer: skills combined into agents, and agents composed into t
   statement is [`docs/src/agentic/orchestration.md`](../docs/src/agentic/orchestration.md):
   a role is a named process, a team its parallel composition.
 
-Three agents run today. **HAZOP** — four roles, chair, process, safety and scribe — over
-the pipeline `guideword → deviation → cause → consequence → safeguard`; its definition
-is [`agents/hazop/README.md`](hazop/README.md). **Intake** — four roles, clerk, reader,
-assessor and auditor — over `source → claim → binding → verdict → request`, checking the
-supplied evidence before a calculation; its definition is
+Four compositions run today. The default is a **planning hierarchy** — a planner root,
+seven group leads, one specialist per catalog skill and a reviewer — whose definition is
+[`agents/hierarchy/README.md`](hierarchy/README.md). **HAZOP** — four roles, chair,
+process, safety and scribe — runs over the pipeline
+`guideword → deviation → cause → consequence → safeguard`; its definition is
+[`agents/hazop/README.md`](hazop/README.md). **Intake** — four roles, clerk, reader,
+assessor and auditor — runs over `source → claim → binding → verdict → request`, checking
+the supplied evidence before a calculation; its definition is
 [`agents/intake/README.md`](intake/README.md). **Engineer** — a paired originator and
 checker over `brief → scope → plan → calculate → challenge → sign`; the checker owns the
 brief's numbered scope and the second signature, and its definition is
@@ -37,10 +40,24 @@ for that path.
    when npm is not the route.
 2. **Check the environment** — `python tools/launch_dsh.py --check` probes the Python
    bridge, the azoth CLI and its flowsheet MCP handshake, the Node plugin and welcome UI,
-   the exported skills, the DSH workspace, the engineering preset, and the model key.
+   the exported skills, the DSH workspace, the planner hierarchy, and the model key.
 3. **Launch** — `python tools/launch_dsh.py web --permission-mode read-only` starts the
    engineering experience; the launcher exports the skills to `.dsh/skills/`, pins the
    checkout as the workspace, loads the demo flowsheet and writes the overlay itself.
+
+## Run the planning hierarchy
+
+```bash
+python tools/launch_dsh.py web --permission-mode read-only
+```
+
+This is the default. The planner maps each question to a group lead; a lead answers a
+one-skill task itself or spawns one specialist per skill. The live pool is
+`--max-agents` (default 64), delegation is two deep, and each specialist sees only its
+own skill. `--no-team` restores the engineer presets, solo by default. The headless
+one-shot mounts the same hierarchy: `preset-root.js` selects the planner at
+`agent/created`, and such a session cannot be resumed. The definition is
+[`agents/hierarchy/README.md`](hierarchy/README.md).
 
 ## Run the HAZOP team
 
