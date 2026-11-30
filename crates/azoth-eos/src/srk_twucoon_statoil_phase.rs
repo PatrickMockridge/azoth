@@ -38,6 +38,7 @@ pub fn srk_twucoon_statoil_phase(
         P,
         x,
         compressed_phase,
+        "x",
         |names| Ok(crate::databank::srk_twucoon_statoil_mixture_of(names, None)?.0),
     )?;
 

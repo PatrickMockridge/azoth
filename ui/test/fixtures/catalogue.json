@@ -897,7 +897,7 @@
         }
       ],
       "provenance": {
-        "python_sha256": "ea47e3bd02c2ecca1ea54237ee39bec00ced3bd5383ce83629d36b761d1d9ab4",
+        "python_sha256": "67b77d7c87f4b3944f475be24b8c9456f4488e17559031d3a13c44efdc09bc1b",
         "rust_sha256": "765bb23d3acafe29ca1fae84a365120acb19fd721d65d03ce13be40db1f558db",
         "spec_sha256": "479d2f03aaaec2f7e9ffc7d9318cd00dc8330d84f870bd3131c93f74a5e452ff",
         "tests_active": 5,
@@ -1020,7 +1020,7 @@
         }
       ],
       "provenance": {
-        "python_sha256": "095f2a82cb7c3c39a9b093951816b0d520db080bee36f828245fae3218bb9903",
+        "python_sha256": "8b4a3d3d3f7325018beb598f3e21fa8099c8140d7d196c536c0ff4bb886f041d",
         "rust_sha256": "feac066521db3e7801976849232ecca3aac858c47367ab026f6a5b7c99ec86e0",
         "spec_sha256": "134664c31f026ea1ecad8047bb68e9100d036f8dbeb6aa40b2ccaae9cbad3bd2",
         "tests_active": 5,
@@ -2009,7 +2009,7 @@
         }
       ],
       "provenance": {
-        "python_sha256": "6f7469e07977e743e3bafc8511b561dd9e84ffaa244ebbae33bc614d892480ff",
+        "python_sha256": "1c2ecef7350200b956c493ffb23294185bf7e894932762965c6fa0ac559cad74",
         "rust_sha256": "1645a9a0ae9441da01e1f86463d85e3e5cbc75abc82915c7c99f333af2cddb0d",
         "spec_sha256": "f0ca71392b82acb5b0ab333c859465029102c01c771c8edd646f7eed24281d08",
         "tests_active": 5,
@@ -2183,6 +2183,7 @@
     {
       "assumptions": [
         "**water only.** The constructor refuses any other component (`IllegalArgumentException`); the id carries the water calculation and no component selector.\n",
+        "**the five coefficients are the class's own calibration, not the cited paper's parameter set.** The class docstring says so: the form follows Palma, Queimada and Coutinho (2017), the coefficients are a new fit.\n",
         "**only the temperature dependence changes.** The water `a0`, `b`, association energy and association volume are the standard SRK-CPA ones; this alpha scales the attraction.\n"
       ],
       "available": true,
@@ -2252,7 +2253,7 @@
       "provenance": {
         "python_sha256": "b5215bfc0c5d14258a6d25e6571c49728bebda65b024614f9986c5c11bd10c61",
         "rust_sha256": "e827aa3f51116403e163f289989959d61731e207f3d4c389ad3dfab117bf79b2",
-        "spec_sha256": "e83dde5dda3dcab9fbe0ead2bc7e66165e06866f4affc207a0a7b0826b8a1808",
+        "spec_sha256": "48cdd583c951d83447820bd1f565097c190d7aa08baa589a02c479fc89b3b03b",
         "tests_active": 6,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -9866,8 +9867,8 @@
         }
       ],
       "provenance": {
-        "python_sha256": "e16ac65303d1d80c1379d208d4c8c826704384e4d3ef1db9a9e003e7edce2a22",
-        "rust_sha256": "c788a6291c2544d414b38a986ea02e16272ee3b446e4f21bc2f240a0e9d26078",
+        "python_sha256": "fc5036dee897c6bd2901712eaf05d0834ad69c8bde97b96f11f13bd753f3802d",
+        "rust_sha256": "bf3ddd4d1df8e0f5fd60e7a38687efac467f7a5b961d297847f2530e0c00cc9c",
         "spec_sha256": "764942336d73f30c7f9adac1c14b5ee32990d2fa7319c5e6e9f01708f83cbc12",
         "tests_active": 5,
         "tests_skipped": 0,

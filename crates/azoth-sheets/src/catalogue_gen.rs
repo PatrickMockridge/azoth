@@ -2324,6 +2324,7 @@ pub static CALCS: &[CalcForm] = &[
         ),
         assumptions: &[
             "**water only.** The constructor refuses any other component (`IllegalArgumentException`); the id carries the water calculation and no component selector.\n",
+            "**the five coefficients are the class's own calibration, not the cited paper's parameter set.** The class docstring says so: the form follows Palma, Queimada and Coutinho (2017), the coefficients are a new fit.\n",
             "**only the temperature dependence changes.** The water `a0`, `b`, association energy and association volume are the standard SRK-CPA ones; this alpha scales the attraction.\n",
         ],
         references: &[

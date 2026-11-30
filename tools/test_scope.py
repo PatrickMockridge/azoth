@@ -614,6 +614,10 @@ SPEC_TREES: tuple[tuple[str, Claim], ...] = (
                     "python tools/gen_sheets.py --check",
                 ),
             ),
+            files=(
+                f"{TESTS}/test_gen_sheets.py",
+                f"{TESTS}/harness/test_cli.py",
+            ),
             generated=True,
         ),
     ),
