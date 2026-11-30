@@ -45,6 +45,51 @@ fn deg_r_to_k(deg_r: f64) -> f64 {
     deg_r * 5.0 / 9.0
 }
 
+/// The class's fixed ten-pair `k0` matrix and its `T1 = slope * Tc_pair` matrix, in
+/// row-major order. The HC pairs use the HC slot's own critical temperature, as
+/// `PhaseBNS` reads `getComponent(4).getTC()`; the others are the class's fixed Rankine
+/// values. A helium slot is zero against every other component.
+fn bip_table(tc: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    let n = tc.len();
+    let mut kij = vec![0.0; n * n];
+    let mut kij_t = vec![0.0; n * n];
+    if n > HYDROCARBON_INDEX {
+        let hc_tc = tc[HYDROCARBON_INDEX];
+        let tcs_pair = [
+            hc_tc,
+            hc_tc,
+            hc_tc,
+            hc_tc,
+            deg_r_to_k(547.416),
+            deg_r_to_k(547.416),
+            deg_r_to_k(547.416),
+            deg_r_to_k(672.12),
+            deg_r_to_k(672.12),
+            deg_r_to_k(227.16),
+        ];
+        for k in 0..PAIRS.len() {
+            let (i, j) = PAIRS[k];
+            if i >= n || j >= n {
+                continue;
+            }
+            kij[i * n + j] = CONSTS[k];
+            kij[j * n + i] = CONSTS[k];
+            let t1 = SLOPES[k] * tcs_pair[k];
+            kij_t[i * n + j] = t1;
+            kij_t[j * n + i] = t1;
+        }
+    }
+    if n > HELIUM_INDEX {
+        for i in 0..HELIUM_INDEX {
+            kij[i * n + HELIUM_INDEX] = 0.0;
+            kij[HELIUM_INDEX * n + i] = 0.0;
+            kij_t[i * n + HELIUM_INDEX] = 0.0;
+            kij_t[HELIUM_INDEX * n + i] = 0.0;
+        }
+    }
+    (kij, kij_t)
+}
+
 /// One BNS phase's state at a temperature, pressure and composition.
 ///
 /// The six vectors are in the class's fixed order; the composition `x` is the mole
@@ -97,44 +142,7 @@ pub fn bns_phase(
         )?);
     }
 
-    let mut kij = vec![0.0; n * n];
-    let mut kij_t = vec![0.0; n * n];
-    if n > HYDROCARBON_INDEX {
-        // The HC pairs use the HC slot's own critical temperature, as PhaseBNS reads
-        // `getComponent(4).getTC()`; the others are the class's fixed Rankine values.
-        let hc_tc = tc[HYDROCARBON_INDEX];
-        let tcs_pair = [
-            hc_tc,
-            hc_tc,
-            hc_tc,
-            hc_tc,
-            deg_r_to_k(547.416),
-            deg_r_to_k(547.416),
-            deg_r_to_k(547.416),
-            deg_r_to_k(672.12),
-            deg_r_to_k(672.12),
-            deg_r_to_k(227.16),
-        ];
-        for k in 0..PAIRS.len() {
-            let (i, j) = PAIRS[k];
-            if i >= n || j >= n {
-                continue;
-            }
-            kij[i * n + j] = CONSTS[k];
-            kij[j * n + i] = CONSTS[k];
-            let t1 = SLOPES[k] * tcs_pair[k];
-            kij_t[i * n + j] = t1;
-            kij_t[j * n + i] = t1;
-        }
-    }
-    if n > HELIUM_INDEX {
-        for i in 0..HELIUM_INDEX {
-            kij[i * n + HELIUM_INDEX] = 0.0;
-            kij[HELIUM_INDEX * n + i] = 0.0;
-            kij_t[i * n + HELIUM_INDEX] = 0.0;
-            kij_t[HELIUM_INDEX * n + i] = 0.0;
-        }
-    }
+    let (kij, kij_t) = bip_table(tc);
 
     let mixture = Mixture::new(components, kij.clone())?.with_mixing_rule(MixingRule::ClassicT2 {
         kij,
@@ -164,4 +172,31 @@ pub fn bns_phase(
         translation: cubic_meters_per_mole(translation),
         warnings: state.warnings,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_table_is_k0_plus_slope_times_pair_tc() {
+        let tc = [304.12, 373.4, 126.2, 26.35, 203.35003149813934];
+        let (kij, kij_t) = bip_table(&tc);
+        let n = tc.len();
+
+        // Pair (0, 1), the class's fixed 547.416 R pair.
+        let t1 = SLOPES[4] * deg_r_to_k(547.416);
+        assert!((kij[0 * n + 1] - CONSTS[4]).abs() < 1.0e-15);
+        assert!((kij_t[0 * n + 1] - t1).abs() < 1.0e-12);
+        assert!(
+            (kij[0 * n + 1] + kij_t[0 * n + 1] / 300.0 - (CONSTS[4] + t1 / 300.0)).abs() < 1.0e-12
+        );
+
+        // Pair (0, 4), the HC pair that reads the HC slot's own Tc.
+        let t1 = SLOPES[0] * tc[HYDROCARBON_INDEX];
+        assert!((kij[0 * n + 4] - CONSTS[0]).abs() < 1.0e-15);
+        assert!((kij_t[0 * n + 4] - t1).abs() < 1.0e-12);
+        assert_eq!(kij[4 * n + 0], kij[0 * n + 4]);
+        assert_eq!(kij_t[4 * n + 0], kij_t[0 * n + 4]);
+    }
 }

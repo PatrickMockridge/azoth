@@ -1,6 +1,7 @@
 //! Spec-driven tests for the `eos.bns_phase` model.
 
 use azoth_core::units::{kelvins, pascals};
+use azoth_eos::association::R as NEQSIM_R;
 use azoth_eos::bns_phase::bns_phase;
 use azoth_test_support as common;
 
@@ -56,6 +57,22 @@ fn every_case_in_the_spec() {
                 &format!("{context} ({name})"),
             );
         }
+        // The translation is the composition-weighted vshift_i * b_i, with
+        // b_i = omega_b_i R Tc_i / Pc_i; it does not depend on the state.
+        let x = case.vector("x").expect("x");
+        let tc = case.vector("tc").expect("tc");
+        let pc = case.vector("pc").expect("pc");
+        let omega_b = case.vector("omega_b").expect("omega_b");
+        let volume_shift = case.vector("volume_shift").expect("volume_shift");
+        let expected_translation: f64 = (0..x.len())
+            .map(|i| x[i] * volume_shift[i] * omega_b[i] * NEQSIM_R * tc[i] / pc[i])
+            .sum();
+        common::assert_close(
+            result.translation.value,
+            expected_translation,
+            1.0e-12,
+            &format!("{context} (translation is sum x vshift b)"),
+        );
         common::assert_consistent(&result, context);
     }
 }

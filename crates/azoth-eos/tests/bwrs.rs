@@ -650,6 +650,23 @@ fn cv_and_cp_match_finite_difference() {
     );
 }
 
+/// The solver's declared stop is a 1e-10 relative pressure residual, not merely a
+/// density close to the oracle's.
+#[test]
+fn solve_density_meets_the_declared_pressure_residual() {
+    let c = methane();
+    for (t, p) in [(300.0, 1.0), (300.0, 5.0), (300.0, 10.0), (250.0, 0.5)] {
+        let b = bp(t, &c.a);
+        let e = be(t, &c.a);
+        let rho = solve_density(t, p, &b, &e, c.gamma());
+        let residual = ((pressure(rho, &b, &e, c.gamma()) - p) / p).abs();
+        assert!(
+            residual <= 1.0e-10,
+            "T {t} K, P {p} MPa: relative pressure residual {residual:e}"
+        );
+    }
+}
+
 /// The density solver recovers the molar density NeqSim's (correct) volume solver reaches
 /// for the same target pressure.
 #[test]
