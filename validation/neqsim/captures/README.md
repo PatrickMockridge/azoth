@@ -1600,6 +1600,24 @@ class's own message, because the port's refusal fields are those messages.
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar RefineryBlendProbe > captures/refinery_blend_probe.tsv
 ```
 
+**The GE gamma probe** runs the modified-NRTL GE phase's `getExcessGibbsEnergy` and then
+reads each component's cached `gamma`: water/ethanol and CO2/water under the Huron-Vidal rule
+with and without `DijT`, and CO2/water under Wong-Sandler. The `getExcessGibbsEnergy` call is
+load-bearing - the cached field is `1.000002` otherwise - and the probe prints the rule's
+`HValpha`/`HVgij`/`HVgijT` entries beside the logarithms.
+
+```bash
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar GeGamma > captures/ge_gamma_probe.tsv
+```
+
+**The UNIFAC-PSRK system probe** flashes `SystemUNIFACpsrk` on methanol/water at 298.15 K and
+1 bar and prints the phase count, each phase's composition and K-values, and the betas. It is
+the oracle for `eos.ge_flash`'s `liquid_model = "unifac_psrk"`.
+
+```bash
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar UnifacPsrkSystemProbe > captures/unifac_psrk_system_probe.tsv
+```
+
 **The refinery linear-blend probe** captures `RefineryLinearBlendOptimizer`'s Commons Math
 `SimplexSolver` answer beside an independent enumeration of every feasible vertex, so the
 capture says whether the selected vertex is the only optimum. Three cases have a unique
