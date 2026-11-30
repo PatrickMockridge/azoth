@@ -101,6 +101,14 @@ Five sections, and the difference between them is the point:
 - [`characterization.lumping`](./characterization/lumping.md) — A cut table grouped into equal-mass lumps
 - [`characterization.oil_assay_derivation`](./characterization/oil_assay_derivation.md) — An assay's cuts derived to molar masses and moles, one component each
 - [`characterization.pedersen_plus_split`](./characterization/pedersen_plus_split.md) — A plus fraction split into carbon-number cuts, by Pedersen's two Newton solves
+- [`characterization.refinery_assay_blend`](./characterization/refinery_assay_blend.md) — A refinery mass blend's ideal-volume gravity and linear qualities
+- [`characterization.refinery_binary_blend_envelope`](./characterization/refinery_binary_blend_envelope.md) — The feasible mass-fraction interval of a quality-constrained binary blend
+- [`characterization.refinery_binary_blend_plan`](./characterization/refinery_binary_blend_plan.md) — A point or a minimum-cost endpoint of a binary blend envelope
+- [`characterization.refinery_blend_batch`](./characterization/refinery_blend_batch.md) — A normalized refinery recipe scaled to a batch receipt
+- [`characterization.refinery_blend_source_ledger`](./characterization/refinery_blend_source_ledger.md) — A batch's source receipts under caller labels
+- [`characterization.refinery_linear_blend_optimizer`](./characterization/refinery_linear_blend_optimizer.md) — The minimum-cost refinery blend under quality constraints
+- [`characterization.refinery_viscosity_binary_target`](./characterization/refinery_viscosity_binary_target.md) — The unique binary mass blend that reaches a target viscosity
+- [`characterization.refinery_viscosity_blend`](./characterization/refinery_viscosity_blend.md) — A refinery mass blend's Refutas kinematic viscosity
 - [`characterization.set_heavy_tbp_to_plus`](./characterization/set_heavy_tbp_to_plus.md) — The TBP row a fluid's plus end begins at, chosen by the carbon number in its name
 - [`characterization.tbp_closure`](./characterization/tbp_closure.md) — TBP cut molar mass from its normal boiling point and specific gravity
 - [`characterization.tbp_cut_boundaries`](./characterization/tbp_cut_boundaries.md) — A cumulative TBP curve cut into an assay, one row per interval

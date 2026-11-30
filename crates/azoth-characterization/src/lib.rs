@@ -26,6 +26,15 @@ pub mod lumping;
 pub mod model_gen;
 pub mod oil_assay_derivation;
 pub mod pedersen_plus_split;
+mod refinery;
+pub mod refinery_assay_blend;
+pub mod refinery_binary_blend_envelope;
+pub mod refinery_binary_blend_plan;
+pub mod refinery_blend_batch;
+pub mod refinery_blend_source_ledger;
+pub mod refinery_linear_blend_optimizer;
+pub mod refinery_viscosity_binary_target;
+pub mod refinery_viscosity_blend;
 pub mod results;
 pub mod set_heavy_tbp_to_plus;
 pub mod spec_gen;
@@ -55,13 +64,27 @@ pub use delumping::{Lump, delumping};
 pub use lumping::lumping;
 pub use oil_assay_derivation::{AssayCutDerivation, oil_assay_derivation};
 pub use pedersen_plus_split::pedersen_plus_split;
+pub use refinery_assay_blend::{RefineryBlendSource, refinery_assay_blend};
+pub use refinery_binary_blend_envelope::refinery_binary_blend_envelope;
+pub use refinery_binary_blend_plan::refinery_binary_blend_plan;
+pub use refinery_blend_batch::{RefineryBatchSource, refinery_blend_batch};
+pub use refinery_blend_source_ledger::{RefineryLedgerSource, refinery_blend_source_ledger};
+pub use refinery_linear_blend_optimizer::{
+    RefineryOptimizerSource, refinery_linear_blend_optimizer,
+};
+pub use refinery_viscosity_binary_target::refinery_viscosity_binary_target;
+pub use refinery_viscosity_blend::{RefineryViscositySource, refinery_viscosity_blend};
 pub use results::{
     AssayMassFractionsResult, CharacterisePlusFractionResult, CharacterizeToCommonSlateResult,
     CharacterizeToReferenceResult, CombineReservoirFluidsResult, DelumpingResult, LumpingResult,
-    OilAssayDerivationResult, PedersenPlusSplitResult, SetHeavyTbpToPlusResult, SubFraction,
-    TbpClosureResult, TbpCutBoundariesResult, TbpCutPropertiesResult, TbpDensityResult,
-    TbpFractionComponentResult, TbpGroupingResult, TransferBinaryInteractionParametersResult,
-    WhitsonGammaSplitResult,
+    OilAssayDerivationResult, PedersenPlusSplitResult, RefineryAssayBlendResult,
+    RefineryBatchSourceReceipt, RefineryBinaryBlendEnvelopeResult, RefineryBinaryBlendPlanResult,
+    RefineryBlendBatchResult, RefineryBlendSourceLedgerResult, RefineryLedgerReceipt,
+    RefineryLinearBlendOptimizerResult, RefinerySourceBlendingNumber,
+    RefineryViscosityBinaryTargetResult, RefineryViscosityBlendResult, SetHeavyTbpToPlusResult,
+    SubFraction, TbpClosureResult, TbpCutBoundariesResult, TbpCutPropertiesResult,
+    TbpDensityResult, TbpFractionComponentResult, TbpGroupingResult,
+    TransferBinaryInteractionParametersResult, WhitsonGammaSplitResult,
 };
 pub use set_heavy_tbp_to_plus::set_heavy_tbp_to_plus;
 pub use tbp_closure::{TbpClosureKind, tbp_closure};

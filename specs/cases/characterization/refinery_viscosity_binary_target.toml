@@ -1,0 +1,31 @@
+model = "characterization.refinery_viscosity_binary_target"
+
+[[cases]]
+id = "inside_the_interval"
+tolerance = 1.0e-12
+source = "A 5 cSt target between 2 and 20 cSt sources at 40 degC, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`viscosity_binary_target`). The target is exact in the Refutas number, so the reconstructed viscosity is 5 cSt to roundoff.\n"
+[cases.inputs]
+first_kinematic_viscosity = 2.0e-06
+second_kinematic_viscosity = 2.0e-05
+target_kinematic_viscosity = 5.0e-06
+temperature = 313.15
+[cases.expected]
+first_source_mass_fraction = 0.50517722005353400
+second_source_mass_fraction = 0.49482277994646595
+viscosity_blending_number = 19.173570907799643
+kinematic_viscosity = 5.0e-06
+
+[[cases]]
+id = "at_the_first_source"
+tolerance = 1.0e-12
+source = "The target at the first source's own viscosity, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`viscosity_binary_target_at_first_source`): the first fraction is one and the second is zero.\n"
+[cases.inputs]
+first_kinematic_viscosity = 2.0e-06
+second_kinematic_viscosity = 2.0e-05
+target_kinematic_viscosity = 2.0e-06
+temperature = 313.15
+[cases.expected]
+first_source_mass_fraction = 1.0
+second_source_mass_fraction = 0.0
+viscosity_blending_number = 11.399236357157807
+kinematic_viscosity = 2.0e-06

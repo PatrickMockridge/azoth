@@ -35,7 +35,8 @@ use crate::record_outputs_gen::{
     PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
     PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult, PyProcessCostFlag,
     PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint, PyPulsationModeResult,
-    PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation, PyRegisterFinding,
+    PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation, PyRefineryBatchSourceReceipt,
+    PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber, PyRegisterFinding,
     PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
     PyRemediationOptionRow, PyReviewAssessment, PyReviewCoverage, PyReviewVerdict,
     PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem, PySafeChartMissingDevice,
@@ -69,6 +70,12 @@ pub struct PyAssayMassFractionsResult {
     /// The assay's bulk density, `1 / sum(w_i / rho_i)`, present only when a density is supplied for every cut.
     #[pyo3(get)]
     pub bulk_density: Option<PyQty>,
+    /// The assay's bulk total-sulfur mass fraction, `sum(w_i S_i)` over the positive-yield cuts, present only when every such cut states sulfur.
+    #[pyo3(get)]
+    pub bulk_sulfur_mass_fraction: Option<f64>,
+    /// The assay's bulk total-nitrogen mass fraction, `sum(w_i N_i)`, on the same rule as sulfur.
+    #[pyo3(get)]
+    pub bulk_nitrogen_mass_fraction: Option<f64>,
     /// Caveats, deduplicated.
     #[pyo3(get)]
     pub warnings: Vec<PyWarning>,
@@ -78,10 +85,12 @@ pub struct PyAssayMassFractionsResult {
 impl PyAssayMassFractionsResult {
     fn __repr__(&self) -> String {
         format!(
-            "AssayMassFractionsResult(mass_fraction={:?}, total_declared_fraction={:?}, bulk_density={:?}, {} warning(s))",
+            "AssayMassFractionsResult(mass_fraction={:?}, total_declared_fraction={:?}, bulk_density={:?}, bulk_sulfur_mass_fraction={:?}, bulk_nitrogen_mass_fraction={:?}, {} warning(s))",
             self.mass_fraction,
             self.total_declared_fraction,
             self.bulk_density,
+            self.bulk_sulfur_mass_fraction,
+            self.bulk_nitrogen_mass_fraction,
             self.warnings.len()
         )
     }
@@ -98,6 +107,8 @@ impl From<&azoth_characterization::results::AssayMassFractionsResult>
                 magnitude_si: v.value,
                 unit: "kg/m**3".to_string(),
             }),
+            bulk_sulfur_mass_fraction: r.bulk_sulfur_mass_fraction,
+            bulk_nitrogen_mass_fraction: r.bulk_nitrogen_mass_fraction,
             warnings: transport(&r.warnings),
         }
     }
@@ -614,6 +625,597 @@ impl From<&azoth_characterization::results::PedersenPlusSplitResult> for PyPeder
             z_slope: r.z_slope,
             density_intercept: r.density_intercept,
             density_slope: r.density_slope,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_assay_blend`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryAssayBlendResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryAssayBlendResult {
+    /// Each source's normalised mass fraction, which sums to one.
+    #[pyo3(get)]
+    pub mass_fraction: Vec<f64>,
+    /// The ideal-additive-volume blend specific gravity.
+    #[pyo3(get)]
+    pub specific_gravity: f64,
+    /// The blend API gravity, `141.5/SG - 131.5`, unclamped.
+    #[pyo3(get)]
+    pub api_gravity: f64,
+    /// The blend density at 60 degrees Fahrenheit, `SG * 999.016`.
+    #[pyo3(get)]
+    pub density: PyQty,
+    /// Whether every positive-mass source stated sulfur and nitrogen.
+    #[pyo3(get)]
+    pub qualities_available: bool,
+    /// The blend total-sulfur mass fraction, present only when the qualities are answerable.
+    #[pyo3(get)]
+    pub sulfur_mass_fraction: Option<f64>,
+    /// The blend total-nitrogen mass fraction, present only when the qualities are answerable.
+    #[pyo3(get)]
+    pub nitrogen_mass_fraction: Option<f64>,
+    /// The blend total sulfur in mass percent.
+    #[pyo3(get)]
+    pub sulfur_mass_percent: Option<f64>,
+    /// The blend total nitrogen in mass percent.
+    #[pyo3(get)]
+    pub nitrogen_mass_percent: Option<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryAssayBlendResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryAssayBlendResult(mass_fraction={:?}, specific_gravity={:?}, api_gravity={:?}, density={:?}, qualities_available={:?}, sulfur_mass_fraction={:?}, nitrogen_mass_fraction={:?}, sulfur_mass_percent={:?}, nitrogen_mass_percent={:?}, {} warning(s))",
+            self.mass_fraction,
+            self.specific_gravity,
+            self.api_gravity,
+            self.density,
+            self.qualities_available,
+            self.sulfur_mass_fraction,
+            self.nitrogen_mass_fraction,
+            self.sulfur_mass_percent,
+            self.nitrogen_mass_percent,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryAssayBlendResult>
+    for PyRefineryAssayBlendResult
+{
+    fn from(r: &azoth_characterization::results::RefineryAssayBlendResult) -> Self {
+        Self {
+            mass_fraction: r.mass_fraction.clone(),
+            specific_gravity: r.specific_gravity,
+            api_gravity: r.api_gravity,
+            density: PyQty {
+                magnitude_si: r.density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            qualities_available: r.qualities_available,
+            sulfur_mass_fraction: r.sulfur_mass_fraction,
+            nitrogen_mass_fraction: r.nitrogen_mass_fraction,
+            sulfur_mass_percent: r.sulfur_mass_percent,
+            nitrogen_mass_percent: r.nitrogen_mass_percent,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_binary_blend_envelope`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryBinaryBlendEnvelopeResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryBinaryBlendEnvelopeResult {
+    /// The inclusive minimum first-source mass fraction of the feasible interval.
+    #[pyo3(get)]
+    pub minimum_first_source_mass_fraction: f64,
+    /// The inclusive maximum first-source mass fraction of the feasible interval.
+    #[pyo3(get)]
+    pub maximum_first_source_mass_fraction: f64,
+    /// The common viscosity temperature, returned unchanged.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryBinaryBlendEnvelopeResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryBinaryBlendEnvelopeResult(minimum_first_source_mass_fraction={:?}, maximum_first_source_mass_fraction={:?}, temperature={:?}, {} warning(s))",
+            self.minimum_first_source_mass_fraction,
+            self.maximum_first_source_mass_fraction,
+            self.temperature,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryBinaryBlendEnvelopeResult>
+    for PyRefineryBinaryBlendEnvelopeResult
+{
+    fn from(r: &azoth_characterization::results::RefineryBinaryBlendEnvelopeResult) -> Self {
+        Self {
+            minimum_first_source_mass_fraction: r.minimum_first_source_mass_fraction,
+            maximum_first_source_mass_fraction: r.maximum_first_source_mass_fraction,
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_binary_blend_plan`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryBinaryBlendPlanResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryBinaryBlendPlanResult {
+    /// The selected first-source mass fraction.
+    #[pyo3(get)]
+    pub first_source_mass_fraction: f64,
+    /// The second source's mass fraction, `1 - w1`.
+    #[pyo3(get)]
+    pub second_source_mass_fraction: f64,
+    /// The plan's ideal-volume blend specific gravity.
+    #[pyo3(get)]
+    pub specific_gravity: f64,
+    /// The plan's blend API gravity.
+    #[pyo3(get)]
+    pub api_gravity: f64,
+    /// The plan's blend sulfur mass fraction.
+    #[pyo3(get)]
+    pub sulfur_mass_fraction: f64,
+    /// The plan's blend nitrogen mass fraction.
+    #[pyo3(get)]
+    pub nitrogen_mass_fraction: f64,
+    /// The plan's Refutas blend viscosity.
+    #[pyo3(get)]
+    pub kinematic_viscosity: PyQty,
+    /// Whether the plan came from the minimum-cost mode.
+    #[pyo3(get)]
+    pub has_unit_cost: bool,
+    /// The plan's unit cost, present only in the minimum-cost mode.
+    #[pyo3(get)]
+    pub unit_cost_per_mass: Option<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryBinaryBlendPlanResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryBinaryBlendPlanResult(first_source_mass_fraction={:?}, second_source_mass_fraction={:?}, specific_gravity={:?}, api_gravity={:?}, sulfur_mass_fraction={:?}, nitrogen_mass_fraction={:?}, kinematic_viscosity={:?}, has_unit_cost={:?}, unit_cost_per_mass={:?}, {} warning(s))",
+            self.first_source_mass_fraction,
+            self.second_source_mass_fraction,
+            self.specific_gravity,
+            self.api_gravity,
+            self.sulfur_mass_fraction,
+            self.nitrogen_mass_fraction,
+            self.kinematic_viscosity,
+            self.has_unit_cost,
+            self.unit_cost_per_mass,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryBinaryBlendPlanResult>
+    for PyRefineryBinaryBlendPlanResult
+{
+    fn from(r: &azoth_characterization::results::RefineryBinaryBlendPlanResult) -> Self {
+        Self {
+            first_source_mass_fraction: r.first_source_mass_fraction,
+            second_source_mass_fraction: r.second_source_mass_fraction,
+            specific_gravity: r.specific_gravity,
+            api_gravity: r.api_gravity,
+            sulfur_mass_fraction: r.sulfur_mass_fraction,
+            nitrogen_mass_fraction: r.nitrogen_mass_fraction,
+            kinematic_viscosity: PyQty {
+                magnitude_si: r.kinematic_viscosity.value,
+                unit: "m**2/s".to_string(),
+            },
+            has_unit_cost: r.has_unit_cost,
+            unit_cost_per_mass: r.unit_cost_per_mass,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_blend_batch`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryBlendBatchResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryBlendBatchResult {
+    /// One receipt per source, in caller order.
+    #[pyo3(get)]
+    pub sources: Vec<PyRefineryBatchSourceReceipt>,
+    /// The batch's total ideal additive volume at 60 degF.
+    #[pyo3(get)]
+    pub total_additive_volume: PyQty,
+    /// The batch's ideal-additive-volume specific gravity.
+    #[pyo3(get)]
+    pub specific_gravity: f64,
+    /// Whether the batch carries optimizer cost evidence.
+    #[pyo3(get)]
+    pub has_cost: bool,
+    /// The stated unit cost, present only when the receipt is costed.
+    #[pyo3(get)]
+    pub unit_cost_per_mass: Option<f64>,
+    /// The batch's total cost in the same currency, present only when the receipt is costed.
+    #[pyo3(get)]
+    pub total_cost: Option<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryBlendBatchResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryBlendBatchResult(sources={:?}, total_additive_volume={:?}, specific_gravity={:?}, has_cost={:?}, unit_cost_per_mass={:?}, total_cost={:?}, {} warning(s))",
+            self.sources,
+            self.total_additive_volume,
+            self.specific_gravity,
+            self.has_cost,
+            self.unit_cost_per_mass,
+            self.total_cost,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryBlendBatchResult>
+    for PyRefineryBlendBatchResult
+{
+    fn from(r: &azoth_characterization::results::RefineryBlendBatchResult) -> Self {
+        Self {
+            sources: r
+                .sources
+                .iter()
+                .map(PyRefineryBatchSourceReceipt::from)
+                .collect(),
+            total_additive_volume: PyQty {
+                magnitude_si: r.total_additive_volume.value,
+                unit: "m**3".to_string(),
+            },
+            specific_gravity: r.specific_gravity,
+            has_cost: r.has_cost,
+            unit_cost_per_mass: r.unit_cost_per_mass,
+            total_cost: r.total_cost,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_blend_source_ledger`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryBlendSourceLedgerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryBlendSourceLedgerResult {
+    /// One receipt per source, in batch order, addressable by its identifier.
+    #[pyo3(get)]
+    pub receipts: Vec<PyRefineryLedgerReceipt>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryBlendSourceLedgerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryBlendSourceLedgerResult(receipts={:?}, {} warning(s))",
+            self.receipts,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryBlendSourceLedgerResult>
+    for PyRefineryBlendSourceLedgerResult
+{
+    fn from(r: &azoth_characterization::results::RefineryBlendSourceLedgerResult) -> Self {
+        Self {
+            receipts: r
+                .receipts
+                .iter()
+                .map(PyRefineryLedgerReceipt::from)
+                .collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_linear_blend_optimizer`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryLinearBlendOptimizerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryLinearBlendOptimizerResult {
+    /// The selected source mass fractions, which sum to one.
+    #[pyo3(get)]
+    pub source_mass_fraction: Vec<f64>,
+    /// The recipe's ideal-additive-volume specific gravity.
+    #[pyo3(get)]
+    pub specific_gravity: f64,
+    /// The recipe's blend API gravity.
+    #[pyo3(get)]
+    pub api_gravity: f64,
+    /// The recipe's blend sulfur mass fraction.
+    #[pyo3(get)]
+    pub sulfur_mass_fraction: f64,
+    /// The recipe's blend nitrogen mass fraction.
+    #[pyo3(get)]
+    pub nitrogen_mass_fraction: f64,
+    /// The recipe's Refutas blend viscosity.
+    #[pyo3(get)]
+    pub kinematic_viscosity: PyQty,
+    /// The recipe's unit cost in the caller's currency per mass unit.
+    #[pyo3(get)]
+    pub unit_cost_per_mass: f64,
+    /// Whether exactly one feasible vertex attains the minimum objective. A false value means the fractions are one optimum on a face, not the unique answer.
+    #[pyo3(get)]
+    pub unique_optimum: bool,
+    /// The common viscosity temperature, returned unchanged.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// The realised API gravity minus its lower bound, clamped at zero.
+    #[pyo3(get)]
+    pub api_lower_margin: f64,
+    /// The upper API bound minus the realised gravity, clamped at zero.
+    #[pyo3(get)]
+    pub api_upper_margin: f64,
+    /// The sulfur upper bound minus the realised fraction, clamped at zero.
+    #[pyo3(get)]
+    pub sulfur_margin: f64,
+    /// The nitrogen upper bound minus the realised fraction, clamped at zero.
+    #[pyo3(get)]
+    pub nitrogen_margin: f64,
+    /// The realised viscosity minus its lower bound, clamped at zero.
+    #[pyo3(get)]
+    pub viscosity_lower_margin: PyQty,
+    /// The upper viscosity bound minus the realised viscosity, clamped at zero.
+    #[pyo3(get)]
+    pub viscosity_upper_margin: PyQty,
+    /// Whether the minimum API constraint is active within solver tolerance.
+    #[pyo3(get)]
+    pub is_minimum_api_binding: bool,
+    /// Whether the maximum API constraint is active within solver tolerance.
+    #[pyo3(get)]
+    pub is_maximum_api_binding: bool,
+    /// Whether the sulfur constraint is active within solver tolerance.
+    #[pyo3(get)]
+    pub is_sulfur_binding: bool,
+    /// Whether the nitrogen constraint is active within solver tolerance.
+    #[pyo3(get)]
+    pub is_nitrogen_binding: bool,
+    /// Whether the minimum viscosity constraint is active within solver tolerance.
+    #[pyo3(get)]
+    pub is_minimum_viscosity_binding: bool,
+    /// Whether the maximum viscosity constraint is active within solver tolerance.
+    #[pyo3(get)]
+    pub is_maximum_viscosity_binding: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryLinearBlendOptimizerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryLinearBlendOptimizerResult(source_mass_fraction={:?}, specific_gravity={:?}, api_gravity={:?}, sulfur_mass_fraction={:?}, nitrogen_mass_fraction={:?}, kinematic_viscosity={:?}, unit_cost_per_mass={:?}, unique_optimum={:?}, temperature={:?}, api_lower_margin={:?}, api_upper_margin={:?}, sulfur_margin={:?}, nitrogen_margin={:?}, viscosity_lower_margin={:?}, viscosity_upper_margin={:?}, is_minimum_api_binding={:?}, is_maximum_api_binding={:?}, is_sulfur_binding={:?}, is_nitrogen_binding={:?}, is_minimum_viscosity_binding={:?}, is_maximum_viscosity_binding={:?}, {} warning(s))",
+            self.source_mass_fraction,
+            self.specific_gravity,
+            self.api_gravity,
+            self.sulfur_mass_fraction,
+            self.nitrogen_mass_fraction,
+            self.kinematic_viscosity,
+            self.unit_cost_per_mass,
+            self.unique_optimum,
+            self.temperature,
+            self.api_lower_margin,
+            self.api_upper_margin,
+            self.sulfur_margin,
+            self.nitrogen_margin,
+            self.viscosity_lower_margin,
+            self.viscosity_upper_margin,
+            self.is_minimum_api_binding,
+            self.is_maximum_api_binding,
+            self.is_sulfur_binding,
+            self.is_nitrogen_binding,
+            self.is_minimum_viscosity_binding,
+            self.is_maximum_viscosity_binding,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryLinearBlendOptimizerResult>
+    for PyRefineryLinearBlendOptimizerResult
+{
+    fn from(r: &azoth_characterization::results::RefineryLinearBlendOptimizerResult) -> Self {
+        Self {
+            source_mass_fraction: r.source_mass_fraction.clone(),
+            specific_gravity: r.specific_gravity,
+            api_gravity: r.api_gravity,
+            sulfur_mass_fraction: r.sulfur_mass_fraction,
+            nitrogen_mass_fraction: r.nitrogen_mass_fraction,
+            kinematic_viscosity: PyQty {
+                magnitude_si: r.kinematic_viscosity.value,
+                unit: "m**2/s".to_string(),
+            },
+            unit_cost_per_mass: r.unit_cost_per_mass,
+            unique_optimum: r.unique_optimum,
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            api_lower_margin: r.api_lower_margin,
+            api_upper_margin: r.api_upper_margin,
+            sulfur_margin: r.sulfur_margin,
+            nitrogen_margin: r.nitrogen_margin,
+            viscosity_lower_margin: PyQty {
+                magnitude_si: r.viscosity_lower_margin.value,
+                unit: "m**2/s".to_string(),
+            },
+            viscosity_upper_margin: PyQty {
+                magnitude_si: r.viscosity_upper_margin.value,
+                unit: "m**2/s".to_string(),
+            },
+            is_minimum_api_binding: r.is_minimum_api_binding,
+            is_maximum_api_binding: r.is_maximum_api_binding,
+            is_sulfur_binding: r.is_sulfur_binding,
+            is_nitrogen_binding: r.is_nitrogen_binding,
+            is_minimum_viscosity_binding: r.is_minimum_viscosity_binding,
+            is_maximum_viscosity_binding: r.is_maximum_viscosity_binding,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_viscosity_binary_target`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryViscosityBinaryTargetResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryViscosityBinaryTargetResult {
+    /// The first source's mass fraction.
+    #[pyo3(get)]
+    pub first_source_mass_fraction: f64,
+    /// The second source's mass fraction, `1 - w1`.
+    #[pyo3(get)]
+    pub second_source_mass_fraction: f64,
+    /// The blend Refutas number, which the target pins exactly.
+    #[pyo3(get)]
+    pub viscosity_blending_number: f64,
+    /// The reconstructed blend viscosity, by the analytic inverse.
+    #[pyo3(get)]
+    pub kinematic_viscosity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryViscosityBinaryTargetResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryViscosityBinaryTargetResult(first_source_mass_fraction={:?}, second_source_mass_fraction={:?}, viscosity_blending_number={:?}, kinematic_viscosity={:?}, {} warning(s))",
+            self.first_source_mass_fraction,
+            self.second_source_mass_fraction,
+            self.viscosity_blending_number,
+            self.kinematic_viscosity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryViscosityBinaryTargetResult>
+    for PyRefineryViscosityBinaryTargetResult
+{
+    fn from(r: &azoth_characterization::results::RefineryViscosityBinaryTargetResult) -> Self {
+        Self {
+            first_source_mass_fraction: r.first_source_mass_fraction,
+            second_source_mass_fraction: r.second_source_mass_fraction,
+            viscosity_blending_number: r.viscosity_blending_number,
+            kinematic_viscosity: PyQty {
+                magnitude_si: r.kinematic_viscosity.value,
+                unit: "m**2/s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.refinery_viscosity_blend`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefineryViscosityBlendResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefineryViscosityBlendResult {
+    /// Each source's normalised mass fraction.
+    #[pyo3(get)]
+    pub mass_fraction: Vec<f64>,
+    /// The source blending numbers, in caller order. A zero-mass source has none.
+    #[pyo3(get)]
+    pub source_blending_numbers: Vec<PyRefinerySourceBlendingNumber>,
+    /// The mass-weighted blend number, clamped to the contributing sources' interval.
+    #[pyo3(get)]
+    pub viscosity_blending_number: f64,
+    /// The blend kinematic viscosity at the common temperature, by the analytic inverse.
+    #[pyo3(get)]
+    pub kinematic_viscosity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefineryViscosityBlendResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefineryViscosityBlendResult(mass_fraction={:?}, source_blending_numbers={:?}, viscosity_blending_number={:?}, kinematic_viscosity={:?}, {} warning(s))",
+            self.mass_fraction,
+            self.source_blending_numbers,
+            self.viscosity_blending_number,
+            self.kinematic_viscosity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::RefineryViscosityBlendResult>
+    for PyRefineryViscosityBlendResult
+{
+    fn from(r: &azoth_characterization::results::RefineryViscosityBlendResult) -> Self {
+        Self {
+            mass_fraction: r.mass_fraction.clone(),
+            source_blending_numbers: r
+                .source_blending_numbers
+                .iter()
+                .map(PyRefinerySourceBlendingNumber::from)
+                .collect(),
+            viscosity_blending_number: r.viscosity_blending_number,
+            kinematic_viscosity: PyQty {
+                magnitude_si: r.kinematic_viscosity.value,
+                unit: "m**2/s".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }

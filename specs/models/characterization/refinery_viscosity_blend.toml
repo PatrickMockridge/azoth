@@ -1,0 +1,78 @@
+id = "characterization.refinery_viscosity_blend"
+name = "A refinery mass blend's Refutas kinematic viscosity"
+kind = "direct"
+assumptions = [
+    "**the Refutas transform is `14.534 ln ln(nu + 0.8) + 10.975` with `nu` in cSt**, and only a viscosity strictly above `0.2` cSt is in the domain.\n",
+    "**the kernel takes SI**, m2/s, and converts once; a value at or below `2e-7` m2/s is the class's own `0.2` cSt boundary and is refused.\n",
+    "**the blend number is the mass-weighted mean over the contributing sources**, then clamped to the contributors' own interval. The clamp absorbs the summation roundoff that would cross a source bound.\n",
+    "**a zero-mass source's viscosity is never read**, and its blending number is absent rather than `NaN`, the class's own sentinel.\n",
+    "**the temperature is bookkeeping.** Every source's viscosity must be resolved at it; the correlation never applies it.\n",
+    "**the inverse is `exp(exp((N - 10.975)/14.534)) - 0.8` cSt**, and a result not finite or not strictly above `0.2` cSt is refused.\n",
+    "**it is an empirical screening blend**, not a measured mixture viscosity: no temperature correction, shear dependence or blend interaction.\n",
+]
+references = [
+    "Refutas, as published and as NeqSim implements it. NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryViscosityBlend.java` is the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - the transform, the inverse, a mass blend with a zero-mass source, and the equal-viscosity clamp, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryViscosityBlend`"
+edition = "Its constructor's validation and mixing, the two static Refutas methods, and `fromMassBasis`.\n"
+
+[source.neqsim]
+class = "RefineryViscosityBlend"
+members = [
+    "RefineryViscosityBlend.fromMassBasis",
+    "RefineryViscosityBlend.calculateViscosityBlendingNumber",
+    "RefineryViscosityBlend.calculateKinematicViscosityCSt",
+    "RefineryViscosityBlend.getSourceViscosityBlendingNumbers",
+    "RefineryViscosityBlend.getViscosityBlendingNumber",
+    "RefineryViscosityBlend.getKinematicViscosityCSt",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.sources]
+type = "record_list"
+row_type = "RefineryViscositySource"
+description = "The sources, in caller order. Each is a mass and its kinematic viscosity at the common temperature.\n"
+[inputs.sources.fields.mass]
+unit = "kg"
+description = "The source mass, normalised by the total. A zero-mass source's viscosity is never read.\n"
+[inputs.sources.fields.kinematic_viscosity]
+unit = "m**2/s"
+optional = true
+description = "The source's kinematic viscosity at `temperature`. A positive-mass source must state one strictly above `2e-7` m2/s.\n"
+[inputs.temperature]
+unit = "K"
+description = "The common temperature at which every source viscosity is resolved. It is returned and never used in the correlation.\n"
+[outputs]
+[outputs.mass_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "one per source, in caller order"
+description = "Each source's normalised mass fraction.\n"
+[outputs.source_blending_numbers]
+type = "record_list"
+description = "The source blending numbers, in caller order. A zero-mass source has none.\n"
+[outputs.source_blending_numbers.fields.source_index]
+unit = "dimensionless"
+description = "The zero-based source index.\n"
+[outputs.source_blending_numbers.fields.blending_number]
+unit = "dimensionless"
+optional = true
+description = "The source's Refutas viscosity blending number, absent for a zero-mass source.\n"
+[outputs.viscosity_blending_number]
+unit = "dimensionless"
+description = "The mass-weighted blend number, clamped to the contributing sources' interval.\n"
+[outputs.kinematic_viscosity]
+unit = "m**2/s"
+description = "The blend kinematic viscosity at the common temperature, by the analytic inverse.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryViscosityBlend"
+
+[implementations]
+python = "azoth.characterization.refinery_viscosity_blend"
+rust = "azoth_characterization::refinery_viscosity_blend"

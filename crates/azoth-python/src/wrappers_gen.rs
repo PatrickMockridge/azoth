@@ -13,8 +13,8 @@ use azoth_core::units::{
     joules_per_mole, joules_per_mole_kelvin, kelvin_intervals, kelvins, kilograms,
     kilograms_per_cubic_meter, kilograms_per_mole, kilograms_per_second,
     kilograms_per_square_meter_second, meters, meters_per_second, moles, moles_per_cubic_meter,
-    newtons_per_meter, pascal_seconds, pascals, seconds, square_meters, watts,
-    watts_per_meter_kelvin, watts_per_square_meter, watts_per_square_meter_kelvin,
+    newtons_per_meter, pascal_seconds, pascals, seconds, square_meters, square_meters_per_second,
+    watts, watts_per_meter_kelvin, watts_per_square_meter, watts_per_square_meter_kelvin,
 };
 use pyo3::prelude::*;
 
@@ -37,6 +37,8 @@ pub fn assay_mass_fractions(
             |row| azoth_characterization::assay_mass_fractions::AssayCut {
                 declared_fraction: row.declared_fraction,
                 density: row.density.map(kilograms_per_cubic_meter),
+                sulfur_mass_fraction: row.sulfur_mass_fraction,
+                nitrogen_mass_fraction: row.nitrogen_mass_fraction,
             },
         )
         .collect();
@@ -320,6 +322,294 @@ pub fn pedersen_plus_split(
         last_carbon_number,
     )
     .map(|r| crate::transport_gen::PyPedersenPlusSplitResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// A refinery mass blend's ideal-volume gravity and linear qualities.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (sources))]
+#[pyo3(text_signature = "(sources)")]
+pub fn refinery_assay_blend(
+    py: Python<'_>,
+    sources: Vec<crate::records_gen::RefineryBlendSource>,
+) -> PyResult<crate::transport_gen::PyRefineryAssayBlendResult> {
+    let sources_records: Vec<azoth_characterization::refinery_assay_blend::RefineryBlendSource> =
+        sources
+            .into_iter()
+            .map(
+                |row| azoth_characterization::refinery_assay_blend::RefineryBlendSource {
+                    mass: kilograms(row.mass),
+                    specific_gravity: row.specific_gravity,
+                    sulfur_mass_fraction: row.sulfur_mass_fraction,
+                    nitrogen_mass_fraction: row.nitrogen_mass_fraction,
+                },
+            )
+            .collect();
+    azoth_characterization::refinery_assay_blend::refinery_assay_blend(&sources_records)
+        .map(|r| crate::transport_gen::PyRefineryAssayBlendResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// The feasible mass-fraction interval of a quality-constrained binary blend.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (specific_gravity, sulfur_mass_fraction, nitrogen_mass_fraction, kinematic_viscosity, temperature, minimum_api_gravity, maximum_api_gravity, maximum_sulfur_mass_fraction, maximum_nitrogen_mass_fraction, minimum_kinematic_viscosity, maximum_kinematic_viscosity))]
+#[pyo3(
+    text_signature = "(specific_gravity, sulfur_mass_fraction, nitrogen_mass_fraction, kinematic_viscosity, temperature, minimum_api_gravity, maximum_api_gravity, maximum_sulfur_mass_fraction, maximum_nitrogen_mass_fraction, minimum_kinematic_viscosity, maximum_kinematic_viscosity)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn refinery_binary_blend_envelope(
+    py: Python<'_>,
+    specific_gravity: Vec<f64>,
+    sulfur_mass_fraction: Vec<f64>,
+    nitrogen_mass_fraction: Vec<f64>,
+    kinematic_viscosity: Vec<f64>,
+    temperature: f64,
+    minimum_api_gravity: f64,
+    maximum_api_gravity: f64,
+    maximum_sulfur_mass_fraction: f64,
+    maximum_nitrogen_mass_fraction: f64,
+    minimum_kinematic_viscosity: f64,
+    maximum_kinematic_viscosity: f64,
+) -> PyResult<crate::transport_gen::PyRefineryBinaryBlendEnvelopeResult> {
+    azoth_characterization::refinery_binary_blend_envelope::refinery_binary_blend_envelope(
+        &specific_gravity,
+        &sulfur_mass_fraction,
+        &nitrogen_mass_fraction,
+        &kinematic_viscosity
+            .iter()
+            .map(|v| square_meters_per_second(*v))
+            .collect::<Vec<_>>(),
+        kelvins(temperature),
+        minimum_api_gravity,
+        maximum_api_gravity,
+        maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction,
+        square_meters_per_second(minimum_kinematic_viscosity),
+        square_meters_per_second(maximum_kinematic_viscosity),
+    )
+    .map(|r| crate::transport_gen::PyRefineryBinaryBlendEnvelopeResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// A point or a minimum-cost endpoint of a binary blend envelope.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (specific_gravity, sulfur_mass_fraction, nitrogen_mass_fraction, kinematic_viscosity, temperature, minimum_api_gravity, maximum_api_gravity, maximum_sulfur_mass_fraction, maximum_nitrogen_mass_fraction, minimum_kinematic_viscosity, maximum_kinematic_viscosity, first_source_mass_fraction, first_source_cost_per_mass, second_source_cost_per_mass))]
+#[pyo3(
+    text_signature = "(specific_gravity, sulfur_mass_fraction, nitrogen_mass_fraction, kinematic_viscosity, temperature, minimum_api_gravity, maximum_api_gravity, maximum_sulfur_mass_fraction, maximum_nitrogen_mass_fraction, minimum_kinematic_viscosity, maximum_kinematic_viscosity, first_source_mass_fraction, first_source_cost_per_mass, second_source_cost_per_mass)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn refinery_binary_blend_plan(
+    py: Python<'_>,
+    specific_gravity: Vec<f64>,
+    sulfur_mass_fraction: Vec<f64>,
+    nitrogen_mass_fraction: Vec<f64>,
+    kinematic_viscosity: Vec<f64>,
+    temperature: f64,
+    minimum_api_gravity: f64,
+    maximum_api_gravity: f64,
+    maximum_sulfur_mass_fraction: f64,
+    maximum_nitrogen_mass_fraction: f64,
+    minimum_kinematic_viscosity: f64,
+    maximum_kinematic_viscosity: f64,
+    first_source_mass_fraction: Option<f64>,
+    first_source_cost_per_mass: Option<f64>,
+    second_source_cost_per_mass: Option<f64>,
+) -> PyResult<crate::transport_gen::PyRefineryBinaryBlendPlanResult> {
+    azoth_characterization::refinery_binary_blend_plan::refinery_binary_blend_plan(
+        &specific_gravity,
+        &sulfur_mass_fraction,
+        &nitrogen_mass_fraction,
+        &kinematic_viscosity
+            .iter()
+            .map(|v| square_meters_per_second(*v))
+            .collect::<Vec<_>>(),
+        kelvins(temperature),
+        minimum_api_gravity,
+        maximum_api_gravity,
+        maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction,
+        square_meters_per_second(minimum_kinematic_viscosity),
+        square_meters_per_second(maximum_kinematic_viscosity),
+        first_source_mass_fraction,
+        first_source_cost_per_mass,
+        second_source_cost_per_mass,
+    )
+    .map(|r| crate::transport_gen::PyRefineryBinaryBlendPlanResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// A normalized refinery recipe scaled to a batch receipt.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (total_mass, sources, unit_cost_per_mass))]
+#[pyo3(text_signature = "(total_mass, sources, unit_cost_per_mass)")]
+pub fn refinery_blend_batch(
+    py: Python<'_>,
+    total_mass: f64,
+    sources: Vec<crate::records_gen::RefineryBatchSource>,
+    unit_cost_per_mass: Option<f64>,
+) -> PyResult<crate::transport_gen::PyRefineryBlendBatchResult> {
+    let sources_records: Vec<azoth_characterization::refinery_blend_batch::RefineryBatchSource> =
+        sources
+            .into_iter()
+            .map(
+                |row| azoth_characterization::refinery_blend_batch::RefineryBatchSource {
+                    mass_fraction: row.mass_fraction,
+                    specific_gravity: row.specific_gravity,
+                },
+            )
+            .collect();
+    azoth_characterization::refinery_blend_batch::refinery_blend_batch(
+        kilograms(total_mass),
+        &sources_records,
+        unit_cost_per_mass,
+    )
+    .map(|r| crate::transport_gen::PyRefineryBlendBatchResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// A batch's source receipts under caller labels.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (batch_total_mass, batch_total_additive_volume, sources))]
+#[pyo3(text_signature = "(batch_total_mass, batch_total_additive_volume, sources)")]
+pub fn refinery_blend_source_ledger(
+    py: Python<'_>,
+    batch_total_mass: f64,
+    batch_total_additive_volume: f64,
+    sources: Vec<crate::records_gen::RefineryLedgerSource>,
+) -> PyResult<crate::transport_gen::PyRefineryBlendSourceLedgerResult> {
+    let sources_records: Vec<
+        azoth_characterization::refinery_blend_source_ledger::RefineryLedgerSource,
+    > = sources
+        .into_iter()
+        .map(
+            |row| azoth_characterization::refinery_blend_source_ledger::RefineryLedgerSource {
+                identifier: row.identifier,
+                mass_fraction: row.mass_fraction,
+                mass: kilograms(row.mass),
+                specific_gravity: row.specific_gravity,
+                additive_volume: cubic_meters(row.additive_volume),
+            },
+        )
+        .collect();
+    azoth_characterization::refinery_blend_source_ledger::refinery_blend_source_ledger(
+        kilograms(batch_total_mass),
+        cubic_meters(batch_total_additive_volume),
+        &sources_records,
+    )
+    .map(|r| crate::transport_gen::PyRefineryBlendSourceLedgerResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The minimum-cost refinery blend under quality constraints.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (sources, temperature, minimum_api_gravity, maximum_api_gravity, maximum_sulfur_mass_fraction, maximum_nitrogen_mass_fraction, minimum_kinematic_viscosity, maximum_kinematic_viscosity))]
+#[pyo3(
+    text_signature = "(sources, temperature, minimum_api_gravity, maximum_api_gravity, maximum_sulfur_mass_fraction, maximum_nitrogen_mass_fraction, minimum_kinematic_viscosity, maximum_kinematic_viscosity)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn refinery_linear_blend_optimizer(
+    py: Python<'_>,
+    sources: Vec<crate::records_gen::RefineryOptimizerSource>,
+    temperature: f64,
+    minimum_api_gravity: f64,
+    maximum_api_gravity: f64,
+    maximum_sulfur_mass_fraction: f64,
+    maximum_nitrogen_mass_fraction: f64,
+    minimum_kinematic_viscosity: f64,
+    maximum_kinematic_viscosity: f64,
+) -> PyResult<crate::transport_gen::PyRefineryLinearBlendOptimizerResult> {
+    let sources_records: Vec<
+        azoth_characterization::refinery_linear_blend_optimizer::RefineryOptimizerSource,
+    > = sources
+        .into_iter()
+        .map(|row| {
+            azoth_characterization::refinery_linear_blend_optimizer::RefineryOptimizerSource {
+                cost_per_mass: row.cost_per_mass,
+                specific_gravity: row.specific_gravity,
+                sulfur_mass_fraction: row.sulfur_mass_fraction,
+                nitrogen_mass_fraction: row.nitrogen_mass_fraction,
+                kinematic_viscosity: square_meters_per_second(row.kinematic_viscosity),
+            }
+        })
+        .collect();
+    azoth_characterization::refinery_linear_blend_optimizer::refinery_linear_blend_optimizer(
+        &sources_records,
+        kelvins(temperature),
+        minimum_api_gravity,
+        maximum_api_gravity,
+        maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction,
+        square_meters_per_second(minimum_kinematic_viscosity),
+        square_meters_per_second(maximum_kinematic_viscosity),
+    )
+    .map(|r| crate::transport_gen::PyRefineryLinearBlendOptimizerResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The unique binary mass blend that reaches a target viscosity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (first_kinematic_viscosity, second_kinematic_viscosity, target_kinematic_viscosity, temperature))]
+#[pyo3(
+    text_signature = "(first_kinematic_viscosity, second_kinematic_viscosity, target_kinematic_viscosity, temperature)"
+)]
+pub fn refinery_viscosity_binary_target(
+    py: Python<'_>,
+    first_kinematic_viscosity: f64,
+    second_kinematic_viscosity: f64,
+    target_kinematic_viscosity: f64,
+    temperature: f64,
+) -> PyResult<crate::transport_gen::PyRefineryViscosityBinaryTargetResult> {
+    azoth_characterization::refinery_viscosity_binary_target::refinery_viscosity_binary_target(
+        square_meters_per_second(first_kinematic_viscosity),
+        square_meters_per_second(second_kinematic_viscosity),
+        square_meters_per_second(target_kinematic_viscosity),
+        kelvins(temperature),
+    )
+    .map(|r| crate::transport_gen::PyRefineryViscosityBinaryTargetResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// A refinery mass blend's Refutas kinematic viscosity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (sources, temperature))]
+#[pyo3(text_signature = "(sources, temperature)")]
+pub fn refinery_viscosity_blend(
+    py: Python<'_>,
+    sources: Vec<crate::records_gen::RefineryViscositySource>,
+    temperature: f64,
+) -> PyResult<crate::transport_gen::PyRefineryViscosityBlendResult> {
+    let sources_records: Vec<
+        azoth_characterization::refinery_viscosity_blend::RefineryViscositySource,
+    > = sources
+        .into_iter()
+        .map(
+            |row| azoth_characterization::refinery_viscosity_blend::RefineryViscositySource {
+                mass: kilograms(row.mass),
+                kinematic_viscosity: row.kinematic_viscosity.map(square_meters_per_second),
+            },
+        )
+        .collect();
+    azoth_characterization::refinery_viscosity_blend::refinery_viscosity_blend(
+        &sources_records,
+        kelvins(temperature),
+    )
+    .map(|r| crate::transport_gen::PyRefineryViscosityBlendResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

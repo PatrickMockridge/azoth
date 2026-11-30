@@ -268,6 +268,8 @@ class AssayCut(TypedDict):
 
     declared_fraction: float
     density: float | None
+    sulfur_mass_fraction: float | None
+    nitrogen_mass_fraction: float | None
 
 class FluidComponent(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
@@ -332,6 +334,44 @@ class AssayCutDerivation(TypedDict):
     average_boiling_point: float | None
     watson_characterization_factor: float | None
     standard_component_name: str | None
+
+class RefineryBlendSource(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    mass: float
+    specific_gravity: float | None
+    sulfur_mass_fraction: float | None
+    nitrogen_mass_fraction: float | None
+
+class RefineryBatchSource(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    mass_fraction: float
+    specific_gravity: float | None
+
+class RefineryLedgerSource(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    identifier: str
+    mass_fraction: float
+    mass: float
+    specific_gravity: float
+    additive_volume: float
+
+class RefineryOptimizerSource(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    cost_per_mass: float
+    specific_gravity: float
+    sulfur_mass_fraction: float
+    nitrogen_mass_fraction: float
+    kinematic_viscosity: float
+
+class RefineryViscositySource(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    mass: float
+    kinematic_viscosity: float | None
 
 class InteractionComponent(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
@@ -1401,6 +1441,35 @@ class SubFraction:
     molar_mass: Qty
     density: Qty | None
     boiling_point: Qty | None
+
+@final
+class RefineryBatchSourceReceipt:
+    """One receipt per source, in caller order."""
+
+    source_index: float
+    mass_fraction: float
+    mass: Qty
+    specific_gravity: float | None
+    additive_volume: Qty
+
+@final
+class RefineryLedgerReceipt:
+    """One receipt per source, in batch order, addressable by its identifier."""
+
+    source_index: float
+    identifier: str
+    mass_fraction: float
+    mass: Qty
+    specific_gravity: float
+    additive_volume: Qty
+    contributing: bool
+
+@final
+class RefinerySourceBlendingNumber:
+    """The source blending numbers, in caller order. A zero-mass source has none."""
+
+    source_index: float
+    blending_number: float | None
 
 @final
 class BrineMixingPointRow:
@@ -2753,6 +2822,8 @@ class AssayMassFractionsResult:
     mass_fraction: list[float]
     total_declared_fraction: float
     bulk_density: Qty | None
+    bulk_sulfur_mass_fraction: float | None
+    bulk_nitrogen_mass_fraction: float | None
     warnings: list[Warning]
 
 @final
@@ -2817,6 +2888,95 @@ class PedersenPlusSplitResult:
     z_slope: float
     density_intercept: float
     density_slope: float
+    warnings: list[Warning]
+
+@final
+class RefineryAssayBlendResult:
+    mass_fraction: list[float]
+    specific_gravity: float
+    api_gravity: float
+    density: Qty
+    qualities_available: bool
+    sulfur_mass_fraction: float | None
+    nitrogen_mass_fraction: float | None
+    sulfur_mass_percent: float | None
+    nitrogen_mass_percent: float | None
+    warnings: list[Warning]
+
+@final
+class RefineryBinaryBlendEnvelopeResult:
+    minimum_first_source_mass_fraction: float
+    maximum_first_source_mass_fraction: float
+    temperature: Qty
+    warnings: list[Warning]
+
+@final
+class RefineryBinaryBlendPlanResult:
+    first_source_mass_fraction: float
+    second_source_mass_fraction: float
+    specific_gravity: float
+    api_gravity: float
+    sulfur_mass_fraction: float
+    nitrogen_mass_fraction: float
+    kinematic_viscosity: Qty
+    has_unit_cost: bool
+    unit_cost_per_mass: float | None
+    warnings: list[Warning]
+
+@final
+class RefineryBlendBatchResult:
+    sources: list[RefineryBatchSourceReceipt]
+    total_additive_volume: Qty
+    specific_gravity: float
+    has_cost: bool
+    unit_cost_per_mass: float | None
+    total_cost: float | None
+    warnings: list[Warning]
+
+@final
+class RefineryBlendSourceLedgerResult:
+    receipts: list[RefineryLedgerReceipt]
+    warnings: list[Warning]
+
+@final
+class RefineryLinearBlendOptimizerResult:
+    source_mass_fraction: list[float]
+    specific_gravity: float
+    api_gravity: float
+    sulfur_mass_fraction: float
+    nitrogen_mass_fraction: float
+    kinematic_viscosity: Qty
+    unit_cost_per_mass: float
+    unique_optimum: bool
+    temperature: Qty
+    api_lower_margin: float
+    api_upper_margin: float
+    sulfur_margin: float
+    nitrogen_margin: float
+    viscosity_lower_margin: Qty
+    viscosity_upper_margin: Qty
+    is_minimum_api_binding: bool
+    is_maximum_api_binding: bool
+    is_sulfur_binding: bool
+    is_nitrogen_binding: bool
+    is_minimum_viscosity_binding: bool
+    is_maximum_viscosity_binding: bool
+    warnings: list[Warning]
+
+@final
+class RefineryViscosityBinaryTargetResult:
+    first_source_mass_fraction: float
+    second_source_mass_fraction: float
+    viscosity_blending_number: float
+    kinematic_viscosity: Qty
+    warnings: list[Warning]
+
+@final
+class RefineryViscosityBlendResult:
+    mass_fraction: list[float]
+    source_blending_numbers: list[RefinerySourceBlendingNumber]
+    viscosity_blending_number: float
+    kinematic_viscosity: Qty
     warnings: list[Warning]
 
 @final
@@ -7807,6 +7967,66 @@ def pedersen_plus_split(
     first_carbon_number: float,
     last_carbon_number: float,
 ) -> PedersenPlusSplitResult: ...
+def refinery_assay_blend(sources: list[RefineryBlendSource]) -> RefineryAssayBlendResult: ...
+def refinery_binary_blend_envelope(
+    specific_gravity: list[float],
+    sulfur_mass_fraction: list[float],
+    nitrogen_mass_fraction: list[float],
+    kinematic_viscosity: list[float],
+    temperature: float,
+    minimum_api_gravity: float,
+    maximum_api_gravity: float,
+    maximum_sulfur_mass_fraction: float,
+    maximum_nitrogen_mass_fraction: float,
+    minimum_kinematic_viscosity: float,
+    maximum_kinematic_viscosity: float,
+) -> RefineryBinaryBlendEnvelopeResult: ...
+def refinery_binary_blend_plan(
+    specific_gravity: list[float],
+    sulfur_mass_fraction: list[float],
+    nitrogen_mass_fraction: list[float],
+    kinematic_viscosity: list[float],
+    temperature: float,
+    minimum_api_gravity: float,
+    maximum_api_gravity: float,
+    maximum_sulfur_mass_fraction: float,
+    maximum_nitrogen_mass_fraction: float,
+    minimum_kinematic_viscosity: float,
+    maximum_kinematic_viscosity: float,
+    first_source_mass_fraction: float | None = None,
+    first_source_cost_per_mass: float | None = None,
+    second_source_cost_per_mass: float | None = None,
+) -> RefineryBinaryBlendPlanResult: ...
+def refinery_blend_batch(
+    total_mass: float,
+    sources: list[RefineryBatchSource],
+    unit_cost_per_mass: float | None = None,
+) -> RefineryBlendBatchResult: ...
+def refinery_blend_source_ledger(
+    batch_total_mass: float,
+    batch_total_additive_volume: float,
+    sources: list[RefineryLedgerSource],
+) -> RefineryBlendSourceLedgerResult: ...
+def refinery_linear_blend_optimizer(
+    sources: list[RefineryOptimizerSource],
+    temperature: float,
+    minimum_api_gravity: float,
+    maximum_api_gravity: float,
+    maximum_sulfur_mass_fraction: float,
+    maximum_nitrogen_mass_fraction: float,
+    minimum_kinematic_viscosity: float,
+    maximum_kinematic_viscosity: float,
+) -> RefineryLinearBlendOptimizerResult: ...
+def refinery_viscosity_binary_target(
+    first_kinematic_viscosity: float,
+    second_kinematic_viscosity: float,
+    target_kinematic_viscosity: float,
+    temperature: float,
+) -> RefineryViscosityBinaryTargetResult: ...
+def refinery_viscosity_blend(
+    sources: list[RefineryViscositySource],
+    temperature: float,
+) -> RefineryViscosityBlendResult: ...
 def set_heavy_tbp_to_plus(
     names: list[str],
     molar_mass: list[float],

@@ -395,6 +395,17 @@ from azoth.core.result import (
     RealGasFannoReleaseResult,
     RealGasFannoReleaseStation,
     ReferencePotentialsResult,
+    RefineryAssayBlendResult,
+    RefineryBatchSourceReceipt,
+    RefineryBinaryBlendEnvelopeResult,
+    RefineryBinaryBlendPlanResult,
+    RefineryBlendBatchResult,
+    RefineryBlendSourceLedgerResult,
+    RefineryLedgerReceipt,
+    RefineryLinearBlendOptimizerResult,
+    RefinerySourceBlendingNumber,
+    RefineryViscosityBinaryTargetResult,
+    RefineryViscosityBlendResult,
     RegisterFinding,
     RegressionObjectiveRow,
     RegressionResult,
@@ -903,6 +914,14 @@ __all__ = [
     "reactive_tp_flash",
     "real_gas_fanno_release",
     "reference_potentials",
+    "refinery_assay_blend",
+    "refinery_binary_blend_envelope",
+    "refinery_binary_blend_plan",
+    "refinery_blend_batch",
+    "refinery_blend_source_ledger",
+    "refinery_linear_blend_optimizer",
+    "refinery_viscosity_binary_target",
+    "refinery_viscosity_blend",
     "regression",
     "relative_permeability",
     "relief_disposal_network",
@@ -1055,6 +1074,8 @@ def assay_mass_fractions(basis: str, cuts: Sequence[Mapping[str, Any]]) -> Assay
         mass_fraction=tuple(result.mass_fraction),
         total_declared_fraction=result.total_declared_fraction,
         bulk_density=None if result.bulk_density is None else from_si(result.bulk_density.magnitude_si, result.bulk_density.unit),
+        bulk_sulfur_mass_fraction=result.bulk_sulfur_mass_fraction,
+        bulk_nitrogen_mass_fraction=result.bulk_nitrogen_mass_fraction,
         warnings=_warnings(result.warnings),
     )
 
@@ -1200,6 +1221,189 @@ def pedersen_plus_split(molar_mass: Q, density: Q, mole_fraction: float, first_c
         z_slope=result.z_slope,
         density_intercept=result.density_intercept,
         density_slope=result.density_slope,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_assay_blend(sources: Sequence[Mapping[str, Any]]) -> RefineryAssayBlendResult:
+    """``characterization.refinery_assay_blend``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_assay_blend")
+    result = _core.refinery_assay_blend(
+        input_records_to_si(spec, "sources", sources),
+    )
+    return RefineryAssayBlendResult(
+        mass_fraction=tuple(result.mass_fraction),
+        specific_gravity=result.specific_gravity,
+        api_gravity=result.api_gravity,
+        density=from_si(result.density.magnitude_si, result.density.unit),
+        qualities_available=result.qualities_available,
+        sulfur_mass_fraction=result.sulfur_mass_fraction,
+        nitrogen_mass_fraction=result.nitrogen_mass_fraction,
+        sulfur_mass_percent=result.sulfur_mass_percent,
+        nitrogen_mass_percent=result.nitrogen_mass_percent,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_binary_blend_envelope(specific_gravity: Sequence[float], sulfur_mass_fraction: Sequence[float], nitrogen_mass_fraction: Sequence[float], kinematic_viscosity: Sequence[Q], temperature: Q, minimum_api_gravity: float, maximum_api_gravity: float, maximum_sulfur_mass_fraction: float, maximum_nitrogen_mass_fraction: float, minimum_kinematic_viscosity: Q, maximum_kinematic_viscosity: Q) -> RefineryBinaryBlendEnvelopeResult:
+    """``characterization.refinery_binary_blend_envelope``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_binary_blend_envelope")
+    result = _core.refinery_binary_blend_envelope(
+        list(specific_gravity),
+        list(sulfur_mass_fraction),
+        list(nitrogen_mass_fraction),
+        [input_to_si(spec, "kinematic_viscosity", v) for v in kinematic_viscosity],
+        input_to_si(spec, "temperature", temperature),
+        minimum_api_gravity,
+        maximum_api_gravity,
+        maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction,
+        input_to_si(spec, "minimum_kinematic_viscosity", minimum_kinematic_viscosity),
+        input_to_si(spec, "maximum_kinematic_viscosity", maximum_kinematic_viscosity),
+    )
+    return RefineryBinaryBlendEnvelopeResult(
+        minimum_first_source_mass_fraction=result.minimum_first_source_mass_fraction,
+        maximum_first_source_mass_fraction=result.maximum_first_source_mass_fraction,
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_binary_blend_plan(specific_gravity: Sequence[float], sulfur_mass_fraction: Sequence[float], nitrogen_mass_fraction: Sequence[float], kinematic_viscosity: Sequence[Q], temperature: Q, minimum_api_gravity: float, maximum_api_gravity: float, maximum_sulfur_mass_fraction: float, maximum_nitrogen_mass_fraction: float, minimum_kinematic_viscosity: Q, maximum_kinematic_viscosity: Q, first_source_mass_fraction: float | None=None, first_source_cost_per_mass: float | None=None, second_source_cost_per_mass: float | None=None) -> RefineryBinaryBlendPlanResult:
+    """``characterization.refinery_binary_blend_plan``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_binary_blend_plan")
+    result = _core.refinery_binary_blend_plan(
+        list(specific_gravity),
+        list(sulfur_mass_fraction),
+        list(nitrogen_mass_fraction),
+        [input_to_si(spec, "kinematic_viscosity", v) for v in kinematic_viscosity],
+        input_to_si(spec, "temperature", temperature),
+        minimum_api_gravity,
+        maximum_api_gravity,
+        maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction,
+        input_to_si(spec, "minimum_kinematic_viscosity", minimum_kinematic_viscosity),
+        input_to_si(spec, "maximum_kinematic_viscosity", maximum_kinematic_viscosity),
+        None if first_source_mass_fraction is None else first_source_mass_fraction,
+        None if first_source_cost_per_mass is None else first_source_cost_per_mass,
+        None if second_source_cost_per_mass is None else second_source_cost_per_mass,
+    )
+    return RefineryBinaryBlendPlanResult(
+        first_source_mass_fraction=result.first_source_mass_fraction,
+        second_source_mass_fraction=result.second_source_mass_fraction,
+        specific_gravity=result.specific_gravity,
+        api_gravity=result.api_gravity,
+        sulfur_mass_fraction=result.sulfur_mass_fraction,
+        nitrogen_mass_fraction=result.nitrogen_mass_fraction,
+        kinematic_viscosity=from_si(result.kinematic_viscosity.magnitude_si, result.kinematic_viscosity.unit),
+        has_unit_cost=result.has_unit_cost,
+        unit_cost_per_mass=result.unit_cost_per_mass,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_blend_batch(total_mass: Q, sources: Sequence[Mapping[str, Any]], unit_cost_per_mass: float | None=None) -> RefineryBlendBatchResult:
+    """``characterization.refinery_blend_batch``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_blend_batch")
+    result = _core.refinery_blend_batch(
+        input_to_si(spec, "total_mass", total_mass),
+        input_records_to_si(spec, "sources", sources),
+        None if unit_cost_per_mass is None else unit_cost_per_mass,
+    )
+    return RefineryBlendBatchResult(
+        sources=tuple(RefineryBatchSourceReceipt(source_index=c.source_index, mass_fraction=c.mass_fraction, mass=from_si(c.mass.magnitude_si, c.mass.unit), specific_gravity=c.specific_gravity, additive_volume=from_si(c.additive_volume.magnitude_si, c.additive_volume.unit)) for c in result.sources),
+        total_additive_volume=from_si(result.total_additive_volume.magnitude_si, result.total_additive_volume.unit),
+        specific_gravity=result.specific_gravity,
+        has_cost=result.has_cost,
+        unit_cost_per_mass=result.unit_cost_per_mass,
+        total_cost=result.total_cost,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_blend_source_ledger(batch_total_mass: Q, batch_total_additive_volume: Q, sources: Sequence[Mapping[str, Any]]) -> RefineryBlendSourceLedgerResult:
+    """``characterization.refinery_blend_source_ledger``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_blend_source_ledger")
+    result = _core.refinery_blend_source_ledger(
+        input_to_si(spec, "batch_total_mass", batch_total_mass),
+        input_to_si(spec, "batch_total_additive_volume", batch_total_additive_volume),
+        input_records_to_si(spec, "sources", sources),
+    )
+    return RefineryBlendSourceLedgerResult(
+        receipts=tuple(RefineryLedgerReceipt(source_index=c.source_index, identifier=c.identifier, mass_fraction=c.mass_fraction, mass=from_si(c.mass.magnitude_si, c.mass.unit), specific_gravity=c.specific_gravity, additive_volume=from_si(c.additive_volume.magnitude_si, c.additive_volume.unit), contributing=c.contributing) for c in result.receipts),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_linear_blend_optimizer(sources: Sequence[Mapping[str, Any]], temperature: Q, minimum_api_gravity: float, maximum_api_gravity: float, maximum_sulfur_mass_fraction: float, maximum_nitrogen_mass_fraction: float, minimum_kinematic_viscosity: Q, maximum_kinematic_viscosity: Q) -> RefineryLinearBlendOptimizerResult:
+    """``characterization.refinery_linear_blend_optimizer``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_linear_blend_optimizer")
+    result = _core.refinery_linear_blend_optimizer(
+        input_records_to_si(spec, "sources", sources),
+        input_to_si(spec, "temperature", temperature),
+        minimum_api_gravity,
+        maximum_api_gravity,
+        maximum_sulfur_mass_fraction,
+        maximum_nitrogen_mass_fraction,
+        input_to_si(spec, "minimum_kinematic_viscosity", minimum_kinematic_viscosity),
+        input_to_si(spec, "maximum_kinematic_viscosity", maximum_kinematic_viscosity),
+    )
+    return RefineryLinearBlendOptimizerResult(
+        source_mass_fraction=tuple(result.source_mass_fraction),
+        specific_gravity=result.specific_gravity,
+        api_gravity=result.api_gravity,
+        sulfur_mass_fraction=result.sulfur_mass_fraction,
+        nitrogen_mass_fraction=result.nitrogen_mass_fraction,
+        kinematic_viscosity=from_si(result.kinematic_viscosity.magnitude_si, result.kinematic_viscosity.unit),
+        unit_cost_per_mass=result.unit_cost_per_mass,
+        unique_optimum=result.unique_optimum,
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        api_lower_margin=result.api_lower_margin,
+        api_upper_margin=result.api_upper_margin,
+        sulfur_margin=result.sulfur_margin,
+        nitrogen_margin=result.nitrogen_margin,
+        viscosity_lower_margin=from_si(result.viscosity_lower_margin.magnitude_si, result.viscosity_lower_margin.unit),
+        viscosity_upper_margin=from_si(result.viscosity_upper_margin.magnitude_si, result.viscosity_upper_margin.unit),
+        is_minimum_api_binding=result.is_minimum_api_binding,
+        is_maximum_api_binding=result.is_maximum_api_binding,
+        is_sulfur_binding=result.is_sulfur_binding,
+        is_nitrogen_binding=result.is_nitrogen_binding,
+        is_minimum_viscosity_binding=result.is_minimum_viscosity_binding,
+        is_maximum_viscosity_binding=result.is_maximum_viscosity_binding,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_viscosity_binary_target(first_kinematic_viscosity: Q, second_kinematic_viscosity: Q, target_kinematic_viscosity: Q, temperature: Q) -> RefineryViscosityBinaryTargetResult:
+    """``characterization.refinery_viscosity_binary_target``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_viscosity_binary_target")
+    result = _core.refinery_viscosity_binary_target(
+        input_to_si(spec, "first_kinematic_viscosity", first_kinematic_viscosity),
+        input_to_si(spec, "second_kinematic_viscosity", second_kinematic_viscosity),
+        input_to_si(spec, "target_kinematic_viscosity", target_kinematic_viscosity),
+        input_to_si(spec, "temperature", temperature),
+    )
+    return RefineryViscosityBinaryTargetResult(
+        first_source_mass_fraction=result.first_source_mass_fraction,
+        second_source_mass_fraction=result.second_source_mass_fraction,
+        viscosity_blending_number=result.viscosity_blending_number,
+        kinematic_viscosity=from_si(result.kinematic_viscosity.magnitude_si, result.kinematic_viscosity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refinery_viscosity_blend(sources: Sequence[Mapping[str, Any]], temperature: Q) -> RefineryViscosityBlendResult:
+    """``characterization.refinery_viscosity_blend``, computed in Rust."""
+    spec = _models_gen.model("characterization.refinery_viscosity_blend")
+    result = _core.refinery_viscosity_blend(
+        input_records_to_si(spec, "sources", sources),
+        input_to_si(spec, "temperature", temperature),
+    )
+    return RefineryViscosityBlendResult(
+        mass_fraction=tuple(result.mass_fraction),
+        source_blending_numbers=tuple(RefinerySourceBlendingNumber(source_index=c.source_index, blending_number=c.blending_number) for c in result.source_blending_numbers),
+        viscosity_blending_number=result.viscosity_blending_number,
+        kinematic_viscosity=from_si(result.kinematic_viscosity.magnitude_si, result.kinematic_viscosity.unit),
         warnings=_warnings(result.warnings),
     )
 

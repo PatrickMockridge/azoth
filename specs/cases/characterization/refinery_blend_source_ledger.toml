@@ -1,0 +1,39 @@
+model = "characterization.refinery_blend_source_ledger"
+
+[[cases]]
+id = "receipts"
+tolerance = 1.0e-12
+source = "Three labelled receipts copied from a qualified batch, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`ledger_receipts`). The ledger computes no blend: its mass and volume close to the batch exactly.\n"
+[cases.inputs]
+batch_total_mass = 1000.0
+batch_total_additive_volume = 1.1456061205919095
+sources = [
+    { identifier = "A", mass_fraction = 0.6000000000000001, mass = 600.0000000000001, specific_gravity = 0.85, additive_volume = 0.70657762532449600 },
+    { identifier = "B", mass_fraction = 0.30000000000000004, mass = 300.00000000000006, specific_gravity = 0.9, additive_volume = 0.33366165640323420 },
+    { identifier = "C", mass_fraction = 0.10000000000000002, mass = 100.00000000000001, specific_gravity = 0.95, additive_volume = 0.10536683886417922 },
+]
+[cases.expected]
+[[cases.expected.receipts]]
+source_index = 0.0
+identifier = "A"
+mass_fraction = 0.6000000000000001
+mass = 600.0000000000001
+specific_gravity = 0.85
+additive_volume = 0.70657762532449600
+contributing = true
+[[cases.expected.receipts]]
+source_index = 1.0
+identifier = "B"
+mass_fraction = 0.30000000000000004
+mass = 300.00000000000006
+specific_gravity = 0.9
+additive_volume = 0.33366165640323420
+contributing = true
+[[cases.expected.receipts]]
+source_index = 2.0
+identifier = "C"
+mass_fraction = 0.10000000000000002
+mass = 100.00000000000001
+specific_gravity = 0.95
+additive_volume = 0.10536683886417922
+contributing = true

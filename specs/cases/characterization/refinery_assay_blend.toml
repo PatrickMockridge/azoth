@@ -1,0 +1,43 @@
+model = "characterization.refinery_assay_blend"
+
+[[cases]]
+id = "sg_only"
+tolerance = 1.0e-12
+source = "Three sources, the third zero-mass, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`assay_blend_sg_only`). The blend gravity is the ideal-additive reciprocal: `1 / (2/3/0.85 + 1/3/0.92)`.\n"
+[cases.inputs]
+sources = [
+    { mass = 1000.0, specific_gravity = 0.85 },
+    { mass = 500.0, specific_gravity = 0.92 },
+    { mass = 0.0, specific_gravity = 0.75 },
+]
+[cases.expected]
+mass_fraction = [
+    0.6666666666666666, 0.3333333333333333, 0.0,
+]
+specific_gravity = 0.8721189591078068
+api_gravity = 30.748508098891705
+density = 871.2607940520447
+qualities_available = false
+
+[[cases]]
+id = "with_qualities"
+tolerance = 1.0e-12
+source = "The same blend with sulfur and nitrogen, from `validation/neqsim/captures/refinery_blend_probe.tsv` (`assay_blend_with_qualities`). The zero-mass source states zeros, which are never read.\n"
+[cases.inputs]
+sources = [
+    { mass = 1000.0, specific_gravity = 0.85, sulfur_mass_fraction = 0.005, nitrogen_mass_fraction = 0.0005 },
+    { mass = 500.0, specific_gravity = 0.92, sulfur_mass_fraction = 0.03, nitrogen_mass_fraction = 0.002 },
+    { mass = 0.0, specific_gravity = 0.75, sulfur_mass_fraction = 0.0, nitrogen_mass_fraction = 0.0 },
+]
+[cases.expected]
+mass_fraction = [
+    0.6666666666666666, 0.3333333333333333, 0.0,
+]
+specific_gravity = 0.8721189591078068
+api_gravity = 30.748508098891705
+density = 871.2607940520447
+qualities_available = true
+sulfur_mass_fraction = 0.013333333333333332
+nitrogen_mass_fraction = 0.0010000000000000000
+sulfur_mass_percent = 1.3333333333333333
+nitrogen_mass_percent = 0.10000000000000000

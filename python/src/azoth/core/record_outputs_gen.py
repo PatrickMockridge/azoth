@@ -2314,6 +2314,63 @@ class RealGasFannoReleaseStation:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class RefineryBatchSourceReceipt:
+    """One receipt per source, in caller order."""
+
+    #: The zero-based source index.
+    source_index: float
+
+    #: The source's normalized mass fraction.
+    mass_fraction: float
+
+    #: The source's mass in the batch.
+    mass: Q
+
+    #: The source's specific gravity, absent where the caller did not state one.
+    specific_gravity: float | None
+
+    #: The source's ideal additive volume at 60 degF; zero for a zero-mass source.
+    additive_volume: Q
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryLedgerReceipt:
+    """One receipt per source, in batch order, addressable by its identifier."""
+
+    #: The zero-based source index in batch order.
+    source_index: float
+
+    #: The exact caller identifier.
+    identifier: str
+
+    #: The source's normalized mass fraction.
+    mass_fraction: float
+
+    #: The source's mass in the batch.
+    mass: Q
+
+    #: The source's specific gravity.
+    specific_gravity: float
+
+    #: The source's ideal additive volume at 60 degF.
+    additive_volume: Q
+
+    #: Whether the source contributes positive mass.
+    contributing: bool
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefinerySourceBlendingNumber:
+    """The source blending numbers, in caller order. A zero-mass source has none."""
+
+    #: The zero-based source index.
+    source_index: float
+
+    #: The source's Refutas viscosity blending number, absent for a zero-mass source.
+    blending_number: float | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class RegisterFinding:
     """one row per finding, in the class's order and with its duplicates."""
 

@@ -83,6 +83,14 @@ def assay_mass_fractions(
     # A field the record omits crosses as `None`, which is a cut that states no density rather
     # than a zero - and the two must not be conflated, because zero is not a density.
     densities = [None if row["density"] is None else float(row["density"]) for row in rows]
+    sulfurs = [
+        None if row["sulfur_mass_fraction"] is None else float(row["sulfur_mass_fraction"])
+        for row in rows
+    ]
+    nitrogens = [
+        None if row["nitrogen_mass_fraction"] is None else float(row["nitrogen_mass_fraction"])
+        for row in rows
+    ]
 
     total = sum(declared)
     # The spec's one bound is on this sum, which is not an input - so it is a derived check and
@@ -136,9 +144,49 @@ def assay_mass_fractions(
                 "bulk_density", f"the bulk density of these fractions and densities is {bulk}"
             )
 
+    # Bulk sulfur and nitrogen are the same linear mass mixing, over the positive-yield cuts.
+    # A zero-yield cut is not read; a positive-yield cut that states one quality but not the
+    # other is a hole, and one that states neither makes the bulk value unanswerable.
+    bulk_sulfur = 0.0
+    bulk_nitrogen = 0.0
+    qualities = True
+    for index, (mass, sulfur, nitrogen) in enumerate(
+        zip(mass_fraction, sulfurs, nitrogens, strict=True)
+    ):
+        if not mass > 0.0:
+            continue
+        if sulfur is None and nitrogen is None:
+            qualities = False
+            continue
+        if sulfur is None or nitrogen is None:
+            raise InvalidInputError(f"cuts[{index}]", "sulfur and nitrogen must be stated together")
+        for name, value in (
+            ("sulfur_mass_fraction", sulfur),
+            ("nitrogen_mass_fraction", nitrogen),
+        ):
+            if value != value or value in (float("inf"), float("-inf")) or not 0.0 <= value <= 1.0:
+                raise InvalidInputError(
+                    f"cuts[{index}].{name}",
+                    f"{name} must be finite and between 0 and 1",
+                )
+        if qualities:
+            bulk_sulfur += mass * sulfur
+            bulk_nitrogen += mass * nitrogen
+
+    for name, value in (
+        ("bulk_sulfur_mass_fraction", bulk_sulfur),
+        ("bulk_nitrogen_mass_fraction", bulk_nitrogen),
+    ):
+        if qualities and (
+            value != value or value in (float("inf"), float("-inf")) or not 0.0 <= value <= 1.0
+        ):
+            raise InvalidInputError(name, f"the bulk {name} of these fractions and cuts is {value}")
+
     return AssayMassFractionsResult(
         mass_fraction=tuple(mass_fraction),
         total_declared_fraction=total,
         bulk_density=None if bulk is None else from_si(bulk, "kg/m**3"),
+        bulk_sulfur_mass_fraction=bulk_sulfur if qualities else None,
+        bulk_nitrogen_mass_fraction=bulk_nitrogen if qualities else None,
         warnings=tuple(warnings),
     )

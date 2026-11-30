@@ -53,3 +53,59 @@ mass_fraction = [
 ]
 total_declared_fraction = 1.0005
 bulk_density = 796.899890676245
+
+[[cases]]
+id = "sulfur_nitrogen_mass_basis"
+tolerance = 1.0e-12
+source = "Three mass-basis cuts carrying sulfur and nitrogen, from `validation/neqsim/captures/oil_assay_probe.tsv` (`sulfur_nitrogen_mass_basis`). The bulk values are `sum(w_i S_i)` and `sum(w_i N_i)`.\n"
+[cases.inputs]
+basis = "mass"
+cuts = [
+    { declared_fraction = 0.5, sulfur_mass_fraction = 0.005, nitrogen_mass_fraction = 0.0005 },
+    { declared_fraction = 0.3, sulfur_mass_fraction = 0.015, nitrogen_mass_fraction = 0.001 },
+    { declared_fraction = 0.2, sulfur_mass_fraction = 0.03, nitrogen_mass_fraction = 0.002 },
+]
+[cases.expected]
+mass_fraction = [
+    0.5, 0.3, 0.2,
+]
+total_declared_fraction = 1.0
+bulk_sulfur_mass_fraction = 0.013
+bulk_nitrogen_mass_fraction = 0.00095
+
+[[cases]]
+id = "zero_yield_cut_without_qualities"
+tolerance = 1.0e-12
+source = "A zero-yield cut that states neither quality, which the class does not query, from `validation/neqsim/captures/oil_assay_probe.tsv` (`zero_yield_cut_without_qualities`).\n"
+[cases.inputs]
+basis = "mass"
+cuts = [
+    { declared_fraction = 0.6, sulfur_mass_fraction = 0.01, nitrogen_mass_fraction = 0.001 },
+    { declared_fraction = 0.0 },
+    { declared_fraction = 0.4, sulfur_mass_fraction = 0.03, nitrogen_mass_fraction = 0.002 },
+]
+[cases.expected]
+mass_fraction = [
+    0.6, 0.0, 0.4,
+]
+total_declared_fraction = 1.0
+bulk_sulfur_mass_fraction = 0.018
+bulk_nitrogen_mass_fraction = 0.0014
+
+[[cases]]
+id = "volume_basis_with_qualities"
+tolerance = 1.0e-12
+source = "A volume-basis assay whose qualities are mixed on the resolved mass fractions, from `validation/neqsim/captures/oil_assay_probe.tsv` (`volume_basis_with_qualities`). The gravities cross as densities 700 and 900 kg/m3.\n"
+[cases.inputs]
+basis = "volume"
+cuts = [
+    { declared_fraction = 0.5, density = 700.0, sulfur_mass_fraction = 0.005, nitrogen_mass_fraction = 0.0005 },
+    { declared_fraction = 0.5, density = 900.0, sulfur_mass_fraction = 0.02, nitrogen_mass_fraction = 0.0015 },
+]
+[cases.expected]
+mass_fraction = [
+    0.4375, 0.5625,
+]
+total_declared_fraction = 1.0
+bulk_sulfur_mass_fraction = 0.0134375
+bulk_nitrogen_mass_fraction = 0.0010625

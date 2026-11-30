@@ -1,0 +1,63 @@
+id = "characterization.refinery_viscosity_binary_target"
+name = "The unique binary mass blend that reaches a target viscosity"
+kind = "direct"
+assumptions = [
+    "**the target is exact in the Refutas number, not in viscosity**: `w1 = (Nt - N2) / (N1 - N2)`, with each `N` the transform of the source or target viscosity.\n",
+    "**equal source numbers are refused** because the mass ratio is not unique, and a target outside the closed source interval is refused because no non-negative blend reaches it.\n",
+    "**the computed fraction is checked finite and inside `[0,1]` before a clamp** that absorbs roundoff only, the same order the class uses.\n",
+    "**the result is the ordinary mass-basis blend of the two fractions**, so the binary plan and the general blend cannot disagree.\n",
+    "**the temperature is bookkeeping**: every viscosity must be resolved at it, and the correlation never applies it.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/RefineryViscosityBlend.java`'s `fromBinaryTargetKinematicViscosity` is the port source.",
+    "`validation/neqsim/captures/refinery_blend_probe.tsv` - a target inside the interval, at the first source, outside it, and equal sources, from `validation/neqsim/RefineryBlendProbe.java`.",
+]
+[source]
+standard = "NeqSim master `RefineryViscosityBlend.fromBinaryTargetKinematicViscosity`"
+edition = "Its check order, the closed-interval test, the fraction and the clamp.\n"
+
+[source.neqsim]
+class = "RefineryViscosityBlend"
+members = [
+    "RefineryViscosityBlend.fromBinaryTargetKinematicViscosity",
+    "RefineryViscosityBlend.getMassFractions",
+    "RefineryViscosityBlend.getViscosityBlendingNumber",
+    "RefineryViscosityBlend.getKinematicViscosityCSt",
+]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.first_kinematic_viscosity]
+unit = "m**2/s"
+description = "The first source's kinematic viscosity at `temperature`, strictly above `2e-7` m2/s.\n"
+[inputs.second_kinematic_viscosity]
+unit = "m**2/s"
+description = "The second source's kinematic viscosity at `temperature`, strictly above `2e-7` m2/s and distinct in the Refutas number from the first.\n"
+[inputs.target_kinematic_viscosity]
+unit = "m**2/s"
+description = "The target blend viscosity, which must lie inside the closed interval formed by the two source viscosities.\n"
+[inputs.temperature]
+unit = "K"
+description = "The common temperature at which the two sources and the target are resolved.\n"
+[outputs]
+[outputs.first_source_mass_fraction]
+unit = "dimensionless"
+description = "The first source's mass fraction.\n"
+[outputs.second_source_mass_fraction]
+unit = "dimensionless"
+description = "The second source's mass fraction, `1 - w1`.\n"
+[outputs.viscosity_blending_number]
+unit = "dimensionless"
+description = "The blend Refutas number, which the target pins exactly.\n"
+[outputs.kinematic_viscosity]
+unit = "m**2/s"
+description = "The reconstructed blend viscosity, by the analytic inverse.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefineryViscosityBlend.fromBinaryTargetKinematicViscosity"
+
+[implementations]
+python = "azoth.characterization.refinery_viscosity_binary_target"
+rust = "azoth_characterization::refinery_viscosity_binary_target"

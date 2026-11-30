@@ -568,25 +568,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.petroleum_fraction_characterisation.port"
-tier = 1
-title = "Petroleum-fraction characterisation"
-state = "port"
-loc = 1606
-deps = 1
-capture = "validation/neqsim/InheritReferenceProbe.java"
-new_solver = false
-size = "M"
-classes = [
-    "RefineryAssayBlend",
-    "RefineryBinaryBlendEnvelope",
-    "RefineryBlendBatch",
-    "RefineryBlendSourceLedger",
-    "RefineryLinearBlendOptimizer",
-    "RefineryViscosityBlend",
-]
-
-[[package]]
 id = "tier1.phase_envelopes.port"
 tier = 1
 title = "Phase envelopes"

@@ -22,6 +22,8 @@ fn cuts_of(case: &TestCase) -> Vec<AssayCut> {
             declared_fraction: common::record_number(row, "declared_fraction")
                 .expect("every cut states its declared fraction"),
             density: common::record_number(row, "density").map(kilograms_per_cubic_meter),
+            sulfur_mass_fraction: common::record_number(row, "sulfur_mass_fraction"),
+            nitrogen_mass_fraction: common::record_number(row, "nitrogen_mass_fraction"),
         })
         .collect()
 }
@@ -30,6 +32,8 @@ fn cut(declared_fraction: f64, density: Option<f64>) -> AssayCut {
     AssayCut {
         declared_fraction,
         density: density.map(kilograms_per_cubic_meter),
+        sulfur_mass_fraction: None,
+        nitrogen_mass_fraction: None,
     }
 }
 
@@ -88,6 +92,23 @@ fn every_case_in_the_spec() {
                 case.tolerance,
                 &format!("{context}::bulk_density"),
             );
+        }
+        for (name, got) in [
+            (
+                "bulk_sulfur_mass_fraction",
+                result.bulk_sulfur_mass_fraction,
+            ),
+            (
+                "bulk_nitrogen_mass_fraction",
+                result.bulk_nitrogen_mass_fraction,
+            ),
+        ] {
+            if let Some(want) = case.expected_value(name) {
+                let value = got.unwrap_or_else(|| {
+                    panic!("{context}: the case states every positive-yield cut's quality")
+                });
+                common::assert_close(value, want, case.tolerance, &format!("{context}::{name}"));
+            }
         }
         common::assert_consistent(&result, &context);
     }
@@ -187,4 +208,42 @@ fn a_volume_basis_needs_a_density_on_every_cut_and_names_the_one_that_lacks_it()
         assay_mass_fractions(AssayBasis::Mass, &[]),
         Err(AzothError::InvalidInput { .. })
     ));
+}
+
+#[test]
+fn the_bulk_qualities_need_every_positive_yield_cut() {
+    // A positive-yield cut that states neither quality makes the bulk answer unanswerable,
+    // while a zero-yield cut that states none is never read.
+    let partial = assay_mass_fractions(
+        AssayBasis::Mass,
+        &[
+            AssayCut {
+                declared_fraction: 0.5,
+                density: None,
+                sulfur_mass_fraction: None,
+                nitrogen_mass_fraction: None,
+            },
+            AssayCut {
+                declared_fraction: 0.5,
+                density: None,
+                sulfur_mass_fraction: Some(0.01),
+                nitrogen_mass_fraction: Some(0.001),
+            },
+        ],
+    )
+    .expect("computes");
+    assert_eq!(partial.bulk_sulfur_mass_fraction, None);
+    assert_eq!(partial.bulk_nitrogen_mass_fraction, None);
+
+    // One quality without the other is the hole the class's two arrays cannot express.
+    let together = assay_mass_fractions(
+        AssayBasis::Mass,
+        &[AssayCut {
+            declared_fraction: 1.0,
+            density: None,
+            sulfur_mass_fraction: Some(0.01),
+            nitrogen_mass_fraction: None,
+        }],
+    );
+    assert!(matches!(together, Err(AzothError::InvalidInput { .. })));
 }

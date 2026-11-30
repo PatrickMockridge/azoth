@@ -103,6 +103,9 @@ from azoth.core.record_outputs_gen import (
     PulsationModeResult,
     RanzMarshallReleaseStation,
     RealGasFannoReleaseStation,
+    RefineryBatchSourceReceipt,
+    RefineryLedgerReceipt,
+    RefinerySourceBlendingNumber,
     RegisterFinding,
     RegressionObjectiveRow,
     RelativePermeabilityRow,
@@ -201,6 +204,12 @@ class AssayMassFractionsResult(_HasWarnings):
 
     #: The assay's bulk density, `1 / sum(w_i / rho_i)`, present only when a density is supplied for every cut.
     bulk_density: Q | None
+
+    #: The assay's bulk total-sulfur mass fraction, `sum(w_i S_i)` over the positive-yield cuts, present only when every such cut states sulfur.
+    bulk_sulfur_mass_fraction: float | None
+
+    #: The assay's bulk total-nitrogen mass fraction, `sum(w_i N_i)`, on the same rule as sulfur.
+    bulk_nitrogen_mass_fraction: float | None
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -377,6 +386,257 @@ class PedersenPlusSplitResult(_HasWarnings):
 
     #: The solved `d` of `rho = c + d*ln(CN)`, per natural logarithm of the carbon number and in the class's own g/cm3 scale.
     density_slope: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryAssayBlendResult(_HasWarnings):
+    """Result of ``characterization.refinery_assay_blend``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_assay_blend"
+
+    #: Each source's normalised mass fraction, which sums to one.
+    mass_fraction: tuple[float, ...]
+
+    #: The ideal-additive-volume blend specific gravity.
+    specific_gravity: float
+
+    #: The blend API gravity, `141.5/SG - 131.5`, unclamped.
+    api_gravity: float
+
+    #: The blend density at 60 degrees Fahrenheit, `SG * 999.016`.
+    density: Q
+
+    #: Whether every positive-mass source stated sulfur and nitrogen.
+    qualities_available: bool
+
+    #: The blend total-sulfur mass fraction, present only when the qualities are answerable.
+    sulfur_mass_fraction: float | None
+
+    #: The blend total-nitrogen mass fraction, present only when the qualities are answerable.
+    nitrogen_mass_fraction: float | None
+
+    #: The blend total sulfur in mass percent.
+    sulfur_mass_percent: float | None
+
+    #: The blend total nitrogen in mass percent.
+    nitrogen_mass_percent: float | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryBinaryBlendEnvelopeResult(_HasWarnings):
+    """Result of ``characterization.refinery_binary_blend_envelope``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_binary_blend_envelope"
+
+    #: The inclusive minimum first-source mass fraction of the feasible interval.
+    minimum_first_source_mass_fraction: float
+
+    #: The inclusive maximum first-source mass fraction of the feasible interval.
+    maximum_first_source_mass_fraction: float
+
+    #: The common viscosity temperature, returned unchanged.
+    temperature: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryBinaryBlendPlanResult(_HasWarnings):
+    """Result of ``characterization.refinery_binary_blend_plan``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_binary_blend_plan"
+
+    #: The selected first-source mass fraction.
+    first_source_mass_fraction: float
+
+    #: The second source's mass fraction, `1 - w1`.
+    second_source_mass_fraction: float
+
+    #: The plan's ideal-volume blend specific gravity.
+    specific_gravity: float
+
+    #: The plan's blend API gravity.
+    api_gravity: float
+
+    #: The plan's blend sulfur mass fraction.
+    sulfur_mass_fraction: float
+
+    #: The plan's blend nitrogen mass fraction.
+    nitrogen_mass_fraction: float
+
+    #: The plan's Refutas blend viscosity.
+    kinematic_viscosity: Q
+
+    #: Whether the plan came from the minimum-cost mode.
+    has_unit_cost: bool
+
+    #: The plan's unit cost, present only in the minimum-cost mode.
+    unit_cost_per_mass: float | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryBlendBatchResult(_HasWarnings):
+    """Result of ``characterization.refinery_blend_batch``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_blend_batch"
+
+    #: One receipt per source, in caller order.
+    sources: tuple[RefineryBatchSourceReceipt, ...]
+
+    #: The batch's total ideal additive volume at 60 degF.
+    total_additive_volume: Q
+
+    #: The batch's ideal-additive-volume specific gravity.
+    specific_gravity: float
+
+    #: Whether the batch carries optimizer cost evidence.
+    has_cost: bool
+
+    #: The stated unit cost, present only when the receipt is costed.
+    unit_cost_per_mass: float | None
+
+    #: The batch's total cost in the same currency, present only when the receipt is costed.
+    total_cost: float | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryBlendSourceLedgerResult(_HasWarnings):
+    """Result of ``characterization.refinery_blend_source_ledger``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_blend_source_ledger"
+
+    #: One receipt per source, in batch order, addressable by its identifier.
+    receipts: tuple[RefineryLedgerReceipt, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryLinearBlendOptimizerResult(_HasWarnings):
+    """Result of ``characterization.refinery_linear_blend_optimizer``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_linear_blend_optimizer"
+
+    #: The selected source mass fractions, which sum to one.
+    source_mass_fraction: tuple[float, ...]
+
+    #: The recipe's ideal-additive-volume specific gravity.
+    specific_gravity: float
+
+    #: The recipe's blend API gravity.
+    api_gravity: float
+
+    #: The recipe's blend sulfur mass fraction.
+    sulfur_mass_fraction: float
+
+    #: The recipe's blend nitrogen mass fraction.
+    nitrogen_mass_fraction: float
+
+    #: The recipe's Refutas blend viscosity.
+    kinematic_viscosity: Q
+
+    #: The recipe's unit cost in the caller's currency per mass unit.
+    unit_cost_per_mass: float
+
+    #: Whether exactly one feasible vertex attains the minimum objective. A false value means the fractions are one optimum on a face, not the unique answer.
+    unique_optimum: bool
+
+    #: The common viscosity temperature, returned unchanged.
+    temperature: Q
+
+    #: The realised API gravity minus its lower bound, clamped at zero.
+    api_lower_margin: float
+
+    #: The upper API bound minus the realised gravity, clamped at zero.
+    api_upper_margin: float
+
+    #: The sulfur upper bound minus the realised fraction, clamped at zero.
+    sulfur_margin: float
+
+    #: The nitrogen upper bound minus the realised fraction, clamped at zero.
+    nitrogen_margin: float
+
+    #: The realised viscosity minus its lower bound, clamped at zero.
+    viscosity_lower_margin: Q
+
+    #: The upper viscosity bound minus the realised viscosity, clamped at zero.
+    viscosity_upper_margin: Q
+
+    #: Whether the minimum API constraint is active within solver tolerance.
+    is_minimum_api_binding: bool
+
+    #: Whether the maximum API constraint is active within solver tolerance.
+    is_maximum_api_binding: bool
+
+    #: Whether the sulfur constraint is active within solver tolerance.
+    is_sulfur_binding: bool
+
+    #: Whether the nitrogen constraint is active within solver tolerance.
+    is_nitrogen_binding: bool
+
+    #: Whether the minimum viscosity constraint is active within solver tolerance.
+    is_minimum_viscosity_binding: bool
+
+    #: Whether the maximum viscosity constraint is active within solver tolerance.
+    is_maximum_viscosity_binding: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryViscosityBinaryTargetResult(_HasWarnings):
+    """Result of ``characterization.refinery_viscosity_binary_target``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_viscosity_binary_target"
+
+    #: The first source's mass fraction.
+    first_source_mass_fraction: float
+
+    #: The second source's mass fraction, `1 - w1`.
+    second_source_mass_fraction: float
+
+    #: The blend Refutas number, which the target pins exactly.
+    viscosity_blending_number: float
+
+    #: The reconstructed blend viscosity, by the analytic inverse.
+    kinematic_viscosity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefineryViscosityBlendResult(_HasWarnings):
+    """Result of ``characterization.refinery_viscosity_blend``."""
+
+    CALC_ID: ClassVar[str] = "characterization.refinery_viscosity_blend"
+
+    #: Each source's normalised mass fraction.
+    mass_fraction: tuple[float, ...]
+
+    #: The source blending numbers, in caller order. A zero-mass source has none.
+    source_blending_numbers: tuple[RefinerySourceBlendingNumber, ...]
+
+    #: The mass-weighted blend number, clamped to the contributing sources' interval.
+    viscosity_blending_number: float
+
+    #: The blend kinematic viscosity at the common temperature, by the analytic inverse.
+    kinematic_viscosity: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
