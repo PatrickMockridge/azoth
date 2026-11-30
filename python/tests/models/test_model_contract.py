@@ -38,6 +38,13 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_PATH = REPO_ROOT / "specs" / "schema" / "model.schema.json"
 CASE_SCHEMA_PATH = REPO_ROOT / "specs" / "schema" / "case.schema.json"
 
+#: Every model that declares a bound, one item each. Parametrizing by model is load-bearing:
+#: the sweep is the suite's slowest work by an order of magnitude, and an unparametrized item
+#: is pinned to one xdist worker. The ids are model ids, so `-k "eos.bns_phase"` selects one.
+RANGE_CHECK_MODELS: list[dict[str, Any]] = [
+    model for model in _models_gen.MODELS if model.get("valid_range")
+]
+
 
 def _extension() -> ModuleType:
     """The compiled extension, imported by name."""
@@ -308,9 +315,19 @@ def test_every_result_field_is_declared_in_the_spec() -> None:
         )
 
 
+def test_there_are_range_checks_to_exercise() -> None:
+    """The parametrized sweep below would pass vacuously on an empty list."""
+    assert RANGE_CHECK_MODELS, "no model declares a valid_range - is specs/models/ populated?"
+    assert any(
+        {check["quantity"] for check in model["valid_range"]} - h.range_checks_that_may_skip(model)
+        for model in RANGE_CHECK_MODELS
+    ), "every declared range check is licensed to skip, so the sweep proves nothing"
+
+
 @pytest.mark.requires_rust
 @pytest.mark.slow_sweep
-def test_every_declared_range_check_runs() -> None:
+@pytest.mark.parametrize("model", RANGE_CHECK_MODELS, ids=lambda model: model["id"])
+def test_every_declared_range_check_runs(model: dict[str, Any]) -> None:
     """No model may declare a bound that its own cases never evaluate.
 
     The sibling of `test_every_result_field_is_declared_in_the_spec`, for the other
@@ -331,38 +348,39 @@ def test_every_declared_range_check_runs() -> None:
     did the same thing, and the cross-language comparison compares warnings to each
     other rather than to the spec.
 
-    So the assertion is on the run: every case, on both backends, must evaluate every
-    bound its spec declares.
+    So the assertion is on the run: every case of the model, on both backends, must
+    evaluate every bound its spec declares. **One model per item** so xdist distributes
+    the sweep across workers and `-k` can select a model; the vacuity guard above is
+    what a global count used to provide.
     """
     from azoth._dispatch import resolve, use_backend
     from azoth.core.warnings import WarningCode
 
+    declared = [check["quantity"] for check in model["valid_range"]]
+    allowed = h.range_checks_that_may_skip(model)
     exercised = 0
-    for model in _models_gen.MODELS:
-        declared = [check["quantity"] for check in model.get("valid_range", [])]
-        if not declared:
-            continue
-        allowed = h.range_checks_that_may_skip(model)
-        for case in model["cases"]:
-            kwargs = h.model_kwargs(model, case["inputs"])
-            for backend in ("python", "rust"):
-                with use_backend(backend):
-                    result = resolve(model["id"])(**kwargs)
-                skipped = {
-                    warning.field
-                    for warning in result.warnings
-                    if warning.code == WarningCode.RANGE_CHECK_SKIPPED
-                }
-                unexpected = sorted(skipped - allowed)
-                assert not unexpected, (
-                    f"{model['id']}::{case['id']} on {backend}: the spec declares bounds on "
-                    f"{unexpected}, and the implementation reports it could not evaluate "
-                    f"{'them' if len(unexpected) > 1 else 'it'}. A bound that cannot run is "
-                    f"worse than no bound, because it reads as validation. Declared: "
-                    f"{declared}. Resolvable: {sorted(set(declared) - skipped)}"
-                )
-                exercised += len(declared) - len(skipped)
-    assert exercised, "no range check was exercised - the loop above proved nothing"
+    for case in model["cases"]:
+        kwargs = h.model_kwargs(model, case["inputs"])
+        for backend in ("python", "rust"):
+            with use_backend(backend):
+                result = resolve(model["id"])(**kwargs)
+            skipped = {
+                warning.field
+                for warning in result.warnings
+                if warning.code == WarningCode.RANGE_CHECK_SKIPPED
+            }
+            unexpected = sorted(skipped - allowed)
+            assert not unexpected, (
+                f"{model['id']}::{case['id']} on {backend}: the spec declares bounds on "
+                f"{unexpected}, and the implementation reports it could not evaluate "
+                f"{'them' if len(unexpected) > 1 else 'it'}. A bound that cannot run is "
+                f"worse than no bound, because it reads as validation. Declared: "
+                f"{declared}. Resolvable: {sorted(set(declared) - skipped)}"
+            )
+            exercised += len(declared) - len(skipped)
+    assert exercised or set(declared) <= allowed, (
+        f"{model['id']}: no range check was exercised - the loop above proved nothing"
+    )
 
 
 def test_the_model_result_table_covers_every_model() -> None:
