@@ -46,3 +46,44 @@ cut_count = 2
 density = [800.000000000000, 800.000000000000]
 # refused: Assay cut N1 must define exactly one mass or volume fraction
 
+# assay = sulfur_nitrogen_mass_basis
+# basis = mass
+declared_fraction = [0.500000000000000, 0.300000000000000, 0.200000000000000]
+mass_fraction = [0.500000000000000, 0.300000000000000, 0.200000000000000]
+total_declared_fraction = 1.00000000000000
+bulk_specific_gravity = 0.883318140382862
+bulk_sulfur_mass_fraction = 0.0130000000000000
+bulk_nitrogen_mass_fraction = 0.000950000000000000
+bulk_sulfur_mass_percent = 1.30000000000000
+bulk_nitrogen_mass_percent = 0.0950000000000000
+
+# assay = zero_yield_cut_without_qualities
+# basis = mass
+declared_fraction = [0.600000000000000, 0.00000000000000, 0.400000000000000]
+mass_fraction = [0.600000000000000, 0.00000000000000, 0.400000000000000]
+total_declared_fraction = 1.00000000000000
+bulk_specific_gravity = 0.887362637362637
+bulk_sulfur_mass_fraction = 0.0180000000000000
+bulk_nitrogen_mass_fraction = 0.00140000000000000
+bulk_sulfur_mass_percent = 1.80000000000000
+bulk_nitrogen_mass_percent = 0.140000000000000
+
+# assay = positive_yield_cut_without_qualities
+# basis = mass
+declared_fraction = [0.500000000000000, 0.500000000000000]
+mass_fraction = [0.500000000000000, 0.500000000000000]
+total_declared_fraction = 1.00000000000000
+bulk_specific_gravity = 0.897222222222222
+# qualities refused: Sulfur mass fraction not set for cut M1
+
+# assay = volume_basis_with_qualities
+# basis = volume
+declared_fraction = [0.500000000000000, 0.500000000000000]
+mass_fraction = [0.437500000000000, 0.562500000000000]
+total_declared_fraction = 1.00000000000000
+bulk_specific_gravity = 0.800000000000000
+bulk_sulfur_mass_fraction = 0.0134375000000000
+bulk_nitrogen_mass_fraction = 0.00106250000000000
+bulk_sulfur_mass_percent = 1.34375000000000
+bulk_nitrogen_mass_percent = 0.106250000000000
+

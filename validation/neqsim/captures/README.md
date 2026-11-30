@@ -1577,6 +1577,40 @@ cannot leak into a row.
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CharacterizationFluidRebuildProbe > captures/characterization_fluid_rebuild_probe.tsv
 ```
 
+**The oil-assay probe** resolves six assays on one declared basis each, then the same assay
+class's bulk sulfur and nitrogen: a mass-basis assay with all three cuts stated, a zero-yield
+cut that omits them (it does not contribute, so the bulk value still resolves), a positive-yield
+cut that omits them (the getter refuses by cut name), and a volume-basis assay whose qualities
+are mixed on the resolved mass fractions. The bulk getters are linear mass mixing over the
+positive-yield cuts, and the row's own closure and basis refusals are captured beside them.
+
+```bash
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar OilAssayProbe > captures/oil_assay_probe.tsv
+```
+
+**The refinery-blend probe** drives the five closed-form classes in
+`neqsim.thermo.characterization`: the ideal-additive-volume assay blend with and without sulfur
+and nitrogen, a zero-mass source whose properties are never read, the Refutas transform and its
+inverse, a mass-basis viscosity blend and the equal-viscosity clamp, the unique binary target,
+the quality-constrained interval and its two minimum-cost endpoints, the batch receipt with its
+fixed 60 degF water density, and the label-addressable ledger. Each refusal is printed with the
+class's own message, because the port's refusal fields are those messages.
+
+```bash
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar RefineryBlendProbe > captures/refinery_blend_probe.tsv
+```
+
+**The refinery linear-blend probe** captures `RefineryLinearBlendOptimizer`'s Commons Math
+`SimplexSolver` answer beside an independent enumeration of every feasible vertex, so the
+capture says whether the selected vertex is the only optimum. Three cases have a unique
+optimum, one is infeasible, and one has equal source costs over a wide envelope - two optimal
+vertices, which is why its row's fractions are not pinned. The receipt margins and binding
+flags are printed for the three solved cases.
+
+```bash
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar RefineryLinearBlendProbe > captures/refinery_linear_blend_probe.tsv
+```
+
 **The TBP fraction component probe** records what `SystemThermo.addTBPfraction` makes of one
 cut: the component's own getters after the call, and the intermediates that are not on it - the
 model's Edmister acentric factor and the fitted `m`, and the molar volume of the one-component
