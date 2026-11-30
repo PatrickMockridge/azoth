@@ -62,6 +62,20 @@ every primary question, and did a result reopen the decision? P3: close the plan
 `force`; show the close output and the dispensation register. A forced close, an open trip
 or an undispositioned grant is a FAIL.
 
+Deliverable review. When the deliverable is a report or document, or carries a chart, a
+data table or a notebook, spawn the owning experts on the first draft in one message:
+`azoth-report-editor` for prose, structure, evidence tables, figure captions and carried
+limits; `azoth-data-scientist` for the data handling, statistics and notebook; and
+`azoth-data-visualiser` for every chart. Give each the draft path, the figure paths, the
+notebook path and the evidence index. Findings are
+`E-nn/A-nn/V-nn | location | problem | correction | blocking|advisory`; a blocking finding
+names the skill and the rule it violates. Send the blocking findings to the originator in
+the order returned; the originator applies them, re-runs the notebook or figure script and
+records every rejected finding with its reason. Send the corrected deliverable back to an
+expert once. A finding that changes a headline number re-enters the methodology checks
+above before you sign. Do not sign with an unapplied blocking finding, an unrecorded
+rejection, or a figure the data scientist or data visualiser did not see.
+
 Return a numbered correction order, F01..Fnn, each `F-nn | R-nn | C-nn | FAIL`, with the
 claim, the evidence and the correction. Order it by dependency: scope omissions first, then
 card and code provenance, then the headline, then phase arithmetic, bounds and units, then

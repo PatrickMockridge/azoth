@@ -46,6 +46,16 @@ required outputs. It then revisits the plan: fired falsifiers, unanswered primar
 questions, and a close without `force`. The twelve checks and the three plan questions are
 written out in `agents/deepseek/prompts/engineer-checker.md`.
 
+## The deliverable review
+
+When the deliverable is a report or document, or carries a chart, data table or notebook,
+the checker also spawns the deliverable experts on the originator's first draft:
+`azoth-report-editor`, `azoth-data-scientist` and `azoth-data-visualiser`. They return
+numbered findings, not a rewrite. The originator applies the blocking findings, re-runs
+the notebook or figure script and records each rejected finding with a reason; the
+checker re-sends the corrected deliverable once. A finding that changes a headline number
+re-enters the methodology checks before the signature.
+
 ## The second signature
 
 The report ends with one scope-coverage table — requirement, brief words, evidence, check,
@@ -62,8 +72,10 @@ The checker is a second signature, not a proof: it is another session of the sam
 Independent recalculation, source and spec inspection, and the evidence demands are the
 compensating controls. The results are `unverified` or `partially_verified` screening
 values. A written deliverable needs `--permission-mode workspace-write`; a read-only run
-can still review and sign in the conversation. DSH has no hidden-preset flag, so the
-originator is visible in the selector; its prompt stops if it is chosen as a root.
+can still review and sign in the conversation, but it has no draft on disk for the
+deliverable experts to read. DSH has no hidden-preset flag, so the originator and the
+three experts are visible in the selector; their prompts stop if they are chosen as a
+root.
 
 Setup: [`agents/README.md`](../README.md) and
 [`agents/deepseek/README.md`](../deepseek/README.md).

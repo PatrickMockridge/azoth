@@ -6,7 +6,7 @@ The orchestration layer: skills combined into agents, and agents composed into t
 
 - A **skill** is a self-contained specialism an agent loads when a task matches. Each
   is one `SKILL.md` — the same convention Claude Code and OpenCode use — plus runnable
-  examples and tests. There are 90 under [`skills/`](../skills/README.md); machine
+  examples and tests. There are 92 under [`skills/`](../skills/README.md); machine
   metadata lives in `skills.toml`, validated by `tools/validate_skills.py`.
 - An **agent** is an orchestrator that chains skills and carries no engineering method
   of its own; the method lives in a skill.
@@ -26,6 +26,13 @@ the supplied evidence before a calculation; its definition is
 checker over `brief → scope → plan → calculate → challenge → sign`; the checker owns the
 brief's numbered scope and the second signature, and its definition is
 [`agents/engineer/README.md`](engineer/README.md).
+
+A report, or a deliverable that carries a chart, data table or notebook, passes through
+three leaf experts before it is issued: `azoth-report-editor`, `azoth-data-scientist` and
+`azoth-data-visualiser`. The planner hierarchy and the paired engineer composition both
+spawn them; they return numbered findings and the drafting agent applies them. The list is
+`[deliverables] experts` in
+[`agents/deepseek/harness.toml`](deepseek/harness.toml).
 
 ## Use the skills
 

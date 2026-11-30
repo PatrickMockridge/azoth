@@ -104,10 +104,14 @@ python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for
 ```
 
 The default experience mounts the planning hierarchy: a planner root, seven group leads,
-one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 90
+one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 92
 skills and the demo flowsheet. It also registers the solo `azoth-engineer` and the paired
 `azoth-engineer-checker` presets, and the new-session agent-preset chip selects the mode per
 session. It shows a welcome card that distinguishes FEED from a browser front end.
+A report, data table or notebook also passes through three deliverable experts before it is
+issued — `azoth-report-editor`, `azoth-data-scientist` and `azoth-data-visualiser` — spawned
+by the planner after assembly and by the paired checker before it signs; they return
+numbered findings and the drafting agent applies them.
 `--max-agents` sets the live pool (64 by default); `--no-team` restores the engineer presets
 instead; `--persona software` leaves DSH's coding preset in place.
 
@@ -115,7 +119,7 @@ instead; `--persona software` leaves DSH's coding preset in place.
 |---|---|---|
 | calculation plugin | `azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc` | the glossary, an intake review of the supplied evidence, then every registered id — 110 calculations and 312 models — through `python -m azoth.harness`; a result carries warnings and provenance, and a dossier adds a sibling intake block |
 | flowsheet MCP | `mcp__azoth__*` | the 20 `azoth mcp --flowsheet F` edit commands, and the `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue` resources |
-| skills, hierarchy, pair and teams | the planner hierarchy, `/azoth-hazop`, `/intake` and `/engineer-pair` | the 90 catalog skills: the planner routes each question to a group lead, and a lead to one skill specialist, over the Agent Teams board; the paired engineer presets; a study uses four presets (web profile) |
+| skills, hierarchy, pair and teams | the planner hierarchy, `/azoth-hazop`, `/intake` and `/engineer-pair` | the 92 catalog skills: the planner routes each question to a group lead, and a lead to one skill specialist, over the Agent Teams board; the paired engineer presets; a study uses four presets (web profile) |
 
 The HAZOP and intake studies are web-profile experiences; the headless one-shot composes
 no study roster, so either study is refused there. The default hierarchy runs in both

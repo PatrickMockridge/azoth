@@ -47,6 +47,36 @@ def _root(tmp_path: Path) -> Path:
             "advisory",
             "Verification of a result. USE WHEN: a claim is checked.",
         ),
+        (
+            "azoth-final-report-writing-style",
+            "reporting",
+            "advisory",
+            "Assemble a report. USE WHEN: a report is drafted.",
+        ),
+        (
+            "azoth-prose-english",
+            "reporting",
+            "advisory",
+            "Write prose. USE WHEN: prose is written.",
+        ),
+        (
+            "azoth-standard-engineering-english",
+            "reporting",
+            "advisory",
+            "Write controlled language. USE WHEN: a procedure is written.",
+        ),
+        (
+            "azoth-data-analysis",
+            "reporting",
+            "advisory",
+            "Review data handling. USE WHEN: a table is built.",
+        ),
+        (
+            "azoth-data-visualisation",
+            "reporting",
+            "advisory",
+            "Review charts. USE WHEN: a chart is built.",
+        ),
     ]
     catalog_lines: list[str] = []
     for name, domain, basis, description in catalog:
@@ -128,6 +158,10 @@ def _root(tmp_path: Path) -> Path:
                 'label = "safety"',
                 'domains = ["safety"]',
                 "",
+                "[hierarchy.groups.data]",
+                'label = "data"',
+                'domains = ["reporting"]',
+                "",
                 "[providers.deepseek]",
                 'label = "DeepSeek"',
                 'route = "llm-deepseek"',
@@ -208,7 +242,8 @@ def _root(tmp_path: Path) -> Path:
                 'name = "Engineer — paired (checker + originator)"',
                 'description = "A checked engineering study."',
                 'prompt = "prompts/engineer-checker.md"',
-                'members = ["engineer-originator"]',
+                'members = ["engineer-originator", "report-editor", "data-scientist", '
+                '"data-visualiser"]',
                 "asks_user = true",
                 "",
                 "[presets.engineer-originator]",
@@ -227,6 +262,34 @@ def _root(tmp_path: Path) -> Path:
                 'id = "azoth-reviewer"',
                 "order = 90",
                 'prompt = "prompts/reviewer.md"',
+                "",
+                "[deliverables]",
+                'experts = ["report-editor", "data-scientist", "data-visualiser"]',
+                "",
+                "[presets.report-editor]",
+                'id = "azoth-report-editor"',
+                "order = 91",
+                'name = "Report editor"',
+                'description = "Review a report."',
+                'prompt = "prompts/report-editor.md"',
+                'skills = ["azoth-final-report-writing-style", "azoth-prose-english", '
+                '"azoth-standard-engineering-english"]',
+                "",
+                "[presets.data-scientist]",
+                'id = "azoth-data-scientist"',
+                "order = 92",
+                'name = "Data scientist"',
+                'description = "Review data handling."',
+                'prompt = "prompts/data-scientist.md"',
+                'skills = ["azoth-data-analysis"]',
+                "",
+                "[presets.data-visualiser]",
+                'id = "azoth-data-visualiser"',
+                "order = 93",
+                'name = "Data visualiser"',
+                'description = "Review charts."',
+                'prompt = "prompts/data-visualiser.md"',
+                'skills = ["azoth-data-visualisation"]',
                 "",
                 "[presets.chair]",
                 'id = "azoth-hazop-chair"',
@@ -284,6 +347,9 @@ def _root(tmp_path: Path) -> Path:
         "specialist",
         "engineer-checker",
         "engineer-originator",
+        "report-editor",
+        "data-scientist",
+        "data-visualiser",
         "chair",
         "process",
         "safety",
@@ -410,7 +476,11 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
     assert subagent["allowedAgentPresets"] == [
         "azoth-lead-core",
         "azoth-lead-safety",
+        "azoth-lead-data",
         "azoth-reviewer",
+        "azoth-report-editor",
+        "azoth-data-scientist",
+        "azoth-data-visualiser",
     ]
     assert subagent["maxDepth"] == 2
     assert "tool-ask-user" in plugins
@@ -420,6 +490,9 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
         "azoth-eos-flash",
         "azoth-psv-orifice-screening",
         "azoth-reviewer",
+        "azoth-report-editor",
+        "azoth-data-scientist",
+        "azoth-data-visualiser",
         "azoth-engineer",
         "azoth-engineer-checker",
         "azoth-engineer-originator",
@@ -441,7 +514,10 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
     checker_plugins = {plugin["id"]: plugin for plugin in checker["config"]["plugins"]}
     assert checker_plugins["tool-subagent-control"]["config"]["interrupt"] is False
     assert checker_plugins["tool-subagent"]["config"]["allowedAgentPresets"] == [
-        "azoth-engineer-originator"
+        "azoth-engineer-originator",
+        "azoth-report-editor",
+        "azoth-data-scientist",
+        "azoth-data-visualiser",
     ]
     assert checker_plugins["tool-subagent"]["config"]["maxDepth"] == 1
     assert "tool-ask-user" in checker_plugins
@@ -476,6 +552,9 @@ def test_headless_hierarchy_mounts_presets_and_disables_the_host_plane(
     assert root["config"]["preset"] == "azoth-planner"
     assert _find(rows, "preset-azoth-planner") is not None
     assert _find(rows, "preset-azoth-eos-flash") is not None
+    assert _find(rows, "preset-azoth-report-editor") is not None
+    assert _find(rows, "preset-azoth-data-scientist") is not None
+    assert _find(rows, "preset-azoth-data-visualiser") is not None
     assert _find(rows, "preset-azoth-engineer") is None
     for row_id in (
         "skill-filesystem",
@@ -553,6 +632,82 @@ def test_reviewer_preset_is_scoped_and_leaf(tmp_path: Path) -> None:
     assert "azoth-provenance-verification" in plugins["persona"]["config"]["prefix"]
 
 
+EXPERT_SKILLS = {
+    "azoth-report-editor": (
+        "azoth-final-report-writing-style",
+        "azoth-prose-english",
+        "azoth-standard-engineering-english",
+    ),
+    "azoth-data-scientist": ("azoth-data-analysis",),
+    "azoth-data-visualiser": ("azoth-data-visualisation",),
+}
+
+
+def test_expert_presets_are_scoped_leaves(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--flowsheet", "case.toml")
+    for preset_id, names in EXPERT_SKILLS.items():
+        preset = _find(rows, f"preset-{preset_id}")
+        assert preset is not None
+        plugins = _plugins(preset)
+        assert "tool-subagent" not in plugins
+        assert "tool-subagent-control" not in plugins
+        assert plugins["skill-filesystem"]["config"]["customSkillDirs"] == [
+            str(root / ".dsh" / "agent-skills" / preset_id)
+        ]
+        prefix = plugins["persona"]["config"]["prefix"]
+        for name in names:
+            assert name in prefix
+
+
+def test_no_team_web_mounts_the_deliverable_experts(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path), "--no-team", "--flowsheet", "case.toml")
+    registry = _find(rows, "agent-preset-registry")
+    assert registry is not None
+    assert registry["config"]["default"] == "azoth-engineer"
+    for preset_id in EXPERT_SKILLS:
+        assert _find(rows, f"preset-{preset_id}") is not None
+    assert _find(rows, "preset-azoth-planner") is None
+
+
+def test_headless_no_team_mounts_no_experts(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--headless", "--no-team", "--flowsheet", "case.toml")
+    for preset_id in EXPERT_SKILLS:
+        assert _find(rows, f"preset-{preset_id}") is None
+    args, config = _args(root, "--headless", "--no-team")
+    assert launch_dsh.export_agent_skills_for_launch(args, config) == 0
+
+
+def test_software_persona_mounts_no_experts(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--persona", "software")
+    for preset_id in EXPERT_SKILLS:
+        assert _find(rows, f"preset-{preset_id}") is None
+    args, config = _args(root, "--persona", "software")
+    assert launch_dsh.export_agent_skills_for_launch(args, config) == 0
+
+
+def test_study_mounts_no_experts(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--study", "hazop", "--flowsheet", "case.toml")
+    for preset_id in EXPERT_SKILLS:
+        assert _find(rows, f"preset-{preset_id}") is None
+    args, config = _args(root, "--study", "hazop")
+    assert launch_dsh.export_agent_skills_for_launch(args, config) == 0
+
+
+def test_every_mounted_preset_id_is_unique(tmp_path: Path) -> None:
+    rows = _rows(_root(tmp_path), "--flowsheet", "case.toml")
+    ids = [
+        str(inserted["config"]["id"])
+        for row in rows
+        for inserted in row.get("insert", [])
+        if inserted.get("name") == "@deepseek-ai/dsh-agent-preset"
+    ]
+    assert len(ids) == len(set(ids))
+
+
 def test_hierarchy_skill_scopes_are_written_with_manifests(tmp_path: Path) -> None:
     root = _root(tmp_path)
     args, config = _args(root, "--skills", "full")
@@ -566,6 +721,11 @@ def test_hierarchy_skill_scopes_are_written_with_manifests(tmp_path: Path) -> No
     assert not (specialist / "azoth-hydraulics-pipe-flow.md").exists()
     manifest = json.loads((base / ".manifest.json").read_text())
     assert "azoth-eos-flash" in manifest["dirs"]
+    assert manifest["dirs"]["azoth-report-editor"] == 3
+    assert manifest["dirs"]["azoth-data-scientist"] == 1
+    assert manifest["dirs"]["azoth-data-visualiser"] == 1
+    assert (base / "azoth-report-editor" / "azoth-prose-english.md").is_file()
+    assert not (base / "azoth-report-editor" / "azoth-data-analysis.md").exists()
     stale = base / "stale" / "x.md"
     stale.parent.mkdir(parents=True)
     stale.write_text("x", encoding="utf-8")
@@ -573,6 +733,86 @@ def test_hierarchy_skill_scopes_are_written_with_manifests(tmp_path: Path) -> No
     (base / ".manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     launch_dsh.export_agent_skills_for_launch(args, config)
     assert not (base / "stale").exists()
+
+
+def test_expert_scopes_export_without_the_hierarchy(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root, "--no-team")
+    assert launch_dsh.export_agent_skills_for_launch(args, config) == 5
+    base = root / ".dsh" / "agent-skills"
+    manifest = json.loads((base / ".manifest.json").read_text())
+    assert set(manifest["dirs"]) == set(EXPERT_SKILLS)
+    assert (base / "azoth-data-scientist" / "azoth-data-analysis.md").is_file()
+    assert not (base / "azoth-lead-core").exists()
+    assert launch_dsh.agent_skills_report(args, config) == (
+        "ok",
+        "3 scoped skill trees current",
+    )
+
+
+def test_expert_scope_export_prunes_a_stale_hierarchy_dir(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    hierarchy_args, config = _args(root, "--skills", "full")
+    launch_dsh.export_agent_skills_for_launch(hierarchy_args, config)
+    base = root / ".dsh" / "agent-skills"
+    assert (base / "azoth-lead-core").is_dir()
+    no_team_args, no_team_config = _args(root, "--no-team")
+    assert launch_dsh.export_agent_skills_for_launch(no_team_args, no_team_config) == 5
+    assert not (base / "azoth-lead-core").exists()
+
+
+def test_probe_preset_reports_the_deliverable_experts(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    toolchain = _toolchain(root)
+    args, config = _args(root)
+    check = launch_dsh._probe_preset(args, toolchain, config)
+    assert check is not None and check.status == "ok"
+    assert "3 deliverable experts" in check.detail
+    no_team_args, no_team_config = _args(root, "--no-team")
+    check = launch_dsh._probe_preset(no_team_args, toolchain, no_team_config)
+    assert check is not None and check.status == "ok"
+    assert "3 deliverable experts" in check.detail
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "match"),
+    [
+        (
+            'experts = ["report-editor", "data-scientist", "data-visualiser"]',
+            'experts = ["report-editor", "report-editor"]',
+            "twice",
+        ),
+        (
+            'experts = ["report-editor", "data-scientist", "data-visualiser"]',
+            "experts = []",
+            "at least one",
+        ),
+        ('skills = ["azoth-data-analysis"]', 'skills = ["azoth-nope"]', "unknown skill"),
+        (
+            'id = "azoth-data-scientist"',
+            'id = "azoth-data-analysis"',
+            "catalog skill",
+        ),
+        ('id = "azoth-data-scientist"', 'id = "azoth-engineer"', "collides"),
+        ("order = 92", "order = 91", "order"),
+        (
+            'members = ["engineer-originator", "report-editor", "data-scientist", '
+            '"data-visualiser"]',
+            'members = ["engineer-originator"]',
+            "every deliverable expert",
+        ),
+    ],
+)
+def test_deliverable_expert_config_is_validated(
+    tmp_path: Path, old: str, new: str, match: str
+) -> None:
+    root = _root(tmp_path)
+    path = root / "agents" / "deepseek" / "harness.toml"
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+    with pytest.raises(SystemExit, match=match):
+        _rows(root)
 
 
 @pytest.mark.parametrize(

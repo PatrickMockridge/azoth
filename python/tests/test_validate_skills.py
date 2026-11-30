@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import importlib
 import sys
+import tomllib
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -121,3 +122,20 @@ def test_the_catalog_passes_its_own_gate() -> None:
     )
     assert result.returncode == 0, f"{result.stdout}{result.stderr}"
     assert "OK" in result.stdout
+
+
+def test_the_reporting_skills_state_a_method() -> None:
+    """The five reporting skills carry method, not the placeholder template."""
+    catalog = tomllib.loads((REPO_ROOT / "skills.toml").read_text(encoding="utf-8"))
+    entries = {entry["name"]: entry for entry in catalog["skill"]}
+    for name in (
+        "azoth-final-report-writing-style",
+        "azoth-prose-english",
+        "azoth-standard-engineering-english",
+        "azoth-data-analysis",
+        "azoth-data-visualisation",
+    ):
+        entry = entries[name]
+        assert entry["calculation_basis"] == "advisory"
+        body = (REPO_ROOT / entry["path"]).read_text(encoding="utf-8")
+        assert "To be declared by the calculation" not in body, name

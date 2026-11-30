@@ -2,7 +2,7 @@
 
 azoth is a chemical-engineering calculation library with an agentic layer on top.
 
-- **Skills** (90) live in [`skills/`](skills/README.md): self-contained specialisms,
+- **Skills** (92) live in [`skills/`](skills/README.md): self-contained specialisms,
   each a `SKILL.md`. To load them into a tool, run `python tools/export_skills.py
   --target <dsh|claude|opencode>`; the default, `all`, writes all three.
 - **Orchestration** is in [`agents/README.md`](agents/README.md). Four compositions run:
@@ -11,6 +11,10 @@ azoth is a chemical-engineering calculation library with an agentic layer on top
   paired engineer with an originator and a checker (`agents/engineer/README.md`); HAZOP,
   intake and the pair are exported to `.claude/agents/` and `.opencode/agents/`, and
   `/hazop`, `/intake` or `/engineer-pair` starts one.
+- **Deliverable review**: a report, or a deliverable carrying a chart, data table or
+  notebook, passes through `azoth-report-editor`, `azoth-data-scientist` and
+  `azoth-data-visualiser` before it is issued. The planner hierarchy and the paired
+  engineer both spawn them; they return numbered findings and the author applies them.
 
 Setup, from a checkout:
 
