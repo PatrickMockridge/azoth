@@ -1,0 +1,111 @@
+id = "eos.bns_phase"
+name = "BNS phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `PhaseBNS`, the Burgoyne-Nielsen-Stanko Peng-Robinson correlation. The six component slots are the class's fixed order: CO2, H2S, N2, H2, HC, He. The caller supplies the arrays in that order; a five-slot fluid omits helium.",
+    "**the interaction table is the class's ten pairs**, `kij = k0 + slope*Tc_pair/T`, with the HC pairs using the HC slot's critical temperature and the rest the class's fixed Rankine values. Helium pairs are zero.",
+    "**the rule is `CLASSIC_T2` and the volume correction is on**, as `SystemBnsEos` sets them. NeqSim's rule 2 (`ClassicSRK`) ignores the `T1` matrix; this id does not carry that second fluid.",
+    "each component carries its own `omega_a`/`omega_b`; the cubic's PR Omega pair is replaced by those ratios before the root solve.",
+    "the translation is `c_i = volume_shift_i*b_i`. It enters the fugacity as `ln phi_i -= P c_i/(R T)` and the enthalpy as `Hres -= P sum_i x_i c_i`; it is not subtracted from the molar volume, as `PhaseBNS` does not subtract it.",
+    "**`SystemBnsEos`'s pseudo-component assembly is not here**: the `sg` to HC critical-constant construction belongs to the `System*` batch. This id takes the six arrays the phase class itself takes.",
+    "**no residual enthalpy, entropy or heat capacity**: `CLASSIC_T2` makes `kij` a function of temperature, so those departures need `dkij/dT`, which the shared cubic departure this id composes does not carry. The class computes them; this model does not state a value it cannot reproduce.",
+    "absolute heat capacity and the Joule-Thomson coefficient are not outputs: their ideal-gas part lives in `SystemBnsEos`'s table, not in `PhaseBNS`.",
+    "the root is the caller's `compressed_phase`, chosen by ordering; there is no flash and no stability test.",
+    "`x` is checked rather than renormalised.",
+]
+references = [
+    "Burgoyne, W.; Nielsen, R.; Stanko, J. (1992). The BNS Peng-Robinson correlation for natural-gas systems, as NeqSim's `SystemBnsEos` carries it.",
+    "NeqSim master, `thermo/phase/PhaseBNS.java` and `thermo/component/ComponentBNS.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `thermo/component/ComponentBNS.java` (`fugcoef`), `thermo/component/ComponentPR.java` (`getVolumeCorrection`) and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+]
+[source]
+standard = "NeqSim master `PhaseBNS`"
+edition = "The class's fixed component order, ten-pair temperature-dependent BIP table, per-component Omega constants and volume translation."
+
+[source.neqsim]
+class = "PhaseBNS"
+members = ["PhaseBNS.setBnsBips"]
+commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+
+[inputs]
+[inputs.tc]
+type = "vector"
+unit = "K"
+length = "one per component, in the class's order CO2, H2S, N2, H2, HC, He"
+description = "the critical temperatures"
+[inputs.pc]
+type = "vector"
+unit = "Pa"
+length = "one per component"
+description = "the critical pressures"
+[inputs.acentric_factor]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the acentric factors"
+[inputs.omega_a]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the per-component Peng-Robinson attraction constant"
+[inputs.omega_b]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the per-component Peng-Robinson repulsion constant"
+[inputs.volume_shift]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the per-component volume-translation constant `vshift`; `c_i = vshift_i b_i`"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root, with the volume-translation offset applied"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`, before the translation (which the class does not subtract from it)"
+[outputs.translation]
+unit = "m**3/mol"
+description = "the mixture volume translation, `sum_i x_i vshift_i b_i`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PhaseBNS"
+
+[implementations]
+python = "azoth.eos.bns_phase"
+rust = "azoth_eos::bns_phase"

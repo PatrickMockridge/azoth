@@ -24,7 +24,7 @@ use azoth_core::{AzothError, Result};
 
 use crate::association::R;
 use crate::databank;
-use crate::mixture::{Mixture, RootSide};
+use crate::mixture::{Mixture, ReducedParameters, RootSide};
 use azoth_core::spec::ModelSpec;
 
 /// One CPA phase's state, before it is wrapped in the family's own result type.
@@ -37,6 +37,10 @@ pub(crate) struct CpaPhaseState {
     pub(crate) h_res: f64,
     /// The residual entropy, in J/(mol*K).
     pub(crate) s_res: f64,
+    /// The residual isobaric heat capacity, in J/(mol*K).
+    pub(crate) cp_res: f64,
+    /// The phase's molar volume, in m3/mol.
+    pub(crate) molar_volume: f64,
     /// Whatever the range checks and the reduction raised.
     pub(crate) warnings: Vec<azoth_core::Warning>,
 }
@@ -100,6 +104,59 @@ pub(crate) fn cpa_phase(
     Ok(CpaPhaseState { warnings, ..state })
 }
 
+/// The range and composition checks every direct phase model shares.
+///
+/// `field` is the spec's composition input name (`"x"` here), so a refusal names the
+/// argument the caller actually supplied.
+pub(crate) fn check_phase_inputs(
+    spec: &ModelSpec,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    x: &[f64],
+    n: usize,
+    field: &str,
+) -> Result<()> {
+    azoth_core::range::apply_checks(
+        spec.input_checks(),
+        |quantity| match quantity {
+            "T" => Some(t.value),
+            "P" => Some(p.value),
+            _ => None,
+        },
+        &mut Vec::new(),
+    )?;
+    if x.len() != n {
+        return Err(AzothError::invalid_input(
+            field,
+            format!(
+                "a mixture of {n} components needs {n} mole fractions, but {field} has {}",
+                x.len()
+            ),
+        ));
+    }
+    if let Some(bad) = x.iter().position(|&value| value < 0.0) {
+        return Err(AzothError::invalid_input(
+            field,
+            format!(
+                "{field}[{bad}] is {} but a mole fraction cannot be negative",
+                x[bad]
+            ),
+        ));
+    }
+    let sum: f64 = x.iter().sum();
+    if (sum - 1.0).abs() > 1.0e-9 {
+        return Err(AzothError::invalid_input(
+            field,
+            format!(
+                "the mole fractions sum to {sum}, not to one. Renormalising them here would \
+                 make a composition error invisible in every number downstream, so it is \
+                 refused instead"
+            ),
+        ));
+    }
+    Ok(())
+}
+
 /// A mixture's phase state without the databank, for a caller that has one already.
 ///
 /// The same arithmetic as [`cpa_phase`] with the resolution lifted out, which is what the
@@ -116,14 +173,29 @@ pub(crate) fn phase_state_of(
     side: RootSide,
 ) -> Result<CpaPhaseState> {
     let reduced = mixture.reduced_parameters(t, p)?;
-    let state = mixture.phase_state(&reduced, z, side)?;
+    phase_state_of_reduced(mixture, &reduced, t, p, z, side)
+}
+
+/// The same phase state with the reduced parameters already formed, for a model that
+/// edits them (the Peneloux covolume shift, the BNS constants) before the cubic solve.
+pub(crate) fn phase_state_of_reduced(
+    mixture: &Mixture,
+    reduced: &ReducedParameters,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    z: &[f64],
+    side: RootSide,
+) -> Result<CpaPhaseState> {
+    let state = mixture.phase_state(reduced, z, side)?;
     let r_t = R * t.value;
     Ok(CpaPhaseState {
         z_factor: state.z,
         ln_phi: state.ln_phi,
         h_res: state.h_dep_rt * r_t,
         s_res: state.s_dep_r * R,
-        warnings: reduced.warnings,
+        cp_res: state.cp_dep_r * R,
+        molar_volume: state.z * r_t / p.value,
+        warnings: reduced.warnings.clone(),
     })
 }
 

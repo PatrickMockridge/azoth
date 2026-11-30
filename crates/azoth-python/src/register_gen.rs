@@ -43,6 +43,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyArgonSolidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyBariteCelestiteSolidSolutionResult>()?;
     m.add_class::<crate::transport_gen::PyBeggsBrillSegmentResult>()?;
+    m.add_class::<crate::transport_gen::PyBnsPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyBrineMassFractionResult>()?;
     m.add_class::<crate::transport_gen::PyBrineMixingScaleEvaluatorResult>()?;
     m.add_class::<crate::transport_gen::PyBrineSalinityCorrectionResult>()?;
@@ -197,6 +198,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySrkCpaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkDepartureResult>()?;
     m.add_class::<crate::transport_gen::PySrkKappaResult>()?;
+    m.add_class::<crate::transport_gen::PySrkPenelouxPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkPenelouxShiftResult>()?;
     m.add_class::<crate::transport_gen::PySrkTwucoonParamPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkTwucoonStatoilPhaseResult>()?;
@@ -213,6 +215,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTpSolidFlashResult>()?;
     m.add_class::<crate::transport_gen::PyTransientPipeResult>()?;
     m.add_class::<crate::transport_gen::PyTsFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyTstPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyTuFlashResult>()?;
     m.add_class::<crate::transport_gen::PyTvFlashResult>()?;
     m.add_class::<crate::transport_gen::PyTvFractionFlashResult>()?;
@@ -634,6 +637,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::beggs_brill_segment,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::bns_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::brine_mass_fraction,
         m
@@ -1032,6 +1036,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_departure, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_kappa, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_peneloux_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::srk_peneloux_shift,
         m
     )?)?;
@@ -1065,6 +1073,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::eos::tp_solid_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::transient_pipe, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ts_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::tst_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::tu_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::tv_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::tv_fraction_flash, m)?)?;

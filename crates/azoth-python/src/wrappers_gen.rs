@@ -595,6 +595,45 @@ pub fn beggs_brill_segment(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// BNS phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (tc, pc, acentric_factor, omega_a, omega_b, volume_shift, T, P, x, compressed_phase))]
+#[pyo3(
+    text_signature = "(tc, pc, acentric_factor, omega_a, omega_b, volume_shift, T, P, x, compressed_phase)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn bns_phase(
+    py: Python<'_>,
+    tc: Vec<f64>,
+    pc: Vec<f64>,
+    acentric_factor: Vec<f64>,
+    omega_a: Vec<f64>,
+    omega_b: Vec<f64>,
+    volume_shift: Vec<f64>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyBnsPhaseResult> {
+    azoth_eos::bns_phase::bns_phase(
+        &tc,
+        &pc,
+        &acentric_factor,
+        &omega_a,
+        &omega_b,
+        &volume_shift,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyBnsPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Brine mass fraction from a salt concentration.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4303,6 +4342,32 @@ pub fn srk_kappa(py: Python<'_>, omega: f64) -> PyResult<crate::transport_gen::P
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// SRK Peneloux phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_peneloux_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkPenelouxPhaseResult> {
+    azoth_eos::srk_peneloux_phase::srk_peneloux_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkPenelouxPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Soave-Redlich-Kwong Peneloux volume-translation parameter.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4858,6 +4923,26 @@ pub fn ts_flash(
     )
     .map(|r| crate::transport_gen::PyTsFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// TST phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn tst_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyTstPhaseResult> {
+    azoth_eos::tst_phase::tst_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
+        .map(|r| crate::transport_gen::PyTstPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Temperature-internal-energy flash.

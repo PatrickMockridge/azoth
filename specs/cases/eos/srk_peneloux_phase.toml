@@ -1,0 +1,33 @@
+model = "eos.srk_peneloux_phase"
+[[cases]]
+id = "methane_nbutane_vapour_300k_50bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.3]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.5980336841654499
+ln_phi = [0.07449329226640367, -1.3083047883418837]
+h_res = -3480.325985922413
+s_res = -8.771291605043508
+cp_res = 60.549758789192886
+molar_volume = 0.00029833970409102025
+[[cases]]
+id = "methane_nbutane_liquid_300k_100bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+P = 10000000.0
+x = [0.7, 0.3]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.38605759500094056
+ln_phi = [0.24069556033243794, -3.0537074055465956]
+h_res = -8337.717981804602
+s_res = -21.576290806125677
+cp_res = 72.91348083175106
+molar_volume = 9.62958372615741e-05

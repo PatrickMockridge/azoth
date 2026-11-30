@@ -187,5 +187,18 @@ RK = Cubic(
     delta_diff=1.0,
 )
 
+#: Twu-Sim-Tassone: Soave's rounded Omega pair with Peng-Robinson's delta, and Twu's
+#: alpha. NeqSim's `ComponentTST`.
+TST = Cubic(
+    name="tst",
+    omega_a=0.427481,
+    omega_b=0.086641,
+    delta1=1.0 + _SQRT_2,
+    delta2=1.0 - _SQRT_2,
+    delta_sum=2.0,
+    delta_prod=-1.0,
+    delta_diff=2.0 * _SQRT_2,
+)
+
 #: The cubics this library runs, keyed by the short name that crosses the boundary.
-CUBICS: dict[str, Cubic] = {"pr": PR, "srk": SRK, "rk": RK}
+CUBICS: dict[str, Cubic] = {"pr": PR, "srk": SRK, "rk": RK, "tst": TST}

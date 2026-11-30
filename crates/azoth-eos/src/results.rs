@@ -385,6 +385,108 @@ impl CalcResult for BwrsPhaseResult {
     }
 }
 
+/// Result of `eos.srk_peneloux_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SrkPenelouxPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy, real minus ideal gas at the same state.
+    pub h_res: MolarEnergy,
+    /// The residual entropy, real minus ideal gas at the same state.
+    pub s_res: MolarHeatCapacity,
+    /// The residual isobaric heat capacity.
+    pub cp_res: MolarHeatCapacity,
+    /// The phase's molar volume.
+    pub molar_volume: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SrkPenelouxPhaseResult {
+    const CALC_ID: &'static str = "eos.srk_peneloux_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "ln_phi",
+        "h_res",
+        "s_res",
+        "cp_res",
+        "molar_volume",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.tst_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TstPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy, real minus ideal gas at the same state.
+    pub h_res: MolarEnergy,
+    /// The residual entropy, real minus ideal gas at the same state.
+    pub s_res: MolarHeatCapacity,
+    /// The residual isobaric heat capacity.
+    pub cp_res: MolarHeatCapacity,
+    /// The phase's molar volume.
+    pub molar_volume: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for TstPhaseResult {
+    const CALC_ID: &'static str = "eos.tst_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "ln_phi",
+        "h_res",
+        "s_res",
+        "cp_res",
+        "molar_volume",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.bns_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BnsPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The phase's molar volume.
+    pub molar_volume: MolarVolume,
+    /// The mixture volume translation, `sum_i x_i vshift_i b_i`.
+    pub translation: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BnsPhaseResult {
+    const CALC_ID: &'static str = "eos.bns_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "ln_phi",
+        "molar_volume",
+        "translation",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.tp_flash_saft`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SaftFlashResult {

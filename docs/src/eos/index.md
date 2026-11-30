@@ -99,6 +99,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
 | [`eos.barite_celestite_solid_solution`](./barite_celestite_solid_solution.md) | `solid_mole_fraction_bisection` | NeqSim master `BariteCelestiteSolidSolution` |
+| [`eos.bns_phase`](./bns_phase.md) | `direct composition` | NeqSim master `PhaseBNS` |
 | [`eos.brine_mixing_scale_evaluator`](./brine_mixing_scale_evaluator.md) | `direct composition` | NeqSim master `BrineMixingScaleEvaluator` |
 | [`eos.bubble_pressure`](./bubble_pressure.md) | `bubble_pressure_newton` | Michelsen, M. L. (1982) |
 | [`eos.bubble_temperature`](./bubble_temperature.md) | `bubble_temperature_successive_substitution` | Michelsen, M. L. (1982) |
@@ -185,6 +186,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_peneloux_phase`](./srk_peneloux_phase.md) | `direct composition` | Peneloux, A.; Rauzy, E.; Freze, R. (1982) |
 | [`eos.srk_twucoon_param_phase`](./srk_twucoon_param_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonParamEos` |
 | [`eos.srk_twucoon_statoil_phase`](./srk_twucoon_statoil_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonStatoilEos` |
 | [`eos.stability_test`](./stability_test.md) | `tangent_plane_stability` | Michelsen, M. L. (1982), "The isothermal flash problem. Part I. Stability" |
@@ -198,6 +200,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.tp_solid_flash`](./tp_solid_flash.md) | `solid_fraction_newton` | NeqSim master `SolidFlash` |
 | [`eos.transient_pipe`](./transient_pipe.md) | `direct composition` | NeqSim master `TransientPipe` |
 | [`eos.ts_flash`](./ts_flash.md) | `ts_flash_inverse_pressure_newton` | Standard thermodynamics, as in Michelsen & Mollerup |
+| [`eos.tst_phase`](./tst_phase.md) | `direct composition` | Twu, C. H.; Sim, W. D.; Tassone, V. (2002) |
 | [`eos.tu_flash`](./tu_flash.md) | `tu_flash_inverse_pressure_newton` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.tv_flash`](./tv_flash.md) | `tv_flash_inverse_pressure_newton` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.tv_fraction_flash`](./tv_fraction_flash.md) | `volume_fraction_newton_pressure` | ASTM D6377-20 |

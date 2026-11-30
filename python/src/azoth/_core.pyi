@@ -2961,6 +2961,14 @@ class BeggsBrillSegmentResult:
     warnings: list[Warning]
 
 @final
+class BnsPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    molar_volume: Qty
+    translation: Qty
+    warnings: list[Warning]
+
+@final
 class BrineMassFractionResult:
     mass_fraction: float
     warnings: list[Warning]
@@ -4271,6 +4279,16 @@ class SrkKappaResult:
     warnings: list[Warning]
 
 @final
+class SrkPenelouxPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class SrkPenelouxShiftResult:
     c: Qty
     warnings: list[Warning]
@@ -4438,6 +4456,16 @@ class TsFlashResult:
     z_vapour: float
     iterations: int
     residual: float
+    warnings: list[Warning]
+
+@final
+class TstPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
     warnings: list[Warning]
 
 @final
@@ -7880,6 +7908,18 @@ def beggs_brill_segment(
     elevation: float,
     roughness: float,
 ) -> BeggsBrillSegmentResult: ...
+def bns_phase(
+    tc: list[float],
+    pc: list[float],
+    acentric_factor: list[float],
+    omega_a: list[float],
+    omega_b: list[float],
+    volume_shift: list[float],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> BnsPhaseResult: ...
 def brine_mass_fraction(concentration: float, T: float, P: float) -> BrineMassFractionResult: ...
 def brine_mixing_scale_evaluator(
     brine_a: list[BrineAnalysis],
@@ -9138,6 +9178,13 @@ def srk_departure(
     Tr: float,
 ) -> SrkDepartureResult: ...
 def srk_kappa(omega: float) -> SrkKappaResult: ...
+def srk_peneloux_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkPenelouxPhaseResult: ...
 def srk_peneloux_shift(
     omega: float,
     Tc: float,
@@ -9332,6 +9379,13 @@ def ts_flash(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> TsFlashResult: ...
+def tst_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> TstPhaseResult: ...
 def tu_flash(
     Tc: list[float],
     Pc: list[float],

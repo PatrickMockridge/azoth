@@ -21,9 +21,9 @@ not an equation, and both implementations read it from here.
 | Setting | Value |
 |---|---|
 | Scheme | `newton_density_solve` |
-| Convergence | `absolute` |
-| Tolerance | `1e-12` |
-| Max iterations | `100` |
+| Convergence | `relative` |
+| Tolerance | `1e-10` |
+| Max iterations | `10000` |
 | Initialisation | `ideal_gas` |
 
 ## Inputs

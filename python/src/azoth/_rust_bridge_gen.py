@@ -43,6 +43,7 @@ from azoth.core.result import (
     BlockedOutletReliefResult,
     BlowbyVerdict,
     BlowdownPressureProfileResult,
+    BnsPhaseResult,
     BoilingHeatTransferResult,
     BowTieResult,
     BrineMassFractionResult,
@@ -475,6 +476,7 @@ from azoth.core.result import (
     SrkCpaPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
+    SrkPenelouxPhaseResult,
     SrkPenelouxShiftResult,
     SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult,
@@ -529,6 +531,7 @@ from azoth.core.result import (
     TrappedInventorySegmentResult,
     TrayHydraulicsResult,
     TsFlashResult,
+    TstPhaseResult,
     TubeInsertModelResult,
     TubeRuptureReliefResult,
     TuFlashResult,
@@ -640,6 +643,7 @@ __all__ = [
     "blocked_outlet_overpressure",
     "blocked_outlet_relief",
     "blowdown_pressure_profile",
+    "bns_phase",
     "boiling_heat_transfer",
     "bow_tie",
     "brine_mass_fraction",
@@ -954,6 +958,7 @@ __all__ = [
     "srk_cpa_phase",
     "srk_departure",
     "srk_kappa",
+    "srk_peneloux_phase",
     "srk_peneloux_shift",
     "srk_twucoon_param_phase",
     "srk_twucoon_statoil_phase",
@@ -990,6 +995,7 @@ __all__ = [
     "trapped_inventory",
     "tray_hydraulics",
     "ts_flash",
+    "tst_phase",
     "tu_flash",
     "tube_insert_model",
     "tube_rupture_relief",
@@ -1507,6 +1513,30 @@ def beggs_brill_segment(gas_flow: Q, liquid_flow: Q, gas_density: Q, liquid_dens
         hydrostatic_drop=from_si(result.hydrostatic_drop.magnitude_si, result.hydrostatic_drop.unit),
         friction_drop=from_si(result.friction_drop.magnitude_si, result.friction_drop.unit),
         total_drop=from_si(result.total_drop.magnitude_si, result.total_drop.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def bns_phase(tc: list[float], pc: list[float], acentric_factor: list[float], omega_a: list[float], omega_b: list[float], volume_shift: list[float], T: Q, P: Q, x: list[float], compressed_phase: str) -> BnsPhaseResult:
+    """``eos.bns_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.bns_phase")
+    result = _core.bns_phase(
+        [_si(spec, "tc", v) for v in tc],
+        [_si(spec, "pc", v) for v in pc],
+        list(acentric_factor),
+        list(omega_a),
+        list(omega_b),
+        list(volume_shift),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return BnsPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        translation=from_si(result.translation.magnitude_si, result.translation.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4751,6 +4781,27 @@ def srk_kappa(omega: float) -> SrkKappaResult:
     )
 
 
+def srk_peneloux_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkPenelouxPhaseResult:
+    """``eos.srk_peneloux_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_peneloux_phase")
+    result = _core.srk_peneloux_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkPenelouxPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def srk_peneloux_shift(omega: float, Tc: Q, Pc: Q, z_ra: float | None=None) -> SrkPenelouxShiftResult:
     """``eos.srk_peneloux_shift``, computed in Rust."""
     spec = _spec_for("eos.srk_peneloux_shift")
@@ -5180,6 +5231,27 @@ def ts_flash(mixture: Mixture, ideal_gas: IdealGasModel, T: Q, S: Q, z: list[flo
         z_vapour=result.z_vapour,
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def tst_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> TstPhaseResult:
+    """``eos.tst_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.tst_phase")
+    result = _core.tst_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return TstPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 

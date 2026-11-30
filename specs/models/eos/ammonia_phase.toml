@@ -5,19 +5,19 @@ assumptions = [
     "the fluid is pure ammonia; the equation of state is the multiparameter Helmholtz formulation of NeqSim's `thermo.util.referenceequations.Ammonia2023`, with a Planck-Einstein ideal-gas part and polynomial, exponential, Gaussian and Gao-B residual terms.",
     "the density solve is Newton's method from the ideal-gas guess, so it finds the gas-like root; the dense (liquid) root is not selected.",
     "every property follows from the Helmholtz derivatives, so the property set is a rearrangement of one derivative evaluation.",
-    "the Gibbs energy is the physical `g = h - T s`. NeqSim's Ammonia2023 subtracts an extra internal energy, so its `getGibbsEnergy` does not match it.",
+    "the Gibbs energy is the physical `g = h - T s`. NeqSim's `Ammonia2023.properties()` computes `g/(RT) = 1 + alpha0 + alpha_r + delta*dalpha_r/ddelta`, which is that value, and `PhaseAmmoniaEos.getGibbsEnergy` returns it times the mole number; there is no extra internal-energy term.",
 ]
 references = [
     "Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020). \"Thermodynamic Properties of Ammonia.\" Journal of Physical and Chemical Reference Data.",
-    "NeqSim master, `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `thermo/phase/PhaseAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
 ]
 [source]
 standard = "Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020)"
 edition = "The multiparameter Helmholtz equation for ammonia, evaluated in the reduced variables tau = Tc/T and delta = rho/rho_c and differentiated for the full property set."
 
 [source.neqsim]
-class = "Ammonia2023"
-members = ["Ammonia2023"]
+class = "PhaseAmmoniaEos"
+members = ["PhaseAmmoniaEos.init", "PhaseAmmoniaEos.getGibbsEnergy", "Ammonia2023.properties", "Ammonia2023.solveDensity"]
 commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
 
 [algorithm]
@@ -71,7 +71,7 @@ rationale = "an absolute pressure; zero and below are not states"
 default = "caller"
 
 [provenance.outputs]
-default = "NeqSim Ammonia2023"
+default = "NeqSim PhaseAmmoniaEos / Ammonia2023"
 
 [provenance.algorithm.convergence]
 source = "NeqSim Ammonia2023"
