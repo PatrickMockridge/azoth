@@ -1,0 +1,151 @@
+schema = "azoth.qos-study-input/v1"
+id = "qos-pump"
+title = "Pump duty screen"
+project = "azoth-demo"
+room_label = "qos-pump-review"
+status = "signed"
+brief = "brief.md"
+brief_title = "Pump duty screen for 100 m3/h"
+
+[[roles]]
+id = "originator"
+name = "A. Originator"
+role = "originator"
+organisation = "azoth"
+
+[[roles]]
+id = "checker"
+name = "B. Checker"
+role = "checker"
+organisation = "azoth"
+
+[[deliverables]]
+name = "report"
+path = "report.md"
+
+[[obligations]]
+id = "R01"
+text = "The basis names density, flow, head and efficiency."
+check = "C5"
+verdict = "PASS"
+evidence = ["C01"]
+
+[[obligations]]
+id = "R02"
+text = "The shaft power is computed on the declared card and one sensitivity is shown."
+check = "C3"
+verdict = "PASS"
+evidence = ["C02"]
+
+[[obligations]]
+id = "R03"
+text = "NPSH, cavitation and the driver are not claimed."
+check = "C11"
+verdict = "DISPENSED"
+
+[[claims]]
+id = "C01"
+kind = "calculation"
+statement = "Shaft power at the base point is 10 874 W."
+obligations = ["R01"]
+verdict = "supported"
+card = "water at 20 C, 998 kg/m3"
+eos = "incompressible; no EOS is used by pump_power"
+state = "base"
+[[claims.evidence]]
+kind = "document"
+path = "report.md"
+
+[[claims]]
+id = "C02"
+kind = "calculation"
+statement = "Shaft power at 60 % efficiency is 13 593 W."
+obligations = ["R02"]
+verdict = "supported"
+card = "water at 20 C, 998 kg/m3"
+eos = "incompressible; no EOS is used by pump_power"
+state = "sensitivity"
+[[claims.evidence]]
+kind = "document"
+path = "report.md"
+
+[[claims]]
+id = "C03"
+kind = "review"
+statement = "The screen does not claim NPSH, cavitation, the pump curve or the driver."
+obligations = ["R03"]
+verdict = "supported"
+[[claims.evidence]]
+kind = "document"
+path = "report.md"
+
+[[work_items]]
+id = "W01"
+title = "Fix the basis"
+owner = "A. Originator"
+checker = "B. Checker"
+state = "done"
+acceptance = "The four basis values are named in the report."
+obligations = ["R01"]
+
+[[work_items]]
+id = "W02"
+title = "Challenge the sensitivity"
+owner = "B. Checker"
+checker = "A. Originator"
+state = "done"
+acceptance = "The efficiency change is visible and the card is unchanged."
+obligations = ["R02"]
+
+[[messages]]
+id = "M01"
+kind = "announce"
+about = "packet"
+text = "Pump duty screen ready for review: three obligations, two calculated claims."
+refs = ["R01", "R02", "R03"]
+
+[[messages]]
+id = "M02"
+kind = "claim"
+about = "C01"
+text = "Base shaft power is 10 874 W on the water card."
+refs = ["C01"]
+
+[[messages]]
+id = "M03"
+kind = "challenge"
+about = "C02"
+text = "Confirm the sensitivity keeps the card and changes only efficiency."
+refs = ["C02"]
+requires_response = true
+
+[[messages]]
+id = "M04"
+kind = "sign-off"
+about = "packet"
+text = "Checker signs the scope coverage; the screen remains screening evidence."
+refs = ["R01", "R02", "R03"]
+
+[[next_actions]]
+owner = "B. Checker"
+action = "Check the pump curve before any driver selection."
+input = "vendor curve"
+output = "a new study"
+
+[limits]
+status = "partial"
+statement = "Screening values only; no vendor curve, NPSH or driver is checked."
+non_goals = ["NPSH", "cavitation", "pump curve", "driver selection"]
+unresolved = ["the pump curve is not vendor-confirmed"]
+
+[prepared_by]
+name = "A. Originator"
+role = "originator"
+statement = "I prepared the basis, the two calculations and the report."
+at = "2026-11-30T12:00:00Z"
+
+[checked_by]
+name = "B. Checker"
+role = "checker"
+statement = "I checked the basis, the card, the sensitivity and the limits."
+at = "2026-11-30T12:05:00Z"

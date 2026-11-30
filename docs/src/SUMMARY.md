@@ -446,6 +446,7 @@
   - [The middleware](./architecture/middleware.md)
   - [DEXPI exchange](./architecture/dexpi.md)
   - [The r-gen bridge](./architecture/rgen.md)
+  - [The q-os bridge](./architecture/qos.md)
   - [What a claim is worth](./architecture/claims.md)
 - [The calculus of thermodynamic dimensionality](./calculus/index.md)
   - [Dimensions](./calculus/dimensions.md)

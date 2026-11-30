@@ -526,6 +526,9 @@ NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
     # The r-gen bridge is a consumer of the public result surface, not a calculation: it has
     # no spec id and no kernels, so its tests are the only thing a change to it reaches.
     "rgen": (f"{TESTS}/rgen",),
+    # The q-os packet writer is a consumer of the public result surface too: it has no spec
+    # id and no kernels, so its tests are the only thing a change to it reaches.
+    "qos": (f"{TESTS}/qos",),
     # The calculation bridge is a consumer of the public result surface, not a
     # calculation: its tests are the only thing a change to it reaches.
     "harness": (f"{TESTS}/harness",),

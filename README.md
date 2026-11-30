@@ -85,7 +85,10 @@ them different.
   Harness with an engineering persona, a welcome card, the skills, a calculation plugin
   for every registered id, and the default demo flowsheet. A calculation run can also be
   emitted as an r-gen claim bundle — the spec, result, both implementations' agreement and
-  the external cases as anchored evidence — with `python -m azoth.rgen`.
+  the external cases as anchored evidence — with `python -m azoth.rgen`. An engineering
+  study can be emitted as a q-os coordination packet — scope coverage, claims that name
+  their card and EOS, recorded signatures, limits and r-gen references — with
+  `python -m azoth.qos`.
 
 ## The DeepSeek Harness interface
 
