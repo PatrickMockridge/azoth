@@ -382,7 +382,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         python_path: "python/src/azoth/eos/reference/bns_phase.py",
         python_sha256: "c3fa1e39c9c9c2f8aebe5e30ecbba964513f43c474681f817561925dded7448f",
         rust_path: "crates/azoth-eos/src/bns_phase.rs",
-        rust_sha256: "73e4cf7902e0c9c677c7ee9e2d34d0d7a661ca4dfd397d055b504087077edcf4",
+        rust_sha256: "60d0819cffa53f7a3bb6e2aebefc43a19c519db273a9ba6ee59eddfe7ced1e18",
         source: "NeqSim master `PhaseBNS`",
         verification: VerificationStatus::PartiallyVerified,
         validation_cases: 0,

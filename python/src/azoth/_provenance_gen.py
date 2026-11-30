@@ -283,7 +283,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.bns_phase',
         "name": 'BNS phase state',
         "spec": {'path': 'specs/models/eos/bns_phase.toml', 'sha256': '7e1a553b3c4f23c30e7f62d349d4bef1791b2aa334bca5a8a764eefa0754ab20'},
-        "code": [{'path': 'python/src/azoth/eos/reference/bns_phase.py', 'sha256': 'c3fa1e39c9c9c2f8aebe5e30ecbba964513f43c474681f817561925dded7448f'}, {'path': 'crates/azoth-eos/src/bns_phase.rs', 'sha256': '73e4cf7902e0c9c677c7ee9e2d34d0d7a661ca4dfd397d055b504087077edcf4'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/bns_phase.py', 'sha256': 'c3fa1e39c9c9c2f8aebe5e30ecbba964513f43c474681f817561925dded7448f'}, {'path': 'crates/azoth-eos/src/bns_phase.rs', 'sha256': '60d0819cffa53f7a3bb6e2aebefc43a19c519db273a9ba6ee59eddfe7ced1e18'}],
         "source": 'NeqSim master `PhaseBNS`',
         "verification": 'partially_verified',
         "validation_cases": 0,

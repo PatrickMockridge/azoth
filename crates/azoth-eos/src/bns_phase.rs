@@ -186,17 +186,15 @@ mod tests {
 
         // Pair (0, 1), the class's fixed 547.416 R pair.
         let t1 = SLOPES[4] * deg_r_to_k(547.416);
-        assert!((kij[0 * n + 1] - CONSTS[4]).abs() < 1.0e-15);
-        assert!((kij_t[0 * n + 1] - t1).abs() < 1.0e-12);
-        assert!(
-            (kij[0 * n + 1] + kij_t[0 * n + 1] / 300.0 - (CONSTS[4] + t1 / 300.0)).abs() < 1.0e-12
-        );
+        assert!((kij[1] - CONSTS[4]).abs() < 1.0e-15);
+        assert!((kij_t[1] - t1).abs() < 1.0e-12);
+        assert!((kij[1] + kij_t[1] / 300.0 - (CONSTS[4] + t1 / 300.0)).abs() < 1.0e-12);
 
         // Pair (0, 4), the HC pair that reads the HC slot's own Tc.
         let t1 = SLOPES[0] * tc[HYDROCARBON_INDEX];
-        assert!((kij[0 * n + 4] - CONSTS[0]).abs() < 1.0e-15);
-        assert!((kij_t[0 * n + 4] - t1).abs() < 1.0e-12);
-        assert_eq!(kij[4 * n + 0], kij[0 * n + 4]);
-        assert_eq!(kij_t[4 * n + 0], kij_t[0 * n + 4]);
+        assert!((kij[4] - CONSTS[0]).abs() < 1.0e-15);
+        assert!((kij_t[4] - t1).abs() < 1.0e-12);
+        assert_eq!(kij[4 * n], kij[4]);
+        assert_eq!(kij_t[4 * n], kij_t[4]);
     }
 }
