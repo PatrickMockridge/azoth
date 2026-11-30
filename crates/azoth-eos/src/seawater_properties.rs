@@ -178,8 +178,7 @@ pub(crate) fn gibbs_derivative(
 fn within_pressure_reference_range(temperature: f64, salinity_g_per_kg: f64) -> bool {
     temperature.is_finite()
         && salinity_g_per_kg.is_finite()
-        && temperature >= 273.15
-        && temperature <= 353.0
+        && (273.15..=353.0).contains(&temperature)
         && salinity_g_per_kg >= 0.0
         && (salinity_g_per_kg == 0.0 || (temperature <= 313.0 && salinity_g_per_kg <= 42.0))
 }

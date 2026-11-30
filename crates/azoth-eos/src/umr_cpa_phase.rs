@@ -54,6 +54,7 @@ pub fn umr_cpa_phase(
         p,
         z,
         compressed_phase,
+        "z",
         |names| crate::databank::umr_cpa_mixture_of(names).map(|(mixture, _)| mixture),
     )?;
     Ok(UmrCpaPhaseResult {

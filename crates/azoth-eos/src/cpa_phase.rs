@@ -150,8 +150,12 @@ pub(crate) fn side_of(compressed_phase: &str) -> Result<RootSide> {
 /// keeps one expression of those rather than a second copy that would have to be kept in
 /// step.
 ///
+/// `composition_field` is the spec's declared composition input name (`"z"` or `"x"`),
+/// used to attribute the composition refusals to the field the caller actually supplied.
+///
 /// # Errors
 /// As [`cpa_phase`], plus whatever the resolver refuses.
+#[allow(clippy::too_many_arguments)] // The spec's declared inputs plus the field and resolver.
 pub(crate) fn cpa_phase_with(
     spec: &ModelSpec,
     components: &[String],
@@ -159,6 +163,7 @@ pub(crate) fn cpa_phase_with(
     p: Pressure,
     z: &[f64],
     compressed_phase: &str,
+    composition_field: &str,
     resolve: impl FnOnce(&[&str]) -> Result<Mixture>,
 ) -> Result<CpaPhaseState> {
     let mut warnings = Vec::new();
@@ -176,9 +181,10 @@ pub(crate) fn cpa_phase_with(
     let n = components.len();
     if z.len() != n {
         return Err(AzothError::invalid_input(
-            "z",
+            composition_field,
             format!(
-                "a mixture of {n} components needs {n} mole fractions, but z has {}",
+                "a mixture of {n} components needs {n} mole fractions, but \
+                 {composition_field} has {}",
                 z.len()
             ),
         ));
@@ -186,7 +192,7 @@ pub(crate) fn cpa_phase_with(
     let sum: f64 = z.iter().sum();
     if (sum - 1.0).abs() > 1.0e-9 {
         return Err(AzothError::invalid_input(
-            "z",
+            composition_field,
             format!(
                 "the mole fractions sum to {sum}, not to one. Renormalising them here would \
                  make a composition error invisible in every number downstream, so it is \

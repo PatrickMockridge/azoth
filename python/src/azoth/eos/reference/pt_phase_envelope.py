@@ -667,6 +667,9 @@ def pt_phase_envelope(mixture: Mixture, P: Q, z: list[float]) -> PtPhaseEnvelope
         )
     if len(z) != n:
         raise InvalidInputError("z", f"a composition for {n} components has {len(z)} entries")
+    if any(not math.isfinite(value) for value in z):
+        bad = next(index for index, value in enumerate(z) if not math.isfinite(value))
+        raise InvalidInputError("z", f"z[{bad}] is {z[bad]} but a mole fraction must be finite")
     # **Before the continuation reads it**, as `phase_boundary::check_composition` does on
     # the Rust side: a zero vector otherwise reaches a ratio and is reported as a division
     # rather than as the composition it is not.
