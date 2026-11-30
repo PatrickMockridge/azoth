@@ -102,18 +102,21 @@ python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for
 
 The default engineering experience mounts an azoth persona, the `AGENTS.md` instructions,
 the 90 skills and the demo flowsheet, and shows a welcome card that distinguishes FEED from
-a browser front end. `--persona software` leaves DSH's coding preset in place.
+a browser front end. It registers the solo `azoth-engineer` and the paired
+`azoth-engineer-checker` presets; the new-session agent-preset chip selects the mode per
+session. `--persona software` leaves DSH's coding preset in place.
 
 | Surface | Names | What it exposes |
 |---|---|---|
 | calculation plugin | `azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc` | the glossary, an intake review of the supplied evidence, then every registered id — 110 calculations and 309 models — through `python -m azoth.harness`; a result carries warnings and provenance, and a dossier adds a sibling intake block |
 | flowsheet MCP | `mcp__azoth__*` | the 20 `azoth mcp --flowsheet F` edit commands, and the `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue` resources |
-| skills and teams | `/azoth-hazop` and `/intake`, four presets each | the 90 catalog skills, a curated subset, over the Agent Teams board (web profile) |
+| skills, pair and teams | `/azoth-hazop`, `/intake` and `/engineer-pair` | the 90 catalog skills, a curated subset, the paired engineer presets, and the HAZOP and intake teams over the Agent Teams board (web profile) |
 
 The HAZOP and intake teams are web-profile experiences; the headless one-shot composes no
-preset roster, so either study is refused there. Intake checks the supplied evidence
-before a calculation: hard gaps refuse the target and soft gaps are flagged with the data
-requests that would close them. The five provider routes — DeepSeek, OpenAI, Anthropic,
+preset roster, so either study is refused there. The engineer pair is selected per session
+in the web app and runs solo headless. Intake checks the supplied evidence before a
+calculation: hard gaps refuse the target and soft gaps are flagged with the data requests
+that would close them. The five provider routes — DeepSeek, OpenAI, Anthropic,
 Kimi and MiniMax — are mounted for Settings → Models and the model selector. A route with
 no API key advertises no models: on a web start with no key a setup dialog asks for the
 provider and its API key, filling in the endpoint automatically, and the composer stays

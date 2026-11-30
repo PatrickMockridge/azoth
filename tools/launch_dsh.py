@@ -680,12 +680,41 @@ def _role_plugins() -> list[dict[str, Any]]:
     ]
 
 
-def _engineer_plugins(args: argparse.Namespace, config: dict[str, Any]) -> list[dict[str, Any]]:
-    meta = config["presets"]["engineer"]
+def _engineer_plugins(
+    args: argparse.Namespace, config: dict[str, Any], meta: dict[str, Any]
+) -> list[dict[str, Any]]:
     prompt = Path(args.root).resolve() / "agents" / "deepseek" / str(meta["prompt"])
     plugins = _role_plugins()
     plugins.insert(1, {"id": "time-context", "name": "@deepseek-ai/dsh-time-context"})
-    plugins.append({"id": "tool-ask-user", "name": "@deepseek-ai/dsh-tool-ask-user"})
+    members = [str(slug) for slug in meta.get("members", ())]
+    if members:
+        roles = config["presets"]
+        absent = [slug for slug in members if not isinstance(roles.get(slug), dict)]
+        if absent:
+            raise SystemExit(f"launch_dsh: [presets.{meta['id']}] names missing members {absent}")
+        member_ids = [str(roles[slug]["id"]) for slug in members]
+        plugins.extend(
+            [
+                {
+                    "id": "tool-subagent-control",
+                    "name": "@deepseek-ai/dsh-tool-subagent-control",
+                    "config": {"interrupt": False},
+                },
+                {
+                    "id": "tool-subagent",
+                    "name": "@deepseek-ai/dsh-tool-subagent",
+                    "config": {
+                        "provider": "spawn",
+                        "toolName": "subagent",
+                        "modelSelection": False,
+                        "allowedAgentPresets": member_ids,
+                        "maxDepth": 1,
+                    },
+                },
+            ]
+        )
+    if bool(meta.get("asks_user", False)):
+        plugins.append({"id": "tool-ask-user", "name": "@deepseek-ai/dsh-tool-ask-user"})
     if bool((config.get("plan") or {}).get("job_tools", True)):
         plugins.append({"id": "tool-jobs", "name": "@deepseek-ai/dsh-tool-jobs"})
     plugins.append(
@@ -708,17 +737,30 @@ def _engineer_plugins(args: argparse.Namespace, config: dict[str, Any]) -> list[
     return [_persona(prompt), *plugins]
 
 
-def _engineer_preset(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, Any]:
-    meta = config["presets"]["engineer"]
-    return {
-        "id": f"preset-{meta['id']}",
-        "name": "@deepseek-ai/dsh-agent-preset",
-        "config": {
+def _engineer_presets(args: argparse.Namespace, config: dict[str, Any]) -> list[dict[str, Any]]:
+    roles = config["presets"]
+    rows: list[dict[str, Any]] = []
+    for slug in ("engineer", "engineer-checker", "engineer-originator"):
+        meta = roles.get(slug)
+        if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
+            raise SystemExit(f"launch_dsh: [presets.{slug}] is not a preset")
+        definition: dict[str, Any] = {
             "id": str(meta["id"]),
             "order": int(meta["order"]),
-            "plugins": _engineer_plugins(args, config),
-        },
-    }
+            "plugins": _engineer_plugins(args, config, meta),
+        }
+        if meta.get("name"):
+            definition["name"] = str(meta["name"])
+        if meta.get("description"):
+            definition["description"] = str(meta["description"])
+        rows.append(
+            {
+                "id": f"preset-{meta['id']}",
+                "name": "@deepseek-ai/dsh-agent-preset",
+                "config": definition,
+            }
+        )
+    return rows
 
 
 def _presets(
@@ -900,7 +942,7 @@ def build_overlay(
         engineer = str(config["presets"]["engineer"]["id"])
         if mode == "web":
             rows.append({"id": "agent-preset-registry", "config": {"default": engineer}})
-            rows.append({"insert": [_engineer_preset(args, config)]})
+            rows.append({"insert": _engineer_presets(args, config)})
         else:
             # Headless composes no preset roster; its deployment persona is the hook.
             prompt = (
@@ -1375,13 +1417,27 @@ def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any
         return Check("preset", "ok", f"{len(ids)} presets ({', '.join(ids)})")
     if args.persona != "engineer":
         return None
-    meta = config["presets"].get("engineer")
-    if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
-        return Check("preset", "fail", "harness.toml has no [presets.engineer]")
-    prompt = tc.root / "agents" / "deepseek" / str(meta["prompt"])
-    if not prompt.is_file() or not prompt.read_text(encoding="utf-8").strip():
-        return Check("preset", "fail", f"{prompt} is missing or empty")
-    return Check("preset", "ok", f"{meta['id']} ({prompt.name})")
+    roles = config.get("presets", {})
+    if not isinstance(roles, dict):
+        return Check("preset", "fail", "harness.toml's [presets] is not a table")
+    missing: list[str] = []
+    ids: list[str] = []
+    for slug in ("engineer", "engineer-checker", "engineer-originator"):
+        meta = roles.get(slug)
+        if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
+            missing.append(str(slug))
+            continue
+        prompt = tc.root / "agents" / "deepseek" / str(meta["prompt"])
+        if not prompt.is_file() or not prompt.read_text(encoding="utf-8").strip():
+            missing.append(str(slug))
+            continue
+        ids.append(str(meta["id"]))
+        for member in meta.get("members", ()):
+            if not isinstance(roles.get(str(member)), dict):
+                missing.append(f"{slug}->{member}")
+    if missing:
+        return Check("preset", "fail", f"missing or empty presets/members for {missing}")
+    return Check("preset", "ok", f"{len(ids)} presets ({', '.join(ids)})")
 
 
 def _probe_ui(args: argparse.Namespace, tc: Toolchain) -> Check | None:
