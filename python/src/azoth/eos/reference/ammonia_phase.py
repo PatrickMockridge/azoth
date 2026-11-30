@@ -227,7 +227,7 @@ def _solve_density(t: float, p: float) -> float:
         )
         step = (p_calc - p) / dpdrho
         rho -= step
-        if abs(step) < 1e-8 * abs(rho):
+        if abs(step) < 1e-8:
             break
     return rho
 

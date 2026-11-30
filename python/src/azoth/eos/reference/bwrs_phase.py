@@ -161,10 +161,12 @@ def _solve_density(
     t: float, p_target: float, b: Sequence[float], e: Sequence[float], gamma: float
 ) -> float:
     rho = p_target / (R_MPA * t)
-    for _ in range(100):
-        step = (_pressure(rho, b, e, gamma) - p_target) / _d_pressure_drho(rho, b, e, gamma)
+    p_calc = _pressure(rho, b, e, gamma)
+    for _ in range(10000):
+        step = (p_calc - p_target) / _d_pressure_drho(rho, b, e, gamma)
         rho -= step
-        if abs(step) < 1e-12 * abs(rho):
+        p_calc = _pressure(rho, b, e, gamma)
+        if abs((p_calc - p_target) / p_target) <= 1e-10:
             break
     return rho
 

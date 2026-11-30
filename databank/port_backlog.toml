@@ -521,22 +521,17 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.cubic_eos_breadth_phase.port"
+id = "tier1.cubic_eos_breadth_phase_csp.port"
 tier = 1
-title = "Cubic EOS breadth (phase)"
+title = "Cubic EOS breadth (phase), CSP"
 state = "port"
-loc = 1694
-deps = 17
-capture = "validation/neqsim/GeGamma.java"
+loc = 286
+deps = 7
+capture = "validation/neqsim/CubicPhaseBreadthProbe.java"
 new_solver = false
-size = "M"
+size = "S"
 classes = [
-    "PhaseAmmoniaEos",
-    "PhaseBNS",
-    "PhaseBWRSEos",
     "PhaseCSPsrkEos",
-    "PhaseSrkPenelouxEos",
-    "PhaseTSTEos",
 ]
 
 [[package]]

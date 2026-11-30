@@ -3288,12 +3288,12 @@ def _interaction_pairs(
 
 
 def _cubic(name: str) -> Cubic:
-    """The cubic named by its short name, ``"pr"``, ``"srk"`` or ``"rk"``."""
+    """The cubic named by its short name, ``"pr"``, ``"srk"``, ``"rk"`` or ``"tst"``."""
     try:
         return CUBICS[name]
     except KeyError:
         raise InvalidInputError(
-            "eos", f"unknown cubic {name!r}; expected 'pr', 'srk' or 'rk'"
+            "eos", f"unknown cubic {name!r}; expected 'pr', 'srk', 'rk' or 'tst'"
         ) from None
 
 

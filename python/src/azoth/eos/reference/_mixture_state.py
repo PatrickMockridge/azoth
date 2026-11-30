@@ -309,16 +309,26 @@ def _soave_ab(
     warnings: list[Warning],
 ) -> tuple[float, float, float, float]:
     """The reduced parameters of the Soave form at one coefficient."""
-    ab = (
-        pr_alpha_ab(kappa, reduced_temperature, reduced_pressure)
-        if cubic.name == "pr"
-        else srk_alpha_ab(kappa, reduced_temperature, reduced_pressure)
-    )
-    warnings.extend(ab.warnings)
+    if cubic.name == "tst":
+        # `ComponentTST` carries its own rounded Omega pair (0.427481/0.086641);
+        # `pr_alpha_ab` carries Peng-Robinson's. The alpha and its derivatives do not
+        # depend on the Omega pair, so scaling the reduced pair is exact.
+        pr = pr_alpha_ab(kappa, reduced_temperature, reduced_pressure)
+        warnings.extend(pr.warnings)
+        a_reduced = pr.a_reduced * cubic.omega_a / PR.omega_a
+        b_reduced = pr.b_reduced * cubic.omega_b / PR.omega_b
+    elif cubic.name == "pr":
+        pr = pr_alpha_ab(kappa, reduced_temperature, reduced_pressure)
+        warnings.extend(pr.warnings)
+        a_reduced, b_reduced = pr.a_reduced, pr.b_reduced
+    else:
+        srk = srk_alpha_ab(kappa, reduced_temperature, reduced_pressure)
+        warnings.extend(srk.warnings)
+        a_reduced, b_reduced = srk.a_reduced, srk.b_reduced
     term = Soave(kappa=kappa)
     return (
-        ab.a_reduced,
-        ab.b_reduced,
+        a_reduced,
+        b_reduced,
         term.psi(reduced_temperature),
         term.psi_t(reduced_temperature),
     )

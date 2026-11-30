@@ -52,6 +52,7 @@ pub mod argon_solid_phase;
 pub mod association;
 pub mod barite_celestite_solid_solution;
 pub mod beggs_brill_segment;
+pub mod bns_phase;
 pub mod brine_mass_fraction;
 pub mod brine_mixing_scale_evaluator;
 pub mod brine_salinity_correction;
@@ -253,6 +254,7 @@ pub mod transient_pipe;
 mod cpa_phase;
 pub mod pr_cpa_phase;
 pub mod srk_kappa;
+pub mod srk_peneloux_phase;
 pub mod srk_peneloux_shift;
 pub mod srk_twucoon_param_phase;
 pub mod srk_twucoon_statoil_phase;
@@ -267,6 +269,7 @@ pub mod tp_multiflash;
 pub mod tp_multiflash_wax;
 pub mod tp_solid_flash;
 pub mod ts_flash;
+pub mod tst_phase;
 pub mod tu_flash;
 pub mod tv_flash;
 pub mod tv_fraction_flash;
@@ -308,6 +311,7 @@ pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_
 pub use aqueous_viscosity::aqueous_viscosity;
 pub use argon_solid_phase::argon_solid_phase;
 pub use barite_celestite_solid_solution::barite_celestite_solid_solution;
+pub use bns_phase::bns_phase;
 pub use brine_mass_fraction::brine_mass_fraction;
 pub use brine_salinity_correction::brine_salinity_correction;
 pub use bubble_pressure::bubble_pressure;
@@ -426,7 +430,7 @@ pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
     AmmoniaPhaseResult, AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
-    BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
+    BnsPhaseResult, BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
     BrineSalinityCorrectionResult, BubblePressureResult, BubbleTemperatureResult,
     BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
     CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
@@ -470,13 +474,14 @@ pub use results::{
     SchwartzentruberAlphaResult, SeawaterPhaseResult, SeawaterPropertiesResult,
     SiddiqiLucasDiffusivityResult, SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
-    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkPenelouxShiftResult,
-    SrkTwucoonParamPhaseResult, SrkTwucoonStatoilPhaseResult, SrkZFactorResult,
-    StabilityTestResult, StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow,
-    SurfCooldownResult, ThFlashResult, ThermalConductivityResult, TransientPipeResult,
-    TsFlashResult, TuFlashResult, TwuKappaResult, TwucoonAlphaResult, TwucoonParamAlphaResult,
-    TwucoonStatoilAlphaResult, TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult,
-    UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
+    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkPenelouxPhaseResult,
+    SrkPenelouxShiftResult, SrkTwucoonParamPhaseResult, SrkTwucoonStatoilPhaseResult,
+    SrkZFactorResult, StabilityTestResult, StabilityVerdict, StreamScaleAnalyzerResult,
+    StreamScaleMineralRow, SurfCooldownResult, ThFlashResult, ThermalConductivityResult,
+    TransientPipeResult, TsFlashResult, TstPhaseResult, TuFlashResult, TwuKappaResult,
+    TwucoonAlphaResult, TwucoonParamAlphaResult, TwucoonStatoilAlphaResult,
+    TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult, UmrprAlphaResult,
+    UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
     ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
     VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult, WaterPhaseResult,
@@ -503,6 +508,7 @@ pub use srk_alpha_ab::srk_alpha_ab;
 pub use srk_cpa_phase::{srk_cpa_phase, srk_cpa_phase_of};
 pub use srk_departure::srk_departure;
 pub use srk_kappa::srk_kappa;
+pub use srk_peneloux_phase::srk_peneloux_phase;
 pub use srk_peneloux_shift::srk_peneloux_shift;
 pub use srk_twucoon_param_phase::srk_twucoon_param_phase;
 pub use srk_twucoon_statoil_phase::srk_twucoon_statoil_phase;
@@ -516,6 +522,7 @@ pub use tp_multiflash_wax::tp_multiflash_wax;
 pub use tp_solid_flash::tp_solid_flash;
 pub use transient_pipe::transient_pipe;
 pub use ts_flash::ts_flash;
+pub use tst_phase::tst_phase;
 pub use tu_flash::tu_flash;
 pub use tv_flash::tv_flash;
 pub use twu_kappa::twu_kappa;

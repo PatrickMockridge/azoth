@@ -75,6 +75,7 @@ from azoth.core.result import (
     ArgonSolidPhaseResult,
     BariteCelestiteSolidSolutionResult,
     BeggsBrillSegmentResult,
+    BnsPhaseResult,
     BrineMassFractionResult,
     BrineMixingScaleEvaluatorResult,
     BrineSalinityCorrectionResult,
@@ -229,6 +230,7 @@ from azoth.core.result import (
     SrkCpaPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
+    SrkPenelouxPhaseResult,
     SrkPenelouxShiftResult,
     SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult,
@@ -245,6 +247,7 @@ from azoth.core.result import (
     TpSolidFlashResult,
     TransientPipeResult,
     TsFlashResult,
+    TstPhaseResult,
     TuFlashResult,
     TvFlashResult,
     TvFractionFlashResult,
@@ -310,6 +313,7 @@ __all__ = [
     "antoine_vapor_pressure",
     "argon_solid_phase",
     "available_components",
+    "bns_phase",
     "brine_mass_fraction",
     "brine_salinity_correction",
     "bubble_pressure",
@@ -417,6 +421,7 @@ __all__ = [
     "srk_cpa_phase",
     "srk_departure",
     "srk_kappa",
+    "srk_peneloux_phase",
     "srk_peneloux_shift",
     "srk_twucoon_param_phase",
     "srk_twucoon_statoil_phase",
@@ -429,6 +434,7 @@ __all__ = [
     "tp_solid_flash",
     "transient_pipe",
     "ts_flash",
+    "tst_phase",
     "tu_flash",
     "tv_flash",
     "tv_fraction_flash",
@@ -508,6 +514,9 @@ _TP_FLASH_SAFT = "eos.tp_flash_saft"
 _PR_CPA_PHASE = "eos.pr_cpa_phase"
 _UMR_CPA_PHASE = "eos.umr_cpa_phase"
 _SOREIDE_WHITSON_PHASE = "eos.soreide_whitson_phase"
+_BNS_PHASE = "eos.bns_phase"
+_SRK_PENELOUX_PHASE = "eos.srk_peneloux_phase"
+_TST_PHASE = "eos.tst_phase"
 _SRK_TWUCOON_PARAM_PHASE = "eos.srk_twucoon_param_phase"
 _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
@@ -5423,6 +5432,98 @@ def umr_cpa_phase(
     """
     return resolve(_UMR_CPA_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_peneloux_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkPenelouxPhaseResult:
+    """One SRK Peneloux phase's state at a temperature, pressure and composition.
+
+    Soave-Redlich-Kwong with the Peneloux covolume shift inside ``b``, which is NeqSim's
+    ``PhaseSrkPenelouxEos``. The shift moves the root and the fugacity; it is not the
+    post-solve correction :func:`srk_peneloux_shift` states.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or no volume root exists above
+            the mixture's covolume.
+        InvalidInputError: if ``x`` is not a composition, a name is not in the databank, an
+            ion is named, or ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.srk_peneloux_phase`.
+    """
+    return resolve(_SRK_PENELOUX_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def tst_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> TstPhaseResult:
+    """One TST phase's state at a temperature, pressure and composition.
+
+    Peng-Robinson's geometry with Soave's rounded Omega pair and Twu's alpha, which is
+    NeqSim's ``PhaseTSTEos``. The class's ``uEOS``/``wEOS`` are never read in arithmetic,
+    and its Rackett volume correction is not read by the phase volume.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or no volume root exists above
+            the mixture's covolume.
+        InvalidInputError: if ``x`` is not a composition, a name is not in the databank, an
+            ion is named, or ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.tst_phase`.
+    """
+    return resolve(_TST_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def bns_phase(
+    tc: list[float],
+    pc: list[float],
+    acentric_factor: list[float],
+    omega_a: list[float],
+    omega_b: list[float],
+    volume_shift: list[float],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> BnsPhaseResult:
+    """One BNS phase's state at a temperature, pressure and composition.
+
+    Peng-Robinson with per-component ``omega_a``/``omega_b``, the class's ten-pair
+    temperature-dependent BIP table and its volume translation, which is NeqSim's
+    ``PhaseBNS``. The slots are in the class's fixed order: CO2, H2S, N2, H2, HC, He.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or no volume root exists above
+            the mixture's covolume.
+        InvalidInputError: if the vectors differ in length, ``x`` is not a composition, or
+            ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.bns_phase`.
+    """
+    return resolve(_BNS_PHASE)(  # type: ignore[no-any-return]
+        tc=tc,
+        pc=pc,
+        acentric_factor=acentric_factor,
+        omega_a=omega_a,
+        omega_b=omega_b,
+        volume_shift=volume_shift,
+        T=T,
+        P=P,
+        x=x,
+        compressed_phase=compressed_phase,
     )
 
 

@@ -201,6 +201,7 @@ Five sections, and the difference between them is the point:
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
 - [`eos.barite_celestite_solid_solution`](./eos/barite_celestite_solid_solution.md) — Barite-celestite solid-solution composition and saturation
+- [`eos.bns_phase`](./eos/bns_phase.md) — BNS phase state
 - [`eos.brine_mixing_scale_evaluator`](./eos/brine_mixing_scale_evaluator.md) — Mineral-scale risk of mixing two incompatible brines
 - [`eos.bubble_pressure`](./eos/bubble_pressure.md) — Bubble-point pressure
 - [`eos.bubble_temperature`](./eos/bubble_temperature.md) — Bubble-point temperature
@@ -287,6 +288,7 @@ Five sections, and the difference between them is the point:
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state
+- [`eos.srk_peneloux_phase`](./eos/srk_peneloux_phase.md) — SRK Peneloux phase state
 - [`eos.srk_twucoon_param_phase`](./eos/srk_twucoon_param_phase.md) — Phase state of an SRK Twu-Coon parameter fluid
 - [`eos.srk_twucoon_statoil_phase`](./eos/srk_twucoon_statoil_phase.md) — Phase state of an SRK Twu-Coon Statoil fluid
 - [`eos.stability_test`](./eos/stability_test.md) — Tangent-plane stability test
@@ -300,6 +302,7 @@ Five sections, and the difference between them is the point:
 - [`eos.tp_solid_flash`](./eos/tp_solid_flash.md) — Solid flash at fixed temperature and pressure
 - [`eos.transient_pipe`](./eos/transient_pipe.md) — Transient drift-flux pipeline march
 - [`eos.ts_flash`](./eos/ts_flash.md) — Temperature-entropy flash
+- [`eos.tst_phase`](./eos/tst_phase.md) — TST phase state
 - [`eos.tu_flash`](./eos/tu_flash.md) — Temperature-internal-energy flash
 - [`eos.tv_flash`](./eos/tv_flash.md) — Temperature-volume flash
 - [`eos.tv_fraction_flash`](./eos/tv_fraction_flash.md) — Temperature and vapour-volume-fraction flash
