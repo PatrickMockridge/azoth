@@ -97,6 +97,23 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TwuCoonProbe > captures/twu_coon_probe.tsv
 ```
 
+**`CubicPhaseBreadthProbe` is the tier-1 batch 1.1 oracle.** It forces the ammonia, BWRS,
+SRK-Peneloux, TST and BNS phase classes to one gas or liquid phase each and prints every
+state variable, phase getter, component parameter, volume convention, unit conversion, BIP
+matrix and volume translation the port reads. The ammonia and BWRS liquid states are recorded
+to show the root the two gas-root-only ids do not carry. **The CSP sections are evidence, not
+a port target:** at this pin `PhaseCSPsrkEos` constructs its pure-methane BWRS reference with
+`temperature = 0`, its own `TestCSPsrk` bubble-point state throws
+`TooManyIterationsException`, and a TP flash leaves `F`, `Hres`, `f_scale` and every
+`ln_phi` NaN. That defect is filed upstream; the capture keeps the measurement.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar CubicPhaseBreadthProbe.java
+../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CubicPhaseBreadthProbe \
+  > captures/cubic_phase_breadth_probe.tsv
+```
+
 ## The water and brine families
 
 **`SeawaterPropertiesProbe`, `CoolingWaterTransportProbe`, `BrineSalinityCorrectionProbe`,
