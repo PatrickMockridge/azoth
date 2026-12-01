@@ -2184,8 +2184,7 @@ def pytest_line(
     assignments = " ".join(f"{name}={value}" for name, value in env)
     prefix = f"{assignments} " if assignments else ""
     line = (
-        f"env {prefix}PYTHONPATH={ROOT / 'python' / 'src'} "
-        f"{python_runner()} -m pytest {target} -q"
+        f"env {prefix}PYTHONPATH={ROOT / 'python' / 'src'} {python_runner()} -m pytest {target} -q"
     )
     line = f"tools/gated.sh {line}" if gate else line
     return with_timeout(line, budget_seconds)
