@@ -106,6 +106,8 @@ domains = ["engineering-data", "reporting"]
 label = "DeepSeek"
 route = "llm-deepseek"
 provider = "deepseek-official"
+settings_ns = "llm-deepseek"
+settings_path = []
 api_key_env = "DEEPSEEK_API_KEY"
 default_model = "deepseek-flash"
 models = ["deepseek-flash", "deepseek-v4-pro"]
@@ -114,6 +116,8 @@ models = ["deepseek-flash", "deepseek-v4-pro"]
 label = "OpenAI"
 route = "llm-pi-ai"
 provider = "openai"
+settings_ns = "llm-pi-ai"
+settings_path = ["providers", "openai"]
 api_key_env = "OPENAI_API_KEY"
 default_model = "gpt-5.5"
 models = ["gpt-5.5", "gpt-5.5-pro", "gpt-5.4"]
@@ -122,6 +126,8 @@ models = ["gpt-5.5", "gpt-5.5-pro", "gpt-5.4"]
 label = "Anthropic"
 route = "llm-pi-ai"
 provider = "anthropic"
+settings_ns = "llm-pi-ai"
+settings_path = ["providers", "anthropic"]
 api_key_env = "ANTHROPIC_API_KEY"
 default_model = "claude-sonnet-5"
 models = ["claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5"]
@@ -130,6 +136,8 @@ models = ["claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5"]
 label = "Kimi (Moonshot)"
 route = "llm-pi-ai"
 provider = "moonshotai"
+settings_ns = "llm-pi-ai"
+settings_path = ["providers", "moonshotai"]
 api_key_env = "MOONSHOT_API_KEY"
 default_model = "kimi-k2.6"
 models = ["kimi-k2.6", "kimi-k3.1-pro"]
@@ -138,6 +146,8 @@ models = ["kimi-k2.6", "kimi-k3.1-pro"]
 label = "MiniMax"
 route = "llm-pi-ai"
 provider = "minimax"
+settings_ns = "llm-pi-ai"
+settings_path = ["providers", "minimax"]
 api_key_env = "MINIMAX_API_KEY"
 default_model = "MiniMax-M2.7"
 models = ["MiniMax-M2.7", "MiniMax-M3"]
@@ -269,39 +279,55 @@ skills = ["azoth-data-visualisation"]
 [presets.chair]
 id = "azoth-hazop-chair"
 order = 10
+name = "HAZOP study"
+description = "The chair runs nodes and guidewords with the process, safety and scribe roles."
 prompt = "prompts/chair.md"
 
 [presets.process]
 id = "azoth-process"
 order = 11
+name = "HAZOP process"
+description = "Name the deviations, causes and consequences from the process case."
 prompt = "prompts/process.md"
 
 [presets.safety]
 id = "azoth-safety"
 order = 12
+name = "HAZOP safety"
+description = "Assign safeguards and judge their coverage."
 prompt = "prompts/safety.md"
 
 [presets.scribe]
 id = "azoth-scribe"
 order = 13
+name = "HAZOP scribe"
+description = "Record the worksheet as the study proceeds."
 prompt = "prompts/scribe.md"
 
 [presets.intake-clerk]
 id = "azoth-intake-clerk"
 order = 20
+name = "Intake review"
+description = "Check the supplied evidence and return a verdict before a calculation."
 prompt = "prompts/intake-clerk.md"
 
 [presets.intake-reader]
 id = "azoth-intake-reader"
 order = 21
+name = "Intake reader"
+description = "Read the supplied documents and extract sources and claims."
 prompt = "prompts/intake-reader.md"
 
 [presets.intake-assessor]
 id = "azoth-intake-assessor"
 order = 22
+name = "Intake assessor"
+description = "Assess the claims against the binding evidence."
 prompt = "prompts/intake-assessor.md"
 
 [presets.intake-auditor]
 id = "azoth-intake-auditor"
 order = 23
+name = "Intake auditor"
+description = "Audit the review’s sources and verdict."
 prompt = "prompts/intake-auditor.md"

@@ -48,15 +48,17 @@ DSH is the product name; "DHS" is not a name used by this contract.
    launch MUST mount one roster containing every mode; a mode is a session choice, never a
    second server.
 3. **One browser entry.** `agents/deepseek/ui/` is one client plugin. Every surface — the
-   key gate, the welcome/studio, a future cockpit — is a module of that entry. Provider
-   setup is DSH's Settings → Models, not a second azoth surface. No second browser row, no
-   second UI app.
+   key gate, the provider sign-in, the welcome/studio, a future cockpit — is a module of
+   that entry. The first-run provider choice is the azoth welcome frame's modal; DSH's own
+   credential onboarding is turned off in the web overlay, and later edits are DSH's
+   Settings → Models. No second browser row, no second UI app.
 4. **One preset registry and one roster.** Every mode is a preset in one registry.
    `--study` selects a default and a requirement; it MUST NOT replace the roster.
 5. **One provider source.** `[providers]` in `harness.toml` is the launcher's declaration
-   of provider ids, routes, key variables, defaults and model lists. Endpoints are the DSH
-   adapters' own defaults; the browser's model setup is DSH's Settings → Models, and it
-   carries no provider literal.
+   of provider ids, routes, key variables, defaults and model lists. The launcher injects
+   that table into the page as `__AZOTH_PROVIDERS__` for the sign-in slot; endpoints come
+   from the DSH adapter directory (`llm/listConfigurableProviders`), and the entry carries
+   no provider literal.
 6. **One skill catalog source.** `skills.toml` and the `SKILL.md` bodies are the only
    source. The global and per-preset scoped roots are generated; no hand-made skill
    directory is read.
@@ -422,18 +424,34 @@ filesystem.
 `agents/deepseek/ui/` is one client plugin (`azoth-dsh-ui`). Its host half
 (`agents/deepseek/ui/index.js`) is inert; the browser half
 (`agents/deepseek/ui/client.js`) loads through the DSH module loader. The plugin injects
-the `slots`, `modelDirectories` and `conversation` services and registers:
+the `slots`, `modelDirectories`, `conversation` and `sessions` services and registers:
 
 | slot | id | scope | surface |
 |---|---|---|---|
 | `conversation.input.dock` | `azoth-key-gate` | session | the composer freeze until a model is routable |
-| `conversation.hero.frame` | `azoth-welcome` | root | the welcome/studio frame |
+| `conversation.input.dock` | `azoth-studio` | session | the modes-first session panel |
+| `conversation.hero.frame` | `azoth-welcome` | root | the welcome frame and the first-run provider modal |
 | `conversation.hero.options` | `azoth-starters` | session | the starter buttons |
 
-Provider setup is DSH's Settings → Models; the azoth UI carries no provider table and no
-endpoint literal. The UI MUST be mounted for every engineering web mode, including the
-studies. The welcome and starter copy MUST be mode-aware or neutral; it currently assumes
-the engineer/pair modes.
+The provider picker reads the `[providers]` table the launcher injects as
+`__AZOTH_PROVIDERS__` through DSH's `webserver/index-inject` event, joins each entry with
+DSH's configurable-provider directory for its endpoint, and writes the profile and
+credential through DSH's settings and credential remotes. It opens with the welcome frame
+while the blank session's model directory is not routable and closes once a provider
+resolves. The entry carries no provider literal. Settings → Models remains the surface for
+later provider and model edits; the web overlay sets `credentialOnboarding: false` so
+DSH's DeepSeek-only step does not compete with it.
+The UI MUST be mounted for every engineering web mode, including the studies. The welcome copy is neutral. The starter and studio copy is keyed by preset id in
+`client.js`, with a neutral fallback, and MUST cover every session root; `--check` compares
+those ids with `harness.toml`.
+
+The session studio reads the roster with `agentPresets.list()` and the current mode from
+the `agentPreset` session projection. On a blank session it calls
+`agentPresets.select(sessionId, presetId)`; on a started session it reads the mode and
+offers `startSession(undefined, { agentPreset })` for a new session. The studio MUST NOT
+register `conversation.hero.agentPreset`, keep a second current-mode store, or enumerate a
+preset absent from the roster: the DSH preset chip and the studio read one roster and one
+projection.
 
 The UI MUST NOT use a user-visible string or a DOM attribute as a selector. A surface that
 needs the workspace uses a supported workspace-row action or
@@ -445,8 +463,9 @@ Copy lives in one module keyed by mode. Colours resolve through DSH theme tokens
 name not defined by the shipped theme is a bug. The shared primitives
 (`@deepseek-ai/dsh-client-ui-primitives`) are preferred, with a fallback only so the plugin
 still renders when they are absent. Accessibility is a named manual checklist: labels,
-focus order, dialog focus trap, keyboard dismissal, contrast and reduced motion; the node
-tests cannot verify it.
+focus order, dialog focus trap, keyboard dismissal, contrast and reduced motion; the studio
+adds group labels, `aria-pressed`, a polite live announcement of the selected mode and no
+motion. The node tests cannot verify these.
 
 The browser entry is the only place a user-facing DSH surface is added. A new surface is a
 component of this entry, not a second plugin row.
@@ -589,7 +608,9 @@ generated from the same prompts or deleted, not hand-triplicated.
 
 The change checklist for a new plugin, mode, provider, skill root, slot or setting:
 
-1. Add the manifest rule in `plugins.toml` and the clause in this page.
+1. Add the manifest rule in `plugins.toml` and the clause in this page. A browser slot that
+   is a module of `azoth-dsh-ui` adds the clause and tests but no new row: the manifest
+   records overlay rows, not browser slots.
 2. Add or extend the owner's test; add the file to the `dsh-plugin` lane or the
    `agents/deepseek/` claim in `tools/test_scope.py`.
 3. Run `--check` and the node tests; run the heavy Python lane once at close-out.

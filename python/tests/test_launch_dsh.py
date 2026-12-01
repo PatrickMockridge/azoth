@@ -367,6 +367,13 @@ def _root(tmp_path: Path) -> Path:
     ui.mkdir()
     (ui / "index.js").write_text("export function apply() {}\n", encoding="utf-8")
     (ui / "client.js").write_text(
+        "const MODE_COPY = {\n"
+        "  'azoth-planner': {},\n"
+        "  'azoth-engineer': {},\n"
+        "  'azoth-engineer-checker': {},\n"
+        "  'azoth-hazop-chair': {},\n"
+        "  'azoth-intake-clerk': {},\n"
+        "}\n"
         "window.__ModuleLoader__.load({ id: 'azoth-dsh-ui', factory() { return {} } })\n",
         encoding="utf-8",
     )
@@ -1039,8 +1046,10 @@ def test_a_web_overlay_leaves_provider_settings_native(tmp_path: Path) -> None:
     assert account is not None
     assert account["disabled"] is True
     assert _find(rows, "azoth-ui") is not None
-    # DSH's own model onboarding owns provider selection and endpoints on web.
-    assert _find(rows, "ui-settings-models") is None
+    # The azoth provider picker owns first-run onboarding on web.
+    models = _find(rows, "ui-settings-models")
+    assert models is not None
+    assert models["config"] == {"credentialOnboarding": False}
     general = _find(rows, "ui-settings-general")
     assert general is not None
     assert general["config"] == {"welcomeNoticeVersion": "2026-09-28.1"}
@@ -1337,7 +1346,7 @@ def test_print_config_does_not_write(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "azoth-ui" in output
     assert "mcp-azoth-flowsheet" in output
     assert "preset-azoth-hazop-chair" in output
-    assert "ui-settings-models" not in output
+    assert "ui-settings-models" in output
     assert "azoth-none" not in output
     assert not (root / ".dsh" / "patches").exists()
 
@@ -1522,3 +1531,77 @@ def test_the_plugin_manifest_is_complete_and_well_formed() -> None:
         assert row["tests"]
     disabled = next(row for row in fixed if row["id"] == "host-plane-disabled")
     assert set(disabled["ids"]) == set(launch_dsh.HOST_PLANE_ROWS)
+
+
+def _real_config() -> dict[str, Any]:
+    return tomllib.loads(
+        (ROOT / "agents" / "deepseek" / "harness.toml").read_text(encoding="utf-8")
+    )
+
+
+def test_the_browser_mode_copy_covers_every_session_root() -> None:
+    source = (ROOT / "agents" / "deepseek" / "ui" / "client.js").read_text(encoding="utf-8")
+    assert launch_dsh._browser_mode_copy(source) == launch_dsh._session_root_ids(_real_config())
+
+
+def test_the_browser_is_one_entry_and_does_not_claim_the_preset_chip() -> None:
+    source = (ROOT / "agents" / "deepseek" / "ui" / "client.js").read_text(encoding="utf-8")
+    assert source.count("__ModuleLoader__.load") == 1
+    assert "conversation.hero.agentPreset" not in source
+
+
+def test_every_session_root_preset_has_a_display_name_and_description() -> None:
+    config = _real_config()
+    args, _ = _args(ROOT, "--flowsheet", "case.toml")
+    rows = launch_dsh.build_overlay(args, _toolchain(ROOT), config)
+    presets: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        for item in row.get("insert", []):
+            if str(item.get("id", "")).startswith("preset-"):
+                presets[str(item["config"]["id"])] = item["config"]
+    for root in sorted(launch_dsh._session_root_ids(config)):
+        assert presets[root].get("name"), root
+        assert presets[root].get("description"), root
+
+
+def test_study_presets_carry_names_and_descriptions() -> None:
+    args, config = _args(ROOT)
+    for study in ("hazop", "intake"):
+        for row in launch_dsh._presets(args, config, config["studies"][study]):
+            assert row["config"].get("name"), row["config"]["id"]
+            assert row["config"].get("description"), row["config"]["id"]
+
+
+def test_the_web_overlay_turns_off_dsh_onboarding() -> None:
+    args, config = _args(ROOT, "--flowsheet", "case.toml")
+    rows = launch_dsh.build_overlay(args, _toolchain(ROOT), config)
+    settings = _find(rows, "ui-settings-models")
+    assert settings is not None
+    assert settings["config"]["credentialOnboarding"] is False
+
+
+def test_the_ui_row_carries_the_provider_table() -> None:
+    config = _real_config()
+    args, _ = _args(ROOT, "--flowsheet", "case.toml")
+    rows = launch_dsh.build_overlay(args, _toolchain(ROOT), config)
+    ui = next(
+        item for row in rows for item in row.get("insert", []) if item.get("id") == "azoth-ui"
+    )
+    assert ui["config"]["providers"] == launch_dsh._browser_providers(config)
+    assert [item["id"] for item in ui["config"]["providers"]] == [
+        "deepseek-official",
+        "openai",
+        "anthropic",
+        "moonshotai",
+        "minimax",
+    ]
+
+
+def test_the_ui_manifest_condition_covers_studies() -> None:
+    manifest = tomllib.loads(
+        (ROOT / "agents" / "deepseek" / "plugins.toml").read_text(encoding="utf-8")
+    )
+    rows = {row["id"]: row for row in manifest["row"] if row.get("kind") == "fixed"}
+    assert "studies included" in rows["azoth-ui"]["condition"]
+    assert "no study" not in rows["azoth-ui"]["condition"]
+    assert "no study" not in rows["azoth-plan"]["condition"]

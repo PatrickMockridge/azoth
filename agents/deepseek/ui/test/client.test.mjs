@@ -6,6 +6,62 @@ import vm from 'node:vm'
 
 const SOURCE = readFileSync(fileURLToPath(new URL('../client.js', import.meta.url)), 'utf8')
 
+const MODE_IDS = [
+  'azoth-planner',
+  'azoth-engineer',
+  'azoth-engineer-checker',
+  'azoth-hazop-chair',
+  'azoth-intake-clerk',
+]
+
+const PROVIDERS = [
+  {
+    id: 'deepseek-official',
+    label: 'DeepSeek',
+    ns: 'llm-deepseek',
+    path: [],
+    ref: 'DEEPSEEK_API_KEY',
+    defaultModel: 'deepseek-flash',
+    models: ['deepseek-flash', 'deepseek-v4-pro'],
+  },
+  {
+    id: 'openai',
+    label: 'OpenAI',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'openai'],
+    ref: 'OPENAI_API_KEY',
+    defaultModel: 'gpt-5.5',
+    models: ['gpt-5.5'],
+  },
+  {
+    id: 'anthropic',
+    label: 'Anthropic',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'anthropic'],
+    ref: 'ANTHROPIC_API_KEY',
+    defaultModel: 'claude-sonnet-5',
+    models: ['claude-sonnet-5'],
+  },
+  {
+    id: 'moonshotai',
+    label: 'Kimi (Moonshot)',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'moonshotai'],
+    ref: 'MOONSHOT_API_KEY',
+    defaultModel: 'kimi-k2.6',
+    models: ['kimi-k2.6'],
+  },
+  {
+    id: 'minimax',
+    label: 'MiniMax',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'minimax'],
+    ref: 'MINIMAX_API_KEY',
+    defaultModel: 'MiniMax-M2.7',
+    models: ['MiniMax-M2.7'],
+  },
+]
+
 const React = {
   createElement(type, props, ...children) {
     return { type, props: props ?? {}, children: children.flat(Infinity) }
@@ -25,40 +81,96 @@ const React = {
   },
 }
 
+function snapshot(state) {
+  return {
+    getSnapshot: () => state,
+    subscribe: () => () => {},
+  }
+}
+
 function directory(state) {
   return {
-    store: {
-      getSnapshot: () => state,
-      subscribe: () => () => {},
-    },
+    store: snapshot(state),
     load: async () => state,
   }
 }
 
-function load(overrides = {}) {
+const STATE = {
+  ready: { status: 'ready', routable: true, groups: [{ id: 'deepseek' }] },
+  noKey: { status: 'ready', routable: false, groups: [] },
+  pick: { status: 'ready', routable: false, groups: [{ id: 'deepseek' }] },
+  error: { status: 'error', routable: false, groups: [] },
+  loading: { status: 'loading', routable: null, groups: [] },
+}
+
+function load(overrides = {}, config = { providers: PROVIDERS }) {
   let module
   const window = { __ModuleLoader__: { load: (loaded) => (module = loaded) } }
-  vm.runInNewContext(SOURCE, { window, console, URL })
+  const sandbox = {
+    window,
+    console,
+    URL,
+    __AZOTH_PROVIDERS__: config.providers,
+  }
+  vm.runInNewContext(SOURCE, sandbox)
   assert.equal(module.id, 'azoth-dsh-ui')
   const slots = new Map()
   const blocks = []
+  const settingsWrites = []
+  const credentialWrites = []
+  let ctx
   const base = {
     slots: {
       inject(_name, register) {
         register()
       },
       register(meta, component) {
-        slots.set(meta.name, { meta, component })
+        const list = slots.get(meta.name) || []
+        list.push({ meta, component })
+        slots.set(meta.name, list)
         return meta
       },
     },
     modelDirectories: {
-      directoryFor: () => directory({ status: 'ready', routable: false, groups: [] }),
+      directoryFor: () => directory(STATE.noKey),
     },
     conversation: { blocks: { set: (sessionId, block) => blocks.push({ sessionId, block }) } },
+    sessions: { list: snapshot({ ids: [], byId: {} }) },
+    remote: {
+      agentPresets: {
+        list: async () => ({ ok: true, value: { presets: [] } }),
+        select: async (_sessionId, presetId) => ({ ok: true, value: presetId }),
+      },
+      llm: {
+        listConfigurableProviders: async () => ({ ok: true, value: [] }),
+      },
+      session: {
+        modelCatalog: async () => ({ ok: true, value: { groups: [] } }),
+      },
+      settings: {
+        mutate: async (ns, ops, revision) => {
+          settingsWrites.push({ ns, ops, revision })
+          return { ok: true, value: { revision: 1, user: {} } }
+        },
+      },
+      credentials: {
+        set: async (ref, value) => {
+          credentialWrites.push({ ref, value })
+          return { ok: true, value: {} }
+        },
+        describe: async (refs) => ({
+          ok: true,
+          value: Object.fromEntries(refs.map((ref) => [ref, { configured: false }])),
+        }),
+      },
+    },
+    uiWorkspace: { startSession() {} },
+    inject(_deps, callback) {
+      callback(ctx)
+    },
     ...overrides,
   }
-  const ctx = new Proxy(base, {
+  ctx = new Proxy(base, {
     get(target, property) {
       if (property === 'config') throw new Error('ctx.config must not be read')
       return target[property]
@@ -70,7 +182,23 @@ function load(overrides = {}) {
       throw new Error(`unexpected require: ${identifier}`)
     })
     .apply(ctx)
-  return { slots, ctx, blocks }
+  const internals = sandbox.__AZOTH_INTERNALS__
+  return {
+    slots,
+    ctx,
+    blocks,
+    internals,
+    settingsWrites,
+    credentialWrites,
+    entries(name) {
+      return slots.get(name) || []
+    },
+    entry(name, id) {
+      const found = (slots.get(name) || []).find((item) => item.meta.id === id)
+      assert.ok(found, `${name} has no ${id}`)
+      return found
+    },
+  }
 }
 
 function text(node) {
@@ -78,6 +206,19 @@ function text(node) {
   if (Array.isArray(node)) return node.map(text).join(' ')
   if (!node || typeof node !== 'object') return ''
   return text(node.children)
+}
+
+function find(node, predicate) {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const match = find(child, predicate)
+      if (match !== undefined) return match
+    }
+    return undefined
+  }
+  if (!node || typeof node !== 'object') return undefined
+  if (predicate(node)) return node
+  return find(node.children, predicate)
 }
 
 function buttons(node, found = []) {
@@ -104,71 +245,91 @@ function render(node) {
   return { ...node, children: (node.children || []).flatMap(render) }
 }
 
-test('the UI registers the key gate, welcome card and starters', () => {
-  const { slots } = load()
-  assert.deepEqual([...slots.keys()], [
-    'conversation.input.dock',
-    'conversation.hero.frame',
-    'conversation.hero.options',
-  ])
-  assert.equal(slots.get('conversation.input.dock').meta.id, 'azoth-key-gate')
-  assert.equal(slots.get('conversation.hero.frame').meta.id, 'azoth-welcome')
-  assert.equal(slots.get('conversation.hero.options').meta.id, 'azoth-starters')
+function roster(rows) {
+  return { status: 'ready', rows }
+}
+
+const ROSTER = roster([
+  { id: 'azoth-planner', name: 'Planner', isDefault: true },
+  { id: 'azoth-engineer', name: 'Engineer — solo' },
+  { id: 'azoth-engineer-checker', name: 'Engineer — paired (checker + originator)' },
+  { id: 'azoth-hazop-chair', name: 'HAZOP study' },
+  { id: 'azoth-intake-clerk', name: 'Intake review' },
+  { id: 'azoth-lead-piping', name: 'Piping lead' },
+  { id: 'azoth-broken', name: 'Broken', broken: 'cannot compose' },
+])
+
+test('the UI registers the key gate, welcome card, starters and studio', () => {
+  const { entries } = load()
+  assert.deepEqual(
+    entries('conversation.input.dock').map((item) => item.meta.id).sort(),
+    ['azoth-key-gate', 'azoth-studio'],
+  )
+  assert.equal(entries('conversation.hero.frame')[0].meta.id, 'azoth-welcome')
+  assert.equal(entries('conversation.hero.options')[0].meta.id, 'azoth-starters')
+  assert.equal(entries('conversation.input.dock')[0].meta.order, 1000)
+  assert.equal(
+    entries('conversation.input.dock').find((item) => item.meta.id === 'azoth-studio').meta
+      .order,
+    900,
+  )
 })
 
-test('the UI carries no provider table and no DOM selector', () => {
+test('the UI does not claim the DSH preset chip or a second module entry', () => {
+  const { slots } = load()
+  assert.equal(slots.has('conversation.hero.agentPreset'), false)
+  assert.doesNotMatch(SOURCE, /conversation\.hero\.agentPreset/)
+  assert.equal(SOURCE.match(/__ModuleLoader__\.load/g).length, 1)
   assert.doesNotMatch(SOURCE, /const PROVIDERS/)
   assert.doesNotMatch(SOURCE, /data-row-key/)
   assert.doesNotMatch(SOURCE, /New Session/)
-  assert.doesNotMatch(SOURCE, /api\.openai\.com/)
+  assert.doesNotMatch(SOURCE, /api\.(openai|deepseek)\.com/)
 })
 
-test('the hero card names the domain, FEED, the screening boundary and Settings → Models', () => {
-  const hero = load().slots.get('conversation.hero.frame').component
-  const tree = hero({ hero: true, children: React.createElement('div', null, 'conversation') })
+test('the hero card is neutral and names FEED, screening and Settings → Models', () => {
+  const hero = load().entry('conversation.hero.frame', 'azoth-welcome').component
+  const tree = render(
+    hero({ hero: true, children: React.createElement('div', null, 'conversation') }),
+  )
   const words = text(tree)
   assert.match(words, /Azoth · process engineering/)
   assert.match(words, /FEED here means Front-End Engineering Design/)
+  assert.match(words, /By default the demo flowsheet is loaded/)
   assert.match(words, /screening values, not design deliverables/)
-  assert.match(words, /Engineer — paired/)
-  assert.match(words, /new-session mode selector/)
-  assert.match(words, /Settings → Models/)
-  assert.match(words, /DSH catalog/)
-  assert.match(words, /conversation/)
+  assert.match(words, /DSH Settings → Models/)
+  assert.match(words, /composer’s model menu/)
+  assert.doesNotMatch(words, /Engineer — paired/)
+  assert.doesNotMatch(words, /new-session mode selector/)
+  assert.doesNotMatch(words, /Size a pump for 100 m³\/h of water/)
 })
 
 test('the card renders only on the blank home', () => {
-  const hero = load().slots.get('conversation.hero.frame').component
-  assert.equal(hero({ hero: false, children: 'conversation' }), 'conversation')
+  const hero = load().entry('conversation.hero.frame', 'azoth-welcome').component
+  assert.match(text(render(hero({ hero: false, children: 'conversation' }))), /conversation/)
 })
 
-test('gateReason explains the freeze and clears only for a routable model', () => {
-  const gate = load().slots.get('conversation.input.dock').component
-  assert.equal(gate.gateReason(undefined), 'Checking model providers…')
-  assert.equal(
-    gate.gateReason({ status: 'loading', routable: null, groups: [] }),
-    'Checking model providers…',
-  )
-  assert.equal(
-    gate.gateReason({ status: 'error', routable: false, groups: [] }),
-    'The model catalog could not load. Open Settings → Models.',
-  )
-  assert.equal(
-    gate.gateReason({ status: 'ready', routable: false, groups: [] }),
-    'No model provider is configured. Open Settings → Models to connect one.',
-  )
-  assert.equal(
-    gate.gateReason({ status: 'ready', routable: false, groups: [{ id: 'openai' }] }),
-    'Choose a model to start.',
-  )
-  assert.equal(
-    gate.gateReason({ status: 'ready', routable: true, groups: [{ id: 'openai' }] }),
-    undefined,
-  )
+test('gateReason gives a distinct reason and location for each freeze', () => {
+  const { gateReason } = load().internals
+  assert.equal(gateReason(undefined), 'Checking model providers…')
+  assert.equal(gateReason(STATE.loading), 'Checking model providers…')
+  assert.match(gateReason(STATE.error), /Check the provider and key in DSH Settings → Models/)
+  assert.match(gateReason(STATE.noKey), /connect a provider and save its key/)
+  assert.match(gateReason(STATE.pick), /composer model menu/)
+  assert.equal(gateReason(STATE.ready), undefined)
+})
+
+test('starterHint explains each freeze without repeating the gate sentence', () => {
+  const { starterHint } = load().internals
+  assert.equal(starterHint(STATE.loading, false), 'Checking model providers…')
+  assert.equal(starterHint(STATE.error, false), 'Check the provider in DSH Settings → Models.')
+  assert.equal(starterHint(STATE.noKey, false), 'Connect a provider in DSH Settings → Models.')
+  assert.equal(starterHint(STATE.pick, false), 'Choose a model in the composer.')
+  assert.equal(starterHint(STATE.ready, false), 'The composer is not ready yet.')
+  assert.equal(starterHint(STATE.ready, true), undefined)
 })
 
 test('a keyed provider starts on its catalog default, and no key stays blocked', () => {
-  const gate = load().slots.get('conversation.input.dock').component
+  const { defaultSelection } = load().internals
   const state = (overrides) => ({
     status: 'ready',
     routable: false,
@@ -179,7 +340,7 @@ test('a keyed provider starts on its catalog default, and no key stays blocked',
     ...overrides,
   })
   const pick = (overrides) =>
-    JSON.parse(JSON.stringify(gate.defaultSelection(state(overrides)) ?? null))
+    JSON.parse(JSON.stringify(defaultSelection(state(overrides)) ?? null))
   assert.deepEqual(
     pick({ groups: [{ id: 'openai', models: [{ id: 'gpt-4o' }, { id: 'gpt-5.5' }] }] }),
     { provider: 'openai', model: 'gpt-4o' },
@@ -213,13 +374,23 @@ test('a keyed provider starts on its catalog default, and no key stays blocked',
   assert.equal(pick({ status: 'loading', routable: null }), null)
 })
 
-test('three starters fill and submit the composer when routable', () => {
-  const starters = load({
-    modelDirectories: {
-      directoryFor: () =>
-        directory({ status: 'ready', routable: true, groups: [{ id: 'openai' }] }),
-    },
-  }).slots.get('conversation.hero.options').component
+test('mode copy covers every session root and every entry has a team and starters', () => {
+  const { copyFor, startersFor, rootModeRows } = load().internals
+  assert.deepEqual(
+    rootModeRows(ROSTER).map((row) => row.id),
+    MODE_IDS,
+  )
+  for (const id of MODE_IDS) {
+    const copy = copyFor(id)
+    assert.ok(copy.summary, `${id} has no summary`)
+    assert.ok(copy.team, `${id} has no team`)
+    assert.equal(startersFor(id).length, 3, `${id} does not carry three starters`)
+  }
+  assert.equal(copyFor('azoth-planner').team.includes('reviewer'), true)
+  assert.equal(startersFor('azoth-unknown').length, 3)
+})
+
+test('the starters follow the mode and fill the composer with the full prompt', () => {
   const actions = {
     draft: '',
     submits: 0,
@@ -230,32 +401,389 @@ test('three starters fill and submit the composer when routable', () => {
       this.submits += 1
     },
   }
+  const { entry } = load({
+    modelDirectories: { directoryFor: () => directory(STATE.ready) },
+    sessions: {
+      list: snapshot({
+        ids: ['session-1'],
+        byId: {
+          'session-1': {
+            id: 'session-1',
+            blank: true,
+            projectionValues: { agentPreset: 'azoth-hazop-chair' },
+          },
+        },
+      }),
+    },
+  })
+  const starters = entry('conversation.hero.options', 'azoth-starters').component
   const tree = render(starters({ inputActions: actions, sessionId: 'session-1' }))
-  assert.match(text(tree), /Try an azoth question/)
+  assert.match(text(tree), /Try a question/)
+  assert.match(text(tree), /HAZOP the demo/)
+  assert.doesNotMatch(text(tree), /Pump sizing/)
   const found = buttons(tree)
   assert.equal(found.length, 3)
-  assert.match(text(found[0]), /Size a pump/)
-  assert.match(text(found[1]), /demo separator/)
-  assert.match(text(found[2]), /relief and fire/)
-  assert.ok(found.every((button) => button.props.disabled === false))
-  found[2].props.onClick()
-  assert.match(actions.draft, /relief and fire/)
+  assert.match(found[0].props['aria-label'], /Run a HAZOP/)
+  assert.equal(found[0].props.title, found[0].props['aria-label'])
+  assert.equal(found[0].props.disabled, false)
+  found[0].props.onClick()
+  assert.match(actions.draft, /Run a HAZOP on the demo flowsheet/)
   assert.equal(actions.submits, 1)
 })
 
-test('starters are disabled without a routable model or composer actions', () => {
-  const blocked = load({
-    modelDirectories: {
-      directoryFor: () => directory({ status: 'ready', routable: false, groups: [] }),
-    },
-  }).slots.get('conversation.hero.options').component
-  const actions = { setDraft() {}, submit() {} }
-  const found = buttons(render(blocked({ inputActions: actions, sessionId: 'session-1' })))
-  assert.equal(found.length, 3)
-  assert.ok(found.every((button) => button.props.disabled))
+test('disabled starters explain the freeze and point to Settings → Models', () => {
+  const cases = [
+    [STATE.noKey, /Connect a provider in DSH Settings → Models/],
+    [STATE.error, /Check the provider in DSH Settings → Models/],
+    [STATE.pick, /Choose a model in the composer/],
+  ]
+  for (const [state, pattern] of cases) {
+    const { entry } = load({ modelDirectories: { directoryFor: () => directory(state) } })
+    const starters = entry('conversation.hero.options', 'azoth-starters').component
+    const tree = render(starters({ inputActions: { setDraft() {}, submit() {} }, sessionId: 's' }))
+    assert.match(text(tree), pattern)
+    const found = buttons(tree)
+    assert.ok(found.every((button) => button.props.disabled))
+    assert.ok(found.every((button) => button.props['aria-describedby'] === 'azoth-starters-hint'))
+  }
+  const { entry } = load({ modelDirectories: { directoryFor: () => directory(STATE.ready) } })
+  const inert = entry('conversation.hero.options', 'azoth-starters').component
+  const tree = render(inert({ inputActions: undefined, sessionId: 's' }))
+  assert.match(text(tree), /The composer is not ready yet/)
+})
 
-  const inert = load().slots.get('conversation.hero.options').component
-  const missing = buttons(render(inert({ inputActions: undefined, sessionId: 'session-1' })))
-  assert.equal(missing.length, 3)
-  assert.ok(missing.every((button) => button.props.disabled))
+test('the studio derives its mode cards from the roster, not a second list', () => {
+  const { AzothStudioView } = load().internals
+  const tree = AzothStudioView({
+    roster: ROSTER,
+    current: 'azoth-engineer-checker',
+    blank: true,
+    busy: false,
+    onChoose() {},
+    defaultRow: ROSTER.rows[0],
+  })
+  const words = text(tree)
+  assert.match(words, /Engineer — paired/)
+  assert.match(words, /Use default \(Planner\)/)
+  assert.match(words, /Team: checker/)
+  assert.match(words, /DSH preset chip and this panel/)
+  assert.match(words, /Other presets in the roster are team roles/)
+  const pressed = buttons(tree).filter((button) => button.props['aria-pressed'] === true)
+  assert.equal(pressed.length, 1)
+  assert.match(text(pressed[0]), /Engineer — paired/)
+})
+
+test('the studio takes the current mode from the session projection', () => {
+  const { modeForSession, presetOf } = load().internals
+  const list = {
+    ids: ['blank', 'started'],
+    byId: {
+      blank: {
+        id: 'blank',
+        blank: true,
+        retainedBy: { mainView: 1 },
+        projectionValues: { agentPreset: 'azoth-planner' },
+      },
+      started: {
+        id: 'started',
+        blank: false,
+        projectionValues: { agentPreset: 'azoth-intake-clerk' },
+      },
+    },
+  }
+  assert.equal(modeForSession(list, 'started'), 'azoth-intake-clerk')
+  assert.equal(modeForSession(list, 'blank'), 'azoth-planner')
+  assert.equal(modeForSession({ ids: [], byId: {} }, 'x'), undefined)
+  assert.equal(presetOf({ projectionValues: { agentPreset: null } }), undefined)
+})
+
+test('the studio leaves mode selection available when the model gate is blocked', () => {
+  const { AzothStudioView } = load().internals
+  const tree = AzothStudioView({
+    roster: ROSTER,
+    current: 'azoth-planner',
+    blank: true,
+    busy: false,
+    gateText: 'No model provider is connected.',
+    onChoose() {},
+    defaultRow: ROSTER.rows[0],
+  })
+  assert.ok(buttons(tree).every((button) => button.props.disabled === false))
+  assert.match(text(tree), /No model provider is connected/)
+})
+
+test('a blank session selects its mode through the preset remote', async () => {
+  const calls = []
+  const remote = {
+    agentPresets: {
+      select: async (sessionId, presetId) => {
+        calls.push([sessionId, presetId])
+        return { ok: true, value: presetId }
+      },
+    },
+  }
+  const { chooseMode } = load().internals
+  const result = await chooseMode({
+    session: { id: 'session-1', blank: true },
+    presetId: 'azoth-hazop-chair',
+    remote,
+    workspace: { startSession() {} },
+  })
+  assert.equal(result.kind, 'selected')
+  assert.deepEqual(calls, [['session-1', 'azoth-hazop-chair']])
+})
+
+test('a started session starts a new session in the chosen mode', async () => {
+  const started = []
+  const { chooseMode } = load().internals
+  const result = await chooseMode({
+    session: { id: 'session-1', blank: false },
+    presetId: 'azoth-intake-clerk',
+    remote: { agentPresets: { select: async () => assert.fail('select on a started session') } },
+    workspace: { startSession: (workspaceId, options) => started.push([workspaceId, options]) },
+  })
+  assert.equal(result.kind, 'started')
+  assert.equal(started.length, 1)
+  assert.equal(started[0][0], undefined)
+  assert.equal(started[0][1].agentPreset, 'azoth-intake-clerk')
+})
+
+test('a refused selection is an alert with the chip as the next action', async () => {
+  const { chooseMode, AzothStudioView } = load().internals
+  const result = await chooseMode({
+    session: { id: 'session-1', blank: true },
+    presetId: 'azoth-planner',
+    remote: {
+      agentPresets: {
+        select: async () => ({ ok: false, error: { code: 'agent-preset/locked' } }),
+      },
+    },
+    workspace: { startSession() {} },
+  })
+  assert.equal(result.kind, 'refused')
+  assert.match(result.reason, /first turn fixed this session’s mode/)
+  const tree = AzothStudioView({
+    roster: ROSTER,
+    current: 'azoth-planner',
+    blank: true,
+    busy: false,
+    error: result.reason,
+    onChoose() {},
+    defaultRow: ROSTER.rows[0],
+  })
+  const alert = tree.children.find(
+    (child) => child && child.props && child.props.role === 'alert',
+  )
+  assert.ok(alert)
+  assert.match(text(alert), /first turn fixed/)
+})
+
+test('the studio offers the default only when the current mode differs', () => {
+  const { AzothStudioView } = load().internals
+  const base = {
+    roster: ROSTER,
+    blank: true,
+    busy: false,
+    onChoose() {},
+    defaultRow: ROSTER.rows[0],
+  }
+  assert.doesNotMatch(
+    text(AzothStudioView({ ...base, current: 'azoth-planner' })),
+    /Use default/,
+  )
+  assert.match(
+    text(AzothStudioView({ ...base, current: 'azoth-engineer' })),
+    /Use default \(Planner\)/,
+  )
+})
+
+test('the studio renders a started session as a new-session disclosure', () => {
+  const { AzothStudioView } = load().internals
+  const tree = AzothStudioView({
+    roster: ROSTER,
+    current: 'azoth-engineer',
+    blank: false,
+    busy: false,
+    onChoose() {},
+  })
+  const words = text(tree)
+  assert.match(words, /Engineer — solo/)
+  assert.match(words, /Start a new session in another mode/)
+  assert.doesNotMatch(words, /Use default/)
+  assert.doesNotMatch(words, /Team: one engineer/)
+})
+
+test('readRoster treats an unavailable gateway and an empty roster as unavailable', async () => {
+  const { readRoster } = load().internals
+  assert.equal((await readRoster(undefined)).status, 'unavailable')
+  assert.equal(
+    (await readRoster({ agentPresets: { list: async () => ({ ok: true, value: { presets: [] } }) } }))
+      .status,
+    'unavailable',
+  )
+  assert.equal(
+    (
+      await readRoster({
+        agentPresets: {
+          list: async () => ({
+            ok: false,
+            error: { code: 'gateway/invocation-unavailable' },
+          }),
+        },
+      })
+    ).status,
+    'unavailable',
+  )
+  assert.equal(
+    (
+      await readRoster({
+        agentPresets: { list: async () => ({ ok: false, error: { code: 'gateway/internal' } }) },
+      })
+    ).status,
+    'error',
+  )
+  const ready = await readRoster({
+    agentPresets: {
+      list: async () => ({ ok: true, value: { presets: [{ id: 'azoth-planner' }] } }),
+    },
+  })
+  assert.equal(ready.status, 'ready')
+  assert.equal(ready.rows.length, 1)
+  assert.equal(ready.rows[0].id, 'azoth-planner')
+})
+
+test('styles use only DSH theme tokens and no hard-coded colours', () => {
+  const style = SOURCE.slice(SOURCE.indexOf('const STYLES = `'), SOURCE.indexOf('`\n\nfunction installStyles'))
+  assert.doesNotMatch(style, /#[0-9a-fA-F]{3,8}\b/)
+  assert.doesNotMatch(style, /\brgba?\(/)
+  assert.doesNotMatch(style, /\bhsla?\(/)
+  for (const match of style.matchAll(/var\((--[^,)]+)/g)) {
+    assert.match(match[1], /^--dsw-/, `theme token ${match[1]} is not a DSH token`)
+  }
+})
+
+test('every style class is referenced by the client', () => {
+  const style = SOURCE.slice(SOURCE.indexOf('const STYLES = `'), SOURCE.indexOf('`\n\nfunction installStyles'))
+  const classes = new Set([...style.matchAll(/\.(azoth-[a-z-]+)/g)].map((match) => match[1]))
+  for (const name of classes) {
+    assert.ok(
+      SOURCE.includes(`'${name}`) || SOURCE.includes(` ${name}`) || SOURCE.includes(`${name} `),
+      `${name} is styled but never rendered`,
+    )
+  }
+})
+
+test('the sign-in slot renders the launcher provider table', () => {
+  const { AzothSignInView } = load().internals
+  const tree = AzothSignInView({
+    providers: PROVIDERS,
+    provider: PROVIDERS[1],
+    keyValue: '',
+    busy: false,
+    error: undefined,
+    onProvider() {},
+    onKey() {},
+    onSubmit() {},
+    onLater() {},
+  })
+  const words = text(tree)
+  assert.match(words, /Connect a model provider/)
+  assert.match(words, /OpenAI API key/)
+  assert.match(words, /model lists and later changes live in Settings → Models/)
+  const found = buttons(tree)
+  assert.deepEqual(
+    found.map((button) => text(button)),
+    ['DeepSeek', 'OpenAI', 'Anthropic', 'Kimi (Moonshot)', 'MiniMax', 'Configure later', 'Connect OpenAI'],
+  )
+  const pressed = found.filter((button) => button.props['aria-pressed'] === true)
+  assert.equal(pressed.length, 1)
+  assert.equal(text(pressed[0]), 'OpenAI')
+  const input = find(tree, (node) => node.props && node.props.id === 'azoth-signin-key')
+  assert.ok(input)
+  assert.equal(input.props.type, 'password')
+  assert.equal(input.props['data-modal-autofocus'], true)
+})
+
+test('the sign-in shows a refusal in the alert role', () => {
+  const { AzothSignInView } = load().internals
+  const tree = AzothSignInView({
+    providers: PROVIDERS,
+    provider: PROVIDERS[0],
+    keyValue: 'x',
+    busy: false,
+    error: 'The key could not be stored.',
+    onProvider() {},
+    onKey() {},
+    onSubmit() {},
+    onLater() {},
+  })
+  const alert = find(tree, (node) => node.props && node.props.role === 'alert')
+  assert.ok(alert)
+  assert.match(text(alert), /could not be stored/)
+})
+
+test('signInOps names the pi-ai profile and the adapter endpoint', () => {
+  const { signInOps } = load().internals
+  const ops = JSON.parse(
+    JSON.stringify(
+      signInOps(PROVIDERS[1], { defaultBaseURL: 'https://api.openai.com/v1' }),
+    ),
+  )
+  assert.deepEqual(ops, [
+    { op: 'set', path: ['providers', 'openai', 'baseURL'], value: 'https://api.openai.com/v1' },
+    { op: 'set', path: ['providers', 'openai', 'displayName'], value: 'OpenAI' },
+    { op: 'set', path: ['providers', 'openai', 'apiKeyEnv'], value: 'OPENAI_API_KEY' },
+  ])
+  assert.equal(signInOps(PROVIDERS[0], undefined).length, 0)
+})
+
+test('saveProvider writes the profile, then stores the key', async () => {
+  const { saveProvider } = load().internals
+  const calls = []
+  const remote = {
+    settings: {
+      mutate: async (ns, ops, revision) => {
+        calls.push(['settings', ns, ops, revision])
+        return { ok: true, value: { revision: 1, user: {} } }
+      },
+    },
+    credentials: {
+      set: async (ref, value) => {
+        calls.push(['credential', ref, value])
+        return { ok: true, value: {} }
+      },
+    },
+  }
+  const entry = { provider: 'openai', settingsNs: 'llm-pi-ai', defaultBaseURL: 'https://api.openai.com/v1' }
+  assert.equal(await saveProvider(remote, PROVIDERS[1], entry, '  sk-test  '), undefined)
+  assert.equal(calls[0][0], 'settings')
+  assert.equal(calls[0][1], 'llm-pi-ai')
+  assert.equal(calls[0][3], undefined)
+  assert.equal(calls[1][0], 'credential')
+  assert.equal(calls[1][1], 'OPENAI_API_KEY')
+  assert.equal(calls[1][2], 'sk-test')
+})
+
+test('saveProvider refuses an empty or unstorable key before writing', async () => {
+  const { saveProvider } = load().internals
+  const remote = {
+    settings: { mutate: async () => assert.fail('settings wrote for a refused key') },
+    credentials: { set: async () => assert.fail('credential wrote for a refused key') },
+  }
+  assert.equal(
+    await saveProvider(remote, PROVIDERS[1], undefined, '   '),
+    'Enter the provider API key.',
+  )
+  assert.match(
+    await saveProvider(remote, PROVIDERS[1], undefined, 'bad key'),
+    /cannot store/,
+  )
+})
+
+test('directoryEntry joins the provider on its settings namespace', () => {
+  const { directoryEntry } = load().internals
+  const entry = { provider: 'openai', settingsNs: 'llm-pi-ai' }
+  assert.equal(directoryEntry([entry], PROVIDERS[1]), entry)
+  assert.equal(directoryEntry([], PROVIDERS[1]), undefined)
+  assert.equal(directoryEntry(undefined, PROVIDERS[1]), undefined)
 })

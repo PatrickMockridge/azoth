@@ -32,7 +32,7 @@ module = "agents/deepseek/plugin/guard.js"
 plane = "host"
 owner = "launcher"
 modes = ["web", "headless"]
-condition = "engineer persona, no study, [plan].enabled, guard file exists"
+condition = "engineer persona, [plan].enabled, guard file exists"
 tests = ["agents/deepseek/plugin/test/guard.test.mjs"]
 
 [[row]]
@@ -42,7 +42,7 @@ module = "agents/deepseek/ui/index.js"
 plane = "browser"
 owner = "launcher"
 modes = ["web"]
-condition = "engineer persona, no study, web mode, entry file exists"
+condition = "engineer persona, web mode (studies included), entry file exists"
 tests = ["agents/deepseek/ui/test/client.test.mjs", "python/tests/test_launch_dsh.py"]
 
 [[row]]
@@ -103,6 +103,16 @@ plane = "host"
 owner = "launcher"
 modes = ["web"]
 condition = "web; pins the welcome notice version"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "ui-settings-models"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web"]
+condition = "web; the azoth provider picker owns first-run onboarding"
 tests = ["python/tests/test_launch_dsh.py"]
 
 [[row]]
