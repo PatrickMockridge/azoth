@@ -99,7 +99,7 @@ This box has 47 GiB RAM and 2 GiB swap, with no OOM guard (`systemd-oomd` inacti
   builds. That is a stated limit, not an oversight.
 - **On a push, five jobs run whatever the diff says** — `spec-validate`, `rust-lint`
   (`cargo fmt` only; the workspace clippy is in the nightly), `python-lint`, `provenance` and
-  `scope` itself, all flat-cost and build-free — and **the other eight run only if the diff
+  `scope` itself, all flat-cost and build-free — and **the other eleven run only if the diff
   reaches them**. `tools/test_scope.py --plan` makes that decision once, in the `scope` job,
   and every job reads its own line, so a job that does not run is a job the summary said
   `false` about rather than an absence nobody explained. Every job has a
