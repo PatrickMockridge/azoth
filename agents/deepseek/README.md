@@ -19,7 +19,7 @@ python tools/launch_dsh.py --check
 python tools/launch_dsh.py web --permission-mode read-only
 python tools/launch_dsh.py web --permission-mode read-only --max-agents 8
 python tools/launch_dsh.py web --permission-mode read-only --no-team
-# choose Engineer — paired in the new-session mode selector
+# choose Engineer — paired in the DSH preset chip; the session panel explains each mode
 python tools/launch_dsh.py web --permission-mode read-only --provider openai --model gpt-5.5
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 python tools/launch_dsh.py web --permission-mode read-only --study hazop --flowsheet F
@@ -29,7 +29,7 @@ python tools/launch_dsh.py web --permission-mode read-only --study hazop --flows
 handshake, the Node plugin and browser entry, the exported skill hashes, the DSH workspace,
 the one preset roster and its modes, the selected provider, which provider keys are set, and
 the contract: every emitted row declared, one browser entry and registry, one provider
-source, the pinned runtime and no DOM selector.
+source, browser copy covering every session root, the pinned runtime and no DOM selector.
 `--print-config` prints the
 generated overlay; `--dry-run` adds the exact argv. A real launch exports the skills to
 `.dsh/skills/` and `$DSH_HOME/skills`, writes the overlay to
@@ -37,10 +37,10 @@ generated overlay; `--dry-run` adds the exact argv. A real launch exports the sk
 when absent) without reordering the store, and starts the shipped `web` or `headless`
 profile with `--patch`.
 
-Defaults: no model on a web launch. Provider profiles and keys are set in DSH's
-Settings → Models; the endpoint comes from the provider's DSH catalog. The selector offers
-only routes whose key resolves, and once a key resolves that provider's default model is
-selected automatically. `--provider` names the headless route and its default, and
+Defaults: no model on a web launch. On first run azoth's provider modal offers the
+providers declared in `[providers]`; the endpoint comes from the provider's DSH catalog,
+and later profile or model edits live in Settings → Models. The selector offers only routes whose key
+resolves, and once a key resolves that provider's default model is selected automatically. `--provider` names the headless route and its default, and
 `--model` needs it; headless launches require that provider's key. Other defaults are
 `DSH_HOME=<root>/.dsh-home`, the demo flowsheet `specs/flowsheets/demo.toml`, and
 `--persona engineer`. A web launch with no key still starts so Settings → Models can
@@ -53,9 +53,9 @@ runtime; the Python SDK's bundled runtime is the fallback; `npx` is the last res
 the only path that needs Node.
 
 A web launch leaves the shipped base adapters mounted: `llm-pi-ai` dormant and
-`llm-deepseek` with the runtime catalog. Settings → Models writes the chosen profile into
-the user settings layer; the launcher does not configure those rows in its overlay,
-because that would shadow later settings writes. A headless launch configures exactly the
+`llm-deepseek` with the runtime catalog. The launcher injects the `[providers]` table into
+the browser entry for the first-run picker but does not configure the adapter rows in its
+overlay, because that would shadow later settings writes. A headless launch configures exactly the
 `--provider` route. Provider ids, routes, key variables, defaults and model lists are
 declared in `[providers]` in [`harness.toml`](harness.toml); endpoints are the DSH
 adapters' own defaults.
@@ -70,9 +70,11 @@ catalog does not list.
 
 The first web session shows a compact card: azoth is a chemical-engineering calculation
 library, FEED means Front-End Engineering Design (not a browser front end), the demo
-flowsheet is loaded, and results are screening values. Three buttons fill the composer
-with a pump sizing, the demo separator, and relief and fire questions. When no key is
-configured, the card points to Settings → Models and the composer stays frozen. Once a key
+flowsheet is loaded, and results are screening values. Three compact buttons fill the
+composer with a pump sizing, the demo separator, and relief and fire questions, and the
+session panel names the current mode and offers the planner, engineer pair, HAZOP and
+intake roots. When no key is configured, the card points to Settings → Models and the
+composer stays frozen. Once a key
 resolves, that provider's default model is selected and the composer opens; the model can
 be changed in the composer's model menu.
 
