@@ -37,9 +37,9 @@ generated overlay; `--dry-run` adds the exact argv. A real launch exports the sk
 when absent) without reordering the store, and starts the shipped `web` or `headless`
 profile with `--patch`.
 
-Defaults: no model on a web launch. On first run DSH's sign-in slot offers the providers
-declared in `[providers]`; the endpoint comes from the provider's DSH catalog, and later
-profile or model edits live in Settings → Models. The selector offers only routes whose key
+Defaults: no model on a web launch. On first run azoth's provider modal offers the
+providers declared in `[providers]`; the endpoint comes from the provider's DSH catalog,
+and later profile or model edits live in Settings → Models. The selector offers only routes whose key
 resolves, and once a key resolves that provider's default model is selected automatically. `--provider` names the headless route and its default, and
 `--model` needs it; headless launches require that provider's key. Other defaults are
 `DSH_HOME=<root>/.dsh-home`, the demo flowsheet `specs/flowsheets/demo.toml`, and

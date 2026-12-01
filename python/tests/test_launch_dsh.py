@@ -1046,8 +1046,10 @@ def test_a_web_overlay_leaves_provider_settings_native(tmp_path: Path) -> None:
     assert account is not None
     assert account["disabled"] is True
     assert _find(rows, "azoth-ui") is not None
-    # DSH's own model onboarding owns provider selection and endpoints on web.
-    assert _find(rows, "ui-settings-models") is None
+    # The azoth provider picker owns first-run onboarding on web.
+    models = _find(rows, "ui-settings-models")
+    assert models is not None
+    assert models["config"] == {"credentialOnboarding": False}
     general = _find(rows, "ui-settings-general")
     assert general is not None
     assert general["config"] == {"welcomeNoticeVersion": "2026-09-28.1"}
@@ -1344,7 +1346,7 @@ def test_print_config_does_not_write(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "azoth-ui" in output
     assert "mcp-azoth-flowsheet" in output
     assert "preset-azoth-hazop-chair" in output
-    assert "ui-settings-models" not in output
+    assert "ui-settings-models" in output
     assert "azoth-none" not in output
     assert not (root / ".dsh" / "patches").exists()
 
@@ -1568,6 +1570,14 @@ def test_study_presets_carry_names_and_descriptions() -> None:
         for row in launch_dsh._presets(args, config, config["studies"][study]):
             assert row["config"].get("name"), row["config"]["id"]
             assert row["config"].get("description"), row["config"]["id"]
+
+
+def test_the_web_overlay_turns_off_dsh_onboarding() -> None:
+    args, config = _args(ROOT, "--flowsheet", "case.toml")
+    rows = launch_dsh.build_overlay(args, _toolchain(ROOT), config)
+    settings = _find(rows, "ui-settings-models")
+    assert settings is not None
+    assert settings["config"]["credentialOnboarding"] is False
 
 
 def test_the_ui_row_carries_the_provider_table() -> None:

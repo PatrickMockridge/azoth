@@ -107,6 +107,16 @@ tests = ["python/tests/test_launch_dsh.py"]
 
 [[row]]
 kind = "fixed"
+id = "ui-settings-models"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web"]
+condition = "web; the azoth provider picker owns first-run onboarding"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
 id = "agent-team"
 module = "shipped"
 plane = "host"

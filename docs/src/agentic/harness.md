@@ -49,9 +49,9 @@ DSH is the product name; "DHS" is not a name used by this contract.
    second server.
 3. **One browser entry.** `agents/deepseek/ui/` is one client plugin. Every surface — the
    key gate, the provider sign-in, the welcome/studio, a future cockpit — is a module of
-   that entry. The first-run provider choice fills DSH's `settings.models.sign-in` slot;
-   later edits are DSH's Settings → Models, not a second azoth surface. No second browser
-   row, no second UI app.
+   that entry. The first-run provider choice is the azoth `shell.overlay` modal; DSH's own
+   credential onboarding is turned off in the web overlay, and later edits are DSH's
+   Settings → Models. No second browser row, no second UI app.
 4. **One preset registry and one roster.** Every mode is a preset in one registry.
    `--study` selects a default and a requirement; it MUST NOT replace the roster.
 5. **One provider source.** `[providers]` in `harness.toml` is the launcher's declaration
@@ -432,13 +432,15 @@ the `slots`, `modelDirectories`, `conversation` and `sessions` services and regi
 | `conversation.input.dock` | `azoth-studio` | session | the modes-first session panel |
 | `conversation.hero.frame` | `azoth-welcome` | root | the welcome/studio frame |
 | `conversation.hero.options` | `azoth-starters` | session | the starter buttons |
-| `settings.models.sign-in` | `azoth-provider-sign-in` | root | the first-run provider picker |
+| `shell.overlay` | `azoth-provider-sign-in` | root | the first-run provider picker |
 
 The sign-in picker reads the `[providers]` table the launcher injects as
 `__AZOTH_PROVIDERS__` through DSH's `webserver/index-inject` event, joins each entry with
 DSH's configurable-provider directory for its endpoint, and writes the profile and
-credential through DSH's settings and credential remotes. The entry carries no provider
-literal. Settings → Models remains the surface for later provider and model edits.
+credential through DSH's settings and credential remotes. It shows while the model catalog
+has no group and hides once a provider resolves. The entry carries no provider literal.
+Settings → Models remains the surface for later provider and model edits; the web overlay
+sets `credentialOnboarding: false` so DSH's DeepSeek-only step does not compete with it.
 The UI MUST be mounted for every engineering web mode, including the studies. The welcome copy is neutral. The starter and studio copy is keyed by preset id in
 `client.js`, with a neutral fallback, and MUST cover every session root; `--check` compares
 those ids with `harness.toml`.

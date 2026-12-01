@@ -143,6 +143,9 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
       llm: {
         listConfigurableProviders: async () => ({ ok: true, value: [] }),
       },
+      session: {
+        modelCatalog: async () => ({ ok: true, value: { groups: [] } }),
+      },
       settings: {
         mutate: async (ns, ops, revision) => {
           settingsWrites.push({ ns, ops, revision })
@@ -258,7 +261,7 @@ test('the UI registers the key gate, welcome card, starters and studio', () => {
   )
   assert.equal(entries('conversation.hero.frame')[0].meta.id, 'azoth-welcome')
   assert.equal(entries('conversation.hero.options')[0].meta.id, 'azoth-starters')
-  assert.equal(entries('settings.models.sign-in')[0].meta.id, 'azoth-provider-sign-in')
+  assert.equal(entries('shell.overlay')[0].meta.id, 'azoth-provider-sign-in')
   assert.equal(entries('conversation.input.dock')[0].meta.order, 1000)
   assert.equal(
     entries('conversation.input.dock').find((item) => item.meta.id === 'azoth-studio').meta

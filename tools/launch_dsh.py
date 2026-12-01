@@ -1732,12 +1732,19 @@ def build_overlay(
         rows.append({"id": "llm-deepseek-account", "disabled": True})
     rows.append({"id": "agent-default-model", "config": {"provider": provider, "model": selected}})
     if mode == "web":
-        # Let DSH's own model onboarding own provider selection and endpoints. The
-        # launcher writes no provider config on web, so the settings layer stays writable.
+        # The azoth provider picker owns first-run onboarding; DSH's DeepSeek-only
+        # step stays off. The launcher writes no provider config on web, so the
+        # settings layer stays writable.
         rows.append(
             {
                 "id": "ui-settings-general",
                 "config": {"welcomeNoticeVersion": "2026-09-28.1"},
+            }
+        )
+        rows.append(
+            {
+                "id": "ui-settings-models",
+                "config": {"credentialOnboarding": False},
             }
         )
 

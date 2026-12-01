@@ -209,6 +209,25 @@ const STYLES = `
   color: var(--dsw-alias-label-secondary);
   font-size: 12px;
 }
+.azoth-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--dsw-alias-bg-mask-1);
+}
+.azoth-modal-dialog {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: var(--dsw-radius-panel);
+  background: var(--dsw-alias-bg-layer-2);
+  box-shadow: var(--dsw-elevation-prominent);
+}
 .azoth-signin {
   max-width: 560px;
   color: var(--dsw-alias-label-primary);
@@ -559,6 +578,20 @@ async function saveProvider(remote, provider, entry, key) {
     return undefined
   } catch (failure) {
     return failure && failure.message ? String(failure.message) : 'The provider could not be saved.'
+  }
+}
+
+function refreshModelDirectories(ctx) {
+  const list = ctx.sessions && ctx.sessions.list ? ctx.sessions.list.getSnapshot() : undefined
+  if (!list || !list.byId) return
+  for (const row of Object.values(list.byId)) {
+    if (!row || row.blank !== true) continue
+    try {
+      const directory = ctx.modelDirectories.directoryFor(row.id)
+      if (directory) void directory.load().catch(() => {})
+    } catch {
+      // The gate loads on its own next mount; a missing directory is not a save failure.
+    }
   }
 }
 
@@ -942,7 +975,7 @@ window.__ModuleLoader__.load({
         }
         StudioDock.displayName = 'AzothStudio'
 
-        function ProviderSignIn(props, services) {
+        function ProviderSignIn({ complete, services }) {
           const [providerId, setProviderId] = React.useState(
             providerConfig.length > 0 ? providerConfig[0].id : undefined,
           )
@@ -981,7 +1014,7 @@ window.__ModuleLoader__.load({
                   {
                     type: 'button',
                     className: 'azoth-button azoth-button-outline',
-                    onClick: props.complete,
+                    onClick: complete,
                   },
                   'Close',
                 ),
@@ -1004,7 +1037,8 @@ window.__ModuleLoader__.load({
                 return
               }
               setKeyValue('')
-              props.complete()
+              refreshModelDirectories(services)
+              complete()
             })
           }
           return React.createElement(AzothSignInView, {
@@ -1016,7 +1050,7 @@ window.__ModuleLoader__.load({
             onProvider: setProviderId,
             onKey: setKeyValue,
             onSubmit,
-            onLater: props.complete,
+            onLater: complete,
           })
         }
         ProviderSignIn.displayName = 'AzothProviderSignIn'
@@ -1057,19 +1091,66 @@ window.__ModuleLoader__.load({
             ),
           )
         })
-        ctx.inject(['remote.llm', 'remote.settings', 'remote.credentials'], (scoped) => {
-          scoped.slots.inject('settings.models.sign-in', () =>
-            scoped.slots.register(
-              {
-                name: 'settings.models.sign-in',
-                id: 'azoth-provider-sign-in',
-                order: -100,
-                label: 'Azoth provider sign-in',
-              },
-              (props) => ProviderSignIn(props, scoped),
-            ),
-          )
-        })
+        ctx.inject(
+          ['sessions', 'remote.llm', 'remote.session', 'remote.settings', 'remote.credentials'],
+          (scoped) => {
+            function ProviderSetup() {
+              const [visible, setVisible] = React.useState(false)
+              React.useEffect(() => {
+                let live = true
+                void (async () => {
+                  try {
+                    const catalog = await scoped.remote.session.modelCatalog()
+                    if (!live) return
+                    setVisible(
+                      !(
+                        catalog &&
+                        catalog.ok &&
+                        Array.isArray(catalog.value.groups) &&
+                        catalog.value.groups.length > 0
+                      ),
+                    )
+                  } catch {
+                    if (live) setVisible(true)
+                  }
+                })()
+                return () => {
+                  live = false
+                }
+              }, [])
+              if (!visible) return null
+              return React.createElement(
+                'div',
+                { className: 'azoth-modal-mask', role: 'presentation' },
+                React.createElement(
+                  'div',
+                  {
+                    className: 'azoth-modal-dialog',
+                    role: 'dialog',
+                    'aria-modal': 'true',
+                    'aria-label': 'Connect a model provider',
+                  },
+                  React.createElement(ProviderSignIn, {
+                    complete: () => setVisible(false),
+                    services: scoped,
+                  }),
+                ),
+              )
+            }
+            ProviderSetup.displayName = 'AzothProviderSetup'
+            scoped.slots.inject('shell.overlay', () =>
+              scoped.slots.register(
+                {
+                  name: 'shell.overlay',
+                  id: 'azoth-provider-sign-in',
+                  order: -1000,
+                  label: 'Azoth provider sign-in',
+                },
+                ProviderSetup,
+              ),
+            )
+          },
+        )
 
         return {
           gateReason,
