@@ -530,7 +530,10 @@ def test_the_plan_reads_what_the_commands_actually_are() -> None:
     jobs = dict(module.plan(commands, full=False))
     assert jobs["python-test"] and jobs["docs-drift"]
     assert not jobs["rust-test"], "a Python change does not recompile the workspace"
+    assert not jobs["python-test-b"], "the second shard is full-mode only"
     assert jobs["spec-validate"], "and the cheap flat ones still run"
+    full = dict(module.plan(commands, full=True))
+    assert full["python-test"] and full["python-test-b"], "a full run is both shards"
 
 
 def test_a_command_no_job_runs_is_refused() -> None:
@@ -545,6 +548,12 @@ def test_a_command_no_job_runs_is_refused() -> None:
     assert "rust-test" in {job for entry in commands for job in module.jobs_of(entry)}, (
         "a crate change is what the Rust job is for"
     )
+    # **The full surface too.** The second Python job is reached by a tag on a command, and a
+    # tag that names no ci.yml job would plan `false` for ever without failing.
+    for entry in module.full_surface():
+        named = set(module.jobs_of(entry))
+        assert named, entry
+        assert named <= declared, f"{entry.command} names a job ci.yml does not declare"
 
 
 # ------------------------------------------------- a kernel change reaches its Python mirror
@@ -669,13 +678,25 @@ def test_full_emits_the_whole_surface_and_not_a_diff() -> None:
         return " ".join(entry.command for entry in commands if job in module.jobs_of(entry))
 
     # A pytest `Command` carries its *target*, and `render` adds the word `pytest`, so this
-    # compares targets rather than rendered lines.
-    python = [entry.command for entry in commands if "python-test" in module.jobs_of(entry)]
-    assert module.TESTS in python, "the whole suite, not the diff's corner"
-    assert "skills" in python
-    assert any(command.endswith("/maturin develop") for command in python), (
+    # compares targets rather than rendered lines. **Both Python jobs are this one surface**:
+    # the suite is two shards of `TESTS`, each in its own job and with its own env.
+    python_jobs = {"python-test", "python-test-b"}
+    python = [entry for entry in commands if set(module.jobs_of(entry)) & python_jobs]
+    targets = [entry.command for entry in python]
+    assert module.TESTS in targets, "the whole suite, not the diff's corner"
+    assert "skills" in targets
+    assert any(command.endswith("/maturin develop") for command in targets), (
         "the extension both backends need"
     )
+    shards = [
+        dict(entry.env).get("AZOTH_PYTEST_SHARD")
+        for entry in python
+        if entry.command == module.TESTS
+    ]
+    assert shards == ["0", "1"], "the suite is the same target in two shards"
+    assert {"python-test", "python-test-b"} == {
+        job for entry in python if entry.command == module.TESTS for job in module.jobs_of(entry)
+    }, "each shard is a job of its own"
     rust = of("rust-test")
     assert "cargo test --workspace --all-targets" in rust
     assert "cargo test --workspace --doc" in rust
@@ -827,6 +848,25 @@ def test_full_forces_the_nightly_render() -> None:
     result = _cli("--paths", f"{tool().TESTS}/test_guard_bash.py", "--full", "--no-gate")
     assert result.returncode == 0, result.stderr
     assert f'-m "not {tool().MARKER}"' not in result.stdout
+
+
+def test_the_second_shard_is_its_own_job_and_carries_its_env() -> None:
+    """One command, two jobs: the shard is the command's environment, not a second file."""
+    result = _cli(
+        "--paths",
+        f"{tool().TESTS}/test_guard_bash.py",
+        "--full",
+        "--job",
+        "python-test-b",
+        "--no-gate",
+    )
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.splitlines()
+    assert any(
+        line.startswith("env ") and "AZOTH_PYTEST_SHARD=1" in line and "pytest python/tests" in line
+        for line in lines
+    ), result.stdout
+    assert not any("AZOTH_PYTEST_SHARD=0" in line for line in lines), "shard 0 is the other job"
 
 
 def test_the_lane_budget_can_only_be_lowered() -> None:

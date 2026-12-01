@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 from _extension import STALE, state
+from _shard import keep_for_shard
 from azoth import available
 
 #: Above this, a test that is **not parametrised** and not marked `slow_sweep` is a finding.
@@ -64,7 +65,12 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Skip Rust-only tests, or fail them when Rust is required."""
+    """Skip Rust-only tests, or fail them when Rust is required; keep this shard when asked.
+
+    The shard filter runs first because the Rust branch below returns early when the extension
+    is present - which on a runner is every full-mode job.
+    """
+    keep_for_shard(items)
     if "rust" in available():
         # **A build older than the sources is worse than no build.** `available()` says the
         # extension imports; it does not say the extension is the Rust in this tree. When a

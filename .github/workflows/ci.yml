@@ -45,6 +45,7 @@ jobs:
       extension: ${{ steps.plan.outputs.extension }}
       rust-test: ${{ steps.plan.outputs.rust-test }}
       python-test: ${{ steps.plan.outputs.python-test }}
+      python-test-b: ${{ steps.plan.outputs.python-test-b }}
       notebooks: ${{ steps.plan.outputs.notebooks }}
       wheel-data: ${{ steps.plan.outputs.wheel-data }}
       ui: ${{ steps.plan.outputs.ui }}
@@ -315,13 +316,13 @@ jobs:
   python-test:
     name: python-test
     runs-on: ubuntu-latest
-    # **120, and the reason is measured.** The full suite's slowest work,
-    # `test_every_declared_range_check_runs`, runs every model case on both backends and took
-    # 3082 s on 2026-11-01. It used to be one test item, so it was the step's critical path no
-    # matter how many workers the rest had: on 2026-11-30 it ran 6926 s and the job was
-    # cancelled by this ceiling (run 46451410739). It is now parametrized by model, so xdist
-    # distributes it. **A suite that outgrows this ceiling must be sharded, not given a third
-    # one.**
+    # **The full suite is two shards, one job each.** It took 57 min on 2026-12-01 (run
+    # 46615356628) and 105 min the night before (run 46531645448), against this ceiling; the
+    # work is one command whose modules are split by `python/tests/_shard.py`, and each job
+    # runs it with `AZOTH_PYTEST_SHARD` set to its own half. Measured after the split (run
+    # 46661229447): this job 36 min, `python-test-b` 42. **A suite that outgrows this
+    # ceiling must be sharded, not given a third one** - so if the pair still runs long, the
+    # next lever is the shard weights or a third shard, never a longer timeout.
     timeout-minutes: 120
     needs: scope
     if: needs.scope.outputs.python-test == 'true'
@@ -414,6 +415,44 @@ jobs:
           else
             echo "no Python test was selected, so there are no changed lines to cover"
           fi
+  python-test-b:
+    name: python-test-b
+    runs-on: ubuntu-latest
+    # The second shard of the full-mode suite; see `python-test` for the measurement. A push
+    # never runs it - nothing in a scoped diff tags this job - so its verify-selection and
+    # coverage steps, which only make sense for a scoped set, live on `python-test` alone.
+    timeout-minutes: 120
+    needs: scope
+    if: needs.scope.outputs.python-test-b == 'true'
+    env:
+      AZOTH_COVERAGE: ${{ inputs.mode == 'full' && '0' || '1' }}
+      AZOTH_SLOW_SWEEP_GATE: ${{ inputs.mode == 'full' && '1' || '0' }}
+      AZOTH_REQUIRE_RUST: "1"
+      VIRTUAL_ENV: ${{ github.workspace }}/.venv
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev --no-install-project
+      - if: needs.scope.outputs.extension == 'true'
+        run: .venv/bin/maturin develop
+      # The same command as `python-test`; `AZOTH_PYTEST_SHARD=1` in it is what makes this
+      # job the other half, and `python/tests/_shard.py` is the split.
+      - name: the scoped Python set
+        env:
+          PYTHONPATH: ""
+        run: |
+          python tools/test_scope.py --base "${{ needs.scope.outputs.base }}" \
+            ${{ inputs.mode == 'full' && '--full' || '' }} \
+            --no-gate --job python-test-b > "$RUNNER_TEMP/scope.sh"
+          cat "$RUNNER_TEMP/scope.sh"
+          bash -e "$RUNNER_TEMP/scope.sh"
   notebooks:
     name: notebooks
     runs-on: ubuntu-latest
