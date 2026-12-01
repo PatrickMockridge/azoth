@@ -422,18 +422,28 @@ filesystem.
 `agents/deepseek/ui/` is one client plugin (`azoth-dsh-ui`). Its host half
 (`agents/deepseek/ui/index.js`) is inert; the browser half
 (`agents/deepseek/ui/client.js`) loads through the DSH module loader. The plugin injects
-the `slots`, `modelDirectories` and `conversation` services and registers:
+the `slots`, `modelDirectories`, `conversation` and `sessions` services and registers:
 
 | slot | id | scope | surface |
 |---|---|---|---|
 | `conversation.input.dock` | `azoth-key-gate` | session | the composer freeze until a model is routable |
+| `conversation.input.dock` | `azoth-studio` | session | the modes-first session panel |
 | `conversation.hero.frame` | `azoth-welcome` | root | the welcome/studio frame |
 | `conversation.hero.options` | `azoth-starters` | session | the starter buttons |
 
 Provider setup is DSH's Settings → Models; the azoth UI carries no provider table and no
 endpoint literal. The UI MUST be mounted for every engineering web mode, including the
-studies. The welcome and starter copy MUST be mode-aware or neutral; it currently assumes
-the engineer/pair modes.
+studies. The welcome copy is neutral. The starter and studio copy is keyed by preset id in
+`client.js`, with a neutral fallback, and MUST cover every session root; `--check` compares
+those ids with `harness.toml`.
+
+The session studio reads the roster with `agentPresets.list()` and the current mode from
+the `agentPreset` session projection. On a blank session it calls
+`agentPresets.select(sessionId, presetId)`; on a started session it reads the mode and
+offers `startSession(undefined, { agentPreset })` for a new session. The studio MUST NOT
+register `conversation.hero.agentPreset`, keep a second current-mode store, or enumerate a
+preset absent from the roster: the DSH preset chip and the studio read one roster and one
+projection.
 
 The UI MUST NOT use a user-visible string or a DOM attribute as a selector. A surface that
 needs the workspace uses a supported workspace-row action or
@@ -445,8 +455,9 @@ Copy lives in one module keyed by mode. Colours resolve through DSH theme tokens
 name not defined by the shipped theme is a bug. The shared primitives
 (`@deepseek-ai/dsh-client-ui-primitives`) are preferred, with a fallback only so the plugin
 still renders when they are absent. Accessibility is a named manual checklist: labels,
-focus order, dialog focus trap, keyboard dismissal, contrast and reduced motion; the node
-tests cannot verify it.
+focus order, dialog focus trap, keyboard dismissal, contrast and reduced motion; the studio
+adds group labels, `aria-pressed`, a polite live announcement of the selected mode and no
+motion. The node tests cannot verify these.
 
 The browser entry is the only place a user-facing DSH surface is added. A new surface is a
 component of this entry, not a second plugin row.
@@ -589,7 +600,9 @@ generated from the same prompts or deleted, not hand-triplicated.
 
 The change checklist for a new plugin, mode, provider, skill root, slot or setting:
 
-1. Add the manifest rule in `plugins.toml` and the clause in this page.
+1. Add the manifest rule in `plugins.toml` and the clause in this page. A browser slot that
+   is a module of `azoth-dsh-ui` adds the clause and tests but no new row: the manifest
+   records overlay rows, not browser slots.
 2. Add or extend the owner's test; add the file to the `dsh-plugin` lane or the
    `agents/deepseek/` claim in `tools/test_scope.py`.
 3. Run `--check` and the node tests; run the heavy Python lane once at close-out.

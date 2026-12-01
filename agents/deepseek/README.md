@@ -19,7 +19,7 @@ python tools/launch_dsh.py --check
 python tools/launch_dsh.py web --permission-mode read-only
 python tools/launch_dsh.py web --permission-mode read-only --max-agents 8
 python tools/launch_dsh.py web --permission-mode read-only --no-team
-# choose Engineer — paired in the new-session mode selector
+# choose Engineer — paired in the DSH preset chip; the session panel explains each mode
 python tools/launch_dsh.py web --permission-mode read-only --provider openai --model gpt-5.5
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 python tools/launch_dsh.py web --permission-mode read-only --study hazop --flowsheet F
@@ -29,7 +29,7 @@ python tools/launch_dsh.py web --permission-mode read-only --study hazop --flows
 handshake, the Node plugin and browser entry, the exported skill hashes, the DSH workspace,
 the one preset roster and its modes, the selected provider, which provider keys are set, and
 the contract: every emitted row declared, one browser entry and registry, one provider
-source, the pinned runtime and no DOM selector.
+source, browser copy covering every session root, the pinned runtime and no DOM selector.
 `--print-config` prints the
 generated overlay; `--dry-run` adds the exact argv. A real launch exports the skills to
 `.dsh/skills/` and `$DSH_HOME/skills`, writes the overlay to
