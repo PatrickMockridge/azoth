@@ -319,7 +319,8 @@ jobs:
     # **The full suite is two shards, one job each.** It took 57 min on 2026-12-01 (run
     # 46615356628) and 105 min the night before (run 46531645448), against this ceiling; the
     # work is one command whose modules are split by `python/tests/_shard.py`, and each job
-    # runs it with `AZOTH_PYTEST_SHARD` set to its own half. **A suite that outgrows this
+    # runs it with `AZOTH_PYTEST_SHARD` set to its own half. Measured after the split (run
+    # 46661229447): this job 36 min, `python-test-b` 42. **A suite that outgrows this
     # ceiling must be sharded, not given a third one** - so if the pair still runs long, the
     # next lever is the shard weights or a third shard, never a longer timeout.
     timeout-minutes: 120

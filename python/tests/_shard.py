@@ -3,7 +3,8 @@
 The nightly's Python job runs `pytest python/tests` in 57 minutes on a fast runner and 105 on
 a slow one, against a 120-minute ceiling, on one 4-vCPU runner. The lever is a second runner:
 the full surface emits the same command twice, with `AZOTH_PYTEST_SHARD=0` and `=1`, and each
-job keeps its half. Two jobs halve the wall without touching what runs.
+job keeps its half. Measured after the split (nightly run 46661229447), the two walls were 36
+and 42 minutes.
 
 **The unit is the module.** An `xdist_group` is a module-level `pytestmark` that keeps a file's
 tests on one worker, and splitting those across two processes would break the reason the group
