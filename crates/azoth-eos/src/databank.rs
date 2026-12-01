@@ -353,6 +353,13 @@ pub struct Entry {
     /// **205 of the 349 rows carry `0, 0, 0`, and the formula then gives `alpha = 1`** -
     /// a value rather than an absent set, so a zero triple must not be refused.
     pub twucoon: [f64; 3],
+    /// `MC1..3`, the three Mathias-Copeman coefficients.
+    ///
+    /// Read by `AttractiveTermMatCop` through `ComponentEos.selectAttractiveTerm` case 4,
+    /// which `SystemPsrkEos` selects with `attractiveTermNumber = 4`. The constructor
+    /// replaces `MC1` with the omega-derived `m` only when `|MC1| < 1e-12`; the probe
+    /// shows methane's `0.5857` surviving, so the table's column is the value.
+    pub mc: [f64; 3],
     /// The hydrate Langmuir constants' fitted pair, `[structure][cavity]`: `C = A/T exp(B/T)`.
     /// Read by NeqSim's `ComponentHydratePVTsim`, the class `PhaseHydrate` builds; `A` is in
     /// K and so is `B`.
@@ -1584,6 +1591,9 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
         "twucoon1",
         "twucoon2",
         "twucoon3",
+        "mc1",
+        "mc2",
+        "mc3",
         "umrcpa_a0",
         "umrcpa_b",
         "umrcpa_assocenergy",
@@ -1821,6 +1831,14 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                     let mut fitted = [0.0; 3];
                     for (k, slot) in fitted.iter_mut().enumerate() {
                         let column = format!("twucoon{}", k + 1);
+                        *slot = number(&record, index[column.as_str()], &column, row)?;
+                    }
+                    fitted
+                },
+                mc: {
+                    let mut fitted = [0.0; 3];
+                    for (k, slot) in fitted.iter_mut().enumerate() {
+                        let column = format!("mc{}", k + 1);
                         *slot = number(&record, index[column.as_str()], &column, row)?;
                     }
                     fitted
@@ -2261,6 +2279,11 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 // Nor the liquid-conductivity polynomial, which no card carries: zero here
                 // is the absence of a correlation and not a conductivity of zero.
                 liquid_conductivity: [0.0; 3],
+                // A card states no Mathias-Copeman triple either; `SystemPsrkEos` over a
+                // card-added substance therefore takes the omega fallback for `MC1` and
+                // zero for the other two, which is what NeqSim's constructor does when
+                // `getMatiascopemanParams()` returns zeros.
+                mc: [0.0; 3],
             })
         }
         (Some(base), Some(over)) => Ok(Entry {
@@ -2280,6 +2303,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             // is a closed list, and a card correcting `Tc` does not change which Rackett
             // compressibility the volume translation reads.
             rackett_z: over.rackett_z.unwrap_or(base.rackett_z),
+            // The table's, for the reason the PC-SAFT set below is: `ComponentOverride`
+            // is a closed list and carries no Mathias-Copeman triple.
+            mc: base.mc,
             // The table's, for the same reason: `ComponentOverride` is a closed list and
             // carries no liquid-viscosity set.
             liqvisc: over.liqvisc.unwrap_or(base.liqvisc),
@@ -4432,6 +4458,224 @@ pub fn mixture_of(
         ));
     }
     assemble(&entries, cubic, overlay)
+}
+
+/// Nitric acid's fitted SRK vapour-side critical constants, from
+/// `SystemVanLaarActivitySRK.applyNitricAcidPureComponentTuning`.
+pub const VAN_LAAR_HNO3_TC: f64 = 578.433819;
+/// The tuned critical pressure, in pascals (107.435001 bar).
+pub const VAN_LAAR_HNO3_PC: f64 = 107.435001e5;
+/// The tuned acentric factor.
+pub const VAN_LAAR_HNO3_OMEGA: f64 = 0.849356;
+
+/// `SystemVanLaarActivitySRK.carbonDioxideWaterKij`: `0.46851 - 98.73906/T`.
+#[must_use]
+pub fn carbon_dioxide_water_kij(t_kelvin: f64) -> f64 {
+    0.46851 - 98.73906 / t_kelvin
+}
+
+/// `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity`.
+///
+/// The quadratic is fitted over `[319, 1054] kg/m3` and the class clamps the density to
+/// that interval before evaluating it.
+#[must_use]
+pub fn carbon_dioxide_nitric_acid_kij_from_density(density: f64) -> f64 {
+    let density = density.clamp(319.0, 1054.0);
+    9.17377e-7 * density * density - 0.00132671 * density + 0.614188
+}
+
+/// `SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij`, linear in degrees Celsius.
+#[must_use]
+pub fn carbon_dioxide_sulfuric_acid_kij(t_celsius: f64) -> f64 {
+    0.13751412 - 0.00181899 * (t_celsius - 47.5)
+}
+
+/// The pure-CO2 SRK density at a state, in kg/m3, from the stable root.
+///
+/// `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3` builds a pure-CO2 SRK system,
+/// TP-flashes it and reads the density. The stable root is the one with the lower molar
+/// Gibbs energy, which for a pure fluid is the lower `ln phi`.
+///
+/// # Errors
+/// * [`AzothError::PropertyUnavailable`] if CO2 has no SRK entry.
+/// * [`AzothError::OutOfRange`] if `T` or `P` is not positive.
+pub fn pure_carbon_dioxide_density(t_kelvin: f64, p_pascal: f64) -> Result<f64> {
+    Ok(pure_carbon_dioxide_state(t_kelvin, p_pascal)?.0)
+}
+
+/// The pure-CO2 SRK state at a temperature and pressure: `(density kg/m3, Z, V m3/mol)`.
+///
+/// The stable root is the one with the lower molar Gibbs energy, which for a pure fluid
+/// is the lower `ln phi`.
+///
+/// # Errors
+/// As [`pure_carbon_dioxide_density`].
+pub fn pure_carbon_dioxide_state(t_kelvin: f64, p_pascal: f64) -> Result<(f64, f64, f64)> {
+    let (mixture, _) = mixture_of(&["CO2"], Cubic::Srk, None)?;
+    let t = azoth_core::units::kelvins(t_kelvin);
+    let p = azoth_core::units::pascals(p_pascal);
+    let reduced = mixture.reduced_parameters(t, p)?;
+    let x = [1.0];
+    let vapour = mixture.phase_state(&reduced, &x, crate::mixture::RootSide::Vapour)?;
+    let liquid = mixture.phase_state(&reduced, &x, crate::mixture::RootSide::Liquid)?;
+    let z = if liquid.ln_phi[0] < vapour.ln_phi[0] {
+        liquid.z
+    } else {
+        vapour.z
+    };
+    let component = mixture.components().first().ok_or_else(|| {
+        AzothError::property_unavailable(
+            "CO2",
+            "component".to_string(),
+            "a density needs the component".to_string(),
+        )
+    })?;
+    let molar_mass = component.molar_mass.ok_or_else(|| {
+        AzothError::property_unavailable(
+            "CO2",
+            "molar mass".to_string(),
+            "a density needs the molar mass".to_string(),
+        )
+    })?;
+    // **NeqSim's density applies the SRK Peneloux shift** - `Phase.getDensity` divides by
+    // the corrected volume `v - c`, while `getMolarVolume` keeps the raw cubic root - so a
+    // helper that reported `M/v` would be 7 % light on liquid CO2 at 0 C and 100 bar.
+    let v = z * 8.3144621 * t_kelvin / p_pascal;
+    let corrected = v - component.volume_shift_srk;
+    Ok((molar_mass / corrected, z, corrected))
+}
+
+/// `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij`: the density fit at the state.
+///
+/// # Errors
+/// As [`pure_carbon_dioxide_density`].
+pub fn carbon_dioxide_nitric_acid_kij(t_celsius: f64, p_bar: f64) -> Result<f64> {
+    let density = pure_carbon_dioxide_density(t_celsius + 273.15, p_bar * 1.0e5)?;
+    Ok(carbon_dioxide_nitric_acid_kij_from_density(density))
+}
+
+/// The SRK mixture `SystemPsrkEos` describes.
+///
+/// The class sets only `attractiveTermNumber = 4`, and term 4 in
+/// `ComponentEos.selectAttractiveTerm` is `AttractiveTermMatCop` over the component's
+/// `MC1..3`. The interaction matrix and the Soave cubic are the ones `mixture_of` already
+/// assembles; this attaches the Mathias-Copeman triple and selects that alpha term.
+///
+/// # Errors
+/// The same as [`mixture_of`].
+pub fn psrk_mixture_of(
+    names: &[&str],
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let entries = resolved(names, overlay)?;
+    let (mut mixture, ideal) = mixture_of(names, Cubic::Srk, overlay)?;
+    for (index, entry) in entries.iter().enumerate() {
+        mixture = mixture.with_alpha_params_at(index, entry.mc.to_vec());
+    }
+    Ok((mixture.with_alpha(Alpha::MatCop), ideal))
+}
+
+/// The SRK vapour mixture `SystemVanLaarActivitySRK` tunes before it flashes.
+///
+/// The class replaces nitric acid's critical constants and sets the CO2-water and
+/// CO2-acid interaction pairs from its fitted correlations; every other pair is the
+/// databank's classic matrix. The acid-water pairs are set to zero, as the class does.
+///
+/// # Errors
+/// The same as [`mixture_of`], minus the ion refusal for its named substances.
+pub fn van_laar_carrier_mixture_of(
+    names: &[&str],
+    t_kelvin: f64,
+    p_pascal: f64,
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let (mut mixture, ideal) = mixture_of(names, Cubic::Srk, overlay)?;
+    let key = |name: &str| name.trim().to_lowercase();
+    let find = |needle: &str| names.iter().position(|name| key(name) == needle);
+    if let Some(index) = names
+        .iter()
+        .position(|name| matches!(key(name).as_str(), "nitric acid" | "hno3"))
+    {
+        mixture = mixture.with_critical_at(
+            index,
+            azoth_core::units::kelvins(VAN_LAAR_HNO3_TC),
+            azoth_core::units::pascals(VAN_LAAR_HNO3_PC),
+            VAN_LAAR_HNO3_OMEGA,
+        );
+    }
+    let co2 = find("co2");
+    let water = find("water");
+    let nitric = names
+        .iter()
+        .position(|name| matches!(key(name).as_str(), "nitric acid" | "hno3"));
+    let sulfuric = names
+        .iter()
+        .position(|name| matches!(key(name).as_str(), "sulfuric acid" | "sulphuric acid"));
+    if let (Some(co2), Some(water)) = (co2, water) {
+        mixture = mixture.with_kij_at(co2, water, carbon_dioxide_water_kij(t_kelvin));
+    }
+    if let (Some(co2), Some(nitric)) = (co2, nitric) {
+        let kij = carbon_dioxide_nitric_acid_kij(t_kelvin - 273.15, p_pascal / 1.0e5)?;
+        mixture = mixture.with_kij_at(co2, nitric, kij);
+        if let Some(water) = water {
+            mixture = mixture.with_kij_at(nitric, water, 0.0);
+        }
+    }
+    if let (Some(co2), Some(sulfuric)) = (co2, sulfuric) {
+        mixture = mixture.with_kij_at(
+            co2,
+            sulfuric,
+            carbon_dioxide_sulfuric_acid_kij(t_kelvin - 273.15),
+        );
+        if let Some(water) = water {
+            mixture = mixture.with_kij_at(sulfuric, water, 0.0);
+        }
+    }
+    Ok((mixture, ideal))
+}
+
+/// The trace-CO2 carrier's four substances, in the class's fixed order.
+pub const VAN_LAAR_TRACE_NAMES: [&str; 4] = ["CO2", "water", "nitric acid", "sulfuric acid"];
+
+/// The trace carrier's `ln phi` per [`VAN_LAAR_TRACE_NAMES`] entry.
+///
+/// NeqSim builds one CO2-rich SRK system with water at `1e-8`, the dominant acid at
+/// `1e-10` and the other at `1e-30`, flashes it and reads the CO2-rich phase's fugacity
+/// coefficients. The composition is normalised here because the model's phase state
+/// refuses a composition that does not sum to one.
+///
+/// # Errors
+/// As [`van_laar_carrier_mixture_of`].
+pub fn van_laar_trace_carrier_ln_phi(
+    t_kelvin: f64,
+    p_pascal: f64,
+    dominant_is_sulfuric: bool,
+) -> Result<[f64; 4]> {
+    let (mixture, _) =
+        van_laar_carrier_mixture_of(&VAN_LAAR_TRACE_NAMES, t_kelvin, p_pascal, None)?;
+    let nitric = if dominant_is_sulfuric {
+        1.0e-30
+    } else {
+        1.0e-10
+    };
+    let sulfuric = if dominant_is_sulfuric {
+        1.0e-10
+    } else {
+        1.0e-30
+    };
+    let mut y = [0.999999, 1.0e-8, nitric, sulfuric];
+    let sum: f64 = y.iter().sum();
+    for value in &mut y {
+        *value /= sum;
+    }
+    let reduced = mixture.reduced_parameters(
+        azoth_core::units::kelvins(t_kelvin),
+        azoth_core::units::pascals(p_pascal),
+    )?;
+    let state = mixture.phase_state(&reduced, &y, crate::mixture::RootSide::Vapour)?;
+    let mut out = [0.0; 4];
+    out.copy_from_slice(&state.ln_phi);
+    Ok(out)
 }
 
 /// The same mixture **with its ions left in**, for a flash whose EoS roles exclude them.

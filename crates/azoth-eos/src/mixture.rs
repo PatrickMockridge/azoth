@@ -708,6 +708,46 @@ impl Mixture {
         self
     }
 
+    /// This mixture, with one component's critical constants replaced.
+    ///
+    /// The Van Laar acid system fits nitric acid's SRK vapour-side `Tc`, `Pc` and `omega`
+    /// before it flashes (NeqSim's `applyNitricAcidPureComponentTuning`), and those three
+    /// are what every reduced quantity is built from. Replacing them here keeps the
+    /// interaction matrix and the ideal-gas model the resolver already assembled.
+    ///
+    /// # Panics
+    /// If `index` is past the last component, which is a caller's indexing error.
+    #[must_use]
+    pub fn with_critical_at(
+        mut self,
+        index: usize,
+        tc: ThermodynamicTemperature,
+        pc: Pressure,
+        omega: f64,
+    ) -> Self {
+        self.components[index].tc = tc;
+        self.components[index].pc = pc;
+        self.components[index].omega = omega;
+        self
+    }
+
+    /// This mixture, with one classic `kij` pair replaced.
+    ///
+    /// Only the classic rule carries a constant matrix; under a temperature-dependent or
+    /// predictive rule the pair is not this model's to set and is left alone.
+    ///
+    /// # Panics
+    /// If either index is past the last component, which is a caller's indexing error.
+    #[must_use]
+    pub fn with_kij_at(mut self, first: usize, second: usize, value: f64) -> Self {
+        if let MixingRule::Classic { kij } = &mut self.mixing_rule {
+            let n = self.components.len();
+            kij[first * n + second] = value;
+            kij[second * n + first] = value;
+        }
+        self
+    }
+
     /// How many components there are.
     #[must_use]
     pub fn len(&self) -> usize {

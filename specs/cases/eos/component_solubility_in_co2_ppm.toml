@@ -1,0 +1,27 @@
+model = "eos.component_solubility_in_co2_ppm"
+[[cases]]
+id = "water_in_nitric_source_65_35_at_40c_100bar"
+tolerance = 1e-09
+source = "`SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm(\"water\", \"nitric acid\", 65, 35, 40 C, 100 bar)`, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`."
+[cases.inputs]
+component = "water"
+source_acid = "nitric acid"
+acid_weight_percent = 65.0
+water_weight_percent = 35.0
+T = 313.15
+P = 10000000.0
+[cases.expected]
+ppm = 984.8567048235642
+[[cases]]
+id = "water_in_sulfuric_source_98_2_at_40c_100bar"
+tolerance = 1e-09
+source = "The sulfuric source at the same state, from the same capture. The class's test asserts the ordering against the nitric source, and this case pins the number."
+[cases.inputs]
+component = "water"
+source_acid = "sulfuric acid"
+acid_weight_percent = 98.0
+water_weight_percent = 2.0
+T = 313.15
+P = 10000000.0
+[cases.expected]
+ppm = 0.024915277459490678

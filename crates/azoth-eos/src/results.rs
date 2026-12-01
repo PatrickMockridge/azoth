@@ -457,6 +457,102 @@ impl CalcResult for TstPhaseResult {
     }
 }
 
+/// Result of `eos.psrk_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PsrkPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy, real minus ideal gas at the same state.
+    pub h_res: MolarEnergy,
+    /// The residual entropy, real minus ideal gas at the same state.
+    pub s_res: MolarHeatCapacity,
+    /// The residual isobaric heat capacity.
+    pub cp_res: MolarHeatCapacity,
+    /// The phase's molar volume.
+    pub molar_volume: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PsrkPhaseResult {
+    const CALC_ID: &'static str = "eos.psrk_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "ln_phi",
+        "h_res",
+        "s_res",
+        "cp_res",
+        "molar_volume",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.csp_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CspPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The mapped phase's fugacity coefficients, as logarithms.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy of the mapped phase.
+    pub h_res: MolarEnergy,
+    /// The residual entropy of the mapped phase.
+    pub s_res: MolarHeatCapacity,
+    /// The residual isobaric heat capacity of the mapped phase.
+    pub cp_res: MolarHeatCapacity,
+    /// The phase's molar volume.
+    pub molar_volume: MolarVolume,
+    /// The residual Helmholtz over `R T`, per mole.
+    pub residual_helmholtz: f64,
+    /// The energy scale.
+    pub f_scale: f64,
+    /// The volume scale.
+    pub h_scale: f64,
+    /// The methane reference temperature.
+    pub reference_temperature: ThermodynamicTemperature,
+    /// The reported reference pressure.
+    pub reference_pressure: Pressure,
+    /// The reference molar volume.
+    pub reference_molar_volume: MolarVolume,
+    /// Each component's energy scale.
+    pub component_f_scale: Vec<f64>,
+    /// Each component's volume scale.
+    pub component_h_scale: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CspPhaseResult {
+    const CALC_ID: &'static str = "eos.csp_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "ln_phi",
+        "h_res",
+        "s_res",
+        "cp_res",
+        "molar_volume",
+        "residual_helmholtz",
+        "f_scale",
+        "h_scale",
+        "reference_temperature",
+        "reference_pressure",
+        "reference_molar_volume",
+        "component_f_scale",
+        "component_h_scale",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.bns_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct BnsPhaseResult {
@@ -7220,6 +7316,141 @@ impl CalcResult for GeUnifacUmrpruPhaseResult {
         "p_sat",
         "henry",
         "gamma_inf",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.co2_srk_density`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Co2SrkDensityResult {
+    /// The stable-root density.
+    pub density_kg_per_m3: MassDensity,
+    /// The compressibility factor at that root.
+    pub z_factor: f64,
+    /// The molar volume at that root.
+    pub molar_volume: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Co2SrkDensityResult {
+    const CALC_ID: &'static str = "eos.co2_srk_density";
+    const FIELDS: &'static [&'static str] =
+        &["density_kg_per_m3", "z_factor", "molar_volume", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.co2_nitric_acid_kij_from_density`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Co2NitricAcidKijFromDensityResult {
+    /// The fitted interaction parameter.
+    pub kij: f64,
+    /// The density after the fit's clamp.
+    pub clamped_density: MassDensity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Co2NitricAcidKijFromDensityResult {
+    const CALC_ID: &'static str = "eos.co2_nitric_acid_kij_from_density";
+    const FIELDS: &'static [&'static str] = &["kij", "clamped_density", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.co2_sulfuric_acid_kij`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Co2SulfuricAcidKijResult {
+    /// The fitted interaction parameter.
+    pub kij: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Co2SulfuricAcidKijResult {
+    const CALC_ID: &'static str = "eos.co2_sulfuric_acid_kij";
+    const FIELDS: &'static [&'static str] = &["kij", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.co2_nitric_acid_kij`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Co2NitricAcidKijResult {
+    /// The fitted interaction parameter.
+    pub kij: f64,
+    /// The pure-CO2 density the fit read.
+    pub density_kg_per_m3: MassDensity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Co2NitricAcidKijResult {
+    const CALC_ID: &'static str = "eos.co2_nitric_acid_kij";
+    const FIELDS: &'static [&'static str] = &["kij", "density_kg_per_m3", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.acid_solubility_in_co2_ppm`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AcidSolubilityInCo2PpmResult {
+    /// The acid's mole fraction in the CO2 carrier, times `1e6`.
+    pub ppm: f64,
+    /// The liquid source's fugacity.
+    pub liquid_fugacity: Pressure,
+    /// The carrier's fugacity coefficient.
+    pub carrier_fugacity_coefficient: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AcidSolubilityInCo2PpmResult {
+    const CALC_ID: &'static str = "eos.acid_solubility_in_co2_ppm";
+    const FIELDS: &'static [&'static str] = &[
+        "ppm",
+        "liquid_fugacity",
+        "carrier_fugacity_coefficient",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.component_solubility_in_co2_ppm`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ComponentSolubilityInCo2PpmResult {
+    /// The component's mole fraction in the CO2 carrier, times `1e6`.
+    pub ppm: f64,
+    /// The liquid source's fugacity.
+    pub liquid_fugacity: Pressure,
+    /// The carrier's fugacity coefficient.
+    pub carrier_fugacity_coefficient: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ComponentSolubilityInCo2PpmResult {
+    const CALC_ID: &'static str = "eos.component_solubility_in_co2_ppm";
+    const FIELDS: &'static [&'static str] = &[
+        "ppm",
+        "liquid_fugacity",
+        "carrier_fugacity_coefficient",
         "warnings",
     ];
 

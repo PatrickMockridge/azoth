@@ -1,0 +1,25 @@
+model = "eos.acid_solubility_in_co2_ppm"
+[[cases]]
+id = "nitric_acid_65_35_at_0c_100bar"
+tolerance = 1e-07
+source = "`SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm(\"nitric acid\", 65, 35, 0 C, 100 bar)`, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`. The class's own test asserts this value against measured CO2 solubility data to 60 ppm. The `1e-7` tolerance is the measured agreement with the capture's composition normalisation: the model reaches `2.1e-8` relative."
+[cases.inputs]
+acid = "nitric acid"
+acid_weight_percent = 65.0
+water_weight_percent = 35.0
+T = 273.15
+P = 10000000.0
+[cases.expected]
+ppm = 1381.5603693790067
+[[cases]]
+id = "sulfuric_acid_98_2_at_25c_94_6bar"
+tolerance = 1e-07
+source = "The sulfuric source at 298.15 K and 9.46e6 Pa, from the same capture. Its measured-data check is the class's 2.26 ppm point."
+[cases.inputs]
+acid = "sulfuric acid"
+acid_weight_percent = 98.0
+water_weight_percent = 2.0
+T = 298.15
+P = 9460000.0
+[cases.expected]
+ppm = 2.259649873063118

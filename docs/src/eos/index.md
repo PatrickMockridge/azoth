@@ -16,6 +16,10 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.chueh_prausnitz_bip`](./chueh_prausnitz_bip.md) | Chueh-Prausnitz binary interaction parameter. Use it to estimate a cubic's kij from two components' critical volumes. | Chueh & Prausnitz (1967) |
 | [`eos.chung_conductivity`](./chung_conductivity.md) | Gas thermal conductivity from the Chung correlation. Use it for gas heat-transfer and insulation screening when composition and properties are known. | Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988) |
 | [`eos.chung_viscosity`](./chung_viscosity.md) | Gas viscosity from the Chung correlation. Use it for gas pressure-drop and heat-transfer screening when no measured viscosity is available. | Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988) |
+| [`eos.co2_nitric_acid_kij`](./co2_nitric_acid_kij.md) | The fitted CO2-HNO3 interaction parameter at a state, from the pure-CO2 density the SRK cubic gives there. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij` |
+| [`eos.co2_nitric_acid_kij_from_density`](./co2_nitric_acid_kij_from_density.md) | The fitted CO2-HNO3 SRK interaction parameter as a quadratic in pure-CO2 density, clamped to its fitted interval. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity` |
+| [`eos.co2_srk_density`](./co2_srk_density.md) | The stable-root density of pure CO2 from the SRK cubic, with the SRK Peneloux shift. Use it where the Van Laar carrier's CO2-HNO3 fit needs a pure-CO2 density. | NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3` |
+| [`eos.co2_sulfuric_acid_kij`](./co2_sulfuric_acid_kij.md) | The fitted CO2-H2SO4 SRK interaction parameter, linear in degrees Celsius. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij` |
 | [`eos.co2_water_diffusivity`](./co2_water_diffusivity.md) | Diffusivity of carbon dioxide in water from the Tammi correlation. Use it for CO2 absorption and stripping mass-transfer screening. | NeqSim master `CO2water` |
 | [`eos.cooling_water_transport`](./cooling_water_transport.md) | Viscosity and thermal conductivity of liquid water and seawater at a stated temperature, pressure and salinity. Use it for cooling-water and seawater utility transport properties. | IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015) |
 | [`eos.costald_molar_volume`](./costald_molar_volume.md) | Saturated liquid molar volume from the COSTALD equation. Use it for liquid density and volumetric-flow estimates when critical properties and an acentric factor are known. | Hankinson, R. W.; Thomson, G. H. (1979) |
@@ -95,6 +99,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 
 | Model | Scheme | Source |
 |---|---|---|
+| [`eos.acid_solubility_in_co2_ppm`](./acid_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm` |
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
@@ -111,7 +116,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.closed_loop_deposition_solver`](./closed_loop_deposition_solver.md) | `direct composition` | NeqSim master `ClosedLoopDepositionSolver` |
 | [`eos.co2_brine_phase_equilibrium`](./co2_brine_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `CO2BrinePhaseEquilibrium` |
 | [`eos.co2_phase`](./co2_phase.md) | `newton_density_solve` | Span, R.; Wagner, W. (1996) |
+| [`eos.component_solubility_in_co2_ppm`](./component_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm` |
 | [`eos.critical_point`](./critical_point.md) | `heidemann_khalil_critical` | Heidemann, R. A.; Khalil, A. M. (1980) |
+| [`eos.csp_phase`](./csp_phase.md) | `reference_temperature_fixed_point` | NeqSim master `PhaseCSPsrkEos` |
 | [`eos.desmukh_mather_phase`](./desmukh_mather_phase.md) | `direct composition` | NeqSim master `PhaseDesmukhMather` |
 | [`eos.dew_pressure`](./dew_pressure.md) | `dew_pressure_newton` | Michelsen, M. L. (1982) |
 | [`eos.dew_temperature`](./dew_temperature.md) | `dew_temperature_successive_substitution` | Michelsen, M. L. (1982) |
@@ -172,6 +179,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pr_cpa_phase`](./pr_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
 | [`eos.production_chemical_scale_scenario`](./production_chemical_scale_scenario.md) | `direct composition` | NeqSim master `ProductionChemicalScaleScenario` |
 | [`eos.ps_flash`](./ps_flash.md) | `ps_flash_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
+| [`eos.psrk_phase`](./psrk_phase.md) | `direct composition` | NeqSim master `SystemPsrkEos` |
 | [`eos.pt_flash`](./pt_flash.md) | `successive_substitution_flash` | Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982) |
 | [`eos.pt_phase_envelope`](./pt_phase_envelope.md) | `phase_envelope_continuation` | Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point |
 | [`eos.pu_flash`](./pu_flash.md) | `pu_flash_inverse_temperature_newton` | Standard thermodynamics, as in Michelsen & Mollerup |

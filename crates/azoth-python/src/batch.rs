@@ -1069,6 +1069,70 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             push_values(&mut columns, "alpha", "dimensionless", alpha);
         }
 
+        "eos.co2_srk_density" => {
+            let (t, p) = (take(&inputs, "T")?, take(&inputs, "P")?);
+            let mut density = Vec::with_capacity(n);
+            let mut z_factor = Vec::with_capacity(n);
+            let mut molar_volume = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::co2_srk_density(kelvins(t[i]), pascals(p[i])),
+                    &mut warnings,
+                )?;
+                density.push(r.density_kg_per_m3.value);
+                z_factor.push(r.z_factor);
+                molar_volume.push(r.molar_volume.value);
+            }
+            push_values(&mut columns, "density_kg_per_m3", "kg/m**3", density);
+            push_values(&mut columns, "z_factor", "dimensionless", z_factor);
+            push_values(&mut columns, "molar_volume", "m**3/mol", molar_volume);
+        }
+
+        "eos.co2_nitric_acid_kij_from_density" => {
+            let density = take(&inputs, "density_kg_per_m3")?;
+            let mut kij = Vec::with_capacity(n);
+            let mut clamped = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::co2_nitric_acid_kij_from_density(kilograms_per_cubic_meter(density[i])),
+                    &mut warnings,
+                )?;
+                kij.push(r.kij);
+                clamped.push(r.clamped_density.value);
+            }
+            push_values(&mut columns, "kij", "dimensionless", kij);
+            push_values(&mut columns, "clamped_density", "kg/m**3", clamped);
+        }
+
+        "eos.co2_sulfuric_acid_kij" => {
+            let t = take(&inputs, "T")?;
+            let mut kij = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(py, eos::co2_sulfuric_acid_kij(kelvins(t[i])), &mut warnings)?;
+                kij.push(r.kij);
+            }
+            push_values(&mut columns, "kij", "dimensionless", kij);
+        }
+
+        "eos.co2_nitric_acid_kij" => {
+            let (t, p) = (take(&inputs, "T")?, take(&inputs, "P")?);
+            let mut kij = Vec::with_capacity(n);
+            let mut density = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::co2_nitric_acid_kij(kelvins(t[i]), pascals(p[i])),
+                    &mut warnings,
+                )?;
+                kij.push(r.kij);
+                density.push(r.density_kg_per_m3.value);
+            }
+            push_values(&mut columns, "kij", "dimensionless", kij);
+            push_values(&mut columns, "density_kg_per_m3", "kg/m**3", density);
+        }
+
         "eos.matcop_prumr_alpha" => {
             let (omega, mc1, mc2, mc3, tr) = (
                 take(&inputs, "omega")?,

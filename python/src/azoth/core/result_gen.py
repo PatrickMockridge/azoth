@@ -877,6 +877,25 @@ class WhitsonGammaSplitResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AcidSolubilityInCo2PpmResult(_HasWarnings):
+    """Result of ``eos.acid_solubility_in_co2_ppm``."""
+
+    CALC_ID: ClassVar[str] = "eos.acid_solubility_in_co2_ppm"
+
+    #: the acid's mole fraction in the CO2 carrier, times `1e6` (ppm mol)
+    ppm: float
+
+    #: the acid's liquid-source fugacity, `x_i phi_i^L P` at 1 bara
+    liquid_fugacity: Q
+
+    #: the trace-CO2 carrier's fugacity coefficient for the acid
+    carrier_fugacity_coefficient: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmmoniaPhaseResult(_HasWarnings):
     """Result of ``eos.ammonia_phase``."""
 
@@ -1463,6 +1482,38 @@ class Co2BrinePhaseEquilibriumResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Co2NitricAcidKijResult(_HasWarnings):
+    """Result of ``eos.co2_nitric_acid_kij``."""
+
+    CALC_ID: ClassVar[str] = "eos.co2_nitric_acid_kij"
+
+    #: the fitted CO2-HNO3 interaction parameter
+    kij: float
+
+    #: the pure-CO2 density the fit read
+    density_kg_per_m3: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Co2NitricAcidKijFromDensityResult(_HasWarnings):
+    """Result of ``eos.co2_nitric_acid_kij_from_density``."""
+
+    CALC_ID: ClassVar[str] = "eos.co2_nitric_acid_kij_from_density"
+
+    #: the fitted CO2-HNO3 interaction parameter
+    kij: float
+
+    #: the density after the fit's clamp
+    clamped_density: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class Co2PhaseResult(_HasWarnings):
     """Result of ``eos.co2_phase``."""
 
@@ -1494,6 +1545,38 @@ class Co2PhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Co2SrkDensityResult(_HasWarnings):
+    """Result of ``eos.co2_srk_density``."""
+
+    CALC_ID: ClassVar[str] = "eos.co2_srk_density"
+
+    #: the stable-root density, with the SRK Peneloux shift applied
+    density_kg_per_m3: Q
+
+    #: the raw cubic root's compressibility factor
+    z_factor: float
+
+    #: the shifted molar volume `Z R T/P - c` the density is built from
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Co2SulfuricAcidKijResult(_HasWarnings):
+    """Result of ``eos.co2_sulfuric_acid_kij``."""
+
+    CALC_ID: ClassVar[str] = "eos.co2_sulfuric_acid_kij"
+
+    #: the fitted CO2-H2SO4 interaction parameter
+    kij: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class Co2WaterDiffusivityResult(_HasWarnings):
     """Result of ``eos.co2_water_diffusivity``."""
 
@@ -1501,6 +1584,25 @@ class Co2WaterDiffusivityResult(_HasWarnings):
 
     #: The binary diffusion coefficient, the published equation's D.
     d: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ComponentSolubilityInCo2PpmResult(_HasWarnings):
+    """Result of ``eos.component_solubility_in_co2_ppm``."""
+
+    CALC_ID: ClassVar[str] = "eos.component_solubility_in_co2_ppm"
+
+    #: the component's mole fraction in the CO2 carrier, times `1e6` (ppm mol)
+    ppm: float
+
+    #: the component's liquid-source fugacity, `x_i phi_i^L P` at 1 bara
+    liquid_fugacity: Q
+
+    #: the trace-CO2 carrier's fugacity coefficient for the component
+    carrier_fugacity_coefficient: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -1574,6 +1676,58 @@ class CriticalPointResult(_HasWarnings):
 
     #: the convergence residual at the returned state, against `algorithm.tolerance`
     residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CspPhaseResult(_HasWarnings):
+    """Result of ``eos.csp_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.csp_phase"
+
+    #: the compressibility factor at the chosen SRK root
+    z_factor: float
+
+    #: the fugacity coefficients of the mapped phase, as logarithms
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy of the mapped phase
+    h_res: Q
+
+    #: the residual entropy of the mapped phase
+    s_res: Q
+
+    #: the residual isobaric heat capacity of the mapped phase
+    cp_res: Q
+
+    #: the phase's molar volume at the chosen root
+    molar_volume: Q
+
+    #: the phase's residual Helmholtz over `R T`, per mole: the reference's `F` at the mapped state
+    residual_helmholtz: float
+
+    #: the energy scale `f_scale = a bref/(a_ref b)`
+    f_scale: float
+
+    #: the volume scale `h_scale = b/bref`
+    h_scale: float
+
+    #: the methane reference temperature the fixed point solved
+    reference_temperature: Q
+
+    #: the reference pressure `P h_scale/f_scale`, reported rather than imposed
+    reference_pressure: Q
+
+    #: the reference molar volume `V/h_scale`
+    reference_molar_volume: Q
+
+    #: each component's energy scale `f_scale_mix_i`
+    component_f_scale: tuple[float, ...]
+
+    #: each component's volume scale `h_scale_mix_i`
+    component_h_scale: tuple[float, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3825,6 +3979,34 @@ class PsFlashResult(_HasWarnings):
 
     #: `|S(T) - S_target|` at the answer, in the property's own unit
     residual: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PsrkPhaseResult(_HasWarnings):
+    """Result of ``eos.psrk_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.psrk_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

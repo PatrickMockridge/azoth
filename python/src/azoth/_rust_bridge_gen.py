@@ -17,6 +17,7 @@ from azoth._registry_gen import spec as _spec_for
 from azoth.core.bridge_support import _association_spec, _count, _molar_masses, _si, _warnings
 from azoth.core.result import (
     AbsorptionColumnResult,
+    AcidSolubilityInCo2PpmResult,
     AcousticInducedVibrationResult,
     ActiveFireProtectionScreeningResult,
     ActivityCoefficientRow,
@@ -76,12 +77,17 @@ from azoth.core.result import (
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
+    Co2NitricAcidKijFromDensityResult,
+    Co2NitricAcidKijResult,
     Co2PhaseResult,
+    Co2SrkDensityResult,
+    Co2SulfuricAcidKijResult,
     Co2WaterDiffusivityResult,
     ColebrookResult,
     CombineReservoirFluidsResult,
     ComponentSelectiveReleaseResult,
     ComponentSelectiveReleaseStation,
+    ComponentSolubilityInCo2PpmResult,
     ComponentSplitterResult,
     CompressorResult,
     ConductionPlaneWallResult,
@@ -102,6 +108,7 @@ from azoth.core.result import (
     CostEstimationResultRow,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
+    CspPhaseResult,
     CvdMaterialBalanceResult,
     CvdPoint,
     CvdStage,
@@ -371,6 +378,7 @@ from azoth.core.result import (
     PrPenelouxShiftResult,
     PrZFactorResult,
     PsFlashResult,
+    PsrkPhaseResult,
     PsvFireSizingResult,
     PsvSizingResult,
     PsvValveResult,
@@ -636,6 +644,7 @@ from azoth.eos.reference.molar_enthalpy_entropy import IdealGasModel
 
 __all__ = [
     "absorption_column",
+    "acid_solubility_in_co2_ppm",
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
     "alarp_audit",
@@ -684,10 +693,15 @@ __all__ = [
     "chung_viscosity",
     "closed_loop_deposition_solver",
     "co2_brine_phase_equilibrium",
+    "co2_nitric_acid_kij",
+    "co2_nitric_acid_kij_from_density",
     "co2_phase",
+    "co2_srk_density",
+    "co2_sulfuric_acid_kij",
     "co2_water_diffusivity",
     "combine_reservoir_fluids",
     "component_selective_release",
+    "component_solubility_in_co2_ppm",
     "component_splitter",
     "compressor",
     "conduction_plane_wall",
@@ -703,6 +717,7 @@ __all__ = [
     "cpa_water_caloric_alpha",
     "crane_k_factors",
     "critical_point",
+    "csp_phase",
     "cvd_material_balance",
     "darcy_weisbach",
     "de_waard_milliams_corrosion",
@@ -895,6 +910,7 @@ __all__ = [
     "production_chemical_scale_scenario",
     "property_sweep",
     "ps_flash",
+    "psrk_phase",
     "psv_fire_sizing",
     "psv_sizing",
     "psv_valve",
@@ -1587,6 +1603,24 @@ def whitson_gamma_split(molar_mass: Q, density: Q, mole_fraction: float, first_c
     )
 
 
+def acid_solubility_in_co2_ppm(acid: str, acid_weight_percent: float, water_weight_percent: float, T: Q, P: Q) -> AcidSolubilityInCo2PpmResult:
+    """``eos.acid_solubility_in_co2_ppm``, computed in Rust."""
+    spec = _models_gen.model("eos.acid_solubility_in_co2_ppm")
+    result = _core.acid_solubility_in_co2_ppm(
+        acid,
+        acid_weight_percent,
+        water_weight_percent,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return AcidSolubilityInCo2PpmResult(
+        ppm=result.ppm,
+        liquid_fugacity=from_si(result.liquid_fugacity.magnitude_si, result.liquid_fugacity.unit),
+        carrier_fugacity_coefficient=result.carrier_fugacity_coefficient,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def ammonia_phase(T: Q, P: Q) -> AmmoniaPhaseResult:
     """``eos.ammonia_phase``, computed in Rust."""
     spec = _models_gen.model("eos.ammonia_phase")
@@ -2128,6 +2162,33 @@ def co2_brine_phase_equilibrium(components: list[str], T: Q, P: Q, moles: list[Q
     )
 
 
+def co2_nitric_acid_kij(T: Q, P: Q) -> Co2NitricAcidKijResult:
+    """``eos.co2_nitric_acid_kij``, computed in Rust."""
+    spec = _spec_for("eos.co2_nitric_acid_kij")
+    result = _core.co2_nitric_acid_kij(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return Co2NitricAcidKijResult(
+        kij=result.kij,
+        density_kg_per_m3=from_si(result.density_kg_per_m3.magnitude_si, result.density_kg_per_m3.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def co2_nitric_acid_kij_from_density(density_kg_per_m3: Q) -> Co2NitricAcidKijFromDensityResult:
+    """``eos.co2_nitric_acid_kij_from_density``, computed in Rust."""
+    spec = _spec_for("eos.co2_nitric_acid_kij_from_density")
+    result = _core.co2_nitric_acid_kij_from_density(
+        input_to_si(spec, "density_kg_per_m3", density_kg_per_m3),
+    )
+    return Co2NitricAcidKijFromDensityResult(
+        kij=result.kij,
+        clamped_density=from_si(result.clamped_density.magnitude_si, result.clamped_density.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def co2_phase(T: Q, P: Q) -> Co2PhaseResult:
     """``eos.co2_phase``, computed in Rust."""
     spec = _models_gen.model("eos.co2_phase")
@@ -2147,6 +2208,33 @@ def co2_phase(T: Q, P: Q) -> Co2PhaseResult:
     )
 
 
+def co2_srk_density(T: Q, P: Q) -> Co2SrkDensityResult:
+    """``eos.co2_srk_density``, computed in Rust."""
+    spec = _spec_for("eos.co2_srk_density")
+    result = _core.co2_srk_density(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return Co2SrkDensityResult(
+        density_kg_per_m3=from_si(result.density_kg_per_m3.magnitude_si, result.density_kg_per_m3.unit),
+        z_factor=result.z_factor,
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def co2_sulfuric_acid_kij(T: Q) -> Co2SulfuricAcidKijResult:
+    """``eos.co2_sulfuric_acid_kij``, computed in Rust."""
+    spec = _spec_for("eos.co2_sulfuric_acid_kij")
+    result = _core.co2_sulfuric_acid_kij(
+        input_to_si(spec, "T", T),
+    )
+    return Co2SulfuricAcidKijResult(
+        kij=result.kij,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def co2_water_diffusivity(T: Q) -> Co2WaterDiffusivityResult:
     """``eos.co2_water_diffusivity``, computed in Rust."""
     spec = _spec_for("eos.co2_water_diffusivity")
@@ -2155,6 +2243,25 @@ def co2_water_diffusivity(T: Q) -> Co2WaterDiffusivityResult:
     )
     return Co2WaterDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def component_solubility_in_co2_ppm(component: str, source_acid: str, acid_weight_percent: float, water_weight_percent: float, T: Q, P: Q) -> ComponentSolubilityInCo2PpmResult:
+    """``eos.component_solubility_in_co2_ppm``, computed in Rust."""
+    spec = _models_gen.model("eos.component_solubility_in_co2_ppm")
+    result = _core.component_solubility_in_co2_ppm(
+        component,
+        source_acid,
+        acid_weight_percent,
+        water_weight_percent,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return ComponentSolubilityInCo2PpmResult(
+        ppm=result.ppm,
+        liquid_fugacity=from_si(result.liquid_fugacity.magnitude_si, result.liquid_fugacity.unit),
+        carrier_fugacity_coefficient=result.carrier_fugacity_coefficient,
         warnings=_warnings(result.warnings),
     )
 
@@ -2226,6 +2333,35 @@ def critical_point(mixture: Mixture, z: list[float]) -> CriticalPointResult:
         z_c=result.z_c,
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def csp_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> CspPhaseResult:
+    """``eos.csp_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.csp_phase")
+    result = _core.csp_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return CspPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        residual_helmholtz=result.residual_helmholtz,
+        f_scale=result.f_scale,
+        h_scale=result.h_scale,
+        reference_temperature=from_si(result.reference_temperature.magnitude_si, result.reference_temperature.unit),
+        reference_pressure=from_si(result.reference_pressure.magnitude_si, result.reference_pressure.unit),
+        reference_molar_volume=from_si(result.reference_molar_volume.magnitude_si, result.reference_molar_volume.unit),
+        component_f_scale=tuple(result.component_f_scale),
+        component_h_scale=tuple(result.component_h_scale),
         warnings=_warnings(result.warnings),
     )
 
@@ -2701,7 +2837,7 @@ def furst_electrolyte_phase(components: list[str], T: Q, P: Q, x: list[float], c
     )
 
 
-def ge_flash(components: Sequence[str], liquid_model: str, T: Q, P: Q, z: Sequence[float], cubic: str) -> GeFlashResult:
+def ge_flash(components: Sequence[str], liquid_model: str, T: Q, P: Q, z: Sequence[float], cubic: str, total_moles: float) -> GeFlashResult:
     """``eos.ge_flash``, computed in Rust."""
     spec = _models_gen.model("eos.ge_flash")
     result = _core.ge_flash(
@@ -2710,6 +2846,7 @@ def ge_flash(components: Sequence[str], liquid_model: str, T: Q, P: Q, z: Sequen
         input_to_si(spec, "T", T),
         input_to_si(spec, "P", P),
         list(z),
+        _si(spec, "total_moles", total_moles),
         cubic,
     )
     return GeFlashResult(
@@ -4250,6 +4387,27 @@ def ps_flash(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, S: Q, z: list[flo
         z_vapour=result.z_vapour,
         iterations=result.iterations,
         residual=from_si(result.residual.magnitude_si, result.residual.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def psrk_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PsrkPhaseResult:
+    """``eos.psrk_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.psrk_phase")
+    result = _core.psrk_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PsrkPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 

@@ -255,8 +255,16 @@ pub mod tbp_fraction_properties;
 pub mod transient_pipe;
 // The CPA phase state's shared arithmetic, private: the two models that use it are
 // `srk_cpa_phase` and `pr_cpa_phase`, which name the family and the result type.
+pub mod acid_solubility_in_co2_ppm;
+pub mod co2_nitric_acid_kij;
+pub mod co2_nitric_acid_kij_from_density;
+pub mod co2_srk_density;
+pub mod co2_sulfuric_acid_kij;
+pub mod component_solubility_in_co2_ppm;
 mod cpa_phase;
+pub mod csp_phase;
 pub mod pr_cpa_phase;
+pub mod psrk_phase;
 pub mod srk_kappa;
 pub mod srk_peneloux_phase;
 pub mod srk_peneloux_shift;
@@ -291,6 +299,7 @@ pub mod unifac_umrpru_activity_coefficients;
 pub mod uniquac_activity_coefficients;
 pub mod valve_scale_drift;
 pub mod van_laar_acid_activity_coefficients;
+pub mod van_laar_co2;
 pub mod vdw1f_mix_binary;
 pub mod vega;
 pub mod vh_flash;
@@ -309,6 +318,7 @@ pub mod wilke_chang_diffusivity;
 pub mod wilke_viscosity;
 pub mod wilson_activity_coefficients;
 
+pub use acid_solubility_in_co2_ppm::acid_solubility_in_co2_ppm;
 pub use alpha_term::Alpha;
 pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
@@ -333,12 +343,18 @@ pub use chung_conductivity::chung_conductivity;
 pub use chung_viscosity::chung_viscosity;
 pub use closed_loop_deposition_solver::closed_loop_deposition_solver;
 pub use co2_brine_phase_equilibrium::co2_brine_phase_equilibrium;
+pub use co2_nitric_acid_kij::co2_nitric_acid_kij;
+pub use co2_nitric_acid_kij_from_density::co2_nitric_acid_kij_from_density;
 pub use co2_phase::co2_phase;
+pub use co2_srk_density::co2_srk_density;
+pub use co2_sulfuric_acid_kij::co2_sulfuric_acid_kij;
 pub use co2_water_diffusivity::co2_water_diffusivity;
+pub use component_solubility_in_co2_ppm::component_solubility_in_co2_ppm;
 pub use cooling_water_transport::cooling_water_transport;
 pub use costald_molar_volume::costald_molar_volume;
 pub use cpa_water_caloric_alpha::cpa_water_caloric_alpha;
 pub use critical_point::critical_point;
+pub use csp_phase::csp_phase;
 pub use cubic::Cubic;
 pub use de_waard_milliams_corrosion::de_waard_milliams_corrosion;
 pub use desmukh_mather_phase::desmukh_mather_phase;
@@ -431,6 +447,7 @@ pub use pr_peneloux_shift::pr_peneloux_shift;
 pub use pr_z_factor::pr_z_factor;
 pub use pr78_kappa::pr78_kappa;
 pub use ps_flash::ps_flash;
+pub use psrk_phase::psrk_phase;
 pub use pt_flash::pt_flash;
 pub use pt_phase_envelope::pt_phase_envelope;
 pub use pu_flash::pu_flash;
@@ -439,17 +456,19 @@ pub use pv_flash::pv_flash;
 pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
-    AmmoniaPhaseResult, AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
-    BnsPhaseResult, BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
-    BrineSalinityCorrectionResult, BubblePressureResult, BubbleTemperatureResult,
-    BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
-    CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
-    CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
-    ChuehPrausnitzBipResult, ChungConductivityResult, ChungViscosityResult,
-    ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult, Co2PhaseResult,
-    Co2WaterDiffusivityResult, CooldownVerdict, CoolingWaterTransportResult, CorrosionSeverity,
-    CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult,
-    DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
+    AcidSolubilityInCo2PpmResult, AmmoniaPhaseResult, AntoineVaporPressureResult,
+    ArgonSolidPhaseResult, BeggsBrillSegmentResult, BnsPhaseResult, BrineMassFractionResult,
+    BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BrineSalinityCorrectionResult,
+    BubblePressureResult, BubbleTemperatureResult, BukacekWaterDewPointResult,
+    BukacekWaterInGasResult, BwrsPhaseResult, CalcIonicCompositionResult,
+    CalciumSulfatePhaseBoundaryQualificationResult, CdftSurfaceTensionResult,
+    ChapmanEnskogDiffusivityResult, ChemicalWarningRow, ChuehPrausnitzBipResult,
+    ChungConductivityResult, ChungViscosityResult, ClosedLoopDepositionSolverResult,
+    Co2BrinePhaseEquilibriumResult, Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult,
+    Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult, Co2WaterDiffusivityResult,
+    ComponentSolubilityInCo2PpmResult, CooldownVerdict, CoolingWaterTransportResult,
+    CorrosionSeverity, CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult,
+    CspPhaseResult, DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
     DewPressureResult, DewTemperatureResult, EffectiveDiffusionResult,
     ElectrolyteCpaStatoilPhaseResult, ElectrolyteScaleCalculatorResult, EmulsionType,
     EmulsionViscosityResult, EosCgPhaseResult, FeSMorphology, FilippovConductivityResult,
@@ -476,10 +495,10 @@ pub use results::{
     PrDaneshAlphaResult, PrDelft1998AlphaResult, PrDepartureResult, PrGassem2001AlphaResult,
     PrKappaResult, PrLeeKeslerAlphaResult, PrMassDensityResult, PrMolarVolumeResult,
     PrPenelouxShiftResult, PrZFactorResult, ProductionChemicalScaleScenarioResult, PsFlashResult,
-    PtFlashResult, PtPhaseEnvelopeResult, PuFlashResult, PureSaturationResult, PvRefluxFlashResult,
-    PvfFlashResult, RachfordRiceBinaryResult, RachfordRiceResult, RackettMolarVolumeResult,
-    RemediationOptionRow, RkAlphaAbResult, RkDepartureResult, RootStructure,
-    ScaleControlAssessorResult, ScaleControlRiskRow, ScaleControlRow,
+    PsrkPhaseResult, PtFlashResult, PtPhaseEnvelopeResult, PuFlashResult, PureSaturationResult,
+    PvRefluxFlashResult, PvfFlashResult, RachfordRiceBinaryResult, RachfordRiceResult,
+    RackettMolarVolumeResult, RemediationOptionRow, RkAlphaAbResult, RkDepartureResult,
+    RootStructure, ScaleControlAssessorResult, ScaleControlRiskRow, ScaleControlRow,
     ScaleDepositionAccumulatorResult, ScaleInhibitorPerformanceResult, ScaleKineticsResult,
     ScaleRemediationAdvisorResult, ScenarioChangeRow, ScenarioIndexRow,
     SchwartzentruberAlphaResult, SeawaterPhaseResult, SeawaterPropertiesResult,

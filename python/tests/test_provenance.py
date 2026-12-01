@@ -204,8 +204,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # salinity correction, the seawater phase and the calcium-sulfate phase-boundary
     # qualification; 420-422: the BNS, TST and SRK-Peneloux phase states; 423-434: the eight
     # refinery blend characterizations and the modified-NRTL, UNIFAC-PSRK and UNIFAC-UMRPRU
-    # phase states.
-    assert len(registered) == 434
+    # phase states; 435-442: the CSP and PSRK phase states, the four CO2 density/kij
+    # calculations and the two solubility models.
+    assert len(registered) == 442
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

@@ -1,0 +1,88 @@
+id = "eos.co2_srk_density"
+name = "Pure-CO2 SRK density at a temperature and pressure"
+summary = "The stable-root density of pure CO2 from the SRK cubic, with the SRK Peneloux shift. Use it where the Van Laar carrier's CO2-HNO3 fit needs a pure-CO2 density."
+equation = "Z solves the SRK cubic; v = Z*R*T/P - c; rho = M/v"
+latex = '''Z \text{ solves the SRK cubic},\qquad v = \frac{ZRT}{P} - c,\qquad \rho = \frac{M}{v}'''
+assumptions = [
+    "**the stable root is the one with the lower molar Gibbs energy**, which for a pure fluid is the lower `ln phi`.",
+    "**the density applies the SRK Peneloux shift `c`**; the reported `z_factor` is the raw cubic root and `molar_volume` is the corrected volume the density is built from.",
+    "the shift is the databank's `volume_shift_srk`, which is `eos.srk_peneloux_shift` with the component's `RACKETZ`.",
+    "the case tolerance is measured: the density agrees with the capture to `4.4e-9` relative, the residue of the two Rackett correlations.",
+]
+references = [
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`pureCarbonDioxideDensityKgM3`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the helper's density over the solubility states.",
+]
+[source]
+standard = "NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3`"
+edition = "A pure-CO2 SRK TP flash, read through `getDensity(\"kg/m3\")`."
+
+[source.neqsim]
+class = "SystemVanLaarActivitySRK"
+members = ["SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[outputs]
+[outputs.density_kg_per_m3]
+unit = "kg/m**3"
+description = "the stable-root density, with the SRK Peneloux shift applied"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the raw cubic root's compressibility factor"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the shifted molar volume `Z R T/P - c` the density is built from"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[worked_example]
+source = "validation/neqsim/captures/van_laar_carrier_probe.tsv"
+derivation = "At 273.15 K and 1e7 Pa the stable root is Z = 0.22132028471162343; the corrected molar volume is 4.693635281761272e-05 m**3/mol and the density 0.04401/4.693635281761272e-05 = 937.6527437275737 kg/m**3. The capture prints the same density."
+tolerance = 1e-07
+[worked_example.inputs]
+T = 273.15
+P = 10000000.0
+[worked_example.expected]
+density_kg_per_m3 = 937.6527437275737
+z_factor = 0.22132028471162343
+molar_volume = 4.693635281761272e-05
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3"
+
+[implementations]
+python = "azoth.eos.co2_srk_density"
+rust = "azoth_eos::co2_srk_density"
+[[tests]]
+id = "pure_co2_at_0c_100bar"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "pure_co2_at_25c_94_6bar"
+type = "reference"
+status = "active"
+source = "The same helper at 298.15 K and 9.46e6 Pa, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`."
+tolerance = 1e-07
+[tests.inputs]
+T = 298.15
+P = 9460000.0
+[tests.expected]
+density_kg_per_m3 = 726.0663820641679

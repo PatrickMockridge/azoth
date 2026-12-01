@@ -1,0 +1,35 @@
+model = "eos.psrk_phase"
+[[cases]]
+id = "methane_ethane_300k_50bar_gas"
+tolerance = 1e-09
+source = "`SystemPsrkEos` at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/psrk_phase_probe.tsv`. The installed `AttractiveTermMatCop` parameters are methane `0.5857, -0.7206, 1.2899` and ethane `0.654848544, -0.184389171, 0.26016005`."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.3]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8809181178305424
+ln_phi = [-0.03718317343424514, -0.3218766512664935]
+h_res = -1531.5273329447418
+s_res = -4.085811084073023
+cp_res = 10.586635175277399
+molar_volume = 0.0004394616182343228
+[[cases]]
+id = "methane_ethane_150k_50bar_liquid"
+tolerance = 1e-09
+source = "The same fluid and rule, forced liquid at 150 K and 50 bar, from `validation/neqsim/captures/psrk_phase_probe.tsv`. This is the subcritical root the 300 K state does not have."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 150.0
+P = 5000000.0
+x = [0.7, 0.3]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.18258745810340857
+ln_phi = [-1.534804137070293, -5.852183311722022]
+h_res = -9850.319820854289
+s_res = -42.13872232140981
+cp_res = 22.557824077056885
+molar_volume = 4.5543495010083854e-05
