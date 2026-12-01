@@ -2543,8 +2543,16 @@ def tracked_paths() -> list[str]:
 
 
 def pytest_env() -> dict[str, str]:
-    """The environment the suite runs under: `PYTHONPATH` stated rather than inherited."""
-    return {**os.environ, "PYTHONPATH": str(ROOT / "python" / "src")}
+    """The environment a collection probe runs under: `PYTHONPATH` stated, and no shard.
+
+    **A probe asks what a *target* collects, not what one shard of it does.** The full-mode
+    suite sets `AZOTH_PYTEST_SHARD`, and a probe that inherited it would see half the target -
+    "collects nothing" for a target that collects plenty - so the variable is dropped here
+    rather than left for every caller to remember.
+    """
+    env = {name: value for name, value in os.environ.items() if name != "AZOTH_PYTEST_SHARD"}
+    env["PYTHONPATH"] = str(ROOT / "python" / "src")
+    return env
 
 
 def collects_nothing(command: str) -> str | None:
