@@ -184,7 +184,7 @@ pub fn bns_characterization(
         }
     };
     let sum = y_co2 + y_h2s + y_n2 + y_h2 + y_he;
-    if !(sum <= 1.0) {
+    if sum.is_nan() || sum > 1.0 {
         return Err(AzothError::invalid_input(
             "y_co2",
             format!("the supplied mole fractions sum to {sum}, above one"),

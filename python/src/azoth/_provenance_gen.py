@@ -315,12 +315,12 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ammonia_phase': {
         "calc_id": 'eos.ammonia_phase',
         "name": 'Ammonia reference phase state',
-        "spec": {'path': 'specs/models/eos/ammonia_phase.toml', 'sha256': '95861705f3c7c8aebdb10540fd6d31e421ec107d81ef2e916e1091bff62ad852'},
+        "spec": {'path': 'specs/models/eos/ammonia_phase.toml', 'sha256': 'b8ed4420afa6de40c5443e96cbe2ede3413f9e4e05f9a3e62dc83161d126f02b'},
         "code": [{'path': 'python/src/azoth/eos/reference/ammonia_phase.py', 'sha256': '7c4033b9add22b4044841c8e3265469b76b84e2265a652680af0e19afce40ed6'}, {'path': 'crates/azoth-eos/src/ammonia_phase.rs', 'sha256': '44a99f424bf49a018855e984ca2ae42050891999c51423ada8cfddfc03ad41e2'}],
         "source": 'Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020)',
         "verification": 'partially_verified',
         "validation_cases": 0,
-        "tests_active": 4,
+        "tests_active": 5,
         "tests_skipped": 0,
     },
     'eos.antoine_vapor_pressure': {
@@ -382,7 +382,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.bns_characterization',
         "name": 'BNS fluid characterisation',
         "spec": {'path': 'specs/models/eos/bns_characterization.toml', 'sha256': '6b1ed99804a2c07180709c2e8ae22194ef244db557c669d60f217719cd37e531'},
-        "code": [{'path': 'python/src/azoth/eos/reference/bns_characterization.py', 'sha256': 'b94a3da4cfc5479111916cb90d93af151fd92a1da9db74db27ed597a6b7ed15d'}, {'path': 'crates/azoth-eos/src/bns_characterization.rs', 'sha256': 'db9fe84d1cb13f93fa7fa996b83982617f784cac602a1bcc4bcde95ba5c18832'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/bns_characterization.py', 'sha256': 'b94a3da4cfc5479111916cb90d93af151fd92a1da9db74db27ed597a6b7ed15d'}, {'path': 'crates/azoth-eos/src/bns_characterization.rs', 'sha256': '7815ff381ec6ba4d305c94884fc0b9eabee4254d67c9a036706e17f22eae7488'}],
         "source": 'NeqSim master `SystemBnsEos`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -2416,12 +2416,12 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_volcor_phase': {
         "calc_id": 'eos.srk_volcor_phase',
         "name": 'SRK volume-translated phase state',
-        "spec": {'path': 'specs/models/eos/srk_volcor_phase.toml', 'sha256': '3fcf8df931c7d26eb01167a9d38a12a85edfa08be2d0065249c67949ef41603e'},
+        "spec": {'path': 'specs/models/eos/srk_volcor_phase.toml', 'sha256': '6bd4310934927f7874f89bb6198d85ebec9ebdfa153d0d27acde8f2428f8dd14'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_volcor_phase.py', 'sha256': 'b67aa8b171028c7b0c2b31b0e7e7d3cab1b41515f95c04da9b7902d77d870c98'}, {'path': 'crates/azoth-eos/src/srk_volcor_phase.rs', 'sha256': '30ab9009514316d156446f44812949f93e7a4f2b24780045a51097a85fb3e986'}],
         "source": 'NeqSim master `PhaseSrkEosvolcor`',
         "verification": 'partially_verified',
         "validation_cases": 0,
-        "tests_active": 2,
+        "tests_active": 1,
         "tests_skipped": 0,
     },
     'eos.srk_z_factor': {

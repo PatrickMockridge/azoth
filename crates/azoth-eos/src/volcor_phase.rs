@@ -51,6 +51,7 @@ pub(crate) struct VolcorState {
 ///   root's spelling.
 /// * [`AzothError::OutOfRange`] if `T` or `P` is not positive or no root exists.
 #[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
+#[allow(clippy::too_many_arguments)] // the model's own spec, direction and six inputs
 pub(crate) fn volcor_state(
     spec: &ModelSpec,
     cubic: Cubic,

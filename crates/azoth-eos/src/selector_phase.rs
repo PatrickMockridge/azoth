@@ -1,9 +1,9 @@
 //! The construction shared by the eleven `System*` selector phase models.
 //!
 //! Each NeqSim class in this group is a constructor that sets
-//! `attractiveTermNumber` - the dispatch table in `ComponentEos.selectAttractiveTerm`
-//! - and builds `PhaseSrkEos`, `PhasePrEos` or `PhaseRK`. The phase state itself is
-//! the cubic this library already has; this module names the selection and leaves the
+//! `attractiveTermNumber` (the dispatch table in `ComponentEos.selectAttractiveTerm`)
+//! and builds `PhaseSrkEos`, `PhasePrEos` or `PhaseRK`. The phase state itself is the
+//! cubic this library already has; this module names the selection and leaves the
 //! arithmetic to [`crate::cpa_phase::phase_state_of`].
 //!
 //! The builder is resolved from names every time, as the other phase models are, so
