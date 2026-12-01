@@ -333,7 +333,7 @@ function otherModeRows(roster) {
 }
 
 function defaultModeRow(roster) {
-  const rows = rosterRows(roster).filter((row) => row && !row.broken)
+  const rows = rootModeRows(roster)
   return rows.find((row) => row.isDefault) || rows[0]
 }
 
@@ -522,7 +522,11 @@ function AzothStudioView({
   const rows = rootModeRows(roster)
   const others = otherModeRows(roster)
   const copy = copyFor(current)
-  const currentName = current ? modeName(roster, current) : undefined
+  const currentName = current
+    ? modeName(roster, current)
+    : blank
+      ? 'Choose a mode'
+      : 'Mode not reported'
 
   const status =
     roster.status === 'unavailable'
@@ -574,7 +578,7 @@ function AzothStudioView({
       React.createElement(
         'span',
         { className: 'azoth-studio-current', 'aria-live': 'polite' },
-        currentName || 'Choose a mode',
+        currentName,
       ),
     ),
     blank
