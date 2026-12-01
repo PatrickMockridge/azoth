@@ -1833,6 +1833,314 @@
     },
     {
       "assumptions": [
+        "the density is `eos.co2_srk_density`'s at the same state, and the fit is `eos.co2_nitric_acid_kij_from_density`'s quadratic with its clamp.",
+        "the case tolerance is measured: the density path agrees with the capture to `9.2e-9` relative on the fit's input, which the quadratic preserves."
+      ],
+      "available": true,
+      "equation": "kij = kij_from_density(rho_CO2(T, P))",
+      "id": "eos.co2_nitric_acid_kij",
+      "inputs": [
+        {
+          "default": null,
+          "description": "absolute temperature",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; zero and below are not states",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "CO2-HNO3 interaction parameter at a temperature and pressure",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the fitted CO2-HNO3 interaction parameter",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the pure-CO2 density the fit read",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density_kg_per_m3",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "08f310e7049b8cff36a3ee970620af6b0b2f9ac577b72266b23e164b0f86124e",
+        "rust_sha256": "97755336fc027f49eb891099f696d005cef1acee3562de7687989de8db7c834e",
+        "spec_sha256": "ba813132c49e26b5320b4af50fe11265f0f4952f6e670e2fdf258deadd57e5d7",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The fitted CO2-HNO3 interaction parameter at a state, from the pure-CO2 density the SRK cubic gives there.",
+      "worked_example": {
+        "P": 10000000.0,
+        "T": 273.15
+      }
+    },
+    {
+      "assumptions": [
+        "**the density is clamped to `[319, 1054] kg/m3`** before the quadratic, which is the interval the fit was made over; the returned `clamped_density` is the value the polynomial read."
+      ],
+      "available": true,
+      "equation": "kij = 9.17377e-7 d**2 - 0.00132671 d + 0.614188,  d in [319, 1054] kg/m**3",
+      "id": "eos.co2_nitric_acid_kij_from_density",
+      "inputs": [
+        {
+          "default": null,
+          "description": "pure-CO2 density",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density_kg_per_m3",
+          "range": [],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "CO2-HNO3 interaction parameter from a pure-CO2 density",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the fitted CO2-HNO3 interaction parameter",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the density after the fit's clamp",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "clamped_density",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "27f9a3013d7e186bfad9e4efc9f804db748838bf07383ea7089cd7db42c71cc4",
+        "rust_sha256": "242d7a6f7125d2d008a92d21442fc6a9c1b1e68abc99a38b6364b0aa183086b9",
+        "spec_sha256": "d36ea5574dc442aed1ff4096869b56659530e3c3172217bdf1b25fb0acd20d5a",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The fitted CO2-HNO3 SRK interaction parameter as a quadratic in pure-CO2 density, clamped to its fitted interval.",
+      "worked_example": {
+        "density_kg_per_m3": 700.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the stable root is the one with the lower molar Gibbs energy**, which for a pure fluid is the lower `ln phi`.",
+        "**the density applies the SRK Peneloux shift `c`**; the reported `z_factor` is the raw cubic root and `molar_volume` is the corrected volume the density is built from.",
+        "the shift is the databank's `volume_shift_srk`, which is `eos.srk_peneloux_shift` with the component's `RACKETZ`.",
+        "the case tolerance is measured: the density agrees with the capture to `4.4e-9` relative, the residue of the two Rackett correlations."
+      ],
+      "available": true,
+      "equation": "Z solves the SRK cubic; v = Z*R*T/P - c; rho = M/v",
+      "id": "eos.co2_srk_density",
+      "inputs": [
+        {
+          "default": null,
+          "description": "absolute temperature",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; zero and below are not states",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Pure-CO2 SRK density at a temperature and pressure",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the stable-root density, with the SRK Peneloux shift applied",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density_kg_per_m3",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "description": "the raw cubic root's compressibility factor",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "z_factor",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the shifted molar volume `Z R T/P - c` the density is built from",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "molar_volume",
+          "optional": false,
+          "unit": "m**3/mol",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "1d4ca44de2de4f28fb27766e91e44b7d45bcabb83bc21b710dedb6aeac6b9987",
+        "rust_sha256": "e7183640ec012f57a3cdb74d24043e42ce353b34d16b3a4d0d7d13e880512ed5",
+        "spec_sha256": "5f55963a4f56aa569f64a1a5913292c194c8b9a9fd2359a444fba2888ec1a238",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The stable-root density of pure CO2 from the SRK cubic, with the SRK Peneloux shift. Use it where the Van Laar carrier's CO2-HNO3 fit needs a pure-CO2 density.",
+      "worked_example": {
+        "P": 10000000.0,
+        "T": 273.15
+      }
+    },
+    {
+      "assumptions": [
+        "the fit is linear in degrees Celsius anchored at 47.5 C, which is the temperature its two constants were fitted around."
+      ],
+      "available": true,
+      "equation": "kij = 0.13751412 - 0.00181899 (T_C - 47.5)",
+      "id": "eos.co2_sulfuric_acid_kij",
+      "inputs": [
+        {
+          "default": null,
+          "description": "absolute temperature",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "CO2-H2SO4 interaction parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the fitted CO2-H2SO4 interaction parameter",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kij",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "0958e0e20bcb1fb7cf1745e12506eabbc4fa2861a03378008acc54bb895091d2",
+        "rust_sha256": "aa7e0a6ad3b7e5e342fc8a3f383bef33416cba1d4536552a4250d3c029ffc4fe",
+        "spec_sha256": "dd54e029f8c75742999120924dc86cc0f298833dda7c7f36110bf316f0badd21",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The fitted CO2-H2SO4 SRK interaction parameter, linear in degrees Celsius.",
+      "worked_example": {
+        "T": 298.15
+      }
+    },
+    {
+      "assumptions": [
         "the correlation is for CO2 diffusing in water; it takes no other solute or solvent.\n"
       ],
       "available": true,

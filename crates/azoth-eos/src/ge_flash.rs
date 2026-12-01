@@ -88,25 +88,6 @@ impl LiquidModel {
     }
 }
 
-/// The isothermal flash of a mixture whose liquid is a named activity-coefficient phase
-/// and whose vapour is a cubic.
-///
-/// `z` is the overall composition, in mole fractions, and is **checked rather than
-/// renormalised** - silently rescaling a caller's composition would make their error
-/// invisible in a way that changes every number downstream.
-///
-/// `names` resolves both halves - the liquid's own parameters through `liquid_model` and the
-/// vapour's `Tc`, `Pc`, `omega` and `kij` through `cubic` - so the two cannot be resolved
-/// from different component lists, which is the error `eos.ge_nrtl_flash`'s signature can
-/// only document.
-///
-/// # Errors
-/// * [`AzothError::OutOfRange`] if `T` or `P` is not positive.
-/// * [`AzothError::InvalidInput`] if `cubic` or `liquid_model` is not one this library
-///   carries, if a component is unknown, or if `z` is the wrong length, has a negative entry
-///   or does not sum to one.
-/// * [`AzothError::SolverNotConverged`] if the iteration hits its cap.
-/// * Propagates the phase models' range checks.
 /// The state `SystemVanLaarActivitySRK` adds to the loop.
 ///
 /// The class's direct gamma-phi route is not plain successive substitution: it seeds the
@@ -221,6 +202,25 @@ impl VanLaarCarrier {
     }
 }
 
+/// The isothermal flash of a mixture whose liquid is a named activity-coefficient phase
+/// and whose vapour is a cubic.
+///
+/// `z` is the overall composition, in mole fractions, and is **checked rather than
+/// renormalised** - silently rescaling a caller's composition would make their error
+/// invisible in a way that changes every number downstream.
+///
+/// `names` resolves both halves - the liquid's own parameters through `liquid_model` and the
+/// vapour's `Tc`, `Pc`, `omega` and `kij` through `cubic` - so the two cannot be resolved
+/// from different component lists, which is the error `eos.ge_nrtl_flash`'s signature can
+/// only document.
+///
+/// # Errors
+/// * [`AzothError::OutOfRange`] if `T` or `P` is not positive.
+/// * [`AzothError::InvalidInput`] if `cubic` or `liquid_model` is not one this library
+///   carries, if a component is unknown, or if `z` is the wrong length, has a negative entry
+///   or does not sum to one.
+/// * [`AzothError::SolverNotConverged`] if the iteration hits its cap.
+/// * Propagates the phase models' range checks.
 #[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
 pub fn ge_flash(
     names: &[&str],
