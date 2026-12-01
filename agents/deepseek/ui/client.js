@@ -851,7 +851,18 @@ window.__ModuleLoader__.load({
     const react = require('react')
     React = react && react.createElement ? react : react.default
     return {
-      inject: ['slots', 'modelDirectories', 'conversation', 'sessions'],
+      inject: [
+        'slots',
+        'uiWorkspace',
+        'sessions',
+        'modelDirectories',
+        'conversation',
+        'remote',
+        'remote.credentials',
+        'remote.llm',
+        'remote.session',
+        'remote.settings',
+      ],
       apply(ctx) {
         installStyles()
         const providerConfig = Array.isArray(globalThis.__AZOTH_PROVIDERS__)
@@ -1055,19 +1066,28 @@ window.__ModuleLoader__.load({
         }
         ProviderSignIn.displayName = 'AzothProviderSignIn'
 
-        ctx.slots.inject('conversation.input.dock', () =>
+        ctx.slots.inject('conversation.input.dock', () => {
           ctx.slots.register(
             { name: 'conversation.input.dock', id: 'azoth-key-gate', order: 1000 },
             ComposerGate,
-          ),
-        )
-        ctx.slots.inject('conversation.hero.frame', () =>
+          )
+        })
+        function WelcomeGate(props) {
+          return React.createElement(
+            'div',
+            { style: { display: 'contents' } },
+            React.createElement(AzothHero, props),
+            React.createElement(ProviderSetup),
+          )
+        }
+        WelcomeGate.displayName = 'AzothWelcomeGate'
+        ctx.slots.inject('conversation.hero.frame', () => {
           ctx.slots.register(
             { name: 'conversation.hero.frame', id: 'azoth-welcome', order: -100 },
-            AzothHero,
-          ),
-        )
-        ctx.slots.inject('conversation.hero.options', () =>
+            WelcomeGate,
+          )
+        })
+        ctx.slots.inject('conversation.hero.options', () => {
           ctx.slots.register(
             {
               name: 'conversation.hero.options',
@@ -1076,83 +1096,76 @@ window.__ModuleLoader__.load({
               label: 'Azoth starters',
             },
             StartersGate,
-          ),
-        )
-        ctx.inject(['sessions', 'remote', 'uiWorkspace'], (scoped) => {
-          scoped.slots.inject('conversation.input.dock', () =>
-            scoped.slots.register(
-              {
-                name: 'conversation.input.dock',
-                id: 'azoth-studio',
-                order: 900,
-                label: 'Azoth session mode',
-              },
-              (props) => StudioDock(props, scoped),
-            ),
           )
         })
-        ctx.inject(
-          ['sessions', 'remote.llm', 'remote.session', 'remote.settings', 'remote.credentials'],
-          (scoped) => {
-            function ProviderSetup() {
-              const [visible, setVisible] = React.useState(false)
-              React.useEffect(() => {
-                let live = true
-                void (async () => {
-                  try {
-                    const catalog = await scoped.remote.session.modelCatalog()
-                    if (!live) return
-                    setVisible(
-                      !(
-                        catalog &&
-                        catalog.ok &&
-                        Array.isArray(catalog.value.groups) &&
-                        catalog.value.groups.length > 0
-                      ),
-                    )
-                  } catch {
-                    if (live) setVisible(true)
-                  }
-                })()
-                return () => {
-                  live = false
-                }
-              }, [])
-              if (!visible) return null
-              return React.createElement(
-                'div',
-                { className: 'azoth-modal-mask', role: 'presentation' },
-                React.createElement(
-                  'div',
-                  {
-                    className: 'azoth-modal-dialog',
-                    role: 'dialog',
-                    'aria-modal': 'true',
-                    'aria-label': 'Connect a model provider',
-                  },
-                  React.createElement(ProviderSignIn, {
-                    complete: () => setVisible(false),
-                    services: scoped,
-                  }),
-                ),
-              )
+        ctx.slots.inject('conversation.input.dock', () => {
+          ctx.slots.register(
+            {
+              name: 'conversation.input.dock',
+              id: 'azoth-studio',
+              order: 900,
+              label: 'Azoth session mode',
+            },
+            (props) => StudioDock(props, ctx),
+          )
+        })
+        function ProviderSetup() {
+          const [visible, setVisible] = React.useState(true)
+          React.useEffect(() => {
+            let live = true
+            const timeout = new Promise((resolve) => setTimeout(() => resolve(undefined), 1500))
+            void (async () => {
+              try {
+                const list =
+                  ctx.sessions && ctx.sessions.list
+                    ? ctx.sessions.list.getSnapshot()
+                    : undefined
+                const blank =
+                  list && list.byId
+                    ? Object.values(list.byId).find(
+                        (row) =>
+                          row &&
+                          row.blank === true &&
+                          ((row.retainedBy && row.retainedBy.mainView) ?? 0) > 0,
+                      )
+                    : undefined
+                if (!blank) return
+                const directory = ctx.modelDirectories.directoryFor(blank.id)
+                if (!directory) return
+                await Promise.race([directory.load(), timeout])
+                if (!live) return
+                const state = directory.store.getSnapshot()
+                if (state && state.routable === true) setVisible(false)
+              } catch {
+                // Keep the picker open: a catalog that cannot be read is not a connected provider.
+              }
+            })()
+            return () => {
+              live = false
             }
-            ProviderSetup.displayName = 'AzothProviderSetup'
-            scoped.slots.inject('shell.overlay', () =>
-              scoped.slots.register(
-                {
-                  name: 'shell.overlay',
-                  id: 'azoth-provider-sign-in',
-                  order: -1000,
-                  label: 'Azoth provider sign-in',
-                },
-                ProviderSetup,
-              ),
-            )
-          },
-        )
+          }, [])
+          if (!visible) return null
+          return React.createElement(
+            'div',
+            { className: 'azoth-modal-mask', role: 'presentation' },
+            React.createElement(
+              'div',
+              {
+                className: 'azoth-modal-dialog',
+                role: 'dialog',
+                'aria-modal': 'true',
+                'aria-label': 'Connect a model provider',
+              },
+              React.createElement(ProviderSignIn, {
+                complete: () => setVisible(false),
+                services: ctx,
+              }),
+            ),
+          )
+        }
+        ProviderSetup.displayName = 'AzothProviderSetup'
 
-        return {
+        globalThis.__AZOTH_INTERNALS__ = {
           gateReason,
           starterHint,
           defaultSelection,

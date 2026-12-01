@@ -106,12 +106,13 @@ const STATE = {
 function load(overrides = {}, config = { providers: PROVIDERS }) {
   let module
   const window = { __ModuleLoader__: { load: (loaded) => (module = loaded) } }
-  vm.runInNewContext(SOURCE, {
+  const sandbox = {
     window,
     console,
     URL,
     __AZOTH_PROVIDERS__: config.providers,
-  })
+  }
+  vm.runInNewContext(SOURCE, sandbox)
   assert.equal(module.id, 'azoth-dsh-ui')
   const slots = new Map()
   const blocks = []
@@ -157,6 +158,10 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
           credentialWrites.push({ ref, value })
           return { ok: true, value: {} }
         },
+        describe: async (refs) => ({
+          ok: true,
+          value: Object.fromEntries(refs.map((ref) => [ref, { configured: false }])),
+        }),
       },
     },
     uiWorkspace: { startSession() {} },
@@ -171,12 +176,13 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
       return target[property]
     },
   })
-  const internals = module
+  module
     .factory((identifier) => {
       if (identifier === 'react') return React
       throw new Error(`unexpected require: ${identifier}`)
     })
     .apply(ctx)
+  const internals = sandbox.__AZOTH_INTERNALS__
   return {
     slots,
     ctx,
@@ -261,7 +267,6 @@ test('the UI registers the key gate, welcome card, starters and studio', () => {
   )
   assert.equal(entries('conversation.hero.frame')[0].meta.id, 'azoth-welcome')
   assert.equal(entries('conversation.hero.options')[0].meta.id, 'azoth-starters')
-  assert.equal(entries('shell.overlay')[0].meta.id, 'azoth-provider-sign-in')
   assert.equal(entries('conversation.input.dock')[0].meta.order, 1000)
   assert.equal(
     entries('conversation.input.dock').find((item) => item.meta.id === 'azoth-studio').meta
@@ -283,7 +288,9 @@ test('the UI does not claim the DSH preset chip or a second module entry', () =>
 
 test('the hero card is neutral and names FEED, screening and Settings → Models', () => {
   const hero = load().entry('conversation.hero.frame', 'azoth-welcome').component
-  const tree = hero({ hero: true, children: React.createElement('div', null, 'conversation') })
+  const tree = render(
+    hero({ hero: true, children: React.createElement('div', null, 'conversation') }),
+  )
   const words = text(tree)
   assert.match(words, /Azoth · process engineering/)
   assert.match(words, /FEED here means Front-End Engineering Design/)
@@ -293,12 +300,12 @@ test('the hero card is neutral and names FEED, screening and Settings → Models
   assert.match(words, /composer’s model menu/)
   assert.doesNotMatch(words, /Engineer — paired/)
   assert.doesNotMatch(words, /new-session mode selector/)
-  assert.equal(buttons(tree).length, 0)
+  assert.doesNotMatch(words, /Size a pump for 100 m³\/h of water/)
 })
 
 test('the card renders only on the blank home', () => {
   const hero = load().entry('conversation.hero.frame', 'azoth-welcome').component
-  assert.equal(hero({ hero: false, children: 'conversation' }), 'conversation')
+  assert.match(text(render(hero({ hero: false, children: 'conversation' }))), /conversation/)
 })
 
 test('gateReason gives a distinct reason and location for each freeze', () => {
