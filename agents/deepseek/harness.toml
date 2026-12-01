@@ -269,39 +269,55 @@ skills = ["azoth-data-visualisation"]
 [presets.chair]
 id = "azoth-hazop-chair"
 order = 10
+name = "HAZOP study"
+description = "The chair runs nodes and guidewords with the process, safety and scribe roles."
 prompt = "prompts/chair.md"
 
 [presets.process]
 id = "azoth-process"
 order = 11
+name = "HAZOP process"
+description = "Name the deviations, causes and consequences from the process case."
 prompt = "prompts/process.md"
 
 [presets.safety]
 id = "azoth-safety"
 order = 12
+name = "HAZOP safety"
+description = "Assign safeguards and judge their coverage."
 prompt = "prompts/safety.md"
 
 [presets.scribe]
 id = "azoth-scribe"
 order = 13
+name = "HAZOP scribe"
+description = "Record the worksheet as the study proceeds."
 prompt = "prompts/scribe.md"
 
 [presets.intake-clerk]
 id = "azoth-intake-clerk"
 order = 20
+name = "Intake review"
+description = "Check the supplied evidence and return a verdict before a calculation."
 prompt = "prompts/intake-clerk.md"
 
 [presets.intake-reader]
 id = "azoth-intake-reader"
 order = 21
+name = "Intake reader"
+description = "Read the supplied documents and extract sources and claims."
 prompt = "prompts/intake-reader.md"
 
 [presets.intake-assessor]
 id = "azoth-intake-assessor"
 order = 22
+name = "Intake assessor"
+description = "Assess the claims against the binding evidence."
 prompt = "prompts/intake-assessor.md"
 
 [presets.intake-auditor]
 id = "azoth-intake-auditor"
 order = 23
+name = "Intake auditor"
+description = "Audit the review’s sources and verdict."
 prompt = "prompts/intake-auditor.md"

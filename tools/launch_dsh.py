@@ -1578,15 +1578,20 @@ def _presets(
             plugins.extend(_delegation_plugins(member_ids, member_ids[0], 1))
             if study.get("root_asks_user") is True:
                 plugins.append({"id": "tool-ask-user", "name": "@deepseek-ai/dsh-tool-ask-user"})
+        preset: dict[str, Any] = {
+            "id": str(meta["id"]),
+            "order": int(meta["order"]),
+            "plugins": plugins,
+        }
+        if meta.get("name"):
+            preset["name"] = str(meta["name"])
+        if meta.get("description"):
+            preset["description"] = str(meta["description"])
         rows.append(
             {
                 "id": f"preset-{meta['id']}",
                 "name": "@deepseek-ai/dsh-agent-preset",
-                "config": {
-                    "id": str(meta["id"]),
-                    "order": int(meta["order"]),
-                    "plugins": plugins,
-                },
+                "config": preset,
             }
         )
     return rows
@@ -2375,6 +2380,22 @@ def _contract_family_of(rid: str, families: dict[str, set[str]]) -> str | None:
     return None
 
 
+def _session_root_ids(config: dict[str, Any]) -> set[str]:
+    presets = config.get("presets") or {}
+    slugs = {"planner", "engineer", "engineer-checker"}
+    for study in (config.get("studies") or {}).values():
+        if isinstance(study, dict) and study.get("root"):
+            slugs.add(str(study["root"]))
+    return {str(presets[slug]["id"]) for slug in slugs if slug in presets}
+
+
+def _browser_mode_copy(source: str) -> set[str]:
+    match = re.search(r"const MODE_COPY = \{(.*?)^\}", source, re.S | re.M)
+    if match is None:
+        return set()
+    return set(re.findall(r"^\s*'([^']+)':\s*\{", match.group(1), re.M))
+
+
 def _probe_contract(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any]) -> Check:
     """The two-way coverage of the manifest, in report mode.
 
@@ -2471,12 +2492,26 @@ def _probe_contract(args: argparse.Namespace, tc: Toolchain, config: dict[str, A
 
     client = tc.root / "agents" / "deepseek" / "ui" / "client.js"
     baselines: list[str] = []
+    browser_problems: list[str] = []
     if client.is_file():
         source = client.read_text(encoding="utf-8")
         if "const PROVIDERS" in source:
             baselines.append("client.js carries a provider table")
         if "data-row-key" in source or '"New Session"' in source:
             baselines.append("client.js intercepts workspace DOM")
+        roots = _session_root_ids(config)
+        copy_ids = _browser_mode_copy(source)
+        if copy_ids != roots:
+            browser_problems.append(
+                "browser mode copy "
+                f"{sorted(copy_ids)} does not cover the session roots {sorted(roots)}"
+            )
+        if "conversation.hero.agentPreset" in source:
+            browser_problems.append("client.js claims the DSH preset chip slot")
+        if source.count("__ModuleLoader__.load") != 1:
+            browser_problems.append("client.js is not one browser entry")
+    else:
+        browser_problems.append(f"{client} is missing")
     harness = config.get("harness") or {}
     if harness.get("tested_dsh") != harness.get("dsh_version"):
         baselines.append("the DSH pin is stated twice and differs")
@@ -2499,6 +2534,7 @@ def _probe_contract(args: argparse.Namespace, tc: Toolchain, config: dict[str, A
         problems.append("the web hierarchy does not mount exactly one preset registry")
     if baselines:
         problems.append("baseline: " + ", ".join(baselines))
+    problems.extend(browser_problems)
     if problems:
         return Check("contract", "fail", "; ".join(problems))
     return Check(

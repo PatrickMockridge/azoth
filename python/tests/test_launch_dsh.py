@@ -367,6 +367,13 @@ def _root(tmp_path: Path) -> Path:
     ui.mkdir()
     (ui / "index.js").write_text("export function apply() {}\n", encoding="utf-8")
     (ui / "client.js").write_text(
+        "const MODE_COPY = {\n"
+        "  'azoth-planner': {},\n"
+        "  'azoth-engineer': {},\n"
+        "  'azoth-engineer-checker': {},\n"
+        "  'azoth-hazop-chair': {},\n"
+        "  'azoth-intake-clerk': {},\n"
+        "}\n"
         "window.__ModuleLoader__.load({ id: 'azoth-dsh-ui', factory() { return {} } })\n",
         encoding="utf-8",
     )
@@ -1522,3 +1529,52 @@ def test_the_plugin_manifest_is_complete_and_well_formed() -> None:
         assert row["tests"]
     disabled = next(row for row in fixed if row["id"] == "host-plane-disabled")
     assert set(disabled["ids"]) == set(launch_dsh.HOST_PLANE_ROWS)
+
+
+def _real_config() -> dict[str, Any]:
+    return tomllib.loads(
+        (ROOT / "agents" / "deepseek" / "harness.toml").read_text(encoding="utf-8")
+    )
+
+
+def test_the_browser_mode_copy_covers_every_session_root() -> None:
+    source = (ROOT / "agents" / "deepseek" / "ui" / "client.js").read_text(encoding="utf-8")
+    assert launch_dsh._browser_mode_copy(source) == launch_dsh._session_root_ids(_real_config())
+
+
+def test_the_browser_is_one_entry_and_does_not_claim_the_preset_chip() -> None:
+    source = (ROOT / "agents" / "deepseek" / "ui" / "client.js").read_text(encoding="utf-8")
+    assert source.count("__ModuleLoader__.load") == 1
+    assert "conversation.hero.agentPreset" not in source
+
+
+def test_every_session_root_preset_has_a_display_name_and_description() -> None:
+    config = _real_config()
+    args, _ = _args(ROOT, "--flowsheet", "case.toml")
+    rows = launch_dsh.build_overlay(args, _toolchain(ROOT), config)
+    presets: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        for item in row.get("insert", []):
+            if str(item.get("id", "")).startswith("preset-"):
+                presets[str(item["config"]["id"])] = item["config"]
+    for root in sorted(launch_dsh._session_root_ids(config)):
+        assert presets[root].get("name"), root
+        assert presets[root].get("description"), root
+
+
+def test_study_presets_carry_names_and_descriptions() -> None:
+    args, config = _args(ROOT)
+    for study in ("hazop", "intake"):
+        for row in launch_dsh._presets(args, config, config["studies"][study]):
+            assert row["config"].get("name"), row["config"]["id"]
+            assert row["config"].get("description"), row["config"]["id"]
+
+
+def test_the_ui_manifest_condition_covers_studies() -> None:
+    manifest = tomllib.loads(
+        (ROOT / "agents" / "deepseek" / "plugins.toml").read_text(encoding="utf-8")
+    )
+    rows = {row["id"]: row for row in manifest["row"] if row.get("kind") == "fixed"}
+    assert "studies included" in rows["azoth-ui"]["condition"]
+    assert "no study" not in rows["azoth-ui"]["condition"]
+    assert "no study" not in rows["azoth-plan"]["condition"]
