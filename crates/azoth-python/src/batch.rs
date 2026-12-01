@@ -1093,10 +1093,10 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             let density = take(&inputs, "density_kg_per_m3")?;
             let mut kij = Vec::with_capacity(n);
             let mut clamped = Vec::with_capacity(n);
-            for i in 0..n {
+            for &value in &density {
                 let r = element(
                     py,
-                    eos::co2_nitric_acid_kij_from_density(kilograms_per_cubic_meter(density[i])),
+                    eos::co2_nitric_acid_kij_from_density(kilograms_per_cubic_meter(value)),
                     &mut warnings,
                 )?;
                 kij.push(r.kij);
@@ -1109,8 +1109,12 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
         "eos.co2_sulfuric_acid_kij" => {
             let t = take(&inputs, "T")?;
             let mut kij = Vec::with_capacity(n);
-            for i in 0..n {
-                let r = element(py, eos::co2_sulfuric_acid_kij(kelvins(t[i])), &mut warnings)?;
+            for &value in &t {
+                let r = element(
+                    py,
+                    eos::co2_sulfuric_acid_kij(kelvins(value)),
+                    &mut warnings,
+                )?;
                 kij.push(r.kij);
             }
             push_values(&mut columns, "kij", "dimensionless", kij);
