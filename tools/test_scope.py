@@ -121,6 +121,11 @@ class Command(NamedTuple):
     kind: str
     command: str
     jobs: tuple[str, ...] = ()
+    #: Assignments prepended to the rendered line, for a command whose *environment* is part of
+    #: what it does. The full Python suite is the one: its two shards run the same pytest target
+    #: and differ only in `AZOTH_PYTEST_SHARD`, so the shard is carried here rather than in a
+    #: ci.yml env block, which would be a second place the two jobs could disagree.
+    env: tuple[tuple[str, str], ...] = ()
 
 
 #: The jobs that run whatever the diff says, and why each is allowed to. Everything else is
@@ -1295,6 +1300,12 @@ def python_claim(path: str, parts: list[str]) -> Claim:
             # defines are exercised by the extension, backend and selector tests, and the
             # smoke keeps a namespace path honest.
             return Claim(files=CONFTEST_TESTS, ids=SMOKE_IDS)
+        if path == f"{TESTS}/_shard.py":
+            # **The shard rule is read by the conftest and by its own test, and by nothing
+            # else.** The generic rule for a helper under the test tree names the whole
+            # directory, because any test may import one; this one is imported once, at
+            # collection, so its readers are the conftest's tests and its own.
+            return Claim(files=(f"{TESTS}/test_shard.py", *CONFTEST_TESTS))
         # **`_helpers.py` and a vendored fixture are not test files.** Handing one to pytest
         # collects nothing, and the tests it reaches are the ones beside it - which for a
         # nested `conftest` is a whole directory, because that is what a conftest is for.
@@ -2044,9 +2055,12 @@ def jobs_of(entry: Command) -> tuple[str, ...]:
     jobs = set(entry.jobs)
     if entry.kind in (CARGO, CLIPPY):
         jobs.add("rust-test")
-    elif entry.kind == PYTEST:
+    elif entry.kind == PYTEST and not jobs:
+        # **An untagged pytest command is the Python suite's.** A tagged one names its own job:
+        # the full-mode suite is split across two runners, and the second shard is a pytest
+        # command that must not also plan `python-test` true on every push.
         jobs.add("python-test")
-    else:
+    elif entry.kind != PYTEST:
         jobs |= script_jobs(entry.command)
     if not jobs:
         raise SystemExit(
@@ -2137,8 +2151,18 @@ def pytest_workers() -> int:
     return min(8, os.cpu_count() or 1)
 
 
-def pytest_line(target: str, gate: bool, budget_seconds: int | None) -> str:
-    """A pytest target as the shell line the gate runs."""
+def pytest_line(
+    target: str,
+    gate: bool,
+    budget_seconds: int | None,
+    env: tuple[tuple[str, str], ...] = (),
+) -> str:
+    """A pytest target as the shell line the gate runs.
+
+    `env` is the command's own environment, rendered as assignments to `env` (a real program)
+    so the line still works inside `tools/gated.sh`, which execs `systemd-run` rather than a
+    shell.
+    """
     workers = pytest_workers()
     if workers and target.split()[0].startswith(TESTS):
         target = f"{target} -n {workers} --dist loadgroup --durations=25"
@@ -2157,7 +2181,11 @@ def pytest_line(target: str, gate: bool, budget_seconds: int | None) -> str:
     # which is not a shell - so `PYTHONPATH=x python` reaches it as a *program named
     # `PYTHONPATH=x`* and fails with "No such file or directory". `env` is a real program
     # and passes the assignment through.
-    line = f"env PYTHONPATH={ROOT / 'python' / 'src'} {python_runner()} -m pytest {target} -q"
+    assignments = " ".join(f"{name}={value}" for name, value in env)
+    prefix = f"{assignments} " if assignments else ""
+    line = (
+        f"env {prefix}PYTHONPATH={ROOT / 'python' / 'src'} {python_runner()} -m pytest {target} -q"
+    )
     line = f"tools/gated.sh {line}" if gate else line
     return with_timeout(line, budget_seconds)
 
@@ -2193,7 +2221,7 @@ def render(
             # **Deselected by marker, and unconditionally.** `-m` composes with `-k` by AND, so
             # a narrowed target is narrowed further rather than left carrying the sweeps.
             target = f'{target} -m "not {MARKER}"'
-        return pytest_line(target, gate, budget_seconds)
+        return pytest_line(target, gate, budget_seconds, entry.env)
     if kind in (CARGO, CLIPPY) or command.endswith("/maturin develop"):
         line = f"tools/gated.sh {command}" if gate else command
         return with_timeout(line, budget_seconds)
@@ -2515,8 +2543,16 @@ def tracked_paths() -> list[str]:
 
 
 def pytest_env() -> dict[str, str]:
-    """The environment the suite runs under: `PYTHONPATH` stated rather than inherited."""
-    return {**os.environ, "PYTHONPATH": str(ROOT / "python" / "src")}
+    """The environment a collection probe runs under: `PYTHONPATH` stated, and no shard.
+
+    **A probe asks what a *target* collects, not what one shard of it does.** The full-mode
+    suite sets `AZOTH_PYTEST_SHARD`, and a probe that inherited it would see half the target -
+    "collects nothing" for a target that collects plenty - so the variable is dropped here
+    rather than left for every caller to remember.
+    """
+    env = {name: value for name, value in os.environ.items() if name != "AZOTH_PYTEST_SHARD"}
+    env["PYTHONPATH"] = str(ROOT / "python" / "src")
+    return env
 
 
 def collects_nothing(command: str) -> str | None:
@@ -2629,7 +2665,25 @@ def full_surface() -> list[Command]:
             "cargo clippy --workspace --all-targets -- -D warnings",
         ),
         Command("the extension both backends need", SCRIPT, f"{venv_bin()}/maturin develop"),
-        Command("the whole Python suite", PYTEST, TESTS),
+        # **The suite is two shards of one command.** Each job runs the whole target with a
+        # shard number in its own environment; `python/tests/_shard.py` keeps the modules that
+        # hash to that shard, so the two runners together are the suite and neither repeats an
+        # item. The command carries the shard rather than a ci.yml env block, so `--job` and the
+        # nightly render cannot show one job running something the other does not.
+        Command(
+            "the Python suite, shard 0 of 2 (modules balanced by weight)",
+            PYTEST,
+            TESTS,
+            jobs=("python-test",),
+            env=(("AZOTH_PYTEST_SHARD", "0"),),
+        ),
+        Command(
+            "the Python suite, shard 1 of 2",
+            PYTEST,
+            TESTS,
+            jobs=("python-test-b",),
+            env=(("AZOTH_PYTEST_SHARD", "1"),),
+        ),
         Command("the skills' smoke checks", PYTEST, "skills"),
         *generator_sweep(),
         *CLOSE_OUT,
