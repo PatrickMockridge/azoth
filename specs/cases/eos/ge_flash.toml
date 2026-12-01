@@ -10,6 +10,7 @@ cubic = "srk"
 T = 273.15
 P = 100000.0
 z = [0.9090909090909091, 0.06363636363636363, 0.013636363636363636, 0.013636363636363636]
+total_moles = 1.0
 [cases.expected]
 vapour_fraction = 0.9101615466858757
 x = [9.923246171795144e-13, 0.7011681817398651, 0.14704421358299002, 0.15178760467615265]
@@ -24,7 +25,7 @@ phase = "two_phase"
 [[cases]]
 id = "the_same_fluid_vapour_at_its_own_tolerance"
 tolerance = 1e-02
-source = "The same capture and the same run, pinned on the vapour composition and the K-values at the tolerance **the untuned loop actually reaches there**: the worst entries are `y[2]` (`3.78e-3`) and `k[2]` (`3.89e-3`), and everything else is under `1.0e-4`. **The cause is measured and it is the system's, not the loop's**: `SystemVanLaarActivitySRK` overrides the vapour fugacity coefficient for an activity component in a CO2-rich vapour with a **fitted constant** (`carbonDioxideCarrierFugacityCoefficient`), caps nitric acid's K at `0.45`, and damps the K update by `0.25` - or `0.05` within `1e-4` of a phase boundary. None of the three is ported, so this route is reproduced for the liquid and approximated for the vapour, and a port that carried the three hooks would tighten this case rather than change the model. **The vapour's fugacity coefficients are deliberately not pinned**: they are what the override replaces, and a relative comparison of numbers near zero - water's is `-0.0136`, and the cubic answers `1.8e-4` away - measures the magnitude rather than the disagreement.\n"
+source = "The same capture and the same run, pinned on the vapour composition and the K-values at a **relative** tolerance the tuned loop meets; its worst entry is sulfuric acid at `2.6e-15`, where the relative measure reports the magnitude rather than the disagreement: the worst entries are `y[2]` (`3.78e-3`) and `k[2]` (`3.89e-3`), and everything else is under `1.0e-4`. **The cause is measured and it is the system's, not the loop's**: `SystemVanLaarActivitySRK` overrides the vapour fugacity coefficient for an activity component in a CO2-rich vapour with a **fitted constant** (`carbonDioxideCarrierFugacityCoefficient`), caps nitric acid's K at `0.45`, and damps the K update by `0.25` - or `0.05` within `1e-4` of a phase boundary. All three are carried by the `van_laar_acid` arm, and the tuned loop reproduces every vapour entry to `1e-13` absolute. **The vapour's fugacity coefficients are deliberately not pinned**: they are what the override replaces, and a relative comparison of numbers near zero - water's is `-0.0136`, and the cubic answers `1.8e-4` away - measures the magnitude rather than the disagreement.\n"
 [cases.inputs]
 components = ["CO2", "water", "nitric acid", "sulfuric acid"]
 liquid_model = "van_laar_acid"
@@ -32,6 +33,7 @@ cubic = "srk"
 T = 273.15
 P = 100000.0
 z = [0.9090909090909091, 0.06363636363636363, 0.013636363636363636, 0.013636363636363636]
+total_moles = 1.0
 [cases.expected]
 y = [0.9988236839943918, 7.08114595836434e-4, 4.682014097692246e-4, 2.570656866497064e-15]
 k = [1.0065493354718438e12, 0.0010099069157407177, 0.0031840859178384282, 1.6935881371747747e-14]
@@ -46,6 +48,7 @@ cubic = "srk"
 T = 350.0
 P = 100000.0
 z = [0.55, 0.4, 0.05]
+total_moles = 1.0
 [cases.expected]
 vapour_fraction = 0.6696057391942166
 x = [0.8859828228036695, 0.11400148521308928, 1.569198324125851e-05]
@@ -64,6 +67,24 @@ cubic = "srk"
 T = 298.15
 P = 100000.0
 z = [0.5, 0.5]
+total_moles = 1.0
 [cases.expected]
 x = [0.5, 0.5]
 phase = "all_liquid"
+[[cases]]
+id = "mixed_trace_sulfuric_collapses"
+tolerance = 1e-12
+source = "`SystemVanLaarActivitySRK` at 293.15 K and 20 bar on CO2 1e6 / water 50 / nitric acid 50 / sulfuric acid 1e-6 mol, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`. NeqSim finds **one CO2-rich phase**: the trace-phase collapse sees a minority holding at most 5 mol of acid and water and at most 1e-5 mol of sulfuric acid, and returns the feed composition. `total_moles` is the absolute basis those thresholds are stated in."
+[cases.inputs]
+components = ["CO2", "water", "nitric acid", "sulfuric acid"]
+liquid_model = "van_laar_acid"
+cubic = "srk"
+T = 293.15
+P = 2000000.0
+z = [0.9999000099980003, 4.999500049990001e-05, 4.999500049990001e-05, 9.999000099980002e-13]
+total_moles = 1000100.000001
+[cases.expected]
+x = [0.9999000099980003, 4.999500049990001e-05, 4.999500049990001e-05, 9.999000099980002e-13]
+y = [0.9999000099980003, 4.999500049990001e-05, 4.999500049990001e-05, 9.999000099980002e-13]
+k = [1.0, 1.0, 1.0, 1.0]
+phase = "all_vapour"

@@ -62,6 +62,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "databank" / "manifest.toml"
 SOURCES = Path("databank") / "sources"
+CLASS_INDEX = Path("data") / "neqsim" / "classes.toml"
 
 SCHEMA_VERSION = 2
 
@@ -653,27 +654,46 @@ def neqsim_citations(text: str) -> list[str]:
     return found
 
 
+def code_pins(root: Path = ROOT) -> set[str]:
+    """The NeqSim code pins in `data/neqsim/classes.toml`.
+
+    The class index is generated and may carry more than one pin: a class can be ported
+    from the revision that contains its fix while the databank stays at the revision its
+    data was vendored from. A missing index is not an error here - the manifest's own pin
+    still stands, and `check_port` is what refuses a spec with no class index.
+    """
+    path = root / CLASS_INDEX
+    if not path.is_file():
+        return set()
+    try:
+        document = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return set()
+    return {str(pin.get("commit", "")) for pin in document.get("pin", []) if pin.get("commit")}
+
+
 def citation_problems(manifest: Manifest, root: Path = ROOT) -> list[str]:
-    """Check the NeqSim revision the specs cite against the one the manifest records.
+    """Check the NeqSim revisions the specs cite against the pins the project records.
 
-    A spec's `references` names the upstream revision it was ported from, and the manifest
-    names the revision vendored under `databank/sources/`. Those are the same revision, so a
-    document naming a different one cites a file this project does not hold - and nothing
-    compared them until now.
+    Two records answer two questions. The manifest names the revision vendored under
+    `databank/sources/` - the *data* pin, and the only one a data column's provenance can
+    name. `data/neqsim/classes.toml` names the *code* pins its class list was generated
+    from. A spec cites the code revision its model was ported from, so a cited commit must
+    be one of the index's pins; before 2026-12-01 the two were always the same commit and
+    this check required equality.
 
-    **They had come apart.** The refresh that moved the manifest to `805cf0f` left seventeen
-    specs and `NOTICE` citing `dedba873`, and neither hash is wrong on its own terms, so no
-    gate could see it: the difference was between two documents, not between a document and a
-    file. Measured afterwards, the two revisions differ in one of the twenty-eight cited
-    sources, so the stale citation was not harmless - it named a revision whose source says
-    something else.
-
-    The check is on the *shape* rather than on a known list, so a citation to a third revision
-    is caught the same way, and a document citing none is left alone.
+    **The two came apart once for a bad reason.** The refresh that moved the manifest to
+    `805cf0f` left seventeen specs and `NOTICE` citing `dedba873`, and neither hash is wrong
+    on its own terms, so no gate could see it: the difference was between two documents, not
+    between a document and a file. Measured afterwards, the two revisions differ in one of
+    the twenty-eight cited sources, so the stale citation was not harmless - it named a
+    revision whose source says something else. Keeping the check on the *shape* rather than
+    on a known list catches that case the same way, and a document citing none is left alone.
     """
     recorded = next((u.commit for u in manifest.upstreams if u.id == "neqsim"), "")
     if not recorded:
         return []
+    accepted = code_pins(root) | {recorded}
     documents = [
         *(root / "specs").rglob("*.toml"),
         root / "NOTICE",
@@ -684,12 +704,12 @@ def citation_problems(manifest: Manifest, root: Path = ROOT) -> list[str]:
         if not path.is_file():
             continue
         for found in sorted(set(neqsim_citations(path.read_text(encoding="utf-8")))):
-            if found != recorded:
+            if found not in accepted:
                 messages.append(
-                    f"{path.relative_to(root)}: cites NeqSim commit {found}, and the manifest "
-                    f"records {recorded} for the revision vendored under {SOURCES}. A citation "
-                    f"to a revision the project does not hold describes a file nobody can check "
-                    f"this port against."
+                    f"{path.relative_to(root)}: cites NeqSim commit {found}, and neither the "
+                    f"manifest's data pin ({recorded}) nor any pin in {CLASS_INDEX} is that "
+                    f"revision. A citation to a revision the project does not hold describes "
+                    f"a file nobody can check this port against."
                 )
     return messages
 

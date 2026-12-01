@@ -69,6 +69,7 @@ from collections.abc import Sequence
 from azoth import keycard
 from azoth._dispatch import resolve
 from azoth.core.result import (
+    AcidSolubilityInCo2PpmResult,
     AmmoniaPhaseResult,
     AntoineVaporPressureResult,
     AqueousViscosityResult,
@@ -94,12 +95,18 @@ from azoth.core.result import (
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
+    Co2NitricAcidKijFromDensityResult,
+    Co2NitricAcidKijResult,
     Co2PhaseResult,
+    Co2SrkDensityResult,
+    Co2SulfuricAcidKijResult,
     Co2WaterDiffusivityResult,
+    ComponentSolubilityInCo2PpmResult,
     CoolingWaterTransportResult,
     CostaldMolarVolumeResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
+    CspPhaseResult,
     DesmukhMatherPhaseResult,
     DeWaardMilliamsCorrosionResult,
     DewPressureResult,
@@ -197,6 +204,7 @@ from azoth.core.result import (
     PrPenelouxShiftResult,
     PrZFactorResult,
     PsFlashResult,
+    PsrkPhaseResult,
     PtFlashResult,
     PtPhaseEnvelopeResult,
     PuFlashResult,
@@ -313,6 +321,7 @@ __all__ = [
     "Component",
     "IdealGasModel",
     "Mixture",
+    "acid_solubility_in_co2_ppm",
     "ammonia_phase",
     "antoine_vapor_pressure",
     "argon_solid_phase",
@@ -333,12 +342,18 @@ __all__ = [
     "chung_conductivity",
     "chung_viscosity",
     "co2_brine_phase_equilibrium",
+    "co2_nitric_acid_kij",
+    "co2_nitric_acid_kij_from_density",
     "co2_phase",
+    "co2_srk_density",
+    "co2_sulfuric_acid_kij",
     "component",
+    "component_solubility_in_co2_ppm",
     "cooling_water_transport",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
     "critical_point",
+    "csp_phase",
     "desmukh_mather_phase",
     "dew_pressure",
     "dew_temperature",
@@ -403,6 +418,7 @@ __all__ = [
     "pr_molar_volume",
     "pr_peneloux_shift",
     "pr_z_factor",
+    "psrk_phase",
     "pt_flash",
     "pt_phase_envelope",
     "pu_flash",
@@ -525,6 +541,14 @@ _SOREIDE_WHITSON_PHASE = "eos.soreide_whitson_phase"
 _BNS_PHASE = "eos.bns_phase"
 _SRK_PENELOUX_PHASE = "eos.srk_peneloux_phase"
 _TST_PHASE = "eos.tst_phase"
+_PSRK_PHASE = "eos.psrk_phase"
+_CSP_PHASE = "eos.csp_phase"
+_ACID_SOLUBILITY_IN_CO2_PPM = "eos.acid_solubility_in_co2_ppm"
+_CO2_NITRIC_ACID_KIJ = "eos.co2_nitric_acid_kij"
+_CO2_NITRIC_ACID_KIJ_FROM_DENSITY = "eos.co2_nitric_acid_kij_from_density"
+_CO2_SRK_DENSITY = "eos.co2_srk_density"
+_CO2_SULFURIC_ACID_KIJ = "eos.co2_sulfuric_acid_kij"
+_COMPONENT_SOLUBILITY_IN_CO2_PPM = "eos.component_solubility_in_co2_ppm"
 _SRK_TWUCOON_PARAM_PHASE = "eos.srk_twucoon_param_phase"
 _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
@@ -5475,6 +5499,137 @@ def srk_peneloux_phase(
     )
 
 
+def co2_srk_density(T: Q, P: Q) -> Co2SrkDensityResult:
+    """Pure CO2's stable SRK density, with NeqSim's SRK Peneloux shift.
+
+    See :func:`azoth.eos.reference.co2_srk_density`.
+    """
+    return resolve(_CO2_SRK_DENSITY)(T=T, P=P)  # type: ignore[no-any-return]
+
+
+def co2_nitric_acid_kij_from_density(
+    density_kg_per_m3: Q,
+) -> Co2NitricAcidKijFromDensityResult:
+    """The fitted CO2-HNO3 interaction parameter from a pure-CO2 density.
+
+    See :func:`azoth.eos.reference.co2_nitric_acid_kij_from_density`.
+    """
+    return resolve(_CO2_NITRIC_ACID_KIJ_FROM_DENSITY)(  # type: ignore[no-any-return]
+        density_kg_per_m3=density_kg_per_m3
+    )
+
+
+def co2_sulfuric_acid_kij(T: Q) -> Co2SulfuricAcidKijResult:
+    """The fitted CO2-H2SO4 interaction parameter.
+
+    See :func:`azoth.eos.reference.co2_sulfuric_acid_kij`.
+    """
+    return resolve(_CO2_SULFURIC_ACID_KIJ)(T=T)  # type: ignore[no-any-return]
+
+
+def co2_nitric_acid_kij(T: Q, P: Q) -> Co2NitricAcidKijResult:
+    """The fitted CO2-HNO3 interaction parameter at a state.
+
+    See :func:`azoth.eos.reference.co2_nitric_acid_kij`.
+    """
+    return resolve(_CO2_NITRIC_ACID_KIJ)(T=T, P=P)  # type: ignore[no-any-return]
+
+
+def acid_solubility_in_co2_ppm(
+    acid: str,
+    acid_weight_percent: float,
+    water_weight_percent: float,
+    T: Q,
+    P: Q,
+) -> AcidSolubilityInCo2PpmResult:
+    """An acid's mole fraction in a CO2 carrier, times ``1e6``.
+
+    See :func:`azoth.eos.reference.acid_solubility_in_co2_ppm`.
+    """
+    return resolve(_ACID_SOLUBILITY_IN_CO2_PPM)(  # type: ignore[no-any-return]
+        acid=acid,
+        acid_weight_percent=acid_weight_percent,
+        water_weight_percent=water_weight_percent,
+        T=T,
+        P=P,
+    )
+
+
+def component_solubility_in_co2_ppm(
+    component: str,
+    source_acid: str,
+    acid_weight_percent: float,
+    water_weight_percent: float,
+    T: Q,
+    P: Q,
+) -> ComponentSolubilityInCo2PpmResult:
+    """Water or an acid's mole fraction in a CO2 carrier, times ``1e6``.
+
+    See :func:`azoth.eos.reference.component_solubility_in_co2_ppm`.
+    """
+    return resolve(_COMPONENT_SOLUBILITY_IN_CO2_PPM)(  # type: ignore[no-any-return]
+        component=component,
+        source_acid=source_acid,
+        acid_weight_percent=acid_weight_percent,
+        water_weight_percent=water_weight_percent,
+        T=T,
+        P=P,
+    )
+
+
+def csp_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> CspPhaseResult:
+    """One CSP-SRK phase's state at a temperature, pressure and composition.
+
+    NeqSim's ``PhaseCSPsrkEos``: an SRK phase mapped onto one mole of methane in a BWRS
+    reference by two scales, with the reference temperature solved as a fixed point.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, a scale is not finite and
+            positive, or no volume root exists above the mixture's covolume.
+        SolverNotConvergedError: if the reference-temperature fixed point misses its
+            tolerance.
+        InvalidInputError: if ``x`` is not a composition, a name is not in the databank, an
+            ion is named, or ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.csp_phase`.
+    """
+    return resolve(_CSP_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def psrk_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    compressed_phase: str,
+) -> PsrkPhaseResult:
+    """One ``SystemPsrkEos`` phase's state at a temperature, pressure and composition.
+
+    SRK with ``attractiveTermNumber = 4``, which installs ``AttractiveTermMatCop`` over
+    the component's ``MC1..3``. The class name overstates the model: it is not a PSRK
+    mixing rule.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or no volume root exists above
+            the mixture's covolume.
+        InvalidInputError: if ``x`` is not a composition, a name is not in the databank, an
+            ion is named, or ``compressed_phase`` is neither ``"liquid"`` nor ``"vapour"``.
+
+    See :func:`azoth.eos.reference.psrk_phase`.
+    """
+    return resolve(_PSRK_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
 def tst_phase(
     components: list[str],
     T: Q,
@@ -5962,16 +6117,19 @@ def ge_flash(
     P: Q,
     z: Sequence[float],
     cubic: str,
+    total_moles: float,
 ) -> GeFlashResult:
     """The isothermal flash of a cubic vapour over a named activity-coefficient liquid.
 
     ``cubic`` names the vapour's equation of state and ``liquid_model`` one of ``"nrtl"``,
-    ``"unifac"``, ``"wilson"`` or ``"van_laar_acid"`` - the four NeqSim's own EoS/GE systems
-    configure - which decides the phase model that supplies ``phi_i^L``.
+    ``"unifac"``, ``"wilson"``, ``"unifac_psrk"`` or ``"van_laar_acid"``, which decides the
+    phase model that supplies ``phi_i^L``. ``total_moles`` is the phase's amount: the
+    Van Laar carrier's trace-collapse thresholds are stated in absolute moles, and the
+    other liquids ignore it.
 
     **``van_laar_acid`` is the one NeqSim's direct gamma-phi route is reachable through**,
-    and its system tunes that route in three ways this model does not carry, so the vapour
-    is reproduced approximately while the liquid is exact. See the model's spec.
+    and this model carries the system's three hooks: the CO2-rich trace-carrier vapour
+    fugacity, the nitric acid K cap, and the damped update. See the model's spec.
 
     See :func:`azoth.eos.reference.ge_flash`.
     """
@@ -5982,6 +6140,7 @@ def ge_flash(
         T=T,
         P=P,
         z=z,
+        total_moles=total_moles,
     )
 
 

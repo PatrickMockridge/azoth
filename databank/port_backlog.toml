@@ -453,26 +453,11 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.activity_coefficient_ge_models_sysge.port"
-tier = 1
-title = "Activity-coefficient / GE models, system carriers"
-state = "port"
-loc = 1120
-deps = 12
-capture = ""
-new_solver = false
-size = "M"
-classes = [
-    "SystemPsrkEos",
-    "SystemVanLaarActivitySRK",
-]
-
-[[package]]
 id = "tier1.cubic_eos_breadth.port"
 tier = 1
 title = "Cubic EOS breadth"
 state = "port"
-loc = 4003
+loc = 4016
 deps = 29
 capture = "validation/neqsim/WaxProbe.java"
 new_solver = false
@@ -506,20 +491,6 @@ classes = [
     "SystemSrkSchwartzentruberEos",
     "SystemSrkTwuCoonEos",
     "SystemTSTEos",
-]
-
-[[package]]
-id = "tier1.cubic_eos_breadth_phase_csp.port"
-tier = 1
-title = "Cubic EOS breadth (phase), CSP"
-state = "port"
-loc = 286
-deps = 7
-capture = "validation/neqsim/CubicPhaseBreadthProbe.java"
-new_solver = false
-size = "S"
-classes = [
-    "PhaseCSPsrkEos",
 ]
 
 [[package]]
@@ -560,7 +531,7 @@ id = "tier1.phase_envelopes.port"
 tier = 1
 title = "Phase envelopes"
 state = "port"
-loc = 4825
+loc = 4834
 deps = 22
 capture = "validation/neqsim/Criconden.java"
 new_solver = true
@@ -729,6 +700,8 @@ new_solver = false
 size = "S"
 classes = [
     "CalcSaltSatauration",
+    "ReactiveScaleEquilibrium",
+    "ScaleBrineActivities",
 ]
 
 [[package]]
@@ -951,7 +924,7 @@ id = "tier3.gerg.port"
 tier = 3
 title = "GERG"
 state = "port"
-loc = 5946
+loc = 5970
 deps = 22
 capture = "validation/neqsim/GeGamma.java"
 new_solver = true
@@ -999,7 +972,7 @@ id = "tier3.leachman.port"
 tier = 3
 title = "Leachman"
 state = "port"
-loc = 1094
+loc = 1092
 deps = 21
 capture = "validation/neqsim/GeGamma.java"
 new_solver = true
@@ -1150,7 +1123,7 @@ id = "tier4.cpa.port"
 tier = 4
 title = "CPA"
 state = "port"
-loc = 9489
+loc = 9591
 deps = 27
 capture = "validation/neqsim/CpaSchemeProbe.java"
 new_solver = true

@@ -1,0 +1,65 @@
+id = "eos.co2_nitric_acid_kij_from_density"
+name = "CO2-HNO3 interaction parameter from a pure-CO2 density"
+summary = "The fitted CO2-HNO3 SRK interaction parameter as a quadratic in pure-CO2 density, clamped to its fitted interval."
+equation = "kij = 9.17377e-7 d**2 - 0.00132671 d + 0.614188,  d in [319, 1054] kg/m**3"
+latex = '''k_{ij} = 9.17377\times10^{-7}\,d^{2} - 1.32671\times10^{-3}\,d + 0.614188,\qquad d \in [319, 1054]\ \mathrm{kg/m^{3}}'''
+assumptions = [
+    "**the density is clamped to `[319, 1054] kg/m3`** before the quadratic, which is the interval the fit was made over; the returned `clamped_density` is the value the polynomial read.",
+]
+references = [
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`carbonDioxideNitricAcidKijFromDensity`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the grid, including both clamp ends.",
+]
+[source]
+standard = "NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity`"
+edition = "The fitted quadratic and its density clamp."
+
+[source.neqsim]
+class = "SystemVanLaarActivitySRK"
+members = ["SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.density_kg_per_m3]
+unit = "kg/m**3"
+description = "pure-CO2 density"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "the fitted CO2-HNO3 interaction parameter"
+[outputs.clamped_density]
+unit = "kg/m**3"
+description = "the density after the fit's clamp"
+[worked_example]
+source = "derived from the equation above"
+derivation = "d = 700 kg/m**3, inside the interval:\n\n  9.17377e-7*700**2 = 0.44951473\n  -0.00132671*700 = -0.928697\n  +0.614188\n  kij = 0.13500573"
+tolerance = 1e-12
+[worked_example.inputs]
+density_kg_per_m3 = 700.0
+[worked_example.expected]
+kij = 0.13500573
+clamped_density = 700.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity"
+
+[implementations]
+python = "azoth.eos.co2_nitric_acid_kij_from_density"
+rust = "azoth_eos::co2_nitric_acid_kij_from_density"
+[[tests]]
+id = "density_700"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "density_below_the_clamp"
+type = "reference"
+status = "active"
+source = "The clamp's lower end, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`: 100 kg/m**3 is read as 319."
+tolerance = 1e-12
+[tests.inputs]
+density_kg_per_m3 = 100.0
+[tests.expected]
+kij = 0.28432071089699995
+clamped_density = 319.0

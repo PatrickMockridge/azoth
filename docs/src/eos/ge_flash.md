@@ -21,7 +21,7 @@ not an equation, and both implementations read it from here.
 | Scheme | `successive_substitution_flash` |
 | Convergence | `absolute` |
 | Tolerance | `1e-10` |
-| Max iterations | `300` |
+| Max iterations | `500` |
 | Initialisation | `wilson` |
 
 ## Inner procedure
@@ -42,6 +42,7 @@ not an equation, and both implementations read it from here.
 | `T` | K | absolute temperature |
 | `P` | Pa | absolute pressure |
 | `z` | dimensionless | overall mole fractions. Checked rather than renormalised: the entries must be non-negative and sum to one to within a tolerance. |
+| `total_moles` | mol | the phase's total amount. **The Van Laar carrier's trace-collapse thresholds are stated in absolute moles** (`acid + water <= 5 mol`, `H2SO4 <= 1e-5 mol`), so a feed that states only fractions cannot decide them; the other liquids ignore it. |
 | `cubic` | pr / srk / rk / tst | the cubic the vapour is. **A gamma-phi flash is defined by the pair**, so the cubic is an input rather than the caller's convenience: the vapour's `Tc`, `Pc`, `omega` and `kij` resolve from the same names through the databank, and another member is a different vapour from the same liquid. |
 
 
@@ -73,24 +74,27 @@ not an equation, and both implementations read it from here.
 - **`uniquac` is not a member, and that is a measurement.** Eight systems extend `SystemEosGE` and none is a UNIQUAC one; the others are the hybrids of `SystemPitzer`, `SystemDesmukhMather` and `SystemKentEisenberg`, plus a PSRK liquid this crate has no phase id for.
 - **`van_laar_acid` is the one NeqSim's own direct gamma-phi route is reachable through.** `SystemVanLaarActivitySRK` is the only system in `src/main` that overrides `requiresDirectGammaPhiFlash()` to `true`, and `TPflash.java:226` selects the direct model from that predicate.
 - **that liquid covers three substances and penalises the rest.** `P0_i` is `eos.nitric_sulfuric_acid_vapor_pressure`'s for water and the two acids and Antoine's elsewhere, and an uncovered species gets `1e12` - which is why CO2 leaves the liquid, at a captured K of `1.0065493354718438e12`.
-- no damping and no acceleration: plain successive substitution, as `eos.ge_nrtl_flash`. Wilson K-values open it, and they are a cubic's estimate used only as a starting point.
+- no damping and no acceleration for the plain liquids: plain successive substitution, as `eos.ge_nrtl_flash`. Wilson K-values open it, and they are a cubic's estimate used only as a starting point.
+- **the `van_laar_acid` arm carries `SystemVanLaarActivitySRK`'s hooks**: the class's initial K seeds, the trace-carrier vapour fugacity, the `0.45` cap on material nitric acid's K, the damped log-K update (`0.25`, or `0.05` near a phase boundary), and the trace-phase collapse.
+- the carrier's tuned mixture replaces the plain one: nitric acid's fitted critical constants and the CO2-water and CO2-acid `kij` fits.
 - no stability test, and the two phases are at the feed's temperature and pressure: a flash, not a rigorous column stage. Nothing here does an energy balance.
-- **NeqSim's two acceptance refusals are not reproduced.** `finishGammaPhiFlash` rejects a converged state whose material split is fugacity-inconsistent or whose K is zero; a zero K is refused here as a diverged iteration, and the other is the system's own consistency gate.
-- **the model builds its own mixture from the names and `cubic`**, rather than taking one from the boundary: the liquid's parameters resolve by name too, and a mixture that arrived pre-built could not say which liquid it was for.
+- **NeqSim's fugacity-consistency acceptance refusal is not reproduced.** `finishGammaPhiFlash` also rejects a converged state whose material split is inconsistent; a zero K is refused here as a diverged iteration, and the trace-phase collapse is carried.
+- **the model builds its own mixture from the names and `cubic`**, rather than taking one from the boundary: the liquid's parameters resolve by name too, and a mixture that arrived pre-built could not say which liquid it was for. The `van_laar_acid` arm builds the system's tuned SRK mixture instead.
 
 ## Cases
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `van_laar_acid_fluid_at_273_15_k` | components = ['CO2', 'water', 'nitric acid', 'sulfuric acid'], liquid_model = van_laar_acid, cubic = srk, T = 273.15, P = 100000.0, z = [0.9090909090909091, 0.06363636363636363, 0.013636363636363636, 0.013636363636363636] | vapour_fraction = 0.9101615466858757, x = [9.923246171795144e-13, 0.7011681817398651, 0.14704421358299002, 0.15178760467615265], ln_phi_liquid = [27.631021115928547, -6.9114435631978655, -5.765979127979182, -31.749973352727675], z_vapour = 0.993446874971783, phase = two_phase |
-| `the_same_fluid_vapour_at_its_own_tolerance` | components = ['CO2', 'water', 'nitric acid', 'sulfuric acid'], liquid_model = van_laar_acid, cubic = srk, T = 273.15, P = 100000.0, z = [0.9090909090909091, 0.06363636363636363, 0.013636363636363636, 0.013636363636363636] | y = [0.9988236839943918, 0.000708114595836434, 0.0004682014097692246, 2.570656866497064e-15], k = [1006549335471.8438, 0.0010099069157407177, 0.0031840859178384282, 1.6935881371747747e-14] |
-| `water_methanol_co2_at_350_k_1_bar` | components = ['water', 'methanol', 'CO2'], liquid_model = nrtl, cubic = srk, T = 350.0, P = 100000.0, z = [0.55, 0.4, 0.05] | vapour_fraction = 0.6696057391942166, x = [0.8859828228036695, 0.11400148521308928, 1.569198324125851e-05], k = [0.43366603932472586, 4.7465721553078675, 4758.038662465487], ln_phi_liquid = [-0.8459090026307653, 1.5416855200372517, 8.468627959334642], phase = two_phase |
-| `unifac_psrk_methanol_water_single_liquid` | components = ['methanol', 'water'], liquid_model = unifac_psrk, cubic = srk, T = 298.15, P = 100000.0, z = [0.5, 0.5] | x = [0.5, 0.5], phase = all_liquid |
+| `van_laar_acid_fluid_at_273_15_k` | components = ['CO2', 'water', 'nitric acid', 'sulfuric acid'], liquid_model = van_laar_acid, cubic = srk, T = 273.15, P = 100000.0, z = [0.9090909090909091, 0.06363636363636363, 0.013636363636363636, 0.013636363636363636], total_moles = 1.0 | vapour_fraction = 0.9101615466858757, x = [9.923246171795144e-13, 0.7011681817398651, 0.14704421358299002, 0.15178760467615265], ln_phi_liquid = [27.631021115928547, -6.9114435631978655, -5.765979127979182, -31.749973352727675], z_vapour = 0.993446874971783, phase = two_phase |
+| `the_same_fluid_vapour_at_its_own_tolerance` | components = ['CO2', 'water', 'nitric acid', 'sulfuric acid'], liquid_model = van_laar_acid, cubic = srk, T = 273.15, P = 100000.0, z = [0.9090909090909091, 0.06363636363636363, 0.013636363636363636, 0.013636363636363636], total_moles = 1.0 | y = [0.9988236839943918, 0.000708114595836434, 0.0004682014097692246, 2.570656866497064e-15], k = [1006549335471.8438, 0.0010099069157407177, 0.0031840859178384282, 1.6935881371747747e-14] |
+| `water_methanol_co2_at_350_k_1_bar` | components = ['water', 'methanol', 'CO2'], liquid_model = nrtl, cubic = srk, T = 350.0, P = 100000.0, z = [0.55, 0.4, 0.05], total_moles = 1.0 | vapour_fraction = 0.6696057391942166, x = [0.8859828228036695, 0.11400148521308928, 1.569198324125851e-05], k = [0.43366603932472586, 4.7465721553078675, 4758.038662465487], ln_phi_liquid = [-0.8459090026307653, 1.5416855200372517, 8.468627959334642], phase = two_phase |
+| `unifac_psrk_methanol_water_single_liquid` | components = ['methanol', 'water'], liquid_model = unifac_psrk, cubic = srk, T = 298.15, P = 100000.0, z = [0.5, 0.5], total_moles = 1.0 | x = [0.5, 0.5], phase = all_liquid |
+| `mixed_trace_sulfuric_collapses` | components = ['CO2', 'water', 'nitric acid', 'sulfuric acid'], liquid_model = van_laar_acid, cubic = srk, T = 293.15, P = 2000000.0, z = [0.9999000099980003, 4.999500049990001e-05, 4.999500049990001e-05, 9.999000099980002e-13], total_moles = 1000100.000001 | x = [0.9999000099980003, 4.999500049990001e-05, 4.999500049990001e-05, 9.999000099980002e-13], y = [0.9999000099980003, 4.999500049990001e-05, 4.999500049990001e-05, 9.999000099980002e-13], k = [1.0, 1.0, 1.0, 1.0], phase = all_vapour |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 4 declared, every one run
+- Tests: 5 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`

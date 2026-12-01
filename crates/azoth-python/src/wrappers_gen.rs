@@ -749,6 +749,32 @@ pub fn transfer_binary_interaction_parameters(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Acid solubility in a CO2 carrier.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (acid, acid_weight_percent, water_weight_percent, T, P))]
+#[pyo3(text_signature = "(acid, acid_weight_percent, water_weight_percent, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn acid_solubility_in_co2_ppm(
+    py: Python<'_>,
+    acid: &str,
+    acid_weight_percent: f64,
+    water_weight_percent: f64,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyAcidSolubilityInCo2PpmResult> {
+    azoth_eos::van_laar_co2::acid_solubility_in_co2_ppm(
+        acid,
+        acid_weight_percent,
+        water_weight_percent,
+        T,
+        P,
+    )
+    .map(|r| crate::transport_gen::PyAcidSolubilityInCo2PpmResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Ammonia reference phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1435,6 +1461,40 @@ pub fn co2_brine_phase_equilibrium(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// CO2-HNO3 interaction parameter at a temperature and pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P))]
+#[pyo3(text_signature = "(T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn co2_nitric_acid_kij(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyCo2NitricAcidKijResult> {
+    azoth_eos::van_laar_co2::co2_nitric_acid_kij(kelvins(T), pascals(P))
+        .map(|r| crate::transport_gen::PyCo2NitricAcidKijResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// CO2-HNO3 interaction parameter from a pure-CO2 density.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (density_kg_per_m3))]
+#[pyo3(text_signature = "(density_kg_per_m3)")]
+pub fn co2_nitric_acid_kij_from_density(
+    py: Python<'_>,
+    density_kg_per_m3: f64,
+) -> PyResult<crate::transport_gen::PyCo2NitricAcidKijFromDensityResult> {
+    azoth_eos::van_laar_co2::co2_nitric_acid_kij_from_density(kilograms_per_cubic_meter(
+        density_kg_per_m3,
+    ))
+    .map(|r| crate::transport_gen::PyCo2NitricAcidKijFromDensityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// CO2 reference phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1452,6 +1512,39 @@ pub fn co2_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pure-CO2 SRK density at a temperature and pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P))]
+#[pyo3(text_signature = "(T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn co2_srk_density(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyCo2SrkDensityResult> {
+    azoth_eos::van_laar_co2::co2_srk_density(kelvins(T), pascals(P))
+        .map(|r| crate::transport_gen::PyCo2SrkDensityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// CO2-H2SO4 interaction parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn co2_sulfuric_acid_kij(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyCo2SulfuricAcidKijResult> {
+    azoth_eos::van_laar_co2::co2_sulfuric_acid_kij(kelvins(T))
+        .map(|r| crate::transport_gen::PyCo2SulfuricAcidKijResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// CO2-in-water binary diffusivity from the Tammi correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1466,6 +1559,36 @@ pub fn co2_water_diffusivity(
     azoth_eos::co2_water_diffusivity::co2_water_diffusivity(kelvins(T))
         .map(|r| crate::transport_gen::PyCo2WaterDiffusivityResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Water or acid solubility in a CO2 carrier.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, source_acid, acid_weight_percent, water_weight_percent, T, P))]
+#[pyo3(
+    text_signature = "(component, source_acid, acid_weight_percent, water_weight_percent, T, P)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn component_solubility_in_co2_ppm(
+    py: Python<'_>,
+    component: &str,
+    source_acid: &str,
+    acid_weight_percent: f64,
+    water_weight_percent: f64,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyComponentSolubilityInCo2PpmResult> {
+    azoth_eos::van_laar_co2::component_solubility_in_co2_ppm(
+        component,
+        source_acid,
+        acid_weight_percent,
+        water_weight_percent,
+        T,
+        P,
+    )
+    .map(|r| crate::transport_gen::PyComponentSolubilityInCo2PpmResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Cooling-water and seawater viscosity and thermal conductivity.
@@ -1567,6 +1690,26 @@ pub fn critical_point(
     )?;
     azoth_eos::critical_point::critical_point(&mixture, &z)
         .map(|r| crate::transport_gen::PyCriticalPointResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// CSP-SRK phase state against a methane BWRS reference.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn csp_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyCspPhaseResult> {
+    azoth_eos::csp_phase::csp_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
+        .map(|r| crate::transport_gen::PyCspPhaseResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -2241,9 +2384,10 @@ pub fn furst_electrolyte_phase(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, liquid_model, T, P, z, cubic))]
-#[pyo3(text_signature = "(components, liquid_model, T, P, z, cubic)")]
+#[pyo3(signature = (components, liquid_model, T, P, z, total_moles, cubic))]
+#[pyo3(text_signature = "(components, liquid_model, T, P, z, total_moles, cubic)")]
 #[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn ge_flash(
     py: Python<'_>,
     components: Vec<String>,
@@ -2251,6 +2395,7 @@ pub fn ge_flash(
     T: f64,
     P: f64,
     z: Vec<f64>,
+    total_moles: f64,
     cubic: &str,
 ) -> PyResult<crate::transport_gen::PyGeFlashResult> {
     let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
@@ -2261,6 +2406,7 @@ pub fn ge_flash(
         kelvins(T),
         pascals(P),
         &z,
+        total_moles,
     )
     .map(|r| crate::transport_gen::PyGeFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
@@ -3803,6 +3949,26 @@ pub fn ps_flash(
     )
     .map(|r| crate::transport_gen::PyPsFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// SRK phase state with Mathias-Copeman alpha.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn psrk_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPsrkPhaseResult> {
+    azoth_eos::psrk_phase::psrk_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
+        .map(|r| crate::transport_gen::PyPsrkPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Pressure-temperature flash.

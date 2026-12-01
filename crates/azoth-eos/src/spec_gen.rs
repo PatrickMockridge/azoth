@@ -12,6 +12,10 @@
 //!   - specs/calcs/eos/chueh_prausnitz_bip.toml
 //!   - specs/calcs/eos/chung_conductivity.toml
 //!   - specs/calcs/eos/chung_viscosity.toml
+//!   - specs/calcs/eos/co2_nitric_acid_kij.toml
+//!   - specs/calcs/eos/co2_nitric_acid_kij_from_density.toml
+//!   - specs/calcs/eos/co2_srk_density.toml
+//!   - specs/calcs/eos/co2_sulfuric_acid_kij.toml
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
 //!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
@@ -2059,6 +2063,298 @@ pub static CHUNG_VISCOSITY_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: CHUNG_VISCOSITY_TESTS,
+};
+
+/// Registry entry for `eos.co2_nitric_acid_kij`.
+static CO2_NITRIC_ACID_KIJ_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static CO2_NITRIC_ACID_KIJ_TESTS: &[TestCase] = &[TestCase {
+    id: "at_48c_119bar",
+    kind: "reference",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-07,
+    numbers: &[("T", 321.15), ("P", 11900000.0)],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[
+        ("kij", 0.16716313835656355),
+        ("density_kg_per_m3", 534.4538573386295),
+    ],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.co2_nitric_acid_kij`.
+///
+/// Public and addressable directly, so a calc can hold `&CO2_NITRIC_ACID_KIJ_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CO2_NITRIC_ACID_KIJ_SPEC: CalcSpec = CalcSpec {
+    id: "eos.co2_nitric_acid_kij",
+    checks: CO2_NITRIC_ACID_KIJ_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "at_0c_100bar",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-07,
+        numbers: &[("T", 273.15), ("P", 10000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("kij", 0.17674586039575835),
+            ("density_kg_per_m3", 937.6527437275737),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CO2_NITRIC_ACID_KIJ_TESTS,
+};
+
+/// Registry entry for `eos.co2_nitric_acid_kij_from_density`.
+static CO2_NITRIC_ACID_KIJ_FROM_DENSITY_CHECKS: &[SpecCheck] = &[];
+
+static CO2_NITRIC_ACID_KIJ_FROM_DENSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "density_below_the_clamp",
+    kind: "reference",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[("density_kg_per_m3", 100.0)],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[("kij", 0.28432071089699995), ("clamped_density", 319.0)],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.co2_nitric_acid_kij_from_density`.
+///
+/// Public and addressable directly, so a calc can hold `&CO2_NITRIC_ACID_KIJ_FROM_DENSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CO2_NITRIC_ACID_KIJ_FROM_DENSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.co2_nitric_acid_kij_from_density",
+    checks: CO2_NITRIC_ACID_KIJ_FROM_DENSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "density_700",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("density_kg_per_m3", 700.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("kij", 0.13500573), ("clamped_density", 700.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CO2_NITRIC_ACID_KIJ_FROM_DENSITY_TESTS,
+};
+
+/// Registry entry for `eos.co2_srk_density`.
+static CO2_SRK_DENSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static CO2_SRK_DENSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "pure_co2_at_25c_94_6bar",
+    kind: "reference",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-07,
+    numbers: &[("T", 298.15), ("P", 9460000.0)],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[("density_kg_per_m3", 726.0663820641679)],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.co2_srk_density`.
+///
+/// Public and addressable directly, so a calc can hold `&CO2_SRK_DENSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CO2_SRK_DENSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.co2_srk_density",
+    checks: CO2_SRK_DENSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "pure_co2_at_0c_100bar",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-07,
+        numbers: &[("T", 273.15), ("P", 10000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("density_kg_per_m3", 937.6527437275737),
+            ("z_factor", 0.22132028471162343),
+            ("molar_volume", 4.693635281761272e-05),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CO2_SRK_DENSITY_TESTS,
+};
+
+/// Registry entry for `eos.co2_sulfuric_acid_kij`.
+static CO2_SULFURIC_ACID_KIJ_CHECKS: &[SpecCheck] = &[];
+
+static CO2_SULFURIC_ACID_KIJ_TESTS: &[TestCase] = &[TestCase {
+    id: "at_48c",
+    kind: "reference",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[("T", 321.15)],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[("kij", 0.136604625)],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.co2_sulfuric_acid_kij`.
+///
+/// Public and addressable directly, so a calc can hold `&CO2_SULFURIC_ACID_KIJ_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CO2_SULFURIC_ACID_KIJ_SPEC: CalcSpec = CalcSpec {
+    id: "eos.co2_sulfuric_acid_kij",
+    checks: CO2_SULFURIC_ACID_KIJ_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "at_25c",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("kij", 0.178441395)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CO2_SULFURIC_ACID_KIJ_TESTS,
 };
 
 /// Registry entry for `eos.co2_water_diffusivity`.
@@ -15061,6 +15357,10 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &CHUEH_PRAUSNITZ_BIP_SPEC,
     &CHUNG_CONDUCTIVITY_SPEC,
     &CHUNG_VISCOSITY_SPEC,
+    &CO2_NITRIC_ACID_KIJ_SPEC,
+    &CO2_NITRIC_ACID_KIJ_FROM_DENSITY_SPEC,
+    &CO2_SRK_DENSITY_SPEC,
+    &CO2_SULFURIC_ACID_KIJ_SPEC,
     &CO2_WATER_DIFFUSIVITY_SPEC,
     &COOLING_WATER_TRANSPORT_SPEC,
     &COSTALD_MOLAR_VOLUME_SPEC,

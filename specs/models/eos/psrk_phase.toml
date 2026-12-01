@@ -1,0 +1,86 @@
+id = "eos.psrk_phase"
+name = "SRK phase state with Mathias-Copeman alpha"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemPsrkEos`, and **the name overstates what the class does**: it sets `modelName = \"Predictive-SRK-EOS\"` and `attractiveTermNumber = 4`, and term 4 in `ComponentEos.selectAttractiveTerm` is `AttractiveTermMatCop`, not a PSRK mixing rule.",
+    "**the Mathias-Copeman coefficients are the databank's `MC1..3`.** `AttractiveTermMatCop` copies them and replaces `MC1` with the omega-derived `m = 0.48 + 1.574 omega - 0.175 omega**2` only when `|MC1| < 1e-12`; the probe shows methane's `0.5857` surviving, so the table's column is the value.",
+    "the mixing rule is the classic cubic `kij` matrix, as `SystemSrkEos` installs. The class's own examples then call `setMixingRule(\"HV\", \"UNIFAC_PSRK\")`; that is the mixing-rule plumbing the register marks `tier1.mixing_rules.internal`, not this row.",
+    "the root is the caller's `compressed_phase`, chosen by ordering; there is no flash and no stability test.",
+    "`x` is checked rather than renormalised.",
+]
+references = [
+    "Mathias, P. M.; Copeman, T. W. (1983). \"Extension of the Peng-Robinson equation of state to complex mixtures: evaluation of the various forms of the local composition concept.\" Fluid Phase Equilibria 13, 91-108. DOI 10.1016/0378-3812(83)80084-3.",
+    "NeqSim master, `thermo/system/SystemPsrkEos.java`, `thermo/component/ComponentEos.java` (`selectAttractiveTerm` case 4) and `thermo/component/attractiveeosterm/AttractiveTermMatCop.java`, Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/psrk_phase_probe.tsv` - the installed parameter triple, the alpha on a reduced-temperature grid and the gas and liquid states.",
+]
+[source]
+standard = "NeqSim master `SystemPsrkEos`"
+edition = "SRK with `attractiveTermNumber = 4`, which installs `AttractiveTermMatCop` over the component's `MC1..3`."
+
+[source.neqsim]
+class = "SystemPsrkEos"
+members = ["SystemPsrkEos"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemPsrkEos"
+
+[implementations]
+python = "azoth.eos.psrk_phase"
+rust = "azoth_eos::psrk_phase"

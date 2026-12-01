@@ -107,6 +107,14 @@ a port target:** at this pin `PhaseCSPsrkEos` constructs its pure-methane BWRS r
 `TooManyIterationsException`, and a TP flash leaves `F`, `Hres`, `f_scale` and every
 `ln_phi` NaN. That defect is filed upstream; the capture keeps the measurement.
 
+**The code pin moved to `0e34f48` for the CSP, PSRK and Van Laar carrier captures.** The
+databank stays at `b40bb11`; the two are different records (see
+`docs/src/architecture/specification.md`). `PhaseCSPsrkEosProbe` is the CSP port's oracle at
+the fixed pin - every previously-NaN state, scale and Helmholtz derivative - and
+`PsrkPhaseProbe`, `VanLaarCarrierProbe` and `BwrsPinDeltaProbe` are the PSRK phase, the
+carrier hooks/helpers and the BWRS pin-delta measurement. `Co2DensityProbe` records what
+the class's `getDensity` returns: the SRK Peneloux-corrected volume, not the raw cubic one.
+
 ```bash
 cd validation/neqsim
 ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar CubicPhaseBreadthProbe.java

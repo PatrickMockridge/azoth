@@ -7,10 +7,12 @@ assumptions = [
     "**`uniquac` is not a member, and that is a measurement.** Eight systems extend `SystemEosGE` and none is a UNIQUAC one; the others are the hybrids of `SystemPitzer`, `SystemDesmukhMather` and `SystemKentEisenberg`, plus a PSRK liquid this crate has no phase id for.",
     "**`van_laar_acid` is the one NeqSim's own direct gamma-phi route is reachable through.** `SystemVanLaarActivitySRK` is the only system in `src/main` that overrides `requiresDirectGammaPhiFlash()` to `true`, and `TPflash.java:226` selects the direct model from that predicate.",
     "**that liquid covers three substances and penalises the rest.** `P0_i` is `eos.nitric_sulfuric_acid_vapor_pressure`'s for water and the two acids and Antoine's elsewhere, and an uncovered species gets `1e12` - which is why CO2 leaves the liquid, at a captured K of `1.0065493354718438e12`.",
-    "no damping and no acceleration: plain successive substitution, as `eos.ge_nrtl_flash`. Wilson K-values open it, and they are a cubic's estimate used only as a starting point.",
+    "no damping and no acceleration for the plain liquids: plain successive substitution, as `eos.ge_nrtl_flash`. Wilson K-values open it, and they are a cubic's estimate used only as a starting point.",
+    "**the `van_laar_acid` arm carries `SystemVanLaarActivitySRK`'s hooks**: the class's initial K seeds, the trace-carrier vapour fugacity, the `0.45` cap on material nitric acid's K, the damped log-K update (`0.25`, or `0.05` near a phase boundary), and the trace-phase collapse.",
+    "the carrier's tuned mixture replaces the plain one: nitric acid's fitted critical constants and the CO2-water and CO2-acid `kij` fits.",
     "no stability test, and the two phases are at the feed's temperature and pressure: a flash, not a rigorous column stage. Nothing here does an energy balance.",
-    "**NeqSim's two acceptance refusals are not reproduced.** `finishGammaPhiFlash` rejects a converged state whose material split is fugacity-inconsistent or whose K is zero; a zero K is refused here as a diverged iteration, and the other is the system's own consistency gate.",
-    "**the model builds its own mixture from the names and `cubic`**, rather than taking one from the boundary: the liquid's parameters resolve by name too, and a mixture that arrived pre-built could not say which liquid it was for.",
+    "**NeqSim's fugacity-consistency acceptance refusal is not reproduced.** `finishGammaPhiFlash` also rejects a converged state whose material split is inconsistent; a zero K is refused here as a diverged iteration, and the trace-phase collapse is carried.",
+    "**the model builds its own mixture from the names and `cubic`**, rather than taking one from the boundary: the liquid's parameters resolve by name too, and a mixture that arrived pre-built could not say which liquid it was for. The `van_laar_acid` arm builds the system's tuned SRK mixture instead.",
 ]
 references = [
     "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `TPflash.sucsSubsGammaPhi` is the port source for the update rule, and `EosGeFlashModel.requiresDirectGammaPhiFlash` for the dispatch.",
@@ -31,6 +33,7 @@ members = [
     "SystemNRTL",
     "SystemUNIFAC",
     "SystemUNIFACpsrk",
+    "SystemVanLaarActivitySRK",
 ]
 commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
 
@@ -39,7 +42,7 @@ scheme = "successive_substitution_flash"
 initialisation = "wilson"
 convergence = "absolute"
 tolerance = 1e-10
-max_iterations = 300
+max_iterations = 500
 [algorithm.inner]
 scheme = "rachford_rice_bisection"
 convergence = "absolute"
@@ -65,6 +68,9 @@ type = "vector"
 unit = "dimensionless"
 length = "one per component"
 description = "overall mole fractions. Checked rather than renormalised: the entries must be non-negative and sum to one to within a tolerance.\n"
+[inputs.total_moles]
+unit = "mol"
+description = "the phase's total amount. **The Van Laar carrier's trace-collapse thresholds are stated in absolute moles** (`acid + water <= 5 mol`, `H2SO4 <= 1e-5 mol`), so a feed that states only fractions cannot decide them; the other liquids ignore it.\n"
 [inputs.cubic]
 type = "enum"
 values = ["pr", "srk", "rk", "tst"]

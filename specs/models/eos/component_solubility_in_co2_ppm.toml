@@ -1,0 +1,72 @@
+id = "eos.component_solubility_in_co2_ppm"
+name = "Water or acid solubility in a CO2 carrier"
+kind = "direct"
+assumptions = [
+    "the same source liquid and carrier as `eos.acid_solubility_in_co2_ppm`, generalised over the component reported: water, nitric acid or sulfuric acid.",
+    "the component need not be the source acid - water in a nitric acid source is the class's own second use of the helper.",
+]
+references = [
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`componentSolubilityInCarbonDioxidePpm`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the water-in-CO2 values beside the acid ones.",
+]
+[source]
+standard = "NeqSim master `SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm`"
+edition = "The source liquid's `x_i phi_i^L P` over the trace carrier's `phi_i P`, times `1e6`."
+
+[source.neqsim]
+class = "SystemVanLaarActivitySRK"
+members = ["SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.component]
+type = "enum"
+values = ["water", "nitric acid", "sulfuric acid"]
+description = "the component reported"
+[inputs.source_acid]
+type = "enum"
+values = ["nitric acid", "sulfuric acid"]
+description = "the acid the source liquid is built around"
+[inputs.acid_weight_percent]
+unit = "dimensionless"
+description = "the source liquid's acid concentration, in weight percent"
+[inputs.water_weight_percent]
+unit = "dimensionless"
+description = "the source liquid's water concentration, in weight percent"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "CO2 carrier pressure"
+[outputs]
+[outputs.ppm]
+unit = "dimensionless"
+description = "the component's mole fraction in the CO2 carrier, times `1e6` (ppm mol)"
+[outputs.liquid_fugacity]
+unit = "Pa"
+description = "the component's liquid-source fugacity, `x_i phi_i^L P` at 1 bara"
+[outputs.carrier_fugacity_coefficient]
+unit = "dimensionless"
+description = "the trace-CO2 carrier's fugacity coefficient for the component"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm"
+
+[implementations]
+python = "azoth.eos.component_solubility_in_co2_ppm"
+rust = "azoth_eos::component_solubility_in_co2_ppm"

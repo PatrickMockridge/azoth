@@ -1,0 +1,726 @@
+=== helpers.kij_and_density
+kij_from_density.d_0.0                               0.28432071089699995
+kij_from_density.d_100.0                             0.28432071089699995
+kij_from_density.d_319.0                             0.28432071089699995
+kij_from_density.d_400.0                             0.23028431999999988
+kij_from_density.d_700.0                             0.13500573000000000
+kij_from_density.d_1054.0                            0.23496444733200006
+kij_from_density.d_1200.0                            0.23496444733200006
+pure_co2_density.T_0.0.P_100.0                       937.65274372757370
+kij_hno3.T_0.0.P_100.0                               0.17674586039575835
+kij_h2so4.T_0.0                                      0.22391614499999998
+pure_co2_density.T_24.0.P_98.6                       746.32235022234180
+kij_hno3.T_24.0.P_98.6                               0.13501095787929684
+kij_h2so4.T_24.0                                     0.18026038500000000
+pure_co2_density.T_40.0.P_100.0                      539.91546329775130
+kij_hno3.T_40.0.P_100.0                              0.16530013925583010
+kij_h2so4.T_40.0                                     0.15115654499999998
+pure_co2_density.T_48.0.P_119.0                      534.45385733862950
+kij_hno3.T_48.0.P_119.0                              0.16716313835656355
+kij_h2so4.T_48.0                                     0.13660462499999998
+pure_co2_density.T_53.0.P_98.6                       319.61290841874440
+kij_hno3.T_53.0.P_98.6                               0.28386663082677444
+kij_h2so4.T_53.0                                     0.12750967500000000
+pure_co2_density.T_53.0.P_101.3                      340.24816036685960
+kij_hno3.T_53.0.P_101.3                              0.26898100735178280
+kij_h2so4.T_53.0                                     0.12750967500000000
+pure_co2_density.T_25.0.P_94.6                       726.06638206416790
+kij_hno3.T_25.0.P_94.6                               0.13452429694027546
+kij_h2so4.T_25.0                                     0.17844139500000000
+pure_co2_density.T_-21.0.P_20.0                      1003.9108275063988
+kij_hno3.T_-21.0.P_20.0                              0.20685590333804094
+kij_h2so4.T_-21.0                                    0.26211493500000000
+pure_co2_density.T_-29.0.P_20.0                      1053.0111252184956
+kij_hno3.T_-29.0.P_20.0                              0.23436497804512380
+kij_h2so4.T_-29.0                                    0.27666685500000000
+kij_hno3.density_probe.48.99_3                       0.24053267625965868
+kij_hno3.density_probe.48.169_1                      0.13550082938289926
+
+=== helpers.solubility
+hno3_ppm.T_0.0.P_100.0                               1381.5603693790017
+water_in_hno3_source_ppm.T_0.0.P_100.0               636.84469096444400
+hno3_ppm.T_24.0.P_98.6                               2248.3994917592813
+water_in_hno3_source_ppm.T_24.0.P_98.6               880.77461464149800
+hno3_ppm.T_40.0.P_100.0                              1374.0996756747031
+water_in_hno3_source_ppm.T_40.0.P_100.0              984.85670482356420
+hno3_ppm.T_48.0.P_119.0                              1591.4458533558266
+water_in_hno3_source_ppm.T_48.0.P_119.0              1239.7520711746834
+hno3_ppm.T_53.0.P_98.6                               613.07766211309570
+water_in_hno3_source_ppm.T_53.0.P_98.6               1046.8534980617808
+hno3_ppm.T_53.0.P_101.3                              676.80918758770020
+water_in_hno3_source_ppm.T_53.0.P_101.3              1078.1317808479896
+hno3_ppm.T_-21.0.P_20.0                              704.91349851514490
+water_in_hno3_source_ppm.T_-21.0.P_20.0              458.45696636855297
+hno3_ppm.T_-29.0.P_20.0                              386.49781751911536
+water_in_hno3_source_ppm.T_-29.0.P_20.0              421.78835851242680
+h2so4_ppm.98_2.25C.94_6bar                           2.2596498730631180
+water_in_h2so4_source_ppm.98_2.40C.100bar            0.024915277459490678
+
+=== hooks.relax_and_constrain
+relax_interior.prev_1.target_1e-4                    0.10000000000000002
+relax_boundary.prev_1.target_1e-4                    0.63095734448019320
+relax_invalid_prev                                   0.00010000000000000000
+constrain_material_hno3.target_1000                  0.45000000000000000
+constrain_material_hno3.target_0_1                   0.10000000000000000
+constrain_trace_hno3.target_1000                     1000.0000000000000
+
+=== two_phase_273_15K_1bar
+T_K                                                  273.15000000000000
+P_bar                                                1.0000000000000000
+n_total                                              11.000000000000000
+feed.z.CO2                                           0.90909090909090910
+feed.z.water                                         0.063636363636363630
+feed.z.nitric acid                                   0.013636363636363636
+feed.z.sulfuric acid                                 0.013636363636363636
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.91016154668587570
+phase.0.density_kg_per_m3                            1.9504808442460067
+phase.0.Z                                            0.99344687497178300
+phase.0.x.CO2                                        0.99882368399439180
+phase.0.moles.CO2                                    9.9999999999990200
+phase.0.K.CO2                                        1006549335471.8438
+phase.0.ln_phi.CO2                                   -0.0065279817597354500
+phase.0.x.water                                      0.00070811459583643400
+phase.0.moles.water                                  0.0070894854335506585
+phase.0.K.water                                      0.0010099069157407177
+phase.0.ln_phi.water                                 -0.013566008415684202
+phase.0.x.nitric acid                                0.00046820140976922460
+phase.0.moles.nitric acid                            0.0046875281120367140
+phase.0.K.nitric acid                                0.0031840859178384282
+phase.0.ln_phi.nitric acid                           -0.016429323265895236
+phase.0.x.sulfuric acid                              2.5706568664970640e-15
+phase.0.moles.sulfuric acid                          2.5736843325705980e-14
+phase.0.K.sulfuric acid                              1.6935881371747747e-14
+phase.0.ln_phi.sulfuric acid                         -0.046598661942249750
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         0.089838453314124320
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.0016245465561112074
+phase.1.x.CO2                                        9.9232461717951440e-13
+phase.1.moles.CO2                                    9.8063799672231900e-13
+phase.1.K.CO2                                        1006549335471.8438
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.70116818173986510
+phase.1.moles.water                                  0.69291051456644940
+phase.1.K.water                                      0.0010099069157407177
+phase.1.ln_phi.water                                 -6.9114435631978655
+phase.1.x.nitric acid                                0.14704421358299002
+phase.1.moles.nitric acid                            0.14531247188796330
+phase.1.K.nitric acid                                0.0031840859178384282
+phase.1.ln_phi.nitric acid                           -5.7659791279791820
+phase.1.x.sulfuric acid                              0.15178760467615265
+phase.1.moles.sulfuric acid                          0.14999999999997430
+phase.1.K.sulfuric acid                              1.6935881371747747e-14
+phase.1.ln_phi.sulfuric acid                         -31.749973352727675
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99882368399439180
+carrier_phi.water                                    0.98654489205511780
+gamma_phi_vapour_phi.water                           0.98654489205511780
+carrier_phi.nitric acid                              0.98374446980621930
+gamma_phi_vapour_phi.nitric acid                     0.98374446980621930
+carrier_phi.sulfuric acid                            0.96018290472003030
+gamma_phi_vapour_phi.sulfuric acid                   0.96018290472003030
+liquid_present                                       1.0000000000000000
+
+=== co2_rich_313_15K_100bar
+T_K                                                  313.15000000000000
+P_bar                                                100.00000000000000
+n_total                                              1001004.0000000000
+feed.z.CO2                                           0.99899700700496700
+feed.z.water                                         0.00099899700700496700
+feed.z.nitric acid                                   2.9969910210149010e-06
+feed.z.sulfuric acid                                 9.9899700700496700e-07
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.99999528066012040
+phase.0.density_kg_per_m3                            542.33982608406450
+phase.0.Z                                            0.32427604758899540
+phase.0.x.CO2                                        0.99900172163363180
+phase.0.moles.CO2                                    1000000.0000000001
+phase.0.K.CO2                                        1691370550166.1252
+phase.0.ln_phi.CO2                                   -0.52553917635672160
+phase.0.x.water                                      0.00099528606505473480
+phase.0.moles.water                                  996.28063045494980
+phase.0.K.water                                      0.0012641414204799003
+phase.0.ln_phi.water                                 -1.7992054567777849
+phase.0.x.nitric acid                                2.9922951660762306e-06
+phase.0.moles.nitric acid                            2.9952852945869180
+phase.0.K.nitric acid                                0.0029982437532532020
+phase.0.ln_phi.nitric acid                           -2.9156360540884290
+phase.0.x.sulfuric acid                              6.1474496085111470e-12
+phase.0.moles.sulfuric acid                          6.1535926068860460e-06
+phase.0.K.sulfuric acid                              2.9041210754494490e-11
+phase.0.ln_phi.sulfuric acid                         -7.7301945107090390
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         4.7193398795553065e-06
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.13485983569759422
+phase.1.x.CO2                                        5.9064627885281340e-13
+phase.1.moles.CO2                                    2.7902591488816815e-12
+phase.1.K.CO2                                        1691370550166.1252
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.78732177342957950
+phase.1.moles.water                                  3.7193695449879844
+phase.1.K.water                                      0.0012641414204799003
+phase.1.ln_phi.water                                 -8.4639857325631790
+phase.1.x.nitric acid                                0.00099801597611242900
+phase.1.moles.nitric acid                            0.0047147054130035890
+phase.1.K.nitric acid                                0.0029982437532532020
+phase.1.ln_phi.nitric acid                           -8.7120249039276750
+phase.1.x.sulfuric acid                              0.21168021059371747
+phase.1.moles.sulfuric acid                          0.99999384639060240
+phase.1.K.sulfuric acid                              2.9041210754494490e-11
+phase.1.ln_phi.sulfuric acid                         -29.872449411848866
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99900172163363180
+carrier_phi.water                                    0.16685608139309424
+gamma_phi_vapour_phi.water                           0.16685608139309424
+carrier_phi.nitric acid                              0.054897013688297720
+gamma_phi_vapour_phi.nitric acid                     0.054897013688297720
+carrier_phi.sulfuric acid                            0.0036605415439874686
+gamma_phi_vapour_phi.sulfuric acid                   0.0036605415439874686
+liquid_present                                       1.0000000000000000
+
+=== raw_sulfuric_split_313_15K_100bar
+T_K                                                  313.15000000000000
+P_bar                                                100.00000000000000
+n_total                                              1001003.0000000000
+feed.z.CO2                                           0.99899800500098400
+feed.z.water                                         0.00099899800500098400
+feed.z.nitric acid                                   9.9899800500098420e-37
+feed.z.sulfuric acid                                 2.9969940150029520e-06
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.99998591604619910
+phase.0.density_kg_per_m3                            542.30867282504220
+phase.0.Z                                            0.32429469654918400
+phase.0.x.CO2                                        0.99901207504089530
+phase.0.moles.CO2                                    999999.99999999990
+phase.0.K.CO2                                        1691370723467.8958
+phase.0.ln_phi.CO2                                   -0.52553927892288510
+phase.0.x.water                                      0.00098792490839347500
+phase.0.moles.water                                  988.90186923219480
+phase.0.K.water                                      0.0012549720930825968
+phase.0.ln_phi.water                                 -1.7991023667588080
+phase.0.x.nitric acid                                9.7795922248651630e-37
+phase.0.moles.nitric acid                            9.7892632823930850e-31
+phase.0.K.nitric acid                                0.00065424514144032410
+phase.0.ln_phi.nitric acid                           -2.9154758668308434
+phase.0.x.sulfuric acid                              5.0711204184308410e-11
+phase.0.moles.sulfuric acid                          5.0761352591491456e-05
+phase.0.K.sulfuric acid                              2.3831423699032320e-10
+phase.0.ln_phi.sulfuric acid                         -7.7297895834985750
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         1.4083953800869686e-05
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.13502953561839764
+phase.1.x.CO2                                        5.9065233965833410e-13
+phase.1.moles.CO2                                    8.3270639405484840e-12
+phase.1.K.CO2                                        1691370723467.8958
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.78720866690493410
+phase.1.moles.water                                  11.098130767861129
+phase.1.K.water                                      0.0012549720930825968
+phase.1.ln_phi.water                                 -8.4712655714389000
+phase.1.x.nitric acid                                1.4947901949083712e-33
+phase.1.moles.nitric acid                            2.1073671760797717e-32
+phase.1.K.nitric acid                                0.00065424514144032410
+phase.1.ln_phi.nitric acid                           -8.7062301461854550
+phase.1.x.sulfuric acid                              0.21279133309447520
+phase.1.moles.sulfuric acid                          2.9999492386625030
+phase.1.K.sulfuric acid                              2.3831423699032320e-10
+phase.1.ln_phi.sulfuric acid                         -29.853927480007705
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99901207504089530
+carrier_phi.water                                    0.16685608105290250
+gamma_phi_vapour_phi.water                           0.16685608105290250
+carrier_phi.nitric acid                              0.25304151725637125
+gamma_phi_vapour_phi.nitric acid                     0.25304151725637125
+carrier_phi.sulfuric acid                            0.00045441644915475215
+gamma_phi_vapour_phi.sulfuric acid                   0.00045441644915475215
+liquid_present                                       1.0000000000000000
+
+=== mixed_acid_53C_100bar
+T_K                                                  326.15000000000000
+P_bar                                                100.00000000000000
+n_total                                              1000034.0000000000
+feed.z.CO2                                           0.99996600115596070
+feed.z.water                                         2.9998980034678820e-05
+feed.z.nitric acid                                   2.9998980034678823e-06
+feed.z.sulfuric acid                                 9.9996600115596080e-07
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.99999804606557460
+phase.0.density_kg_per_m3                            330.23736552439640
+phase.0.Z                                            0.50370709327782290
+phase.0.x.CO2                                        0.99996795502777250
+phase.0.moles.CO2                                    1000000.0000000002
+phase.0.K.CO2                                        1518971005225.1794
+phase.0.ln_phi.CO2                                   -0.41803313501671885
+phase.0.x.water                                      2.9036662645820070e-05
+phase.0.moles.water                                  29.037593154686274
+phase.0.K.water                                      5.8953927886902224e-05
+phase.0.ln_phi.water                                 -1.1421414540488097
+phase.0.x.nitric acid                                2.9993794749945186e-06
+phase.0.moles.nitric acid                            2.9994755931065975
+phase.0.K.nitric acid                                0.011176035526516387
+phase.0.ln_phi.nitric acid                           -1.4519983488221455
+phase.0.x.sulfuric acid                              8.9301067014472290e-09
+phase.0.moles.sulfuric acid                          0.0089303928756389110
+phase.0.K.sulfuric acid                              1.7606670653001784e-08
+phase.0.ln_phi.sulfuric acid                         -5.2511354498673610
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         1.9539344253693970e-06
+phase.1.density_kg_per_m3                            997.00000000000010
+phase.1.Z                                            0.21687643611406346
+phase.1.x.CO2                                        6.5831931714904870e-13
+phase.1.moles.CO2                                    1.2863565112976067e-12
+phase.1.K.CO2                                        1518971005225.1794
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.49253143401500660
+phase.1.moles.water                                  0.96240684521870990
+phase.1.K.water                                      5.8953927886902224e-05
+phase.1.ln_phi.water                                 -10.880765574603059
+phase.1.x.nitric acid                                0.00026837597890432830
+phase.1.moles.nitric acid                            0.00052440689335155820
+phase.1.K.nitric acid                                0.011176035526516387
+phase.1.ln_phi.nitric acid                           -5.9457877609950900
+phase.1.x.sulfuric acid                              0.50720019000543080
+phase.1.moles.sulfuric acid                          0.99106960702651180
+phase.1.K.sulfuric acid                              1.7606670653001784e-08
+phase.1.ln_phi.sulfuric acid                         -21.626543519575545
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99996795502777250
+carrier_phi.water                                    0.31917642518114936
+gamma_phi_vapour_phi.water                           0.31917642518114936
+carrier_phi.nitric acid                              0.23414743845231398
+gamma_phi_vapour_phi.nitric acid                     0.23414743845231398
+carrier_phi.sulfuric acid                            0.023016233021929896
+gamma_phi_vapour_phi.sulfuric acid                   0.023016233021929896
+liquid_present                                       1.0000000000000000
+
+=== low_ppm_sulfuric_20C_20bar
+T_K                                                  293.15000000000000
+P_bar                                                20.000000000000000
+n_total                                              1000051.0000000000
+feed.z.CO2                                           0.99994900260086740
+feed.z.water                                         4.9997450130043370e-05
+feed.z.sulfuric acid                                 9.9994900260086740e-07
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.99999699565767910
+phase.0.density_kg_per_m3                            40.827007623971980
+phase.0.Z                                            0.88722976516468030
+phase.0.x.CO2                                        0.99995200679900010
+phase.0.moles.CO2                                    999999.99999999990
+phase.0.K.CO2                                        1114262252964.0906
+phase.0.ln_phi.CO2                                   -0.10819252873303586
+phase.0.x.water                                      4.7993200287993990e-05
+phase.0.moles.water                                  47.995503745852346
+phase.0.K.water                                      7.1935956992439050e-05
+phase.0.ln_phi.water                                 -0.23022847478253428
+phase.0.x.sulfuric acid                              7.1198591202789360e-13
+phase.0.moles.sulfuric acid                          7.1202008415090810e-07
+phase.0.K.sulfuric acid                              2.1391600220506847e-12
+phase.0.ln_phi.sulfuric acid                         -0.88335560471287690
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         3.0043423209225040e-06
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.036758472914725980
+phase.1.x.CO2                                        8.9741172172206240e-13
+phase.1.moles.CO2                                    2.6962695175942790e-12
+phase.1.K.CO2                                        1114262252964.0906
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.66716566093701420
+phase.1.moles.water                                  2.0044962543148470
+phase.1.K.water                                      7.1935956992439050e-05
+phase.1.ln_phi.water                                 -9.7699509678247700
+phase.1.x.sulfuric acid                              0.33283433906208850
+phase.1.moles.sulfuric acid                          0.99999928806332830
+phase.1.K.sulfuric acid                              2.1391600220506847e-12
+phase.1.ln_phi.sulfuric acid                         -27.753909853942822
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99995200679900010
+carrier_phi.water                                    0.79436148779106990
+gamma_phi_vapour_phi.water                           0.79436148779106990
+carrier_phi.sulfuric acid                            0.41341556621581205
+gamma_phi_vapour_phi.sulfuric acid                   0.41341556621581205
+liquid_present                                       1.0000000000000000
+
+=== mixed_trace_sulfuric_1.0E-6_20C_20bar
+T_K                                                  293.15000000000000
+P_bar                                                20.000000000000000
+n_total                                              1000100.0000010000
+feed.z.CO2                                           0.99990000999800030
+feed.z.water                                         4.9995000499900010e-05
+feed.z.nitric acid                                   4.9995000499900010e-05
+feed.z.sulfuric acid                                 9.9990000999800020e-13
+n_phases                                             1.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         1.0000000000000000
+phase.0.density_kg_per_m3                            40.828331511070790
+phase.0.Z                                            0.88721958694585020
+phase.0.x.CO2                                        0.99990000999800030
+phase.0.moles.CO2                                    1000000.0000000000
+phase.0.K.CO2                                        1114262249679.6187
+phase.0.ln_phi.CO2                                   -0.10819252632446809
+phase.0.x.water                                      4.9995000499900010e-05
+phase.0.moles.water                                  50.000000000000000
+phase.0.K.water                                      7.6016163006963680e-05
+phase.0.ln_phi.water                                 -0.23025411463331993
+phase.0.x.nitric acid                                4.9995000499900010e-05
+phase.0.moles.nitric acid                            50.000000000000000
+phase.0.K.nitric acid                                0.0019367924799471752
+phase.0.ln_phi.nitric acid                           -0.28542708679245843
+phase.0.x.sulfuric acid                              9.9990000999800020e-13
+phase.0.moles.sulfuric acid                          1.0000000000000000e-06
+phase.0.K.sulfuric acid                              1.7290159690344705e-12
+phase.0.ln_phi.sulfuric acid                         -0.88346107391144380
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99990000999800030
+carrier_phi.water                                    0.79436148783989220
+gamma_phi_vapour_phi.water                           0.79436148783989220
+carrier_phi.nitric acid                              0.75174593899594670
+gamma_phi_vapour_phi.nitric acid                     0.75174593899594670
+carrier_phi.sulfuric acid                            0.48465459895170143
+gamma_phi_vapour_phi.sulfuric acid                   0.48465459895170143
+liquid_present                                       0.0000000000000000
+
+=== mixed_trace_sulfuric_0.01_20C_20bar
+T_K                                                  293.15000000000000
+P_bar                                                20.000000000000000
+n_total                                              1000100.0100000000
+feed.z.CO2                                           0.99990000000099990
+feed.z.water                                         4.9995000000049993e-05
+feed.z.nitric acid                                   4.9995000000049993e-05
+feed.z.sulfuric acid                                 9.9990000000100000e-09
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.99999996841382020
+phase.0.density_kg_per_m3                            40.828331855379986
+phase.0.Z                                            0.88721958997719900
+phase.0.x.CO2                                        0.99990003158402170
+phase.0.moles.CO2                                    999999.99999999970
+phase.0.K.CO2                                        1114262250595.7026
+phase.0.ln_phi.CO2                                   -0.10819252632530436
+phase.0.x.water                                      4.9974229003085795e-05
+phase.0.moles.water                                  49.979225347075540
+phase.0.K.water                                      7.5989372858586990e-05
+phase.0.ln_phi.water                                 -0.23025410910356170
+phase.0.x.nitric acid                                4.9994186427328364e-05
+phase.0.moles.nitric acid                            49.999184766629675
+phase.0.K.nitric acid                                0.0019372161965278300
+phase.0.ln_phi.nitric acid                           -0.28542707560939035
+phase.0.x.sulfuric acid                              5.4768491865314850e-13
+phase.0.moles.sulfuric acid                          5.4773967532085860e-07
+phase.0.K.sulfuric acid                              1.7301952101907582e-12
+phase.0.ln_phi.sulfuric acid                         -0.88346104901259650
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         3.1586179782827630e-08
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.036640864396158525
+phase.1.x.CO2                                        8.9736508273839890e-13
+phase.1.moles.CO2                                    2.8347169551133827e-14
+phase.1.K.CO2                                        1114262250595.7026
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.65764760753694800
+phase.1.moles.water                                  0.020774653030690800
+phase.1.K.water                                      7.5989372858586990e-05
+phase.1.ln_phi.water                                 -9.7151336837014810
+phase.1.x.nitric acid                                0.025807231414147040
+phase.1.moles.nitric acid                            0.00081523337448091820
+phase.1.K.nitric acid                                0.0019372161965278300
+phase.1.ln_phi.nitric acid                           -6.5318601596348630
+phase.1.x.sulfuric acid                              0.31654516104800760
+phase.1.moles.sulfuric acid                          0.0099994523114676420
+phase.1.K.sulfuric acid                              1.7301952101907582e-12
+phase.1.ln_phi.sulfuric acid                         -27.807105725459408
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99990003158402170
+carrier_phi.water                                    0.79436148783989220
+gamma_phi_vapour_phi.water                           0.79436148783989220
+carrier_phi.nitric acid                              0.75174593899594670
+gamma_phi_vapour_phi.nitric acid                     0.75174593899594670
+carrier_phi.sulfuric acid                            0.48465459895170143
+gamma_phi_vapour_phi.sulfuric acid                   0.48465459895170143
+liquid_present                                       1.0000000000000000
+
+=== mixed_trace_sulfuric_0.1_20C_20bar
+T_K                                                  293.15000000000000
+P_bar                                                20.000000000000000
+n_total                                              1000100.1000000000
+feed.z.CO2                                           0.99989991001900710
+feed.z.water                                         4.9994995500950350e-05
+feed.z.nitric acid                                   4.9994995500950350e-05
+feed.z.sulfuric acid                                 9.9989991001900720e-08
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.99999968439241460
+phase.0.density_kg_per_m3                            40.828334951086190
+phase.0.Z                                            0.88721961721852800
+phase.0.x.CO2                                        0.99990022559510280
+phase.0.moles.CO2                                    999999.99999999990
+phase.0.K.CO2                                        1114262249710.0803
+phase.0.ln_phi.CO2                                   -0.10819252633280775
+phase.0.x.water                                      4.9787519496616470e-05
+phase.0.moles.water                                  49.792487512426360
+phase.0.K.water                                      7.5729860396908280e-05
+phase.0.ln_phi.water                                 -0.23025405941055094
+phase.0.x.nitric acid                                4.9986884848852120e-05
+phase.0.moles.nitric acid                            49.991872758206260
+phase.0.K.nitric acid                                0.0019413497999524500
+phase.0.ln_phi.nitric acid                           -0.28542697511046966
+phase.0.x.sulfuric acid                              5.5179551139637760e-13
+phase.0.moles.sulfuric acid                          5.5185057195878680e-07
+phase.0.K.sulfuric acid                              1.7416924263997815e-12
+phase.0.ln_phi.sulfuric acid                         -0.88346082525875220
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         3.1560758539939116e-07
+phase.1.density_kg_per_m3                            996.99999999999980
+phase.1.Z                                            0.036656517196064296
+phase.1.x.CO2                                        8.9736525355141800e-13
+phase.1.moles.CO2                                    2.8324363074429300e-13
+phase.1.K.CO2                                        1114262249710.0803
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.65743577589447620
+phase.1.moles.water                                  0.20751248770618120
+phase.1.K.water                                      7.5729860396908280e-05
+phase.1.ln_phi.water                                 -9.7185546616961730
+phase.1.x.nitric acid                                0.025748520375879260
+phase.1.moles.nitric acid                            0.0081272417989154550
+phase.1.K.nitric acid                                0.0019413497999524500
+phase.1.ln_phi.nitric acid                           -6.5297286361349370
+phase.1.x.sulfuric acid                              0.31681570372874710
+phase.1.moles.sulfuric acid                          0.099999448213309740
+phase.1.K.sulfuric acid                              1.7416924263997815e-12
+phase.1.ln_phi.sulfuric acid                         -27.800482632238456
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99990022559510280
+carrier_phi.water                                    0.79436148783989220
+gamma_phi_vapour_phi.water                           0.79436148783989220
+carrier_phi.nitric acid                              0.75174593899594670
+gamma_phi_vapour_phi.nitric acid                     0.75174593899594670
+carrier_phi.sulfuric acid                            0.48465459895170143
+gamma_phi_vapour_phi.sulfuric acid                   0.48465459895170143
+liquid_present                                       1.0000000000000000
+
+=== dry_hno3_-20C_20bar
+T_K                                                  253.14999999999998
+P_bar                                                20.000000000000000
+n_total                                              2000000.0000000000
+feed.z.CO2                                           0.50000000000000000
+feed.z.water                                         0.0000000000000000
+feed.z.nitric acid                                   0.50000000000000000
+feed.z.sulfuric acid                                 0.0000000000000000
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         GAS
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.52016780837632150
+phase.0.density_kg_per_m3                            54.428060799862830
+phase.0.Z                                            0.78475646517290640
+phase.0.x.CO2                                        0.96122826507927740
+phase.0.moles.CO2                                    999999.99999132300
+phase.0.K.CO2                                        1192719638172.5059
+phase.0.ln_phi.CO2                                   -0.17623610991826946
+phase.0.x.water                                      0.0000000000000000
+phase.0.moles.water                                  0.0000000000000000
+phase.0.K.water                                      5.9412903657798970e-06
+phase.0.ln_phi.water                                 -0.43167315511121807
+phase.0.x.nitric acid                                0.038771734920722695
+phase.0.moles.nitric acid                            40335.616761320030
+phase.0.K.nitric acid                                0.038771734921392560
+phase.0.ln_phi.nitric acid                           -0.61753936932158630
+phase.0.x.sulfuric acid                              0.0000000000000000
+phase.0.moles.sulfuric acid                          0.0000000000000000
+phase.0.K.sulfuric acid                              3.9754412695614580e-09
+phase.0.ln_phi.sulfuric acid                         -1.4162737808256214
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         0.47983219162367850
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.060055363697489615
+phase.1.x.CO2                                        8.0591300279746500e-13
+phase.1.moles.CO2                                    7.7340600478065480e-07
+phase.1.K.CO2                                        1192719638172.5059
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.0000000000000000
+phase.1.moles.water                                  0.0000000000000000
+phase.1.K.water                                      5.9412903657798970e-06
+phase.1.ln_phi.water                                 -15.905994103863014
+phase.1.x.nitric acid                                0.99999999999919410
+phase.1.moles.nitric acid                            959664.38324658360
+phase.1.K.nitric acid                                0.038771734921392560
+phase.1.ln_phi.nitric acid                           -8.2816676679674060
+phase.1.x.sulfuric acid                              0.0000000000000000
+phase.1.moles.sulfuric acid                          0.0000000000000000
+phase.1.K.sulfuric acid                              3.9754412695614580e-09
+phase.1.ln_phi.sulfuric acid                         -29.120739413422612
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.96122826507927740
+carrier_phi.water                                    0.020808163590665115
+gamma_phi_vapour_phi.water                           0.020808163590665115
+carrier_phi.nitric acid                              0.0065283314515525870
+gamma_phi_vapour_phi.nitric acid                     0.0065283314515525870
+carrier_phi.sulfuric acid                            5.6707202354442230e-05
+gamma_phi_vapour_phi.sulfuric acid                   5.6707202354442230e-05
+liquid_present                                       1.0000000000000000
+
+=== hno3_lower_inventory_20C_100bar
+T_K                                                  273.15000000000000
+P_bar                                                100.00000000000000
+n_total                                              1510000.0000000000
+feed.z.CO2                                           0.66225165562913910
+feed.z.water                                         0.33112582781456956
+feed.z.nitric acid                                   0.0066225165562913910
+feed.z.sulfuric acid                                 0.0000000000000000
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         OIL
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.66457328159020620
+phase.0.density_kg_per_m3                            940.55672804769470
+phase.0.Z                                            0.22029567365150635
+phase.0.x.CO2                                        0.99650659148436230
+phase.0.moles.CO2                                    999999.99999984100
+phase.0.K.CO2                                        3170622700880.7410
+phase.0.ln_phi.CO2                                   -1.1539280042154874
+phase.0.x.water                                      0.0034932784555211584
+phase.0.moles.water                                  3505.5246853080357
+phase.0.K.water                                      0.0035636363957674763
+phase.0.ln_phi.water                                 -4.1020250660204690
+phase.0.x.nitric acid                                1.3006011663564038e-07
+phase.0.moles.nitric acid                            0.13051606255999430
+phase.0.K.nitric acid                                6.5875573341867830e-06
+phase.0.ln_phi.nitric acid                           -5.5845847608887690
+phase.0.x.sulfuric acid                              0.0000000000000000
+phase.0.moles.sulfuric acid                          0.0000000000000000
+phase.0.K.sulfuric acid                              2.9697182360770387e-19
+phase.0.ln_phi.sulfuric acid                         -11.511662242277843
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         0.33542671840979377
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.083485208647414300
+phase.1.x.CO2                                        3.1429365317025920e-13
+phase.1.moles.CO2                                    1.5918795793688815e-07
+phase.1.K.CO2                                        3170622700880.7410
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.98025670061909740
+phase.1.moles.water                                  496494.47531469195
+phase.1.K.water                                      0.0035636363957674763
+phase.1.ln_phi.water                                 -9.7105768944765900
+phase.1.x.nitric acid                                0.019743299380588380
+phase.1.moles.nitric acid                            9999.8694839374400
+phase.1.K.nitric acid                                6.5875573341867830e-06
+phase.1.ln_phi.nitric acid                           -17.475149830755466
+phase.1.x.sulfuric acid                              0.0000000000000000
+phase.1.moles.sulfuric acid                          0.0000000000000000
+phase.1.K.sulfuric acid                              2.9697182360770387e-19
+phase.1.ln_phi.sulfuric acid                         -52.019535230035096
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99650659148436230
+carrier_phi.water                                    0.017015967714077065
+gamma_phi_vapour_phi.water                           0.017015967714077065
+carrier_phi.nitric acid                              0.0039076391314396370
+gamma_phi_vapour_phi.nitric acid                     0.0039076391314396370
+carrier_phi.sulfuric acid                            8.6196107207106730e-05
+gamma_phi_vapour_phi.sulfuric acid                   8.6196107207106730e-05
+liquid_present                                       1.0000000000000000
+
+=== hno3_higher_inventory_20C_100bar
+T_K                                                  273.15000000000000
+P_bar                                                100.00000000000000
+n_total                                              1520000.0000000000
+feed.z.CO2                                           0.65789473684210530
+feed.z.water                                         0.32894736842105265
+feed.z.nitric acid                                   0.013157894736842105
+feed.z.sulfuric acid                                 0.0000000000000000
+n_phases                                             2.0000000000000000
+phase.0.class                                        PhaseSrkEos
+phase.0.type                                         OIL
+phase.0.creation_index                               0.0000000000000000
+phase.0.beta                                         0.66011631770214240
+phase.0.density_kg_per_m3                            940.45107418687990
+phase.0.Z                                            0.22033301503744815
+phase.0.x.CO2                                        0.99663456151504130
+phase.0.moles.CO2                                    999999.99999983760
+phase.0.K.CO2                                        3170634052512.7544
+phase.0.ln_phi.CO2                                   -1.1539315844625540
+phase.0.x.water                                      0.0033649814701127586
+phase.0.moles.water                                  3376.3443493238990
+phase.0.K.water                                      0.0035004927080442973
+phase.0.ln_phi.water                                 -4.1009847029727100
+phase.0.x.nitric acid                                4.5701484592116400e-07
+phase.0.moles.nitric acid                            0.45855809498152994
+phase.0.K.nitric acid                                1.1805494216178874e-05
+phase.0.ln_phi.nitric acid                           -5.5831296644257495
+phase.0.x.sulfuric acid                              0.0000000000000000
+phase.0.moles.sulfuric acid                          0.0000000000000000
+phase.0.K.sulfuric acid                              1.1183907853533342e-18
+phase.0.ln_phi.sulfuric acid                         -11.508806679935793
+phase.1.class                                        PhaseGEVanLaarAcid
+phase.1.type                                         AQUEOUS
+phase.1.creation_index                               1.0000000000000000
+phase.1.beta                                         0.33988368229785760
+phase.1.density_kg_per_m3                            997.00000000000000
+phase.1.Z                                            0.087254847997211030
+phase.1.x.CO2                                        3.1433288894541465e-13
+phase.1.moles.CO2                                    1.6239166203837840e-07
+phase.1.K.CO2                                        3170634052512.7544
+phase.1.ln_phi.CO2                                   27.631021115928547
+phase.1.x.water                                      0.96128795308725350
+phase.1.moles.water                                  496623.65565067610
+phase.1.K.water                                      0.0035004927080442973
+phase.1.ln_phi.water                                 -9.7284546451767290
+phase.1.x.nitric acid                                0.038712046912432250
+phase.1.moles.nitric acid                            19999.541441905020
+phase.1.K.nitric acid                                1.1805494216178874e-05
+phase.1.ln_phi.nitric acid                           -16.891767413422535
+phase.1.x.sulfuric acid                              0.0000000000000000
+phase.1.moles.sulfuric acid                          0.0000000000000000
+phase.1.K.sulfuric acid                              1.1183907853533342e-18
+phase.1.ln_phi.sulfuric acid                         -50.693526362027010
+co2_rich_phase_is_predominant                        1.0000000000000000
+co2_rich_phase_co2_x                                 0.99663456151504130
+carrier_phi.water                                    0.017015967714077065
+gamma_phi_vapour_phi.water                           0.017015967714077065
+carrier_phi.nitric acid                              0.0039076391314396370
+gamma_phi_vapour_phi.nitric acid                     0.0039076391314396370
+carrier_phi.sulfuric acid                            8.6196107207106730e-05
+gamma_phi_vapour_phi.sulfuric acid                   8.6196107207106730e-05
+liquid_present                                       1.0000000000000000
+

@@ -119,6 +119,32 @@ def test_a_spec_citing_another_revision_is_reported(tmp_path: Path) -> None:
     assert manifest_tool().citation_problems(_manifest(), tmp_path) == []
 
 
+def test_a_second_code_pin_is_accepted(tmp_path: Path) -> None:
+    """The class index may carry a fix pin beside the data pin, and a spec cites its own.
+
+    The manifest's pin is the revision the *data* was vendored from. A port whose fix
+    landed after that revision cites the code pin its class list was generated from, and
+    the two are allowed to differ - what is refused is a commit in neither.
+    """
+    second = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+    index = tmp_path / "data" / "neqsim"
+    index.mkdir(parents=True)
+    (index / "classes.toml").write_text(
+        f'[[pin]]\nshort = "b40bb11"\ncommit = "{VENDORED}"\nclasses = []\n'
+        f'[[pin]]\nshort = "0e34f48"\ncommit = "{second}"\n'
+        f'classes = ["PhaseCSPsrkEos"]\n',
+        encoding="utf-8",
+    )
+    spec = tmp_path / "specs" / "models" / "eos"
+    spec.mkdir(parents=True)
+    (spec / "csp_phase.toml").write_text(
+        f'references = ["NeqSim, `PhaseCSPsrkEos.java`, Apache-2.0, commit {second}."]\n',
+        encoding="utf-8",
+    )
+
+    assert manifest_tool().citation_problems(_manifest(), tmp_path) == []
+
+
 def test_a_provenance_citing_a_version_is_reported(tmp_path: Path) -> None:
     """**A version does not name the revision**, and a port citing one cites a tree nobody
     can check it against: NeqSim's `pom.xml` carries the same `<revision>` at the release tag

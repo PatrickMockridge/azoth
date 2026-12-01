@@ -27,6 +27,7 @@
 //!   - specs/models/characterization/tbp_grouping.toml
 //!   - specs/models/characterization/transfer_binary_interaction_parameters.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
+//!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
@@ -52,12 +53,18 @@
 //!   - specs/calcs/eos/chung_viscosity.toml
 //!   - specs/models/eos/closed_loop_deposition_solver.toml
 //!   - specs/models/eos/co2_brine_phase_equilibrium.toml
+//!   - specs/calcs/eos/co2_nitric_acid_kij.toml
+//!   - specs/calcs/eos/co2_nitric_acid_kij_from_density.toml
 //!   - specs/models/eos/co2_phase.toml
+//!   - specs/calcs/eos/co2_srk_density.toml
+//!   - specs/calcs/eos/co2_sulfuric_acid_kij.toml
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
+//!   - specs/models/eos/component_solubility_in_co2_ppm.toml
 //!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/models/eos/critical_point.toml
+//!   - specs/models/eos/csp_phase.toml
 //!   - specs/calcs/eos/de_waard_milliams_corrosion.toml
 //!   - specs/models/eos/desmukh_mather_phase.toml
 //!   - specs/models/eos/dew_pressure.toml
@@ -155,6 +162,7 @@
 //!   - specs/calcs/eos/pr_z_factor.toml
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
+//!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
 //!   - specs/models/eos/pu_flash.toml
@@ -857,6 +865,22 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "dimensionless",
     ),
     ("characterization.whitson_gamma_split", "eta", "molar_mass"),
+    (
+        "eos.acid_solubility_in_co2_ppm",
+        "acid_weight_percent",
+        "dimensionless",
+    ),
+    (
+        "eos.acid_solubility_in_co2_ppm",
+        "water_weight_percent",
+        "dimensionless",
+    ),
+    (
+        "eos.acid_solubility_in_co2_ppm",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.acid_solubility_in_co2_ppm", "P", "pressure"),
     ("eos.ammonia_phase", "T", "thermodynamic_temperature"),
     ("eos.ammonia_phase", "P", "pressure"),
     ("eos.antoine_vapor_pressure", "A", "dimensionless"),
@@ -1133,13 +1157,43 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.co2_brine_phase_equilibrium", "P", "pressure"),
     ("eos.co2_brine_phase_equilibrium", "moles", "amount"),
+    ("eos.co2_nitric_acid_kij", "T", "thermodynamic_temperature"),
+    ("eos.co2_nitric_acid_kij", "P", "pressure"),
+    (
+        "eos.co2_nitric_acid_kij_from_density",
+        "density_kg_per_m3",
+        "mass_density",
+    ),
     ("eos.co2_phase", "T", "thermodynamic_temperature"),
     ("eos.co2_phase", "P", "pressure"),
+    ("eos.co2_srk_density", "T", "thermodynamic_temperature"),
+    ("eos.co2_srk_density", "P", "pressure"),
+    (
+        "eos.co2_sulfuric_acid_kij",
+        "T",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.co2_water_diffusivity",
         "T",
         "thermodynamic_temperature",
     ),
+    (
+        "eos.component_solubility_in_co2_ppm",
+        "acid_weight_percent",
+        "dimensionless",
+    ),
+    (
+        "eos.component_solubility_in_co2_ppm",
+        "water_weight_percent",
+        "dimensionless",
+    ),
+    (
+        "eos.component_solubility_in_co2_ppm",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.component_solubility_in_co2_ppm", "P", "pressure"),
     (
         "eos.cooling_water_transport",
         "T",
@@ -1168,6 +1222,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.critical_point", "z", "dimensionless"),
+    ("eos.csp_phase", "T", "thermodynamic_temperature"),
+    ("eos.csp_phase", "P", "pressure"),
+    ("eos.csp_phase", "x", "dimensionless"),
     (
         "eos.de_waard_milliams_corrosion",
         "temperature",
@@ -1536,6 +1593,7 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ge_flash", "T", "thermodynamic_temperature"),
     ("eos.ge_flash", "P", "pressure"),
     ("eos.ge_flash", "z", "dimensionless"),
+    ("eos.ge_flash", "total_moles", "amount"),
     ("eos.ge_nrtl_flash", "T", "thermodynamic_temperature"),
     ("eos.ge_nrtl_flash", "P", "pressure"),
     ("eos.ge_nrtl_flash", "z", "dimensionless"),
@@ -2258,6 +2316,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ps_flash", "P", "pressure"),
     ("eos.ps_flash", "S", "molar_heat_capacity"),
     ("eos.ps_flash", "z", "dimensionless"),
+    ("eos.psrk_phase", "T", "thermodynamic_temperature"),
+    ("eos.psrk_phase", "P", "pressure"),
+    ("eos.psrk_phase", "x", "dimensionless"),
     ("eos.pt_flash", "T", "thermodynamic_temperature"),
     ("eos.pt_flash", "P", "pressure"),
     ("eos.pt_flash", "z", "dimensionless"),

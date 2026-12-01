@@ -77,7 +77,9 @@ process model needs.
   `SystemSrkMathiasCopeman`, `SystemPrMathiasCopeman`, `SystemPrEos1978`,
   `SystemPrLeeKeslerEos`, `SystemPrDanesh`, `SystemPrGassemEos`, `SystemPrEosDelft1998`,
   `SystemSrkSchwartzentruberEos`, `SystemCSPsrkEos`, `SystemRKEos`, `SystemBWRSEos`,
-  `SystemBnsEos`, `SystemAmmoniaEos`, `SystemTSTEos`).
+  `SystemBnsEos`, `SystemAmmoniaEos`, `SystemTSTEos`). `PhaseCSPsrkEos` is
+  `eos.csp_phase`: the corresponding-states map onto a pure-methane BWRS reference, ported
+  at the `0e34f48` pin that carries the #5388 fix.
 - **Mixing rules.** `EosMixingRuleHandler` (classic, Huron-Vidal, Wong-Sandler),
   `HVMixingRulesInterface`, `MixingRuleHandler`.
 - **Activity-coefficient / GE models.** `ComponentGeNRTL`, `ComponentGENRTLmodifiedHV`,
@@ -89,7 +91,13 @@ process model needs.
   `ComponentGE.fugcoef`'s two reference states: `gamma_i P0_i / P` for a `solvent`
   component and `(gamma_i / gamma_i^inf) H_i / P` for every other, with the IAPWS table
   preferred for its gases in water. The refusals, and the measurement behind each, are in
-  the eos-family bullet below.
+  the eos-family bullet below. `SystemPsrkEos` is `eos.psrk_phase`: SRK with
+  `attractiveTermNumber = 4`, which installs `AttractiveTermMatCop` over `MC1..3`; the
+  name overstates it, and its examples' `HV`/`UNIFAC_PSRK` route is the internal
+  mixing-rule plumbing. `SystemVanLaarActivitySRK` is `eos.ge_flash`'s `van_laar_acid`
+  arm, which carries the system's trace-carrier vapour fugacity, nitric acid K cap and
+  damped update, plus its four CO2 density/kij calculations and the two
+  `eos.*_solubility_in_co2_ppm` models.
 - **Component correlations** read from `thermo/component/` (normal boiling point,
   Antoine vapour pressure) and `physicalproperties/` (standard liquid density, heat of
   vaporisation, liquid heat capacity) — the columns the manifest lists under those

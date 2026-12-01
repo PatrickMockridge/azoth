@@ -1,0 +1,83 @@
+id = "eos.co2_nitric_acid_kij"
+name = "CO2-HNO3 interaction parameter at a temperature and pressure"
+summary = "The fitted CO2-HNO3 interaction parameter at a state, from the pure-CO2 density the SRK cubic gives there."
+equation = "kij = kij_from_density(rho_CO2(T, P))"
+latex = '''k_{ij} = f\big(\rho_{\mathrm{CO2}}(T, P)\big)'''
+assumptions = [
+    "the density is `eos.co2_srk_density`'s at the same state, and the fit is `eos.co2_nitric_acid_kij_from_density`'s quadratic with its clamp.",
+    "the case tolerance is measured: the density path agrees with the capture to `9.2e-9` relative on the fit's input, which the quadratic preserves.",
+]
+references = [
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`carbonDioxideNitricAcidKij`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the two pressure states that make the density dependence visible.",
+]
+[source]
+standard = "NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij`"
+edition = "A pure-CO2 SRK density fed to the fitted density quadratic."
+
+[source.neqsim]
+class = "SystemVanLaarActivitySRK"
+members = ["SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "the fitted CO2-HNO3 interaction parameter"
+[outputs.density_kg_per_m3]
+unit = "kg/m**3"
+description = "the pure-CO2 density the fit read"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[worked_example]
+source = "validation/neqsim/captures/van_laar_carrier_probe.tsv"
+derivation = "At 273.15 K and 1e7 Pa the pure-CO2 density is 937.6527437275737 kg/m**3, which the fit clamps to its upper end, 1054:\n\n  9.17377e-7*1054**2 - 0.00132671*1054 + 0.614188 = 0.17674586039575835"
+tolerance = 1e-07
+[worked_example.inputs]
+T = 273.15
+P = 10000000.0
+[worked_example.expected]
+kij = 0.17674586039575835
+density_kg_per_m3 = 937.6527437275737
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij"
+
+[implementations]
+python = "azoth.eos.co2_nitric_acid_kij"
+rust = "azoth_eos::co2_nitric_acid_kij"
+[[tests]]
+id = "at_0c_100bar"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "at_48c_119bar"
+type = "reference"
+status = "active"
+source = "The density-dependent state at 321.15 K and 1.19e7 Pa, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`."
+tolerance = 1e-07
+[tests.inputs]
+T = 321.15
+P = 11900000.0
+[tests.expected]
+kij = 0.16716313835656355
+density_kg_per_m3 = 534.4538573386295

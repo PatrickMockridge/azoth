@@ -130,6 +130,10 @@ Five sections, and the difference between them is the point:
 - [`eos.chueh_prausnitz_bip`](./eos/chueh_prausnitz_bip.md)
 - [`eos.chung_conductivity`](./eos/chung_conductivity.md)
 - [`eos.chung_viscosity`](./eos/chung_viscosity.md)
+- [`eos.co2_nitric_acid_kij`](./eos/co2_nitric_acid_kij.md)
+- [`eos.co2_nitric_acid_kij_from_density`](./eos/co2_nitric_acid_kij_from_density.md)
+- [`eos.co2_srk_density`](./eos/co2_srk_density.md)
+- [`eos.co2_sulfuric_acid_kij`](./eos/co2_sulfuric_acid_kij.md)
 - [`eos.co2_water_diffusivity`](./eos/co2_water_diffusivity.md)
 - [`eos.cooling_water_transport`](./eos/cooling_water_transport.md)
 - [`eos.costald_molar_volume`](./eos/costald_molar_volume.md)
@@ -205,6 +209,7 @@ Five sections, and the difference between them is the point:
 
 *Models* — whose specs fix a procedure rather than an equation:
 
+- [`eos.acid_solubility_in_co2_ppm`](./eos/acid_solubility_in_co2_ppm.md) — Acid solubility in a CO2 carrier
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
@@ -221,7 +226,9 @@ Five sections, and the difference between them is the point:
 - [`eos.closed_loop_deposition_solver`](./eos/closed_loop_deposition_solver.md) — Closed-loop deposition and flow solver over a Beggs-and-Brills line
 - [`eos.co2_brine_phase_equilibrium`](./eos/co2_brine_phase_equilibrium.md) — Constrained CO2/brine phase selection
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state
+- [`eos.component_solubility_in_co2_ppm`](./eos/component_solubility_in_co2_ppm.md) — Water or acid solubility in a CO2 carrier
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point
+- [`eos.csp_phase`](./eos/csp_phase.md) — CSP-SRK phase state against a methane BWRS reference
 - [`eos.desmukh_mather_phase`](./eos/desmukh_mather_phase.md) — Activity coefficients of a Desmukh-Mather electrolyte phase
 - [`eos.dew_pressure`](./eos/dew_pressure.md) — Dew-point pressure
 - [`eos.dew_temperature`](./eos/dew_temperature.md) — Dew-point temperature
@@ -282,6 +289,7 @@ Five sections, and the difference between them is the point:
 - [`eos.pr_cpa_phase`](./eos/pr_cpa_phase.md) — Peng-Robinson CPA phase state
 - [`eos.production_chemical_scale_scenario`](./eos/production_chemical_scale_scenario.md) — Treatment-aware mineral-scale scenario for a produced water
 - [`eos.ps_flash`](./eos/ps_flash.md) — Pressure-entropy flash
+- [`eos.psrk_phase`](./eos/psrk_phase.md) — SRK phase state with Mathias-Copeman alpha
 - [`eos.pt_flash`](./eos/pt_flash.md) — Pressure-temperature flash
 - [`eos.pt_phase_envelope`](./eos/pt_phase_envelope.md) — PT phase envelope
 - [`eos.pu_flash`](./eos/pu_flash.md) — Pressure-internal-energy flash

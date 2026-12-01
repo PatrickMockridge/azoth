@@ -35,7 +35,7 @@ use crate::ge_unifac_phase::ge_unifac_phase;
 use crate::ge_unifac_psrk_phase::ge_unifac_psrk_phase;
 use crate::ge_van_laar_acid_phase::ge_van_laar_acid_phase;
 use crate::ge_wilson_phase::ge_wilson_phase;
-use crate::mixture::{Mixture, RootSide, wilson_k};
+use crate::mixture::{Mixture, RootSide, normalise, wilson_k};
 use crate::model_gen;
 
 use crate::results::{GeFlashResult, Phase};
@@ -88,6 +88,120 @@ impl LiquidModel {
     }
 }
 
+/// The state `SystemVanLaarActivitySRK` adds to the loop.
+///
+/// The class's direct gamma-phi route is not plain successive substitution: it seeds the
+/// K-values, overrides the vapour fugacity coefficient of an activity component in a
+/// CO2-rich vapour with a trace-carrier reference, caps a material nitric acid's K at
+/// `0.45`, damps the logarithmic K update, and collapses a numerical trace phase. The
+/// loop reads this state; the liquid's own coefficients stay the closure's.
+#[derive(Debug, Clone)]
+pub struct VanLaarCarrier {
+    /// The K each component starts from, or `None` for Wilson's.
+    pub initial_k: Vec<Option<f64>>,
+    /// The trace-carrier `ln phi` for each component, or `None` for one it does not cover.
+    pub carrier_ln_phi: Vec<Option<f64>>,
+    /// The material nitric acid's index, whose K is capped.
+    pub clamp_nitric: Option<usize>,
+    /// The phase's total moles, which the trace-collapse thresholds are stated in.
+    pub total_moles: f64,
+    /// The CO2 index.
+    pub co2: Option<usize>,
+    /// The water index.
+    pub water: Option<usize>,
+    /// The nitric acid index.
+    pub nitric: Option<usize>,
+    /// The sulfuric acid index.
+    pub sulfuric: Option<usize>,
+}
+
+impl VanLaarCarrier {
+    /// The carrier state for a feed, at a temperature and pressure.
+    ///
+    /// # Errors
+    /// * [`AzothError::InvalidInput`] if `total_moles` is not finite and positive.
+    /// * Propagates the trace reference's resolution and phase state.
+    pub fn new(
+        names: &[&str],
+        t_kelvin: f64,
+        p_pascal: f64,
+        z: &[f64],
+        total_moles: f64,
+    ) -> Result<Self> {
+        if !(total_moles.is_finite() && total_moles > 0.0) {
+            return Err(AzothError::invalid_input(
+                "total_moles",
+                format!(
+                    "is {total_moles}; the carrier's trace-collapse thresholds are stated in \
+                     moles, so the feed's amount must be finite and positive"
+                ),
+            ));
+        }
+        let key = |name: &str| name.trim().to_lowercase();
+        let co2 = names.iter().position(|name| key(name) == "co2");
+        let water = names.iter().position(|name| key(name) == "water");
+        let nitric = names
+            .iter()
+            .position(|name| matches!(key(name).as_str(), "nitric acid" | "hno3"));
+        let sulfuric = names.iter().position(|name| {
+            matches!(
+                key(name).as_str(),
+                "sulfuric acid" | "sulphuric acid" | "h2so4"
+            )
+        });
+        let z_of = |index: Option<usize>| index.map(|i| z[i]).unwrap_or(0.0);
+        let dominant_is_sulfuric = z_of(sulfuric) > z_of(nitric);
+        let trace = crate::databank::van_laar_trace_carrier_ln_phi(
+            t_kelvin,
+            p_pascal,
+            dominant_is_sulfuric,
+        )?;
+        let trace_index = |needle: &str| {
+            crate::databank::VAN_LAAR_TRACE_NAMES
+                .iter()
+                .position(|name| name.eq_ignore_ascii_case(needle))
+        };
+        let mut carrier_ln_phi = vec![None; names.len()];
+        for (index, name) in names.iter().enumerate() {
+            let needle = match key(name).as_str() {
+                "water" | "h2o" => Some("water"),
+                "nitric acid" | "hno3" => Some("nitric acid"),
+                "sulfuric acid" | "sulphuric acid" | "h2so4" => Some("sulfuric acid"),
+                _ => None,
+            };
+            if let Some(needle) = needle
+                && let Some(trace_index) = trace_index(needle)
+            {
+                carrier_ln_phi[index] = Some(trace[trace_index]);
+            }
+        }
+        let mut initial_k = vec![None; names.len()];
+        if let Some(index) = co2 {
+            initial_k[index] = Some(1.0e20);
+        }
+        if let Some(index) = water {
+            initial_k[index] = Some(1.0e-5);
+        }
+        if let Some(index) = nitric {
+            initial_k[index] = Some(1.0e-10);
+        }
+        if let Some(index) = sulfuric {
+            initial_k[index] = Some(1.0e-30);
+        }
+        let clamp_nitric = nitric.filter(|&index| z[index] > 1.0e-12);
+        Ok(Self {
+            initial_k,
+            carrier_ln_phi,
+            clamp_nitric,
+            total_moles,
+            co2,
+            water,
+            nitric,
+            sulfuric,
+        })
+    }
+}
+
 /// The isothermal flash of a mixture whose liquid is a named activity-coefficient phase
 /// and whose vapour is a cubic.
 ///
@@ -115,41 +229,54 @@ pub fn ge_flash(
     T: ThermodynamicTemperature,
     P: Pressure,
     z: &[f64],
+    total_moles: f64,
 ) -> Result<GeFlashResult> {
     let cubic: crate::Cubic = cubic
         .parse()
         .map_err(|reason: String| AzothError::invalid_input("cubic", reason))?;
-    let (mixture, _) = crate::databank::mixture_of(names, cubic, None)?;
-    let mixture = &mixture;
     let model = LiquidModel::parse(liquid_model)?;
     match model {
         LiquidModel::Nrtl => {
+            let (mixture, _) = crate::databank::mixture_of(names, cubic, None)?;
             let params = ge_nrtl_phase_parameters(names, None)?;
             let mut liquid = |x: &[f64]| Ok(ge_nrtl_phase(&params, T.value, P.value, x)?.ln_phi);
-            ge_flash_with(&mut liquid, mixture, T, P, z)
+            ge_flash_with(&mut liquid, &mixture, T, P, z, total_moles, None)
         }
         LiquidModel::Unifac => {
+            let (mixture, _) = crate::databank::mixture_of(names, cubic, None)?;
             let params = ge_unifac_phase_parameters(names, None)?;
             let mut liquid = |x: &[f64]| Ok(ge_unifac_phase(&params, T.value, P.value, x)?.ln_phi);
-            ge_flash_with(&mut liquid, mixture, T, P, z)
+            ge_flash_with(&mut liquid, &mixture, T, P, z, total_moles, None)
         }
         LiquidModel::Wilson => {
+            let (mixture, _) = crate::databank::mixture_of(names, cubic, None)?;
             let params = ge_wilson_phase_parameters(names, None)?;
             let mut liquid =
-                |x: &[f64]| Ok(ge_wilson_phase(&params, mixture, T.value, P.value, x)?.ln_phi);
-            ge_flash_with(&mut liquid, mixture, T, P, z)
+                |x: &[f64]| Ok(ge_wilson_phase(&params, &mixture, T.value, P.value, x)?.ln_phi);
+            ge_flash_with(&mut liquid, &mixture, T, P, z, total_moles, None)
         }
         LiquidModel::UnifacPsrk => {
+            let (mixture, _) = crate::databank::mixture_of(names, cubic, None)?;
             let components: Vec<String> = names.iter().map(|name| (*name).to_owned()).collect();
             let mut liquid =
                 |x: &[f64]| Ok(ge_unifac_psrk_phase(&components, T.value, P.value, x)?.ln_phi);
-            ge_flash_with(&mut liquid, mixture, T, P, z)
+            ge_flash_with(&mut liquid, &mixture, T, P, z, total_moles, None)
         }
         LiquidModel::VanLaarAcid => {
+            if cubic != crate::Cubic::Srk {
+                return Err(AzothError::invalid_input(
+                    "cubic",
+                    "SystemVanLaarActivitySRK is an SRK vapour model; its tuned nitric acid \
+                     constants and acid interaction fits are SRK parameters",
+                ));
+            }
+            let (mixture, _) =
+                crate::databank::van_laar_carrier_mixture_of(names, T.value, P.value, None)?;
+            let carrier = VanLaarCarrier::new(names, T.value, P.value, z, total_moles)?;
             let params = ge_van_laar_acid_phase_parameters(names, None)?;
             let mut liquid =
                 |x: &[f64]| Ok(ge_van_laar_acid_phase(&params, T.value, P.value, x)?.ln_phi);
-            ge_flash_with(&mut liquid, mixture, T, P, z)
+            ge_flash_with(&mut liquid, &mixture, T, P, z, total_moles, Some(&carrier))
         }
     }
 }
@@ -165,6 +292,8 @@ pub fn ge_flash_with(
     T: ThermodynamicTemperature,
     P: Pressure,
     z: &[f64],
+    total_moles: f64,
+    carrier: Option<&VanLaarCarrier>,
 ) -> Result<GeFlashResult> {
     let spec = &model_gen::GE_FLASH_SPEC;
     let mut warnings = Vec::new();
@@ -206,6 +335,12 @@ pub fn ge_flash_with(
             ),
         ));
     }
+    if !(total_moles.is_finite() && total_moles > 0.0) {
+        return Err(AzothError::invalid_input(
+            "total_moles",
+            format!("is {total_moles}; a phase's amount must be finite and positive"),
+        ));
+    }
 
     let min_t_over_tc = mixture
         .components()
@@ -232,6 +367,13 @@ pub fn ge_flash_with(
     })?;
 
     let mut k = wilson_k(mixture, T, P);
+    if let Some(carrier) = carrier {
+        for (index, initial) in carrier.initial_k.iter().enumerate() {
+            if let Some(value) = initial {
+                k[index] = *value;
+            }
+        }
+    }
     let mut iterations = 0;
     let mut residual = f64::NAN;
 
@@ -269,21 +411,78 @@ pub fn ge_flash_with(
         };
 
         let (beta, _) = rachford_rice(z, &k, bounds, inner.tolerance, inner.max_iterations);
-        let (x, y) = compositions(z, &k, beta);
+        // The class clamps the split away from an exactly-zero phase fraction, so the
+        // damping decision below reads a minority fraction the state can hold.
+        let beta = if carrier.is_some() {
+            beta.clamp(1.0e-12, 1.0 - 1.0e-12)
+        } else {
+            beta
+        };
+        let (mut x, mut y) = compositions(z, &k, beta);
+        // The class's seeds are extreme (`K_CO2 = 1e20`, `K_H2SO4 = 1e-30`), and the
+        // first Rachford-Rice split can leave a composition a few parts in 1e7 from one.
+        // The phase models refuse that residue, so the carrier's compositions are
+        // normalised before they are evaluated - the same step a flash's own
+        // compositions take.
+        if carrier.is_some() {
+            normalise(&mut x);
+            normalise(&mut y);
+        }
 
         // The liquid's coefficients are whichever phase model was resolved, and the
         // vapour's are the cubic's. This pair of lines is the whole of what makes this
         // flash a gamma-phi flash rather than `eos.pt_flash`.
         let ln_phi_liquid = liquid(&x)?;
         let vapour = mixture.phase_state(&reduced, &y, RootSide::Vapour)?;
+        let mut ln_phi_vapour = vapour.ln_phi.clone();
+        if let Some(carrier) = carrier
+            && let Some(co2) = carrier.co2
+            && y[co2] >= 0.80
+        {
+            for (index, value) in carrier.carrier_ln_phi.iter().enumerate() {
+                if let Some(ln_phi) = value {
+                    ln_phi_vapour[index] = *ln_phi;
+                }
+            }
+        }
 
-        let ln_k_new: Vec<f64> = ln_phi_liquid
-            .iter()
-            .zip(&vapour.ln_phi)
-            .map(|(&l, &v)| l - v)
-            .collect();
-        residual = rms_delta(&ln_k_new, &k);
-        k = ln_k_new.iter().map(|value| value.exp()).collect();
+        match carrier {
+            None => {
+                let ln_k_new: Vec<f64> = ln_phi_liquid
+                    .iter()
+                    .zip(&ln_phi_vapour)
+                    .map(|(&l, &v)| l - v)
+                    .collect();
+                residual = rms_delta(&ln_k_new, &k);
+                k = ln_k_new.iter().map(|value| value.exp()).collect();
+            }
+            Some(carrier) => {
+                let damping = if beta.min(1.0 - beta) < 1.0e-4 {
+                    0.05
+                } else {
+                    0.25
+                };
+                let mut deviation = 0.0;
+                let mut next = Vec::with_capacity(n);
+                for index in 0..n {
+                    let mut target = (ln_phi_liquid[index] - ln_phi_vapour[index]).exp();
+                    if Some(index) == carrier.clamp_nitric {
+                        target = target.min(0.45);
+                    }
+                    let old = k[index];
+                    if old.is_finite() && old > 0.0 && target.is_finite() && target > 0.0 {
+                        let ln_old = old.ln();
+                        let ln_new = ln_old + damping * (target.ln() - ln_old);
+                        deviation += (ln_new - ln_old).abs();
+                        next.push(ln_new.exp());
+                    } else {
+                        next.push(target);
+                    }
+                }
+                residual = deviation;
+                k = next;
+            }
+        }
 
         if residual <= algorithm.tolerance {
             break;
@@ -293,7 +492,7 @@ pub fn ge_flash_with(
     // Classify what the loop settled on. Re-evaluated once more at the converged
     // `K`, so the returned `beta`, `x`, `y` and `K` are one consistent state rather
     // than one state and its predecessor's vapour fraction.
-    let (beta, x, y, phase) = match settled {
+    let (mut beta, mut x, mut y, mut phase) = match settled {
         // The trivial solution is stated *exactly* - `x = y = z` and `K = 1` -
         // rather than as the last iterate that approached it. That iterate is a
         // function of where the bisection stopped on an identically-zero function
@@ -328,7 +527,11 @@ pub fn ge_flash_with(
                     tolerance: algorithm.tolerance,
                 })?;
                 let (beta, _) = rachford_rice(z, &k, bounds, inner.tolerance, inner.max_iterations);
-                let (x, y) = compositions(z, &k, beta);
+                let (mut x, mut y) = compositions(z, &k, beta);
+                if carrier.is_some() {
+                    normalise(&mut x);
+                    normalise(&mut y);
+                }
                 let phase = match beta {
                     value if value < 0.0 => Phase::AllLiquid,
                     value if value > 1.0 => Phase::AllVapour,
@@ -342,12 +545,52 @@ pub fn ge_flash_with(
         }
     };
 
+    // `SystemVanLaarActivitySRK.finishGammaPhiFlash` collapses a numerical trace phase
+    // before it tests the fugacity consistency: a phase holding at most `1e-5` of the
+    // feed, at most `5` moles of water and acid, and at most `1e-5` moles of sulfuric
+    // acid is not a phase. The collapse is to the other phase at the overall feed.
+    if phase == Phase::TwoPhase
+        && let Some(carrier) = carrier
+        && let Some(split) = beta
+        && split.min(1.0 - split) <= 1.0e-5
+    {
+        let small = if split <= 0.5 { &x } else { &y };
+        let small_moles = split.min(1.0 - split) * carrier.total_moles;
+        let acid_water: f64 = [carrier.water, carrier.nitric, carrier.sulfuric]
+            .into_iter()
+            .flatten()
+            .map(|index| small[index] * small_moles)
+            .sum();
+        let sulfuric = carrier
+            .sulfuric
+            .map(|index| small[index] * small_moles)
+            .unwrap_or(0.0);
+        if acid_water <= 5.0 && sulfuric <= 1.0e-5 {
+            beta = None;
+            x = z.to_vec();
+            y = z.to_vec();
+            phase = Phase::AllVapour;
+            k = vec![1.0; n];
+        }
+    }
+
     // The one state the result reports, evaluated at the compositions actually
     // returned rather than at the last iterate's. A feed refused by the bracket
     // before its first evaluation reaches this with `x = y = z`, which is the
     // single-phase answer it was classified as.
     let ln_phi_liquid = liquid(&x)?;
     let vapour = mixture.phase_state(&reduced, &y, RootSide::Vapour)?;
+    let mut ln_phi_vapour = vapour.ln_phi.clone();
+    if let Some(carrier) = carrier
+        && let Some(co2) = carrier.co2
+        && y[co2] >= 0.80
+    {
+        for (index, value) in carrier.carrier_ln_phi.iter().enumerate() {
+            if let Some(ln_phi) = value {
+                ln_phi_vapour[index] = *ln_phi;
+            }
+        }
+    }
 
     Ok(GeFlashResult {
         vapour_fraction: beta,
@@ -355,7 +598,7 @@ pub fn ge_flash_with(
         y,
         k,
         ln_phi_liquid,
-        ln_phi_vapour: vapour.ln_phi,
+        ln_phi_vapour,
         z_vapour: vapour.z,
         min_t_over_tc,
         phase,

@@ -19,6 +19,7 @@ fn call(case: &TestCase) -> azoth_eos::GeFlashResult {
         kelvins(common::input(case, "T")),
         pascals(common::input(case, "P")),
         case.vector("z").expect("z"),
+        common::input(case, "total_moles"),
     )
     .unwrap_or_else(|e| panic!("case `{}` should compute but failed: {e}", case.id))
 }
@@ -99,17 +100,13 @@ fn the_uncovered_carrier_gas_is_a_vapour_by_construction() {
     );
 }
 
-/// **The gap to NeqSim is real and bounded, and this is what says so.** The untuned loop
-/// reproduces the acid fluid's liquid to `2.0e-5` worst and its vapour to `3.8e-3` worst on
-/// the two species the system tunes - and *not* to the `1e-10` the loop converges its
-/// K-values to,
-/// because the system it is compared against overrides three hooks this model does not
-/// carry: a fitted vapour fugacity coefficient for an activity component in a CO2-rich
-/// vapour, a `0.45` cap on nitric acid's K, and a `0.25` (or `0.05`) damping of the update.
-/// If this ever closes to the loop's own tolerance, one of those has been ported and the
-/// case's reason has been superseded - and this test is what would say so.
+/// **The three hooks close the gap, and this is what says so.** The case's `1e-2`
+/// tolerance is a *relative* one, and its worst entry is sulfuric acid at `2.6e-15`:
+/// pinning that relative difference measures the magnitude, not the disagreement. The
+/// tuned loop reproduces every vapour entry to `1e-13` absolute, which is the loop's own
+/// convergence; the old gap test asserted the opposite and is superseded.
 #[test]
-fn the_untuned_loop_is_close_but_not_equal_to_the_tuned_system() {
+fn the_tuned_loop_reproduces_the_captured_vapour() {
     let spec = azoth_eos::model_gen::model(MODEL_ID).expect("the model is in its table");
     let case = spec
         .cases
@@ -122,15 +119,17 @@ fn the_untuned_loop_is_close_but_not_equal_to_the_tuned_system() {
         .y
         .iter()
         .zip(expected)
-        .map(|(got, want)| (got - want).abs() / want.abs().max(f64::MIN_POSITIVE))
+        .map(|(got, want)| (got - want).abs())
         .fold(0.0_f64, f64::max);
     assert!(
-        worst > 1.0e-4,
-        "the tuned system's three hooks still account for {worst:.3e} of the difference"
+        worst < 1.0e-12,
+        "the tuned loop's vapour differs from the capture by {worst:.3e} at most"
     );
+    assert_eq!(result.phase, azoth_eos::Phase::TwoPhase);
     assert!(
-        worst < 1.0e-2,
-        "and the untuned loop is still close: {worst:.3e}"
+        result.iterations <= 500,
+        "the carrier's iteration cap is 500, not {}",
+        result.iterations
     );
 }
 
@@ -144,7 +143,8 @@ fn an_unknown_liquid_is_refused() {
             "uniquac",
             kelvins(273.15),
             pascals(1.0e5),
-            &[0.5, 0.5]
+            &[0.5, 0.5],
+            1.0
         )
         .is_err(),
         "NeqSim has no UNIQUAC system, so this is not a liquid the route reaches"

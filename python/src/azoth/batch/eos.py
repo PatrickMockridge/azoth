@@ -4,11 +4,11 @@ Same arrangement as :mod:`azoth.batch.hydraulics` and :mod:`azoth.batch.thermal`
 plain numbers in the spec's canonical units in, SI base magnitudes out, and a loop
 over the scalar reference rather than a second implementation of it.
 
-The one difference here is that there is nothing to convert. Every quantity in this
-namespace is dimensionless by construction - the reduced variables and
-constitutive coefficients an equation of state is written in - so the batch path
-and the scalar path carry exactly the same numbers, and this module has no unit
-handling to get wrong.
+Most quantities in this namespace are dimensionless by construction - the reduced
+variables and constitutive coefficients an equation of state is written in - so their
+batch and scalar paths carry exactly the same numbers. The CO2 density and `kij`
+calculations are the exception: they take and return dimensional quantities, and the
+extension converts them at the boundary like `hydraulics`.
 """
 
 from __future__ import annotations
@@ -37,6 +37,10 @@ __all__ = [
     "ChuehPrausnitzBipBatch",
     "ChungConductivityBatch",
     "ChungViscosityBatch",
+    "Co2NitricAcidKijBatch",
+    "Co2NitricAcidKijFromDensityBatch",
+    "Co2SrkDensityBatch",
+    "Co2SulfuricAcidKijBatch",
     "Co2WaterDiffusivityBatch",
     "CoolingWaterTransportBatch",
     "CostaldMolarVolumeBatch",
@@ -98,6 +102,10 @@ __all__ = [
     "chueh_prausnitz_bip",
     "chung_conductivity",
     "chung_viscosity",
+    "co2_nitric_acid_kij",
+    "co2_nitric_acid_kij_from_density",
+    "co2_srk_density",
+    "co2_sulfuric_acid_kij",
     "co2_water_diffusivity",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
@@ -169,6 +177,10 @@ _PR_DEPARTURE = "eos.pr_departure"
 _VDW1F_MIX_BINARY = "eos.vdw1f_mix_binary"
 _CHUNG_CONDUCTIVITY = "eos.chung_conductivity"
 _CO2_WATER_DIFFUSIVITY = "eos.co2_water_diffusivity"
+_CO2_NITRIC_ACID_KIJ = "eos.co2_nitric_acid_kij"
+_CO2_NITRIC_ACID_KIJ_FROM_DENSITY = "eos.co2_nitric_acid_kij_from_density"
+_CO2_SRK_DENSITY = "eos.co2_srk_density"
+_CO2_SULFURIC_ACID_KIJ = "eos.co2_sulfuric_acid_kij"
 _PARACHOR_SURFACE_TENSION = "eos.parachor_surface_tension"
 _FIROZABADI_RAMLEY_INTERFACE_TENSION = "eos.firozabadi_ramley_interface_tension"
 _CHUNG_VISCOSITY = "eos.chung_viscosity"
@@ -1566,6 +1578,140 @@ def co2_water_diffusivity(*, T: Sequence[float]) -> Co2WaterDiffusivityBatch:
         _CO2_WATER_DIFFUSIVITY,
         {"T": sequence(T, "T")},
         _build_co2_water_diffusivity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class Co2SrkDensityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.co2_srk_density`."""
+
+    #: The stable-root density per element, in kg/m**3.
+    density_kg_per_m3: array[float]
+    #: The compressibility factor per element. Dimensionless.
+    z_factor: array[float]
+    #: The shifted molar volume per element, in m**3/mol.
+    molar_volume: array[float]
+
+
+def _build_co2_srk_density(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> Co2SrkDensityBatch:
+    return Co2SrkDensityBatch(
+        warnings=warnings,
+        units=units,
+        density_kg_per_m3=columns["density_kg_per_m3"],  # type: ignore[arg-type]
+        z_factor=columns["z_factor"],  # type: ignore[arg-type]
+        molar_volume=columns["molar_volume"],  # type: ignore[arg-type]
+    )
+
+
+def co2_srk_density(*, T: Sequence[float], P: Sequence[float]) -> Co2SrkDensityBatch:
+    """Pure CO2's stable SRK density, over arrays."""
+    result: Co2SrkDensityBatch = run(
+        _CO2_SRK_DENSITY,
+        {"T": sequence(T, "T"), "P": sequence(P, "P")},
+        _build_co2_srk_density,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class Co2NitricAcidKijFromDensityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.co2_nitric_acid_kij_from_density`."""
+
+    #: The fitted interaction parameter per element. Dimensionless.
+    kij: array[float]
+    #: The density after the fit's clamp per element, in kg/m**3.
+    clamped_density: array[float]
+
+
+def _build_co2_nitric_acid_kij_from_density(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> Co2NitricAcidKijFromDensityBatch:
+    return Co2NitricAcidKijFromDensityBatch(
+        warnings=warnings,
+        units=units,
+        kij=columns["kij"],  # type: ignore[arg-type]
+        clamped_density=columns["clamped_density"],  # type: ignore[arg-type]
+    )
+
+
+def co2_nitric_acid_kij_from_density(
+    *, density_kg_per_m3: Sequence[float]
+) -> Co2NitricAcidKijFromDensityBatch:
+    """The fitted CO2-HNO3 parameter from a density, over arrays."""
+    result: Co2NitricAcidKijFromDensityBatch = run(
+        _CO2_NITRIC_ACID_KIJ_FROM_DENSITY,
+        {"density_kg_per_m3": sequence(density_kg_per_m3, "density_kg_per_m3")},
+        _build_co2_nitric_acid_kij_from_density,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class Co2SulfuricAcidKijBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.co2_sulfuric_acid_kij`."""
+
+    #: The fitted interaction parameter per element. Dimensionless.
+    kij: array[float]
+
+
+def _build_co2_sulfuric_acid_kij(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> Co2SulfuricAcidKijBatch:
+    return Co2SulfuricAcidKijBatch(
+        warnings=warnings,
+        units=units,
+        kij=columns["kij"],  # type: ignore[arg-type]
+    )
+
+
+def co2_sulfuric_acid_kij(*, T: Sequence[float]) -> Co2SulfuricAcidKijBatch:
+    """The fitted CO2-H2SO4 parameter, over arrays."""
+    result: Co2SulfuricAcidKijBatch = run(
+        _CO2_SULFURIC_ACID_KIJ,
+        {"T": sequence(T, "T")},
+        _build_co2_sulfuric_acid_kij,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class Co2NitricAcidKijBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.co2_nitric_acid_kij`."""
+
+    #: The fitted interaction parameter per element. Dimensionless.
+    kij: array[float]
+    #: The pure-CO2 density the fit read per element, in kg/m**3.
+    density_kg_per_m3: array[float]
+
+
+def _build_co2_nitric_acid_kij(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> Co2NitricAcidKijBatch:
+    return Co2NitricAcidKijBatch(
+        warnings=warnings,
+        units=units,
+        kij=columns["kij"],  # type: ignore[arg-type]
+        density_kg_per_m3=columns["density_kg_per_m3"],  # type: ignore[arg-type]
+    )
+
+
+def co2_nitric_acid_kij(*, T: Sequence[float], P: Sequence[float]) -> Co2NitricAcidKijBatch:
+    """The fitted CO2-HNO3 parameter at a state, over arrays."""
+    result: Co2NitricAcidKijBatch = run(
+        _CO2_NITRIC_ACID_KIJ,
+        {"T": sequence(T, "T"), "P": sequence(P, "P")},
+        _build_co2_nitric_acid_kij,
     )
     return result
 

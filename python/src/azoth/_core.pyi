@@ -3064,6 +3064,13 @@ class WhitsonGammaSplitResult:
     warnings: list[Warning]
 
 @final
+class AcidSolubilityInCo2PpmResult:
+    ppm: float
+    liquid_fugacity: Qty
+    carrier_fugacity_coefficient: float
+    warnings: list[Warning]
+
+@final
 class AmmoniaPhaseResult:
     z_factor: float
     u: Qty
@@ -3276,6 +3283,18 @@ class Co2BrinePhaseEquilibriumResult:
     warnings: list[Warning]
 
 @final
+class Co2NitricAcidKijResult:
+    kij: float
+    density_kg_per_m3: Qty
+    warnings: list[Warning]
+
+@final
+class Co2NitricAcidKijFromDensityResult:
+    kij: float
+    clamped_density: Qty
+    warnings: list[Warning]
+
+@final
 class Co2PhaseResult:
     z_factor: float
     u: Qty
@@ -3287,8 +3306,27 @@ class Co2PhaseResult:
     warnings: list[Warning]
 
 @final
+class Co2SrkDensityResult:
+    density_kg_per_m3: Qty
+    z_factor: float
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
+class Co2SulfuricAcidKijResult:
+    kij: float
+    warnings: list[Warning]
+
+@final
 class Co2WaterDiffusivityResult:
     d: Qty
+    warnings: list[Warning]
+
+@final
+class ComponentSolubilityInCo2PpmResult:
+    ppm: float
+    liquid_fugacity: Qty
+    carrier_fugacity_coefficient: float
     warnings: list[Warning]
 
 @final
@@ -3316,6 +3354,24 @@ class CriticalPointResult:
     z_c: float
     iterations: int
     residual: float
+    warnings: list[Warning]
+
+@final
+class CspPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    residual_helmholtz: float
+    f_scale: float
+    h_scale: float
+    reference_temperature: Qty
+    reference_pressure: Qty
+    reference_molar_volume: Qty
+    component_f_scale: list[float]
+    component_h_scale: list[float]
     warnings: list[Warning]
 
 @final
@@ -4131,6 +4187,16 @@ class PsFlashResult:
     z_vapour: float
     iterations: int
     residual: Qty
+    warnings: list[Warning]
+
+@final
+class PsrkPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
     warnings: list[Warning]
 
 @final
@@ -8111,6 +8177,13 @@ def whitson_gamma_split(
     density_model: str | None = None,
     auto_estimate_shape: bool | None = None,
 ) -> WhitsonGammaSplitResult: ...
+def acid_solubility_in_co2_ppm(
+    acid: str,
+    acid_weight_percent: float,
+    water_weight_percent: float,
+    T: float,
+    P: float,
+) -> AcidSolubilityInCo2PpmResult: ...
 def ammonia_phase(T: float, P: float) -> AmmoniaPhaseResult: ...
 def antoine_vapor_pressure(
     A: float,
@@ -8328,8 +8401,22 @@ def co2_brine_phase_equilibrium(
     P: float,
     moles: list[float],
 ) -> Co2BrinePhaseEquilibriumResult: ...
+def co2_nitric_acid_kij(T: float, P: float) -> Co2NitricAcidKijResult: ...
+def co2_nitric_acid_kij_from_density(
+    density_kg_per_m3: float,
+) -> Co2NitricAcidKijFromDensityResult: ...
 def co2_phase(T: float, P: float) -> Co2PhaseResult: ...
+def co2_srk_density(T: float, P: float) -> Co2SrkDensityResult: ...
+def co2_sulfuric_acid_kij(T: float) -> Co2SulfuricAcidKijResult: ...
 def co2_water_diffusivity(T: float) -> Co2WaterDiffusivityResult: ...
+def component_solubility_in_co2_ppm(
+    component: str,
+    source_acid: str,
+    acid_weight_percent: float,
+    water_weight_percent: float,
+    T: float,
+    P: float,
+) -> ComponentSolubilityInCo2PpmResult: ...
 def cooling_water_transport(T: float, P: float, salinity: float) -> CoolingWaterTransportResult: ...
 def costald_molar_volume(
     omega: float,
@@ -8355,6 +8442,13 @@ def critical_point(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> CriticalPointResult: ...
+def csp_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> CspPhaseResult: ...
 def de_waard_milliams_corrosion(
     temperature: float,
     co2_partial_pressure: float,
@@ -8557,6 +8651,7 @@ def ge_flash(
     T: float,
     P: float,
     z: list[float],
+    total_moles: float,
     cubic: str,
 ) -> GeFlashResult: ...
 def ge_nrtl_flash(
@@ -9184,6 +9279,13 @@ def ps_flash(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PsFlashResult: ...
+def psrk_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PsrkPhaseResult: ...
 def pt_flash(
     Tc: list[float],
     Pc: list[float],

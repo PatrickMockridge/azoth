@@ -1,0 +1,60 @@
+id = "eos.co2_sulfuric_acid_kij"
+name = "CO2-H2SO4 interaction parameter"
+summary = "The fitted CO2-H2SO4 SRK interaction parameter, linear in degrees Celsius."
+equation = "kij = 0.13751412 - 0.00181899 (T_C - 47.5)"
+latex = '''k_{ij} = 0.13751412 - 0.00181899\,\left(T_{C} - 47.5\right)'''
+assumptions = [
+    "the fit is linear in degrees Celsius anchored at 47.5 C, which is the temperature its two constants were fitted around.",
+]
+references = [
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`carbonDioxideSulfuricAcidKij`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the values over the solubility states.",
+]
+[source]
+standard = "NeqSim master `SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij`"
+edition = "The fitted line in degrees Celsius."
+
+[source.neqsim]
+class = "SystemVanLaarActivitySRK"
+members = ["SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[outputs]
+[outputs.kij]
+unit = "dimensionless"
+description = "the fitted CO2-H2SO4 interaction parameter"
+[worked_example]
+source = "derived from the equation above"
+derivation = "T = 298.15 K is 25 C:\n\n  0.13751412 - 0.00181899*(25 - 47.5) = 0.13751412 + 0.040927275 = 0.178441395"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 298.15
+[worked_example.expected]
+kij = 0.178441395
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij"
+
+[implementations]
+python = "azoth.eos.co2_sulfuric_acid_kij"
+rust = "azoth_eos::co2_sulfuric_acid_kij"
+[[tests]]
+id = "at_25c"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "at_48c"
+type = "reference"
+status = "active"
+source = "The same line at 321.15 K, from `validation/neqsim/captures/van_laar_carrier_probe.tsv`."
+tolerance = 1e-12
+[tests.inputs]
+T = 321.15
+[tests.expected]
+kij = 0.136604625

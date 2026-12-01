@@ -595,22 +595,30 @@ unit = "kg/m3"
 reason = "not-ported: the standard-density convention; NeqSim's `physicalproperties/`"
 [[upstreams.files.columns]]
 name = "MC1"
-disposition = "vendored"
+disposition = "used"
 as = "mc1"
 unit = "dimensionless"
-reason = "unreachable-upstream: the Mathias-Copeman alpha; NeqSim's `SystemPrMathiasCopeman` and `SystemSrkMathiasCopeman` are the only classes that mention it and neither is constructed anywhere in the checkout, and `mcpr1` appears in no source file at all."
+reason = """\
+    used: `Entry::mc`, the Mathias-Copeman triple, read by `AttractiveTermMatCop` through \
+    `ComponentEos.selectAttractiveTerm` case 4, which `SystemPsrkEos` selects with \
+    `attractiveTermNumber = 4`, and by `eos.psrk_phase`. **The earlier \
+    `unreachable-upstream` reason was wrong**: it named only `SystemPrMathiasCopeman` and \
+    `SystemSrkMathiasCopeman` and missed the system that selects term 4. The probe shows \
+    methane's `0.5857` surviving the constructor's `|MC1| < 1e-12` fallback."""
 [[upstreams.files.columns]]
 name = "MC2"
-disposition = "vendored"
+disposition = "used"
 as = "mc2"
 unit = "dimensionless"
-reason = "unreachable-upstream: the Mathias-Copeman alpha; NeqSim's `SystemPrMathiasCopeman` and `SystemSrkMathiasCopeman` are the only classes that mention it and neither is constructed anywhere in the checkout, and `mcpr1` appears in no source file at all."
+reason = """\
+    used: `Entry::mc`, the second coefficient of the Mathias-Copeman triple; see `MC1`."""
 [[upstreams.files.columns]]
 name = "MC3"
-disposition = "vendored"
+disposition = "used"
 as = "mc3"
 unit = "dimensionless"
-reason = "unreachable-upstream: the Mathias-Copeman alpha; NeqSim's `SystemPrMathiasCopeman` and `SystemSrkMathiasCopeman` are the only classes that mention it and neither is constructed anywhere in the checkout, and `mcpr1` appears in no source file at all."
+reason = """\
+    used: `Entry::mc`, the third coefficient of the Mathias-Copeman triple; see `MC1`."""
 [[upstreams.files.columns]]
 name = "MC1Solid"
 disposition = "dropped"

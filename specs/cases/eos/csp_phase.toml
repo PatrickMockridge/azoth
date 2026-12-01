@@ -1,0 +1,76 @@
+model = "eos.csp_phase"
+[[cases]]
+id = "rich_gas_240k_50bar_gas"
+tolerance = 1e-09
+source = "`SystemCSPsrkEos` at 240 K and 50 bar, forced gas, from `validation/neqsim/captures/phase_csp_srk_eos_probe.tsv`. The caloric getters, `F` and the mixture scales are extensive in the phase's 101.74 mol, so they are divided by it; the component scales, `ln phi`, `Z` and `f_scale`/`h_scale` are already intensive."
+[cases.inputs]
+components = ["nitrogen", "methane", "ethane", "propane"]
+T = 240.0
+P = 5000000.0
+x = [0.011499901710241792, 0.925299783762532, 0.05238844112443484, 0.01081187340279143]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7763733012227019
+ln_phi = [0.03901628038490064, -0.18666251984433802, -0.6257767686626063, -0.9845614277644318]
+h_res = -1512.1512685114474
+s_res = -4.517390489530068
+cp_res = 17.59497719400434
+molar_volume = 0.00030984606664646587
+residual_helmholtz = -0.24396958064525187
+f_scale = 1.041133658159514
+h_scale = 1.0375618460140608
+reference_temperature = 230.51795330895845
+reference_pressure = 4982846.524471375
+reference_molar_volume = 0.0002986290097662929
+component_f_scale = [0.6007064312318918, 1.0000775333397711, 1.644649664081095, 2.09893650768124]
+component_h_scale = [0.8965690304255757, 1.0, 1.5124451706766269, 2.1011124437874464]
+[[cases]]
+id = "rich_gas_158k_5_662bar_gas"
+tolerance = 1e-09
+source = "The same fluid at 158 K and 5.662 bar, the state of NeqSim's own `TestCSPsrk`, from the same capture."
+[cases.inputs]
+components = ["nitrogen", "methane", "ethane", "propane"]
+T = 158.0
+P = 566200.0
+x = [0.011499901710241792, 0.925299783762532, 0.05238844112443484, 0.01081187340279143]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9155407464447519
+ln_phi = [-0.003772927658491083, -0.07457325406205677, -0.22625918177488014, -0.35191439099205746]
+h_res = -329.59289158378687
+s_res = -1.3968532565273826
+cp_res = 4.828221493276208
+molar_volume = 0.002124217867002216
+residual_helmholtz = -0.08667018552202581
+f_scale = 1.0443002025718862
+h_scale = 1.0375618460140608
+reference_temperature = 151.2974905212889
+reference_pressure = 562546.5893488822
+reference_molar_volume = 0.002047316866134483
+component_f_scale = [0.6072152086317429, 1.0000428727386128, 1.6889164729605857, 2.1733636137014463]
+component_h_scale = [0.8965690304255757, 1.0, 1.5124451706766269, 2.1011124437874464]
+[[cases]]
+id = "pure_methane_maps_onto_itself"
+tolerance = 1e-10
+source = "Pure methane at 240 K and 50 bar, from the same capture: both scales are exactly one, the reference temperature and molar volume are the phase's own, and `F` is the reference's. NeqSim's own test asserts the same identity."
+[cases.inputs]
+components = ["methane"]
+T = 240.0
+P = 5000000.0
+x = [1.0]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8096014687164307
+ln_phi = [-0.18847598484482062]
+h_res = -1301.7058688458146
+s_res = -3.8705868800226195
+cp_res = 13.82011348782548
+molar_volume = 0.0003231072349318608
+residual_helmholtz = -0.20762017397075141
+f_scale = 1.0
+h_scale = 1.0
+reference_temperature = 240.0
+reference_pressure = 5000000.0
+reference_molar_volume = 0.0003231072349318608
+component_f_scale = [1.0]
+component_h_scale = [1.0]
