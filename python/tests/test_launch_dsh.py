@@ -1570,6 +1570,23 @@ def test_study_presets_carry_names_and_descriptions() -> None:
             assert row["config"].get("description"), row["config"]["id"]
 
 
+def test_the_ui_row_carries_the_provider_table() -> None:
+    config = _real_config()
+    args, _ = _args(ROOT, "--flowsheet", "case.toml")
+    rows = launch_dsh.build_overlay(args, _toolchain(ROOT), config)
+    ui = next(
+        item for row in rows for item in row.get("insert", []) if item.get("id") == "azoth-ui"
+    )
+    assert ui["config"]["providers"] == launch_dsh._browser_providers(config)
+    assert [item["id"] for item in ui["config"]["providers"]] == [
+        "deepseek-official",
+        "openai",
+        "anthropic",
+        "moonshotai",
+        "minimax",
+    ]
+
+
 def test_the_ui_manifest_condition_covers_studies() -> None:
     manifest = tomllib.loads(
         (ROOT / "agents" / "deepseek" / "plugins.toml").read_text(encoding="utf-8")

@@ -209,6 +209,60 @@ const STYLES = `
   color: var(--dsw-alias-label-secondary);
   font-size: 12px;
 }
+.azoth-signin {
+  max-width: 560px;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+}
+.azoth-signin-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.azoth-signin-providers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.azoth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+.azoth-field-label {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+.azoth-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+}
+.azoth-input:focus {
+  outline: none;
+  border-color: var(--dsw-alias-state-business-primary);
+}
+.azoth-input::placeholder {
+  color: var(--dsw-alias-label-dimmed);
+}
+.azoth-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
 .azoth-button {
   box-sizing: border-box;
   display: inline-flex;
@@ -236,6 +290,13 @@ const STYLES = `
 .azoth-button-outline:hover:not(:disabled) {
   background: var(--dsw-alias-interactive-bg-hover-solid);
 }
+.azoth-button-primary {
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
+}
+.azoth-button-primary:hover:not(:disabled) {
+  background: var(--dsw-alias-button-primary-hover);
+}
 .azoth-button-outline.azoth-mode-button[aria-pressed="true"] {
   border-color: var(--dsw-alias-state-business-primary);
   background: var(--dsw-alias-state-business-tertiary);
@@ -262,6 +323,8 @@ function installStyles() {
 
 const EMPTY_STATE = { status: 'idle', routable: null, groups: [] }
 const LOADING_ROSTER = { status: 'loading', rows: [] }
+
+const LEGAL_API_KEY = /^[\x21-\x7E]+$/
 
 const CHECKING_REASON = 'Checking model providers…'
 const NO_KEY_REASON =
@@ -455,6 +518,138 @@ function defaultSelection(state) {
   return { provider: group.id, model: model.id }
 }
 
+function directoryEntry(directory, provider) {
+  const rows = Array.isArray(directory) ? directory : []
+  return (
+    rows.find((entry) => entry && entry.provider === provider.id && entry.settingsNs === provider.ns) ||
+    rows.find((entry) => entry && entry.provider === provider.id)
+  )
+}
+
+function signInOps(provider, entry) {
+  const ops = []
+  if (entry && entry.defaultBaseURL) {
+    ops.push({ op: 'set', path: [...provider.path, 'baseURL'], value: entry.defaultBaseURL })
+  }
+  if (provider.ns === 'llm-pi-ai') {
+    if (provider.label) {
+      ops.push({ op: 'set', path: [...provider.path, 'displayName'], value: provider.label })
+    }
+    ops.push({ op: 'set', path: [...provider.path, 'apiKeyEnv'], value: provider.ref })
+  }
+  return ops
+}
+
+async function saveProvider(remote, provider, entry, key) {
+  const value = String(key || '').trim()
+  if (value.length === 0) return 'Enter the provider API key.'
+  if (!LEGAL_API_KEY.test(value)) return 'The API key contains characters DSH cannot store.'
+  try {
+    const ops = signInOps(provider, entry)
+    if (ops.length > 0) {
+      const written = await remote.settings.mutate(provider.ns, ops, undefined)
+      if (!written || written.ok !== true) {
+        return (written && written.error && written.error.message) || 'The provider could not be saved.'
+      }
+    }
+    const stored = await remote.credentials.set(provider.ref, value)
+    if (!stored || stored.ok !== true) {
+      return (stored && stored.error && stored.error.message) || 'The key could not be stored.'
+    }
+    return undefined
+  } catch (failure) {
+    return failure && failure.message ? String(failure.message) : 'The provider could not be saved.'
+  }
+}
+
+function AzothSignInView({
+  providers,
+  provider,
+  keyValue,
+  busy,
+  error,
+  onProvider,
+  onKey,
+  onSubmit,
+  onLater,
+}) {
+  return React.createElement(
+    'div',
+    { className: 'azoth-signin' },
+    React.createElement('h3', { className: 'azoth-signin-title' }, 'Connect a model provider'),
+    React.createElement(
+      'p',
+      { className: 'azoth-muted' },
+      'Choose a provider and save its API key. Endpoints come from the provider ' +
+        'adapters; model lists and later changes live in Settings → Models.',
+    ),
+    React.createElement(
+      'div',
+      { className: 'azoth-signin-providers', role: 'group', 'aria-label': 'Provider' },
+      providers.map((item) =>
+        React.createElement(
+          'button',
+          {
+            key: item.id,
+            type: 'button',
+            className: 'azoth-button azoth-button-outline azoth-mode-button',
+            'aria-pressed': item.id === provider.id,
+            disabled: busy,
+            onClick: () => onProvider(item.id),
+          },
+          item.label,
+        ),
+      ),
+    ),
+    React.createElement(
+      'form',
+      { onSubmit },
+      React.createElement(
+        'div',
+        { className: 'azoth-field' },
+        React.createElement(
+          'label',
+          { className: 'azoth-field-label', htmlFor: 'azoth-signin-key' },
+          `${provider.label} API key`,
+        ),
+        React.createElement('input', {
+          id: 'azoth-signin-key',
+          className: 'azoth-input',
+          type: 'password',
+          autoComplete: 'new-password',
+          'data-modal-autofocus': true,
+          value: keyValue,
+          disabled: busy,
+          placeholder: 'Paste your API key',
+          onChange: (event) => onKey(event.target.value),
+        }),
+      ),
+      error === undefined
+        ? undefined
+        : React.createElement('p', { className: 'azoth-error', role: 'alert' }, error),
+      React.createElement(
+        'div',
+        { className: 'azoth-actions' },
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            className: 'azoth-button azoth-button-outline',
+            disabled: busy,
+            onClick: onLater,
+          },
+          'Configure later',
+        ),
+        React.createElement(
+          'button',
+          { type: 'submit', className: 'azoth-button azoth-button-primary', disabled: busy },
+          busy ? 'Connecting…' : `Connect ${provider.label}`,
+        ),
+      ),
+    ),
+  )
+}
+
 function AzothHero({ hero, children }) {
   if (!hero) return children
   return React.createElement(
@@ -626,6 +821,9 @@ window.__ModuleLoader__.load({
       inject: ['slots', 'modelDirectories', 'conversation', 'sessions'],
       apply(ctx) {
         installStyles()
+        const providerConfig = Array.isArray(globalThis.__AZOTH_PROVIDERS__)
+          ? globalThis.__AZOTH_PROVIDERS__
+          : []
 
         function useStore(store) {
           return React.useSyncExternalStore(
@@ -744,6 +942,85 @@ window.__ModuleLoader__.load({
         }
         StudioDock.displayName = 'AzothStudio'
 
+        function ProviderSignIn(props, services) {
+          const [providerId, setProviderId] = React.useState(
+            providerConfig.length > 0 ? providerConfig[0].id : undefined,
+          )
+          const [keyValue, setKeyValue] = React.useState('')
+          const [busy, setBusy] = React.useState(false)
+          const [error, setError] = React.useState(undefined)
+          const [directory, setDirectory] = React.useState([])
+          React.useEffect(() => {
+            let live = true
+            services.remote.llm
+              .listConfigurableProviders()
+              .then((result) => {
+                if (live && result && result.ok) setDirectory(result.value)
+              })
+              .catch(() => {})
+            return () => {
+              live = false
+            }
+          }, [services.remote])
+          const provider =
+            providerConfig.find((item) => item.id === providerId) || providerConfig[0]
+          if (!provider) {
+            return React.createElement(
+              'div',
+              { className: 'azoth-signin' },
+              React.createElement(
+                'p',
+                { className: 'azoth-muted' },
+                'No provider catalogue was supplied. Configure the provider in DSH Settings → Models.',
+              ),
+              React.createElement(
+                'div',
+                { className: 'azoth-actions' },
+                React.createElement(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'azoth-button azoth-button-outline',
+                    onClick: props.complete,
+                  },
+                  'Close',
+                ),
+              ),
+            )
+          }
+          const onSubmit = (event) => {
+            event.preventDefault()
+            setBusy(true)
+            setError(undefined)
+            void saveProvider(
+              services.remote,
+              provider,
+              directoryEntry(directory, provider),
+              keyValue,
+            ).then((failure) => {
+              setBusy(false)
+              if (failure) {
+                setError(failure)
+                return
+              }
+              setKeyValue('')
+              props.complete()
+            })
+          }
+          return React.createElement(AzothSignInView, {
+            providers: providerConfig,
+            provider,
+            keyValue,
+            busy,
+            error,
+            onProvider: setProviderId,
+            onKey: setKeyValue,
+            onSubmit,
+            onLater: props.complete,
+          })
+        }
+        ProviderSignIn.displayName = 'AzothProviderSignIn'
+
         ctx.slots.inject('conversation.input.dock', () =>
           ctx.slots.register(
             { name: 'conversation.input.dock', id: 'azoth-key-gate', order: 1000 },
@@ -780,6 +1057,19 @@ window.__ModuleLoader__.load({
             ),
           )
         })
+        ctx.inject(['remote.llm', 'remote.settings', 'remote.credentials'], (scoped) => {
+          scoped.slots.inject('settings.models.sign-in', () =>
+            scoped.slots.register(
+              {
+                name: 'settings.models.sign-in',
+                id: 'azoth-provider-sign-in',
+                order: -100,
+                label: 'Azoth provider sign-in',
+              },
+              (props) => ProviderSignIn(props, scoped),
+            ),
+          )
+        })
 
         return {
           gateReason,
@@ -797,6 +1087,10 @@ window.__ModuleLoader__.load({
           modeName,
           defaultModeRow,
           chooseMode,
+          directoryEntry,
+          signInOps,
+          saveProvider,
+          AzothSignInView,
           AzothHero,
           AzothStarters,
           AzothStudioView,

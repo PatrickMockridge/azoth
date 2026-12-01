@@ -1597,6 +1597,25 @@ def _presets(
     return rows
 
 
+def _browser_providers(config: dict[str, Any]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for key, meta in (config.get("providers") or {}).items():
+        if not isinstance(meta, dict) or not meta.get("provider"):
+            continue
+        rows.append(
+            {
+                "id": str(meta["provider"]),
+                "label": str(meta.get("label", key)),
+                "ns": str(meta.get("settings_ns", meta.get("route", ""))),
+                "path": [str(part) for part in meta.get("settings_path", [])],
+                "ref": str(meta.get("api_key_env", "")),
+                "defaultModel": str(meta.get("default_model", "")),
+                "models": [str(model) for model in meta.get("models", [])],
+            }
+        )
+    return rows
+
+
 def build_overlay(
     args: argparse.Namespace, tc: Toolchain, config: dict[str, Any]
 ) -> list[dict[str, Any]]:
@@ -1627,7 +1646,13 @@ def build_overlay(
         )
     ui = tc.root / "agents" / "deepseek" / "ui" / "index.js"
     if args.persona == "engineer" and mode == "web" and ui.is_file():
-        inserts.append({"id": "azoth-ui", "name": str(ui), "config": {}})
+        inserts.append(
+            {
+                "id": "azoth-ui",
+                "name": str(ui),
+                "config": {"providers": _browser_providers(config)},
+            }
+        )
     if args.flowsheet and tc.azoth is not None:
         inserts.append(
             {

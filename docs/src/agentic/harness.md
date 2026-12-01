@@ -48,15 +48,17 @@ DSH is the product name; "DHS" is not a name used by this contract.
    launch MUST mount one roster containing every mode; a mode is a session choice, never a
    second server.
 3. **One browser entry.** `agents/deepseek/ui/` is one client plugin. Every surface — the
-   key gate, the welcome/studio, a future cockpit — is a module of that entry. Provider
-   setup is DSH's Settings → Models, not a second azoth surface. No second browser row, no
-   second UI app.
+   key gate, the provider sign-in, the welcome/studio, a future cockpit — is a module of
+   that entry. The first-run provider choice fills DSH's `settings.models.sign-in` slot;
+   later edits are DSH's Settings → Models, not a second azoth surface. No second browser
+   row, no second UI app.
 4. **One preset registry and one roster.** Every mode is a preset in one registry.
    `--study` selects a default and a requirement; it MUST NOT replace the roster.
 5. **One provider source.** `[providers]` in `harness.toml` is the launcher's declaration
-   of provider ids, routes, key variables, defaults and model lists. Endpoints are the DSH
-   adapters' own defaults; the browser's model setup is DSH's Settings → Models, and it
-   carries no provider literal.
+   of provider ids, routes, key variables, defaults and model lists. The launcher injects
+   that table into the page as `__AZOTH_PROVIDERS__` for the sign-in slot; endpoints come
+   from the DSH adapter directory (`llm/listConfigurableProviders`), and the entry carries
+   no provider literal.
 6. **One skill catalog source.** `skills.toml` and the `SKILL.md` bodies are the only
    source. The global and per-preset scoped roots are generated; no hand-made skill
    directory is read.
@@ -430,10 +432,14 @@ the `slots`, `modelDirectories`, `conversation` and `sessions` services and regi
 | `conversation.input.dock` | `azoth-studio` | session | the modes-first session panel |
 | `conversation.hero.frame` | `azoth-welcome` | root | the welcome/studio frame |
 | `conversation.hero.options` | `azoth-starters` | session | the starter buttons |
+| `settings.models.sign-in` | `azoth-provider-sign-in` | root | the first-run provider picker |
 
-Provider setup is DSH's Settings → Models; the azoth UI carries no provider table and no
-endpoint literal. The UI MUST be mounted for every engineering web mode, including the
-studies. The welcome copy is neutral. The starter and studio copy is keyed by preset id in
+The sign-in picker reads the `[providers]` table the launcher injects as
+`__AZOTH_PROVIDERS__` through DSH's `webserver/index-inject` event, joins each entry with
+DSH's configurable-provider directory for its endpoint, and writes the profile and
+credential through DSH's settings and credential remotes. The entry carries no provider
+literal. Settings → Models remains the surface for later provider and model edits.
+The UI MUST be mounted for every engineering web mode, including the studies. The welcome copy is neutral. The starter and studio copy is keyed by preset id in
 `client.js`, with a neutral fallback, and MUST cover every session root; `--check` compares
 those ids with `harness.toml`.
 

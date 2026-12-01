@@ -14,6 +14,54 @@ const MODE_IDS = [
   'azoth-intake-clerk',
 ]
 
+const PROVIDERS = [
+  {
+    id: 'deepseek-official',
+    label: 'DeepSeek',
+    ns: 'llm-deepseek',
+    path: [],
+    ref: 'DEEPSEEK_API_KEY',
+    defaultModel: 'deepseek-flash',
+    models: ['deepseek-flash', 'deepseek-v4-pro'],
+  },
+  {
+    id: 'openai',
+    label: 'OpenAI',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'openai'],
+    ref: 'OPENAI_API_KEY',
+    defaultModel: 'gpt-5.5',
+    models: ['gpt-5.5'],
+  },
+  {
+    id: 'anthropic',
+    label: 'Anthropic',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'anthropic'],
+    ref: 'ANTHROPIC_API_KEY',
+    defaultModel: 'claude-sonnet-5',
+    models: ['claude-sonnet-5'],
+  },
+  {
+    id: 'moonshotai',
+    label: 'Kimi (Moonshot)',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'moonshotai'],
+    ref: 'MOONSHOT_API_KEY',
+    defaultModel: 'kimi-k2.6',
+    models: ['kimi-k2.6'],
+  },
+  {
+    id: 'minimax',
+    label: 'MiniMax',
+    ns: 'llm-pi-ai',
+    path: ['providers', 'minimax'],
+    ref: 'MINIMAX_API_KEY',
+    defaultModel: 'MiniMax-M2.7',
+    models: ['MiniMax-M2.7'],
+  },
+]
+
 const React = {
   createElement(type, props, ...children) {
     return { type, props: props ?? {}, children: children.flat(Infinity) }
@@ -55,13 +103,20 @@ const STATE = {
   loading: { status: 'loading', routable: null, groups: [] },
 }
 
-function load(overrides = {}) {
+function load(overrides = {}, config = { providers: PROVIDERS }) {
   let module
   const window = { __ModuleLoader__: { load: (loaded) => (module = loaded) } }
-  vm.runInNewContext(SOURCE, { window, console, URL })
+  vm.runInNewContext(SOURCE, {
+    window,
+    console,
+    URL,
+    __AZOTH_PROVIDERS__: config.providers,
+  })
   assert.equal(module.id, 'azoth-dsh-ui')
   const slots = new Map()
   const blocks = []
+  const settingsWrites = []
+  const credentialWrites = []
   let ctx
   const base = {
     slots: {
@@ -84,6 +139,21 @@ function load(overrides = {}) {
       agentPresets: {
         list: async () => ({ ok: true, value: { presets: [] } }),
         select: async (_sessionId, presetId) => ({ ok: true, value: presetId }),
+      },
+      llm: {
+        listConfigurableProviders: async () => ({ ok: true, value: [] }),
+      },
+      settings: {
+        mutate: async (ns, ops, revision) => {
+          settingsWrites.push({ ns, ops, revision })
+          return { ok: true, value: { revision: 1, user: {} } }
+        },
+      },
+      credentials: {
+        set: async (ref, value) => {
+          credentialWrites.push({ ref, value })
+          return { ok: true, value: {} }
+        },
       },
     },
     uiWorkspace: { startSession() {} },
@@ -109,6 +179,8 @@ function load(overrides = {}) {
     ctx,
     blocks,
     internals,
+    settingsWrites,
+    credentialWrites,
     entries(name) {
       return slots.get(name) || []
     },
@@ -125,6 +197,19 @@ function text(node) {
   if (Array.isArray(node)) return node.map(text).join(' ')
   if (!node || typeof node !== 'object') return ''
   return text(node.children)
+}
+
+function find(node, predicate) {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const match = find(child, predicate)
+      if (match !== undefined) return match
+    }
+    return undefined
+  }
+  if (!node || typeof node !== 'object') return undefined
+  if (predicate(node)) return node
+  return find(node.children, predicate)
 }
 
 function buttons(node, found = []) {
@@ -173,6 +258,7 @@ test('the UI registers the key gate, welcome card, starters and studio', () => {
   )
   assert.equal(entries('conversation.hero.frame')[0].meta.id, 'azoth-welcome')
   assert.equal(entries('conversation.hero.options')[0].meta.id, 'azoth-starters')
+  assert.equal(entries('settings.models.sign-in')[0].meta.id, 'azoth-provider-sign-in')
   assert.equal(entries('conversation.input.dock')[0].meta.order, 1000)
   assert.equal(
     entries('conversation.input.dock').find((item) => item.meta.id === 'azoth-studio').meta
@@ -575,4 +661,119 @@ test('every style class is referenced by the client', () => {
       `${name} is styled but never rendered`,
     )
   }
+})
+
+test('the sign-in slot renders the launcher provider table', () => {
+  const { AzothSignInView } = load().internals
+  const tree = AzothSignInView({
+    providers: PROVIDERS,
+    provider: PROVIDERS[1],
+    keyValue: '',
+    busy: false,
+    error: undefined,
+    onProvider() {},
+    onKey() {},
+    onSubmit() {},
+    onLater() {},
+  })
+  const words = text(tree)
+  assert.match(words, /Connect a model provider/)
+  assert.match(words, /OpenAI API key/)
+  assert.match(words, /model lists and later changes live in Settings → Models/)
+  const found = buttons(tree)
+  assert.deepEqual(
+    found.map((button) => text(button)),
+    ['DeepSeek', 'OpenAI', 'Anthropic', 'Kimi (Moonshot)', 'MiniMax', 'Configure later', 'Connect OpenAI'],
+  )
+  const pressed = found.filter((button) => button.props['aria-pressed'] === true)
+  assert.equal(pressed.length, 1)
+  assert.equal(text(pressed[0]), 'OpenAI')
+  const input = find(tree, (node) => node.props && node.props.id === 'azoth-signin-key')
+  assert.ok(input)
+  assert.equal(input.props.type, 'password')
+  assert.equal(input.props['data-modal-autofocus'], true)
+})
+
+test('the sign-in shows a refusal in the alert role', () => {
+  const { AzothSignInView } = load().internals
+  const tree = AzothSignInView({
+    providers: PROVIDERS,
+    provider: PROVIDERS[0],
+    keyValue: 'x',
+    busy: false,
+    error: 'The key could not be stored.',
+    onProvider() {},
+    onKey() {},
+    onSubmit() {},
+    onLater() {},
+  })
+  const alert = find(tree, (node) => node.props && node.props.role === 'alert')
+  assert.ok(alert)
+  assert.match(text(alert), /could not be stored/)
+})
+
+test('signInOps names the pi-ai profile and the adapter endpoint', () => {
+  const { signInOps } = load().internals
+  const ops = JSON.parse(
+    JSON.stringify(
+      signInOps(PROVIDERS[1], { defaultBaseURL: 'https://api.openai.com/v1' }),
+    ),
+  )
+  assert.deepEqual(ops, [
+    { op: 'set', path: ['providers', 'openai', 'baseURL'], value: 'https://api.openai.com/v1' },
+    { op: 'set', path: ['providers', 'openai', 'displayName'], value: 'OpenAI' },
+    { op: 'set', path: ['providers', 'openai', 'apiKeyEnv'], value: 'OPENAI_API_KEY' },
+  ])
+  assert.equal(signInOps(PROVIDERS[0], undefined).length, 0)
+})
+
+test('saveProvider writes the profile, then stores the key', async () => {
+  const { saveProvider } = load().internals
+  const calls = []
+  const remote = {
+    settings: {
+      mutate: async (ns, ops, revision) => {
+        calls.push(['settings', ns, ops, revision])
+        return { ok: true, value: { revision: 1, user: {} } }
+      },
+    },
+    credentials: {
+      set: async (ref, value) => {
+        calls.push(['credential', ref, value])
+        return { ok: true, value: {} }
+      },
+    },
+  }
+  const entry = { provider: 'openai', settingsNs: 'llm-pi-ai', defaultBaseURL: 'https://api.openai.com/v1' }
+  assert.equal(await saveProvider(remote, PROVIDERS[1], entry, '  sk-test  '), undefined)
+  assert.equal(calls[0][0], 'settings')
+  assert.equal(calls[0][1], 'llm-pi-ai')
+  assert.equal(calls[0][3], undefined)
+  assert.equal(calls[1][0], 'credential')
+  assert.equal(calls[1][1], 'OPENAI_API_KEY')
+  assert.equal(calls[1][2], 'sk-test')
+})
+
+test('saveProvider refuses an empty or unstorable key before writing', async () => {
+  const { saveProvider } = load().internals
+  const remote = {
+    settings: { mutate: async () => assert.fail('settings wrote for a refused key') },
+    credentials: { set: async () => assert.fail('credential wrote for a refused key') },
+  }
+  assert.equal(
+    await saveProvider(remote, PROVIDERS[1], undefined, '   '),
+    'Enter the provider API key.',
+  )
+  assert.match(
+    await saveProvider(remote, PROVIDERS[1], undefined, 'bad key'),
+    /cannot store/,
+  )
+})
+
+test('directoryEntry joins the provider on its settings namespace', () => {
+  const { directoryEntry } = load().internals
+  const entry = { provider: 'openai', settingsNs: 'llm-pi-ai' }
+  assert.equal(directoryEntry([entry], PROVIDERS[1]), entry)
+  assert.equal(directoryEntry([], PROVIDERS[1]), undefined)
+  assert.equal(directoryEntry(undefined, PROVIDERS[1]), undefined)
 })
