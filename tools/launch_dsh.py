@@ -832,6 +832,37 @@ def _hierarchy_active(
     return isinstance(section, dict) and bool(section.get("enabled", False))
 
 
+def _roster_active(
+    args: argparse.Namespace, config: dict[str, Any], study: dict[str, Any] | None, mode: str
+) -> bool:
+    """Whether this launch composes the azoth preset roster.
+
+    A web engineering launch always does: the roster is the one place every mode lives,
+    and `--study`/`--no-team` only choose its default. A headless launch keeps the older
+    single-root composition: the hierarchy or the solo engineer, never a roster.
+    """
+    if getattr(args, "persona", "engineer") != "engineer":
+        return False
+    section = config.get("hierarchy")
+    if not isinstance(section, dict) or not bool(section.get("enabled", False)):
+        return False
+    if mode in ("web", "check"):
+        return True
+    return _hierarchy_active(args, config, study)
+
+
+def _default_preset_id(
+    args: argparse.Namespace, config: dict[str, Any], plan: HierarchyPlan
+) -> str:
+    """The root preset a new web session gets: the study, the solo engineer, or the planner."""
+    study = _study(config, str(getattr(args, "study", "none")))
+    if study is not None:
+        return str(config["presets"][str(study["root"])]["id"])
+    if bool(getattr(args, "no_team", False)):
+        return str(config["presets"]["engineer"]["id"])
+    return plan.planner_id
+
+
 def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> HierarchyPlan:
     root = Path(args.root).resolve()
     section = config.get("hierarchy")
@@ -1067,29 +1098,30 @@ def _launch_scopes(
 ) -> dict[str, dict[str, str]] | None:
     """The scoped skill trees this launch owns, or None when it has none.
 
-    Studies and the headless solo engineer mount no presets, so they own no scoped tree.
-    The no-team web launch mounts the engineer pair and the deliverable experts; only the
-    experts are scoped.
+    A web engineering launch owns the hierarchy and expert scopes whatever its default
+    mode is: the roster always carries them. The headless solo engineer owns none.
     """
-    study = _study(config, args.study)
-    if study is not None:
+    if getattr(args, "persona", "engineer") != "engineer":
         return None
+    mode = (
+        "headless"
+        if getattr(args, "headless", False)
+        else "web"
+        if getattr(args, "web", False)
+        else getattr(args, "mode", "web")
+    )
     root = Path(args.root).resolve()
+    if mode in ("web", "check"):
+        plan = _hierarchy_plan(args, config)
+        scopes = _agent_skill_scopes(root, plan)
+        scopes.update(_expert_skill_scopes(root, plan.experts))
+        return scopes
+    study = _study(config, args.study)
     if _hierarchy_active(args, config, study):
         plan = _hierarchy_plan(args, config)
         scopes = _agent_skill_scopes(root, plan)
         scopes.update(_expert_skill_scopes(root, plan.experts))
         return scopes
-    if bool(getattr(args, "no_team", False)) and getattr(args, "persona", "engineer") == "engineer":
-        mode = (
-            "headless"
-            if getattr(args, "headless", False)
-            else "web"
-            if getattr(args, "web", False)
-            else getattr(args, "mode", "web")
-        )
-        if mode == "web":
-            return _expert_skill_scopes(root, _expert_plan(args, config))
     return None
 
 
@@ -1567,7 +1599,6 @@ def build_overlay(
     inserts: list[dict[str, Any]] = []
     mode = "headless" if args.headless else "web" if args.web else args.mode
     study = _study(config, args.study)
-    hierarchy = _hierarchy_active(args, config, study)
     provider = ""
     selected = ""
     plugin = tc.root / "agents" / "deepseek" / "plugin" / "index.js"
@@ -1581,12 +1612,7 @@ def build_overlay(
         )
     guard = tc.root / "agents" / "deepseek" / "plugin" / "guard.js"
     plan = config.get("plan") or {}
-    if (
-        args.persona == "engineer"
-        and study is None
-        and bool(plan.get("enabled", True))
-        and guard.is_file()
-    ):
+    if args.persona == "engineer" and bool(plan.get("enabled", True)) and guard.is_file():
         inserts.append(
             {
                 "id": "azoth-plan",
@@ -1595,7 +1621,7 @@ def build_overlay(
             }
         )
     ui = tc.root / "agents" / "deepseek" / "ui" / "index.js"
-    if args.persona == "engineer" and study is None and mode == "web" and ui.is_file():
+    if args.persona == "engineer" and mode == "web" and ui.is_file():
         inserts.append({"id": "azoth-ui", "name": str(ui), "config": {}})
     if args.flowsheet and tc.azoth is not None:
         inserts.append(
@@ -1676,7 +1702,8 @@ def build_overlay(
         rows.append({"id": "llm-deepseek-account", "disabled": True})
     rows.append({"id": "agent-default-model", "config": {"provider": provider, "model": selected}})
     if mode == "web":
-        rows.append({"id": "ui-settings-models", "config": {"credentialOnboarding": False}})
+        # Let DSH's own model onboarding own provider selection and endpoints. The
+        # launcher writes no provider config on web, so the settings layer stays writable.
         rows.append(
             {
                 "id": "ui-settings-general",
@@ -1684,7 +1711,10 @@ def build_overlay(
             }
         )
 
-    if hierarchy:
+    web = mode == "web"
+    engineering = args.persona == "engineer"
+    if web and engineering:
+        # One roster: every mode is a preset, and --study/--no-team only choose the default.
         hierarchy_plan = _hierarchy_plan(args, config)
         rows.append(
             {
@@ -1707,24 +1737,45 @@ def build_overlay(
         # Preset-scoped tools are authoritative in both profiles.
         for row_id in HOST_PLANE_ROWS:
             rows.append({"id": row_id, "disabled": True})
-        presets = _hierarchy_presets(args, config, hierarchy_plan, mode)
-        if mode == "web":
+        presets = [
+            *_hierarchy_presets(args, config, hierarchy_plan, mode),
+            *_engineer_presets(args, config),
+            *_expert_presets(args, config, hierarchy_plan.experts),
+        ]
+        for name in ("hazop", "intake"):
+            table = config.get("studies", {}).get(name)
+            if isinstance(table, dict):
+                presets.extend(_presets(args, config, table))
+        rows.append(
+            {
+                "id": "agent-preset-registry",
+                "config": {"default": _default_preset_id(args, config, hierarchy_plan)},
+            }
+        )
+        rows.append({"insert": presets})
+    elif mode == "headless" and engineering:
+        if _hierarchy_active(args, config, study):
+            hierarchy_plan = _hierarchy_plan(args, config)
             rows.append(
                 {
-                    "id": "agent-preset-registry",
-                    "config": {"default": hierarchy_plan.planner_id},
+                    "id": "agent-team",
+                    "config": {
+                        "maxTasks": int(config["harness"]["max_tasks"]),
+                        "defaultEnabled": True,
+                    },
                 }
             )
             rows.append(
                 {
-                    "insert": [
-                        *presets,
-                        *_engineer_presets(args, config),
-                        *_expert_presets(args, config, hierarchy_plan.experts),
-                    ]
+                    "id": "subagent",
+                    "config": {
+                        "maxDepth": hierarchy_plan.max_depth,
+                        "maxActiveSubagents": hierarchy_plan.max_active,
+                    },
                 }
             )
-        else:
+            for row_id in HOST_PLANE_ROWS:
+                rows.append({"id": row_id, "disabled": True})
             # Headless composes no preset roster; select the planner at agent/created.
             preset_root = tc.root / "agents" / "deepseek" / "plugin" / "preset-root.js"
             rows.append(
@@ -1735,7 +1786,7 @@ def build_overlay(
                             "name": "@deepseek-ai/dsh-agent-preset-registry",
                             "config": {"default": hierarchy_plan.planner_id},
                         },
-                        *presets,
+                        *_hierarchy_presets(args, config, hierarchy_plan, mode),
                         *_expert_presets(args, config, hierarchy_plan.experts),
                         {
                             "id": "azoth-preset-root",
@@ -1757,18 +1808,6 @@ def build_overlay(
                     },
                 }
             )
-    elif args.persona == "engineer" and study is None:
-        engineer = str(config["presets"]["engineer"]["id"])
-        if mode == "web":
-            rows.append({"id": "agent-preset-registry", "config": {"default": engineer}})
-            rows.append(
-                {
-                    "insert": [
-                        *_engineer_presets(args, config),
-                        *_expert_presets(args, config),
-                    ]
-                }
-            )
         else:
             # Headless composes no preset roster; its deployment persona is the hook.
             prompt = (
@@ -1781,35 +1820,6 @@ def build_overlay(
                 {
                     "id": "system-prompt",
                     "config": {"personaPrefix": prompt.read_text(encoding="utf-8").rstrip("\n")},
-                }
-            )
-
-    if study is not None:
-        root = str(config["presets"][str(study["root"])]["id"])
-        rows.append(
-            {
-                "id": "agent-team",
-                "config": {
-                    "maxTasks": int(config["harness"]["max_tasks"]),
-                    "defaultEnabled": True,
-                },
-            }
-        )
-        presets = _presets(args, config, study)
-        if mode == "web":
-            rows.append({"id": "agent-preset-registry", "config": {"default": root}})
-            rows.append({"insert": presets})
-        else:
-            rows.append(
-                {
-                    "insert": [
-                        {
-                            "id": "agent-preset-registry",
-                            "name": "@deepseek-ai/dsh-agent-preset-registry",
-                            "config": {"default": root},
-                        },
-                        *presets,
-                    ]
                 }
             )
     return rows
@@ -2239,37 +2249,22 @@ def _probe_workspace(args: argparse.Namespace, tc: Toolchain) -> Check:
 
 def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any]) -> Check | None:
     study = _study(config, args.study)
-    if study is not None:
-        roles = config.get("presets", {})
-        if not isinstance(roles, dict):
-            return Check("preset", "fail", "harness.toml's [presets] is not a table")
-        missing: list[str] = []
-        ids: list[str] = []
-        for slug in study.get("roles", ()):
-            meta = roles.get(slug)
-            if not isinstance(meta, dict) or not meta.get("id") or not meta.get("prompt"):
-                missing.append(str(slug))
-                continue
-            prompt = tc.root / "agents" / "deepseek" / str(meta["prompt"])
-            if not prompt.is_file() or not prompt.read_text(encoding="utf-8").strip():
-                missing.append(str(slug))
-                continue
-            ids.append(str(meta["id"]))
-        if missing:
-            return Check("preset", "fail", f"missing or empty prompts for {missing}")
-        return Check("preset", "ok", f"{len(ids)} presets ({', '.join(ids)})")
-    if _hierarchy_active(args, config, study):
+    if _roster_active(args, config, study, args.mode):
         try:
             plan = _hierarchy_plan(args, config)
         except SystemExit as exc:
             return Check("preset", "fail", str(exc))
-        return Check(
-            "preset",
-            "ok",
-            f"{plan.planner_id}; {len(plan.leads)} leads; "
-            f"{len(plan.skills)} specialists; {plan.reviewer_id}; "
+        parts = [
+            plan.planner_id,
+            f"{len(plan.leads)} leads",
+            f"{len(plan.skills)} specialists",
+            plan.reviewer_id,
             f"{len(plan.experts)} deliverable experts",
-        )
+        ]
+        for name, table in config.get("studies", {}).items():
+            if isinstance(table, dict):
+                parts.append(f"{name}: {len(table.get('roles', []))} roles")
+        return Check("preset", "ok", "; ".join(parts))
     if args.persona != "engineer":
         return None
     roles = config.get("presets", {})
@@ -2304,7 +2299,7 @@ def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any
 
 
 def _probe_ui(args: argparse.Namespace, tc: Toolchain) -> Check | None:
-    if args.persona != "engineer" or args.study != "none" or args.mode not in ("web", "check"):
+    if args.persona != "engineer" or args.mode not in ("web", "check"):
         return None
     package = tc.root / "agents" / "deepseek" / "ui"
     manifest = package / "package.json"
@@ -2325,6 +2320,192 @@ def _probe_ui(args: argparse.Namespace, tc: Toolchain) -> Check | None:
     if not isinstance(exports, dict) or not isinstance(exports.get("./client"), str):
         return Check("ui", "fail", f"{manifest}: no exports['./client']")
     return Check("ui", "ok", f"{document.get('name', 'azoth-dsh-ui')} ({client.name})")
+
+
+def _contract_families(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, set[str]]:
+    """The preset ids each generated family should emit, from the declared sources."""
+    plan = _hierarchy_plan(args, config)
+    roles = config["presets"]
+
+    def preset(slug: str) -> str:
+        return f"preset-{roles[slug]['id']}"
+
+    families: dict[str, set[str]] = {
+        "preset-planner": {preset("planner")},
+        "preset-leads": {f"preset-{lead.preset_id}" for lead in plan.leads},
+        "preset-specialists": {f"preset-{skill.name}" for skill in plan.skills},
+        "preset-reviewer": {preset("reviewer")},
+        "preset-engineer": {
+            preset(slug) for slug in ("engineer", "engineer-checker", "engineer-originator")
+        },
+        "preset-experts": {
+            preset(str(slug))
+            for slug in config.get("deliverables", {}).get("experts", [])
+            if isinstance(roles.get(str(slug)), dict)
+        },
+    }
+    for name, table in config.get("studies", {}).items():
+        families[f"preset-{name}"] = {
+            preset(str(slug)) for slug in table.get("roles", []) if str(slug) in roles
+        }
+    return families
+
+
+def _contract_variant(args: argparse.Namespace, **overrides: Any) -> argparse.Namespace:
+    values = vars(args).copy()
+    values.update(overrides)
+    return argparse.Namespace(**values)
+
+
+def _contract_row_ids(rows: list[dict[str, Any]]) -> list[str]:
+    ids: list[str] = []
+    for row in rows:
+        if isinstance(row.get("id"), str):
+            ids.append(row["id"])
+        for entry in row.get("insert", []):
+            if isinstance(entry, dict) and isinstance(entry.get("id"), str):
+                ids.append(entry["id"])
+    return ids
+
+
+def _contract_family_of(rid: str, families: dict[str, set[str]]) -> str | None:
+    for family, ids in families.items():
+        if rid in ids:
+            return family
+    return None
+
+
+def _probe_contract(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any]) -> Check:
+    """The two-way coverage of the manifest, in report mode.
+
+    The target invariants (one roster, one UI in every engineering web mode) are not
+    asserted here until the consolidation lands; this probe proves that the manifest
+    covers every row the launcher emits and that the known fragmentations are listed.
+    """
+    manifest_path = tc.root / "agents" / "deepseek" / "plugins.toml"
+    if not manifest_path.is_file():
+        return Check("contract", "fail", f"{manifest_path} is missing")
+    try:
+        manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        return Check("contract", "fail", f"{manifest_path}: {exc}")
+    if manifest.get("schema") != "azoth.dsh-plugins/1":
+        return Check("contract", "fail", f"{manifest_path}: unknown schema")
+    rows = manifest.get("row")
+    if not isinstance(rows, list):
+        return Check("contract", "fail", f"{manifest_path}: no [[row]] entries")
+    fixed = {
+        str(row["id"]): row
+        for row in rows
+        if isinstance(row, dict) and row.get("kind") == "fixed" and row.get("id")
+    }
+    generated = {
+        str(row["family"]): row
+        for row in rows
+        if isinstance(row, dict)
+        and row.get("kind") == "generated"
+        and str(row.get("family", "")).startswith("preset-")
+    }
+    disabled = set(fixed.get("host-plane-disabled", {}).get("ids", []))
+    try:
+        families = _contract_families(args, config)
+    except SystemExit as exc:
+        return Check("contract", "fail", str(exc))
+
+    base: dict[str, Any] = {"persona": "engineer"}
+    demo = Path(args.root) / "specs" / "flowsheets" / "demo.toml"
+    if args.flowsheet is None and demo.is_file():
+        base["flowsheet"] = str(demo)
+    web = {"web": True, "headless": False, "mode": "web"}
+    headless = {"web": False, "headless": True, "mode": "headless"}
+    variants = [
+        ("web-hierarchy", _contract_variant(args, **base, **web, study="none", no_team=False)),
+        ("web-solo", _contract_variant(args, **base, **web, study="none", no_team=True)),
+        ("web-hazop", _contract_variant(args, **base, **web, study="hazop", no_team=False)),
+        ("web-intake", _contract_variant(args, **base, **web, study="intake", no_team=False)),
+        (
+            "headless-hierarchy",
+            _contract_variant(args, **base, **headless, study="none", no_team=False),
+        ),
+        (
+            "headless-solo",
+            _contract_variant(args, **base, **headless, study="none", no_team=True),
+        ),
+    ]
+
+    emitted: set[str] = set()
+    family_ids: dict[str, set[str]] = {family: set() for family in families}
+    web_ids: set[str] = set()
+    for label, variant in variants:
+        rows_out = build_overlay(variant, tc, config)
+        ids = _contract_row_ids(rows_out)
+        emitted.update(ids)
+        if label == "web-hierarchy":
+            web_ids = set(ids)
+        for rid in ids:
+            family = _contract_family_of(rid, families)
+            if family is not None:
+                family_ids[family].add(rid)
+
+    uncovered = sorted(
+        rid
+        for rid in emitted
+        if rid not in fixed and rid not in disabled and _contract_family_of(rid, families) is None
+    )
+    missing = sorted(family for family in generated if not family_ids.get(family))
+    short: list[str] = []
+    for family in generated:
+        expected = families.get(family, set())
+        absent = expected - family_ids.get(family, set())
+        if absent:
+            short.append(f"{family} missing {len(absent)}")
+    core = {
+        "azoth-calc",
+        "azoth-plan",
+        "azoth-ui",
+        "agent-preset-registry",
+        "agent-team",
+        "subagent",
+    }
+    core_missing = sorted(core - emitted)
+
+    client = tc.root / "agents" / "deepseek" / "ui" / "client.js"
+    baselines: list[str] = []
+    if client.is_file():
+        source = client.read_text(encoding="utf-8")
+        if "const PROVIDERS" in source:
+            baselines.append("client.js carries a provider table")
+        if "data-row-key" in source or '"New Session"' in source:
+            baselines.append("client.js intercepts workspace DOM")
+    harness = config.get("harness") or {}
+    if harness.get("tested_dsh") != harness.get("dsh_version"):
+        baselines.append("the DSH pin is stated twice and differs")
+    launchers = sorted(path.name for path in (tc.root / "tools").glob("*dsh*.py"))
+    if launchers != ["launch_dsh.py"]:
+        baselines.append(f"alternate launchers: {', '.join(launchers)}")
+
+    problems: list[str] = []
+    if uncovered:
+        problems.append(f"undeclared rows: {', '.join(uncovered[:4])}")
+    if missing:
+        problems.append(f"families with no rows: {', '.join(missing)}")
+    if short:
+        problems.append("; ".join(short[:3]))
+    if core_missing:
+        problems.append(f"missing core rows: {', '.join(core_missing)}")
+    if web_ids and sum(1 for rid in web_ids if rid == "azoth-ui") != 1:
+        problems.append("the web hierarchy does not mount exactly one azoth-ui")
+    if web_ids and sum(1 for rid in web_ids if rid == "agent-preset-registry") != 1:
+        problems.append("the web hierarchy does not mount exactly one preset registry")
+    if baselines:
+        problems.append("baseline: " + ", ".join(baselines))
+    if problems:
+        return Check("contract", "fail", "; ".join(problems))
+    return Check(
+        "contract",
+        "ok",
+        f"{len(emitted)} rows, {len(generated)} generated preset families",
+    )
 
 
 def _probe_provider(args: argparse.Namespace, config: dict[str, Any]) -> Check:
@@ -2408,6 +2589,7 @@ def run_checks(args: argparse.Namespace, config: dict[str, Any]) -> list[Check]:
         ui = _probe_ui(args, tc)
         if ui is not None:
             checks.append(ui)
+        checks.append(_probe_contract(args, tc, config))
         checks.append(_probe_provider(args, config))
         checks.append(_probe_providers(config, tc.dsh_home))
         status, detail = skills_report(args, config, tc.dsh_home)
@@ -2608,20 +2790,22 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"launch_dsh: {config_path} does not exist")
     config = tomllib.loads(config_path.read_text(encoding="utf-8"))
     study = _study(config, args.study)
-    hierarchy = _hierarchy_active(args, config, study)
-    if hierarchy:
+    if args.persona != "engineer" and study is not None:
+        raise SystemExit("launch_dsh: --study needs the engineer persona")
+    roster = _roster_active(args, config, study, args.mode)
+    if roster:
         _hierarchy_plan(args, config)
         if args.skills != "full":
             raise SystemExit(
-                "launch_dsh: the agent hierarchy scopes one specialist per catalog skill "
-                "and needs --skills full; pass --no-team for the single-agent engineer"
+                "launch_dsh: the preset roster scopes one specialist per catalog skill "
+                "and needs --skills full"
             )
     elif args.max_agents is not None:
         raise SystemExit(
-            "launch_dsh: --max-agents needs the default hierarchy (not with --study, "
-            "--persona software or --no-team)"
+            "launch_dsh: --max-agents needs the preset roster (engineer persona and the "
+            "enabled hierarchy)"
         )
-    if args.persona == "engineer" and study is None:
+    if args.persona == "engineer" and (args.mode in ("web", "check") or study is None):
         _expert_plan(args, config)
     if args.skills not in ("full", "none") and args.skills not in config.get("skills", {}):
         raise SystemExit(f"launch_dsh: harness.toml has no [skills.{args.skills}]")

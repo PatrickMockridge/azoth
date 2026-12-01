@@ -534,7 +534,17 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
     assert "tool-jobs" in originator_plugins
     assert "time-context" in originator_plugins
     assert "compaction" in originator_plugins
-    assert _find(rows, "preset-azoth-hazop-chair") is None
+    for study_preset in (
+        "azoth-hazop-chair",
+        "azoth-process",
+        "azoth-safety",
+        "azoth-scribe",
+        "azoth-intake-clerk",
+        "azoth-intake-reader",
+        "azoth-intake-assessor",
+        "azoth-intake-auditor",
+    ):
+        assert _find(rows, f"preset-{study_preset}") is not None
 
 
 def test_headless_hierarchy_mounts_presets_and_disables_the_host_plane(
@@ -667,7 +677,7 @@ def test_no_team_web_mounts_the_deliverable_experts(tmp_path: Path) -> None:
     assert registry["config"]["default"] == "azoth-engineer"
     for preset_id in EXPERT_SKILLS:
         assert _find(rows, f"preset-{preset_id}") is not None
-    assert _find(rows, "preset-azoth-planner") is None
+    assert _find(rows, "preset-azoth-planner") is not None
 
 
 def test_headless_no_team_mounts_no_experts(tmp_path: Path) -> None:
@@ -688,13 +698,14 @@ def test_software_persona_mounts_no_experts(tmp_path: Path) -> None:
     assert launch_dsh.export_agent_skills_for_launch(args, config) == 0
 
 
-def test_study_mounts_no_experts(tmp_path: Path) -> None:
+def test_a_study_keeps_the_full_roster_and_experts(tmp_path: Path) -> None:
     root = _root(tmp_path)
     rows = _rows(root, "--study", "hazop", "--flowsheet", "case.toml")
     for preset_id in EXPERT_SKILLS:
-        assert _find(rows, f"preset-{preset_id}") is None
+        assert _find(rows, f"preset-{preset_id}") is not None
+    assert _find(rows, "preset-azoth-planner") is not None
     args, config = _args(root, "--study", "hazop")
-    assert launch_dsh.export_agent_skills_for_launch(args, config) == 0
+    assert launch_dsh.export_agent_skills_for_launch(args, config) > 0
 
 
 def test_every_mounted_preset_id_is_unique(tmp_path: Path) -> None:
@@ -735,30 +746,29 @@ def test_hierarchy_skill_scopes_are_written_with_manifests(tmp_path: Path) -> No
     assert not (base / "stale").exists()
 
 
-def test_expert_scopes_export_without_the_hierarchy(tmp_path: Path) -> None:
+def test_no_team_exports_the_full_scope_tree(tmp_path: Path) -> None:
     root = _root(tmp_path)
     args, config = _args(root, "--no-team")
-    assert launch_dsh.export_agent_skills_for_launch(args, config) == 5
+    assert launch_dsh.export_agent_skills_for_launch(args, config) > 5
     base = root / ".dsh" / "agent-skills"
     manifest = json.loads((base / ".manifest.json").read_text())
-    assert set(manifest["dirs"]) == set(EXPERT_SKILLS)
+    assert set(EXPERT_SKILLS) <= set(manifest["dirs"])
+    assert "azoth-lead-core" in manifest["dirs"]
     assert (base / "azoth-data-scientist" / "azoth-data-analysis.md").is_file()
-    assert not (base / "azoth-lead-core").exists()
-    assert launch_dsh.agent_skills_report(args, config) == (
-        "ok",
-        "3 scoped skill trees current",
-    )
+    status, detail = launch_dsh.agent_skills_report(args, config)
+    assert status == "ok"
+    assert "scoped skill trees current" in detail
 
 
-def test_expert_scope_export_prunes_a_stale_hierarchy_dir(tmp_path: Path) -> None:
+def test_no_team_keeps_the_hierarchy_scopes(tmp_path: Path) -> None:
     root = _root(tmp_path)
     hierarchy_args, config = _args(root, "--skills", "full")
     launch_dsh.export_agent_skills_for_launch(hierarchy_args, config)
     base = root / ".dsh" / "agent-skills"
     assert (base / "azoth-lead-core").is_dir()
     no_team_args, no_team_config = _args(root, "--no-team")
-    assert launch_dsh.export_agent_skills_for_launch(no_team_args, no_team_config) == 5
-    assert not (base / "azoth-lead-core").exists()
+    assert launch_dsh.export_agent_skills_for_launch(no_team_args, no_team_config) > 5
+    assert (base / "azoth-lead-core").is_dir()
 
 
 def test_probe_preset_reports_the_deliverable_experts(tmp_path: Path) -> None:
@@ -856,14 +866,16 @@ def test_hierarchy_requires_the_full_catalog(tmp_path: Path) -> None:
         launch_dsh.main(["--print-config", "--skills", "hazop", "--root", str(root)])
 
 
-def test_no_team_restores_the_single_engineer(tmp_path: Path) -> None:
+def test_no_team_selects_the_engineer_default(tmp_path: Path) -> None:
     rows = _rows(_root(tmp_path), "--no-team", "--flowsheet", "case.toml")
     registry = _find(rows, "agent-preset-registry")
     assert registry is not None
     assert registry["config"]["default"] == "azoth-engineer"
-    assert _find(rows, "agent-team") is None
-    assert _find(rows, "preset-azoth-planner") is None
-    assert _find(rows, "subagent") is None
+    # The roster is one roster: --no-team chooses the default, it does not drop the modes.
+    assert _find(rows, "agent-team") is not None
+    assert _find(rows, "subagent") is not None
+    assert _find(rows, "preset-azoth-planner") is not None
+    assert _find(rows, "preset-azoth-hazop-chair") is not None
 
 
 def test_prompt_templates_leave_no_placeholder(tmp_path: Path) -> None:
@@ -949,9 +961,12 @@ def test_job_tools_can_be_disabled(tmp_path: Path) -> None:
     assert "tool-jobs" not in plugins
 
 
-def test_study_overlays_leave_the_team_pipeline_alone(tmp_path: Path) -> None:
+def test_a_study_keeps_the_guard_and_ui(tmp_path: Path) -> None:
     rows = _rows(_root(tmp_path), "--study", "hazop", "--flowsheet", "case.toml")
-    assert _find(rows, "azoth-plan") is None
+    assert _find(rows, "azoth-plan") is not None
+    assert _find(rows, "azoth-ui") is not None
+    team = [row for row in rows if row.get("id") == "agent-team"]
+    assert len(team) == 1
 
 
 @pytest.mark.parametrize(
@@ -1013,7 +1028,7 @@ def test_headless_deepseek_mounts_the_native_route_only(tmp_path: Path) -> None:
     assert account["disabled"] is True
 
 
-def test_a_web_overlay_leaves_provider_settings_writable(tmp_path: Path) -> None:
+def test_a_web_overlay_leaves_provider_settings_native(tmp_path: Path) -> None:
     rows = _rows(_root(tmp_path))
     default = _find(rows, "agent-default-model")
     assert default is not None
@@ -1024,9 +1039,8 @@ def test_a_web_overlay_leaves_provider_settings_writable(tmp_path: Path) -> None
     assert account is not None
     assert account["disabled"] is True
     assert _find(rows, "azoth-ui") is not None
-    onboarding = _find(rows, "ui-settings-models")
-    assert onboarding is not None
-    assert onboarding["config"] == {"credentialOnboarding": False}
+    # DSH's own model onboarding owns provider selection and endpoints on web.
+    assert _find(rows, "ui-settings-models") is None
     general = _find(rows, "ui-settings-general")
     assert general is not None
     assert general["config"] == {"welcomeNoticeVersion": "2026-09-28.1"}
@@ -1131,10 +1145,11 @@ def test_study_overlay_wires_the_team_and_four_presets(tmp_path: Path) -> None:
     registry = _find(rows, "agent-preset-registry")
     assert registry is not None
     assert registry["config"]["default"] == "azoth-hazop-chair"
-    assert _find(rows, "azoth-ui") is None
-    assert _find(rows, "preset-azoth-engineer") is None
-    assert _find(rows, "preset-azoth-engineer-checker") is None
-    assert _find(rows, "preset-azoth-engineer-originator") is None
+    assert _find(rows, "azoth-ui") is not None
+    assert _find(rows, "preset-azoth-planner") is not None
+    assert _find(rows, "preset-azoth-engineer") is not None
+    assert _find(rows, "preset-azoth-engineer-checker") is not None
+    assert _find(rows, "preset-azoth-engineer-originator") is not None
     chair = _find(rows, "preset-azoth-hazop-chair")
     assert chair is not None
     subagent = next(
@@ -1157,8 +1172,9 @@ def test_intake_study_overlay_wires_the_clerk_and_three_roles(tmp_path: Path) ->
     registry = _find(rows, "agent-preset-registry")
     assert registry is not None
     assert registry["config"]["default"] == "azoth-intake-clerk"
-    assert _find(rows, "azoth-ui") is None
-    assert _find(rows, "preset-azoth-engineer") is None
+    assert _find(rows, "azoth-ui") is not None
+    assert _find(rows, "preset-azoth-planner") is not None
+    assert _find(rows, "preset-azoth-engineer") is not None
     clerk = _find(rows, "preset-azoth-intake-clerk")
     assert clerk is not None
     plugins = {plugin["id"]: plugin for plugin in clerk["config"]["plugins"]}
@@ -1304,7 +1320,9 @@ def test_check_is_read_only_and_reports_the_fake_runtime(
     assert report["schema"] == "azoth.launch-check/1"
     assert report["checks"]
     assert all("status" in check for check in report["checks"])
-    assert {"workspace", "preset", "ui"} <= {check["name"] for check in report["checks"]}
+    assert {"workspace", "preset", "ui", "contract"} <= {
+        check["name"] for check in report["checks"]
+    }
     assert code in (0, 1)
 
 
@@ -1318,7 +1336,8 @@ def test_print_config_does_not_write(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "preset-azoth-planner" in output
     assert "azoth-ui" in output
     assert "mcp-azoth-flowsheet" in output
-    assert "credentialOnboarding: false" in output
+    assert "preset-azoth-hazop-chair" in output
+    assert "ui-settings-models" not in output
     assert "azoth-none" not in output
     assert not (root / ".dsh" / "patches").exists()
 
@@ -1470,3 +1489,36 @@ def test_workspace_is_not_written_by_a_read(tmp_path: Path) -> None:
     report = launch_dsh.ensure_workspace(root, home, write=False)
     assert report.status == "warn"
     assert not (home / "storages" / "workspace.json").exists()
+
+
+def test_the_plugin_manifest_is_complete_and_well_formed() -> None:
+    """The coverage declaration is the contract's machine-readable half."""
+    manifest = tomllib.loads(
+        (ROOT / "agents" / "deepseek" / "plugins.toml").read_text(encoding="utf-8")
+    )
+    assert manifest["schema"] == "azoth.dsh-plugins/1"
+    rows = manifest["row"]
+    fixed = [row for row in rows if row["kind"] == "fixed"]
+    generated = [row for row in rows if row["kind"] == "generated"]
+    assert {row["id"] for row in fixed} >= {
+        "azoth-calc",
+        "azoth-plan",
+        "azoth-ui",
+        "mcp-azoth-flowsheet",
+        "agent-team",
+        "subagent",
+        "agent-preset-registry",
+        "azoth-preset-root",
+    }
+    assert all(row["id"] for row in fixed)
+    assert all(row["family"] and row["id_pattern"] and row["source"] for row in generated)
+    assert len({row["id"] for row in fixed}) == len(fixed)
+    assert len({row["family"] for row in generated}) == len(generated)
+    for row in rows:
+        assert row["kind"] in ("fixed", "generated")
+        assert row["plane"] in ("host", "preset", "browser")
+        assert row["owner"] == "launcher"
+        assert row["modes"]
+        assert row["tests"]
+    disabled = next(row for row in fixed if row["id"] == "host-plane-disabled")
+    assert set(disabled["ids"]) == set(launch_dsh.HOST_PLANE_ROWS)

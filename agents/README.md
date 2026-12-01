@@ -61,7 +61,8 @@ python tools/launch_dsh.py web --permission-mode read-only
 This is the default. The planner maps each question to a group lead; a lead answers a
 one-skill task itself or spawns one specialist per skill. The live pool is
 `--max-agents` (default 64), delegation is two deep, and each specialist sees only its
-own skill. `--no-team` restores the engineer presets, solo by default. The headless
+own skill. `--no-team` chooses the solo engineer as the web default; the roster keeps every
+mode. The headless
 one-shot mounts the same hierarchy: `preset-root.js` selects the planner at
 `agent/created`, and such a session cannot be resumed. The definition is
 [`agents/hierarchy/README.md`](hierarchy/README.md).
