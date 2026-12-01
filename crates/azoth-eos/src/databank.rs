@@ -360,6 +360,14 @@ pub struct Entry {
     /// replaces `MC1` with the omega-derived `m` only when `|MC1| < 1e-12`; the probe
     /// shows methane's `0.5857` surviving, so the table's column is the value.
     pub mc: [f64; 3],
+    /// `MCPR1..3`, the Mathias-Copeman coefficients of the **Peng-Robinson** variant.
+    ///
+    /// Read by `AttractiveTermMatCopPR` through `ComponentEos.selectAttractiveTerm`
+    /// case 13, which `SystemPrMathiasCopeman` selects. Distinct from [`Self::mc`]: the
+    /// class's two-argument constructor replaces `MCPR1` with the PR76 `m` only when
+    /// `|MCPR1| < 1e-12`, and then overrides water and TEG by name - the override lives
+    /// in the alpha term, not here.
+    pub mc_pr: [f64; 3],
     /// The hydrate Langmuir constants' fitted pair, `[structure][cavity]`: `C = A/T exp(B/T)`.
     /// Read by NeqSim's `ComponentHydratePVTsim`, the class `PhaseHydrate` builds; `A` is in
     /// K and so is `B`.
@@ -1594,6 +1602,9 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
         "mc1",
         "mc2",
         "mc3",
+        "mcpr1",
+        "mcpr2",
+        "mcpr3",
         "umrcpa_a0",
         "umrcpa_b",
         "umrcpa_assocenergy",
@@ -1839,6 +1850,14 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                     let mut fitted = [0.0; 3];
                     for (k, slot) in fitted.iter_mut().enumerate() {
                         let column = format!("mc{}", k + 1);
+                        *slot = number(&record, index[column.as_str()], &column, row)?;
+                    }
+                    fitted
+                },
+                mc_pr: {
+                    let mut fitted = [0.0; 3];
+                    for (k, slot) in fitted.iter_mut().enumerate() {
+                        let column = format!("mcpr{}", k + 1);
                         *slot = number(&record, index[column.as_str()], &column, row)?;
                     }
                     fitted
@@ -2210,6 +2229,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 // the parameter set the formula renders as `alpha = 1`, and the Statoil
                 // builder clears it for every component but mercury.
                 twucoon: [0.0; 3],
+                // A card states no PR Mathias-Copeman set either; a zero first
+                // coefficient is the class's own fall-back to the PR76 `m`.
+                mc_pr: [0.0; 3],
                 // A card states what a cubic reads, and a hydrate model reading these would
                 // refuse rather than treat a card's substance as a guest of a cage.
                 hydrate_langmuir_a: [[0.0; 2]; 2],
@@ -2306,6 +2328,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             // The table's, for the reason the PC-SAFT set below is: `ComponentOverride`
             // is a closed list and carries no Mathias-Copeman triple.
             mc: base.mc,
+            mc_pr: base.mc_pr,
             // The table's, for the same reason: `ComponentOverride` is a closed list and
             // carries no liquid-viscosity set.
             liqvisc: over.liqvisc.unwrap_or(base.liqvisc),
@@ -4827,6 +4850,69 @@ pub fn srk_twucoon_statoil_mixture_of(
         mixture = mixture.with_alpha_params_at(index, params);
     }
     Ok((mixture.with_alpha(Alpha::TwuCoonStatoil), ideal_gas))
+}
+
+/// The `SystemPrMathiasCopeman` fluid: PR with term 13 over `MCPR1..3`.
+///
+/// `AttractiveTermMatCopPR` reads the **PR** coefficients, not `MC1..3`, and its
+/// constructor overrides water and TEG by name; the override is in the alpha term
+/// ([`crate::alpha_term::MatCop`]), which sees the resolved names the mixture carries.
+///
+/// # Errors
+/// As [`mixture_of`], plus a name the databank does not have.
+pub fn pr_matcop_mixture_of(
+    names: &[&str],
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let (mut mixture, ideal_gas) = mixture_of(names, Cubic::Pr, overlay)?;
+    for (index, name) in names.iter().enumerate() {
+        let resolved = entry(name, overlay)?;
+        mixture = mixture.with_alpha_params_at(index, resolved.mc_pr.to_vec());
+    }
+    Ok((mixture.with_alpha(Alpha::MatCopPr), ideal_gas))
+}
+
+/// The `SystemPrEosDelft1998` fluid: PR with term 7, methane recognised by name.
+///
+/// `AttractiveTermPrDelft1998` gives methane a fitted cubic and every other component the
+/// PR78 Soave form. The eligibility travels on the component as `[1.0]`, the marker the
+/// reduced-parameter pass reads.
+///
+/// **The class's two-argument constructor is plain PR**: it calls `super(T, P, false)`
+/// and never sets `attractiveTermNumber = 7`, so only the three-argument constructor is
+/// the Delft system. The probe records that defect; this builder is the class the name
+/// promises.
+///
+/// # Errors
+/// As [`mixture_of`], plus a name the databank does not have.
+pub fn pr_delft1998_mixture_of(
+    names: &[&str],
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let (mut mixture, ideal_gas) = mixture_of(names, Cubic::Pr, overlay)?;
+    for (index, name) in names.iter().enumerate() {
+        let is_methane = entry(name, overlay)?.name == "methane";
+        let params = if is_methane { vec![1.0] } else { Vec::new() };
+        mixture = mixture.with_alpha_params_at(index, params);
+    }
+    Ok((mixture.with_alpha(Alpha::Delft1998), ideal_gas))
+}
+
+/// The `SystemSrkSchwartzentruberEos` fluid: SRK with term 2 over
+/// `schwartzentruber1..3`.
+///
+/// # Errors
+/// As [`mixture_of`], plus a name the databank does not have.
+pub fn srk_schwartzentruber_mixture_of(
+    names: &[&str],
+    overlay: Option<&Overlay>,
+) -> Result<(Mixture, IdealGasModel)> {
+    let (mut mixture, ideal_gas) = mixture_of(names, Cubic::Srk, overlay)?;
+    for (index, name) in names.iter().enumerate() {
+        let resolved = entry(name, overlay)?;
+        mixture = mixture.with_alpha_params_at(index, resolved.schwartzentruber.to_vec());
+    }
+    Ok((mixture.with_alpha(Alpha::Schwartzentruber), ideal_gas))
 }
 
 /// The Soreide-Whitson fluid: Peng-Robinson 1978, its rule, and its brine.

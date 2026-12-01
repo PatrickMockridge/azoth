@@ -1,0 +1,35 @@
+model = "eos.pr_lee_kesler_phase"
+[[cases]]
+id = "ternary_gas_300k_50bar"
+tolerance = 1e-09
+source = "`SystemPrLeeKeslerEos` at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/cubic_selector_probe.tsv`; the term-1 state is the PR78 state to the last digit on this fluid."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7703458912003237
+ln_phi = [-0.07261779183500751, -0.4099317518526777, -0.9590229623315271]
+h_res = -1921.0032182094285
+s_res = -4.501651135892933
+cp_res = 15.445274255884506
+molar_volume = 0.00038430070297654895
+[[cases]]
+id = "ternary_liquid_250k_50bar"
+tolerance = 1e-09
+source = "The same fluid and rule, forced liquid at 250 K and 50 bar, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 250.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.44098665672633836
+ln_phi = [-0.04601870623063613, -0.8934521638299979, -2.267167714990439]
+h_res = -3909.922722390993
+s_res = -12.001113502443346
+cp_res = 181.75349417122982
+molar_volume = 0.00018332834219784254

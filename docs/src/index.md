@@ -138,6 +138,7 @@ Five sections, and the difference between them is the point:
 - [`eos.cooling_water_transport`](./eos/cooling_water_transport.md)
 - [`eos.costald_molar_volume`](./eos/costald_molar_volume.md)
 - [`eos.cpa_water_caloric_alpha`](./eos/cpa_water_caloric_alpha.md)
+- [`eos.cubic_component_constants`](./eos/cubic_component_constants.md)
 - [`eos.de_waard_milliams_corrosion`](./eos/de_waard_milliams_corrosion.md)
 - [`eos.electrolyte_scale_calculator`](./eos/electrolyte_scale_calculator.md)
 - [`eos.emulsion_viscosity`](./eos/emulsion_viscosity.md)
@@ -195,6 +196,7 @@ Five sections, and the difference between them is the point:
 - [`eos.srk_departure`](./eos/srk_departure.md)
 - [`eos.srk_kappa`](./eos/srk_kappa.md)
 - [`eos.srk_peneloux_shift`](./eos/srk_peneloux_shift.md)
+- [`eos.srk_surface_tension_influence`](./eos/srk_surface_tension_influence.md)
 - [`eos.srk_z_factor`](./eos/srk_z_factor.md)
 - [`eos.tbp_fraction_properties`](./eos/tbp_fraction_properties.md)
 - [`eos.twu_kappa`](./eos/twu_kappa.md)
@@ -214,6 +216,7 @@ Five sections, and the difference between them is the point:
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
 - [`eos.barite_celestite_solid_solution`](./eos/barite_celestite_solid_solution.md) — Barite-celestite solid-solution composition and saturation
+- [`eos.bns_characterization`](./eos/bns_characterization.md) — BNS fluid characterisation
 - [`eos.bns_phase`](./eos/bns_phase.md) — BNS phase state
 - [`eos.brine_mixing_scale_evaluator`](./eos/brine_mixing_scale_evaluator.md) — Mineral-scale risk of mixing two incompatible brines
 - [`eos.bubble_pressure`](./eos/bubble_pressure.md) — Bubble-point pressure
@@ -286,7 +289,14 @@ Five sections, and the difference between them is the point:
 - [`eos.pitzer_hydrate_formation_pressure`](./eos/pitzer_hydrate_formation_pressure.md) — Hydrate formation pressure of a Pitzer brine
 - [`eos.pitzer_hydrate_formation_temperature`](./eos/pitzer_hydrate_formation_temperature.md) — Hydrate formation temperature of a Pitzer brine
 - [`eos.pitzer_phase`](./eos/pitzer_phase.md) — Activity coefficients of a Pitzer electrolyte phase
+- [`eos.pr78_phase`](./eos/pr78_phase.md) — Peng-Robinson 1978 phase state
 - [`eos.pr_cpa_phase`](./eos/pr_cpa_phase.md) — Peng-Robinson CPA phase state
+- [`eos.pr_danesh_phase`](./eos/pr_danesh_phase.md) — Peng-Robinson Danesh phase state
+- [`eos.pr_delft1998_phase`](./eos/pr_delft1998_phase.md) — Peng-Robinson Delft (1998) phase state
+- [`eos.pr_gassem_phase`](./eos/pr_gassem_phase.md) — Peng-Robinson Gassem (2001) phase state
+- [`eos.pr_lee_kesler_phase`](./eos/pr_lee_kesler_phase.md) — Peng-Robinson Lee-Kesler phase state
+- [`eos.pr_matcop_phase`](./eos/pr_matcop_phase.md) — Peng-Robinson Mathias-Copeman phase state
+- [`eos.pr_volcor_phase`](./eos/pr_volcor_phase.md) — Peng-Robinson volume-translated phase state
 - [`eos.production_chemical_scale_scenario`](./eos/production_chemical_scale_scenario.md) — Treatment-aware mineral-scale scenario for a produced water
 - [`eos.ps_flash`](./eos/ps_flash.md) — Pressure-entropy flash
 - [`eos.psrk_phase`](./eos/psrk_phase.md) — SRK phase state with Mathias-Copeman alpha
@@ -298,6 +308,7 @@ Five sections, and the difference between them is the point:
 - [`eos.pv_reflux_flash`](./eos/pv_reflux_flash.md) — Pressure and reflux-ratio flash
 - [`eos.pvf_flash`](./eos/pvf_flash.md) — Pressure and vapour-fraction flash
 - [`eos.rachford_rice`](./eos/rachford_rice.md) — Vapour fraction from the Rachford-Rice equation
+- [`eos.rk_phase`](./eos/rk_phase.md) — Redlich-Kwong phase state
 - [`eos.saft_vr_mie_phase`](./eos/saft_vr_mie_phase.md) — SAFT-VR-Mie phase state
 - [`eos.salt_precipitation`](./eos/salt_precipitation.md) — Scale precipitation of one mineral
 - [`eos.saturate_with_water`](./eos/saturate_with_water.md) — Water saturation of a fluid
@@ -308,9 +319,14 @@ Five sections, and the difference between them is the point:
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state
+- [`eos.srk_matcop_phase`](./eos/srk_matcop_phase.md) — SRK Mathias-Copeman phase state
 - [`eos.srk_peneloux_phase`](./eos/srk_peneloux_phase.md) — SRK Peneloux phase state
+- [`eos.srk_phase`](./eos/srk_phase.md) — Soave-Redlich-Kwong phase state
+- [`eos.srk_schwartzentruber_phase`](./eos/srk_schwartzentruber_phase.md) — SRK Schwartzentruber phase state
 - [`eos.srk_twucoon_param_phase`](./eos/srk_twucoon_param_phase.md) — Phase state of an SRK Twu-Coon parameter fluid
+- [`eos.srk_twucoon_phase`](./eos/srk_twucoon_phase.md) — SRK Twu-Coon phase state
 - [`eos.srk_twucoon_statoil_phase`](./eos/srk_twucoon_statoil_phase.md) — Phase state of an SRK Twu-Coon Statoil fluid
+- [`eos.srk_volcor_phase`](./eos/srk_volcor_phase.md) — SRK volume-translated phase state
 - [`eos.stability_test`](./eos/stability_test.md) — Tangent-plane stability test
 - [`eos.stream_scale_analyzer`](./eos/stream_scale_analyzer.md) — Scale mass rates of an aqueous stream from its coupled mineral equilibrium
 - [`eos.surf_cooldown`](./eos/surf_cooldown.md) — Surface flowline cooldown and no-touch time

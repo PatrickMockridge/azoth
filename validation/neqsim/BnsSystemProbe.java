@@ -10,6 +10,7 @@
 // NeqSim 3.30.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.Locale;
 import neqsim.thermo.component.ComponentBNS;
 import neqsim.thermo.phase.PhaseEos;
@@ -69,6 +70,13 @@ public final class BnsSystemProbe {
     row("associated_gas", String.valueOf(truth(fluid, "associatedGas")));
     row("helium_mole_fraction", scalar(fluid, "heliumMoleFraction"));
     row("components_initialized", String.valueOf(truth(fluid, "componentsInitialized")));
+    try {
+      Method m = fluid.getClass().getDeclaredMethod("hydrocarbonSg");
+      m.setAccessible(true);
+      row("hydrocarbon_sg", (Double) m.invoke(fluid));
+    } catch (ReflectiveOperationException ex) {
+      row("hydrocarbon_sg", "absent: " + ex.getClass().getSimpleName());
+    }
     rows("zfractions.", (double[]) field(fluid, "zfractions"));
     rows("tc_K.", (double[]) field(fluid, "tcs"));
     rows("pc_bar.", (double[]) field(fluid, "pcs"));
@@ -128,6 +136,11 @@ public final class BnsSystemProbe {
       row(prefix + "a", c.geta());
       row(prefix + "b", c.getb());
       row(prefix + "ln_phi", c.getLogFugacityCoefficient());
+      row(prefix + "cp_a", c.getCpA());
+      row(prefix + "cp_b", c.getCpB());
+      row(prefix + "cp_c", c.getCpC());
+      row(prefix + "cp_d", c.getCpD());
+      row(prefix + "cp_e", c.getCpE());
     }
     System.out.println();
   }

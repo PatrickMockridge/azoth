@@ -453,47 +453,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.cubic_eos_breadth.port"
-tier = 1
-title = "Cubic EOS breadth"
-state = "port"
-loc = 4016
-deps = 29
-capture = "validation/neqsim/WaxProbe.java"
-new_solver = false
-size = "L"
-classes = [
-    "ComponentAmmoniaEos",
-    "ComponentBNS",
-    "ComponentCSPsrk",
-    "ComponentRK",
-    "ComponentSrk",
-    "ComponentSrkPeneloux",
-    "ComponentTST",
-    "PhasePrEosvolcor",
-    "PhaseSrkEosvolcor",
-    "SystemAmmoniaEos",
-    "SystemBWRSEos",
-    "SystemBnsEos",
-    "SystemCSPsrkEos",
-    "SystemPrDanesh",
-    "SystemPrEos1978",
-    "SystemPrEosDelft1998",
-    "SystemPrEosvolcor",
-    "SystemPrGassemEos",
-    "SystemPrLeeKeslerEos",
-    "SystemPrMathiasCopeman",
-    "SystemRKEos",
-    "SystemSrkEos",
-    "SystemSrkEosvolcor",
-    "SystemSrkMathiasCopeman",
-    "SystemSrkPenelouxEos",
-    "SystemSrkSchwartzentruberEos",
-    "SystemSrkTwuCoonEos",
-    "SystemTSTEos",
-]
-
-[[package]]
 id = "tier1.flash_breadth.port"
 tier = 1
 title = "Flash breadth"

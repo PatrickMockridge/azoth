@@ -52,6 +52,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyArgonSolidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyBariteCelestiteSolidSolutionResult>()?;
     m.add_class::<crate::transport_gen::PyBeggsBrillSegmentResult>()?;
+    m.add_class::<crate::transport_gen::PyBnsCharacterizationResult>()?;
     m.add_class::<crate::transport_gen::PyBnsPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyBrineMassFractionResult>()?;
     m.add_class::<crate::transport_gen::PyBrineMixingScaleEvaluatorResult>()?;
@@ -83,6 +84,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCpaWaterCaloricAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
     m.add_class::<crate::transport_gen::PyCspPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyCubicComponentConstantsResult>()?;
     m.add_class::<crate::transport_gen::PyDeWaardMilliamsCorrosionResult>()?;
     m.add_class::<crate::transport_gen::PyDesmukhMatherPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyDewPressureResult>()?;
@@ -166,17 +168,24 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPitzerPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPitzerScaleActivityResult>()?;
     m.add_class::<crate::transport_gen::PyPr78KappaResult>()?;
+    m.add_class::<crate::transport_gen::PyPr78PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrAlphaAbResult>()?;
     m.add_class::<crate::transport_gen::PyPrCpaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrDaneshAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyPrDaneshPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrDelft1998AlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyPrDelft1998PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrDepartureResult>()?;
     m.add_class::<crate::transport_gen::PyPrGassem2001AlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyPrGassemPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrKappaResult>()?;
     m.add_class::<crate::transport_gen::PyPrLeeKeslerAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyPrLeeKeslerPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrMassDensityResult>()?;
+    m.add_class::<crate::transport_gen::PyPrMatcopPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrMolarVolumeResult>()?;
     m.add_class::<crate::transport_gen::PyPrPenelouxShiftResult>()?;
+    m.add_class::<crate::transport_gen::PyPrVolcorPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPrZFactorResult>()?;
     m.add_class::<crate::transport_gen::PyProductionChemicalScaleScenarioResult>()?;
     m.add_class::<crate::transport_gen::PyPsFlashResult>()?;
@@ -193,6 +202,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyRackettMolarVolumeResult>()?;
     m.add_class::<crate::transport_gen::PyRkAlphaAbResult>()?;
     m.add_class::<crate::transport_gen::PyRkDepartureResult>()?;
+    m.add_class::<crate::transport_gen::PyRkPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySaftVrMiePhaseResult>()?;
     m.add_class::<crate::transport_gen::PySaltPrecipitationResult>()?;
     m.add_class::<crate::transport_gen::PySaturateWithWaterResult>()?;
@@ -218,10 +228,16 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySrkCpaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkDepartureResult>()?;
     m.add_class::<crate::transport_gen::PySrkKappaResult>()?;
+    m.add_class::<crate::transport_gen::PySrkMatcopPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkPenelouxPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkPenelouxShiftResult>()?;
+    m.add_class::<crate::transport_gen::PySrkPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkSchwartzentruberPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkSurfaceTensionInfluenceResult>()?;
     m.add_class::<crate::transport_gen::PySrkTwucoonParamPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkTwuCoonPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkTwucoonStatoilPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkVolcorPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkZFactorResult>()?;
     m.add_class::<crate::transport_gen::PyStabilityTestResult>()?;
     m.add_class::<crate::transport_gen::PyStreamScaleAnalyzerResult>()?;
@@ -696,6 +712,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::beggs_brill_segment,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::bns_characterization,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::bns_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::brine_mass_fraction,
@@ -793,6 +813,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::critical_point, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::csp_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::cubic_component_constants,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::de_waard_milliams_corrosion,
         m
@@ -1020,11 +1044,17 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr78_kappa, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr78_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_alpha_ab, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_cpa_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_danesh_alpha, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_danesh_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pr_delft1998_alpha,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::pr_delft1998_phase,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_departure, m)?)?;
@@ -1032,14 +1062,21 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::pr_gassem2001_alpha,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_gassem_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_kappa, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pr_lee_kesler_alpha,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::pr_lee_kesler_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_mass_density, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_matcop_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_molar_volume, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_peneloux_shift, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_volcor_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pr_z_factor, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::production_chemical_scale_scenario,
@@ -1065,6 +1102,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::rk_alpha_ab, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::rk_departure, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::rk_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::saft_vr_mie_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::salt_precipitation,
@@ -1129,6 +1167,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_cpa_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_departure, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_kappa, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_matcop_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::srk_peneloux_phase,
         m
@@ -1137,14 +1176,25 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::srk_peneloux_shift,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_schwartzentruber_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_surface_tension_influence,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::srk_twucoon_param_phase,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_twucoon_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::srk_twucoon_statoil_phase,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_volcor_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_z_factor, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::stability_test, m)?)?;
     m.add_function(wrap_pyfunction!(

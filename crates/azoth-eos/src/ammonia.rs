@@ -254,6 +254,9 @@ pub struct Properties {
     pub jt: f64,
     /// Isothermal compressibility, 1/Pa.
     pub kappa: f64,
+    /// The fugacity coefficient's logarithm,
+    /// `alpha^r + delta d(alpha^r)/d(delta) - ln Z`.
+    pub ln_phi: f64,
 }
 
 /// The molar properties at a temperature and molar density, from the Helmholtz derivatives.
@@ -289,10 +292,14 @@ pub fn properties(t: f64, rho: f64) -> Properties {
 
     let pressure = rho * R * t * (1.0 + delta * res.alpha_delta);
     let z = 1.0 + delta * res.alpha_delta;
+    // `ComponentAmmoniaEos.dFdN` is `alpha^r + delta d(alpha^r)/d(delta)`; `fugcoef` is
+    // `exp(dFdN - ln Z)`.
+    let ln_phi = res.alpha + delta * res.alpha_delta - z.ln();
 
     Properties {
         pressure,
         z,
+        ln_phi,
         u,
         h,
         s,

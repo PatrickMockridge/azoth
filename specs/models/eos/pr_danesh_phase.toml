@@ -1,0 +1,86 @@
+id = "eos.pr_danesh_phase"
+name = "Peng-Robinson Danesh phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemPrDanesh`: `attractiveTermNumber = 9`, which installs `AttractiveTermPrDanesh` on every component, and `PhasePrEos`.",
+    "the alpha is the PR76 Soave square with `m` multiplied by `1.21` above the critical temperature and left at `m` below it.",
+    "**`cp_res` reproduces the class's own second derivative**, which uses the modified `m` in one term and the unmodified `m` in the other above `Tr = 1`; below the critical they agree. `h_res`/`s_res` read the first derivative and are Danesh's.",
+    "no flash and no stability test: the root is the caller's `compressed_phase`, and `x` is checked rather than renormalised.",
+    "the class's solid and hydrate phase slots and its clone are not part of this calculation.",
+]
+references = [
+    "Danesh, A.; Xu, D.-H.; Todd, A. C. (1991). \"Comparative study of the cubic equations of state for predicting phase behaviour and volumetric properties of injection gas-reservoir oil systems.\" Fluid Phase Equilibria 63(3), 259-278. DOI 10.1016/0378-3812(91)80034-S.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemPrDanesh`, `ComponentPR`, `AttractiveTermPrDanesh` and `PhasePrEos` are the port source.",
+    "`validation/neqsim/captures/cubic_selector_probe.tsv` - the installed term, the alpha grid (including `Tr > 1`), the gas and liquid states, and a supercritical pure-methane state.",
+]
+[source]
+standard = "NeqSim master `SystemPrDanesh`"
+edition = "PR with `attractiveTermNumber = 9`, the classic `KIJPR` matrix and the 1.21-modified Soave alpha."
+
+[source.neqsim]
+class = "SystemPrDanesh"
+members = ["SystemPrDanesh"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity, from the class's own second derivative"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemPrDanesh"
+
+[implementations]
+python = "azoth.eos.pr_danesh_phase"
+rust = "azoth_eos::pr_danesh_phase"

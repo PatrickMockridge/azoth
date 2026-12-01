@@ -1,0 +1,85 @@
+id = "eos.pr_matcop_phase"
+name = "Peng-Robinson Mathias-Copeman phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemPrMathiasCopeman`: `attractiveTermNumber = 13`, which installs `AttractiveTermMatCopPR` on every component, and `PhasePrEos`.",
+    "**the coefficients are `MCPR1..3`, not `MC1..3`.** `AttractiveTermMatCopPR` replaces `MCPR1` with the PR76 `m` only when `|MCPR1| < 1e-12`, falls back to Soave above `Tr = 1`, and **overrides water and TEG by name** with its own fixed triples.",
+    "no flash and no stability test: the root is the caller's `compressed_phase`, and `x` is checked rather than renormalised.",
+    "the class's solid and hydrate phase slots and its clone are not part of this calculation.",
+]
+references = [
+    "Mathias, P. M.; Copeman, T. W. (1983). \"Extension of the Peng-Robinson equation of state to complex mixtures: evaluation of the various forms of the local composition concept.\" Fluid Phase Equilibria 13, 91-108. DOI 10.1016/0378-3812(83)80084-3.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemPrMathiasCopeman`, `Component.getMatiascopemanParamsPR`, `AttractiveTermMatCopPR` and `PhasePrEos` are the port source.",
+    "`validation/neqsim/captures/cubic_selector_probe.tsv` - the installed `MCPR` triples, the water and TEG override states, the alpha grid and the gas and liquid states.",
+]
+[source]
+standard = "NeqSim master `SystemPrMathiasCopeman`"
+edition = "PR with `attractiveTermNumber = 13`, the classic `KIJPR` matrix and the `MCPR1..3` Mathias-Copeman set."
+
+[source.neqsim]
+class = "SystemPrMathiasCopeman"
+members = ["SystemPrMathiasCopeman"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemPrMathiasCopeman"
+
+[implementations]
+python = "azoth.eos.pr_matcop_phase"
+rust = "azoth_eos::pr_matcop_phase"

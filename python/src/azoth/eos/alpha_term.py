@@ -66,9 +66,17 @@ class Danesh:
         return -m_mod * sqrt_tr / (1.0 + m_mod * (1.0 - sqrt_tr))
 
     def psi_t(self, tr: float) -> float:
+        # NeqSim's ``diffdiffalphaT`` uses ``mMod`` in the first term and ``m`` in the
+        # second, so above ``Tr = 1`` it is not the derivative of ``alpha``. The residual
+        # heat capacity reads that expression; below the critical the two agree.
+        m = self.kappa
         m_mod = self._m_mod(tr)
         sqrt_tr = math.sqrt(tr)
-        return -m_mod * (1.0 + m_mod) * tr / (2.0 * sqrt_tr * (1.0 + m_mod * (1.0 - sqrt_tr)) ** 2)
+        s = 1.0 + m_mod * (1.0 - sqrt_tr)
+        alpha = s * s
+        psi = -m_mod * sqrt_tr / s
+        d2 = (m_mod * m_mod / (2.0 * tr) + s * m / (2.0 * tr * sqrt_tr)) / alpha
+        return psi + tr * tr * d2 - psi * psi
 
 
 class RkAlpha:
@@ -154,9 +162,17 @@ class Gassem2001:
         )
 
     def psi_t(self, tr: float) -> float:
-        g = self._g()
-        tr_g = math.pow(tr, g)
-        return self.B * tr - g * g * self.A * tr_g - self.B * (1.0 + g) ** 2 * tr_g * tr
+        # NeqSim's ``diffdiffalphaT`` is a stub - its comment says "not implemented
+        # dubble derivative" - and returns the Peng-Robinson Soave second derivative
+        # built from the PR76 ``m``. The residual heat capacity reads it.
+        omega = self.omega
+        m = 0.37464 + 1.54226 * omega - 0.26992 * omega * omega
+        sqrt_tr = math.sqrt(tr)
+        s = 1.0 + m * (1.0 - sqrt_tr)
+        alpha = self.alpha(tr)
+        psi = self.psi(tr)
+        d2 = (m * m / (2.0 * tr) + s * m / (2.0 * tr * sqrt_tr)) / alpha
+        return psi + tr * tr * d2 - psi * psi
 
 
 def _squared_psi_t(s: float, ds: float, dds: float, tr: float) -> float:

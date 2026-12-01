@@ -1,0 +1,35 @@
+model = "eos.pr_delft1998_phase"
+[[cases]]
+id = "ternary_gas_300k_50bar"
+tolerance = 1e-09
+source = "`SystemPrEosDelft1998`'s three-argument constructor at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/cubic_selector_probe.tsv`."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7895332717090658
+ln_phi = [-0.05681984165765758, -0.4011714753128896, -0.924684834410811]
+h_res = -1846.2786424296241
+s_res = -4.387632941005297
+cp_res = 13.77234051257287
+molar_volume = 0.0003938726678588419
+[[cases]]
+id = "methane_180k_20bar"
+tolerance = 1e-09
+source = "The methane-by-name branch at 180 K and 20 bar from the same capture. The class's own `init(3)` reports the **gas** root there whatever phase type the probe set, so the case is the vapour root; methane's alpha at `Tr = 1` is `0.9113383`, the fitted cubic rather than Soave's `1.0`."
+[cases.inputs]
+components = ["methane"]
+T = 180.0
+P = 2000000.0
+x = [1.0]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8126028793479945
+ln_phi = [-0.1780264853515833]
+h_res = -732.3299337275391
+s_res = -2.588305166567716
+cp_res = 6.807373623831946
+molar_volume = 0.0006080720258420796

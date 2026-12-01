@@ -2,6 +2,7 @@ id = "eos.tst_phase"
 name = "TST phase state"
 kind = "direct"
 assumptions = [
+    "`SystemTSTEos`'s TBP model, solid and hydrate slots and clone, and `ComponentTST`'s Rackett volume correction (read only by the physical-properties density) are out of scope.",
     "this is NeqSim's `PhaseTSTEos`: Peng-Robinson's `delta` pair with Soave's rounded Omega constants (`omega_a = 0.427481`, `omega_b = 0.086641`) and Twu's alpha.",
     "**`uEOS = 2.5` and `wEOS = -1.5` are assigned and never read in arithmetic**; NeqSim's only reads are its `equals()` comparisons, so the port does not invent a use for them.",
     "`ComponentTST.getVolumeCorrection()` computes a Rackett shift but the phase's molar-volume and density path never reads it; the probe confirms the unshifted cubic density.",
@@ -20,8 +21,8 @@ edition = "The cubic shape and Twu alpha as NeqSim's `PhaseTSTEos` and `Componen
 
 [source.neqsim]
 class = "PhaseTSTEos"
-members = ["PhaseTSTEos"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+members = ["PhaseTSTEos", "SystemTSTEos", "ComponentTST.calca", "ComponentTST.calcb"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
 
 [inputs]
 [inputs.components]

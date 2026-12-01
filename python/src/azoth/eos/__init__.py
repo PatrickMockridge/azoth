@@ -76,6 +76,7 @@ from azoth.core.result import (
     ArgonSolidPhaseResult,
     BariteCelestiteSolidSolutionResult,
     BeggsBrillSegmentResult,
+    BnsCharacterizationResult,
     BnsPhaseResult,
     BrineMassFractionResult,
     BrineMixingScaleEvaluatorResult,
@@ -107,6 +108,7 @@ from azoth.core.result import (
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
     CspPhaseResult,
+    CubicComponentConstantsResult,
     DesmukhMatherPhaseResult,
     DeWaardMilliamsCorrosionResult,
     DewPressureResult,
@@ -190,18 +192,25 @@ from azoth.core.result import (
     PitzerPhaseResult,
     PitzerScaleActivityResult,
     Pr78KappaResult,
+    Pr78PhaseResult,
     PrAlphaAbResult,
     PrCpaPhaseResult,
     PrDaneshAlphaResult,
+    PrDaneshPhaseResult,
     PrDelft1998AlphaResult,
+    PrDelft1998PhaseResult,
     PrDepartureResult,
     PrGassem2001AlphaResult,
+    PrGassemPhaseResult,
     PrKappaResult,
     PrLeeKeslerAlphaResult,
+    PrLeeKeslerPhaseResult,
     PrMassDensityResult,
+    PrMatcopPhaseResult,
     PrMolarVolumeResult,
     ProductionChemicalScaleScenarioResult,
     PrPenelouxShiftResult,
+    PrVolcorPhaseResult,
     PrZFactorResult,
     PsFlashResult,
     PsrkPhaseResult,
@@ -217,6 +226,7 @@ from azoth.core.result import (
     RackettMolarVolumeResult,
     RkAlphaAbResult,
     RkDepartureResult,
+    RkPhaseResult,
     SaftVrMiePhaseResult,
     SaltPrecipitationResult,
     SaturateWithWaterResult,
@@ -242,10 +252,16 @@ from azoth.core.result import (
     SrkCpaPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
+    SrkMatcopPhaseResult,
     SrkPenelouxPhaseResult,
     SrkPenelouxShiftResult,
+    SrkPhaseResult,
+    SrkSchwartzentruberPhaseResult,
+    SrkSurfaceTensionInfluenceResult,
     SrkTwucoonParamPhaseResult,
+    SrkTwuCoonPhaseResult,
     SrkTwucoonStatoilPhaseResult,
+    SrkVolcorPhaseResult,
     SrkZFactorResult,
     StabilityTestResult,
     StreamScaleAnalyzerResult,
@@ -326,6 +342,7 @@ __all__ = [
     "antoine_vapor_pressure",
     "argon_solid_phase",
     "available_components",
+    "bns_characterization",
     "bns_phase",
     "brine_mass_fraction",
     "brine_salinity_correction",
@@ -354,6 +371,7 @@ __all__ = [
     "cpa_water_caloric_alpha",
     "critical_point",
     "csp_phase",
+    "cubic_component_constants",
     "desmukh_mather_phase",
     "dew_pressure",
     "dew_temperature",
@@ -410,13 +428,20 @@ __all__ = [
     "phase_transport",
     "pitzer_phase",
     "pr78_kappa",
+    "pr78_phase",
     "pr_alpha_ab",
     "pr_cpa_phase",
+    "pr_danesh_phase",
+    "pr_delft1998_phase",
     "pr_departure",
+    "pr_gassem_phase",
     "pr_kappa",
+    "pr_lee_kesler_phase",
     "pr_mass_density",
+    "pr_matcop_phase",
     "pr_molar_volume",
     "pr_peneloux_shift",
+    "pr_volcor_phase",
     "pr_z_factor",
     "psrk_phase",
     "pt_flash",
@@ -431,6 +456,7 @@ __all__ = [
     "rackett_molar_volume",
     "rk_alpha_ab",
     "rk_departure",
+    "rk_phase",
     "saft_vr_mie_phase",
     "salt_precipitation",
     "saturate_with_water",
@@ -445,10 +471,16 @@ __all__ = [
     "srk_cpa_phase",
     "srk_departure",
     "srk_kappa",
+    "srk_matcop_phase",
     "srk_peneloux_phase",
     "srk_peneloux_shift",
+    "srk_phase",
+    "srk_schwartzentruber_phase",
+    "srk_surface_tension_influence",
     "srk_twucoon_param_phase",
+    "srk_twucoon_phase",
     "srk_twucoon_statoil_phase",
+    "srk_volcor_phase",
     "srk_z_factor",
     "stability_test",
     "th_flash",
@@ -542,6 +574,22 @@ _BNS_PHASE = "eos.bns_phase"
 _SRK_PENELOUX_PHASE = "eos.srk_peneloux_phase"
 _TST_PHASE = "eos.tst_phase"
 _PSRK_PHASE = "eos.psrk_phase"
+_SRK_PHASE = "eos.srk_phase"
+_PR78_PHASE = "eos.pr78_phase"
+_PR_DELFT1998_PHASE = "eos.pr_delft1998_phase"
+_PR_GASSEM_PHASE = "eos.pr_gassem_phase"
+_PR_DANESH_PHASE = "eos.pr_danesh_phase"
+_PR_MATCOP_PHASE = "eos.pr_matcop_phase"
+_PR_LEE_KESLER_PHASE = "eos.pr_lee_kesler_phase"
+_SRK_MATCOP_PHASE = "eos.srk_matcop_phase"
+_SRK_SCHWARTZENTRUBER_PHASE = "eos.srk_schwartzentruber_phase"
+_SRK_TWUCOON_PHASE = "eos.srk_twucoon_phase"
+_RK_PHASE = "eos.rk_phase"
+_SRK_VOLCOR_PHASE = "eos.srk_volcor_phase"
+_PR_VOLCOR_PHASE = "eos.pr_volcor_phase"
+_BNS_CHARACTERIZATION = "eos.bns_characterization"
+_CUBIC_COMPONENT_CONSTANTS = "eos.cubic_component_constants"
+_SRK_SURFACE_TENSION_INFLUENCE = "eos.srk_surface_tension_influence"
 _CSP_PHASE = "eos.csp_phase"
 _ACID_SOLUBILITY_IN_CO2_PPM = "eos.acid_solubility_in_co2_ppm"
 _CO2_NITRIC_ACID_KIJ = "eos.co2_nitric_acid_kij"
@@ -6475,4 +6523,206 @@ def ge_unifac_umrpru_phase(
         T=T,
         P=P,
         x=x,
+    )
+
+
+def srk_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> SrkPhaseResult:
+    """One ``SystemSrkEos`` phase's state: Soave's SRK at one root.
+
+    See :func:`azoth.eos.reference.srk_phase`.
+    """
+    return resolve(_SRK_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr78_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> Pr78PhaseResult:
+    """One ``SystemPrEos1978`` phase's state.
+
+    See :func:`azoth.eos.reference.pr78_phase`.
+    """
+    return resolve(_PR78_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr_delft1998_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> PrDelft1998PhaseResult:
+    """One ``SystemPrEosDelft1998`` phase's state, in its three-argument equation.
+
+    See :func:`azoth.eos.reference.pr_delft1998_phase`.
+    """
+    return resolve(_PR_DELFT1998_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr_gassem_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> PrGassemPhaseResult:
+    """One ``SystemPrGassemEos`` phase's state.
+
+    See :func:`azoth.eos.reference.pr_gassem_phase`.
+    """
+    return resolve(_PR_GASSEM_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr_danesh_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> PrDaneshPhaseResult:
+    """One ``SystemPrDanesh`` phase's state.
+
+    See :func:`azoth.eos.reference.pr_danesh_phase`.
+    """
+    return resolve(_PR_DANESH_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr_matcop_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> PrMatcopPhaseResult:
+    """One ``SystemPrMathiasCopeman`` phase's state.
+
+    See :func:`azoth.eos.reference.pr_matcop_phase`.
+    """
+    return resolve(_PR_MATCOP_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr_lee_kesler_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> PrLeeKeslerPhaseResult:
+    """One ``SystemPrLeeKeslerEos`` phase's state.
+
+    See :func:`azoth.eos.reference.pr_lee_kesler_phase`.
+    """
+    return resolve(_PR_LEE_KESLER_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def srk_matcop_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> SrkMatcopPhaseResult:
+    """One ``SystemSrkMathiasCopeman`` phase's state.
+
+    See :func:`azoth.eos.reference.srk_matcop_phase`.
+    """
+    return resolve(_SRK_MATCOP_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def srk_schwartzentruber_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> SrkSchwartzentruberPhaseResult:
+    """One ``SystemSrkSchwartzentruberEos`` phase's state.
+
+    See :func:`azoth.eos.reference.srk_schwartzentruber_phase`.
+    """
+    return resolve(_SRK_SCHWARTZENTRUBER_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def srk_twucoon_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> SrkTwuCoonPhaseResult:
+    """One ``SystemSrkTwuCoonEos`` phase's state.
+
+    See :func:`azoth.eos.reference.srk_twucoon_phase`.
+    """
+    return resolve(_SRK_TWUCOON_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def rk_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> RkPhaseResult:
+    """One ``SystemRKEos`` phase's state.
+
+    See :func:`azoth.eos.reference.rk_phase`.
+    """
+    return resolve(_RK_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def srk_volcor_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> SrkVolcorPhaseResult:
+    """One ``SystemSrkEosvolcor`` translated phase's state.
+
+    See :func:`azoth.eos.reference.srk_volcor_phase`.
+    """
+    return resolve(_SRK_VOLCOR_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def pr_volcor_phase(
+    components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str
+) -> PrVolcorPhaseResult:
+    """One ``SystemPrEosvolcor`` translated phase's state.
+
+    See :func:`azoth.eos.reference.pr_volcor_phase`.
+    """
+    return resolve(_PR_VOLCOR_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def bns_characterization(
+    sg: float,
+    y_co2: float,
+    y_h2s: float,
+    y_n2: float,
+    y_h2: float,
+    y_he: float,
+    associated_gas: str,
+) -> BnsCharacterizationResult:
+    """One ``SystemBnsEos`` characterisation: the six slots and their arrays.
+
+    See :func:`azoth.eos.reference.bns_characterization`.
+    """
+    return resolve(_BNS_CHARACTERIZATION)(  # type: ignore[no-any-return]
+        sg=sg,
+        y_co2=y_co2,
+        y_h2s=y_h2s,
+        y_n2=y_n2,
+        y_h2=y_h2,
+        y_he=y_he,
+        associated_gas=associated_gas,
+    )
+
+
+def cubic_component_constants(tc: Q, pc: Q, cubic: str) -> CubicComponentConstantsResult:
+    """Redlich-Kwong's and SRK's ``a`` and ``b`` from critical constants.
+
+    See :func:`azoth.eos.reference.cubic_component_constants`.
+    """
+    return resolve(_CUBIC_COMPONENT_CONSTANTS)(  # type: ignore[no-any-return]
+        tc=tc, pc=pc, cubic=cubic
+    )
+
+
+def srk_surface_tension_influence(
+    tc: Q, pc: Q, omega: float, T: Q, component_role: str
+) -> SrkSurfaceTensionInfluenceResult:
+    """``ComponentSrk``'s gradient-theory influence parameter.
+
+    See :func:`azoth.eos.reference.srk_surface_tension_influence`.
+    """
+    return resolve(_SRK_SURFACE_TENSION_INFLUENCE)(  # type: ignore[no-any-return]
+        tc=tc, pc=pc, omega=omega, T=T, component_role=component_role
     )

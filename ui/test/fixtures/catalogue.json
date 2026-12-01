@@ -2579,6 +2579,119 @@
     },
     {
       "assumptions": [
+        "the two cubic classes share this Omega pair; the difference between `ComponentSrk` and `ComponentRK` is the alpha, not `a` or `b`.\n",
+        "the class's `omegaAOverride` setter is a caller-set field, not a table value; the databank path and every state this port carries use the constants.\n"
+      ],
+      "available": true,
+      "equation": "a = 1/(9*(2**(1/3) - 1))*R**2*Tc**2/Pc,  b = (2**(1/3) - 1)/3*R*Tc/Pc",
+      "id": "eos.cubic_component_constants",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the component's critical temperature",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "tc",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "a critical temperature; zero and below are not substances",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the component's critical pressure",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "pc",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "a critical pressure; zero and below are not substances",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "which class states the constants wanted; the pair is the same",
+          "dimension": null,
+          "kind": "enum",
+          "name": "cubic",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "srk",
+            "rk"
+          ]
+        }
+      ],
+      "name": "Redlich-Kwong and Soave-Redlich-Kwong attraction and covolume",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the attraction parameter `a`",
+          "dimension": "attraction_parameter",
+          "kind": "quantity",
+          "name": "a",
+          "optional": false,
+          "unit": "Pa*m**6/mol**2",
+          "values": []
+        },
+        {
+          "description": "the covolume `b`",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "b",
+          "optional": false,
+          "unit": "m**3/mol",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "e94f5e7aab80a281ebc86cfdd68e29d1e240e84dca5abeb1cdea642517cb07c8",
+        "rust_sha256": "e487b674b8738260657505a888d2e0c7299499ce1288820a786c9ec69d0f22a7",
+        "spec_sha256": "12e969d7d5d9ed1db15d0600909f646c491a24558cea178d4b6c5697938bc256",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Redlich, O.; Kwong, J. N. S. (1949). \\\"On the thermodynamics of solutions. V. An equation of state. Fugacities of gaseous solutions.\\\" Chemical Reviews 44(1), 233-244. DOI 10.1021/cr60137a013.",
+        "Soave, G. (1972). \\\"Equilibrium constants from a modified Redlich-Kwong equation of state.\\\" Chemical Engineering Science 27(6), 1197-1203. DOI 10.1016/0009-2509(72)80096-4."
+      ],
+      "refusal": null,
+      "summary": "The dimensional `a` and `b` of Redlich-Kwong's original constants, the same pair Soave-Redlich-Kwong uses. Use it when a cubic component's attraction and covolume are needed from critical constants alone.",
+      "worked_example": {
+        "cubic": "srk",
+        "pc": 4599000.0,
+        "tc": 190.56
+      }
+    },
+    {
+      "assumptions": [
         "The line carries wet CO2, H2S or elemental sulfur, and the surface is carbon steel. The correlation is a screening rate for that service, not a prediction for a protected or non-ferrous surface.\n"
       ],
       "available": true,
@@ -11215,7 +11328,7 @@
       "provenance": {
         "python_sha256": "f6a57825d2df6ca6fd7b1b7cdb327aad1216b573e29621438953097b3331ebf0",
         "rust_sha256": "ec2a7e25e907f9334e9de0a1ef3757680d25f771c7c24441ddaff74a96963126",
-        "spec_sha256": "949106616f5cb08a2e6df5c6d252080d5dc8abc5333509c93ea03c16f1cbbcba",
+        "spec_sha256": "251861b5e4bdbe2b6d15669a2abc5ec958b49e9af635ab440dbc30e28938a181",
         "tests_active": 3,
         "tests_skipped": 0,
         "validation_cases": 1,
@@ -11231,6 +11344,146 @@
         "Pc": 4248000.0,
         "Tc": 369.83,
         "omega": 0.152
+      }
+    },
+    {
+      "assumptions": [
+        "`a(T)` is the SRK attraction with `m = 0.48 + 1.574 w - 0.176 w**2` and the component's critical constants; `b` is the SRK covolume.\n",
+        "the name rules are the class's: water, MEG and TEG return fixed constants whatever their criticals, and CO2's supercritical clamp is `TR = 0.1` where every other component's is `0.6`.\n"
+      ],
+      "available": true,
+      "equation": "c = aT*1e-5*(b*1e-5)**(2/3)*(AA*TR + BB)/N_A**(2/3),  AA = p0 + p1*w,  BB = p2 + p3*w + p4*w**2,  TR = 1 - T/Tc",
+      "id": "eos.srk_surface_tension_influence",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the component's critical temperature",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "tc",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "a critical temperature; zero and below are not substances",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the component's critical pressure",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "pc",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "a critical pressure; zero and below are not substances",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the component's acentric factor",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "omega",
+          "range": [],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the temperature the influence parameter is wanted at",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "which of the class's name branches applies: the computed form for `default` and `co2`, the fixed returns for the three named substances",
+          "dimension": null,
+          "kind": "enum",
+          "name": "component_role",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "default",
+            "co2",
+            "water",
+            "meg",
+            "teg"
+          ]
+        }
+      ],
+      "name": "SRK component surface-tension influence parameter",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the influence parameter in the class's own unit (the class states no dimension)",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "influence_parameter",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "0304fdbed8dcf8b1935ecdb453053be1359bc945c02d964c3181417a7d4bced4",
+        "rust_sha256": "329de1918c603dd0f1bc8013401d2c24f01c68ef3e522c1a86eff6949a20fea3",
+        "spec_sha256": "ce70d0e55572bc244ff0066202cc915f20c7d88b17f2d9c61449ffba4d12b722",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The gradient-theory surface-tension influence parameter ComponentSrk derives from a component's critical constants, acentric factor and temperature, with the class's water, MEG and TEG name rules.",
+      "worked_example": {
+        "T": 300.0,
+        "component_role": "default",
+        "omega": 0.0115,
+        "pc": 4599000.0,
+        "tc": 190.56
       }
     },
     {

@@ -6,6 +6,7 @@ relative_density                             0.65000000000000000
 associated_gas                               false
 helium_mole_fraction                         0.0000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.62310651823725690
 zfractions.0                                 0.020000000000000000
 zfractions.1                                 0.010000000000000000
 zfractions.2                                 0.010000000000000000
@@ -55,6 +56,7 @@ relative_density                             0.65000000000000000
 associated_gas                               true
 helium_mole_fraction                         0.0000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.62310651823725690
 zfractions.0                                 0.020000000000000000
 zfractions.1                                 0.010000000000000000
 zfractions.2                                 0.010000000000000000
@@ -104,6 +106,7 @@ relative_density                             0.55000000000000000
 associated_gas                               false
 helium_mole_fraction                         0.0000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.55376251294442540
 zfractions.0                                 0.0000000000000000
 zfractions.1                                 0.0000000000000000
 zfractions.2                                 0.0000000000000000
@@ -153,6 +156,7 @@ relative_density                             0.90000000000000000
 associated_gas                               true
 helium_mole_fraction                         0.0000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.82321671506020430
 zfractions.0                                 0.10000000000000000
 zfractions.1                                 0.0000000000000000
 zfractions.2                                 0.050000000000000000
@@ -202,6 +206,7 @@ relative_density                             0.75000000000000000
 associated_gas                               false
 helium_mole_fraction                         0.0050000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.75307448530189790
 zfractions.0                                 0.0000000000000000
 zfractions.1                                 0.0000000000000000
 zfractions.2                                 0.0000000000000000
@@ -251,6 +256,7 @@ relative_density                             0.75000000000000000
 associated_gas                               false
 helium_mole_fraction                         0.0000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.75000000000000000
 zfractions.0                                 0.0000000000000000
 zfractions.1                                 0.0000000000000000
 zfractions.2                                 0.0000000000000000
@@ -300,6 +306,7 @@ relative_density                             0.65000000000000000
 associated_gas                               false
 helium_mole_fraction                         0.0050000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.62564541401377490
 zfractions.0                                 0.020000000000000000
 zfractions.1                                 0.010000000000000000
 zfractions.2                                 0.010000000000000000
@@ -400,6 +407,11 @@ comp.0.volume_correction_const               -0.27607000000000000
 comp.0.a                                     37082.093894589740
 comp.0.b                                     2.3879883232669220
 comp.0.ln_phi                                -0.43670364945353250
+comp.0.cp_a                                  22.660843592707870
+comp.0.cp_b                                  0.034120482157337100
+comp.0.cp_c                                  0.00012972223768420002
+comp.0.cp_d                                  -3.4864285622341000e-07
+comp.0.cp_e                                  2.5819896894582000e-10
 comp.1.name                                  H2S
 comp.1.x                                     0.010000000000000000
 comp.1.tc_K                                  373.40000000000000
@@ -412,6 +424,11 @@ comp.1.volume_correction_const               -0.22901000000000000
 comp.1.a                                     46964.822340005900
 comp.1.b                                     2.5090055692764266
 comp.1.ln_phi                                -0.55744604870844490
+comp.1.cp_a                                  36.966358448257560
+comp.1.cp_b                                  -0.044033823633629200
+comp.1.cp_c                                  0.00017072085029930000
+comp.1.cp_d                                  -2.1533874826653000e-07
+comp.1.cp_e                                  1.0439222889655000e-10
 comp.2.name                                  nitrogen
 comp.2.x                                     0.010000000000000000
 comp.2.tc_K                                  126.19999999999999
@@ -424,6 +441,11 @@ comp.2.volume_correction_const               -0.21066000000000000
 comp.2.a                                     14815.029166122427
 comp.2.b                                     2.4022953851607864
 comp.2.ln_phi                                0.054202387977132276
+comp.2.cp_a                                  28.467151710910205
+comp.2.cp_b                                  0.0083764963017281010
+comp.2.cp_c                                  -3.8121060426910996e-05
+comp.2.cp_d                                  7.0051006084920010e-08
+comp.2.cp_e                                  -3.6424245001543000e-11
 comp.3.name                                  hydrogen
 comp.3.x                                     0.0000000000000000
 comp.3.tc_K                                  26.350000000000000
@@ -436,6 +458,11 @@ comp.3.volume_correction_const               -0.36270000000000000
 comp.3.a                                     1697.3845131016176
 comp.3.b                                     1.3182047338714920
 comp.3.ln_phi                                0.31152653585645645
+comp.3.cp_a                                  11.818745287807957
+comp.3.cp_b                                  0.15125759248510678
+comp.3.cp_c                                  -0.00050243047300985000
+comp.3.cp_d                                  7.5498059640493000e-07
+comp.3.cp_e                                  -4.3149730249612004e-10
 comp.4.name                                  HC
 comp.4.x                                     0.95500000000000000
 comp.4.tc_K                                  202.82135571760940
@@ -448,6 +475,11 @@ comp.4.volume_correction_const               -0.19076000000000000
 comp.4.a                                     28277.234163511817
 comp.4.b                                     2.8530310488573400
 comp.4.ln_phi                                -0.23752478394167990
+comp.4.cp_a                                  44.033850459096060
+comp.4.cp_b                                  -0.12561063906361840
+comp.4.cp_c                                  0.00047621307333988117
+comp.4.cp_d                                  -4.4224962981382740e-07
+comp.4.cp_e                                  9.6062281409726260e-11
 comp.5.name                                  helium
 comp.5.x                                     0.0050000000000000000
 comp.5.tc_K                                  3.5277777777777777
@@ -460,6 +492,11 @@ comp.5.volume_correction_const               -0.078082000000000000
 comp.5.a                                     173.29453761385450
 comp.5.b                                     1.0052333871551562
 comp.5.ln_phi                                0.48004636350318164
+comp.5.cp_a                                  20.786155250000000
+comp.5.cp_b                                  0.0000000000000000
+comp.5.cp_c                                  0.0000000000000000
+comp.5.cp_d                                  0.0000000000000000
+comp.5.cp_e                                  0.0000000000000000
 
 === bns_phase_sg090_associated_300K_100bar_arrays
 class                                        SystemBnsEos
@@ -469,6 +506,7 @@ relative_density                             0.90000000000000000
 associated_gas                               true
 helium_mole_fraction                         0.0000000000000000
 components_initialized                       true
+hydrocarbon_sg                               0.83218847083189510
 zfractions.0                                 0.10000000000000000
 zfractions.1                                 0.0000000000000000
 zfractions.2                                 0.050000000000000000
@@ -558,6 +596,11 @@ comp.0.volume_correction_const               -0.27607000000000000
 comp.0.a                                     37082.093894589740
 comp.0.b                                     2.3879883232669220
 comp.0.ln_phi                                -0.46545923905311937
+comp.0.cp_a                                  22.660843592707870
+comp.0.cp_b                                  0.034120482157337100
+comp.0.cp_c                                  0.00012972223768420002
+comp.0.cp_d                                  -3.4864285622341000e-07
+comp.0.cp_e                                  2.5819896894582000e-10
 comp.1.name                                  H2S
 comp.1.x                                     0.0000000000000000
 comp.1.tc_K                                  373.40000000000000
@@ -570,6 +613,11 @@ comp.1.volume_correction_const               -0.22901000000000000
 comp.1.a                                     46964.822340005900
 comp.1.b                                     2.5090055692764266
 comp.1.ln_phi                                -0.66365771053355800
+comp.1.cp_a                                  36.966358448257560
+comp.1.cp_b                                  -0.044033823633629200
+comp.1.cp_c                                  0.00017072085029930000
+comp.1.cp_d                                  -2.1533874826653000e-07
+comp.1.cp_e                                  1.0439222889655000e-10
 comp.2.name                                  nitrogen
 comp.2.x                                     0.050000000000000000
 comp.2.tc_K                                  126.19999999999999
@@ -582,6 +630,11 @@ comp.2.volume_correction_const               -0.21066000000000000
 comp.2.a                                     14815.029166122427
 comp.2.b                                     2.4022953851607864
 comp.2.ln_phi                                0.16828908758397140
+comp.2.cp_a                                  28.467151710910205
+comp.2.cp_b                                  0.0083764963017281010
+comp.2.cp_c                                  -3.8121060426910996e-05
+comp.2.cp_d                                  7.0051006084920010e-08
+comp.2.cp_e                                  -3.6424245001543000e-11
 comp.3.name                                  hydrogen
 comp.3.x                                     0.010000000000000000
 comp.3.tc_K                                  26.350000000000000
@@ -594,6 +647,11 @@ comp.3.volume_correction_const               -0.36270000000000000
 comp.3.a                                     1697.3845131016176
 comp.3.b                                     1.3182047338714920
 comp.3.ln_phi                                0.51087488823352060
+comp.3.cp_a                                  11.818745287807957
+comp.3.cp_b                                  0.15125759248510678
+comp.3.cp_c                                  -0.00050243047300985000
+comp.3.cp_d                                  7.5498059640493000e-07
+comp.3.cp_e                                  -4.3149730249612004e-10
 comp.4.name                                  HC
 comp.4.x                                     0.84000000000000000
 comp.4.tc_K                                  233.32532133413739
@@ -606,6 +664,11 @@ comp.4.volume_correction_const               -0.19076000000000000
 comp.4.a                                     38487.024671205770
 comp.4.b                                     3.3754813807234356
 comp.4.ln_phi                                -0.39557988752887663
+comp.4.cp_a                                  43.982761670783454
+comp.4.cp_b                                  -0.13955012369247302
+comp.4.cp_c                                  0.00070176385060599080
+comp.4.cp_d                                  -8.5305019439974210e-07
+comp.4.cp_e                                  3.4146998429153000e-10
 
 === bns_error_negative_fraction
 error                                        IllegalArgumentException: Mole fractions must be non-negative

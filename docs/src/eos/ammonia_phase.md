@@ -43,6 +43,7 @@ not an equation, and both implementations read it from here.
 | `cv` | J/(mol*K) | the isochoric heat capacity |
 | `cp` | J/(mol*K) | the isobaric heat capacity |
 | `g` | J/mol | the Gibbs energy, `h - T s` |
+| `ln_phi` | dimensionless | the fugacity coefficient's logarithm, `alpha^r + delta d(alpha^r)/d(delta) - ln Z` |
 
 | Bound | On violation | Why |
 |---|---|---|
@@ -55,12 +56,16 @@ not an equation, and both implementations read it from here.
 - the density solve is Newton's method from the ideal-gas guess, so it finds the gas-like root; the dense (liquid) root is not selected.
 - every property follows from the Helmholtz derivatives, so the property set is a rearrangement of one derivative evaluation.
 - the Gibbs energy is the physical `g = h - T s`. NeqSim's `Ammonia2023.properties()` computes `g/(RT) = 1 + alpha0 + alpha_r + delta*dalpha_r/ddelta`, which is that value, and `PhaseAmmoniaEos.getGibbsEnergy` returns it times the mole number; there is no extra internal-energy term.
+- `ln_phi` is `ComponentAmmoniaEos.dFdN - ln Z`, with `dFdN = alpha^r + delta d(alpha^r)/d(delta)`. The component's `calca`/`calcb` are zero and its `diffaT`/`diffdiffaT` return one, so the fugacity is the whole of its arithmetic.
+- `SystemAmmoniaEos`'s PFCT viscosity/conductivity selection, its ammonia-only guard (structural here: the model has no component input) and `ComponentAmmoniaEos.logfugcoefdP/dT/dN` are out of scope.
+- **`ln_phi` is pinned in its own case at `1e-6`.** The class's own density solve reproduces it to `6e-8` absolute, outside a `1e-9` relative case on a value near `-0.1`; the other cases carry no `ln_phi`, and the two kernels agree to `1e-12`.
 
 ## Cases
 
 | Case | Inputs | Expected |
 |---|---|---|
 | `gas_at_10_bar` | T = 298.15, P = 1000000.0 | z_factor = 0.8834056082819717, u = 25556.39720576612, h = 27746.32174840689, s = 98.84217173986131, cv = 36.51297326299638, cp = 53.55010850788054, g = -1723.471755832757 |
+| `fugacity_at_10_bar` | T = 298.15, P = 1000000.0 | ln_phi = -0.1091319720227238 |
 | `gas_at_1_bar` | T = 300.0, P = 100000.0 | z_factor = 0.9898632310837752, u = 26421.15826398924, h = 28890.21251356837, s = 121.0014317549826, cv = 27.99489936167249, cp = 36.82669984618634, g = -7410.217012926424 |
 | `dense_at_100_bar` | T = 350.0, P = 10000000.0 | z_factor = 0.1113511630491471, u = 11992.14162839433, h = 12316.18040732534, s = 45.05941561082694, cv = 46.57537627252494, cp = 90.77336517601113, g = -3454.615056464115 |
 | `gas_at_5_bar` | T = 293.15, P = 500000.0 | z_factor = 0.9414066020910097, u = 25870.66858088935, h = 28165.238644849112, s = 105.53636174156387, cv = 31.694919977776934, cp = 43.61353454756791, g = -2772.7457996903345 |
@@ -78,4 +83,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020). "Thermodynamic Properties of Ammonia." Journal of Physical and Chemical Reference Data.
-- NeqSim master, `thermo/phase/PhaseAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `thermo/phase/PhaseAmmoniaEos.java`, `thermo/component/ComponentAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
+- `validation/neqsim/captures/cubic_component_probe.tsv` - the component's `calca`/`calcb`/`fugcoef` and the four case states' `ln_phi`.

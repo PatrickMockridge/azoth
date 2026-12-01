@@ -205,8 +205,10 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # qualification; 420-422: the BNS, TST and SRK-Peneloux phase states; 423-434: the eight
     # refinery blend characterizations and the modified-NRTL, UNIFAC-PSRK and UNIFAC-UMRPRU
     # phase states; 435-442: the CSP and PSRK phase states, the four CO2 density/kij
-    # calculations and the two solubility models.
-    assert len(registered) == 442
+    # calculations and the two solubility models; 443-458: the cubic breadth - the eleven
+    # selector phase states, the two volume-translated states, the BNS characterisation,
+    # the two component constants and the SRK surface-tension influence.
+    assert len(registered) == 458
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

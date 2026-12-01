@@ -1,0 +1,188 @@
+id = "eos.bns_characterization"
+name = "BNS fluid characterisation"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemBnsEos` above the phase: the fixed six-slot composition in the class's order (CO2, H2S, N2, H2, hydrocarbon, helium), the hydrocarbon pseudo-critical temperature and pressure, the specific-gravity rule, the heat-capacity polynomials and the helium row.",
+    "**the hydrocarbon's acentric factor, Omega pair and volume shift are never updated**: they stay at `-0.03899`, `0.457236`, `0.0777961` and `-0.19076` whatever the specific gravity does to `Tc`, `Pc` and the molar mass. The probe records that, and this model reproduces it.",
+    "the helium row's seven constants are `PhaseBNS.addComponent`'s fixed set, not `SystemBnsEos`'s arithmetic; the mixed-rule installation (`CLASSIC_T2` and `setBnsBips`) is `eos.bns_phase`'s.",
+    "**the model is pure and the class is stateful**: `componentCount` is six when helium is present or a previous composition had six. The model reports a fresh system's count and does not reproduce the sticky state after a second `setComposition`; the capture shows it.",
+    "a negative fraction is refused, as is a sum above one; a specific gravity of zero or below is refused.",
+]
+references = [
+    "Burgoyne, J. H.; Nielsen, R. F.; Stanko, P. L. (1997). \"A New Equation of State for Reservoir Fluids.\" SPE Annual Technical Conference and Exhibition, SPE 38874. DOI 10.2118/38874-MS.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemBnsEos` and `PhaseBNS.addComponent` are the port source.",
+    "`validation/neqsim/captures/bns_system_probe.tsv` - the six-slot arrays, the helium row, the sticky count, the BIP matrix and the error messages, over the composition grid.",
+]
+[source]
+standard = "NeqSim master `SystemBnsEos`"
+edition = "The pseudo-critical and heat-capacity characterisation the class installs before `PhaseBNS` runs."
+
+[source.neqsim]
+class = "SystemBnsEos"
+members = [
+    "SystemBnsEos",
+    "SystemBnsEos.tcAg",
+    "SystemBnsEos.tcGc",
+    "SystemBnsEos.pcFn",
+    "SystemBnsEos.pseudoCritical",
+    "SystemBnsEos.hydrocarbonSg",
+    "SystemBnsEos.compName",
+    "SystemBnsEos.setComposition",
+    "SystemBnsEos.setRelativeDensity",
+    "SystemBnsEos.setAssociatedGas",
+    "SystemBnsEos.updateHydrocarbonProperties",
+    "SystemBnsEos.calculateHeatCapacityCoefficients",
+    "SystemBnsEos.updateComposition",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.sg]
+unit = "dimensionless"
+description = "the fluid's relative density (specific gravity) against air"
+[inputs.y_co2]
+unit = "dimensionless"
+description = "the CO2 mole fraction"
+[inputs.y_h2s]
+unit = "dimensionless"
+description = "the H2S mole fraction"
+[inputs.y_n2]
+unit = "dimensionless"
+description = "the N2 mole fraction"
+[inputs.y_h2]
+unit = "dimensionless"
+description = "the H2 mole fraction"
+[inputs.y_he]
+unit = "dimensionless"
+description = "the helium mole fraction; the hydrocarbon is the balance"
+[inputs.associated_gas]
+type = "enum"
+values = ["associated_gas", "gas_condensate"]
+description = "which pseudo-critical correlation the hydrocarbon takes: `tcAg` or `tcGc`"
+[outputs]
+[outputs.component_count]
+unit = "dimensionless"
+description = "the number of slots: five, or six when helium is present"
+[outputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "six entries, in the class's slot order CO2, H2S, N2, H2, hydrocarbon, helium"
+description = "the slot mole fractions; the hydrocarbon is the balance"
+[outputs.tc]
+type = "vector"
+unit = "K"
+length = "six entries, in the class's slot order"
+description = "each slot's critical temperature"
+[outputs.pc]
+type = "vector"
+unit = "Pa"
+length = "six entries, in the class's slot order"
+description = "each slot's critical pressure"
+[outputs.molar_mass]
+type = "vector"
+unit = "kg/mol"
+length = "six entries, in the class's slot order"
+description = "each slot's molar mass"
+[outputs.acentric_factor]
+type = "vector"
+unit = "dimensionless"
+length = "six entries, in the class's slot order"
+description = "each slot's acentric factor; the hydrocarbon keeps the constructor's value"
+[outputs.omega_a]
+type = "vector"
+unit = "dimensionless"
+length = "six entries, in the class's slot order"
+description = "each slot's attraction Omega; the hydrocarbon keeps the constructor's value"
+[outputs.omega_b]
+type = "vector"
+unit = "dimensionless"
+length = "six entries, in the class's slot order"
+description = "each slot's covolume Omega; the hydrocarbon keeps the constructor's value"
+[outputs.volume_shift]
+type = "vector"
+unit = "dimensionless"
+length = "six entries, in the class's slot order"
+description = "each slot's BNS volume shift; the hydrocarbon keeps the constructor's value"
+[outputs.cp_a]
+type = "vector"
+unit = "J/(mol*K)"
+length = "six entries, in the class's slot order"
+description = "the constant term of each slot's ideal-gas heat capacity"
+[outputs.cp_b]
+type = "vector"
+unit = "J/(mol*K**2)"
+length = "six entries, in the class's slot order"
+description = "the coefficient of `T`"
+[outputs.cp_c]
+type = "vector"
+unit = "J/(mol*K**3)"
+length = "six entries, in the class's slot order"
+description = "the coefficient of `T**2`"
+[outputs.cp_d]
+type = "vector"
+unit = "J/(mol*K**4)"
+length = "six entries, in the class's slot order"
+description = "the coefficient of `T**3`"
+[outputs.cp_e]
+type = "vector"
+unit = "J/(mol*K**5)"
+length = "six entries, in the class's slot order"
+description = "the coefficient of `T**4`"
+[outputs.hydrocarbon_sg]
+unit = "dimensionless"
+description = "the hydrocarbon fraction's specific gravity after the non-hydrocarbon contributions are removed, floored at methane's"
+[[valid_range]]
+quantity = "sg"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a specific gravity; zero and below are not substances"
+[[valid_range]]
+quantity = "y_co2"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "a mole fraction; a negative one or one above one is not"
+[[valid_range]]
+quantity = "y_h2s"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "a mole fraction; a negative one or one above one is not"
+[[valid_range]]
+quantity = "y_n2"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "a mole fraction; a negative one or one above one is not"
+[[valid_range]]
+quantity = "y_h2"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "a mole fraction; a negative one or one above one is not"
+[[valid_range]]
+quantity = "y_he"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "a mole fraction; a negative one or one above one is not"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemBnsEos"
+
+[implementations]
+python = "azoth.eos.bns_characterization"
+rust = "azoth_eos::bns_characterization"

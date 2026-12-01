@@ -2,6 +2,7 @@ id = "eos.bns_phase"
 name = "BNS phase state"
 kind = "direct"
 assumptions = [
+    "the pseudo-component characterisation (`SystemBnsEos`) is `eos.bns_characterization`; this model takes the arrays it produces.",
     "this is NeqSim's `PhaseBNS`, the Burgoyne-Nielsen-Stanko Peng-Robinson correlation. The six component slots are the class's fixed order: CO2, H2S, N2, H2, HC, He. The caller supplies the arrays in that order; a five-slot fluid omits helium.",
     "**the interaction table is the class's ten pairs**, `kij = k0 + slope*Tc_pair/T`, with the HC pairs using the HC slot's critical temperature and the rest the class's fixed Rankine values. Helium pairs are zero.",
     "**the rule is `CLASSIC_T2` and the volume correction is on**, as `SystemBnsEos` sets them. NeqSim's rule 2 (`ClassicSRK`) ignores the `T1` matrix; this id does not carry that second fluid.",
@@ -24,8 +25,8 @@ edition = "The class's fixed component order, ten-pair temperature-dependent BIP
 
 [source.neqsim]
 class = "PhaseBNS"
-members = ["PhaseBNS.setBnsBips"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+members = ["PhaseBNS.setBnsBips", "ComponentBNS.calca", "ComponentBNS.calcb", "ComponentBNS.getOmegaB", "ComponentBNS.fugcoef"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
 
 [inputs]
 [inputs.tc]

@@ -1,0 +1,35 @@
+model = "eos.srk_phase"
+[[cases]]
+id = "ternary_gas_300k_50bar"
+tolerance = 1e-09
+source = "`SystemSrkEos` at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/cubic_selector_probe.tsv`."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7974355802510834
+ln_phi = [-0.048287300224046474, -0.37297257234285464, -0.8985522263703926]
+h_res = -1842.5933165676731
+s_res = -4.493628566035774
+cp_res = 15.703498427459763
+molar_volume = 0.0003978148745513485
+[[cases]]
+id = "ternary_liquid_250k_50bar"
+tolerance = 1e-09
+source = "The same fluid and rule, forced liquid at 250 K and 50 bar, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 250.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.46530789996123934
+ln_phi = [-0.011578136128972308, -0.8563963288139433, -2.226249129443565]
+h_res = -3892.410587853636
+s_res = -12.227154804699273
+cp_res = 195.74494967007507
+molar_volume = 0.00019343924495291584

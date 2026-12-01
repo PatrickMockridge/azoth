@@ -14,6 +14,15 @@ cv = 36.51297326299638
 cp = 53.55010850788054
 g = -1723.47175583275703
 [[cases]]
+id = "fugacity_at_10_bar"
+tolerance = 1e-06
+source = "The same state as `gas_at_10_bar`, pinned for `ln_phi` at the class's own density-solve precision: `ComponentAmmoniaEos.fugcoef` to `6e-8` absolute, which a `1e-9` relative case on a value near `-0.1` cannot carry."
+[cases.inputs]
+T = 298.15
+P = 1000000.0
+[cases.expected]
+ln_phi = -0.1091319720227238
+[[cases]]
 id = "gas_at_1_bar"
 tolerance = 1e-09
 [cases.inputs]

@@ -64,22 +64,22 @@ The cubic family in breadth, the activity-coefficient models, the standard compo
 correlations, petroleum-fraction characterisation, and the transport properties every
 process model needs.
 
-- **Cubic EOS breadth.** `ComponentSrk`, `ComponentRK`, `ComponentPRvolcor`,
-  `ComponentSrkvolcor`, `ComponentSrkPeneloux`, `ComponentCSPsrk`, `ComponentTST`,
-  `ComponentBWRS`, `ComponentBNS`, `ComponentAmmoniaEos`, and the alpha terms
-  `AttractiveTermSrk`, `AttractiveTermRk`, `AttractiveTermPr1978`, `AttractiveTermTwu`,
-  `AttractiveTermTwuCoon`, `AttractiveTermTwuCoonParam`, `AttractiveTermTwuCoonStatoil`,
-  `AttractiveTermMatCop`, `AttractiveTermMatCopPR`, `AttractiveTermMatCopPRUMR`,
-  `AttractiveTermMatCop5PRUMR`, `AttractiveTermMollerup`, `AttractiveTermPrLeeKesler`,
-  `AttractiveTermPrDanesh`, `AttractiveTermPrDelft1998`, `AttractiveTermPrGassem2001`,
-  `AttractiveTermSchwartzentruber`, with their `Phase*` and `System*` counterparts
-  (`SystemSrkEos`, `SystemSrkPenelouxEos`, `SystemSrkTwuCoonEos`,
-  `SystemSrkMathiasCopeman`, `SystemPrMathiasCopeman`, `SystemPrEos1978`,
-  `SystemPrLeeKeslerEos`, `SystemPrDanesh`, `SystemPrGassemEos`, `SystemPrEosDelft1998`,
-  `SystemSrkSchwartzentruberEos`, `SystemCSPsrkEos`, `SystemRKEos`, `SystemBWRSEos`,
-  `SystemBnsEos`, `SystemAmmoniaEos`, `SystemTSTEos`). `PhaseCSPsrkEos` is
-  `eos.csp_phase`: the corresponding-states map onto a pure-methane BWRS reference, ported
-  at the `0e34f48` pin that carries the #5388 fix.
+- **Cubic EOS breadth.** Ported. The eleven selector systems are one id each -
+  `eos.srk_phase`, `eos.pr78_phase`, `eos.pr_delft1998_phase`, `eos.pr_gassem_phase`,
+  `eos.pr_danesh_phase`, `eos.pr_matcop_phase`, `eos.pr_lee_kesler_phase`,
+  `eos.srk_matcop_phase`, `eos.srk_schwartzentruber_phase`, `eos.srk_twucoon_phase` and
+  `eos.rk_phase` - each the class's `attractiveTermNumber` over the cubic this tree
+  already had. The two volume-translated phases are `eos.srk_volcor_phase` and
+  `eos.pr_volcor_phase`, the BNS characterisation is `eos.bns_characterization`, and the
+  component side is `eos.cubic_component_constants` (the SRK/RK Omega pair) and
+  `eos.srk_surface_tension_influence`. `PhaseCSPsrkEos` is `eos.csp_phase`: the
+  corresponding-states map onto a pure-methane BWRS reference, ported at the `0e34f48`
+  pin that carries the #5388 fix. **Four findings the probes pinned:** the Delft
+  two-argument constructor is plain PR (`super(T, P, false)`, never term 7);
+  `SystemPrLeeKeslerEos` does not implement the Lee-Kesler enthalpy override, as its own
+  javadoc says; `AttractiveTermPrGassem2001.diffdiffalphaT` is a stub returning the PR76
+  Soave form, so `cp_res` is not that alpha's derivative; and `SystemBnsEos` never
+  updates the hydrocarbon's acentric factor, Omega pair or volume shift.
 - **Mixing rules.** `EosMixingRuleHandler` (classic, Huron-Vidal, Wong-Sandler),
   `HVMixingRulesInterface`, `MixingRuleHandler`.
 - **Activity-coefficient / GE models.** `ComponentGeNRTL`, `ComponentGENRTLmodifiedHV`,

@@ -1,0 +1,86 @@
+id = "eos.pr_lee_kesler_phase"
+name = "Peng-Robinson Lee-Kesler phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemPrLeeKeslerEos`: `attractiveTermNumber = 1`, which is plain `AttractiveTermPr` - the PR76 Soave alpha - and `PhasePrEos`.",
+    "**the class does not implement the Lee-Kesler enthalpy method**: its javadoc says the BWR override is not implemented and the departures are Peng-Robinson's. `AttractiveTermPrLeeKesler` (index 21) is a different class the system does not select.",
+    "on the three-component test fluid every `omega` is below `0.49`, so the state equals `eos.pr78_phase` to the last digit; the capture prints the two beside each other.",
+    "no flash and no stability test: the root is the caller's `compressed_phase`, and `x` is checked rather than renormalised.",
+    "the class's solid and hydrate phase slots and its clone are not part of this calculation.",
+]
+references = [
+    "Peng, D.-Y.; Robinson, D. B. (1976). \"A new two-constant equation of state.\" Industrial & Engineering Chemistry Fundamentals 15(1), 59-64. DOI 10.1021/i160057a011.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemPrLeeKeslerEos`, `ComponentPR`, `AttractiveTermPr` and `PhasePrEos` are the port source; the class's javadoc is the statement that the Lee-Kesler override is a stub.",
+    "`validation/neqsim/captures/cubic_selector_probe.tsv` - the term-1 state beside the PR78 state it equals.",
+]
+[source]
+standard = "NeqSim master `SystemPrLeeKeslerEos`"
+edition = "PR with `attractiveTermNumber = 1`: the PR76 Soave alpha, the classic `KIJPR` matrix and `PhasePrEos`."
+
+[source.neqsim]
+class = "SystemPrLeeKeslerEos"
+members = ["SystemPrLeeKeslerEos"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemPrLeeKeslerEos"
+
+[implementations]
+python = "azoth.eos.pr_lee_kesler_phase"
+rust = "azoth_eos::pr_lee_kesler_phase"

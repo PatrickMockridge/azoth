@@ -1,0 +1,35 @@
+model = "eos.pr_danesh_phase"
+[[cases]]
+id = "ternary_gas_300k_50bar"
+tolerance = 1e-09
+source = "`SystemPrDanesh` at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/cubic_selector_probe.tsv`."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7803844117651169
+ln_phi = [-0.06439787470041429, -0.4054408004290291, -0.94115272291846]
+h_res = -1904.5824884391732
+s_res = -4.517082414541346
+cp_res = 15.337157561698346
+molar_volume = 0.00038930859690311157
+[[cases]]
+id = "ternary_liquid_250k_50bar"
+tolerance = 1e-09
+source = "The same fluid and rule, forced liquid at 250 K and 50 bar, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 250.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.4756972104132971
+ln_phi = [-0.05513404980862193, -0.8629246078748825, -2.149635029945894]
+h_res = -3723.7301437366373
+s_res = -11.351776909660877
+cp_res = 130.59938246530612
+molar_volume = 0.00019775832135285424

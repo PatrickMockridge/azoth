@@ -47,6 +47,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 ## Assumptions
 
+- the pseudo-component characterisation (`SystemBnsEos`) is `eos.bns_characterization`; this model takes the arrays it produces.
 - this is NeqSim's `PhaseBNS`, the Burgoyne-Nielsen-Stanko Peng-Robinson correlation. The six component slots are the class's fixed order: CO2, H2S, N2, H2, HC, He. The caller supplies the arrays in that order; a five-slot fluid omits helium.
 - **the interaction table is the class's ten pairs**, `kij = k0 + slope*Tc_pair/T`, with the HC pairs using the HC slot's critical temperature and the rest the class's fixed Rankine values. Helium pairs are zero.
 - **the rule is `CLASSIC_T2` and the volume correction is on**, as `SystemBnsEos` sets them. NeqSim's rule 2 (`ClassicSRK`) ignores the `T1` matrix; this id does not carry that second fluid.

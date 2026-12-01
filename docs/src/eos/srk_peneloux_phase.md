@@ -44,6 +44,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 ## Assumptions
 
+- `SystemSrkPenelouxEos` leaves `useVolumeCorrection` true while `ComponentSrkPeneloux.calcb` already shifts the covolume, so the physical-properties density is shifted twice; the phase volume here is the class's `getMolarVolume`. TBP, solid/hydrate slots and clone are out of scope.
 - this is NeqSim's `PhaseSrkPenelouxEos`: Soave-Redlich-Kwong with `ComponentSrkPeneloux`, whose `calcb()` returns `b_SRK - c`.
 - **the volume shift is inside the covolume**, so it moves the cubic root, the compressibility factor and the fugacity. That is NeqSim's phase class, and it is not the post-solve convention `eos.srk_peneloux_shift` states for a caller-applied correction.
 - `c` is the databank's `volume_shift_srk`, built from `RACKETZ` where the row carries one and from the Rackett correlation otherwise, as `ComponentSrkPeneloux.getVolumeCorrection()` does.

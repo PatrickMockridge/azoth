@@ -191,6 +191,8 @@ public final class CubicComponentProbe {
 
     ammonia("ammonia_298K_10bar_gas", 298.15, 10.0, PhaseType.GAS);
     ammonia("ammonia_300K_1bar_gas", 300.0, 1.0, PhaseType.GAS);
+    ammonia("ammonia_350K_100bar_gas", 350.0, 100.0, PhaseType.GAS);
+    ammonia("ammonia_293K_5bar_gas", 293.15, 5.0, PhaseType.GAS);
     ammonia("ammonia_293K_5bar_liquid", 293.15, 5.0, PhaseType.LIQUID);
     ammonia("ammonia_293K_10bar_liquid", 293.15, 10.0, PhaseType.LIQUID);
 

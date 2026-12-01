@@ -979,9 +979,30 @@ impl Mixture {
                     Alpha::MatCopPr => {
                         let kappa = pr_kappa(component.omega)?;
                         warnings.extend(kappa.warnings);
+                        // **`AttractiveTermMatCopPR`'s constructor overrides water and
+                        // TEG by name**, after either constructor's own parameter set:
+                        // the table's `MCPR1..3` for everything else, and water's and
+                        // TEG's fixed triples regardless of the table. The names travel
+                        // on the mixture, and the class spells TEG upper case; the
+                        // databank's names are lower case, so both are lowered here.
+                        let params = match self
+                            .names
+                            .as_ref()
+                            .and_then(|names| names.get(index))
+                            .map(|name| name.to_ascii_lowercase())
+                            .as_deref()
+                        {
+                            Some("water") => vec![
+                                0.9125673511881881,
+                                -0.28722436397952344,
+                                0.23952676305837425,
+                            ],
+                            Some("teg") => vec![1.05, 2.95, -5.98],
+                            _ => component.alpha_params.clone(),
+                        };
                         non_soave(&MatCop {
                             kappa: kappa.kappa,
-                            params: component.alpha_params.clone(),
+                            params,
                             fallback: MatCopFallback::Supercritical,
                         })
                     }

@@ -1,0 +1,85 @@
+id = "eos.srk_twucoon_phase"
+name = "SRK Twu-Coon phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemSrkTwuCoonEos`: `attractiveTermNumber = 11`, which installs `AttractiveTermTwuCoon` on every component, and `PhaseSrkEos`.",
+    "the Twu-Coon alpha takes the acentric factor as its `m`; it reads no databank triple. It is the six-constant power-exponential form of `eos.twucoon_alpha`, not term 12's fitted `TwuCoon1..3` set (`eos.srk_twucoon_param_phase`).",
+    "no flash and no stability test: the root is the caller's `compressed_phase`, and `x` is checked rather than renormalised.",
+    "the class's solid and hydrate phase slots and its clone are not part of this calculation.",
+]
+references = [
+    "Twu, C. H.; Coon, J. E. (1987). \"A new cubic equation of state for complex mixtures.\" Fluid Phase Equilibria 35(1-3), 1-22. DOI 10.1016/0378-3812(87)80002-1.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemSrkTwuCoonEos`, `ComponentSrk`, `AttractiveTermTwuCoon` and `PhaseSrkEos` are the port source.",
+    "`validation/neqsim/captures/cubic_selector_probe.tsv` - the installed term, the alpha grid and the gas and liquid states.",
+]
+[source]
+standard = "NeqSim master `SystemSrkTwuCoonEos`"
+edition = "SRK with `attractiveTermNumber = 11`, the classic `KIJSRK` matrix and Twu-Coon's alpha."
+
+[source.neqsim]
+class = "SystemSrkTwuCoonEos"
+members = ["SystemSrkTwuCoonEos", "ComponentSrk.calca", "ComponentSrk.calcb"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemSrkTwuCoonEos"
+
+[implementations]
+python = "azoth.eos.srk_twucoon_phase"
+rust = "azoth_eos::srk_twucoon_phase"

@@ -24,6 +24,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.cooling_water_transport`](./cooling_water_transport.md) | Viscosity and thermal conductivity of liquid water and seawater at a stated temperature, pressure and salinity. Use it for cooling-water and seawater utility transport properties. | IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015) |
 | [`eos.costald_molar_volume`](./costald_molar_volume.md) | Saturated liquid molar volume from the COSTALD equation. Use it for liquid density and volumetric-flow estimates when critical properties and an acentric factor are known. | Hankinson, R. W.; Thomson, G. H. (1979) |
 | [`eos.cpa_water_caloric_alpha`](./cpa_water_caloric_alpha.md) | The caloric-data-fitted five-parameter alpha function for SRK-CPA water. Use it when an SRK-CPA water phase carries the calibration. | NeqSim master `AttractiveTermCPAWaterCaloric` |
+| [`eos.cubic_component_constants`](./cubic_component_constants.md) | The dimensional `a` and `b` of Redlich-Kwong's original constants, the same pair Soave-Redlich-Kwong uses. Use it when a cubic component's attraction and covolume are needed from critical constants alone. | Redlich-Kwong (1949); Soave (1972) |
 | [`eos.de_waard_milliams_corrosion`](./de_waard_milliams_corrosion.md) | CO2, H2S and elemental-sulfur corrosion rate from the De Waard-Milliams correlation. Use it to screen a wet-gas or multiphase line for corrosion allowance. | NeqSim master `DeWaardMilliamsCorrosion` |
 | [`eos.electrolyte_scale_calculator`](./electrolyte_scale_calculator.md) | Mineral-scale saturation indices from a brine analysis, with activity coefficients. Use it to screen a produced-water or injection-water stream for scaling. | NeqSim master `ElectrolyteScaleCalculator` |
 | [`eos.emulsion_viscosity`](./emulsion_viscosity.md) | Oil-water emulsion viscosity and phase-inversion water cut. Use it for multiphase pressure-drop and pump-sizing screening. | NeqSim master `EmulsionViscosityCalculator` |
@@ -81,6 +82,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.srk_departure`](./srk_departure.md) | Soave-Redlich-Kwong fugacity coefficient and departure functions. Use it to convert between residual and ideal-gas properties in an SRK EOS. | Soave, G. (1972) |
 | [`eos.srk_kappa`](./srk_kappa.md) | Soave-Redlich-Kwong attraction-parameter coefficient from the acentric factor. Use it when assembling an SRK EOS. | Soave, G. (1972) |
 | [`eos.srk_peneloux_shift`](./srk_peneloux_shift.md) | Soave-Redlich-Kwong Peneloux volume-translation parameter. Use it to correct an SRK molar volume for the Peneloux shift. | Péneloux, A.; Rauzy, E.; Fréze, R. (1982) |
+| [`eos.srk_surface_tension_influence`](./srk_surface_tension_influence.md) | The gradient-theory surface-tension influence parameter ComponentSrk derives from a component's critical constants, acentric factor and temperature, with the class's water, MEG and TEG name rules. | NeqSim master `ComponentSrk` |
 | [`eos.srk_z_factor`](./srk_z_factor.md) | Soave-Redlich-Kwong compressibility factor at a temperature and pressure. Use it for gas and liquid density and volumetric-flow estimates with an SRK EOS. | Redlich, O.; Kwong, J. N. S. (1949) |
 | [`eos.tbp_fraction_properties`](./tbp_fraction_properties.md) | Pseudo-component properties for a TBP cut from its boiling point, density and molar mass. Use it to build a characterised oil fraction. | NeqSim master `TBPfractionModel.PedersenTBPModelSRK` |
 | [`eos.twu_kappa`](./twu_kappa.md) | Twu attraction-parameter coefficient from the acentric factor. Use it when assembling a cubic EOS with the Twu kappa form. | Twu, C. H.; Bluck, D.; Cunningham, J. R.; Coon, J. E. (1991) |
@@ -104,6 +106,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
 | [`eos.barite_celestite_solid_solution`](./barite_celestite_solid_solution.md) | `solid_mole_fraction_bisection` | NeqSim master `BariteCelestiteSolidSolution` |
+| [`eos.bns_characterization`](./bns_characterization.md) | `direct composition` | NeqSim master `SystemBnsEos` |
 | [`eos.bns_phase`](./bns_phase.md) | `direct composition` | NeqSim master `PhaseBNS` |
 | [`eos.brine_mixing_scale_evaluator`](./brine_mixing_scale_evaluator.md) | `direct composition` | NeqSim master `BrineMixingScaleEvaluator` |
 | [`eos.bubble_pressure`](./bubble_pressure.md) | `bubble_pressure_newton` | Michelsen, M. L. (1982) |
@@ -176,7 +179,14 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pitzer_hydrate_formation_pressure`](./pitzer_hydrate_formation_pressure.md) | `pitzer_hydrate_scan_bisection` | NeqSim master `PitzerHydrateFlash` |
 | [`eos.pitzer_hydrate_formation_temperature`](./pitzer_hydrate_formation_temperature.md) | `pitzer_hydrate_scan_bisection` | NeqSim master `PitzerHydrateFlash` |
 | [`eos.pitzer_phase`](./pitzer_phase.md) | `direct composition` | NeqSim master `PhasePitzer` |
+| [`eos.pr78_phase`](./pr78_phase.md) | `direct composition` | NeqSim master `SystemPrEos1978` |
 | [`eos.pr_cpa_phase`](./pr_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.pr_danesh_phase`](./pr_danesh_phase.md) | `direct composition` | NeqSim master `SystemPrDanesh` |
+| [`eos.pr_delft1998_phase`](./pr_delft1998_phase.md) | `direct composition` | NeqSim master `SystemPrEosDelft1998` |
+| [`eos.pr_gassem_phase`](./pr_gassem_phase.md) | `direct composition` | NeqSim master `SystemPrGassemEos` |
+| [`eos.pr_lee_kesler_phase`](./pr_lee_kesler_phase.md) | `direct composition` | NeqSim master `SystemPrLeeKeslerEos` |
+| [`eos.pr_matcop_phase`](./pr_matcop_phase.md) | `direct composition` | NeqSim master `SystemPrMathiasCopeman` |
+| [`eos.pr_volcor_phase`](./pr_volcor_phase.md) | `direct composition` | NeqSim master `PhasePrEosvolcor` |
 | [`eos.production_chemical_scale_scenario`](./production_chemical_scale_scenario.md) | `direct composition` | NeqSim master `ProductionChemicalScaleScenario` |
 | [`eos.ps_flash`](./ps_flash.md) | `ps_flash_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
 | [`eos.psrk_phase`](./psrk_phase.md) | `direct composition` | NeqSim master `SystemPsrkEos` |
@@ -188,6 +198,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pv_reflux_flash`](./pv_reflux_flash.md) | `reflux_flash_secant_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.pvf_flash`](./pvf_flash.md) | `pvf_flash_illinois_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.rachford_rice`](./rachford_rice.md) | `rachford_rice_nielsen_2023` | Nielsen, L. (2023) |
+| [`eos.rk_phase`](./rk_phase.md) | `direct composition` | NeqSim master `SystemRKEos` |
 | [`eos.saft_vr_mie_phase`](./saft_vr_mie_phase.md) | `direct composition` | Lafitte, T. et al. (2013) |
 | [`eos.salt_precipitation`](./salt_precipitation.md) | `removal_extent_bisection` | NeqSim master `MultiSaltPrecipitation` |
 | [`eos.saturate_with_water`](./saturate_with_water.md) | `water_flood_then_dissolved_amount` | NeqSim master `SaturateWithWater` |
@@ -198,9 +209,14 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_matcop_phase`](./srk_matcop_phase.md) | `direct composition` | NeqSim master `SystemSrkMathiasCopeman` |
 | [`eos.srk_peneloux_phase`](./srk_peneloux_phase.md) | `direct composition` | Peneloux, A.; Rauzy, E.; Freze, R. (1982) |
+| [`eos.srk_phase`](./srk_phase.md) | `direct composition` | NeqSim master `SystemSrkEos` |
+| [`eos.srk_schwartzentruber_phase`](./srk_schwartzentruber_phase.md) | `direct composition` | NeqSim master `SystemSrkSchwartzentruberEos` |
 | [`eos.srk_twucoon_param_phase`](./srk_twucoon_param_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonParamEos` |
+| [`eos.srk_twucoon_phase`](./srk_twucoon_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonEos` |
 | [`eos.srk_twucoon_statoil_phase`](./srk_twucoon_statoil_phase.md) | `direct composition` | NeqSim master `SystemSrkTwuCoonStatoilEos` |
+| [`eos.srk_volcor_phase`](./srk_volcor_phase.md) | `direct composition` | NeqSim master `PhaseSrkEosvolcor` |
 | [`eos.stability_test`](./stability_test.md) | `tangent_plane_stability` | Michelsen, M. L. (1982), "The isothermal flash problem. Part I. Stability" |
 | [`eos.stream_scale_analyzer`](./stream_scale_analyzer.md) | `direct composition` | NeqSim master `StreamScaleAnalyzer` |
 | [`eos.surf_cooldown`](./surf_cooldown.md) | `direct composition` | NeqSim master `SurfCooldownAnalyzer` |

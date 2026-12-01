@@ -911,6 +911,36 @@ pub fn beggs_brill_segment(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// BNS fluid characterisation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (sg, y_co2, y_h2s, y_n2, y_h2, y_he, associated_gas))]
+#[pyo3(text_signature = "(sg, y_co2, y_h2s, y_n2, y_h2, y_he, associated_gas)")]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn bns_characterization(
+    py: Python<'_>,
+    sg: f64,
+    y_co2: f64,
+    y_h2s: f64,
+    y_n2: f64,
+    y_h2: f64,
+    y_he: f64,
+    associated_gas: &str,
+) -> PyResult<crate::transport_gen::PyBnsCharacterizationResult> {
+    azoth_eos::bns_characterization::bns_characterization(
+        sg,
+        y_co2,
+        y_h2s,
+        y_n2,
+        y_h2,
+        y_he,
+        associated_gas,
+    )
+    .map(|r| crate::transport_gen::PyBnsCharacterizationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// BNS phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1710,6 +1740,23 @@ pub fn csp_phase(
 ) -> PyResult<crate::transport_gen::PyCspPhaseResult> {
     azoth_eos::csp_phase::csp_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
         .map(|r| crate::transport_gen::PyCspPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Redlich-Kwong and Soave-Redlich-Kwong attraction and covolume.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (tc, pc, cubic))]
+#[pyo3(text_signature = "(tc, pc, cubic)")]
+pub fn cubic_component_constants(
+    py: Python<'_>,
+    tc: f64,
+    pc: f64,
+    cubic: &str,
+) -> PyResult<crate::transport_gen::PyCubicComponentConstantsResult> {
+    azoth_eos::cubic_component_constants::cubic_component_constants(kelvins(tc), pascals(pc), cubic)
+        .map(|r| crate::transport_gen::PyCubicComponentConstantsResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -3618,6 +3665,26 @@ pub fn pr78_kappa(py: Python<'_>, omega: f64) -> PyResult<crate::transport_gen::
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Peng-Robinson 1978 phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr78_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPr78PhaseResult> {
+    azoth_eos::pr78_phase::pr78_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
+        .map(|r| crate::transport_gen::PyPr78PhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Peng-Robinson alpha function and reduced attraction parameters.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3673,6 +3740,32 @@ pub fn pr_danesh_alpha(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Peng-Robinson Danesh phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr_danesh_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPrDaneshPhaseResult> {
+    azoth_eos::pr_danesh_phase::pr_danesh_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPrDaneshPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Peng-Robinson alpha function, Delft (1998).
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3688,6 +3781,32 @@ pub fn pr_delft1998_alpha(
     azoth_eos::pr_delft1998_alpha::pr_delft1998_alpha(omega, Tr)
         .map(|r| crate::transport_gen::PyPrDelft1998AlphaResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Peng-Robinson Delft (1998) phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr_delft1998_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPrDelft1998PhaseResult> {
+    azoth_eos::pr_delft1998_phase::pr_delft1998_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPrDelft1998PhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Peng-Robinson fugacity coefficient and departure functions.
@@ -3727,6 +3846,32 @@ pub fn pr_gassem2001_alpha(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Peng-Robinson Gassem (2001) phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr_gassem_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPrGassemPhaseResult> {
+    azoth_eos::pr_gassem_phase::pr_gassem_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPrGassemPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Peng-Robinson attraction-parameter coefficient.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3756,6 +3901,32 @@ pub fn pr_lee_kesler_alpha(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Peng-Robinson Lee-Kesler phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr_lee_kesler_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPrLeeKeslerPhaseResult> {
+    azoth_eos::pr_lee_kesler_phase::pr_lee_kesler_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPrLeeKeslerPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Mass density from a molar volume.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3771,6 +3942,32 @@ pub fn pr_mass_density(
     azoth_eos::pr_mass_density::pr_mass_density(kilograms_per_mole(M), cubic_meters_per_mole(v))
         .map(|r| crate::transport_gen::PyPrMassDensityResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Peng-Robinson Mathias-Copeman phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr_matcop_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPrMatcopPhaseResult> {
+    azoth_eos::pr_matcop_phase::pr_matcop_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPrMatcopPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Molar volume from a compressibility factor.
@@ -3808,6 +4005,32 @@ pub fn pr_peneloux_shift(
     azoth_eos::pr_peneloux_shift::pr_peneloux_shift(omega, kelvins(Tc), pascals(Pc), z_ra)
         .map(|r| crate::transport_gen::PyPrPenelouxShiftResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Peng-Robinson volume-translated phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pr_volcor_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPrVolcorPhaseResult> {
+    azoth_eos::pr_volcor_phase::pr_volcor_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPrVolcorPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Peng-Robinson compressibility factor.
@@ -4262,6 +4485,26 @@ pub fn rk_departure(
 ) -> PyResult<crate::transport_gen::PyRkDepartureResult> {
     azoth_eos::rk_departure::rk_departure(a_reduced, b_reduced, z)
         .map(|r| crate::transport_gen::PyRkDepartureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Redlich-Kwong phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn rk_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyRkPhaseResult> {
+    azoth_eos::rk_phase::rk_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
+        .map(|r| crate::transport_gen::PyRkPhaseResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -4885,6 +5128,32 @@ pub fn srk_kappa(py: Python<'_>, omega: f64) -> PyResult<crate::transport_gen::P
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// SRK Mathias-Copeman phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_matcop_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkMatcopPhaseResult> {
+    azoth_eos::srk_matcop_phase::srk_matcop_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkMatcopPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// SRK Peneloux phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4930,6 +5199,78 @@ pub fn srk_peneloux_shift(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Soave-Redlich-Kwong phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkPhaseResult> {
+    azoth_eos::srk_phase::srk_phase(&components, kelvins(T), pascals(P), &x, compressed_phase)
+        .map(|r| crate::transport_gen::PySrkPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// SRK Schwartzentruber phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_schwartzentruber_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkSchwartzentruberPhaseResult> {
+    azoth_eos::srk_schwartzentruber_phase::srk_schwartzentruber_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkSchwartzentruberPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// SRK component surface-tension influence parameter.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (tc, pc, omega, T, component_role))]
+#[pyo3(text_signature = "(tc, pc, omega, T, component_role)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_surface_tension_influence(
+    py: Python<'_>,
+    tc: f64,
+    pc: f64,
+    omega: f64,
+    T: f64,
+    component_role: &str,
+) -> PyResult<crate::transport_gen::PySrkSurfaceTensionInfluenceResult> {
+    azoth_eos::srk_surface_tension_influence::srk_surface_tension_influence(
+        kelvins(tc),
+        pascals(pc),
+        omega,
+        kelvins(T),
+        component_role,
+    )
+    .map(|r| crate::transport_gen::PySrkSurfaceTensionInfluenceResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Phase state of an SRK Twu-Coon parameter fluid.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4956,6 +5297,32 @@ pub fn srk_twucoon_param_phase(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// SRK Twu-Coon phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_twucoon_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkTwuCoonPhaseResult> {
+    azoth_eos::srk_twucoon_phase::srk_twucoon_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkTwuCoonPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Phase state of an SRK Twu-Coon Statoil fluid.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4979,6 +5346,32 @@ pub fn srk_twucoon_statoil_phase(
         compressed_phase,
     )
     .map(|r| crate::transport_gen::PySrkTwucoonStatoilPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// SRK volume-translated phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_volcor_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkVolcorPhaseResult> {
+    azoth_eos::srk_volcor_phase::srk_volcor_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkVolcorPhaseResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

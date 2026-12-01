@@ -556,11 +556,18 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
         elif mixture.alpha == "matcop_pr":
             matcop_kappa_value = pr_kappa(component.omega)
             warnings.extend(matcop_kappa_value.warnings)
+            # **`AttractiveTermMatCopPR` overrides water and TEG by name**, after the
+            # table's `MCPR1..3`; the names travel on the mixture.
+            name = mixture.names[index].lower() if mixture.names else ""
+            params = {
+                "water": (0.9125673511881881, -0.28722436397952344, 0.23952676305837425),
+                "teg": (1.05, 2.95, -5.98),
+            }.get(name, component.alpha_params)
             a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
                 mixture.cubic,
                 MatCop(
                     kappa=matcop_kappa_value.kappa,
-                    params=component.alpha_params,
+                    params=params,
                     fallback=MatCopFallback.SUPERCRITICAL,
                 ),
                 reduced_temperature,

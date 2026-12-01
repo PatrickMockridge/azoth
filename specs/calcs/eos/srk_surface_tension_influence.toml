@@ -1,0 +1,116 @@
+id = "eos.srk_surface_tension_influence"
+name = "SRK component surface-tension influence parameter"
+summary = "The gradient-theory surface-tension influence parameter ComponentSrk derives from a component's critical constants, acentric factor and temperature, with the class's water, MEG and TEG name rules."
+equation = "c = aT*1e-5*(b*1e-5)**(2/3)*(AA*TR + BB)/N_A**(2/3),  AA = p0 + p1*w,  BB = p2 + p3*w + p4*w**2,  TR = 1 - T/Tc"
+latex = '''c = \frac{a(T)\times10^{-5}\,\left(b\times10^{-5}\right)^{2/3}\left(A_A T_R + B_B\right)}{N_A^{2/3}}'''
+assumptions = ["the value is in NeqSim's own unit; the class states no dimension and this library does not invent one, so the result is dimensionless in the registry and the constant is the class's.\n", "`a(T)` is the SRK attraction with `m = 0.48 + 1.574 w - 0.176 w**2` and the component's critical constants; `b` is the SRK covolume.\n", "the name rules are the class's: water, MEG and TEG return fixed constants whatever their criticals, and CO2's supercritical clamp is `TR = 0.1` where every other component's is `0.6`.\n"]
+notes = ["the five coefficients are `ComponentSrk`'s constructor array: `-0.7708158524, 0.4990571549, 0.8645478315, -0.3509810630, -0.1611763157`, and the Avogadro number is `6.023e23`.\n", "`TR` is clamped only when the temperature is above the critical: `1 - T/Tc < 0` becomes `0.1` for CO2 and `0.6` for everything else. At `T = Tc` it is exactly zero.\n", "the probe's TEG row is `9.01662233371129e-19` and water's `1.9939776242117276e-20`; the computed branches are printed beside them.\n"]
+references = ["NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `ComponentSrk.getSurfaceTenisionInfluenceParameter` and `ThermodynamicConstantsInterface.avagadroNumber` are the port source."]
+[source]
+standard = "NeqSim master `ComponentSrk`"
+[source.neqsim]
+class = "ComponentSrk"
+members = [
+    "ComponentSrk.getSurfaceTenisionInfluenceParameter",
+    "ComponentSrk.calca",
+    "ComponentSrk.calcb",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.tc]
+unit = "K"
+description = "the component's critical temperature"
+[inputs.pc]
+unit = "Pa"
+description = "the component's critical pressure"
+[inputs.omega]
+unit = "dimensionless"
+description = "the component's acentric factor"
+[inputs.T]
+unit = "K"
+description = "the temperature the influence parameter is wanted at"
+[inputs.component_role]
+type = "enum"
+values = ["default", "co2", "water", "meg", "teg"]
+description = "which of the class's name branches applies: the computed form for `default` and `co2`, the fixed returns for the three named substances"
+[outputs]
+[outputs.influence_parameter]
+unit = "dimensionless"
+description = "the influence parameter in the class's own unit (the class states no dimension)"
+[[valid_range]]
+quantity = "tc"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a critical temperature; zero and below are not substances"
+[[valid_range]]
+quantity = "pc"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a critical pressure; zero and below are not substances"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[worked_example]
+source = "derived from the equation above and checked against the capture"
+derivation = "methane, Tc = 190.56 K, Pc = 4.599e6 Pa, omega = 0.0115, T = 300 K:\n\n  m = 0.48 + 1.574*0.0115 - 0.176*0.0115**2 = 0.49807772399999994\n  a = 0.23333744208000864,  b = 2.9848512326409168e-05\n  alpha = (1 + m*(1 - sqrt(300/190.56)))**2 = 0.7623605618697403\n  aT = 0.177887263...\n  TR = 1 - 300/190.56 = -0.5743, floored to 0.6 for a non-CO2 component\n  AA = -0.7708158524 + 0.4990571549*0.0115 = -0.76507669511865\n  BB = 0.8645478315 - 0.3509810630*0.0115 - 0.1611763157*0.0115**2 = 0.8604902337077487\n  c = aT*(b**(2/3))*(AA*TR + BB)/6.023e23**(2/3) = 9.634812734820117e-21\n"
+tolerance = 1e-27
+[worked_example.inputs]
+tc = 190.56
+pc = 4599000.0
+omega = 0.0115
+T = 300.0
+component_role = "default"
+[worked_example.expected]
+influence_parameter = 9.634812734820117e-21
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ComponentSrk.getSurfaceTenisionInfluenceParameter"
+
+[implementations]
+python = "azoth.eos.srk_surface_tension_influence"
+rust = "azoth_eos::srk_surface_tension_influence"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "methane_300k"
+type = "reference"
+status = "active"
+source = "`validation/neqsim/captures/cubic_component_probe.tsv`: `ComponentSrk` methane at Tc = 190.56 K, Pc = 4.599e6 Pa, omega = 0.0115 and T = 300 K answers `9.6348127348201170e-21`. The capture prints the same value at 250 K and 400 K."
+tolerance = 1e-27
+[tests.inputs]
+tc = 190.56
+pc = 4599000.0
+omega = 0.0115
+T = 300.0
+component_role = "default"
+[tests.expected]
+influence_parameter = 9.634812734820117e-21
+[[tests]]
+id = "water_fixed_return"
+type = "reference"
+status = "active"
+source = "`validation/neqsim/captures/cubic_component_probe.tsv`: the class returns water's fixed `1.9939776242117276e-20` at every temperature."
+tolerance = 1e-32
+[tests.inputs]
+tc = 647.14
+pc = 22064000.0
+omega = 0.3443
+T = 300.0
+component_role = "water"
+[tests.expected]
+influence_parameter = 1.9939776242117276e-20
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

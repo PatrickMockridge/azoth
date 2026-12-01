@@ -49,6 +49,7 @@ pub fn ammonia_phase(t: ThermodynamicTemperature, p: Pressure) -> Result<Ammonia
         cv: joules_per_mole_kelvin(props.cv),
         cp: joules_per_mole_kelvin(props.cp),
         g: joules_per_mole(props.g),
+        ln_phi: props.ln_phi,
         warnings,
     })
 }

@@ -374,6 +374,42 @@ dFdNdV                                                   4.1056849813747290e-06
 fugcoef                                                  0.98996603825497610
 ln_phi                                                   -0.010084703554390140
 
+=== ammonia_350K_100bar_gas
+phase_class                                              PhaseAmmoniaEos
+phase_type                                               GAS
+Z                                                        0.11135116304914361
+molar_volume_internal                                    3.2403877893099557
+HresTP_J_per_mol                                         -36981.135829412370
+SresTP_J_per_molK                                        NaN
+Cpres_J_per_molK                                         NaN
+calca                                                    0.0000000000000000
+calcb                                                    0.0000000000000000
+alpha_1                                                  1.0000000000000000
+volume_correction                                        0.0000000000000000
+dFdN                                                     -3.3172791497324545
+dFdNdT                                                   0.026805257066681958
+dFdNdV                                                   -0.31661675618429147
+fugcoef                                                  0.32555863041707600
+ln_phi                                                   -1.1222127717042323
+
+=== ammonia_293K_5bar_gas
+phase_class                                              PhaseAmmoniaEos
+phase_type                                               GAS
+Z                                                        0.94140660209100970
+molar_volume_internal                                    458.91401279195300
+HresTP_J_per_mol                                         -1164.8402040680046
+SresTP_J_per_molK                                        NaN
+Cpres_J_per_molK                                         NaN
+calca                                                    0.0000000000000000
+calcb                                                    0.0000000000000000
+alpha_1                                                  1.0000000000000000
+volume_correction                                        0.0000000000000000
+dFdN                                                     -0.11711526297191349
+dFdNdT                                                   0.0012410250753883399
+dFdNdV                                                   0.00012782986212591649
+fugcoef                                                  0.94484430092553730
+ln_phi                                                   -0.056735188307836180
+
 === ammonia_293K_5bar_liquid
 phase_class                                              PhaseAmmoniaEos
 phase_type                                               LIQUID

@@ -20,6 +20,7 @@
 //!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
+//!   - specs/calcs/eos/cubic_component_constants.toml
 //!   - specs/calcs/eos/de_waard_milliams_corrosion.toml
 //!   - specs/calcs/eos/electrolyte_scale_calculator.toml
 //!   - specs/calcs/eos/emulsion_viscosity.toml
@@ -77,6 +78,7 @@
 //!   - specs/calcs/eos/srk_departure.toml
 //!   - specs/calcs/eos/srk_kappa.toml
 //!   - specs/calcs/eos/srk_peneloux_shift.toml
+//!   - specs/calcs/eos/srk_surface_tension_influence.toml
 //!   - specs/calcs/eos/srk_z_factor.toml
 //!   - specs/calcs/eos/tbp_fraction_properties.toml
 //!   - specs/calcs/eos/twu_kappa.toml
@@ -2921,6 +2923,92 @@ pub static CPA_WATER_CALORIC_ALPHA_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: CPA_WATER_CALORIC_ALPHA_TESTS,
+};
+
+/// Registry entry for `eos.cubic_component_constants`.
+static CUBIC_COMPONENT_CONSTANTS_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "tc",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a critical temperature; zero and below are not substances",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "pc",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a critical pressure; zero and below are not substances",
+        },
+    },
+];
+
+static CUBIC_COMPONENT_CONSTANTS_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-09,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.cubic_component_constants`.
+///
+/// Public and addressable directly, so a calc can hold `&CUBIC_COMPONENT_CONSTANTS_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CUBIC_COMPONENT_CONSTANTS_SPEC: CalcSpec = CalcSpec {
+    id: "eos.cubic_component_constants",
+    checks: CUBIC_COMPONENT_CONSTANTS_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("tc", 190.56), ("pc", 4599000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("cubic", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("a", 0.23333744208000864), ("b", 2.9848512326409168e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CUBIC_COMPONENT_CONSTANTS_TESTS,
 };
 
 /// Registry entry for `eos.de_waard_milliams_corrosion`.
@@ -14069,6 +14157,162 @@ pub static SRK_PENELOUX_SHIFT_SPEC: CalcSpec = CalcSpec {
     tests: SRK_PENELOUX_SHIFT_TESTS,
 };
 
+/// Registry entry for `eos.srk_surface_tension_influence`.
+static SRK_SURFACE_TENSION_INFLUENCE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "tc",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a critical temperature; zero and below are not substances",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "pc",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a critical pressure; zero and below are not substances",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+];
+
+static SRK_SURFACE_TENSION_INFLUENCE_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "methane_300k",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-27,
+        numbers: &[
+            ("tc", 190.56),
+            ("pc", 4599000.0),
+            ("omega", 0.0115),
+            ("T", 300.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component_role", "default")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("influence_parameter", 9.634812734820117e-21)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_fixed_return",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-32,
+        numbers: &[
+            ("tc", 647.14),
+            ("pc", 22064000.0),
+            ("omega", 0.3443),
+            ("T", 300.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component_role", "water")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("influence_parameter", 1.9939776242117276e-20)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-27,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.srk_surface_tension_influence`.
+///
+/// Public and addressable directly, so a calc can hold `&SRK_SURFACE_TENSION_INFLUENCE_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SRK_SURFACE_TENSION_INFLUENCE_SPEC: CalcSpec = CalcSpec {
+    id: "eos.srk_surface_tension_influence",
+    checks: SRK_SURFACE_TENSION_INFLUENCE_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-27,
+        numbers: &[
+            ("tc", 190.56),
+            ("pc", 4599000.0),
+            ("omega", 0.0115),
+            ("T", 300.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component_role", "default")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("influence_parameter", 9.634812734820117e-21)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SRK_SURFACE_TENSION_INFLUENCE_TESTS,
+};
+
 /// Registry entry for `eos.srk_z_factor`.
 static SRK_Z_FACTOR_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -15365,6 +15609,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &COOLING_WATER_TRANSPORT_SPEC,
     &COSTALD_MOLAR_VOLUME_SPEC,
     &CPA_WATER_CALORIC_ALPHA_SPEC,
+    &CUBIC_COMPONENT_CONSTANTS_SPEC,
     &DE_WAARD_MILLIAMS_CORROSION_SPEC,
     &ELECTROLYTE_SCALE_CALCULATOR_SPEC,
     &EMULSION_VISCOSITY_SPEC,
@@ -15422,6 +15667,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &SRK_DEPARTURE_SPEC,
     &SRK_KAPPA_SPEC,
     &SRK_PENELOUX_SHIFT_SPEC,
+    &SRK_SURFACE_TENSION_INFLUENCE_SPEC,
     &SRK_Z_FACTOR_SPEC,
     &TBP_FRACTION_PROPERTIES_SPEC,
     &TWU_KAPPA_SPEC,

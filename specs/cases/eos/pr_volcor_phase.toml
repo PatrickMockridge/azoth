@@ -1,0 +1,37 @@
+model = "eos.pr_volcor_phase"
+[[cases]]
+id = "ternary_gas_298k_30bar"
+tolerance = 1e-07
+source = "`SystemPrEosvolcor` at 298.15 K and 30 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/volcor_phase_probe.tsv`. The translation is negative here, as PR's Pénéloux shift is on these components."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 298.15
+P = 3000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8658868774520534
+ln_phi = [-0.042717108583823826, -0.2370854125955049, -0.5572062483304115]
+h_res = -1089.3401192521428
+s_res = -2.547511257829008
+cp_res = 7.31039092349643
+molar_volume = 0.0007154987426438759
+translation = -5.377013407126595e-06
+[[cases]]
+id = "nc10_300k_1bar"
+tolerance = 1e-07
+source = "Pure n-decane at 300 K and 1 bar, forced liquid, from the same capture."
+[cases.inputs]
+components = ["nC10"]
+T = 300.0
+P = 100000.0
+x = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.007877821726718838
+ln_phi = [-6.070117548299064]
+h_res = -49652.12557072707
+s_res = -115.0373229378794
+cp_res = 61.24559554018346
+molar_volume = 0.00019649955053208104
+translation = 1.5014993512292234e-05
