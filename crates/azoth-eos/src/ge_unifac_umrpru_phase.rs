@@ -6,11 +6,12 @@
 //! UMR-PRU model `eos.unifac_umrpru_activity_coefficients` ports, and the reference
 //! states are the shared GE phase's.
 
-use azoth_core::Result;
 use azoth_core::units::pascals;
+use azoth_core::{Result, apply_checks};
 
 use crate::databank::{self, UmrpruSet};
 use crate::ge_phase::ge_fugacities_with_references;
+use crate::model_gen;
 use crate::results::GeUnifacUmrpruPhaseResult;
 use crate::unifac_umrpru_activity_coefficients::unifac_umrpru_activity_coefficients;
 
@@ -27,6 +28,19 @@ pub fn ge_unifac_umrpru_phase(
     P: f64,
     x: &[f64],
 ) -> Result<GeUnifacUmrpruPhaseResult> {
+    let spec = &model_gen::GE_UNIFAC_UMRPRU_PHASE_SPEC;
+    let mut warnings = Vec::new();
+
+    apply_checks(
+        spec.input_checks(),
+        |quantity| match quantity {
+            "T" => Some(T),
+            "P" => Some(P),
+            _ => None,
+        },
+        &mut warnings,
+    )?;
+
     let set = match parameters.trim() {
         "umrmc" => UmrpruSet::Umrmc,
         "umrcpa" => UmrpruSet::Umrcpa,
@@ -57,6 +71,7 @@ pub fn ge_unifac_umrpru_phase(
             Ok(unifac_umrpru_activity_coefficients(&subset_params, T, &reference.x)?.gamma[0])
         },
     )?;
+    warnings.extend(fugacities.warnings);
 
     let ln_gamma: Vec<f64> = activity.gamma.iter().map(|gamma| gamma.ln()).collect();
     Ok(GeUnifacUmrpruPhaseResult {
@@ -66,6 +81,6 @@ pub fn ge_unifac_umrpru_phase(
         p_sat: fugacities.p_sat.into_iter().map(pascals).collect(),
         henry: fugacities.henry.into_iter().map(pascals).collect(),
         gamma_inf: fugacities.gamma_inf,
-        warnings: fugacities.warnings,
+        warnings,
     })
 }

@@ -6,11 +6,12 @@
 //! UNIFAC-PSRK model `eos.unifac_psrk_activity_coefficients` ports, and the reference
 //! states are the shared GE phase's.
 
-use azoth_core::Result;
 use azoth_core::units::pascals;
+use azoth_core::{Result, apply_checks};
 
 use crate::databank;
 use crate::ge_phase::ge_fugacities_with_references;
+use crate::model_gen;
 use crate::results::GeUnifacPsrkPhaseResult;
 use crate::unifac_psrk_activity_coefficients::unifac_psrk_activity_coefficients;
 
@@ -26,6 +27,19 @@ pub fn ge_unifac_psrk_phase(
     P: f64,
     x: &[f64],
 ) -> Result<GeUnifacPsrkPhaseResult> {
+    let spec = &model_gen::GE_UNIFAC_PSRK_PHASE_SPEC;
+    let mut warnings = Vec::new();
+
+    apply_checks(
+        spec.input_checks(),
+        |quantity| match quantity {
+            "T" => Some(T),
+            "P" => Some(P),
+            _ => None,
+        },
+        &mut warnings,
+    )?;
+
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
     let params = databank::unifac_psrk_parameters(&names)?;
     let activity = unifac_psrk_activity_coefficients(&params, T, x)?;
@@ -51,6 +65,7 @@ pub fn ge_unifac_psrk_phase(
             Ok(unifac_psrk_activity_coefficients(&subset_params, T, &reference.x)?.gamma[0])
         },
     )?;
+    warnings.extend(fugacities.warnings);
 
     let ln_gamma: Vec<f64> = activity.gamma.iter().map(|gamma| gamma.ln()).collect();
     Ok(GeUnifacPsrkPhaseResult {
@@ -60,6 +75,6 @@ pub fn ge_unifac_psrk_phase(
         p_sat: fugacities.p_sat.into_iter().map(pascals).collect(),
         henry: fugacities.henry.into_iter().map(pascals).collect(),
         gamma_inf: fugacities.gamma_inf,
-        warnings: fugacities.warnings,
+        warnings,
     })
 }
