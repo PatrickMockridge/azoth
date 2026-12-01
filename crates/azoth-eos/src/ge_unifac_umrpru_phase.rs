@@ -7,10 +7,12 @@
 //! states are the shared GE phase's.
 
 use azoth_core::Result;
-use azoth_core::units::pascals;
+use azoth_core::units::{kelvins, pascals};
 
+use crate::cpa_phase::check_phase_inputs;
 use crate::databank::{self, UmrpruSet};
 use crate::ge_phase::ge_fugacities_with_references;
+use crate::model_gen;
 use crate::results::GeUnifacUmrpruPhaseResult;
 use crate::unifac_umrpru_activity_coefficients::unifac_umrpru_activity_coefficients;
 
@@ -27,6 +29,14 @@ pub fn ge_unifac_umrpru_phase(
     P: f64,
     x: &[f64],
 ) -> Result<GeUnifacUmrpruPhaseResult> {
+    check_phase_inputs(
+        &model_gen::GE_UNIFAC_UMRPRU_PHASE_SPEC,
+        kelvins(T),
+        pascals(P),
+        x,
+        x.len(),
+        "x",
+    )?;
     let set = match parameters.trim() {
         "umrmc" => UmrpruSet::Umrmc,
         "umrcpa" => UmrpruSet::Umrcpa,

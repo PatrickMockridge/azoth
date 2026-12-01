@@ -10,8 +10,10 @@ from __future__ import annotations
 from typing import Any
 
 from azoth import _models_gen
+from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import GeUnifacPsrkPhaseResult
 from azoth.core.units import from_si, input_to_si
+from azoth.core.warnings import Warning
 from azoth.eos import components as databank
 from azoth.eos.reference._ge_phase import ReferenceComposition, ge_fugacities_with_references
 from azoth.eos.reference.unifac_psrk_activity_coefficients import (
@@ -35,8 +37,11 @@ def ge_unifac_psrk_phase(
         OutOfRangeError: if ``T`` or ``P`` is not positive.
     """
     spec = _models_gen.model(MODEL_ID)
+    checks = checks_for(spec)
+    warnings: list[Warning] = []
     temperature = input_to_si(spec, "T", T)
     pressure = input_to_si(spec, "P", P)
+    apply_checks(checks.on_input, {"T": temperature, "P": pressure}.get, warnings)
 
     names = tuple(name.strip().lower() for name in components)
     params = databank.unifac_psrk_parameters(names)
@@ -64,5 +69,5 @@ def ge_unifac_psrk_phase(
         p_sat=tuple(from_si(value, "Pa") for value in fugacities.p_sat),
         henry=tuple(from_si(value, "Pa") for value in fugacities.henry),
         gamma_inf=tuple(fugacities.gamma_inf),
-        warnings=tuple(fugacities.warnings),
+        warnings=(*warnings, *fugacities.warnings),
     )

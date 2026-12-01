@@ -7,10 +7,12 @@
 //! states are the shared GE phase's.
 
 use azoth_core::Result;
-use azoth_core::units::pascals;
+use azoth_core::units::{kelvins, pascals};
 
+use crate::cpa_phase::check_phase_inputs;
 use crate::databank;
 use crate::ge_phase::ge_fugacities_with_references;
+use crate::model_gen;
 use crate::results::GeUnifacPsrkPhaseResult;
 use crate::unifac_psrk_activity_coefficients::unifac_psrk_activity_coefficients;
 
@@ -26,6 +28,14 @@ pub fn ge_unifac_psrk_phase(
     P: f64,
     x: &[f64],
 ) -> Result<GeUnifacPsrkPhaseResult> {
+    check_phase_inputs(
+        &model_gen::GE_UNIFAC_PSRK_PHASE_SPEC,
+        kelvins(T),
+        pascals(P),
+        x,
+        x.len(),
+        "x",
+    )?;
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
     let params = databank::unifac_psrk_parameters(&names)?;
     let activity = unifac_psrk_activity_coefficients(&params, T, x)?;
