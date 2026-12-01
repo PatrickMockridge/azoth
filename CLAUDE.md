@@ -12,15 +12,15 @@ heat transfer) with an agentic layer on top.
   intake and the pair are exported to `.claude/agents/` and `.opencode/agents/`, and
   `/hazop`, `/intake` or `/engineer-pair` starts one.
 - **Runtime**: `python tools/launch_dsh.py` starts DeepSeek Harness with the skills, the
-  planner hierarchy (or `--no-team` for the engineer presets), the calculation plugin and
-  the demo flowsheet; `--check` is the
+  one preset roster (planner hierarchy, engineer pair, deliverable experts and the two
+  studies; `--no-team` chooses the solo engineer as the web default), the calculation
+  plugin and the demo flowsheet; `--check` is the
   read-only probe, and a launch requires `--permission-mode read-only|workspace-write`.
   DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are mounted; keyed models only — a
-  web start with no configured provider opens a provider/key setup dialog (the endpoint is
-  filled in automatically) and freezes the composer. Once a key resolves, that provider's
-  default model is selected automatically. `--provider` is the
-  headless route and default; `--model` needs it and headless requires both. `--persona
-  software` uses DSH's coding preset instead.
+  web start with no configured provider points at Settings → Models and freezes the
+  composer. Once a key resolves, that provider's default model is selected automatically.
+  `--provider` is the headless route and default; `--model` needs it and headless requires
+  both. `--persona software` uses DSH's coding preset instead.
   `pip install '.[agent]'` supplies the SDK's bundled runtime when `dsh` is not on PATH;
   the skills themselves need no runtime.
 

@@ -26,13 +26,13 @@ python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for
 ```
 
 The launcher exports the skills, pins the checkout as DSH's workspace, loads the demo
-flowsheet, and mounts the planning hierarchy, the calculation plugin and the flowsheet MCP
-server; `--no-team` restores the engineer presets, and `--persona software` uses DSH's
-coding preset instead. It mounts DeepSeek, OpenAI,
+flowsheet, and mounts the one preset roster, the calculation plugin and the flowsheet MCP
+server; `--no-team` chooses the solo engineer as the web default, and `--persona software`
+uses DSH's coding preset instead. It mounts DeepSeek, OpenAI,
 Anthropic, Kimi and MiniMax routes for Settings → Models and the selector; a route with no
-key advertises no models. A web start with no configured provider opens a setup dialog for
-the provider and API key, filling in the endpoint automatically, and the composer stays
-frozen; once a key resolves, that provider's default model is selected automatically. `--provider` is the headless route and default,
+key advertises no models. A web start with no configured provider points at Settings →
+Models and the composer stays frozen; once a key resolves, that provider's default model is
+selected automatically. `--provider` is the headless route and default,
 `--model` needs it, and headless requires both. The
 [DeepSeek Harness chapter](docs/src/agentic/harness.md) is the interface reference — modes,
 flags, the tools the model is handed, the bridge's JSON envelopes and the check report —

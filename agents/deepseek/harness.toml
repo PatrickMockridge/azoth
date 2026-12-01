@@ -57,7 +57,7 @@ MISSING_EVIDENCE = "evidence"
 
 # The default agent hierarchy: a planner root, one lead per group, one specialist
 # per catalog skill, and a reviewer. Every catalog domain must be assigned to
-# exactly one group. `--no-team` restores the engineer presets.
+# exactly one group. `--no-team` chooses the solo engineer as the web default.
 [hierarchy]
 enabled = true
 planner = "planner"
@@ -149,7 +149,7 @@ close_timeout_ms = 5000
 
 [skills]
 # `--skills hazop` writes these catalog skills plus the harness-only `azoth-hazop`
-# procedure. `--skills full` writes all 92 catalog skills.
+# procedure. `--skills full` writes the catalog skills plus the two procedures.
 hazop = [
   "azoth-run-calculation",
   "azoth-keycard",

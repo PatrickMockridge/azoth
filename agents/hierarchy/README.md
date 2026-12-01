@@ -41,7 +41,7 @@ because the paired checker spawns the same three.
 
 Runnable through the default `tools/launch_dsh.py web --permission-mode read-only`, and
 in headless: the `preset-root.js` plugin selects the planner at `agent/created`, and a
-headless hierarchy session cannot be resumed. `--no-team` restores the engineer presets,
+headless hierarchy session cannot be resumed. `--no-team` chooses the solo engineer as the default,
 solo by default. The group table is `[hierarchy.groups]` in
 [`agents/deepseek/harness.toml`](../deepseek/harness.toml); every catalog domain must be
 assigned exactly once or the launch fails.

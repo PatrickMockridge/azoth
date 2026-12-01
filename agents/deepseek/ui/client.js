@@ -18,9 +18,9 @@ const CARD = {
     'For a brief-driven study, choose Engineer — paired in the new-session mode selector; ' +
     'the checker owns the scope and signs the deliverable.',
   setup:
-    'First run: choose your model provider and paste its API key in the setup dialog. ' +
-    'The endpoint is filled in automatically and the provider’s default model is ' +
-    'selected for you; change it in the composer’s model menu.',
+    'First run: connect a model provider and paste its API key in Settings → Models. ' +
+    'The endpoint comes from the provider’s DSH catalog; once a key resolves the ' +
+    'provider’s default model is selected, and you can change it in the composer’s model menu.',
 }
 
 const STYLE_ID = 'azoth-dsh-styles'
@@ -269,105 +269,16 @@ function installStyles() {
   document.head.appendChild(style)
 }
 
-let Modal
-let Button
-
-function FallbackModal({ open, title, className, onClose, children }) {
-  if (!open) return null
-  return React.createElement(
-    'div',
-    { className: 'azoth-modal-mask', role: 'presentation', onClick: onClose },
-    React.createElement(
-      'div',
-      {
-        className: [className, 'azoth-modal-dialog'].filter(Boolean).join(' '),
-        role: 'dialog',
-        'aria-modal': 'true',
-        'aria-label': title,
-        onClick: (event) => event.stopPropagation(),
-      },
-      children,
-    ),
-  )
-}
-
-function FallbackButton({ variant = 'ghost', size: _size, icon, className, children, ...rest }) {
-  return React.createElement(
-    'button',
-    {
-      type: 'button',
-      className: ['azoth-button', `azoth-button-${variant}`, className].filter(Boolean).join(' '),
-      ...rest,
-    },
-    icon == null ? null : icon,
-    children,
-  )
-}
-
-const PROVIDERS = [
-  {
-    id: 'deepseek-official',
-    label: 'DeepSeek',
-    ns: 'llm-deepseek',
-    path: [],
-    ref: 'DEEPSEEK_API_KEY',
-    url: 'https://api.deepseek.com/anthropic',
-    defaultModel: 'deepseek-flash',
-  },
-  {
-    id: 'openai',
-    label: 'OpenAI',
-    ns: 'llm-pi-ai',
-    path: ['providers', 'openai'],
-    ref: 'OPENAI_API_KEY',
-    url: 'https://api.openai.com/v1',
-    defaultModel: 'gpt-5.5',
-  },
-  {
-    id: 'anthropic',
-    label: 'Anthropic',
-    ns: 'llm-pi-ai',
-    path: ['providers', 'anthropic'],
-    ref: 'ANTHROPIC_API_KEY',
-    url: 'https://api.anthropic.com',
-    defaultModel: 'claude-sonnet-5',
-  },
-  {
-    id: 'moonshotai',
-    label: 'Kimi',
-    ns: 'llm-pi-ai',
-    path: ['providers', 'moonshotai'],
-    ref: 'MOONSHOT_API_KEY',
-    url: 'https://api.moonshot.ai/v1',
-    defaultModel: 'kimi-k2.6',
-  },
-  {
-    id: 'minimax',
-    label: 'MiniMax',
-    ns: 'llm-pi-ai',
-    path: ['providers', 'minimax'],
-    ref: 'MINIMAX_API_KEY',
-    url: 'https://api.minimax.io/anthropic',
-    defaultModel: 'MiniMax-M2.7',
-  },
-]
-
-// The provider whose key the user just saved; the session picker prefers its
-// default model over whichever provider group the catalog happens to list first.
-let preferredProvider
-
-const CONFIGURED_REFS = [...PROVIDERS.map((provider) => provider.ref), 'AZOTH_DSH_API_KEY']
-const LEGAL_API_KEY = /^[\x21-\x7E]+$/
 const EMPTY_STATE = { status: 'idle', routable: null, groups: [] }
 
 const CHECKING_REASON = 'Checking model providers…'
 const NO_KEY_REASON =
-  'No model provider is configured. Open the setup dialog or Settings → Models to connect one.'
+  'No model provider is configured. Open Settings → Models to connect one.'
 const PICK_MODEL_REASON = 'Choose a model to start.'
 const CATALOG_ERROR_REASON =
   'The model catalog could not load. Open Settings → Models.'
 
-function AzothHero({ hero, children, setup }) {
+function AzothHero({ hero, children }) {
   if (!hero) return children
   return React.createElement(
     'div',
@@ -379,7 +290,7 @@ function AzothHero({ hero, children, setup }) {
       React.createElement('p', { className: 'azoth-hero-body' }, CARD.body),
       React.createElement('p', { className: 'azoth-muted' }, CARD.note),
       React.createElement('p', { className: 'azoth-muted' }, CARD.mode),
-      React.createElement('p', { className: 'azoth-muted' }, setup || CARD.setup),
+      React.createElement('p', { className: 'azoth-muted' }, CARD.setup),
       React.createElement(
         'ul',
         { className: 'azoth-list' },
@@ -401,10 +312,11 @@ function AzothStarters({ inputActions, disabled }) {
       { className: 'azoth-starter-row' },
       STARTERS.map((text) =>
         React.createElement(
-          Button,
+          'button',
           {
             key: text,
-            variant: 'outline',
+            type: 'button',
+            className: 'azoth-button azoth-button-outline',
             disabled: !ready,
             onClick: () => {
               if (!ready) return
@@ -441,7 +353,10 @@ function defaultSelection(state) {
     (group) => group.models && group.models.length > 0,
   )
   if (groups.length === 0) return undefined
-  const preferred = [preferredProvider, state.current && state.current.provider]
+  const preferred = [
+    state.default && state.default.provider,
+    state.current && state.current.provider,
+  ]
   let group
   for (const id of preferred) {
     if (!id) continue
@@ -449,191 +364,11 @@ function defaultSelection(state) {
     if (group) break
   }
   if (!group) group = groups[0]
-  const meta = PROVIDERS.find((provider) => provider.id === group.id)
-  const wanted = meta && meta.defaultModel
+  const wanted =
+    state.default && state.default.provider === group.id ? state.default.model : undefined
   const model = (wanted && group.models.find((item) => item.id === wanted)) || group.models[0]
   if (!model) return undefined
   return { provider: group.id, model: model.id }
-}
-
-function configurationOps(provider, keyRef, url) {
-  const ops = [{ op: 'set', path: [...provider.path, 'baseURL'], value: url }]
-  if (provider.ns === 'llm-pi-ai') {
-    if (provider.label) {
-      ops.push({ op: 'set', path: [...provider.path, 'displayName'], value: provider.label })
-    }
-    ops.push({ op: 'set', path: [...provider.path, 'apiKeyEnv'], value: keyRef })
-  }
-  return ops
-}
-
-function validEndpoint(value) {
-  let parsed
-  try {
-    parsed = new URL(value)
-  } catch {
-    return false
-  }
-  return (
-    (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
-    parsed.username === '' &&
-    parsed.password === '' &&
-    parsed.search === '' &&
-    parsed.hash === ''
-  )
-}
-
-function SetupDialog({
-  providerId,
-  keyValue,
-  keyConfigured,
-  url,
-  customEndpoint,
-  busy,
-  error,
-  onProvider,
-  onKey,
-  onUrl,
-  onToggleEndpoint,
-  onSubmit,
-}) {
-  const provider = PROVIDERS.find((item) => item.id === providerId) || PROVIDERS[0]
-  return React.createElement(
-    Modal,
-    {
-      open: true,
-      headless: true,
-      title: 'Connect a model provider',
-      onClose: () => {},
-      className: 'azoth-setup-dialog',
-    },
-    React.createElement(
-      'div',
-      { className: 'azoth-setup-content' },
-      React.createElement('h2', { className: 'azoth-setup-title' }, 'Connect a model provider'),
-      React.createElement(
-        'p',
-        { className: 'azoth-setup-description' },
-        'Choose a provider and paste its API key. The endpoint is filled in for you; ' +
-          'change it only for a proxy or gateway.',
-      ),
-      React.createElement(
-        'div',
-        { className: 'azoth-setup-providers', role: 'group', 'aria-label': 'Provider' },
-        PROVIDERS.map((item) =>
-          React.createElement(
-            'button',
-            {
-              key: item.id,
-              type: 'button',
-              className: 'azoth-setup-provider',
-              'aria-pressed': item.id === provider.id,
-              disabled: busy,
-              onClick: () => onProvider(item.id),
-            },
-            item.label,
-          ),
-        ),
-      ),
-      React.createElement(
-        'form',
-        { onSubmit },
-        React.createElement(
-          'div',
-          { className: 'azoth-field' },
-          React.createElement(
-            'label',
-            { className: 'azoth-field-label', htmlFor: 'azoth-setup-key' },
-            keyConfigured
-              ? `${provider.label} API key (already saved)`
-              : `${provider.label} API key`,
-          ),
-          React.createElement('input', {
-            id: 'azoth-setup-key',
-            className: 'azoth-input',
-            type: 'password',
-            autoComplete: 'new-password',
-            'data-modal-autofocus': true,
-            value: keyValue,
-            disabled: busy,
-            placeholder: keyConfigured
-              ? 'Leave blank to keep the saved key'
-              : 'Paste your API key',
-            onChange: (event) => onKey(event.target.value),
-          }),
-        ),
-        customEndpoint
-          ? React.createElement(
-              'div',
-              { className: 'azoth-field' },
-              React.createElement(
-                'label',
-                { className: 'azoth-field-label', htmlFor: 'azoth-setup-endpoint' },
-                'API endpoint',
-              ),
-              React.createElement('input', {
-                id: 'azoth-setup-endpoint',
-                className: 'azoth-input',
-                type: 'url',
-                value: url,
-                disabled: busy,
-                onChange: (event) => onUrl(event.target.value),
-              }),
-              React.createElement(
-                'p',
-                { className: 'azoth-endpoint' },
-                React.createElement(
-                  'button',
-                  {
-                    type: 'button',
-                    className: 'azoth-link',
-                    disabled: busy,
-                    onClick: () => {
-                      onUrl(provider.url)
-                      onToggleEndpoint()
-                    },
-                  },
-                  'Use the default endpoint',
-                ),
-              ),
-            )
-          : React.createElement(
-              'p',
-              { className: 'azoth-endpoint' },
-              'Endpoint: ',
-              React.createElement('code', null, provider.url),
-              ' ',
-              React.createElement(
-                'button',
-                {
-                  type: 'button',
-                  className: 'azoth-link',
-                  disabled: busy,
-                  onClick: onToggleEndpoint,
-                },
-                'Change',
-              ),
-            ),
-        error
-          ? React.createElement('p', { className: 'azoth-error', role: 'alert' }, error)
-          : null,
-        React.createElement(
-          'div',
-          { className: 'azoth-actions' },
-          React.createElement(
-            Button,
-            { type: 'submit', variant: 'primary', disabled: busy },
-            busy ? 'Connecting…' : `Connect ${provider.label}`,
-          ),
-        ),
-      ),
-      React.createElement(
-        'p',
-        { className: 'azoth-footnote' },
-        'Other providers and custom model lists live in Settings → Models.',
-      ),
-    ),
-  )
 }
 
 window.__ModuleLoader__.load({
@@ -641,28 +376,8 @@ window.__ModuleLoader__.load({
   factory(require) {
     const react = require('react')
     React = react && react.createElement ? react : react.default
-    let primitives = {}
-    try {
-      primitives = require('@deepseek-ai/dsh-client-ui-primitives') || {}
-    } catch {
-      primitives = {}
-    }
-    // Button is a forwardRef object, not a bare function, so accept either shape.
-    Modal = primitives.Modal != null ? primitives.Modal : FallbackModal
-    Button = primitives.Button != null ? primitives.Button : FallbackButton
     return {
-      inject: [
-        'slots',
-        'uiWorkspace',
-        'sessions',
-        'modelDirectories',
-        'conversation',
-        'remote',
-        'remote.credentials',
-        'remote.llm',
-        'remote.session',
-        'remote.settings',
-      ],
+      inject: ['slots', 'modelDirectories', 'conversation'],
       apply(ctx) {
         installStyles()
 
@@ -724,153 +439,6 @@ window.__ModuleLoader__.load({
           })
         }
 
-        function SetupGate() {
-          const [providerId, setProviderId] = React.useState(PROVIDERS[0].id)
-          const [keyValue, setKeyValue] = React.useState('')
-          const [url, setUrl] = React.useState(PROVIDERS[0].url)
-          const [customEndpoint, setCustomEndpoint] = React.useState(false)
-          const [busy, setBusy] = React.useState(false)
-          const [error, setError] = React.useState(undefined)
-          const [visible, setVisible] = React.useState(undefined)
-          const [configuredRefs, setConfiguredRefs] = React.useState([])
-
-          React.useEffect(() => {
-            let live = true
-            void (async () => {
-              try {
-                const routes = await ctx.remote.llm.listProviders()
-                if (!live) return
-                if (
-                  routes.ok &&
-                  routes.value.some((route) => route.id === 'azoth-gateway')
-                ) {
-                  setVisible(false)
-                  return
-                }
-                const described = await ctx.remote.credentials.describe(CONFIGURED_REFS)
-                if (!live) return
-                if (described.ok) {
-                  setConfiguredRefs(
-                    CONFIGURED_REFS.filter(
-                      (ref) =>
-                        described.value[ref] &&
-                        described.value[ref].configured === true,
-                    ),
-                  )
-                }
-                const catalog = await ctx.remote.session.modelCatalog()
-                if (!live) return
-                if (!catalog.ok) {
-                  setVisible(false)
-                  return
-                }
-                setVisible(catalog.value.groups.length === 0)
-              } catch {
-                if (live) setVisible(false)
-              }
-            })()
-            return () => {
-              live = false
-            }
-          }, [])
-
-          React.useEffect(() => {
-            if (visible !== true || typeof document === 'undefined') return
-            const root = document.getElementById('root')
-            if (!root) return
-            const previous = root.inert
-            root.inert = true
-            return () => {
-              root.inert = previous
-            }
-          }, [visible])
-
-          const provider = PROVIDERS.find((item) => item.id === providerId) || PROVIDERS[0]
-
-          const chooseProvider = (id) => {
-            const next = PROVIDERS.find((item) => item.id === id) || PROVIDERS[0]
-            setProviderId(next.id)
-            setUrl(next.url)
-            setCustomEndpoint(false)
-            setError(undefined)
-          }
-
-          const submit = async (event) => {
-            event.preventDefault()
-            const key = keyValue.trim()
-            const endpoint = customEndpoint ? url.trim() : provider.url
-            const keyConfigured = configuredRefs.includes(provider.ref)
-            if (!keyConfigured && key.length === 0) {
-              setError('Enter the provider API key.')
-              return
-            }
-            if (key.length > 0 && !LEGAL_API_KEY.test(key)) {
-              setError('The API key contains characters DSH cannot store.')
-              return
-            }
-            if (!validEndpoint(endpoint)) {
-              setError('Enter an http(s) API endpoint without credentials, query or fragment.')
-              return
-            }
-            setBusy(true)
-            setError(undefined)
-            try {
-              const written = await ctx.remote.settings.mutate(
-                provider.ns,
-                configurationOps(provider, provider.ref, endpoint),
-                undefined,
-              )
-              if (!written.ok) {
-                setError(written.error.message)
-                return
-              }
-              if (key.length > 0) {
-                const stored = await ctx.remote.credentials.set(provider.ref, key)
-                if (!stored.ok) {
-                  setError(stored.error.message)
-                  return
-                }
-              }
-              preferredProvider = provider.id
-              setKeyValue('')
-              setVisible(false)
-            } catch (failure) {
-              setError(
-                failure && failure.message
-                  ? failure.message
-                  : 'The provider could not be saved.',
-              )
-            } finally {
-              setBusy(false)
-            }
-          }
-
-          if (visible !== true) return null
-          return React.createElement(SetupDialog, {
-            providerId,
-            keyValue,
-            keyConfigured: configuredRefs.includes(provider.ref),
-            url,
-            customEndpoint,
-            busy,
-            error,
-            onProvider: chooseProvider,
-            onKey: setKeyValue,
-            onUrl: setUrl,
-            onToggleEndpoint: () => setCustomEndpoint((open) => !open),
-            onSubmit: submit,
-          })
-        }
-        SetupGate.Dialog = SetupDialog
-        SetupGate.configurationOps = configurationOps
-        SetupGate.validEndpoint = validEndpoint
-
-        ctx.slots.inject('shell.overlay', () =>
-          ctx.slots.register(
-            { name: 'shell.overlay', id: 'azoth-provider-setup', order: -1000 },
-            SetupGate,
-          ),
-        )
         ctx.slots.inject('conversation.input.dock', () =>
           ctx.slots.register(
             { name: 'conversation.input.dock', id: 'azoth-key-gate', order: 1000 },
@@ -883,39 +451,6 @@ window.__ModuleLoader__.load({
             AzothHero,
           ),
         )
-        // DSH's workspace row click expands the row; the global New Session then
-        // uses the current workspace. Remember the row that was clicked so the
-        // global button opens the workspace the user chose.
-        let chosenWorkspace
-        if (typeof document !== 'undefined') {
-          document.addEventListener(
-            'click',
-            (event) => {
-              const target = event.target
-              if (!target || typeof target.closest !== 'function') return
-              const row = target.closest('[data-row-key^="workspace:"]')
-              if (row === null) return
-              chosenWorkspace = row.getAttribute('data-row-key').slice('workspace:'.length)
-            },
-            true,
-          )
-          document.addEventListener(
-            'click',
-            (event) => {
-              if (chosenWorkspace === undefined) return
-              const target = event.target
-              if (!target || typeof target.closest !== 'function') return
-              const button = target.closest('button')
-              if (button === null || button.closest('[data-row-key^="workspace:"]') !== null) return
-              if (button.innerText.trim() !== 'New Session') return
-              event.preventDefault()
-              event.stopPropagation()
-              ctx.uiWorkspace.startSession(chosenWorkspace)
-              chosenWorkspace = undefined
-            },
-            true,
-          )
-        }
         ctx.slots.inject('conversation.hero.options', () =>
           ctx.slots.register(
             {

@@ -6,6 +6,12 @@ and two studies, HAZOP and intake. DeepSeek Harness (`dsh`) is a developer previ
 DeepSeek AI, built on Cordis;
 this directory holds the azoth side of it.
 
+The normative contract — terminology, the one-app invariants, ownership, the plugin
+manifest, modes and teams, providers, the browser entry, the checks and the change
+checklist — is the [DeepSeek Harness chapter](../../docs/src/agentic/harness.md). This page
+is the setup and orientation view; where they differ, the chapter wins. The machine-readable
+half is [`plugins.toml`](plugins.toml).
+
 ## Run it
 
 ```bash
@@ -20,9 +26,10 @@ python tools/launch_dsh.py web --permission-mode read-only --study hazop --flows
 ```
 
 `--check` is read-only. It probes the Python bridge, the `azoth` CLI and the flowsheet MCP
-handshake, the Node plugin and welcome UI, the exported skill hashes, the DSH workspace,
-the planner hierarchy (or the engineering presets under `--no-team`), the selected provider,
-and which provider keys are set.
+handshake, the Node plugin and browser entry, the exported skill hashes, the DSH workspace,
+the one preset roster and its modes, the selected provider, which provider keys are set, and
+the contract: every emitted row declared, one browser entry and registry, one provider
+source, the pinned runtime and no DOM selector.
 `--print-config` prints the
 generated overlay; `--dry-run` adds the exact argv. A real launch exports the skills to
 `.dsh/skills/` and `$DSH_HOME/skills`, writes the overlay to
@@ -30,16 +37,15 @@ generated overlay; `--dry-run` adds the exact argv. A real launch exports the sk
 when absent) without reordering the store, and starts the shipped `web` or `headless`
 profile with `--patch`.
 
-Defaults: no model on a web launch. When the model selector is empty — no provider
-profile, key or endpoint configured — a setup dialog asks for the provider and its API
-key, filling in the endpoint automatically, and the selector offers only routes whose key
-resolves. Once a key resolves, that provider's default model is selected automatically.
-An already configured key may be left blank. `--provider` names the headless route and its default,
-and `--model` needs it; headless launches require that provider's key. Other defaults are
+Defaults: no model on a web launch. Provider profiles and keys are set in DSH's
+Settings → Models; the endpoint comes from the provider's DSH catalog. The selector offers
+only routes whose key resolves, and once a key resolves that provider's default model is
+selected automatically. `--provider` names the headless route and its default, and
+`--model` needs it; headless launches require that provider's key. Other defaults are
 `DSH_HOME=<root>/.dsh-home`, the demo flowsheet `specs/flowsheets/demo.toml`, and
-`--persona engineer`. A web launch with no key still starts so the dialog can collect one;
-the key goes to the DSH credential store, never to stdout or the log. `--persona software`
-leaves DSH's coding preset in place.
+`--persona engineer`. A web launch with no key still starts so Settings → Models can
+collect one; the key goes to the DSH credential store, never to stdout or the log.
+`--persona software` leaves DSH's coding preset in place.
 `--no-flowsheet` starts without a case. `--permission-mode` is required for a launch:
 `read-only` keeps calculations and in-memory flowsheet edits available while refusing
 file writes; `workspace-write` permits them. `--dsh`/`AZOTH_DSH` names an installed
@@ -47,18 +53,12 @@ runtime; the Python SDK's bundled runtime is the fallback; `npx` is the last res
 the only path that needs Node.
 
 A web launch leaves the shipped base adapters mounted: `llm-pi-ai` dormant and
-`llm-deepseek` with the runtime catalog. The setup dialog writes the chosen profile into
-the user settings layer, as does Settings → Models; the launcher does not configure those
-rows in its overlay, because that would shadow later settings writes. A headless launch
-configures exactly the `--provider` route.
-
-| `--provider` | Route | Model default | Key |
-|---|---|---|---|
-| `deepseek` | `deepseek-official` | `deepseek-flash` | `DEEPSEEK_API_KEY` |
-| `openai` | OpenAI catalog | `gpt-5.5` | `OPENAI_API_KEY` |
-| `anthropic` | Anthropic catalog | `claude-sonnet-5` | `ANTHROPIC_API_KEY` |
-| `kimi` | Moonshot catalog | `kimi-k2.6` | `MOONSHOT_API_KEY` |
-| `minimax` | MiniMax catalog | `MiniMax-M2.7` | `MINIMAX_API_KEY` |
+`llm-deepseek` with the runtime catalog. Settings → Models writes the chosen profile into
+the user settings layer; the launcher does not configure those rows in its overlay,
+because that would shadow later settings writes. A headless launch configures exactly the
+`--provider` route. Provider ids, routes, key variables, defaults and model lists are
+declared in `[providers]` in [`harness.toml`](harness.toml); endpoints are the DSH
+adapters' own defaults.
 
 A route whose `apiKeyEnv` does not resolve advertises no models: the adapter returns an
 empty catalog and DSH drops the empty provider from the selector. A web launch has no
@@ -72,8 +72,7 @@ The first web session shows a compact card: azoth is a chemical-engineering calc
 library, FEED means Front-End Engineering Design (not a browser front end), the demo
 flowsheet is loaded, and results are screening values. Three buttons fill the composer
 with a pump sizing, the demo separator, and relief and fire questions. When no key is
-configured, a provider setup dialog opens first and asks for the provider and API key (the
-endpoint is filled in automatically); the composer stays frozen with no key. Once a key
+configured, the card points to Settings → Models and the composer stays frozen. Once a key
 resolves, that provider's default model is selected and the composer opens; the model can
 be changed in the composer's model menu.
 
@@ -82,8 +81,8 @@ be changed in the composer's model menu.
 - **`azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc`** — the
   plugin in [`plugin/`](plugin/). `azoth_help` defines FEED, model, catalogue, keycard,
   dossier, hard gap and soft gap; `azoth_intake` checks a dossier before a calculation; the
-  others call `python -m azoth.harness`, which runs any of the 106 calculations and 307
-  models by id. Inputs are numbers in the unit `azoth_spec` declares, or `{value, unit}`;
+  others call `python -m azoth.harness`, which runs the library's calculations and models
+  by id. Inputs are numbers in the unit `azoth_spec` declares, or `{value, unit}`;
   a dossier replaces `inputs` and adds a sibling `intake` block. The result is the
   library's `to_dict()` with warnings and the provenance block, rendered with what its
   verification means.
@@ -146,25 +145,26 @@ chapter](../../docs/src/agentic/harness.md) states the full contract.
 
 ## Skills, the hierarchy, the pair and the two teams
 
-`tools/export_skills.py` writes the 92 catalog skills to `.dsh/skills/`, the project root
-DSH scans at rank 100 once the checkout is the session workspace. `--skills hazop` or
-`--skills intake` exports the curated subset in [`harness.toml`](harness.toml) instead; the
-default hierarchy requires `full`.
+`tools/export_skills.py` writes the catalog skills plus the two harness-only procedures to
+`.dsh/skills/` and `$DSH_HOME/skills`. `--skills hazop` or `--skills intake` exports the
+curated subset in [`harness.toml`](harness.toml) instead; the roster requires `full`.
 [`skills/azoth-hazop.md`](skills/azoth-hazop.md) and
 [`skills/azoth-intake.md`](skills/azoth-intake.md) are harness-only procedures, not catalog
 skills: they are what `/azoth-hazop` and `/intake` load.
 
-The default is a planning hierarchy: `azoth-planner` as the root, seven `azoth-lead-*`
-presets, one preset per catalog skill, and `azoth-reviewer`. The planner sees the full
-catalog and routes each question to a lead; a lead sees its domains' skills and either
-answers a one-skill task itself or spawns one specialist per skill. A specialist sees only
-its own skill and mounts no delegation tool, so the tree is two levels deep. The live pool
-is `[hierarchy] max_active_subagents` (64), overridden by `--max-agents`; DSH queues nothing
-at the cap, so the planner works in waves. The launcher writes each scoped catalog to
-`.dsh/agent-skills/<preset-id>/`. `--no-team` restores the engineer presets instead.
-In headless, `plugin/preset-root.js` selects the planner at `agent/created`; a headless
-hierarchy session cannot be resumed. The group table is `[hierarchy.groups]`; every catalog
-domain must be assigned exactly once.
+The web launch composes one roster: the planning hierarchy (`azoth-planner`, seven
+`azoth-lead-*` presets, one preset per catalog skill, `azoth-reviewer`), the three
+deliverable experts, the three engineer presets, and the HAZOP and intake quartets. The
+planner sees the full catalog and routes each question to a lead; a lead sees its domains'
+skills and either answers a one-skill task itself or spawns one specialist per skill. A
+specialist sees only its own skill and mounts no delegation tool, so the tree is two levels
+deep. The live pool is `[hierarchy] max_active_subagents` (64), overridden by
+`--max-agents`; DSH queues nothing at the cap, so the planner works in waves. The launcher
+writes each scoped catalog to `.dsh/agent-skills/<preset-id>/`. `--no-team` chooses the
+solo engineer as the default; it does not drop the other modes. In headless,
+`plugin/preset-root.js` selects the planner at `agent/created`; a headless hierarchy session
+cannot be resumed. The group table is `[hierarchy.groups]`; every catalog domain must be
+assigned exactly once.
 
 A deliverable that is a report, or carries a chart, data table or notebook, goes through
 three leaf experts: `azoth-report-editor` (prose, structure, evidence tables, captions and
@@ -185,8 +185,8 @@ deliverable experts, and signs; the originator owns the plan and the calculation
 roster and runs solo. The definition is
 [`agents/engineer/README.md`](../../agents/engineer/README.md).
 
-`--study hazop` (web only) enables Agent Teams and sets the root preset to
-`azoth-hazop-chair`. The chair creates one Team task per node × guideword, spawns the
+`--study hazop` (web only) sets the root preset to `azoth-hazop-chair`; the input flow is
+the same one roster. The chair creates one Team task per node × guideword, spawns the
 `azoth-process`, `azoth-safety` and `azoth-scribe` presets through the `subagent` tool, and
 the scribe renders the worksheet. `--study intake` sets the root to `azoth-intake-clerk`
 and spawns `azoth-intake-reader`, `azoth-intake-assessor` and `azoth-intake-auditor`; the

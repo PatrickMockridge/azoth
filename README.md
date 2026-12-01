@@ -112,14 +112,14 @@ A report, data table or notebook also passes through three deliverable experts b
 issued — `azoth-report-editor`, `azoth-data-scientist` and `azoth-data-visualiser` — spawned
 by the planner after assembly and by the paired checker before it signs; they return
 numbered findings and the drafting agent applies them.
-`--max-agents` sets the live pool (64 by default); `--no-team` restores the engineer presets
-instead; `--persona software` leaves DSH's coding preset in place.
+`--max-agents` sets the live pool (64 by default); `--no-team` chooses the solo engineer as
+the web default; `--persona software` leaves DSH's coding preset in place.
 
 | Surface | Names | What it exposes |
 |---|---|---|
-| calculation plugin | `azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc` | the glossary, an intake review of the supplied evidence, then every registered id — 110 calculations and 324 models — through `python -m azoth.harness`; a result carries warnings and provenance, and a dossier adds a sibling intake block |
+| calculation plugin | `azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc` | the glossary, an intake review of the supplied evidence, then every registered id through `python -m azoth.harness`; a result carries warnings and provenance, and a dossier adds a sibling intake block |
 | flowsheet MCP | `mcp__azoth__*` | the 20 `azoth mcp --flowsheet F` edit commands, and the `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue` resources |
-| skills, hierarchy, pair and teams | the planner hierarchy, `/azoth-hazop`, `/intake` and `/engineer-pair` | the 92 catalog skills: the planner routes each question to a group lead, and a lead to one skill specialist, over the Agent Teams board; the paired engineer presets; a study uses four presets (web profile) |
+| skills, hierarchy, pair and teams | the planner hierarchy, `/azoth-hazop`, `/intake` and `/engineer-pair` | the catalog skills: the planner routes each question to a group lead, and a lead to one skill specialist, over the Agent Teams board; the paired engineer presets; a study selects its four roles as the default in the same web roster |
 
 The HAZOP and intake studies are web-profile experiences; the headless one-shot composes
 no study roster, so either study is refused there. The default hierarchy runs in both
@@ -129,10 +129,10 @@ runs solo headless. Intake checks the supplied evidence before a calculation: ha
 refuse the target and soft gaps are flagged with the data requests that would close them.
 The five provider routes — DeepSeek, OpenAI, Anthropic,
 Kimi and MiniMax — are mounted for Settings → Models and the model selector. A route with
-no API key advertises no models: on a web start with no key a setup dialog asks for the
-provider and its API key, filling in the endpoint automatically, and the composer stays
-frozen. Once a key resolves, that provider's default model is selected automatically and
-the composer opens. `--provider` is the headless route and default; a web
+no API key advertises no models: on a web start with no key Settings → Models is the place
+to connect one, and the composer stays frozen. Once a key resolves, that provider's default
+model is selected automatically and the composer opens. `--provider` is the headless route
+and default; a web
 launch always starts with none. `--model` needs `--provider`; `--base-url` remains the
 escape to an OpenAI-compatible gateway or open-weight endpoint. `--permission-mode` is required: `read-only` allows calculations and in-memory
 flowsheet edits but refuses file writes. The full interface —

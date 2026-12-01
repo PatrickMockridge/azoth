@@ -1,0 +1,309 @@
+# The DSH integration's coverage and ownership declaration.
+#
+# This file is not a composer. `tools/launch_dsh.py` composes the overlay; this file
+# declares every row it can emit so the contract check can prove coverage both ways:
+# every emitted row is covered by exactly one rule here, and every rule here emits at
+# least one row. A stale declaration fails `--check`; it is never read to build the app.
+#
+# `kind = "fixed"` names one row id. `kind = "generated"` names a family by `id_pattern`
+# and the source that decides its members; `count_source` is resolved by the check, not
+# duplicated as a literal. `plane` is host, preset or browser. `condition` records when
+# the launcher emits the row. `tests` names the owner that proves it.
+#
+# Capabilities are not repeated here. The plugin's own tests assert its tool ids; a
+# second list of tool names would be a stale copy.
+
+schema = "azoth.dsh-plugins/1"
+
+[[row]]
+kind = "fixed"
+id = "azoth-calc"
+module = "agents/deepseek/plugin/index.js"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "the plugin file exists"
+tests = ["agents/deepseek/plugin/test/index.test.mjs"]
+
+[[row]]
+kind = "fixed"
+id = "azoth-plan"
+module = "agents/deepseek/plugin/guard.js"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "engineer persona, no study, [plan].enabled, guard file exists"
+tests = ["agents/deepseek/plugin/test/guard.test.mjs"]
+
+[[row]]
+kind = "fixed"
+id = "azoth-ui"
+module = "agents/deepseek/ui/index.js"
+plane = "browser"
+owner = "launcher"
+modes = ["web"]
+condition = "engineer persona, no study, web mode, entry file exists"
+tests = ["agents/deepseek/ui/test/client.test.mjs", "python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "mcp-azoth-flowsheet"
+module = "@deepseek-ai/dsh-mcp-client"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "--flowsheet is set and the azoth CLI resolves"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "llm-pi-ai"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "--base-url, or a headless pi-ai provider, or web (unconfigured)"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "llm-deepseek"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "headless deepseek provider, or disabled for other routes"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "llm-deepseek-account"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "always disabled; only API-key routes supply models"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "agent-default-model"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "always; empty on a web launch so Settings → Models owns the choice"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "ui-settings-general"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web"]
+condition = "web; pins the welcome notice version"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "agent-team"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "the hierarchy is active or a study is selected"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "subagent"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "the hierarchy is active"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "agent-preset-registry"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "web hierarchy/engineer/study, or a headless insert"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "azoth-preset-root"
+module = "agents/deepseek/plugin/preset-root.js"
+plane = "host"
+owner = "launcher"
+modes = ["headless"]
+condition = "headless hierarchy; selects the planner at agent/created"
+tests = ["agents/deepseek/plugin/test/preset-root.test.mjs", "python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "system-prompt"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["headless"]
+condition = "headless hierarchy or headless solo; writes the persona prefix"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
+id = "host-plane-disabled"
+module = "shipped"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "the hierarchy is active; the preset plane owns these rows"
+ids = [
+  "agent-instructions",
+  "tool-bash",
+  "tool-fs",
+  "tool-fs-search",
+  "tool-jobs",
+  "tool-todo",
+  "skill-filesystem",
+  "tool-skill",
+  "tool-subagent-control",
+  "tool-subagent",
+  "tool-subagent-fork",
+  "compaction-basic",
+  "command-compact",
+  "tool-result-pruner",
+]
+tests = ["python/tests/test_launch_dsh.py"]
+
+# --- generated preset families ------------------------------------------------
+
+[[row]]
+kind = "generated"
+family = "preset-planner"
+id_pattern = "preset-azoth-planner"
+source = "harness.toml [presets.planner] + prompts/planner.md"
+count = 1
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-leads"
+id_pattern = "preset-azoth-lead-*"
+source = "harness.toml [hierarchy.groups]"
+count_source = "hierarchy.groups"
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-specialists"
+id_pattern = "preset-<skill>"
+source = "skills.toml [[skill]]"
+count_source = "skills.total"
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-reviewer"
+id_pattern = "preset-azoth-reviewer"
+source = "harness.toml [presets.reviewer] + prompts/reviewer.md"
+count = 1
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-experts"
+id_pattern = "preset-azoth-*"
+source = "harness.toml [deliverables.experts] + [presets.*]"
+count_source = "deliverables.experts"
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-engineer"
+id_pattern = "preset-azoth-engineer*"
+source = "harness.toml [presets.engineer*]"
+count = 3
+plane = "preset"
+owner = "launcher"
+modes = ["web"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-hazop"
+id_pattern = "preset-azoth-hazop-*"
+source = "harness.toml [studies.hazop] + [presets.*]"
+count_source = "studies.hazop.roles"
+plane = "preset"
+owner = "launcher"
+modes = ["web"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "preset-intake"
+id_pattern = "preset-azoth-intake-*"
+source = "harness.toml [studies.intake] + [presets.*]"
+count_source = "studies.intake.roles"
+plane = "preset"
+owner = "launcher"
+modes = ["web"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+# --- generated skill roots ----------------------------------------------------
+
+[[row]]
+kind = "generated"
+family = "skill-roots-global"
+id_pattern = ".dsh/skills + $DSH_HOME/skills"
+source = "skills.toml + agents/deepseek/skills/*.md"
+count_source = "skills.files"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
+family = "skill-roots-scoped"
+id_pattern = ".dsh/agent-skills/<preset-id>"
+source = "hierarchy groups + skills.toml + [deliverables]"
+count_source = "dsh.scoped_roots"
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+# --- generated provider rows --------------------------------------------------
+
+[[row]]
+kind = "generated"
+family = "provider-routes"
+id_pattern = "llm-deepseek | llm-pi-ai"
+source = "harness.toml [providers.*]"
+count_source = "providers.total"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]

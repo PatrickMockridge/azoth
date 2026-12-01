@@ -43,19 +43,19 @@ The launcher exports the skills to `.dsh/skills/`, pins the checkout as the DSH 
 generates the overlay, and mounts the planning hierarchy, the engineer presets, the welcome
 card, the calculation plugin and the demo flowsheet. The new-session agent-preset chip
 selects the engineer solo or paired per session, and the choice locks after the first turn.
-`--check` is the read-only probe; `--max-agents` sets the live pool, `--no-team` restores
-the engineer presets, `--study hazop` and `--study intake` (web profile) enable the four
-role presets and Agent Teams, and `--persona software` uses DSH's coding preset. DeepSeek,
-OpenAI, Anthropic, Kimi and MiniMax routes are
-mounted for Settings → Models and the selector; a route with no key advertises no models,
-and no configured default. A web start with no key opens a setup dialog for the provider
-and API key, filling in the endpoint automatically, and the composer stays frozen. Once a
-key resolves, that provider's default model is selected automatically. `--provider`
-is the headless route and default; a web launch always starts with none, and headless
-requires that provider's key.
-[DeepSeek Harness](./harness.md) is the interface reference — modes, flags, the tools the
-model is handed, the bridge's JSON envelopes and the check report — and
-[`agents/deepseek/README.md`](../../../agents/deepseek/README.md) is the setup page.
+`--check` is the read-only probe; `--max-agents` sets the live pool, `--no-team` chooses
+the solo engineer as the web default, `--study hazop` and `--study intake` (web profile)
+select the study's four roles as the default in the same roster, and `--persona software`
+uses DSH's coding preset. DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are mounted
+for Settings → Models and the selector; a route with no key advertises no models, and no
+configured default. A web start with no key points at Settings → Models, and the composer
+stays frozen. Once a key resolves, that provider's default model is selected
+automatically. `--provider` is the headless route and default; a web launch always starts
+with none, and headless requires that provider's key.
+[DeepSeek Harness](./harness.md) is the integration contract — terminology, the one-app
+invariants, ownership and the plugin manifest, modes and teams, providers, the browser
+entry, the tools the model is handed, the bridge's JSON envelopes and the check report —
+and [`agents/deepseek/README.md`](../../../agents/deepseek/README.md) is the setup page.
 
 ## Worked output
 
