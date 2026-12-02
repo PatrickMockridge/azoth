@@ -512,25 +512,10 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.electrolyte_phase_boundary.port"
+id = "tier1.reactive_curves.internal"
 tier = 1
-title = "Electrolyte phase boundary"
-state = "port"
-loc = 633
-deps = 7
-capture = "validation/neqsim/ElectrolytePhaseBoundaryProbe.java"
-new_solver = true
-size = "M"
-classes = [
-    "ElectrolytePhaseBoundaryFlash",
-    "ElectrolytePhaseBoundaryResult",
-]
-
-[[package]]
-id = "tier1.reactive_curves.port"
-tier = 1
-title = "Reactive loading curves"
-state = "port"
+title = "Reactive loading curves (GUI demo)"
+state = "internal"
 loc = 195
 deps = 6
 capture = "validation/neqsim/PloadingCurveProbe.java"

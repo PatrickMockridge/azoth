@@ -1,0 +1,27 @@
+model = "eos.electrolyte_phase_boundary_pressure"
+[[cases]]
+id = "pitzer_gas_to_oil_at_313k"
+tolerance = 1e-09
+source = "The class's own pressure boundary at 0e34f48, from validation/neqsim/captures/electrolyte_phase_boundary_probe.tsv: methane 5 / n-heptane 2 / water 55.508 / Na+ 1 / Cl- 1 at 313.15 K, target GAS, 200-400 bara, tolerance 0.25 bar, 20 iterations. The answer is the GAS-to-OIL swap at 386.03515625 bara, with 10 iterations and 12 flashes; a second system and a clone reproduce every getter exactly. Measured against the port, every getter is exact except the target fraction, 0.10857203942472565 against 0.108572039423882674, 7.8e-12 relative."
+[cases.inputs]
+components = ["methane", "n-heptane", "water", "Na+", "Cl-"]
+moles = [5.0, 2.0, 55.508, 1.0, 1.0]
+T = 313.15
+target_phase = "gas"
+lower_pressure = 20000000.0
+upper_pressure = 40000000.0
+tolerance_pressure = 25000.0
+max_iterations = 20
+[cases.expected]
+lower_bound = 38593750.0
+upper_bound = 38613281.25
+boundary_value = 38603515.625
+bracket_width = 19531.25
+target_present_at_lower_bound = 1.0
+target_present_value = 38593750.0
+target_phase_fraction = 0.10857203942472565
+target_phase = "GAS"
+iterations = 10
+flash_evaluations = 12
+lower_topology = "[AQUEOUS, GAS]"
+upper_topology = "[AQUEOUS, OIL]"

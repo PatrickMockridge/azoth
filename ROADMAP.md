@@ -187,8 +187,19 @@ process model needs.
   construction site. **Blocked upstream**: the direct criconden refinements return their
   seed, and `HCdewPointPressureFlash` returns its seed or a negative pressure;
   `validation/neqsim/captures/criconden_probe.tsv` and `phase_envelope_breadth.tsv` are
-  the evidence. The electrolyte phase boundary and the reactive loading curve move to
-  rows of their own.
+  the evidence.
+- **Electrolyte phase boundary.** `ElectrolytePhaseBoundaryFlash` is
+  `eos.electrolyte_phase_boundary_pressure`: a caller's pressure bracket bisected on
+  `SystemPitzer`'s hybrid TPflash, with the target-present endpoint retained and the class's
+  seven fail-closed diagnostics. **The Pitzer temperature specification is not reachable at
+  this pin** - every candidate dies inside the hybrid flash's own acceptance gate - and the
+  electrolyte-CPA fluid's CPA TPflash is `tier4.cpa.port`; the reactive boundary is
+  `reactions.reactive_hybrid_eos_ge_flash`'s route, recorded and not composed here.
+  `validation/neqsim/captures/electrolyte_phase_boundary_probe.tsv` is the evidence.
+  **Not work**: `PloadingCurve2` opens a Swing window in its constructor, hard-codes MDEA at
+  aqueous component 2 and CO2 at gas component 0, swallows a failed bubble point and returns
+  a divergent 35x50 matrix whose pressures reach `2e50` bara;
+  `captures/ploading_curve_probe.tsv` is the evidence.
 - **Flow assurance.** `pvtsimulation/flowassurance/` is carried as **one named group — 21
   classes and 12,486 lines** — because it is not one family. **Its seven scale calculations are
   ported**, each with the id that carries it: `ScalePredictionCalculator`

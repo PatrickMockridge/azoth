@@ -30,6 +30,7 @@
 //!   - specs/models/eos/dew_temperature_der.toml
 //!   - specs/models/eos/effective_diffusion.toml
 //!   - specs/models/eos/electrolyte_cpa_statoil_phase.toml
+//!   - specs/models/eos/electrolyte_phase_boundary_pressure.toml
 //!   - specs/models/eos/eos_cg_phase.toml
 //!   - specs/models/eos/equilibrium_sound_speed.toml
 //!   - specs/models/eos/filippov_conductivity.toml
@@ -6064,6 +6065,133 @@ pub static ELECTROLYTE_CPA_STATOIL_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: ELECTROLYTE_CPA_STATOIL_PHASE_CHECKS,
     cases: ELECTROLYTE_CPA_STATOIL_PHASE_CASES,
+};
+
+static ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "lower_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a pressure bound; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "upper_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a pressure bound; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "tolerance_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a bracket width; zero is not a tolerance",
+        },
+    },
+];
+
+static ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_CASES: &[TestCase] = &[TestCase {
+    id: "pitzer_gas_to_oil_at_313k",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-09,
+    numbers: &[
+        ("T", 313.15),
+        ("lower_pressure", 20000000.0),
+        ("upper_pressure", 40000000.0),
+        ("tolerance_pressure", 25000.0),
+        ("max_iterations", 20.0),
+    ],
+    flags: &[],
+    lists: &[(
+        "components",
+        &["methane", "n-heptane", "water", "Na+", "Cl-"],
+    )],
+    strings: &[("target_phase", "gas")],
+    vectors: &[("moles", &[5.0, 2.0, 55.508, 1.0, 1.0])],
+    matrices: &[],
+    expected: &[
+        ("lower_bound", 38593750.0),
+        ("upper_bound", 38613281.25),
+        ("boundary_value", 38603515.625),
+        ("bracket_width", 19531.25),
+        ("target_present_at_lower_bound", 1.0),
+        ("target_present_value", 38593750.0),
+        ("target_phase_fraction", 0.10857203942472565),
+        ("iterations", 10.0),
+        ("flash_evaluations", 12.0),
+    ],
+    expected_vectors: &[],
+    expected_strings: &[
+        ("target_phase", "GAS"),
+        ("lower_topology", "[AQUEOUS, GAS]"),
+        ("upper_topology", "[AQUEOUS, OIL]"),
+    ],
+    records: &[],
+    expected_records: &[],
+}];
+
+static ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bracketed_bisection",
+    convergence: "absolute",
+    tolerance: 25000.0,
+    max_iterations: 20,
+    bracket: None,
+    initialisation: Some("caller_bracket"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.electrolyte_phase_boundary_pressure`.
+pub static ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.electrolyte_phase_boundary_pressure",
+    kind: "procedure",
+    algorithm: Some(&ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_ALGORITHM),
+    checks: ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_CHECKS,
+    cases: ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_CASES,
 };
 
 static EOS_CG_PHASE_CHECKS: &[SpecCheck] = &[
@@ -34657,6 +34785,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &DEW_TEMPERATURE_DER_SPEC,
     &EFFECTIVE_DIFFUSION_SPEC,
     &ELECTROLYTE_CPA_STATOIL_PHASE_SPEC,
+    &ELECTROLYTE_PHASE_BOUNDARY_PRESSURE_SPEC,
     &EOS_CG_PHASE_SPEC,
     &EQUILIBRIUM_SOUND_SPEED_SPEC,
     &FILIPPOV_CONDUCTIVITY_SPEC,

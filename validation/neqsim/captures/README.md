@@ -1,8 +1,9 @@
 # Probe captures
 
 A **capture** is a probe's standard output, committed verbatim. The probes live one
-directory up, are compiled and run by hand against the pinned `neqsim-b40bb11.jar`, and what
-they print is what lands here.
+directory up, are compiled and run by hand against the jar their own recipe names -
+`neqsim-b40bb11.jar` for the databank-pin rows and `neqsim-0e34f48.jar` for the code rows
+taken at that pin - and what they print is what lands here.
 
 ```bash
 cd validation/neqsim
@@ -3666,3 +3667,44 @@ a state whose volume and enthalpy are 33% and 19x from the specified pair. The c
 the evidence for `eos.vh_flash_qfunc`'s stop-and-report: a faithful port reproduces the
 printed iterates to about 1e-7 but not the path-sensitive 500-iteration endpoint, so the
 class is left to the register rather than pinned as a model.
+
+## The electrolyte phase boundary and the reactive loading curve
+
+**`ElectrolytePhaseBoundaryProbe` is the tier-1 electrolyte-boundary row at `0e34f48`.**
+Its Pitzer pressure boundary (methane 5 / n-heptane 2 / water 55.508 / Na+ 1 / Cl- 1, 313.15
+K, target GAS, 200-400 bara, tolerance 0.25, 20 iterations) is the GAS-to-OIL swap at
+386.03515625 bara: lower topology `[AQUEOUS, GAS]`, upper `[AQUEOUS, OIL]`, target fraction
+0.10857203942472565, 10 iterations and 12 flash evaluations - `iterations + 2`, which is the
+class's own cold count. A second system and a clone reproduce every getter exactly. The
+four Pitzer temperature candidates (target OIL at 50 bara, target GAS at 450 and 500 bara,
+target AQUEOUS at 50 bara, 313.15-600 K) all throw `IllegalStateException: Hybrid EOS-GE
+TPflash did not produce an acceptable state`, with material residuals near 2e-3 and
+log-fugacity residuals near 2e-2 at the failing evaluation; that is upstream's own TPflash
+gate, and the class's warm and continuation fallbacks fail on it too. The electrolyte-CPA
+temperature state throws on a negative dielectric constant at 656.575 K
+(`calculated -15.707893659640707`). The reactive Pitzer pressure boundary answers
+386.1328125 bara with an element residual of 2.68e-10 and a reaction-log residual of
+3.70e-9, also in `iterations + 2` flashes. The unbracketed AQUEOUS bracket and the reversed
+pressure bracket both refuse with the feed's T, P and moles unchanged.
+
+**`PloadingCurveProbe` is the reactive loading-curve row.** The box is not headless, so the
+constructor's `JFrame` is created and `calcPloadingCurve()` returns on its own example fluid
+(Fürst electrolyte, 348.15 K, 1.3 bara, CO2 7.2865 / water 81.5035 / MDEA 11.21, with the
+five reaction ions at 1e-10). The curve is 35 rows by 50 columns: columns 1-49 carry values,
+column 0 is never written, 16 rows are null (the class allocates only `3 + 2 ncomp`), and
+263 entries are NaN. The total-pressure row runs from 3.4e6 bara through 3.2e20 to 1.5e50
+bara - the bubble-point flash diverges and the swallowed `IsNaNException` leaves the garbage
+in place - while the loading row is smooth. `getPoints(0)` is `getPoints(99)`, and
+`get(String)`, `getResultTable()` and `getJFreeChart()` are null. The mutated feed's five
+reaction ions are floored at 1e-60, and the non-daemon Swing event thread keeps the JVM
+alive after `main` returns, so the probe exits explicitly.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar ElectrolytePhaseBoundaryProbe.java
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar PloadingCurveProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar ElectrolytePhaseBoundaryProbe \
+  > captures/electrolyte_phase_boundary_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar PloadingCurveProbe \
+  > captures/ploading_curve_probe.tsv
+```

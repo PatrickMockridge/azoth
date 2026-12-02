@@ -76,6 +76,7 @@
 //!   - specs/models/eos/dew_temperature_der.toml
 //!   - specs/models/eos/effective_diffusion.toml
 //!   - specs/models/eos/electrolyte_cpa_statoil_phase.toml
+//!   - specs/models/eos/electrolyte_phase_boundary_pressure.toml
 //!   - specs/calcs/eos/electrolyte_scale_calculator.toml
 //!   - specs/calcs/eos/emulsion_viscosity.toml
 //!   - specs/models/eos/eos_cg_phase.toml
@@ -1325,6 +1326,32 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.electrolyte_cpa_statoil_phase", "P", "pressure"),
     ("eos.electrolyte_cpa_statoil_phase", "x", "dimensionless"),
+    ("eos.electrolyte_phase_boundary_pressure", "moles", "amount"),
+    (
+        "eos.electrolyte_phase_boundary_pressure",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.electrolyte_phase_boundary_pressure",
+        "lower_pressure",
+        "pressure",
+    ),
+    (
+        "eos.electrolyte_phase_boundary_pressure",
+        "upper_pressure",
+        "pressure",
+    ),
+    (
+        "eos.electrolyte_phase_boundary_pressure",
+        "tolerance_pressure",
+        "pressure",
+    ),
+    (
+        "eos.electrolyte_phase_boundary_pressure",
+        "max_iterations",
+        "dimensionless",
+    ),
     (
         "eos.electrolyte_scale_calculator",
         "calcium",

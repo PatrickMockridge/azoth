@@ -2105,6 +2105,73 @@ class ElectrolyteCpaStatoilPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class ElectrolytePhaseBoundaryPressureResult(_HasWarnings):
+    """Result of ``eos.electrolyte_phase_boundary_pressure``."""
+
+    CALC_ID: ClassVar[str] = "eos.electrolyte_phase_boundary_pressure"
+
+    #: the final bracket's lower pressure.
+    lower_bound: Q
+
+    #: the final bracket's upper pressure.
+    upper_bound: Q
+
+    #: the final bracket's midpoint, which is what the class reports as its answer.
+    boundary_value: Q
+
+    #: the final bracket's width, at or below the tolerance.
+    bracket_width: Q
+
+    #: whether the target role was present at the lower bound. The bracket's two ends must disagree on it.
+    target_present_at_lower_bound: bool
+
+    #: the scanned pressure of the retained endpoint, the one where the target role is present.
+    target_present_value: Q
+
+    #: the target role's fraction at the retained endpoint.
+    target_phase_fraction: float
+
+    #: the target phase's NeqSim name: `GAS`, `OIL` or `AQUEOUS`.
+    target_phase: str
+
+    #: bisection steps taken.
+    iterations: int
+
+    #: flashes taken: the two bracket evaluations plus one per bisection step.
+    flash_evaluations: int
+
+    #: the lower bound's present-role topology in the class's sorted form, e.g. `[AQUEOUS, GAS]`.
+    lower_topology: str
+
+    #: the upper bound's present-role topology.
+    upper_topology: str
+
+    #: the worst `|z_i - sum_k beta_k x_ik|` at the retained endpoint, held to `1e-7`.
+    max_material_balance_residual: float
+
+    #: the worst `|1 - sum x|` over the roles, raised to `|1 - sum beta|`, held to `1e-10`.
+    max_phase_normalization_residual: float
+
+    #: the summed ionic charge molality of the aqueous role, held to `1e-8` in absolute value.
+    aqueous_charge_molality: Q
+
+    #: the worst ionic mole fraction outside the aqueous role, held to `1e-30`.
+    max_ion_mole_fraction_outside_aqueous: float
+
+    #: the worst max-minus-min `ln(x phi)` spread over neutral material components across the roles, held to `1e-5`.
+    max_log_fugacity_residual: float
+
+    #: the class's elemental-balance residual in mol; zero on this non-chemical route.
+    max_absolute_element_balance_residual: float
+
+    #: the class's reaction-log residual; zero on this non-chemical route.
+    max_absolute_reaction_log_residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ElectrolyteScaleCalculatorResult(_HasWarnings):
     """Result of ``eos.electrolyte_scale_calculator``."""
 

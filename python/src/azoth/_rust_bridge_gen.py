@@ -140,6 +140,7 @@ from azoth.core.result import (
     EffectiveDiffusionResult,
     EjectorResult,
     ElectrolyteCpaStatoilPhaseResult,
+    ElectrolytePhaseBoundaryPressureResult,
     ElectrolyteScaleCalculatorResult,
     EmulsionType,
     EmulsionViscosityResult,
@@ -765,6 +766,7 @@ __all__ = [
     "effective_diffusion",
     "ejector",
     "electrolyte_cpa_statoil_phase",
+    "electrolyte_phase_boundary_pressure",
     "electrolyte_scale_calculator",
     "emulsion_viscosity",
     "eos_cg_phase",
@@ -2692,6 +2694,43 @@ def electrolyte_cpa_statoil_phase(components: list[str], T: Q, P: Q, x: list[flo
     return ElectrolyteCpaStatoilPhaseResult(
         z_factor=result.z_factor,
         ln_phi=tuple(result.ln_phi),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def electrolyte_phase_boundary_pressure(components: Sequence[str], moles: Sequence[float], T: Q, target_phase: str, lower_pressure: Q, upper_pressure: Q, tolerance_pressure: Q, max_iterations: int) -> ElectrolytePhaseBoundaryPressureResult:
+    """``eos.electrolyte_phase_boundary_pressure``, computed in Rust."""
+    spec = _models_gen.model("eos.electrolyte_phase_boundary_pressure")
+    result = _core.electrolyte_phase_boundary_pressure(
+        list(components),
+        [_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+        target_phase,
+        input_to_si(spec, "lower_pressure", lower_pressure),
+        input_to_si(spec, "upper_pressure", upper_pressure),
+        input_to_si(spec, "tolerance_pressure", tolerance_pressure),
+        _count("max_iterations", max_iterations),
+    )
+    return ElectrolytePhaseBoundaryPressureResult(
+        lower_bound=from_si(result.lower_bound.magnitude_si, result.lower_bound.unit),
+        upper_bound=from_si(result.upper_bound.magnitude_si, result.upper_bound.unit),
+        boundary_value=from_si(result.boundary_value.magnitude_si, result.boundary_value.unit),
+        bracket_width=from_si(result.bracket_width.magnitude_si, result.bracket_width.unit),
+        target_present_at_lower_bound=result.target_present_at_lower_bound,
+        target_present_value=from_si(result.target_present_value.magnitude_si, result.target_present_value.unit),
+        target_phase_fraction=result.target_phase_fraction,
+        target_phase=result.target_phase,
+        iterations=result.iterations,
+        flash_evaluations=result.flash_evaluations,
+        lower_topology=result.lower_topology,
+        upper_topology=result.upper_topology,
+        max_material_balance_residual=result.max_material_balance_residual,
+        max_phase_normalization_residual=result.max_phase_normalization_residual,
+        aqueous_charge_molality=from_si(result.aqueous_charge_molality.magnitude_si, result.aqueous_charge_molality.unit),
+        max_ion_mole_fraction_outside_aqueous=result.max_ion_mole_fraction_outside_aqueous,
+        max_log_fugacity_residual=result.max_log_fugacity_residual,
+        max_absolute_element_balance_residual=result.max_absolute_element_balance_residual,
+        max_absolute_reaction_log_residual=result.max_absolute_reaction_log_residual,
         warnings=_warnings(result.warnings),
     )
 

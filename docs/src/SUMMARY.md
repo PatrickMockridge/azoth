@@ -155,6 +155,7 @@
   - [Dew-point temperature, derivative](./eos/dew_temperature_der.md)
   - [Effective diffusion coefficients from a binary matrix](./eos/effective_diffusion.md)
   - [Phase state of an electrolyte-CPA fluid](./eos/electrolyte_cpa_statoil_phase.md)
+  - [Electrolyte phase boundary, bisected on pressure](./eos/electrolyte_phase_boundary_pressure.md)
   - [EOS-CG phase state](./eos/eos_cg_phase.md)
   - [Homogeneous-equilibrium speed of sound](./eos/equilibrium_sound_speed.md)
   - [Liquid thermal conductivity from the Filippov mixing rule](./eos/filippov_conductivity.md)

@@ -1,0 +1,210 @@
+id = "eos.electrolyte_phase_boundary_pressure"
+name = "Electrolyte phase boundary, bisected on pressure"
+kind = "procedure"
+assumptions = [
+    "The class bisects the caller's pressure bracket on `TPflash`; a `SystemPitzer` reaches `TPHybridEosGeFlash`. This model calls `eos.hybrid_eos_ge_flash` on SRK, the Pitzer system's cubic, at the feed's moles.",
+    "A role is present when its fraction exceeds `1e-10`, and the topology is NeqSim's sorted label list - `[AQUEOUS, GAS]` - over the roles the feed supports, which the flash drops before it solves.",
+    "Every trial is cold. The class's warm-endpoint retry and its eight-step continuation sit on the failure path; the capture's `flash_evaluations` is `iterations + 2`, so neither fired on the recorded state.",
+    "An evaluation must pass the hybrid TPflash's acceptance gate - normalization `1e-8`, material balance `1e-7`, log fugacity `1e-5` - and the retained endpoint the class's seven diagnostic gates.",
+    "The diagnostics are the class's: material balance against the feed, normalization including the fractions, charge molality on the phase's mean molar mass, ion confinement, and the max-minus-min log-fugacity spread over neutral material components.",
+    "The retained endpoint is reported by `target_present_value` and `target_phase_fraction`; the class's copy of that state back into the caller's system has no model equivalent.",
+    "This is the pressure specification. The electrolyte-CPA fluid's CPA TPflash and the reactive Pitzer route are separate paths; the capture records both, and their reasons are in `ROADMAP.md`.",
+    "The class's element-balance and reaction-log residuals are zero on this route and are reported as zero; the class reports the same for a non-chemical system.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `ElectrolytePhaseBoundaryFlash` and `ElectrolytePhaseBoundaryResult` are the port source; `SystemEosGE.activateSupportedHybridPhaseRoles` and `finishHybridEosGeFlash` are the evaluation's.",
+    "`validation/neqsim/ElectrolytePhaseBoundaryProbe.java` and `captures/electrolyte_phase_boundary_probe.tsv` - the class's own boundary, determinism, refusals, and the electrolyte-CPA and reactive states.",
+]
+[source]
+standard = "NeqSim master `ElectrolytePhaseBoundaryFlash`"
+edition = "`solve()`'s bracket validation, bisection, target-present retention and seven fail-closed diagnostics, through `electrolytePhaseBoundaryPressureFlash`, composed over `SystemEosGE`'s hybrid TPflash."
+
+[source.neqsim]
+class = "ElectrolytePhaseBoundaryFlash"
+members = [
+    "ElectrolytePhaseBoundaryFlash.solve",
+    "ElectrolytePhaseBoundaryResult.getBoundaryValue",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "bracketed_bisection"
+initialisation = "caller_bracket"
+convergence = "absolute"
+tolerance = 25000.0
+max_iterations = 20
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the feed's substances, by name: a hydrocarbon gas, an oil candidate, water and the ions. The databank supplies each one's constants, charge and molar mass."
+[inputs.moles]
+type = "vector"
+unit = "mol"
+length = "one per component"
+description = "the feed's mole numbers. **Moles and not mole fractions**: the material balance and the ionic inventory are mole sums."
+[inputs.T]
+unit = "K"
+description = "absolute temperature, held fixed while the pressure is bisected."
+[inputs.target_phase]
+type = "enum"
+values = ["gas", "oil", "aqueous"]
+description = "which of the hybrid flash's three roles the bracket moves into and out of presence."
+[inputs.lower_pressure]
+unit = "Pa"
+description = "the bracket's lower pressure, where the target role must be present or absent according to the caller's state."
+[inputs.upper_pressure]
+unit = "Pa"
+description = "the bracket's upper pressure, which must give the other presence state from the lower bound."
+[inputs.tolerance_pressure]
+unit = "Pa"
+description = "the bracket width the bisection stops at. The class requires it positive and narrower than the bracket."
+[inputs.max_iterations]
+unit = "dimensionless"
+description = "the bisection's step cap. The class requires at least one."
+[outputs]
+[outputs.lower_bound]
+unit = "Pa"
+description = "the final bracket's lower pressure."
+[outputs.upper_bound]
+unit = "Pa"
+description = "the final bracket's upper pressure."
+[outputs.boundary_value]
+unit = "Pa"
+description = "the final bracket's midpoint, which is what the class reports as its answer."
+[outputs.bracket_width]
+unit = "Pa"
+description = "the final bracket's width, at or below the tolerance."
+[outputs.target_present_at_lower_bound]
+type = "boolean"
+description = "whether the target role was present at the lower bound. The bracket's two ends must disagree on it."
+[outputs.target_present_value]
+unit = "Pa"
+description = "the scanned pressure of the retained endpoint, the one where the target role is present."
+[outputs.target_phase_fraction]
+unit = "dimensionless"
+description = "the target role's fraction at the retained endpoint."
+[outputs.target_phase]
+type = "string"
+description = "the target phase's NeqSim name: `GAS`, `OIL` or `AQUEOUS`."
+[outputs.iterations]
+unit = "dimensionless"
+description = "bisection steps taken."
+[outputs.flash_evaluations]
+unit = "dimensionless"
+description = "flashes taken: the two bracket evaluations plus one per bisection step."
+[outputs.lower_topology]
+type = "string"
+description = "the lower bound's present-role topology in the class's sorted form, e.g. `[AQUEOUS, GAS]`."
+[outputs.upper_topology]
+type = "string"
+description = "the upper bound's present-role topology."
+[outputs.max_material_balance_residual]
+unit = "dimensionless"
+description = "the worst `|z_i - sum_k beta_k x_ik|` at the retained endpoint, held to `1e-7`."
+[outputs.max_phase_normalization_residual]
+unit = "dimensionless"
+description = "the worst `|1 - sum x|` over the roles, raised to `|1 - sum beta|`, held to `1e-10`."
+[outputs.aqueous_charge_molality]
+unit = "mol/kg"
+description = "the summed ionic charge molality of the aqueous role, held to `1e-8` in absolute value."
+[outputs.max_ion_mole_fraction_outside_aqueous]
+unit = "dimensionless"
+description = "the worst ionic mole fraction outside the aqueous role, held to `1e-30`."
+[outputs.max_log_fugacity_residual]
+unit = "dimensionless"
+description = "the worst max-minus-min `ln(x phi)` spread over neutral material components across the roles, held to `1e-5`."
+[outputs.max_absolute_element_balance_residual]
+unit = "dimensionless"
+description = "the class's elemental-balance residual in mol; zero on this non-chemical route."
+[outputs.max_absolute_reaction_log_residual]
+unit = "dimensionless"
+description = "the class's reaction-log residual; zero on this non-chemical route."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "lower_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a pressure bound; zero and below are not states"
+[[valid_range]]
+quantity = "upper_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a pressure bound; zero and below are not states"
+[[valid_range]]
+quantity = "tolerance_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a bracket width; zero is not a tolerance"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ElectrolytePhaseBoundaryResult"
+
+[provenance.algorithm.convergence]
+source = "NeqSim ElectrolytePhaseBoundaryFlash.solve"
+
+[provenance.algorithm.initialisation]
+source = "caller"
+
+[provenance.algorithm.max_iterations]
+source = "caller"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ElectrolytePhaseBoundaryFlash.solve"
+
+[provenance.algorithm.tolerance]
+source = "caller"
+
+[[provenance.constants]]
+name = "MATERIAL_PHASE_FRACTION"
+value = 1e-10
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "COMPONENT_TRACE"
+value = 1e-20
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "MATERIAL_BALANCE_TOLERANCE"
+value = 1e-7
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "NORMALIZATION_TOLERANCE"
+value = 1e-10
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "CHARGE_TOLERANCE_MOLAL"
+value = 1e-8
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "ION_LEAKAGE_TOLERANCE"
+value = 1e-30
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "LOG_FUGACITY_TOLERANCE"
+value = 1e-5
+source = "NeqSim ElectrolytePhaseBoundaryFlash"
+
+[[provenance.constants]]
+name = "FLASH_NORMALIZATION_TOLERANCE"
+value = 1e-8
+source = "NeqSim SystemEosGE.finishHybridEosGeFlash"
+
+[implementations]
+python = "azoth.eos.electrolyte_phase_boundary_pressure"
+rust = "azoth_eos::electrolyte_phase_boundary_pressure"

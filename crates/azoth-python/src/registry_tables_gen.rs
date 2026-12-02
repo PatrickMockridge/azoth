@@ -95,6 +95,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.dew_temperature_der" => azoth_eos::results::DewTemperatureDerResult::FIELDS.to_vec(),
         "eos.effective_diffusion" => azoth_eos::results::EffectiveDiffusionResult::FIELDS.to_vec(),
         "eos.electrolyte_cpa_statoil_phase" => azoth_eos::results::ElectrolyteCpaStatoilPhaseResult::FIELDS.to_vec(),
+        "eos.electrolyte_phase_boundary_pressure" => azoth_eos::results::ElectrolytePhaseBoundaryPressureResult::FIELDS.to_vec(),
         "eos.electrolyte_scale_calculator" => azoth_eos::results::ElectrolyteScaleCalculatorResult::FIELDS.to_vec(),
         "eos.emulsion_viscosity" => azoth_eos::results::EmulsionViscosityResult::FIELDS.to_vec(),
         "eos.eos_cg_phase" => azoth_eos::results::EosCgPhaseResult::FIELDS.to_vec(),

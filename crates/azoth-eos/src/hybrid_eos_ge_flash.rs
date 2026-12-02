@@ -108,6 +108,42 @@ pub fn hybrid_eos_ge_flash_with_dataset(
     moles: &[f64],
     dataset: crate::pitzer_phase::PitzerDatasetSelection,
 ) -> Result<HybridEosGeFlashResult> {
+    Ok(hybrid_eos_ge_flash_with_roles_and_dataset(names, cubic, t, p, moles, dataset)?.0)
+}
+
+/// The hybrid flash and the role indices its rows are, in `[gas, oil, aqueous]` order.
+///
+/// The result's rows carry only the roles the feed supports, so a caller that must label
+/// them cannot infer the labels from the row count. This returns the list the solve used,
+/// from the same construction and the same feed.
+///
+/// # Errors
+/// As [`hybrid_eos_ge_flash`].
+pub(crate) fn hybrid_eos_ge_flash_with_roles(
+    names: &[&str],
+    cubic: Cubic,
+    t: f64,
+    p: f64,
+    moles: &[f64],
+) -> Result<(HybridEosGeFlashResult, Vec<usize>)> {
+    hybrid_eos_ge_flash_with_roles_and_dataset(
+        names,
+        cubic,
+        t,
+        p,
+        moles,
+        crate::pitzer_phase::PitzerDatasetSelection::Auto,
+    )
+}
+
+fn hybrid_eos_ge_flash_with_roles_and_dataset(
+    names: &[&str],
+    cubic: Cubic,
+    t: f64,
+    p: f64,
+    moles: &[f64],
+    dataset: crate::pitzer_phase::PitzerDatasetSelection,
+) -> Result<(HybridEosGeFlashResult, Vec<usize>)> {
     // **The declared input's name.** An empty `moles` against five components is a length
     // disagreement, and the Python reference names `moles`; the ion-flag check below is an
     // internal one and reports a state the caller cannot see.
@@ -144,10 +180,10 @@ pub fn hybrid_eos_ge_flash_with_dataset(
             crate::databank::entry(name, None).map(|entry| entry.class == crate::databank::ION)
         })
         .collect::<Result<_>>()?;
-    let mut result =
+    let (mut result, roles) =
         solve_fixed_topology_with_dataset(&mixture, &reduced, moles, &ion, algorithm, dataset)?;
     result.warnings = warnings;
-    Ok(result)
+    Ok((result, roles))
 }
 
 /// The roles the feed supports, in `[gas, oil, aqueous]` order.
@@ -226,7 +262,7 @@ fn solve_fixed_topology_with_dataset(
     ion: &[bool],
     algorithm: &ModelAlgorithm,
     dataset: crate::pitzer_phase::PitzerDatasetSelection,
-) -> Result<HybridEosGeFlashResult> {
+) -> Result<(HybridEosGeFlashResult, Vec<usize>)> {
     let n = feed.len();
     if ion.len() != n {
         return Err(AzothError::invalid_input(
@@ -254,7 +290,7 @@ fn solve_fixed_topology_with_dataset(
     for phase in &mut phases {
         phase.fraction /= active_total;
     }
-    solve_fixed_topology_from_with_dataset(
+    let result = solve_fixed_topology_from_with_dataset(
         mixture,
         reduced,
         feed,
@@ -262,7 +298,8 @@ fn solve_fixed_topology_with_dataset(
         algorithm,
         &mut phases,
         dataset,
-    )
+    )?;
+    Ok((result, roles))
 }
 
 /// The fixed-topology Newton **from a split the caller already has**.

@@ -94,6 +94,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyDewTemperatureDerResult>()?;
     m.add_class::<crate::transport_gen::PyEffectiveDiffusionResult>()?;
     m.add_class::<crate::transport_gen::PyElectrolyteCpaStatoilPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyElectrolytePhaseBoundaryPressureResult>()?;
     m.add_class::<crate::transport_gen::PyElectrolyteScaleCalculatorResult>()?;
     m.add_class::<crate::transport_gen::PyEmulsionViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyEosCgPhaseResult>()?;
@@ -853,6 +854,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::electrolyte_cpa_statoil_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::electrolyte_phase_boundary_pressure,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
