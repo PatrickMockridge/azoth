@@ -3656,3 +3656,13 @@ own `main` state and on the 330 K/25 bar case, where the class answers 289.99 K 
 read by reflection (`OptimizedVUflash` in both, which is the pre-filter's evidence); and
 the six re-pointed classes round-tripping their own case states. Totals and molar values
 are printed beside each other so the amount basis is visible.
+
+The VH trace capture is NeqSim's `VHflashQfunc.solveQ` step by step on the 330 K/25 bar
+methane/n-butane state asked back from its volume and enthalpy, with `T`, `P`, the stored
+volume, enthalpy, `Cp`, `dVdP`, `dVdT` and the five Q derivatives at each of the 500
+iterations. The loop oscillates - iteration 499 is 289.99 K, iteration 500 starts at
+347.42 K and updates back to 289.99 K - and stops at its cap on 289.9919 K and 23.4863 bar,
+a state whose volume and enthalpy are 33% and 19x from the specified pair. The capture is
+the evidence for `eos.vh_flash_qfunc`'s stop-and-report: a faithful port reproduces the
+printed iterates to about 1e-7 but not the path-sensitive 500-iteration endpoint, so the
+class is left to the register rather than pinned as a model.

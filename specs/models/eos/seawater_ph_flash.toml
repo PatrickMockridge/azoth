@@ -1,0 +1,97 @@
+id = "eos.seawater_ph_flash"
+name = "Seawater pressure-enthalpy state"
+kind = "procedure"
+references = [
+    "IAPWS (2007). \"Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam.\"",
+    "IAPWS (2008). \"Release on the IAPWS Formulation 2008 for the Thermodynamic Properties of Seawater.\" R13-08.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermodynamicoperations/flashops/SeawaterPHflash` is the port source.",
+]
+assumptions = [
+    "NeqSim's `SeawaterPHflash`: a fixed-salinity bulk seawater solution, one nominal mole of solution mass, with no phase split to flash. The class inverts `h(T, P, S)` for `T` inside its 273.15-353 K cooling envelope.",
+    "**the class carries total enthalpy on its one nominal mole**, so the model's molar enthalpy and the class's total enthalpy are the same number at one mole; the model is molar and does not expose a flow basis.",
+    "**the bracket is the envelope's 273.15-353 K and the tolerance is `max(1e-7, max(|h_lo|, |h_hi|) * 1e-11)` in J/mol.** A target outside the bracket is refused with the class's message, not extrapolated.",
+    "**the iteration is a bracketed Newton**: the step is the residual over the solution's heat capacity, and a candidate that is non-finite or outside the bracket is replaced by the bisection midpoint. The cap is 60 steps.",
+    "the state is `eos.seawater_phase`'s: IF97 water plus the IAPWS-08 saline Gibbs surface, with that model's own temperature, pressure and salinity envelope.",
+    "the class's empty-system branch is not an input here: a molar state has no total number of moles to be zero, and a zero-molar feed is refused by `eos.seawater_phase`'s own checks rather than answered with an empty state.",
+]
+[source]
+standard = "IAPWS-IF97 (2007) + IAPWS-08 (2008)"
+edition = "NeqSim master `thermodynamicoperations/flashops/SeawaterPHflash`: the 273.15-353 K bracket, the heat-capacity Newton step with a bisection fallback, and the 60-step cap."
+
+[source.neqsim]
+class = "SeawaterPHflash"
+members = ["SeawaterPHflash.run"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "seawater_ph_bracketed_newton"
+convergence = "absolute"
+tolerance = 1e-07
+max_iterations = 60
+initial_temperature = 298.15
+[inputs]
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, inside the class's 1-120 bara envelope"
+[inputs.H]
+unit = "J/mol"
+description = "the one-mole-basis molar enthalpy. A difference from the datum the Gibbs surface carries, not an absolute quantity."
+[inputs.salinity]
+unit = "dimensionless"
+optional = true
+description = "Reference-Composition Salinity, kg/kg solution, 0-0.12. Omitted is the class's default 0.03516504 kg/kg."
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the temperature that satisfies the enthalpy."
+[outputs.enthalpy]
+unit = "J/mol"
+description = "the enthalpy at the answer; it agrees with the target to the residual."
+[outputs.phase]
+type = "string"
+description = "`aqueous` or `gas`, the class's region label; inside the envelope it is `aqueous`."
+[outputs.salinity]
+unit = "dimensionless"
+description = "the salinity the state was evaluated at, kg/kg solution."
+[outputs.iterations]
+unit = "dimensionless"
+description = "bracketed-Newton steps taken."
+[outputs.residual]
+unit = "dimensionless"
+description = "`|h(T) - H| / max(|H|, 1)` at the answer. The class's own residual is in J/mol; this model reports it relative, as the other flashes do."
+[[valid_range]]
+quantity = "P"
+min = 100000.0
+max = 12000000.0
+severity = "error"
+rationale = "the class's cooling envelope, 1-120 bara"
+[[valid_range]]
+quantity = "salinity"
+min = 0.0
+max = 0.12
+severity = "error"
+rationale = "the class's cooling envelope, 0-120 g/kg solution"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SeawaterPHflash.run"
+
+[provenance.algorithm.convergence]
+source = "NeqSim SeawaterPHflash.run"
+
+[provenance.algorithm.initial_temperature]
+source = "NeqSim SeawaterPHflash.run"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim SeawaterPHflash.run"
+
+[provenance.algorithm.scheme]
+source = "NeqSim SeawaterPHflash.run"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim SeawaterPHflash.run"
+
+[implementations]
+python = "azoth.eos.seawater_ph_flash"
+rust = "azoth_eos::seawater_ph_flash"

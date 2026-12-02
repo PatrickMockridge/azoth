@@ -2948,6 +2948,81 @@ impl CalcResult for PhFlashResult {
     }
 }
 
+/// Result of `eos.ph_flash_single_comp`.
+///
+/// The temperature a pure component reaches at a pressure and enthalpy: the saturation
+/// temperature with a lever-rule split where the enthalpy is inside the two saturated
+/// enthalpies, and the general PH inversion outside them.
+#[derive(Debug, Clone)]
+pub struct PhFlashSingleCompResult {
+    /// The temperature that satisfies the enthalpy. This is the model's answer.
+    pub temperature: ThermodynamicTemperature,
+    /// The vapour fraction at that temperature, or `None` for a single-phase state.
+    pub vapour_fraction: Option<f64>,
+    /// Which phase the feed is in at the answer.
+    pub phase: Phase,
+    /// Iterations taken by the general inversion; zero on the saturation branch, which is
+    /// a saturation-temperature solve and a lever rule rather than a temperature iteration.
+    pub iterations: u32,
+    /// The enthalpy residual at the answer, zero on the saturation branch by construction.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PhFlashSingleCompResult {
+    const CALC_ID: &'static str = "eos.ph_flash_single_comp";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "vapour_fraction",
+        "phase",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ps_flash_single_comp`.
+///
+/// The temperature a pure component reaches at a pressure and entropy: the saturation
+/// temperature with a lever-rule split where the entropy is inside the two saturated
+/// entropies, and the general PS inversion outside them.
+#[derive(Debug, Clone)]
+pub struct PsFlashSingleCompResult {
+    /// The temperature that satisfies the entropy. This is the model's answer.
+    pub temperature: ThermodynamicTemperature,
+    /// The vapour fraction at that temperature, or `None` for a single-phase state.
+    pub vapour_fraction: Option<f64>,
+    /// Which phase the feed is in at the answer.
+    pub phase: Phase,
+    /// Iterations taken by the general inversion; zero on the saturation branch.
+    pub iterations: u32,
+    /// The entropy residual at the answer, zero on the saturation branch by construction.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PsFlashSingleCompResult {
+    const CALC_ID: &'static str = "eos.ps_flash_single_comp";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "vapour_fraction",
+        "phase",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.ps_flash`.
 ///
 /// The state a stream reaches when it is expanded or compressed **isentropically** at a
@@ -7406,6 +7481,45 @@ impl CalcResult for SeawaterPhaseResult {
         "sound_speed",
         "phase",
         "salinity",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.seawater_ph_flash`.
+///
+/// The temperature a fixed-salinity seawater solution reaches at a pressure and enthalpy,
+/// inside the class's 273.15-353 K cooling envelope.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SeawaterPhFlashResult {
+    /// The temperature that satisfies the enthalpy. This is the model's answer.
+    pub temperature: ThermodynamicTemperature,
+    /// The enthalpy at that temperature, J/mol; it agrees with the target to the residual.
+    pub enthalpy: MolarEnergy,
+    /// The class's region label, `aqueous` or `gas`; inside the envelope it is `aqueous`.
+    pub phase: String,
+    /// The salinity the state was evaluated at, kg/kg solution.
+    pub salinity: f64,
+    /// Iterations taken.
+    pub iterations: u32,
+    /// The enthalpy residual `|h(T) - H| / max(|H|, 1)` at the answer, dimensionless.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SeawaterPhFlashResult {
+    const CALC_ID: &'static str = "eos.seawater_ph_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "enthalpy",
+        "phase",
+        "salinity",
+        "iterations",
+        "residual",
         "warnings",
     ];
 

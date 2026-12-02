@@ -8,7 +8,7 @@
 
 **Standard thermodynamics, as in Michelsen & Mollerup**
 
-The procedure is the ordinary one: the molar property of a mixture is a monotonic function of the solved variable.
+NeqSim master `thermodynamicoperations/flashops/PUflash`, whose `solveQ` is the procedure; the slope is the central difference assumption 1 states.
 
 
 ## Algorithm

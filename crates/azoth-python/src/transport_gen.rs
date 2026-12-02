@@ -8886,6 +8886,65 @@ impl From<&azoth_eos::results::PhFlashResult> for PyPhFlashResult {
         }
     }
 }
+/// Result of `eos.ph_flash_single_comp`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PhFlashSingleCompResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPhFlashSingleCompResult {
+    /// the saturation temperature where the enthalpy is inside the two saturated enthalpies, and the general inversion's answer outside them.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the lever-rule fraction on the saturation branch; absent for a single-phase answer.
+    #[pyo3(get)]
+    pub vapour_fraction: Option<f64>,
+    /// which state the feed is in at the answer.
+    #[pyo3(get)]
+    pub phase: String,
+    /// general-inversion iterations; zero on the saturation branch.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the general inversion's relative enthalpy residual; zero on the saturation branch.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPhFlashSingleCompResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PhFlashSingleCompResult(temperature={:?}, vapour_fraction={:?}, phase={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.vapour_fraction,
+            self.phase,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PhFlashSingleCompResult> for PyPhFlashSingleCompResult {
+    fn from(r: &azoth_eos::results::PhFlashSingleCompResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            vapour_fraction: r.vapour_fraction,
+            phase: r.phase.as_str().to_string(),
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.phase_transport`, transported.
 #[pyclass(
     frozen,
@@ -10709,6 +10768,65 @@ impl From<&azoth_eos::results::PsFlashResult> for PyPsFlashResult {
                 magnitude_si: r.residual,
                 unit: "J/(mol*K)".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.ps_flash_single_comp`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PsFlashSingleCompResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPsFlashSingleCompResult {
+    /// the saturation temperature where the entropy is inside the two saturated entropies, and the general inversion's answer outside them.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the lever-rule fraction on the saturation branch; absent for a single-phase answer.
+    #[pyo3(get)]
+    pub vapour_fraction: Option<f64>,
+    /// which state the feed is in at the answer.
+    #[pyo3(get)]
+    pub phase: String,
+    /// general-inversion iterations; zero on the saturation branch.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the general inversion's residual; zero on the saturation branch.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPsFlashSingleCompResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PsFlashSingleCompResult(temperature={:?}, vapour_fraction={:?}, phase={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.vapour_fraction,
+            self.phase,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PsFlashSingleCompResult> for PyPsFlashSingleCompResult {
+    fn from(r: &azoth_eos::results::PsFlashSingleCompResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            vapour_fraction: r.vapour_fraction,
+            phase: r.phase.as_str().to_string(),
+            iterations: r.iterations,
+            residual: r.residual,
             warnings: transport(&r.warnings),
         }
     }
@@ -12538,6 +12656,73 @@ impl From<&azoth_eos::results::SchwartzentruberAlphaResult> for PySchwartzentrub
     fn from(r: &azoth_eos::results::SchwartzentruberAlphaResult) -> Self {
         Self {
             alpha: r.alpha,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.seawater_ph_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SeawaterPhFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySeawaterPhFlashResult {
+    /// the temperature that satisfies the enthalpy.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the enthalpy at the answer; it agrees with the target to the residual.
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// `aqueous` or `gas`, the class's region label; inside the envelope it is `aqueous`.
+    #[pyo3(get)]
+    pub phase: String,
+    /// the salinity the state was evaluated at, kg/kg solution.
+    #[pyo3(get)]
+    pub salinity: f64,
+    /// bracketed-Newton steps taken.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// `|h(T) - H| / max(|H|, 1)` at the answer. The class's own residual is in J/mol; this model reports it relative, as the other flashes do.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySeawaterPhFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SeawaterPhFlashResult(temperature={:?}, enthalpy={:?}, phase={:?}, salinity={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.enthalpy,
+            self.phase,
+            self.salinity,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SeawaterPhFlashResult> for PySeawaterPhFlashResult {
+    fn from(r: &azoth_eos::results::SeawaterPhFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            phase: r.phase.clone(),
+            salinity: r.salinity,
+            iterations: r.iterations,
+            residual: r.residual,
             warnings: transport(&r.warnings),
         }
     }

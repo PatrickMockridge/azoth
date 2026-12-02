@@ -1,0 +1,72 @@
+model = "eos.ps_flash_single_comp"
+
+# The states are `validation/neqsim/FlashBreadthProbe.java`'s `ps_single_*` sections;
+# the capture is `validation/neqsim/captures/flash_breadth_probe.tsv`. The system's total
+# moles are one, so the class's total entropy is the molar entropy.
+
+[[cases]]
+id = "propane_at_5_bar_half_vapour"
+tolerance = 1e-05
+source = """`flash_breadth_probe.tsv`, `ps_single_pr_propane_300K_5bar`, `target0`: the
+entropy halfway between the saturated liquid's and vapour's at the class's 274.945469 K
+saturation temperature. The answer is that temperature and the lever-rule fraction 0.5."""
+[cases.inputs]
+components = ["propane"]
+P = 500000.0
+S = -44.45632450476638
+[cases.expected]
+temperature = 274.9454689049219
+vapour_fraction = 0.5
+
+[[cases]]
+id = "propane_at_5_bar_subcooled_liquid"
+tolerance = 1e-05
+source = """`flash_breadth_probe.tsv`, `ps_single_pr_propane_300K_5bar`, `target1`: five
+percent below the saturated liquid's entropy. The class falls back to `PSflash2` and
+answers a single liquid phase at 267.518982 K."""
+[cases.inputs]
+components = ["propane"]
+P = 500000.0
+S = -77.49675846819058
+[cases.expected]
+temperature = 267.5189817618839
+
+[[cases]]
+id = "propane_at_5_bar_superheated_vapour"
+tolerance = 1e-05
+source = """`flash_breadth_probe.tsv`, `ps_single_pr_propane_300K_5bar`, `target2`: five
+percent above the saturated vapour's entropy. The class falls back to `PSflash2` and
+answers a single vapour phase at 286.264139 K."""
+[cases.inputs]
+components = ["propane"]
+P = 500000.0
+S = -11.415890541342185
+[cases.expected]
+temperature = 286.2641391379131
+
+[[cases]]
+id = "propane_above_the_critical_pressure"
+tolerance = 1e-05
+source = """`flash_breadth_probe.tsv`, `ps_single_pr_propane_300K_50bar`: above propane's
+42.48 bar critical pressure there is no saturation line, so the class goes straight to
+`PSflash2`. The entropy is the 300 K state's, so the answer is that state."""
+[cases.inputs]
+components = ["propane"]
+P = 5000000.0
+S = -65.72256341216064
+[cases.expected]
+temperature = 300.0
+
+[[cases]]
+id = "propane_at_5_bar_half_vapour_on_srk"
+tolerance = 1e-05
+source = """`flash_breadth_probe.tsv`, `ps_single_srk_propane_300K_5bar`, `target0`: the
+same state on the SRK cubic, whose saturation temperature is 274.713643 K."""
+[cases.inputs]
+components = ["propane"]
+eos = "srk"
+P = 500000.0
+S = -44.93040966580713
+[cases.expected]
+temperature = 274.7136431870675
+vapour_fraction = 0.5

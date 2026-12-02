@@ -340,6 +340,7 @@ from azoth.core.result import (
     PfpDemandResult,
     PhaseTransportResult,
     PhFlashResult,
+    PhFlashSingleCompResult,
     PipeBeggsAndBrillsResult,
     PipeFireRuptureMaterialResult,
     PipeFireRupturePoint,
@@ -388,6 +389,7 @@ from azoth.core.result import (
     PrVolcorPhaseResult,
     PrZFactorResult,
     PsFlashResult,
+    PsFlashSingleCompResult,
     PsrkPhaseResult,
     PsvFireSizingResult,
     PsvSizingResult,
@@ -474,6 +476,7 @@ from azoth.core.result import (
     ScenarioIndexRow,
     SchwartzentruberAlphaResult,
     SeawaterPhaseResult,
+    SeawaterPhFlashResult,
     SeawaterPropertiesResult,
     SelfHeatingGeometry,
     SelfHeatingInductionResult,
@@ -895,6 +898,7 @@ __all__ = [
     "pedersen_plus_split",
     "pfp_demand",
     "ph_flash",
+    "ph_flash_single_comp",
     "phase_transport",
     "pipe",
     "pipe_beggs_and_brills",
@@ -937,6 +941,7 @@ __all__ = [
     "production_chemical_scale_scenario",
     "property_sweep",
     "ps_flash",
+    "ps_flash_single_comp",
     "psrk_phase",
     "psv_fire_sizing",
     "psv_sizing",
@@ -997,6 +1002,7 @@ __all__ = [
     "scale_remediation_advisor",
     "scale_saturation_ratio",
     "schwartzentruber_alpha",
+    "seawater_ph_flash",
     "seawater_phase",
     "seawater_properties",
     "self_heating_induction",
@@ -4061,6 +4067,37 @@ def ph_flash(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, H: Q, z: list[flo
     )
 
 
+def ph_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, H: Q) -> PhFlashSingleCompResult:
+    """``eos.ph_flash_single_comp``, computed in Rust."""
+    spec = _models_gen.model("eos.ph_flash_single_comp")
+    result = _core.ph_flash_single_comp(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        list(ideal_gas.cp_a),
+        list(ideal_gas.cp_b),
+        list(ideal_gas.cp_c),
+        list(ideal_gas.cp_d),
+        list(ideal_gas.cp_e),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return PhFlashSingleCompResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        vapour_fraction=result.vapour_fraction,
+        phase=_Phase(result.phase),
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def phase_transport(components: Sequence[str], phase: str, T: Q, P: Q, z: Sequence[float]) -> PhaseTransportResult:
     """``eos.phase_transport``, computed in Rust."""
     spec = _models_gen.model("eos.phase_transport")
@@ -4639,6 +4676,37 @@ def ps_flash(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, S: Q, z: list[flo
         z_vapour=result.z_vapour,
         iterations=result.iterations,
         residual=from_si(result.residual.magnitude_si, result.residual.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ps_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, S: Q) -> PsFlashSingleCompResult:
+    """``eos.ps_flash_single_comp``, computed in Rust."""
+    spec = _models_gen.model("eos.ps_flash_single_comp")
+    result = _core.ps_flash_single_comp(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        list(ideal_gas.cp_a),
+        list(ideal_gas.cp_b),
+        list(ideal_gas.cp_c),
+        list(ideal_gas.cp_d),
+        list(ideal_gas.cp_e),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "S", S),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return PsFlashSingleCompResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        vapour_fraction=result.vapour_fraction,
+        phase=_Phase(result.phase),
+        iterations=result.iterations,
+        residual=result.residual,
         warnings=_warnings(result.warnings),
     )
 
@@ -5250,6 +5318,25 @@ def schwartzentruber_alpha(omega: float, p1: float, p2: float, p3: float, Tr: fl
     )
     return SchwartzentruberAlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def seawater_ph_flash(P: Q, H: Q, salinity: float | None=None) -> SeawaterPhFlashResult:
+    """``eos.seawater_ph_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.seawater_ph_flash")
+    result = _core.seawater_ph_flash(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        None if salinity is None else salinity,
+    )
+    return SeawaterPhFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        phase=result.phase,
+        salinity=result.salinity,
+        iterations=result.iterations,
+        residual=result.residual,
         warnings=_warnings(result.warnings),
     )
 

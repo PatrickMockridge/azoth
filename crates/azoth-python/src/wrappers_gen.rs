@@ -3453,6 +3453,63 @@ pub fn ph_flash(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pressure-enthalpy state of a pure component.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, cp_a, cp_b, cp_c, cp_d, cp_e, P, H, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, cp_a, cp_b, cp_c, cp_d, cp_e, P, H, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn ph_flash_single_comp(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    cp_a: Vec<f64>,
+    cp_b: Vec<f64>,
+    cp_c: Vec<f64>,
+    cp_d: Vec<f64>,
+    cp_e: Vec<f64>,
+    P: f64,
+    H: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyPhFlashSingleCompResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::ph_flash_single_comp::ph_flash_single_comp(
+        &mixture,
+        &azoth_eos::molar_enthalpy_entropy::IdealGasModel {
+            cp_a,
+            cp_b,
+            cp_c,
+            cp_d,
+            cp_e,
+        },
+        pascals(P),
+        joules_per_mole(H),
+    )
+    .map(|r| crate::transport_gen::PyPhFlashSingleCompResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Segmented pipeline pressure and temperature profile by Beggs and Brill.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4198,6 +4255,63 @@ pub fn ps_flash(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pressure-entropy state of a pure component.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, cp_a, cp_b, cp_c, cp_d, cp_e, P, S, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, cp_a, cp_b, cp_c, cp_d, cp_e, P, S, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn ps_flash_single_comp(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    cp_a: Vec<f64>,
+    cp_b: Vec<f64>,
+    cp_c: Vec<f64>,
+    cp_d: Vec<f64>,
+    cp_e: Vec<f64>,
+    P: f64,
+    S: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyPsFlashSingleCompResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::ps_flash_single_comp::ps_flash_single_comp(
+        &mixture,
+        &azoth_eos::molar_enthalpy_entropy::IdealGasModel {
+            cp_a,
+            cp_b,
+            cp_c,
+            cp_d,
+            cp_e,
+        },
+        pascals(P),
+        joules_per_mole_kelvin(S),
+    )
+    .map(|r| crate::transport_gen::PyPsFlashSingleCompResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// SRK phase state with Mathias-Copeman alpha.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4899,6 +5013,24 @@ pub fn schwartzentruber_alpha(
 ) -> PyResult<crate::transport_gen::PySchwartzentruberAlphaResult> {
     azoth_eos::schwartzentruber_alpha::schwartzentruber_alpha(omega, p1, p2, p3, Tr)
         .map(|r| crate::transport_gen::PySchwartzentruberAlphaResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Seawater pressure-enthalpy state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, H, salinity))]
+#[pyo3(text_signature = "(P, H, salinity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn seawater_ph_flash(
+    py: Python<'_>,
+    P: f64,
+    H: f64,
+    salinity: Option<f64>,
+) -> PyResult<crate::transport_gen::PySeawaterPhFlashResult> {
+    azoth_eos::seawater_ph_flash::seawater_ph_flash(pascals(P), joules_per_mole(H), salinity)
+        .map(|r| crate::transport_gen::PySeawaterPhFlashResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 

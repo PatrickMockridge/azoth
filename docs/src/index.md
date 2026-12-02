@@ -271,6 +271,7 @@ Five sections, and the difference between them is the point:
 - [`eos.hydrate_risk_map`](./eos/hydrate_risk_map.md) — Hydrate risk map along a pipeline profile
 - [`eos.hydrogen_phase`](./eos/hydrogen_phase.md) — Hydrogen reference phase state
 - [`eos.interface_properties`](./eos/interface_properties.md) — Interface tension by NeqSim's phase-pair dispatch
+- [`eos.ionic_aqueous_phase_equilibrium`](./eos/ionic_aqueous_phase_equilibrium.md) — Ionic aqueous phase selection
 - [`eos.kent_eisenberg_phase`](./eos/kent_eisenberg_phase.md) — Fugacity coefficients of a Kent-Eisenberg phase
 - [`eos.lgt_surface_tension`](./eos/lgt_surface_tension.md) — Surface tension from the linear-gradient theory
 - [`eos.liquid_conductivity_polynom`](./eos/liquid_conductivity_polynom.md) — Liquid thermal conductivity from the LIQCOND polynomial
@@ -283,6 +284,7 @@ Five sections, and the difference between them is the point:
 - [`eos.parahydrogen_solid_phase`](./eos/parahydrogen_solid_phase.md) — Solid para-hydrogen reference phase state
 - [`eos.pcsaft_rahmat_phase`](./eos/pcsaft_rahmat_phase.md) — PC-SAFT (Rahmat) phase state
 - [`eos.ph_flash`](./eos/ph_flash.md) — Pressure-enthalpy flash
+- [`eos.ph_flash_single_comp`](./eos/ph_flash_single_comp.md) — Pressure-enthalpy state of a pure component
 - [`eos.phase_transport`](./eos/phase_transport.md) — A phase's transport properties, by NeqSim's phase-type dispatch
 - [`eos.pipe_beggs_and_brills`](./eos/pipe_beggs_and_brills.md) — Segmented pipeline pressure and temperature profile by Beggs and Brill
 - [`eos.pipeline_cooldown`](./eos/pipeline_cooldown.md) — Lumped pipeline cooldown after shutdown
@@ -299,6 +301,7 @@ Five sections, and the difference between them is the point:
 - [`eos.pr_volcor_phase`](./eos/pr_volcor_phase.md) — Peng-Robinson volume-translated phase state
 - [`eos.production_chemical_scale_scenario`](./eos/production_chemical_scale_scenario.md) — Treatment-aware mineral-scale scenario for a produced water
 - [`eos.ps_flash`](./eos/ps_flash.md) — Pressure-entropy flash
+- [`eos.ps_flash_single_comp`](./eos/ps_flash_single_comp.md) — Pressure-entropy state of a pure component
 - [`eos.psrk_phase`](./eos/psrk_phase.md) — SRK phase state with Mathias-Copeman alpha
 - [`eos.pt_flash`](./eos/pt_flash.md) — Pressure-temperature flash
 - [`eos.pt_phase_envelope`](./eos/pt_phase_envelope.md) — PT phase envelope
@@ -315,6 +318,7 @@ Five sections, and the difference between them is the point:
 - [`eos.scale_control_assessor`](./eos/scale_control_assessor.md) — Residual scaling risk after threshold inhibition
 - [`eos.scale_deposition_accumulator`](./eos/scale_deposition_accumulator.md) — Segmented pipeline scale deposition from a temperature and pressure profile
 - [`eos.scale_remediation_advisor`](./eos/scale_remediation_advisor.md) — Dissolver and solvent recommendations for a scaled or fouled deposit
+- [`eos.seawater_ph_flash`](./eos/seawater_ph_flash.md) — Seawater pressure-enthalpy state
 - [`eos.seawater_phase`](./eos/seawater_phase.md) — Seawater utility phase state
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture

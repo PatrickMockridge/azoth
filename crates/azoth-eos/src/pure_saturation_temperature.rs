@@ -16,10 +16,41 @@
 //! `eos.pure_saturation` skips a reduced pressure whose root structure is not three.
 
 use azoth_core::spec::ModelAlgorithm;
-use azoth_core::units::{Pressure, kelvins};
+use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins};
 use azoth_core::{AzothError, Result};
 
-use crate::mixture::{Mixture, RootSide};
+use crate::mixture::{Mixture, PhaseState, RootSide};
+
+/// The two cubic roots of a pure component at a state: the saturated liquid and vapour.
+///
+/// Both are the feed's own composition, so they differ in the root alone. Used by the
+/// pure-component flash models, which take the root's enthalpy, entropy or internal energy
+/// beside each other.
+///
+/// # Errors
+/// * [`AzothError::InvalidInput`] if the mixture is not one component.
+/// * Propagates `Mixture::reduced_parameters` and `Mixture::phase_state`.
+pub(crate) fn saturated_root_states(
+    mixture: &Mixture,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+) -> Result<(PhaseState, PhaseState)> {
+    if mixture.len() != 1 {
+        return Err(AzothError::invalid_input(
+            "components",
+            format!(
+                "a pure component's saturation line needs one component and this mixture \
+                 has {}",
+                mixture.len()
+            ),
+        ));
+    }
+    let reduced = mixture.reduced_parameters(t, p)?;
+    let x = [1.0];
+    let liquid = mixture.phase_state(&reduced, &x, RootSide::Liquid)?;
+    let vapour = mixture.phase_state(&reduced, &x, RootSide::Vapour)?;
+    Ok((liquid, vapour))
+}
 
 /// The temperature at which a pure component's two cubic roots have equal fugacity, at
 /// a fixed pressure.

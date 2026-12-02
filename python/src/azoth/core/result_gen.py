@@ -3591,6 +3591,31 @@ class PhFlashResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PhFlashSingleCompResult(_HasWarnings):
+    """Result of ``eos.ph_flash_single_comp``."""
+
+    CALC_ID: ClassVar[str] = "eos.ph_flash_single_comp"
+
+    #: the saturation temperature where the enthalpy is inside the two saturated enthalpies, and the general inversion's answer outside them.
+    temperature: Q
+
+    #: the lever-rule fraction on the saturation branch; absent for a single-phase answer.
+    vapour_fraction: float | None
+
+    #: which state the feed is in at the answer.
+    phase: Phase
+
+    #: general-inversion iterations; zero on the saturation branch.
+    iterations: int
+
+    #: the general inversion's relative enthalpy residual; zero on the saturation branch.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PhaseTransportResult(_HasWarnings):
     """Result of ``eos.phase_transport``."""
 
@@ -4289,6 +4314,31 @@ class PsFlashResult(_HasWarnings):
 
     #: `|S(T) - S_target|` at the answer, in the property's own unit
     residual: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PsFlashSingleCompResult(_HasWarnings):
+    """Result of ``eos.ps_flash_single_comp``."""
+
+    CALC_ID: ClassVar[str] = "eos.ps_flash_single_comp"
+
+    #: the saturation temperature where the entropy is inside the two saturated entropies, and the general inversion's answer outside them.
+    temperature: Q
+
+    #: the lever-rule fraction on the saturation branch; absent for a single-phase answer.
+    vapour_fraction: float | None
+
+    #: which state the feed is in at the answer.
+    phase: Phase
+
+    #: general-inversion iterations; zero on the saturation branch.
+    iterations: int
+
+    #: the general inversion's residual; zero on the saturation branch.
+    residual: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -5053,6 +5103,34 @@ class SchwartzentruberAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SeawaterPhFlashResult(_HasWarnings):
+    """Result of ``eos.seawater_ph_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.seawater_ph_flash"
+
+    #: the temperature that satisfies the enthalpy.
+    temperature: Q
+
+    #: the enthalpy at the answer; it agrees with the target to the residual.
+    enthalpy: Q
+
+    #: `aqueous` or `gas`, the class's region label; inside the envelope it is `aqueous`.
+    phase: str
+
+    #: the salinity the state was evaluated at, kg/kg solution.
+    salinity: float
+
+    #: bracketed-Newton steps taken.
+    iterations: int
+
+    #: `|h(T) - H| / max(|H|, 1)` at the answer. The class's own residual is in J/mol; this model reports it relative, as the other flashes do.
+    residual: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]

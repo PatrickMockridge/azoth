@@ -4046,6 +4046,15 @@ class PhFlashResult:
     warnings: list[Warning]
 
 @final
+class PhFlashSingleCompResult:
+    temperature: Qty
+    vapour_fraction: float | None
+    phase: str
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
 class PhaseTransportResult:
     mu: Qty
     k: Qty
@@ -4297,6 +4306,15 @@ class PsFlashResult:
     z_vapour: float
     iterations: int
     residual: Qty
+    warnings: list[Warning]
+
+@final
+class PsFlashSingleCompResult:
+    temperature: Qty
+    vapour_fraction: float | None
+    phase: str
+    iterations: int
+    residual: float
     warnings: list[Warning]
 
 @final
@@ -4569,6 +4587,16 @@ class ScaleSaturationRatioResult:
 @final
 class SchwartzentruberAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class SeawaterPhFlashResult:
+    temperature: Qty
+    enthalpy: Qty
+    phase: str
+    salinity: float
+    iterations: int
+    residual: float
     warnings: list[Warning]
 
 @final
@@ -9333,6 +9361,24 @@ def ph_flash(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PhFlashResult: ...
+def ph_flash_single_comp(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    cp_a: list[float],
+    cp_b: list[float],
+    cp_c: list[float],
+    cp_d: list[float],
+    cp_e: list[float],
+    P: float,
+    H: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> PhFlashSingleCompResult: ...
 def phase_transport(
     components: list[str],
     phase: str,
@@ -9524,6 +9570,24 @@ def ps_flash(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PsFlashResult: ...
+def ps_flash_single_comp(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    cp_a: list[float],
+    cp_b: list[float],
+    cp_c: list[float],
+    cp_d: list[float],
+    cp_e: list[float],
+    P: float,
+    S: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> PsFlashSingleCompResult: ...
 def psrk_phase(
     components: list[str],
     T: float,
@@ -9762,6 +9826,11 @@ def schwartzentruber_alpha(
     p3: float,
     Tr: float,
 ) -> SchwartzentruberAlphaResult: ...
+def seawater_ph_flash(
+    P: float,
+    H: float,
+    salinity: float | None = None,
+) -> SeawaterPhFlashResult: ...
 def seawater_phase(T: float, P: float, salinity: float | None = None) -> SeawaterPhaseResult: ...
 def seawater_properties(T: float, P: float, salinity: float) -> SeawaterPropertiesResult: ...
 def siddiqi_lucas_diffusivity(

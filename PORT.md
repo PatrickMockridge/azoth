@@ -9,7 +9,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 1 — batch 1.1 (1744 loc)
 
-- [ ] [M] [solver] Flash breadth — `IonicAqueousPhaseEquilibrium`, `PHflashSingleComp`, `PSflashSingleComp`, `PUflash`, `SeawaterPHflash`, `THflash`, `TSFlash`, `TUflash`, `TVflash`, `VHflashQfunc`, `VSflash`
+- [ ] [M] [solver] Flash breadth — `IonicAqueousPhaseEquilibrium`, `PHflashSingleComp`, `PSflashSingleComp`, `PUflash`, `SeawaterPHflash`, `THflash`, `TSFlash`, `TUflash`, `TVflash`, `VHflashQfunc`, `VSflash` (10/11 covered)
 
 ## Tier 1 — batch 1.2 (4834 loc)
 

@@ -143,6 +143,7 @@
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
 //!   - specs/models/eos/pcsaft_rahmat_phase.toml
 //!   - specs/models/eos/ph_flash.toml
+//!   - specs/models/eos/ph_flash_single_comp.toml
 //!   - specs/models/eos/phase_transport.toml
 //!   - specs/models/eos/pipe_beggs_and_brills.toml
 //!   - specs/models/eos/pipeline_cooldown.toml
@@ -172,6 +173,7 @@
 //!   - specs/calcs/eos/pr_z_factor.toml
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
+//!   - specs/models/eos/ps_flash_single_comp.toml
 //!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
@@ -198,6 +200,7 @@
 //!   - specs/models/eos/scale_remediation_advisor.toml
 //!   - specs/calcs/eos/scale_saturation_ratio.toml
 //!   - specs/calcs/eos/schwartzentruber_alpha.toml
+//!   - specs/models/eos/seawater_ph_flash.toml
 //!   - specs/models/eos/seawater_phase.toml
 //!   - specs/calcs/eos/seawater_properties.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
@@ -2136,6 +2139,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ph_flash", "P", "pressure"),
     ("eos.ph_flash", "H", "molar_energy"),
     ("eos.ph_flash", "z", "dimensionless"),
+    ("eos.ph_flash_single_comp", "P", "pressure"),
+    ("eos.ph_flash_single_comp", "H", "molar_energy"),
     ("eos.phase_transport", "T", "thermodynamic_temperature"),
     ("eos.phase_transport", "P", "pressure"),
     ("eos.phase_transport", "z", "dimensionless"),
@@ -2373,6 +2378,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ps_flash", "P", "pressure"),
     ("eos.ps_flash", "S", "molar_heat_capacity"),
     ("eos.ps_flash", "z", "dimensionless"),
+    ("eos.ps_flash_single_comp", "P", "pressure"),
+    ("eos.ps_flash_single_comp", "S", "molar_heat_capacity"),
     ("eos.psrk_phase", "T", "thermodynamic_temperature"),
     ("eos.psrk_phase", "P", "pressure"),
     ("eos.psrk_phase", "x", "dimensionless"),
@@ -2605,6 +2612,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.schwartzentruber_alpha", "p2", "dimensionless"),
     ("eos.schwartzentruber_alpha", "p3", "dimensionless"),
     ("eos.schwartzentruber_alpha", "Tr", "dimensionless"),
+    ("eos.seawater_ph_flash", "P", "pressure"),
+    ("eos.seawater_ph_flash", "H", "molar_energy"),
+    ("eos.seawater_ph_flash", "salinity", "dimensionless"),
     ("eos.seawater_phase", "T", "thermodynamic_temperature"),
     ("eos.seawater_phase", "P", "pressure"),
     ("eos.seawater_phase", "salinity", "dimensionless"),

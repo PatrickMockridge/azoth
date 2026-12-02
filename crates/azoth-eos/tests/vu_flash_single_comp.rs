@@ -9,12 +9,14 @@ use azoth_test_support as common;
 const MODEL_ID: &str = "eos.vu_flash_single_comp";
 
 fn call(case: &azoth_core::spec::TestCase) -> azoth_eos::VuFlashSingleCompResult {
-    let (mixture, ideal_gas) = databank::mixture_of(
-        case.list("components").expect("components"),
-        Cubic::Pr,
-        None,
-    )
-    .unwrap_or_else(|e| panic!("case `{}` should resolve but failed: {e}", case.id));
+    let cubic = match case.string("eos").unwrap_or("pr") {
+        "pr" => Cubic::Pr,
+        "srk" => Cubic::Srk,
+        other => panic!("case `{}` names an unsupported cubic {other:?}", case.id),
+    };
+    let (mixture, ideal_gas) =
+        databank::mixture_of(case.list("components").expect("components"), cubic, None)
+            .unwrap_or_else(|e| panic!("case `{}` should resolve but failed: {e}", case.id));
     vu_flash_single_comp(
         &mixture,
         &ideal_gas,

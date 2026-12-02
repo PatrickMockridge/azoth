@@ -1,0 +1,92 @@
+id = "eos.ps_flash_single_comp"
+name = "Pressure-entropy state of a pure component"
+kind = "procedure"
+references = [
+    "Michelsen, M. L.; Mollerup, J. M. (2004). \"Thermodynamic Models: Fundamentals and Computational Aspects.\" Tie-Line Publications.",
+]
+assumptions = [
+    "NeqSim's `PSflashSingleComp`: a pure component at a pressure has a saturation temperature rather than a two-phase flash, and an entropy between the saturated liquid's and the vapour's is a lever-rule split at it.",
+    "**the saturation temperature is the feed's own cubic's**, as `eos.ph_flash_single_comp` records: the class calls a dew or bubble temperature flash by the feed's side, and for a pure component both invert the same saturation line.",
+    "**outside the saturated entropy span, and at or above the critical pressure, the class falls back to the general PS inversion** (`PSflash2(Sspec)`). This model calls the shared entropy inversion at the same pressure, from the temperature the spec declares.",
+    "the class's `PSFlash.validateInput` becomes the finite-entropy and positive-state checks; its `validateResult` becomes the postcondition the answer is read against - a residual within `max(1e-8, |S| 1e-10)` J/(mol K), the pressure unchanged, and fractions in `[0, 1]` summing to one. The class's reset of each phase's composition to one is not a step here: a pure state is one at every composition.",
+    "**the entropy is a difference from the datum the ideal-gas model carries**, not an absolute quantity and not comparable with a value from a different reference state.",
+    "`iterations` and `residual` are the general inversion's; on the saturation branch they are zero, because that branch is a saturation-temperature solve and a lever rule.",
+]
+[source]
+standard = "Standard thermodynamics, as in Michelsen & Mollerup"
+edition = "NeqSim master `thermodynamicoperations/flashops/PSflashSingleComp`: the saturation temperature at the pressure, the lever rule between the saturated entropies, and the ``PSflash2`` fallback outside them or above the critical pressure."
+
+[source.neqsim]
+class = "PSflashSingleComp"
+members = ["PSflashSingleComp.run"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "saturation_lever_rule_with_ps_inversion"
+convergence = "absolute"
+tolerance = 1e-05
+max_iterations = 100
+initial_temperature = 300.0
+[algorithm.bracket]
+scheme = "subcritical_reduced_temperature"
+lower = 1e-06
+upper = 0.999
+steps = 2000
+[inputs]
+[inputs.components]
+type = "components"
+length = "exactly one"
+description = "the substance, by name, resolved against the component databank with the keycard's overrides applied"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.S]
+unit = "J/(mol*K)"
+description = "the one-mole-basis molar entropy. A *difference* from the datum the ideal-gas model carries, not an absolute quantity."
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the saturation temperature where the entropy is inside the two saturated entropies, and the general inversion's answer outside them."
+[outputs.vapour_fraction]
+unit = "dimensionless"
+description = "the lever-rule fraction on the saturation branch; absent for a single-phase answer."
+[outputs.phase]
+type = "enum"
+values = ["two_phase", "all_liquid", "all_vapour"]
+description = "which state the feed is in at the answer."
+[outputs.iterations]
+unit = "dimensionless"
+description = "general-inversion iterations; zero on the saturation branch."
+[outputs.residual]
+unit = "dimensionless"
+description = "the general inversion's residual; zero on the saturation branch."
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PSflashSingleComp.run"
+
+[provenance.algorithm.convergence]
+source = "NeqSim PSflashSingleComp.run"
+
+[provenance.algorithm.initial_temperature]
+source = "NeqSim PSflashSingleComp.run"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim PSflashSingleComp.run"
+
+[provenance.algorithm.scheme]
+source = "NeqSim PSflashSingleComp.run"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim PSflashSingleComp.run"
+
+[implementations]
+python = "azoth.eos.ps_flash_single_comp"
+rust = "azoth_eos::ps_flash_single_comp"

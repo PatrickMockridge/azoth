@@ -74,6 +74,7 @@
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
 //!   - specs/models/eos/pcsaft_rahmat_phase.toml
 //!   - specs/models/eos/ph_flash.toml
+//!   - specs/models/eos/ph_flash_single_comp.toml
 //!   - specs/models/eos/phase_transport.toml
 //!   - specs/models/eos/pipe_beggs_and_brills.toml
 //!   - specs/models/eos/pipeline_cooldown.toml
@@ -90,6 +91,7 @@
 //!   - specs/models/eos/pr_volcor_phase.toml
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
+//!   - specs/models/eos/ps_flash_single_comp.toml
 //!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
@@ -106,6 +108,7 @@
 //!   - specs/models/eos/scale_control_assessor.toml
 //!   - specs/models/eos/scale_deposition_accumulator.toml
 //!   - specs/models/eos/scale_remediation_advisor.toml
+//!   - specs/models/eos/seawater_ph_flash.toml
 //!   - specs/models/eos/seawater_phase.toml
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
@@ -12442,7 +12445,7 @@ static IONIC_AQUEOUS_PHASE_EQUILIBRIUM_CASES: &[TestCase] = &[
         property: None,
         status: "active",
         skip_reason: None,
-        tolerance: 1e-06,
+        tolerance: 1e-08,
         numbers: &[("T", 283.15), ("P", 10000000.0)],
         flags: &[],
         lists: &[("components", &["CO2", "water", "Na+", "Cl-"])],
@@ -12464,7 +12467,7 @@ static IONIC_AQUEOUS_PHASE_EQUILIBRIUM_CASES: &[TestCase] = &[
         property: None,
         status: "active",
         skip_reason: None,
-        tolerance: 1e-06,
+        tolerance: 1e-08,
         numbers: &[("T", 283.15), ("P", 10000000.0)],
         flags: &[],
         lists: &[("components", &["methane", "MEG", "water", "Na+", "Cl-"])],
@@ -15989,6 +15992,146 @@ pub static PH_FLASH_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&PH_FLASH_ALGORITHM),
     checks: PH_FLASH_CHECKS,
     cases: PH_FLASH_CASES,
+};
+
+static PH_FLASH_SINGLE_COMP_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "P",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute pressure; zero and below are not states",
+    },
+}];
+
+static PH_FLASH_SINGLE_COMP_CASES: &[TestCase] = &[
+    TestCase {
+        id: "propane_at_5_bar_half_vapour",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0), ("H", -8816.99907046127)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 274.9454689049219), ("vapour_fraction", 0.5)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_subcooled_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0), ("H", -17901.31669185714)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 267.4157895964307)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_superheated_vapour",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0), ("H", 267.3185509346026)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 286.0389987677876)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_above_the_critical_pressure",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 5000000.0), ("H", -14188.858005904025)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 300.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_half_vapour_on_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0), ("H", -8927.277815477566)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 274.7136431870675), ("vapour_fraction", 0.5)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static PH_FLASH_SINGLE_COMP_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "saturation_lever_rule_with_ph_inversion",
+    convergence: "relative",
+    tolerance: 1e-08,
+    max_iterations: 100,
+    bracket: Some(ModelBracket {
+        scheme: "subcritical_reduced_temperature",
+        lower: 1e-06,
+        upper: 0.999,
+        steps: 2000,
+    }),
+    initialisation: None,
+    initial_temperature: Some(300.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.ph_flash_single_comp`.
+pub static PH_FLASH_SINGLE_COMP_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ph_flash_single_comp",
+    kind: "procedure",
+    algorithm: Some(&PH_FLASH_SINGLE_COMP_ALGORITHM),
+    checks: PH_FLASH_SINGLE_COMP_CHECKS,
+    cases: PH_FLASH_SINGLE_COMP_CASES,
 };
 
 static PHASE_TRANSPORT_CHECKS: &[SpecCheck] = &[
@@ -22608,6 +22751,146 @@ pub static PS_FLASH_SPEC: ModelSpec = ModelSpec {
     cases: PS_FLASH_CASES,
 };
 
+static PS_FLASH_SINGLE_COMP_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "P",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute pressure; zero and below are not states",
+    },
+}];
+
+static PS_FLASH_SINGLE_COMP_CASES: &[TestCase] = &[
+    TestCase {
+        id: "propane_at_5_bar_half_vapour",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("P", 500000.0), ("S", -44.45632450476638)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 274.9454689049219), ("vapour_fraction", 0.5)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_subcooled_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("P", 500000.0), ("S", -77.49675846819058)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 267.5189817618839)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_superheated_vapour",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("P", 500000.0), ("S", -11.415890541342185)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 286.2641391379131)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_above_the_critical_pressure",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("P", 5000000.0), ("S", -65.72256341216064)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 300.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_half_vapour_on_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("P", 500000.0), ("S", -44.93040966580713)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 274.7136431870675), ("vapour_fraction", 0.5)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static PS_FLASH_SINGLE_COMP_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "saturation_lever_rule_with_ps_inversion",
+    convergence: "absolute",
+    tolerance: 1e-05,
+    max_iterations: 100,
+    bracket: Some(ModelBracket {
+        scheme: "subcritical_reduced_temperature",
+        lower: 1e-06,
+        upper: 0.999,
+        steps: 2000,
+    }),
+    initialisation: None,
+    initial_temperature: Some(300.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.ps_flash_single_comp`.
+pub static PS_FLASH_SINGLE_COMP_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ps_flash_single_comp",
+    kind: "procedure",
+    algorithm: Some(&PS_FLASH_SINGLE_COMP_ALGORITHM),
+    checks: PS_FLASH_SINGLE_COMP_CHECKS,
+    cases: PS_FLASH_SINGLE_COMP_CASES,
+};
+
 static PSRK_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -25755,6 +26038,120 @@ pub static SCALE_REMEDIATION_ADVISOR_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: SCALE_REMEDIATION_ADVISOR_CHECKS,
     cases: SCALE_REMEDIATION_ADVISOR_CASES,
+};
+
+static SEAWATER_PH_FLASH_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(100000.0),
+            min_inclusive: true,
+            max: Some(12000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the class's cooling envelope, 1-120 bara",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "salinity",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(0.12),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the class's cooling envelope, 0-120 g/kg solution",
+        },
+    },
+];
+
+static SEAWATER_PH_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "seawater_at_10_bar_mid_envelope",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 1000000.0), ("H", 2895.1051333380938)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 313.1720272373598)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "seawater_at_10_bar_low_endpoint",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 1000000.0), ("H", 15.510240236104591)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 273.15)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "seawater_at_10_bar_high_endpoint",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 1000000.0), ("H", 5774.700026440083)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("temperature", 353.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static SEAWATER_PH_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "seawater_ph_bracketed_newton",
+    convergence: "absolute",
+    tolerance: 1e-07,
+    max_iterations: 60,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: Some(298.15),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.seawater_ph_flash`.
+pub static SEAWATER_PH_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.seawater_ph_flash",
+    kind: "procedure",
+    algorithm: Some(&SEAWATER_PH_FLASH_ALGORITHM),
+    checks: SEAWATER_PH_FLASH_CHECKS,
+    cases: SEAWATER_PH_FLASH_CASES,
 };
 
 static SEAWATER_PHASE_CHECKS: &[SpecCheck] = &[
@@ -33741,6 +34138,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PARAHYDROGEN_SOLID_PHASE_SPEC,
     &PCSAFT_RAHMAT_PHASE_SPEC,
     &PH_FLASH_SPEC,
+    &PH_FLASH_SINGLE_COMP_SPEC,
     &PHASE_TRANSPORT_SPEC,
     &PIPE_BEGGS_AND_BRILLS_SPEC,
     &PIPELINE_COOLDOWN_SPEC,
@@ -33757,6 +34155,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PR_VOLCOR_PHASE_SPEC,
     &PRODUCTION_CHEMICAL_SCALE_SCENARIO_SPEC,
     &PS_FLASH_SPEC,
+    &PS_FLASH_SINGLE_COMP_SPEC,
     &PSRK_PHASE_SPEC,
     &PT_FLASH_SPEC,
     &PT_PHASE_ENVELOPE_SPEC,
@@ -33773,6 +34172,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SCALE_CONTROL_ASSESSOR_SPEC,
     &SCALE_DEPOSITION_ACCUMULATOR_SPEC,
     &SCALE_REMEDIATION_ADVISOR_SPEC,
+    &SEAWATER_PH_FLASH_SPEC,
     &SEAWATER_PHASE_SPEC,
     &SOREIDE_WHITSON_PHASE_SPEC,
     &SOUND_SPEED_SPEC,

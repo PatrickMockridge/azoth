@@ -161,6 +161,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.hydrate_risk_map`](./hydrate_risk_map.md) | `direct composition` | NeqSim master `HydrateRiskMapper` |
 | [`eos.hydrogen_phase`](./hydrogen_phase.md) | `density_solve_on_the_selected_root` | Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009) |
 | [`eos.interface_properties`](./interface_properties.md) | `direct composition` | NeqSim master `InterfaceProperties` |
+| [`eos.ionic_aqueous_phase_equilibrium`](./ionic_aqueous_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `IonicAqueousPhaseEquilibrium` |
 | [`eos.kent_eisenberg_phase`](./kent_eisenberg_phase.md) | `direct composition` | NeqSim master `PhaseKentEisenberg` |
 | [`eos.lgt_surface_tension`](./lgt_surface_tension.md) | `lgt_density_integration` | NeqSim master `LGTSurfaceTension` |
 | [`eos.liquid_conductivity_polynom`](./liquid_conductivity_polynom.md) | `direct composition` | NeqSim master `liquidphysicalproperties/conductivity/Conductivity` |
@@ -173,6 +174,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.parahydrogen_solid_phase`](./parahydrogen_solid_phase.md) | `bracketed_log_volume_newton` | Sannerhaugen, A. (2026) |
 | [`eos.pcsaft_rahmat_phase`](./pcsaft_rahmat_phase.md) | `direct composition` | Gross, J.; Sadowski, G. (2001) |
 | [`eos.ph_flash`](./ph_flash.md) | `ph_flash_inverse_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
+| [`eos.ph_flash_single_comp`](./ph_flash_single_comp.md) | `saturation_lever_rule_with_ph_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.phase_transport`](./phase_transport.md) | `direct composition` | NeqSim master `PhysicalProperties` and its per-phase subclasses |
 | [`eos.pipe_beggs_and_brills`](./pipe_beggs_and_brills.md) | `direct composition` | NeqSim master `PipeBeggsAndBrills` |
 | [`eos.pipeline_cooldown`](./pipeline_cooldown.md) | `direct composition` | NeqSim master `PipelineCooldownCalculator` |
@@ -189,6 +191,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pr_volcor_phase`](./pr_volcor_phase.md) | `direct composition` | NeqSim master `PhasePrEosvolcor` |
 | [`eos.production_chemical_scale_scenario`](./production_chemical_scale_scenario.md) | `direct composition` | NeqSim master `ProductionChemicalScaleScenario` |
 | [`eos.ps_flash`](./ps_flash.md) | `ps_flash_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
+| [`eos.ps_flash_single_comp`](./ps_flash_single_comp.md) | `saturation_lever_rule_with_ps_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.psrk_phase`](./psrk_phase.md) | `direct composition` | NeqSim master `SystemPsrkEos` |
 | [`eos.pt_flash`](./pt_flash.md) | `successive_substitution_flash` | Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982) |
 | [`eos.pt_phase_envelope`](./pt_phase_envelope.md) | `phase_envelope_continuation` | Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point |
@@ -205,6 +208,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.scale_control_assessor`](./scale_control_assessor.md) | `direct composition` | NeqSim master `ScaleControlAssessor` |
 | [`eos.scale_deposition_accumulator`](./scale_deposition_accumulator.md) | `direct composition` | NeqSim master `ScaleDepositionAccumulator` |
 | [`eos.scale_remediation_advisor`](./scale_remediation_advisor.md) | `direct composition` | NeqSim master `ScaleRemediationAdvisor` |
+| [`eos.seawater_ph_flash`](./seawater_ph_flash.md) | `seawater_ph_bracketed_newton` | IAPWS-IF97 (2007) + IAPWS-08 (2008) |
 | [`eos.seawater_phase`](./seawater_phase.md) | `direct composition` | IAPWS-IF97 (2007) + IAPWS-08 (2008) |
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
