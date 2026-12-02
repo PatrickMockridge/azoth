@@ -7999,3 +7999,78 @@ impl CalcResult for ComponentSolubilityInCo2PpmResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.electrolyte_phase_boundary_pressure`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ElectrolytePhaseBoundaryPressureResult {
+    /// The bracket's lower pressure, Pa.
+    pub lower_bound: f64,
+    /// The bracket's upper pressure, Pa.
+    pub upper_bound: f64,
+    /// The midpoint of the final bracket, Pa.
+    pub boundary_value: f64,
+    /// The final bracket's width, Pa.
+    pub bracket_width: f64,
+    /// Whether the target role was present at the lower bound.
+    pub target_present_at_lower_bound: bool,
+    /// The scanned pressure of the retained, target-present endpoint, Pa.
+    pub target_present_value: f64,
+    /// The target role's fraction at the retained endpoint.
+    pub target_phase_fraction: f64,
+    /// The target phase's NeqSim name.
+    pub target_phase: String,
+    /// Bisection steps taken.
+    pub iterations: u32,
+    /// Flashes taken, including the two bracket evaluations.
+    pub flash_evaluations: u32,
+    /// The lower bound's present-role topology, in the class's sorted label form.
+    pub lower_topology: String,
+    /// The upper bound's present-role topology.
+    pub upper_topology: String,
+    /// The worst material-balance residual at the retained endpoint.
+    pub max_material_balance_residual: f64,
+    /// The worst phase normalization residual at the retained endpoint.
+    pub max_phase_normalization_residual: f64,
+    /// The summed ionic charge molality of the aqueous role, mol/kg.
+    pub aqueous_charge_molality: f64,
+    /// The worst ionic mole fraction outside the aqueous role.
+    pub max_ion_mole_fraction_outside_aqueous: f64,
+    /// The worst max-minus-min log-fugacity spread across the material roles.
+    pub max_log_fugacity_residual: f64,
+    /// The class's elemental-balance residual; zero on this route.
+    pub max_absolute_element_balance_residual: f64,
+    /// The class's reaction-log residual; zero on this route.
+    pub max_absolute_reaction_log_residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ElectrolytePhaseBoundaryPressureResult {
+    const CALC_ID: &'static str = "eos.electrolyte_phase_boundary_pressure";
+    const FIELDS: &'static [&'static str] = &[
+        "lower_bound",
+        "upper_bound",
+        "boundary_value",
+        "bracket_width",
+        "target_present_at_lower_bound",
+        "target_present_value",
+        "target_phase_fraction",
+        "target_phase",
+        "iterations",
+        "flash_evaluations",
+        "lower_topology",
+        "upper_topology",
+        "max_material_balance_residual",
+        "max_phase_normalization_residual",
+        "aqueous_charge_molality",
+        "max_ion_mole_fraction_outside_aqueous",
+        "max_log_fugacity_residual",
+        "max_absolute_element_balance_residual",
+        "max_absolute_reaction_log_residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

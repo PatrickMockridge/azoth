@@ -4983,6 +4983,152 @@ impl From<&azoth_eos::results::ElectrolyteCpaStatoilPhaseResult>
         }
     }
 }
+/// Result of `eos.electrolyte_phase_boundary_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ElectrolytePhaseBoundaryPressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyElectrolytePhaseBoundaryPressureResult {
+    /// the final bracket's lower pressure.
+    #[pyo3(get)]
+    pub lower_bound: PyQty,
+    /// the final bracket's upper pressure.
+    #[pyo3(get)]
+    pub upper_bound: PyQty,
+    /// the final bracket's midpoint, which is what the class reports as its answer.
+    #[pyo3(get)]
+    pub boundary_value: PyQty,
+    /// the final bracket's width, at or below the tolerance.
+    #[pyo3(get)]
+    pub bracket_width: PyQty,
+    /// whether the target role was present at the lower bound. The bracket's two ends must disagree on it.
+    #[pyo3(get)]
+    pub target_present_at_lower_bound: bool,
+    /// the scanned pressure of the retained endpoint, the one where the target role is present.
+    #[pyo3(get)]
+    pub target_present_value: PyQty,
+    /// the target role's fraction at the retained endpoint.
+    #[pyo3(get)]
+    pub target_phase_fraction: f64,
+    /// the target phase's NeqSim name: `GAS`, `OIL` or `AQUEOUS`.
+    #[pyo3(get)]
+    pub target_phase: String,
+    /// bisection steps taken.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// flashes taken: the two bracket evaluations plus one per bisection step.
+    #[pyo3(get)]
+    pub flash_evaluations: u32,
+    /// the lower bound's present-role topology in the class's sorted form, e.g. `[AQUEOUS, GAS]`.
+    #[pyo3(get)]
+    pub lower_topology: String,
+    /// the upper bound's present-role topology.
+    #[pyo3(get)]
+    pub upper_topology: String,
+    /// the worst `|z_i - sum_k beta_k x_ik|` at the retained endpoint, held to `1e-7`.
+    #[pyo3(get)]
+    pub max_material_balance_residual: f64,
+    /// the worst `|1 - sum x|` over the roles, raised to `|1 - sum beta|`, held to `1e-10`.
+    #[pyo3(get)]
+    pub max_phase_normalization_residual: f64,
+    /// the summed ionic charge molality of the aqueous role, held to `1e-8` in absolute value.
+    #[pyo3(get)]
+    pub aqueous_charge_molality: PyQty,
+    /// the worst ionic mole fraction outside the aqueous role, held to `1e-30`.
+    #[pyo3(get)]
+    pub max_ion_mole_fraction_outside_aqueous: f64,
+    /// the worst max-minus-min `ln(x phi)` spread over neutral material components across the roles, held to `1e-5`.
+    #[pyo3(get)]
+    pub max_log_fugacity_residual: f64,
+    /// the class's elemental-balance residual in mol; zero on this non-chemical route.
+    #[pyo3(get)]
+    pub max_absolute_element_balance_residual: f64,
+    /// the class's reaction-log residual; zero on this non-chemical route.
+    #[pyo3(get)]
+    pub max_absolute_reaction_log_residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyElectrolytePhaseBoundaryPressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ElectrolytePhaseBoundaryPressureResult(lower_bound={:?}, upper_bound={:?}, boundary_value={:?}, bracket_width={:?}, target_present_at_lower_bound={:?}, target_present_value={:?}, target_phase_fraction={:?}, target_phase={:?}, iterations={:?}, flash_evaluations={:?}, lower_topology={:?}, upper_topology={:?}, max_material_balance_residual={:?}, max_phase_normalization_residual={:?}, aqueous_charge_molality={:?}, max_ion_mole_fraction_outside_aqueous={:?}, max_log_fugacity_residual={:?}, max_absolute_element_balance_residual={:?}, max_absolute_reaction_log_residual={:?}, {} warning(s))",
+            self.lower_bound,
+            self.upper_bound,
+            self.boundary_value,
+            self.bracket_width,
+            self.target_present_at_lower_bound,
+            self.target_present_value,
+            self.target_phase_fraction,
+            self.target_phase,
+            self.iterations,
+            self.flash_evaluations,
+            self.lower_topology,
+            self.upper_topology,
+            self.max_material_balance_residual,
+            self.max_phase_normalization_residual,
+            self.aqueous_charge_molality,
+            self.max_ion_mole_fraction_outside_aqueous,
+            self.max_log_fugacity_residual,
+            self.max_absolute_element_balance_residual,
+            self.max_absolute_reaction_log_residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ElectrolytePhaseBoundaryPressureResult>
+    for PyElectrolytePhaseBoundaryPressureResult
+{
+    fn from(r: &azoth_eos::results::ElectrolytePhaseBoundaryPressureResult) -> Self {
+        Self {
+            lower_bound: PyQty {
+                magnitude_si: r.lower_bound,
+                unit: "Pa".to_string(),
+            },
+            upper_bound: PyQty {
+                magnitude_si: r.upper_bound,
+                unit: "Pa".to_string(),
+            },
+            boundary_value: PyQty {
+                magnitude_si: r.boundary_value,
+                unit: "Pa".to_string(),
+            },
+            bracket_width: PyQty {
+                magnitude_si: r.bracket_width,
+                unit: "Pa".to_string(),
+            },
+            target_present_at_lower_bound: r.target_present_at_lower_bound,
+            target_present_value: PyQty {
+                magnitude_si: r.target_present_value,
+                unit: "Pa".to_string(),
+            },
+            target_phase_fraction: r.target_phase_fraction,
+            target_phase: r.target_phase.clone(),
+            iterations: r.iterations,
+            flash_evaluations: r.flash_evaluations,
+            lower_topology: r.lower_topology.clone(),
+            upper_topology: r.upper_topology.clone(),
+            max_material_balance_residual: r.max_material_balance_residual,
+            max_phase_normalization_residual: r.max_phase_normalization_residual,
+            aqueous_charge_molality: PyQty {
+                magnitude_si: r.aqueous_charge_molality,
+                unit: "mol/kg".to_string(),
+            },
+            max_ion_mole_fraction_outside_aqueous: r.max_ion_mole_fraction_outside_aqueous,
+            max_log_fugacity_residual: r.max_log_fugacity_residual,
+            max_absolute_element_balance_residual: r.max_absolute_element_balance_residual,
+            max_absolute_reaction_log_residual: r.max_absolute_reaction_log_residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.electrolyte_scale_calculator`, transported.
 #[pyclass(
     frozen,

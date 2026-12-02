@@ -2069,6 +2069,46 @@ pub fn electrolyte_cpa_statoil_phase(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Electrolyte phase boundary, bisected on pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, moles, T, target_phase, lower_pressure, upper_pressure, tolerance_pressure, max_iterations))]
+#[pyo3(
+    text_signature = "(components, moles, T, target_phase, lower_pressure, upper_pressure, tolerance_pressure, max_iterations)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn electrolyte_phase_boundary_pressure(
+    py: Python<'_>,
+    components: Vec<String>,
+    moles: Vec<f64>,
+    T: f64,
+    target_phase: &str,
+    lower_pressure: f64,
+    upper_pressure: f64,
+    tolerance_pressure: f64,
+    max_iterations: u32,
+) -> PyResult<crate::transport_gen::PyElectrolytePhaseBoundaryPressureResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    let target_phase_parsed: azoth_eos::electrolyte_phase_boundary_pressure::BoundaryPhase =
+        target_phase
+            .parse()
+            .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::electrolyte_phase_boundary_pressure::electrolyte_phase_boundary_pressure(
+        &components_refs,
+        &moles,
+        kelvins(T),
+        target_phase_parsed,
+        pascals(lower_pressure),
+        pascals(upper_pressure),
+        pascals(tolerance_pressure),
+        max_iterations,
+    )
+    .map(|r| crate::transport_gen::PyElectrolytePhaseBoundaryPressureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Activity-corrected mineral-scale saturation indices from a brine analysis.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

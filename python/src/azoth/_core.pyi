@@ -3506,6 +3506,29 @@ class ElectrolyteCpaStatoilPhaseResult:
     warnings: list[Warning]
 
 @final
+class ElectrolytePhaseBoundaryPressureResult:
+    lower_bound: Qty
+    upper_bound: Qty
+    boundary_value: Qty
+    bracket_width: Qty
+    target_present_at_lower_bound: bool
+    target_present_value: Qty
+    target_phase_fraction: float
+    target_phase: str
+    iterations: int
+    flash_evaluations: int
+    lower_topology: str
+    upper_topology: str
+    max_material_balance_residual: float
+    max_phase_normalization_residual: float
+    aqueous_charge_molality: Qty
+    max_ion_mole_fraction_outside_aqueous: float
+    max_log_fugacity_residual: float
+    max_absolute_element_balance_residual: float
+    max_absolute_reaction_log_residual: float
+    warnings: list[Warning]
+
+@final
 class ElectrolyteScaleCalculatorResult:
     ionic_strength: Qty
     debye_hueckel_a: float
@@ -8810,6 +8833,16 @@ def electrolyte_cpa_statoil_phase(
     x: list[float],
     compressed_phase: str,
 ) -> ElectrolyteCpaStatoilPhaseResult: ...
+def electrolyte_phase_boundary_pressure(
+    components: list[str],
+    moles: list[float],
+    T: float,
+    target_phase: str,
+    lower_pressure: float,
+    upper_pressure: float,
+    tolerance_pressure: float,
+    max_iterations: float,
+) -> ElectrolytePhaseBoundaryPressureResult: ...
 def electrolyte_scale_calculator(
     calcium: float,
     barium: float,

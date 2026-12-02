@@ -240,6 +240,7 @@ Five sections, and the difference between them is the point:
 - [`eos.dew_temperature_der`](./eos/dew_temperature_der.md) — Dew-point temperature, derivative
 - [`eos.effective_diffusion`](./eos/effective_diffusion.md) — Effective diffusion coefficients from a binary matrix
 - [`eos.electrolyte_cpa_statoil_phase`](./eos/electrolyte_cpa_statoil_phase.md) — Phase state of an electrolyte-CPA fluid
+- [`eos.electrolyte_phase_boundary_pressure`](./eos/electrolyte_phase_boundary_pressure.md) — Electrolyte phase boundary, bisected on pressure
 - [`eos.eos_cg_phase`](./eos/eos_cg_phase.md) — EOS-CG phase state
 - [`eos.equilibrium_sound_speed`](./eos/equilibrium_sound_speed.md) — Homogeneous-equilibrium speed of sound
 - [`eos.filippov_conductivity`](./eos/filippov_conductivity.md) — Liquid thermal conductivity from the Filippov mixing rule

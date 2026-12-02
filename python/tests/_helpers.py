@@ -111,6 +111,14 @@ _DIAGNOSTIC_FIELDS: frozenset[str] = frozenset(
         "produced_closure",
         "vapor_closure",
         "max_log_fugacity_residual",
+        # `eos.electrolyte_phase_boundary_pressure`'s three. Each is zero by construction at
+        # the class's retained endpoint - the normalization is the split's own closure, the
+        # charge is the brine's electroneutrality and the leakage is an ion's `1e-50` floor -
+        # so what crosses between two kernels is rounding. The class gates them at `1e-10`,
+        # `1e-8` mol/kg and `1e-30`, and the model's tests hold them there.
+        "max_phase_normalization_residual",
+        "aqueous_charge_molality",
+        "max_ion_mole_fraction_outside_aqueous",
         # The element balance less the inlet's, per element: **zero by conservation**, so what
         # crosses between two kernels is the rounding of the same cancellation - `-1.7e-16`
         # against `2.2e-16` on the singular Gibbs row - and a relative comparison of it divides

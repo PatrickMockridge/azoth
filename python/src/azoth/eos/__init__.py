@@ -118,6 +118,7 @@ from azoth.core.result import (
     DewTemperatureResult,
     EffectiveDiffusionResult,
     ElectrolyteCpaStatoilPhaseResult,
+    ElectrolytePhaseBoundaryPressureResult,
     ElectrolyteScaleCalculatorResult,
     EmulsionViscosityResult,
     EosCgPhaseResult,
@@ -388,6 +389,7 @@ __all__ = [
     "dew_temperature_der",
     "effective_diffusion",
     "electrolyte_cpa_statoil_phase",
+    "electrolyte_phase_boundary_pressure",
     "eos_cg_phase",
     "equilibrium_sound_speed",
     "from_model",
@@ -657,6 +659,7 @@ _CRITICAL_POINT = "eos.critical_point"
 _DEW_PRESSURE = "eos.dew_pressure"
 _DEW_TEMPERATURE = "eos.dew_temperature"
 _DEW_TEMPERATURE_DER = "eos.dew_temperature_der"
+_ELECTROLYTE_PHASE_BOUNDARY_PRESSURE = "eos.electrolyte_phase_boundary_pressure"
 _CAPILLARY_DEW_POINT = "eos.capillary_dew_point"
 _PH_FLASH = "eos.ph_flash"
 _PH_FLASH_SINGLE_COMP = "eos.ph_flash_single_comp"
@@ -6058,6 +6061,43 @@ def electrolyte_cpa_statoil_phase(
     """
     return resolve(_ELECTROLYTE_CPA_STATOIL_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def electrolyte_phase_boundary_pressure(
+    components: Sequence[str],
+    moles: Sequence[float],
+    T: Q,
+    target_phase: str,
+    lower_pressure: Q,
+    upper_pressure: Q,
+    tolerance_pressure: Q,
+    max_iterations: int,
+) -> ElectrolytePhaseBoundaryPressureResult:
+    """The pressure at which a target role appears, bisected on the Pitzer hybrid flash.
+
+    NeqSim's ``ElectrolytePhaseBoundaryFlash``: a caller's bracket, bisected on
+    ``TPflash``, with the target-present endpoint retained and seven diagnostics validated
+    before the answer is returned. A ``SystemPitzer`` reaches ``TPHybridEosGeFlash``, so
+    each evaluation is one :func:`hybrid_eos_ge_flash` call on SRK.
+
+    Raises:
+        InvalidInputError: if the feed, the bracket or the target phase is not a state the
+            class accepts, or the bounds do not bracket the transition.
+        SolverNotConvergedError: if an evaluation fails the flash's acceptance gate, the
+            bracket does not close, or the retained state fails a diagnostic.
+
+    See :func:`azoth.eos.reference.electrolyte_phase_boundary_pressure`.
+    """
+    return resolve(_ELECTROLYTE_PHASE_BOUNDARY_PRESSURE)(  # type: ignore[no-any-return]
+        components=components,
+        moles=moles,
+        T=T,
+        target_phase=target_phase,
+        lower_pressure=lower_pressure,
+        upper_pressure=upper_pressure,
+        tolerance_pressure=tolerance_pressure,
+        max_iterations=max_iterations,
     )
 
 
