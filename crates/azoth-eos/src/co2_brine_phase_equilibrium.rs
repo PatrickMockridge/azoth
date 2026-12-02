@@ -381,6 +381,7 @@ pub(crate) fn solve(
 /// The seed is the class's own: the named solute rich, water poor, ions and the other
 /// molecular solutes at the floor. The first pass overwrites every entry from the weights,
 /// so it fixes the phase the first coefficients are read at and nothing else.
+#[allow(clippy::too_many_arguments)] // the solve's own state, root, seed and floor
 fn normalised_trial(
     mixture: &Mixture,
     reduced: &ReducedParameters,
