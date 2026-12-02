@@ -85,7 +85,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 ## Blocked
 
 - [ ] VHflashQfunc — `VHflashQfunc` — upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. Upstream issue: https://github.com/equinor/neqsim/issues/5464.
-- [ ] Criconden refinements and HC dew pressure — `CricondenBarFlash`, `CricondenThermFlash`, `CricondenbarFlash`, `HCdewPointPressureFlash` — upstream: the direct cricondenbar/cricondentherm refinements return their seed unchanged, saturationops.CricondenbarFlash returns a 46-bar state with T=712 K, and HCdewPointPressureFlash returns its seed plus 0.3 bar (or a negative pressure) while its dispatcher throws. Captures: validation/neqsim/captures/criconden_probe.tsv and phase_envelope_breadth.tsv. Upstream issue: to be filed.
+- [ ] Criconden refinements and HC dew pressure — `CricondenBarFlash`, `CricondenThermFlash`, `CricondenbarFlash`, `HCdewPointPressureFlash` — upstream: the direct cricondenbar/cricondentherm refinements return their seed unchanged, saturationops.CricondenbarFlash returns a 46-bar state with T=712 K, and HCdewPointPressureFlash returns its seed plus 0.3 bar (or a negative pressure) while its dispatcher throws. Captures: validation/neqsim/captures/criconden_probe.tsv and phase_envelope_breadth.tsv. Upstream issues: https://github.com/equinor/neqsim/issues/5465 and https://github.com/equinor/neqsim/issues/5466.
 
 ## Not work
 
