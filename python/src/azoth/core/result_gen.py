@@ -922,6 +922,9 @@ class AmmoniaPhaseResult(_HasWarnings):
     #: the Gibbs energy, `h - T s`
     g: Q
 
+    #: the fugacity coefficient's logarithm, `alpha^r + delta d(alpha^r)/d(delta) - ln Z`
+    ln_phi: float
+
     #: Caveats.
     warnings: tuple[Warning, ...]
 
@@ -1049,6 +1052,61 @@ class BeggsBrillSegmentResult(_HasWarnings):
 
     #: their sum; negative on a downhill segment whose gravity term exceeds friction.
     total_drop: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BnsCharacterizationResult(_HasWarnings):
+    """Result of ``eos.bns_characterization``."""
+
+    CALC_ID: ClassVar[str] = "eos.bns_characterization"
+
+    #: the number of slots: five, or six when helium is present
+    component_count: int
+
+    #: the slot mole fractions; the hydrocarbon is the balance
+    x: tuple[float, ...]
+
+    #: each slot's critical temperature
+    tc: tuple[Q, ...]
+
+    #: each slot's critical pressure
+    pc: tuple[Q, ...]
+
+    #: each slot's molar mass
+    molar_mass: tuple[Q, ...]
+
+    #: each slot's acentric factor; the hydrocarbon keeps the constructor's value
+    acentric_factor: tuple[float, ...]
+
+    #: each slot's attraction Omega; the hydrocarbon keeps the constructor's value
+    omega_a: tuple[float, ...]
+
+    #: each slot's covolume Omega; the hydrocarbon keeps the constructor's value
+    omega_b: tuple[float, ...]
+
+    #: each slot's BNS volume shift; the hydrocarbon keeps the constructor's value
+    volume_shift: tuple[float, ...]
+
+    #: the constant term of each slot's ideal-gas heat capacity
+    cp_a: tuple[Q, ...]
+
+    #: the coefficient of `T`
+    cp_b: tuple[Q, ...]
+
+    #: the coefficient of `T**2`
+    cp_c: tuple[Q, ...]
+
+    #: the coefficient of `T**3`
+    cp_d: tuple[Q, ...]
+
+    #: the coefficient of `T**4`
+    cp_e: tuple[Q, ...]
+
+    #: the hydrocarbon fraction's specific gravity after the non-hydrocarbon contributions are removed, floored at methane's
+    hydrocarbon_sg: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -1728,6 +1786,22 @@ class CspPhaseResult(_HasWarnings):
 
     #: each component's volume scale `h_scale_mix_i`
     component_h_scale: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CubicComponentConstantsResult(_HasWarnings):
+    """Result of ``eos.cubic_component_constants``."""
+
+    CALC_ID: ClassVar[str] = "eos.cubic_component_constants"
+
+    #: the attraction parameter `a`
+    a: Q
+
+    #: the covolume `b`
+    b: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3713,6 +3787,34 @@ class Pr78KappaResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Pr78PhaseResult(_HasWarnings):
+    """Result of ``eos.pr78_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr78_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PrAlphaAbResult(_HasWarnings):
     """Result of ``eos.pr_alpha_ab``."""
 
@@ -3767,6 +3869,34 @@ class PrDaneshAlphaResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PrDaneshPhaseResult(_HasWarnings):
+    """Result of ``eos.pr_danesh_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr_danesh_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity, from the class's own second derivative
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PrDelft1998AlphaResult(_HasWarnings):
     """Result of ``eos.pr_delft1998_alpha``."""
 
@@ -3774,6 +3904,34 @@ class PrDelft1998AlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PrDelft1998PhaseResult(_HasWarnings):
+    """Result of ``eos.pr_delft1998_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr_delft1998_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3815,6 +3973,34 @@ class PrGassem2001AlphaResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PrGassemPhaseResult(_HasWarnings):
+    """Result of ``eos.pr_gassem_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr_gassem_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity, from the class's stub second derivative - not the exact derivative of this alpha
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PrKappaResult(_HasWarnings):
     """Result of ``eos.pr_kappa``."""
 
@@ -3841,6 +4027,34 @@ class PrLeeKeslerAlphaResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PrLeeKeslerPhaseResult(_HasWarnings):
+    """Result of ``eos.pr_lee_kesler_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr_lee_kesler_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PrMassDensityResult(_HasWarnings):
     """Result of ``eos.pr_mass_density``."""
 
@@ -3848,6 +4062,34 @@ class PrMassDensityResult(_HasWarnings):
 
     #: Mass density. Positive whenever `M` and `v` are, which the bounds below ensure.
     rho: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PrMatcopPhaseResult(_HasWarnings):
+    """Result of ``eos.pr_matcop_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr_matcop_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3874,6 +4116,37 @@ class PrPenelouxShiftResult(_HasWarnings):
 
     #: The volume-translation parameter. A property of the substance alone; `v_corr = v - c` where `v` is the untranslated molar volume.
     c: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PrVolcorPhaseResult(_HasWarnings):
+    """Result of ``eos.pr_volcor_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pr_volcor_phase"
+
+    #: the compressibility factor on the translated volume, `P v/(R T)`
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, on the translated volume
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's **translated** molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: the molar mixture translation `c = C/n`, the amount subtracted from the untranslated volume
+    translation: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -4361,6 +4634,34 @@ class RkDepartureResult(_HasWarnings):
 
     #: The departure heat capacity divided by `R`.
     cp_dep_r: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RkPhaseResult(_HasWarnings):
+    """Result of ``eos.rk_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.rk_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -4962,6 +5263,34 @@ class SrkKappaResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SrkMatcopPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_matcop_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_matcop_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SrkPenelouxPhaseResult(_HasWarnings):
     """Result of ``eos.srk_peneloux_phase``."""
 
@@ -5003,6 +5332,75 @@ class SrkPenelouxShiftResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SrkPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SrkSchwartzentruberPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_schwartzentruber_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_schwartzentruber_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SrkSurfaceTensionInfluenceResult(_HasWarnings):
+    """Result of ``eos.srk_surface_tension_influence``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_surface_tension_influence"
+
+    #: the influence parameter in the class's own unit (the class states no dimension)
+    influence_parameter: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SrkTwucoonParamPhaseResult(_HasWarnings):
     """Result of ``eos.srk_twucoon_param_phase``."""
 
@@ -5019,6 +5417,34 @@ class SrkTwucoonParamPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SrkTwuCoonPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_twucoon_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_twucoon_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SrkTwucoonStatoilPhaseResult(_HasWarnings):
     """Result of ``eos.srk_twucoon_statoil_phase``."""
 
@@ -5029,6 +5455,37 @@ class SrkTwucoonStatoilPhaseResult(_HasWarnings):
 
     #: the fugacity coefficients, as logarithms, at the chosen root
     ln_phi: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SrkVolcorPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_volcor_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_volcor_phase"
+
+    #: the compressibility factor on the translated volume, `P v/(R T)`
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, on the translated volume
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's **translated** molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: the molar mixture translation `c = C/n`, the amount subtracted from the untranslated volume
+    translation: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

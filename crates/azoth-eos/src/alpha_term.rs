@@ -286,9 +286,20 @@ impl AlphaTerm for Danesh {
     }
 
     fn psi_t(&self, tr: f64) -> f64 {
+        // **NeqSim's `diffdiffalphaT` uses `mMod` in the first term and `m` in the
+        // second**, so above `Tr = 1` its second derivative is not the derivative of
+        // `alpha`. The residual heat capacity is computed from that expression, so the
+        // port reproduces the inconsistency rather than the algebra: `alpha''_Tr` is
+        // `(mMod**2/(2 Tr) + S m/(2 Tr**1.5))/alpha`. Below the critical the two `m`s
+        // agree and it is the exact derivative.
+        let m = self.kappa;
         let m_mod = self.m_mod(tr);
         let sqrt_tr = tr.sqrt();
-        -m_mod * (1.0 + m_mod) * tr / (2.0 * sqrt_tr * (1.0 + m_mod * (1.0 - sqrt_tr)).powi(2))
+        let s = 1.0 + m_mod * (1.0 - sqrt_tr);
+        let alpha = s * s;
+        let psi = -m_mod * sqrt_tr / s;
+        let d2 = (m_mod * m_mod / (2.0 * tr) + s * m / (2.0 * tr * sqrt_tr)) / alpha;
+        psi + tr * tr * d2 - psi * psi
     }
 }
 
@@ -403,9 +414,20 @@ impl AlphaTerm for Gassem2001 {
     }
 
     fn psi_t(&self, tr: f64) -> f64 {
-        let g = self.g();
-        let tr_g = tr.powf(g);
-        Self::B * tr - g * g * Self::A * tr_g - Self::B * (1.0 + g).powi(2) * tr_g * tr
+        // **NeqSim's `diffdiffalphaT` is a stub**: its own comment says "not implemented
+        // dubble derivative", and it returns the Peng-Robinson Soave second derivative
+        // built from the PR76 `m`, not this alpha's. The residual heat capacity reads
+        // that expression, so it is reproduced here - `alpha''_Tr` is
+        // `(m**2/(2 Tr) + S m/(2 Tr**1.5))/alpha`, the Soave form - and the spec says
+        // the second derivative is the class's stub.
+        let omega = self.omega;
+        let m = 0.37464 + 1.54226 * omega - 0.26992 * omega * omega;
+        let sqrt_tr = tr.sqrt();
+        let s = 1.0 + m * (1.0 - sqrt_tr);
+        let alpha = self.alpha(tr);
+        let psi = self.psi(tr);
+        let d2 = (m * m / (2.0 * tr) + s * m / (2.0 * tr * sqrt_tr)) / alpha;
+        psi + tr * tr * d2 - psi * psi
     }
 }
 

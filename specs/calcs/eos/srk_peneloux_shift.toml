@@ -13,8 +13,8 @@ doi = "10.1016/0378-3812(82)80002-2"
 
 [source.neqsim]
 class = "ComponentSrkvolcor"
-members = ["ComponentSrkvolcor.getVolumeCorrection"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+members = ["ComponentSrkvolcor.getVolumeCorrection", "ComponentSrk.getVolumeCorrection"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
 
 [inputs]
 [inputs.omega]

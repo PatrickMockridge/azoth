@@ -1,0 +1,35 @@
+model = "eos.pr_matcop_phase"
+[[cases]]
+id = "ternary_gas_300k_50bar"
+tolerance = 1e-09
+source = "`SystemPrMathiasCopeman` at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/cubic_selector_probe.tsv`."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7704060616694813
+ln_phi = [-0.07264082527273655, -0.40986302400950725, -0.9584972992723751]
+h_res = -1919.9042608526943
+s_res = -4.498405234820019
+cp_res = 15.461548509080414
+molar_volume = 0.00038433072008166997
+[[cases]]
+id = "water_300k_1bar"
+tolerance = 1e-09
+source = "Pure water at 300 K and 1 bar, forced liquid, from the same capture: the class's water override replaces the table triple with `0.9125673511881881, -0.28722436397952344, 0.23952676305837425`."
+[cases.inputs]
+components = ["water"]
+T = 300.0
+P = 100000.0
+x = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.000853087854308099
+ln_phi = [-3.3423484607461322]
+h_res = -43963.14178549469
+s_res = -118.75397634978196
+cp_res = 40.83958138058443
+molar_volume = 2.1278899897845035e-05

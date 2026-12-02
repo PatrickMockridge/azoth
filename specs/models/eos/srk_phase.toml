@@ -1,0 +1,85 @@
+id = "eos.srk_phase"
+name = "Soave-Redlich-Kwong phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemSrkEos`: `attractiveTermNumber = 0`, which `ComponentEos.selectAttractiveTerm` turns into `AttractiveTermSrk` on every component, and `PhaseSrkEos`.",
+    "no flash and no stability test: the root is the caller's `compressed_phase`, chosen by ordering - the smallest admissible root for the liquid, the largest for the vapour - and `x` is the phase's composition, checked rather than renormalised.",
+    "the caloric outputs are the cubic's departure functions at that root. The residual heat capacity reads `diffdiffalphaT`, which for Soave's alpha is its own second derivative.",
+    "the class's TBP model (`PedersenSRK`), its solid and hydrate phase slots and its clone are not part of this calculation; the components are already-resolved databank substances.",
+]
+references = [
+    "Soave, G. (1972). \"Equilibrium constants from a modified Redlich-Kwong equation of state.\" Chemical Engineering Science 27(6), 1197-1203. DOI 10.1016/0009-2509(72)80096-4.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemSrkEos`, `ComponentSrk`, `AttractiveTermSrk` and `PhaseSrkEos` are the port source.",
+    "`validation/neqsim/captures/cubic_selector_probe.tsv` - the installed term, the alpha on a reduced-temperature grid and the gas and liquid states at 300 K/50 bar and 250 K/50 bar.",
+]
+[source]
+standard = "NeqSim master `SystemSrkEos`"
+edition = "SRK with `attractiveTermNumber = 0`, the classic `KIJSRK` matrix and `PhaseSrkEos`."
+
+[source.neqsim]
+class = "SystemSrkEos"
+members = ["SystemSrkEos", "ComponentSrk.calca", "ComponentSrk.calcb"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemSrkEos"
+
+[implementations]
+python = "azoth.eos.srk_phase"
+rust = "azoth_eos::srk_phase"

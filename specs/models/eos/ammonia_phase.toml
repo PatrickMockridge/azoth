@@ -6,10 +6,14 @@ assumptions = [
     "the density solve is Newton's method from the ideal-gas guess, so it finds the gas-like root; the dense (liquid) root is not selected.",
     "every property follows from the Helmholtz derivatives, so the property set is a rearrangement of one derivative evaluation.",
     "the Gibbs energy is the physical `g = h - T s`. NeqSim's `Ammonia2023.properties()` computes `g/(RT) = 1 + alpha0 + alpha_r + delta*dalpha_r/ddelta`, which is that value, and `PhaseAmmoniaEos.getGibbsEnergy` returns it times the mole number; there is no extra internal-energy term.",
+    "`ln_phi` is `ComponentAmmoniaEos.dFdN - ln Z`, with `dFdN = alpha^r + delta d(alpha^r)/d(delta)`. The component's `calca`/`calcb` are zero and its `diffaT`/`diffdiffaT` return one, so the fugacity is the whole of its arithmetic.",
+    "`SystemAmmoniaEos`'s PFCT viscosity/conductivity selection, its ammonia-only guard (structural here: the model has no component input) and `ComponentAmmoniaEos.logfugcoefdP/dT/dN` are out of scope.",
+    "**`ln_phi` is pinned in its own case at `1e-6`.** The class's own density solve reproduces it to `6e-8` absolute, outside a `1e-9` relative case on a value near `-0.1`; the other cases carry no `ln_phi`, and the two kernels agree to `1e-12`.",
 ]
 references = [
     "Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020). \"Thermodynamic Properties of Ammonia.\" Journal of Physical and Chemical Reference Data.",
-    "NeqSim master, `thermo/phase/PhaseAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `thermo/phase/PhaseAmmoniaEos.java`, `thermo/component/ComponentAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "`validation/neqsim/captures/cubic_component_probe.tsv` - the component's `calca`/`calcb`/`fugcoef` and the four case states' `ln_phi`.",
 ]
 [source]
 standard = "Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020)"
@@ -17,8 +21,20 @@ edition = "The multiparameter Helmholtz equation for ammonia, evaluated in the r
 
 [source.neqsim]
 class = "PhaseAmmoniaEos"
-members = ["PhaseAmmoniaEos.init", "PhaseAmmoniaEos.getGibbsEnergy", "Ammonia2023.properties", "Ammonia2023.solveDensity"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+members = [
+    "PhaseAmmoniaEos.init",
+    "PhaseAmmoniaEos.getGibbsEnergy",
+    "Ammonia2023.properties",
+    "Ammonia2023.solveDensity",
+    "SystemAmmoniaEos",
+    "SystemAmmoniaEos.addComponent",
+    "ComponentAmmoniaEos.calca",
+    "ComponentAmmoniaEos.calcb",
+    "ComponentAmmoniaEos.getVolumeCorrection",
+    "ComponentAmmoniaEos.dFdN",
+    "ComponentAmmoniaEos.fugcoef",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
 
 [algorithm]
 scheme = "newton_density_solve"
@@ -55,6 +71,9 @@ description = "the isobaric heat capacity"
 [outputs.g]
 unit = "J/mol"
 description = "the Gibbs energy, `h - T s`"
+[outputs.ln_phi]
+unit = "dimensionless"
+description = "the fugacity coefficient's logarithm, `alpha^r + delta d(alpha^r)/d(delta) - ln Z`"
 [[valid_range]]
 quantity = "T"
 min = 0

@@ -3079,6 +3079,7 @@ class AmmoniaPhaseResult:
     cv: Qty
     cp: Qty
     g: Qty
+    ln_phi: float
     warnings: list[Warning]
 
 @final
@@ -3125,6 +3126,25 @@ class BeggsBrillSegmentResult:
     hydrostatic_drop: Qty
     friction_drop: Qty
     total_drop: Qty
+    warnings: list[Warning]
+
+@final
+class BnsCharacterizationResult:
+    component_count: int
+    x: list[float]
+    tc: list[Qty]
+    pc: list[Qty]
+    molar_mass: list[Qty]
+    acentric_factor: list[float]
+    omega_a: list[float]
+    omega_b: list[float]
+    volume_shift: list[float]
+    cp_a: list[Qty]
+    cp_b: list[Qty]
+    cp_c: list[Qty]
+    cp_d: list[Qty]
+    cp_e: list[Qty]
+    hydrocarbon_sg: float
     warnings: list[Warning]
 
 @final
@@ -3372,6 +3392,12 @@ class CspPhaseResult:
     reference_molar_volume: Qty
     component_f_scale: list[float]
     component_h_scale: list[float]
+    warnings: list[Warning]
+
+@final
+class CubicComponentConstantsResult:
+    a: Qty
+    b: Qty
     warnings: list[Warning]
 
 @final
@@ -4090,6 +4116,16 @@ class Pr78KappaResult:
     warnings: list[Warning]
 
 @final
+class Pr78PhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class PrAlphaAbResult:
     alpha: float
     a_reduced: float
@@ -4110,8 +4146,28 @@ class PrDaneshAlphaResult:
     warnings: list[Warning]
 
 @final
+class PrDaneshPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class PrDelft1998AlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class PrDelft1998PhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
     warnings: list[Warning]
 
 @final
@@ -4128,6 +4184,16 @@ class PrGassem2001AlphaResult:
     warnings: list[Warning]
 
 @final
+class PrGassemPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class PrKappaResult:
     kappa: float
     warnings: list[Warning]
@@ -4138,8 +4204,28 @@ class PrLeeKeslerAlphaResult:
     warnings: list[Warning]
 
 @final
+class PrLeeKeslerPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class PrMassDensityResult:
     rho: Qty
+    warnings: list[Warning]
+
+@final
+class PrMatcopPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
     warnings: list[Warning]
 
 @final
@@ -4150,6 +4236,17 @@ class PrMolarVolumeResult:
 @final
 class PrPenelouxShiftResult:
     c: Qty
+    warnings: list[Warning]
+
+@final
+class PrVolcorPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    translation: Qty
     warnings: list[Warning]
 
 @final
@@ -4323,6 +4420,16 @@ class RkDepartureResult:
     h_dep_rt: float
     s_dep_r: float
     cp_dep_r: float
+    warnings: list[Warning]
+
+@final
+class RkPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
     warnings: list[Warning]
 
 @final
@@ -4541,6 +4648,16 @@ class SrkKappaResult:
     warnings: list[Warning]
 
 @final
+class SrkMatcopPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class SrkPenelouxPhaseResult:
     z_factor: float
     ln_phi: list[float]
@@ -4556,15 +4673,61 @@ class SrkPenelouxShiftResult:
     warnings: list[Warning]
 
 @final
+class SrkPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
+class SrkSchwartzentruberPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
+class SrkSurfaceTensionInfluenceResult:
+    influence_parameter: float
+    warnings: list[Warning]
+
+@final
 class SrkTwucoonParamPhaseResult:
     z_factor: float
     ln_phi: list[float]
     warnings: list[Warning]
 
 @final
+class SrkTwuCoonPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class SrkTwucoonStatoilPhaseResult:
     z_factor: float
     ln_phi: list[float]
+    warnings: list[Warning]
+
+@final
+class SrkVolcorPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    translation: Qty
     warnings: list[Warning]
 
 @final
@@ -8237,6 +8400,15 @@ def beggs_brill_segment(
     elevation: float,
     roughness: float,
 ) -> BeggsBrillSegmentResult: ...
+def bns_characterization(
+    sg: float,
+    y_co2: float,
+    y_h2s: float,
+    y_n2: float,
+    y_h2: float,
+    y_he: float,
+    associated_gas: str,
+) -> BnsCharacterizationResult: ...
 def bns_phase(
     tc: list[float],
     pc: list[float],
@@ -8449,6 +8621,11 @@ def csp_phase(
     x: list[float],
     compressed_phase: str,
 ) -> CspPhaseResult: ...
+def cubic_component_constants(
+    tc: float,
+    pc: float,
+    cubic: str,
+) -> CubicComponentConstantsResult: ...
 def de_waard_milliams_corrosion(
     temperature: float,
     co2_partial_pressure: float,
@@ -9213,6 +9390,13 @@ def pitzer_scale_activity(
     anion: str,
 ) -> PitzerScaleActivityResult: ...
 def pr78_kappa(omega: float) -> Pr78KappaResult: ...
+def pr78_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> Pr78PhaseResult: ...
 def pr_alpha_ab(kappa: float, Tr: float, Pr: float) -> PrAlphaAbResult: ...
 def pr_cpa_phase(
     components: list[str],
@@ -9222,7 +9406,21 @@ def pr_cpa_phase(
     compressed_phase: str,
 ) -> PrCpaPhaseResult: ...
 def pr_danesh_alpha(omega: float, Tr: float) -> PrDaneshAlphaResult: ...
+def pr_danesh_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PrDaneshPhaseResult: ...
 def pr_delft1998_alpha(omega: float, Tr: float) -> PrDelft1998AlphaResult: ...
+def pr_delft1998_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PrDelft1998PhaseResult: ...
 def pr_departure(
     a_reduced: float,
     b_reduced: float,
@@ -9231,9 +9429,30 @@ def pr_departure(
     Tr: float,
 ) -> PrDepartureResult: ...
 def pr_gassem2001_alpha(omega: float, Tr: float) -> PrGassem2001AlphaResult: ...
+def pr_gassem_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PrGassemPhaseResult: ...
 def pr_kappa(omega: float) -> PrKappaResult: ...
 def pr_lee_kesler_alpha(omega: float, Tr: float) -> PrLeeKeslerAlphaResult: ...
+def pr_lee_kesler_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PrLeeKeslerPhaseResult: ...
 def pr_mass_density(M: float, v: float) -> PrMassDensityResult: ...
+def pr_matcop_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PrMatcopPhaseResult: ...
 def pr_molar_volume(z: float, T: float, P: float) -> PrMolarVolumeResult: ...
 def pr_peneloux_shift(
     omega: float,
@@ -9241,6 +9460,13 @@ def pr_peneloux_shift(
     Pc: float,
     z_ra: float | None = None,
 ) -> PrPenelouxShiftResult: ...
+def pr_volcor_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> PrVolcorPhaseResult: ...
 def pr_z_factor(a_reduced: float, b_reduced: float) -> PrZFactorResult: ...
 def production_chemical_scale_scenario(
     calcium: float,
@@ -9393,6 +9619,13 @@ def rackett_molar_volume(
 ) -> RackettMolarVolumeResult: ...
 def rk_alpha_ab(Tr: float, Pr: float) -> RkAlphaAbResult: ...
 def rk_departure(a_reduced: float, b_reduced: float, z: float) -> RkDepartureResult: ...
+def rk_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> RkPhaseResult: ...
 def saft_vr_mie_phase(
     components: list[str],
     T: float,
@@ -9563,6 +9796,13 @@ def srk_departure(
     Tr: float,
 ) -> SrkDepartureResult: ...
 def srk_kappa(omega: float) -> SrkKappaResult: ...
+def srk_matcop_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkMatcopPhaseResult: ...
 def srk_peneloux_phase(
     components: list[str],
     T: float,
@@ -9576,6 +9816,27 @@ def srk_peneloux_shift(
     Pc: float,
     z_ra: float | None = None,
 ) -> SrkPenelouxShiftResult: ...
+def srk_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkPhaseResult: ...
+def srk_schwartzentruber_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkSchwartzentruberPhaseResult: ...
+def srk_surface_tension_influence(
+    tc: float,
+    pc: float,
+    omega: float,
+    T: float,
+    component_role: str,
+) -> SrkSurfaceTensionInfluenceResult: ...
 def srk_twucoon_param_phase(
     components: list[str],
     T: float,
@@ -9583,6 +9844,13 @@ def srk_twucoon_param_phase(
     x: list[float],
     compressed_phase: str,
 ) -> SrkTwucoonParamPhaseResult: ...
+def srk_twucoon_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkTwuCoonPhaseResult: ...
 def srk_twucoon_statoil_phase(
     components: list[str],
     T: float,
@@ -9590,6 +9858,13 @@ def srk_twucoon_statoil_phase(
     x: list[float],
     compressed_phase: str,
 ) -> SrkTwucoonStatoilPhaseResult: ...
+def srk_volcor_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> SrkVolcorPhaseResult: ...
 def srk_z_factor(a_reduced: float, b_reduced: float) -> SrkZFactorResult: ...
 def stability_test(
     Tc: list[float],

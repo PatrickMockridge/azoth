@@ -1,0 +1,35 @@
+model = "eos.pr_gassem_phase"
+[[cases]]
+id = "ternary_gas_300k_50bar"
+tolerance = 1e-09
+source = "`SystemPrGassemEos` at 300 K and 50 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/cubic_selector_probe.tsv`."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7719658171056648
+ln_phi = [-0.07148857341705049, -0.40919294284979274, -0.9548764868433016]
+h_res = -1923.9074339750928
+s_res = -4.522580176949192
+cp_res = 15.484674762236144
+molar_volume = 0.00038510883172923496
+[[cases]]
+id = "ternary_liquid_250k_50bar"
+tolerance = 1e-09
+source = "The same fluid and rule, forced liquid at 250 K and 50 bar, from the same capture; `cp_res` is the class's stub second derivative."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 250.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.44540589402906755
+ln_phi = [-0.04780325631855555, -0.8888188173834576, -2.2507864165545417]
+h_res = -3892.1719557183183
+s_res = -11.941049059087149
+cp_res = 174.2268186500208
+molar_volume = 0.00018516552125106496

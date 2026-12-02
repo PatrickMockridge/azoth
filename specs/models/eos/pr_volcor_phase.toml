@@ -1,0 +1,90 @@
+id = "eos.pr_volcor_phase"
+name = "Peng-Robinson volume-translated phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `PhasePrEosvolcor`, the phase `SystemPrEosvolcor` builds: Peng-Robinson with the Pénéloux volume translation carried in the phase state rather than applied after it.",
+    "**the translation is on the volume, not folded into the covolume.** The class writes the base cubic in `u = v + C/n`, with `C = sum_i sum_j n_i n_j c_ij / n`, `c_ij = (c_i + c_j)/2` and `c_i` from `ComponentPRvolcor.getVolumeCorrection`; the covolume `B` is unshifted.",
+    "**on the databank path `Ci = c_i`, `Cij = 0`, `CT = CTT = 0`**, so the state is the base cubic's, translated by `c_mix`: `v = v_base - c_mix`, `Z = Z_base - P c_mix/(R T)`, `ln phi_i = ln phi_i,base - P c_i/(R T)`, `h_res = h_res,base - P c_mix`, `s_res`/`cp_res` unchanged. The probe prints both.",
+    "the class's `molarVolume` solves the **untranslated** cubic analytically and subtracts `C/n`; a non-finite or non-positive result is refused. A translated liquid root may lie below `B/n`. `SystemPrEosvolcor` calls `useVolumeCorrection(false)` on the system and every phase.",
+    "`ComponentPRvolcor.calculatePenelouxShift`'s second expression is private dead code. `eos.pr_peneloux_shift` uses the exact molar gas constant where the class uses `8.3144621` - a `1.2e-8` relative difference on `c` - so the case tolerance is `1e-7`.",
+    "no flash and no stability test: the root is the caller's `compressed_phase`. The class's `calcB` computes `C` before the base volume, so there is no stale-cache window.",
+]
+references = [
+    "Péneloux, A.; Rauzy, E.; Fréze, R. (1982). \"A consistent correction for Redlich-Kwong-Soave volumes.\" Fluid Phase Equilibria 8(1), 7-23. DOI 10.1016/0378-3812(82)80002-2.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `PhasePrEosvolcor`, `SystemPrEosvolcor` and `ComponentPRvolcor` are the port source.",
+    "`validation/neqsim/captures/volcor_phase_probe.tsv` - the class's derivative surface, the negative PR translations, the init sequence, and the untranslated base state beside it.",
+]
+[source]
+standard = "NeqSim master `PhasePrEosvolcor`"
+edition = "PR with the translated volume `u = v + C/n`, the classic `KIJPR` matrix and `SystemPrEosvolcor`'s volume-correction-off system."
+
+[source.neqsim]
+class = "PhasePrEosvolcor"
+members = ["PhasePrEosvolcor", "SystemPrEosvolcor"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor on the translated volume, `P v/(R T)`"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, on the translated volume"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's **translated** molar volume, `Z R T / P`"
+[outputs.translation]
+unit = "m**3/mol"
+description = "the molar mixture translation `c = C/n`, the amount subtracted from the untranslated volume"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PhasePrEosvolcor"
+
+[implementations]
+python = "azoth.eos.pr_volcor_phase"
+rust = "azoth_eos::pr_volcor_phase"

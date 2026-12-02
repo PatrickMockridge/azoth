@@ -53,6 +53,7 @@ not an equation, and both implementations read it from here.
 
 ## Assumptions
 
+- `SystemBWRSEos`'s `TBPfractionCoefs` field is assigned and never read, its `attractiveTermNumber` is unused by BWRS, and the solid/hydrate slots and clone are out of scope.
 - a component's MBWR-32 coefficients (`a0`..`a31`, `rhoc`) come from the databank (`data/components/mbwr32.csv`, from NeqSim's `MBWR32param.csv`). Only methane and ethane have them; any other name is refused rather than given an estimated density.
 - the equation of state is the 32-term modified Benedict-Webb-Rubin equation of Younglove and Ely, as NeqSim's `ComponentBWRS` carries it, in the coefficients' native mol/L, MPa convention.
 - the density solve is Newton's method from the ideal-gas guess, so it finds the gas-like root; there is no liquid-root selection or stability check.

@@ -1,0 +1,74 @@
+id = "eos.cubic_component_constants"
+name = "Redlich-Kwong and Soave-Redlich-Kwong attraction and covolume"
+summary = "The dimensional `a` and `b` of Redlich-Kwong's original constants, the same pair Soave-Redlich-Kwong uses. Use it when a cubic component's attraction and covolume are needed from critical constants alone."
+equation = "a = 1/(9*(2**(1/3) - 1))*R**2*Tc**2/Pc,  b = (2**(1/3) - 1)/3*R*Tc/Pc"
+latex = '''a = \frac{1}{9\left(\sqrt[3]{2}-1\right)}\frac{R^2T_c^2}{P_c},\qquad b = \frac{\sqrt[3]{2}-1}{3}\frac{R\,T_c}{P_c}'''
+assumptions = ["the two cubic classes share this Omega pair; the difference between `ComponentSrk` and `ComponentRK` is the alpha, not `a` or `b`.\n", "the class's `omegaAOverride` setter is a caller-set field, not a table value; the databank path and every state this port carries use the constants.\n"]
+notes = ["`ComponentSrk.calca` computes `Math.pow(2.0, 1.0/3.0)` where `ComponentRK.calca` does the same; the two expressions are identical. The result is in NeqSim's SI units, `Pa*m**6/mol**2` and `m**3/mol`.\n", "the molar gas constant is the exact 2019 SI value, as every cubic in this library uses it; NeqSim's `ThermodynamicConstantsInterface.R` is `8.3144621`, a `1.2e-8` relative difference that is below the case tolerance of the class's own numbers.\n"]
+references = ["Redlich, O.; Kwong, J. N. S. (1949). \\\"On the thermodynamics of solutions. V. An equation of state. Fugacities of gaseous solutions.\\\" Chemical Reviews 44(1), 233-244. DOI 10.1021/cr60137a013.", "Soave, G. (1972). \\\"Equilibrium constants from a modified Redlich-Kwong equation of state.\\\" Chemical Engineering Science 27(6), 1197-1203. DOI 10.1016/0009-2509(72)80096-4."]
+[source]
+standard = "Redlich-Kwong (1949); Soave (1972)"
+[source.neqsim]
+class = "ComponentSrk"
+members = ["ComponentSrk.calca", "ComponentSrk.calcb", "ComponentRK.calca", "ComponentRK.calcb"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.tc]
+unit = "K"
+description = "the component's critical temperature"
+[inputs.pc]
+unit = "Pa"
+description = "the component's critical pressure"
+[inputs.cubic]
+type = "enum"
+values = ["srk", "rk"]
+description = "which class states the constants wanted; the pair is the same"
+[outputs]
+[outputs.a]
+unit = "Pa*m**6/mol**2"
+description = "the attraction parameter `a`"
+[outputs.b]
+unit = "m**3/mol"
+description = "the covolume `b`"
+[[valid_range]]
+quantity = "tc"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a critical temperature; zero and below are not substances"
+[[valid_range]]
+quantity = "pc"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a critical pressure; zero and below are not substances"
+[worked_example]
+source = "derived from the equation above"
+derivation = "methane, Tc = 190.56 K and Pc = 4.599e6 Pa, with `R = 8.3144621`:\n\n  2**(1/3) - 1 = 0.2599210498948732\n  a = 1/(9*0.2599210498948732)*8.3144621**2*190.56**2/4.599e6 = 0.23333744208000864\n  b = 0.2599210498948732/3*8.3144621*190.56/4.599e6 = 2.9848512326409168e-05\n"
+tolerance = 1e-09
+[worked_example.inputs]
+tc = 190.56
+pc = 4599000.0
+cubic = "srk"
+[worked_example.expected]
+a = 0.23333744208000864
+b = 2.9848512326409168e-05
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ComponentSrk.calca/calcb and ComponentRK.calca/calcb"
+
+[implementations]
+python = "azoth.eos.cubic_component_constants"
+rust = "azoth_eos::cubic_component_constants"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

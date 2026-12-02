@@ -7,7 +7,7 @@
 
 use azoth_core::units::{
     DiffusionCoefficient, DynamicViscosity, HeatTransfer, Length, Mass, MassDensity, MassRate,
-    Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity, MolarVolume, Pressure,
+    Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity, MolarMass, MolarVolume, Pressure,
     SpecificHeatCapacity, SurfaceTension, TemperatureInterval, ThermalConductivity,
     ThermodynamicTemperature, Time, Velocity,
 };
@@ -74,14 +74,17 @@ pub struct AmmoniaPhaseResult {
     pub cp: MolarHeatCapacity,
     /// The Gibbs energy.
     pub g: MolarEnergy,
+    /// The fugacity coefficient's logarithm.
+    pub ln_phi: f64,
     /// Caveats.
     pub warnings: Vec<Warning>,
 }
 
 impl CalcResult for AmmoniaPhaseResult {
     const CALC_ID: &'static str = "eos.ammonia_phase";
-    const FIELDS: &'static [&'static str] =
-        &["z_factor", "u", "h", "s", "cv", "cp", "g", "warnings"];
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor", "u", "h", "s", "cv", "cp", "g", "ln_phi", "warnings",
+    ];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings
@@ -3086,6 +3089,208 @@ impl CalcResult for PvFlashResult {
         "z_vapour",
         "iterations",
         "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// The eleven `System*` selector phases share this shape: a cubic state at one root.
+macro_rules! selector_phase_result {
+    ($name:ident, $id:literal) => {
+        #[derive(Debug, Clone, PartialEq)]
+        pub struct $name {
+            /// The compressibility factor at the chosen root.
+            pub z_factor: f64,
+            /// The fugacity coefficients, as logarithms, one per component.
+            pub ln_phi: Vec<f64>,
+            /// The residual enthalpy, real minus ideal gas at the same state.
+            pub h_res: MolarEnergy,
+            /// The residual entropy.
+            pub s_res: MolarHeatCapacity,
+            /// The residual isobaric heat capacity.
+            pub cp_res: MolarHeatCapacity,
+            /// The phase's molar volume.
+            pub molar_volume: MolarVolume,
+            /// Caveats.
+            pub warnings: Vec<Warning>,
+        }
+
+        impl CalcResult for $name {
+            const CALC_ID: &'static str = $id;
+            const FIELDS: &'static [&'static str] = &[
+                "z_factor",
+                "ln_phi",
+                "h_res",
+                "s_res",
+                "cp_res",
+                "molar_volume",
+                "warnings",
+            ];
+
+            fn warnings(&self) -> &[Warning] {
+                &self.warnings
+            }
+        }
+    };
+}
+
+selector_phase_result!(SrkPhaseResult, "eos.srk_phase");
+selector_phase_result!(Pr78PhaseResult, "eos.pr78_phase");
+selector_phase_result!(PrDelft1998PhaseResult, "eos.pr_delft1998_phase");
+selector_phase_result!(PrGassemPhaseResult, "eos.pr_gassem_phase");
+selector_phase_result!(PrDaneshPhaseResult, "eos.pr_danesh_phase");
+selector_phase_result!(PrMatcopPhaseResult, "eos.pr_matcop_phase");
+selector_phase_result!(PrLeeKeslerPhaseResult, "eos.pr_lee_kesler_phase");
+selector_phase_result!(SrkMatcopPhaseResult, "eos.srk_matcop_phase");
+selector_phase_result!(
+    SrkSchwartzentruberPhaseResult,
+    "eos.srk_schwartzentruber_phase"
+);
+selector_phase_result!(SrkTwuCoonPhaseResult, "eos.srk_twucoon_phase");
+selector_phase_result!(RkPhaseResult, "eos.rk_phase");
+
+/// The two volume-translated phases add the molar mixture translation to the same shape.
+macro_rules! volcor_phase_result {
+    ($name:ident, $id:literal) => {
+        #[derive(Debug, Clone, PartialEq)]
+        pub struct $name {
+            /// The compressibility factor on the translated volume.
+            pub z_factor: f64,
+            /// The fugacity coefficients, as logarithms, on the translated volume.
+            pub ln_phi: Vec<f64>,
+            /// The residual enthalpy.
+            pub h_res: MolarEnergy,
+            /// The residual entropy.
+            pub s_res: MolarHeatCapacity,
+            /// The residual isobaric heat capacity.
+            pub cp_res: MolarHeatCapacity,
+            /// The translated molar volume, `Z R T / P`.
+            pub molar_volume: MolarVolume,
+            /// The molar mixture translation `c = C/n`.
+            pub translation: MolarVolume,
+            /// Caveats.
+            pub warnings: Vec<Warning>,
+        }
+
+        impl CalcResult for $name {
+            const CALC_ID: &'static str = $id;
+            const FIELDS: &'static [&'static str] = &[
+                "z_factor",
+                "ln_phi",
+                "h_res",
+                "s_res",
+                "cp_res",
+                "molar_volume",
+                "translation",
+                "warnings",
+            ];
+
+            fn warnings(&self) -> &[Warning] {
+                &self.warnings
+            }
+        }
+    };
+}
+
+volcor_phase_result!(SrkVolcorPhaseResult, "eos.srk_volcor_phase");
+volcor_phase_result!(PrVolcorPhaseResult, "eos.pr_volcor_phase");
+
+/// Result of `eos.cubic_component_constants`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CubicComponentConstantsResult {
+    /// The attraction parameter `a`, in `Pa*m**6/mol**2`.
+    pub a: f64,
+    /// The covolume `b`.
+    pub b: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CubicComponentConstantsResult {
+    const CALC_ID: &'static str = "eos.cubic_component_constants";
+    const FIELDS: &'static [&'static str] = &["a", "b", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.srk_surface_tension_influence`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SrkSurfaceTensionInfluenceResult {
+    /// The influence parameter in NeqSim's own unit.
+    pub influence_parameter: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SrkSurfaceTensionInfluenceResult {
+    const CALC_ID: &'static str = "eos.srk_surface_tension_influence";
+    const FIELDS: &'static [&'static str] = &["influence_parameter", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.bns_characterization`: the six slots in the class's fixed order.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BnsCharacterizationResult {
+    /// The number of slots: five, or six when helium is present.
+    pub component_count: u32,
+    /// The slot mole fractions; the hydrocarbon is the balance.
+    pub x: Vec<f64>,
+    /// Each slot's critical temperature.
+    pub tc: Vec<ThermodynamicTemperature>,
+    /// Each slot's critical pressure.
+    pub pc: Vec<Pressure>,
+    /// Each slot's molar mass.
+    pub molar_mass: Vec<MolarMass>,
+    /// Each slot's acentric factor; the hydrocarbon keeps the constructor's value.
+    pub acentric_factor: Vec<f64>,
+    /// Each slot's attraction Omega.
+    pub omega_a: Vec<f64>,
+    /// Each slot's covolume Omega.
+    pub omega_b: Vec<f64>,
+    /// Each slot's BNS volume shift.
+    pub volume_shift: Vec<f64>,
+    /// The constant term of each slot's ideal-gas heat capacity, J/(mol K).
+    pub cp_a: Vec<f64>,
+    /// The coefficient of `T`, J/(mol K**2).
+    pub cp_b: Vec<f64>,
+    /// The coefficient of `T**2`, J/(mol K**3).
+    pub cp_c: Vec<f64>,
+    /// The coefficient of `T**3`, J/(mol K**4).
+    pub cp_d: Vec<f64>,
+    /// The coefficient of `T**4`, J/(mol K**5).
+    pub cp_e: Vec<f64>,
+    /// The hydrocarbon fraction's specific gravity.
+    pub hydrocarbon_sg: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BnsCharacterizationResult {
+    const CALC_ID: &'static str = "eos.bns_characterization";
+    const FIELDS: &'static [&'static str] = &[
+        "component_count",
+        "x",
+        "tc",
+        "pc",
+        "molar_mass",
+        "acentric_factor",
+        "omega_a",
+        "omega_b",
+        "volume_shift",
+        "cp_a",
+        "cp_b",
+        "cp_c",
+        "cp_d",
+        "cp_e",
+        "hydrocarbon_sg",
         "warnings",
     ];
 

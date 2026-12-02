@@ -34,6 +34,7 @@
 //!   - specs/models/eos/argon_solid_phase.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
+//!   - specs/models/eos/bns_characterization.toml
 //!   - specs/models/eos/bns_phase.toml
 //!   - specs/calcs/eos/brine_mass_fraction.toml
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
@@ -65,6 +66,7 @@
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
+//!   - specs/calcs/eos/cubic_component_constants.toml
 //!   - specs/calcs/eos/de_waard_milliams_corrosion.toml
 //!   - specs/models/eos/desmukh_mather_phase.toml
 //!   - specs/models/eos/dew_pressure.toml
@@ -148,17 +150,24 @@
 //!   - specs/models/eos/pitzer_phase.toml
 //!   - specs/calcs/eos/pitzer_scale_activity.toml
 //!   - specs/calcs/eos/pr78_kappa.toml
+//!   - specs/models/eos/pr78_phase.toml
 //!   - specs/calcs/eos/pr_alpha_ab.toml
 //!   - specs/models/eos/pr_cpa_phase.toml
 //!   - specs/calcs/eos/pr_danesh_alpha.toml
+//!   - specs/models/eos/pr_danesh_phase.toml
 //!   - specs/calcs/eos/pr_delft1998_alpha.toml
+//!   - specs/models/eos/pr_delft1998_phase.toml
 //!   - specs/calcs/eos/pr_departure.toml
 //!   - specs/calcs/eos/pr_gassem2001_alpha.toml
+//!   - specs/models/eos/pr_gassem_phase.toml
 //!   - specs/calcs/eos/pr_kappa.toml
 //!   - specs/calcs/eos/pr_lee_kesler_alpha.toml
+//!   - specs/models/eos/pr_lee_kesler_phase.toml
 //!   - specs/calcs/eos/pr_mass_density.toml
+//!   - specs/models/eos/pr_matcop_phase.toml
 //!   - specs/calcs/eos/pr_molar_volume.toml
 //!   - specs/calcs/eos/pr_peneloux_shift.toml
+//!   - specs/models/eos/pr_volcor_phase.toml
 //!   - specs/calcs/eos/pr_z_factor.toml
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
@@ -175,6 +184,7 @@
 //!   - specs/calcs/eos/rackett_molar_volume.toml
 //!   - specs/calcs/eos/rk_alpha_ab.toml
 //!   - specs/calcs/eos/rk_departure.toml
+//!   - specs/models/eos/rk_phase.toml
 //!   - specs/models/eos/saft_vr_mie_phase.toml
 //!   - specs/models/eos/salt_precipitation.toml
 //!   - specs/models/eos/saturate_with_water.toml
@@ -200,10 +210,16 @@
 //!   - specs/models/eos/srk_cpa_phase.toml
 //!   - specs/calcs/eos/srk_departure.toml
 //!   - specs/calcs/eos/srk_kappa.toml
+//!   - specs/models/eos/srk_matcop_phase.toml
 //!   - specs/models/eos/srk_peneloux_phase.toml
 //!   - specs/calcs/eos/srk_peneloux_shift.toml
+//!   - specs/models/eos/srk_phase.toml
+//!   - specs/models/eos/srk_schwartzentruber_phase.toml
+//!   - specs/calcs/eos/srk_surface_tension_influence.toml
 //!   - specs/models/eos/srk_twucoon_param_phase.toml
+//!   - specs/models/eos/srk_twucoon_phase.toml
 //!   - specs/models/eos/srk_twucoon_statoil_phase.toml
+//!   - specs/models/eos/srk_volcor_phase.toml
 //!   - specs/calcs/eos/srk_z_factor.toml
 //!   - specs/models/eos/stability_test.toml
 //!   - specs/models/eos/stream_scale_analyzer.toml
@@ -958,6 +974,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.beggs_brill_segment", "length", "length"),
     ("eos.beggs_brill_segment", "elevation", "length"),
     ("eos.beggs_brill_segment", "roughness", "length"),
+    ("eos.bns_characterization", "sg", "dimensionless"),
+    ("eos.bns_characterization", "y_co2", "dimensionless"),
+    ("eos.bns_characterization", "y_h2s", "dimensionless"),
+    ("eos.bns_characterization", "y_n2", "dimensionless"),
+    ("eos.bns_characterization", "y_h2", "dimensionless"),
+    ("eos.bns_characterization", "y_he", "dimensionless"),
     ("eos.bns_phase", "tc", "thermodynamic_temperature"),
     ("eos.bns_phase", "pc", "pressure"),
     ("eos.bns_phase", "acentric_factor", "dimensionless"),
@@ -1225,6 +1247,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.csp_phase", "T", "thermodynamic_temperature"),
     ("eos.csp_phase", "P", "pressure"),
     ("eos.csp_phase", "x", "dimensionless"),
+    (
+        "eos.cubic_component_constants",
+        "tc",
+        "thermodynamic_temperature",
+    ),
+    ("eos.cubic_component_constants", "pc", "pressure"),
     (
         "eos.de_waard_milliams_corrosion",
         "temperature",
@@ -2212,6 +2240,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.pitzer_scale_activity", "salt_molality", "molality"),
     ("eos.pr78_kappa", "omega", "dimensionless"),
+    ("eos.pr78_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr78_phase", "P", "pressure"),
+    ("eos.pr78_phase", "x", "dimensionless"),
     ("eos.pr_alpha_ab", "kappa", "dimensionless"),
     ("eos.pr_alpha_ab", "Tr", "dimensionless"),
     ("eos.pr_alpha_ab", "Pr", "dimensionless"),
@@ -2220,8 +2251,14 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pr_cpa_phase", "z", "dimensionless"),
     ("eos.pr_danesh_alpha", "omega", "dimensionless"),
     ("eos.pr_danesh_alpha", "Tr", "dimensionless"),
+    ("eos.pr_danesh_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr_danesh_phase", "P", "pressure"),
+    ("eos.pr_danesh_phase", "x", "dimensionless"),
     ("eos.pr_delft1998_alpha", "omega", "dimensionless"),
     ("eos.pr_delft1998_alpha", "Tr", "dimensionless"),
+    ("eos.pr_delft1998_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr_delft1998_phase", "P", "pressure"),
+    ("eos.pr_delft1998_phase", "x", "dimensionless"),
     ("eos.pr_departure", "a_reduced", "dimensionless"),
     ("eos.pr_departure", "b_reduced", "dimensionless"),
     ("eos.pr_departure", "z", "dimensionless"),
@@ -2229,11 +2266,20 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pr_departure", "Tr", "dimensionless"),
     ("eos.pr_gassem2001_alpha", "omega", "dimensionless"),
     ("eos.pr_gassem2001_alpha", "Tr", "dimensionless"),
+    ("eos.pr_gassem_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr_gassem_phase", "P", "pressure"),
+    ("eos.pr_gassem_phase", "x", "dimensionless"),
     ("eos.pr_kappa", "omega", "dimensionless"),
     ("eos.pr_lee_kesler_alpha", "omega", "dimensionless"),
     ("eos.pr_lee_kesler_alpha", "Tr", "dimensionless"),
+    ("eos.pr_lee_kesler_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr_lee_kesler_phase", "P", "pressure"),
+    ("eos.pr_lee_kesler_phase", "x", "dimensionless"),
     ("eos.pr_mass_density", "M", "molar_mass"),
     ("eos.pr_mass_density", "v", "molar_volume"),
+    ("eos.pr_matcop_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr_matcop_phase", "P", "pressure"),
+    ("eos.pr_matcop_phase", "x", "dimensionless"),
     ("eos.pr_molar_volume", "z", "dimensionless"),
     ("eos.pr_molar_volume", "T", "thermodynamic_temperature"),
     ("eos.pr_molar_volume", "P", "pressure"),
@@ -2241,6 +2287,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pr_peneloux_shift", "Tc", "thermodynamic_temperature"),
     ("eos.pr_peneloux_shift", "Pc", "pressure"),
     ("eos.pr_peneloux_shift", "z_ra", "dimensionless"),
+    ("eos.pr_volcor_phase", "T", "thermodynamic_temperature"),
+    ("eos.pr_volcor_phase", "P", "pressure"),
+    ("eos.pr_volcor_phase", "x", "dimensionless"),
     ("eos.pr_z_factor", "a_reduced", "dimensionless"),
     ("eos.pr_z_factor", "b_reduced", "dimensionless"),
     (
@@ -2361,6 +2410,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.rk_departure", "a_reduced", "dimensionless"),
     ("eos.rk_departure", "b_reduced", "dimensionless"),
     ("eos.rk_departure", "z", "dimensionless"),
+    ("eos.rk_phase", "T", "thermodynamic_temperature"),
+    ("eos.rk_phase", "P", "pressure"),
+    ("eos.rk_phase", "x", "dimensionless"),
     ("eos.saft_vr_mie_phase", "T", "thermodynamic_temperature"),
     ("eos.saft_vr_mie_phase", "P", "pressure"),
     ("eos.saft_vr_mie_phase", "z", "dimensionless"),
@@ -2607,6 +2659,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.srk_departure", "kappa", "dimensionless"),
     ("eos.srk_departure", "Tr", "dimensionless"),
     ("eos.srk_kappa", "omega", "dimensionless"),
+    ("eos.srk_matcop_phase", "T", "thermodynamic_temperature"),
+    ("eos.srk_matcop_phase", "P", "pressure"),
+    ("eos.srk_matcop_phase", "x", "dimensionless"),
     ("eos.srk_peneloux_phase", "T", "thermodynamic_temperature"),
     ("eos.srk_peneloux_phase", "P", "pressure"),
     ("eos.srk_peneloux_phase", "x", "dimensionless"),
@@ -2614,6 +2669,32 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.srk_peneloux_shift", "Tc", "thermodynamic_temperature"),
     ("eos.srk_peneloux_shift", "Pc", "pressure"),
     ("eos.srk_peneloux_shift", "z_ra", "dimensionless"),
+    ("eos.srk_phase", "T", "thermodynamic_temperature"),
+    ("eos.srk_phase", "P", "pressure"),
+    ("eos.srk_phase", "x", "dimensionless"),
+    (
+        "eos.srk_schwartzentruber_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_schwartzentruber_phase", "P", "pressure"),
+    ("eos.srk_schwartzentruber_phase", "x", "dimensionless"),
+    (
+        "eos.srk_surface_tension_influence",
+        "tc",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_surface_tension_influence", "pc", "pressure"),
+    (
+        "eos.srk_surface_tension_influence",
+        "omega",
+        "dimensionless",
+    ),
+    (
+        "eos.srk_surface_tension_influence",
+        "T",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.srk_twucoon_param_phase",
         "T",
@@ -2621,6 +2702,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.srk_twucoon_param_phase", "P", "pressure"),
     ("eos.srk_twucoon_param_phase", "x", "dimensionless"),
+    ("eos.srk_twucoon_phase", "T", "thermodynamic_temperature"),
+    ("eos.srk_twucoon_phase", "P", "pressure"),
+    ("eos.srk_twucoon_phase", "x", "dimensionless"),
     (
         "eos.srk_twucoon_statoil_phase",
         "T",
@@ -2628,6 +2712,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.srk_twucoon_statoil_phase", "P", "pressure"),
     ("eos.srk_twucoon_statoil_phase", "x", "dimensionless"),
+    ("eos.srk_volcor_phase", "T", "thermodynamic_temperature"),
+    ("eos.srk_volcor_phase", "P", "pressure"),
+    ("eos.srk_volcor_phase", "x", "dimensionless"),
     ("eos.srk_z_factor", "a_reduced", "dimensionless"),
     ("eos.srk_z_factor", "b_reduced", "dimensionless"),
     ("eos.stability_test", "T", "thermodynamic_temperature"),

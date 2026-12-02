@@ -1,0 +1,85 @@
+id = "eos.pr78_phase"
+name = "Peng-Robinson 1978 phase state"
+kind = "direct"
+assumptions = [
+    "this is NeqSim's `SystemPrEos1978`: `attractiveTermNumber = 6`, which `ComponentEos.selectAttractiveTerm` turns into `AttractiveTermPr1978` on every component, and `PhasePrEos`.",
+    "the 1978 `m` uses the cubic term `0.01666 omega**3` above `omega = 0.49` and the 1976 form below it. On the three-component test fluid - every `omega` below `0.49` - the two forms agree, which the capture shows beside `eos.pr_lee_kesler_phase` to the last digit.",
+    "no flash and no stability test: the root is the caller's `compressed_phase`, chosen by ordering, and `x` is checked rather than renormalised.",
+    "the class's solid and hydrate phase slots and its clone are not part of this calculation.",
+]
+references = [
+    "Peng, D.-Y.; Robinson, D. B. (1976). \"A new two-constant equation of state.\" Industrial & Engineering Chemistry Fundamentals 15(1), 59-64. DOI 10.1021/i160057a011.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `SystemPrEos1978`, `ComponentPR`, `AttractiveTermPr1978` and `PhasePrEos` are the port source.",
+    "`validation/neqsim/captures/cubic_selector_probe.tsv` - the installed term, the alpha on a reduced-temperature grid and the gas and liquid states at 300 K/50 bar and 250 K/50 bar.",
+]
+[source]
+standard = "NeqSim master `SystemPrEos1978`"
+edition = "PR78 with `attractiveTermNumber = 6`, the classic `KIJPR` matrix and `PhasePrEos`."
+
+[source.neqsim]
+class = "SystemPrEos1978"
+members = ["SystemPrEos1978"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemPrEos1978"
+
+[implementations]
+python = "azoth.eos.pr78_phase"
+rust = "azoth_eos::pr78_phase"

@@ -6,6 +6,7 @@
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
+//!   - specs/models/eos/bns_characterization.toml
 //!   - specs/models/eos/bns_phase.toml
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
 //!   - specs/models/eos/bubble_pressure.toml
@@ -78,7 +79,14 @@
 //!   - specs/models/eos/pitzer_hydrate_formation_pressure.toml
 //!   - specs/models/eos/pitzer_hydrate_formation_temperature.toml
 //!   - specs/models/eos/pitzer_phase.toml
+//!   - specs/models/eos/pr78_phase.toml
 //!   - specs/models/eos/pr_cpa_phase.toml
+//!   - specs/models/eos/pr_danesh_phase.toml
+//!   - specs/models/eos/pr_delft1998_phase.toml
+//!   - specs/models/eos/pr_gassem_phase.toml
+//!   - specs/models/eos/pr_lee_kesler_phase.toml
+//!   - specs/models/eos/pr_matcop_phase.toml
+//!   - specs/models/eos/pr_volcor_phase.toml
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
 //!   - specs/models/eos/psrk_phase.toml
@@ -90,6 +98,7 @@
 //!   - specs/models/eos/pv_reflux_flash.toml
 //!   - specs/models/eos/pvf_flash.toml
 //!   - specs/models/eos/rachford_rice.toml
+//!   - specs/models/eos/rk_phase.toml
 //!   - specs/models/eos/saft_vr_mie_phase.toml
 //!   - specs/models/eos/salt_precipitation.toml
 //!   - specs/models/eos/saturate_with_water.toml
@@ -100,9 +109,14 @@
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
+//!   - specs/models/eos/srk_matcop_phase.toml
 //!   - specs/models/eos/srk_peneloux_phase.toml
+//!   - specs/models/eos/srk_phase.toml
+//!   - specs/models/eos/srk_schwartzentruber_phase.toml
 //!   - specs/models/eos/srk_twucoon_param_phase.toml
+//!   - specs/models/eos/srk_twucoon_phase.toml
 //!   - specs/models/eos/srk_twucoon_statoil_phase.toml
+//!   - specs/models/eos/srk_volcor_phase.toml
 //!   - specs/models/eos/stability_test.toml
 //!   - specs/models/eos/stream_scale_analyzer.toml
 //!   - specs/models/eos/surf_cooldown.toml
@@ -301,6 +315,25 @@ static AMMONIA_PHASE_CASES: &[TestCase] = &[
             ("cp", 53.55010850788054),
             ("g", -1723.471755832757),
         ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "fugacity_at_10_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 298.15), ("P", 1000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("ln_phi", -0.1091319720227238)],
         expected_vectors: &[],
         expected_strings: &[],
         records: &[],
@@ -1096,6 +1129,312 @@ pub static BARITE_CELESTITE_SOLID_SOLUTION_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&BARITE_CELESTITE_SOLID_SOLUTION_ALGORITHM),
     checks: BARITE_CELESTITE_SOLID_SOLUTION_CHECKS,
     cases: BARITE_CELESTITE_SOLID_SOLUTION_CASES,
+};
+
+static BNS_CHARACTERIZATION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "sg",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a specific gravity; zero and below are not substances",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "y_co2",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a mole fraction; a negative one or one above one is not",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "y_h2s",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a mole fraction; a negative one or one above one is not",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "y_n2",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a mole fraction; a negative one or one above one is not",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "y_h2",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a mole fraction; a negative one or one above one is not",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "y_he",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a mole fraction; a negative one or one above one is not",
+        },
+    },
+];
+
+static BNS_CHARACTERIZATION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "sg065_co2_002_h2s_001_n2_001_he_0005",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("sg", 0.65),
+            ("y_co2", 0.02),
+            ("y_h2s", 0.01),
+            ("y_n2", 0.01),
+            ("y_h2", 0.0),
+            ("y_he", 0.005),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("associated_gas", "gas_condensate")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("component_count", 6.0),
+            ("hydrocarbon_sg", 0.6256454140137749),
+        ],
+        expected_vectors: &[
+            ("x", &[0.02, 0.01, 0.01, 0.0, 0.955, 0.005]),
+            (
+                "tc",
+                &[
+                    304.12000000000006,
+                    373.4,
+                    126.19999999999999,
+                    26.35,
+                    202.8213557176094,
+                    3.5277777777777777,
+                ],
+            ),
+            (
+                "pc",
+                &[
+                    7374011.872616107,
+                    8962977.638399605,
+                    3398012.1843649163,
+                    1292973.835187795,
+                    4598319.750325122,
+                    227000.23121734595,
+                ],
+            ),
+            (
+                "molar_mass",
+                &[
+                    0.04401,
+                    0.034082,
+                    0.028014,
+                    0.002016,
+                    0.01812494764397906,
+                    0.004003,
+                ],
+            ),
+            (
+                "acentric_factor",
+                &[0.12253, 0.04909, 0.037, -0.217, -0.03899, -0.17984],
+            ),
+            (
+                "omega_a",
+                &[0.427671, 0.436725, 0.457236, 0.457236, 0.457236, 0.457236],
+            ),
+            (
+                "omega_b",
+                &[
+                    0.0696397, 0.0724345, 0.0777961, 0.0777961, 0.0777961, 0.0777961,
+                ],
+            ),
+            (
+                "volume_shift",
+                &[-0.27607, -0.22901, -0.21066, -0.3627, -0.19076, -0.078082],
+            ),
+            (
+                "cp_a",
+                &[
+                    22.66084359270787,
+                    36.96635844825756,
+                    28.467151710910205,
+                    11.818745287807957,
+                    44.03385045909606,
+                    20.78615525,
+                ],
+            ),
+            (
+                "cp_b",
+                &[
+                    0.0341204821573371,
+                    -0.0440338236336292,
+                    0.008376496301728101,
+                    0.15125759248510678,
+                    -0.1256106390636184,
+                    0.0,
+                ],
+            ),
+            (
+                "cp_c",
+                &[
+                    0.00012972223768420002,
+                    0.0001707208502993,
+                    -3.8121060426910996e-05,
+                    -0.00050243047300985,
+                    0.00047621307333988117,
+                    0.0,
+                ],
+            ),
+            (
+                "cp_d",
+                &[
+                    -3.4864285622341e-07,
+                    -2.1533874826653e-07,
+                    7.005100608492001e-08,
+                    7.5498059640493e-07,
+                    -4.422496298138274e-07,
+                    0.0,
+                ],
+            ),
+            (
+                "cp_e",
+                &[
+                    2.5819896894582e-10,
+                    1.0439222889655e-10,
+                    -3.6424245001543e-11,
+                    -4.3149730249612004e-10,
+                    9.606228140972626e-11,
+                    0.0,
+                ],
+            ),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "sg065_no_helium",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("sg", 0.65),
+            ("y_co2", 0.02),
+            ("y_h2s", 0.01),
+            ("y_n2", 0.01),
+            ("y_h2", 0.0),
+            ("y_he", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("associated_gas", "gas_condensate")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("component_count", 5.0),
+            ("hydrocarbon_sg", 0.6231065182372569),
+        ],
+        expected_vectors: &[
+            ("x", &[0.02, 0.01, 0.01, 0.0, 0.96, 0.0]),
+            (
+                "tc",
+                &[
+                    304.12000000000006,
+                    373.4,
+                    126.19999999999999,
+                    26.35,
+                    202.39668867020146,
+                    3.5277777777777777,
+                ],
+            ),
+            (
+                "pc",
+                &[
+                    7374011.872616107,
+                    8962977.638399605,
+                    3398012.1843649163,
+                    1292973.835187795,
+                    4598533.381995075,
+                    227000.23121734595,
+                ],
+            ),
+            (
+                "molar_mass",
+                &[
+                    0.04401,
+                    0.034082,
+                    0.028014,
+                    0.002016,
+                    0.018051395833333334,
+                    0.004003,
+                ],
+            ),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.bns_characterization`.
+pub static BNS_CHARACTERIZATION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.bns_characterization",
+    kind: "direct",
+    algorithm: None,
+    checks: BNS_CHARACTERIZATION_CHECKS,
+    cases: BNS_CHARACTERIZATION_CASES,
 };
 
 static BNS_PHASE_CHECKS: &[SpecCheck] = &[
@@ -18567,6 +18906,115 @@ pub static PITZER_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: PITZER_PHASE_CASES,
 };
 
+static PR78_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR78_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7703458912003237),
+            ("h_res", -1921.0032182094285),
+            ("s_res", -4.501651135892933),
+            ("cp_res", 15.445274255884506),
+            ("molar_volume", 0.00038430070297654895),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.07261779183500751,
+                -0.4099317518526777,
+                -0.9590229623315271,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.44098665672633836),
+            ("h_res", -3909.922722390993),
+            ("s_res", -12.001113502443346),
+            ("cp_res", 181.75349417122982),
+            ("molar_volume", 0.00018332834219784254),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.04601870623063613,
+                -0.8934521638299979,
+                -2.267167714990439,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr78_phase`.
+pub static PR78_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr78_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR78_PHASE_CHECKS,
+    cases: PR78_PHASE_CASES,
+};
+
 static PR_CPA_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -18631,6 +19079,637 @@ pub static PR_CPA_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: PR_CPA_PHASE_CHECKS,
     cases: PR_CPA_PHASE_CASES,
+};
+
+static PR_DANESH_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR_DANESH_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7803844117651169),
+            ("h_res", -1904.5824884391732),
+            ("s_res", -4.517082414541346),
+            ("cp_res", 15.337157561698346),
+            ("molar_volume", 0.00038930859690311157),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[-0.06439787470041429, -0.4054408004290291, -0.94115272291846],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.4756972104132971),
+            ("h_res", -3723.7301437366373),
+            ("s_res", -11.351776909660877),
+            ("cp_res", 130.59938246530612),
+            ("molar_volume", 0.00019775832135285424),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.05513404980862193,
+                -0.8629246078748825,
+                -2.149635029945894,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr_danesh_phase`.
+pub static PR_DANESH_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr_danesh_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR_DANESH_PHASE_CHECKS,
+    cases: PR_DANESH_PHASE_CASES,
+};
+
+static PR_DELFT1998_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR_DELFT1998_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7895332717090658),
+            ("h_res", -1846.2786424296241),
+            ("s_res", -4.387632941005297),
+            ("cp_res", 13.77234051257287),
+            ("molar_volume", 0.0003938726678588419),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.05681984165765758,
+                -0.4011714753128896,
+                -0.924684834410811,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_180k_20bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 180.0), ("P", 2000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.8126028793479945),
+            ("h_res", -732.3299337275391),
+            ("s_res", -2.588305166567716),
+            ("cp_res", 6.807373623831946),
+            ("molar_volume", 0.0006080720258420796),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.1780264853515833])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr_delft1998_phase`.
+pub static PR_DELFT1998_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr_delft1998_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR_DELFT1998_PHASE_CHECKS,
+    cases: PR_DELFT1998_PHASE_CASES,
+};
+
+static PR_GASSEM_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR_GASSEM_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7719658171056648),
+            ("h_res", -1923.9074339750928),
+            ("s_res", -4.522580176949192),
+            ("cp_res", 15.484674762236144),
+            ("molar_volume", 0.00038510883172923496),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.07148857341705049,
+                -0.40919294284979274,
+                -0.9548764868433016,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.44540589402906755),
+            ("h_res", -3892.1719557183183),
+            ("s_res", -11.941049059087149),
+            ("cp_res", 174.2268186500208),
+            ("molar_volume", 0.00018516552125106496),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.04780325631855555,
+                -0.8888188173834576,
+                -2.2507864165545417,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr_gassem_phase`.
+pub static PR_GASSEM_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr_gassem_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR_GASSEM_PHASE_CHECKS,
+    cases: PR_GASSEM_PHASE_CASES,
+};
+
+static PR_LEE_KESLER_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR_LEE_KESLER_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7703458912003237),
+            ("h_res", -1921.0032182094285),
+            ("s_res", -4.501651135892933),
+            ("cp_res", 15.445274255884506),
+            ("molar_volume", 0.00038430070297654895),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.07261779183500751,
+                -0.4099317518526777,
+                -0.9590229623315271,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.44098665672633836),
+            ("h_res", -3909.922722390993),
+            ("s_res", -12.001113502443346),
+            ("cp_res", 181.75349417122982),
+            ("molar_volume", 0.00018332834219784254),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.04601870623063613,
+                -0.8934521638299979,
+                -2.267167714990439,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr_lee_kesler_phase`.
+pub static PR_LEE_KESLER_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr_lee_kesler_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR_LEE_KESLER_PHASE_CHECKS,
+    cases: PR_LEE_KESLER_PHASE_CASES,
+};
+
+static PR_MATCOP_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR_MATCOP_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7704060616694813),
+            ("h_res", -1919.9042608526943),
+            ("s_res", -4.498405234820019),
+            ("cp_res", 15.461548509080414),
+            ("molar_volume", 0.00038433072008166997),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.07264082527273655,
+                -0.40986302400950725,
+                -0.9584972992723751,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_300k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.000853087854308099),
+            ("h_res", -43963.14178549469),
+            ("s_res", -118.75397634978196),
+            ("cp_res", 40.83958138058443),
+            ("molar_volume", 2.1278899897845035e-05),
+        ],
+        expected_vectors: &[("ln_phi", &[-3.3423484607461322])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr_matcop_phase`.
+pub static PR_MATCOP_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr_matcop_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR_MATCOP_PHASE_CHECKS,
+    cases: PR_MATCOP_PHASE_CASES,
+};
+
+static PR_VOLCOR_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PR_VOLCOR_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_298k_30bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-07,
+        numbers: &[("T", 298.15), ("P", 3000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.8658868774520534),
+            ("h_res", -1089.3401192521428),
+            ("s_res", -2.547511257829008),
+            ("cp_res", 7.31039092349643),
+            ("molar_volume", 0.0007154987426438759),
+            ("translation", -5.377013407126595e-06),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.042717108583823826,
+                -0.2370854125955049,
+                -0.5572062483304115,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "nc10_300k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-07,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["nC10"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.007877821726718838),
+            ("h_res", -49652.12557072707),
+            ("s_res", -115.0373229378794),
+            ("cp_res", 61.24559554018346),
+            ("molar_volume", 0.00019649955053208104),
+            ("translation", 1.5014993512292234e-05),
+        ],
+        expected_vectors: &[("ln_phi", &[-6.070117548299064])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pr_volcor_phase`.
+pub static PR_VOLCOR_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pr_volcor_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PR_VOLCOR_PHASE_CHECKS,
+    cases: PR_VOLCOR_PHASE_CASES,
 };
 
 static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CHECKS: &[SpecCheck] = &[
@@ -22570,6 +23649,115 @@ pub static RACHFORD_RICE_SPEC: ModelSpec = ModelSpec {
     cases: RACHFORD_RICE_CASES,
 };
 
+static RK_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static RK_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7943009265747747),
+            ("h_res", -1733.66800452065),
+            ("s_res", -4.108956120292973),
+            ("cp_res", 14.832421191845002),
+            ("molar_volume", 0.00039625109700005087),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.057711666735782395,
+                -0.37338170586454705,
+                -0.857727878269628,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.49949187563788267),
+            ("h_res", -3494.1349630550967),
+            ("s_res", -10.723307067598402),
+            ("cp_res", 126.3855172645462),
+            ("molar_volume", 0.00020765031346245449),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.04505752439918308,
+                -0.8083004033585084,
+                -1.9807364514156505,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.rk_phase`.
+pub static RK_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.rk_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: RK_PHASE_CHECKS,
+    cases: RK_PHASE_CASES,
+};
+
 static SAFT_VR_MIE_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -25054,6 +26242,115 @@ pub static SRK_CPA_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: SRK_CPA_PHASE_CASES,
 };
 
+static SRK_MATCOP_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_MATCOP_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.8353644103119157),
+            ("h_res", -1960.6840893931083),
+            ("s_res", -5.15685379469912),
+            ("cp_res", 15.180970580143835),
+            ("molar_volume", 0.00041673634375363636),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.01749660202663471,
+                -0.3544977612783488,
+                -0.8267952924748295,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.5429815883717057),
+            ("h_res", -3645.6593899934314),
+            ("s_res", -11.472681629424674),
+            ("cp_res", 104.3821977340793),
+            ("molar_volume", 0.00022572999187571744),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.02779740251888055,
+                -0.7907359136077758,
+                -1.9643638267155406,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_matcop_phase`.
+pub static SRK_MATCOP_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_matcop_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_MATCOP_PHASE_CHECKS,
+    cases: SRK_MATCOP_PHASE_CASES,
+};
+
 static SRK_PENELOUX_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -25147,6 +26444,224 @@ pub static SRK_PENELOUX_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: SRK_PENELOUX_PHASE_CHECKS,
     cases: SRK_PENELOUX_PHASE_CASES,
+};
+
+static SRK_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7974355802510834),
+            ("h_res", -1842.5933165676731),
+            ("s_res", -4.493628566035774),
+            ("cp_res", 15.703498427459763),
+            ("molar_volume", 0.0003978148745513485),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.048287300224046474,
+                -0.37297257234285464,
+                -0.8985522263703926,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.46530789996123934),
+            ("h_res", -3892.410587853636),
+            ("s_res", -12.227154804699273),
+            ("cp_res", 195.74494967007507),
+            ("molar_volume", 0.00019343924495291584),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.011578136128972308,
+                -0.8563963288139433,
+                -2.226249129443565,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_phase`.
+pub static SRK_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_PHASE_CHECKS,
+    cases: SRK_PHASE_CASES,
+};
+
+static SRK_SCHWARTZENTRUBER_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_SCHWARTZENTRUBER_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.7979560042083408),
+            ("h_res", -1844.2908539677865),
+            ("s_res", -4.502881642608258),
+            ("cp_res", 15.572135839467022),
+            ("molar_volume", 0.00039807449726746147),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.04782904135482088,
+                -0.37292803213286757,
+                -0.8975257861940427,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.46798700751084177),
+            ("h_res", -3869.3380283242427),
+            ("s_res", -12.141110712272582),
+            ("cp_res", 189.3194845823376),
+            ("molar_volume", 0.00019455301186206548),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.012701695471082741,
+                -0.8555868209687877,
+                -2.2124908427491063,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_schwartzentruber_phase`.
+pub static SRK_SCHWARTZENTRUBER_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_schwartzentruber_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_SCHWARTZENTRUBER_PHASE_CHECKS,
+    cases: SRK_SCHWARTZENTRUBER_PHASE_CASES,
 };
 
 static SRK_TWUCOON_PARAM_PHASE_CHECKS: &[SpecCheck] = &[
@@ -25261,6 +26776,111 @@ pub static SRK_TWUCOON_PARAM_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: SRK_TWUCOON_PARAM_PHASE_CHECKS,
     cases: SRK_TWUCOON_PARAM_PHASE_CASES,
+};
+
+static SRK_TWUCOON_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_TWUCOON_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "ternary_gas_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.8137337165305932),
+            ("h_res", -1881.0291027201522),
+            ("s_res", -4.73572131303246),
+            ("cp_res", 15.559318218350715),
+            ("molar_volume", 0.00040594548873514573),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[-0.03510720205065197, -0.365615851605018, -0.868447782265858],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ternary_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-butane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("x", &[0.7, 0.2, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.505840516062385),
+            ("h_res", -3726.1508237359135),
+            ("s_res", -11.6702287960086),
+            ("cp_res", 135.11407256679584),
+            ("molar_volume", 0.00021028958997225712),
+        ],
+        expected_vectors: &[(
+            "ln_phi",
+            &[
+                -0.022985405698896382,
+                -0.8229647887730871,
+                -2.0832312057586613,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_twucoon_phase`.
+pub static SRK_TWUCOON_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_twucoon_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_TWUCOON_PHASE_CHECKS,
+    cases: SRK_TWUCOON_PHASE_CASES,
 };
 
 static SRK_TWUCOON_STATOIL_PHASE_CHECKS: &[SpecCheck] = &[
@@ -25406,6 +27026,82 @@ pub static SRK_TWUCOON_STATOIL_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: SRK_TWUCOON_STATOIL_PHASE_CHECKS,
     cases: SRK_TWUCOON_STATOIL_PHASE_CASES,
+};
+
+static SRK_VOLCOR_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_VOLCOR_PHASE_CASES: &[TestCase] = &[TestCase {
+    id: "ternary_gas_298k_30bar",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-07,
+    numbers: &[("T", 298.15), ("P", 3000000.0)],
+    flags: &[],
+    lists: &[("components", &["methane", "ethane", "n-butane"])],
+    strings: &[("compressed_phase", "vapour")],
+    vectors: &[("x", &[0.7, 0.2, 0.1])],
+    matrices: &[],
+    expected: &[
+        ("z_factor", 0.8752778786438163),
+        ("h_res", -1059.487674614483),
+        ("s_res", -2.5342267073122278),
+        ("cp_res", 7.421867656747122),
+        ("molar_volume", 0.0007232587049667205),
+        ("translation", 1.8252630705402194e-06),
+    ],
+    expected_vectors: &[(
+        "ln_phi",
+        &[
+            -0.03472470915601689,
+            -0.2238959326055962,
+            -0.5350862345498839,
+        ],
+    )],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `eos.srk_volcor_phase`.
+pub static SRK_VOLCOR_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_volcor_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_VOLCOR_PHASE_CHECKS,
+    cases: SRK_VOLCOR_PHASE_CASES,
 };
 
 static STABILITY_TEST_CHECKS: &[SpecCheck] = &[
@@ -31849,6 +33545,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &AQUEOUS_VISCOSITY_SPEC,
     &ARGON_SOLID_PHASE_SPEC,
     &BARITE_CELESTITE_SOLID_SOLUTION_SPEC,
+    &BNS_CHARACTERIZATION_SPEC,
     &BNS_PHASE_SPEC,
     &BRINE_MIXING_SCALE_EVALUATOR_SPEC,
     &BUBBLE_PRESSURE_SPEC,
@@ -31921,7 +33618,14 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PITZER_HYDRATE_FORMATION_PRESSURE_SPEC,
     &PITZER_HYDRATE_FORMATION_TEMPERATURE_SPEC,
     &PITZER_PHASE_SPEC,
+    &PR78_PHASE_SPEC,
     &PR_CPA_PHASE_SPEC,
+    &PR_DANESH_PHASE_SPEC,
+    &PR_DELFT1998_PHASE_SPEC,
+    &PR_GASSEM_PHASE_SPEC,
+    &PR_LEE_KESLER_PHASE_SPEC,
+    &PR_MATCOP_PHASE_SPEC,
+    &PR_VOLCOR_PHASE_SPEC,
     &PRODUCTION_CHEMICAL_SCALE_SCENARIO_SPEC,
     &PS_FLASH_SPEC,
     &PSRK_PHASE_SPEC,
@@ -31933,6 +33637,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PV_REFLUX_FLASH_SPEC,
     &PVF_FLASH_SPEC,
     &RACHFORD_RICE_SPEC,
+    &RK_PHASE_SPEC,
     &SAFT_VR_MIE_PHASE_SPEC,
     &SALT_PRECIPITATION_SPEC,
     &SATURATE_WITH_WATER_SPEC,
@@ -31943,9 +33648,14 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SOREIDE_WHITSON_PHASE_SPEC,
     &SOUND_SPEED_SPEC,
     &SRK_CPA_PHASE_SPEC,
+    &SRK_MATCOP_PHASE_SPEC,
     &SRK_PENELOUX_PHASE_SPEC,
+    &SRK_PHASE_SPEC,
+    &SRK_SCHWARTZENTRUBER_PHASE_SPEC,
     &SRK_TWUCOON_PARAM_PHASE_SPEC,
+    &SRK_TWUCOON_PHASE_SPEC,
     &SRK_TWUCOON_STATOIL_PHASE_SPEC,
+    &SRK_VOLCOR_PHASE_SPEC,
     &STABILITY_TEST_SPEC,
     &STREAM_SCALE_ANALYZER_SPEC,
     &SURF_COOLDOWN_SPEC,

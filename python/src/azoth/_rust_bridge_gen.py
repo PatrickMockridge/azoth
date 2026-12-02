@@ -44,6 +44,7 @@ from azoth.core.result import (
     BlockedOutletReliefResult,
     BlowbyVerdict,
     BlowdownPressureProfileResult,
+    BnsCharacterizationResult,
     BnsPhaseResult,
     BoilingHeatTransferResult,
     BowTieResult,
@@ -109,6 +110,7 @@ from azoth.core.result import (
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
     CspPhaseResult,
+    CubicComponentConstantsResult,
     CvdMaterialBalanceResult,
     CvdPoint,
     CvdStage,
@@ -354,17 +356,23 @@ from azoth.core.result import (
     PoolFireResult,
     PorousMediaSelfHeatingResult,
     Pr78KappaResult,
+    Pr78PhaseResult,
     PrAlphaAbResult,
     PrCpaPhaseResult,
     PrDaneshAlphaResult,
+    PrDaneshPhaseResult,
     PrDelft1998AlphaResult,
+    PrDelft1998PhaseResult,
     PrDepartureResult,
     PrescribedSlipReleaseResult,
     PrescribedSlipReleaseStation,
     PrGassem2001AlphaResult,
+    PrGassemPhaseResult,
     PrKappaResult,
     PrLeeKeslerAlphaResult,
+    PrLeeKeslerPhaseResult,
     PrMassDensityResult,
+    PrMatcopPhaseResult,
     PrMolarVolumeResult,
     ProbitResult,
     ProcessCostEquipmentResult,
@@ -376,6 +384,7 @@ from azoth.core.result import (
     PropertyPoint,
     PropertySweepResult,
     PrPenelouxShiftResult,
+    PrVolcorPhaseResult,
     PrZFactorResult,
     PsFlashResult,
     PsrkPhaseResult,
@@ -434,6 +443,7 @@ from azoth.core.result import (
     RiskMatrixResult,
     RkAlphaAbResult,
     RkDepartureResult,
+    RkPhaseResult,
     RootStructure,
     RunawayReactionResult,
     RunawayVerdict,
@@ -498,10 +508,16 @@ from azoth.core.result import (
     SrkCpaPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
+    SrkMatcopPhaseResult,
     SrkPenelouxPhaseResult,
     SrkPenelouxShiftResult,
+    SrkPhaseResult,
+    SrkSchwartzentruberPhaseResult,
+    SrkSurfaceTensionInfluenceResult,
     SrkTwucoonParamPhaseResult,
+    SrkTwuCoonPhaseResult,
     SrkTwucoonStatoilPhaseResult,
+    SrkVolcorPhaseResult,
     SrkZFactorResult,
     StabilityTestResult,
     SterileRadius,
@@ -665,6 +681,7 @@ __all__ = [
     "blocked_outlet_overpressure",
     "blocked_outlet_relief",
     "blowdown_pressure_profile",
+    "bns_characterization",
     "bns_phase",
     "boiling_heat_transfer",
     "bow_tie",
@@ -718,6 +735,7 @@ __all__ = [
     "crane_k_factors",
     "critical_point",
     "csp_phase",
+    "cubic_component_constants",
     "cvd_material_balance",
     "darcy_weisbach",
     "de_waard_milliams_corrosion",
@@ -892,17 +910,24 @@ __all__ = [
     "pool_fire",
     "porous_media_self_heating",
     "pr78_kappa",
+    "pr78_phase",
     "pr_alpha_ab",
     "pr_cpa_phase",
     "pr_danesh_alpha",
+    "pr_danesh_phase",
     "pr_delft1998_alpha",
+    "pr_delft1998_phase",
     "pr_departure",
     "pr_gassem2001_alpha",
+    "pr_gassem_phase",
     "pr_kappa",
     "pr_lee_kesler_alpha",
+    "pr_lee_kesler_phase",
     "pr_mass_density",
+    "pr_matcop_phase",
     "pr_molar_volume",
     "pr_peneloux_shift",
+    "pr_volcor_phase",
     "pr_z_factor",
     "prescribed_slip_release",
     "probit",
@@ -950,6 +975,7 @@ __all__ = [
     "risk_matrix",
     "rk_alpha_ab",
     "rk_departure",
+    "rk_phase",
     "runaway_reaction",
     "s001_clause10_review",
     "s001_secondary_pressure_protection",
@@ -998,10 +1024,16 @@ __all__ = [
     "srk_cpa_phase",
     "srk_departure",
     "srk_kappa",
+    "srk_matcop_phase",
     "srk_peneloux_phase",
     "srk_peneloux_shift",
+    "srk_phase",
+    "srk_schwartzentruber_phase",
+    "srk_surface_tension_influence",
     "srk_twucoon_param_phase",
+    "srk_twucoon_phase",
     "srk_twucoon_statoil_phase",
+    "srk_volcor_phase",
     "srk_z_factor",
     "stability_test",
     "stirred_tank_reactor",
@@ -1636,6 +1668,7 @@ def ammonia_phase(T: Q, P: Q) -> AmmoniaPhaseResult:
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        ln_phi=result.ln_phi,
         warnings=_warnings(result.warnings),
     )
 
@@ -1756,6 +1789,37 @@ def beggs_brill_segment(gas_flow: Q, liquid_flow: Q, gas_density: Q, liquid_dens
         hydrostatic_drop=from_si(result.hydrostatic_drop.magnitude_si, result.hydrostatic_drop.unit),
         friction_drop=from_si(result.friction_drop.magnitude_si, result.friction_drop.unit),
         total_drop=from_si(result.total_drop.magnitude_si, result.total_drop.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def bns_characterization(sg: float, y_co2: float, y_h2s: float, y_n2: float, y_h2: float, y_he: float, associated_gas: str) -> BnsCharacterizationResult:
+    """``eos.bns_characterization``, computed in Rust."""
+    result = _core.bns_characterization(
+        sg,
+        y_co2,
+        y_h2s,
+        y_n2,
+        y_h2,
+        y_he,
+        associated_gas,
+    )
+    return BnsCharacterizationResult(
+        component_count=result.component_count,
+        x=tuple(result.x),
+        tc=tuple(from_si(q.magnitude_si, q.unit) for q in result.tc),
+        pc=tuple(from_si(q.magnitude_si, q.unit) for q in result.pc),
+        molar_mass=tuple(from_si(q.magnitude_si, q.unit) for q in result.molar_mass),
+        acentric_factor=tuple(result.acentric_factor),
+        omega_a=tuple(result.omega_a),
+        omega_b=tuple(result.omega_b),
+        volume_shift=tuple(result.volume_shift),
+        cp_a=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_a),
+        cp_b=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_b),
+        cp_c=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_c),
+        cp_d=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_d),
+        cp_e=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_e),
+        hydrocarbon_sg=result.hydrocarbon_sg,
         warnings=_warnings(result.warnings),
     )
 
@@ -2362,6 +2426,21 @@ def csp_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phas
         reference_molar_volume=from_si(result.reference_molar_volume.magnitude_si, result.reference_molar_volume.unit),
         component_f_scale=tuple(result.component_f_scale),
         component_h_scale=tuple(result.component_h_scale),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def cubic_component_constants(tc: Q, pc: Q, cubic: str) -> CubicComponentConstantsResult:
+    """``eos.cubic_component_constants``, computed in Rust."""
+    spec = _spec_for("eos.cubic_component_constants")
+    result = _core.cubic_component_constants(
+        input_to_si(spec, "tc", tc),
+        input_to_si(spec, "pc", pc),
+        cubic,
+    )
+    return CubicComponentConstantsResult(
+        a=from_si(result.a.magnitude_si, result.a.unit),
+        b=from_si(result.b.magnitude_si, result.b.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4149,6 +4228,27 @@ def pr78_kappa(omega: float) -> Pr78KappaResult:
     )
 
 
+def pr78_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> Pr78PhaseResult:
+    """``eos.pr78_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr78_phase")
+    result = _core.pr78_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return Pr78PhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def pr_alpha_ab(kappa: float, Tr: float, Pr: float) -> PrAlphaAbResult:
     """``eos.pr_alpha_ab``, computed in Rust."""
     result = _core.pr_alpha_ab(
@@ -4195,6 +4295,27 @@ def pr_danesh_alpha(omega: float, Tr: float) -> PrDaneshAlphaResult:
     )
 
 
+def pr_danesh_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PrDaneshPhaseResult:
+    """``eos.pr_danesh_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr_danesh_phase")
+    result = _core.pr_danesh_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PrDaneshPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def pr_delft1998_alpha(omega: float, Tr: float) -> PrDelft1998AlphaResult:
     """``eos.pr_delft1998_alpha``, computed in Rust."""
     result = _core.pr_delft1998_alpha(
@@ -4203,6 +4324,27 @@ def pr_delft1998_alpha(omega: float, Tr: float) -> PrDelft1998AlphaResult:
     )
     return PrDelft1998AlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pr_delft1998_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PrDelft1998PhaseResult:
+    """``eos.pr_delft1998_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr_delft1998_phase")
+    result = _core.pr_delft1998_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PrDelft1998PhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4237,6 +4379,27 @@ def pr_gassem2001_alpha(omega: float, Tr: float) -> PrGassem2001AlphaResult:
     )
 
 
+def pr_gassem_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PrGassemPhaseResult:
+    """``eos.pr_gassem_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr_gassem_phase")
+    result = _core.pr_gassem_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PrGassemPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def pr_kappa(omega: float) -> PrKappaResult:
     """``eos.pr_kappa``, computed in Rust."""
     result = _core.pr_kappa(
@@ -4260,6 +4423,27 @@ def pr_lee_kesler_alpha(omega: float, Tr: float) -> PrLeeKeslerAlphaResult:
     )
 
 
+def pr_lee_kesler_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PrLeeKeslerPhaseResult:
+    """``eos.pr_lee_kesler_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr_lee_kesler_phase")
+    result = _core.pr_lee_kesler_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PrLeeKeslerPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def pr_mass_density(M: Q, v: Q) -> PrMassDensityResult:
     """``eos.pr_mass_density``, computed in Rust."""
     spec = _spec_for("eos.pr_mass_density")
@@ -4269,6 +4453,27 @@ def pr_mass_density(M: Q, v: Q) -> PrMassDensityResult:
     )
     return PrMassDensityResult(
         rho=from_si(result.rho.magnitude_si, result.rho.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pr_matcop_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PrMatcopPhaseResult:
+    """``eos.pr_matcop_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr_matcop_phase")
+    result = _core.pr_matcop_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PrMatcopPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4298,6 +4503,28 @@ def pr_peneloux_shift(omega: float, Tc: Q, Pc: Q, z_ra: float | None=None) -> Pr
     )
     return PrPenelouxShiftResult(
         c=from_si(result.c.magnitude_si, result.c.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pr_volcor_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> PrVolcorPhaseResult:
+    """``eos.pr_volcor_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pr_volcor_phase")
+    result = _core.pr_volcor_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return PrVolcorPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        translation=from_si(result.translation.magnitude_si, result.translation.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4686,6 +4913,27 @@ def rk_departure(a_reduced: float, b_reduced: float, z: float) -> RkDepartureRes
         h_dep_rt=result.h_dep_rt,
         s_dep_r=result.s_dep_r,
         cp_dep_r=result.cp_dep_r,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def rk_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> RkPhaseResult:
+    """``eos.rk_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.rk_phase")
+    result = _core.rk_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return RkPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -5194,6 +5442,27 @@ def srk_kappa(omega: float) -> SrkKappaResult:
     )
 
 
+def srk_matcop_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkMatcopPhaseResult:
+    """``eos.srk_matcop_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_matcop_phase")
+    result = _core.srk_matcop_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkMatcopPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def srk_peneloux_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkPenelouxPhaseResult:
     """``eos.srk_peneloux_phase``, computed in Rust."""
     spec = _models_gen.model("eos.srk_peneloux_phase")
@@ -5230,6 +5499,64 @@ def srk_peneloux_shift(omega: float, Tc: Q, Pc: Q, z_ra: float | None=None) -> S
     )
 
 
+def srk_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkPhaseResult:
+    """``eos.srk_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_phase")
+    result = _core.srk_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_schwartzentruber_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkSchwartzentruberPhaseResult:
+    """``eos.srk_schwartzentruber_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_schwartzentruber_phase")
+    result = _core.srk_schwartzentruber_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkSchwartzentruberPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_surface_tension_influence(tc: Q, pc: Q, omega: float, T: Q, component_role: str) -> SrkSurfaceTensionInfluenceResult:
+    """``eos.srk_surface_tension_influence``, computed in Rust."""
+    spec = _spec_for("eos.srk_surface_tension_influence")
+    result = _core.srk_surface_tension_influence(
+        input_to_si(spec, "tc", tc),
+        input_to_si(spec, "pc", pc),
+        omega,
+        input_to_si(spec, "T", T),
+        component_role,
+    )
+    return SrkSurfaceTensionInfluenceResult(
+        influence_parameter=result.influence_parameter,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def srk_twucoon_param_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkTwucoonParamPhaseResult:
     """``eos.srk_twucoon_param_phase``, computed in Rust."""
     spec = _models_gen.model("eos.srk_twucoon_param_phase")
@@ -5247,6 +5574,27 @@ def srk_twucoon_param_phase(components: list[str], T: Q, P: Q, x: list[float], c
     )
 
 
+def srk_twucoon_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkTwuCoonPhaseResult:
+    """``eos.srk_twucoon_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_twucoon_phase")
+    result = _core.srk_twucoon_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkTwuCoonPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def srk_twucoon_statoil_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkTwucoonStatoilPhaseResult:
     """``eos.srk_twucoon_statoil_phase``, computed in Rust."""
     spec = _models_gen.model("eos.srk_twucoon_statoil_phase")
@@ -5260,6 +5608,28 @@ def srk_twucoon_statoil_phase(components: list[str], T: Q, P: Q, x: list[float],
     return SrkTwucoonStatoilPhaseResult(
         z_factor=result.z_factor,
         ln_phi=tuple(result.ln_phi),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_volcor_phase(components: list[str], T: Q, P: Q, x: list[float], compressed_phase: str) -> SrkVolcorPhaseResult:
+    """``eos.srk_volcor_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_volcor_phase")
+    result = _core.srk_volcor_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return SrkVolcorPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        translation=from_si(result.translation.magnitude_si, result.translation.unit),
         warnings=_warnings(result.warnings),
     )
 

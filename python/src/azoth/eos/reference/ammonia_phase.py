@@ -202,14 +202,20 @@ def _properties(t: float, rho: float) -> dict[str, float]:
     s = R * (tau * (id_t + res["alpha_tau"]) - id0 - res["alpha"])
     g = R * t * (1.0 + id0 + res["alpha"] + delta * res["alpha_delta"])
 
+    z = 1.0 + delta * res["alpha_delta"]
+    # `ComponentAmmoniaEos.dFdN` is `alpha^r + delta d(alpha^r)/d(delta)`; `fugcoef` is
+    # `exp(dFdN - ln Z)`.
+    ln_phi = res["alpha"] + delta * res["alpha_delta"] - math.log(z)
+
     return {
-        "z": 1.0 + delta * res["alpha_delta"],
+        "z": z,
         "u": u,
         "h": h,
         "s": s,
         "cv": cv,
         "cp": cp,
         "g": g,
+        "ln_phi": ln_phi,
     }
 
 
@@ -263,5 +269,6 @@ def ammonia_phase(T: Q, P: Q) -> AmmoniaPhaseResult:
         cv=from_si(props["cv"], "J/(mol*K)"),
         cp=from_si(props["cp"], "J/(mol*K)"),
         g=from_si(props["g"], "J/mol"),
+        ln_phi=props["ln_phi"],
         warnings=tuple(warnings),
     )

@@ -122,6 +122,35 @@ cd validation/neqsim
   > captures/cubic_phase_breadth_probe.tsv
 ```
 
+**The cubic-breadth group is four probes at the `0e34f48` code pin.**
+`CubicSelectorProbe` forces each of the eleven `System*` selector classes to a gas and a
+liquid state and prints the installed attractive term, its parameters, the alpha on a
+reduced-temperature grid and every phase getter; its branch states cover the Delft
+methane-by-name alpha (the two-argument constructor is plain PR - the class's own
+`super(T, P, false)` - so the probe uses the three-argument one), MatCopPr's water and TEG
+overrides, Danesh above `Tc`, and a supercritical Gassem state. `VolcorPhaseProbe` prints
+the translated phases' whole `g`/`f` derivative surface beside the untranslated base
+system's state, with the `init(0)`/first/`second init(3)` sequence and a caller-set
+`volumeCorrectionT` branch. `BnsSystemProbe` reads `SystemBnsEos`'s private arrays by
+reflection and records the sticky helium slot count, the BIP matrix and the error
+messages. `CubicComponentProbe` prints `ComponentSrk`/`ComponentRK`/`ComponentTST`/
+`ComponentSrkPeneloux`/`ComponentAmmoniaEos` constants, the surface-tension influence
+grid, and the already-ported TST/BWRS/Peneloux states re-measured at this pin.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar CubicSelectorProbe.java \
+  VolcorPhaseProbe.java BnsSystemProbe.java CubicComponentProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar CubicSelectorProbe \
+  > captures/cubic_selector_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar VolcorPhaseProbe \
+  > captures/volcor_phase_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar BnsSystemProbe \
+  > captures/bns_system_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar CubicComponentProbe \
+  > captures/cubic_component_probe.tsv
+```
+
 ## The water and brine families
 
 **`SeawaterPropertiesProbe`, `CoolingWaterTransportProbe`, `BrineSalinityCorrectionProbe`,

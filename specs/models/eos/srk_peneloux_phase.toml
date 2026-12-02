@@ -2,6 +2,7 @@ id = "eos.srk_peneloux_phase"
 name = "SRK Peneloux phase state"
 kind = "direct"
 assumptions = [
+    "`SystemSrkPenelouxEos` leaves `useVolumeCorrection` true while `ComponentSrkPeneloux.calcb` already shifts the covolume, so the physical-properties density is shifted twice; the phase volume here is the class's `getMolarVolume`. TBP, solid/hydrate slots and clone are out of scope.",
     "this is NeqSim's `PhaseSrkPenelouxEos`: Soave-Redlich-Kwong with `ComponentSrkPeneloux`, whose `calcb()` returns `b_SRK - c`.",
     "**the volume shift is inside the covolume**, so it moves the cubic root, the compressibility factor and the fugacity. That is NeqSim's phase class, and it is not the post-solve convention `eos.srk_peneloux_shift` states for a caller-applied correction.",
     "`c` is the databank's `volume_shift_srk`, built from `RACKETZ` where the row carries one and from the Rackett correlation otherwise, as `ComponentSrkPeneloux.getVolumeCorrection()` does.",
@@ -20,8 +21,8 @@ edition = "SRK with the Peneloux covolume translation folded into `b`, as NeqSim
 
 [source.neqsim]
 class = "PhaseSrkPenelouxEos"
-members = ["PhaseSrkPenelouxEos"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+members = ["PhaseSrkPenelouxEos", "SystemSrkPenelouxEos", "ComponentSrkPeneloux.calcb", "ComponentSrkPeneloux.getVolumeCorrection"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
 
 [inputs]
 [inputs.components]

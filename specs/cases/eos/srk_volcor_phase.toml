@@ -1,0 +1,19 @@
+model = "eos.srk_volcor_phase"
+[[cases]]
+id = "ternary_gas_298k_30bar"
+tolerance = 1e-07
+source = "`SystemSrkEosvolcor` at 298.15 K and 30 bar, forced gas, classic mixing rule, from `validation/neqsim/captures/volcor_phase_probe.tsv`. The tolerance is `1e-7` because `c` comes from `eos.srk_peneloux_shift`, which uses the exact molar gas constant where the class uses `8.3144621`."
+[cases.inputs]
+components = ["methane", "ethane", "n-butane"]
+T = 298.15
+P = 3000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8752778786438163
+ln_phi = [-0.03472470915601689, -0.2238959326055962, -0.5350862345498839]
+h_res = -1059.487674614483
+s_res = -2.5342267073122278
+cp_res = 7.421867656747122
+molar_volume = 0.0007232587049667205
+translation = 1.8252630705402195e-06

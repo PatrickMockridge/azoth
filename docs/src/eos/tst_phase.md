@@ -44,6 +44,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 ## Assumptions
 
+- `SystemTSTEos`'s TBP model, solid and hydrate slots and clone, and `ComponentTST`'s Rackett volume correction (read only by the physical-properties density) are out of scope.
 - this is NeqSim's `PhaseTSTEos`: Peng-Robinson's `delta` pair with Soave's rounded Omega constants (`omega_a = 0.427481`, `omega_b = 0.086641`) and Twu's alpha.
 - **`uEOS = 2.5` and `wEOS = -1.5` are assigned and never read in arithmetic**; NeqSim's only reads are its `equals()` comparisons, so the port does not invent a use for them.
 - `ComponentTST.getVolumeCorrection()` computes a Rackett shift but the phase's molar-volume and density path never reads it; the probe confirms the unshifted cubic density.
