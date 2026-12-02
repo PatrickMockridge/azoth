@@ -83,7 +83,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Blocked
 
-- [ ] VHflashQfunc — `VHflashQfunc` — upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. An upstream issue is being filed.
+- [ ] VHflashQfunc — `VHflashQfunc` — upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. Upstream issue: https://github.com/equinor/neqsim/issues/5464.
 
 ## Not work
 

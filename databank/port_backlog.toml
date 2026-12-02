@@ -462,7 +462,7 @@ deps = 9
 capture = "validation/neqsim/VhQfuncTraceProbe.java"
 new_solver = true
 size = "S"
-blocked_by = "upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. An upstream issue is being filed."
+blocked_by = "upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. Upstream issue: https://github.com/equinor/neqsim/issues/5464."
 classes = [
     "VHflashQfunc",
 ]
