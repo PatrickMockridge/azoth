@@ -3645,3 +3645,14 @@ exits before any update; its loop block targets 0.02 bar above and runs seventee
 iterations. The loop's exit criterion is the *previous* run's error, so the last run can
 sit above 1e-3 bar from the target; the tuned molar mass is read from the class's own
 per-iteration line, which is the only place it is published.
+
+The flash-breadth capture is the row at `0e34f48`: `PHflashSingleComp` and
+`PSflashSingleComp` on Peng-Robinson and SRK, with in-span, outside-span and
+above-critical targets; `SeawaterPHflash` over the whole 273.15-353 K bracket, with the
+out-of-bracket, non-finite and empty-system prompts; the ionic aqueous search on a
+CO2/water/ion feed, a methane/MEG/water/ion feed and two refusals; `VHflashQfunc` on its
+own `main` state and on the 330 K/25 bar case, where the class answers 289.99 K and
+23.486 bar; the VU dispatcher on a supercritical and a gas state, with the operation class
+read by reflection (`OptimizedVUflash` in both, which is the pre-filter's evidence); and
+the six re-pointed classes round-tripping their own case states. Totals and molar values
+are printed beside each other so the amount basis is visible.
