@@ -1305,7 +1305,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ionic_aqueous_phase_equilibrium': {
         "calc_id": 'eos.ionic_aqueous_phase_equilibrium',
         "name": 'Ionic aqueous phase selection',
-        "spec": {'path': 'specs/models/eos/ionic_aqueous_phase_equilibrium.toml', 'sha256': '5a34faebe91d884d5b3a6dc6241d2330726590086504265390a2820cff4b6cc4'},
+        "spec": {'path': 'specs/models/eos/ionic_aqueous_phase_equilibrium.toml', 'sha256': '2ec11b020f4138486f4082eba94fdde5ea443a43d6dc57fdaa8a722998988832'},
         "code": [{'path': 'python/src/azoth/eos/reference/ionic_aqueous_phase_equilibrium.py', 'sha256': '50e358ca1f87ee7864eec132f3d78661ec2b399469b93cbc47d6c53f176f722e'}, {'path': 'crates/azoth-eos/src/ionic_aqueous_phase_equilibrium.rs', 'sha256': 'bcc1a0551511b8014506ca2a18839a8156aab955313829072916d628984eb1df'}],
         "source": 'NeqSim master `IonicAqueousPhaseEquilibrium`',
         "verification": 'partially_verified',
@@ -1580,7 +1580,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ph_flash_single_comp': {
         "calc_id": 'eos.ph_flash_single_comp',
         "name": 'Pressure-enthalpy state of a pure component',
-        "spec": {'path': 'specs/models/eos/ph_flash_single_comp.toml', 'sha256': '3bbe7a08f32ef4edf52070804d67c32c8defd3d61355b3de20b4caf9415c7aa1'},
+        "spec": {'path': 'specs/models/eos/ph_flash_single_comp.toml', 'sha256': '0fd2fe305085e0ac415fc96d6fd65beb97d024e9fee066be9cbefa3f757ab239'},
         "code": [{'path': 'python/src/azoth/eos/reference/ph_flash_single_comp.py', 'sha256': 'c57fc85880e6ba32064fea1a769fd9ede991aa43709e541538574345d249ac46'}, {'path': 'crates/azoth-eos/src/ph_flash_single_comp.rs', 'sha256': '15d209b3549767b8ac530ed58d41fd99139a8d56afc5384e516d5e05426dea7d'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -1910,7 +1910,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ps_flash_single_comp': {
         "calc_id": 'eos.ps_flash_single_comp',
         "name": 'Pressure-entropy state of a pure component',
-        "spec": {'path': 'specs/models/eos/ps_flash_single_comp.toml', 'sha256': '97dfbe463f8108eb31d55fb3de5434d453ab8103c45703ad2be98e28ba09900b'},
+        "spec": {'path': 'specs/models/eos/ps_flash_single_comp.toml', 'sha256': 'e30d79a6a163e1ab3857aa3d876d040df69569295766a1cf0f4f258f3d6cb7ef'},
         "code": [{'path': 'python/src/azoth/eos/reference/ps_flash_single_comp.py', 'sha256': 'e65b4bbfa0b2659b58497ef8e7aa29dd5276d8a748f0b16b6295da5de4cd39b7'}, {'path': 'crates/azoth-eos/src/ps_flash_single_comp.rs', 'sha256': '363b1fbe2f02ce07fdeacce8d71daf7453c2ca4105e9b8de536dcc1cc5f3ce48'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2867,7 +2867,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vu_flash_single_comp': {
         "calc_id": 'eos.vu_flash_single_comp',
         "name": 'Volume-internal-energy flash of a pure component',
-        "spec": {'path': 'specs/models/eos/vu_flash_single_comp.toml', 'sha256': 'e7d892074aea23a2df5f0d849518aa53e6c057c65ff948c6d82fc67b1e944512'},
+        "spec": {'path': 'specs/models/eos/vu_flash_single_comp.toml', 'sha256': '4029e75464fbdbc41be6e6f5100239e8f353e082aa823432ef907ccbdbce9354'},
         "code": [{'path': 'python/src/azoth/eos/reference/vu_flash_single_comp.py', 'sha256': '9be22be3de62abce0d99dc3c4ac6428b2e1e10f5e229f9e712e29815bdb8d07c'}, {'path': 'crates/azoth-eos/src/vu_flash_single_comp.rs', 'sha256': '57b285072346377188072ecbf1ae353eb9b36fe165e5ed71c092a857f11aa16d'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',

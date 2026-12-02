@@ -6,8 +6,8 @@ references = [
 ]
 assumptions = [
     "NeqSim's `PHflashSingleComp`: a pure component at a pressure has a saturation temperature rather than a two-phase flash, and an enthalpy between the saturated liquid's and the vapour's is a lever-rule split at it.",
-    "**the saturation temperature is the feed's own cubic's.** The class calls `dewPointTemperatureFlash` or `bubblePointTemperatureFlash` after a TPflash picks the feed's side; for a pure component both invert the same saturation line, and this model solves the equal-fugacity temperature of the cubic the mixture carries (assumption 3 of `eos.vu_flash_single_comp` records the shared helper).",
-    "**outside the saturated enthalpy span, and at or above the critical pressure, the class falls back to the general PH inversion** (`PHflash2(Hspec, 0)`). This model calls the shared enthalpy inversion at the same pressure, from the temperature the spec declares; the class starts from the system's temperature instead.",
+    "**the saturation temperature is the feed's own cubic's.** The class calls a dew or bubble temperature flash by the feed's side; both invert one saturation line, and this model solves the cubic's equal-fugacity temperature (the `eos.vu_flash_single_comp` helper).",
+    "**outside the saturated enthalpy span, and at or above the critical pressure, the class falls back to the general PH inversion** (`PHflash2(Hspec, 0)`); this model calls the shared enthalpy inversion at the same pressure, from the spec's declared start.",
     "the two saturated states are the cubic's two roots at the saturation temperature and the pressure; there is no composition to report and no fugacity equality to iterate once the temperature is known.",
     "the solid-phase block is commented out upstream and is not modelled.",
     "**the enthalpy is a difference from the datum the ideal-gas model carries**, not an absolute quantity and not comparable with a value from a different reference state.",

@@ -55,14 +55,14 @@ not an equation, and both implementations read it from here.
 
 ## Assumptions
 
-- NeqSim's `IonicAqueousPhaseEquilibrium`, the package-private facade `TPflash`'s water-rich rescue constructs. Its `run` calls `CO2BrinePhaseEquilibrium.runIonicAqueousRootSearch()`, which is the shared `run(true)`: the same aqueous reference, normalised tangent-plane trials, ion-confined split and four acceptance checks as `eos.co2_brine_phase_equilibrium`, with a general applicability predicate and no CO2-rich-phase check.
+- NeqSim's package-private `IonicAqueousPhaseEquilibrium`, the facade `TPflash`'s water-rich rescue constructs. Its `run` calls `CO2BrinePhaseEquilibrium.run(true)`: the CO2-brine reference, trials, ion-confined split and four checks, with a general scope and no CO2-rich check.
 - **the supported feed is water-rich and ionic**: water present, at least one ion, at least one positive non-water non-ion species, and more water than the molecular solutes by moles. There is no CO2 requirement and no restriction on which molecular species is present. Anything else is refused.
-- **every positive molecular solute is a seed**, on both the vapour and liquid roots: the trial starts at `x_seed = 0.9999`, water `0.0001`, ions and the other molecular solutes at the floor. The bare CO2-brine scope seeds CO2 alone, which this port's shared solver now does by passing CO2's index instead of assuming component zero.
+- **every positive molecular solute is a seed**, on both roots: `x_seed = 0.9999`, water `0.0001`, ions and other solutes at the floor. The CO2-brine scope seeds CO2 alone, now by index rather than assuming component zero.
 - **ions are confined to the aqueous phase by construction**: an ion's weight is zero in the tangent-plane trial and its `K` is zero in the split, so the composition floor is the confinement and not a penalty.
 - **the two roots are tried and the lower-Gibbs candidate wins**, a vapour (`GAS`) and a liquid (`OIL`). A root whose trial distance is above `-1e-8` is not split; a feed with no unstable trial stays a single aqueous phase.
 - **the answer is accepted only if it passes four checks**: every phase's fractions sum to one, the phase fractions sum to one, each component's recovered moles equal the feed's to `1e-10`, and the molecular fugacity ratio between the two phases is within `1e-8` of one.
 - **the CO2-rich-phase check is not applied.** Upstream applies it only in the CO2/brine scope; a general ionic split may have any solute-rich first phase, and this model does not reject one.
-- **the system-level flags are not modelled.** Upstream's `isIonicAqueousRootSearchApplicable` also refuses a forced phase type, a solid/hydrate/wax check and a chemical system; those are mutable-system flags with no counterpart in a stateless calculation, and the composition predicate above is the whole scope this model states.
+- **the system-level flags are not modelled.** Upstream also refuses a forced phase type, a solid/hydrate/wax check and a chemical system; they are mutable-system flags with no counterpart in a stateless calculation.
 
 ## Cases
 
