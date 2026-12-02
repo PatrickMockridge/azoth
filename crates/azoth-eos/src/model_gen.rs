@@ -61,6 +61,7 @@
 //!   - specs/models/eos/hydrate_risk_map.toml
 //!   - specs/models/eos/hydrogen_phase.toml
 //!   - specs/models/eos/interface_properties.toml
+//!   - specs/models/eos/ionic_aqueous_phase_equilibrium.toml
 //!   - specs/models/eos/kent_eisenberg_phase.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
@@ -12399,6 +12400,110 @@ pub static INTERFACE_PROPERTIES_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: INTERFACE_PROPERTIES_CHECKS,
     cases: INTERFACE_PROPERTIES_CASES,
+};
+
+static IONIC_AQUEOUS_PHASE_EQUILIBRIUM_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static IONIC_AQUEOUS_PHASE_EQUILIBRIUM_CASES: &[TestCase] = &[
+    TestCase {
+        id: "a_dilute_co2_brine_stays_one_aqueous_phase",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 283.15), ("P", 10000000.0)],
+        flags: &[],
+        lists: &[("components", &["CO2", "water", "Na+", "Cl-"])],
+        strings: &[],
+        vectors: &[("moles", &[0.5, 55.508435061792, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("phase_count", 1.0),
+            ("minimum_trial_distance", 1.018946404610898),
+        ],
+        expected_vectors: &[("phase_fractions", &[1.0])],
+        expected_strings: &[("accepted_root", "aqueous")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "a_methane_meg_brine_splits_on_the_gas_root",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 283.15), ("P", 10000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "MEG", "water", "Na+", "Cl-"])],
+        strings: &[],
+        vectors: &[("moles", &[1.0, 0.5, 55.508435061792, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("phase_count", 2.0),
+            ("minimum_trial_distance", -1.777366848191581),
+        ],
+        expected_vectors: &[(
+            "phase_fractions",
+            &[0.01508135272959744, 0.9849186472704025],
+        )],
+        expected_strings: &[("accepted_root", "gas")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static IONIC_AQUEOUS_PHASE_EQUILIBRIUM_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "normalized_tangent_plane_with_ion_confined_split",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("per_root_per_solute_seed"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.ionic_aqueous_phase_equilibrium`.
+pub static IONIC_AQUEOUS_PHASE_EQUILIBRIUM_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ionic_aqueous_phase_equilibrium",
+    kind: "procedure",
+    algorithm: Some(&IONIC_AQUEOUS_PHASE_EQUILIBRIUM_ALGORITHM),
+    checks: IONIC_AQUEOUS_PHASE_EQUILIBRIUM_CHECKS,
+    cases: IONIC_AQUEOUS_PHASE_EQUILIBRIUM_CASES,
 };
 
 static KENT_EISENBERG_PHASE_CHECKS: &[SpecCheck] = &[
@@ -32046,6 +32151,29 @@ static VU_FLASH_SINGLE_COMP_CASES: &[TestCase] = &[
         records: &[],
         expected_records: &[],
     },
+    TestCase {
+        id: "propane_at_5_bar_half_vapour_on_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("P", 500000.0),
+            ("V", 0.00208762272703477),
+            ("U", -9971.089660682113),
+        ],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("T", 274.7136440497092), ("vapour_fraction", 0.5)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
 ];
 
 static VU_FLASH_SINGLE_COMP_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
@@ -32057,7 +32185,7 @@ static VU_FLASH_SINGLE_COMP_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
         scheme: "subcritical_reduced_temperature",
         lower: 1e-06,
         upper: 0.999,
-        steps: 2,
+        steps: 2000,
     }),
     initialisation: None,
     initial_temperature: None,
@@ -33600,6 +33728,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &HYDRATE_RISK_MAP_SPEC,
     &HYDROGEN_PHASE_SPEC,
     &INTERFACE_PROPERTIES_SPEC,
+    &IONIC_AQUEOUS_PHASE_EQUILIBRIUM_SPEC,
     &KENT_EISENBERG_PHASE_SPEC,
     &LGT_SURFACE_TENSION_SPEC,
     &LIQUID_CONDUCTIVITY_POLYNOM_SPEC,

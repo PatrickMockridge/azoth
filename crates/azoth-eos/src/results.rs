@@ -4991,6 +4991,57 @@ impl CalcResult for Co2BrinePhaseEquilibriumResult {
     }
 }
 
+/// Result of `eos.ionic_aqueous_phase_equilibrium`.
+///
+/// The same dual-root search as `eos.co2_brine_phase_equilibrium`, on the general
+/// water-rich ionic scope: every positive molecular solute is a seed and there is no
+/// CO2-rich-phase acceptance check.
+#[derive(Debug, Clone, PartialEq)]
+pub struct IonicAqueousPhaseEquilibriumResult {
+    /// How many phases the feed settles into: one aqueous phase, or that and a solute-rich one.
+    pub phase_count: u32,
+    /// Which root the first phase was solved on: `gas` or `oil` where a trial found the feed
+    /// unstable, and `aqueous` where neither did. The second phase, where there is one, is
+    /// the aqueous phase.
+    pub accepted_root: String,
+    /// The mole fraction of the feed in each phase, summing to one.
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase, one vector per phase, each summing to one.
+    pub x: Vec<Vec<f64>>,
+    /// `ln phi_i` in each phase, one vector per phase.
+    pub ln_phi: Vec<Vec<f64>>,
+    /// The least tangent-plane distance over every root and seed.
+    pub minimum_trial_distance: f64,
+    /// Composition steps taken, summed over the trials and, where a root was unstable, its split.
+    pub iterations: u32,
+    /// The worst `|z_i - sum_k beta_k x_ik|`, which the acceptance check holds to `1e-10`.
+    pub max_material_balance_residual: f64,
+    /// The worst `|ln(f_i^rich / f_i^aqueous)|` over the molecular components, held to `1e-8`.
+    pub max_log_fugacity_residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for IonicAqueousPhaseEquilibriumResult {
+    const CALC_ID: &'static str = "eos.ionic_aqueous_phase_equilibrium";
+    const FIELDS: &'static [&'static str] = &[
+        "phase_count",
+        "accepted_root",
+        "phase_fractions",
+        "x",
+        "ln_phi",
+        "minimum_trial_distance",
+        "iterations",
+        "max_material_balance_residual",
+        "max_log_fugacity_residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.calc_ionic_composition`.
 ///
 /// Three columns, one entry per component, in the order the components were given. The

@@ -2769,6 +2769,30 @@ pub fn ideal_gas_cp(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Ionic aqueous phase selection.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, moles))]
+#[pyo3(text_signature = "(components, T, P, moles)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ionic_aqueous_phase_equilibrium(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    moles: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyIonicAqueousPhaseEquilibriumResult> {
+    azoth_eos::ionic_aqueous_phase_equilibrium::ionic_aqueous_phase_equilibrium(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &moles,
+    )
+    .map(|r| crate::transport_gen::PyIonicAqueousPhaseEquilibriumResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Katz-Firoozabadi methane-C7+ binary interaction parameter.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

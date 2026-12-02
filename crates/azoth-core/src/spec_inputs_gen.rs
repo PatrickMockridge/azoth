@@ -118,6 +118,7 @@
 //!   - specs/calcs/eos/iapws_saturation_pressure.toml
 //!   - specs/calcs/eos/ideal_gas_cp.toml
 //!   - specs/models/eos/interface_properties.toml
+//!   - specs/models/eos/ionic_aqueous_phase_equilibrium.toml
 //!   - specs/calcs/eos/katz_firoozabadi_bip.toml
 //!   - specs/models/eos/kent_eisenberg_phase.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
@@ -1828,6 +1829,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.interface_properties", "T", "thermodynamic_temperature"),
     ("eos.interface_properties", "P", "pressure"),
     ("eos.interface_properties", "z", "dimensionless"),
+    (
+        "eos.ionic_aqueous_phase_equilibrium",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.ionic_aqueous_phase_equilibrium", "P", "pressure"),
+    ("eos.ionic_aqueous_phase_equilibrium", "moles", "amount"),
     ("eos.katz_firoozabadi_bip", "molar_mass", "molar_mass"),
     ("eos.katz_firoozabadi_bip", "Vc_methane", "molar_volume"),
     ("eos.katz_firoozabadi_bip", "Vc_heavy", "molar_volume"),

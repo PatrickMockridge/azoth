@@ -160,6 +160,7 @@ from azoth.core.result import (
     IapwsSaturationPressureResult,
     IdealGasCpResult,
     InterfacePropertiesResult,
+    IonicAqueousPhaseEquilibriumResult,
     KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult,
     LgtSurfaceTensionResult,
@@ -411,6 +412,7 @@ __all__ = [
     "iapws_henry_law",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
+    "ionic_aqueous_phase_equilibrium",
     "kent_eisenberg_phase",
     "liquid_conductivity_polynom",
     "liquid_heat_capacity",
@@ -602,6 +604,7 @@ _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
 _CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION = "eos.calcium_sulfate_phase_boundary_qualification"
 _CO2_BRINE_PHASE_EQUILIBRIUM = "eos.co2_brine_phase_equilibrium"
+_IONIC_AQUEOUS_PHASE_EQUILIBRIUM = "eos.ionic_aqueous_phase_equilibrium"
 _SATURATE_WITH_WATER = "eos.saturate_with_water"
 _ELECTROLYTE_CPA_STATOIL_PHASE = "eos.electrolyte_cpa_statoil_phase"
 _FURST_ELECTROLYTE_PHASE = "eos.furst_electrolyte_phase"
@@ -5915,6 +5918,34 @@ def co2_brine_phase_equilibrium(
     See :func:`azoth.eos.reference.co2_brine_phase_equilibrium`.
     """
     return resolve(_CO2_BRINE_PHASE_EQUILIBRIUM)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, moles=moles
+    )
+
+
+def ionic_aqueous_phase_equilibrium(
+    components: list[str],
+    T: Q,
+    P: Q,
+    moles: list[Q],
+) -> IonicAqueousPhaseEquilibriumResult:
+    """The fluid phases a water-rich ionic feed settles into, at a temperature and pressure.
+
+    NeqSim's package-private ``IonicAqueousPhaseEquilibrium``, which runs the same dual-root
+    search as :func:`co2_brine_phase_equilibrium` on a **general** water-rich ionic scope:
+    water, at least one ion and at least one molecular solute, with more water than the
+    molecular solutes. Every positive molecular solute is a seed, and the CO2-rich-phase
+    acceptance check is not applied.
+
+    Raises:
+        InvalidInputError: if ``moles`` is not one entry per component or is not a feed, or
+            the feed is outside the general ionic scope.
+        PropertyUnavailableError: if a name is not in the databank.
+        SolverNotConvergedError: if a trial or a split does not converge, or the answer fails
+            its acceptance checks.
+
+    See :func:`azoth.eos.reference.ionic_aqueous_phase_equilibrium`.
+    """
+    return resolve(_IONIC_AQUEOUS_PHASE_EQUILIBRIUM)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, moles=moles
     )
 

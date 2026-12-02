@@ -24,7 +24,7 @@ use crate::mixture::{Mixture, RootSide};
 use crate::model_gen;
 use crate::molar_enthalpy_entropy::{IdealGasModel, molar_enthalpy_entropy};
 use crate::pr_molar_volume::MOLAR_GAS_CONSTANT;
-use crate::pure_saturation::pure_saturation;
+use crate::pure_saturation_temperature::pure_saturation_temperature;
 use crate::results::VuFlashSingleCompResult;
 
 /// One saturated phase's internal energy and molar volume at a state.
@@ -59,69 +59,6 @@ fn saturated(
     let vapour_phase = out.pop().expect("two phases");
     let liquid_phase = out.pop().expect("two phases");
     Ok((liquid_phase, vapour_phase))
-}
-
-/// The temperature at which a pure component's saturation pressure is `p`.
-///
-/// Bisection on the registered `eos.pure_saturation`, which solves the forward problem -
-/// the pressure at a temperature - and is monotone in it. The bracket is the subcritical
-/// span the spec declares, and a pressure outside what that span reaches is a state this
-/// model has no answer for rather than one to iterate towards.
-fn saturation_temperature(
-    mixture: &Mixture,
-    p: Pressure,
-    algorithm: &azoth_core::ModelAlgorithm,
-) -> Result<f64> {
-    let component = &mixture.components()[0];
-    let bracket = algorithm.bracket.ok_or_else(|| AzothError::InvalidInput {
-        field: "algorithm.bracket".to_string(),
-        reason: format!(
-            "scheme `{}` bisects a bracket but the spec declares none",
-            algorithm.scheme
-        ),
-    })?;
-    let tc = component.tc.value;
-    if p.value >= component.pc.value {
-        return Err(AzothError::OutOfRange {
-            field: "P".to_string(),
-            value: p.value,
-            detail: format!(
-                "the critical pressure is {:.6e} Pa, so {:.6e} Pa is above the saturation \
-                 line at every temperature and a pure component there has no two-phase \
-                 state to find - NeqSim's own guard is the same comparison",
-                component.pc.value, p.value
-            ),
-        });
-    }
-    let (mut lo, mut hi) = (bracket.lower * tc, bracket.upper * tc);
-
-    // Whether the saturation pressure at `t` is at most `p`, which is the question the
-    // bisection asks. `None` is a temperature where `eos.pure_saturation` cannot be
-    // evaluated - only reachable at the top of the bracket, where the roots have
-    // coalesced - and there the answer is *below*: the saturation pressure at such a
-    // temperature is at or above the critical pressure, and the critical pressure has
-    // already been excluded above. So `None` is read as "above", which is one-sided and
-    // needs no temperature at which the calculation is assumed to work.
-    let at_most = |t: f64, p: f64| -> Result<Option<bool>> {
-        match pure_saturation(component.tc, component.pc, component.omega, kelvins(t)) {
-            Ok(result) => Ok(Some(result.p_sat.value <= p)),
-            Err(AzothError::SolverNotConverged { .. }) => Ok(None),
-            Err(other) => Err(other),
-        }
-    };
-
-    for _ in 0..algorithm.max_iterations {
-        let mid = 0.5 * (lo + hi);
-        if (hi - lo) / mid <= algorithm.tolerance {
-            break;
-        }
-        if at_most(mid, p.value)? == Some(true) {
-            lo = mid;
-        } else {
-            hi = mid;
-        }
-    }
-    Ok(0.5 * (lo + hi))
 }
 
 /// The temperature and split of a pure component at a pressure and internal energy.
@@ -182,7 +119,7 @@ pub fn vu_flash_single_comp(
     )?;
 
     let algorithm = algorithm_of(spec)?;
-    let temperature = saturation_temperature(mixture, p, algorithm)?;
+    let temperature = pure_saturation_temperature(mixture, p, algorithm)?;
     let (liquid, vapour) = saturated(mixture, ideal_gas, kelvins(temperature), p)?;
     let span = vapour.u - liquid.u;
     if span <= 0.0 || u.value < liquid.u || u.value > vapour.u {

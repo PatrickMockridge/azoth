@@ -136,6 +136,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyIapwsSaturationPressureResult>()?;
     m.add_class::<crate::transport_gen::PyIdealGasCpResult>()?;
     m.add_class::<crate::transport_gen::PyInterfacePropertiesResult>()?;
+    m.add_class::<crate::transport_gen::PyIonicAqueousPhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyKatzFiroozabadiBipResult>()?;
     m.add_class::<crate::transport_gen::PyKentEisenbergPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
@@ -946,6 +947,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ideal_gas_cp, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::interface_properties, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::ionic_aqueous_phase_equilibrium,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::katz_firoozabadi_bip,
         m

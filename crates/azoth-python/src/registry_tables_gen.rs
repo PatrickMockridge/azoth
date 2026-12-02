@@ -137,6 +137,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.iapws_saturation_pressure" => azoth_eos::results::IapwsSaturationPressureResult::FIELDS.to_vec(),
         "eos.ideal_gas_cp" => azoth_eos::results::IdealGasCpResult::FIELDS.to_vec(),
         "eos.interface_properties" => azoth_eos::results::InterfacePropertiesResult::FIELDS.to_vec(),
+        "eos.ionic_aqueous_phase_equilibrium" => azoth_eos::results::IonicAqueousPhaseEquilibriumResult::FIELDS.to_vec(),
         "eos.katz_firoozabadi_bip" => azoth_eos::results::KatzFiroozabadiBipResult::FIELDS.to_vec(),
         "eos.kent_eisenberg_phase" => azoth_eos::results::KentEisenbergPhaseResult::FIELDS.to_vec(),
         "eos.lgt_surface_tension" => azoth_eos::results::LgtSurfaceTensionResult::FIELDS.to_vec(),

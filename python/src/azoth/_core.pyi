@@ -3860,6 +3860,19 @@ class InterfacePropertiesResult:
     warnings: list[Warning]
 
 @final
+class IonicAqueousPhaseEquilibriumResult:
+    phase_count: int
+    accepted_root: str
+    phase_fractions: list[float]
+    x: list[list[float]]
+    ln_phi: list[list[float]]
+    minimum_trial_distance: float
+    iterations: int
+    max_material_balance_residual: float
+    max_log_fugacity_residual: float
+    warnings: list[Warning]
+
+@final
 class KatzFiroozabadiBipResult:
     kij: float
     warnings: list[Warning]
@@ -9106,6 +9119,12 @@ def interface_properties(
     P: float,
     z: list[float],
 ) -> InterfacePropertiesResult: ...
+def ionic_aqueous_phase_equilibrium(
+    components: list[str],
+    T: float,
+    P: float,
+    moles: list[float],
+) -> IonicAqueousPhaseEquilibriumResult: ...
 def katz_firoozabadi_bip(
     molar_mass: float,
     Vc_methane: float,

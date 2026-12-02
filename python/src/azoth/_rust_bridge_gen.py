@@ -256,6 +256,7 @@ from azoth.core.result import (
     IncrementalZoneRow,
     InherentSafetyResult,
     InterfacePropertiesResult,
+    IonicAqueousPhaseEquilibriumResult,
     Iso6976Result,
     JetFireResult,
     KatzFiroozabadiBipResult,
@@ -838,6 +839,7 @@ __all__ = [
     "incremental_zone_analysis",
     "inherent_safety",
     "interface_properties",
+    "ionic_aqueous_phase_equilibrium",
     "iso6976",
     "jet_fire",
     "katz_firoozabadi_bip",
@@ -3546,6 +3548,29 @@ def interface_properties(components: list[str], eos: str, influence_parameters: 
     return InterfacePropertiesResult(
         sigma=from_si(result.sigma.magnitude_si, result.sigma.unit),
         selected_model=result.selected_model,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ionic_aqueous_phase_equilibrium(components: list[str], T: Q, P: Q, moles: list[Q]) -> IonicAqueousPhaseEquilibriumResult:
+    """``eos.ionic_aqueous_phase_equilibrium``, computed in Rust."""
+    spec = _models_gen.model("eos.ionic_aqueous_phase_equilibrium")
+    result = _core.ionic_aqueous_phase_equilibrium(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        [input_to_si(spec, "moles", v) for v in moles],
+    )
+    return IonicAqueousPhaseEquilibriumResult(
+        phase_count=result.phase_count,
+        accepted_root=result.accepted_root,
+        phase_fractions=tuple(result.phase_fractions),
+        x=tuple(tuple(row) for row in result.x),
+        ln_phi=tuple(tuple(row) for row in result.ln_phi),
+        minimum_trial_distance=result.minimum_trial_distance,
+        iterations=result.iterations,
+        max_material_balance_residual=result.max_material_balance_residual,
+        max_log_fugacity_residual=result.max_log_fugacity_residual,
         warnings=_warnings(result.warnings),
     )
 

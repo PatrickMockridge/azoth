@@ -1,0 +1,118 @@
+id = "eos.ionic_aqueous_phase_equilibrium"
+name = "Ionic aqueous phase selection"
+kind = "procedure"
+assumptions = [
+    "NeqSim's `IonicAqueousPhaseEquilibrium`, the package-private facade `TPflash`'s water-rich rescue constructs. Its `run` calls `CO2BrinePhaseEquilibrium.runIonicAqueousRootSearch()`, which is the shared `run(true)`: the same aqueous reference, normalised tangent-plane trials, ion-confined split and four acceptance checks as `eos.co2_brine_phase_equilibrium`, with a general applicability predicate and no CO2-rich-phase check.",
+    "**the supported feed is water-rich and ionic**: water present, at least one ion, at least one positive non-water non-ion species, and more water than the molecular solutes by moles. There is no CO2 requirement and no restriction on which molecular species is present. Anything else is refused.",
+    "**every positive molecular solute is a seed**, on both the vapour and liquid roots: the trial starts at `x_seed = 0.9999`, water `0.0001`, ions and the other molecular solutes at the floor. The bare CO2-brine scope seeds CO2 alone, which this port's shared solver now does by passing CO2's index instead of assuming component zero.",
+    "**ions are confined to the aqueous phase by construction**: an ion's weight is zero in the tangent-plane trial and its `K` is zero in the split, so the composition floor is the confinement and not a penalty.",
+    "**the two roots are tried and the lower-Gibbs candidate wins**, a vapour (`GAS`) and a liquid (`OIL`). A root whose trial distance is above `-1e-8` is not split; a feed with no unstable trial stays a single aqueous phase.",
+    "**the answer is accepted only if it passes four checks**: every phase's fractions sum to one, the phase fractions sum to one, each component's recovered moles equal the feed's to `1e-10`, and the molecular fugacity ratio between the two phases is within `1e-8` of one.",
+    "**the CO2-rich-phase check is not applied.** Upstream applies it only in the CO2/brine scope; a general ionic split may have any solute-rich first phase, and this model does not reject one.",
+    "**the system-level flags are not modelled.** Upstream's `isIonicAqueousRootSearchApplicable` also refuses a forced phase type, a solid/hydrate/wax check and a chemical system; those are mutable-system flags with no counterpart in a stateless calculation, and the composition predicate above is the whole scope this model states.",
+]
+references = [
+    "Michelsen, M. L. (1982). \"The isothermal flash problem. Part I: Stability.\" Fluid Phase Equilibria 9(1), 1-19. DOI 10.1016/0378-3812(82)85001-2. The tangent-plane criterion the trial evaluates.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `IonicAqueousPhaseEquilibrium` is the port source, through its `run` and `isApplicable`.",
+]
+[source]
+standard = "NeqSim master `IonicAqueousPhaseEquilibrium`"
+edition = "Its `run`, which delegates to `CO2BrinePhaseEquilibrium.run(true)`: the aqueous reference, the seed loop over every positive molecular solute, the two roots and the ion-confined split, without the CO2-rich-phase check."
+
+[source.neqsim]
+class = "IonicAqueousPhaseEquilibrium"
+members = ["IonicAqueousPhaseEquilibrium.run", "IonicAqueousPhaseEquilibrium.isApplicable"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "normalized_tangent_plane_with_ion_confined_split"
+convergence = "absolute"
+tolerance = 1e-12
+max_iterations = 100
+initialisation = "per_root_per_solute_seed"
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the feed's substances, by name: water, one or more ions, and at least one molecular solute. The order is the order of `moles` and of the output compositions."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.moles]
+type = "vector"
+unit = "mol"
+length = "one per component"
+description = "the feed's mole numbers, which are normalised into the overall composition the solve is written in. **Moles and not mole fractions**, because the conservation check reads the inventory."
+[outputs]
+[outputs.phase_count]
+unit = "dimensionless"
+description = "how many phases the feed settles into: one aqueous phase, or that and a solute-rich one."
+[outputs.accepted_root]
+type = "string"
+description = "which root the first phase was solved on, as the class labels it: `gas` or `oil` where a trial found the feed unstable, and `aqueous` where none did. **The second phase, where there is one, is the aqueous phase.**"
+[outputs.phase_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per phase"
+description = "the mole fraction of the feed in each phase, summing to one."
+[outputs.x]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "the composition of each phase, each row summing to one. An ion is at `1e-50` outside the aqueous phase, which is the class's own floor rather than a computed amount."
+[outputs.ln_phi]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "`ln phi_i` in each phase: the cubic's, the electrolyte's and the association's, summed."
+[outputs.minimum_trial_distance]
+unit = "dimensionless"
+description = "the least of the trials' tangent-plane distances over every root and seed. Negative means the single-aqueous feed lies inside the tangent plane and is unstable."
+[outputs.iterations]
+unit = "dimensionless"
+description = "composition steps taken, summed over every trial and, where a root was unstable, its split."
+[outputs.max_material_balance_residual]
+unit = "dimensionless"
+description = "the worst `|z_i - sum_k beta_k x_ik|` over the components, which the acceptance check holds to `1e-10`."
+[outputs.max_log_fugacity_residual]
+unit = "dimensionless"
+description = "the worst `|ln(f_i^rich / f_i^aqueous)|` over the molecular components, which the acceptance check holds to `1e-8`. An ion carries no ratio, because it is in one phase."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim IonicAqueousPhaseEquilibrium.run"
+
+[provenance.algorithm.convergence]
+source = "NeqSim IonicAqueousPhaseEquilibrium.run"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim IonicAqueousPhaseEquilibrium.run"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim IonicAqueousPhaseEquilibrium.run"
+
+[provenance.algorithm.scheme]
+source = "NeqSim IonicAqueousPhaseEquilibrium.run"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim IonicAqueousPhaseEquilibrium.run"
+
+[implementations]
+python = "azoth.eos.ionic_aqueous_phase_equilibrium"
+rust = "azoth_eos::ionic_aqueous_phase_equilibrium"

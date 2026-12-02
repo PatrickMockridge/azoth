@@ -1,0 +1,46 @@
+model = "eos.ionic_aqueous_phase_equilibrium"
+
+# The feeds are `validation/neqsim/FlashBreadthProbe.java`'s `ionic_*` sections; the
+# capture is `validation/neqsim/captures/flash_breadth_probe.tsv`. The values are the
+# class's own, printed at full precision.
+
+[[cases]]
+id = "a_dilute_co2_brine_stays_one_aqueous_phase"
+tolerance = 1e-08
+source = """`flash_breadth_probe.tsv`, `ionic_co2_water_ions`: a water-rich CO2/Na+/Cl-
+feed with more water than molecular solute. Every trial is stable, the least distance is
+positive at 1.018946404610898, and the answer is the aqueous reference itself. This is the
+general scope's one-phase branch, with a solute that is not restricted to CO2."""
+[cases.inputs]
+components = ["CO2", "water", "Na+", "Cl-"]
+T = 283.15
+P = 10000000.0
+moles = [0.5, 55.5084350617920, 0.1, 0.1]
+[cases.expected]
+phase_count = 1
+accepted_root = "aqueous"
+phase_fractions = [1.0]
+minimum_trial_distance = 1.018946404610898
+x = [[0.008895462032528246, 0.9875463531544605, 0.0017790924065056492, 0.0017790924065056492]]
+
+[[cases]]
+id = "a_methane_meg_brine_splits_on_the_gas_root"
+tolerance = 1e-08
+source = """`flash_breadth_probe.tsv`, `ionic_methane_meg_water_ions`: a water-rich
+methane/MEG/Na+/Cl- feed. The molecular solutes other than water are methane and MEG, and
+the split's first phase is not CO2-rich - the CO2-rich acceptance check this scope skips
+would reject it. The gas fraction is 0.015081352729597."""
+[cases.inputs]
+components = ["methane", "MEG", "water", "Na+", "Cl-"]
+T = 283.15
+P = 10000000.0
+moles = [1.0, 0.5, 55.5084350617920, 0.1, 0.1]
+[cases.expected]
+phase_count = 2
+accepted_root = "gas"
+phase_fractions = [0.01508135272959744, 0.9849186472704025]
+minimum_trial_distance = -1.777366848191581
+x = [
+    [0.9998074080311447, 6.196858146329142e-09, 0.00019258577199723084, 1.0e-50, 1.0e-50],
+    [0.0024382639197421075, 0.008873798686436014, 0.9851384178812922, 0.0017747597562648115, 0.0017747597562648115],
+]

@@ -28,6 +28,7 @@
 //! energy this library cannot form; the spec names that and what qualifies a split instead.
 
 use azoth_core::Result;
+use azoth_core::spec::ModelSpec;
 use azoth_core::units::{Pressure, ThermodynamicTemperature};
 
 use crate::mixture::{Mixture, ReducedParameters, RootSide};
@@ -151,7 +152,28 @@ pub fn co2_brine_phase_equilibrium(
     P: Pressure,
     moles: &[f64],
 ) -> Result<Co2BrinePhaseEquilibriumResult> {
-    let spec = &model_gen::CO2_BRINE_PHASE_EQUILIBRIUM_SPEC;
+    solve(
+        &model_gen::CO2_BRINE_PHASE_EQUILIBRIUM_SPEC,
+        components,
+        T,
+        P,
+        moles,
+        false,
+    )
+}
+
+/// The shared solve of `CO2BrinePhaseEquilibrium.run(boolean)`: the CO2/brine scope and the
+/// general water-rich ionic scope differ in the applicability predicate, the seed loop and
+/// the final CO2-rich-phase check.
+#[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
+pub(crate) fn solve(
+    spec: &ModelSpec,
+    components: &[String],
+    T: ThermodynamicTemperature,
+    P: Pressure,
+    moles: &[f64],
+    general_ionic_scope: bool,
+) -> Result<Co2BrinePhaseEquilibriumResult> {
     let mut warnings = Vec::new();
     azoth_core::apply_checks(
         spec.input_checks(),
@@ -186,37 +208,61 @@ pub fn co2_brine_phase_equilibrium(
     let z: Vec<f64> = moles.iter().map(|m| m / total).collect();
 
     // **The supported composition, and it is a refusal and not a flag.** Upstream's
-    // `hasSupportedComposition` asks for CO2, water and ions alone with more water than CO2.
-    // Its other three tests are about a mutable system this library does not have - a
-    // solid-phase check, a forced phase type, and a chemical-reaction state that the
-    // reactive sibling is the model for.
+    // `hasSupportedComposition` asks for CO2, water and ions alone with more water than CO2;
+    // its `isIonicAqueousRootSearchApplicable` asks for a general water-rich ionic feed with
+    // at least one molecular solute. Its other tests are about a mutable system this library
+    // does not have - a solid-phase check, a forced phase type, a hydrate/wax flag and a
+    // chemical-reaction state that the reactive sibling is the model for.
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
     let charges: Vec<f64> = names
         .iter()
         .map(|name| crate::databank::entry(name, None).map(|entry| entry.ionic_charge))
         .collect::<Result<Vec<_>>>()?;
     let is_ion: Vec<bool> = charges.iter().map(|charge| *charge != 0.0).collect();
-    let co2 = names
-        .iter()
-        .position(|name| name.eq_ignore_ascii_case("CO2"))
-        .ok_or_else(|| unsupported("it has no CO2"))?;
     let water = names
         .iter()
         .position(|name| name.eq_ignore_ascii_case("water"))
-        .ok_or_else(|| unsupported("it has no water"))?;
-    if names.iter().enumerate().any(|(i, name)| {
-        !is_ion[i]
-            && !name.eq_ignore_ascii_case("CO2")
-            && !name.eq_ignore_ascii_case("water")
-            && moles[i] > 0.0
-    }) {
-        return Err(unsupported(
-            "it carries a substance that is neither CO2, water nor an ion",
-        ));
+        .ok_or_else(|| unsupported(general_ionic_scope, "it has no water"))?;
+    let co2 = names
+        .iter()
+        .position(|name| name.eq_ignore_ascii_case("CO2"));
+    let molecular: Vec<usize> = (0..n)
+        .filter(|i| !is_ion[*i] && *i != water && moles[*i] > 0.0)
+        .collect();
+    if general_ionic_scope {
+        if !is_ion.iter().any(|ion| *ion) {
+            return Err(unsupported(true, "it carries no ion"));
+        }
+        if molecular.is_empty() {
+            return Err(unsupported(
+                true,
+                "it carries no molecular solute besides water",
+            ));
+        }
+        let solute_total: f64 = molecular.iter().map(|i| moles[*i]).sum();
+        if moles[water] <= solute_total {
+            return Err(unsupported(
+                true,
+                "its water is not in excess of its molecular solutes",
+            ));
+        }
+    } else {
+        let co2 = co2.ok_or_else(|| unsupported(false, "it has no CO2"))?;
+        if !molecular.iter().all(|i| *i == co2) {
+            return Err(unsupported(
+                false,
+                "it carries a substance that is neither CO2, water nor an ion",
+            ));
+        }
+        if moles[co2] <= 0.0 || moles[water] <= moles[co2] {
+            return Err(unsupported(false, "its water is not in excess of its CO2"));
+        }
     }
-    if moles[co2] <= 0.0 || moles[water] <= moles[co2] {
-        return Err(unsupported("its water is not in excess of its CO2"));
-    }
+    let seeds: Vec<usize> = if general_ionic_scope {
+        molecular
+    } else {
+        vec![co2.ok_or_else(|| unsupported(false, "it has no CO2"))?]
+    };
 
     let (mixture, _) = crate::furst_electrolyte::electrolyte_cpa_statoil_mixture_of(&names, None)?;
     let reduced = mixture.reduced_parameters(T, P)?;
@@ -230,30 +276,33 @@ pub fn co2_brine_phase_equilibrium(
     let mut distance = f64::INFINITY;
     let mut best: Option<(RootSide, &'static str, f64, Layer, Layer, f64)> = None;
     for (side, label) in [(RootSide::Vapour, "gas"), (RootSide::Liquid, "oil")] {
-        let (trial_distance, seed, trial_steps) =
-            normalised_trial(&mixture, &reduced, &z, &is_ion, &reference, side)?;
-        iterations += trial_steps;
-        distance = distance.min(trial_distance);
-        if trial_distance >= -TOLERANCE {
-            continue;
-        }
-        let Some((beta, rich, aqueous, split_steps)) =
-            solve_split(&mixture, &reduced, &z, &is_ion, &seed, side)?
-        else {
-            return Err(unqualified(MAX_SPLIT_STEPS, f64::NAN, CHANGE_TOLERANCE));
-        };
-        iterations += split_steps;
-        let gibbs = mixing_gibbs(&[&rich, &aqueous], &[beta, 1.0 - beta]);
-        // A trial inside `GIBBS_TIE` of the incumbent is not better than it: the two roots are
-        // one fixed point, and the first trial - the gas one - keeps the label.
-        let better = match &best {
-            Some((_, _, incumbent, ..)) => {
-                gibbs < *incumbent - GIBBS_TIE * incumbent.abs().max(1.0)
+        for &seed_index in &seeds {
+            let (trial_distance, seed, trial_steps) = normalised_trial(
+                &mixture, &reduced, &z, &is_ion, &reference, side, seed_index, water,
+            )?;
+            iterations += trial_steps;
+            distance = distance.min(trial_distance);
+            if trial_distance >= -TOLERANCE {
+                continue;
             }
-            None => true,
-        };
-        if better {
-            best = Some((side, label, gibbs, rich, aqueous, beta));
+            let Some((beta, rich, aqueous, split_steps)) =
+                solve_split(&mixture, &reduced, &z, &is_ion, &seed, side)?
+            else {
+                return Err(unqualified(MAX_SPLIT_STEPS, f64::NAN, CHANGE_TOLERANCE));
+            };
+            iterations += split_steps;
+            let gibbs = mixing_gibbs(&[&rich, &aqueous], &[beta, 1.0 - beta]);
+            // A trial inside `GIBBS_TIE` of the incumbent is not better than it: the two roots are
+            // one fixed point, and the first trial - the gas one - keeps the label.
+            let better = match &best {
+                Some((_, _, incumbent, ..)) => {
+                    gibbs < *incumbent - GIBBS_TIE * incumbent.abs().max(1.0)
+                }
+                None => true,
+            };
+            if better {
+                best = Some((side, label, gibbs, rich, aqueous, beta));
+            }
         }
     }
 
@@ -286,8 +335,11 @@ pub fn co2_brine_phase_equilibrium(
 
     let mut max_log_fugacity_residual: f64 = 0.0;
     if layers.len() == 2 {
-        if layers[0].x[co2] <= 0.5 {
-            return Err(unqualified(iterations, 0.5 - layers[0].x[co2], 0.5));
+        if !general_ionic_scope {
+            let co2 = co2.ok_or_else(|| unsupported(false, "it has no CO2"))?;
+            if layers[0].x[co2] <= 0.5 {
+                return Err(unqualified(iterations, 0.5 - layers[0].x[co2], 0.5));
+            }
         }
         for i in 0..n {
             if is_ion[i] || z[i] <= FLOOR {
@@ -326,9 +378,9 @@ pub fn co2_brine_phase_equilibrium(
 /// reference's fugacity carries one and the trial's denominator carries one. `x_i` is
 /// `max(FLOOR, w_i / sum w)` and the distance is `-ln(sum w)`.
 ///
-/// The seed is the class's own: CO2-rich, water-poor, ions at the floor. The first pass
-/// overwrites every entry from the weights, so it fixes the phase the first coefficients are
-/// read at and nothing else.
+/// The seed is the class's own: the named solute rich, water poor, ions and the other
+/// molecular solutes at the floor. The first pass overwrites every entry from the weights,
+/// so it fixes the phase the first coefficients are read at and nothing else.
 fn normalised_trial(
     mixture: &Mixture,
     reduced: &ReducedParameters,
@@ -336,15 +388,19 @@ fn normalised_trial(
     is_ion: &[bool],
     reference: &Layer,
     side: RootSide,
+    seed_index: usize,
+    water: usize,
 ) -> Result<(f64, Vec<f64>, usize)> {
     let mut x: Vec<f64> = (0..z.len())
         .map(|i| {
             if is_ion[i] {
                 FLOOR
-            } else if i == 0 {
+            } else if i == seed_index {
                 0.9999
-            } else {
+            } else if i == water {
                 0.0001
+            } else {
+                FLOOR
             }
         })
         .collect();
@@ -457,13 +513,16 @@ fn solve_split(
 }
 
 /// The refusal a feed outside the class's scope gets.
-fn unsupported(why: &str) -> azoth_core::AzothError {
+fn unsupported(general_ionic_scope: bool, why: &str) -> azoth_core::AzothError {
+    let scope = if general_ionic_scope {
+        "the general water-rich ionic scope, which is water, ions and at least one molecular \
+         solute with water in excess"
+    } else {
+        "the CO2/brine scope, which is CO2, water and ions alone with water in excess"
+    };
     azoth_core::AzothError::invalid_input(
         "components",
-        format!(
-            "the feed is outside `CO2BrinePhaseEquilibrium`'s scope, which is CO2, water and \
-             ions alone with water in excess: {why}"
-        ),
+        format!("the feed is outside `CO2BrinePhaseEquilibrium`'s {scope}: {why}"),
     )
 }
 

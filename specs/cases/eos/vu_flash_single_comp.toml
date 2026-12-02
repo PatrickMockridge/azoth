@@ -2,7 +2,7 @@ model = "eos.vu_flash_single_comp"
 [[cases]]
 id = "propane_at_10_bar_half_vapour"
 tolerance = 1e-07
-source = "NeqSim master `VUflashSingleComp`, run from validation/neqsim/VuSingleCompProbe.java, which finds the saturation temperature with a `bubblePointTemperatureFlash`, takes the two saturated internal energies, and hands their midpoint to `ThermodynamicOperations.VUflash`. It reports Tsat = 300.082994648471 K and beta = 0.5; azoth's bisection on `eos.pure_saturation` gives the temperature above, 4.5e-9 relative away - the two find the saturation line by different routes and neither claims the last digit."
+source = "NeqSim master `VUflashSingleComp`, run from validation/neqsim/VuSingleCompProbe.java, which finds the saturation temperature with a `bubblePointTemperatureFlash`, takes the two saturated internal energies, and hands their midpoint to `ThermodynamicOperations.VUflash`. It reports Tsat = 300.082994648471 K and beta = 0.5; azoth's equal-fugacity bisection on the feed's own cubic gives the temperature above, 4.5e-9 relative away - the two find the saturation line by different routes and neither claims the last digit."
 [cases.inputs]
 components = ["propane"]
 P = 1000000.0
@@ -46,4 +46,17 @@ V = 0.005751905323641
 U = -10484.245165447
 [cases.expected]
 T = 292.041483332711
+vapour_fraction = 0.5
+[[cases]]
+id = "propane_at_5_bar_half_vapour_on_srk"
+tolerance = 1e-06
+source = "The same state on the SRK cubic, where the temperature is no longer a Peng-Robinson property: validation/neqsim/FlashBreadthProbe.java's `ph_single_srk_propane_300K_5bar` reports Tsat = 274.713643187067 K from NeqSim's dew-point temperature flash, and azoth's equal-fugacity bisection gives the temperature above, 3e-9 relative away. The case exists because `eos.pure_saturation` is Peng-Robinson only and this model used to inherit that."
+[cases.inputs]
+components = ["propane"]
+eos = "srk"
+P = 500000.0
+V = 0.00208762272703477
+U = -9971.089660682113
+[cases.expected]
+T = 274.7136440497092
 vapour_fraction = 0.5

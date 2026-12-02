@@ -153,6 +153,7 @@ pub mod iapws_if97;
 pub mod iapws_saturation_pressure;
 pub mod ideal_gas_cp;
 pub mod interface_properties;
+pub mod ionic_aqueous_phase_equilibrium;
 pub mod katz_firoozabadi_bip;
 pub mod kent_eisenberg_phase;
 pub mod leachman;
@@ -214,6 +215,7 @@ pub mod pt_flash;
 pub mod pt_phase_envelope;
 pub mod pu_flash;
 pub mod pure_saturation;
+mod pure_saturation_temperature;
 pub mod pv_flash;
 pub mod pv_reflux_flash;
 pub mod pvf_flash;
@@ -424,6 +426,7 @@ pub use iapws_henry_law::{Gas, gas_by_name, gas_from_name, iapws_henry_law};
 pub use iapws_saturation_pressure::iapws_saturation_pressure;
 pub use ideal_gas_cp::ideal_gas_cp;
 pub use interface_properties::interface_properties;
+pub use ionic_aqueous_phase_equilibrium::ionic_aqueous_phase_equilibrium;
 pub use katz_firoozabadi_bip::katz_firoozabadi_bip;
 pub use kent_eisenberg_phase::kent_eisenberg_phase;
 pub use lgt_surface_tension::lgt_surface_tension;
@@ -511,12 +514,12 @@ pub use results::{
     HybridEosGeFlashResult, HydrateFormationTemperatureResult, HydrateFractionResult,
     HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure,
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
-    InterfacePropertiesResult, KatzFiroozabadiBipResult, KentEisenbergPhaseResult,
-    LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
-    LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
-    MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
-    MercuryHydrocarbonBipResult, MolarEnthalpyEntropyResult, MollerupAlphaResult,
-    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
+    KentEisenbergPhaseResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
+    LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
+    Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
+    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MolarEnthalpyEntropyResult,
+    MollerupAlphaResult, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenSolidPhaseResult, Phase, PhaseTransportResult, PipeBeggsAndBrillsResult,
     PipelineCooldownResult, PitzerDataset, PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult,

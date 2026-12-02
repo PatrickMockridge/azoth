@@ -591,7 +591,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.co2_brine_phase_equilibrium',
         "name": 'Constrained CO2/brine phase selection',
         "spec": {'path': 'specs/models/eos/co2_brine_phase_equilibrium.toml', 'sha256': 'd8bc30a6f89a01323b7c1c4b6d9a7ec11332d6e8022a209d9dda5f431df8d073'},
-        "code": [{'path': 'python/src/azoth/eos/reference/co2_brine_phase_equilibrium.py', 'sha256': 'e61567f85e88656b589576ab117095a01dd130e777cd899188f4a04c455d6f30'}, {'path': 'crates/azoth-eos/src/co2_brine_phase_equilibrium.rs', 'sha256': '6f50e8cb0ca38aecd07f45a7bdb98f58af6d4fb2e9c8c01d96acd8dfc55f9c18'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/co2_brine_phase_equilibrium.py', 'sha256': '0f4b0d79220a2b100842989fbb048659367904d102a21ba403e030c16ae2a8f7'}, {'path': 'crates/azoth-eos/src/co2_brine_phase_equilibrium.rs', 'sha256': '5e11d9626dd3b0a522bf9902a4a674f157693219c0dbe9bab98603b7e2ccb463'}],
         "source": 'NeqSim master `CO2BrinePhaseEquilibrium`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -1302,6 +1302,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 14,
         "tests_skipped": 0,
     },
+    'eos.ionic_aqueous_phase_equilibrium': {
+        "calc_id": 'eos.ionic_aqueous_phase_equilibrium',
+        "name": 'Ionic aqueous phase selection',
+        "spec": {'path': 'specs/models/eos/ionic_aqueous_phase_equilibrium.toml', 'sha256': '5a34faebe91d884d5b3a6dc6241d2330726590086504265390a2820cff4b6cc4'},
+        "code": [{'path': 'python/src/azoth/eos/reference/ionic_aqueous_phase_equilibrium.py', 'sha256': '50e358ca1f87ee7864eec132f3d78661ec2b399469b93cbc47d6c53f176f722e'}, {'path': 'crates/azoth-eos/src/ionic_aqueous_phase_equilibrium.rs', 'sha256': 'bcc1a0551511b8014506ca2a18839a8156aab955313829072916d628984eb1df'}],
+        "source": 'NeqSim master `IonicAqueousPhaseEquilibrium`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 2,
+        "tests_skipped": 0,
+    },
     'eos.katz_firoozabadi_bip': {
         "calc_id": 'eos.katz_firoozabadi_bip',
         "name": 'Katz-Firoozabadi methane-C7+ binary interaction parameter',
@@ -1921,7 +1932,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pu_flash': {
         "calc_id": 'eos.pu_flash',
         "name": 'Pressure-internal-energy flash',
-        "spec": {'path': 'specs/models/eos/pu_flash.toml', 'sha256': 'f903fe22c7a2a9289a93ea7f2e7f694c988d2bd1636a38b3831d9c584711b1b0'},
+        "spec": {'path': 'specs/models/eos/pu_flash.toml', 'sha256': 'efef002f40a77dd77ec14cc51599317fc42a7c4a844a4da2fe480ba630e779e0'},
         "code": [{'path': 'python/src/azoth/eos/reference/pu_flash.py', 'sha256': '40ec7389fcd06334207f9085ef609da101ca4351b2b43d3780f99ac084eb89a9'}, {'path': 'crates/azoth-eos/src/pu_flash.rs', 'sha256': '9dacf6482047e559ee77f8595ff7482a9e8bd3edbb6723cbd518d5ae6a964a76'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2482,7 +2493,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.th_flash': {
         "calc_id": 'eos.th_flash',
         "name": 'Temperature-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/th_flash.toml', 'sha256': 'e9eea679d55b49b193f39161c7988a84da22c674bc9a35f29226f915387a2468'},
+        "spec": {'path': 'specs/models/eos/th_flash.toml', 'sha256': 'f3b2073310b89696c4358417fcaf18ae2993ba8a699002c13fe9fd909d9e2ae6'},
         "code": [{'path': 'python/src/azoth/eos/reference/th_flash.py', 'sha256': 'f0777ff4b02b0ce7973b37df819a5742e711bde6578dd193a0cf3e7ddd1ebb16'}, {'path': 'crates/azoth-eos/src/th_flash.rs', 'sha256': 'b615ecc3b9e181bbf4ba8544011aa2f72283b3eddb3e1a2e19f1c3e95d948ce9'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2559,7 +2570,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ts_flash': {
         "calc_id": 'eos.ts_flash',
         "name": 'Temperature-entropy flash',
-        "spec": {'path': 'specs/models/eos/ts_flash.toml', 'sha256': 'ea4d6b2cae2d529960b6169ecd051d9cfb191fcf47d000b41b6b039a27846bb5'},
+        "spec": {'path': 'specs/models/eos/ts_flash.toml', 'sha256': '5c44e3225e92e1c1862846c3576f6a092db071a4219cd041aa656a5794e346ac'},
         "code": [{'path': 'python/src/azoth/eos/reference/ts_flash.py', 'sha256': 'e82e83a2d0ce8c5efe7abf96aa247ead285cc9abba588b39b5a51e278dd2ba00'}, {'path': 'crates/azoth-eos/src/ts_flash.rs', 'sha256': '051a7eb13843cce3351c4b77f6222192a9931815e8493b084c33dd8a2b981e47'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2581,7 +2592,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tu_flash': {
         "calc_id": 'eos.tu_flash',
         "name": 'Temperature-internal-energy flash',
-        "spec": {'path': 'specs/models/eos/tu_flash.toml', 'sha256': '204271c3b7a9dcf7de651045ea826662d68485c8a251b8a1eb443c277324c438'},
+        "spec": {'path': 'specs/models/eos/tu_flash.toml', 'sha256': '971fe869ecdff9ec1741c7ba48a64630a4393415159bb989d03f7afe74152edd'},
         "code": [{'path': 'python/src/azoth/eos/reference/tu_flash.py', 'sha256': '37acb626482b6a45289e2bf71c4cb3260e618b17ef0eed54e441f07b9f596a7d'}, {'path': 'crates/azoth-eos/src/tu_flash.rs', 'sha256': 'f87f6ae8ea898d735d365c9926a5fcec4a162076eb90b6664185c449d234fb84'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2592,7 +2603,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tv_flash': {
         "calc_id": 'eos.tv_flash',
         "name": 'Temperature-volume flash',
-        "spec": {'path': 'specs/models/eos/tv_flash.toml', 'sha256': '542870a914d5851bf83bbd093fd9498658baab0c10d433ba93e6ecd0a00e48e9'},
+        "spec": {'path': 'specs/models/eos/tv_flash.toml', 'sha256': '501d3bd203b702eaf3c989babb94e0d67c360954d620f3f9280e04aa2d1880fa'},
         "code": [{'path': 'python/src/azoth/eos/reference/tv_flash.py', 'sha256': '8965e477d7d3822179aa30a29dc8f758ddb39da52210cb1e6d19e72046028b8b'}, {'path': 'crates/azoth-eos/src/tv_flash.rs', 'sha256': 'f1350a73703ebbde2a10309cce304ece8f85992ee585ebdfde75d12239ff08d1'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2801,7 +2812,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vs_flash': {
         "calc_id": 'eos.vs_flash',
         "name": 'Volume-entropy flash',
-        "spec": {'path': 'specs/models/eos/vs_flash.toml', 'sha256': 'c22ab33f5b0d7911699351781934e92da1e03bb594629180e95ab471f74271b3'},
+        "spec": {'path': 'specs/models/eos/vs_flash.toml', 'sha256': '404d5e10f2a09dba7e3d561622dd064f01099b78111881ef8c4c4d6f6b2169b6'},
         "code": [{'path': 'python/src/azoth/eos/reference/vs_flash.py', 'sha256': 'f800ccf7ad9128f85be40107e60e652f56e9229b7133c4825473d8e0ef079454'}, {'path': 'crates/azoth-eos/src/vs_flash.rs', 'sha256': 'b94c152addd33a44425f7f241c50d9be1b53c82bf5fe81a60ebee4c09fab2490'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2823,12 +2834,12 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vu_flash_single_comp': {
         "calc_id": 'eos.vu_flash_single_comp',
         "name": 'Volume-internal-energy flash of a pure component',
-        "spec": {'path': 'specs/models/eos/vu_flash_single_comp.toml', 'sha256': '4edd0b1d90375658033ac6afc0a41f5713dc476eeda02b479bb77462ed5980dd'},
-        "code": [{'path': 'python/src/azoth/eos/reference/vu_flash_single_comp.py', 'sha256': '0e9133b99e4d16ac64c9ab2447b23684ded888173e993832401324063cb964bb'}, {'path': 'crates/azoth-eos/src/vu_flash_single_comp.rs', 'sha256': '37ae5198078845b2505823b81b17b214de35baf018780b8e00913076ca10e815'}],
+        "spec": {'path': 'specs/models/eos/vu_flash_single_comp.toml', 'sha256': 'e7d892074aea23a2df5f0d849518aa53e6c057c65ff948c6d82fc67b1e944512'},
+        "code": [{'path': 'python/src/azoth/eos/reference/vu_flash_single_comp.py', 'sha256': '52f4b1926f54ae93e2516ab308da6f1c0e3341a324cdf52deb5f17a0561188eb'}, {'path': 'crates/azoth-eos/src/vu_flash_single_comp.rs', 'sha256': '57b285072346377188072ecbf1ae353eb9b36fe165e5ed71c092a857f11aa16d'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
         "validation_cases": 0,
-        "tests_active": 4,
+        "tests_active": 5,
         "tests_skipped": 0,
     },
     'eos.water_compatibility': {
