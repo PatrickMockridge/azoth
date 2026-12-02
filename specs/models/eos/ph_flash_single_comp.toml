@@ -88,6 +88,18 @@ source = "NeqSim PHflashSingleComp.run"
 [provenance.algorithm.tolerance]
 source = "NeqSim PHflashSingleComp.run"
 
+[provenance.algorithm."bracket.lower"]
+source = "NeqSim PHflashSingleComp.run"
+
+[provenance.algorithm."bracket.scheme"]
+source = "NeqSim PHflashSingleComp.run"
+
+[provenance.algorithm."bracket.steps"]
+source = "NeqSim PHflashSingleComp.run"
+
+[provenance.algorithm."bracket.upper"]
+source = "NeqSim PHflashSingleComp.run"
+
 [implementations]
 python = "azoth.eos.ph_flash_single_comp"
 rust = "azoth_eos::ph_flash_single_comp"
