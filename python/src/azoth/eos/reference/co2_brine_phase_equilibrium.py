@@ -223,7 +223,8 @@ def _solve(
     if general_ionic_scope:
         seeds = molecular
     else:
-        assert co2 is not None
+        if co2 is None:
+            raise _unsupported(False, "it has no CO2")
         seeds = [co2]
 
     fluid, _ = electrolyte_cpa_statoil_mixture_of(list(components))
@@ -286,7 +287,8 @@ def _solve(
     max_log_fugacity_residual = 0.0
     if len(layers) == 2:
         if not general_ionic_scope:
-            assert co2 is not None
+            if co2 is None:
+                raise _unsupported(False, "it has no CO2")
             if layers[0].x[co2] <= 0.5:
                 raise _unqualified(iterations, 0.5 - layers[0].x[co2], 0.5)
         for i in range(len(z)):
