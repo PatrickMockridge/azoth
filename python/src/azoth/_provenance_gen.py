@@ -447,7 +447,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bubble_pressure_der': {
         "calc_id": 'eos.bubble_pressure_der',
         "name": 'Bubble-point pressure, derivative',
-        "spec": {'path': 'specs/models/eos/bubble_pressure_der.toml', 'sha256': '73c293abc48451756562ecaaed388720c9880ca1d39b9565097ac5a628d20bbd'},
+        "spec": {'path': 'specs/models/eos/bubble_pressure_der.toml', 'sha256': '868594c96549aefc9162295a32651c25645b42b1b16e2ecb114480942df1d36d'},
         "code": [{'path': 'python/src/azoth/eos/reference/bubble_pressure_der.py', 'sha256': '34474e83918eca1d276ccb61dd40fc4a49594904a812def742785b6187ef0923'}, {'path': 'crates/azoth-eos/src/bubble_pressure_der.rs', 'sha256': '66394fe6d3b79491db5c69a528924874aedd233d35d3648de195ca22e8a4ff99'}],
         "source": 'NeqSim master `BubblePointPressureFlashDer`',
         "verification": 'partially_verified',
