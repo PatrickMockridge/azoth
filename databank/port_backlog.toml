@@ -453,27 +453,18 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.flash_breadth.port"
+id = "tier1.vh_flash_qfunc.port"
 tier = 1
-title = "Flash breadth"
+title = "VHflashQfunc"
 state = "port"
-loc = 1744
-deps = 14
-capture = "validation/neqsim/FlashBreadthProbe.java"
+loc = 232
+deps = 9
+capture = "validation/neqsim/VhQfuncTraceProbe.java"
 new_solver = true
-size = "M"
+size = "S"
+blocked_by = "upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. An upstream issue is being filed."
 classes = [
-    "IonicAqueousPhaseEquilibrium",
-    "PHflashSingleComp",
-    "PSflashSingleComp",
-    "PUflash",
-    "SeawaterPHflash",
-    "THflash",
-    "TSFlash",
-    "TUflash",
-    "TVflash",
     "VHflashQfunc",
-    "VSflash",
 ]
 
 [[package]]
