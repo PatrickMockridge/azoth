@@ -1,0 +1,793 @@
+
+=== bubbleP_der.pr.mix
+bubbleP_der.pr.mix.supercritical                 1.0000000000000000
+bubbleP_der.pr.mix.T_K                           300.00000000000000
+bubbleP_der.pr.mix.P_bara                        1.2323492244912212e-06
+bubbleP_der.pr.mix.phases                        2.0000000000000000
+bubbleP_der.pr.mix.beta0                         1.0000000000000000e-10
+bubbleP_der.pr.mix.phase0.type                   GAS
+bubbleP_der.pr.mix.phase0.beta                   1.0000000000000000e-10
+bubbleP_der.pr.mix.phase0.x.methane              0.50000000000000000
+bubbleP_der.pr.mix.phase0.K.methane              1.0000000000000000
+bubbleP_der.pr.mix.phase0.x.n-butane             0.50000000000000010
+bubbleP_der.pr.mix.phase0.K.n-butane             1.0000000000000002
+bubbleP_der.pr.mix.phase1.type                   OIL
+bubbleP_der.pr.mix.phase1.beta                   0.99999999990000000
+bubbleP_der.pr.mix.phase1.x.methane              0.50000000000000000
+bubbleP_der.pr.mix.phase1.K.methane              1.0000000000000000
+bubbleP_der.pr.mix.phase1.x.n-butane             0.50000000000000000
+bubbleP_der.pr.mix.phase1.K.n-butane             1.0000000000000002
+
+=== bubbleP_der.pr.propane_300K
+bubbleP_der.pr.propane_300K.supercritical        0.0000000000000000
+bubbleP_der.pr.propane_300K.T_K                  300.00000000000000
+bubbleP_der.pr.propane_300K.P_bara               9.9790558510962110
+bubbleP_der.pr.propane_300K.phases               2.0000000000000000
+bubbleP_der.pr.propane_300K.beta0                1.0000000000000000e-10
+bubbleP_der.pr.propane_300K.phase0.type          GAS
+bubbleP_der.pr.propane_300K.phase0.beta          1.0000000000000000e-10
+bubbleP_der.pr.propane_300K.phase0.x.propane     1.0000000000000004
+bubbleP_der.pr.propane_300K.phase0.K.propane     1.0000000000000004
+bubbleP_der.pr.propane_300K.phase1.type          OIL
+bubbleP_der.pr.propane_300K.phase1.beta          0.99999999990000000
+bubbleP_der.pr.propane_300K.phase1.x.propane     1.0000000000000000
+bubbleP_der.pr.propane_300K.phase1.K.propane     1.0000000000000004
+
+=== bubbleP_der.pr.propane_380K
+bubbleP_der.pr.propane_380K.error                IllegalStateException
+bubbleP_der.pr.propane_380K.message              System is supercritical
+bubbleP_der.pr.propane_380K.T_K_left             380.00000000000000
+bubbleP_der.pr.propane_380K.P_bara_left          1.0000000000000000
+
+=== bubbleT_no_der.pr.mix
+bubbleT_no_der.pr.mix.supercritical              0.0000000000000000
+bubbleT_no_der.pr.mix.T_K                        160.78974335151008
+bubbleT_no_der.pr.mix.P_bara                     10.000000000000000
+bubbleT_no_der.pr.mix.phases                     2.0000000000000000
+bubbleT_no_der.pr.mix.beta0                      1.0000000000000000e-10
+bubbleT_no_der.pr.mix.phase0.type                GAS
+bubbleT_no_der.pr.mix.phase0.beta                1.0000000000000000e-10
+bubbleT_no_der.pr.mix.phase0.x.methane           0.99994441721455300
+bubbleT_no_der.pr.mix.phase0.K.methane           1.9998888344291060
+bubbleT_no_der.pr.mix.phase0.x.n-butane          5.5583621622400486e-05
+bubbleT_no_der.pr.mix.phase0.K.n-butane          0.00011116724324480097
+bubbleT_no_der.pr.mix.phase1.type                OIL
+bubbleT_no_der.pr.mix.phase1.beta                0.99999999990000000
+bubbleT_no_der.pr.mix.phase1.x.methane           0.50000000000000000
+bubbleT_no_der.pr.mix.phase1.K.methane           1.9998888344291060
+bubbleT_no_der.pr.mix.phase1.x.n-butane          0.50000000000000000
+bubbleT_no_der.pr.mix.phase1.K.n-butane          0.00011116724324480097
+
+=== bubbleT_no_der.pr.propane_5bar
+bubbleT_no_der.pr.propane_5bar.supercritical     0.0000000000000000
+bubbleT_no_der.pr.propane_5bar.T_K               274.94546890492190
+bubbleT_no_der.pr.propane_5bar.P_bara            5.0000000000000000
+bubbleT_no_der.pr.propane_5bar.phases            2.0000000000000000
+bubbleT_no_der.pr.propane_5bar.beta0             1.0000000000000000e-10
+bubbleT_no_der.pr.propane_5bar.phase0.type       GAS
+bubbleT_no_der.pr.propane_5bar.phase0.beta       1.0000000000000000e-10
+bubbleT_no_der.pr.propane_5bar.phase0.x.propane  1.0000000000000000
+bubbleT_no_der.pr.propane_5bar.phase0.K.propane  1.0000000000000000
+bubbleT_no_der.pr.propane_5bar.phase1.type       OIL
+bubbleT_no_der.pr.propane_5bar.phase1.beta       0.99999999990000000
+bubbleT_no_der.pr.propane_5bar.phase1.x.propane  1.0000000000000000
+bubbleT_no_der.pr.propane_5bar.phase1.K.propane  1.0000000000000000
+
+=== bubbleT_no_der.pr.propane_50bar
+bubbleT_no_der.pr.propane_50bar.error            IllegalStateException
+bubbleT_no_der.pr.propane_50bar.message          No pure-component saturation temperature exists at or above the critical pressure
+bubbleT_no_der.pr.propane_50bar.T_K_left         300.00000000000000
+bubbleT_no_der.pr.propane_50bar.P_bara_left      50.000000000000000
+
+=== dewT_der.pr.mix
+dewT_der.pr.mix.supercritical                    0.0000000000000000
+dewT_der.pr.mix.T_K                              320.06501992715624
+dewT_der.pr.mix.P_bara                           10.000000000000000
+dewT_der.pr.mix.phases                           2.0000000000000000
+dewT_der.pr.mix.beta0                            0.99999999999999900
+dewT_der.pr.mix.phase0.type                      GAS
+dewT_der.pr.mix.phase0.beta                      0.99999999999999900
+dewT_der.pr.mix.phase0.x.methane                 0.50000000000000000
+dewT_der.pr.mix.phase0.K.methane                 17.637073853345786
+dewT_der.pr.mix.phase0.x.n-butane                0.50000000000000000
+dewT_der.pr.mix.phase0.K.n-butane                0.51458791120371150
+dewT_der.pr.mix.phase1.type                      OIL
+dewT_der.pr.mix.phase1.beta                      1.0000000000000000e-15
+dewT_der.pr.mix.phase1.x.methane                 0.028349355440762480
+dewT_der.pr.mix.phase1.K.methane                 17.637073853345786
+dewT_der.pr.mix.phase1.x.n-butane                0.97165064455923760
+dewT_der.pr.mix.phase1.K.n-butane                0.51458791120371150
+
+=== dewT_der.pr.propane_5bar
+dewT_der.pr.propane_5bar.supercritical           0.0000000000000000
+dewT_der.pr.propane_5bar.T_K                     274.94546890492190
+dewT_der.pr.propane_5bar.P_bara                  5.0000000000000000
+dewT_der.pr.propane_5bar.phases                  2.0000000000000000
+dewT_der.pr.propane_5bar.beta0                   1.0000000000000000e-10
+dewT_der.pr.propane_5bar.phase0.type             GAS
+dewT_der.pr.propane_5bar.phase0.beta             1.0000000000000000e-10
+dewT_der.pr.propane_5bar.phase0.x.propane        1.0000000000000000
+dewT_der.pr.propane_5bar.phase0.K.propane        1.0000000000000000
+dewT_der.pr.propane_5bar.phase1.type             OIL
+dewT_der.pr.propane_5bar.phase1.beta             0.99999999990000000
+dewT_der.pr.propane_5bar.phase1.x.propane        1.0000000000000000
+dewT_der.pr.propane_5bar.phase1.K.propane        1.0000000000000000
+
+=== dewT_der.pr.propane_50bar
+dewT_der.pr.propane_50bar.error                  IllegalStateException
+dewT_der.pr.propane_50bar.message                System is supercritical
+dewT_der.pr.propane_50bar.T_K_left               300.00000000000000
+dewT_der.pr.propane_50bar.P_bara_left            50.000000000000000
+
+=== dewP_hc.pr.mix
+dewP_hc.pr.mix.supercritical                     1.0000000000000000
+dewP_hc.pr.mix.T_K                               300.00000000000000
+dewP_hc.pr.mix.P_bara                            46.002079798780410
+dewP_hc.pr.mix.phases                            2.0000000000000000
+dewP_hc.pr.mix.beta0                             0.99999999990000000
+dewP_hc.pr.mix.phase0.type                       GAS
+dewP_hc.pr.mix.phase0.beta                       0.99999999990000000
+dewP_hc.pr.mix.phase0.x.methane                  0.50000000000000000
+dewP_hc.pr.mix.phase0.K.methane                  1.1548259306881943
+dewP_hc.pr.mix.phase0.x.n-butane                 0.50000000000000000
+dewP_hc.pr.mix.phase0.K.n-butane                 0.88571294877901740
+dewP_hc.pr.mix.phase1.type                       OIL
+dewP_hc.pr.mix.phase1.beta                       1.0000000000000000e-10
+dewP_hc.pr.mix.phase1.x.methane                  0.43296568488208040
+dewP_hc.pr.mix.phase1.K.methane                  1.1548259306881943
+dewP_hc.pr.mix.phase1.x.n-butane                 0.56451698113848890
+dewP_hc.pr.mix.phase1.K.n-butane                 0.88571294877901740
+
+=== dewP_hc.pr.propane_300K
+dewP_hc.pr.propane_300K.supercritical            0.0000000000000000
+dewP_hc.pr.propane_300K.T_K                      300.00000000000000
+dewP_hc.pr.propane_300K.P_bara                   9.9790558510962110
+dewP_hc.pr.propane_300K.phases                   2.0000000000000000
+dewP_hc.pr.propane_300K.beta0                    0.99999999990000000
+dewP_hc.pr.propane_300K.phase0.type              GAS
+dewP_hc.pr.propane_300K.phase0.beta              0.99999999990000000
+dewP_hc.pr.propane_300K.phase0.x.propane         1.0000000000000004
+dewP_hc.pr.propane_300K.phase0.K.propane         1.0000000000000004
+dewP_hc.pr.propane_300K.phase1.type              OIL
+dewP_hc.pr.propane_300K.phase1.beta              1.0000000000000000e-10
+dewP_hc.pr.propane_300K.phase1.x.propane         1.0000000000000000
+dewP_hc.pr.propane_300K.phase1.K.propane         1.0000000000000004
+
+=== dewP_hc.pr.propane_380K
+dewP_hc.pr.propane_380K.error                    IllegalStateException
+dewP_hc.pr.propane_380K.message                  No pure-component saturation pressure exists at or above the critical temperature
+dewP_hc.pr.propane_380K.T_K_left                 380.00000000000000
+dewP_hc.pr.propane_380K.P_bara_left              1.0000000000000000
+
+=== bubbleP_der.pr.mix_400K
+bubbleP_der.pr.mix_400K.supercritical            1.0000000000000000
+bubbleP_der.pr.mix_400K.T_K                      400.00000000000000
+bubbleP_der.pr.mix_400K.P_bara                   1.0000000000000000
+bubbleP_der.pr.mix_400K.phases                   2.0000000000000000
+bubbleP_der.pr.mix_400K.beta0                    1.0000000000000000e-10
+bubbleP_der.pr.mix_400K.phase0.type              GAS
+bubbleP_der.pr.mix_400K.phase0.beta              1.0000000000000000e-10
+bubbleP_der.pr.mix_400K.phase0.x.methane         0.50000000000000000
+bubbleP_der.pr.mix_400K.phase0.K.methane         1.0000000000000000
+bubbleP_der.pr.mix_400K.phase0.x.n-butane        0.50000000000000000
+bubbleP_der.pr.mix_400K.phase0.K.n-butane        1.0000000000000000
+bubbleP_der.pr.mix_400K.phase1.type              OIL
+bubbleP_der.pr.mix_400K.phase1.beta              0.99999999990000000
+bubbleP_der.pr.mix_400K.phase1.x.methane         0.50000000000000000
+bubbleP_der.pr.mix_400K.phase1.K.methane         1.0000000000000000
+bubbleP_der.pr.mix_400K.phase1.x.n-butane        0.50000000000000000
+bubbleP_der.pr.mix_400K.phase1.K.n-butane        1.0000000000000000
+
+=== bubbleT_no_der.pr.mix_200bar
+bubbleT_no_der.pr.mix_200bar.supercritical       1.0000000000000000
+bubbleT_no_der.pr.mix_200bar.T_K                 324.33323374554504
+bubbleT_no_der.pr.mix_200bar.P_bara              200.00000000000000
+bubbleT_no_der.pr.mix_200bar.phases              2.0000000000000000
+bubbleT_no_der.pr.mix_200bar.beta0               1.0000000000000000e-10
+bubbleT_no_der.pr.mix_200bar.phase0.type         OIL
+bubbleT_no_der.pr.mix_200bar.phase0.beta         1.0000000000000000e-10
+bubbleT_no_der.pr.mix_200bar.phase0.x.methane    0.50014984306925870
+bubbleT_no_der.pr.mix_200bar.phase0.K.methane    1.0002996861385174
+bubbleT_no_der.pr.mix_200bar.phase0.x.n-butane   0.49985009078101555
+bubbleT_no_der.pr.mix_200bar.phase0.K.n-butane   0.99970018156203110
+bubbleT_no_der.pr.mix_200bar.phase1.type         OIL
+bubbleT_no_der.pr.mix_200bar.phase1.beta         0.99999999990000000
+bubbleT_no_der.pr.mix_200bar.phase1.x.methane    0.50000000000000000
+bubbleT_no_der.pr.mix_200bar.phase1.K.methane    1.0002996861385174
+bubbleT_no_der.pr.mix_200bar.phase1.x.n-butane   0.50000000000000000
+bubbleT_no_der.pr.mix_200bar.phase1.K.n-butane   0.99970018156203110
+
+=== dewT_der.pr.mix_200bar
+dewT_der.pr.mix_200bar.error                     RuntimeException
+dewT_der.pr.mix_200bar.message                   neqsim.util.exception.IsNaNException: PhasePrEos:molarVolumeAnalytical - Variable compressibility factor is NaN
+dewT_der.pr.mix_200bar.T_K_left                  -187.76650833089218
+dewT_der.pr.mix_200bar.P_bara_left               200.00000000000000
+
+=== dewP_hc.pr.mix_400K
+dewP_hc.pr.mix_400K.supercritical                1.0000000000000000
+dewP_hc.pr.mix_400K.T_K                          400.00000000000000
+dewP_hc.pr.mix_400K.P_bara                       1.3000000000000003
+dewP_hc.pr.mix_400K.phases                       2.0000000000000000
+dewP_hc.pr.mix_400K.beta0                        0.99999999990000000
+dewP_hc.pr.mix_400K.phase0.type                  GAS
+dewP_hc.pr.mix_400K.phase0.beta                  0.99999999990000000
+dewP_hc.pr.mix_400K.phase0.x.methane             0.50000000000000000
+dewP_hc.pr.mix_400K.phase0.K.methane             1.0000000001895686
+dewP_hc.pr.mix_400K.phase0.x.n-butane            0.50000000000000000
+dewP_hc.pr.mix_400K.phase0.K.n-butane            0.99999999981043130
+dewP_hc.pr.mix_400K.phase1.type                  OIL
+dewP_hc.pr.mix_400K.phase1.beta                  1.0000000000000000e-10
+dewP_hc.pr.mix_400K.phase1.x.methane             0.49999999990521570
+dewP_hc.pr.mix_400K.phase1.K.methane             1.0000000001895686
+dewP_hc.pr.mix_400K.phase1.x.n-butane            0.50000000009478440
+dewP_hc.pr.mix_400K.phase1.K.n-butane            0.99999999981043130
+
+=== bubbleP_der.pr.mix_50bar
+bubbleP_der.pr.mix_50bar.supercritical           0.0000000000000000
+bubbleP_der.pr.mix_50bar.T_K                     300.00000000000000
+bubbleP_der.pr.mix_50bar.P_bara                  100.85077109833944
+bubbleP_der.pr.mix_50bar.phases                  2.0000000000000000
+bubbleP_der.pr.mix_50bar.beta0                   1.0000000000000000e-10
+bubbleP_der.pr.mix_50bar.phase0.type             GAS
+bubbleP_der.pr.mix_50bar.phase0.beta             1.0000000000000000e-10
+bubbleP_der.pr.mix_50bar.phase0.x.methane        0.88901520251405530
+bubbleP_der.pr.mix_50bar.phase0.K.methane        1.7780304050281106
+bubbleP_der.pr.mix_50bar.phase0.x.n-butane       0.11098479750468983
+bubbleP_der.pr.mix_50bar.phase0.K.n-butane       0.22196959500937966
+bubbleP_der.pr.mix_50bar.phase1.type             OIL
+bubbleP_der.pr.mix_50bar.phase1.beta             0.99999999990000000
+bubbleP_der.pr.mix_50bar.phase1.x.methane        0.50000000000000000
+bubbleP_der.pr.mix_50bar.phase1.K.methane        1.7780304050281106
+bubbleP_der.pr.mix_50bar.phase1.x.n-butane       0.50000000000000000
+bubbleP_der.pr.mix_50bar.phase1.K.n-butane       0.22196959500937966
+
+=== bubbleP_der.pr.methane_rich_50bar
+bubbleP_der.pr.methane_rich_50bar.supercritical  1.0000000000000000
+bubbleP_der.pr.methane_rich_50bar.T_K            300.00000000000000
+bubbleP_der.pr.methane_rich_50bar.P_bara         7.1667940442430520e-05
+bubbleP_der.pr.methane_rich_50bar.phases         2.0000000000000000
+bubbleP_der.pr.methane_rich_50bar.beta0          1.0000000000000000e-10
+bubbleP_der.pr.methane_rich_50bar.phase0.type    GAS
+bubbleP_der.pr.methane_rich_50bar.phase0.beta    1.0000000000000000e-10
+bubbleP_der.pr.methane_rich_50bar.phase0.x.methane 0.80000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase0.K.methane 1.0000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase0.x.n-butane 0.20000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase0.K.n-butane 1.0000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase1.type    OIL
+bubbleP_der.pr.methane_rich_50bar.phase1.beta    0.99999999990000000
+bubbleP_der.pr.methane_rich_50bar.phase1.x.methane 0.80000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase1.K.methane 1.0000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase1.x.n-butane 0.20000000000000000
+bubbleP_der.pr.methane_rich_50bar.phase1.K.n-butane 1.0000000000000000
+
+=== dewP_hc.pr.mix_50bar
+dewP_hc.pr.mix_50bar.supercritical               1.0000000000000000
+dewP_hc.pr.mix_50bar.T_K                         300.00000000000000
+dewP_hc.pr.mix_50bar.P_bara                      50.300003877663050
+dewP_hc.pr.mix_50bar.phases                      2.0000000000000000
+dewP_hc.pr.mix_50bar.beta0                       0.99999999990000000
+dewP_hc.pr.mix_50bar.phase0.type                 GAS
+dewP_hc.pr.mix_50bar.phase0.beta                 0.99999999990000000
+dewP_hc.pr.mix_50bar.phase0.x.methane            0.50000000000000000
+dewP_hc.pr.mix_50bar.phase0.K.methane            1.0739493231813837
+dewP_hc.pr.mix_50bar.phase0.x.n-butane           0.50000000000000000
+dewP_hc.pr.mix_50bar.phase0.K.n-butane           0.93655014335408830
+dewP_hc.pr.mix_50bar.phase1.type                 OIL
+dewP_hc.pr.mix_50bar.phase1.beta                 1.0000000000000000e-10
+dewP_hc.pr.mix_50bar.phase1.x.methane            0.46557131626922490
+dewP_hc.pr.mix_50bar.phase1.K.methane            1.0739493231813837
+dewP_hc.pr.mix_50bar.phase1.x.n-butane           0.53387424426559660
+dewP_hc.pr.mix_50bar.phase1.K.n-butane           0.93655014335408830
+
+=== dewP_hc.pr.mix_100bar
+dewP_hc.pr.mix_100bar.supercritical              1.0000000000000000
+dewP_hc.pr.mix_100bar.T_K                        300.00000000000000
+dewP_hc.pr.mix_100bar.P_bara                     100.30000135585183
+dewP_hc.pr.mix_100bar.phases                     2.0000000000000000
+dewP_hc.pr.mix_100bar.beta0                      0.99999999990000000
+dewP_hc.pr.mix_100bar.phase0.type                OIL
+dewP_hc.pr.mix_100bar.phase0.beta                0.99999999990000000
+dewP_hc.pr.mix_100bar.phase0.x.methane           0.50000000000000000
+dewP_hc.pr.mix_100bar.phase0.K.methane           1.0155573410589176
+dewP_hc.pr.mix_100bar.phase0.x.n-butane          0.50000000000000000
+dewP_hc.pr.mix_100bar.phase0.K.n-butane          0.98509756928804660
+dewP_hc.pr.mix_100bar.phase1.type                OIL
+dewP_hc.pr.mix_100bar.phase1.beta                1.0000000000000000e-10
+dewP_hc.pr.mix_100bar.phase1.x.methane           0.49234049106341155
+dewP_hc.pr.mix_100bar.phase1.K.methane           1.0155573410589176
+dewP_hc.pr.mix_100bar.phase1.x.n-butane          0.50756393639399790
+dewP_hc.pr.mix_100bar.phase1.K.n-butane          0.98509756928804660
+
+=== dewP_hc.pr.mix_200bar
+dewP_hc.pr.mix_200bar.supercritical              0.0000000000000000
+dewP_hc.pr.mix_200bar.T_K                        300.00000000000000
+dewP_hc.pr.mix_200bar.P_bara                     200.30000030889187
+dewP_hc.pr.mix_200bar.phases                     2.0000000000000000
+dewP_hc.pr.mix_200bar.beta0                      0.99999999990000000
+dewP_hc.pr.mix_200bar.phase0.type                OIL
+dewP_hc.pr.mix_200bar.phase0.beta                0.99999999990000000
+dewP_hc.pr.mix_200bar.phase0.x.methane           0.50000000000000000
+dewP_hc.pr.mix_200bar.phase0.K.methane           1.0025532845443723
+dewP_hc.pr.mix_200bar.phase0.x.n-butane          0.50000000000000000
+dewP_hc.pr.mix_200bar.phase0.K.n-butane          0.99747095392458350
+dewP_hc.pr.mix_200bar.phase1.type                OIL
+dewP_hc.pr.mix_200bar.phase1.beta                1.0000000000000000e-10
+dewP_hc.pr.mix_200bar.phase1.x.methane           0.49872660905722700
+dewP_hc.pr.mix_200bar.phase1.K.methane           1.0025532845443723
+dewP_hc.pr.mix_200bar.phase1.x.n-butane          0.50126772918322380
+dewP_hc.pr.mix_200bar.phase1.K.n-butane          0.99747095392458350
+
+=== bubbleP_der.srk.mix
+bubbleP_der.srk.mix.supercritical                1.0000000000000000
+bubbleP_der.srk.mix.T_K                          300.00000000000000
+bubbleP_der.srk.mix.P_bara                       0.25000000000000000
+bubbleP_der.srk.mix.phases                       2.0000000000000000
+bubbleP_der.srk.mix.beta0                        1.0000000000000000e-10
+bubbleP_der.srk.mix.phase0.type                  GAS
+bubbleP_der.srk.mix.phase0.beta                  1.0000000000000000e-10
+bubbleP_der.srk.mix.phase0.x.methane             0.50000000000000000
+bubbleP_der.srk.mix.phase0.K.methane             1.0000000000000000
+bubbleP_der.srk.mix.phase0.x.n-butane            0.50000000000000000
+bubbleP_der.srk.mix.phase0.K.n-butane            1.0000000000000000
+bubbleP_der.srk.mix.phase1.type                  OIL
+bubbleP_der.srk.mix.phase1.beta                  0.99999999990000000
+bubbleP_der.srk.mix.phase1.x.methane             0.50000000000000000
+bubbleP_der.srk.mix.phase1.K.methane             1.0000000000000000
+bubbleP_der.srk.mix.phase1.x.n-butane            0.50000000000000000
+bubbleP_der.srk.mix.phase1.K.n-butane            1.0000000000000000
+
+=== bubbleP_der.srk.propane_300K
+bubbleP_der.srk.propane_300K.supercritical       0.0000000000000000
+bubbleP_der.srk.propane_300K.T_K                 300.00000000000000
+bubbleP_der.srk.propane_300K.P_bara              10.089147211198878
+bubbleP_der.srk.propane_300K.phases              2.0000000000000000
+bubbleP_der.srk.propane_300K.beta0               1.0000000000000000e-10
+bubbleP_der.srk.propane_300K.phase0.type         GAS
+bubbleP_der.srk.propane_300K.phase0.beta         1.0000000000000000e-10
+bubbleP_der.srk.propane_300K.phase0.x.propane    0.99999999999999980
+bubbleP_der.srk.propane_300K.phase0.K.propane    0.99999999999999980
+bubbleP_der.srk.propane_300K.phase1.type         OIL
+bubbleP_der.srk.propane_300K.phase1.beta         0.99999999990000000
+bubbleP_der.srk.propane_300K.phase1.x.propane    1.0000000000000000
+bubbleP_der.srk.propane_300K.phase1.K.propane    0.99999999999999980
+
+=== bubbleP_der.srk.propane_380K
+bubbleP_der.srk.propane_380K.error               IllegalStateException
+bubbleP_der.srk.propane_380K.message             System is supercritical
+bubbleP_der.srk.propane_380K.T_K_left            380.00000000000000
+bubbleP_der.srk.propane_380K.P_bara_left         1.0000000000000000
+
+=== bubbleT_no_der.srk.mix
+bubbleT_no_der.srk.mix.supercritical             0.0000000000000000
+bubbleT_no_der.srk.mix.T_K                       159.82985151210562
+bubbleT_no_der.srk.mix.P_bara                    10.000000000000000
+bubbleT_no_der.srk.mix.phases                    2.0000000000000000
+bubbleT_no_der.srk.mix.beta0                     1.0000000000000000e-10
+bubbleT_no_der.srk.mix.phase0.type               GAS
+bubbleT_no_der.srk.mix.phase0.beta               1.0000000000000000e-10
+bubbleT_no_der.srk.mix.phase0.x.methane          0.99995986115070000
+bubbleT_no_der.srk.mix.phase0.K.methane          1.9999197223014000
+bubbleT_no_der.srk.mix.phase0.x.n-butane         4.0139457586082810e-05
+bubbleT_no_der.srk.mix.phase0.K.n-butane         8.0278915172165620e-05
+bubbleT_no_der.srk.mix.phase1.type               OIL
+bubbleT_no_der.srk.mix.phase1.beta               0.99999999990000000
+bubbleT_no_der.srk.mix.phase1.x.methane          0.50000000000000000
+bubbleT_no_der.srk.mix.phase1.K.methane          1.9999197223014000
+bubbleT_no_der.srk.mix.phase1.x.n-butane         0.50000000000000000
+bubbleT_no_der.srk.mix.phase1.K.n-butane         8.0278915172165620e-05
+
+=== bubbleT_no_der.srk.propane_5bar
+bubbleT_no_der.srk.propane_5bar.supercritical    0.0000000000000000
+bubbleT_no_der.srk.propane_5bar.T_K              274.71364318706750
+bubbleT_no_der.srk.propane_5bar.P_bara           5.0000000000000000
+bubbleT_no_der.srk.propane_5bar.phases           2.0000000000000000
+bubbleT_no_der.srk.propane_5bar.beta0            1.0000000000000000e-10
+bubbleT_no_der.srk.propane_5bar.phase0.type      GAS
+bubbleT_no_der.srk.propane_5bar.phase0.beta      1.0000000000000000e-10
+bubbleT_no_der.srk.propane_5bar.phase0.x.propane 1.0000000000000000
+bubbleT_no_der.srk.propane_5bar.phase0.K.propane 1.0000000000000000
+bubbleT_no_der.srk.propane_5bar.phase1.type      OIL
+bubbleT_no_der.srk.propane_5bar.phase1.beta      0.99999999990000000
+bubbleT_no_der.srk.propane_5bar.phase1.x.propane 1.0000000000000000
+bubbleT_no_der.srk.propane_5bar.phase1.K.propane 1.0000000000000000
+
+=== bubbleT_no_der.srk.propane_50bar
+bubbleT_no_der.srk.propane_50bar.error           IllegalStateException
+bubbleT_no_der.srk.propane_50bar.message         No pure-component saturation temperature exists at or above the critical pressure
+bubbleT_no_der.srk.propane_50bar.T_K_left        300.00000000000000
+bubbleT_no_der.srk.propane_50bar.P_bara_left     50.000000000000000
+
+=== dewT_der.srk.mix
+dewT_der.srk.mix.supercritical                   0.0000000000000000
+dewT_der.srk.mix.T_K                             319.87794677899024
+dewT_der.srk.mix.P_bara                          10.000000000000000
+dewT_der.srk.mix.phases                          2.0000000000000000
+dewT_der.srk.mix.beta0                           0.99999999999999900
+dewT_der.srk.mix.phase0.type                     GAS
+dewT_der.srk.mix.phase0.beta                     0.99999999999999900
+dewT_der.srk.mix.phase0.x.methane                0.50000000000000000
+dewT_der.srk.mix.phase0.K.methane                17.891329482245710
+dewT_der.srk.mix.phase0.x.n-butane               0.50000000000000000
+dewT_der.srk.mix.phase0.K.n-butane               0.51437464018890950
+dewT_der.srk.mix.phase1.type                     OIL
+dewT_der.srk.mix.phase1.beta                     1.0000000000000000e-15
+dewT_der.srk.mix.phase1.x.methane                0.027946479893803187
+dewT_der.srk.mix.phase1.K.methane                17.891329482245710
+dewT_der.srk.mix.phase1.x.n-butane               0.97205352010619680
+dewT_der.srk.mix.phase1.K.n-butane               0.51437464018890950
+
+=== dewT_der.srk.propane_5bar
+dewT_der.srk.propane_5bar.supercritical          0.0000000000000000
+dewT_der.srk.propane_5bar.T_K                    274.71364318706750
+dewT_der.srk.propane_5bar.P_bara                 5.0000000000000000
+dewT_der.srk.propane_5bar.phases                 2.0000000000000000
+dewT_der.srk.propane_5bar.beta0                  1.0000000000000000e-10
+dewT_der.srk.propane_5bar.phase0.type            GAS
+dewT_der.srk.propane_5bar.phase0.beta            1.0000000000000000e-10
+dewT_der.srk.propane_5bar.phase0.x.propane       1.0000000000000000
+dewT_der.srk.propane_5bar.phase0.K.propane       1.0000000000000000
+dewT_der.srk.propane_5bar.phase1.type            OIL
+dewT_der.srk.propane_5bar.phase1.beta            0.99999999990000000
+dewT_der.srk.propane_5bar.phase1.x.propane       1.0000000000000000
+dewT_der.srk.propane_5bar.phase1.K.propane       1.0000000000000000
+
+=== dewT_der.srk.propane_50bar
+dewT_der.srk.propane_50bar.error                 IllegalStateException
+dewT_der.srk.propane_50bar.message               System is supercritical
+dewT_der.srk.propane_50bar.T_K_left              300.00000000000000
+dewT_der.srk.propane_50bar.P_bara_left           50.000000000000000
+
+=== dewP_hc.srk.mix
+dewP_hc.srk.mix.supercritical                    1.0000000000000000
+dewP_hc.srk.mix.T_K                              300.00000000000000
+dewP_hc.srk.mix.P_bara                           33.834504937114914
+dewP_hc.srk.mix.phases                           2.0000000000000000
+dewP_hc.srk.mix.beta0                            0.99999999990000000
+dewP_hc.srk.mix.phase0.type                      GAS
+dewP_hc.srk.mix.phase0.beta                      0.99999999990000000
+dewP_hc.srk.mix.phase0.x.methane                 0.50000000000000000
+dewP_hc.srk.mix.phase0.K.methane                 1.2246205656190932
+dewP_hc.srk.mix.phase0.x.n-butane                0.50000000000000000
+dewP_hc.srk.mix.phase0.K.n-butane                0.84756530089176780
+dewP_hc.srk.mix.phase1.type                      OIL
+dewP_hc.srk.mix.phase1.beta                      1.0000000000000000e-10
+dewP_hc.srk.mix.phase1.x.methane                 0.40828972992726986
+dewP_hc.srk.mix.phase1.K.methane                 1.2246205656190932
+dewP_hc.srk.mix.phase1.x.n-butane                0.58992504704230320
+dewP_hc.srk.mix.phase1.K.n-butane                0.84756530089176780
+
+=== dewP_hc.srk.propane_300K
+dewP_hc.srk.propane_300K.supercritical           0.0000000000000000
+dewP_hc.srk.propane_300K.T_K                     300.00000000000000
+dewP_hc.srk.propane_300K.P_bara                  10.089147211198878
+dewP_hc.srk.propane_300K.phases                  2.0000000000000000
+dewP_hc.srk.propane_300K.beta0                   0.99999999990000000
+dewP_hc.srk.propane_300K.phase0.type             GAS
+dewP_hc.srk.propane_300K.phase0.beta             0.99999999990000000
+dewP_hc.srk.propane_300K.phase0.x.propane        0.99999999999999980
+dewP_hc.srk.propane_300K.phase0.K.propane        0.99999999999999980
+dewP_hc.srk.propane_300K.phase1.type             OIL
+dewP_hc.srk.propane_300K.phase1.beta             1.0000000000000000e-10
+dewP_hc.srk.propane_300K.phase1.x.propane        1.0000000000000000
+dewP_hc.srk.propane_300K.phase1.K.propane        0.99999999999999980
+
+=== dewP_hc.srk.propane_380K
+dewP_hc.srk.propane_380K.error                   IllegalStateException
+dewP_hc.srk.propane_380K.message                 No pure-component saturation pressure exists at or above the critical temperature
+dewP_hc.srk.propane_380K.T_K_left                380.00000000000000
+dewP_hc.srk.propane_380K.P_bara_left             1.0000000000000000
+
+=== bubbleP_der.srk.mix_400K
+bubbleP_der.srk.mix_400K.supercritical           1.0000000000000000
+bubbleP_der.srk.mix_400K.T_K                     400.00000000000000
+bubbleP_der.srk.mix_400K.P_bara                  1.0714285714285712
+bubbleP_der.srk.mix_400K.phases                  2.0000000000000000
+bubbleP_der.srk.mix_400K.beta0                   1.0000000000000000e-10
+bubbleP_der.srk.mix_400K.phase0.type             GAS
+bubbleP_der.srk.mix_400K.phase0.beta             1.0000000000000000e-10
+bubbleP_der.srk.mix_400K.phase0.x.methane        0.50000000000000000
+bubbleP_der.srk.mix_400K.phase0.K.methane        1.0000000000000000
+bubbleP_der.srk.mix_400K.phase0.x.n-butane       0.50000000000000000
+bubbleP_der.srk.mix_400K.phase0.K.n-butane       1.0000000000000000
+bubbleP_der.srk.mix_400K.phase1.type             OIL
+bubbleP_der.srk.mix_400K.phase1.beta             0.99999999990000000
+bubbleP_der.srk.mix_400K.phase1.x.methane        0.50000000000000000
+bubbleP_der.srk.mix_400K.phase1.K.methane        1.0000000000000000
+bubbleP_der.srk.mix_400K.phase1.x.n-butane       0.50000000000000000
+bubbleP_der.srk.mix_400K.phase1.K.n-butane       1.0000000000000000
+
+=== bubbleT_no_der.srk.mix_200bar
+bubbleT_no_der.srk.mix_200bar.supercritical      1.0000000000000000
+bubbleT_no_der.srk.mix_200bar.T_K                324.69506650779533
+bubbleT_no_der.srk.mix_200bar.P_bara             200.00000000000000
+bubbleT_no_der.srk.mix_200bar.phases             2.0000000000000000
+bubbleT_no_der.srk.mix_200bar.beta0              1.0000000000000000e-10
+bubbleT_no_der.srk.mix_200bar.phase0.type        OIL
+bubbleT_no_der.srk.mix_200bar.phase0.beta        1.0000000000000000e-10
+bubbleT_no_der.srk.mix_200bar.phase0.x.methane   0.50016361389621520
+bubbleT_no_der.srk.mix_200bar.phase0.K.methane   1.0003272277924304
+bubbleT_no_der.srk.mix_200bar.phase0.x.n-butane  0.49983630710355870
+bubbleT_no_der.srk.mix_200bar.phase0.K.n-butane  0.99967261420711740
+bubbleT_no_der.srk.mix_200bar.phase1.type        OIL
+bubbleT_no_der.srk.mix_200bar.phase1.beta        0.99999999990000000
+bubbleT_no_der.srk.mix_200bar.phase1.x.methane   0.50000000000000000
+bubbleT_no_der.srk.mix_200bar.phase1.K.methane   1.0003272277924304
+bubbleT_no_der.srk.mix_200bar.phase1.x.n-butane  0.50000000000000000
+bubbleT_no_der.srk.mix_200bar.phase1.K.n-butane  0.99967261420711740
+
+=== dewT_der.srk.mix_200bar
+dewT_der.srk.mix_200bar.supercritical            0.0000000000000000
+dewT_der.srk.mix_200bar.T_K                      26.497987586580567
+dewT_der.srk.mix_200bar.P_bara                   200.00000000000000
+dewT_der.srk.mix_200bar.phases                   2.0000000000000000
+dewT_der.srk.mix_200bar.beta0                    0.99999999999999900
+dewT_der.srk.mix_200bar.phase0.type              OIL
+dewT_der.srk.mix_200bar.phase0.beta              0.99999999999999900
+dewT_der.srk.mix_200bar.phase0.x.methane         0.50000000000000000
+dewT_der.srk.mix_200bar.phase0.K.methane         1.0303498739610029
+dewT_der.srk.mix_200bar.phase0.x.n-butane        0.50000000000000000
+dewT_der.srk.mix_200bar.phase0.K.n-butane        0.97138681769656090
+dewT_der.srk.mix_200bar.phase1.type              OIL
+dewT_der.srk.mix_200bar.phase1.beta              1.0000000000000000e-15
+dewT_der.srk.mix_200bar.phase1.x.methane         0.48527202490962560
+dewT_der.srk.mix_200bar.phase1.K.methane         1.0303498739610029
+dewT_der.srk.mix_200bar.phase1.x.n-butane        0.51472797509037440
+dewT_der.srk.mix_200bar.phase1.K.n-butane        0.97138681769656090
+
+=== dewP_hc.srk.mix_400K
+dewP_hc.srk.mix_400K.supercritical               1.0000000000000000
+dewP_hc.srk.mix_400K.T_K                         400.00000000000000
+dewP_hc.srk.mix_400K.P_bara                      1.2999999999997414
+dewP_hc.srk.mix_400K.phases                      2.0000000000000000
+dewP_hc.srk.mix_400K.beta0                       0.99999999990000000
+dewP_hc.srk.mix_400K.phase0.type                 GAS
+dewP_hc.srk.mix_400K.phase0.beta                 0.99999999990000000
+dewP_hc.srk.mix_400K.phase0.x.methane            0.50000000000000000
+dewP_hc.srk.mix_400K.phase0.K.methane            1.0000000001865732
+dewP_hc.srk.mix_400K.phase0.x.n-butane           0.50000000000000000
+dewP_hc.srk.mix_400K.phase0.K.n-butane           0.99999999981342650
+dewP_hc.srk.mix_400K.phase1.type                 OIL
+dewP_hc.srk.mix_400K.phase1.beta                 1.0000000000000000e-10
+dewP_hc.srk.mix_400K.phase1.x.methane            0.49999999990671340
+dewP_hc.srk.mix_400K.phase1.K.methane            1.0000000001865732
+dewP_hc.srk.mix_400K.phase1.x.n-butane           0.50000000009328680
+dewP_hc.srk.mix_400K.phase1.K.n-butane           0.99999999981342650
+
+=== bubbleP_der.srk.mix_50bar
+bubbleP_der.srk.mix_50bar.supercritical          0.0000000000000000
+bubbleP_der.srk.mix_50bar.T_K                    300.00000000000000
+bubbleP_der.srk.mix_50bar.P_bara                 101.62693058759173
+bubbleP_der.srk.mix_50bar.phases                 2.0000000000000000
+bubbleP_der.srk.mix_50bar.beta0                  1.0000000000000000e-10
+bubbleP_der.srk.mix_50bar.phase0.type            GAS
+bubbleP_der.srk.mix_50bar.phase0.beta            1.0000000000000000e-10
+bubbleP_der.srk.mix_50bar.phase0.x.methane       0.89548466899695340
+bubbleP_der.srk.mix_50bar.phase0.K.methane       1.7909693379939070
+bubbleP_der.srk.mix_50bar.phase0.x.n-butane      0.10451533104426208
+bubbleP_der.srk.mix_50bar.phase0.K.n-butane      0.20903066208852417
+bubbleP_der.srk.mix_50bar.phase1.type            OIL
+bubbleP_der.srk.mix_50bar.phase1.beta            0.99999999990000000
+bubbleP_der.srk.mix_50bar.phase1.x.methane       0.50000000000000000
+bubbleP_der.srk.mix_50bar.phase1.K.methane       1.7909693379939070
+bubbleP_der.srk.mix_50bar.phase1.x.n-butane      0.50000000000000000
+bubbleP_der.srk.mix_50bar.phase1.K.n-butane      0.20903066208852417
+
+=== bubbleP_der.srk.methane_rich_50bar
+bubbleP_der.srk.methane_rich_50bar.supercritical 1.0000000000000000
+bubbleP_der.srk.methane_rich_50bar.T_K           300.00000000000000
+bubbleP_der.srk.methane_rich_50bar.P_bara        0.00022152939455166920
+bubbleP_der.srk.methane_rich_50bar.phases        2.0000000000000000
+bubbleP_der.srk.methane_rich_50bar.beta0         1.0000000000000000e-10
+bubbleP_der.srk.methane_rich_50bar.phase0.type   GAS
+bubbleP_der.srk.methane_rich_50bar.phase0.beta   1.0000000000000000e-10
+bubbleP_der.srk.methane_rich_50bar.phase0.x.methane 0.80000000000000000
+bubbleP_der.srk.methane_rich_50bar.phase0.K.methane 1.0000000000000000
+bubbleP_der.srk.methane_rich_50bar.phase0.x.n-butane 0.20000000000000007
+bubbleP_der.srk.methane_rich_50bar.phase0.K.n-butane 1.0000000000000002
+bubbleP_der.srk.methane_rich_50bar.phase1.type   OIL
+bubbleP_der.srk.methane_rich_50bar.phase1.beta   0.99999999990000000
+bubbleP_der.srk.methane_rich_50bar.phase1.x.methane 0.80000000000000000
+bubbleP_der.srk.methane_rich_50bar.phase1.K.methane 1.0000000000000000
+bubbleP_der.srk.methane_rich_50bar.phase1.x.n-butane 0.20000000000000000
+bubbleP_der.srk.methane_rich_50bar.phase1.K.n-butane 1.0000000000000002
+
+=== dewP_hc.srk.mix_50bar
+dewP_hc.srk.mix_50bar.supercritical              1.0000000000000000
+dewP_hc.srk.mix_50bar.T_K                        300.00000000000000
+dewP_hc.srk.mix_50bar.P_bara                     50.300003913296635
+dewP_hc.srk.mix_50bar.phases                     2.0000000000000000
+dewP_hc.srk.mix_50bar.beta0                      0.99999999990000000
+dewP_hc.srk.mix_50bar.phase0.type                GAS
+dewP_hc.srk.mix_50bar.phase0.beta                0.99999999990000000
+dewP_hc.srk.mix_50bar.phase0.x.methane           0.50000000000000000
+dewP_hc.srk.mix_50bar.phase0.K.methane           1.0753692533565653
+dewP_hc.srk.mix_50bar.phase0.x.n-butane          0.50000000000000000
+dewP_hc.srk.mix_50bar.phase0.K.n-butane          0.93550964663118890
+dewP_hc.srk.mix_50bar.phase1.type                OIL
+dewP_hc.srk.mix_50bar.phase1.beta                1.0000000000000000e-10
+dewP_hc.srk.mix_50bar.phase1.x.methane           0.46495657044251815
+dewP_hc.srk.mix_50bar.phase1.K.methane           1.0753692533565653
+dewP_hc.srk.mix_50bar.phase1.x.n-butane          0.53446803226511010
+dewP_hc.srk.mix_50bar.phase1.K.n-butane          0.93550964663118890
+
+=== dewP_hc.srk.mix_100bar
+dewP_hc.srk.mix_100bar.supercritical             1.0000000000000000
+dewP_hc.srk.mix_100bar.T_K                       300.00000000000000
+dewP_hc.srk.mix_100bar.P_bara                    100.30000136140175
+dewP_hc.srk.mix_100bar.phases                    2.0000000000000000
+dewP_hc.srk.mix_100bar.beta0                     0.99999999990000000
+dewP_hc.srk.mix_100bar.phase0.type               OIL
+dewP_hc.srk.mix_100bar.phase0.beta               0.99999999990000000
+dewP_hc.srk.mix_100bar.phase0.x.methane          0.50000000000000000
+dewP_hc.srk.mix_100bar.phase0.K.methane          1.0157814579027393
+dewP_hc.srk.mix_100bar.phase0.x.n-butane         0.50000000000000000
+dewP_hc.srk.mix_100bar.phase0.K.n-butane         0.98489208860018700
+dewP_hc.srk.mix_100bar.phase1.type               OIL
+dewP_hc.srk.mix_100bar.phase1.beta               1.0000000000000000e-10
+dewP_hc.srk.mix_100bar.phase1.x.methane          0.49223186356673465
+dewP_hc.srk.mix_100bar.phase1.K.methane          1.0157814579027393
+dewP_hc.srk.mix_100bar.phase1.x.n-butane         0.50766983082445390
+dewP_hc.srk.mix_100bar.phase1.K.n-butane         0.98489208860018700
+
+=== dewP_hc.srk.mix_200bar
+dewP_hc.srk.mix_200bar.supercritical             0.0000000000000000
+dewP_hc.srk.mix_200bar.T_K                       300.00000000000000
+dewP_hc.srk.mix_200bar.P_bara                    200.30000031738146
+dewP_hc.srk.mix_200bar.phases                    2.0000000000000000
+dewP_hc.srk.mix_200bar.beta0                     0.99999999990000000
+dewP_hc.srk.mix_200bar.phase0.type               OIL
+dewP_hc.srk.mix_200bar.phase0.beta               0.99999999990000000
+dewP_hc.srk.mix_200bar.phase0.x.methane          0.50000000000000000
+dewP_hc.srk.mix_200bar.phase0.K.methane          1.0026565292862624
+dewP_hc.srk.mix_200bar.phase0.x.n-butane         0.50000000000000000
+dewP_hc.srk.mix_200bar.phase0.K.n-butane         0.99736957071747450
+dewP_hc.srk.mix_200bar.phase1.type               OIL
+dewP_hc.srk.mix_200bar.phase1.beta               1.0000000000000000e-10
+dewP_hc.srk.mix_200bar.phase1.x.methane          0.49867525458186890
+dewP_hc.srk.mix_200bar.phase1.K.methane          1.0026565292862624
+dewP_hc.srk.mix_200bar.phase1.x.n-butane         0.50131868334454670
+dewP_hc.srk.mix_200bar.phase1.K.n-butane         0.99736957071747450
+
+=== dispatch.bubbleP_der
+dispatch.bubbleP_der.error                       IsNaNException
+dispatch.bubbleP_der.message                     ThermodynamicOperations:bubblePointPressureFlash - Variable Could not find solution - possible no bubble point exists is NaN
+
+=== dispatch.bubbleP_base
+dispatch.bubbleP_base.T_K                        300.00000000000000
+dispatch.bubbleP_base.P_bara                     100.85076617594599
+dispatch.bubbleP_base.phases                     2.0000000000000000
+dispatch.bubbleP_base.beta0                      1.0000000000000000e-10
+dispatch.bubbleP_base.phase0.type                GAS
+dispatch.bubbleP_base.phase0.beta                1.0000000000000000e-10
+dispatch.bubbleP_base.phase0.x.methane           0.88901421899513140
+dispatch.bubbleP_base.phase0.K.methane           1.7780284379902629
+dispatch.bubbleP_base.phase0.x.n-butane          0.11098580278644250
+dispatch.bubbleP_base.phase0.K.n-butane          0.22197160557288500
+dispatch.bubbleP_base.phase1.type                OIL
+dispatch.bubbleP_base.phase1.beta                0.99999999990000000
+dispatch.bubbleP_base.phase1.x.methane           0.50000000000000000
+dispatch.bubbleP_base.phase1.K.methane           1.7780284379902629
+dispatch.bubbleP_base.phase1.x.n-butane          0.50000000000000000
+dispatch.bubbleP_base.phase1.K.n-butane          0.22197160557288500
+
+=== dispatch.bubbleT
+dispatch.bubbleT.T_K                             160.78974335151008
+dispatch.bubbleT.P_bara                          10.000000000000000
+dispatch.bubbleT.phases                          2.0000000000000000
+dispatch.bubbleT.beta0                           1.0000000000000000e-10
+dispatch.bubbleT.phase0.type                     GAS
+dispatch.bubbleT.phase0.beta                     1.0000000000000000e-10
+dispatch.bubbleT.phase0.x.methane                0.99994441721455300
+dispatch.bubbleT.phase0.K.methane                1.9998888344291060
+dispatch.bubbleT.phase0.x.n-butane               5.5583621622400486e-05
+dispatch.bubbleT.phase0.K.n-butane               0.00011116724324480097
+dispatch.bubbleT.phase1.type                     OIL
+dispatch.bubbleT.phase1.beta                     0.99999999990000000
+dispatch.bubbleT.phase1.x.methane                0.50000000000000000
+dispatch.bubbleT.phase1.K.methane                1.9998888344291060
+dispatch.bubbleT.phase1.x.n-butane               0.50000000000000000
+dispatch.bubbleT.phase1.K.n-butane               0.00011116724324480097
+
+=== dispatch.dewT_der
+dispatch.dewT_der.T_K                            320.06501992715624
+dispatch.dewT_der.P_bara                         10.000000000000000
+dispatch.dewT_der.phases                         2.0000000000000000
+dispatch.dewT_der.beta0                          0.99999999999999900
+dispatch.dewT_der.phase0.type                    GAS
+dispatch.dewT_der.phase0.beta                    0.99999999999999900
+dispatch.dewT_der.phase0.x.methane               0.50000000000000000
+dispatch.dewT_der.phase0.K.methane               17.637073853345786
+dispatch.dewT_der.phase0.x.n-butane              0.50000000000000000
+dispatch.dewT_der.phase0.K.n-butane              0.51458791120371150
+dispatch.dewT_der.phase1.type                    OIL
+dispatch.dewT_der.phase1.beta                    1.0000000000000000e-15
+dispatch.dewT_der.phase1.x.methane               0.028349355440762480
+dispatch.dewT_der.phase1.K.methane               17.637073853345786
+dispatch.dewT_der.phase1.x.n-butane              0.97165064455923760
+dispatch.dewT_der.phase1.K.n-butane              0.51458791120371150
+
+=== dispatch.dewP_hc
+dispatch.dewP_hc.error                           IsNaNException
+dispatch.dewP_hc.message                         ThermodynamicOperations:dewPointPressureFlashHC - Variable Could not find solution - possible no dew point exists is NaN
+betaAt.pr.single_phase.T_K                       373.15000000000000
+betaAt.pr.single_phase.P_bara                    1.0000000000000000
+betaAt.pr.single_phase.phases                    1.0000000000000000
+betaAt.pr.single_phase.getBeta                   1.0000000000000000
+betaAt.pr.two_phase.T_K                          273.15000000000000
+betaAt.pr.two_phase.P_bara                       30.000000000000000
+betaAt.pr.two_phase.phases                       2.0000000000000000
+betaAt.pr.two_phase.getBeta                      0.41451348011103860
+betaAt.srk.single_phase.T_K                      373.15000000000000
+betaAt.srk.single_phase.P_bara                   1.0000000000000000
+betaAt.srk.single_phase.phases                   1.0000000000000000
+betaAt.srk.single_phase.getBeta                  1.0000000000000000
+betaAt.srk.two_phase.T_K                         273.15000000000000
+betaAt.srk.two_phase.P_bara                      30.000000000000000
+betaAt.srk.two_phase.phases                      2.0000000000000000
+betaAt.srk.two_phase.getBeta                     0.41694496716507423
+
+=== grid.pr.methane_nbutane
+grid.pr.methane_nbutane.grid_rows                16.000000000000000
+grid.pr.methane_nbutane.grid_cols                11.000000000000000
+grid.pr.methane_nbutane.betta[0]                 0.54991040276270940	0.47348548274088464	0.43622870063790353	0.39810136746591407	0.35686382437096753	0.31146704114196080	0.26093870618868330	0.20414132059050638	0.13962524625948047	0.065455294196953280	1.0000000000000000
+grid.pr.methane_nbutane.betta[1]                 0.60156926157217580	0.48593656050637710	0.45060645981438730	0.41729744900204424	0.38260017943332570	0.34544976216990140	0.30515809832249363	0.26107287929791610	0.21246003817747797	0.15842633802526285	0.097835301577545830
+grid.pr.methane_nbutane.betta[2]                 0.70200913915079420	0.50165839052946150	0.46503145043752925	0.43421202097081313	0.40356260200298010	0.37164587294624050	0.33777014098261180	0.30142676856455297	0.26212994637672650	0.21934589859487120	0.17244290611117674
+grid.pr.methane_nbutane.betta[3]                 0.92841679305238890	0.52314145429817940	0.48128205132724233	0.45086912548025570	0.42243291902792000	0.39379010662033054	0.36405754349782415	0.33271277702782100	0.29934290221194340	0.26355034958858290	0.22490363277236347
+grid.pr.methane_nbutane.betta[4]                 1.0000000000000000	0.55393991888546550	0.50127047172154250	0.46901483653737510	0.44118313962591416	0.41432825197232960	0.38718180920390290	0.35909379109375240	0.32962919266630220	0.29842636233374040	0.26513300493364200
+grid.pr.methane_nbutane.betta[5]                 1.0000000000000000	0.59973319567714790	0.52738362945216850	0.49044250544535395	0.46153761727150110	0.43514560075786324	0.40935210294631720	0.38325801267586890	0.35632935419072953	0.32817697524715350	0.29846365488110294
+grid.pr.methane_nbutane.betta[6]                 1.0000000000000000	0.67068416354529410	0.56297724080932180	0.51729094477415260	0.48527624621084553	0.45795908719369405	0.43238023179035756	0.40722758669346980	0.38178170034962620	0.35556875109815833	0.32821993059842425
+grid.pr.methane_nbutane.betta[7]                 1.0000000000000000	0.78754668072371810	0.61326667935502730	0.55243495033514070	0.51451854656095860	0.48459892194651855	0.45801312631731950	0.43278670711464730	0.40789606759826260	0.38271481408346270	0.35679625190800157
+grid.pr.methane_nbutane.betta[8]                 1.0000000000000000	1.0000000000000000	0.68717291129537320	0.60013051998368600	0.55209340516824110	0.51729423028912100	0.48820368218455434	0.46177571294941366	0.43650092268435860	0.41150500183083920	0.38620552674330020
+grid.pr.methane_nbutane.betta[9]                 1.0000000000000000	1.0000000000000000	0.80167785270492000	0.66724324620216070	0.60213633511102080	0.55906122415123200	0.52541729326917740	0.49637034015600867	0.46962597917766890	0.44391419003190030	0.41843350833069490
+grid.pr.methane_nbutane.betta[10]                1.0000000000000000	1.0000000000000000	0.99391623084987390	0.76587088252468180	0.67119191366664620	0.61433882140484690	0.57307665296512220	0.53943851503708170	0.50981953423528930	0.48230809112334155	0.45575240875579140
+grid.pr.methane_nbutane.betta[11]                1.0000000000000000	1.0000000000000000	1.0000000000000000	0.91970176601740340	0.77047520632952680	0.69016044107697430	0.63631415615716260	0.59509709373211470	0.56060502057177420	0.52984827699494240	0.50110318455681020
+grid.pr.methane_nbutane.betta[12]                1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	0.92106418906759410	0.79853578090013430	0.72338342453162350	0.66969528959890980	0.62724802222967300	0.59114274316293990	0.55868435649006690
+grid.pr.methane_nbutane.betta[13]                1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	0.96183112366010290	0.84856292559445580	0.77372108622680440	0.71818618580508250	0.67342787504560230	0.63500459945860210
+grid.pr.methane_nbutane.betta[14]                1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	0.92585140677524340	0.84794846430250150	0.78893731864066700	0.74098680078728700
+grid.pr.methane_nbutane.betta[15]                1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	1.0000000000000000	0.96016388461036870	0.89667810885649950
+grid.pr.methane_nbutane.transitions              10.000000000000000
+grid.pr.methane_nbutane.transition[0]            1.0000000000000000	-18.281250000000000	0.99582532793892040
+grid.pr.methane_nbutane.transition[1]            6.0000000000000000	29.843750000000000	0.99646591877022410
+grid.pr.methane_nbutane.transition[2]            11.000000000000000	50.156250000000000	0.99791304021545880
+grid.pr.methane_nbutane.transition[3]            16.000000000000000	63.593750000000000	0.99703108533612000
+grid.pr.methane_nbutane.transition[4]            21.000000000000000	73.906250000000000	1.0000000000000000
+grid.pr.methane_nbutane.transition[5]            26.000000000000000	81.718750000000000	0.99820866948266170
+grid.pr.methane_nbutane.transition[6]            31.000000000000000	88.281250000000000	1.0000000000000000
+grid.pr.methane_nbutane.transition[7]            36.000000000000000	93.281250000000000	0.99157544670787080
+grid.pr.methane_nbutane.transition[8]            41.000000000000000	97.656250000000000	1.0000000000000000
+grid.pr.methane_nbutane.transition[9]            51.000000000000000	-48.593750000000000	1.0000000000000000
+grid.pr.methane_nbutane.cricondenbar_bara        51.000000000000000
+grid.pr.methane_nbutane.cricondentherm_C         97.656250000000000
+
+=== grid.srk.methane_nbutane_nheptane
+grid.srk.methane_nbutane_nheptane.grid_rows      21.000000000000000
+grid.srk.methane_nbutane_nheptane.grid_cols      11.000000000000000
+grid.srk.methane_nbutane_nheptane.betta[0]       0.41299123223263580	0.36489171184233793	0.32867988776107804	0.29084485659908665	0.25051036110749114	0.20725051539073736	0.16069823816150230	0.11047795279386952	0.056186680679234824	1.0000000000000000	1.0000000000000000
+grid.srk.methane_nbutane_nheptane.betta[1]       0.42898939141837080	0.37277184321081260	0.34038895108426950	0.30780466015731867	0.27375889478280013	0.23784110868816388	0.19979304214196880	0.15939211300855160	0.11641957032994821	0.070648953497426390	0.021840900184201706
+grid.srk.methane_nbutane_nheptane.betta[2]       0.45341905243810776	0.38101030878831930	0.35056726267163707	0.32146155899887496	0.29170118177259907	0.26075407398832020	0.22836296829476055	0.19434824054834510	0.15855449955552436	0.12083128824776168	0.081024215454241100
+grid.srk.methane_nbutane_nheptane.betta[3]       0.48830997568905600	0.39052185904327430	0.36026474228297420	0.33328775804139930	0.30643682362565560	0.27893731837810340	0.25046774028807883	0.22084026223151610	0.18991475099539434	0.15756824088200272	0.12368155406542180
+grid.srk.methane_nbutane_nheptane.betta[4]       0.53250770883400370	0.40222368006367104	0.37033806664210220	0.34433717692460720	0.31935023481591396	0.29422276380930956	0.26851091022552800	0.24198357186423036	0.21448894374120175	0.18590767113823237	0.15613293307986764
+grid.srk.methane_nbutane_nheptane.betta[5]       0.57984381681300430	0.41706027866351380	0.38155244484160010	0.35543920080824054	0.33144048287073270	0.30785423313320537	0.28405028232447760	0.25972150352428214	0.23468343453956586	0.20880436642912925	0.18197609768906010
+grid.srk.methane_nbutane_nheptane.betta[6]       0.62409085345584260	0.43596320056337410	0.39463367181455590	0.36730225420732590	0.34349102406646104	0.32074711041184834	0.29817862397724270	0.27536656732213750	0.25207324191403200	0.22814076284942886	0.20344894810159497
+grid.srk.methane_nbutane_nheptane.betta[7]       0.66513374462325390	0.45970417119915130	0.41028398421663860	0.38056999718862994	0.35616295205212145	0.33362712866030586	0.31172048935182983	0.28987093754355010	0.26776502401927116	0.24520464622117388	0.22204777836903910
+grid.srk.methane_nbutane_nheptane.betta[8]       0.70805498451618210	0.48861107730317700	0.42915945769831920	0.39584723628846374	0.37004743202282330	0.34710910765028690	0.32534176996038267	0.30397332864462334	0.28258922855953430	0.26093584528441440	0.23883909602608822
+grid.srk.methane_nbutane_nheptane.betta[9]       0.76092573653024640	0.52225732916866230	0.45180046163797440	0.41370040662635420	0.38569277205404284	0.36174276141194006	0.33961408496251866	0.31828422804260403	0.29720954654810405	0.27606402407021080	0.25463048790321230
+grid.srk.methane_nbutane_nheptane.betta[10]      0.83589088712736460	0.55950815194018130	0.47852047104429830	0.43463269756545964	0.40361232769417843	0.37803807265780410	0.35505369630341777	0.33333800538218950	0.31218926272438097	0.29119100941056910	0.27007109419756037
+grid.srk.methane_nbutane_nheptane.betta[11]      0.95504685910452190	0.59925883071915840	0.50930896745556900	0.45903801745975250	0.42427611221091543	0.39647615027435070	0.37214461664018940	0.34962593499410010	0.32803374772176375	0.30684316746124240	0.28571473762957533
+grid.srk.methane_nbutane_nheptane.betta[12]      1.0000000000000000	0.64146574070032000	0.54387286436353140	0.48715538747099085	0.44809124584212890	0.41750940647467380	0.39135117107324500	0.36761756546827695	0.34521915038329987	0.32350697661448300	0.30206247492853120
+grid.srk.methane_nbutane_nheptane.betta[13]      1.0000000000000000	0.68771252015003270	0.58192415532359730	0.51907248478359560	0.47538516035743530	0.44155661716734096	0.41312416918338757	0.38777510579443486	0.36421315411540980	0.34165521495737117	0.31959383470430770
+grid.srk.methane_nbutane_nheptane.betta[14]      1.0000000000000000	0.74130878949997110	0.62364374031754200	0.55483709661303450	0.50641823312055410	0.46900376768325636	0.43790636836868400	0.41056511898318380	0.38549210006203550	0.36176866750855320	0.33879255298933170
+grid.srk.methane_nbutane_nheptane.betta[15]      1.0000000000000000	0.80755277617360550	0.67010147813137840	0.59469218173600550	0.54145812758910740	0.50022835777372340	0.46614650343227404	0.43647325771022605	0.40955895808870924	0.38435760876553576	0.36017133275883570
+grid.srk.methane_nbutane_nheptane.betta[16]      1.0000000000000000	0.89480330750708240	0.72353324366858750	0.63937471718265560	0.58093221551889950	0.53566728092806050	0.49833509759791940	0.46603045252948905	0.43696812548482605	0.40998801738978935	0.38430031072473480
+grid.srk.methane_nbutane_nheptane.betta[17]      1.0000000000000000	1.0000000000000000	0.78762940678245470	0.69040210310283490	0.62564192583723290	0.57594065102072280	0.53507645370343600	0.49986168689769694	0.46836542771385870	0.43931931873326260	0.41184533255970330
+grid.srk.methane_nbutane_nheptane.betta[18]      1.0000000000000000	1.0000000000000000	0.86813855731419560	0.75035333101151480	0.67700821842145730	0.62202955889273040	0.57720765357404170	0.53876983194585770	0.50455442106821890	0.47316335580619073	0.44362495790607810
+grid.srk.methane_nbutane_nheptane.betta[19]      1.0000000000000000	1.0000000000000000	0.97422425701775680	0.82326834401523820	0.73734957110122490	0.67550122553831850	0.62597059313513690	0.58386704767017850	0.54660303506213340	0.51257852306089840	0.48069999364693940
+grid.srk.methane_nbutane_nheptane.betta[20]      1.0000000000000000	1.0000000000000000	1.0000000000000000	0.91539444585231470	0.81026230814499050	0.73879647897538550	0.68324697017125640	0.63676883753041810	0.59600946160291090	0.55902001721920180	0.52451806998091190
+grid.srk.methane_nbutane_nheptane.transitions    5.0000000000000000
+grid.srk.methane_nbutane_nheptane.transition[0]  1.0000000000000000	62.656250000000000	0.99929336333504830
+grid.srk.methane_nbutane_nheptane.transition[1]  6.0000000000000000	118.90625000000000	1.0000000000000000
+grid.srk.methane_nbutane_nheptane.transition[2]  11.000000000000000	142.03125000000000	1.0000000000000000
+grid.srk.methane_nbutane_nheptane.transition[3]  46.000000000000000	-49.843750000000000	1.0000000000000000
+grid.srk.methane_nbutane_nheptane.transition[4]  51.000000000000000	-42.968750000000000	1.0000000000000000
+grid.srk.methane_nbutane_nheptane.cricondenbar_bara 51.000000000000000
+grid.srk.methane_nbutane_nheptane.cricondentherm_C 142.03125000000000
