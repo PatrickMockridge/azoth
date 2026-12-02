@@ -178,8 +178,17 @@ process model needs.
   500-iteration endpoint (289.9919 K, 23.4863 bar) is path-sensitive and satisfies neither
   the specified volume nor the enthalpy; `validation/neqsim/captures/vh_qfunc_trace.tsv`
   is the class's own per-iteration trace.
-- **Phase envelopes.** `PTphaseEnvelope`, `HPTphaseEnvelope`, `PTPhaseEnvelopeMichelsen`,
-  `CricondenBarFlash`, `CricondenThermFlash`, `SysNewtonRhapsonPhaseEnvelope`.
+- **Phase envelopes.** The derivative and derivative-free saturation variants
+  (`eos.bubble_pressure_der`, `eos.bubble_temperature_no_der`, `eos.dew_temperature_der`)
+  and NeqSim's beta-grid envelope (`eos.pt_phase_envelope_grid`) are ported. **Not work**:
+  `PTphaseEnvelope` is never constructed (`calcPTphaseEnvelope` uses
+  `PTPhaseEnvelopeMichelsen`), `HPTphaseEnvelope` is a fixed 10x10 TPflash grid with a
+  Swing progress bar, and `CricondenBarTemp`/`CricondenBarTemp1`/`PloadingCurve` have no
+  construction site. **Blocked upstream**: the direct criconden refinements return their
+  seed, and `HCdewPointPressureFlash` returns its seed or a negative pressure;
+  `validation/neqsim/captures/criconden_probe.tsv` and `phase_envelope_breadth.tsv` are
+  the evidence. The electrolyte phase boundary and the reactive loading curve move to
+  rows of their own.
 - **Flow assurance.** `pvtsimulation/flowassurance/` is carried as **one named group — 21
   classes and 12,486 lines** — because it is not one family. **Its seven scale calculations are
   ported**, each with the id that carries it: `ScalePredictionCalculator`

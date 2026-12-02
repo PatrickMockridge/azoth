@@ -57,7 +57,9 @@ pub mod brine_mass_fraction;
 pub mod brine_mixing_scale_evaluator;
 pub mod brine_salinity_correction;
 pub mod bubble_pressure;
+pub mod bubble_pressure_der;
 pub mod bubble_temperature;
+pub mod bubble_temperature_no_der;
 pub mod bukacek_water_dew_point;
 pub mod bukacek_water_in_gas;
 pub mod bwrs;
@@ -86,6 +88,7 @@ pub mod de_waard_milliams_corrosion;
 pub mod desmukh_mather_phase;
 pub mod dew_pressure;
 pub mod dew_temperature;
+pub mod dew_temperature_der;
 pub mod dual;
 pub mod effective_diffusion;
 pub mod electrolyte;
@@ -215,8 +218,10 @@ pub mod ps_flash;
 pub mod ps_flash_single_comp;
 pub mod pt_flash;
 pub mod pt_phase_envelope;
+pub mod pt_phase_envelope_grid;
 pub mod pu_flash;
 pub mod pure_saturation;
+mod pure_saturation_pressure;
 mod pure_saturation_temperature;
 pub mod pv_flash;
 pub mod pv_reflux_flash;
@@ -232,6 +237,7 @@ pub mod saft_vr_mie_phase;
 pub mod salt_precipitation;
 pub mod saturate_with_water;
 pub mod saturation_temperature;
+mod saturation_variant;
 pub mod scale_control_assessor;
 pub mod scale_deposition_accumulator;
 pub mod scale_inhibitor_performance;
@@ -353,7 +359,9 @@ pub use bns_phase::bns_phase;
 pub use brine_mass_fraction::brine_mass_fraction;
 pub use brine_salinity_correction::brine_salinity_correction;
 pub use bubble_pressure::bubble_pressure;
+pub use bubble_pressure_der::bubble_pressure_der;
 pub use bubble_temperature::bubble_temperature;
+pub use bubble_temperature_no_der::bubble_temperature_no_der;
 pub use bukacek_water_dew_point::bukacek_water_dew_point;
 pub use bukacek_water_in_gas::bukacek_water_in_gas;
 pub use bwrs_phase::bwrs_phase;
@@ -385,6 +393,7 @@ pub use de_waard_milliams_corrosion::de_waard_milliams_corrosion;
 pub use desmukh_mather_phase::desmukh_mather_phase;
 pub use dew_pressure::dew_pressure;
 pub use dew_temperature::dew_temperature;
+pub use dew_temperature_der::dew_temperature_der;
 pub use effective_diffusion::effective_diffusion;
 pub use electrolyte_cpa_statoil_phase::electrolyte_cpa_statoil_phase;
 pub use emulsion_viscosity::emulsion_viscosity;
@@ -483,6 +492,7 @@ pub use ps_flash::ps_flash;
 pub use psrk_phase::psrk_phase;
 pub use pt_flash::pt_flash;
 pub use pt_phase_envelope::pt_phase_envelope;
+pub use pt_phase_envelope_grid::pt_phase_envelope_grid;
 pub use pu_flash::pu_flash;
 pub use pure_saturation::pure_saturation;
 pub use pv_flash::pv_flash;
@@ -492,46 +502,47 @@ pub use results::{
     AcidSolubilityInCo2PpmResult, AmmoniaPhaseResult, AntoineVaporPressureResult,
     ArgonSolidPhaseResult, BeggsBrillSegmentResult, BnsCharacterizationResult, BnsPhaseResult,
     BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
-    BrineSalinityCorrectionResult, BubblePressureResult, BubbleTemperatureResult,
-    BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
-    CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
-    CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
-    ChuehPrausnitzBipResult, ChungConductivityResult, ChungViscosityResult,
-    ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult,
-    Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult, Co2PhaseResult, Co2SrkDensityResult,
-    Co2SulfuricAcidKijResult, Co2WaterDiffusivityResult, ComponentSolubilityInCo2PpmResult,
-    CooldownVerdict, CoolingWaterTransportResult, CorrosionSeverity, CostaldMolarVolumeResult,
-    CpaWaterCaloricAlphaResult, CriticalPointResult, CspPhaseResult, CubicComponentConstantsResult,
-    DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
-    DewPressureResult, DewTemperatureResult, EffectiveDiffusionResult,
-    ElectrolyteCpaStatoilPhaseResult, ElectrolyteScaleCalculatorResult, EmulsionType,
-    EmulsionViscosityResult, EosCgPhaseResult, FeSMorphology, FilippovConductivityResult,
-    FirozabadiRamleyInterfaceTensionResult, FreezingPointResult, FrictionTheoryConductivityResult,
-    FrictionTheoryViscosityResult, FullerSchettlerGiddingsDiffusivityResult,
-    FurstElectrolyteMod2004PhaseResult, FurstElectrolytePhaseResult, GeFlashResult,
-    GeNrtlFlashResult, GeNrtlPhaseResult, GeUnifacPhaseResult, GeUnifacPsrkPhaseResult,
-    GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult, GeVanLaarAcidPhaseResult, GeWilsonPhaseResult,
-    GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhaseResult,
-    GergWaterAlphaResult, GtSurfaceTensionResult, GtSurfaceTensionSimpleResult,
-    HaydukMinhasDiffusivityResult, HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus,
-    HybridEosGeFlashResult, HydrateFormationTemperatureResult, HydrateFractionResult,
-    HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure,
-    HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
-    InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
-    KentEisenbergPhaseResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
-    LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
-    Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
-    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MolarEnthalpyEntropyResult,
-    MollerupAlphaResult, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
-    ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
-    ParahydrogenSolidPhaseResult, PhFlashSingleCompResult, Phase, PhaseTransportResult,
-    PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset, PitzerPhaseResult,
-    Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult, PrDaneshPhaseResult,
-    PrDelft1998AlphaResult, PrDelft1998PhaseResult, PrDepartureResult, PrGassem2001AlphaResult,
-    PrGassemPhaseResult, PrKappaResult, PrLeeKeslerAlphaResult, PrLeeKeslerPhaseResult,
-    PrMassDensityResult, PrMatcopPhaseResult, PrMolarVolumeResult, PrPenelouxShiftResult,
-    PrVolcorPhaseResult, PrZFactorResult, ProductionChemicalScaleScenarioResult, PsFlashResult,
-    PsFlashSingleCompResult, PsrkPhaseResult, PtFlashResult, PtPhaseEnvelopeResult, PuFlashResult,
+    BrineSalinityCorrectionResult, BubblePressureDerResult, BubblePressureResult,
+    BubbleTemperatureNoDerResult, BubbleTemperatureResult, BukacekWaterDewPointResult,
+    BukacekWaterInGasResult, BwrsPhaseResult, CalcIonicCompositionResult,
+    CalciumSulfatePhaseBoundaryQualificationResult, CdftSurfaceTensionResult,
+    ChapmanEnskogDiffusivityResult, ChemicalWarningRow, ChuehPrausnitzBipResult,
+    ChungConductivityResult, ChungViscosityResult, ClosedLoopDepositionSolverResult,
+    Co2BrinePhaseEquilibriumResult, Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult,
+    Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult, Co2WaterDiffusivityResult,
+    ComponentSolubilityInCo2PpmResult, CooldownVerdict, CoolingWaterTransportResult,
+    CorrosionSeverity, CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult,
+    CspPhaseResult, CubicComponentConstantsResult, DeWaardMilliamsCorrosionResult,
+    DepositionSegmentRow, DesmukhMatherPhaseResult, DewPressureResult, DewTemperatureDerResult,
+    DewTemperatureResult, EffectiveDiffusionResult, ElectrolyteCpaStatoilPhaseResult,
+    ElectrolyteScaleCalculatorResult, EmulsionType, EmulsionViscosityResult, EosCgPhaseResult,
+    FeSMorphology, FilippovConductivityResult, FirozabadiRamleyInterfaceTensionResult,
+    FreezingPointResult, FrictionTheoryConductivityResult, FrictionTheoryViscosityResult,
+    FullerSchettlerGiddingsDiffusivityResult, FurstElectrolyteMod2004PhaseResult,
+    FurstElectrolytePhaseResult, GeFlashResult, GeNrtlFlashResult, GeNrtlPhaseResult,
+    GeUnifacPhaseResult, GeUnifacPsrkPhaseResult, GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult,
+    GeVanLaarAcidPhaseResult, GeWilsonPhaseResult, GenrtlModifiedActivityCoefficientsResult,
+    GenrtlModifiedPhaseResult, Gerg2008PhaseResult, GergWaterAlphaResult, GtSurfaceTensionResult,
+    GtSurfaceTensionSimpleResult, HaydukMinhasDiffusivityResult, HeatOfVaporizationResult,
+    HeliumPhaseResult, HenryStatus, HybridEosGeFlashResult, HydrateFormationTemperatureResult,
+    HydrateFractionResult, HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint,
+    HydrateStructure, HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult,
+    IdealGasCpResult, InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult,
+    KatzFiroozabadiBipResult, KentEisenbergPhaseResult, LgtSurfaceTensionResult,
+    LiquidConductivityPolynomResult, LiquidHeatCapacityResult, LiquidViscosityPureResult,
+    MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult,
+    MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult,
+    MolarEnthalpyEntropyResult, MollerupAlphaResult, NitricSulfuricAcidVaporPressureResult,
+    NrtlActivityCoefficientsResult, ParachorMixtureSurfaceTensionResult,
+    ParachorSurfaceTensionResult, ParahydrogenSolidPhaseResult, PhFlashSingleCompResult, Phase,
+    PhaseTransportResult, PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset,
+    PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult,
+    PrDaneshPhaseResult, PrDelft1998AlphaResult, PrDelft1998PhaseResult, PrDepartureResult,
+    PrGassem2001AlphaResult, PrGassemPhaseResult, PrKappaResult, PrLeeKeslerAlphaResult,
+    PrLeeKeslerPhaseResult, PrMassDensityResult, PrMatcopPhaseResult, PrMolarVolumeResult,
+    PrPenelouxShiftResult, PrVolcorPhaseResult, PrZFactorResult,
+    ProductionChemicalScaleScenarioResult, PsFlashResult, PsFlashSingleCompResult, PsrkPhaseResult,
+    PtFlashResult, PtPhaseEnvelopeGridResult, PtPhaseEnvelopeResult, PuFlashResult,
     PureSaturationResult, PvRefluxFlashResult, PvfFlashResult, RachfordRiceBinaryResult,
     RachfordRiceResult, RackettMolarVolumeResult, RemediationOptionRow, RkAlphaAbResult,
     RkDepartureResult, RkPhaseResult, RootStructure, ScaleControlAssessorResult,

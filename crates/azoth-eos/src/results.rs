@@ -3521,6 +3521,51 @@ impl CalcResult for BubbleTemperatureResult {
     }
 }
 
+/// Result of `eos.bubble_temperature_no_der`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BubbleTemperatureNoDerResult {
+    /// The bubble-point temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// The composition of the vapour that first appears.
+    pub incipient: Vec<f64>,
+    /// K-values at the converged temperature.
+    pub k: Vec<f64>,
+    /// The liquid root of the cubic at the converged state.
+    pub z_liquid: f64,
+    /// The vapour root.
+    pub z_vapour: f64,
+    /// The smallest `T / Tc_i` over the components at the answer.
+    pub min_t_over_tc: f64,
+    /// The class's own supercritical flag.
+    pub supercritical: bool,
+    /// Temperature updates taken.
+    pub iterations: u32,
+    /// `|sum_i x_i K_i - 1|` at the last completed step.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BubbleTemperatureNoDerResult {
+    const CALC_ID: &'static str = "eos.bubble_temperature_no_der";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "incipient",
+        "k",
+        "z_liquid",
+        "z_vapour",
+        "min_t_over_tc",
+        "supercritical",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.dew_temperature`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DewTemperatureResult {
@@ -3553,6 +3598,51 @@ impl CalcResult for DewTemperatureResult {
         "z_liquid",
         "z_vapour",
         "min_t_over_tc",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.dew_temperature_der`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DewTemperatureDerResult {
+    /// The dew-point temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// The composition of the liquid that first appears.
+    pub incipient: Vec<f64>,
+    /// K-values at the converged temperature.
+    pub k: Vec<f64>,
+    /// The liquid root of the cubic at the converged state.
+    pub z_liquid: f64,
+    /// The vapour root.
+    pub z_vapour: f64,
+    /// The smallest `T / Tc_i` over the components at the answer.
+    pub min_t_over_tc: f64,
+    /// The class's own supercritical flag.
+    pub supercritical: bool,
+    /// Temperature updates taken.
+    pub iterations: u32,
+    /// `|sum_i x_i / K_i - 1|` at the last completed step.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for DewTemperatureDerResult {
+    const CALC_ID: &'static str = "eos.dew_temperature_der";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "incipient",
+        "k",
+        "z_liquid",
+        "z_vapour",
+        "min_t_over_tc",
+        "supercritical",
         "iterations",
         "residual",
         "warnings",
@@ -3609,6 +3699,42 @@ impl CalcResult for PtPhaseEnvelopeResult {
         "critical_pressure",
         "iterations",
         "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.pt_phase_envelope_grid`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PtPhaseEnvelopeGridResult {
+    /// The pressure at each refined boundary transition, in bar-order ascent.
+    pub boundary_pressure: Vec<f64>,
+    /// The temperature at each refined boundary transition, in kelvin.
+    pub boundary_temperature: Vec<f64>,
+    /// The vapour fraction at each refined boundary transition.
+    pub boundary_vapour_fraction: Vec<f64>,
+    /// The highest boundary pressure; NaN where the grid found no transition.
+    pub cricondenbar_pressure: Pressure,
+    /// The highest boundary temperature; NaN where the grid found no transition.
+    pub cricondentherm_temperature: ThermodynamicTemperature,
+    /// TP flashes evaluated, including the failures the class swallows.
+    pub flash_evaluations: u32,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PtPhaseEnvelopeGridResult {
+    const CALC_ID: &'static str = "eos.pt_phase_envelope_grid";
+    const FIELDS: &'static [&'static str] = &[
+        "boundary_pressure",
+        "boundary_temperature",
+        "boundary_vapour_fraction",
+        "cricondenbar_pressure",
+        "cricondentherm_temperature",
+        "flash_evaluations",
         "warnings",
     ];
 
@@ -4195,6 +4321,51 @@ impl CalcResult for BubblePressureResult {
         "z_liquid",
         "z_vapour",
         "min_t_over_tc",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.bubble_pressure_der`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BubblePressureDerResult {
+    /// The bubble-point pressure.
+    pub pressure: Pressure,
+    /// The composition of the vapour that first appears.
+    pub incipient: Vec<f64>,
+    /// K-values at the converged pressure.
+    pub k: Vec<f64>,
+    /// The liquid root of the cubic at the converged state.
+    pub z_liquid: f64,
+    /// The vapour root.
+    pub z_vapour: f64,
+    /// The smallest `T / Tc_i` over the components.
+    pub min_t_over_tc: f64,
+    /// The class's own supercritical flag: the state it returned is not a bubble point.
+    pub supercritical: bool,
+    /// Pressure updates taken.
+    pub iterations: u32,
+    /// `|sum_i x_i K_i - 1|` at the last completed step.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BubblePressureDerResult {
+    const CALC_ID: &'static str = "eos.bubble_pressure_der";
+    const FIELDS: &'static [&'static str] = &[
+        "pressure",
+        "incipient",
+        "k",
+        "z_liquid",
+        "z_vapour",
+        "min_t_over_tc",
+        "supercritical",
         "iterations",
         "residual",
         "warnings",

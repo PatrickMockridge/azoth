@@ -81,7 +81,9 @@ from azoth.core.result import (
     BrineMassFractionResult,
     BrineMixingScaleEvaluatorResult,
     BrineSalinityCorrectionResult,
+    BubblePressureDerResult,
     BubblePressureResult,
+    BubbleTemperatureNoDerResult,
     BubbleTemperatureResult,
     BukacekWaterDewPointResult,
     BukacekWaterInGasResult,
@@ -112,6 +114,7 @@ from azoth.core.result import (
     DesmukhMatherPhaseResult,
     DeWaardMilliamsCorrosionResult,
     DewPressureResult,
+    DewTemperatureDerResult,
     DewTemperatureResult,
     EffectiveDiffusionResult,
     ElectrolyteCpaStatoilPhaseResult,
@@ -218,6 +221,7 @@ from azoth.core.result import (
     PsFlashSingleCompResult,
     PsrkPhaseResult,
     PtFlashResult,
+    PtPhaseEnvelopeGridResult,
     PtPhaseEnvelopeResult,
     PuFlashResult,
     PureSaturationResult,
@@ -351,7 +355,9 @@ __all__ = [
     "brine_mass_fraction",
     "brine_salinity_correction",
     "bubble_pressure",
+    "bubble_pressure_der",
     "bubble_temperature",
+    "bubble_temperature_no_der",
     "bukacek_water_dew_point",
     "bukacek_water_in_gas",
     "bwrs_coefficients",
@@ -379,6 +385,7 @@ __all__ = [
     "desmukh_mather_phase",
     "dew_pressure",
     "dew_temperature",
+    "dew_temperature_der",
     "effective_diffusion",
     "electrolyte_cpa_statoil_phase",
     "eos_cg_phase",
@@ -453,6 +460,7 @@ __all__ = [
     "psrk_phase",
     "pt_flash",
     "pt_phase_envelope",
+    "pt_phase_envelope_grid",
     "pu_flash",
     "pure_saturation",
     "pv_flash",
@@ -636,9 +644,11 @@ _THERMAL_CONDUCTIVITY = "eos.thermal_conductivity"
 _NITRIC_SULFURIC_ACID_VAPOR_PRESSURE = "eos.nitric_sulfuric_acid_vapor_pressure"
 _NRTL_ACTIVITY_COEFFICIENTS = "eos.nrtl_activity_coefficients"
 _BUBBLE_PRESSURE = "eos.bubble_pressure"
+_BUBBLE_PRESSURE_DER = "eos.bubble_pressure_der"
 _BRINE_MASS_FRACTION = "eos.brine_mass_fraction"
 _BRINE_SALINITY_CORRECTION = "eos.brine_salinity_correction"
 _BUBBLE_TEMPERATURE = "eos.bubble_temperature"
+_BUBBLE_TEMPERATURE_NO_DER = "eos.bubble_temperature_no_der"
 _CHAPMAN_ENSKOG_DIFFUSIVITY = "eos.chapman_enskog_diffusivity"
 _CHUNG_CONDUCTIVITY = "eos.chung_conductivity"
 _CHUNG_VISCOSITY = "eos.chung_viscosity"
@@ -646,6 +656,7 @@ _COSTALD_MOLAR_VOLUME = "eos.costald_molar_volume"
 _CRITICAL_POINT = "eos.critical_point"
 _DEW_PRESSURE = "eos.dew_pressure"
 _DEW_TEMPERATURE = "eos.dew_temperature"
+_DEW_TEMPERATURE_DER = "eos.dew_temperature_der"
 _CAPILLARY_DEW_POINT = "eos.capillary_dew_point"
 _PH_FLASH = "eos.ph_flash"
 _PH_FLASH_SINGLE_COMP = "eos.ph_flash_single_comp"
@@ -668,6 +679,7 @@ _PVF_FLASH = "eos.pvf_flash"
 _PT_FLASH = "eos.pt_flash"
 _UMR_PRU_FLASH = "eos.umr_pru_flash"
 _PT_PHASE_ENVELOPE = "eos.pt_phase_envelope"
+_PT_PHASE_ENVELOPE_GRID = "eos.pt_phase_envelope_grid"
 _MULTIFLASH_STABILITY_TEST = "eos.multiflash_stability_test"
 _STABILITY_TEST = "eos.stability_test"
 _TP_MULTIFLASH = "eos.tp_multiflash"
@@ -2904,6 +2916,21 @@ def bubble_pressure(mixture: Mixture, T: Q, x: list[float]) -> BubblePressureRes
     return resolve(_BUBBLE_PRESSURE)(mixture=mixture, T=T, x=x)  # type: ignore[no-any-return]
 
 
+def bubble_pressure_der(
+    mixture: Mixture, T: Q, x: list[float], initial_pressure: Q
+) -> BubblePressureDerResult:
+    """The bubble-point pressure by NeqSim's derivative Newton.
+
+    ``initial_pressure`` is the pressure the class's system holds when its ``run()``
+    starts; the class reads the system's pressure and a model has none.
+
+    See :func:`azoth.eos.reference.bubble_pressure_der`.
+    """
+    return resolve(_BUBBLE_PRESSURE_DER)(  # type: ignore[no-any-return]
+        mixture=mixture, T=T, x=x, initial_pressure=initial_pressure
+    )
+
+
 def bubble_temperature(mixture: Mixture, P: Q, x: list[float]) -> BubbleTemperatureResult:
     """The temperature at which a liquid of composition ``x`` first gives off vapour.
 
@@ -2925,6 +2952,21 @@ def bubble_temperature(mixture: Mixture, P: Q, x: list[float]) -> BubbleTemperat
     See :func:`azoth.eos.reference.bubble_temperature`.
     """
     return resolve(_BUBBLE_TEMPERATURE)(mixture=mixture, P=P, x=x)  # type: ignore[no-any-return]
+
+
+def bubble_temperature_no_der(
+    mixture: Mixture, P: Q, x: list[float]
+) -> BubbleTemperatureNoDerResult:
+    """The bubble-point temperature by NeqSim's derivative-free relaxation.
+
+    The class's ``T += 0.1 T (1 - ytotal)`` route and its asymmetric stopping rule;
+    ``bubble_temperature`` names the base class and runs a Newton instead.
+
+    See :func:`azoth.eos.reference.bubble_temperature_no_der`.
+    """
+    return resolve(_BUBBLE_TEMPERATURE_NO_DER)(  # type: ignore[no-any-return]
+        mixture=mixture, P=P, x=x
+    )
 
 
 def critical_point(mixture: Mixture, z: list[float]) -> CriticalPointResult:
@@ -2978,6 +3020,18 @@ def dew_temperature(mixture: Mixture, P: Q, y: list[float]) -> DewTemperatureRes
     See :func:`azoth.eos.reference.dew_temperature`.
     """
     return resolve(_DEW_TEMPERATURE)(mixture=mixture, P=P, y=y)  # type: ignore[no-any-return]
+
+
+def dew_temperature_der(mixture: Mixture, P: Q, y: list[float]) -> DewTemperatureDerResult:
+    """The dew-point temperature by NeqSim's derivative Newton.
+
+    Five relaxation passes, then the analytic ``dfdT`` Newton; the class's own route.
+
+    See :func:`azoth.eos.reference.dew_temperature_der`.
+    """
+    return resolve(_DEW_TEMPERATURE_DER)(  # type: ignore[no-any-return]
+        mixture=mixture, P=P, y=y
+    )
 
 
 def capillary_dew_point(
@@ -4948,6 +5002,35 @@ def pt_phase_envelope(mixture: Mixture, P: Q, z: list[float]) -> PtPhaseEnvelope
     See :func:`azoth.eos.reference.pt_phase_envelope`.
     """
     return resolve(_PT_PHASE_ENVELOPE)(mixture=mixture, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def pt_phase_envelope_grid(
+    mixture: Mixture,
+    z: list[float],
+    min_pressure: Q,
+    max_pressure: Q,
+    min_temperature: Q,
+    max_temperature: Q,
+    pressure_step: Q,
+    temperature_step: Q,
+) -> PtPhaseEnvelopeGridResult:
+    """The PT envelope by NeqSim's beta grid.
+
+    Fills the pressure/temperature grid, refines every beta-one crossing by five
+    bisections, and reports the highest boundary pressure and temperature.
+
+    See :func:`azoth.eos.reference.pt_phase_envelope_grid`.
+    """
+    return resolve(_PT_PHASE_ENVELOPE_GRID)(  # type: ignore[no-any-return]
+        mixture=mixture,
+        z=z,
+        min_pressure=min_pressure,
+        max_pressure=max_pressure,
+        min_temperature=min_temperature,
+        max_temperature=max_temperature,
+        pressure_step=pressure_step,
+        temperature_step=temperature_step,
+    )
 
 
 def phase_transport(

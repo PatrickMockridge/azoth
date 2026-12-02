@@ -52,7 +52,9 @@ from azoth.core.result import (
     BrineMixingPointRow,
     BrineMixingScaleEvaluatorResult,
     BrineSalinityCorrectionResult,
+    BubblePressureDerResult,
     BubblePressureResult,
+    BubbleTemperatureNoDerResult,
     BubbleTemperatureResult,
     BubbleTransferZoneReleaseResult,
     BubbleTransferZoneReleaseStation,
@@ -126,6 +128,7 @@ from azoth.core.result import (
     DesmukhMatherPhaseResult,
     DeWaardMilliamsCorrosionResult,
     DewPressureResult,
+    DewTemperatureDerResult,
     DewTemperatureResult,
     DifferentialLiberationResult,
     DisciplineCostLine,
@@ -395,6 +398,7 @@ from azoth.core.result import (
     PsvSizingResult,
     PsvValveResult,
     PtFlashResult,
+    PtPhaseEnvelopeGridResult,
     PtPhaseEnvelopeResult,
     PuFlashResult,
     PulsationModeResult,
@@ -693,7 +697,9 @@ __all__ = [
     "brine_mixing_scale_evaluator",
     "brine_salinity_correction",
     "bubble_pressure",
+    "bubble_pressure_der",
     "bubble_temperature",
+    "bubble_temperature_no_der",
     "bubble_transfer_zone_release",
     "bukacek_water_dew_point",
     "bukacek_water_in_gas",
@@ -751,6 +757,7 @@ __all__ = [
     "desmukh_mather_phase",
     "dew_pressure",
     "dew_temperature",
+    "dew_temperature_der",
     "differential_liberation",
     "distillation_column",
     "drift_flux_release",
@@ -948,6 +955,7 @@ __all__ = [
     "psv_valve",
     "pt_flash",
     "pt_phase_envelope",
+    "pt_phase_envelope_grid",
     "pu_flash",
     "pump",
     "pump_deadhead",
@@ -1934,6 +1942,37 @@ def bubble_pressure(mixture: Mixture, T: Q, x: list[float]) -> BubblePressureRes
     )
 
 
+def bubble_pressure_der(mixture: Mixture, T: Q, x: list[float], initial_pressure: Q) -> BubblePressureDerResult:
+    """``eos.bubble_pressure_der``, computed in Rust."""
+    spec = _models_gen.model("eos.bubble_pressure_der")
+    result = _core.bubble_pressure_der(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        input_to_si(spec, "T", T),
+        list(x),
+        input_to_si(spec, "initial_pressure", initial_pressure),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return BubblePressureDerResult(
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        incipient=tuple(result.incipient),
+        k=tuple(result.k),
+        z_liquid=result.z_liquid,
+        z_vapour=result.z_vapour,
+        min_t_over_tc=result.min_t_over_tc,
+        supercritical=result.supercritical,
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def bubble_temperature(mixture: Mixture, P: Q, x: list[float]) -> BubbleTemperatureResult:
     """``eos.bubble_temperature``, computed in Rust."""
     spec = _models_gen.model("eos.bubble_temperature")
@@ -1957,6 +1996,36 @@ def bubble_temperature(mixture: Mixture, P: Q, x: list[float]) -> BubbleTemperat
         z_liquid=result.z_liquid,
         z_vapour=result.z_vapour,
         min_t_over_tc=result.min_t_over_tc,
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def bubble_temperature_no_der(mixture: Mixture, P: Q, x: list[float]) -> BubbleTemperatureNoDerResult:
+    """``eos.bubble_temperature_no_der``, computed in Rust."""
+    spec = _models_gen.model("eos.bubble_temperature_no_der")
+    result = _core.bubble_temperature_no_der(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        input_to_si(spec, "P", P),
+        list(x),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return BubbleTemperatureNoDerResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        incipient=tuple(result.incipient),
+        k=tuple(result.k),
+        z_liquid=result.z_liquid,
+        z_vapour=result.z_vapour,
+        min_t_over_tc=result.min_t_over_tc,
+        supercritical=result.supercritical,
         iterations=result.iterations,
         residual=result.residual,
         warnings=_warnings(result.warnings),
@@ -2561,6 +2630,36 @@ def dew_temperature(mixture: Mixture, P: Q, y: list[float]) -> DewTemperatureRes
         z_liquid=result.z_liquid,
         z_vapour=result.z_vapour,
         min_t_over_tc=result.min_t_over_tc,
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def dew_temperature_der(mixture: Mixture, P: Q, y: list[float]) -> DewTemperatureDerResult:
+    """``eos.dew_temperature_der``, computed in Rust."""
+    spec = _models_gen.model("eos.dew_temperature_der")
+    result = _core.dew_temperature_der(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        input_to_si(spec, "P", P),
+        list(y),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return DewTemperatureDerResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        incipient=tuple(result.incipient),
+        k=tuple(result.k),
+        z_liquid=result.z_liquid,
+        z_vapour=result.z_vapour,
+        min_t_over_tc=result.min_t_over_tc,
+        supercritical=result.supercritical,
         iterations=result.iterations,
         residual=result.residual,
         warnings=_warnings(result.warnings),
@@ -4795,6 +4894,38 @@ def pt_phase_envelope(mixture: Mixture, P: Q, z: list[float]) -> PtPhaseEnvelope
         critical_pressure=from_si(result.critical_pressure.magnitude_si, result.critical_pressure.unit),
         iterations=result.iterations,
         residual=from_si(result.residual.magnitude_si, result.residual.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pt_phase_envelope_grid(mixture: Mixture, z: list[float], min_pressure: Q, max_pressure: Q, min_temperature: Q, max_temperature: Q, pressure_step: Q, temperature_step: Q) -> PtPhaseEnvelopeGridResult:
+    """``eos.pt_phase_envelope_grid``, computed in Rust."""
+    spec = _models_gen.model("eos.pt_phase_envelope_grid")
+    result = _core.pt_phase_envelope_grid(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        list(z),
+        input_to_si(spec, "min_pressure", min_pressure),
+        input_to_si(spec, "max_pressure", max_pressure),
+        input_to_si(spec, "min_temperature", min_temperature),
+        input_to_si(spec, "max_temperature", max_temperature),
+        input_to_si(spec, "pressure_step", pressure_step),
+        input_to_si(spec, "temperature_step", temperature_step),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return PtPhaseEnvelopeGridResult(
+        boundary_pressure=tuple(from_si(q.magnitude_si, q.unit) for q in result.boundary_pressure),
+        boundary_temperature=tuple(from_si(q.magnitude_si, q.unit) for q in result.boundary_temperature),
+        boundary_vapour_fraction=tuple(result.boundary_vapour_fraction),
+        cricondenbar_pressure=from_si(result.cricondenbar_pressure.magnitude_si, result.cricondenbar_pressure.unit),
+        cricondentherm_temperature=from_si(result.cricondentherm_temperature.magnitude_si, result.cricondentherm_temperature.unit),
+        flash_evaluations=result.flash_evaluations,
         warnings=_warnings(result.warnings),
     )
 

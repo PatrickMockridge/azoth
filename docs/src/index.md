@@ -220,7 +220,9 @@ Five sections, and the difference between them is the point:
 - [`eos.bns_phase`](./eos/bns_phase.md) — BNS phase state
 - [`eos.brine_mixing_scale_evaluator`](./eos/brine_mixing_scale_evaluator.md) — Mineral-scale risk of mixing two incompatible brines
 - [`eos.bubble_pressure`](./eos/bubble_pressure.md) — Bubble-point pressure
+- [`eos.bubble_pressure_der`](./eos/bubble_pressure_der.md) — Bubble-point pressure, derivative
 - [`eos.bubble_temperature`](./eos/bubble_temperature.md) — Bubble-point temperature
+- [`eos.bubble_temperature_no_der`](./eos/bubble_temperature_no_der.md) — Bubble-point temperature, derivative-free
 - [`eos.bwrs_phase`](./eos/bwrs_phase.md) — BWRS (MBWR-32) phase state
 - [`eos.calc_ionic_composition`](./eos/calc_ionic_composition.md) — Molalities and activity coefficients of a phase
 - [`eos.calcium_sulfate_phase_boundary_qualification`](./eos/calcium_sulfate_phase_boundary_qualification.md) — Calcium-sulfate phase-boundary qualification
@@ -235,6 +237,7 @@ Five sections, and the difference between them is the point:
 - [`eos.desmukh_mather_phase`](./eos/desmukh_mather_phase.md) — Activity coefficients of a Desmukh-Mather electrolyte phase
 - [`eos.dew_pressure`](./eos/dew_pressure.md) — Dew-point pressure
 - [`eos.dew_temperature`](./eos/dew_temperature.md) — Dew-point temperature
+- [`eos.dew_temperature_der`](./eos/dew_temperature_der.md) — Dew-point temperature, derivative
 - [`eos.effective_diffusion`](./eos/effective_diffusion.md) — Effective diffusion coefficients from a binary matrix
 - [`eos.electrolyte_cpa_statoil_phase`](./eos/electrolyte_cpa_statoil_phase.md) — Phase state of an electrolyte-CPA fluid
 - [`eos.eos_cg_phase`](./eos/eos_cg_phase.md) — EOS-CG phase state
@@ -305,6 +308,7 @@ Five sections, and the difference between them is the point:
 - [`eos.psrk_phase`](./eos/psrk_phase.md) — SRK phase state with Mathias-Copeman alpha
 - [`eos.pt_flash`](./eos/pt_flash.md) — Pressure-temperature flash
 - [`eos.pt_phase_envelope`](./eos/pt_phase_envelope.md) — PT phase envelope
+- [`eos.pt_phase_envelope_grid`](./eos/pt_phase_envelope_grid.md) — PT phase envelope by a beta grid
 - [`eos.pu_flash`](./eos/pu_flash.md) — Pressure-internal-energy flash
 - [`eos.pure_saturation`](./eos/pure_saturation.md) — Pure-component saturation pressure
 - [`eos.pv_flash`](./eos/pv_flash.md) — Pressure-volume flash

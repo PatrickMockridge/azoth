@@ -10,7 +10,9 @@
 //!   - specs/models/eos/bns_phase.toml
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
 //!   - specs/models/eos/bubble_pressure.toml
+//!   - specs/models/eos/bubble_pressure_der.toml
 //!   - specs/models/eos/bubble_temperature.toml
+//!   - specs/models/eos/bubble_temperature_no_der.toml
 //!   - specs/models/eos/bwrs_phase.toml
 //!   - specs/models/eos/calc_ionic_composition.toml
 //!   - specs/models/eos/calcium_sulfate_phase_boundary_qualification.toml
@@ -25,6 +27,7 @@
 //!   - specs/models/eos/desmukh_mather_phase.toml
 //!   - specs/models/eos/dew_pressure.toml
 //!   - specs/models/eos/dew_temperature.toml
+//!   - specs/models/eos/dew_temperature_der.toml
 //!   - specs/models/eos/effective_diffusion.toml
 //!   - specs/models/eos/electrolyte_cpa_statoil_phase.toml
 //!   - specs/models/eos/eos_cg_phase.toml
@@ -95,6 +98,7 @@
 //!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
+//!   - specs/models/eos/pt_phase_envelope_grid.toml
 //!   - specs/models/eos/pu_flash.toml
 //!   - specs/models/eos/pure_saturation.toml
 //!   - specs/models/eos/pv_flash.toml
@@ -2877,6 +2881,165 @@ pub static BUBBLE_PRESSURE_SPEC: ModelSpec = ModelSpec {
     cases: BUBBLE_PRESSURE_CASES,
 };
 
+static BUBBLE_PRESSURE_DER_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "initial_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a Newton starts from a pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "min_t_over_tc",
+            min: None,
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: false,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Above the nearest component's critical temperature the iteration converges more slowly and the answer is less trustworthy.",
+        },
+    },
+];
+
+static BUBBLE_PRESSURE_DER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_50_50_at_300_k_pr_from_50_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.0001,
+        numbers: &[("T", 300.0), ("initial_pressure", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("pressure", 10085077.109833945), ("supercritical", 0.0)],
+        expected_vectors: &[
+            ("incipient", &[0.8890152025140553, 0.11098479750468983]),
+            ("k", &[1.7780304050281106, 0.22196959500937966]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_50_50_at_300_k_srk_from_50_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.0001,
+        numbers: &[("T", 300.0), ("initial_pressure", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("pressure", 10162693.058759173), ("supercritical", 0.0)],
+        expected_vectors: &[
+            ("incipient", &[0.8954846689969534, 0.10451533104426208]),
+            ("k", &[1.790969337993907, 0.20903066208852417]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_300_k_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 300.0), ("initial_pressure", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[("pressure", 997905.585109621), ("supercritical", 0.0)],
+        expected_vectors: &[("incipient", &[1.0]), ("k", &[1.0])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_300_k_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 300.0), ("initial_pressure", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[("pressure", 1008914.7211198878), ("supercritical", 0.0)],
+        expected_vectors: &[("incipient", &[1.0]), ("k", &[1.0])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static BUBBLE_PRESSURE_DER_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bubble_pressure_derivative_newton",
+    convergence: "absolute",
+    tolerance: 1e-07,
+    max_iterations: 500,
+    bracket: Some(ModelBracket {
+        scheme: "subcritical_reduced_pressure",
+        lower: 1e-06,
+        upper: 0.999,
+        steps: 2000,
+    }),
+    initialisation: Some("wilson_raoult"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.bubble_pressure_der`.
+pub static BUBBLE_PRESSURE_DER_SPEC: ModelSpec = ModelSpec {
+    id: "eos.bubble_pressure_der",
+    kind: "procedure",
+    algorithm: Some(&BUBBLE_PRESSURE_DER_ALGORITHM),
+    checks: BUBBLE_PRESSURE_DER_CHECKS,
+    cases: BUBBLE_PRESSURE_DER_CASES,
+};
+
 static BUBBLE_TEMPERATURE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -2994,6 +3157,147 @@ pub static BUBBLE_TEMPERATURE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&BUBBLE_TEMPERATURE_ALGORITHM),
     checks: BUBBLE_TEMPERATURE_CHECKS,
     cases: BUBBLE_TEMPERATURE_CASES,
+};
+
+static BUBBLE_TEMPERATURE_NO_DER_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "min_t_over_tc",
+            min: None,
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: false,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Above the nearest component's critical temperature the iteration converges more slowly and the answer is less trustworthy.",
+        },
+    },
+];
+
+static BUBBLE_TEMPERATURE_NO_DER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_50_50_at_10_bar_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("temperature", 160.78974335151008), ("supercritical", 0.0)],
+        expected_vectors: &[
+            ("incipient", &[0.999944417214553, 5.5583621622400486e-05]),
+            ("k", &[1.999888834429106, 0.00011116724324480097]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_50_50_at_10_bar_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("P", 1000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("x", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("temperature", 159.8298515121), ("supercritical", 0.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[("temperature", 274.9454689049219), ("supercritical", 0.0)],
+        expected_vectors: &[("incipient", &[1.0]), ("k", &[1.0])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("x", &[1.0])],
+        matrices: &[],
+        expected: &[("temperature", 274.7136431870675), ("supercritical", 0.0)],
+        expected_vectors: &[("incipient", &[1.0]), ("k", &[1.0])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static BUBBLE_TEMPERATURE_NO_DER_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bubble_temperature_relaxation",
+    convergence: "absolute",
+    tolerance: 1e-09,
+    max_iterations: 1000,
+    bracket: Some(ModelBracket {
+        scheme: "subcritical_reduced_temperature",
+        lower: 1e-06,
+        upper: 0.999,
+        steps: 2000,
+    }),
+    initialisation: Some("wilson_raoult"),
+    initial_temperature: Some(300.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.bubble_temperature_no_der`.
+pub static BUBBLE_TEMPERATURE_NO_DER_SPEC: ModelSpec = ModelSpec {
+    id: "eos.bubble_temperature_no_der",
+    kind: "procedure",
+    algorithm: Some(&BUBBLE_TEMPERATURE_NO_DER_ALGORITHM),
+    checks: BUBBLE_TEMPERATURE_NO_DER_CHECKS,
+    cases: BUBBLE_TEMPERATURE_NO_DER_CASES,
 };
 
 static BWRS_PHASE_CHECKS: &[SpecCheck] = &[
@@ -5399,6 +5703,150 @@ pub static DEW_TEMPERATURE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&DEW_TEMPERATURE_ALGORITHM),
     checks: DEW_TEMPERATURE_CHECKS,
     cases: DEW_TEMPERATURE_CASES,
+};
+
+static DEW_TEMPERATURE_DER_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "min_t_over_tc",
+            min: None,
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: false,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Above the nearest component's critical temperature the iteration converges more slowly and the answer is less trustworthy.",
+        },
+    },
+];
+
+static DEW_TEMPERATURE_DER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_50_50_at_10_bar_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 1000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("y", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("temperature", 320.06501992715624), ("supercritical", 0.0)],
+        expected_vectors: &[
+            ("incipient", &[0.02834935544076248, 0.9716506445592376]),
+            ("k", &[17.637073853345786, 0.5145879112037115]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_50_50_at_10_bar_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 1000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("y", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("temperature", 319.87794677899024), ("supercritical", 0.0)],
+        expected_vectors: &[
+            ("incipient", &[0.027946479893803187, 0.9720535201061968]),
+            ("k", &[17.89132948224571, 0.5143746401889095]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[("y", &[1.0])],
+        matrices: &[],
+        expected: &[("temperature", 274.9454689049219), ("supercritical", 0.0)],
+        expected_vectors: &[("incipient", &[1.0]), ("k", &[1.0])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_at_5_bar_srk",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("y", &[1.0])],
+        matrices: &[],
+        expected: &[("temperature", 274.7136431870675), ("supercritical", 0.0)],
+        expected_vectors: &[("incipient", &[1.0]), ("k", &[1.0])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static DEW_TEMPERATURE_DER_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "dew_temperature_derivative_newton",
+    convergence: "absolute",
+    tolerance: 1e-06,
+    max_iterations: 1000,
+    bracket: Some(ModelBracket {
+        scheme: "subcritical_reduced_temperature",
+        lower: 1e-06,
+        upper: 0.999,
+        steps: 2000,
+    }),
+    initialisation: Some("wilson_raoult"),
+    initial_temperature: Some(300.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.dew_temperature_der`.
+pub static DEW_TEMPERATURE_DER_SPEC: ModelSpec = ModelSpec {
+    id: "eos.dew_temperature_der",
+    kind: "procedure",
+    algorithm: Some(&DEW_TEMPERATURE_DER_ALGORITHM),
+    checks: DEW_TEMPERATURE_DER_CHECKS,
+    cases: DEW_TEMPERATURE_DER_CASES,
 };
 
 static EFFECTIVE_DIFFUSION_CHECKS: &[SpecCheck] = &[SpecCheck {
@@ -23324,6 +23772,121 @@ pub static PT_PHASE_ENVELOPE_SPEC: ModelSpec = ModelSpec {
     cases: PT_PHASE_ENVELOPE_CASES,
 };
 
+static PT_PHASE_ENVELOPE_GRID_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "pressure_step",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a grid step is a distance; zero and below have no cells",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature_step",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a grid step is a distance; zero and below have no cells",
+        },
+    },
+];
+
+static PT_PHASE_ENVELOPE_GRID_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_50_50_pr_grid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("min_pressure", 100000.0),
+            ("max_pressure", 5000000.0),
+            ("min_temperature", 223.15),
+            ("max_temperature", 373.15),
+            ("pressure_step", 500000.0),
+            ("temperature_step", 10.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("z", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[
+            ("cricondenbar_pressure", 5100000.0),
+            ("cricondentherm_temperature", 370.80625),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_n_heptane_srk_grid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("min_pressure", 100000.0),
+            ("max_pressure", 5000000.0),
+            ("min_temperature", 223.15),
+            ("max_temperature", 423.15),
+            ("pressure_step", 500000.0),
+            ("temperature_step", 10.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane", "n-heptane"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.4, 0.3, 0.3])],
+        matrices: &[],
+        expected: &[
+            ("cricondenbar_pressure", 5100000.0),
+            ("cricondentherm_temperature", 415.18125),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static PT_PHASE_ENVELOPE_GRID_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "beta_grid_transition_bisection",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 5,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.pt_phase_envelope_grid`.
+pub static PT_PHASE_ENVELOPE_GRID_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pt_phase_envelope_grid",
+    kind: "procedure",
+    algorithm: Some(&PT_PHASE_ENVELOPE_GRID_ALGORITHM),
+    checks: PT_PHASE_ENVELOPE_GRID_CHECKS,
+    cases: PT_PHASE_ENVELOPE_GRID_CASES,
+};
+
 static PU_FLASH_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
     check: RangeCheck {
@@ -34074,7 +34637,9 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &BNS_PHASE_SPEC,
     &BRINE_MIXING_SCALE_EVALUATOR_SPEC,
     &BUBBLE_PRESSURE_SPEC,
+    &BUBBLE_PRESSURE_DER_SPEC,
     &BUBBLE_TEMPERATURE_SPEC,
+    &BUBBLE_TEMPERATURE_NO_DER_SPEC,
     &BWRS_PHASE_SPEC,
     &CALC_IONIC_COMPOSITION_SPEC,
     &CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION_SPEC,
@@ -34089,6 +34654,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &DESMUKH_MATHER_PHASE_SPEC,
     &DEW_PRESSURE_SPEC,
     &DEW_TEMPERATURE_SPEC,
+    &DEW_TEMPERATURE_DER_SPEC,
     &EFFECTIVE_DIFFUSION_SPEC,
     &ELECTROLYTE_CPA_STATOIL_PHASE_SPEC,
     &EOS_CG_PHASE_SPEC,
@@ -34159,6 +34725,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PSRK_PHASE_SPEC,
     &PT_FLASH_SPEC,
     &PT_PHASE_ENVELOPE_SPEC,
+    &PT_PHASE_ENVELOPE_GRID_SPEC,
     &PU_FLASH_SPEC,
     &PURE_SATURATION_SPEC,
     &PV_FLASH_SPEC,

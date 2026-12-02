@@ -2751,6 +2751,85 @@ impl From<&azoth_eos::results::BubblePressureResult> for PyBubblePressureResult 
         }
     }
 }
+/// Result of `eos.bubble_pressure_der`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BubblePressureDerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBubblePressureDerResult {
+    /// the bubble-point pressure
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the composition of the vapour that first appears.
+    #[pyo3(get)]
+    pub incipient: Vec<f64>,
+    /// K-values at the converged pressure, `K_i = y_i / x_i = phi_i^L / phi_i^V`.
+    #[pyo3(get)]
+    pub k: Vec<f64>,
+    /// the liquid root of the cubic at the converged state
+    #[pyo3(get)]
+    pub z_liquid: f64,
+    /// the vapour root
+    #[pyo3(get)]
+    pub z_vapour: f64,
+    /// the smallest `T / Tc_i` over the components.
+    #[pyo3(get)]
+    pub min_t_over_tc: f64,
+    /// the class's own `setSuperCritical` flag; when true the state is not a bubble point.
+    #[pyo3(get)]
+    pub supercritical: bool,
+    /// pressure updates taken
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// `|sum_i x_i K_i - 1|` at the last completed step.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBubblePressureDerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BubblePressureDerResult(pressure={:?}, incipient={:?}, k={:?}, z_liquid={:?}, z_vapour={:?}, min_t_over_tc={:?}, supercritical={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.pressure,
+            self.incipient,
+            self.k,
+            self.z_liquid,
+            self.z_vapour,
+            self.min_t_over_tc,
+            self.supercritical,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BubblePressureDerResult> for PyBubblePressureDerResult {
+    fn from(r: &azoth_eos::results::BubblePressureDerResult) -> Self {
+        Self {
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            incipient: r.incipient.clone(),
+            k: r.k.clone(),
+            z_liquid: r.z_liquid,
+            z_vapour: r.z_vapour,
+            min_t_over_tc: r.min_t_over_tc,
+            supercritical: r.supercritical,
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.bubble_temperature`, transported.
 #[pyclass(
     frozen,
@@ -2819,6 +2898,85 @@ impl From<&azoth_eos::results::BubbleTemperatureResult> for PyBubbleTemperatureR
             z_liquid: r.z_liquid,
             z_vapour: r.z_vapour,
             min_t_over_tc: r.min_t_over_tc,
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.bubble_temperature_no_der`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BubbleTemperatureNoDerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBubbleTemperatureNoDerResult {
+    /// the bubble-point temperature
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the composition of the vapour that first appears.
+    #[pyo3(get)]
+    pub incipient: Vec<f64>,
+    /// K-values at the converged temperature, `K_i = y_i / x_i = phi_i^L / phi_i^V`.
+    #[pyo3(get)]
+    pub k: Vec<f64>,
+    /// the liquid root of the cubic at the converged state
+    #[pyo3(get)]
+    pub z_liquid: f64,
+    /// the vapour root
+    #[pyo3(get)]
+    pub z_vapour: f64,
+    /// the smallest `T / Tc_i` over the components at the answer.
+    #[pyo3(get)]
+    pub min_t_over_tc: f64,
+    /// the class's own `setSuperCritical` flag; when true the state is not a bubble point.
+    #[pyo3(get)]
+    pub supercritical: bool,
+    /// temperature updates taken
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// `|sum_i x_i K_i - 1|` at the last completed step.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBubbleTemperatureNoDerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BubbleTemperatureNoDerResult(temperature={:?}, incipient={:?}, k={:?}, z_liquid={:?}, z_vapour={:?}, min_t_over_tc={:?}, supercritical={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.incipient,
+            self.k,
+            self.z_liquid,
+            self.z_vapour,
+            self.min_t_over_tc,
+            self.supercritical,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BubbleTemperatureNoDerResult> for PyBubbleTemperatureNoDerResult {
+    fn from(r: &azoth_eos::results::BubbleTemperatureNoDerResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            incipient: r.incipient.clone(),
+            k: r.k.clone(),
+            z_liquid: r.z_liquid,
+            z_vapour: r.z_vapour,
+            min_t_over_tc: r.min_t_over_tc,
+            supercritical: r.supercritical,
             iterations: r.iterations,
             residual: r.residual,
             warnings: transport(&r.warnings),
@@ -4654,6 +4812,85 @@ impl From<&azoth_eos::results::DewTemperatureResult> for PyDewTemperatureResult 
             z_liquid: r.z_liquid,
             z_vapour: r.z_vapour,
             min_t_over_tc: r.min_t_over_tc,
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.dew_temperature_der`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "DewTemperatureDerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyDewTemperatureDerResult {
+    /// the dew-point temperature
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the composition of the liquid that first appears.
+    #[pyo3(get)]
+    pub incipient: Vec<f64>,
+    /// K-values at the converged temperature, `K_i = y_i / x_i = phi_i^L / phi_i^V`.
+    #[pyo3(get)]
+    pub k: Vec<f64>,
+    /// the liquid root of the cubic at the converged state
+    #[pyo3(get)]
+    pub z_liquid: f64,
+    /// the vapour root
+    #[pyo3(get)]
+    pub z_vapour: f64,
+    /// the smallest `T / Tc_i` over the components at the answer.
+    #[pyo3(get)]
+    pub min_t_over_tc: f64,
+    /// the class's own `setSuperCritical` flag; when true the state is not a dew point.
+    #[pyo3(get)]
+    pub supercritical: bool,
+    /// temperature updates taken
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// `|sum_i x_i / K_i - 1|` at the last completed step.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyDewTemperatureDerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "DewTemperatureDerResult(temperature={:?}, incipient={:?}, k={:?}, z_liquid={:?}, z_vapour={:?}, min_t_over_tc={:?}, supercritical={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.incipient,
+            self.k,
+            self.z_liquid,
+            self.z_vapour,
+            self.min_t_over_tc,
+            self.supercritical,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::DewTemperatureDerResult> for PyDewTemperatureDerResult {
+    fn from(r: &azoth_eos::results::DewTemperatureDerResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            incipient: r.incipient.clone(),
+            k: r.k.clone(),
+            z_liquid: r.z_liquid,
+            z_vapour: r.z_vapour,
+            min_t_over_tc: r.min_t_over_tc,
+            supercritical: r.supercritical,
             iterations: r.iterations,
             residual: r.residual,
             warnings: transport(&r.warnings),
@@ -11131,6 +11368,87 @@ impl From<&azoth_eos::results::PtPhaseEnvelopeResult> for PyPtPhaseEnvelopeResul
                 magnitude_si: r.residual,
                 unit: "K".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.pt_phase_envelope_grid`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PtPhaseEnvelopeGridResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPtPhaseEnvelopeGridResult {
+    /// the pressure of each refined transition, in grid order.
+    #[pyo3(get)]
+    pub boundary_pressure: Vec<PyQty>,
+    /// the temperature of each refined transition, in kelvin.
+    #[pyo3(get)]
+    pub boundary_temperature: Vec<PyQty>,
+    /// the vapour fraction at the refined transition; the class's target is 0.9999999, and a re-flash can land at 1.0.
+    #[pyo3(get)]
+    pub boundary_vapour_fraction: Vec<f64>,
+    /// the highest boundary pressure; NaN where the grid found no transition.
+    #[pyo3(get)]
+    pub cricondenbar_pressure: PyQty,
+    /// the highest boundary temperature; NaN where the grid found no transition.
+    #[pyo3(get)]
+    pub cricondentherm_temperature: PyQty,
+    /// TP flashes evaluated, including the failures the class swallows.
+    #[pyo3(get)]
+    pub flash_evaluations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPtPhaseEnvelopeGridResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PtPhaseEnvelopeGridResult(boundary_pressure={:?}, boundary_temperature={:?}, boundary_vapour_fraction={:?}, cricondenbar_pressure={:?}, cricondentherm_temperature={:?}, flash_evaluations={:?}, {} warning(s))",
+            self.boundary_pressure,
+            self.boundary_temperature,
+            self.boundary_vapour_fraction,
+            self.cricondenbar_pressure,
+            self.cricondentherm_temperature,
+            self.flash_evaluations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PtPhaseEnvelopeGridResult> for PyPtPhaseEnvelopeGridResult {
+    fn from(r: &azoth_eos::results::PtPhaseEnvelopeGridResult) -> Self {
+        Self {
+            boundary_pressure: r
+                .boundary_pressure
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "Pa".to_string(),
+                })
+                .collect(),
+            boundary_temperature: r
+                .boundary_temperature
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            boundary_vapour_fraction: r.boundary_vapour_fraction.clone(),
+            cricondenbar_pressure: PyQty {
+                magnitude_si: r.cricondenbar_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            cricondentherm_temperature: PyQty {
+                magnitude_si: r.cricondentherm_temperature.value,
+                unit: "K".to_string(),
+            },
+            flash_evaluations: r.flash_evaluations,
             warnings: transport(&r.warnings),
         }
     }

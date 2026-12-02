@@ -110,7 +110,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.bns_phase`](./bns_phase.md) | `direct composition` | NeqSim master `PhaseBNS` |
 | [`eos.brine_mixing_scale_evaluator`](./brine_mixing_scale_evaluator.md) | `direct composition` | NeqSim master `BrineMixingScaleEvaluator` |
 | [`eos.bubble_pressure`](./bubble_pressure.md) | `bubble_pressure_newton` | Michelsen, M. L. (1982) |
+| [`eos.bubble_pressure_der`](./bubble_pressure_der.md) | `bubble_pressure_derivative_newton` | NeqSim master `BubblePointPressureFlashDer` |
 | [`eos.bubble_temperature`](./bubble_temperature.md) | `bubble_temperature_successive_substitution` | Michelsen, M. L. (1982) |
+| [`eos.bubble_temperature_no_der`](./bubble_temperature_no_der.md) | `bubble_temperature_relaxation` | NeqSim master `BubblePointTemperatureNoDer` |
 | [`eos.bwrs_phase`](./bwrs_phase.md) | `newton_density_solve` | Younglove, B. A.; Ely, J. F. (1987) |
 | [`eos.calc_ionic_composition`](./calc_ionic_composition.md) | `direct composition` | NeqSim master `CalcIonicComposition` |
 | [`eos.calcium_sulfate_phase_boundary_qualification`](./calcium_sulfate_phase_boundary_qualification.md) | `bisection` | Voigt & Freyer (2023); Bock (1961) |
@@ -125,6 +127,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.desmukh_mather_phase`](./desmukh_mather_phase.md) | `direct composition` | NeqSim master `PhaseDesmukhMather` |
 | [`eos.dew_pressure`](./dew_pressure.md) | `dew_pressure_newton` | Michelsen, M. L. (1982) |
 | [`eos.dew_temperature`](./dew_temperature.md) | `dew_temperature_successive_substitution` | Michelsen, M. L. (1982) |
+| [`eos.dew_temperature_der`](./dew_temperature_der.md) | `dew_temperature_derivative_newton` | NeqSim master `DewPointTemperatureFlashDer` |
 | [`eos.effective_diffusion`](./effective_diffusion.md) | `direct composition` | NeqSim master `Diffusivity` |
 | [`eos.electrolyte_cpa_statoil_phase`](./electrolyte_cpa_statoil_phase.md) | `direct composition` | NeqSim master `SystemElectrolyteCPAstatoil` |
 | [`eos.eos_cg_phase`](./eos_cg_phase.md) | `log_volume_newton` | Gernert, J.; Span, R. (2016) |
@@ -195,6 +198,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.psrk_phase`](./psrk_phase.md) | `direct composition` | NeqSim master `SystemPsrkEos` |
 | [`eos.pt_flash`](./pt_flash.md) | `successive_substitution_flash` | Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982) |
 | [`eos.pt_phase_envelope`](./pt_phase_envelope.md) | `phase_envelope_continuation` | Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point |
+| [`eos.pt_phase_envelope_grid`](./pt_phase_envelope_grid.md) | `beta_grid_transition_bisection` | NeqSim master `PTphaseEnvelopeNew3` |
 | [`eos.pu_flash`](./pu_flash.md) | `pu_flash_inverse_temperature_newton` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.pure_saturation`](./pure_saturation.md) | `saturation_pressure_bisection` | Peng, D. Y.; Robinson, D. B. (1976) |
 | [`eos.pv_flash`](./pv_flash.md) | `pv_flash_inverse_temperature_newton` | Standard thermodynamics, as in Michelsen & Mollerup |

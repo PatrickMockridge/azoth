@@ -1220,6 +1220,43 @@ class BubblePressureResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class BubblePressureDerResult(_HasWarnings):
+    """Result of ``eos.bubble_pressure_der``."""
+
+    CALC_ID: ClassVar[str] = "eos.bubble_pressure_der"
+
+    #: the bubble-point pressure
+    pressure: Q
+
+    #: the composition of the vapour that first appears.
+    incipient: tuple[float, ...]
+
+    #: K-values at the converged pressure, `K_i = y_i / x_i = phi_i^L / phi_i^V`.
+    k: tuple[float, ...]
+
+    #: the liquid root of the cubic at the converged state
+    z_liquid: float
+
+    #: the vapour root
+    z_vapour: float
+
+    #: the smallest `T / Tc_i` over the components.
+    min_t_over_tc: float
+
+    #: the class's own `setSuperCritical` flag; when true the state is not a bubble point.
+    supercritical: bool
+
+    #: pressure updates taken
+    iterations: int
+
+    #: `|sum_i x_i K_i - 1|` at the last completed step.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class BubbleTemperatureResult(_HasWarnings):
     """Result of ``eos.bubble_temperature``."""
 
@@ -1242,6 +1279,43 @@ class BubbleTemperatureResult(_HasWarnings):
 
     #: the smallest `T / Tc_i` over the components at the answer.
     min_t_over_tc: float
+
+    #: temperature updates taken
+    iterations: int
+
+    #: `|sum_i x_i K_i - 1|` at the last completed step.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BubbleTemperatureNoDerResult(_HasWarnings):
+    """Result of ``eos.bubble_temperature_no_der``."""
+
+    CALC_ID: ClassVar[str] = "eos.bubble_temperature_no_der"
+
+    #: the bubble-point temperature
+    temperature: Q
+
+    #: the composition of the vapour that first appears.
+    incipient: tuple[float, ...]
+
+    #: K-values at the converged temperature, `K_i = y_i / x_i = phi_i^L / phi_i^V`.
+    k: tuple[float, ...]
+
+    #: the liquid root of the cubic at the converged state
+    z_liquid: float
+
+    #: the vapour root
+    z_vapour: float
+
+    #: the smallest `T / Tc_i` over the components at the answer.
+    min_t_over_tc: float
+
+    #: the class's own `setSuperCritical` flag; when true the state is not a bubble point.
+    supercritical: bool
 
     #: temperature updates taken
     iterations: int
@@ -1953,6 +2027,43 @@ class DewTemperatureResult(_HasWarnings):
 
     #: the smallest `T / Tc_i` over the components at the answer.
     min_t_over_tc: float
+
+    #: temperature updates taken
+    iterations: int
+
+    #: `|sum_i x_i / K_i - 1|` at the last completed step.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class DewTemperatureDerResult(_HasWarnings):
+    """Result of ``eos.dew_temperature_der``."""
+
+    CALC_ID: ClassVar[str] = "eos.dew_temperature_der"
+
+    #: the dew-point temperature
+    temperature: Q
+
+    #: the composition of the liquid that first appears.
+    incipient: tuple[float, ...]
+
+    #: K-values at the converged temperature, `K_i = y_i / x_i = phi_i^L / phi_i^V`.
+    k: tuple[float, ...]
+
+    #: the liquid root of the cubic at the converged state
+    z_liquid: float
+
+    #: the vapour root
+    z_vapour: float
+
+    #: the smallest `T / Tc_i` over the components at the answer.
+    min_t_over_tc: float
+
+    #: the class's own `setSuperCritical` flag; when true the state is not a dew point.
+    supercritical: bool
 
     #: temperature updates taken
     iterations: int
@@ -4459,6 +4570,34 @@ class PtPhaseEnvelopeResult(_HasWarnings):
 
     #: the gap between where the two branches stopped: the width of the bracket they put around the critical point. `NaN` when a branch ran into the pressure ceiling, or when the grid answered.
     residual: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PtPhaseEnvelopeGridResult(_HasWarnings):
+    """Result of ``eos.pt_phase_envelope_grid``."""
+
+    CALC_ID: ClassVar[str] = "eos.pt_phase_envelope_grid"
+
+    #: the pressure of each refined transition, in grid order.
+    boundary_pressure: tuple[Q, ...]
+
+    #: the temperature of each refined transition, in kelvin.
+    boundary_temperature: tuple[Q, ...]
+
+    #: the vapour fraction at the refined transition; the class's target is 0.9999999, and a re-flash can land at 1.0.
+    boundary_vapour_fraction: tuple[float, ...]
+
+    #: the highest boundary pressure; NaN where the grid found no transition.
+    cricondenbar_pressure: Q
+
+    #: the highest boundary temperature; NaN where the grid found no transition.
+    cricondentherm_temperature: Q
+
+    #: TP flashes evaluated, including the failures the class swallows.
+    flash_evaluations: int
 
     #: Caveats.
     warnings: tuple[Warning, ...]

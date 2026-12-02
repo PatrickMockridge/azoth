@@ -1,0 +1,132 @@
+id = "eos.dew_temperature_der"
+name = "Dew-point temperature, derivative"
+kind = "procedure"
+assumptions = [
+    "A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied.",
+    "the feed's own cubic (Peng-Robinson or SRK); NeqSim's class accepts any system, and the port carries these two.",
+    "the class's route is reproduced: five relaxation passes, then the Newton `T -= i/(10+i) f/dfdT` with `dfdT = +sum (z/K)(dln phi_vap/dT - dln phi_liq/dT)`, and its three-iteration minimum.",
+    "one component delegates to `BubblePointTemperatureNoDer`'s pure branch, as the class does; `P >= Pc` is refused with its `System is supercritical`.",
+    "the class's aqueous water seeding is not modelled; water-bearing systems belong to the water-dew-point models.",
+    "the class's `solveChemEq` interleave is not modelled; chemical equilibrium is the reactions models' scope.",
+    "the initial temperature is the spec's 300 K; the class starts from the system's temperature, and the probe finds the answer stable over 250-350 K.",
+]
+references = [
+    "Wilson, G. M. (1969). \"A Modified Redlich-Kwong Equation of State, Application to General Physical Data Calculations.\" AIChE 65th National Meeting.",
+]
+[source]
+standard = "NeqSim master `DewPointTemperatureFlashDer`"
+edition = "`thermodynamicoperations/flashops/saturationops/DewPointTemperatureFlashDer.java` at 0e34f48: run()'s `xtotal = sum z/K`, `dfdT -= (z/K)(getdfugdt(liq) - getdfugdt(vap))`, the first five relaxation passes, the `i/(10+i)` Newton damping and the three-iteration minimum."
+
+[source.neqsim]
+class = "DewPointTemperatureFlashDer"
+members = ["DewPointTemperatureFlashDer.run"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "dew_temperature_derivative_newton"
+initialisation = "wilson_raoult"
+convergence = "absolute"
+tolerance = 1e-06
+max_iterations = 1000
+initial_temperature = 300.0
+[algorithm.bracket]
+scheme = "subcritical_reduced_temperature"
+lower = 1e-06
+upper = 0.999
+steps = 2000
+[inputs]
+[inputs.components]
+type = "components"
+length = "exactly one for the pure branch, otherwise one per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure. The dew-point temperature is sought at this pressure; the temperature is what is solved for."
+[inputs.y]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the vapour's mole fractions. Checked rather than renormalised."
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the dew-point temperature"
+[outputs.incipient]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the composition of the liquid that first appears."
+[outputs.k]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "K-values at the converged temperature, `K_i = y_i / x_i = phi_i^L / phi_i^V`."
+[outputs.z_liquid]
+unit = "dimensionless"
+description = "the liquid root of the cubic at the converged state"
+[outputs.z_vapour]
+unit = "dimensionless"
+description = "the vapour root"
+[outputs.min_t_over_tc]
+unit = "dimensionless"
+description = "the smallest `T / Tc_i` over the components at the answer."
+[outputs.supercritical]
+type = "boolean"
+description = "the class's own `setSuperCritical` flag; when true the state is not a dew point."
+[outputs.iterations]
+unit = "dimensionless"
+description = "temperature updates taken"
+[outputs.residual]
+unit = "dimensionless"
+description = "`|sum_i x_i / K_i - 1|` at the last completed step."
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "min_t_over_tc"
+max = 1.0
+max_inclusive = false
+severity = "warning"
+rationale = "Above the nearest component's critical temperature the iteration converges more slowly and the answer is less trustworthy."
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim DewPointTemperatureFlashDer"
+
+[provenance.algorithm."bracket.lower"]
+source = "NeqSim DewPointTemperatureFlashDer (pure branch)"
+
+[provenance.algorithm."bracket.scheme"]
+source = "NeqSim DewPointTemperatureFlashDer (pure branch)"
+
+[provenance.algorithm."bracket.steps"]
+source = "NeqSim DewPointTemperatureFlashDer (pure branch)"
+
+[provenance.algorithm."bracket.upper"]
+source = "NeqSim DewPointTemperatureFlashDer (pure branch)"
+
+[provenance.algorithm.convergence]
+source = "NeqSim DewPointTemperatureFlashDer"
+
+[provenance.algorithm.initial_temperature]
+source = "port: the class reads the system's temperature; 300 K is the stated start"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim DewPointTemperatureFlashDer"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim DewPointTemperatureFlashDer"
+
+[provenance.algorithm.scheme]
+source = "NeqSim DewPointTemperatureFlashDer"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim DewPointTemperatureFlashDer"
+
+[implementations]
+python = "azoth.eos.dew_temperature_der"
+rust = "azoth_eos::dew_temperature_der"
