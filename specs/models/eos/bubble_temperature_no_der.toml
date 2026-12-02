@@ -1,0 +1,132 @@
+id = "eos.bubble_temperature_no_der"
+name = "Bubble-point temperature, derivative-free"
+kind = "procedure"
+assumptions = [
+    "A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied.",
+    "the feed's own cubic (Peng-Robinson or SRK); NeqSim's class accepts any system, and the port carries these two.",
+    "the class's route is reproduced: the K loop, `T += 0.1 T (1 - ytotal)`, the `[0.8, 1.2]` clamp, the asymmetric `Math.abs(ytotal) - 1 > 1e-9` stop and the one Wilson restart.",
+    "one component is the class's pure branch: the saturation temperature on the feed's cubic, and `P >= Pc` is refused as the class throws.",
+    "the class's `solveChemEq` interleave is not modelled; chemical equilibrium is the reactions models' scope.",
+    "the initial temperature is the spec's 300 K; the class starts from the system's temperature, and the probe finds the answer stable over 250-350 K.",
+    "no energy balance; the bubble point is a phase-equilibrium statement at one temperature and pressure.",
+]
+references = [
+    "Wilson, G. M. (1969). \"A Modified Redlich-Kwong Equation of State, Application to General Physical Data Calculations.\" AIChE 65th National Meeting.",
+]
+[source]
+standard = "NeqSim master `BubblePointTemperatureNoDer`"
+edition = "`thermodynamicoperations/flashops/saturationops/BubblePointTemperatureNoDer.java` at 0e34f48: run(boolean)'s successive-substitution K loop, the `T += 0.1*T*(1-ytotal)` relaxation, the `Math.abs(ytotal) - 1.0 > 1e-9` stop, the `[0.8, 1.2]` clamp and the one Wilson restart."
+
+[source.neqsim]
+class = "BubblePointTemperatureNoDer"
+members = ["BubblePointTemperatureNoDer.run"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "bubble_temperature_relaxation"
+initialisation = "wilson_raoult"
+convergence = "absolute"
+tolerance = 1e-09
+max_iterations = 1000
+initial_temperature = 300.0
+[algorithm.bracket]
+scheme = "subcritical_reduced_temperature"
+lower = 1e-06
+upper = 0.999
+steps = 2000
+[inputs]
+[inputs.components]
+type = "components"
+length = "exactly one for the pure branch, otherwise one per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure. The bubble-point temperature is sought at this pressure; the temperature is what is solved for."
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the liquid's mole fractions. Checked rather than renormalised."
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the bubble-point temperature"
+[outputs.incipient]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the composition of the vapour that first appears."
+[outputs.k]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "K-values at the converged temperature, `K_i = y_i / x_i = phi_i^L / phi_i^V`."
+[outputs.z_liquid]
+unit = "dimensionless"
+description = "the liquid root of the cubic at the converged state"
+[outputs.z_vapour]
+unit = "dimensionless"
+description = "the vapour root"
+[outputs.min_t_over_tc]
+unit = "dimensionless"
+description = "the smallest `T / Tc_i` over the components at the answer."
+[outputs.supercritical]
+type = "boolean"
+description = "the class's own `setSuperCritical` flag; when true the state is not a bubble point."
+[outputs.iterations]
+unit = "dimensionless"
+description = "temperature updates taken"
+[outputs.residual]
+unit = "dimensionless"
+description = "`|sum_i x_i K_i - 1|` at the last completed step."
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "min_t_over_tc"
+max = 1.0
+max_inclusive = false
+severity = "warning"
+rationale = "Above the nearest component's critical temperature the iteration converges more slowly and the answer is less trustworthy."
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BubblePointTemperatureNoDer"
+
+[provenance.algorithm."bracket.lower"]
+source = "NeqSim BubblePointTemperatureNoDer (pure branch)"
+
+[provenance.algorithm."bracket.scheme"]
+source = "NeqSim BubblePointTemperatureNoDer (pure branch)"
+
+[provenance.algorithm."bracket.steps"]
+source = "NeqSim BubblePointTemperatureNoDer (pure branch)"
+
+[provenance.algorithm."bracket.upper"]
+source = "NeqSim BubblePointTemperatureNoDer (pure branch)"
+
+[provenance.algorithm.convergence]
+source = "NeqSim BubblePointTemperatureNoDer"
+
+[provenance.algorithm.initial_temperature]
+source = "port: the class reads the system's temperature; 300 K is the stated start"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim BubblePointTemperatureNoDer"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim BubblePointTemperatureNoDer"
+
+[provenance.algorithm.scheme]
+source = "NeqSim BubblePointTemperatureNoDer"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim BubblePointTemperatureNoDer"
+
+[implementations]
+python = "azoth.eos.bubble_temperature_no_der"
+rust = "azoth_eos::bubble_temperature_no_der"

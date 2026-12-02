@@ -1,0 +1,53 @@
+
+=== methane/n-butane 50/50 [pr]
+scanned cricondenbar   T=344.9906201451 K  P=109.8346439501 bar
+scanned cricondentherm T=384.1095674315 K  P=75.4336624482 bar
+  seed x=[0.49999999997797906, 0.5000000000220209]
+  seed y=[0.7202096144717989, 0.2797903855282011]
+refined cricondenbar   T=344.9906201451 K  P=109.8346439501 bar
+     x[methane]=0.5000000000  y[methane]=0.7202096145
+     x[n-butane]=0.5000000000  y[n-butane]=0.2797903855
+refined cricondentherm T=384.1095674315 K  P=75.4336624482 bar
+     x[methane]=0.5000000000  y[methane]=0.3007454039
+     x[n-butane]=0.5000000000  y[n-butane]=0.6992545961
+
+=== methane/n-butane/n-heptane 40/30/30 [pr]
+scanned cricondenbar   T=399.7736787211 K  P=112.7866155172 bar
+scanned cricondentherm T=475.6862502389 K  P=68.8936823645 bar
+  seed x=[0.39999999996482916, 0.3000000000122301, 0.30000000002294075]
+  seed y=[0.7517085062033244, 0.17769919705213463, 0.07059229674454091]
+refined cricondenbar   T=399.7736787211 K  P=112.7866155172 bar
+     x[methane]=0.4000000000  y[methane]=0.7517085062
+     x[n-butane]=0.3000000000  y[n-butane]=0.1776991971
+     x[n-heptane]=0.3000000000  y[n-heptane]=0.07059229674
+refined cricondentherm T=475.6862502389 K  P=68.8936823645 bar
+     x[methane]=0.4000000000  y[methane]=0.2303258649
+     x[n-butane]=0.3000000000  y[n-butane]=0.2997552561
+     x[n-heptane]=0.3000000000  y[n-heptane]=0.4699188790
+
+=== SRK condensate (CricondenBarThermFlashTest) [srk]
+scanned cricondenbar   T=276.5725253413 K  P=112.1652758909 bar
+scanned cricondentherm T=304.3794259556 K  P=67.5993909355 bar
+  seed x=[0.8000000000170036, 0.0999999999971343, 0.0499999999958457, 0.02999999999522219, 0.01999999999479426]
+  seed y=[0.6299642881589165, 0.1286571101674725, 0.09154302311465876, 0.07777814885658584, 0.07205742970236645]
+refined cricondenbar   T=276.5725253413 K  P=112.1652758909 bar
+     x[methane]=0.8000000000  y[methane]=0.6299642882
+     x[ethane]=0.1000000000  y[ethane]=0.1286571102
+     x[propane]=0.05000000000  y[propane]=0.09154302311
+     x[n-butane]=0.03000000000  y[n-butane]=0.07777814886
+     x[n-pentane]=0.01999999999  y[n-pentane]=0.07205742970
+refined cricondentherm T=304.3794259556 K  P=67.5993909355 bar
+     x[methane]=0.8000000001  y[methane]=0.2980131332
+     x[ethane]=0.1000000000  y[ethane]=0.1163082489
+     x[propane]=0.04999999999  y[propane]=0.1339297345
+     x[n-butane]=0.02999999998  y[n-butane]=0.1835046312
+     x[n-pentane]=0.01999999998  y[n-pentane]=0.2682442522
+
+=== saturationops methane/n-butane 50/50 [pr]
+  -> RuntimeException: neqsim.util.exception.IsNaNException: PhasePrEos:molarVolumeAnalytical - Variable compressibility factor is NaN
+
+=== saturationops condensate [pr]
+  P=46.0000000000 bar  T=712.1407546262 K
+
+=== saturationops condensate [srk]
+  P=46.0000000000 bar  T=669.8538163462 K

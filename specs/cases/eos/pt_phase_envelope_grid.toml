@@ -1,0 +1,34 @@
+model = "eos.pt_phase_envelope_grid"
+[[cases]]
+id = "methane_butane_50_50_pr_grid"
+tolerance = 1e-03
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `grid.pr.methane_nbutane`: a 1-50 bar, 5-bar by -50-100 C, 10-C grid. The rounded grid's 51-bar column is where the highest boundary pressure sits, and the cricondentherm is the last refined temperature."
+[cases.inputs]
+components = ["methane", "n-butane"]
+z = [0.5, 0.5]
+min_pressure = 100000.0
+max_pressure = 5000000.0
+min_temperature = 223.15
+max_temperature = 373.15
+pressure_step = 500000.0
+temperature_step = 10.0
+[cases.expected]
+cricondenbar_pressure = 5100000.0
+cricondentherm_temperature = 370.80625
+[[cases]]
+id = "methane_butane_n_heptane_srk_grid"
+tolerance = 1e-03
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `grid.srk.methane_nbutane_nheptane`: the same pressure grid over -50-150 C. The probe's cricondentherm is 142.03125 C, in kelvin below."
+[cases.inputs]
+components = ["methane", "n-butane", "n-heptane"]
+eos = "srk"
+z = [0.4, 0.3, 0.3]
+min_pressure = 100000.0
+max_pressure = 5000000.0
+min_temperature = 223.15
+max_temperature = 423.15
+pressure_step = 500000.0
+temperature_step = 10.0
+[cases.expected]
+cricondenbar_pressure = 5100000.0
+cricondentherm_temperature = 415.18125

@@ -58,7 +58,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyBrineMixingScaleEvaluatorResult>()?;
     m.add_class::<crate::transport_gen::PyBrineSalinityCorrectionResult>()?;
     m.add_class::<crate::transport_gen::PyBubblePressureResult>()?;
+    m.add_class::<crate::transport_gen::PyBubblePressureDerResult>()?;
     m.add_class::<crate::transport_gen::PyBubbleTemperatureResult>()?;
+    m.add_class::<crate::transport_gen::PyBubbleTemperatureNoDerResult>()?;
     m.add_class::<crate::transport_gen::PyBukacekWaterDewPointResult>()?;
     m.add_class::<crate::transport_gen::PyBukacekWaterInGasResult>()?;
     m.add_class::<crate::transport_gen::PyBwrsPhaseResult>()?;
@@ -89,6 +91,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyDesmukhMatherPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyDewPressureResult>()?;
     m.add_class::<crate::transport_gen::PyDewTemperatureResult>()?;
+    m.add_class::<crate::transport_gen::PyDewTemperatureDerResult>()?;
     m.add_class::<crate::transport_gen::PyEffectiveDiffusionResult>()?;
     m.add_class::<crate::transport_gen::PyElectrolyteCpaStatoilPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyElectrolyteScaleCalculatorResult>()?;
@@ -195,6 +198,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPsrkPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPtFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPtPhaseEnvelopeResult>()?;
+    m.add_class::<crate::transport_gen::PyPtPhaseEnvelopeGridResult>()?;
     m.add_class::<crate::transport_gen::PyPuFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPureSaturationResult>()?;
     m.add_class::<crate::transport_gen::PyPvFlashResult>()?;
@@ -735,7 +739,15 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::bubble_pressure, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::bubble_pressure_der,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::bubble_temperature,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::bubble_temperature_no_der,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
@@ -831,6 +843,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::dew_pressure, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::dew_temperature, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::dew_temperature_der,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::effective_diffusion,
         m
@@ -1102,6 +1118,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::psrk_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pt_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pt_phase_envelope, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::pt_phase_envelope_grid,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pu_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::pure_saturation, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pv_flash, m)?)?;

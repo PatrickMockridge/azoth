@@ -40,7 +40,9 @@
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
 //!   - specs/calcs/eos/brine_salinity_correction.toml
 //!   - specs/models/eos/bubble_pressure.toml
+//!   - specs/models/eos/bubble_pressure_der.toml
 //!   - specs/models/eos/bubble_temperature.toml
+//!   - specs/models/eos/bubble_temperature_no_der.toml
 //!   - specs/calcs/eos/bukacek_water_dew_point.toml
 //!   - specs/calcs/eos/bukacek_water_in_gas.toml
 //!   - specs/models/eos/bwrs_phase.toml
@@ -71,6 +73,7 @@
 //!   - specs/models/eos/desmukh_mather_phase.toml
 //!   - specs/models/eos/dew_pressure.toml
 //!   - specs/models/eos/dew_temperature.toml
+//!   - specs/models/eos/dew_temperature_der.toml
 //!   - specs/models/eos/effective_diffusion.toml
 //!   - specs/models/eos/electrolyte_cpa_statoil_phase.toml
 //!   - specs/calcs/eos/electrolyte_scale_calculator.toml
@@ -177,6 +180,7 @@
 //!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
+//!   - specs/models/eos/pt_phase_envelope_grid.toml
 //!   - specs/models/eos/pu_flash.toml
 //!   - specs/models/eos/pure_saturation.toml
 //!   - specs/models/eos/pv_flash.toml
@@ -1013,8 +1017,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.brine_salinity_correction", "salinity", "dimensionless"),
     ("eos.bubble_pressure", "T", "thermodynamic_temperature"),
     ("eos.bubble_pressure", "x", "dimensionless"),
+    ("eos.bubble_pressure_der", "T", "thermodynamic_temperature"),
+    ("eos.bubble_pressure_der", "x", "dimensionless"),
+    ("eos.bubble_pressure_der", "initial_pressure", "pressure"),
     ("eos.bubble_temperature", "P", "pressure"),
     ("eos.bubble_temperature", "x", "dimensionless"),
+    ("eos.bubble_temperature_no_der", "P", "pressure"),
+    ("eos.bubble_temperature_no_der", "x", "dimensionless"),
     (
         "eos.bukacek_water_dew_point",
         "water_mole_fraction",
@@ -1301,6 +1310,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.dew_pressure", "y", "dimensionless"),
     ("eos.dew_temperature", "P", "pressure"),
     ("eos.dew_temperature", "y", "dimensionless"),
+    ("eos.dew_temperature_der", "P", "pressure"),
+    ("eos.dew_temperature_der", "y", "dimensionless"),
     (
         "eos.effective_diffusion",
         "binary_diffusion",
@@ -2388,6 +2399,25 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pt_flash", "z", "dimensionless"),
     ("eos.pt_phase_envelope", "P", "pressure"),
     ("eos.pt_phase_envelope", "z", "dimensionless"),
+    ("eos.pt_phase_envelope_grid", "z", "dimensionless"),
+    ("eos.pt_phase_envelope_grid", "min_pressure", "pressure"),
+    ("eos.pt_phase_envelope_grid", "max_pressure", "pressure"),
+    (
+        "eos.pt_phase_envelope_grid",
+        "min_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.pt_phase_envelope_grid",
+        "max_temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.pt_phase_envelope_grid", "pressure_step", "pressure"),
+    (
+        "eos.pt_phase_envelope_grid",
+        "temperature_step",
+        "thermodynamic_temperature",
+    ),
     ("eos.pu_flash", "P", "pressure"),
     ("eos.pu_flash", "U", "molar_energy"),
     ("eos.pu_flash", "z", "dimensionless"),

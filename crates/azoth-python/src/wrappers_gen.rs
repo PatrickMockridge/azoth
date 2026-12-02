@@ -1120,6 +1120,53 @@ pub fn bubble_pressure(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Bubble-point pressure, derivative.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, T, x, initial_pressure, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, T, x, initial_pressure, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn bubble_pressure_der(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    T: f64,
+    x: Vec<f64>,
+    initial_pressure: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyBubblePressureDerResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::bubble_pressure_der::bubble_pressure_der(
+        &mixture,
+        kelvins(T),
+        &x,
+        pascals(initial_pressure),
+    )
+    .map(|r| crate::transport_gen::PyBubblePressureDerResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Bubble-point temperature.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1158,6 +1205,47 @@ pub fn bubble_temperature(
     )?;
     azoth_eos::bubble_temperature::bubble_temperature(&mixture, pascals(P), &x)
         .map(|r| crate::transport_gen::PyBubbleTemperatureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Bubble-point temperature, derivative-free.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, P, x, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, P, x, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn bubble_temperature_no_der(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    P: f64,
+    x: Vec<f64>,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyBubbleTemperatureNoDerResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::bubble_temperature_no_der::bubble_temperature_no_der(&mixture, pascals(P), &x)
+        .map(|r| crate::transport_gen::PyBubbleTemperatureNoDerResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -1895,6 +1983,47 @@ pub fn dew_temperature(
     )?;
     azoth_eos::dew_temperature::dew_temperature(&mixture, pascals(P), &y)
         .map(|r| crate::transport_gen::PyDewTemperatureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Dew-point temperature, derivative.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, P, y, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, P, y, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn dew_temperature_der(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    P: f64,
+    y: Vec<f64>,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyDewTemperatureDerResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::dew_temperature_der::dew_temperature_der(&mixture, pascals(P), &y)
+        .map(|r| crate::transport_gen::PyDewTemperatureDerResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -4413,6 +4542,61 @@ pub fn pt_phase_envelope(
     azoth_eos::pt_phase_envelope::pt_phase_envelope(&mixture, pascals(P), &z)
         .map(|r| crate::transport_gen::PyPtPhaseEnvelopeResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// PT phase envelope by a beta grid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, z, min_pressure, max_pressure, min_temperature, max_temperature, pressure_step, temperature_step, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, z, min_pressure, max_pressure, min_temperature, max_temperature, pressure_step, temperature_step, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn pt_phase_envelope_grid(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    z: Vec<f64>,
+    min_pressure: f64,
+    max_pressure: f64,
+    min_temperature: f64,
+    max_temperature: f64,
+    pressure_step: f64,
+    temperature_step: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyPtPhaseEnvelopeGridResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::pt_phase_envelope_grid::pt_phase_envelope_grid(
+        &mixture,
+        &z,
+        pascals(min_pressure),
+        pascals(max_pressure),
+        kelvins(min_temperature),
+        kelvins(max_temperature),
+        pascals(pressure_step),
+        kelvins(temperature_step),
+    )
+    .map(|r| crate::transport_gen::PyPtPhaseEnvelopeGridResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Pressure-internal-energy flash.

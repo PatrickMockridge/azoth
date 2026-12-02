@@ -1,0 +1,116 @@
+id = "eos.pt_phase_envelope_grid"
+name = "PT phase envelope by a beta grid"
+kind = "procedure"
+assumptions = [
+    "A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied.",
+    "the feed's own cubic (Peng-Robinson or SRK); NeqSim's class accepts any system, and the port carries these two.",
+    "NeqSim's class takes bar and Celsius; the model's inputs are Pa and K, and the grid is built in those SI values.",
+    "the grid is `round((max-min)/step)+1` points on each axis, so a rounded-up grid can run one step past the stated maximum; the probe's 1-50 bar, 5-bar grid has a 51-bar column.",
+    "a single-phase TP flash reports `beta = 1.0` and a two-phase one the vapour fraction; a flash that fails is skipped, as the class catches it.",
+    "a boundary is a sign change of `beta - 1` between adjacent temperatures, refined by five bisections on `beta - 0.9999999` with tolerance 1e-8.",
+    "the outputs are the highest boundary pressure and temperature; the class has no critical point, so neither does the model.",
+    "the class leaves its system at the last refined transition; the model returns a value and does not mutate its inputs.",
+]
+references = [
+    "Michelsen, M. L. (1980). \"Calculation of phase envelopes and critical points for multicomponent mixtures.\" Fluid Phase Equilibria 4(1-2), 1-10.",
+]
+[source]
+standard = "NeqSim master `PTphaseEnvelopeNew3`"
+edition = "`thermodynamicoperations/phaseenvelopeops/multicomponentenvelopeops/PTphaseEnvelopeNew3.java` at 0e34f48: coarse()'s `round((max-min)/step)+1` grid of TP flashes, findBettaTransitionsAndRefine()'s adjacent-temperature sign changes, and bisectionBettaTransition()'s five bisections on 0.9999999."
+
+[source.neqsim]
+class = "PTphaseEnvelopeNew3"
+members = ["PTphaseEnvelopeNew3.run", "PTphaseEnvelopeNew3.coarse", "PTphaseEnvelopeNew3.findBettaTransitionsAndRefine"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "beta_grid_transition_bisection"
+convergence = "absolute"
+tolerance = 1e-08
+max_iterations = 5
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed composition the envelope is the boundary of. Checked rather than renormalised."
+[inputs.min_pressure]
+unit = "Pa"
+description = "the lowest pressure on the grid."
+[inputs.max_pressure]
+unit = "Pa"
+description = "the highest pressure the grid aims at; rounding can add one step past it."
+[inputs.min_temperature]
+unit = "K"
+description = "the lowest temperature on the grid."
+[inputs.max_temperature]
+unit = "K"
+description = "the highest temperature the grid aims at; rounding can add one step past it."
+[inputs.pressure_step]
+unit = "Pa"
+description = "the pressure spacing between grid columns."
+[inputs.temperature_step]
+unit = "K"
+description = "the temperature spacing between grid rows."
+[outputs]
+[outputs.boundary_pressure]
+type = "vector"
+unit = "Pa"
+length = "one entry per refined boundary transition"
+description = "the pressure of each refined transition, in grid order."
+[outputs.boundary_temperature]
+type = "vector"
+unit = "K"
+length = "one entry per refined boundary transition"
+description = "the temperature of each refined transition, in kelvin."
+[outputs.boundary_vapour_fraction]
+type = "vector"
+unit = "dimensionless"
+length = "one entry per refined boundary transition"
+description = "the vapour fraction at the refined transition; the class's target is 0.9999999, and a re-flash can land at 1.0."
+[outputs.cricondenbar_pressure]
+unit = "Pa"
+description = "the highest boundary pressure; NaN where the grid found no transition."
+[outputs.cricondentherm_temperature]
+unit = "K"
+description = "the highest boundary temperature; NaN where the grid found no transition."
+[outputs.flash_evaluations]
+unit = "dimensionless"
+description = "TP flashes evaluated, including the failures the class swallows."
+[[valid_range]]
+quantity = "pressure_step"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a grid step is a distance; zero and below have no cells"
+[[valid_range]]
+quantity = "temperature_step"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a grid step is a distance; zero and below have no cells"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PTphaseEnvelopeNew3"
+
+[provenance.algorithm.convergence]
+source = "NeqSim PTphaseEnvelopeNew3"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim PTphaseEnvelopeNew3"
+
+[provenance.algorithm.scheme]
+source = "NeqSim PTphaseEnvelopeNew3"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim PTphaseEnvelopeNew3"
+
+[implementations]
+python = "azoth.eos.pt_phase_envelope_grid"
+rust = "azoth_eos::pt_phase_envelope_grid"

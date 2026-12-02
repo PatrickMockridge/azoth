@@ -1,0 +1,55 @@
+model = "eos.dew_temperature_der"
+[[cases]]
+id = "methane_butane_50_50_at_10_bar_pr"
+tolerance = 1e-06
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `dewT_der.pr.mix`: the derivative Newton at 10 bar, with the class's five relaxation passes first. The incipient and K values are its final phase state."
+[cases.inputs]
+components = ["methane", "n-butane"]
+P = 1000000.0
+y = [0.5, 0.5]
+[cases.expected]
+temperature = 320.06501992715624
+incipient = [0.02834935544076248, 0.9716506445592376]
+k = [17.637073853345786, 0.5145879112037115]
+supercritical = 0.0
+[[cases]]
+id = "methane_butane_50_50_at_10_bar_srk"
+tolerance = 1e-06
+source = "The same state on the SRK cubic: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `dewT_der.srk.mix`."
+[cases.inputs]
+components = ["methane", "n-butane"]
+eos = "srk"
+P = 1000000.0
+y = [0.5, 0.5]
+[cases.expected]
+temperature = 319.87794677899024
+incipient = [0.027946479893803187, 0.9720535201061968]
+k = [17.89132948224571, 0.5143746401889095]
+supercritical = 0.0
+[[cases]]
+id = "propane_at_5_bar_pr"
+tolerance = 1e-06
+source = "The class's pure branch, which delegates to `BubblePointTemperatureNoDer`: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `dewT_der.pr.propane_5bar`."
+[cases.inputs]
+components = ["propane"]
+P = 500000.0
+y = [1.0]
+[cases.expected]
+temperature = 274.9454689049219
+incipient = [1.0]
+k = [1.0]
+supercritical = 0.0
+[[cases]]
+id = "propane_at_5_bar_srk"
+tolerance = 1e-06
+source = "The pure propane state at 5 bar on SRK: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `dewT_der.srk.propane_5bar`."
+[cases.inputs]
+components = ["propane"]
+eos = "srk"
+P = 500000.0
+y = [1.0]
+[cases.expected]
+temperature = 274.7136431870675
+incipient = [1.0]
+k = [1.0]
+supercritical = 0.0

@@ -3187,6 +3187,19 @@ class BubblePressureResult:
     warnings: list[Warning]
 
 @final
+class BubblePressureDerResult:
+    pressure: Qty
+    incipient: list[float]
+    k: list[float]
+    z_liquid: float
+    z_vapour: float
+    min_t_over_tc: float
+    supercritical: bool
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
 class BubbleTemperatureResult:
     temperature: Qty
     incipient: list[float]
@@ -3194,6 +3207,19 @@ class BubbleTemperatureResult:
     z_liquid: float
     z_vapour: float
     min_t_over_tc: float
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
+class BubbleTemperatureNoDerResult:
+    temperature: Qty
+    incipient: list[float]
+    k: list[float]
+    z_liquid: float
+    z_vapour: float
+    min_t_over_tc: float
+    supercritical: bool
     iterations: int
     residual: float
     warnings: list[Warning]
@@ -3451,6 +3477,19 @@ class DewTemperatureResult:
     z_liquid: float
     z_vapour: float
     min_t_over_tc: float
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
+class DewTemperatureDerResult:
+    temperature: Qty
+    incipient: list[float]
+    k: list[float]
+    z_liquid: float
+    z_vapour: float
+    min_t_over_tc: float
+    supercritical: bool
     iterations: int
     residual: float
     warnings: list[Warning]
@@ -4357,6 +4396,16 @@ class PtPhaseEnvelopeResult:
     critical_pressure: Qty
     iterations: int
     residual: Qty
+    warnings: list[Warning]
+
+@final
+class PtPhaseEnvelopeGridResult:
+    boundary_pressure: list[Qty]
+    boundary_temperature: list[Qty]
+    boundary_vapour_fraction: list[float]
+    cricondenbar_pressure: Qty
+    cricondentherm_temperature: Qty
+    flash_evaluations: int
     warnings: list[Warning]
 
 @final
@@ -8489,6 +8538,20 @@ def bubble_pressure(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> BubblePressureResult: ...
+def bubble_pressure_der(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    T: float,
+    x: list[float],
+    initial_pressure: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> BubblePressureDerResult: ...
 def bubble_temperature(
     Tc: list[float],
     Pc: list[float],
@@ -8502,6 +8565,19 @@ def bubble_temperature(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> BubbleTemperatureResult: ...
+def bubble_temperature_no_der(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    P: float,
+    x: list[float],
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> BubbleTemperatureNoDerResult: ...
 def bukacek_water_dew_point(
     water_mole_fraction: float,
     pressure: float,
@@ -8710,6 +8786,19 @@ def dew_temperature(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> DewTemperatureResult: ...
+def dew_temperature_der(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    P: float,
+    y: list[float],
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> DewTemperatureDerResult: ...
 def effective_diffusion(
     binary_diffusion: list[list[float]],
     x: list[float],
@@ -9622,6 +9711,24 @@ def pt_phase_envelope(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PtPhaseEnvelopeResult: ...
+def pt_phase_envelope_grid(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    z: list[float],
+    min_pressure: float,
+    max_pressure: float,
+    min_temperature: float,
+    max_temperature: float,
+    pressure_step: float,
+    temperature_step: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> PtPhaseEnvelopeGridResult: ...
 def pu_flash(
     Tc: list[float],
     Pc: list[float],

@@ -1,0 +1,53 @@
+model = "eos.bubble_temperature_no_der"
+[[cases]]
+id = "methane_butane_50_50_at_10_bar_pr"
+tolerance = 1e-08
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleT_no_der.pr.mix`: the class's own relaxation loop at 10 bar, with its asymmetric stop. The incipient and K values are the class's final phase state."
+[cases.inputs]
+components = ["methane", "n-butane"]
+P = 1000000.0
+x = [0.5, 0.5]
+[cases.expected]
+temperature = 160.78974335151008
+incipient = [0.999944417214553, 5.5583621622400486e-05]
+k = [1.999888834429106, 0.00011116724324480097]
+supercritical = 0.0
+[[cases]]
+id = "methane_butane_50_50_at_10_bar_srk"
+tolerance = 1e-09
+source = "The same state on the SRK cubic: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleT_no_der.srk.mix`."
+[cases.inputs]
+components = ["methane", "n-butane"]
+eos = "srk"
+P = 1000000.0
+x = [0.5, 0.5]
+[cases.expected]
+temperature = 159.8298515121
+supercritical = 0.0
+[[cases]]
+id = "propane_at_5_bar_pr"
+tolerance = 1e-06
+source = "The class's pure branch at 5 bar: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleT_no_der.pr.propane_5bar`, which delegates to the cubic's saturation temperature."
+[cases.inputs]
+components = ["propane"]
+P = 500000.0
+x = [1.0]
+[cases.expected]
+temperature = 274.9454689049219
+incipient = [1.0]
+k = [1.0]
+supercritical = 0.0
+[[cases]]
+id = "propane_at_5_bar_srk"
+tolerance = 1e-06
+source = "The pure propane state at 5 bar on SRK: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleT_no_der.srk.propane_5bar`."
+[cases.inputs]
+components = ["propane"]
+eos = "srk"
+P = 500000.0
+x = [1.0]
+[cases.expected]
+temperature = 274.7136431870675
+incipient = [1.0]
+k = [1.0]
+supercritical = 0.0

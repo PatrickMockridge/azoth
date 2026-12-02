@@ -385,15 +385,20 @@ classes = [
 [[package]]
 id = "tier1.phase_envelopes.internal"
 tier = 1
-title = "Phase envelopes"
+title = "Phase envelopes (dead and demo)"
 state = "internal"
-loc = 18
-deps = 1
-capture = ""
-new_solver = true
-size = "S"
+loc = 1649
+deps = 11
+capture = "validation/neqsim/PhaseEnvelopeBreadthProbe.java"
+new_solver = false
+size = "M"
 classes = [
     "ConstantDutyFlashInterface",
+    "CricondenBarTemp",
+    "CricondenBarTemp1",
+    "PTphaseEnvelope",
+    "HPTphaseEnvelope",
+    "PloadingCurve",
 ]
 
 [[package]]
@@ -489,31 +494,49 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.phase_envelopes.port"
+id = "tier1.phase_envelopes_criconden.port"
 tier = 1
-title = "Phase envelopes"
+title = "Criconden refinements and HC dew pressure"
 state = "port"
-loc = 4834
-deps = 22
-capture = "validation/neqsim/Criconden.java"
+loc = 1464
+deps = 11
+capture = "validation/neqsim/PhaseEnvelopeBreadthProbe.java"
 new_solver = true
-size = "L"
+size = "M"
+blocked_by = "upstream: the direct cricondenbar/cricondentherm refinements return their seed unchanged, saturationops.CricondenbarFlash returns a 46-bar state with T=712 K, and HCdewPointPressureFlash returns its seed plus 0.3 bar (or a negative pressure) while its dispatcher throws. Captures: validation/neqsim/captures/criconden_probe.tsv and phase_envelope_breadth.tsv. Upstream issues: https://github.com/equinor/neqsim/issues/5465 and https://github.com/equinor/neqsim/issues/5466."
 classes = [
-    "BubblePointPressureFlashDer",
-    "BubblePointTemperatureNoDer",
     "CricondenBarFlash",
-    "CricondenBarTemp",
-    "CricondenBarTemp1",
     "CricondenThermFlash",
     "CricondenbarFlash",
-    "DewPointTemperatureFlashDer",
+    "HCdewPointPressureFlash",
+]
+
+[[package]]
+id = "tier1.electrolyte_phase_boundary.port"
+tier = 1
+title = "Electrolyte phase boundary"
+state = "port"
+loc = 633
+deps = 7
+capture = "validation/neqsim/ElectrolytePhaseBoundaryProbe.java"
+new_solver = true
+size = "M"
+classes = [
     "ElectrolytePhaseBoundaryFlash",
     "ElectrolytePhaseBoundaryResult",
-    "HCdewPointPressureFlash",
-    "HPTphaseEnvelope",
-    "PTphaseEnvelope",
-    "PTphaseEnvelopeNew3",
-    "PloadingCurve",
+]
+
+[[package]]
+id = "tier1.reactive_curves.port"
+tier = 1
+title = "Reactive loading curves"
+state = "port"
+loc = 195
+deps = 6
+capture = "validation/neqsim/PloadingCurveProbe.java"
+new_solver = false
+size = "S"
+classes = [
     "PloadingCurve2",
 ]
 

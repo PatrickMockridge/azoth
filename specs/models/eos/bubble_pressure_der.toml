@@ -1,0 +1,137 @@
+id = "eos.bubble_pressure_der"
+name = "Bubble-point pressure, derivative"
+kind = "procedure"
+assumptions = [
+    "A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied.",
+    "the feed's own cubic (Peng-Robinson or SRK); NeqSim's class accepts any system, and the port carries these two.",
+    "the class's route is reproduced: `P -= (funk-1)/deriv` with `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`, the `[0.5, 1.5]` stopping clamp, the five-iteration minimum and its supercritical flag.",
+    "the class's restart guards call `run()` recursively with no bound; the port counts 20 restarts and reports `SolverNotConverged` beyond, so a state that overflows the class is a refusal here.",
+    "`initial_pressure` is the pressure the class's own system holds when `run()` starts; a model has no system, so the caller states it.",
+    "one component delegates to the base bubble flash's cubic saturation; `T >= Tc` is refused as the class throws.",
+    "the class's SAFT pure fall-through and `solveChemEq` interleave are not modelled.",
+]
+references = [
+    "Wilson, G. M. (1969). \"A Modified Redlich-Kwong Equation of State, Application to General Physical Data Calculations.\" AIChE 65th National Meeting.",
+]
+[source]
+standard = "NeqSim master `BubblePointPressureFlashDer`"
+edition = "`BubblePointPressureFlashDer.java` at 0e34f48: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the recursive guards, unbounded upstream (equinor/neqsim#5468)."
+
+[source.neqsim]
+class = "BubblePointPressureFlashDer"
+members = ["BubblePointPressureFlashDer.run"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "bubble_pressure_derivative_newton"
+initialisation = "wilson_raoult"
+convergence = "absolute"
+tolerance = 1e-07
+max_iterations = 500
+[algorithm.bracket]
+scheme = "subcritical_reduced_pressure"
+lower = 1e-06
+upper = 0.999
+steps = 2000
+[inputs]
+[inputs.components]
+type = "components"
+length = "exactly one for the pure branch, otherwise one per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied"
+[inputs.T]
+unit = "K"
+description = "absolute temperature. The bubble-point pressure is sought at this temperature; the pressure is what is solved for."
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the liquid's mole fractions. Checked rather than renormalised."
+[inputs.initial_pressure]
+unit = "Pa"
+description = "the pressure the class's system holds when its `run()` starts; the Newton and its restart guards begin here."
+[outputs]
+[outputs.pressure]
+unit = "Pa"
+description = "the bubble-point pressure"
+[outputs.incipient]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the composition of the vapour that first appears."
+[outputs.k]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "K-values at the converged pressure, `K_i = y_i / x_i = phi_i^L / phi_i^V`."
+[outputs.z_liquid]
+unit = "dimensionless"
+description = "the liquid root of the cubic at the converged state"
+[outputs.z_vapour]
+unit = "dimensionless"
+description = "the vapour root"
+[outputs.min_t_over_tc]
+unit = "dimensionless"
+description = "the smallest `T / Tc_i` over the components."
+[outputs.supercritical]
+type = "boolean"
+description = "the class's own `setSuperCritical` flag; when true the state is not a bubble point."
+[outputs.iterations]
+unit = "dimensionless"
+description = "pressure updates taken"
+[outputs.residual]
+unit = "dimensionless"
+description = "`|sum_i x_i K_i - 1|` at the last completed step."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "initial_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a Newton starts from a pressure; zero and below are not states"
+[[valid_range]]
+quantity = "min_t_over_tc"
+max = 1.0
+max_inclusive = false
+severity = "warning"
+rationale = "Above the nearest component's critical temperature the iteration converges more slowly and the answer is less trustworthy."
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BubblePointPressureFlashDer"
+
+[provenance.algorithm."bracket.lower"]
+source = "NeqSim BubblePointPressureFlashDer (pure branch)"
+
+[provenance.algorithm."bracket.scheme"]
+source = "NeqSim BubblePointPressureFlashDer (pure branch)"
+
+[provenance.algorithm."bracket.steps"]
+source = "NeqSim BubblePointPressureFlashDer (pure branch)"
+
+[provenance.algorithm."bracket.upper"]
+source = "NeqSim BubblePointPressureFlashDer (pure branch)"
+
+[provenance.algorithm.convergence]
+source = "NeqSim BubblePointPressureFlashDer"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim BubblePointPressureFlashDer"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim BubblePointPressureFlashDer"
+
+[provenance.algorithm.scheme]
+source = "NeqSim BubblePointPressureFlashDer"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim BubblePointPressureFlashDer"
+
+[implementations]
+python = "azoth.eos.bubble_pressure_der"
+rust = "azoth_eos::bubble_pressure_der"

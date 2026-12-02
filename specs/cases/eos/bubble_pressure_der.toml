@@ -1,0 +1,59 @@
+model = "eos.bubble_pressure_der"
+[[cases]]
+id = "methane_butane_50_50_at_300_k_pr_from_50_bar"
+tolerance = 1e-04
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.pr.mix_50bar`: the class's Newton from a 50-bar start, where it converges unflagged. From a 1-bar start the same state returns a flagged 1e-6 bar and the dispatcher throws; the start is part of the class's route."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+x = [0.5, 0.5]
+initial_pressure = 5000000.0
+[cases.expected]
+pressure = 10085077.109833944
+incipient = [0.8890152025140553, 0.11098479750468983]
+k = [1.7780304050281106, 0.22196959500937966]
+supercritical = 0.0
+[[cases]]
+id = "methane_butane_50_50_at_300_k_srk_from_50_bar"
+tolerance = 1e-04
+source = "The same 50-bar start on the SRK cubic: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.srk.mix_50bar`."
+[cases.inputs]
+components = ["methane", "n-butane"]
+eos = "srk"
+T = 300.0
+x = [0.5, 0.5]
+initial_pressure = 5000000.0
+[cases.expected]
+pressure = 10162693.058759173
+incipient = [0.8954846689969534, 0.10451533104426208]
+k = [1.790969337993907, 0.20903066208852417]
+supercritical = 0.0
+[[cases]]
+id = "propane_at_300_k_pr"
+tolerance = 1e-06
+source = "The class's pure branch at 300 K: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.pr.propane_300K`, whose delegation to the base bubble flash is the cubic saturation pressure."
+[cases.inputs]
+components = ["propane"]
+T = 300.0
+x = [1.0]
+initial_pressure = 500000.0
+[cases.expected]
+pressure = 997905.5851096211
+incipient = [1.0]
+k = [1.0]
+supercritical = 0.0
+[[cases]]
+id = "propane_at_300_k_srk"
+tolerance = 1e-06
+source = "The pure propane state at 300 K on SRK: validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.srk.propane_300K`."
+[cases.inputs]
+components = ["propane"]
+eos = "srk"
+T = 300.0
+x = [1.0]
+initial_pressure = 500000.0
+[cases.expected]
+pressure = 1008914.7211198878
+incipient = [1.0]
+k = [1.0]
+supercritical = 0.0
