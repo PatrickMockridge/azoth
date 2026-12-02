@@ -1,0 +1,39 @@
+model = "eos.seawater_ph_flash"
+
+# The states are `validation/neqsim/FlashBreadthProbe.java`'s `seawater_ph` section;
+# the capture is `validation/neqsim/captures/flash_breadth_probe.tsv`. The system carries
+# one nominal mole, so the class's total enthalpy is the molar enthalpy.
+
+[[cases]]
+id = "seawater_at_10_bar_mid_envelope"
+tolerance = 1e-06
+source = """`flash_breadth_probe.tsv`, `seawater_ph`, `target1`: the enthalpy halfway
+between the 273.15 K and 353 K endpoints at 10 bara and 35.16504 g/kg. The class answers
+313.172027 K, and the model's bracketed Newton returns the same state."""
+[cases.inputs]
+P = 1000000.0
+H = 2895.1051333380938
+[cases.expected]
+temperature = 313.1720272373598
+
+[[cases]]
+id = "seawater_at_10_bar_low_endpoint"
+tolerance = 1e-06
+source = """`flash_breadth_probe.tsv`, `seawater_ph`, `target0`: the 273.15 K endpoint's
+own enthalpy. The answer is the bracket's lower end."""
+[cases.inputs]
+P = 1000000.0
+H = 15.510240236104591
+[cases.expected]
+temperature = 273.15
+
+[[cases]]
+id = "seawater_at_10_bar_high_endpoint"
+tolerance = 1e-06
+source = """`flash_breadth_probe.tsv`, `seawater_ph`, `target2`: the 353 K endpoint's own
+enthalpy. The answer is the bracket's upper end."""
+[cases.inputs]
+P = 1000000.0
+H = 5774.700026440083
+[cases.expected]
+temperature = 353.0

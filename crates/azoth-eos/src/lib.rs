@@ -153,6 +153,7 @@ pub mod iapws_if97;
 pub mod iapws_saturation_pressure;
 pub mod ideal_gas_cp;
 pub mod interface_properties;
+pub mod ionic_aqueous_phase_equilibrium;
 pub mod katz_firoozabadi_bip;
 pub mod kent_eisenberg_phase;
 pub mod leachman;
@@ -185,6 +186,7 @@ pub mod pcsaft;
 pub mod pcsaft_phase;
 pub mod pcsaft_rahmat_phase;
 pub mod ph_flash;
+pub mod ph_flash_single_comp;
 pub mod phase_boundary;
 pub mod phase_transport;
 pub mod pipe_beggs_and_brills;
@@ -210,10 +212,12 @@ pub mod pr_peneloux_shift;
 pub mod pr_z_factor;
 pub mod production_chemical_scale_scenario;
 pub mod ps_flash;
+pub mod ps_flash_single_comp;
 pub mod pt_flash;
 pub mod pt_phase_envelope;
 pub mod pu_flash;
 pub mod pure_saturation;
+mod pure_saturation_temperature;
 pub mod pv_flash;
 pub mod pv_reflux_flash;
 pub mod pvf_flash;
@@ -237,6 +241,7 @@ pub mod scale_prediction;
 pub mod scale_remediation_advisor;
 pub mod scale_saturation_ratio;
 pub mod schwartzentruber_alpha;
+pub mod seawater_ph_flash;
 pub mod seawater_phase;
 pub mod seawater_properties;
 pub mod siddiqi_lucas_diffusivity;
@@ -424,6 +429,7 @@ pub use iapws_henry_law::{Gas, gas_by_name, gas_from_name, iapws_henry_law};
 pub use iapws_saturation_pressure::iapws_saturation_pressure;
 pub use ideal_gas_cp::ideal_gas_cp;
 pub use interface_properties::interface_properties;
+pub use ionic_aqueous_phase_equilibrium::ionic_aqueous_phase_equilibrium;
 pub use katz_firoozabadi_bip::katz_firoozabadi_bip;
 pub use kent_eisenberg_phase::kent_eisenberg_phase;
 pub use lgt_surface_tension::lgt_surface_tension;
@@ -511,31 +517,32 @@ pub use results::{
     HybridEosGeFlashResult, HydrateFormationTemperatureResult, HydrateFractionResult,
     HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure,
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
-    InterfacePropertiesResult, KatzFiroozabadiBipResult, KentEisenbergPhaseResult,
-    LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
-    LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
-    MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
-    MercuryHydrocarbonBipResult, MolarEnthalpyEntropyResult, MollerupAlphaResult,
-    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
+    KentEisenbergPhaseResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
+    LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
+    Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
+    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MolarEnthalpyEntropyResult,
+    MollerupAlphaResult, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
-    ParahydrogenSolidPhaseResult, Phase, PhaseTransportResult, PipeBeggsAndBrillsResult,
-    PipelineCooldownResult, PitzerDataset, PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult,
-    PrAlphaAbResult, PrDaneshAlphaResult, PrDaneshPhaseResult, PrDelft1998AlphaResult,
-    PrDelft1998PhaseResult, PrDepartureResult, PrGassem2001AlphaResult, PrGassemPhaseResult,
-    PrKappaResult, PrLeeKeslerAlphaResult, PrLeeKeslerPhaseResult, PrMassDensityResult,
-    PrMatcopPhaseResult, PrMolarVolumeResult, PrPenelouxShiftResult, PrVolcorPhaseResult,
-    PrZFactorResult, ProductionChemicalScaleScenarioResult, PsFlashResult, PsrkPhaseResult,
-    PtFlashResult, PtPhaseEnvelopeResult, PuFlashResult, PureSaturationResult, PvRefluxFlashResult,
-    PvfFlashResult, RachfordRiceBinaryResult, RachfordRiceResult, RackettMolarVolumeResult,
-    RemediationOptionRow, RkAlphaAbResult, RkDepartureResult, RkPhaseResult, RootStructure,
-    ScaleControlAssessorResult, ScaleControlRiskRow, ScaleControlRow,
-    ScaleDepositionAccumulatorResult, ScaleInhibitorPerformanceResult, ScaleKineticsResult,
-    ScaleRemediationAdvisorResult, ScenarioChangeRow, ScenarioIndexRow,
-    SchwartzentruberAlphaResult, SeawaterPhaseResult, SeawaterPropertiesResult,
-    SiddiqiLucasDiffusivityResult, SoreideWhitson2026AqueousKijResult,
-    SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
-    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult,
-    SrkPenelouxPhaseResult, SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
+    ParahydrogenSolidPhaseResult, PhFlashSingleCompResult, Phase, PhaseTransportResult,
+    PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset, PitzerPhaseResult,
+    Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult, PrDaneshPhaseResult,
+    PrDelft1998AlphaResult, PrDelft1998PhaseResult, PrDepartureResult, PrGassem2001AlphaResult,
+    PrGassemPhaseResult, PrKappaResult, PrLeeKeslerAlphaResult, PrLeeKeslerPhaseResult,
+    PrMassDensityResult, PrMatcopPhaseResult, PrMolarVolumeResult, PrPenelouxShiftResult,
+    PrVolcorPhaseResult, PrZFactorResult, ProductionChemicalScaleScenarioResult, PsFlashResult,
+    PsFlashSingleCompResult, PsrkPhaseResult, PtFlashResult, PtPhaseEnvelopeResult, PuFlashResult,
+    PureSaturationResult, PvRefluxFlashResult, PvfFlashResult, RachfordRiceBinaryResult,
+    RachfordRiceResult, RackettMolarVolumeResult, RemediationOptionRow, RkAlphaAbResult,
+    RkDepartureResult, RkPhaseResult, RootStructure, ScaleControlAssessorResult,
+    ScaleControlRiskRow, ScaleControlRow, ScaleDepositionAccumulatorResult,
+    ScaleInhibitorPerformanceResult, ScaleKineticsResult, ScaleRemediationAdvisorResult,
+    ScenarioChangeRow, ScenarioIndexRow, SchwartzentruberAlphaResult, SeawaterPhFlashResult,
+    SeawaterPhaseResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
+    SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
+    SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
+    SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult, SrkPenelouxPhaseResult,
+    SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
     SrkSurfaceTensionInfluenceResult, SrkTwuCoonPhaseResult, SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult, SrkVolcorPhaseResult, SrkZFactorResult, StabilityTestResult,
     StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow, SurfCooldownResult,

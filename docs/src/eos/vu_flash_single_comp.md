@@ -26,7 +26,7 @@ not an equation, and both implementations read it from here.
 | Max iterations | `200` |
 | Bracket | `subcritical_reduced_temperature` |
 | Bracket range | `1e-06` to `0.999` |
-| Bracket steps | `2` |
+| Bracket steps | `2000` |
 
 ## Inputs
 
@@ -55,7 +55,7 @@ not an equation, and both implementations read it from here.
 
 - A pure component has no two-phase split for a flash to find: one K-value is either above one or below it, so `eos.vu_flash`'s iteration has nothing to converge on and refuses. This model answers instead from the saturation line, where the split is a lever rule rather than an equilibrium.
 - the pressure fixes the saturation temperature and the internal energy fixes the split. NeqSim's `VUflashSingleComp` takes a volume and never reads it: `validation/neqsim/VuSingleCompProbe.java` runs a state at two volumes four decades apart and prints one answer, so the caller's is checked.
-- the temperature is solved for by bisection on the saturation pressure `eos.pure_saturation` computes, so the temperature is only as good as that calculation - including its degradation near the critical point, which this model inherits and cannot detect.
+- the temperature is solved for by bisection on the feed's own cubic: the liquid and vapour roots have equal fugacity at it, so the mixture's SRK/PR/other cubic is followed rather than Peng-Robinson. It degrades near the critical point as `eos.pure_saturation` does.
 - both phases are the *pure component's*, at the saturation temperature and pressure: there is no composition to report and no fugacity equality to converge. The lever rule is exact for a pure component and would be an approximation for a mixture.
 - `U` must lie between the saturated liquid's and vapour's internal energies at the pressure. Outside that the state is single phase, and this model refuses rather than extrapolating a split that does not exist.
 
@@ -67,11 +67,12 @@ not an equation, and both implementations read it from here.
 | `propane_at_10_bar_a_quarter_vapour` | components = ['propane'], P = 1000000.0, V = 0.000573324022829, U = -10997.919357422 | T = 300.082995991047, vapour_fraction = 0.25 |
 | `propane_at_20_bar_half_vapour` | components = ['propane'], P = 2000000.0, V = 0.000523070028446, U = -5192.179547873 | T = 330.189683051239, vapour_fraction = 0.5 |
 | `n_butane_at_2_bar_half_vapour` | components = ['n-butane'], P = 200000.0, V = 0.005751905323641, U = -10484.245165447 | T = 292.041483332711, vapour_fraction = 0.5 |
+| `propane_at_5_bar_half_vapour_on_srk` | components = ['propane'], eos = srk, P = 500000.0, V = 0.00208762272703477, U = -9971.089660682113 | T = 274.7136440497092, vapour_fraction = 0.5 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 4 declared, every one run
+- Tests: 5 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`

@@ -159,8 +159,25 @@ process model needs.
   1, 2 and 4, the profiles' negative-pressure segments, the GT-simple profile, the FullGT
   answers, the CDFT states with the parachor beside each so a silent fallback would show,
   and the friction-theory conductivity on both cubics.
-- **Flash breadth.** `TVflash`, `PVflash`, `VUflash`, `THflash`, `TSflash`, `TUflash`,
-  `PUflash`, `PVFflash`, `TVfractionFlash`, `QfuncFlash`, `ImprovedVUflashQfunc`.
+- **Flash breadth.** Six classes are attributed to their own kernels: `PUflash`,
+  `THflash`, `TSFlash`, `TUflash`, `TVflash` and `VSflash` each name the flashops class
+  they implement, not the dispatcher. Four new ids are
+  `eos.ph_flash_single_comp`, `eos.ps_flash_single_comp`, `eos.seawater_ph_flash` and
+  `eos.ionic_aqueous_phase_equilibrium`. The pure-component states share a saturation line
+  solved on the feed's own cubic - `eos.pure_saturation` is Peng-Robinson only, which the
+  existing `eos.vu_flash_single_comp` had inherited - and the ionic model is the general
+  scope of `CO2BrinePhaseEquilibrium.run(true)`, which also fixed the CO2-brine trial's
+  hard-coded component-zero seed. **Not work**: `QfuncFlash.run()` is never invoked;
+  `VUflashQfunc`, `ImprovedVUflashQfunc`, `VHflash`, `dTPflash` and `TPgradientFlash` have
+  no construction site from production code or only example-test callers; `VUflash` is
+  reached only from `VUflashSingleComp`'s fallback, which
+  `ThermodynamicOperations.VUflash`'s `isPureComponentWithinInternalEnergyRange` pre-filter
+  makes unreachable. The EOS-CG pure-VU chain (`VUflashPureEOSCG`,
+  `EOSCGSinglePhaseVUFlash`) moves to the reference-EOS row. **`VHflashQfunc` is left
+  unported**: the coupled loop's printed iterates are reproduced to about `1e-7`, but its
+  500-iteration endpoint (289.9919 K, 23.4863 bar) is path-sensitive and satisfies neither
+  the specified volume nor the enthalpy; `validation/neqsim/captures/vh_qfunc_trace.tsv`
+  is the class's own per-iteration trace.
 - **Phase envelopes.** `PTphaseEnvelope`, `HPTphaseEnvelope`, `PTPhaseEnvelopeMichelsen`,
   `CricondenBarFlash`, `CricondenThermFlash`, `SysNewtonRhapsonPhaseEnvelope`.
 - **Flow assurance.** `pvtsimulation/flowassurance/` is carried as **one named group — 21

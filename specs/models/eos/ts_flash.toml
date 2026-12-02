@@ -12,12 +12,12 @@ assumptions = [
 ]
 [source]
 standard = "Standard thermodynamics, as in Michelsen & Mollerup"
-edition = "The procedure is the ordinary one: the molar property of a mixture is a monotonic function of the solved variable."
+edition = "NeqSim master `thermodynamicoperations/flashops/TSFlash`, whose `solveQ` is the procedure; the slope is the central difference assumption 1 states."
 
 [source.neqsim]
-class = "ThermodynamicOperations"
-members = ["ThermodynamicOperations.TSflash"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+class = "TSFlash"
+members = ["TSFlash.run", "TSFlash.solveQ"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
 
 [algorithm]
 scheme = "ts_flash_inverse_pressure_newton"
@@ -100,49 +100,49 @@ rationale = "a positive state variable"
 default = "caller"
 
 [provenance.outputs]
-default = "NeqSim ThermodynamicOperations.TSflash"
+default = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm.convergence]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm.initialisation]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.convergence"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.initialisation"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.inner.convergence"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.inner.max_iterations"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.inner.scheme"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.inner.tolerance"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.max_iterations"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.scheme"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm."inner.tolerance"]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm.max_iterations]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm.scheme]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [provenance.algorithm.tolerance]
-source = "NeqSim ThermodynamicOperations.TSflash"
+source = "NeqSim TSFlash.solveQ"
 
 [implementations]
 python = "azoth.eos.ts_flash"

@@ -2948,6 +2948,81 @@ impl CalcResult for PhFlashResult {
     }
 }
 
+/// Result of `eos.ph_flash_single_comp`.
+///
+/// The temperature a pure component reaches at a pressure and enthalpy: the saturation
+/// temperature with a lever-rule split where the enthalpy is inside the two saturated
+/// enthalpies, and the general PH inversion outside them.
+#[derive(Debug, Clone)]
+pub struct PhFlashSingleCompResult {
+    /// The temperature that satisfies the enthalpy. This is the model's answer.
+    pub temperature: ThermodynamicTemperature,
+    /// The vapour fraction at that temperature, or `None` for a single-phase state.
+    pub vapour_fraction: Option<f64>,
+    /// Which phase the feed is in at the answer.
+    pub phase: Phase,
+    /// Iterations taken by the general inversion; zero on the saturation branch, which is
+    /// a saturation-temperature solve and a lever rule rather than a temperature iteration.
+    pub iterations: u32,
+    /// The enthalpy residual at the answer, zero on the saturation branch by construction.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PhFlashSingleCompResult {
+    const CALC_ID: &'static str = "eos.ph_flash_single_comp";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "vapour_fraction",
+        "phase",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ps_flash_single_comp`.
+///
+/// The temperature a pure component reaches at a pressure and entropy: the saturation
+/// temperature with a lever-rule split where the entropy is inside the two saturated
+/// entropies, and the general PS inversion outside them.
+#[derive(Debug, Clone)]
+pub struct PsFlashSingleCompResult {
+    /// The temperature that satisfies the entropy. This is the model's answer.
+    pub temperature: ThermodynamicTemperature,
+    /// The vapour fraction at that temperature, or `None` for a single-phase state.
+    pub vapour_fraction: Option<f64>,
+    /// Which phase the feed is in at the answer.
+    pub phase: Phase,
+    /// Iterations taken by the general inversion; zero on the saturation branch.
+    pub iterations: u32,
+    /// The entropy residual at the answer, zero on the saturation branch by construction.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PsFlashSingleCompResult {
+    const CALC_ID: &'static str = "eos.ps_flash_single_comp";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "vapour_fraction",
+        "phase",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.ps_flash`.
 ///
 /// The state a stream reaches when it is expanded or compressed **isentropically** at a
@@ -4973,6 +5048,57 @@ pub struct Co2BrinePhaseEquilibriumResult {
 
 impl CalcResult for Co2BrinePhaseEquilibriumResult {
     const CALC_ID: &'static str = "eos.co2_brine_phase_equilibrium";
+    const FIELDS: &'static [&'static str] = &[
+        "phase_count",
+        "accepted_root",
+        "phase_fractions",
+        "x",
+        "ln_phi",
+        "minimum_trial_distance",
+        "iterations",
+        "max_material_balance_residual",
+        "max_log_fugacity_residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ionic_aqueous_phase_equilibrium`.
+///
+/// The same dual-root search as `eos.co2_brine_phase_equilibrium`, on the general
+/// water-rich ionic scope: every positive molecular solute is a seed and there is no
+/// CO2-rich-phase acceptance check.
+#[derive(Debug, Clone, PartialEq)]
+pub struct IonicAqueousPhaseEquilibriumResult {
+    /// How many phases the feed settles into: one aqueous phase, or that and a solute-rich one.
+    pub phase_count: u32,
+    /// Which root the first phase was solved on: `gas` or `oil` where a trial found the feed
+    /// unstable, and `aqueous` where neither did. The second phase, where there is one, is
+    /// the aqueous phase.
+    pub accepted_root: String,
+    /// The mole fraction of the feed in each phase, summing to one.
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase, one vector per phase, each summing to one.
+    pub x: Vec<Vec<f64>>,
+    /// `ln phi_i` in each phase, one vector per phase.
+    pub ln_phi: Vec<Vec<f64>>,
+    /// The least tangent-plane distance over every root and seed.
+    pub minimum_trial_distance: f64,
+    /// Composition steps taken, summed over the trials and, where a root was unstable, its split.
+    pub iterations: u32,
+    /// The worst `|z_i - sum_k beta_k x_ik|`, which the acceptance check holds to `1e-10`.
+    pub max_material_balance_residual: f64,
+    /// The worst `|ln(f_i^rich / f_i^aqueous)|` over the molecular components, held to `1e-8`.
+    pub max_log_fugacity_residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for IonicAqueousPhaseEquilibriumResult {
+    const CALC_ID: &'static str = "eos.ionic_aqueous_phase_equilibrium";
     const FIELDS: &'static [&'static str] = &[
         "phase_count",
         "accepted_root",
@@ -7355,6 +7481,45 @@ impl CalcResult for SeawaterPhaseResult {
         "sound_speed",
         "phase",
         "salinity",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.seawater_ph_flash`.
+///
+/// The temperature a fixed-salinity seawater solution reaches at a pressure and enthalpy,
+/// inside the class's 273.15-353 K cooling envelope.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SeawaterPhFlashResult {
+    /// The temperature that satisfies the enthalpy. This is the model's answer.
+    pub temperature: ThermodynamicTemperature,
+    /// The enthalpy at that temperature, J/mol; it agrees with the target to the residual.
+    pub enthalpy: MolarEnergy,
+    /// The class's region label, `aqueous` or `gas`; inside the envelope it is `aqueous`.
+    pub phase: String,
+    /// The salinity the state was evaluated at, kg/kg solution.
+    pub salinity: f64,
+    /// Iterations taken.
+    pub iterations: u32,
+    /// The enthalpy residual `|h(T) - H| / max(|H|, 1)` at the answer, dimensionless.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SeawaterPhFlashResult {
+    const CALC_ID: &'static str = "eos.seawater_ph_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "enthalpy",
+        "phase",
+        "salinity",
+        "iterations",
+        "residual",
         "warnings",
     ];
 

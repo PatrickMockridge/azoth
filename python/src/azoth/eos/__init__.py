@@ -160,6 +160,7 @@ from azoth.core.result import (
     IapwsSaturationPressureResult,
     IdealGasCpResult,
     InterfacePropertiesResult,
+    IonicAqueousPhaseEquilibriumResult,
     KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult,
     LgtSurfaceTensionResult,
@@ -185,6 +186,7 @@ from azoth.core.result import (
     PcsaftRahmatPhaseResult,
     PhaseTransportResult,
     PhFlashResult,
+    PhFlashSingleCompResult,
     PipeBeggsAndBrillsResult,
     PipelineCooldownResult,
     PitzerHydrateFormationPressureResult,
@@ -213,6 +215,7 @@ from azoth.core.result import (
     PrVolcorPhaseResult,
     PrZFactorResult,
     PsFlashResult,
+    PsFlashSingleCompResult,
     PsrkPhaseResult,
     PtFlashResult,
     PtPhaseEnvelopeResult,
@@ -240,6 +243,7 @@ from azoth.core.result import (
     ScaleSaturationRatioResult,
     SchwartzentruberAlphaResult,
     SeawaterPhaseResult,
+    SeawaterPhFlashResult,
     SeawaterPropertiesResult,
     SiddiqiLucasDiffusivityResult,
     SolidFugacityResult,
@@ -411,6 +415,7 @@ __all__ = [
     "iapws_henry_law",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
+    "ionic_aqueous_phase_equilibrium",
     "kent_eisenberg_phase",
     "liquid_conductivity_polynom",
     "liquid_heat_capacity",
@@ -425,6 +430,7 @@ __all__ = [
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
     "ph_flash",
+    "ph_flash_single_comp",
     "phase_transport",
     "pitzer_phase",
     "pr78_kappa",
@@ -443,6 +449,7 @@ __all__ = [
     "pr_peneloux_shift",
     "pr_volcor_phase",
     "pr_z_factor",
+    "ps_flash_single_comp",
     "psrk_phase",
     "pt_flash",
     "pt_phase_envelope",
@@ -461,6 +468,7 @@ __all__ = [
     "salt_precipitation",
     "saturate_with_water",
     "scale_saturation_ratio",
+    "seawater_ph_flash",
     "seawater_phase",
     "seawater_properties",
     "siddiqi_lucas_diffusivity",
@@ -602,6 +610,7 @@ _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
 _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
 _CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION = "eos.calcium_sulfate_phase_boundary_qualification"
 _CO2_BRINE_PHASE_EQUILIBRIUM = "eos.co2_brine_phase_equilibrium"
+_IONIC_AQUEOUS_PHASE_EQUILIBRIUM = "eos.ionic_aqueous_phase_equilibrium"
 _SATURATE_WITH_WATER = "eos.saturate_with_water"
 _ELECTROLYTE_CPA_STATOIL_PHASE = "eos.electrolyte_cpa_statoil_phase"
 _FURST_ELECTROLYTE_PHASE = "eos.furst_electrolyte_phase"
@@ -639,12 +648,14 @@ _DEW_PRESSURE = "eos.dew_pressure"
 _DEW_TEMPERATURE = "eos.dew_temperature"
 _CAPILLARY_DEW_POINT = "eos.capillary_dew_point"
 _PH_FLASH = "eos.ph_flash"
+_PH_FLASH_SINGLE_COMP = "eos.ph_flash_single_comp"
 _PHASE_TRANSPORT = "eos.phase_transport"
 _KENT_EISENBERG_PHASE = "eos.kent_eisenberg_phase"
 _DESMUKH_MATHER_PHASE = "eos.desmukh_mather_phase"
 _EFFECTIVE_DIFFUSION = "eos.effective_diffusion"
 _PITZER_PHASE = "eos.pitzer_phase"
 _PS_FLASH = "eos.ps_flash"
+_PS_FLASH_SINGLE_COMP = "eos.ps_flash_single_comp"
 _TH_FLASH = "eos.th_flash"
 _TS_FLASH = "eos.ts_flash"
 _TU_FLASH = "eos.tu_flash"
@@ -692,6 +703,7 @@ _WILKE_CHANG_DIFFUSIVITY = "eos.wilke_chang_diffusivity"
 _HAYDUK_MINHAS_DIFFUSIVITY = "eos.hayduk_minhas_diffusivity"
 _SCHWARTZENTRUBER_ALPHA = "eos.schwartzentruber_alpha"
 _SEAWATER_PHASE = "eos.seawater_phase"
+_SEAWATER_PH_FLASH = "eos.seawater_ph_flash"
 _SEAWATER_PROPERTIES = "eos.seawater_properties"
 _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
@@ -1275,6 +1287,31 @@ def seawater_phase(T: Q, P: Q, salinity: float | None = None) -> SeawaterPhaseRe
     """
     return resolve(_SEAWATER_PHASE)(  # type: ignore[no-any-return]
         T=T, P=P, salinity=salinity
+    )
+
+
+def seawater_ph_flash(P: Q, H: Q, salinity: float | None = None) -> SeawaterPhFlashResult:
+    """The temperature fixed-salinity seawater reaches at a pressure and enthalpy.
+
+    NeqSim's ``SeawaterPHflash``: the solution has no phase split, so this is a bracketed
+    inversion of ``h(T, P, S)`` inside the class's 273.15-353 K cooling envelope. Omitted
+    salinity is the class's 0.03516504 kg/kg.
+
+    Args:
+        P: absolute pressure, 1e5-1.2e7 Pa.
+        H: the one-mole-basis molar enthalpy, J/mol.
+        salinity: Reference-Composition Salinity, kg/kg solution, 0-0.12.
+
+    Raises:
+        InvalidInputError: if ``H`` is not finite, or the target needs a temperature
+            outside the envelope.
+        OutOfRangeError: if ``P`` or the salinity is outside the seawater envelope.
+        SolverNotConvergedError: if the iteration reaches its 60-step cap.
+
+    See :func:`azoth.eos.reference.seawater_ph_flash`.
+    """
+    return resolve(_SEAWATER_PH_FLASH)(  # type: ignore[no-any-return]
+        P=P, H=H, salinity=salinity
     )
 
 
@@ -4979,6 +5016,33 @@ def ph_flash(
     )
 
 
+def ph_flash_single_comp(
+    mixture: Mixture, ideal_gas: IdealGasModel, P: Q, H: Q
+) -> PhFlashSingleCompResult:
+    """The temperature and split of a **pure component** at a pressure and enthalpy.
+
+    NeqSim's ``PHflashSingleComp``: below the critical pressure the state is on the
+    saturation line, so the temperature is the saturation temperature and the split is a
+    lever rule on the two saturated enthalpies. Outside that span, and at or above the
+    critical pressure, the general PH inversion answers.
+
+    **``H`` is a difference from the datum ``ideal_gas`` carries**, not an absolute
+    quantity.
+
+    Raises:
+        InvalidInputError: if ``mixture`` is not a single component.
+        OutOfRangeError: if ``P`` is not positive, or the general inversion cannot be
+            evaluated.
+        SolverNotConvergedError: if either the saturation temperature or the general
+            inversion reaches its cap.
+
+    See :func:`azoth.eos.reference.ph_flash_single_comp`.
+    """
+    return resolve(_PH_FLASH_SINGLE_COMP)(  # type: ignore[no-any-return]
+        mixture=mixture, ideal_gas=ideal_gas, P=P, H=H
+    )
+
+
 def production_chemical_scale_scenario(
     calcium: Q,
     barium: Q,
@@ -5066,6 +5130,33 @@ def ps_flash(
     """
     return resolve(_PS_FLASH)(  # type: ignore[no-any-return]
         mixture=mixture, ideal_gas=ideal_gas, P=P, S=S, z=z
+    )
+
+
+def ps_flash_single_comp(
+    mixture: Mixture, ideal_gas: IdealGasModel, P: Q, S: Q
+) -> PsFlashSingleCompResult:
+    """The temperature and split of a **pure component** at a pressure and entropy.
+
+    NeqSim's ``PSflashSingleComp``: below the critical pressure the state is on the
+    saturation line, so the temperature is the saturation temperature and the split is a
+    lever rule on the two saturated entropies. Outside that span, and at or above the
+    critical pressure, the general PS inversion answers.
+
+    **``S`` is a difference from the datum ``ideal_gas`` carries**, not an absolute
+    quantity.
+
+    Raises:
+        InvalidInputError: if ``mixture`` is not a single component, or ``S`` is not finite.
+        OutOfRangeError: if ``P`` is not positive, or the general inversion cannot be
+            evaluated.
+        SolverNotConvergedError: if either the saturation temperature or the general
+            inversion reaches its cap.
+
+    See :func:`azoth.eos.reference.ps_flash_single_comp`.
+    """
+    return resolve(_PS_FLASH_SINGLE_COMP)(  # type: ignore[no-any-return]
+        mixture=mixture, ideal_gas=ideal_gas, P=P, S=S
     )
 
 
@@ -5915,6 +6006,34 @@ def co2_brine_phase_equilibrium(
     See :func:`azoth.eos.reference.co2_brine_phase_equilibrium`.
     """
     return resolve(_CO2_BRINE_PHASE_EQUILIBRIUM)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, moles=moles
+    )
+
+
+def ionic_aqueous_phase_equilibrium(
+    components: list[str],
+    T: Q,
+    P: Q,
+    moles: list[Q],
+) -> IonicAqueousPhaseEquilibriumResult:
+    """The fluid phases a water-rich ionic feed settles into, at a temperature and pressure.
+
+    NeqSim's package-private ``IonicAqueousPhaseEquilibrium``, which runs the same dual-root
+    search as :func:`co2_brine_phase_equilibrium` on a **general** water-rich ionic scope:
+    water, at least one ion and at least one molecular solute, with more water than the
+    molecular solutes. Every positive molecular solute is a seed, and the CO2-rich-phase
+    acceptance check is not applied.
+
+    Raises:
+        InvalidInputError: if ``moles`` is not one entry per component or is not a feed, or
+            the feed is outside the general ionic scope.
+        PropertyUnavailableError: if a name is not in the databank.
+        SolverNotConvergedError: if a trial or a split does not converge, or the answer fails
+            its acceptance checks.
+
+    See :func:`azoth.eos.reference.ionic_aqueous_phase_equilibrium`.
+    """
+    return resolve(_IONIC_AQUEOUS_PHASE_EQUILIBRIUM)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, moles=moles
     )
 

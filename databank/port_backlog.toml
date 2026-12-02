@@ -453,34 +453,37 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.flash_breadth.port"
+id = "tier1.vh_flash_qfunc.port"
 tier = 1
-title = "Flash breadth"
+title = "VHflashQfunc"
 state = "port"
-loc = 3217
-deps = 19
-capture = "validation/neqsim/PhFlashJacobianProbe.java"
+loc = 232
+deps = 9
+capture = "validation/neqsim/VhQfuncTraceProbe.java"
 new_solver = true
-size = "L"
+size = "S"
+blocked_by = "upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. Upstream issue: https://github.com/equinor/neqsim/issues/5464."
 classes = [
-    "EOSCGSinglePhaseVUFlash",
-    "ImprovedVUflashQfunc",
-    "IonicAqueousPhaseEquilibrium",
-    "PHflashSingleComp",
-    "PSflashSingleComp",
-    "PUflash",
-    "QfuncFlash",
-    "SeawaterPHflash",
-    "THflash",
-    "TPgradientFlash",
-    "TSFlash",
-    "TUflash",
-    "TVflash",
-    "VHflash",
     "VHflashQfunc",
-    "VSflash",
+]
+
+[[package]]
+id = "tier1.flash_breadth_internal.internal"
+tier = 1
+title = "Flash breadth (dead and unreachable)"
+state = "internal"
+loc = 1116
+deps = 14
+capture = "validation/neqsim/FlashBreadthProbe.java"
+new_solver = false
+size = "M"
+blocked_by = "VUflash is reached only from VUflashSingleComp's fallback, and ThermodynamicOperations.VUflash routes every out-of-span pure state to OptimizedVUflash; the other six have no construction site or only example-test callers."
+classes = [
+    "ImprovedVUflashQfunc",
+    "QfuncFlash",
+    "TPgradientFlash",
+    "VHflash",
     "VUflash",
-    "VUflashPureEOSCG",
     "VUflashQfunc",
     "dTPflash",
 ]
@@ -1166,16 +1169,17 @@ id = "tier4.reference_equations_of_state.port"
 tier = 4
 title = "Reference equations of state"
 state = "port"
-loc = 2467
-deps = 25
+loc = 2824
+deps = 24
 capture = "validation/neqsim/GeGamma.java"
 new_solver = false
-size = "M"
+size = "L"
 classes = [
     "ComponentEOSCGEos",
     "ComponentSpanWagnerEos",
     "ComponentVegaEos",
     "EOSCGSaturationVUFlash",
+    "EOSCGSinglePhaseVUFlash",
     "NeqSimVega",
     "PHflashVega",
     "PSFlashVega",
@@ -1185,6 +1189,7 @@ classes = [
     "SystemEOSCGEos",
     "SystemSpanWagnerEos",
     "SystemVegaEos",
+    "VUflashPureEOSCG",
     "methaneBWR32",
 ]
 

@@ -17,19 +17,17 @@ for a pure component where a flash would be an approximation of it.
 
 from __future__ import annotations
 
-from typing import Any
-
 from azoth import _models_gen
-from azoth.core.errors import InvalidInputError, OutOfRangeError, SolverNotConvergedError
+from azoth.core.errors import InvalidInputError, OutOfRangeError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import Phase, VuFlashSingleCompResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning, WarningCode
 from azoth.eos.mixture import Mixture
 from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
+from azoth.eos.reference._pure_saturation_temperature import pure_saturation_temperature
 from azoth.eos.reference.molar_enthalpy_entropy import IdealGasModel, molar_enthalpy_entropy
 from azoth.eos.reference.pr_molar_volume import MOLAR_GAS_CONSTANT
-from azoth.eos.reference.pure_saturation import pure_saturation
 
 MODEL_ID = "eos.vu_flash_single_comp"
 
@@ -52,47 +50,6 @@ def _saturated(
         v = z * MOLAR_GAS_CONSTANT * t / p
         out.append((float(state.h.to("J/mol").magnitude) - p * v, v))
     return out[0], out[1]
-
-
-def _saturation_temperature(mixture: Mixture, p: float, algorithm: dict[str, Any]) -> float:
-    """The temperature at which a pure component's saturation pressure is ``p``."""
-    component = mixture.components[0]
-    tc = component.Tc.to_base_units().magnitude
-    if p >= component.Pc.to_base_units().magnitude:
-        raise OutOfRangeError(
-            "P",
-            p,
-            f"the critical pressure is {component.Pc.to('Pa').magnitude:.6e} Pa, so {p:.6e} Pa "
-            f"is above the saturation line at every temperature and a pure component there "
-            f"has no two-phase state to find - NeqSim's own guard is the same comparison",
-        )
-    bracket = algorithm["bracket"]
-    lo = float(bracket["lower"]) * tc
-    hi = float(bracket["upper"]) * tc
-
-    # Whether the saturation pressure at `t` is at most `p`, which is the question the
-    # bisection asks. `None` is a temperature where `eos.pure_saturation` cannot be
-    # evaluated - only reachable at the top of the bracket, where the roots have
-    # coalesced - and there the answer is *below*: the saturation pressure at such a
-    # temperature is at or above the critical pressure, and the critical pressure has
-    # already been excluded above. So `None` reads as "above", which is one-sided and
-    # needs no temperature at which the calculation is assumed to work.
-    def at_most(t: float) -> bool | None:
-        try:
-            result = pure_saturation(component.Tc, component.Pc, component.omega, from_si(t, "K"))
-        except SolverNotConvergedError:
-            return None
-        return float(result.p_sat.to_base_units().magnitude) <= p
-
-    for _ in range(int(algorithm["max_iterations"])):
-        mid = 0.5 * (lo + hi)
-        if (hi - lo) / mid <= float(algorithm["tolerance"]):
-            break
-        if at_most(mid) is True:
-            lo = mid
-        else:
-            hi = mid
-    return 0.5 * (lo + hi)
 
 
 def vu_flash_single_comp(
@@ -135,7 +92,7 @@ def vu_flash_single_comp(
     apply_checks(checks.on_input, {"P": p_si, "V": v_si}.get, warnings)
 
     algorithm = spec["algorithm"]
-    temperature = _saturation_temperature(mixture, p_si, algorithm)
+    temperature = pure_saturation_temperature(mixture, p_si, algorithm)
     liquid, vapour = _saturated(mixture, ideal_gas, temperature, p_si)
     (u_liq, v_liq), (u_vap, v_vap) = liquid, vapour
     u_si = U.to("J/mol").magnitude

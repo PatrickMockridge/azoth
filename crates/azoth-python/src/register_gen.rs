@@ -136,6 +136,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyIapwsSaturationPressureResult>()?;
     m.add_class::<crate::transport_gen::PyIdealGasCpResult>()?;
     m.add_class::<crate::transport_gen::PyInterfacePropertiesResult>()?;
+    m.add_class::<crate::transport_gen::PyIonicAqueousPhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyKatzFiroozabadiBipResult>()?;
     m.add_class::<crate::transport_gen::PyKentEisenbergPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
@@ -160,6 +161,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyParahydrogenSolidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPcsaftRahmatPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyPhFlashSingleCompResult>()?;
     m.add_class::<crate::transport_gen::PyPhaseTransportResult>()?;
     m.add_class::<crate::transport_gen::PyPipeBeggsAndBrillsResult>()?;
     m.add_class::<crate::transport_gen::PyPipelineCooldownResult>()?;
@@ -189,6 +191,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPrZFactorResult>()?;
     m.add_class::<crate::transport_gen::PyProductionChemicalScaleScenarioResult>()?;
     m.add_class::<crate::transport_gen::PyPsFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyPsFlashSingleCompResult>()?;
     m.add_class::<crate::transport_gen::PyPsrkPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPtFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPtPhaseEnvelopeResult>()?;
@@ -215,6 +218,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyScaleRemediationAdvisorResult>()?;
     m.add_class::<crate::transport_gen::PyScaleSaturationRatioResult>()?;
     m.add_class::<crate::transport_gen::PySchwartzentruberAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PySeawaterPhFlashResult>()?;
     m.add_class::<crate::transport_gen::PySeawaterPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySeawaterPropertiesResult>()?;
     m.add_class::<crate::transport_gen::PySiddiqiLucasDiffusivityResult>()?;
@@ -947,6 +951,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ideal_gas_cp, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::interface_properties, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::ionic_aqueous_phase_equilibrium,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::katz_firoozabadi_bip,
         m
     )?)?;
@@ -1024,6 +1032,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ph_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::ph_flash_single_comp,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::phase_transport, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pipe_beggs_and_brills,
@@ -1083,6 +1095,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ps_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::ps_flash_single_comp,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::psrk_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pt_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pt_phase_envelope, m)?)?;
@@ -1136,6 +1152,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::schwartzentruber_alpha,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::seawater_ph_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::seawater_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::seawater_properties,

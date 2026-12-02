@@ -19,6 +19,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from azoth import _models_gen
 from azoth.core.errors import InvalidInputError, SolverNotConvergedError
@@ -152,6 +153,23 @@ def co2_brine_phase_equilibrium(
     See :func:`azoth.eos.co2_brine_phase_equilibrium`.
     """
     spec = _models_gen.model(MODEL_ID)
+    return _solve(spec, components, T, P, moles, general_ionic_scope=False)
+
+
+def _solve(
+    spec: dict[str, Any],
+    components: Sequence[str],
+    T: Q,
+    P: Q,
+    moles: Sequence[Q],
+    *,
+    general_ionic_scope: bool,
+) -> Co2BrinePhaseEquilibriumResult:
+    """The shared solve of ``CO2BrinePhaseEquilibrium.run(boolean)``.
+
+    The CO2/brine scope and the general water-rich ionic scope differ in the applicability
+    predicate, the seed loop and the final CO2-rich-phase check.
+    """
     checks = checks_for(spec)
     warnings: list[Warning] = []
 
@@ -178,20 +196,36 @@ def co2_brine_phase_equilibrium(
     entries = [entry(name) for name in resolved]
     is_ion = [e.ionic_charge != 0.0 for e in entries]
     try:
-        co2 = next(i for i, name in enumerate(resolved) if name == "co2")
-    except StopIteration:
-        raise _unsupported("it has no CO2") from None
-    try:
         water = next(i for i, name in enumerate(resolved) if name == "water")
     except StopIteration:
-        raise _unsupported("it has no water") from None
-    if any(
-        not is_ion[i] and name not in ("co2", "water") and amounts[i] > 0.0
-        for i, name in enumerate(resolved)
-    ):
-        raise _unsupported("it carries a substance that is neither CO2, water nor an ion")
-    if not amounts[co2] > 0.0 or not amounts[water] > amounts[co2]:
-        raise _unsupported("its water is not in excess of its CO2")
+        raise _unsupported(general_ionic_scope, "it has no water") from None
+    co2 = next((i for i, name in enumerate(resolved) if name == "co2"), None)
+    molecular = [
+        i for i in range(len(resolved)) if not is_ion[i] and i != water and amounts[i] > 0.0
+    ]
+    if general_ionic_scope:
+        if not any(is_ion):
+            raise _unsupported(True, "it carries no ion")
+        if not molecular:
+            raise _unsupported(True, "it carries no molecular solute besides water")
+        solute_total = sum(amounts[i] for i in molecular)
+        if not amounts[water] > solute_total:
+            raise _unsupported(True, "its water is not in excess of its molecular solutes")
+    else:
+        if co2 is None:
+            raise _unsupported(False, "it has no CO2")
+        if any(i != co2 for i in molecular):
+            raise _unsupported(
+                False, "it carries a substance that is neither CO2, water nor an ion"
+            )
+        if not amounts[co2] > 0.0 or not amounts[water] > amounts[co2]:
+            raise _unsupported(False, "its water is not in excess of its CO2")
+    if general_ionic_scope:
+        seeds = molecular
+    else:
+        if co2 is None:
+            raise _unsupported(False, "it has no CO2")
+        seeds = [co2]
 
     fluid, _ = electrolyte_cpa_statoil_mixture_of(list(components))
     reduced = reduced_parameters(fluid, t_si, p_si)
@@ -204,23 +238,31 @@ def co2_brine_phase_equilibrium(
     distance = math.inf
     best: tuple[str, float, _Layer, _Layer, float] | None = None
     for label, liquid in (("gas", False), ("oil", True)):
-        trial_distance, seed, trial_steps = _normalised_trial(
-            reduced, kij, z, is_ion, reference, liquid=liquid
-        )
-        iterations += trial_steps
-        distance = min(distance, trial_distance)
-        if trial_distance >= -_TOLERANCE:
-            continue
-        split = _solve_split(reduced, kij, z, is_ion, seed, liquid=liquid)
-        if split is None:
-            raise _unqualified(_MAX_SPLIT_STEPS, math.nan, _CHANGE_TOLERANCE)
-        beta, rich, aqueous, split_steps = split
-        iterations += split_steps
-        gibbs = _mixing_gibbs([rich, aqueous], [beta, 1.0 - beta])
-        # A trial inside `_GIBBS_TIE` of the incumbent is not better than it: the two roots are
-        # one fixed point, and the first trial - the gas one - keeps the label.
-        if best is None or gibbs < best[1] - _GIBBS_TIE * max(1.0, abs(best[1])):
-            best = (label, gibbs, rich, aqueous, beta)
+        for seed_index in seeds:
+            trial_distance, seed, trial_steps = _normalised_trial(
+                reduced,
+                kij,
+                z,
+                is_ion,
+                reference,
+                liquid=liquid,
+                seed_index=seed_index,
+                water=water,
+            )
+            iterations += trial_steps
+            distance = min(distance, trial_distance)
+            if trial_distance >= -_TOLERANCE:
+                continue
+            split = _solve_split(reduced, kij, z, is_ion, seed, liquid=liquid)
+            if split is None:
+                raise _unqualified(_MAX_SPLIT_STEPS, math.nan, _CHANGE_TOLERANCE)
+            beta, rich, aqueous, split_steps = split
+            iterations += split_steps
+            gibbs = _mixing_gibbs([rich, aqueous], [beta, 1.0 - beta])
+            # A trial inside `_GIBBS_TIE` of the incumbent is not better than it: the two roots
+            # are one fixed point, and the first trial - the gas one - keeps the label.
+            if best is None or gibbs < best[1] - _GIBBS_TIE * max(1.0, abs(best[1])):
+                best = (label, gibbs, rich, aqueous, beta)
 
     if best is None:
         accepted_root = "aqueous"
@@ -244,8 +286,11 @@ def co2_brine_phase_equilibrium(
 
     max_log_fugacity_residual = 0.0
     if len(layers) == 2:
-        if layers[0].x[co2] <= 0.5:
-            raise _unqualified(iterations, 0.5 - layers[0].x[co2], 0.5)
+        if not general_ionic_scope:
+            if co2 is None:
+                raise _unsupported(False, "it has no CO2")
+            if layers[0].x[co2] <= 0.5:
+                raise _unqualified(iterations, 0.5 - layers[0].x[co2], 0.5)
         for i in range(len(z)):
             if is_ion[i] or z[i] <= _FLOOR:
                 continue
@@ -276,14 +321,19 @@ def _normalised_trial(
     reference: _Layer,
     *,
     liquid: bool,
+    seed_index: int,
+    water: int,
 ) -> tuple[float, list[float], int]:
-    """The normalised tangent-plane trial on one root.
+    """The normalised tangent-plane trial on one root, from one solute's seed.
 
     ``w_i = z_i phi_i^reference / phi_i^trial`` for a molecular component and zero for an
     ion, which is the class's ``f_i^aqueous / (P phi_i^trial)`` with the ``P`` cancelled.
     ``x_i`` is ``max(FLOOR, w_i / sum w)`` and the distance is ``-ln(sum w)``.
     """
-    x = [_FLOOR if is_ion[i] else (0.9999 if i == 0 else 0.0001) for i in range(len(z))]
+    x = [
+        _FLOOR if is_ion[i] else (0.9999 if i == seed_index else (0.0001 if i == water else _FLOOR))
+        for i in range(len(z))
+    ]
     distance = 0.0
     change = 0.0
     for step in range(1, _MAX_TRIAL_STEPS + 1):
@@ -370,12 +420,17 @@ def _solve_split(
     return None
 
 
-def _unsupported(why: str) -> InvalidInputError:
+def _unsupported(general_ionic_scope: bool, why: str) -> InvalidInputError:
     """The refusal a feed outside the class's scope gets."""
+    scope = (
+        "the general water-rich ionic scope, which is water, ions and at least one "
+        "molecular solute with water in excess"
+        if general_ionic_scope
+        else "the CO2/brine scope, which is CO2, water and ions alone with water in excess"
+    )
     return InvalidInputError(
         "components",
-        "the feed is outside `CO2BrinePhaseEquilibrium`'s scope, which is CO2, water and "
-        f"ions alone with water in excess: {why}",
+        f"the feed is outside `CO2BrinePhaseEquilibrium`'s {scope}: {why}",
     )
 
 

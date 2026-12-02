@@ -3083,6 +3083,43 @@ class InterfacePropertiesResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class IonicAqueousPhaseEquilibriumResult(_HasWarnings):
+    """Result of ``eos.ionic_aqueous_phase_equilibrium``."""
+
+    CALC_ID: ClassVar[str] = "eos.ionic_aqueous_phase_equilibrium"
+
+    #: how many phases the feed settles into: one aqueous phase, or that and a solute-rich one.
+    phase_count: int
+
+    #: which root the first phase was solved on, as the class labels it: `gas` or `oil` where a trial found the feed unstable, and `aqueous` where none did. **The second phase, where there is one, is the aqueous phase.**
+    accepted_root: str
+
+    #: the mole fraction of the feed in each phase, summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: the composition of each phase, each row summing to one. An ion is at `1e-50` outside the aqueous phase, which is the class's own floor rather than a computed amount.
+    x: tuple[tuple[float, ...], ...]
+
+    #: `ln phi_i` in each phase: the cubic's, the electrolyte's and the association's, summed.
+    ln_phi: tuple[tuple[float, ...], ...]
+
+    #: the least of the trials' tangent-plane distances over every root and seed. Negative means the single-aqueous feed lies inside the tangent plane and is unstable.
+    minimum_trial_distance: float
+
+    #: composition steps taken, summed over every trial and, where a root was unstable, its split.
+    iterations: int
+
+    #: the worst `|z_i - sum_k beta_k x_ik|` over the components, which the acceptance check holds to `1e-10`.
+    max_material_balance_residual: float
+
+    #: the worst `|ln(f_i^rich / f_i^aqueous)|` over the molecular components, which the acceptance check holds to `1e-8`. An ion carries no ratio, because it is in one phase.
+    max_log_fugacity_residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class KatzFiroozabadiBipResult(_HasWarnings):
     """Result of ``eos.katz_firoozabadi_bip``."""
 
@@ -3547,6 +3584,31 @@ class PhFlashResult(_HasWarnings):
     iterations: int
 
     #: `|H(T) - H_target| / |H_target|` at the answer. **Absolute**, not signed: the solver brackets the root rather than iterating towards it from one side, so the sign of the last residual says which side the bracket closed on and nothing about the answer.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PhFlashSingleCompResult(_HasWarnings):
+    """Result of ``eos.ph_flash_single_comp``."""
+
+    CALC_ID: ClassVar[str] = "eos.ph_flash_single_comp"
+
+    #: the saturation temperature where the enthalpy is inside the two saturated enthalpies, and the general inversion's answer outside them.
+    temperature: Q
+
+    #: the lever-rule fraction on the saturation branch; absent for a single-phase answer.
+    vapour_fraction: float | None
+
+    #: which state the feed is in at the answer.
+    phase: Phase
+
+    #: general-inversion iterations; zero on the saturation branch.
+    iterations: int
+
+    #: the general inversion's relative enthalpy residual; zero on the saturation branch.
     residual: float
 
     #: Caveats.
@@ -4252,6 +4314,31 @@ class PsFlashResult(_HasWarnings):
 
     #: `|S(T) - S_target|` at the answer, in the property's own unit
     residual: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PsFlashSingleCompResult(_HasWarnings):
+    """Result of ``eos.ps_flash_single_comp``."""
+
+    CALC_ID: ClassVar[str] = "eos.ps_flash_single_comp"
+
+    #: the saturation temperature where the entropy is inside the two saturated entropies, and the general inversion's answer outside them.
+    temperature: Q
+
+    #: the lever-rule fraction on the saturation branch; absent for a single-phase answer.
+    vapour_fraction: float | None
+
+    #: which state the feed is in at the answer.
+    phase: Phase
+
+    #: general-inversion iterations; zero on the saturation branch.
+    iterations: int
+
+    #: the general inversion's residual; zero on the saturation branch.
+    residual: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -5016,6 +5103,34 @@ class SchwartzentruberAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SeawaterPhFlashResult(_HasWarnings):
+    """Result of ``eos.seawater_ph_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.seawater_ph_flash"
+
+    #: the temperature that satisfies the enthalpy.
+    temperature: Q
+
+    #: the enthalpy at the answer; it agrees with the target to the residual.
+    enthalpy: Q
+
+    #: `aqueous` or `gas`, the class's region label; inside the envelope it is `aqueous`.
+    phase: str
+
+    #: the salinity the state was evaluated at, kg/kg solution.
+    salinity: float
+
+    #: bracketed-Newton steps taken.
+    iterations: int
+
+    #: `|h(T) - H| / max(|H|, 1)` at the answer. The class's own residual is in J/mol; this model reports it relative, as the other flashes do.
+    residual: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
