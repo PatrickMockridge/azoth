@@ -8,6 +8,7 @@ import pytest
 
 import _helpers as h
 from azoth import _models_gen
+from azoth.core.errors import InvalidInputError
 from azoth.eos import electrolyte_phase_boundary_pressure
 
 MODEL_ID = "eos.electrolyte_phase_boundary_pressure"
@@ -51,3 +52,13 @@ def test_spec_case(case: dict[str, Any]) -> None:
     assert abs(float(result.aqueous_charge_molality.to("mol/kg").magnitude)) <= 1.0e-8
     assert result.max_ion_mole_fraction_outside_aqueous <= 1.0e-30
     assert result.max_log_fugacity_residual <= 1.0e-5
+
+
+def test_an_unbracketed_or_reversed_bracket_is_refused() -> None:
+    inputs = dict(CASES[0]["inputs"])
+    # Both bounds above the 386.035 bara boundary: the gas is absent at both ends.
+    # The reversed pair is the class's own constructor refusal.
+    for lower, upper in ((390.0e5, 395.0e5), (400.0e5, 200.0e5)):
+        refused = dict(inputs, lower_pressure=lower, upper_pressure=upper)
+        with pytest.raises(InvalidInputError):
+            electrolyte_phase_boundary_pressure(**h.model_kwargs(SPEC, refused))

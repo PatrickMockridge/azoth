@@ -1,5 +1,6 @@
 //! Spec-driven tests for the `eos.electrolyte_phase_boundary_pressure` model.
 
+use azoth_core::AzothError;
 use azoth_core::spec::TestCase;
 use azoth_core::units::{kelvins, pascals};
 use azoth_eos::electrolyte_phase_boundary_pressure::{
@@ -123,4 +124,35 @@ fn every_case_in_the_spec() {
         );
         common::assert_consistent(&result, context);
     }
+}
+
+#[test]
+fn the_class_refuses_an_unbracketed_or_reversed_bracket() {
+    let components = ["methane", "n-heptane", "water", "Na+", "Cl-"];
+    let moles = [5.0, 2.0, 55.508, 1.0, 1.0];
+    let run = |lower_bara: f64, upper_bara: f64| {
+        electrolyte_phase_boundary_pressure(
+            &components,
+            &moles,
+            kelvins(313.15),
+            BoundaryPhase::Gas,
+            pascals(lower_bara * 1.0e5),
+            pascals(upper_bara * 1.0e5),
+            pascals(25_000.0),
+            20,
+        )
+    };
+
+    // Both bounds above the 386.035 bara boundary: the gas is absent at both ends.
+    let unbracketed = run(390.0, 395.0);
+    assert!(
+        matches!(unbracketed, Err(AzothError::InvalidInput { .. })),
+        "an unbracketed pair must refuse, got {unbracketed:?}"
+    );
+    // The class's constructor refuses bounds that are not ordered.
+    let reversed = run(400.0, 200.0);
+    assert!(
+        matches!(reversed, Err(AzothError::InvalidInput { .. })),
+        "a reversed bracket must refuse, got {reversed:?}"
+    );
 }
