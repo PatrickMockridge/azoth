@@ -13,7 +13,7 @@ import math
 from azoth import _models_gen
 from azoth.core.errors import InvalidInputError, SolverNotConvergedError
 from azoth.core.range import apply_checks, checks_for
-from azoth.core.result import SeawaterPhFlashResult
+from azoth.core.result import SeawaterPhaseResult, SeawaterPhFlashResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos.reference.seawater_phase import seawater_phase
@@ -61,7 +61,7 @@ def seawater_ph_flash(P: Q, H: Q, salinity: float | None = None) -> SeawaterPhFl
             "the specified seawater enthalpy must be finite; the class refuses a non-finite target",
         )
 
-    def state_at(t: float):
+    def state_at(t: float) -> SeawaterPhaseResult:
         return seawater_phase(from_si(t, "K"), from_si(values["P"], "Pa"), salinity_value)
 
     low_state = state_at(_LOW_TEMPERATURE)
