@@ -603,7 +603,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         calc_id: "eos.bubble_pressure_der",
         name: "Bubble-point pressure, derivative",
         spec_path: "specs/models/eos/bubble_pressure_der.toml",
-        spec_sha256: "ce47afe196d42350d16d2bf35a353e51502cb4260b2d80c14e59efc6bb9c90ef",
+        spec_sha256: "73c293abc48451756562ecaaed388720c9880ca1d39b9565097ac5a628d20bbd",
         python_path: "python/src/azoth/eos/reference/bubble_pressure_der.py",
         python_sha256: "34474e83918eca1d276ccb61dd40fc4a49594904a812def742785b6187ef0923",
         rust_path: "crates/azoth-eos/src/bubble_pressure_der.rs",
