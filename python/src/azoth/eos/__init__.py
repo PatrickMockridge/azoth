@@ -77,6 +77,9 @@ from azoth.core.result import (
     AntoineVaporPressureResult,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneSolidCalibrationResult,
+    AsphalteneSolidModelResult,
+    AsphalteneSolidOnsetResult,
     BariteCelestiteSolidSolutionResult,
     BeggsBrillSegmentResult,
     BnsCharacterizationResult,
@@ -381,6 +384,9 @@ __all__ = [
     "ammonia_phase",
     "antoine_vapor_pressure",
     "argon_solid_phase",
+    "asphaltene_solid_calibration",
+    "asphaltene_solid_model",
+    "asphaltene_solid_onset",
     "available_components",
     "bns_characterization",
     "bns_lbc_viscosity",
@@ -799,6 +805,9 @@ _SEAWATER_PROPERTIES = "eos.seawater_properties"
 _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SILICA_DISSOLUTION_CONSTANT = "eos.silica_dissolution_constant"
 _SILICA_SCALE_SATURATION = "eos.silica_scale_saturation"
+_ASPHALTENE_SOLID_CALIBRATION = "eos.asphaltene_solid_calibration"
+_ASPHALTENE_SOLID_MODEL = "eos.asphaltene_solid_model"
+_ASPHALTENE_SOLID_ONSET = "eos.asphaltene_solid_onset"
 _NAPHTENATE_MODEL_FITTING = "eos.naphthenate_model_fitting"
 _NAPHTENATE_PRECIPITATION_MODEL = "eos.naphthenate_precipitation_model"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
@@ -7725,4 +7734,114 @@ def naphthenate_model_fitting(
         onset_observations=onset_observations,
         parameters=parameters,
         max_iterations=max_iterations,
+    )
+
+
+def asphaltene_solid_calibration(
+    components: Sequence[Mapping[str, Any]],
+    eos: str,
+    reference_temperature: Q,
+    reference_pressure: Q,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    lower_onset_pressure: Q | None = None,
+    second_temperature: Q | None = None,
+    second_onset_pressure: Q | None = None,
+    fit_components: Sequence[Mapping[str, Any]] | None = None,
+    fit_temperature: Q | None = None,
+    fit_measured_onset_pressure: Q | None = None,
+    fit_maximum_pressure: Q | None = None,
+    fit_minimum_pressure: Q | None = None,
+) -> AsphalteneSolidCalibrationResult:
+    """The calibration stages of NeqSim's solid asphaltene model.
+
+    The anchor at a measured upper onset, the lower onset's solid-volume fit, a second
+    temperature's enthalpy fit, and the golden-section fit of the interaction exponent
+    on a blend's measured onset. See
+    :func:`azoth.eos.reference.asphaltene_solid_calibration`.
+    """
+    return resolve(_ASPHALTENE_SOLID_CALIBRATION)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        reference_temperature=reference_temperature,
+        reference_pressure=reference_pressure,
+        asphaltene_component=asphaltene_component,
+        kij_exponent=kij_exponent,
+        lower_onset_pressure=lower_onset_pressure,
+        second_temperature=second_temperature,
+        second_onset_pressure=second_onset_pressure,
+        fit_components=fit_components,
+        fit_temperature=fit_temperature,
+        fit_measured_onset_pressure=fit_measured_onset_pressure,
+        fit_maximum_pressure=fit_maximum_pressure,
+        fit_minimum_pressure=fit_minimum_pressure,
+    )
+
+
+def asphaltene_solid_model(
+    components: Sequence[Mapping[str, Any]],
+    eos: str,
+    solid_molar_volume: float,
+    ln_reference_fugacity: float,
+    reference_temperature: Q,
+    reference_pressure: Q,
+    temperature: Q,
+    pressure: Q,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    solid_enthalpy: Q | None = None,
+) -> AsphalteneSolidModelResult:
+    """The solid asphaltene model at a state: its fugacities, supersaturation and
+    precipitated fraction.
+
+    See :func:`azoth.eos.reference.asphaltene_solid_model`.
+    """
+    return resolve(_ASPHALTENE_SOLID_MODEL)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        solid_molar_volume=solid_molar_volume,
+        ln_reference_fugacity=ln_reference_fugacity,
+        reference_temperature=reference_temperature,
+        reference_pressure=reference_pressure,
+        temperature=temperature,
+        pressure=pressure,
+        asphaltene_component=asphaltene_component,
+        kij_exponent=kij_exponent,
+        solid_enthalpy=solid_enthalpy,
+    )
+
+
+def asphaltene_solid_onset(
+    components: Sequence[Mapping[str, Any]],
+    eos: str,
+    solid_molar_volume: float,
+    ln_reference_fugacity: float,
+    reference_temperature: Q,
+    reference_pressure: Q,
+    temperature: Q,
+    maximum_pressure: Q,
+    minimum_pressure: Q,
+    pressure_step: Q,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    solid_enthalpy: Q | None = None,
+) -> AsphalteneSolidOnsetResult:
+    """The upper and lower asphaltene onset pressures by a downward scan.
+
+    See :func:`azoth.eos.reference.asphaltene_solid_onset`.
+    """
+    return resolve(_ASPHALTENE_SOLID_ONSET)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        solid_molar_volume=solid_molar_volume,
+        ln_reference_fugacity=ln_reference_fugacity,
+        reference_temperature=reference_temperature,
+        reference_pressure=reference_pressure,
+        temperature=temperature,
+        maximum_pressure=maximum_pressure,
+        minimum_pressure=minimum_pressure,
+        pressure_step=pressure_step,
+        asphaltene_component=asphaltene_component,
+        kij_exponent=kij_exponent,
+        solid_enthalpy=solid_enthalpy,
     )

@@ -40,6 +40,7 @@ from azoth.core.bridge_support import _association_spec as _association_spec
 from azoth.core.bridge_support import _si as _si
 from azoth.core.bridge_support import _warnings as _warnings
 from azoth.core.result import (
+    AsphalteneSolidCalibrationResult,
     FailureMode,
     GeUniquacPhaseResult,
     HydrogenPhaseResult,
@@ -503,5 +504,82 @@ def trapped_liquid_fire_rupture(
         ),
         standards_applied=tuple(result.standards_applied),
         recommendations=tuple(result.recommendations),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_solid_calibration(
+    components: Sequence[Mapping[str, Any]],
+    eos: str,
+    reference_temperature: Q,
+    reference_pressure: Q,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    lower_onset_pressure: Q | None = None,
+    second_temperature: Q | None = None,
+    second_onset_pressure: Q | None = None,
+    fit_components: Sequence[Mapping[str, Any]] | None = None,
+    fit_temperature: Q | None = None,
+    fit_measured_onset_pressure: Q | None = None,
+    fit_maximum_pressure: Q | None = None,
+    fit_minimum_pressure: Q | None = None,
+) -> AsphalteneSolidCalibrationResult:
+    """``eos.asphaltene_solid_calibration``, computed in Rust.
+
+    Hand-written because the optional `fit_components` record list is a shape the
+    bridge generator cannot derive; the rows cross as their SI mappings.
+    """
+    from azoth.core.units import input_records_to_si
+
+    spec = _models_gen.model("eos.asphaltene_solid_calibration")
+    component_rows = input_records_to_si(spec, "components", list(components))
+    fit_rows = (
+        None
+        if fit_components is None
+        else input_records_to_si(spec, "fit_components", list(fit_components))
+    )
+    result = _core.asphaltene_solid_calibration(
+        component_rows,
+        eos,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        input_to_si(spec, "reference_pressure", reference_pressure),
+        asphaltene_component,
+        kij_exponent,
+        None
+        if lower_onset_pressure is None
+        else input_to_si(spec, "lower_onset_pressure", lower_onset_pressure),
+        None
+        if second_temperature is None
+        else input_to_si(spec, "second_temperature", second_temperature),
+        None
+        if second_onset_pressure is None
+        else input_to_si(spec, "second_onset_pressure", second_onset_pressure),
+        fit_rows,
+        None if fit_temperature is None else input_to_si(spec, "fit_temperature", fit_temperature),
+        None
+        if fit_measured_onset_pressure is None
+        else input_to_si(spec, "fit_measured_onset_pressure", fit_measured_onset_pressure),
+        None
+        if fit_maximum_pressure is None
+        else input_to_si(spec, "fit_maximum_pressure", fit_maximum_pressure),
+        None
+        if fit_minimum_pressure is None
+        else input_to_si(spec, "fit_minimum_pressure", fit_minimum_pressure),
+    )
+    return AsphalteneSolidCalibrationResult(
+        solid_molar_volume=from_si(
+            result.solid_molar_volume.magnitude_si, result.solid_molar_volume.unit
+        ),
+        solid_enthalpy=from_si(result.solid_enthalpy.magnitude_si, result.solid_enthalpy.unit),
+        ln_reference_fugacity=result.ln_reference_fugacity,
+        reference_temperature=from_si(
+            result.reference_temperature.magnitude_si, result.reference_temperature.unit
+        ),
+        reference_pressure=from_si(
+            result.reference_pressure.magnitude_si, result.reference_pressure.unit
+        ),
+        kij_exponent=result.kij_exponent,
+        interaction_parameters=tuple(result.interaction_parameters),
+        asphaltene_component=result.asphaltene_component,
         warnings=_warnings(result.warnings),
     )

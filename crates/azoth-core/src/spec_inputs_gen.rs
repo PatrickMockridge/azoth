@@ -35,6 +35,9 @@
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_solid_calibration.toml
+//!   - specs/models/eos/asphaltene_solid_model.toml
+//!   - specs/models/eos/asphaltene_solid_onset.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
 //!   - specs/models/eos/bns_characterization.toml
@@ -993,6 +996,130 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.aqueous_viscosity", "z", "dimensionless"),
     ("eos.argon_solid_phase", "T", "thermodynamic_temperature"),
     ("eos.argon_solid_phase", "P", "pressure"),
+    (
+        "eos.asphaltene_solid_calibration",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "reference_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "lower_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "second_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "second_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_measured_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_maximum_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_minimum_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "solid_molar_volume",
+        "molar_volume",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "solid_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "ln_reference_fugacity",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "reference_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.asphaltene_solid_model", "pressure", "pressure"),
+    (
+        "eos.asphaltene_solid_onset",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "solid_molar_volume",
+        "molar_volume",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "solid_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "ln_reference_fugacity",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "reference_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.asphaltene_solid_onset", "maximum_pressure", "pressure"),
+    ("eos.asphaltene_solid_onset", "minimum_pressure", "pressure"),
+    ("eos.asphaltene_solid_onset", "pressure_step", "pressure"),
     (
         "eos.barite_celestite_solid_solution",
         "margules",

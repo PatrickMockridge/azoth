@@ -8752,3 +8752,105 @@ impl CalcResult for NaphthenateModelFittingResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.asphaltene_solid_calibration`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneSolidCalibrationResult {
+    /// The solid molar volume, m3/mol.
+    pub solid_molar_volume: f64,
+    /// The effective solid enthalpy, J/mol.
+    pub solid_enthalpy: f64,
+    /// The asphaltene's reference fugacity, `ln(bar)`.
+    pub ln_reference_fugacity: f64,
+    /// The reference temperature, K.
+    pub reference_temperature: f64,
+    /// The reference pressure, Pa.
+    pub reference_pressure: f64,
+    /// The interaction exponent.
+    pub kij_exponent: f64,
+    /// The size-asymmetry interaction parameter of each row.
+    pub interaction_parameters: Vec<f64>,
+    /// The asphaltene component's name.
+    pub asphaltene_component: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneSolidCalibrationResult {
+    const CALC_ID: &'static str = "eos.asphaltene_solid_calibration";
+    const FIELDS: &'static [&'static str] = &[
+        "solid_molar_volume",
+        "solid_enthalpy",
+        "ln_reference_fugacity",
+        "reference_temperature",
+        "reference_pressure",
+        "kij_exponent",
+        "interaction_parameters",
+        "asphaltene_component",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.asphaltene_solid_model`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneSolidModelResult {
+    /// The asphaltene's fugacity in the fluid, `ln(bar)`.
+    pub ln_asphaltene_fugacity: f64,
+    /// The solid's fugacity, `ln(bar)`.
+    pub ln_solid_fugacity: f64,
+    /// `ln(f_L / f_s)`; positive means the asphaltene precipitates.
+    pub supersaturation: f64,
+    /// The precipitated fraction of the asphaltene.
+    pub precipitated_fraction: f64,
+    /// Whether a flashed phase is more than half asphaltene by mass.
+    pub asphaltene_liquid_split: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneSolidModelResult {
+    const CALC_ID: &'static str = "eos.asphaltene_solid_model";
+    const FIELDS: &'static [&'static str] = &[
+        "ln_asphaltene_fugacity",
+        "ln_solid_fugacity",
+        "supersaturation",
+        "precipitated_fraction",
+        "asphaltene_liquid_split",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.asphaltene_solid_onset`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneSolidOnsetResult {
+    /// The upper onset pressure, Pa, absent when no crossing is found.
+    pub upper_onset_pressure: Option<f64>,
+    /// The lower onset pressure, Pa, absent when no crossing is found.
+    pub lower_onset_pressure: Option<f64>,
+    /// Whether the maximum pressure is itself supersaturated.
+    pub unstable_at_maximum_pressure: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneSolidOnsetResult {
+    const CALC_ID: &'static str = "eos.asphaltene_solid_onset";
+    const FIELDS: &'static [&'static str] = &[
+        "upper_onset_pressure",
+        "lower_onset_pressure",
+        "unstable_at_maximum_pressure",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

@@ -1,0 +1,193 @@
+id = "eos.asphaltene_solid_calibration"
+name = "Calibration of the solid asphaltene model from measured onsets"
+kind = "procedure"
+assumptions = [
+    "**the class's calibration stages in order**: the anchor takes the asphaltene's fluid fugacity at `(T*, P*)`; the lower onset fits the solid molar volume; a second temperature fits the enthalpy; neither refinement runs without the anchor.",
+    "**the exponent fit is golden section over `[0.3, 3.5]`**, 25 iterations or a 0.01 bracket, its objective an onset error with `max(1 bar, (max-min)/60)` scans and the class's `1e3`-bar penalties.",
+    "**each trial exponent replays the calibration**: the anchor, the lower onset and the second temperature are re-derived, so the fit is over the whole calibrated model, not the anchor alone.",
+    "**the solid volume default is `M/rho`** with the asphaltene row's normal liquid density inside `[900, 1400]` kg/m3, else 1150; a base row's density comes from the databank.",
+    "**the interaction parameter is invariant to the pressure unit**: `Tc/Pc` enters a cube root, so K/bar and K/Pa scale out of the ratio.",
+]
+references = [
+    "Nghiem, L. X.; Coombe, D. A. (1997). \"Modeling asphaltene precipitation during primary depletion.\" SPE Journal 2(2), 170-176.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/AsphalteneSolidModel.java` is the port source.",
+    "`validation/neqsim/captures/flow_assurance_solids_probe.tsv` - the anchor at 363.15 K and 250 bara, the lower onset at 80 bara, the second temperature at 393.15 K and 220 bara, and the exponent fit on the 0.2 blend.",
+]
+[source]
+standard = "NeqSim master `AsphalteneSolidModel`"
+edition = "Its `calibrate`, `calibrateLowerOnset`, `calibrateTemperature`, `setKijExponent`'s relcalibration and `fitKijExponent`."
+
+[source.neqsim]
+class = "AsphalteneSolidModel"
+members = [
+    "AsphalteneSolidModel.calibrate",
+    "AsphalteneSolidModel.calibrateLowerOnset",
+    "AsphalteneSolidModel.calibrateTemperature",
+    "AsphalteneSolidModel.fitKijExponent",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "golden_section_onset_fit"
+initialisation = "asphaltene_density_volume"
+convergence = "absolute"
+tolerance = 0.01
+max_iterations = 25
+[inputs]
+[inputs.components]
+type = "record_list"
+row_type = "AsphalteneComponent"
+description = "the reference fluid's components, one record each; a base row names a databank substance and a pseudo row states its own constants.\n"
+[inputs.components.fields.name]
+type = "string"
+description = "the component's name; `asphalten` in it marks the asphaltene row.\n"
+[inputs.components.fields.pseudo_component]
+type = "boolean"
+description = "whether the row states its own constants rather than reading the databank.\n"
+[inputs.components.fields.moles]
+unit = "mol"
+description = "the component's mole amount.\n"
+[inputs.components.fields.molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the pseudo row's molar mass; a base row reads the databank's.\n"
+[inputs.components.fields.critical_temperature]
+unit = "K"
+optional = true
+description = "the pseudo row's critical temperature.\n"
+[inputs.components.fields.critical_pressure]
+unit = "Pa"
+optional = true
+description = "the pseudo row's critical pressure.\n"
+[inputs.components.fields.acentric_factor]
+unit = "dimensionless"
+optional = true
+description = "the pseudo row's acentric factor.\n"
+[inputs.components.fields.attractive_m]
+unit = "dimensionless"
+optional = true
+description = "the pseudo row's fitted Soave `m`, read only under SRK; absent takes the acentric factor's.\n"
+[inputs.components.fields.normal_liquid_density]
+unit = "kg/m**3"
+optional = true
+description = "the row's normal liquid density; the asphaltene's sets the default solid molar volume.\n"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under.\n"
+[inputs.asphaltene_component]
+type = "string"
+optional = true
+description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`.\n"
+[inputs.kij_exponent]
+unit = "dimensionless"
+optional = true
+description = "the size-asymmetry exponent; absent is 1.0.\n"
+[inputs.reference_temperature]
+unit = "K"
+description = "the anchor temperature, the measured upper onset's.\n"
+[inputs.reference_pressure]
+unit = "Pa"
+description = "the measured upper onset pressure.\n"
+[inputs.lower_onset_pressure]
+unit = "Pa"
+optional = true
+description = "a measured lower onset below the bubble point, which fits the solid molar volume; absent leaves the default.\n"
+[inputs.second_temperature]
+unit = "K"
+optional = true
+description = "a second temperature, with its onset, which fits the solid enthalpy.\n"
+[inputs.second_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the measured onset at the second temperature.\n"
+[inputs.fit_components]
+type = "record_list"
+row_type = "AsphalteneComponent"
+optional = true
+description = "a second fluid, a blend or gas-injected oil, whose measured onset fits the interaction exponent; absent skips the fit.\n"
+[inputs.fit_components.fields.name]
+type = "string"
+description = "the component's name; `asphalten` in it marks the asphaltene row.\n"
+[inputs.fit_components.fields.pseudo_component]
+type = "boolean"
+description = "whether the row states its own constants rather than reading the databank.\n"
+[inputs.fit_components.fields.moles]
+unit = "mol"
+description = "the component's mole amount.\n"
+[inputs.fit_components.fields.molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the pseudo row's molar mass; a base row reads the databank's.\n"
+[inputs.fit_components.fields.critical_temperature]
+unit = "K"
+optional = true
+description = "the pseudo row's critical temperature.\n"
+[inputs.fit_components.fields.critical_pressure]
+unit = "Pa"
+optional = true
+description = "the pseudo row's critical pressure.\n"
+[inputs.fit_components.fields.acentric_factor]
+unit = "dimensionless"
+optional = true
+description = "the pseudo row's acentric factor.\n"
+[inputs.fit_components.fields.attractive_m]
+unit = "dimensionless"
+optional = true
+description = "the pseudo row's fitted Soave `m`, read only under SRK; absent takes the acentric factor's.\n"
+[inputs.fit_components.fields.normal_liquid_density]
+unit = "kg/m**3"
+optional = true
+description = "the row's normal liquid density; the asphaltene's sets the default solid molar volume.\n"
+[inputs.fit_temperature]
+unit = "K"
+optional = true
+description = "the fit fluid's onset temperature.\n"
+[inputs.fit_measured_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the fit fluid's measured upper onset.\n"
+[inputs.fit_maximum_pressure]
+unit = "Pa"
+optional = true
+description = "the top of the fit's onset search.\n"
+[inputs.fit_minimum_pressure]
+unit = "Pa"
+optional = true
+description = "the bottom of the fit's onset search.\n"
+[outputs]
+[outputs.solid_molar_volume]
+unit = "m**3/mol"
+description = "the calibrated solid molar volume.\n"
+[outputs.solid_enthalpy]
+unit = "J/mol"
+description = "the effective solid enthalpy, zero without a second temperature.\n"
+[outputs.ln_reference_fugacity]
+unit = "dimensionless"
+description = "the asphaltene's fugacity at the anchor, `ln(bar)`.\n"
+[outputs.reference_temperature]
+unit = "K"
+description = "the anchor temperature.\n"
+[outputs.reference_pressure]
+unit = "Pa"
+description = "the anchor pressure.\n"
+[outputs.kij_exponent]
+unit = "dimensionless"
+description = "the interaction exponent, fitted where the blend was given.\n"
+[outputs.interaction_parameters]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the size-asymmetry parameter of each row; water's is computed but the class does not install it.\n"
+[outputs.asphaltene_component]
+type = "string"
+description = "the asphaltene row's name.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AsphalteneSolidModel's calibration getters"
+
+[implementations]
+python = "azoth.eos.asphaltene_solid_calibration"
+rust = "azoth_eos::asphaltene_solid_calibration"

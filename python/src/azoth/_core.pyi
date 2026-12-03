@@ -392,6 +392,19 @@ class WaxFractionRow(TypedDict):
     triple_point_temperature: float | None
     heat_of_fusion: float | None
 
+class AsphalteneComponent(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    name: str
+    pseudo_component: bool
+    moles: float
+    molar_mass: float | None
+    critical_temperature: float | None
+    critical_pressure: float | None
+    acentric_factor: float | None
+    attractive_m: float | None
+    normal_liquid_density: float | None
+
 class BrineAnalysis(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -3229,6 +3242,34 @@ class ArgonSolidPhaseResult:
     cv: Qty
     cp: Qty
     g: Qty
+    warnings: list[Warning]
+
+@final
+class AsphalteneSolidCalibrationResult:
+    solid_molar_volume: Qty
+    solid_enthalpy: Qty
+    ln_reference_fugacity: float
+    reference_temperature: Qty
+    reference_pressure: Qty
+    kij_exponent: float
+    interaction_parameters: list[float]
+    asphaltene_component: str
+    warnings: list[Warning]
+
+@final
+class AsphalteneSolidModelResult:
+    ln_asphaltene_fugacity: float
+    ln_solid_fugacity: float
+    supersaturation: float
+    precipitated_fraction: float
+    asphaltene_liquid_split: bool
+    warnings: list[Warning]
+
+@final
+class AsphalteneSolidOnsetResult:
+    upper_onset_pressure: Qty | None
+    lower_onset_pressure: Qty | None
+    unstable_at_maximum_pressure: bool
     warnings: list[Warning]
 
 @final
@@ -8813,6 +8854,50 @@ def aqueous_viscosity(
     alpha_params: list[list[float]] | None = None,
 ) -> AqueousViscosityResult: ...
 def argon_solid_phase(T: float, P: float) -> ArgonSolidPhaseResult: ...
+def asphaltene_solid_calibration(
+    components: list[AsphalteneComponent],
+    eos: str,
+    reference_temperature: float,
+    reference_pressure: float,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    lower_onset_pressure: float | None = None,
+    second_temperature: float | None = None,
+    second_onset_pressure: float | None = None,
+    fit_components: list[AsphalteneComponent] | None = None,
+    fit_temperature: float | None = None,
+    fit_measured_onset_pressure: float | None = None,
+    fit_maximum_pressure: float | None = None,
+    fit_minimum_pressure: float | None = None,
+) -> AsphalteneSolidCalibrationResult: ...
+def asphaltene_solid_model(
+    components: list[AsphalteneComponent],
+    eos: str,
+    solid_molar_volume: float,
+    ln_reference_fugacity: float,
+    reference_temperature: float,
+    reference_pressure: float,
+    temperature: float,
+    pressure: float,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    solid_enthalpy: float | None = None,
+) -> AsphalteneSolidModelResult: ...
+def asphaltene_solid_onset(
+    components: list[AsphalteneComponent],
+    eos: str,
+    solid_molar_volume: float,
+    ln_reference_fugacity: float,
+    reference_temperature: float,
+    reference_pressure: float,
+    temperature: float,
+    maximum_pressure: float,
+    minimum_pressure: float,
+    pressure_step: float,
+    asphaltene_component: str | None = None,
+    kij_exponent: float | None = None,
+    solid_enthalpy: float | None = None,
+) -> AsphalteneSolidOnsetResult: ...
 def barite_celestite_solid_solution(
     margules: float,
     a_ba: float,

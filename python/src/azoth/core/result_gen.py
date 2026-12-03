@@ -1036,6 +1036,84 @@ class ArgonSolidPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneSolidCalibrationResult(_HasWarnings):
+    """Result of ``eos.asphaltene_solid_calibration``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_solid_calibration"
+
+    #: the calibrated solid molar volume.
+    solid_molar_volume: Q
+
+    #: the effective solid enthalpy, zero without a second temperature.
+    solid_enthalpy: Q
+
+    #: the asphaltene's fugacity at the anchor, `ln(bar)`.
+    ln_reference_fugacity: float
+
+    #: the anchor temperature.
+    reference_temperature: Q
+
+    #: the anchor pressure.
+    reference_pressure: Q
+
+    #: the interaction exponent, fitted where the blend was given.
+    kij_exponent: float
+
+    #: the size-asymmetry parameter of each row; water's is computed but the class does not install it.
+    interaction_parameters: tuple[float, ...]
+
+    #: the asphaltene row's name.
+    asphaltene_component: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneSolidModelResult(_HasWarnings):
+    """Result of ``eos.asphaltene_solid_model``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_solid_model"
+
+    #: the asphaltene's fugacity in the flashed fluid, `ln(bar)`.
+    ln_asphaltene_fugacity: float
+
+    #: the pure solid's fugacity, `ln(bar)`.
+    ln_solid_fugacity: float
+
+    #: `ln(f_L / f_s)`; positive means the asphaltene precipitates.
+    supersaturation: float
+
+    #: the fraction of the asphaltene that precipitates as solid.
+    precipitated_fraction: float
+
+    #: whether a flashed phase is more than half asphaltene by mass.
+    asphaltene_liquid_split: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneSolidOnsetResult(_HasWarnings):
+    """Result of ``eos.asphaltene_solid_onset``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_solid_onset"
+
+    #: the upper onset, absent when no crossing is found.
+    upper_onset_pressure: Q | None
+
+    #: the lower onset, absent when no crossing is found.
+    lower_onset_pressure: Q | None
+
+    #: whether the maximum pressure is itself supersaturated.
+    unstable_at_maximum_pressure: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class BariteCelestiteSolidSolutionResult(_HasWarnings):
     """Result of ``eos.barite_celestite_solid_solution``."""
 

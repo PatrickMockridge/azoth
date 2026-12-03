@@ -207,6 +207,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "has_unit_cost",
         "has_cost",
         "contributing",
+        # The asphaltene solid model's two flags. `python/tests/models/test_model_cases.py`
+        # compares every expected key of a case, boolean or not, with the model's answer.
+        "asphaltene_liquid_split",
+        "unstable_at_maximum_pressure",
         # The optimizer's flags, asserted by its own test and by the case ids.
         "unique_optimum",
         "is_minimum_api_binding",

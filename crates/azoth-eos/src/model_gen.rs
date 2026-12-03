@@ -7,6 +7,9 @@
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_solid_calibration.toml
+//!   - specs/models/eos/asphaltene_solid_model.toml
+//!   - specs/models/eos/asphaltene_solid_onset.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/models/eos/bns_characterization.toml
 //!   - specs/models/eos/bns_lbc_viscosity.toml
@@ -1006,6 +1009,2612 @@ pub static ARGON_SOLID_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&ARGON_SOLID_PHASE_ALGORITHM),
     checks: ARGON_SOLID_PHASE_CHECKS,
     cases: ARGON_SOLID_PHASE_CASES,
+};
+
+static ASPHALTENE_SOLID_CALIBRATION_CHECKS: &[SpecCheck] = &[];
+
+static ASPHALTENE_SOLID_CALIBRATION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_anchor",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("solid_enthalpy", 0.0),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("kij_exponent", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("asphaltene_component", "Asphaltene_PC")],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_lower_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("lower_onset_pressure", 8000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0005007114126933261),
+            ("solid_enthalpy", 0.0),
+            ("ln_reference_fugacity", -29.10731540632921),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_second_temperature",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("second_temperature", 393.15),
+            ("second_onset_pressure", 22000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("solid_enthalpy", 186471.21302475184),
+            ("ln_reference_fugacity", -29.10731540632921),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_exponent_fit",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("fit_temperature", 363.15),
+            ("fit_measured_onset_pressure", 27443359.375),
+            ("fit_maximum_pressure", 60000000.0),
+            ("fit_minimum_pressure", 2000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("solid_enthalpy", 0.0),
+            ("kij_exponent", 1.6015181959532285),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "components",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("methane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(30.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("ethane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(7.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("propane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(5.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-butane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(3.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-hexane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(3.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C10_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(15.0),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.14),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(601.5580137503758),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(2313258.960230181),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.593055254908462),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.351567213),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(790.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C20_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(15.000001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.28),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(740.1931149319203),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1524797.7284019373),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.9426265011724371),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.807310242),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(860.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C40_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(12.000001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.56),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(936.3407161134647),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1300680.5419390313),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.346994085594984),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.2808355110000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(930.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("Asphaltene_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(1015.0),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1570000.0),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.5),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.4450000000000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(1150.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "fit_components",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("methane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(38.4),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("ethane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(7.4),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("propane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(5.2),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-butane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(3.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-hexane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(2.8),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C10_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(12.4),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.14),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(601.5580137503758),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(2313258.960230181),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.593055254908462),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.351567213),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(790.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C20_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(12.000001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.28),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(740.1931149319203),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1524797.7284019373),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.9426265011724371),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.807310242),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(860.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C40_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(9.600001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.56),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(936.3407161134647),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1300680.5419390313),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.346994085594984),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.2808355110000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(930.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("Asphaltene_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(0.24),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(1015.0),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1570000.0),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.5),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.4450000000000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(1150.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_SOLID_CALIBRATION_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "golden_section_onset_fit",
+    convergence: "absolute",
+    tolerance: 0.01,
+    max_iterations: 25,
+    bracket: None,
+    initialisation: Some("asphaltene_density_volume"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_solid_calibration`.
+pub static ASPHALTENE_SOLID_CALIBRATION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_solid_calibration",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_SOLID_CALIBRATION_ALGORITHM),
+    checks: ASPHALTENE_SOLID_CALIBRATION_CHECKS,
+    cases: ASPHALTENE_SOLID_CALIBRATION_CASES,
+};
+
+static ASPHALTENE_SOLID_MODEL_CHECKS: &[SpecCheck] = &[];
+
+static ASPHALTENE_SOLID_MODEL_CASES: &[TestCase] = &[
+    TestCase {
+        id: "at_the_anchor",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("pressure", 25000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("ln_asphaltene_fugacity", -29.10731540632921),
+            ("ln_solid_fugacity", -29.10731540632921),
+            ("precipitated_fraction", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_240_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("pressure", 24000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("ln_asphaltene_fugacity", -29.25868903894282),
+            ("ln_solid_fugacity", -29.395308402503847),
+            ("supersaturation", 0.136619363561028),
+            ("precipitated_fraction", 0.133516788482666),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_200_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("pressure", 20000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("ln_asphaltene_fugacity", -29.862326537704757),
+            ("ln_solid_fugacity", -30.5472803872024),
+            ("supersaturation", 0.6849538494976422),
+            ("precipitated_fraction", 0.5088391304016114),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_SOLID_MODEL_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "flash_and_bisection",
+    convergence: "absolute",
+    tolerance: 1e-06,
+    max_iterations: 50,
+    bracket: None,
+    initialisation: Some("calibrated_solid"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_solid_model`.
+pub static ASPHALTENE_SOLID_MODEL_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_solid_model",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_SOLID_MODEL_ALGORITHM),
+    checks: ASPHALTENE_SOLID_MODEL_CHECKS,
+    cases: ASPHALTENE_SOLID_MODEL_CASES,
+};
+
+static ASPHALTENE_SOLID_ONSET_CHECKS: &[SpecCheck] = &[];
+
+static ASPHALTENE_SOLID_ONSET_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_host",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("maximum_pressure", 50000000.0),
+            ("minimum_pressure", 2000000.0),
+            ("pressure_step", 1000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("upper_onset_pressure", 24998046.875)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_lower_onset_envelope",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0005007114126933261),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("maximum_pressure", 50000000.0),
+            ("minimum_pressure", 2000000.0),
+            ("pressure_step", 500000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("upper_onset_pressure", 24998046.875),
+            ("lower_onset_pressure", 8001953.125),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_SOLID_ONSET_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "scan_and_bisection",
+    convergence: "absolute",
+    tolerance: 0.05,
+    max_iterations: 60,
+    bracket: None,
+    initialisation: Some("maximum_pressure"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_solid_onset`.
+pub static ASPHALTENE_SOLID_ONSET_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_solid_onset",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_SOLID_ONSET_ALGORITHM),
+    checks: ASPHALTENE_SOLID_ONSET_CHECKS,
+    cases: ASPHALTENE_SOLID_ONSET_CASES,
 };
 
 static BARITE_CELESTITE_SOLID_SOLUTION_CHECKS: &[SpecCheck] = &[
@@ -39076,6 +41685,9 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &AMMONIA_PHASE_SPEC,
     &AQUEOUS_VISCOSITY_SPEC,
     &ARGON_SOLID_PHASE_SPEC,
+    &ASPHALTENE_SOLID_CALIBRATION_SPEC,
+    &ASPHALTENE_SOLID_MODEL_SPEC,
+    &ASPHALTENE_SOLID_ONSET_SPEC,
     &BARITE_CELESTITE_SOLID_SOLUTION_SPEC,
     &BNS_CHARACTERIZATION_SPEC,
     &BNS_LBC_VISCOSITY_SPEC,

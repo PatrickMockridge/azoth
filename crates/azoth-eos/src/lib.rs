@@ -51,6 +51,10 @@ pub mod antoine_vapor_pressure;
 pub mod aqueous_viscosity;
 pub mod argon_solid;
 pub mod argon_solid_phase;
+pub mod asphaltene_solid;
+pub mod asphaltene_solid_calibration;
+pub mod asphaltene_solid_model;
+pub mod asphaltene_solid_onset;
 pub mod association;
 pub mod barite_celestite_solid_solution;
 pub mod beggs_brill_segment;
@@ -386,6 +390,9 @@ pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
 pub use aqueous_viscosity::aqueous_viscosity;
 pub use argon_solid_phase::argon_solid_phase;
+pub use asphaltene_solid_calibration::asphaltene_solid_calibration;
+pub use asphaltene_solid_model::asphaltene_solid_model;
+pub use asphaltene_solid_onset::asphaltene_solid_onset;
 pub use barite_celestite_solid_solution::barite_celestite_solid_solution;
 pub use bns_characterization::bns_characterization;
 pub use bns_lbc_viscosity::bns_lbc_viscosity;
@@ -552,7 +559,8 @@ pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
     AcidSolubilityInCo2PpmResult, AmineDiffusivityResult, AmineViscosityResult, AmmoniaPhaseResult,
-    AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
+    AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneSolidCalibrationResult,
+    AsphalteneSolidModelResult, AsphalteneSolidOnsetResult, BeggsBrillSegmentResult,
     BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult, BrineMassFractionResult,
     BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BrineSalinityCorrectionResult,
     BubblePressureDerResult, BubblePressureResult, BubbleTemperatureNoDerResult,

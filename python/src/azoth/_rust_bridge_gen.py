@@ -33,6 +33,8 @@ from azoth.core.result import (
     AppliedStandardRow,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneSolidModelResult,
+    AsphalteneSolidOnsetResult,
     AssayMassFractionsResult,
     BariteCelestiteSolidSolutionResult,
     BarrierRegisterValidationResult,
@@ -715,6 +717,8 @@ __all__ = [
     "api537_flare_flame_model",
     "aqueous_viscosity",
     "argon_solid_phase",
+    "asphaltene_solid_model",
+    "asphaltene_solid_onset",
     "assay_mass_fractions",
     "barite_celestite_solid_solution",
     "barrier_register_validation",
@@ -1876,6 +1880,58 @@ def argon_solid_phase(T: Q, P: Q) -> ArgonSolidPhaseResult:
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_solid_model(components: Sequence[Mapping[str, Any]], eos: str, solid_molar_volume: float, ln_reference_fugacity: float, reference_temperature: Q, reference_pressure: Q, temperature: Q, pressure: Q, asphaltene_component: str | None=None, kij_exponent: float | None=None, solid_enthalpy: Q | None=None) -> AsphalteneSolidModelResult:
+    """``eos.asphaltene_solid_model``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_solid_model")
+    result = _core.asphaltene_solid_model(
+        input_records_to_si(spec, "components", components),
+        eos,
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        _si(spec, "solid_molar_volume", solid_molar_volume),
+        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
+        ln_reference_fugacity,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        input_to_si(spec, "reference_pressure", reference_pressure),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "pressure", pressure),
+    )
+    return AsphalteneSolidModelResult(
+        ln_asphaltene_fugacity=result.ln_asphaltene_fugacity,
+        ln_solid_fugacity=result.ln_solid_fugacity,
+        supersaturation=result.supersaturation,
+        precipitated_fraction=result.precipitated_fraction,
+        asphaltene_liquid_split=result.asphaltene_liquid_split,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_solid_onset(components: Sequence[Mapping[str, Any]], eos: str, solid_molar_volume: float, ln_reference_fugacity: float, reference_temperature: Q, reference_pressure: Q, temperature: Q, maximum_pressure: Q, minimum_pressure: Q, pressure_step: Q, asphaltene_component: str | None=None, kij_exponent: float | None=None, solid_enthalpy: Q | None=None) -> AsphalteneSolidOnsetResult:
+    """``eos.asphaltene_solid_onset``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_solid_onset")
+    result = _core.asphaltene_solid_onset(
+        input_records_to_si(spec, "components", components),
+        eos,
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        _si(spec, "solid_molar_volume", solid_molar_volume),
+        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
+        ln_reference_fugacity,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        input_to_si(spec, "reference_pressure", reference_pressure),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "maximum_pressure", maximum_pressure),
+        input_to_si(spec, "minimum_pressure", minimum_pressure),
+        input_to_si(spec, "pressure_step", pressure_step),
+    )
+    return AsphalteneSolidOnsetResult(
+        upper_onset_pressure=None if result.upper_onset_pressure is None else from_si(result.upper_onset_pressure.magnitude_si, result.upper_onset_pressure.unit),
+        lower_onset_pressure=None if result.lower_onset_pressure is None else from_si(result.lower_onset_pressure.magnitude_si, result.lower_onset_pressure.unit),
+        unstable_at_maximum_pressure=result.unstable_at_maximum_pressure,
         warnings=_warnings(result.warnings),
     )
 

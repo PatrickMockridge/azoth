@@ -2268,3 +2268,64 @@ pub fn naphthenate_model_fitting(
     .map(|r| crate::transport_gen::PyNaphthenateModelFittingResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
+
+/// The asphaltene calibration: an optional record list is the shape the wrapper
+/// generator leaves to a hand binding.
+#[pyfunction]
+#[pyo3(signature = (components, eos, reference_temperature, reference_pressure, asphaltene_component = None, kij_exponent = None, lower_onset_pressure = None, second_temperature = None, second_onset_pressure = None, fit_components = None, fit_temperature = None, fit_measured_onset_pressure = None, fit_maximum_pressure = None, fit_minimum_pressure = None))]
+#[pyo3(text_signature = "(components, eos, reference_temperature, reference_pressure, asphaltene_component=None, kij_exponent=None, lower_onset_pressure=None, second_temperature=None, second_onset_pressure=None, fit_components=None, fit_temperature=None, fit_measured_onset_pressure=None, fit_maximum_pressure=None, fit_minimum_pressure=None)")]
+#[allow(clippy::too_many_arguments)]
+pub fn asphaltene_solid_calibration(
+    py: Python<'_>,
+    components: Vec<crate::records_gen::AsphalteneComponent>,
+    eos: &str,
+    reference_temperature: f64,
+    reference_pressure: f64,
+    asphaltene_component: Option<&str>,
+    kij_exponent: Option<f64>,
+    lower_onset_pressure: Option<f64>,
+    second_temperature: Option<f64>,
+    second_onset_pressure: Option<f64>,
+    fit_components: Option<Vec<crate::records_gen::AsphalteneComponent>>,
+    fit_temperature: Option<f64>,
+    fit_measured_onset_pressure: Option<f64>,
+    fit_maximum_pressure: Option<f64>,
+    fit_minimum_pressure: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAsphalteneSolidCalibrationResult> {
+    use azoth_eos::asphaltene_solid::AsphalteneComponent;
+    let convert = |rows: Vec<crate::records_gen::AsphalteneComponent>| {
+        rows.into_iter()
+            .map(|row| AsphalteneComponent {
+                name: row.name,
+                pseudo_component: row.pseudo_component,
+                moles: row.moles,
+                molar_mass: row.molar_mass,
+                critical_temperature: row.critical_temperature,
+                critical_pressure: row.critical_pressure,
+                acentric_factor: row.acentric_factor,
+                attractive_m: row.attractive_m,
+                normal_liquid_density: row.normal_liquid_density,
+            })
+            .collect::<Vec<_>>()
+    };
+    let components = convert(components);
+    let fit_rows = fit_components.map(convert);
+    azoth_eos::asphaltene_solid_calibration::asphaltene_solid_calibration(
+        &components,
+        eos,
+        asphaltene_component,
+        kij_exponent,
+        kelvins(reference_temperature),
+        pascals(reference_pressure),
+        lower_onset_pressure.map(pascals),
+        second_temperature.map(kelvins),
+        second_onset_pressure.map(pascals),
+        fit_rows.as_deref(),
+        fit_temperature.map(kelvins),
+        fit_measured_onset_pressure.map(pascals),
+        fit_maximum_pressure.map(pascals),
+        fit_minimum_pressure.map(pascals),
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneSolidCalibrationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}

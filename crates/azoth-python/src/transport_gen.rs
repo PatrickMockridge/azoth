@@ -2293,6 +2293,199 @@ impl From<&azoth_eos::results::ArgonSolidPhaseResult> for PyArgonSolidPhaseResul
         }
     }
 }
+/// Result of `eos.asphaltene_solid_calibration`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneSolidCalibrationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneSolidCalibrationResult {
+    /// the calibrated solid molar volume.
+    #[pyo3(get)]
+    pub solid_molar_volume: PyQty,
+    /// the effective solid enthalpy, zero without a second temperature.
+    #[pyo3(get)]
+    pub solid_enthalpy: PyQty,
+    /// the asphaltene's fugacity at the anchor, `ln(bar)`.
+    #[pyo3(get)]
+    pub ln_reference_fugacity: f64,
+    /// the anchor temperature.
+    #[pyo3(get)]
+    pub reference_temperature: PyQty,
+    /// the anchor pressure.
+    #[pyo3(get)]
+    pub reference_pressure: PyQty,
+    /// the interaction exponent, fitted where the blend was given.
+    #[pyo3(get)]
+    pub kij_exponent: f64,
+    /// the size-asymmetry parameter of each row; water's is computed but the class does not install it.
+    #[pyo3(get)]
+    pub interaction_parameters: Vec<f64>,
+    /// the asphaltene row's name.
+    #[pyo3(get)]
+    pub asphaltene_component: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneSolidCalibrationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneSolidCalibrationResult(solid_molar_volume={:?}, solid_enthalpy={:?}, ln_reference_fugacity={:?}, reference_temperature={:?}, reference_pressure={:?}, kij_exponent={:?}, interaction_parameters={:?}, asphaltene_component={:?}, {} warning(s))",
+            self.solid_molar_volume,
+            self.solid_enthalpy,
+            self.ln_reference_fugacity,
+            self.reference_temperature,
+            self.reference_pressure,
+            self.kij_exponent,
+            self.interaction_parameters,
+            self.asphaltene_component,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneSolidCalibrationResult>
+    for PyAsphalteneSolidCalibrationResult
+{
+    fn from(r: &azoth_eos::results::AsphalteneSolidCalibrationResult) -> Self {
+        Self {
+            solid_molar_volume: PyQty {
+                magnitude_si: r.solid_molar_volume,
+                unit: "m**3/mol".to_string(),
+            },
+            solid_enthalpy: PyQty {
+                magnitude_si: r.solid_enthalpy,
+                unit: "J/mol".to_string(),
+            },
+            ln_reference_fugacity: r.ln_reference_fugacity,
+            reference_temperature: PyQty {
+                magnitude_si: r.reference_temperature,
+                unit: "K".to_string(),
+            },
+            reference_pressure: PyQty {
+                magnitude_si: r.reference_pressure,
+                unit: "Pa".to_string(),
+            },
+            kij_exponent: r.kij_exponent,
+            interaction_parameters: r.interaction_parameters.clone(),
+            asphaltene_component: r.asphaltene_component.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_solid_model`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneSolidModelResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneSolidModelResult {
+    /// the asphaltene's fugacity in the flashed fluid, `ln(bar)`.
+    #[pyo3(get)]
+    pub ln_asphaltene_fugacity: f64,
+    /// the pure solid's fugacity, `ln(bar)`.
+    #[pyo3(get)]
+    pub ln_solid_fugacity: f64,
+    /// `ln(f_L / f_s)`; positive means the asphaltene precipitates.
+    #[pyo3(get)]
+    pub supersaturation: f64,
+    /// the fraction of the asphaltene that precipitates as solid.
+    #[pyo3(get)]
+    pub precipitated_fraction: f64,
+    /// whether a flashed phase is more than half asphaltene by mass.
+    #[pyo3(get)]
+    pub asphaltene_liquid_split: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneSolidModelResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneSolidModelResult(ln_asphaltene_fugacity={:?}, ln_solid_fugacity={:?}, supersaturation={:?}, precipitated_fraction={:?}, asphaltene_liquid_split={:?}, {} warning(s))",
+            self.ln_asphaltene_fugacity,
+            self.ln_solid_fugacity,
+            self.supersaturation,
+            self.precipitated_fraction,
+            self.asphaltene_liquid_split,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneSolidModelResult> for PyAsphalteneSolidModelResult {
+    fn from(r: &azoth_eos::results::AsphalteneSolidModelResult) -> Self {
+        Self {
+            ln_asphaltene_fugacity: r.ln_asphaltene_fugacity,
+            ln_solid_fugacity: r.ln_solid_fugacity,
+            supersaturation: r.supersaturation,
+            precipitated_fraction: r.precipitated_fraction,
+            asphaltene_liquid_split: r.asphaltene_liquid_split,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_solid_onset`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneSolidOnsetResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneSolidOnsetResult {
+    /// the upper onset, absent when no crossing is found.
+    #[pyo3(get)]
+    pub upper_onset_pressure: Option<PyQty>,
+    /// the lower onset, absent when no crossing is found.
+    #[pyo3(get)]
+    pub lower_onset_pressure: Option<PyQty>,
+    /// whether the maximum pressure is itself supersaturated.
+    #[pyo3(get)]
+    pub unstable_at_maximum_pressure: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneSolidOnsetResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneSolidOnsetResult(upper_onset_pressure={:?}, lower_onset_pressure={:?}, unstable_at_maximum_pressure={:?}, {} warning(s))",
+            self.upper_onset_pressure,
+            self.lower_onset_pressure,
+            self.unstable_at_maximum_pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneSolidOnsetResult> for PyAsphalteneSolidOnsetResult {
+    fn from(r: &azoth_eos::results::AsphalteneSolidOnsetResult) -> Self {
+        Self {
+            upper_onset_pressure: r.upper_onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            lower_onset_pressure: r.lower_onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            unstable_at_maximum_pressure: r.unstable_at_maximum_pressure,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.barite_celestite_solid_solution`, transported.
 #[pyclass(
     frozen,

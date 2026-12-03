@@ -53,6 +53,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyAntoineVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAqueousViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyArgonSolidPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneSolidCalibrationResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneSolidModelResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneSolidOnsetResult>()?;
     m.add_class::<crate::transport_gen::PyBariteCelestiteSolidSolutionResult>()?;
     m.add_class::<crate::transport_gen::PyBeggsBrillSegmentResult>()?;
     m.add_class::<crate::transport_gen::PyBnsCharacterizationResult>()?;
@@ -748,6 +751,18 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::aqueous_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::argon_solid_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::eos::asphaltene_solid_calibration,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_solid_model,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_solid_onset,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::barite_celestite_solid_solution,
         m

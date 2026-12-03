@@ -1,0 +1,98 @@
+model = "eos.asphaltene_solid_model"
+
+# The rows are `validation/neqsim/captures/flow_assurance_solids_probe.tsv`'s asphaltene
+# section: the host fluid calibrated at 363.15 K and 250 bara (solid volume
+# 0.0008695652173913044 m3/mol, no enthalpy, ln f_ref -29.10731540632921), evaluated at
+# four pressures.
+
+[[cases]]
+id = "at_the_anchor"
+tolerance = 1.0e-09
+source = "The capture's `state[anchor]`: the supersaturation is zero at the anchor by construction."
+[cases.inputs]
+eos = "srk"
+solid_molar_volume = 0.00086956521739130440
+ln_reference_fugacity = -29.107315406329210
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+temperature = 363.15
+pressure = 2.5e7
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+# The supersaturation is the difference of the two logs and is not pinned at the anchor:
+# the identity is zero only up to the flash's last ulp, and a relative comparison of a
+# near-zero value measures the ulp rather than the model.
+ln_asphaltene_fugacity = -29.107315406329210
+ln_solid_fugacity = -29.107315406329210
+precipitated_fraction = 0.0
+asphaltene_liquid_split = false
+
+[[cases]]
+id = "at_240_bara"
+tolerance = 1.0e-09
+source = "The capture's `state[at_240]`: supersaturated, 13.35 % of the asphaltene precipitated."
+[cases.inputs]
+eos = "srk"
+solid_molar_volume = 0.00086956521739130440
+ln_reference_fugacity = -29.107315406329210
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+temperature = 363.15
+pressure = 2.4e7
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+ln_asphaltene_fugacity = -29.258689038942820
+ln_solid_fugacity = -29.395308402503847
+supersaturation = 0.13661936356102800
+precipitated_fraction = 0.13351678848266600
+asphaltene_liquid_split = false
+
+[[cases]]
+id = "at_200_bara"
+tolerance = 1.0e-09
+source = "The capture's `state[at_200]`: 50.88 % of the asphaltene is solid."
+[cases.inputs]
+eos = "srk"
+solid_molar_volume = 0.00086956521739130440
+ln_reference_fugacity = -29.107315406329210
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+temperature = 363.15
+pressure = 2.0e7
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+ln_asphaltene_fugacity = -29.862326537704757
+ln_solid_fugacity = -30.547280387202400
+supersaturation = 0.68495384949764220
+precipitated_fraction = 0.50883913040161140
+asphaltene_liquid_split = false
