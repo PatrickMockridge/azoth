@@ -3120,6 +3120,23 @@ class WaterResultRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class WaxCurvePoint:
+    """the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message."""
+
+    #: the point's grid temperature.
+    temperature: Q
+
+    #: the wax mass fraction the flash answered, before the monotonicity pass. Absent where the flash failed.
+    raw_wax_fraction: float | None
+
+    #: the monotonicity-enforced fraction, the raw one where the pass is off. Absent where the flash failed.
+    wax_fraction: float | None
+
+    #: the refusal's message, where the point failed.
+    failure: str | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class WaxFraction:
     """The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order."""
 

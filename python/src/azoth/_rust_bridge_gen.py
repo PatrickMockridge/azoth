@@ -643,8 +643,11 @@ from azoth.core.result import (
     WaterMixingResult,
     WaterPhaseResult,
     WaterResultRow,
+    WaxAppearanceTemperatureResult,
     WaxCharacteriseResult,
+    WaxCurvePoint,
     WaxFraction,
+    WaxFractionCurveResult,
     WaxSolidFugacityResult,
     WhitsonGammaSplitResult,
     WilkeChangDiffusivityResult,
@@ -1168,7 +1171,9 @@ __all__ = [
     "water_dew_point_multiphase",
     "water_dew_point_temperature",
     "water_phase",
+    "wax_appearance_temperature",
     "wax_characterise",
+    "wax_fraction_curve",
     "wax_solid_fugacity",
     "whitson_gamma_split",
     "wilke_chang_diffusivity",
@@ -7346,6 +7351,50 @@ def water_phase(T: Q, P: Q) -> WaterPhaseResult:
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
         w=from_si(result.w.magnitude_si, result.w.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wax_appearance_temperature(components: list[str], z: list[float], T_start: Q, P: Q, eos: str='srk', wax_model: str='pedersen') -> WaxAppearanceTemperatureResult:
+    """``eos.wax_appearance_temperature``, computed in Rust."""
+    spec = _models_gen.model("eos.wax_appearance_temperature")
+    result = _core.wax_appearance_temperature(
+        list(components),
+        list(z),
+        input_to_si(spec, "T_start", T_start),
+        input_to_si(spec, "P", P),
+        eos,
+        wax_model,
+    )
+    return WaxAppearanceTemperatureResult(
+        wax_temperature=from_si(result.wax_temperature.magnitude_si, result.wax_temperature.unit),
+        bracket_lower=from_si(result.bracket_lower.magnitude_si, result.bracket_lower.unit),
+        bracket_upper=from_si(result.bracket_upper.magnitude_si, result.bracket_upper.unit),
+        flash_evaluations=result.flash_evaluations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wax_fraction_curve(components: list[str], z: list[float], P: Q, temperature_start: Q, temperature_end: Q, temperature_step: Q, monotonicity: bool=True, eos: str='srk', wax_model: str='pedersen') -> WaxFractionCurveResult:
+    """``eos.wax_fraction_curve``, computed in Rust."""
+    spec = _models_gen.model("eos.wax_fraction_curve")
+    result = _core.wax_fraction_curve(
+        list(components),
+        list(z),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "temperature_start", temperature_start),
+        input_to_si(spec, "temperature_end", temperature_end),
+        input_to_si(spec, "temperature_step", temperature_step),
+        monotonicity,
+        eos,
+        wax_model,
+    )
+    return WaxFractionCurveResult(
+        points=tuple(WaxCurvePoint(temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), raw_wax_fraction=c.raw_wax_fraction, wax_fraction=c.wax_fraction, failure=c.failure) for c in result.points),
+        wax_appearance_temperature=None if result.wax_appearance_temperature is None else from_si(result.wax_appearance_temperature.magnitude_si, result.wax_appearance_temperature.unit),
+        successful_points=result.successful_points,
+        failed_points=result.failed_points,
+        monotonicity_corrections=result.monotonicity_corrections,
         warnings=_warnings(result.warnings),
     )
 

@@ -332,6 +332,8 @@ from azoth.core.result import (
     WaterDewPointMultiphaseResult,
     WaterDewPointTemperatureResult,
     WaterPhaseResult,
+    WaxAppearanceTemperatureResult,
+    WaxFractionCurveResult,
     WaxSolidFugacityResult,
     WilkeChangDiffusivityResult,
     WilkeLeeDiffusivityResult,
@@ -407,8 +409,8 @@ __all__ = [
     "component_solubility_in_co2_ppm",
     "cooling_water_transport",
     "corresponding_states_diffusivity",
-    "coutinho_wax_fugacity",
     "costald_molar_volume",
+    "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
     "critical_point",
     "csp_phase",
@@ -571,6 +573,8 @@ __all__ = [
     "water_dew_point_multiphase",
     "water_dew_point_temperature",
     "water_phase",
+    "wax_appearance_temperature",
+    "wax_fraction_curve",
     "wax_solid_fugacity",
     "wilke_chang_diffusivity",
     "wilke_chang_phi",
@@ -3853,6 +3857,76 @@ def coutinho_wax_fugacity(
     """
     return resolve("eos.coutinho_wax_fugacity")(  # type: ignore[no-any-return]
         components=components, x=x, T=T, P=P, eos=eos
+    )
+
+
+def wax_appearance_temperature(
+    components: list[str],
+    z: list[float],
+    T_start: Q,
+    P: Q,
+    eos: str = "srk",
+    wax_model: str = "pedersen",
+) -> WaxAppearanceTemperatureResult:
+    """The wax appearance temperature of a feed at a pressure.
+
+    NeqSim's ``WATcalc``: the onset is the transition through a wax mass fraction of ``1e-8``,
+    bracketed by ten-kelvin steps from ``T_start`` inside 100-1000 K and bisected to ``1e-4``
+    K. Every trial starts from the feed, and the answer is the warm endpoint of the final
+    bracket - a numerical onset for the configured wax model, not an experimental WAT.
+
+    Raises:
+        InvalidInputError: if ``z`` is not a composition, no nonzero former is present,
+            ``wax_model`` is unknown, or no reproducible bracket exists.
+        OutOfRangeError: if ``T_start`` is outside 100-1000 K or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.wax_appearance_temperature`.
+    """
+    return resolve("eos.wax_appearance_temperature")(  # type: ignore[no-any-return]
+        components=components,
+        z=z,
+        T_start=T_start,
+        P=P,
+        eos=eos,
+        wax_model=wax_model,
+    )
+
+
+def wax_fraction_curve(
+    components: list[str],
+    z: list[float],
+    P: Q,
+    temperature_start: Q,
+    temperature_end: Q,
+    temperature_step: Q,
+    monotonicity: bool = True,
+    eos: str = "srk",
+    wax_model: str = "pedersen",
+) -> WaxFractionCurveResult:
+    """The wax fraction against temperature on a grid at a pressure.
+
+    NeqSim's ``WaxCurveCalculator``: one independent flash per grid point, walked from the
+    warmest to the coldest; a refused point is missing rather than zero. The appearance
+    temperature is the linear ``1e-8`` crossing between two successful adjacent points, and
+    ``monotonicity`` applies the class's running-maximum pass to the enforced fractions.
+
+    Raises:
+        InvalidInputError: if the grid's bounds or step are not usable, it exceeds 10,001
+            points, ``z`` is not a composition, or ``wax_model`` is unknown.
+        OutOfRangeError: if ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.wax_fraction_curve`.
+    """
+    return resolve("eos.wax_fraction_curve")(  # type: ignore[no-any-return]
+        components=components,
+        z=z,
+        P=P,
+        temperature_start=temperature_start,
+        temperature_end=temperature_end,
+        temperature_step=temperature_step,
+        monotonicity=monotonicity,
+        eos=eos,
+        wax_model=wax_model,
     )
 
 

@@ -305,6 +305,8 @@
   - [Water dew-point temperature, bracketed on a multiphase flash](./eos/water_dew_point_multiphase.md)
   - [Water dew-point temperature](./eos/water_dew_point_temperature.md)
   - [Water reference phase state](./eos/water_phase.md)
+  - [Wax appearance temperature from a bracket of flashes](./eos/wax_appearance_temperature.md)
+  - [Wax mass fraction against temperature](./eos/wax_fraction_curve.md)
   - [Gas mixture viscosity by Wilke's rule over Chung pure-component viscosities](./eos/wilke_viscosity.md)
   - [Activity coefficients from the paraffin-wax Wilson model](./eos/wilson_activity_coefficients.md)
   - [The Wilson wax solid-solution fugacity coefficients](./eos/wilson_wax_fugacity.md)

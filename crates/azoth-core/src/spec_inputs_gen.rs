@@ -291,6 +291,8 @@
 //!   - specs/models/eos/water_dew_point_multiphase.toml
 //!   - specs/models/eos/water_dew_point_temperature.toml
 //!   - specs/models/eos/water_phase.toml
+//!   - specs/models/eos/wax_appearance_temperature.toml
+//!   - specs/models/eos/wax_fraction_curve.toml
 //!   - specs/calcs/eos/wax_solid_fugacity.toml
 //!   - specs/calcs/eos/wilke_chang_diffusivity.toml
 //!   - specs/calcs/eos/wilke_lee_diffusivity.toml
@@ -3254,6 +3256,30 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.water_dew_point_temperature", "P", "pressure"),
     ("eos.water_phase", "T", "thermodynamic_temperature"),
     ("eos.water_phase", "P", "pressure"),
+    ("eos.wax_appearance_temperature", "z", "dimensionless"),
+    (
+        "eos.wax_appearance_temperature",
+        "T_start",
+        "thermodynamic_temperature",
+    ),
+    ("eos.wax_appearance_temperature", "P", "pressure"),
+    ("eos.wax_fraction_curve", "z", "dimensionless"),
+    ("eos.wax_fraction_curve", "P", "pressure"),
+    (
+        "eos.wax_fraction_curve",
+        "temperature_start",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.wax_fraction_curve",
+        "temperature_end",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.wax_fraction_curve",
+        "temperature_step",
+        "thermodynamic_temperature",
+    ),
     ("eos.wax_solid_fugacity", "molar_mass", "molar_mass"),
     ("eos.wax_solid_fugacity", "tc", "thermodynamic_temperature"),
     ("eos.wax_solid_fugacity", "pc", "pressure"),

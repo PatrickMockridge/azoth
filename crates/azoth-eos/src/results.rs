@@ -8465,6 +8465,82 @@ impl CalcResult for WilsonWaxFugacityResult {
     }
 }
 
+/// Result of `eos.wax_appearance_temperature`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WaxAppearanceTemperatureResult {
+    /// The warm endpoint of the bracket, where the wax is absent.
+    pub wax_temperature: ThermodynamicTemperature,
+    /// The cold endpoint, where the wax is present.
+    pub bracket_lower: ThermodynamicTemperature,
+    /// The warm endpoint.
+    pub bracket_upper: ThermodynamicTemperature,
+    /// Trial flashes taken.
+    pub flash_evaluations: u32,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WaxAppearanceTemperatureResult {
+    const CALC_ID: &'static str = "eos.wax_appearance_temperature";
+    const FIELDS: &'static [&'static str] = &[
+        "wax_temperature",
+        "bracket_lower",
+        "bracket_upper",
+        "flash_evaluations",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// One point of a wax fraction curve.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WaxCurvePoint {
+    /// The grid temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// The raw wax mass fraction, absent where the flash failed.
+    pub raw_wax_fraction: Option<f64>,
+    /// The monotonicity-enforced fraction, absent where the flash failed.
+    pub wax_fraction: Option<f64>,
+    /// The failure's message, where the point failed.
+    pub failure: Option<String>,
+}
+
+/// Result of `eos.wax_fraction_curve`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WaxFractionCurveResult {
+    /// The grid's points, from the warmest to the coldest.
+    pub points: Vec<WaxCurvePoint>,
+    /// The grid-interpolated appearance temperature, absent where the grid cannot bracket it.
+    pub wax_appearance_temperature: Option<ThermodynamicTemperature>,
+    /// How many points the flash answered.
+    pub successful_points: u32,
+    /// How many points the flash refused.
+    pub failed_points: u32,
+    /// Monotonicity corrections applied.
+    pub monotonicity_corrections: u32,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WaxFractionCurveResult {
+    const CALC_ID: &'static str = "eos.wax_fraction_curve";
+    const FIELDS: &'static [&'static str] = &[
+        "points",
+        "wax_appearance_temperature",
+        "successful_points",
+        "failed_points",
+        "monotonicity_corrections",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.coutinho_wax_fugacity`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct CoutinhoWaxFugacityResult {

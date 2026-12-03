@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from typing import Any
 
 from azoth.core.errors import InvalidInputError
 from azoth.core.units import Q, quantity
@@ -539,3 +540,34 @@ def stability_seed(
         if 1.0 - weight_sum < -1.0e-8:
             return trial, feed[candidate]
     return None
+
+
+def wax_mass_fraction(mixture: Mixture, result: Any) -> float:
+    """The wax phase's mass fraction of the whole fluid at a flashed state.
+
+    Zero where the wax did not survive; the class reads ``getWtFraction`` of the phase the
+    flash labels ``wax``, which is the last row of a three-phase answer.
+    """
+    masses = [
+        0.0 if component.molar_mass is None else _si(component.molar_mass, "kg/mol")
+        for component in mixture.components
+    ]
+
+    def phase_mass(phase: Sequence[float]) -> float:
+        return sum(fraction * mass for fraction, mass in zip(phase, masses, strict=True))
+
+    total = sum(
+        fraction * phase_mass(phase)
+        for phase, fraction in zip(result.x, result.phase_fractions, strict=True)
+    )
+    if not (math.isfinite(total) and total > 0.0):
+        raise InvalidInputError("z", "the flashed state carries no positive mass")
+    if result.phase_count < 3:
+        return 0.0
+    wax = phase_mass(result.x[-1])
+    fraction: float = result.phase_fractions[-1] * wax / total
+    if not (math.isfinite(fraction) and 0.0 <= fraction <= 1.0):
+        raise InvalidInputError(
+            "z", f"the wax mass fraction is {fraction}, which is not a fraction"
+        )
+    return fraction

@@ -146,6 +146,7 @@ from azoth.core.record_outputs_gen import (
     VesselRuptureStep,
     WaterMixingResult,
     WaterResultRow,
+    WaxCurvePoint,
     WaxFraction,
     ZoneRatingRow,
 )
@@ -6387,7 +6388,7 @@ class TpMultiflashWaxResult(_HasWarnings):
     #: the norm of the last fraction correction
     residual: float
 
-    #: whether the residual met the tolerance. **False means the two-phase answer was returned**, so this is the flag that says which of the two was solved.
+    #: whether the residual met the tolerance. **It is not which answer was returned**: the three-phase state is reported whenever the wax survived above the floor, and `phase_count` says which of the two was solved.
     converged: bool
 
     #: Caveats.
@@ -7226,6 +7227,53 @@ class WaterPhaseResult(_HasWarnings):
 
     #: the speed of sound. **The one output that does not scale with the molar mass**: `h`, `s` and `g` are molar and this is intensive, so it crosses the mass-to-molar conversion unchanged.
     w: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WaxAppearanceTemperatureResult(_HasWarnings):
+    """Result of ``eos.wax_appearance_temperature``."""
+
+    CALC_ID: ClassVar[str] = "eos.wax_appearance_temperature"
+
+    #: the warm endpoint of the final bracket, where the wax is absent: the appearance temperature at the class's `1e-4` K resolution.
+    wax_temperature: Q
+
+    #: the cold endpoint, where the wax is present.
+    bracket_lower: Q
+
+    #: the warm endpoint, the same state `wax_temperature` reports.
+    bracket_upper: Q
+
+    #: how many trial flashes the search took, endpoint verification included.
+    flash_evaluations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WaxFractionCurveResult(_HasWarnings):
+    """Result of ``eos.wax_fraction_curve``."""
+
+    CALC_ID: ClassVar[str] = "eos.wax_fraction_curve"
+
+    #: the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message.
+    points: tuple[WaxCurvePoint, ...]
+
+    #: the grid's interpolated `1e-8` crossing, absent where a failed warm point or the grid prevents bracketing.
+    wax_appearance_temperature: Q | None
+
+    #: how many grid points the flash answered.
+    successful_points: int
+
+    #: how many grid points the flash refused.
+    failed_points: int
+
+    #: how many points the monotonicity pass moved.
+    monotonicity_corrections: int
 
     #: Caveats.
     warnings: tuple[Warning, ...]

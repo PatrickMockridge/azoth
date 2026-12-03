@@ -8537,6 +8537,53 @@ impl From<&azoth_pvt::water_correlations::WaterResultRow> for PyWaterResultRow {
     }
 }
 
+/// the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxCurvePoint"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxCurvePoint {
+    /// the point's grid temperature.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the wax mass fraction the flash answered, before the monotonicity pass. Absent where the flash failed.
+    #[pyo3(get)]
+    pub raw_wax_fraction: Option<f64>,
+    /// the monotonicity-enforced fraction, the raw one where the pass is off. Absent where the flash failed.
+    #[pyo3(get)]
+    pub wax_fraction: Option<f64>,
+    /// the refusal's message, where the point failed.
+    #[pyo3(get)]
+    pub failure: Option<String>,
+}
+
+#[pymethods]
+impl PyWaxCurvePoint {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxCurvePoint(temperature={:?}, raw_wax_fraction={:?}, wax_fraction={:?}, failure={:?})",
+            self.temperature, self.raw_wax_fraction, self.wax_fraction, self.failure
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WaxCurvePoint> for PyWaxCurvePoint {
+    fn from(row: &azoth_eos::results::WaxCurvePoint) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: row.temperature.value,
+                unit: "K".to_string(),
+            },
+            raw_wax_fraction: row.raw_wax_fraction,
+            wax_fraction: row.wax_fraction,
+            failure: row.failure.clone(),
+        }
+    }
+}
+
 /// The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.
 #[pyclass(
     frozen,

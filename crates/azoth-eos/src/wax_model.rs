@@ -23,6 +23,7 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins, pascals};
 use azoth_core::{AzothError, Result};
 
 use crate::mixture::{Component, Mixture, RootSide};
+use crate::results::TpMultiflashWaxResult;
 use crate::{Alpha, Cubic};
 
 /// NeqSim's `ThermodynamicConstantsInterface.R`, which the class's compiled form states.
@@ -636,6 +637,49 @@ pub(crate) fn model_coefficients(
         activity[index] = coefficient(ln_gamma[index], &names[index])?;
     }
     Ok((coefficients, activity))
+}
+
+/// The wax phase's mass fraction of the whole fluid at a flashed state.
+///
+/// Zero where the wax did not survive; the class reads `getWtFraction` of the phase the
+/// flash labels `wax`, which is the last row of a three-phase answer.
+pub(crate) fn wax_mass_fraction(mixture: &Mixture, result: &TpMultiflashWaxResult) -> Result<f64> {
+    let masses: Vec<f64> = mixture
+        .components()
+        .iter()
+        .map(|component| component.molar_mass.unwrap_or(0.0))
+        .collect();
+    let phase_mass = |phase: &Vec<f64>| -> f64 {
+        phase
+            .iter()
+            .zip(&masses)
+            .map(|(fraction, mass)| fraction * mass)
+            .sum()
+    };
+    let total: f64 = result
+        .x
+        .iter()
+        .zip(&result.phase_fractions)
+        .map(|(phase, fraction)| fraction * phase_mass(phase))
+        .sum();
+    if !(total.is_finite() && total > 0.0) {
+        return Err(AzothError::invalid_input(
+            "z",
+            "the flashed state carries no positive mass",
+        ));
+    }
+    if result.phase_count < 3 {
+        return Ok(0.0);
+    }
+    let wax = result.x.last().map_or(0.0, phase_mass);
+    let fraction = result.phase_fractions.last().map_or(0.0, |beta| beta * wax) / total;
+    if !fraction.is_finite() || !(0.0..=1.0).contains(&fraction) {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!("the wax mass fraction is {fraction}, which is not a fraction"),
+        ));
+    }
+    Ok(fraction)
 }
 
 /// NeqSim's wax tangent-plane trial: the wax composition an unstable candidate converges to.

@@ -167,6 +167,8 @@
 //!   - specs/models/eos/water_dew_point_multiphase.toml
 //!   - specs/models/eos/water_dew_point_temperature.toml
 //!   - specs/models/eos/water_phase.toml
+//!   - specs/models/eos/wax_appearance_temperature.toml
+//!   - specs/models/eos/wax_fraction_curve.toml
 //!   - specs/models/eos/wilke_viscosity.toml
 //!   - specs/models/eos/wilson_activity_coefficients.toml
 //!   - specs/models/eos/wilson_wax_fugacity.toml
@@ -35468,6 +35470,504 @@ pub static WATER_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: WATER_PHASE_CASES,
 };
 
+static WAX_APPEARANCE_TEMPERATURE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T_start",
+            min: Some(100.0),
+            min_inclusive: true,
+            max: Some(1000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the class's search bounds are numerical guards, not a model validity statement",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure",
+        },
+    },
+];
+
+static WAX_APPEARANCE_TEMPERATURE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_named_feed_under_pedersen_from_above",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T_start", 290.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("wax_temperature", 269.1509246826172),
+            ("bracket_lower", 269.1508483886719),
+            ("bracket_upper", 269.1509246826172),
+            ("flash_evaluations", 23.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_named_feed_under_pedersen_from_below",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T_start", 260.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("wax_temperature", 269.1509246826172),
+            ("bracket_lower", 269.1508483886719),
+            ("bracket_upper", 269.1509246826172),
+            ("flash_evaluations", 21.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_named_feed_under_won_from_above",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T_start", 290.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+        strings: &[("eos", "srk"), ("wax_model", "won")],
+        vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("wax_temperature", 268.7098693847656),
+            ("bracket_lower", 268.7097930908203),
+            ("bracket_upper", 268.7098693847656),
+            ("flash_evaluations", 23.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static WAX_APPEARANCE_TEMPERATURE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bracket_walk_and_bisection",
+    convergence: "absolute",
+    tolerance: 0.0001,
+    max_iterations: 120,
+    bracket: None,
+    initialisation: Some("feed_temperature"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.wax_appearance_temperature`.
+pub static WAX_APPEARANCE_TEMPERATURE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.wax_appearance_temperature",
+    kind: "procedure",
+    algorithm: Some(&WAX_APPEARANCE_TEMPERATURE_ALGORITHM),
+    checks: WAX_APPEARANCE_TEMPERATURE_CHECKS,
+    cases: WAX_APPEARANCE_TEMPERATURE_CASES,
+};
+
+static WAX_FRACTION_CURVE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature_start",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature_end",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+];
+
+static WAX_FRACTION_CURVE_CASES: &[TestCase] = &[TestCase {
+    id: "the_pedersen_grid",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-05,
+    numbers: &[
+        ("P", 500000.0),
+        ("temperature_start", 263.15),
+        ("temperature_end", 353.15),
+        ("temperature_step", 5.0),
+    ],
+    flags: &[("monotonicity", true)],
+    lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+    strings: &[("eos", "srk")],
+    vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+    matrices: &[],
+    expected: &[
+        ("wax_appearance_temperature", 273.149999302773),
+        ("successful_points", 19.0),
+        ("failed_points", 0.0),
+        ("monotonicity_corrections", 0.0),
+    ],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[(
+        "points",
+        &[
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(353.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(348.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(343.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(338.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(333.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(328.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(323.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(318.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(313.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(308.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(303.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(298.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(293.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(288.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(283.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(278.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(273.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(268.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.0717126588259381),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.0717126588259381),
+                },
+            ],
+            &[
+                RecordField {
+                    name: "temperature",
+                    value: FieldValue::Number(263.15),
+                },
+                RecordField {
+                    name: "raw_wax_fraction",
+                    value: FieldValue::Number(0.2845138971213211),
+                },
+                RecordField {
+                    name: "wax_fraction",
+                    value: FieldValue::Number(0.2845138971213211),
+                },
+            ],
+        ],
+    )],
+}];
+
+static WAX_FRACTION_CURVE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "temperature_grid_sweep",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 10001,
+    bracket: None,
+    initialisation: Some("warm_end"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.wax_fraction_curve`.
+pub static WAX_FRACTION_CURVE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.wax_fraction_curve",
+    kind: "procedure",
+    algorithm: Some(&WAX_FRACTION_CURVE_ALGORITHM),
+    checks: WAX_FRACTION_CURVE_CHECKS,
+    cases: WAX_FRACTION_CURVE_CASES,
+};
+
 static WILKE_VISCOSITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -35987,6 +36487,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &WATER_DEW_POINT_MULTIPHASE_SPEC,
     &WATER_DEW_POINT_TEMPERATURE_SPEC,
     &WATER_PHASE_SPEC,
+    &WAX_APPEARANCE_TEMPERATURE_SPEC,
+    &WAX_FRACTION_CURVE_SPEC,
     &WILKE_VISCOSITY_SPEC,
     &WILSON_ACTIVITY_COEFFICIENTS_SPEC,
     &WILSON_WAX_FUGACITY_SPEC,

@@ -310,6 +310,8 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.water_dew_point_multiphase" => azoth_eos::results::WaterDewPointMultiphaseResult::FIELDS.to_vec(),
         "eos.water_dew_point_temperature" => azoth_eos::results::WaterDewPointTemperatureResult::FIELDS.to_vec(),
         "eos.water_phase" => azoth_eos::results::WaterPhaseResult::FIELDS.to_vec(),
+        "eos.wax_appearance_temperature" => azoth_eos::results::WaxAppearanceTemperatureResult::FIELDS.to_vec(),
+        "eos.wax_fraction_curve" => azoth_eos::results::WaxFractionCurveResult::FIELDS.to_vec(),
         "eos.wax_solid_fugacity" => azoth_eos::results::WaxSolidFugacityResult::FIELDS.to_vec(),
         "eos.wilke_chang_diffusivity" => azoth_eos::results::WilkeChangDiffusivityResult::FIELDS.to_vec(),
         "eos.wilke_lee_diffusivity" => azoth_eos::results::WilkeLeeDiffusivityResult::FIELDS.to_vec(),

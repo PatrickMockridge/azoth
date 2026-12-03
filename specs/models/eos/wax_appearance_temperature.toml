@@ -1,0 +1,103 @@
+id = "eos.wax_appearance_temperature"
+name = "Wax appearance temperature from a bracket of flashes"
+kind = "procedure"
+assumptions = [
+    "**NeqSim's `WATcalc`.** The onset is the transition through a wax **mass** fraction of `1e-8` of the whole fluid, found by ten-kelvin steps inside 100-1000 K from the feed's own temperature and bisected to `1e-4` K; the answer is the warm endpoint of the final bracket, where the wax is absent.",
+    "**every trial starts from the feed**, at the pressure the caller states, so an existing wax phase or a reordered fluid cannot seed a spurious saturation solution. The step direction is the feed's own state: a feed above the onset walks down and one below walks up.",
+    "**both endpoints are re-evaluated independently** after the bisection, and a bracket that does not reproduce is refused rather than published. The flash count is capped at 120, endpoint verification included.",
+    "**the trial flash is `eos.tp_multiflash_wax`'s** with the selected `wax_model`, so the onset is for the configured model and not an experimental WAT. The wax mass fraction is computed from the phase inventory and molar masses, with no solid-density conversion.",
+    "**the temperature is the class's numerical answer, not a phase boundary.** The bracket is `1e-4` K wide and the returned state is its warm side; a caller wanting the wax amount at a state has `eos.tp_multiflash_wax`.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermodynamicoperations/flashops/saturationops/WATcalc.java` is the port source.",
+    "`validation/neqsim/captures/wax_row_probe.tsv` - the named feed at 5 bara from a start above and below the onset, under all four models.",
+]
+[source]
+standard = "NeqSim master `WATcalc.run`"
+edition = "Its `validateInput`, the ten-kelvin bracket walk, the `1e-4` K bisection, the `1e-8` mass threshold and the endpoint re-evaluation."
+
+[source.neqsim]
+class = "WATcalc"
+members = ["WATcalc.run", "WATcalc.validateInput", "WATcalc.hasWax"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "bracket_walk_and_bisection"
+initialisation = "feed_temperature"
+convergence = "absolute"
+tolerance = 1e-4
+max_iterations = 120
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the feed is made of, by name. At least one must be a wax former with a nonzero amount.\n"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's overall mole fractions, which every trial flashes start from.\n"
+[inputs.T_start]
+unit = "K"
+description = "the feed's temperature and the bracket walk's starting point.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure\n"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid runs, which is also the one each wax former's reference liquid is built from.\n"
+[inputs.wax_model]
+type = "enum"
+values = ["pedersen", "won", "wilson", "coutinho"]
+optional = true
+description = "which of the wax phase's four component models runs. Absent is `pedersen`.\n"
+[outputs]
+[outputs.wax_temperature]
+unit = "K"
+description = "the warm endpoint of the final bracket, where the wax is absent: the appearance temperature at the class's `1e-4` K resolution.\n"
+[outputs.bracket_lower]
+unit = "K"
+description = "the cold endpoint, where the wax is present.\n"
+[outputs.bracket_upper]
+unit = "K"
+description = "the warm endpoint, the same state `wax_temperature` reports.\n"
+[outputs.flash_evaluations]
+unit = "dimensionless"
+description = "how many trial flashes the search took, endpoint verification included.\n"
+[[valid_range]]
+quantity = "T_start"
+min = 100
+max = 1000
+severity = "error"
+rationale = "the class's search bounds are numerical guards, not a model validity statement\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim WATcalc"
+
+[provenance.algorithm.convergence]
+source = "NeqSim WATcalc"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim WATcalc"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim WATcalc"
+
+[provenance.algorithm.scheme]
+source = "NeqSim WATcalc"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim WATcalc"
+
+[implementations]
+python = "azoth.eos.wax_appearance_temperature"
+rust = "azoth_eos::wax_appearance_temperature"

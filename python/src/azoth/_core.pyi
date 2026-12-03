@@ -1644,6 +1644,15 @@ class WaterMixingResult:
     si_feco3: float | None
 
 @final
+class WaxCurvePoint:
+    """the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message."""
+
+    temperature: Qty
+    raw_wax_fraction: float | None
+    wax_fraction: float | None
+    failure: str | None
+
+@final
 class AlarpEvaluationResult:
     """one row per measure, in caller order."""
 
@@ -5382,6 +5391,23 @@ class WaterPhaseResult:
     cp: Qty
     g: Qty
     w: Qty
+    warnings: list[Warning]
+
+@final
+class WaxAppearanceTemperatureResult:
+    wax_temperature: Qty
+    bracket_lower: Qty
+    bracket_upper: Qty
+    flash_evaluations: int
+    warnings: list[Warning]
+
+@final
+class WaxFractionCurveResult:
+    points: list[WaxCurvePoint]
+    wax_appearance_temperature: Qty | None
+    successful_points: int
+    failed_points: int
+    monotonicity_corrections: int
     warnings: list[Warning]
 
 @final
@@ -10820,6 +10846,25 @@ def water_dew_point_temperature(
     eos: str | None = None,
 ) -> WaterDewPointTemperatureResult: ...
 def water_phase(T: float, P: float) -> WaterPhaseResult: ...
+def wax_appearance_temperature(
+    components: list[str],
+    z: list[float],
+    T_start: float,
+    P: float,
+    eos: str,
+    wax_model: str | None = None,
+) -> WaxAppearanceTemperatureResult: ...
+def wax_fraction_curve(
+    components: list[str],
+    z: list[float],
+    P: float,
+    temperature_start: float,
+    temperature_end: float,
+    temperature_step: float,
+    eos: str,
+    monotonicity: bool | None = None,
+    wax_model: str | None = None,
+) -> WaxFractionCurveResult: ...
 def wax_solid_fugacity(
     molar_mass: float,
     tc: float,

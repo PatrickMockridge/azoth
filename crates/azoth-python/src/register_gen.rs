@@ -309,6 +309,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyWaterDewPointMultiphaseResult>()?;
     m.add_class::<crate::transport_gen::PyWaterDewPointTemperatureResult>()?;
     m.add_class::<crate::transport_gen::PyWaterPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyWaxAppearanceTemperatureResult>()?;
+    m.add_class::<crate::transport_gen::PyWaxFractionCurveResult>()?;
     m.add_class::<crate::transport_gen::PyWaxSolidFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyWilkeChangDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyWilkeLeeDiffusivityResult>()?;
@@ -633,6 +635,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyVesselRuptureStep>()?;
     m.add_class::<crate::record_outputs_gen::PyWaterMixingResult>()?;
     m.add_class::<crate::record_outputs_gen::PyWaterResultRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyWaxCurvePoint>()?;
     m.add_class::<crate::record_outputs_gen::PyWaxFraction>()?;
     m.add_class::<crate::record_outputs_gen::PyZoneRatingRow>()?;
 
@@ -1389,6 +1392,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::water_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::wax_appearance_temperature, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::wax_fraction_curve, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::wax_solid_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::wilke_chang_diffusivity,
