@@ -1,0 +1,64 @@
+id = "eos.hydrogen_conductivity"
+name = "Normal-hydrogen thermal conductivity from the reference polynomial"
+summary = "Normal-hydrogen thermal conductivity from the class's NIST-fitted cubic plus a density correction. Use it for pure hydrogen."
+equation = "tau = T/100; lambda0 = A0 + A1*tau + A2*tau^2 + A3*tau^3; lambda = lambda0*(1 + 0.18*rho/31.26); floor 1e-10"
+latex = '''\lambda = \lambda_0(\tau)\left(1+0.18\frac{\rho}{31.26}\right),\qquad \tau=T/100'''
+assumptions = ["**no component guard**: the class is auto-installed only for a pure hydrogen phase, and the id is the normal-hydrogen correlation.\n", "the density is the phase's own mass density, entering the linear correction over the critical density 31.26 kg/m3.\n", "the result is floored at 1e-10 W/(m*K), the class's own floor.\n"]
+notes = ["the coefficients are the class's, fitted to NIST WebBook data over 80-1000 K; the density coefficient 0.18 is calibrated at 300 K up to 500 bar.\n"]
+references = ["Assael, M. J.; Assael, J.-A. M.; Huber, M. L.; Perkins, R. A.; Takata, Y. (2011). \"Correlation of the thermal conductivity of normal and parahydrogen from the triple point to 1000 K and up to 100 MPa.\" Journal of Physical and Chemical Reference Data 40(3), 033101. DOI 10.1063/1.3624259."]
+[source]
+standard = "NeqSim master `HydrogenConductivityMethod`"
+edition = "`calcConductivity` and `calcDiluteContribution`, ported verbatim."
+doi = "10.1063/1.3624259"
+[source.neqsim]
+class = "HydrogenConductivityMethod"
+members = ["HydrogenConductivityMethod.calcConductivity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's own mass density.\n"
+[outputs.k]
+unit = "W/(m*K)"
+description = "the normal-hydrogen thermal conductivity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "the correction is linear in density; a negative density is not a state.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `hydrogen_300K_10bar`"
+derivation = "normal hydrogen at 300 K and 10 bara, the capture's `conductivity_model=H2Model` row:\n\n  T = 300 K; rho = 0.8040703609106505 kg/m3 (the phase's own density)\n  lambda = 0.18274143692282271 W/(m*K)\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 300.0
+density = 0.8040703609106505
+[worked_example.expected]
+k = 0.18274143692282271
+[[tests]]
+id = "hydrogen_conductivity_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HydrogenConductivityMethod.calcConductivity"
+
+[implementations]
+python = "azoth.eos.hydrogen_conductivity"
+rust = "azoth_eos::hydrogen_conductivity"

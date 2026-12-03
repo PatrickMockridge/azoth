@@ -896,6 +896,25 @@ class AcidSolubilityInCo2PpmResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AmineDiffusivityResult(_HasWarnings):
+    """Result of ``eos.amine_diffusivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_diffusivity"
+
+    #: the CO2 effective diffusion coefficient the class overwrites.
+    d_co2: Q
+
+    #: the MDEA effective diffusion coefficient the class overwrites.
+    d_mdea: Q
+
+    #: the matrix the class builds: MDEA on an MDEA row, CO2 on every other.
+    d_binary: tuple[tuple[Q, ...], ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmineViscosityResult(_HasWarnings):
     """Result of ``eos.amine_viscosity``."""
 
@@ -1562,6 +1581,19 @@ class ChungConductivityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class ChungDenseConductivityResult(_HasWarnings):
+    """Result of ``eos.chung_dense_conductivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.chung_dense_conductivity"
+
+    #: the dense-fluid thermal conductivity.
+    k: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ChungViscosityResult(_HasWarnings):
     """Result of ``eos.chung_viscosity``."""
 
@@ -1634,6 +1666,19 @@ class Co2BrinePhaseEquilibriumResult(_HasWarnings):
 
     #: the worst `|ln(f_i^rich / f_i^aqueous)|` over the molecular components, which the acceptance check holds to `1e-8`. An ion carries no ratio, because it is in one phase.
     max_log_fugacity_residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Co2ConductivityResult(_HasWarnings):
+    """Result of ``eos.co2_conductivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.co2_conductivity"
+
+    #: the pure-CO2 thermal conductivity.
+    k: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -1793,6 +1838,19 @@ class CoolingWaterTransportResult(_HasWarnings):
 
     #: The pure-water density IF97 answers at the state; the transport functions' density argument.
     reference_water_density: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CorrespondingStatesDiffusivityResult(_HasWarnings):
+    """Result of ``eos.corresponding_states_diffusivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.corresponding_states_diffusivity"
+
+    #: the pair's limiting binary diffusion coefficient.
+    d: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3002,6 +3060,22 @@ class HeliumPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class HighPressureDiffusivityResult(_HasWarnings):
+    """Result of ``eos.high_pressure_diffusivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.high_pressure_diffusivity"
+
+    #: the corrected binary matrix.
+    d_binary: tuple[tuple[Q, ...], ...]
+
+    #: the correction the class applied, `[0.1, 1.0]`.
+    pressure_correction_factor: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class HybridEosGeFlashResult(_HasWarnings):
     """Result of ``eos.hybrid_eos_ge_flash``."""
 
@@ -3196,6 +3270,19 @@ class HydrateRiskMapResult(_HasWarnings):
 
     #: whether every point produced a hydrate temperature.
     all_points_evaluated: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HydrogenConductivityResult(_HasWarnings):
+    """Result of ``eos.hydrogen_conductivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.hydrogen_conductivity"
+
+    #: the normal-hydrogen thermal conductivity.
+    k: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -7005,6 +7092,19 @@ class WaterCompatibilityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class WaterConductivityResult(_HasWarnings):
+    """Result of ``eos.water_conductivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.water_conductivity"
+
+    #: the water or steam thermal conductivity.
+    k: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class WaterDewPointLineResult(_HasWarnings):
     """Result of ``eos.water_dew_point_line``."""
 
@@ -7121,6 +7221,19 @@ class WilkeChangDiffusivityResult(_HasWarnings):
     CALC_ID: ClassVar[str] = "eos.wilke_chang_diffusivity"
 
     #: The binary diffusion coefficient at infinite dilution, the published equation's D.
+    d: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WilkeLeeDiffusivityResult(_HasWarnings):
+    """Result of ``eos.wilke_lee_diffusivity``."""
+
+    CALC_ID: ClassVar[str] = "eos.wilke_lee_diffusivity"
+
+    #: the pair's binary diffusion coefficient.
     d: Q
 
     #: Caveats.

@@ -1,0 +1,35 @@
+model = "eos.chung_dense_conductivity"
+
+[[cases]]
+id = "methane_n_butane_oil_300k_20bar"
+tolerance = 1e-09
+[cases.inputs]
+T = 300.0
+density = 510.8963497805031
+x = [0.09542082642782022, 0.9045791735721797]
+tc = [190.55999999999997, 425.12]
+critical_volume = [9.9e-5, 2.55e-4]
+molar_mass = [0.016043, 0.058123]
+omega = [0.0115, 0.2002]
+ideal_gas_cv = [27.541451394, 90.976383256]
+dipole = [0.0, 0.0]
+association = [0.0, 0.0]
+[cases.expected]
+k = 0.07359389239018001
+
+[[cases]]
+id = "methane_methanol_aqueous_300k_20bar"
+tolerance = 1e-09
+[cases.inputs]
+T = 300.0
+density = 595.6601193277301
+x = [0.0057986224021065605, 0.9942013775978934]
+tc = [190.55999999999997, 512.64]
+critical_volume = [9.9e-5, 9.9e-5]
+molar_mass = [0.016043, 0.032042]
+omega = [0.0115, 0.559]
+ideal_gas_cv = [27.541451394, 36.03315389]
+dipole = [0.0, 1.7]
+association = [0.0, 0.215]
+[cases.expected]
+k = 0.12474438636245647

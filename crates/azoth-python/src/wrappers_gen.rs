@@ -775,6 +775,41 @@ pub fn acid_solubility_in_co2_ppm(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Aqueous amine effective diffusivities.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, density, molar_mass, x, viscosity, mdea_index, mdea_ion_index, co2_index))]
+#[pyo3(
+    text_signature = "(T, density, molar_mass, x, viscosity, mdea_index, mdea_ion_index, co2_index)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_diffusivity(
+    py: Python<'_>,
+    T: f64,
+    density: f64,
+    molar_mass: f64,
+    x: Vec<f64>,
+    viscosity: f64,
+    mdea_index: usize,
+    mdea_ion_index: usize,
+    co2_index: usize,
+) -> PyResult<crate::transport_gen::PyAmineDiffusivityResult> {
+    azoth_eos::amine_diffusivity::amine_diffusivity(
+        kelvins(T),
+        density,
+        molar_mass,
+        &x,
+        viscosity,
+        mdea_index,
+        mdea_ion_index,
+        co2_index,
+    )
+    .map(|r| crate::transport_gen::PyAmineDiffusivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Aqueous amine viscosity from the Weiland and Teng correlations.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1541,6 +1576,45 @@ pub fn chung_conductivity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Dense-fluid thermal conductivity from the Chung correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, density, x, tc, critical_volume, molar_mass, omega, ideal_gas_cv, dipole, association))]
+#[pyo3(
+    text_signature = "(T, density, x, tc, critical_volume, molar_mass, omega, ideal_gas_cv, dipole, association)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn chung_dense_conductivity(
+    py: Python<'_>,
+    T: f64,
+    density: f64,
+    x: Vec<f64>,
+    tc: Vec<f64>,
+    critical_volume: Vec<f64>,
+    molar_mass: Vec<f64>,
+    omega: Vec<f64>,
+    ideal_gas_cv: Vec<f64>,
+    dipole: Vec<f64>,
+    association: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyChungDenseConductivityResult> {
+    azoth_eos::chung_dense_conductivity::chung_dense_conductivity(
+        kelvins(T),
+        density,
+        &x,
+        &tc,
+        &critical_volume,
+        &molar_mass,
+        &omega,
+        &ideal_gas_cv,
+        &dipole,
+        &association,
+    )
+    .map(|r| crate::transport_gen::PyChungDenseConductivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Gas viscosity from the Chung correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1662,6 +1736,24 @@ pub fn co2_brine_phase_equilibrium(
     )
     .map(|r| crate::transport_gen::PyCo2BrinePhaseEquilibriumResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// Carbon-dioxide thermal conductivity from the reference polynomial.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T, density))]
+#[pyo3(text_signature = "(component, T, density)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn co2_conductivity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyCo2ConductivityResult> {
+    azoth_eos::co2_conductivity::co2_conductivity(component, kelvins(T), density)
+        .map(|r| crate::transport_gen::PyCo2ConductivityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// CO2-HNO3 interaction parameter at a temperature and pressure.
@@ -1829,6 +1921,44 @@ pub fn cooling_water_transport(
     azoth_eos::cooling_water_transport::cooling_water_transport(kelvins(T), pascals(P), salinity)
         .map(|r| crate::transport_gen::PyCoolingWaterTransportResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Liquid binary diffusivity from the corresponding-states correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (eta, normal_liquid_density_i, molar_mass_i, normal_liquid_density_j, molar_mass_j, T, P, phase_type))]
+#[pyo3(
+    text_signature = "(eta, normal_liquid_density_i, molar_mass_i, normal_liquid_density_j, molar_mass_j, T, P, phase_type)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn corresponding_states_diffusivity(
+    py: Python<'_>,
+    eta: f64,
+    normal_liquid_density_i: f64,
+    molar_mass_i: f64,
+    normal_liquid_density_j: f64,
+    molar_mass_j: f64,
+    T: f64,
+    P: f64,
+    phase_type: &str,
+) -> PyResult<crate::transport_gen::PyCorrespondingStatesDiffusivityResult> {
+    let phase_type_parsed: azoth_eos::lbc_viscosity::ViscosityPhase = phase_type
+        .parse()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::corresponding_states_diffusivity::corresponding_states_diffusivity(
+        eta,
+        normal_liquid_density_i,
+        molar_mass_i,
+        normal_liquid_density_j,
+        molar_mass_j,
+        kelvins(T),
+        pascals(P),
+        phase_type_parsed,
+    )
+    .map(|r| crate::transport_gen::PyCorrespondingStatesDiffusivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Saturated liquid molar volume from the COSTALD equation.
@@ -2919,6 +3049,39 @@ pub fn helium_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Liquid diffusivity with the Riazi-Whitson pressure correction.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (base_binary, T, P, density, x, tc, critical_volume, molar_mass))]
+#[pyo3(text_signature = "(base_binary, T, P, density, x, tc, critical_volume, molar_mass)")]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn high_pressure_diffusivity(
+    py: Python<'_>,
+    base_binary: Vec<Vec<f64>>,
+    T: f64,
+    P: f64,
+    density: f64,
+    x: Vec<f64>,
+    tc: Vec<f64>,
+    critical_volume: Vec<f64>,
+    molar_mass: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyHighPressureDiffusivityResult> {
+    azoth_eos::high_pressure_diffusivity::high_pressure_diffusivity(
+        &base_binary,
+        kelvins(T),
+        pascals(P),
+        density,
+        &x,
+        &tc,
+        &critical_volume,
+        &molar_mass,
+    )
+    .map(|r| crate::transport_gen::PyHighPressureDiffusivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Isothermal flash of a fixed gas-oil-brine topology.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -2983,6 +3146,23 @@ pub fn hydrate_risk_map(
     )
     .map(|r| crate::transport_gen::PyHydrateRiskMapResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// Normal-hydrogen thermal conductivity from the reference polynomial.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, density))]
+#[pyo3(text_signature = "(T, density)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn hydrogen_conductivity(
+    py: Python<'_>,
+    T: f64,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyHydrogenConductivityResult> {
+    azoth_eos::hydrogen_conductivity::hydrogen_conductivity(kelvins(T), density)
+        .map(|r| crate::transport_gen::PyHydrogenConductivityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Henry constant of a gas in water, from the IAPWS guideline.
@@ -7269,6 +7449,23 @@ pub fn water_compatibility(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Water and steam thermal conductivity from the reference polynomials.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, density))]
+#[pyo3(text_signature = "(T, density)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn water_conductivity(
+    py: Python<'_>,
+    T: f64,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyWaterConductivityResult> {
+    azoth_eos::water_conductivity::water_conductivity(kelvins(T), density)
+        .map(|r| crate::transport_gen::PyWaterConductivityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Water reference phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -7309,6 +7506,32 @@ pub fn wilke_chang_diffusivity(
         cubic_meters_per_mole(VA),
     )
     .map(|r| crate::transport_gen::PyWilkeChangDiffusivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Gas binary diffusivity from the Wilke-Lee correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (lj_energy, lj_diameter, pair_molar_mass, T, P))]
+#[pyo3(text_signature = "(lj_energy, lj_diameter, pair_molar_mass, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn wilke_lee_diffusivity(
+    py: Python<'_>,
+    lj_energy: f64,
+    lj_diameter: f64,
+    pair_molar_mass: f64,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyWilkeLeeDiffusivityResult> {
+    azoth_eos::wilke_lee_diffusivity::wilke_lee_diffusivity(
+        lj_energy,
+        lj_diameter,
+        pair_molar_mass,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyWilkeLeeDiffusivityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

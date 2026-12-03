@@ -16,6 +16,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.chueh_prausnitz_bip`](./chueh_prausnitz_bip.md) | Chueh-Prausnitz binary interaction parameter. Use it to estimate a cubic's kij from two components' critical volumes. | Chueh & Prausnitz (1967) |
 | [`eos.chung_conductivity`](./chung_conductivity.md) | Gas thermal conductivity from the Chung correlation. Use it for gas heat-transfer and insulation screening when composition and properties are known. | Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988) |
 | [`eos.chung_viscosity`](./chung_viscosity.md) | Gas viscosity from the Chung correlation. Use it for gas pressure-drop and heat-transfer screening when no measured viscosity is available. | Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988) |
+| [`eos.co2_conductivity`](./co2_conductivity.md) | Pure-CO2 thermal conductivity from the class's 15-coefficient polynomial in temperature and mass density. Use it for pure CO2. | NeqSim master `CO2ConductivityMethod` |
 | [`eos.co2_nitric_acid_kij`](./co2_nitric_acid_kij.md) | The fitted CO2-HNO3 interaction parameter at a state, from the pure-CO2 density the SRK cubic gives there. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij` |
 | [`eos.co2_nitric_acid_kij_from_density`](./co2_nitric_acid_kij_from_density.md) | The fitted CO2-HNO3 SRK interaction parameter as a quadratic in pure-CO2 density, clamped to its fitted interval. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity` |
 | [`eos.co2_srk_density`](./co2_srk_density.md) | The stable-root density of pure CO2 from the SRK cubic, with the SRK Peneloux shift. Use it where the Van Laar carrier's CO2-HNO3 fit needs a pure-CO2 density. | NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3` |
@@ -23,6 +24,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.co2_viscosity`](./co2_viscosity.md) | Pure-CO2 background viscosity from Laesecke and Muzny (2017), a function of temperature and mass density with no critical enhancement. Use it for pure CO2. | NeqSim master `CO2ViscosityMethod` |
 | [`eos.co2_water_diffusivity`](./co2_water_diffusivity.md) | Diffusivity of carbon dioxide in water from the Tammi correlation. Use it for CO2 absorption and stripping mass-transfer screening. | NeqSim master `CO2water` |
 | [`eos.cooling_water_transport`](./cooling_water_transport.md) | Viscosity and thermal conductivity of liquid water and seawater at a stated temperature, pressure and salinity. Use it for cooling-water and seawater utility transport properties. | IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015) |
+| [`eos.corresponding_states_diffusivity`](./corresponding_states_diffusivity.md) | A pair's limiting binary diffusivity from the corresponding-states correlation, with a pressure-only gas fallback. Use it for a liquid pair's dilute diffusion. | NeqSim master `CorrespondingStatesDiffusivity` |
 | [`eos.costald_molar_volume`](./costald_molar_volume.md) | Saturated liquid molar volume from the COSTALD equation. Use it for liquid density and volumetric-flow estimates when critical properties and an acentric factor are known. | Hankinson, R. W.; Thomson, G. H. (1979) |
 | [`eos.cpa_water_caloric_alpha`](./cpa_water_caloric_alpha.md) | The caloric-data-fitted five-parameter alpha function for SRK-CPA water. Use it when an SRK-CPA water phase carries the calibration. | NeqSim master `AttractiveTermCPAWaterCaloric` |
 | [`eos.cubic_component_constants`](./cubic_component_constants.md) | The dimensional `a` and `b` of Redlich-Kwong's original constants, the same pair Soave-Redlich-Kwong uses. Use it when a cubic component's attraction and covolume are needed from critical constants alone. | Redlich-Kwong (1949); Soave (1972) |
@@ -35,6 +37,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.gerg_water_alpha`](./gerg_water_alpha.md) | The GERG water attraction-temperature function, with its solid and liquid coefficient sets. Use it when a cubic EOS carries the GERG water alpha. | NeqSim master `AttractiveTermGERG` |
 | [`eos.hayduk_minhas_diffusivity`](./hayduk_minhas_diffusivity.md) | Liquid binary diffusivity from the Hayduk-Minhas correlation. Use it for liquid-phase mass-transfer screening when a solute molar volume and viscosity are available. | Hayduk, W.; Minhas, B. S. (1982) |
 | [`eos.heat_of_vaporization`](./heat_of_vaporization.md) | Latent heat of vaporisation from a temperature-dependent correlation. Use it for duty and flash calculations when a component's latent heat is needed. | NeqSim's `getPureComponentHeatOfVaporization` |
+| [`eos.hydrogen_conductivity`](./hydrogen_conductivity.md) | Normal-hydrogen thermal conductivity from the class's NIST-fitted cubic plus a density correction. Use it for pure hydrogen. | NeqSim master `HydrogenConductivityMethod` |
 | [`eos.iapws_henry_law`](./iapws_henry_law.md) | Henry constant of a gas in water from the IAPWS guideline. Use it for aqueous absorption and stripping screening. | IAPWS G7-04 |
 | [`eos.iapws_saturation_pressure`](./iapws_saturation_pressure.md) | Saturation pressure of water from the IAPWS-IF97 Region 4 formulation. Use it for steam, water and humid-gas calculations where an accurate water vapour pressure is needed. | IAPWS (2007), Region 4 |
 | [`eos.ideal_gas_cp`](./ideal_gas_cp.md) | Ideal-gas heat capacity from a polynomial in temperature. Use it for gas duty and heat-exchanger screening. | NeqSim, developed at NTNU and maintained by Equinor - Apache-2.0 |
@@ -99,8 +102,10 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.tyn_calus_diffusivity`](./tyn_calus_diffusivity.md) | Liquid binary diffusivity from the Tyn-Calus correlation. Use it for liquid-phase mass-transfer screening when molar volumes and viscosity are known. | Tyn, M. T.; Calus, W. F. (1975) |
 | [`eos.umrpr_alpha`](./umrpr_alpha.md) | UMR-PR alpha function. Use it when a cubic EOS needs the UMR-PR attraction-temperature form. | NeqSim master `AttractiveTermUMRPRU` |
 | [`eos.vdw1f_mix_binary`](./vdw1f_mix_binary.md) | van der Waals one-fluid mixing rules for a binary mixture. Use it to combine pure-component attraction and co-volume parameters with an interaction parameter. | van der Waals, J. D. (1890); and the conventional one-fluid treatment in any modern cubic-EOS text |
+| [`eos.water_conductivity`](./water_conductivity.md) | Pure water and steam thermal conductivity from the class's NIST-fitted quadratics, with a density crossover. Use it for pure water. | NeqSim master `WaterConductivityMethod` |
 | [`eos.wax_solid_fugacity`](./wax_solid_fugacity.md) | Wax solid fugacity coefficient from fusion properties and heat capacity. Use it for wax-appearance and solid-formation screening. | NeqSim master `ComponentWax.fugcoef2` |
 | [`eos.wilke_chang_diffusivity`](./wilke_chang_diffusivity.md) | Liquid binary diffusivity from the Wilke-Chang correlation. Use it for liquid-phase mass-transfer screening with an associating solvent. | Wilke, C. R.; Chang, P. (1955) |
+| [`eos.wilke_lee_diffusivity`](./wilke_lee_diffusivity.md) | A gas pair's binary diffusivity from Wilke-Lee's modification of Chapman-Enskog. Use it for a gas pair's diffusion, with the pair's own Lennard-Jones parameters. | NeqSim master `WilkeLeeDiffusivity` |
 
 ## Models
 
@@ -109,6 +114,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | Model | Scheme | Source |
 |---|---|---|
 | [`eos.acid_solubility_in_co2_ppm`](./acid_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm` |
+| [`eos.amine_diffusivity`](./amine_diffusivity.md) | `direct composition` | NeqSim master `AmineDiffusivity` |
 | [`eos.amine_viscosity`](./amine_viscosity.md) | `direct composition` | NeqSim master `AmineViscosity` |
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
@@ -127,6 +133,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.calcium_sulfate_phase_boundary_qualification`](./calcium_sulfate_phase_boundary_qualification.md) | `bisection` | Voigt & Freyer (2023); Bock (1961) |
 | [`eos.capillary_dew_point`](./capillary_dew_point.md) | `capillary_dew_point_newton` | NeqSim master `CapillaryDewPointFlash` |
 | [`eos.cdft_surface_tension`](./cdft_surface_tension.md) | `cdft_tanh_variational` | NeqSim master `CDFTSurfaceTension` |
+| [`eos.chung_dense_conductivity`](./chung_dense_conductivity.md) | `direct composition` | NeqSim master `ChungDenseConductivityMethod` |
 | [`eos.closed_loop_deposition_solver`](./closed_loop_deposition_solver.md) | `direct composition` | NeqSim master `ClosedLoopDepositionSolver` |
 | [`eos.co2_brine_phase_equilibrium`](./co2_brine_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `CO2BrinePhaseEquilibrium` |
 | [`eos.co2_phase`](./co2_phase.md) | `newton_density_solve` | Span, R.; Wagner, W. (1996) |
@@ -164,6 +171,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.gt_surface_tension`](./gt_surface_tension.md) | `gt_full_density_newton` | NeqSim master `GTSurfaceTensionFullGT` |
 | [`eos.gt_surface_tension_simple`](./gt_surface_tension_simple.md) | `gt_simple_density_newton` | NeqSim master `GTSurfaceTensionSimple` |
 | [`eos.helium_phase`](./helium_phase.md) | `newton_density_solve` | Vega (NIST IR 8474) helium equation of state |
+| [`eos.high_pressure_diffusivity`](./high_pressure_diffusivity.md) | `direct composition` | NeqSim master `HighPressureDiffusivity` |
 | [`eos.hybrid_eos_ge_flash`](./hybrid_eos_ge_flash.md) | `fixed_topology_fraction_newton` | NeqSim master `SystemEosGE`'s hybrid route |
 | [`eos.hydrate_equilibrium_line`](./hydrate_equilibrium_line.md) | `hydrate_equilibrium_grid` | NeqSim master `HydrateEquilibriumLine` |
 | [`eos.hydrate_formation_pressure`](./hydrate_formation_pressure.md) | `hydrate_pressure_bisection` | NeqSim master `HydrateFormationPressureFlash` |

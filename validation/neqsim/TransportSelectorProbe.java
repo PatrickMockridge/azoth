@@ -16,6 +16,7 @@ import java.lang.reflect.Method;
 import java.util.Locale;
 import neqsim.physicalproperties.interfaceproperties.surfacetension.SurfaceTension;
 import neqsim.physicalproperties.methods.liquidphysicalproperties.diffusivity.AmineDiffusivity;
+import neqsim.physicalproperties.methods.liquidphysicalproperties.diffusivity.SiddiqiLucasMethod;
 import neqsim.physicalproperties.methods.liquidphysicalproperties.diffusivity.HighPressureDiffusivity;
 import neqsim.physicalproperties.methods.commonphasephysicalproperties.viscosity.LeeViscosityMethod;
 import neqsim.physicalproperties.methods.commonphasephysicalproperties.viscosity.PFCTViscosityMethod;
@@ -122,6 +123,11 @@ public final class TransportSelectorProbe {
     // translated one where the phase is cubic; printing both keeps them separable.
     try {
       row("physical_density_kg_per_m3", phase.getPhysicalProperties().getDensity());
+    } catch (RuntimeException error) {
+      failure(error);
+    }
+    try {
+      row("phase_viscosity_Pa_s", phase.getPhysicalProperties().getViscosity());
     } catch (RuntimeException error) {
       failure(error);
     }
@@ -301,9 +307,22 @@ public final class TransportSelectorProbe {
       row("model_class", properties.diffusivityCalc.getClass().getSimpleName());
       if (properties.diffusivityCalc instanceof HighPressureDiffusivity highPressure) {
         row("pressure_correction_factor", highPressure.getPressureCorrectionFactor());
+        java.lang.reflect.Field baseField =
+            HighPressureDiffusivity.class.getDeclaredField("baseDiffusivityModel");
+        baseField.setAccessible(true);
+        neqsim.physicalproperties.methods.methodinterface.DiffusivityInterface base =
+            (neqsim.physicalproperties.methods.methodinterface.DiffusivityInterface) baseField.get(
+                highPressure);
+        matrix("base_binary_matrix", base.calcDiffusionCoefficients(0, 0));
       }
       if (properties.diffusivityCalc instanceof AmineDiffusivity) {
         amineBreakdown(fluid.getPhase(index), properties);
+        SiddiqiLucasMethod sl = new SiddiqiLucasMethod(properties);
+        matrix("sl_binary_matrix", sl.calcDiffusionCoefficients(0, 0));
+        sl.calcEffectiveDiffusionCoefficients();
+        for (int c = 0; c < fluid.getPhase(index).getNumberOfComponents(); c++) {
+          row("sl_effective." + c, sl.getEffectiveDiffusionCoefficient(c));
+        }
       }
       matrix("d_binary_matrix", properties.diffusivityCalc.calcDiffusionCoefficients(0, 0));
       for (int c = 0; c < fluid.getPhase(index).getNumberOfComponents(); c++) {

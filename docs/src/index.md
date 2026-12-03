@@ -130,6 +130,7 @@ Five sections, and the difference between them is the point:
 - [`eos.chueh_prausnitz_bip`](./eos/chueh_prausnitz_bip.md)
 - [`eos.chung_conductivity`](./eos/chung_conductivity.md)
 - [`eos.chung_viscosity`](./eos/chung_viscosity.md)
+- [`eos.co2_conductivity`](./eos/co2_conductivity.md)
 - [`eos.co2_nitric_acid_kij`](./eos/co2_nitric_acid_kij.md)
 - [`eos.co2_nitric_acid_kij_from_density`](./eos/co2_nitric_acid_kij_from_density.md)
 - [`eos.co2_srk_density`](./eos/co2_srk_density.md)
@@ -137,6 +138,7 @@ Five sections, and the difference between them is the point:
 - [`eos.co2_viscosity`](./eos/co2_viscosity.md)
 - [`eos.co2_water_diffusivity`](./eos/co2_water_diffusivity.md)
 - [`eos.cooling_water_transport`](./eos/cooling_water_transport.md)
+- [`eos.corresponding_states_diffusivity`](./eos/corresponding_states_diffusivity.md)
 - [`eos.costald_molar_volume`](./eos/costald_molar_volume.md)
 - [`eos.cpa_water_caloric_alpha`](./eos/cpa_water_caloric_alpha.md)
 - [`eos.cubic_component_constants`](./eos/cubic_component_constants.md)
@@ -149,6 +151,7 @@ Five sections, and the difference between them is the point:
 - [`eos.gerg_water_alpha`](./eos/gerg_water_alpha.md)
 - [`eos.hayduk_minhas_diffusivity`](./eos/hayduk_minhas_diffusivity.md)
 - [`eos.heat_of_vaporization`](./eos/heat_of_vaporization.md)
+- [`eos.hydrogen_conductivity`](./eos/hydrogen_conductivity.md)
 - [`eos.iapws_henry_law`](./eos/iapws_henry_law.md)
 - [`eos.iapws_saturation_pressure`](./eos/iapws_saturation_pressure.md)
 - [`eos.ideal_gas_cp`](./eos/ideal_gas_cp.md)
@@ -213,12 +216,15 @@ Five sections, and the difference between them is the point:
 - [`eos.tyn_calus_diffusivity`](./eos/tyn_calus_diffusivity.md)
 - [`eos.umrpr_alpha`](./eos/umrpr_alpha.md)
 - [`eos.vdw1f_mix_binary`](./eos/vdw1f_mix_binary.md)
+- [`eos.water_conductivity`](./eos/water_conductivity.md)
 - [`eos.wax_solid_fugacity`](./eos/wax_solid_fugacity.md)
 - [`eos.wilke_chang_diffusivity`](./eos/wilke_chang_diffusivity.md)
+- [`eos.wilke_lee_diffusivity`](./eos/wilke_lee_diffusivity.md)
 
 *Models* — whose specs fix a procedure rather than an equation:
 
 - [`eos.acid_solubility_in_co2_ppm`](./eos/acid_solubility_in_co2_ppm.md) — Acid solubility in a CO2 carrier
+- [`eos.amine_diffusivity`](./eos/amine_diffusivity.md) — Aqueous amine effective diffusivities
 - [`eos.amine_viscosity`](./eos/amine_viscosity.md) — Aqueous amine viscosity from the Weiland and Teng correlations
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
@@ -237,6 +243,7 @@ Five sections, and the difference between them is the point:
 - [`eos.calcium_sulfate_phase_boundary_qualification`](./eos/calcium_sulfate_phase_boundary_qualification.md) — Calcium-sulfate phase-boundary qualification
 - [`eos.capillary_dew_point`](./eos/capillary_dew_point.md) — Capillary dew point
 - [`eos.cdft_surface_tension`](./eos/cdft_surface_tension.md) — Surface tension from the classical density functional theory
+- [`eos.chung_dense_conductivity`](./eos/chung_dense_conductivity.md) — Dense-fluid thermal conductivity from the Chung correlation
 - [`eos.closed_loop_deposition_solver`](./eos/closed_loop_deposition_solver.md) — Closed-loop deposition and flow solver over a Beggs-and-Brills line
 - [`eos.co2_brine_phase_equilibrium`](./eos/co2_brine_phase_equilibrium.md) — Constrained CO2/brine phase selection
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state
@@ -274,6 +281,7 @@ Five sections, and the difference between them is the point:
 - [`eos.gt_surface_tension`](./eos/gt_surface_tension.md) — Surface tension from the full gradient theory
 - [`eos.gt_surface_tension_simple`](./eos/gt_surface_tension_simple.md) — Surface tension from the simplified gradient theory
 - [`eos.helium_phase`](./eos/helium_phase.md) — Helium reference phase state
+- [`eos.high_pressure_diffusivity`](./eos/high_pressure_diffusivity.md) — Liquid diffusivity with the Riazi-Whitson pressure correction
 - [`eos.hybrid_eos_ge_flash`](./eos/hybrid_eos_ge_flash.md) — Isothermal flash of a fixed gas-oil-brine topology
 - [`eos.hydrate_equilibrium_line`](./eos/hydrate_equilibrium_line.md) — Hydrate equilibrium line
 - [`eos.hydrate_formation_pressure`](./eos/hydrate_formation_pressure.md) — Hydrate formation pressure

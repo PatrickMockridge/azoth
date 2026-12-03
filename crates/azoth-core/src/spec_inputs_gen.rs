@@ -28,6 +28,7 @@
 //!   - specs/models/characterization/transfer_binary_interaction_parameters.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
+//!   - specs/models/eos/amine_diffusivity.toml
 //!   - specs/models/eos/amine_viscosity.toml
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
@@ -55,9 +56,11 @@
 //!   - specs/calcs/eos/chapman_enskog_diffusivity.toml
 //!   - specs/calcs/eos/chueh_prausnitz_bip.toml
 //!   - specs/calcs/eos/chung_conductivity.toml
+//!   - specs/models/eos/chung_dense_conductivity.toml
 //!   - specs/calcs/eos/chung_viscosity.toml
 //!   - specs/models/eos/closed_loop_deposition_solver.toml
 //!   - specs/models/eos/co2_brine_phase_equilibrium.toml
+//!   - specs/calcs/eos/co2_conductivity.toml
 //!   - specs/calcs/eos/co2_nitric_acid_kij.toml
 //!   - specs/calcs/eos/co2_nitric_acid_kij_from_density.toml
 //!   - specs/models/eos/co2_phase.toml
@@ -67,6 +70,7 @@
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
 //!   - specs/models/eos/component_solubility_in_co2_ppm.toml
 //!   - specs/calcs/eos/cooling_water_transport.toml
+//!   - specs/calcs/eos/corresponding_states_diffusivity.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/models/eos/critical_point.toml
@@ -112,6 +116,7 @@
 //!   - specs/calcs/eos/hayduk_minhas_diffusivity.toml
 //!   - specs/calcs/eos/heat_of_vaporization.toml
 //!   - specs/models/eos/helium_phase.toml
+//!   - specs/models/eos/high_pressure_diffusivity.toml
 //!   - specs/models/eos/hybrid_eos_ge_flash.toml
 //!   - specs/models/eos/hydrate_equilibrium_line.toml
 //!   - specs/models/eos/hydrate_formation_pressure.toml
@@ -120,6 +125,7 @@
 //!   - specs/models/eos/hydrate_inhibitor_concentration.toml
 //!   - specs/models/eos/hydrate_inhibitor_wt.toml
 //!   - specs/models/eos/hydrate_risk_map.toml
+//!   - specs/calcs/eos/hydrogen_conductivity.toml
 //!   - specs/models/eos/hydrogen_phase.toml
 //!   - specs/calcs/eos/iapws_henry_law.toml
 //!   - specs/calcs/eos/iapws_saturation_pressure.toml
@@ -278,12 +284,14 @@
 //!   - specs/models/eos/vu_flash.toml
 //!   - specs/models/eos/vu_flash_single_comp.toml
 //!   - specs/models/eos/water_compatibility.toml
+//!   - specs/calcs/eos/water_conductivity.toml
 //!   - specs/models/eos/water_dew_point_line.toml
 //!   - specs/models/eos/water_dew_point_multiphase.toml
 //!   - specs/models/eos/water_dew_point_temperature.toml
 //!   - specs/models/eos/water_phase.toml
 //!   - specs/calcs/eos/wax_solid_fugacity.toml
 //!   - specs/calcs/eos/wilke_chang_diffusivity.toml
+//!   - specs/calcs/eos/wilke_lee_diffusivity.toml
 //!   - specs/models/eos/wilke_viscosity.toml
 //!   - specs/models/eos/wilson_activity_coefficients.toml
 //!   - specs/calcs/hydraulics/choked_flow_area.toml
@@ -917,6 +925,14 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.acid_solubility_in_co2_ppm", "P", "pressure"),
+    ("eos.amine_diffusivity", "T", "thermodynamic_temperature"),
+    ("eos.amine_diffusivity", "density", "mass_density"),
+    ("eos.amine_diffusivity", "molar_mass", "molar_mass"),
+    ("eos.amine_diffusivity", "x", "dimensionless"),
+    ("eos.amine_diffusivity", "viscosity", "dynamic_viscosity"),
+    ("eos.amine_diffusivity", "mdea_index", "dimensionless"),
+    ("eos.amine_diffusivity", "mdea_ion_index", "dimensionless"),
+    ("eos.amine_diffusivity", "co2_index", "dimensionless"),
     ("eos.amine_viscosity", "T", "thermodynamic_temperature"),
     ("eos.amine_viscosity", "x", "dimensionless"),
     ("eos.ammonia_phase", "T", "thermodynamic_temperature"),
@@ -1130,6 +1146,36 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.chung_conductivity", "dipole", "dimensionless"),
     ("eos.chung_conductivity", "kappa", "dimensionless"),
     ("eos.chung_conductivity", "T", "thermodynamic_temperature"),
+    (
+        "eos.chung_dense_conductivity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.chung_dense_conductivity", "density", "mass_density"),
+    ("eos.chung_dense_conductivity", "x", "dimensionless"),
+    (
+        "eos.chung_dense_conductivity",
+        "tc",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.chung_dense_conductivity",
+        "critical_volume",
+        "molar_volume",
+    ),
+    ("eos.chung_dense_conductivity", "molar_mass", "molar_mass"),
+    ("eos.chung_dense_conductivity", "omega", "dimensionless"),
+    (
+        "eos.chung_dense_conductivity",
+        "ideal_gas_cv",
+        "molar_heat_capacity",
+    ),
+    ("eos.chung_dense_conductivity", "dipole", "dimensionless"),
+    (
+        "eos.chung_dense_conductivity",
+        "association",
+        "dimensionless",
+    ),
     ("eos.chung_viscosity", "omega", "dimensionless"),
     ("eos.chung_viscosity", "Tc", "thermodynamic_temperature"),
     ("eos.chung_viscosity", "Vc", "molar_volume"),
@@ -1219,6 +1265,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.co2_brine_phase_equilibrium", "P", "pressure"),
     ("eos.co2_brine_phase_equilibrium", "moles", "amount"),
+    ("eos.co2_conductivity", "T", "thermodynamic_temperature"),
+    ("eos.co2_conductivity", "density", "mass_density"),
     ("eos.co2_nitric_acid_kij", "T", "thermodynamic_temperature"),
     ("eos.co2_nitric_acid_kij", "P", "pressure"),
     (
@@ -1266,6 +1314,37 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.cooling_water_transport", "P", "pressure"),
     ("eos.cooling_water_transport", "salinity", "dimensionless"),
+    (
+        "eos.corresponding_states_diffusivity",
+        "eta",
+        "dynamic_viscosity",
+    ),
+    (
+        "eos.corresponding_states_diffusivity",
+        "normal_liquid_density_i",
+        "mass_density",
+    ),
+    (
+        "eos.corresponding_states_diffusivity",
+        "molar_mass_i",
+        "molar_mass",
+    ),
+    (
+        "eos.corresponding_states_diffusivity",
+        "normal_liquid_density_j",
+        "mass_density",
+    ),
+    (
+        "eos.corresponding_states_diffusivity",
+        "molar_mass_j",
+        "molar_mass",
+    ),
+    (
+        "eos.corresponding_states_diffusivity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.corresponding_states_diffusivity", "P", "pressure"),
     ("eos.costald_molar_volume", "omega", "dimensionless"),
     (
         "eos.costald_molar_volume",
@@ -1805,6 +1884,30 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.heat_of_vaporization", "T", "thermodynamic_temperature"),
     ("eos.helium_phase", "T", "thermodynamic_temperature"),
     ("eos.helium_phase", "P", "pressure"),
+    (
+        "eos.high_pressure_diffusivity",
+        "base_binary",
+        "diffusion_coefficient",
+    ),
+    (
+        "eos.high_pressure_diffusivity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.high_pressure_diffusivity", "P", "pressure"),
+    ("eos.high_pressure_diffusivity", "density", "mass_density"),
+    ("eos.high_pressure_diffusivity", "x", "dimensionless"),
+    (
+        "eos.high_pressure_diffusivity",
+        "tc",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.high_pressure_diffusivity",
+        "critical_volume",
+        "molar_volume",
+    ),
+    ("eos.high_pressure_diffusivity", "molar_mass", "molar_mass"),
     ("eos.hybrid_eos_ge_flash", "T", "thermodynamic_temperature"),
     ("eos.hybrid_eos_ge_flash", "P", "pressure"),
     ("eos.hybrid_eos_ge_flash", "moles", "amount"),
@@ -1851,6 +1954,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "medium_risk_subcooling",
         "thermodynamic_temperature",
     ),
+    (
+        "eos.hydrogen_conductivity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.hydrogen_conductivity", "density", "mass_density"),
     ("eos.hydrogen_phase", "T", "thermodynamic_temperature"),
     ("eos.hydrogen_phase", "P", "pressure"),
     ("eos.iapws_henry_law", "T", "thermodynamic_temperature"),
@@ -3098,6 +3207,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "injection_water_percent",
         "dimensionless",
     ),
+    ("eos.water_conductivity", "T", "thermodynamic_temperature"),
+    ("eos.water_conductivity", "density", "mass_density"),
     ("eos.water_dew_point_line", "z", "dimensionless"),
     ("eos.water_dew_point_line", "minimum_pressure", "pressure"),
     ("eos.water_dew_point_line", "maximum_pressure", "pressure"),
@@ -3128,6 +3239,19 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.wilke_chang_diffusivity", "eta", "dynamic_viscosity"),
     ("eos.wilke_chang_diffusivity", "VA", "molar_volume"),
+    (
+        "eos.wilke_lee_diffusivity",
+        "lj_energy",
+        "thermodynamic_temperature",
+    ),
+    ("eos.wilke_lee_diffusivity", "lj_diameter", "length"),
+    ("eos.wilke_lee_diffusivity", "pair_molar_mass", "molar_mass"),
+    (
+        "eos.wilke_lee_diffusivity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.wilke_lee_diffusivity", "P", "pressure"),
     ("eos.wilke_viscosity", "Tc", "thermodynamic_temperature"),
     ("eos.wilke_viscosity", "Vc", "molar_volume"),
     ("eos.wilke_viscosity", "M", "molar_mass"),

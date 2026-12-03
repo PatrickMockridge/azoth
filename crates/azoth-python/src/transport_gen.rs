@@ -1904,6 +1904,69 @@ impl From<&azoth_eos::results::AcidSolubilityInCo2PpmResult> for PyAcidSolubilit
         }
     }
 }
+/// Result of `eos.amine_diffusivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineDiffusivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineDiffusivityResult {
+    /// the CO2 effective diffusion coefficient the class overwrites.
+    #[pyo3(get)]
+    pub d_co2: PyQty,
+    /// the MDEA effective diffusion coefficient the class overwrites.
+    #[pyo3(get)]
+    pub d_mdea: PyQty,
+    /// the matrix the class builds: MDEA on an MDEA row, CO2 on every other.
+    #[pyo3(get)]
+    pub d_binary: Vec<Vec<PyQty>>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineDiffusivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineDiffusivityResult(d_co2={:?}, d_mdea={:?}, d_binary={:?}, {} warning(s))",
+            self.d_co2,
+            self.d_mdea,
+            self.d_binary,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineDiffusivityResult> for PyAmineDiffusivityResult {
+    fn from(r: &azoth_eos::results::AmineDiffusivityResult) -> Self {
+        Self {
+            d_co2: PyQty {
+                magnitude_si: r.d_co2.value,
+                unit: "m**2/s".to_string(),
+            },
+            d_mdea: PyQty {
+                magnitude_si: r.d_mdea.value,
+                unit: "m**2/s".to_string(),
+            },
+            d_binary: r
+                .d_binary
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|v| PyQty {
+                            magnitude_si: *v,
+                            unit: "m**2/s".to_string(),
+                        })
+                        .collect()
+                })
+                .collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.amine_viscosity`, transported.
 #[pyclass(
     frozen,
@@ -3610,6 +3673,45 @@ impl From<&azoth_eos::results::ChungConductivityResult> for PyChungConductivityR
         }
     }
 }
+/// Result of `eos.chung_dense_conductivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ChungDenseConductivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyChungDenseConductivityResult {
+    /// the dense-fluid thermal conductivity.
+    #[pyo3(get)]
+    pub k: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyChungDenseConductivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ChungDenseConductivityResult(k={:?}, {} warning(s))",
+            self.k,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ChungDenseConductivityResult> for PyChungDenseConductivityResult {
+    fn from(r: &azoth_eos::results::ChungDenseConductivityResult) -> Self {
+        Self {
+            k: PyQty {
+                magnitude_si: r.k.value,
+                unit: "W/(m*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.chung_viscosity`, transported.
 #[pyclass(
     frozen,
@@ -3810,6 +3912,45 @@ impl From<&azoth_eos::results::Co2BrinePhaseEquilibriumResult>
             iterations: r.iterations,
             max_material_balance_residual: r.max_material_balance_residual,
             max_log_fugacity_residual: r.max_log_fugacity_residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.co2_conductivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Co2ConductivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCo2ConductivityResult {
+    /// the pure-CO2 thermal conductivity.
+    #[pyo3(get)]
+    pub k: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCo2ConductivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Co2ConductivityResult(k={:?}, {} warning(s))",
+            self.k,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::Co2ConductivityResult> for PyCo2ConductivityResult {
+    fn from(r: &azoth_eos::results::Co2ConductivityResult) -> Self {
+        Self {
+            k: PyQty {
+                magnitude_si: r.k.value,
+                unit: "W/(m*K)".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
@@ -4255,6 +4396,47 @@ impl From<&azoth_eos::results::CoolingWaterTransportResult> for PyCoolingWaterTr
             reference_water_density: PyQty {
                 magnitude_si: r.reference_water_density.value,
                 unit: "kg/m**3".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.corresponding_states_diffusivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CorrespondingStatesDiffusivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCorrespondingStatesDiffusivityResult {
+    /// the pair's limiting binary diffusion coefficient.
+    #[pyo3(get)]
+    pub d: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCorrespondingStatesDiffusivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CorrespondingStatesDiffusivityResult(d={:?}, {} warning(s))",
+            self.d,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CorrespondingStatesDiffusivityResult>
+    for PyCorrespondingStatesDiffusivityResult
+{
+    fn from(r: &azoth_eos::results::CorrespondingStatesDiffusivityResult) -> Self {
+        Self {
+            d: PyQty {
+                magnitude_si: r.d.value,
+                unit: "m**2/s".to_string(),
             },
             warnings: transport(&r.warnings),
         }
@@ -7292,6 +7474,58 @@ impl From<&azoth_eos::results::HeliumPhaseResult> for PyHeliumPhaseResult {
         }
     }
 }
+/// Result of `eos.high_pressure_diffusivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HighPressureDiffusivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHighPressureDiffusivityResult {
+    /// the corrected binary matrix.
+    #[pyo3(get)]
+    pub d_binary: Vec<Vec<PyQty>>,
+    /// the correction the class applied, `[0.1, 1.0]`.
+    #[pyo3(get)]
+    pub pressure_correction_factor: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHighPressureDiffusivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HighPressureDiffusivityResult(d_binary={:?}, pressure_correction_factor={:?}, {} warning(s))",
+            self.d_binary,
+            self.pressure_correction_factor,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HighPressureDiffusivityResult> for PyHighPressureDiffusivityResult {
+    fn from(r: &azoth_eos::results::HighPressureDiffusivityResult) -> Self {
+        Self {
+            d_binary: r
+                .d_binary
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|v| PyQty {
+                            magnitude_si: *v,
+                            unit: "m**2/s".to_string(),
+                        })
+                        .collect()
+                })
+                .collect(),
+            pressure_correction_factor: r.pressure_correction_factor,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.hybrid_eos_ge_flash`, transported.
 #[pyclass(
     frozen,
@@ -7777,6 +8011,45 @@ impl From<&azoth_eos::results::HydrateRiskMapResult> for PyHydrateRiskMapResult 
             unknown_point_count: r.unknown_point_count,
             total_points: r.total_points,
             all_points_evaluated: r.all_points_evaluated,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.hydrogen_conductivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HydrogenConductivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHydrogenConductivityResult {
+    /// the normal-hydrogen thermal conductivity.
+    #[pyo3(get)]
+    pub k: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHydrogenConductivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HydrogenConductivityResult(k={:?}, {} warning(s))",
+            self.k,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HydrogenConductivityResult> for PyHydrogenConductivityResult {
+    fn from(r: &azoth_eos::results::HydrogenConductivityResult) -> Self {
+        Self {
+            k: PyQty {
+                magnitude_si: r.k.value,
+                unit: "W/(m*K)".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
@@ -17357,6 +17630,45 @@ impl From<&azoth_eos::results::WaterCompatibilityResult> for PyWaterCompatibilit
         }
     }
 }
+/// Result of `eos.water_conductivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaterConductivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaterConductivityResult {
+    /// the water or steam thermal conductivity.
+    #[pyo3(get)]
+    pub k: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWaterConductivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaterConductivityResult(k={:?}, {} warning(s))",
+            self.k,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WaterConductivityResult> for PyWaterConductivityResult {
+    fn from(r: &azoth_eos::results::WaterConductivityResult) -> Self {
+        Self {
+            k: PyQty {
+                magnitude_si: r.k.value,
+                unit: "W/(m*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.water_dew_point_line`, transported.
 #[pyclass(
     frozen,
@@ -17688,6 +18000,45 @@ impl PyWilkeChangDiffusivityResult {
 
 impl From<&azoth_eos::results::WilkeChangDiffusivityResult> for PyWilkeChangDiffusivityResult {
     fn from(r: &azoth_eos::results::WilkeChangDiffusivityResult) -> Self {
+        Self {
+            d: PyQty {
+                magnitude_si: r.d.value,
+                unit: "m**2/s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.wilke_lee_diffusivity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WilkeLeeDiffusivityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWilkeLeeDiffusivityResult {
+    /// the pair's binary diffusion coefficient.
+    #[pyo3(get)]
+    pub d: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWilkeLeeDiffusivityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WilkeLeeDiffusivityResult(d={:?}, {} warning(s))",
+            self.d,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WilkeLeeDiffusivityResult> for PyWilkeLeeDiffusivityResult {
+    fn from(r: &azoth_eos::results::WilkeLeeDiffusivityResult) -> Self {
         Self {
             d: PyQty {
                 magnitude_si: r.d.value,

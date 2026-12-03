@@ -1,0 +1,105 @@
+id = "eos.corresponding_states_diffusivity"
+name = "Liquid binary diffusivity from the corresponding-states correlation"
+summary = "A pair's limiting binary diffusivity from the corresponding-states correlation, with a pressure-only gas fallback. Use it for a liquid pair's dilute diffusion."
+equation = "LIQUID: D = 1e-4*9.89e-8*(eta*1e3)**-0.907*(M_i*1e6/rho_i)**-0.45*(M_j*1e6/rho_j)**0.265*T;  otherwise D = 1.8e-5/P_bara"
+latex = '''D_{ij}=10^{-4}\cdot 9.89\times10^{-8}\,(\eta\cdot10^3)^{-0.907}\hat V_i^{-0.45}\hat V_j^{0.265}T'''
+assumptions = ["**the liquid branch fires only for `PhaseType.LIQUID`**: an OIL or AQUEOUS phase takes the gas fallback `1.8e-5/P` with P in bara, and the capture records both branches.\n", "`rho_nl` is the component's normal liquid density, which NeqSim stores in g/cm3; the input is kg/m3 and the kernel converts, so `M*1e6/rho` is its cm3/mol molar volume.\n", "the viscosity is the phase's own, an explicit input, because the class reads `phase.getViscosity()`.\n", "the correlation is not symmetric: exchanging the pair exchanges the two molar-volume exponents, and the capture records the two directions.\n"]
+notes = ["the class's gas branch has no temperature term, which is the class's arithmetic and not an omission here.\n"]
+references = ["NeqSim master `CorrespondingStatesDiffusivity`."]
+[source]
+standard = "NeqSim master `CorrespondingStatesDiffusivity`"
+edition = "`calcBinaryDiffusionCoefficient`, ported verbatim."
+[source.neqsim]
+class = "CorrespondingStatesDiffusivity"
+members = ["CorrespondingStatesDiffusivity.calcBinaryDiffusionCoefficient"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.eta]
+unit = "Pa*s"
+description = "the phase's own dynamic viscosity.\n"
+[inputs.normal_liquid_density_i]
+unit = "kg/m**3"
+description = "the first component's normal liquid density.\n"
+[inputs.molar_mass_i]
+unit = "kg/mol"
+description = "the first component's molar mass.\n"
+[inputs.normal_liquid_density_j]
+unit = "kg/m**3"
+description = "the second component's normal liquid density.\n"
+[inputs.molar_mass_j]
+unit = "kg/mol"
+description = "the second component's molar mass.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature, read by the liquid branch.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, read by the gas fallback in bara.\n"
+[inputs.phase_type]
+type = "enum"
+values = ["gas", "oil", "aqueous", "liquid"]
+description = "the phase's NeqSim type; only `liquid` takes the liquid branch.\n"
+[outputs.d]
+unit = "m**2/s"
+description = "the pair's limiting binary diffusion coefficient.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the gas fallback divides by it.\n"
+[worked_example]
+source = "the class's arithmetic on the probe states"
+derivation = "n-hexane/n-decane at 313.15 K, the capture's two CSP rows:\n\n  OIL phase, P = 1 bara: the gas fallback 1.8e-5/1 = 1.8000000000000000e-05 m2/s\n  LIQUID-typed phase: D_01 = 2.7571740560176765e-09 m2/s and D_10 = 2.0695825331112230e-09 m2/s\n\nwhich are the capture's values.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+eta = 0.0004737362992355563
+normal_liquid_density_i = 664.0
+molar_mass_i = 0.086177
+normal_liquid_density_j = 734.0
+molar_mass_j = 0.142285
+T = 313.15
+P = 100000.0
+phase_type = "oil"
+[worked_example.expected]
+d = 1.8e-05
+[[tests]]
+id = "liquid_branch_hexane_decane"
+type = "reference"
+status = "active"
+source = "the capture's `CSP_forced_liquid_type` state:\n\n  D_01 = 1e-4*9.89e-8*(0.0004737362992355563*1e3)**-0.907*(0.086177*1e6/664)**-0.45*(0.142285*1e6/734)**0.265*313.15\n      = 2.7571740560176765e-09 m2/s\n"
+tolerance = 1e-12
+[tests.inputs]
+eta = 0.0004737362992355563
+normal_liquid_density_i = 664.0
+molar_mass_i = 0.086177
+normal_liquid_density_j = 734.0
+molar_mass_j = 0.142285
+T = 313.15
+P = 100000.0
+phase_type = "liquid"
+[tests.expected]
+d = 2.7571740560176765e-09
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "corresponding_states_diffusivity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim CorrespondingStatesDiffusivity.calcBinaryDiffusionCoefficient"
+
+[implementations]
+python = "azoth.eos.corresponding_states_diffusivity"
+rust = "azoth_eos::corresponding_states_diffusivity"

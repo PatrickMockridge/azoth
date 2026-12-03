@@ -1,0 +1,69 @@
+id = "eos.co2_conductivity"
+name = "Carbon-dioxide thermal conductivity from the reference polynomial"
+summary = "Pure-CO2 thermal conductivity from the class's 15-coefficient polynomial in temperature and mass density. Use it for pure CO2."
+equation = "lambda = c0 + c1*T + c2*rho + c3*T^2 + c4*T*rho + c5*rho^2 + c6*T^3 + c7*T^2*rho + c8*T*rho^2 + c9*rho^3 + c10*T^4 + c11*T^3*rho + c12*T^2*rho^2 + c13*T*rho^3 + c14*rho^4"
+latex = '''\lambda = \sum_{m,n} c_{m,n}\,T^{m}\rho^{n},\qquad m+n\leq4'''
+assumptions = ["**pure CO2 only**, as the class's own guard: a component that is not `CO2` is refused.\n", "the density is the phase's own, and an invalid one is refused: the class's Span-Wagner recovery is outside this id's input contract.\n", "the polynomial's fifteen coefficients are the class's own, fitted to CoolProp reference data; the class applies no temperature band.\n"]
+notes = ["the capture prints the Span-Wagner density beside this state as evidence of the recovery branch.\n"]
+references = ["NeqSim master `CO2ConductivityMethod`, a polynomial fit to CoolProp reference data, whose header cites Huber (JPCRD 2016) and Scalabrin (JPCRD 2006)."]
+[source]
+standard = "NeqSim master `CO2ConductivityMethod`"
+edition = "`calcConductivity`, ported verbatim."
+[source.neqsim]
+class = "CO2ConductivityMethod"
+members = ["CO2ConductivityMethod.calcConductivity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.component]
+type = "string"
+description = "the phase's single component name; the class refuses any name other than `CO2`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's own mass density.\n"
+[outputs.k]
+unit = "W/(m*K)"
+description = "the pure-CO2 thermal conductivity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = false
+max = 1000000.0
+max_inclusive = true
+severity = "error"
+rationale = "the class's own recovery band ends at 1e6 kg/m3.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `co2_300K_50bar`"
+derivation = "pure CO2 at 300 K and 50 bara, the capture's `conductivity_model=CO2Model` row:\n\n  T = 300 K; rho = 127.07298656302324 kg/m3 (the phase's own density)\n  lambda = 0.024074529453497150 W/(m*K)\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "CO2"
+T = 300.0
+density = 127.07298656302324
+[worked_example.expected]
+k = 0.02407452945349715
+[[tests]]
+id = "co2_conductivity_worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim CO2ConductivityMethod.calcConductivity"
+
+[implementations]
+python = "azoth.eos.co2_conductivity"
+rust = "azoth_eos::co2_conductivity"

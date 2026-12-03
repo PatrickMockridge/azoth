@@ -444,7 +444,7 @@ id = "tier1.transport_properties.internal"
 tier = 1
 title = "Transport properties"
 state = "internal"
-loc = 386
+loc = 1065
 deps = 6
 capture = ""
 new_solver = false
@@ -455,6 +455,9 @@ classes = [
     "GasPhysicalPropertyMethod",
     "LiquidPhysicalPropertyMethod",
     "SurfaceTensionInterface",
+    "PFCTViscosityMethod",
+    "LeeViscosityMethod",
+    "SurfaceTension",
 ]
 
 [[package]]
@@ -523,41 +526,6 @@ new_solver = false
 size = "S"
 classes = [
     "PloadingCurve2",
-]
-
-[[package]]
-id = "tier1.transport_properties.port"
-tier = 1
-title = "Transport properties"
-state = "port"
-loc = 3184
-deps = 21
-capture = "validation/neqsim/FullGtTraceProbe.java"
-new_solver = false
-size = "L"
-classes = [
-    "AmineDiffusivity",
-    "AmineViscosity",
-    "BnsLbcViscosityMethod",
-    "CO2ConductivityMethod",
-    "CO2ViscosityMethod",
-    "ChungDenseConductivityMethod",
-    "CorrespondingStatesDiffusivity",
-    "HighPressureDiffusivity",
-    "HydrogenConductivityMethod",
-    "KTAViscosityMethod",
-    "KTAViscosityMethodMod",
-    "LBCViscosityMethod",
-    "LeeViscosityMethod",
-    "LetsouStielViscosity",
-    "MethaneViscosityMethod",
-    "MuznyModViscosityMethod",
-    "MuznyViscosityMethod",
-    "PFCTViscosityMethod",
-    "PFCTViscosityMethodMod86",
-    "SurfaceTension",
-    "WaterConductivityMethod",
-    "WilkeLeeDiffusivity",
 ]
 
 [[package]]

@@ -43,6 +43,7 @@ pub fn algorithm_of(spec: &ModelSpec) -> Result<&'static ModelAlgorithm> {
 }
 
 pub mod alpha_term;
+pub mod amine_diffusivity;
 pub mod amine_viscosity;
 pub mod ammonia;
 pub mod ammonia_phase;
@@ -75,13 +76,16 @@ pub mod cdft_surface_tension;
 pub mod chapman_enskog_diffusivity;
 pub mod chueh_prausnitz_bip;
 pub mod chung_conductivity;
+pub mod chung_dense_conductivity;
 pub mod chung_viscosity;
 pub mod closed_loop_deposition_solver;
 pub mod co2_brine_phase_equilibrium;
+pub mod co2_conductivity;
 pub mod co2_phase;
 pub mod co2_viscosity;
 pub mod co2_water_diffusivity;
 pub mod cooling_water_transport;
+pub mod corresponding_states_diffusivity;
 pub mod costald_molar_volume;
 pub mod cpa_water_caloric_alpha;
 pub mod critical_point;
@@ -144,6 +148,7 @@ pub mod heat_capacity;
 pub mod heat_of_vaporization;
 pub mod helium_phase;
 pub mod henry;
+pub mod high_pressure_diffusivity;
 pub mod hv_ge;
 pub mod hybrid_eos_ge_flash;
 pub mod hydrate;
@@ -154,6 +159,7 @@ pub mod hydrate_fraction;
 pub mod hydrate_inhibitor_concentration;
 pub mod hydrate_inhibitor_wt;
 pub mod hydrate_risk_map;
+pub mod hydrogen_conductivity;
 pub mod hydrogen_phase;
 pub mod iapws_henry_law;
 pub mod iapws_if97;
@@ -276,6 +282,8 @@ pub mod srk_cpa_phase;
 pub mod srk_departure;
 pub mod tbp_fraction_properties;
 pub mod transient_pipe;
+pub mod water_conductivity;
+pub mod wilke_lee_diffusivity;
 // The CPA phase state's shared arithmetic, private: the two models that use it are
 // `srk_cpa_phase` and `pr_cpa_phase`, which name the family and the result type.
 pub mod acid_solubility_in_co2_ppm;
@@ -361,6 +369,7 @@ pub mod wilson_activity_coefficients;
 
 pub use acid_solubility_in_co2_ppm::acid_solubility_in_co2_ppm;
 pub use alpha_term::Alpha;
+pub use amine_diffusivity::amine_diffusivity;
 pub use amine_viscosity::amine_viscosity;
 pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
@@ -386,9 +395,11 @@ pub use cdft_surface_tension::cdft_surface_tension;
 pub use chapman_enskog_diffusivity::chapman_enskog_diffusivity;
 pub use chueh_prausnitz_bip::chueh_prausnitz_bip;
 pub use chung_conductivity::chung_conductivity;
+pub use chung_dense_conductivity::chung_dense_conductivity;
 pub use chung_viscosity::chung_viscosity;
 pub use closed_loop_deposition_solver::closed_loop_deposition_solver;
 pub use co2_brine_phase_equilibrium::co2_brine_phase_equilibrium;
+pub use co2_conductivity::co2_conductivity;
 pub use co2_nitric_acid_kij::co2_nitric_acid_kij;
 pub use co2_nitric_acid_kij_from_density::co2_nitric_acid_kij_from_density;
 pub use co2_phase::co2_phase;
@@ -398,6 +409,7 @@ pub use co2_viscosity::co2_viscosity;
 pub use co2_water_diffusivity::co2_water_diffusivity;
 pub use component_solubility_in_co2_ppm::component_solubility_in_co2_ppm;
 pub use cooling_water_transport::cooling_water_transport;
+pub use corresponding_states_diffusivity::corresponding_states_diffusivity;
 pub use costald_molar_volume::costald_molar_volume;
 pub use cpa_water_caloric_alpha::cpa_water_caloric_alpha;
 pub use critical_point::critical_point;
@@ -441,6 +453,7 @@ pub use gt_surface_tension_simple::gt_surface_tension_simple;
 pub use hayduk_minhas_diffusivity::{HaydukMinhasForm, hayduk_minhas_diffusivity};
 pub use heat_of_vaporization::heat_of_vaporization;
 pub use helium_phase::helium_phase;
+pub use high_pressure_diffusivity::high_pressure_diffusivity;
 pub use hybrid_eos_ge_flash::hybrid_eos_ge_flash;
 pub use hydrate::hydrate_mixture_of;
 pub use hydrate_equilibrium_line::hydrate_equilibrium_line;
@@ -449,6 +462,7 @@ pub use hydrate_formation_temperature::hydrate_formation_temperature;
 pub use hydrate_fraction::hydrate_fraction;
 pub use hydrate_inhibitor_concentration::hydrate_inhibitor_concentration;
 pub use hydrate_inhibitor_wt::hydrate_inhibitor_wt;
+pub use hydrogen_conductivity::hydrogen_conductivity;
 pub use hydrogen_phase::hydrogen_phase;
 pub use iapws_henry_law::{Gas, gas_by_name, gas_from_name, iapws_henry_law};
 pub use iapws_saturation_pressure::iapws_saturation_pressure;
@@ -523,7 +537,7 @@ pub use pv_flash::pv_flash;
 pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
-    AcidSolubilityInCo2PpmResult, AmineViscosityResult, AmmoniaPhaseResult,
+    AcidSolubilityInCo2PpmResult, AmineDiffusivityResult, AmineViscosityResult, AmmoniaPhaseResult,
     AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
     BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult, BrineMassFractionResult,
     BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BrineSalinityCorrectionResult,
@@ -531,15 +545,16 @@ pub use results::{
     BubbleTemperatureResult, BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
     CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
     CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
-    ChuehPrausnitzBipResult, ChungConductivityResult, ChungViscosityResult,
-    ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult,
-    Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult, Co2PhaseResult, Co2SrkDensityResult,
-    Co2SulfuricAcidKijResult, Co2ViscosityResult, Co2WaterDiffusivityResult,
-    ComponentSolubilityInCo2PpmResult, CooldownVerdict, CoolingWaterTransportResult,
-    CorrosionSeverity, CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult,
-    CspPhaseResult, CubicComponentConstantsResult, DeWaardMilliamsCorrosionResult,
-    DepositionSegmentRow, DesmukhMatherPhaseResult, DewPressureResult, DewTemperatureDerResult,
-    DewTemperatureResult, EffectiveDiffusionResult, ElectrolyteCpaStatoilPhaseResult,
+    ChuehPrausnitzBipResult, ChungConductivityResult, ChungDenseConductivityResult,
+    ChungViscosityResult, ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult,
+    Co2ConductivityResult, Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult,
+    Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult, Co2ViscosityResult,
+    Co2WaterDiffusivityResult, ComponentSolubilityInCo2PpmResult, CooldownVerdict,
+    CoolingWaterTransportResult, CorrespondingStatesDiffusivityResult, CorrosionSeverity,
+    CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult, CspPhaseResult,
+    CubicComponentConstantsResult, DeWaardMilliamsCorrosionResult, DepositionSegmentRow,
+    DesmukhMatherPhaseResult, DewPressureResult, DewTemperatureDerResult, DewTemperatureResult,
+    EffectiveDiffusionResult, ElectrolyteCpaStatoilPhaseResult,
     ElectrolytePhaseBoundaryPressureResult, ElectrolyteScaleCalculatorResult, EmulsionType,
     EmulsionViscosityResult, EosCgPhaseResult, FeSMorphology, FilippovConductivityResult,
     FirozabadiRamleyInterfaceTensionResult, FreezingPointResult, FrictionTheoryConductivityResult,
@@ -550,16 +565,17 @@ pub use results::{
     GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhaseResult,
     GergWaterAlphaResult, GtSurfaceTensionResult, GtSurfaceTensionSimpleResult,
     HaydukMinhasDiffusivityResult, HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus,
-    HybridEosGeFlashResult, HydrateFormationTemperatureResult, HydrateFractionResult,
-    HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure,
-    HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
-    InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
-    KentEisenbergPhaseResult, KtaModViscosityResult, KtaViscosityResult, LbcViscosityResult,
-    LetsouStielViscosityResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
-    LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
-    Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
-    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MethaneViscosityResult,
-    MolarEnthalpyEntropyResult, MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
+    HighPressureDiffusivityResult, HybridEosGeFlashResult, HydrateFormationTemperatureResult,
+    HydrateFractionResult, HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint,
+    HydrateStructure, HydrogenConductivityResult, HydrogenPhaseResult, IapwsHenryLawResult,
+    IapwsSaturationPressureResult, IdealGasCpResult, InterfacePropertiesResult,
+    IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult, KentEisenbergPhaseResult,
+    KtaModViscosityResult, KtaViscosityResult, LbcViscosityResult, LetsouStielViscosityResult,
+    LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
+    LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
+    MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
+    MercuryHydrocarbonBipResult, MethaneViscosityResult, MolarEnthalpyEntropyResult,
+    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
     NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
@@ -591,8 +607,9 @@ pub use results::{
     UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
     ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
-    VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult, WaterPhaseResult,
-    WilkeChangDiffusivityResult, WilkeViscosityResult, WilsonActivityCoefficientsResult,
+    VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult,
+    WaterConductivityResult, WaterPhaseResult, WilkeChangDiffusivityResult,
+    WilkeLeeDiffusivityResult, WilkeViscosityResult, WilsonActivityCoefficientsResult,
 };
 pub use rk_alpha_ab::rk_alpha_ab;
 pub use rk_departure::rk_departure;
@@ -654,11 +671,13 @@ pub use van_laar_acid_activity_coefficients::van_laar_acid_activity_coefficients
 pub use vdw1f_mix_binary::vdw1f_mix_binary;
 pub use viscosity::{viscosity, viscosity_with_csp};
 pub use vu_flash::vu_flash;
+pub use water_conductivity::water_conductivity;
 pub use water_dew_point_line::water_dew_point_line;
 pub use water_dew_point_multiphase::water_dew_point_multiphase;
 pub use water_dew_point_temperature::water_dew_point_temperature;
 pub use water_phase::water_phase;
 pub use wax_solid_fugacity::wax_solid_fugacity;
 pub use wilke_chang_diffusivity::wilke_chang_diffusivity;
+pub use wilke_lee_diffusivity::wilke_lee_diffusivity;
 pub use wilke_viscosity::wilke_viscosity;
 pub use wilson_activity_coefficients::wilson_activity_coefficients;

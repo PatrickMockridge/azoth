@@ -1,0 +1,16 @@
+model = "eos.high_pressure_diffusivity"
+
+[[cases]]
+id = "n_hexane_n_decane_313k_100bar"
+tolerance = 1e-09
+[cases.inputs]
+base_binary = [[2.8473413692631263e-09, 2.478391394628124e-09], [2.170919051925649e-09, 1.8800813367387298e-09]]
+T = 313.15
+P = 10000000.0
+density = 597.0682721419851
+x = [0.5, 0.5]
+tc = [507.59999999999997, 617.7]
+critical_volume = [3.7e-4, 6.03e-4]
+molar_mass = [0.086177, 0.142285]
+[cases.expected]
+pressure_correction_factor = 0.1

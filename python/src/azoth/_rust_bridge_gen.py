@@ -23,6 +23,7 @@ from azoth.core.result import (
     ActivityCoefficientRow,
     AlarpAuditResult,
     AlarpEvaluationResult,
+    AmineDiffusivityResult,
     AmineViscosityResult,
     AmmoniaPhaseResult,
     AntiSurgeRecycleResult,
@@ -79,9 +80,11 @@ from azoth.core.result import (
     ChokedFlowAreaResult,
     ChuehPrausnitzBipResult,
     ChungConductivityResult,
+    ChungDenseConductivityResult,
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
+    Co2ConductivityResult,
     Co2NitricAcidKijFromDensityResult,
     Co2NitricAcidKijResult,
     Co2PhaseResult,
@@ -107,6 +110,7 @@ from azoth.core.result import (
     CooldownVerdict,
     CoolerResult,
     CoolingWaterTransportResult,
+    CorrespondingStatesDiffusivityResult,
     CorrosionSeverity,
     CostaldMolarVolumeResult,
     CostBomRow,
@@ -241,6 +245,7 @@ from azoth.core.result import (
     HemReleaseDiagnostic,
     HemReleaseResult,
     HemReleaseStation,
+    HighPressureDiffusivityResult,
     HybridEosGeFlashResult,
     HydrateEquilibriumLineResult,
     HydrateFormationPressureResult,
@@ -252,6 +257,7 @@ from azoth.core.result import (
     HydrateRiskMapResult,
     HydrateRiskPoint,
     HydrateStructure,
+    HydrogenConductivityResult,
     IapwsHenryLawResult,
     IapwsSaturationPressureResult,
     IdealGasCpResult,
@@ -628,6 +634,7 @@ from azoth.core.result import (
     VuFlashResult,
     VuFlashSingleCompResult,
     WaterCompatibilityResult,
+    WaterConductivityResult,
     WaterCorrelationsResult,
     WaterDewPointLineResult,
     WaterDewPointMultiphaseResult,
@@ -638,6 +645,7 @@ from azoth.core.result import (
     WaxSolidFugacityResult,
     WhitsonGammaSplitResult,
     WilkeChangDiffusivityResult,
+    WilkeLeeDiffusivityResult,
     WilkeViscosityResult,
     WilsonActivityCoefficientsResult,
     ZoneRatingResult,
@@ -684,6 +692,7 @@ __all__ = [
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
     "alarp_audit",
+    "amine_diffusivity",
     "amine_viscosity",
     "ammonia_phase",
     "anti_surge_recycle",
@@ -731,9 +740,11 @@ __all__ = [
     "choked_flow_area",
     "chueh_prausnitz_bip",
     "chung_conductivity",
+    "chung_dense_conductivity",
     "chung_viscosity",
     "closed_loop_deposition_solver",
     "co2_brine_phase_equilibrium",
+    "co2_conductivity",
     "co2_nitric_acid_kij",
     "co2_nitric_acid_kij_from_density",
     "co2_phase",
@@ -754,6 +765,7 @@ __all__ = [
     "control_valve_failure_relief",
     "cooler",
     "cooling_water_transport",
+    "corresponding_states_diffusivity",
     "cost_estimation",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
@@ -849,6 +861,7 @@ __all__ = [
     "heavy_gas_dispersion",
     "helium_phase",
     "hem_release",
+    "high_pressure_diffusivity",
     "hybrid_eos_ge_flash",
     "hydrate_equilibrium_line",
     "hydrate_formation_pressure",
@@ -857,6 +870,7 @@ __all__ = [
     "hydrate_inhibitor_concentration",
     "hydrate_inhibitor_wt",
     "hydrate_risk_map",
+    "hydrogen_conductivity",
     "iapws_henry_law",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
@@ -1142,6 +1156,7 @@ __all__ = [
     "vu_flash",
     "vu_flash_single_comp",
     "water_compatibility",
+    "water_conductivity",
     "water_correlations",
     "water_dew_point_line",
     "water_dew_point_multiphase",
@@ -1150,6 +1165,7 @@ __all__ = [
     "wax_solid_fugacity",
     "whitson_gamma_split",
     "wilke_chang_diffusivity",
+    "wilke_lee_diffusivity",
     "wilke_viscosity",
     "wilson_activity_coefficients",
     "zone_rating",
@@ -1689,6 +1705,27 @@ def acid_solubility_in_co2_ppm(acid: str, acid_weight_percent: float, water_weig
         ppm=result.ppm,
         liquid_fugacity=from_si(result.liquid_fugacity.magnitude_si, result.liquid_fugacity.unit),
         carrier_fugacity_coefficient=result.carrier_fugacity_coefficient,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_diffusivity(T: Q, density: Q, molar_mass: Q, x: Sequence[float], viscosity: Q, mdea_index: int, mdea_ion_index: int, co2_index: int) -> AmineDiffusivityResult:
+    """``eos.amine_diffusivity``, computed in Rust."""
+    spec = _models_gen.model("eos.amine_diffusivity")
+    result = _core.amine_diffusivity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "density", density),
+        input_to_si(spec, "molar_mass", molar_mass),
+        list(x),
+        input_to_si(spec, "viscosity", viscosity),
+        _count("mdea_index", mdea_index),
+        _count("mdea_ion_index", mdea_ion_index),
+        _count("co2_index", co2_index),
+    )
+    return AmineDiffusivityResult(
+        d_co2=from_si(result.d_co2.magnitude_si, result.d_co2.unit),
+        d_mdea=from_si(result.d_mdea.magnitude_si, result.d_mdea.unit),
+        d_binary=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.d_binary),
         warnings=_warnings(result.warnings),
     )
 
@@ -2289,6 +2326,27 @@ def chung_conductivity(Cv0: Q, M: Q, omega: float, Tc: Q, Vc: Q, dipole: float, 
     )
 
 
+def chung_dense_conductivity(T: Q, density: Q, x: Sequence[float], tc: Sequence[Q], critical_volume: Sequence[Q], molar_mass: Sequence[Q], omega: Sequence[float], ideal_gas_cv: Sequence[Q], dipole: Sequence[float], association: Sequence[float]) -> ChungDenseConductivityResult:
+    """``eos.chung_dense_conductivity``, computed in Rust."""
+    spec = _models_gen.model("eos.chung_dense_conductivity")
+    result = _core.chung_dense_conductivity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "density", density),
+        list(x),
+        [input_to_si(spec, "tc", v) for v in tc],
+        [input_to_si(spec, "critical_volume", v) for v in critical_volume],
+        [input_to_si(spec, "molar_mass", v) for v in molar_mass],
+        list(omega),
+        [input_to_si(spec, "ideal_gas_cv", v) for v in ideal_gas_cv],
+        list(dipole),
+        list(association),
+    )
+    return ChungDenseConductivityResult(
+        k=from_si(result.k.magnitude_si, result.k.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def chung_viscosity(omega: float, Tc: Q, Vc: Q, M: Q, dipole: float, kappa: float, T: Q, V: Q) -> ChungViscosityResult:
     """``eos.chung_viscosity``, computed in Rust."""
     spec = _spec_for("eos.chung_viscosity")
@@ -2367,6 +2425,20 @@ def co2_brine_phase_equilibrium(components: list[str], T: Q, P: Q, moles: list[Q
         iterations=result.iterations,
         max_material_balance_residual=result.max_material_balance_residual,
         max_log_fugacity_residual=result.max_log_fugacity_residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def co2_conductivity(component: str, T: Q, density: Q) -> Co2ConductivityResult:
+    """``eos.co2_conductivity``, computed in Rust."""
+    spec = _spec_for("eos.co2_conductivity")
+    result = _core.co2_conductivity(
+        component,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "density", density),
+    )
+    return Co2ConductivityResult(
+        k=from_si(result.k.magnitude_si, result.k.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -2502,6 +2574,25 @@ def cooling_water_transport(T: Q, P: Q, salinity: float) -> CoolingWaterTranspor
         viscosity=from_si(result.viscosity.magnitude_si, result.viscosity.unit),
         thermal_conductivity=from_si(result.thermal_conductivity.magnitude_si, result.thermal_conductivity.unit),
         reference_water_density=from_si(result.reference_water_density.magnitude_si, result.reference_water_density.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def corresponding_states_diffusivity(eta: Q, normal_liquid_density_i: Q, molar_mass_i: Q, normal_liquid_density_j: Q, molar_mass_j: Q, T: Q, P: Q, phase_type: str) -> CorrespondingStatesDiffusivityResult:
+    """``eos.corresponding_states_diffusivity``, computed in Rust."""
+    spec = _spec_for("eos.corresponding_states_diffusivity")
+    result = _core.corresponding_states_diffusivity(
+        input_to_si(spec, "eta", eta),
+        input_to_si(spec, "normal_liquid_density_i", normal_liquid_density_i),
+        input_to_si(spec, "molar_mass_i", molar_mass_i),
+        input_to_si(spec, "normal_liquid_density_j", normal_liquid_density_j),
+        input_to_si(spec, "molar_mass_j", molar_mass_j),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        phase_type,
+    )
+    return CorrespondingStatesDiffusivityResult(
+        d=from_si(result.d.magnitude_si, result.d.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -3540,6 +3631,26 @@ def helium_phase(T: Q, P: Q) -> HeliumPhaseResult:
     )
 
 
+def high_pressure_diffusivity(base_binary: Sequence[Sequence[Q]], T: Q, P: Q, density: Q, x: Sequence[float], tc: Sequence[Q], critical_volume: Sequence[Q], molar_mass: Sequence[Q]) -> HighPressureDiffusivityResult:
+    """``eos.high_pressure_diffusivity``, computed in Rust."""
+    spec = _models_gen.model("eos.high_pressure_diffusivity")
+    result = _core.high_pressure_diffusivity(
+        [[input_to_si(spec, "base_binary", v) for v in row] for row in base_binary],
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "density", density),
+        list(x),
+        [input_to_si(spec, "tc", v) for v in tc],
+        [input_to_si(spec, "critical_volume", v) for v in critical_volume],
+        [input_to_si(spec, "molar_mass", v) for v in molar_mass],
+    )
+    return HighPressureDiffusivityResult(
+        d_binary=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.d_binary),
+        pressure_correction_factor=result.pressure_correction_factor,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def hybrid_eos_ge_flash(components: Sequence[str], cubic: str, T: Q, P: Q, moles: Sequence[float]) -> HybridEosGeFlashResult:
     """``eos.hybrid_eos_ge_flash``, computed in Rust."""
     spec = _models_gen.model("eos.hybrid_eos_ge_flash")
@@ -3706,6 +3817,19 @@ def hydrate_risk_map(components: list[str], z: list[float], distances: Sequence[
         unknown_point_count=result.unknown_point_count,
         total_points=result.total_points,
         all_points_evaluated=result.all_points_evaluated,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def hydrogen_conductivity(T: Q, density: Q) -> HydrogenConductivityResult:
+    """``eos.hydrogen_conductivity``, computed in Rust."""
+    spec = _spec_for("eos.hydrogen_conductivity")
+    result = _core.hydrogen_conductivity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "density", density),
+    )
+    return HydrogenConductivityResult(
+        k=from_si(result.k.magnitude_si, result.k.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -7095,6 +7219,19 @@ def water_compatibility(formation_water: list[dict[str, Q]], injection_water: li
     )
 
 
+def water_conductivity(T: Q, density: Q) -> WaterConductivityResult:
+    """``eos.water_conductivity``, computed in Rust."""
+    spec = _spec_for("eos.water_conductivity")
+    result = _core.water_conductivity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "density", density),
+    )
+    return WaterConductivityResult(
+        k=from_si(result.k.magnitude_si, result.k.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def water_dew_point_line(components: list[str], z: list[float], minimum_pressure: Q, maximum_pressure: Q, eos: str='srk') -> WaterDewPointLineResult:
     """``eos.water_dew_point_line``, computed in Rust."""
     spec = _models_gen.model("eos.water_dew_point_line")
@@ -7200,6 +7337,22 @@ def wilke_chang_diffusivity(phi: float, M: Q, T: Q, eta: Q, VA: Q) -> WilkeChang
         input_to_si(spec, "VA", VA),
     )
     return WilkeChangDiffusivityResult(
+        d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wilke_lee_diffusivity(lj_energy: Q, lj_diameter: Q, pair_molar_mass: Q, T: Q, P: Q) -> WilkeLeeDiffusivityResult:
+    """``eos.wilke_lee_diffusivity``, computed in Rust."""
+    spec = _spec_for("eos.wilke_lee_diffusivity")
+    result = _core.wilke_lee_diffusivity(
+        input_to_si(spec, "lj_energy", lj_energy),
+        input_to_si(spec, "lj_diameter", lj_diameter),
+        input_to_si(spec, "pair_molar_mass", pair_molar_mass),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return WilkeLeeDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
         warnings=_warnings(result.warnings),
     )

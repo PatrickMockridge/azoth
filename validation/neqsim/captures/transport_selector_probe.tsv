@@ -9,6 +9,7 @@ temperature_K                                    400.00000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                0.54542751842102510
 physical_density_kg_per_m3                       0.54552389910371810
+phase_viscosity_Pa_s                             1.1500241090238754e-05
 molar_volume_internal                            3302.9136579232700
 molar_volume_m3_per_mol                          0.033029136579232704
 molar_mass_kg_per_mol                            0.018015000000000000
@@ -48,6 +49,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                755.33344858490610
 physical_density_kg_per_m3                       1000.0024520207028
+phase_viscosity_Pa_s                             0.00085573523092941790
 molar_volume_internal                            2.3850393536458030
 molar_volume_m3_per_mol                          2.3850393536458033e-05
 molar_mass_kg_per_mol                            0.018015000000000000
@@ -87,6 +89,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                0.80407036091065050
 physical_density_kg_per_m3                       0.80364054147964110
+phase_viscosity_Pa_s                             7.8241082226179860e-06
 molar_volume_internal                            250.72432687567013
 molar_volume_m3_per_mol                          0.0025072432687567015
 molar_mass_kg_per_mol                            0.0020160000000000000
@@ -127,6 +130,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     50.000000000000000
 density_kg_per_m3                                128.39746046011960
 physical_density_kg_per_m3                       128.39746046011956
+phase_viscosity_Pa_s                             1.6601171317008730e-05
 molar_volume_internal                            34.276378864728066
 molar_volume_m3_per_mol                          0.00034276378864728067
 molar_mass_kg_per_mol                            0.044010000000000000
@@ -178,6 +182,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     100.00000000000000
 density_kg_per_m3                                97.904241724270790
 physical_density_kg_per_m3                       95.210638669610650
+phase_viscosity_Pa_s                             1.4304745626673298e-05
 molar_volume_internal                            19.233589544600760
 molar_volume_m3_per_mol                          0.00019233589544600762
 molar_mass_kg_per_mol                            0.018830500000000003
@@ -303,6 +308,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     100.00000000000000
 density_kg_per_m3                                161.85049514407626
 physical_density_kg_per_m3                       155.69499851239746
+phase_viscosity_Pa_s                             1.7682433944339854e-05
 molar_volume_internal                            16.109311236144386
 molar_volume_m3_per_mol                          0.00016109311236144386
 molar_mass_kg_per_mol                            0.026073000000000000
@@ -411,6 +417,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                817.29857961998780
 physical_density_kg_per_m3                       968.59418003097530
+phase_viscosity_Pa_s                             1.0316716892671983e+152
 molar_volume_internal                            4.8445440855176640
 molar_volume_m3_per_mol                          4.8445440855176645e-05
 molar_mass_kg_per_mol                            0.039594389999999990
@@ -504,6 +511,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                808.33120350608980
 physical_density_kg_per_m3                       990.85118253512010
+phase_viscosity_Pa_s                             0.0053235508031066830
 molar_volume_internal                            4.2664417568460460
 molar_volume_m3_per_mol                          4.2664417568460464e-05
 molar_mass_kg_per_mol                            0.034486980000000000
@@ -580,6 +588,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                808.32103166140860
 physical_density_kg_per_m3                       990.77703971920480
+phase_viscosity_Pa_s                             0.0053292412751200700
 molar_volume_internal                            4.2674375611754690
 molar_volume_m3_per_mol                          4.2674375611754690e-05
 molar_mass_kg_per_mol                            0.034494595320000000
@@ -673,6 +682,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                811.53163360650410
 physical_density_kg_per_m3                       964.95357129302760
+phase_viscosity_Pa_s                             5.6866559930757930e+74
 molar_volume_internal                            4.6754899536544580
 molar_volume_m3_per_mol                          4.6754899536544590e-05
 molar_mass_kg_per_mol                            0.037943080000000004
@@ -803,6 +813,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                19.905369375401413
 physical_density_kg_per_m3                       19.938328330315997
+phase_viscosity_Pa_s                             1.1173254776369514e-05
 molar_volume_internal                            115.34527341775251
 molar_volume_m3_per_mol                          0.0011534527341775250
 molar_mass_kg_per_mol                            0.022959902730870334
@@ -850,6 +861,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                510.89634978050310
 physical_density_kg_per_m3                       549.38516688580960
+phase_viscosity_Pa_s                             0.00013466360688772563
 molar_volume_internal                            10.590737562944744
 molar_volume_m3_per_mol                          0.00010590737562944744
 molar_mass_kg_per_mol                            0.054107691623917306
@@ -902,6 +914,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                19.905369375401413
 physical_density_kg_per_m3                       19.938328330315997
+phase_viscosity_Pa_s                             1.1173254776369514e-05
 molar_volume_internal                            115.34527341775251
 molar_volume_m3_per_mol                          0.0011534527341775250
 molar_mass_kg_per_mol                            0.022959902730870334
@@ -949,6 +962,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                510.89634978050310
 physical_density_kg_per_m3                       549.38516688580960
+phase_viscosity_Pa_s                             0.00013466360688772563
 molar_volume_internal                            10.590737562944744
 molar_volume_m3_per_mol                          0.00010590737562944744
 molar_mass_kg_per_mol                            0.054107691623917306
@@ -1009,6 +1023,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                595.89481550265370
 physical_density_kg_per_m3                       690.63642632763740
+phase_viscosity_Pa_s                             0.00042750187932084064
 molar_volume_internal                            16.815887199064540
 molar_volume_m3_per_mol                          0.00016815887199064542
 molar_mass_kg_per_mol                            0.10020500000000000
@@ -1044,6 +1059,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                6.5390234403993580
 physical_density_kg_per_m3                       6.5408428940585600
+phase_viscosity_Pa_s                             1.1403910448332615e-05
 molar_volume_internal                            245.34244518658895
 molar_volume_m3_per_mol                          0.0024534244518658900
 molar_mass_kg_per_mol                            0.016042999999999998
@@ -1087,6 +1103,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                6.5390234403993580
 physical_density_kg_per_m3                       6.5408428940585600
+phase_viscosity_Pa_s                             1.1403910448332615e-05
 molar_volume_internal                            245.34244518658895
 molar_volume_m3_per_mol                          0.0024534244518658900
 molar_mass_kg_per_mol                            0.016042999999999998
@@ -1122,6 +1139,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                1.5978832757176509
 physical_density_kg_per_m3                       1.5963830538089314
+phase_viscosity_Pa_s                             1.0000000000000000e-05
 molar_volume_internal                            250.49401672987207
 molar_volume_m3_per_mol                          0.0025049401672987210
 molar_mass_kg_per_mol                            0.0040026020000000000
@@ -1157,6 +1175,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                1.5978832757176509
 physical_density_kg_per_m3                       1.5963830538089314
+phase_viscosity_Pa_s                             1.0000000000000000e-05
 molar_volume_internal                            250.49401672987207
 molar_volume_m3_per_mol                          0.0025049401672987210
 molar_mass_kg_per_mol                            0.0040026020000000000
@@ -1192,6 +1211,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                0.80407036091065050
 physical_density_kg_per_m3                       0.80364054147964110
+phase_viscosity_Pa_s                             7.8241082226179860e-06
 molar_volume_internal                            250.72432687567013
 molar_volume_m3_per_mol                          0.0025072432687567015
 molar_mass_kg_per_mol                            0.0020160000000000000
@@ -1228,6 +1248,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                0.80407036091065050
 physical_density_kg_per_m3                       0.80364054147964110
+phase_viscosity_Pa_s                             7.8241082226179860e-06
 molar_volume_internal                            250.72432687567013
 molar_volume_m3_per_mol                          0.0025072432687567015
 molar_mass_kg_per_mol                            0.0020160000000000000
@@ -1264,6 +1285,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     50.000000000000000
 density_kg_per_m3                                127.07298656302324
 physical_density_kg_per_m3                       128.30574573976875
+phase_viscosity_Pa_s                             1.8134535473702820e-05
 molar_volume_internal                            34.633639446392294
 molar_volume_m3_per_mol                          0.00034633639446392300
 molar_mass_kg_per_mol                            0.044010000000000000
@@ -1311,6 +1333,7 @@ temperature_K                                    500.00000000000000
 pressure_bar                                     40.000000000000000
 density_kg_per_m3                                543.30451818964450
 physical_density_kg_per_m3                       578.27284007264680
+phase_viscosity_Pa_s                             0.00010442171598570223
 molar_volume_internal                            14.377572316218751
 molar_volume_m3_per_mol                          0.00014377572316218753
 molar_mass_kg_per_mol                            0.078114000000000000
@@ -1346,6 +1369,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                748.28983933370450
 physical_density_kg_per_m3                       987.69381151733520
+phase_viscosity_Pa_s                             0.00065410078554682890
 molar_volume_internal                            2.4074895920063533
 molar_volume_m3_per_mol                          2.4074895920063534e-05
 molar_mass_kg_per_mol                            0.018015000000000000
@@ -1382,6 +1406,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                19.905369375401413
 physical_density_kg_per_m3                       19.938328330315997
+phase_viscosity_Pa_s                             1.1173254776369514e-05
 molar_volume_internal                            115.34527341775251
 molar_volume_m3_per_mol                          0.0011534527341775250
 molar_mass_kg_per_mol                            0.022959902730870334
@@ -1429,6 +1454,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                510.89634978050310
 physical_density_kg_per_m3                       549.38516688580960
+phase_viscosity_Pa_s                             0.00013466360688772563
 molar_volume_internal                            10.590737562944744
 molar_volume_m3_per_mol                          0.00010590737562944744
 molar_mass_kg_per_mol                            0.054107691623917306
@@ -1481,6 +1507,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                13.458643644415554
 physical_density_kg_per_m3                       13.468569164681090
+phase_viscosity_Pa_s                             1.1544853599527918e-05
 molar_volume_internal                            120.44773728882657
 molar_volume_m3_per_mol                          0.0012044773728882659
 molar_mass_kg_per_mol                            0.016210631739465000
@@ -1528,6 +1555,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                595.66011932773010
 physical_density_kg_per_m3                       954.08538512643300
+phase_viscosity_Pa_s                             0.00053224444216389720
 molar_volume_internal                            5.3636674344166310
 molar_volume_m3_per_mol                          5.3636674344166315e-05
 molar_mass_kg_per_mol                            0.031949227840188700
@@ -1580,6 +1608,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     50.000000000000000
 density_kg_per_m3                                127.07298656302324
 physical_density_kg_per_m3                       128.30574573976875
+phase_viscosity_Pa_s                             1.8134535473702820e-05
 molar_volume_internal                            34.633639446392294
 molar_volume_m3_per_mol                          0.00034633639446392300
 molar_mass_kg_per_mol                            0.044010000000000000
@@ -1627,6 +1656,7 @@ temperature_K                                    400.00000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                0.54542751842102510
 physical_density_kg_per_m3                       0.54552389910371810
+phase_viscosity_Pa_s                             1.1500241090238754e-05
 molar_volume_internal                            3302.9136579232700
 molar_volume_m3_per_mol                          0.033029136579232704
 molar_mass_kg_per_mol                            0.018015000000000000
@@ -1662,6 +1692,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                755.33344858490610
 physical_density_kg_per_m3                       1000.0024520207028
+phase_viscosity_Pa_s                             0.00085573523092941790
 molar_volume_internal                            2.3850393536458030
 molar_volume_m3_per_mol                          2.3850393536458033e-05
 molar_mass_kg_per_mol                            0.018015000000000000
@@ -1697,6 +1728,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                0.80407036091065050
 physical_density_kg_per_m3                       0.80364054147964110
+phase_viscosity_Pa_s                             7.8241082226179860e-06
 molar_volume_internal                            250.72432687567013
 molar_volume_m3_per_mol                          0.0025072432687567015
 molar_mass_kg_per_mol                            0.0020160000000000000
@@ -1734,6 +1766,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                586.26786912768510
 physical_density_kg_per_m3                       701.29186561334630
+phase_viscosity_Pa_s                             0.00047373629923555630
 molar_volume_internal                            19.484438089702177
 molar_volume_m3_per_mol                          0.00019484438089702178
 molar_mass_kg_per_mol                            0.11423100000000000
@@ -1801,6 +1834,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                586.26786912768510
 physical_density_kg_per_m3                       701.29186561334630
+phase_viscosity_Pa_s                             0.00047373629923555630
 molar_volume_internal                            19.484438089702177
 molar_volume_m3_per_mol                          0.00019484438089702178
 molar_mass_kg_per_mol                            0.11423100000000000
@@ -1848,6 +1882,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                586.26786912768510
 physical_density_kg_per_m3                       701.29186561334630
+phase_viscosity_Pa_s                             0.00047373629923555630
 molar_volume_internal                            19.484438089702177
 molar_volume_m3_per_mol                          0.00019484438089702178
 molar_mass_kg_per_mol                            0.11423100000000000
@@ -1915,6 +1950,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     100.00000000000000
 density_kg_per_m3                                597.06827214198510
 physical_density_kg_per_m3                       716.80208483003870
+phase_viscosity_Pa_s                             0.00059196080494454290
 molar_volume_internal                            19.131982945634640
 molar_volume_m3_per_mol                          0.00019131982945634642
 molar_mass_kg_per_mol                            0.11423100000000000
@@ -1956,6 +1992,10 @@ comp.1.cv0_J_per_molK                            234.76506685421515
 selected_phase                                   0.0000000000000000
 model_class                                      HighPressureDiffusivity
 pressure_correction_factor                       0.10000000000000000
+base_binary_matrix.0.0                           2.8473413692631263e-09
+base_binary_matrix.0.1                           2.4783913946281240e-09
+base_binary_matrix.1.0                           2.1709190519256490e-09
+base_binary_matrix.1.1                           1.8800813367387298e-09
 d_binary_matrix.0.0                              2.8473413692631264e-10
 d_binary_matrix.0.1                              2.4783913946281240e-10
 d_binary_matrix.1.0                              2.1709190519256490e-10
@@ -1983,6 +2023,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                19.905369375401413
 physical_density_kg_per_m3                       19.938328330315997
+phase_viscosity_Pa_s                             1.1173254776369514e-05
 molar_volume_internal                            115.34527341775251
 molar_volume_m3_per_mol                          0.0011534527341775250
 molar_mass_kg_per_mol                            0.022959902730870334
@@ -2030,6 +2071,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     20.000000000000000
 density_kg_per_m3                                510.89634978050310
 physical_density_kg_per_m3                       549.38516688580960
+phase_viscosity_Pa_s                             0.00013466360688772563
 molar_volume_internal                            10.590737562944744
 molar_volume_m3_per_mol                          0.00010590737562944744
 molar_mass_kg_per_mol                            0.054107691623917306
@@ -2109,6 +2151,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                817.29857961998780
 physical_density_kg_per_m3                       968.59418003097530
+phase_viscosity_Pa_s                             1.0316716892671983e+152
 molar_volume_internal                            4.8445440855176640
 molar_volume_m3_per_mol                          4.8445440855176645e-05
 molar_mass_kg_per_mol                            0.039594389999999990
@@ -2190,6 +2233,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                806.79601292474630
 physical_density_kg_per_m3                       959.97368887474170
+phase_viscosity_Pa_s                             1.1759329979343805e+161
 molar_volume_internal                            4.8806363843384630
 molar_volume_m3_per_mol                          4.8806363843384634e-05
 molar_mass_kg_per_mol                            0.039376779754197220
@@ -2267,6 +2311,26 @@ model_class                                      AmineDiffusivity
 detected_amine_type                              MDEA
 MDEA_weight_fraction                             0.60318242053987960
 MDEA_protonated_fraction                         0.25000000000000000
+sl_binary_matrix.0.0                             5.1062721877603520e-11
+sl_binary_matrix.0.1                             2.4509398127296523e-10
+sl_binary_matrix.0.2                             3.1289283381090380e-10
+sl_binary_matrix.0.3                             7.1611146598899090e-10
+sl_binary_matrix.1.0                             2.4509398127296523e-10
+sl_binary_matrix.1.1                             1.6687331417156226e-09
+sl_binary_matrix.1.2                             2.0519909911685730e-09
+sl_binary_matrix.1.3                             1.3332599777435325e-09
+sl_binary_matrix.2.0                             3.1289283381090380e-10
+sl_binary_matrix.2.1                             2.0519909911685730e-09
+sl_binary_matrix.2.2                             2.5232716499583724e-09
+sl_binary_matrix.2.3                             2.1312003679236850e-09
+sl_binary_matrix.3.0                             7.1611146598899090e-10
+sl_binary_matrix.3.1                             1.3332599777435325e-09
+sl_binary_matrix.3.2                             2.1312003679236850e-09
+sl_binary_matrix.3.3                             2.9625849047573178e-09
+sl_effective.0                                   6.0235606824583900e-10
+sl_effective.1                                   7.9238796422980010e-10
+sl_effective.2                                   1.1102303320276360e-09
+sl_effective.3                                   9.2446179187417690e-10
 d_binary_matrix.0.0                              3.9689863331445584e-10
 d_binary_matrix.0.1                              3.9689863331445584e-10
 d_binary_matrix.0.2                              3.9689863331445584e-10
@@ -2334,6 +2398,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                808.33120350608980
 physical_density_kg_per_m3                       990.85118253512010
+phase_viscosity_Pa_s                             0.0053235508031066830
 molar_volume_internal                            4.2664417568460460
 molar_volume_m3_per_mol                          4.2664417568460464e-05
 molar_mass_kg_per_mol                            0.034486980000000000
@@ -2398,6 +2463,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                795.25711673698230
 physical_density_kg_per_m3                       980.90060810139460
+phase_viscosity_Pa_s                             0.0062344677783095190
 molar_volume_internal                            4.2760254256687360
 molar_volume_m3_per_mol                          4.2760254256687360e-05
 molar_mass_kg_per_mol                            0.034005396511113464
@@ -2458,6 +2524,18 @@ model_class                                      AmineDiffusivity
 detected_amine_type                              MDEA
 MDEA_weight_fraction                             0.51829647014612470
 MDEA_protonated_fraction                         0.0000000000000000
+sl_binary_matrix.0.0                             5.1062721877603520e-11
+sl_binary_matrix.0.1                             3.1289283381090380e-10
+sl_binary_matrix.0.2                             7.5348000354632270e-10
+sl_binary_matrix.1.0                             3.1289283381090380e-10
+sl_binary_matrix.1.1                             2.5232716499583724e-09
+sl_binary_matrix.1.2                             2.0936120156763274e-09
+sl_binary_matrix.2.0                             7.5348000354632270e-10
+sl_binary_matrix.2.1                             2.0936120156763274e-09
+sl_binary_matrix.2.2                             2.9625849047573178e-09
+sl_effective.0                                   6.9584334608587400e-10
+sl_effective.1                                   1.1027123130308243e-09
+sl_effective.2                                   8.9702809919517710e-10
 d_binary_matrix.0.0                              0.0000000000000000
 d_binary_matrix.0.1                              0.0000000000000000
 d_binary_matrix.0.2                              0.0000000000000000
@@ -2502,6 +2580,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                808.32103166140860
 physical_density_kg_per_m3                       990.77703971920480
+phase_viscosity_Pa_s                             0.0053292412751200700
 molar_volume_internal                            4.2674375611754690
 molar_volume_m3_per_mol                          4.2674375611754690e-05
 molar_mass_kg_per_mol                            0.034494595320000000
@@ -2583,6 +2662,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     10.000000000000000
 density_kg_per_m3                                795.27826276632310
 physical_density_kg_per_m3                       980.84794970940830
+phase_viscosity_Pa_s                             0.0062392133978678875
 molar_volume_internal                            4.2770481323175140
 molar_volume_m3_per_mol                          4.2770481323175140e-05
 molar_mass_kg_per_mol                            0.034014434084374190
@@ -2660,6 +2740,26 @@ model_class                                      AmineDiffusivity
 detected_amine_type                              MDEA
 MDEA_weight_fraction                             0.51853040031547750
 MDEA_protonated_fraction                         0.00066622251832111940
+sl_binary_matrix.0.0                             5.1062721877603520e-11
+sl_binary_matrix.0.1                             2.2462193774635428e-10
+sl_binary_matrix.0.2                             3.1284986956070880e-10
+sl_binary_matrix.0.3                             7.5348000354632270e-10
+sl_binary_matrix.1.0                             2.2462193774635428e-10
+sl_binary_matrix.1.1                             1.6687331417156226e-09
+sl_binary_matrix.1.2                             2.0140525265054944e-09
+sl_binary_matrix.1.3                             1.2394128679101668e-09
+sl_binary_matrix.2.0                             3.1284986956070880e-10
+sl_binary_matrix.2.1                             2.0140525265054944e-09
+sl_binary_matrix.2.2                             2.5232716499583724e-09
+sl_binary_matrix.2.3                             2.0935375071822790e-09
+sl_binary_matrix.3.0                             7.5348000354632270e-10
+sl_binary_matrix.3.1                             1.2394128679101668e-09
+sl_binary_matrix.3.2                             2.0935375071822790e-09
+sl_binary_matrix.3.3                             2.9625849047573178e-09
+sl_effective.0                                   6.9575933599755150e-10
+sl_effective.1                                   7.4729178521147000e-10
+sl_effective.2                                   1.1026631674434646e-09
+sl_effective.3                                   8.9689226395623390e-10
 d_binary_matrix.0.0                              4.6163215765986570e-10
 d_binary_matrix.0.1                              4.6163215765986570e-10
 d_binary_matrix.0.2                              4.6163215765986570e-10
@@ -2727,6 +2827,7 @@ temperature_K                                    313.15000000000000
 pressure_bar                                     1.0000000000000000
 density_kg_per_m3                                586.26786912768510
 physical_density_kg_per_m3                       701.29186561334630
+phase_viscosity_Pa_s                             0.00047373629923555630
 molar_volume_internal                            19.484438089702177
 molar_volume_m3_per_mol                          0.00019484438089702178
 molar_mass_kg_per_mol                            0.11423100000000000
@@ -2804,6 +2905,7 @@ temperature_K                                    300.00000000000000
 pressure_bar                                     100.00000000000000
 density_kg_per_m3                                74.345843550849570
 physical_density_kg_per_m3                       74.590088516185160
+phase_viscosity_Pa_s                             1.3932631770804311e-05
 molar_volume_internal                            21.680208651016127
 molar_volume_m3_per_mol                          0.00021680208651016127
 molar_mass_kg_per_mol                            0.016118334005182203

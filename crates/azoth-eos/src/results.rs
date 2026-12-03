@@ -5072,6 +5072,156 @@ impl CalcResult for AmineViscosityResult {
     }
 }
 
+/// Result of `eos.chung_dense_conductivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ChungDenseConductivityResult {
+    /// The dense-fluid thermal conductivity.
+    pub k: ThermalConductivity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ChungDenseConductivityResult {
+    const CALC_ID: &'static str = "eos.chung_dense_conductivity";
+    const FIELDS: &'static [&'static str] = &["k", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.co2_conductivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Co2ConductivityResult {
+    /// The pure-CO2 thermal conductivity.
+    pub k: ThermalConductivity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Co2ConductivityResult {
+    const CALC_ID: &'static str = "eos.co2_conductivity";
+    const FIELDS: &'static [&'static str] = &["k", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.water_conductivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WaterConductivityResult {
+    /// The water or steam thermal conductivity.
+    pub k: ThermalConductivity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WaterConductivityResult {
+    const CALC_ID: &'static str = "eos.water_conductivity";
+    const FIELDS: &'static [&'static str] = &["k", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.hydrogen_conductivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HydrogenConductivityResult {
+    /// The normal-hydrogen thermal conductivity.
+    pub k: ThermalConductivity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HydrogenConductivityResult {
+    const CALC_ID: &'static str = "eos.hydrogen_conductivity";
+    const FIELDS: &'static [&'static str] = &["k", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.corresponding_states_diffusivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CorrespondingStatesDiffusivityResult {
+    /// The pair's limiting binary diffusion coefficient.
+    pub d: DiffusionCoefficient,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CorrespondingStatesDiffusivityResult {
+    const CALC_ID: &'static str = "eos.corresponding_states_diffusivity";
+    const FIELDS: &'static [&'static str] = &["d", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.wilke_lee_diffusivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WilkeLeeDiffusivityResult {
+    /// The pair's binary diffusion coefficient.
+    pub d: DiffusionCoefficient,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WilkeLeeDiffusivityResult {
+    const CALC_ID: &'static str = "eos.wilke_lee_diffusivity";
+    const FIELDS: &'static [&'static str] = &["d", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.high_pressure_diffusivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HighPressureDiffusivityResult {
+    /// The corrected binary matrix.
+    pub d_binary: Vec<Vec<f64>>,
+    /// The correction the class applied.
+    pub pressure_correction_factor: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HighPressureDiffusivityResult {
+    const CALC_ID: &'static str = "eos.high_pressure_diffusivity";
+    const FIELDS: &'static [&'static str] = &["d_binary", "pressure_correction_factor", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_diffusivity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineDiffusivityResult {
+    /// The CO2 effective diffusion coefficient.
+    pub d_co2: DiffusionCoefficient,
+    /// The MDEA effective diffusion coefficient.
+    pub d_mdea: DiffusionCoefficient,
+    /// The matrix the class builds.
+    pub d_binary: Vec<Vec<f64>>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineDiffusivityResult {
+    const CALC_ID: &'static str = "eos.amine_diffusivity";
+    const FIELDS: &'static [&'static str] = &["d_co2", "d_mdea", "d_binary", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.wilke_viscosity`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct WilkeViscosityResult {

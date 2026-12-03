@@ -1,0 +1,88 @@
+id = "eos.high_pressure_diffusivity"
+name = "Liquid diffusivity with the Riazi-Whitson pressure correction"
+kind = "direct"
+assumptions = [
+    "**the base matrix is an input**, the Hayduk-Minhas low-pressure matrix the class's `HighPressureDiffusivity` wraps; this id applies the correction and does not rebuild the base.\n",
+    "**the pseudo-critical density is the class's own arithmetic**, `sum(x M/Vc)` with the component critical volume as NeqSim supplies it in cm3/mol; the reduced density is the phase's own density over that sum, and the density is the phase's, not the physical-properties one.\n",
+    "**below 10 bar the correction is 1.0**; above it `(0.3/rho_r)` with a `Tr^0.3` factor for `Tr < 1`, clamped to `[0.1, 1.0]`. The clamp is reachable and the capture records its floor.\n",
+    "the reduced temperature is Kay's `T / sum(x Tc)`.\n",
+]
+references = ["NeqSim master `HighPressureDiffusivity`, whose correction follows Mathur-Thodos and Riazi-Whitson."]
+[source]
+standard = "NeqSim master `HighPressureDiffusivity`"
+edition = "`calcBinaryDiffusionCoefficient`, the correction factor and the pseudo-critical mixing, ported verbatim."
+[source.neqsim]
+class = "HighPressureDiffusivity"
+members = ["HighPressureDiffusivity.calcBinaryDiffusionCoefficient"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs]
+[inputs.base_binary]
+type = "matrix"
+unit = "m**2/s"
+shape = "one row per component, one column per component"
+description = "the base low-pressure binary matrix, the class's wrapped Hayduk-Minhas result.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature of the state.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure of the state.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's own mass density, not the physical-properties one.\n"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions.\n"
+[inputs.tc]
+type = "vector"
+unit = "K"
+length = "one per component"
+description = "each component's critical temperature.\n"
+[inputs.critical_volume]
+type = "vector"
+unit = "m**3/mol"
+length = "one per component"
+description = "each component's critical volume, which the class's pseudo-critical density reads in cm3/mol.\n"
+[inputs.molar_mass]
+type = "vector"
+unit = "kg/mol"
+length = "one per component"
+description = "each component's molar mass.\n"
+[outputs]
+[outputs.d_binary]
+type = "matrix"
+unit = "m**2/s"
+shape = "one row per component, one column per component"
+description = "the corrected binary matrix.\n"
+[outputs.pressure_correction_factor]
+unit = "dimensionless"
+description = "the correction the class applied, `[0.1, 1.0]`.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the reduced density divides by the pseudo-critical sum.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HighPressureDiffusivity.calcBinaryDiffusionCoefficient"
+
+[implementations]
+python = "azoth.eos.high_pressure_diffusivity"
+rust = "azoth_eos::high_pressure_diffusivity"

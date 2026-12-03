@@ -1,0 +1,83 @@
+id = "eos.amine_diffusivity"
+name = "Aqueous amine effective diffusivities"
+kind = "direct"
+assumptions = [
+    "**the two state-only coefficients are the class's own overwrites**: CO2 as `n2o-amine * co2-water / n2o-water`, MDEA as `0.0207 exp(-2360.7/T - 24.727e-5 C_MDEA)`, with `C_MDEA = (x_MDEA + x_MDEA+) rho / M_mix`.\n",
+    "**the matrix is the class's rule**: every entry is the MDEA value on an MDEA row and the CO2 value on every other row, so it is not symmetric and not pair-specific.\n",
+    "**the super's Siddiqi-Lucas vector does not reach these outputs**: the class calls it first, but the matrix is overwritten and the two coefficients are state-only. The capture prints the super's own matrix beside it.\n",
+    "the class needs the MDEA, MDEA+ and CO2 component indices; they are inputs because the Python component carries no names.\n",
+]
+references = ["NeqSim master `AmineDiffusivity`, which extends `SiddiqiLucasMethod`; the correlations are the class's Tammi/Pacheco forms."]
+[source]
+standard = "NeqSim master `AmineDiffusivity`"
+edition = "`calcEffectiveDiffusionCoefficients`, `calcBinaryDiffusionCoefficient` and `calcDiffusionCoefficients`, ported verbatim."
+[source.neqsim]
+class = "AmineDiffusivity"
+members = ["AmineDiffusivity.calcEffectiveDiffusionCoefficients"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's own mass density.\n"
+[inputs.molar_mass]
+unit = "kg/mol"
+description = "the mixture molar mass, `sum(x M)`.\n"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions.\n"
+[inputs.viscosity]
+unit = "Pa*s"
+description = "the phase's own dynamic viscosity, which the N2O-amine correlation divides by.\n"
+[inputs.mdea_index]
+unit = "dimensionless"
+description = "the MDEA component's index.\n"
+[inputs.mdea_ion_index]
+unit = "dimensionless"
+description = "the MDEA+ component's index.\n"
+[inputs.co2_index]
+unit = "dimensionless"
+description = "the CO2 component's index.\n"
+[outputs]
+[outputs.d_co2]
+unit = "m**2/s"
+description = "the CO2 effective diffusion coefficient the class overwrites.\n"
+[outputs.d_mdea]
+unit = "m**2/s"
+description = "the MDEA effective diffusion coefficient the class overwrites.\n"
+[outputs.d_binary]
+type = "matrix"
+unit = "m**2/s"
+shape = "one row per component, one column per component"
+description = "the matrix the class builds: MDEA on an MDEA row, CO2 on every other.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the concentration divides by it.\n"
+[[valid_range]]
+quantity = "viscosity"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the N2O-amine correlation divides by its 0.545 power.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AmineDiffusivity.calcEffectiveDiffusionCoefficients"
+
+[implementations]
+python = "azoth.eos.amine_diffusivity"
+rust = "azoth_eos::amine_diffusivity"
