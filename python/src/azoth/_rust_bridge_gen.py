@@ -7385,8 +7385,8 @@ def wax_fraction_curve(components: list[str], z: list[float], P: Q, temperature_
         input_to_si(spec, "temperature_start", temperature_start),
         input_to_si(spec, "temperature_end", temperature_end),
         input_to_si(spec, "temperature_step", temperature_step),
-        monotonicity,
         eos,
+        monotonicity,
         wax_model,
     )
     return WaxFractionCurveResult(

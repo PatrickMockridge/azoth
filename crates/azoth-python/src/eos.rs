@@ -1769,7 +1769,7 @@ pub fn wax_appearance_temperature(
 
 /// The wax fraction against temperature on a grid, computed in Rust.
 #[pyfunction]
-#[pyo3(signature = (components, z, P, temperature_start, temperature_end, temperature_step, monotonicity = true, eos = "srk", wax_model = "pedersen"))]
+#[pyo3(signature = (components, z, P, temperature_start, temperature_end, temperature_step, eos = "srk", monotonicity = true, wax_model = "pedersen"))]
 #[allow(non_snake_case)] // `P` is the symbol in the chemistry
 #[allow(clippy::too_many_arguments)] // one per declared input, as the spec states them
 pub fn wax_fraction_curve(
@@ -1780,8 +1780,8 @@ pub fn wax_fraction_curve(
     temperature_start: f64,
     temperature_end: f64,
     temperature_step: f64,
-    monotonicity: bool,
     eos: &str,
+    monotonicity: bool,
     wax_model: &str,
 ) -> PyResult<crate::transport_gen::PyWaxFractionCurveResult> {
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
