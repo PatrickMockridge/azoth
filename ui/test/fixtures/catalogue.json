@@ -1833,6 +1833,105 @@
     },
     {
       "assumptions": [
+        "**pure CO2 only**, as the class's own guard: a component that is not `CO2` is refused.\n",
+        "the density is the phase's own, and an invalid one is refused: the class's Span-Wagner recovery is outside this id's input contract.\n",
+        "the polynomial's fifteen coefficients are the class's own, fitted to CoolProp reference data; the class applies no temperature band.\n"
+      ],
+      "available": true,
+      "equation": "lambda = c0 + c1*T + c2*rho + c3*T^2 + c4*T*rho + c5*rho^2 + c6*T^3 + c7*T^2*rho + c8*T*rho^2 + c9*rho^3 + c10*T^4 + c11*T^3*rho + c12*T^2*rho^2 + c13*T*rho^3 + c14*rho^4",
+      "id": "eos.co2_conductivity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `CO2`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the phase's own mass density.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1000000.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the class's own recovery band ends at 1e6 kg/m3.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "Carbon-dioxide thermal conductivity from the reference polynomial",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the pure-CO2 thermal conductivity.\n",
+          "dimension": "thermal_conductivity",
+          "kind": "quantity",
+          "name": "k",
+          "optional": false,
+          "unit": "W/(m*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "b5c760fc8452a0d7ad40c8adb23eabb8a4084ede6b314ff12a62e4460e90e57c",
+        "rust_sha256": "b33a5a7c83773808674a9ba14ed1d85304e98d730791fbd54f59eb15381dde46",
+        "spec_sha256": "62b4bc8088e03912923500f94952527b1fd858620ed159c3d07ae3449a49fef4",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "Pure-CO2 thermal conductivity from the class's 15-coefficient polynomial in temperature and mass density. Use it for pure CO2.",
+      "worked_example": {
+        "T": 300.0,
+        "component": "CO2",
+        "density": 127.07298656302324
+      }
+    },
+    {
+      "assumptions": [
         "the density is `eos.co2_srk_density`'s at the same state, and the fit is `eos.co2_nitric_acid_kij_from_density`'s quadratic with its clamp.",
         "the case tolerance is measured: the density path agrees with the capture to `9.2e-9` relative on the fit's input, which the quadratic preserves."
       ],
@@ -2141,6 +2240,132 @@
     },
     {
       "assumptions": [
+        "**pure CO2 only**, as the class's own guard: a component that is not `CO2` is refused.\n",
+        "the class's temperature band is 100-2000 K; outside it the kernel refuses.\n",
+        "**the density is the flashed phase's**, and an invalid one is refused: the class's Span-Wagner recovery is outside this id's input contract, and the capture records the recovery density as evidence.\n",
+        "the constants are the class's: M = 0.0440095 kg/mol, R = 8.314462618, triple point 216.592 K and 1178.53 kg/m3, epsilon/kB = 200.76 K, sigma = 0.378421 nm.\n"
+      ],
+      "available": true,
+      "equation": "eta = eta_dilute(T) + eta_dilute(T)*N_A*sigma**3*B_eta*(u)/M*rho + RESIDUAL_SCALE*(0.360603235428487*Tr*rho_r**3 + (rho_r**2 + rho_r**8.06282737481277)/(Tr - 0.121550806591497)), with Tr = T/216.592, rho_r = rho/1178.53 and u = (epsilon/kB/T)**(1/4)",
+      "id": "eos.co2_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `CO2`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 2000.0,
+              "max_inclusive": true,
+              "min": 100.0,
+              "min_inclusive": true,
+              "rationale": "the class's own band; above 2000 K only the dilute-only API extrapolates.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure; the correlation itself reads only temperature and density.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the flashed phase's mass density, which must be finite and positive.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1000000.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the phase's mass density; the class's own recovery band ends at 1e6 kg/m3.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "Carbon-dioxide viscosity from the Laesecke-Muzny background correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the pure-CO2 background dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "3e60d0b26b57fdaf67e71c68481d8d9ffb57c09e2d1703280ad388156f612fee",
+        "rust_sha256": "deb5a0b783c51ae28902333c50ebc31eb59bf4fa6b6598fecb580f1858672bb1",
+        "spec_sha256": "57a7a26fb3b219087536d0c03fb3329147e1797cf874a0dd1b0a21e0fd77528e",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Laesecke, A.; Muzny, C. D. (2017). \"Reference correlation for the viscosity of carbon dioxide.\" Journal of Physical and Chemical Reference Data 46, 013107. DOI 10.1063/1.4977429."
+      ],
+      "refusal": null,
+      "summary": "Pure-CO2 background viscosity from Laesecke and Muzny (2017), a function of temperature and mass density with no critical enhancement. Use it for pure CO2.",
+      "worked_example": {
+        "P": 5000000.0,
+        "T": 300.0,
+        "component": "CO2",
+        "density": 127.07298656302324
+      }
+    },
+    {
+      "assumptions": [
         "the correlation is for CO2 diffusing in water; it takes no other solute or solvent.\n"
       ],
       "available": true,
@@ -2337,6 +2562,170 @@
         "P": 300000.0,
         "T": 288.15,
         "salinity": 0.035
+      }
+    },
+    {
+      "assumptions": [
+        "**the liquid branch fires only for `PhaseType.LIQUID`**: an OIL or AQUEOUS phase takes the gas fallback `1.8e-5/P` with P in bara, and the capture records both branches.\n",
+        "the viscosity is the phase's own, an explicit input, because the class reads `phase.getViscosity()`.\n",
+        "the correlation is not symmetric: exchanging the pair exchanges the two molar-volume exponents, and the capture records the two directions.\n"
+      ],
+      "available": true,
+      "equation": "LIQUID: D = 1e-4*9.89e-8*(eta*1e3)**-0.907*(M_i*1e6/rho_i)**-0.45*(M_j*1e6/rho_j)**0.265*T;  otherwise D = 1.8e-5/P_bara",
+      "id": "eos.corresponding_states_diffusivity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's own dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "eta",
+          "range": [],
+          "required": true,
+          "unit": "Pa*s",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the first component's normal liquid density.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "normal_liquid_density_i",
+          "range": [],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the first component's molar mass.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass_i",
+          "range": [],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the second component's normal liquid density.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "normal_liquid_density_j",
+          "range": [],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the second component's molar mass.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass_j",
+          "range": [],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature, read by the liquid branch.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure, read by the gas fallback in bara.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the gas fallback divides by it.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the phase type; only `liquid` takes the liquid branch.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "phase_type",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "gas",
+            "oil",
+            "aqueous",
+            "liquid"
+          ]
+        }
+      ],
+      "name": "Liquid binary diffusivity from the corresponding-states correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the pair's limiting binary diffusion coefficient.\n",
+          "dimension": "diffusion_coefficient",
+          "kind": "quantity",
+          "name": "d",
+          "optional": false,
+          "unit": "m**2/s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "d4cb2b0e9b6268ade4117898d6a7beeb37413588f177434ca6038f071896f6ff",
+        "rust_sha256": "5ccd29e2742cc563df4c74fc5791b9a4d6bfc0a9847d958ec916bb1393674716",
+        "spec_sha256": "231c4f2519cd89363905ce85324cc999a3145c0cdf7cb8df53ac57c426130141",
+        "tests_active": 3,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "A pair's limiting binary diffusivity from the corresponding-states correlation, with a pressure-only gas fallback. Use it for a liquid pair's dilute diffusion.",
+      "worked_example": {
+        "P": 100000.0,
+        "T": 313.15,
+        "eta": 0.0004737362992355563,
+        "molar_mass_i": 0.086177,
+        "molar_mass_j": 0.142285,
+        "normal_liquid_density_i": 664.0,
+        "normal_liquid_density_j": 734.0,
+        "phase_type": "oil"
       }
     },
     {
@@ -4829,6 +5218,95 @@
     },
     {
       "assumptions": [
+        "**no component guard**: the class is auto-installed only for a pure hydrogen phase, and the id is the normal-hydrogen correlation.\n",
+        "the density is the phase's own mass density, entering the linear correction over the critical density 31.26 kg/m3.\n",
+        "the result is floored at 1e-10 W/(m*K), the class's own floor.\n"
+      ],
+      "available": true,
+      "equation": "tau = T/100; lambda0 = A0 + A1*tau + A2*tau^2 + A3*tau^3; lambda = lambda0*(1 + 0.18*rho/31.26); floor 1e-10",
+      "id": "eos.hydrogen_conductivity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the phase's own mass density.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "the correction is linear in density; a negative density is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "Normal-hydrogen thermal conductivity from the reference polynomial",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the normal-hydrogen thermal conductivity.\n",
+          "dimension": "thermal_conductivity",
+          "kind": "quantity",
+          "name": "k",
+          "optional": false,
+          "unit": "W/(m*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "77006c53a218575161ba377430e2495a1dfc30dbdb9c378c857567ce99eb9370",
+        "rust_sha256": "00afe9b20306b086d3a3aa67d91236e5d167772da0d78b4e79df65604d17a66c",
+        "spec_sha256": "fab0ffe2426a0c09f7aa3ee921431d61d8afc2cc87aef31bc75d7a794236d55f",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Assael, M. J.; Assael, J.-A. M.; Huber, M. L.; Perkins, R. A.; Takata, Y. (2011). \"Correlation of the thermal conductivity of normal and parahydrogen from the triple point to 1000 K and up to 100 MPa.\" Journal of Physical and Chemical Reference Data 40(3), 033101. DOI 10.1063/1.3624259."
+      ],
+      "refusal": null,
+      "summary": "Normal-hydrogen thermal conductivity from the class's NIST-fitted cubic plus a density correction. Use it for pure hydrogen.",
+      "worked_example": {
+        "T": 300.0,
+        "density": 0.8040703609106505
+      }
+    },
+    {
+      "assumptions": [
         "the standard state is limiting `f/x` at pure-water saturation, with water's critical constants and the six-term Wagner series for its saturation pressure. The result is in pascals.\n",
         "**`status` is the fitted window, not the domain.** A row is fitted over its own range and the equation over liquid water, so a temperature inside liquid water and outside the row's window is **returned** with `guideline_extrapolation` rather than refused.",
         "the guideline is stated for a **pure-water** solvent. A brine changes the reference state, and the phase that reads this is where that is decided - the model has no composition input and does not pretend otherwise."
@@ -5256,6 +5734,333 @@
         "Vc_heavy": 0.0005109253496799218,
         "Vc_methane": 0.000099,
         "molar_mass": 0.14
+      }
+    },
+    {
+      "assumptions": [
+        "**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n",
+        "the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.\n"
+      ],
+      "available": true,
+      "equation": "A = (2 - T/300)**5.05;  B = (2 - 300/T)**2 - 1;  C = (1 - 0.3/(1 + exp(-0.5*(T - 450))))/(1 + exp(-0.5*(T - 377))) - 1.5/(1 + exp(-0.5*(T - 572)));  mu = 1e-7*(3.817*T**0.6938 + P**A/(T*P_crit) + exp(-(T - 325)**2/1000)*((P/25)**2.7 - T**B) - C)",
+      "id": "eos.kta_mod_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `helium`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure, which the kernel converts to the bara the class reads.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Helium viscosity from the KTA modified correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the helium dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "b4d720c5bbb72c7ee39c040319e22f396b77e905be955951abfec485e6458d3f",
+        "rust_sha256": "ff5091a354cef9dc8e7b64ef756ad0bfca10e0780c1ddf187b12963fde75c0d3",
+        "spec_sha256": "62ac755a8c298ef5666dcf06e6156c99a15a368a7169fbee335309563c42257a",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "Helium viscosity from the KTA modified correlation, with its pressure term. Use it for pure helium transport screening; the class refuses every other component.",
+      "worked_example": {
+        "P": 1000000.0,
+        "T": 300.0,
+        "component": "helium"
+      }
+    },
+    {
+      "assumptions": [
+        "**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n",
+        "the correlation is a function of temperature alone; no pressure or density term is carried.\n",
+        "the result is in Pa*s, the class's own unit.\n"
+      ],
+      "available": true,
+      "equation": "mu = 3.674e-7*T**0.7",
+      "id": "eos.kta_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `helium`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Helium viscosity from the KTA correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the helium dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "f1528555b25fe54d463241a553356f87517f65c4bb0925f18526febf7f7b2c39",
+        "rust_sha256": "92a1913566bf8981c4339f08211e978a2b52b41f845e24c250e208f1591021de",
+        "spec_sha256": "301066d315e0b62c38b1c37d18c539ad74cff21765c71585188a41ac7b0a0a35",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "Helium viscosity from the KTA correlation. Use it for pure helium transport screening; the class refuses every other component.",
+      "worked_example": {
+        "T": 300.0,
+        "component": "helium"
+      }
+    },
+    {
+      "assumptions": [
+        "**saturated-liquid estimate only**: the class checks neither pressure nor saturation, and the phases it accepts are OIL, LIQUID and AQUEOUS; a gas phase is refused.\n",
+        "the band is `0.76 <= T/Tc <= 0.98`; outside it the class throws, and the kernel refuses with the same band.\n",
+        "`Pc` is read in bara and the class multiplies it by 1e5 inside the correlation; the input is SI Pa, so the kernel uses it directly.\n"
+      ],
+      "available": true,
+      "equation": "xi0 = (1.5174 - Tr*(2.135 - 0.75*Tr))*1e-5;  xi1 = (4.2552 - Tr*(7.674 - 3.4*Tr))*1e-5;  xi = 2173.424*Tc**(1/6)/(sqrt(M*1000)*(Pc_Pa)**(2/3));  mu = (xi0 + omega*xi1)/xi",
+      "id": "eos.letsou_stiel_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the pure component's molar mass.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass",
+          "range": [],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pure component's critical temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "tc",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the reduced temperature divides by it.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pure component's critical pressure.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "pc",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the correlation's `xi` divides by its two-thirds power.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pure component's acentric factor.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "omega",
+          "range": [],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature; the class reads it against `tc`.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the phase type; every liquid kind is accepted and a gas is refused.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "phase_type",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "gas",
+            "oil",
+            "aqueous",
+            "liquid"
+          ]
+        }
+      ],
+      "name": "Saturated-liquid viscosity from the Letsou-Stiel correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the saturated-liquid viscosity estimate.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "d6d80a086933f77412e53cb2ce7f17dfca3fde12176f0a5cb63ab57590e7c862",
+        "rust_sha256": "0599d8c95c9e91a09106c78959279942abc949263da1f5d94c2b15a78887a360",
+        "spec_sha256": "e0f4b76d8ebb9e5fd93743699047b67c9a5ad21e0fa80039d0d2394968ae80b8",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Letsou, D. J.; Stiel, L. I. (1973). \"Viscosity of saturated nonpolar liquids at elevated temperatures.\" AIChE Journal 19(3), 409-416. DOI 10.1002/aic.690190225."
+      ],
+      "refusal": null,
+      "summary": "Saturated-liquid viscosity of a pure component from the Letsou-Stiel correlation. Use it inside its reduced-temperature band; outside it the class refuses.",
+      "worked_example": {
+        "T": 500.0,
+        "molar_mass": 0.078114,
+        "omega": 0.2108,
+        "pc": 4898000.0,
+        "phase_type": "oil",
+        "tc": 562.16
       }
     },
     {
@@ -6319,6 +7124,178 @@
     },
     {
       "assumptions": [
+        "**pure methane only**, as the class's own guard: a component that is not `methane` is refused.\n",
+        "the LBC base is the class's own, not `eos.lbc_viscosity`: it has no aqueous branch and a different reduced-density expression, and its pressure is bara divided by ten for the corrections.\n",
+        "the density is the phase's physical density, an explicit input because the class reads it from the phase's physical properties.\n",
+        "A, B, C and D are the class's four correction terms; they are reproduced verbatim, including the commented-out prints' absence.\n"
+      ],
+      "available": true,
+      "equation": "mu_LBC = ((poly**4 - 1e-4)/eps + lowT)/1e3 with poly = sum_k a_k*rho_r**k;  mu = mu_LBC + A - B + C - D, with A..D the class's sigmoid corrections on T and P (P in MPa)",
+      "id": "eos.methane_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `methane`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure; the kernel converts it to bara and then to the MPa the corrections read.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the phase's physical mass density.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density",
+          "range": [],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "methane's critical temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "tc",
+          "range": [],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "methane's critical pressure; the kernel converts it to the bara the class reads.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "pc",
+          "range": [],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "methane's molar mass.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass",
+          "range": [],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "methane's critical volume; the kernel converts it to cm3/mol for the LBC base.\n",
+          "dimension": "molar_volume",
+          "kind": "quantity",
+          "name": "critical_volume",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the reduced density divides by the critical volume.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m**3/mol",
+          "values": []
+        }
+      ],
+      "name": "Methane viscosity from the corrected LBC correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the corrected methane dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "ec78bb1dee812965924c9e81e8422227040a5dfa6c2bf693094989e453847894",
+        "rust_sha256": "3ccbba2fc813da1aa9292a823068102b9e1110aab87500a71bf6984b4a4054bf",
+        "spec_sha256": "eb331d7e6671e4dcb19639e2f8145ccb882dd603498b4f615e81bd5a629c9a04",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "Pure-methane viscosity from the class's LBC base with four empirical corrections. Use it for pure methane; the class refuses every other component.",
+      "worked_example": {
+        "P": 1000000.0,
+        "T": 300.0,
+        "component": "methane",
+        "critical_volume": 0.000099,
+        "density": 6.54084289405856,
+        "molar_mass": 0.016043,
+        "pc": 4599000.0,
+        "tc": 190.56
+      }
+    },
+    {
+      "assumptions": [
         "the alpha is cubic-agnostic; the `a` and `b` it scales are the cubic's own.\n"
       ],
       "available": true,
@@ -6414,6 +7391,221 @@
         "p1": 0.1,
         "p2": 0.05,
         "p3": 0.02
+      }
+    },
+    {
+      "assumptions": [
+        "**pure hydrogen only**, as the class's own guard: a component that is not `hydrogen` is refused.\n",
+        "**the density is the Leachman hydrogen density**, an explicit input because the Leachman EOS is not in this tree's eos crate.\n",
+        "A, B and C are the class's sigmoid corrections on T and P; the base eta is `eos.muzny_viscosity`'s, with the same constants.\n"
+      ],
+      "available": true,
+      "equation": "eta = Muzny(T, rho_leachman); A = 0.002*P* (405/T)**4.6 + 0.173*(1 + 0.05/(1 + exp(-0.5*(P - 20)))); B = ...; C = ...; mu = (eta - A + B - C)*1e-6, with P in MPa",
+      "id": "eos.muzny_mod_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `hydrogen`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure, which the kernel converts to the MPa the corrections read.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the Leachman hydrogen density at the state.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density_leachman",
+          "range": [],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "Hydrogen viscosity from the modified Muzny correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the corrected hydrogen dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "086e3add91953d0e4bc4d7091ac7db1d06632a995bf1cbf55b200108ad0270ff",
+        "rust_sha256": "e5fa2ab5dc5109ee82114c24f28f51de9b4588ddd21d53093598b2da3205125c",
+        "spec_sha256": "6e1a15281f1cb13c6b9b986cdf93f291c71a50383b24b23ea0807b64a389496c",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Muzny, C. D.; Huber, M. L.; Kazakov, A. F. (2009). \"Correlation for the viscosity of normal hydrogen from ab initio and extended corresponding-states methods.\" Journal of Chemical & Engineering Data 54(12), 3315-3320. DOI 10.1021/je900172k."
+      ],
+      "refusal": null,
+      "summary": "Normal-hydrogen viscosity from the Muzny 2009 correlation with the class's A/B/C empirical corrections. Use it for pure hydrogen.",
+      "worked_example": {
+        "P": 1000000.0,
+        "T": 300.0,
+        "component": "hydrogen",
+        "density_leachman": 0.803472792021696
+      }
+    },
+    {
+      "assumptions": [
+        "**pure hydrogen only**, as the class's own guard: a component that is not `hydrogen` is refused.\n",
+        "**the density is the Leachman hydrogen density**, not the phase's cubic density; it is an explicit input because the Leachman EOS is not in this tree's eos crate.\n",
+        "the constants are the class's: Tc = 33.145 K, rho_sc = 90.909090909 kg/m3, M = 2.01588 g/mol, sigma = 0.297 nm, epsilon/kB = 30.41 K.\n",
+        "the result is `eta * 1e-6`, the class's micropoise-to-Pa*s conversion.\n"
+      ],
+      "available": true,
+      "equation": "T* = T/epsilon_kb; Tr = T/Tc; rho_r = rho/rho_sc; S* = exp(sum_i a_i (ln T*)**i); B* = sum_i b_i (T*)**-i; eta0 = 0.021357*sqrt(M*T)/(sigma**2*S*); eta1 = B* sigma**3 eta0; eta = eta0 + eta1*rho + c1*rho_r**2*exp(c2*Tr + c3/Tr + c4*rho_r**2/(c5 + Tr) + c6*rho_r**6)",
+      "id": "eos.muzny_viscosity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the phase's single component name; the class refuses any name other than `hydrogen`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the Leachman hydrogen density at the state; the class reads `getDensity_Leachman()` rather than the phase density.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density_leachman",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "the correlation is analytic in density and expects a nonnegative mass density.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "Hydrogen viscosity from the Muzny correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the hydrogen dynamic viscosity.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "mu",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "12b963da7cac045c73f55770527c411e63782f00699157a7b57f36a324adf32f",
+        "rust_sha256": "81cbce59be50d8f2ea5e6fe663073e6cef048dfec3877338fecc0c6ba6890aa2",
+        "spec_sha256": "f43e0b30c2e5e49138a1f82ee1cfc0550e505a35884839812131af6510d06500",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Muzny, C. D.; Huber, M. L.; Kazakov, A. F. (2009). \"Correlation for the viscosity of normal hydrogen from ab initio and extended corresponding-states methods.\" Journal of Chemical & Engineering Data 54(12), 3315-3320. DOI 10.1021/je900172k."
+      ],
+      "refusal": null,
+      "summary": "Normal-hydrogen viscosity from the Muzny 2009 correlation, a function of temperature and the Leachman density. Use it for pure hydrogen.",
+      "worked_example": {
+        "T": 300.0,
+        "component": "hydrogen",
+        "density_leachman": 0.803472792021696
       }
     },
     {
@@ -12393,6 +13585,95 @@
     },
     {
       "assumptions": [
+        "**no component guard**: the class selects by density alone, and it is only auto-installed for a pure water phase; the id is the pure-water correlation.\n",
+        "the density is the phase's own mass density; the 25 and 100 kg/m3 thresholds select steam, liquid or a linear interpolation between them.\n",
+        "the result is floored at 1e-10 W/(m*K), the class's own floor.\n"
+      ],
+      "available": true,
+      "equation": "rho < 25: lambda = A0 + A1*T + A2*T^2;  rho > 100: lambda = B0 + B1*T + B2*T^2;  else linear in rho;  floor 1e-10",
+      "id": "eos.water_conductivity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the phase's own mass density, which selects the steam, liquid or transition branch.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "density",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "the branch is selected by density; a negative density is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "name": "Water and steam thermal conductivity from the reference polynomials",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the water or steam thermal conductivity.\n",
+          "dimension": "thermal_conductivity",
+          "kind": "quantity",
+          "name": "k",
+          "optional": false,
+          "unit": "W/(m*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "ec3c1f70ffe1d6144e397e69419f125d303deedc1b2161f6e89b642deba37982",
+        "rust_sha256": "f7154a05f240f0f0be75b4a32bf2ded6b0efc30e66a2b2ae5a1dadd0509f10cd",
+        "spec_sha256": "140bb8d1025bd71d6781a56cb603c705e9752037f17baa64e8498eaa425feed1",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Huber, M. L.; Perkins, R. A.; et al. (2012). \"New international formulation for the thermal conductivity of H2O.\" Journal of Physical and Chemical Reference Data 41(3), 033102. DOI 10.1063/1.4738955."
+      ],
+      "refusal": null,
+      "summary": "Pure water and steam thermal conductivity from the class's NIST-fitted quadratics, with a density crossover. Use it for pure water.",
+      "worked_example": {
+        "T": 400.0,
+        "density": 0.5454275184210251
+      }
+    },
+    {
+      "assumptions": [
         "The coefficient is a ratio to `P x` and so dimensionless. It is `1e50` for a component that is not a wax former, which is a marker rather than a number to compute with; this calculation takes a former and says nothing about the other case."
       ],
       "available": true,
@@ -12738,6 +14019,142 @@
         "VA": 0.00004020326223337516,
         "eta": 0.0008915447896200597,
         "phi": 2.26
+      }
+    },
+    {
+      "assumptions": [
+        "**the pair's parameters are inputs**, the Poling/BSL Lennard-Jones values the dispatch installs with `setUseDiffusionLJOverride(true)`, not the databank's general-purpose LJ columns.\n",
+        "the diameter is the pair's in metres and the kernel converts to angstrom; the molar mass is the pair's in kg/mol and the kernel converts to g/mol.\n"
+      ],
+      "available": true,
+      "equation": "D = (3.03 - 0.98/sqrt(M_AB))*1e-3*T**1.5/(P*sqrt(M_AB)*sigma_AB**2*Omega_D) * 1e-4, with Omega_D = 1.06036/T_b^0.15610 + 0.193/exp(0.47635 T_b) + 1.03587/exp(1.52996 T_b) + 1.76474/exp(3.89411 T_b) and T_b = T/(eps_AB/kB)",
+      "id": "eos.wilke_lee_diffusivity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the pair's Lennard-Jones energy over Boltzmann's constant.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "lj_energy",
+          "range": [],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pair's Lennard-Jones collision diameter, which the kernel converts to angstrom.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "lj_diameter",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the collision diameter is squared in the divisor.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pair's reduced molar mass, which the kernel converts to g/mol.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "pair_molar_mass",
+          "range": [],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; zero and below are not states.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure, which the kernel converts to the bara the class reads.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "the correlation divides by it.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Gas binary diffusivity from the Wilke-Lee correlation",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "the pair's binary diffusion coefficient.\n",
+          "dimension": "diffusion_coefficient",
+          "kind": "quantity",
+          "name": "d",
+          "optional": false,
+          "unit": "m**2/s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "0b429115e08cff8bd171d9d7592c84152f3ef70b6572db2fcc0e8b400ccf6813",
+        "rust_sha256": "15baaa8d22eb732260eb24e47292750d4fc452ded23967b9fd2d151c7abc3fd6",
+        "spec_sha256": "9d16952cc3bd68814ca6a479a9ed4413b159e83fec225df6030bfadac8e738fd",
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Wilke, C. R.; Lee, C. Y. (1955). \"Estimation of diffusion coefficients for gases and vapors.\" Industrial & Engineering Chemistry 47(6), 1253-1257. DOI 10.1021/ie50546a056."
+      ],
+      "refusal": null,
+      "summary": "A gas pair's binary diffusivity from Wilke-Lee's modification of Chapman-Enskog. Use it for a gas pair's diffusion, with the pair's own Lennard-Jones parameters.",
+      "worked_example": {
+        "P": 2000000.0,
+        "T": 300.0,
+        "lj_diameter": 4.2225e-10,
+        "lj_energy": 281.0089678284307,
+        "pair_molar_mass": 0.025145411347517726
       }
     },
     {

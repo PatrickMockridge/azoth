@@ -68,6 +68,12 @@ MOLAR_MASS_MODELS = frozenset(
         "eos.wilson_activity_coefficients",
         "eos.ge_wilson_phase",
         "eos.aqueous_viscosity",
+        # The transport row's mixture models: each resolves its components against the
+        # databank, and a component without a molar mass is refused by the reference's
+        # `PropertyUnavailableError` guard rather than defaulted.
+        "eos.lbc_viscosity",
+        "eos.pfct_mod86_viscosity",
+        "eos.amine_viscosity",
         # The stability override and the flash that calls it: the pure-component fallback
         # orders a mixture's hydrocarbons by molar mass to pick the heaviest and the lightest,
         # so a boundary without the masses makes every hydrocarbon's mass zero and picks the

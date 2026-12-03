@@ -12,12 +12,15 @@
 //!   - specs/calcs/eos/chueh_prausnitz_bip.toml
 //!   - specs/calcs/eos/chung_conductivity.toml
 //!   - specs/calcs/eos/chung_viscosity.toml
+//!   - specs/calcs/eos/co2_conductivity.toml
 //!   - specs/calcs/eos/co2_nitric_acid_kij.toml
 //!   - specs/calcs/eos/co2_nitric_acid_kij_from_density.toml
 //!   - specs/calcs/eos/co2_srk_density.toml
 //!   - specs/calcs/eos/co2_sulfuric_acid_kij.toml
+//!   - specs/calcs/eos/co2_viscosity.toml
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
 //!   - specs/calcs/eos/cooling_water_transport.toml
+//!   - specs/calcs/eos/corresponding_states_diffusivity.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/calcs/eos/cubic_component_constants.toml
@@ -30,10 +33,14 @@
 //!   - specs/calcs/eos/gerg_water_alpha.toml
 //!   - specs/calcs/eos/hayduk_minhas_diffusivity.toml
 //!   - specs/calcs/eos/heat_of_vaporization.toml
+//!   - specs/calcs/eos/hydrogen_conductivity.toml
 //!   - specs/calcs/eos/iapws_henry_law.toml
 //!   - specs/calcs/eos/iapws_saturation_pressure.toml
 //!   - specs/calcs/eos/ideal_gas_cp.toml
 //!   - specs/calcs/eos/katz_firoozabadi_bip.toml
+//!   - specs/calcs/eos/kta_mod_viscosity.toml
+//!   - specs/calcs/eos/kta_viscosity.toml
+//!   - specs/calcs/eos/letsou_stiel_viscosity.toml
 //!   - specs/calcs/eos/liquid_heat_capacity.toml
 //!   - specs/calcs/eos/liquid_viscosity_pure.toml
 //!   - specs/calcs/eos/matcop5_prumr_alpha.toml
@@ -42,7 +49,10 @@
 //!   - specs/calcs/eos/matcop_prumr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_new_alpha.toml
 //!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
+//!   - specs/calcs/eos/methane_viscosity.toml
 //!   - specs/calcs/eos/mollerup_alpha.toml
+//!   - specs/calcs/eos/muzny_mod_viscosity.toml
+//!   - specs/calcs/eos/muzny_viscosity.toml
 //!   - specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml
 //!   - specs/calcs/eos/parachor_surface_tension.toml
 //!   - specs/calcs/eos/pitzer_scale_activity.toml
@@ -88,8 +98,10 @@
 //!   - specs/calcs/eos/tyn_calus_diffusivity.toml
 //!   - specs/calcs/eos/umrpr_alpha.toml
 //!   - specs/calcs/eos/vdw1f_mix_binary.toml
+//!   - specs/calcs/eos/water_conductivity.toml
 //!   - specs/calcs/eos/wax_solid_fugacity.toml
 //!   - specs/calcs/eos/wilke_chang_diffusivity.toml
+//!   - specs/calcs/eos/wilke_lee_diffusivity.toml
 //!
 //! Tables for the `eos` namespace. Every namespace has its own generated
 //! file, because a crate is the unit of compilation and a calculation must be able
@@ -2067,6 +2079,92 @@ pub static CHUNG_VISCOSITY_SPEC: CalcSpec = CalcSpec {
     tests: CHUNG_VISCOSITY_TESTS,
 };
 
+/// Registry entry for `eos.co2_conductivity`.
+static CO2_CONDUCTIVITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "density",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: Some(1000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the class's own recovery band ends at 1e6 kg/m3.",
+        },
+    },
+];
+
+static CO2_CONDUCTIVITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.co2_conductivity`.
+///
+/// Public and addressable directly, so a calc can hold `&CO2_CONDUCTIVITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CO2_CONDUCTIVITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.co2_conductivity",
+    checks: CO2_CONDUCTIVITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "co2_conductivity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0), ("density", 127.07298656302324)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("k", 0.02407452945349715)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CO2_CONDUCTIVITY_TESTS,
+};
+
 /// Registry entry for `eos.co2_nitric_acid_kij`.
 static CO2_NITRIC_ACID_KIJ_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -2359,6 +2457,111 @@ pub static CO2_SULFURIC_ACID_KIJ_SPEC: CalcSpec = CalcSpec {
     tests: CO2_SULFURIC_ACID_KIJ_TESTS,
 };
 
+/// Registry entry for `eos.co2_viscosity`.
+static CO2_VISCOSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(100.0),
+            min_inclusive: true,
+            max: Some(2000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the class's own band; above 2000 K only the dilute-only API extrapolates.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "density",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: Some(1000000.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the phase's mass density; the class's own recovery band ends at 1e6 kg/m3.",
+        },
+    },
+];
+
+static CO2_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.co2_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&CO2_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CO2_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.co2_viscosity",
+    checks: CO2_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "co2_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 300.0),
+            ("P", 5000000.0),
+            ("density", 127.07298656302324),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 1.6574303063108132e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CO2_VISCOSITY_TESTS,
+};
+
 /// Registry entry for `eos.co2_water_diffusivity`.
 static CO2_WATER_DIFFUSIVITY_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
@@ -2623,6 +2826,129 @@ pub static COOLING_WATER_TRANSPORT_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: COOLING_WATER_TRANSPORT_TESTS,
+};
+
+/// Registry entry for `eos.corresponding_states_diffusivity`.
+static CORRESPONDING_STATES_DIFFUSIVITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the gas fallback divides by it.",
+        },
+    },
+];
+
+static CORRESPONDING_STATES_DIFFUSIVITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "liquid_branch_hexane_decane",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("eta", 0.0004737362992355563),
+            ("normal_liquid_density_i", 664.0),
+            ("molar_mass_i", 0.086177),
+            ("normal_liquid_density_j", 734.0),
+            ("molar_mass_j", 0.142285),
+            ("T", 313.15),
+            ("P", 100000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("phase_type", "liquid")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("d", 2.7571740560176765e-09)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.corresponding_states_diffusivity`.
+///
+/// Public and addressable directly, so a calc can hold `&CORRESPONDING_STATES_DIFFUSIVITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static CORRESPONDING_STATES_DIFFUSIVITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.corresponding_states_diffusivity",
+    checks: CORRESPONDING_STATES_DIFFUSIVITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "corresponding_states_diffusivity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("eta", 0.0004737362992355563),
+            ("normal_liquid_density_i", 664.0),
+            ("molar_mass_i", 0.086177),
+            ("normal_liquid_density_j", 734.0),
+            ("molar_mass_j", 0.142285),
+            ("T", 313.15),
+            ("P", 100000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("phase_type", "oil")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("d", 1.8e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: CORRESPONDING_STATES_DIFFUSIVITY_TESTS,
 };
 
 /// Registry entry for `eos.costald_molar_volume`.
@@ -6868,6 +7194,92 @@ pub static HEAT_OF_VAPORIZATION_SPEC: CalcSpec = CalcSpec {
     tests: HEAT_OF_VAPORIZATION_TESTS,
 };
 
+/// Registry entry for `eos.hydrogen_conductivity`.
+static HYDROGEN_CONDUCTIVITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "density",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the correction is linear in density; a negative density is not a state.",
+        },
+    },
+];
+
+static HYDROGEN_CONDUCTIVITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.hydrogen_conductivity`.
+///
+/// Public and addressable directly, so a calc can hold `&HYDROGEN_CONDUCTIVITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HYDROGEN_CONDUCTIVITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.hydrogen_conductivity",
+    checks: HYDROGEN_CONDUCTIVITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "hydrogen_conductivity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0), ("density", 0.8040703609106505)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("k", 0.18274143692282271)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HYDROGEN_CONDUCTIVITY_TESTS,
+};
+
 /// Registry entry for `eos.iapws_henry_law`.
 static IAPWS_HENRY_LAW_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
@@ -7508,6 +7920,268 @@ pub static KATZ_FIROOZABADI_BIP_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: KATZ_FIROOZABADI_BIP_TESTS,
+};
+
+/// Registry entry for `eos.kta_mod_viscosity`.
+static KTA_MOD_VISCOSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states.",
+        },
+    },
+];
+
+static KTA_MOD_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.kta_mod_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&KTA_MOD_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static KTA_MOD_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.kta_mod_viscosity",
+    checks: KTA_MOD_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "kta_mod_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0), ("P", 1000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "helium")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 1.993424109077474e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: KTA_MOD_VISCOSITY_TESTS,
+};
+
+/// Registry entry for `eos.kta_viscosity`.
+static KTA_VISCOSITY_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute temperature; zero and below are not states.",
+    },
+}];
+
+static KTA_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "helium_500_kelvin",
+    kind: "reference",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[("T", 500.0)],
+    flags: &[],
+    lists: &[],
+    strings: &[("component", "helium")],
+    vectors: &[],
+    matrices: &[],
+    expected: &[("mu", 2.8472011801262947e-05)],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.kta_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&KTA_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static KTA_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.kta_viscosity",
+    checks: KTA_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "kta_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "helium")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 1.9912419370907547e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: KTA_VISCOSITY_TESTS,
+};
+
+/// Registry entry for `eos.letsou_stiel_viscosity`.
+static LETSOU_STIEL_VISCOSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "tc",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the reduced temperature divides by it.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "pc",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the correlation's `xi` divides by its two-thirds power.",
+        },
+    },
+];
+
+static LETSOU_STIEL_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.letsou_stiel_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&LETSOU_STIEL_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static LETSOU_STIEL_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.letsou_stiel_viscosity",
+    checks: LETSOU_STIEL_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "letsou_stiel_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("molar_mass", 0.078114),
+            ("tc", 562.16),
+            ("pc", 4898000.0),
+            ("omega", 0.2108),
+            ("T", 500.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("phase_type", "oil")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 9.673644982155667e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: LETSOU_STIEL_VISCOSITY_TESTS,
 };
 
 /// Registry entry for `eos.liquid_heat_capacity`.
@@ -8486,6 +9160,115 @@ pub static MERCURY_HYDROCARBON_BIP_SPEC: CalcSpec = CalcSpec {
     tests: MERCURY_HYDROCARBON_BIP_TESTS,
 };
 
+/// Registry entry for `eos.methane_viscosity`.
+static METHANE_VISCOSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "critical_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the reduced density divides by the critical volume.",
+        },
+    },
+];
+
+static METHANE_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.methane_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&METHANE_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static METHANE_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.methane_viscosity",
+    checks: METHANE_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "methane_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 300.0),
+            ("P", 1000000.0),
+            ("density", 6.54084289405856),
+            ("tc", 190.56),
+            ("pc", 4599000.0),
+            ("molar_mass", 0.016043),
+            ("critical_volume", 9.9e-05),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "methane")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 1.127918550197322e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: METHANE_VISCOSITY_TESTS,
+};
+
 /// Registry entry for `eos.mollerup_alpha`.
 static MOLLERUP_ALPHA_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
@@ -8553,6 +9336,182 @@ pub static MOLLERUP_ALPHA_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: MOLLERUP_ALPHA_TESTS,
+};
+
+/// Registry entry for `eos.muzny_mod_viscosity`.
+static MUZNY_MOD_VISCOSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states.",
+        },
+    },
+];
+
+static MUZNY_MOD_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.muzny_mod_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&MUZNY_MOD_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static MUZNY_MOD_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.muzny_mod_viscosity",
+    checks: MUZNY_MOD_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "muzny_mod_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 300.0),
+            ("P", 1000000.0),
+            ("density_leachman", 0.803472792021696),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "hydrogen")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 8.90848084750239e-06)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: MUZNY_MOD_VISCOSITY_TESTS,
+};
+
+/// Registry entry for `eos.muzny_viscosity`.
+static MUZNY_VISCOSITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "density_leachman",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the correlation is analytic in density and expects a nonnegative mass density.",
+        },
+    },
+];
+
+static MUZNY_VISCOSITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.muzny_viscosity`.
+///
+/// Public and addressable directly, so a calc can hold `&MUZNY_VISCOSITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static MUZNY_VISCOSITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.muzny_viscosity",
+    checks: MUZNY_VISCOSITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "muzny_viscosity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0), ("density_leachman", 0.803472792021696)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "hydrogen")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("mu", 8.956139042384386e-06)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: MUZNY_VISCOSITY_TESTS,
 };
 
 /// Registry entry for `eos.nitric_sulfuric_acid_vapor_pressure`.
@@ -15262,6 +16221,132 @@ pub static VDW1F_MIX_BINARY_SPEC: CalcSpec = CalcSpec {
     tests: VDW1F_MIX_BINARY_TESTS,
 };
 
+/// Registry entry for `eos.water_conductivity`.
+static WATER_CONDUCTIVITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "density",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the branch is selected by density; a negative density is not a state.",
+        },
+    },
+];
+
+static WATER_CONDUCTIVITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "water_400k_steam",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 400.0), ("density", 0.5454275184210251)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("k", 0.02681)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_300k_liquid",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0), ("density", 755.3334485849061)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("k", 0.6087499999999999)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.water_conductivity`.
+///
+/// Public and addressable directly, so a calc can hold `&WATER_CONDUCTIVITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static WATER_CONDUCTIVITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.water_conductivity",
+    checks: WATER_CONDUCTIVITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "water_conductivity_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 400.0), ("density", 0.5454275184210251)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("k", 0.02681)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: WATER_CONDUCTIVITY_TESTS,
+};
+
 /// Registry entry for `eos.wax_solid_fugacity`.
 static WAX_SOLID_FUGACITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -15589,6 +16674,113 @@ pub static WILKE_CHANG_DIFFUSIVITY_SPEC: CalcSpec = CalcSpec {
     tests: WILKE_CHANG_DIFFUSIVITY_TESTS,
 };
 
+/// Registry entry for `eos.wilke_lee_diffusivity`.
+static WILKE_LEE_DIFFUSIVITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the correlation divides by it.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "lj_diameter",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the collision diameter is squared in the divisor.",
+        },
+    },
+];
+
+static WILKE_LEE_DIFFUSIVITY_TESTS: &[TestCase] = &[TestCase {
+    id: "round_trip_units",
+    kind: "property",
+    property: Some("unit_round_trip"),
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[],
+    flags: &[],
+    lists: &[],
+    strings: &[],
+    vectors: &[],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registered spec for `eos.wilke_lee_diffusivity`.
+///
+/// Public and addressable directly, so a calc can hold `&WILKE_LEE_DIFFUSIVITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static WILKE_LEE_DIFFUSIVITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.wilke_lee_diffusivity",
+    checks: WILKE_LEE_DIFFUSIVITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "wilke_lee_worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("lj_energy", 281.0089678284307),
+            ("lj_diameter", 4.2225e-10),
+            ("pair_molar_mass", 0.025145411347517726),
+            ("T", 300.0),
+            ("P", 2000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("d", 5.902341252047164e-07)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: WILKE_LEE_DIFFUSIVITY_TESTS,
+};
+
 /// Every calculation in the registry, sorted by id.
 static ALL_SPECS: &[&CalcSpec] = &[
     &ANTOINE_VAPOR_PRESSURE_SPEC,
@@ -15601,12 +16793,15 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &CHUEH_PRAUSNITZ_BIP_SPEC,
     &CHUNG_CONDUCTIVITY_SPEC,
     &CHUNG_VISCOSITY_SPEC,
+    &CO2_CONDUCTIVITY_SPEC,
     &CO2_NITRIC_ACID_KIJ_SPEC,
     &CO2_NITRIC_ACID_KIJ_FROM_DENSITY_SPEC,
     &CO2_SRK_DENSITY_SPEC,
     &CO2_SULFURIC_ACID_KIJ_SPEC,
+    &CO2_VISCOSITY_SPEC,
     &CO2_WATER_DIFFUSIVITY_SPEC,
     &COOLING_WATER_TRANSPORT_SPEC,
+    &CORRESPONDING_STATES_DIFFUSIVITY_SPEC,
     &COSTALD_MOLAR_VOLUME_SPEC,
     &CPA_WATER_CALORIC_ALPHA_SPEC,
     &CUBIC_COMPONENT_CONSTANTS_SPEC,
@@ -15619,10 +16814,14 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &GERG_WATER_ALPHA_SPEC,
     &HAYDUK_MINHAS_DIFFUSIVITY_SPEC,
     &HEAT_OF_VAPORIZATION_SPEC,
+    &HYDROGEN_CONDUCTIVITY_SPEC,
     &IAPWS_HENRY_LAW_SPEC,
     &IAPWS_SATURATION_PRESSURE_SPEC,
     &IDEAL_GAS_CP_SPEC,
     &KATZ_FIROOZABADI_BIP_SPEC,
+    &KTA_MOD_VISCOSITY_SPEC,
+    &KTA_VISCOSITY_SPEC,
+    &LETSOU_STIEL_VISCOSITY_SPEC,
     &LIQUID_HEAT_CAPACITY_SPEC,
     &LIQUID_VISCOSITY_PURE_SPEC,
     &MATCOP5_PRUMR_ALPHA_SPEC,
@@ -15631,7 +16830,10 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &MATCOP_PRUMR_ALPHA_SPEC,
     &MATCOP_PRUMR_NEW_ALPHA_SPEC,
     &MERCURY_HYDROCARBON_BIP_SPEC,
+    &METHANE_VISCOSITY_SPEC,
     &MOLLERUP_ALPHA_SPEC,
+    &MUZNY_MOD_VISCOSITY_SPEC,
+    &MUZNY_VISCOSITY_SPEC,
     &NITRIC_SULFURIC_ACID_VAPOR_PRESSURE_SPEC,
     &PARACHOR_SURFACE_TENSION_SPEC,
     &PITZER_SCALE_ACTIVITY_SPEC,
@@ -15677,8 +16879,10 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &TYN_CALUS_DIFFUSIVITY_SPEC,
     &UMRPR_ALPHA_SPEC,
     &VDW1F_MIX_BINARY_SPEC,
+    &WATER_CONDUCTIVITY_SPEC,
     &WAX_SOLID_FUGACITY_SPEC,
     &WILKE_CHANG_DIFFUSIVITY_SPEC,
+    &WILKE_LEE_DIFFUSIVITY_SPEC,
 ];
 
 /// All specs, in a stable order.

@@ -1,0 +1,93 @@
+id = "eos.methane_viscosity"
+name = "Methane viscosity from the corrected LBC correlation"
+summary = "Pure-methane viscosity from the class's LBC base with four empirical corrections. Use it for pure methane; the class refuses every other component."
+equation = "mu_LBC = ((poly**4 - 1e-4)/eps + lowT)/1e3 with poly = sum_k a_k*rho_r**k;  mu = mu_LBC + A - B + C - D, with A..D the class's sigmoid corrections on T and P (P in MPa)"
+latex = '''\mu = \mu_{LBC} + A - B + C - D'''
+assumptions = ["**pure methane only**, as the class's own guard: a component that is not `methane` is refused.\n", "the LBC base is the class's own, not `eos.lbc_viscosity`: it has no aqueous branch and a different reduced-density expression, and its pressure is bara divided by ten for the corrections.\n", "the density is the phase's physical density, an explicit input because the class reads it from the phase's physical properties.\n", "A, B, C and D are the class's four correction terms; they are reproduced verbatim, including the commented-out prints' absence.\n"]
+notes = ["the class has two commented-out `System.out.println` calls; neither is active at the pin.\n"]
+references = ["NeqSim master `MethaneViscosityMethod`, whose LBC base follows Lohrenz, Bray and Clark (1964)."]
+[source]
+standard = "NeqSim master `MethaneViscosityMethod`"
+edition = "`calcViscosity` and its four correction terms, ported verbatim."
+[source.neqsim]
+class = "MethaneViscosityMethod"
+members = ["MethaneViscosityMethod.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.component]
+type = "string"
+description = "the phase's single component name; the class refuses any name other than `methane`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure; the kernel converts it to bara and then to the MPa the corrections read.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's physical mass density.\n"
+[inputs.tc]
+unit = "K"
+description = "methane's critical temperature.\n"
+[inputs.pc]
+unit = "Pa"
+description = "methane's critical pressure; the kernel converts it to the bara the class reads.\n"
+[inputs.molar_mass]
+unit = "kg/mol"
+description = "methane's molar mass.\n"
+[inputs.critical_volume]
+unit = "m**3/mol"
+description = "methane's critical volume; the kernel converts it to cm3/mol for the LBC base.\n"
+[outputs.mu]
+unit = "Pa*s"
+description = "the corrected methane dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[[valid_range]]
+quantity = "critical_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the reduced density divides by the critical volume.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `methane_300K_10bar`"
+derivation = "pure methane at 300 K and 10 bara, the capture's `viscosity_model=MethaneModel` row:\n\n  T = 300 K; P = 10 bara; rho = 6.54084289405856 kg/m3 (the *physical-properties* density the class reads)\n  Tc = 190.56 K; Pc = 45.99 bara; M = 0.016043 kg/mol; Vc = 99 cm3/mol\n  mu = 1.1279185501973220e-05 Pa*s\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "methane"
+T = 300.0
+P = 1000000.0
+density = 6.54084289405856
+tc = 190.56
+pc = 4599000.0
+molar_mass = 0.016043
+critical_volume = 9.9e-5
+[worked_example.expected]
+mu = 1.1279185501973220e-05
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "methane_viscosity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MethaneViscosityMethod.calcViscosity"
+
+[implementations]
+python = "azoth.eos.methane_viscosity"
+rust = "azoth_eos::methane_viscosity"

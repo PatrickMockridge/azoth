@@ -1,0 +1,87 @@
+id = "eos.letsou_stiel_viscosity"
+name = "Saturated-liquid viscosity from the Letsou-Stiel correlation"
+summary = "Saturated-liquid viscosity of a pure component from the Letsou-Stiel correlation. Use it inside its reduced-temperature band; outside it the class refuses."
+equation = "xi0 = (1.5174 - Tr*(2.135 - 0.75*Tr))*1e-5;  xi1 = (4.2552 - Tr*(7.674 - 3.4*Tr))*1e-5;  xi = 2173.424*Tc**(1/6)/(sqrt(M*1000)*(Pc_Pa)**(2/3));  mu = (xi0 + omega*xi1)/xi"
+latex = '''\mu = \frac{\xi^0 + \omega\,\xi^1}{\xi},\qquad \xi = \frac{2173.424\,T_c^{1/6}}{\sqrt{M\,10^3}\,P_c^{2/3}}'''
+assumptions = ["**saturated-liquid estimate only**: the class checks neither pressure nor saturation, and the phases it accepts are OIL, LIQUID and AQUEOUS; a gas phase is refused.\n", "the band is `0.76 <= T/Tc <= 0.98`; outside it the class throws, and the kernel refuses with the same band.\n", "`Pc` is read in bara and the class multiplies it by 1e5 inside the correlation; the input is SI Pa, so the kernel uses it directly.\n"]
+notes = ["the class's `getPureComponentViscosity` is the same number in mPa*s; this id reports the Pa*s answer of `calcViscosity`.\n"]
+references = ["Letsou, D. J.; Stiel, L. I. (1973). \"Viscosity of saturated nonpolar liquids at elevated temperatures.\" AIChE Journal 19(3), 409-416. DOI 10.1002/aic.690190225."]
+[source]
+standard = "NeqSim master `LetsouStielViscosity`"
+edition = "`calcViscosity` and `calculateViscosity`, ported verbatim."
+doi = "10.1002/aic.690190225"
+[source.neqsim]
+class = "LetsouStielViscosity"
+members = ["LetsouStielViscosity.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.molar_mass]
+unit = "kg/mol"
+description = "the pure component's molar mass.\n"
+[inputs.tc]
+unit = "K"
+description = "the pure component's critical temperature.\n"
+[inputs.pc]
+unit = "Pa"
+description = "the pure component's critical pressure.\n"
+[inputs.omega]
+unit = "dimensionless"
+description = "the pure component's acentric factor.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature; the class reads it against `tc`.\n"
+[inputs.phase_type]
+type = "enum"
+values = ["gas", "oil", "aqueous", "liquid"]
+description = "the phase type; every liquid kind is accepted and a gas is refused.\n"
+[outputs.mu]
+unit = "Pa*s"
+description = "the saturated-liquid viscosity estimate.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "tc"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the reduced temperature divides by it.\n"
+[[valid_range]]
+quantity = "pc"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the correlation's `xi` divides by its two-thirds power.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `benzene_500K_40bar`"
+derivation = "benzene at 500 K in an oil phase, the capture's `viscosity_model=Letsou-Stiel` row:\n\n  M = 0.078114 kg/mol; Tc = 562.16 K; Pc = 48.98 bara = 4.898e6 Pa; omega = 0.2108\n  Tr = 500/562.16 = 0.889427\n  xi0 = (1.5174 - Tr*(2.135 - 0.75*Tr))*1e-5\n  xi1 = (4.2552 - Tr*(7.674 - 3.4*Tr))*1e-5\n  xi = 2173.424*Tc**(1/6)/(sqrt(78.114)*Pc_Pa**(2/3))\n  mu = (xi0 + omega*xi1)/xi = 9.6736449821556670e-05 Pa*s\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+molar_mass = 0.078114
+tc = 562.16
+pc = 4898000.0
+omega = 0.2108
+T = 500.0
+phase_type = "oil"
+[worked_example.expected]
+mu = 9.6736449821556670e-05
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "letsou_stiel_viscosity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim LetsouStielViscosity.calcViscosity"
+
+[implementations]
+python = "azoth.eos.letsou_stiel_viscosity"
+rust = "azoth_eos::letsou_stiel_viscosity"

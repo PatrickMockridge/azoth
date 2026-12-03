@@ -159,6 +159,27 @@ process model needs.
   1, 2 and 4, the profiles' negative-pressure segments, the GT-simple profile, the FullGT
   answers, the CDFT states with the parachor beside each so a silent fallback would show,
   and the friction-theory conductivity on both cubics.
+- **Transport properties, the selectable models.** Nineteen ids carry the row's remaining
+  classes. Viscosity: `eos.lbc_viscosity`, `eos.bns_lbc_viscosity`,
+  `eos.pfct_mod86_viscosity`, `eos.amine_viscosity`, `eos.co2_viscosity`,
+  `eos.methane_viscosity`, `eos.letsou_stiel_viscosity`, `eos.muzny_viscosity`,
+  `eos.muzny_mod_viscosity`, `eos.kta_viscosity` and `eos.kta_mod_viscosity`.
+  Conductivity: `eos.chung_dense_conductivity`, `eos.co2_conductivity`,
+  `eos.water_conductivity` and `eos.hydrogen_conductivity`. Diffusivity:
+  `eos.corresponding_states_diffusivity`, `eos.wilke_lee_diffusivity`,
+  `eos.high_pressure_diffusivity` and `eos.amine_diffusivity`. **Three classes are not
+  work**: `PFCTViscosityMethod` (the `PFCT`/`CSP` keys construct the Mod86 sibling and the
+  class's only `new` is commented out), `LeeViscosityMethod` (no `src/main` construction,
+  its static reached only by its own test) and `SurfaceTension` (the base of the five
+  already-ported interface-tension calculators; both its calc methods throw). **The ids
+  take the state their class reads, explicitly**: the physical-properties density where
+  the class reads it, the phase density where it reads that, the Leachman hydrogen density
+  for Muzny, and the effective critical volume the LBC class's own `getCriticalVolume`
+  resolves. `AmineViscosity`'s Weiland term has no `/T` on its second bracket, so a 0.25
+  protonated fraction answers about `1e152` Pa*s and the amine diffusivity inherits it;
+  the port carries the formula and `transport_selector_probe.tsv` records the state as
+  evidence. The CO2 models' Span-Wagner recovery and the high-pressure diffusivity's base
+  matrix are outside the ids' contracts, and are stated so.
 - **Flash breadth.** Six classes are attributed to their own kernels: `PUflash`,
   `THflash`, `TSFlash`, `TUflash`, `TVflash` and `VSflash` each name the flashops class
   they implement, not the dispatcher. Four new ids are

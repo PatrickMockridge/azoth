@@ -1,0 +1,86 @@
+id = "eos.water_conductivity"
+name = "Water and steam thermal conductivity from the reference polynomials"
+summary = "Pure water and steam thermal conductivity from the class's NIST-fitted quadratics, with a density crossover. Use it for pure water."
+equation = "rho < 25: lambda = A0 + A1*T + A2*T^2;  rho > 100: lambda = B0 + B1*T + B2*T^2;  else linear in rho;  floor 1e-10"
+latex = '''\lambda = \begin{cases} A_0+A_1T+A_2T^2 & \rho<25\\ B_0+B_1T+B_2T^2 & \rho>100\\ \text{linear in }\rho & \text{otherwise}\end{cases}'''
+assumptions = ["**no component guard**: the class selects by density alone, and it is only auto-installed for a pure water phase; the id is the pure-water correlation.\n", "the density is the phase's own mass density; the 25 and 100 kg/m3 thresholds select steam, liquid or a linear interpolation between them.\n", "the result is floored at 1e-10 W/(m*K), the class's own floor.\n"]
+notes = ["the coefficients are the class's: steam A0..A2 and liquid B0..B2, fitted to NIST WebBook data.\n"]
+references = ["Huber, M. L.; Perkins, R. A.; et al. (2012). \"New international formulation for the thermal conductivity of H2O.\" Journal of Physical and Chemical Reference Data 41(3), 033102. DOI 10.1063/1.4738955."]
+[source]
+standard = "NeqSim master `WaterConductivityMethod`"
+edition = "`calcConductivity`, `calcSteamConductivity` and `calcLiquidConductivity`, ported verbatim."
+doi = "10.1063/1.4738955"
+[source.neqsim]
+class = "WaterConductivityMethod"
+members = ["WaterConductivityMethod.calcConductivity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's own mass density, which selects the steam, liquid or transition branch.\n"
+[outputs.k]
+unit = "W/(m*K)"
+description = "the water or steam thermal conductivity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "the branch is selected by density; a negative density is not a state.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `water_400K_1bar`"
+derivation = "pure water at 400 K and 1 bara, the capture's first `conductivity_model=WaterModel` row:\n\n  T = 400 K; rho = 0.5454275184210251 kg/m3, below the 25 kg/m3 steam threshold\n  lambda = 0.026810000000000000 W/(m*K)\n\nwhich is the capture's value. The 300 K row's rho is 755.3334485849061 kg/m3, above the 100 threshold, and answers 0.6087499999999999 W/(m*K).\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 400.0
+density = 0.5454275184210251
+[worked_example.expected]
+k = 0.02681
+[[tests]]
+id = "water_400k_steam"
+type = "reference"
+status = "active"
+source = "the same correlation at the capture's `water_400K_1bar` state:\n\n  lambda = 0.026810000000000000 W/(m*K)\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 400.0
+density = 0.5454275184210251
+[tests.expected]
+k = 0.02681
+[[tests]]
+id = "water_300k_liquid"
+type = "reference"
+status = "active"
+source = "the same correlation at the capture's `water_300K_1bar` state:\n\n  rho = 755.3334485849061 kg/m3; lambda = 0.6087499999999999 W/(m*K)\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 300.0
+density = 755.3334485849061
+[tests.expected]
+k = 0.6087499999999999
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "water_conductivity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim WaterConductivityMethod.calcConductivity"
+
+[implementations]
+python = "azoth.eos.water_conductivity"
+rust = "azoth_eos::water_conductivity"

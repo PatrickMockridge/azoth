@@ -1,0 +1,82 @@
+id = "eos.co2_viscosity"
+name = "Carbon-dioxide viscosity from the Laesecke-Muzny background correlation"
+summary = "Pure-CO2 background viscosity from Laesecke and Muzny (2017), a function of temperature and mass density with no critical enhancement. Use it for pure CO2."
+equation = "eta = eta_dilute(T) + eta_dilute(T)*N_A*sigma**3*B_eta*(u)/M*rho + RESIDUAL_SCALE*(0.360603235428487*Tr*rho_r**3 + (rho_r**2 + rho_r**8.06282737481277)/(Tr - 0.121550806591497)), with Tr = T/216.592, rho_r = rho/1178.53 and u = (epsilon/kB/T)**(1/4)"
+latex = '''\eta = \eta_0(T) + \eta_0(T)N_A\sigma^3 B^*_\eta(u)\frac{\rho}{M} + S_r\left[0.360603235428487\,T_r\rho_r^3 + \frac{\rho_r^2+\rho_r^{8.06282737481277}}{T_r-0.121550806591497}\right]'''
+assumptions = ["**pure CO2 only**, as the class's own guard: a component that is not `CO2` is refused.\n", "the class's temperature band is 100-2000 K; outside it the kernel refuses.\n", "**the density is the flashed phase's**, and an invalid one is refused: the class's Span-Wagner recovery is outside this id's input contract, and the capture records the recovery density as evidence.\n", "the constants are the class's: M = 0.0440095 kg/mol, R = 8.314462618, triple point 216.592 K and 1178.53 kg/m3, epsilon/kB = 200.76 K, sigma = 0.378421 nm.\n"]
+notes = ["the background correlation excludes the critical enhancement, as the class documents.\n"]
+references = ["Laesecke, A.; Muzny, C. D. (2017). \"Reference correlation for the viscosity of carbon dioxide.\" Journal of Physical and Chemical Reference Data 46, 013107. DOI 10.1063/1.4977429."]
+[source]
+standard = "NeqSim master `CO2ViscosityMethod`"
+edition = "`calcViscosity`, `calculateViscosity`, `calculateDiluteGasViscosity` and the private dilute term, ported verbatim."
+doi = "10.1063/1.4977429"
+[source.neqsim]
+class = "CO2ViscosityMethod"
+members = ["CO2ViscosityMethod.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.component]
+type = "string"
+description = "the phase's single component name; the class refuses any name other than `CO2`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure; the correlation itself reads only temperature and density.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the flashed phase's mass density, which must be finite and positive.\n"
+[outputs.mu]
+unit = "Pa*s"
+description = "the pure-CO2 background dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 100
+max = 2000
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "the class's own band; above 2000 K only the dilute-only API extrapolates.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = false
+max = 1000000.0
+max_inclusive = true
+severity = "error"
+rationale = "the phase's mass density; the class's own recovery band ends at 1e6 kg/m3.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `co2_300K_50bar`"
+derivation = "pure CO2 at 300 K and 50 bara, the capture's `viscosity_model=CO2Model` row:\n\n  T = 300 K; the phase density is 127.07298656302324 kg/m3, which is valid, so the fallback does not fire\n  mu = 1.6574303063108132e-05 Pa*s\n\nwhich is the capture's value. The capture also prints the Span-Wagner density at the same state, 128.39746046011960 kg/m3, which the fallback would use for an invalid density.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "CO2"
+T = 300.0
+P = 5000000.0
+density = 127.07298656302324
+[worked_example.expected]
+mu = 1.6574303063108132e-05
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "co2_viscosity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim CO2ViscosityMethod.calcViscosity"
+
+[implementations]
+python = "azoth.eos.co2_viscosity"
+rust = "azoth_eos::co2_viscosity"

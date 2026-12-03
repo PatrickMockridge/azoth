@@ -1,0 +1,82 @@
+id = "eos.lbc_viscosity"
+name = "Liquid viscosity from the Lohrenz-Bray-Clark correlation"
+kind = "direct"
+assumptions = [
+    "**the effective critical volume is the class's `getCriticalVolume`**, each component's `critvol` converted to cm3/mol; a TBP fraction's Whitson/Twu estimate is the caller's input rather than this id's arithmetic.\n",
+    "**the density is the physical-properties density**, the Peneloux-translated one where the phase is cubic; it is what the class's `getMolarDensity` divides by the mixture molar mass.\n",
+    "`pc` is read in bar and divided by 1.01325 to atmospheres; the input is SI Pa, and the kernel converts.\n",
+    "**an AQUEOUS phase drops the dense term and uses the class's water-viscosity correlation**; the weighted dilute term is still computed and is not the answer.\n",
+    "the dilute term is Stiel-Thodos at `Tr < 1.5`, the dense term `max(0, (poly^4 - 1e-4)/xi)`, both in micropoise; the answer is `/1e7` Pa*s.\n",
+]
+references = [
+    "Lohrenz, J.; Bray, B. G.; Clark, C. R. (1964). \"Calculating viscosities of reservoir fluids from their compositions.\" Journal of Petroleum Technology 16(10), 1171-1176. DOI 10.2118/915-PA.",
+]
+[source]
+standard = "NeqSim master `LBCViscosityMethod`"
+edition = "`calcViscosity`, `getMolarDensity`, `selectReferenceViscosity` and the Stiel-Thodos branch, ported verbatim."
+doi = "10.2118/915-PA"
+
+[source.neqsim]
+class = "LBCViscosityMethod"
+members = ["LBCViscosityMethod.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the phase's substances, resolved against the component databank; each must carry a critical volume.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature of the state.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure of the state.\n"
+[inputs.density]
+unit = "kg/m**3"
+description = "the phase's physical-properties mass density, which the class's molar density divides.\n"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised.\n"
+[inputs.critical_volume]
+type = "vector"
+unit = "m**3/mol"
+length = "one per component"
+description = "each component's effective LBC critical volume, the class's `getCriticalVolume` in cm3/mol converted to SI.\n"
+[inputs.phase_type]
+type = "enum"
+values = ["gas", "oil", "aqueous", "liquid"]
+description = "the phase's NeqSim type: an AQUEOUS phase takes the water correlation and no dense term.\n"
+[outputs]
+[outputs.mu]
+unit = "Pa*s"
+description = "the liquid dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the molar density divides by it.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim LBCViscosityMethod.calcViscosity"
+
+[implementations]
+python = "azoth.eos.lbc_viscosity"
+rust = "azoth_eos::lbc_viscosity"

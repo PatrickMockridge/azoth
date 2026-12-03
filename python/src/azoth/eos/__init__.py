@@ -70,6 +70,8 @@ from azoth import keycard
 from azoth._dispatch import resolve
 from azoth.core.result import (
     AcidSolubilityInCo2PpmResult,
+    AmineDiffusivityResult,
+    AmineViscosityResult,
     AmmoniaPhaseResult,
     AntoineVaporPressureResult,
     AqueousViscosityResult,
@@ -77,6 +79,7 @@ from azoth.core.result import (
     BariteCelestiteSolidSolutionResult,
     BeggsBrillSegmentResult,
     BnsCharacterizationResult,
+    BnsLbcViscosityResult,
     BnsPhaseResult,
     BrineMassFractionResult,
     BrineMixingScaleEvaluatorResult,
@@ -95,17 +98,21 @@ from azoth.core.result import (
     ChapmanEnskogDiffusivityResult,
     ChuehPrausnitzBipResult,
     ChungConductivityResult,
+    ChungDenseConductivityResult,
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
+    Co2ConductivityResult,
     Co2NitricAcidKijFromDensityResult,
     Co2NitricAcidKijResult,
     Co2PhaseResult,
     Co2SrkDensityResult,
     Co2SulfuricAcidKijResult,
+    Co2ViscosityResult,
     Co2WaterDiffusivityResult,
     ComponentSolubilityInCo2PpmResult,
     CoolingWaterTransportResult,
+    CorrespondingStatesDiffusivityResult,
     CostaldMolarVolumeResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
@@ -151,6 +158,7 @@ from azoth.core.result import (
     HaydukMinhasDiffusivityResult,
     HeatOfVaporizationResult,
     HeliumPhaseResult,
+    HighPressureDiffusivityResult,
     HybridEosGeFlashResult,
     HydrateEquilibriumLineResult,
     HydrateFormationPressureResult,
@@ -159,6 +167,7 @@ from azoth.core.result import (
     HydrateInhibitorConcentrationResult,
     HydrateInhibitorWtResult,
     HydrateRiskMapResult,
+    HydrogenConductivityResult,
     HydrogenPhaseResult,
     IapwsHenryLawResult,
     IapwsSaturationPressureResult,
@@ -167,6 +176,10 @@ from azoth.core.result import (
     IonicAqueousPhaseEquilibriumResult,
     KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult,
+    KtaModViscosityResult,
+    KtaViscosityResult,
+    LbcViscosityResult,
+    LetsouStielViscosityResult,
     LgtSurfaceTensionResult,
     LiquidConductivityPolynomResult,
     LiquidHeatCapacityResult,
@@ -178,16 +191,20 @@ from azoth.core.result import (
     MatcopPrumrAlphaResult,
     MatcopPrumrNewAlphaResult,
     MercuryHydrocarbonBipResult,
+    MethaneViscosityResult,
     MolarEnthalpyEntropyResult,
     MollerupAlphaResult,
     MultiflashStabilityTestResult,
     MultiMineralScaleEquilibriumResult,
+    MuznyModViscosityResult,
+    MuznyViscosityResult,
     NitricSulfuricAcidVaporPressureResult,
     NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult,
     ParachorSurfaceTensionResult,
     ParahydrogenSolidPhaseResult,
     PcsaftRahmatPhaseResult,
+    PfctMod86ViscosityResult,
     PhaseTransportResult,
     PhFlashResult,
     PhFlashSingleCompResult,
@@ -309,12 +326,14 @@ from azoth.core.result import (
     VuFlashResult,
     VuFlashSingleCompResult,
     WaterCompatibilityResult,
+    WaterConductivityResult,
     WaterDewPointLineResult,
     WaterDewPointMultiphaseResult,
     WaterDewPointTemperatureResult,
     WaterPhaseResult,
     WaxSolidFugacityResult,
     WilkeChangDiffusivityResult,
+    WilkeLeeDiffusivityResult,
     WilkeViscosityResult,
     WilsonActivityCoefficientsResult,
 )
@@ -347,11 +366,14 @@ __all__ = [
     "IdealGasModel",
     "Mixture",
     "acid_solubility_in_co2_ppm",
+    "amine_diffusivity",
+    "amine_viscosity",
     "ammonia_phase",
     "antoine_vapor_pressure",
     "argon_solid_phase",
     "available_components",
     "bns_characterization",
+    "bns_lbc_viscosity",
     "bns_phase",
     "brine_mass_fraction",
     "brine_salinity_correction",
@@ -368,16 +390,20 @@ __all__ = [
     "capillary_dew_point",
     "chapman_enskog_diffusivity",
     "chung_conductivity",
+    "chung_dense_conductivity",
     "chung_viscosity",
     "co2_brine_phase_equilibrium",
+    "co2_conductivity",
     "co2_nitric_acid_kij",
     "co2_nitric_acid_kij_from_density",
     "co2_phase",
     "co2_srk_density",
     "co2_sulfuric_acid_kij",
+    "co2_viscosity",
     "component",
     "component_solubility_in_co2_ppm",
     "cooling_water_transport",
+    "corresponding_states_diffusivity",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
     "critical_point",
@@ -413,6 +439,7 @@ __all__ = [
     "hayduk_minhas_diffusivity",
     "heat_of_vaporization",
     "helium_phase",
+    "high_pressure_diffusivity",
     "hybrid_eos_ge_flash",
     "hydrate_equilibrium_line",
     "hydrate_formation_pressure",
@@ -420,24 +447,33 @@ __all__ = [
     "hydrate_fraction",
     "hydrate_inhibitor_concentration",
     "hydrate_inhibitor_wt",
+    "hydrogen_conductivity",
     "hydrogen_phase",
     "iapws_henry_law",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
     "ionic_aqueous_phase_equilibrium",
     "kent_eisenberg_phase",
+    "kta_mod_viscosity",
+    "kta_viscosity",
+    "lbc_viscosity",
+    "letsou_stiel_viscosity",
     "liquid_conductivity_polynom",
     "liquid_heat_capacity",
     "liquid_viscosity_pure",
     "mason_saxena_conductivity",
+    "methane_viscosity",
     "mixture",
     "molar_enthalpy_entropy",
     "multiflash_stability_test",
+    "muzny_mod_viscosity",
+    "muzny_viscosity",
     "nitric_sulfuric_acid_vapor_pressure",
     "nrtl_activity_coefficients",
     "parachor_mixture_surface_tension",
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
+    "pfct_mod86_viscosity",
     "ph_flash",
     "ph_flash_single_comp",
     "phase_transport",
@@ -526,6 +562,7 @@ __all__ = [
     "vs_flash",
     "vu_flash",
     "vu_flash_single_comp",
+    "water_conductivity",
     "water_dew_point_line",
     "water_dew_point_multiphase",
     "water_dew_point_temperature",
@@ -533,6 +570,7 @@ __all__ = [
     "wax_solid_fugacity",
     "wilke_chang_diffusivity",
     "wilke_chang_phi",
+    "wilke_lee_diffusivity",
     "wilke_viscosity",
     "wilson_activity_coefficients",
 ]
@@ -549,6 +587,7 @@ _LIQUID_CONDUCTIVITY_POLYNOM = "eos.liquid_conductivity_polynom"
 _LIQUID_HEAT_CAPACITY = "eos.liquid_heat_capacity"
 _LIQUID_VISCOSITY_PURE = "eos.liquid_viscosity_pure"
 _MASON_SAXENA_CONDUCTIVITY = "eos.mason_saxena_conductivity"
+_METHANE_VISCOSITY = "eos.methane_viscosity"
 _MATCOP5_PRUMR_ALPHA = "eos.matcop5_prumr_alpha"
 _MATCOP_ALPHA = "eos.matcop_alpha"
 _MATCOP_PR_ALPHA = "eos.matcop_pr_alpha"
@@ -558,8 +597,15 @@ _MOLLERUP_ALPHA = "eos.mollerup_alpha"
 _IDEAL_GAS_CP = "eos.ideal_gas_cp"
 _INTERFACE_PROPERTIES = "eos.interface_properties"
 _MOLAR_ENTHALPY_ENTROPY = "eos.molar_enthalpy_entropy"
+_MUZNY_MOD_VISCOSITY = "eos.muzny_mod_viscosity"
+_MUZNY_VISCOSITY = "eos.muzny_viscosity"
 _BWRS_PHASE = "eos.bwrs_phase"
 _AMMONIA_PHASE = "eos.ammonia_phase"
+_AMINE_VISCOSITY = "eos.amine_viscosity"
+_AMINE_DIFFUSIVITY = "eos.amine_diffusivity"
+_CORRESPONDING_STATES_DIFFUSIVITY = "eos.corresponding_states_diffusivity"
+_HIGH_PRESSURE_DIFFUSIVITY = "eos.high_pressure_diffusivity"
+_WILKE_LEE_DIFFUSIVITY = "eos.wilke_lee_diffusivity"
 _CO2_PHASE = "eos.co2_phase"
 _HELIUM_PHASE = "eos.helium_phase"
 _HYDRATE_FORMATION_TEMPERATURE = "eos.hydrate_formation_temperature"
@@ -606,6 +652,7 @@ _RK_PHASE = "eos.rk_phase"
 _SRK_VOLCOR_PHASE = "eos.srk_volcor_phase"
 _PR_VOLCOR_PHASE = "eos.pr_volcor_phase"
 _BNS_CHARACTERIZATION = "eos.bns_characterization"
+_BNS_LBC_VISCOSITY = "eos.bns_lbc_viscosity"
 _CUBIC_COMPONENT_CONSTANTS = "eos.cubic_component_constants"
 _SRK_SURFACE_TENSION_INFLUENCE = "eos.srk_surface_tension_influence"
 _CSP_PHASE = "eos.csp_phase"
@@ -614,6 +661,7 @@ _CO2_NITRIC_ACID_KIJ = "eos.co2_nitric_acid_kij"
 _CO2_NITRIC_ACID_KIJ_FROM_DENSITY = "eos.co2_nitric_acid_kij_from_density"
 _CO2_SRK_DENSITY = "eos.co2_srk_density"
 _CO2_SULFURIC_ACID_KIJ = "eos.co2_sulfuric_acid_kij"
+_CO2_VISCOSITY = "eos.co2_viscosity"
 _COMPONENT_SOLUBILITY_IN_CO2_PPM = "eos.component_solubility_in_co2_ppm"
 _SRK_TWUCOON_PARAM_PHASE = "eos.srk_twucoon_param_phase"
 _SRK_TWUCOON_STATOIL_PHASE = "eos.srk_twucoon_statoil_phase"
@@ -653,6 +701,10 @@ _BUBBLE_TEMPERATURE = "eos.bubble_temperature"
 _BUBBLE_TEMPERATURE_NO_DER = "eos.bubble_temperature_no_der"
 _CHAPMAN_ENSKOG_DIFFUSIVITY = "eos.chapman_enskog_diffusivity"
 _CHUNG_CONDUCTIVITY = "eos.chung_conductivity"
+_CHUNG_DENSE_CONDUCTIVITY = "eos.chung_dense_conductivity"
+_CO2_CONDUCTIVITY = "eos.co2_conductivity"
+_HYDROGEN_CONDUCTIVITY = "eos.hydrogen_conductivity"
+_WATER_CONDUCTIVITY = "eos.water_conductivity"
 _CHUNG_VISCOSITY = "eos.chung_viscosity"
 _COSTALD_MOLAR_VOLUME = "eos.costald_molar_volume"
 _CRITICAL_POINT = "eos.critical_point"
@@ -664,7 +716,12 @@ _CAPILLARY_DEW_POINT = "eos.capillary_dew_point"
 _PH_FLASH = "eos.ph_flash"
 _PH_FLASH_SINGLE_COMP = "eos.ph_flash_single_comp"
 _PHASE_TRANSPORT = "eos.phase_transport"
+_PFCT_MOD86_VISCOSITY = "eos.pfct_mod86_viscosity"
 _KENT_EISENBERG_PHASE = "eos.kent_eisenberg_phase"
+_KTA_VISCOSITY = "eos.kta_viscosity"
+_KTA_MOD_VISCOSITY = "eos.kta_mod_viscosity"
+_LBC_VISCOSITY = "eos.lbc_viscosity"
+_LETSOU_STIEL_VISCOSITY = "eos.letsou_stiel_viscosity"
 _DESMUKH_MATHER_PHASE = "eos.desmukh_mather_phase"
 _EFFECTIVE_DIFFUSION = "eos.effective_diffusion"
 _PITZER_PHASE = "eos.pitzer_phase"
@@ -4572,6 +4629,417 @@ def kent_eisenberg_phase(
     """
     return resolve(_KENT_EISENBERG_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, x=x
+    )
+
+
+def kta_viscosity(component: str, T: Q) -> KtaViscosityResult:
+    """The helium dynamic viscosity of the KTA correlation.
+
+    The correlation is a function of temperature alone; the class refuses any name
+    other than ``helium``.
+
+    Raises:
+        InvalidInputError: if ``component`` is not helium.
+        OutOfRangeError: if ``T`` is not positive.
+
+    See :func:`azoth.eos.reference.kta_viscosity`.
+    """
+    return resolve(_KTA_VISCOSITY)(  # type: ignore[no-any-return]
+        component=component, T=T
+    )
+
+
+def kta_mod_viscosity(component: str, T: Q, P: Q) -> KtaModViscosityResult:
+    """The helium dynamic viscosity of the modified KTA correlation.
+
+    Raises:
+        InvalidInputError: if ``component`` is not helium.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.kta_mod_viscosity`.
+    """
+    return resolve(_KTA_MOD_VISCOSITY)(  # type: ignore[no-any-return]
+        component=component, T=T, P=P
+    )
+
+
+def letsou_stiel_viscosity(
+    molar_mass: Q, tc: Q, pc: Q, omega: float, T: Q, phase_type: str
+) -> LetsouStielViscosityResult:
+    """The saturated-liquid viscosity of a pure component, from Letsou-Stiel.
+
+    Raises:
+        InvalidInputError: if the phase is a gas or ``T/Tc`` is outside 0.76-0.98.
+        OutOfRangeError: if ``T``, ``tc`` or ``pc`` is not positive.
+
+    See :func:`azoth.eos.reference.letsou_stiel_viscosity`.
+    """
+    return resolve(_LETSOU_STIEL_VISCOSITY)(  # type: ignore[no-any-return]
+        molar_mass=molar_mass, tc=tc, pc=pc, omega=omega, T=T, phase_type=phase_type
+    )
+
+
+def lbc_viscosity(
+    mixture: Mixture,
+    T: Q,
+    P: Q,
+    density: Q,
+    z: list[float],
+    critical_volume: list[float],
+    phase_type: str,
+) -> LbcViscosityResult:
+    """The LBC liquid viscosity of a phase.
+
+    The density is the *physical-properties* density, and ``critical_volume`` is the
+    class's effective ``getCriticalVolume`` (cm3/mol converted to SI).
+
+    Raises:
+        InvalidInputError: if the composition or the critical volumes are the wrong
+            length, or a component carries no molar mass.
+        OutOfRangeError: if ``T``, ``P`` or ``density`` is not positive.
+
+    See :func:`azoth.eos.reference.lbc_viscosity`.
+    """
+    return resolve(_LBC_VISCOSITY)(  # type: ignore[no-any-return]
+        mixture=mixture,
+        T=T,
+        P=P,
+        density=density,
+        z=z,
+        critical_volume=critical_volume,
+        phase_type=phase_type,
+    )
+
+
+def bns_lbc_viscosity(
+    T: Q,
+    P: Q,
+    x: Sequence[float],
+    tc: Sequence[Q],
+    pc: Sequence[Q],
+    molar_mass: Sequence[Q],
+    critical_volume: Sequence[Q],
+    molar_volume: Q,
+    molar_volume_translation: Q,
+    phase_type: str,
+) -> BnsLbcViscosityResult:
+    """The BNS phase viscosity, with the fitted LBC parameters.
+
+    The molar density is ``0.1/(V - Vtrans)`` in the class's units; the critical volumes
+    are its six-slot table in SI.
+
+    Raises:
+        InvalidInputError: if the vectors differ in length, ``x`` is not a composition,
+            or the translated molar volume is not positive.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.bns_lbc_viscosity`.
+    """
+    return resolve(_BNS_LBC_VISCOSITY)(  # type: ignore[no-any-return]
+        T=T,
+        P=P,
+        x=x,
+        tc=tc,
+        pc=pc,
+        molar_mass=molar_mass,
+        critical_volume=critical_volume,
+        molar_volume=molar_volume,
+        molar_volume_translation=molar_volume_translation,
+        phase_type=phase_type,
+    )
+
+
+def pfct_mod86_viscosity(
+    mixture: Mixture, T: Q, P: Q, z: list[float], csp_factors: list[float]
+) -> PfctMod86ViscosityResult:
+    """The PFCT Mod86 liquid viscosity of a mixture.
+
+    Raises:
+        InvalidInputError: if the composition is wrong or ``csp_factors`` is not four
+            finite values.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.pfct_mod86_viscosity`.
+    """
+    return resolve(_PFCT_MOD86_VISCOSITY)(  # type: ignore[no-any-return]
+        mixture=mixture, T=T, P=P, z=z, csp_factors=csp_factors
+    )
+
+
+def amine_viscosity(mixture: Mixture, T: Q, x: list[float]) -> AmineViscosityResult:
+    """The aqueous amine viscosity, by the amine the components name.
+
+    Raises:
+        InvalidInputError: if ``x`` is not a composition or a component carries no molar
+            mass.
+        OutOfRangeError: if ``T`` is not positive.
+
+    See :func:`azoth.eos.reference.amine_viscosity`.
+    """
+    return resolve(_AMINE_VISCOSITY)(  # type: ignore[no-any-return]
+        mixture=mixture, T=T, x=x
+    )
+
+
+def corresponding_states_diffusivity(
+    eta: Q,
+    normal_liquid_density_i: Q,
+    molar_mass_i: Q,
+    normal_liquid_density_j: Q,
+    molar_mass_j: Q,
+    T: Q,
+    P: Q,
+    phase_type: str,
+) -> CorrespondingStatesDiffusivityResult:
+    """A pair's limiting binary diffusion coefficient, from the corresponding states.
+
+    Only a ``liquid`` phase takes the liquid branch; every other kind takes the
+    class's ``1.8e-5/P`` fallback.
+
+    Raises:
+        InvalidInputError: if a density, molar mass or the viscosity is not positive.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.corresponding_states_diffusivity`.
+    """
+    return resolve(_CORRESPONDING_STATES_DIFFUSIVITY)(  # type: ignore[no-any-return]
+        eta=eta,
+        normal_liquid_density_i=normal_liquid_density_i,
+        molar_mass_i=molar_mass_i,
+        normal_liquid_density_j=normal_liquid_density_j,
+        molar_mass_j=molar_mass_j,
+        T=T,
+        P=P,
+        phase_type=phase_type,
+    )
+
+
+def wilke_lee_diffusivity(
+    lj_energy: Q, lj_diameter: Q, pair_molar_mass: Q, T: Q, P: Q
+) -> WilkeLeeDiffusivityResult:
+    """A gas pair's binary diffusion coefficient, from Wilke-Lee.
+
+    Raises:
+        InvalidInputError: if the diameter, energy or molar mass is not positive.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.wilke_lee_diffusivity`.
+    """
+    return resolve(_WILKE_LEE_DIFFUSIVITY)(  # type: ignore[no-any-return]
+        lj_energy=lj_energy,
+        lj_diameter=lj_diameter,
+        pair_molar_mass=pair_molar_mass,
+        T=T,
+        P=P,
+    )
+
+
+def high_pressure_diffusivity(
+    base_binary: Sequence[Sequence[Q]],
+    T: Q,
+    P: Q,
+    density: Q,
+    x: Sequence[float],
+    tc: Sequence[Q],
+    critical_volume: Sequence[Q],
+    molar_mass: Sequence[Q],
+) -> HighPressureDiffusivityResult:
+    """The Riazi-Whitson pressure correction on a base binary matrix.
+
+    Raises:
+        InvalidInputError: if a vector is not one entry per component, the base matrix
+            is not square, or ``x`` is not a composition.
+        OutOfRangeError: if ``T``, ``P`` or ``density`` is not positive.
+
+    See :func:`azoth.eos.reference.high_pressure_diffusivity`.
+    """
+    return resolve(_HIGH_PRESSURE_DIFFUSIVITY)(  # type: ignore[no-any-return]
+        base_binary=base_binary,
+        T=T,
+        P=P,
+        density=density,
+        x=x,
+        tc=tc,
+        critical_volume=critical_volume,
+        molar_mass=molar_mass,
+    )
+
+
+def amine_diffusivity(
+    T: Q,
+    density: Q,
+    molar_mass: Q,
+    x: Sequence[float],
+    viscosity: Q,
+    mdea_index: int,
+    mdea_ion_index: int,
+    co2_index: int,
+) -> AmineDiffusivityResult:
+    """The two state-only amine coefficients and the matrix the class builds.
+
+    Raises:
+        InvalidInputError: if ``x`` is not a composition, an index is out of range, or a
+            coefficient is not finite.
+        OutOfRangeError: if ``T``, ``density`` or ``viscosity`` is not positive.
+
+    See :func:`azoth.eos.reference.amine_diffusivity`.
+    """
+    return resolve(_AMINE_DIFFUSIVITY)(  # type: ignore[no-any-return]
+        T=T,
+        density=density,
+        molar_mass=molar_mass,
+        x=x,
+        viscosity=viscosity,
+        mdea_index=mdea_index,
+        mdea_ion_index=mdea_ion_index,
+        co2_index=co2_index,
+    )
+
+
+def muzny_viscosity(component: str, T: Q, density_leachman: Q) -> MuznyViscosityResult:
+    """The normal-hydrogen viscosity of the Muzny correlation.
+
+    Raises:
+        InvalidInputError: if ``component`` is not hydrogen.
+        OutOfRangeError: if ``T`` is not positive.
+
+    See :func:`azoth.eos.reference.muzny_viscosity`.
+    """
+    return resolve(_MUZNY_VISCOSITY)(  # type: ignore[no-any-return]
+        component=component, T=T, density_leachman=density_leachman
+    )
+
+
+def muzny_mod_viscosity(component: str, T: Q, P: Q, density_leachman: Q) -> MuznyModViscosityResult:
+    """The corrected normal-hydrogen viscosity of the modified Muzny correlation.
+
+    Raises:
+        InvalidInputError: if ``component`` is not hydrogen.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.muzny_mod_viscosity`.
+    """
+    return resolve(_MUZNY_MOD_VISCOSITY)(  # type: ignore[no-any-return]
+        component=component, T=T, P=P, density_leachman=density_leachman
+    )
+
+
+def co2_viscosity(component: str, T: Q, P: Q, density: Q) -> Co2ViscosityResult:
+    """The pure-CO2 background dynamic viscosity of Laesecke and Muzny.
+
+    Raises:
+        InvalidInputError: if ``component`` is not CO2 or ``density`` is not positive.
+        OutOfRangeError: if ``T`` is outside 100-2000 K or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.co2_viscosity`.
+    """
+    return resolve(_CO2_VISCOSITY)(  # type: ignore[no-any-return]
+        component=component, T=T, P=P, density=density
+    )
+
+
+def chung_dense_conductivity(
+    T: Q,
+    density: Q,
+    x: Sequence[float],
+    tc: Sequence[Q],
+    critical_volume: Sequence[Q],
+    molar_mass: Sequence[Q],
+    omega: Sequence[float],
+    ideal_gas_cv: Sequence[Q],
+    dipole: Sequence[float],
+    association: Sequence[float],
+) -> ChungDenseConductivityResult:
+    """The dense-fluid thermal conductivity of a phase, by Chung's conformal mixing.
+
+    Raises:
+        InvalidInputError: if the vectors differ in length, ``x`` is not a composition,
+            or a Chung guard fails.
+        OutOfRangeError: if ``T`` or ``density`` is not positive.
+
+    See :func:`azoth.eos.reference.chung_dense_conductivity`.
+    """
+    return resolve(_CHUNG_DENSE_CONDUCTIVITY)(  # type: ignore[no-any-return]
+        T=T,
+        density=density,
+        x=x,
+        tc=tc,
+        critical_volume=critical_volume,
+        molar_mass=molar_mass,
+        omega=omega,
+        ideal_gas_cv=ideal_gas_cv,
+        dipole=dipole,
+        association=association,
+    )
+
+
+def co2_conductivity(component: str, T: Q, density: Q) -> Co2ConductivityResult:
+    """The pure-CO2 thermal conductivity.
+
+    Raises:
+        InvalidInputError: if ``component`` is not CO2.
+        OutOfRangeError: if ``T`` is not positive or ``density`` is outside ``(0, 1e6]``.
+
+    See :func:`azoth.eos.reference.co2_conductivity`.
+    """
+    return resolve(_CO2_CONDUCTIVITY)(  # type: ignore[no-any-return]
+        component=component, T=T, density=density
+    )
+
+
+def water_conductivity(T: Q, density: Q) -> WaterConductivityResult:
+    """The pure water or steam thermal conductivity.
+
+    Raises:
+        OutOfRangeError: if ``T`` is not positive or ``density`` is negative.
+
+    See :func:`azoth.eos.reference.water_conductivity`.
+    """
+    return resolve(_WATER_CONDUCTIVITY)(  # type: ignore[no-any-return]
+        T=T, density=density
+    )
+
+
+def hydrogen_conductivity(T: Q, density: Q) -> HydrogenConductivityResult:
+    """The normal-hydrogen thermal conductivity.
+
+    Raises:
+        OutOfRangeError: if ``T`` is not positive or ``density`` is negative.
+
+    See :func:`azoth.eos.reference.hydrogen_conductivity`.
+    """
+    return resolve(_HYDROGEN_CONDUCTIVITY)(  # type: ignore[no-any-return]
+        T=T, density=density
+    )
+
+
+def methane_viscosity(
+    component: str,
+    T: Q,
+    P: Q,
+    density: Q,
+    tc: Q,
+    pc: Q,
+    molar_mass: Q,
+    critical_volume: Q,
+) -> MethaneViscosityResult:
+    """The corrected pure-methane viscosity of the class's LBC form.
+
+    Raises:
+        InvalidInputError: if ``component`` is not methane.
+        OutOfRangeError: if ``T``, ``P`` or ``critical_volume`` is not positive.
+
+    See :func:`azoth.eos.reference.methane_viscosity`.
+    """
+    return resolve(_METHANE_VISCOSITY)(  # type: ignore[no-any-return]
+        component=component,
+        T=T,
+        P=P,
+        density=density,
+        tc=tc,
+        pc=pc,
+        molar_mass=molar_mass,
+        critical_volume=critical_volume,
     )
 
 

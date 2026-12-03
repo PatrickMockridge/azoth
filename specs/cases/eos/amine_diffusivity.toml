@@ -1,0 +1,33 @@
+model = "eos.amine_diffusivity"
+
+[[cases]]
+id = "amine_light_loading_313k"
+tolerance = 1e-09
+[cases.inputs]
+T = 313.15
+density = 808.3210316614086
+molar_mass = 0.03449459532
+x = [0.15, 0.0001, 0.0499, 0.8]
+viscosity = 0.00532924127512007
+mdea_index = 0
+mdea_ion_index = 1
+co2_index = 2
+[cases.expected]
+d_mdea = 4.616321576598657e-10
+d_co2 = 3.1695919887238185e-08
+
+[[cases]]
+id = "amine_loaded_313k_weiland_branch"
+tolerance = 1e-09
+[cases.inputs]
+T = 313.15
+density = 817.2985796199878
+molar_mass = 0.03959438999999999
+x = [0.15, 0.05, 0.05, 0.75]
+viscosity = 1.0316716892671983e152
+mdea_index = 0
+mdea_ion_index = 1
+co2_index = 2
+[cases.expected]
+d_mdea = 3.9689863331445584e-10
+d_co2 = 2.5981000399706326e-92

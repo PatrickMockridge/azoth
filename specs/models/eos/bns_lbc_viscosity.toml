@@ -1,0 +1,91 @@
+id = "eos.bns_lbc_viscosity"
+name = "BNS gas viscosity from the fitted LBC parameters"
+kind = "direct"
+assumptions = [
+    "**the BNS-fitted dense parameters replace LBC's**: `{0.1023, 0.023364, 0.058533, -0.0392852, 0.00926279}`, and the low-temperature branch is `Tr <= 1.5` rather than `< 1.5`.\n",
+    "**the molar density is the BNS volume minus its volume translation**: `0.1/(V - Vtrans)` in NeqSim's `1e-5 m3/mol` units. The input is SI m3/mol and the kernel converts.\n",
+    "**the effective critical volumes are the class's `getCriticalVolume`**, its six-slot ft3/lb-mol table converted by `62.42796`; the hydrocarbon slot is `0.0576710(M_g - 16.0425) + 1.44383`. They arrive as an explicit vector.\n",
+    "`pc` is read in bar and divided by 1.01325 to atmospheres; the input is SI Pa.\n",
+    "an AQUEOUS phase drops the dense term and uses the class's water correlation, as its LBC parent does.\n",
+]
+references = [
+    "Burgoyne, D.; Nielsen, R.; Stanko, J. (2025). SPE-229932-MS, the fitted LBC dense-contribution parameters for BNS fluids.",
+    "Lohrenz, J.; Bray, B. G.; Clark, C. R. (1964). \"Calculating viscosities of reservoir fluids from their compositions.\" Journal of Petroleum Technology 16(10), 1171-1176. DOI 10.2118/915-PA.",
+]
+[source]
+standard = "NeqSim master `BnsLbcViscosityMethod`"
+edition = "`calcViscosity` inherited from `LBCViscosityMethod`, with `getCriticalVolume`, `useLowTemperatureBranch`, `getMolarDensity` and the dense parameters overridden."
+doi = "10.2118/915-PA"
+
+[source.neqsim]
+class = "BnsLbcViscosityMethod"
+members = ["BnsLbcViscosityMethod"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature of the state.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure of the state.\n"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions.\n"
+[inputs.tc]
+type = "vector"
+unit = "K"
+length = "one per component"
+description = "each component's critical temperature.\n"
+[inputs.pc]
+type = "vector"
+unit = "Pa"
+length = "one per component"
+description = "each component's critical pressure.\n"
+[inputs.molar_mass]
+type = "vector"
+unit = "kg/mol"
+length = "one per component"
+description = "each component's molar mass.\n"
+[inputs.critical_volume]
+type = "vector"
+unit = "m**3/mol"
+length = "one per component"
+description = "each component's effective BNS critical volume, the class's table in SI.\n"
+[inputs.molar_volume]
+unit = "m**3/mol"
+description = "the BNS phase's molar volume, `PhaseBNS.getMolarVolume()` in SI.\n"
+[inputs.molar_volume_translation]
+unit = "m**3/mol"
+description = "the BNS phase's volume translation, `PhaseBNS.getMolarVolumeTranslation()` in SI.\n"
+[inputs.phase_type]
+type = "enum"
+values = ["gas", "oil", "aqueous", "liquid"]
+description = "the phase's NeqSim type.\n"
+[outputs]
+[outputs.mu]
+unit = "Pa*s"
+description = "the BNS phase dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim BnsLbcViscosityMethod (via LBCViscosityMethod.calcViscosity)"
+
+[implementations]
+python = "azoth.eos.bns_lbc_viscosity"
+rust = "azoth_eos::bns_lbc_viscosity"

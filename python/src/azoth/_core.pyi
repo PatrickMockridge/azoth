@@ -3071,6 +3071,18 @@ class AcidSolubilityInCo2PpmResult:
     warnings: list[Warning]
 
 @final
+class AmineDiffusivityResult:
+    d_co2: Qty
+    d_mdea: Qty
+    d_binary: list[list[Qty]]
+    warnings: list[Warning]
+
+@final
+class AmineViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
 class AmmoniaPhaseResult:
     z_factor: float
     u: Qty
@@ -3145,6 +3157,11 @@ class BnsCharacterizationResult:
     cp_d: list[Qty]
     cp_e: list[Qty]
     hydrocarbon_sg: float
+    warnings: list[Warning]
+
+@final
+class BnsLbcViscosityResult:
+    mu: Qty
     warnings: list[Warning]
 
 @final
@@ -3301,6 +3318,11 @@ class ChungConductivityResult:
     warnings: list[Warning]
 
 @final
+class ChungDenseConductivityResult:
+    k: Qty
+    warnings: list[Warning]
+
+@final
 class ChungViscosityResult:
     mu: Qty
     warnings: list[Warning]
@@ -3326,6 +3348,11 @@ class Co2BrinePhaseEquilibriumResult:
     iterations: int
     max_material_balance_residual: float
     max_log_fugacity_residual: float
+    warnings: list[Warning]
+
+@final
+class Co2ConductivityResult:
+    k: Qty
     warnings: list[Warning]
 
 @final
@@ -3364,6 +3391,11 @@ class Co2SulfuricAcidKijResult:
     warnings: list[Warning]
 
 @final
+class Co2ViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
 class Co2WaterDiffusivityResult:
     d: Qty
     warnings: list[Warning]
@@ -3380,6 +3412,11 @@ class CoolingWaterTransportResult:
     viscosity: Qty
     thermal_conductivity: Qty
     reference_water_density: Qty
+    warnings: list[Warning]
+
+@final
+class CorrespondingStatesDiffusivityResult:
+    d: Qty
     warnings: list[Warning]
 
 @final
@@ -3814,6 +3851,12 @@ class HeliumPhaseResult:
     warnings: list[Warning]
 
 @final
+class HighPressureDiffusivityResult:
+    d_binary: list[list[Qty]]
+    pressure_correction_factor: float
+    warnings: list[Warning]
+
+@final
 class HybridEosGeFlashResult:
     phase_fractions: list[float]
     x: list[list[float]]
@@ -3886,6 +3929,11 @@ class HydrateRiskMapResult:
     warnings: list[Warning]
 
 @final
+class HydrogenConductivityResult:
+    k: Qty
+    warnings: list[Warning]
+
+@final
 class HydrogenPhaseResult:
     z_factor: float
     u: Qty
@@ -3947,6 +3995,26 @@ class KentEisenbergPhaseResult:
     warnings: list[Warning]
 
 @final
+class KtaModViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
+class KtaViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
+class LbcViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
+class LetsouStielViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
 class LgtSurfaceTensionResult:
     sigma: Qty
     warnings: list[Warning]
@@ -4003,6 +4071,11 @@ class MercuryHydrocarbonBipResult:
     warnings: list[Warning]
 
 @final
+class MethaneViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
 class MolarEnthalpyEntropyResult:
     h: Qty
     s: Qty
@@ -4051,6 +4124,16 @@ class MultiflashStabilityTestResult:
     warnings: list[Warning]
 
 @final
+class MuznyModViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
+class MuznyViscosityResult:
+    mu: Qty
+    warnings: list[Warning]
+
+@final
 class NitricSulfuricAcidVaporPressureResult:
     p_water: Qty
     p_nitric_acid: Qty
@@ -4091,6 +4174,11 @@ class PcsaftRahmatPhaseResult:
     v: Qty
     h_res: Qty
     s_res: Qty
+    warnings: list[Warning]
+
+@final
+class PfctMod86ViscosityResult:
+    mu: Qty
     warnings: list[Warning]
 
 @final
@@ -5219,6 +5307,11 @@ class WaterCompatibilityResult:
     warnings: list[Warning]
 
 @final
+class WaterConductivityResult:
+    k: Qty
+    warnings: list[Warning]
+
+@final
 class WaterDewPointLineResult:
     temperature: list[Qty]
     pressure: list[Qty]
@@ -5260,6 +5353,11 @@ class WaxSolidFugacityResult:
 
 @final
 class WilkeChangDiffusivityResult:
+    d: Qty
+    warnings: list[Warning]
+
+@final
+class WilkeLeeDiffusivityResult:
     d: Qty
     warnings: list[Warning]
 
@@ -8460,6 +8558,30 @@ def acid_solubility_in_co2_ppm(
     T: float,
     P: float,
 ) -> AcidSolubilityInCo2PpmResult: ...
+def amine_diffusivity(
+    T: float,
+    density: float,
+    molar_mass: float,
+    x: list[float],
+    viscosity: float,
+    mdea_index: float,
+    mdea_ion_index: float,
+    co2_index: float,
+) -> AmineDiffusivityResult: ...
+def amine_viscosity(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    molar_mass: list[float],
+    T: float,
+    x: list[float],
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> AmineViscosityResult: ...
 def ammonia_phase(T: float, P: float) -> AmmoniaPhaseResult: ...
 def antoine_vapor_pressure(
     A: float,
@@ -8522,6 +8644,18 @@ def bns_characterization(
     y_he: float,
     associated_gas: str,
 ) -> BnsCharacterizationResult: ...
+def bns_lbc_viscosity(
+    T: float,
+    P: float,
+    x: list[float],
+    tc: list[float],
+    pc: list[float],
+    molar_mass: list[float],
+    critical_volume: list[float],
+    molar_volume: float,
+    molar_volume_translation: float,
+    phase_type: str,
+) -> BnsLbcViscosityResult: ...
 def bns_phase(
     tc: list[float],
     pc: list[float],
@@ -8671,6 +8805,18 @@ def chung_conductivity(
     kappa: float,
     T: float,
 ) -> ChungConductivityResult: ...
+def chung_dense_conductivity(
+    T: float,
+    density: float,
+    x: list[float],
+    tc: list[float],
+    critical_volume: list[float],
+    molar_mass: list[float],
+    omega: list[float],
+    ideal_gas_cv: list[float],
+    dipole: list[float],
+    association: list[float],
+) -> ChungDenseConductivityResult: ...
 def chung_viscosity(
     omega: float,
     Tc: float,
@@ -8713,6 +8859,7 @@ def co2_brine_phase_equilibrium(
     P: float,
     moles: list[float],
 ) -> Co2BrinePhaseEquilibriumResult: ...
+def co2_conductivity(component: str, T: float, density: float) -> Co2ConductivityResult: ...
 def co2_nitric_acid_kij(T: float, P: float) -> Co2NitricAcidKijResult: ...
 def co2_nitric_acid_kij_from_density(
     density_kg_per_m3: float,
@@ -8720,6 +8867,7 @@ def co2_nitric_acid_kij_from_density(
 def co2_phase(T: float, P: float) -> Co2PhaseResult: ...
 def co2_srk_density(T: float, P: float) -> Co2SrkDensityResult: ...
 def co2_sulfuric_acid_kij(T: float) -> Co2SulfuricAcidKijResult: ...
+def co2_viscosity(component: str, T: float, P: float, density: float) -> Co2ViscosityResult: ...
 def co2_water_diffusivity(T: float) -> Co2WaterDiffusivityResult: ...
 def component_solubility_in_co2_ppm(
     component: str,
@@ -8730,6 +8878,16 @@ def component_solubility_in_co2_ppm(
     P: float,
 ) -> ComponentSolubilityInCo2PpmResult: ...
 def cooling_water_transport(T: float, P: float, salinity: float) -> CoolingWaterTransportResult: ...
+def corresponding_states_diffusivity(
+    eta: float,
+    normal_liquid_density_i: float,
+    molar_mass_i: float,
+    normal_liquid_density_j: float,
+    molar_mass_j: float,
+    T: float,
+    P: float,
+    phase_type: str,
+) -> CorrespondingStatesDiffusivityResult: ...
 def costald_molar_volume(
     omega: float,
     Tc: float,
@@ -9176,6 +9334,16 @@ def heat_of_vaporization(
     T: float,
 ) -> HeatOfVaporizationResult: ...
 def helium_phase(T: float, P: float) -> HeliumPhaseResult: ...
+def high_pressure_diffusivity(
+    base_binary: list[list[float]],
+    T: float,
+    P: float,
+    density: float,
+    x: list[float],
+    tc: list[float],
+    critical_volume: list[float],
+    molar_mass: list[float],
+) -> HighPressureDiffusivityResult: ...
 def hybrid_eos_ge_flash(
     components: list[str],
     cubic: str,
@@ -9242,6 +9410,7 @@ def hydrate_risk_map(
     high_risk_subcooling: float | None = None,
     medium_risk_subcooling: float | None = None,
 ) -> HydrateRiskMapResult: ...
+def hydrogen_conductivity(T: float, density: float) -> HydrogenConductivityResult: ...
 def hydrogen_phase(
     T: float,
     P: float,
@@ -9286,6 +9455,34 @@ def kent_eisenberg_phase(
     P: float,
     x: list[float],
 ) -> KentEisenbergPhaseResult: ...
+def kta_mod_viscosity(component: str, T: float, P: float) -> KtaModViscosityResult: ...
+def kta_viscosity(component: str, T: float) -> KtaViscosityResult: ...
+def lbc_viscosity(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    molar_mass: list[float],
+    T: float,
+    P: float,
+    density: float,
+    z: list[float],
+    critical_volume: list[float],
+    phase_type: str,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> LbcViscosityResult: ...
+def letsou_stiel_viscosity(
+    molar_mass: float,
+    tc: float,
+    pc: float,
+    omega: float,
+    T: float,
+    phase_type: str,
+) -> LetsouStielViscosityResult: ...
 def lgt_surface_tension(
     components: list[str],
     eos: str,
@@ -9373,6 +9570,16 @@ def mercury_hydrocarbon_bip(
     hydrocarbon_type: str,
     cubic: str,
 ) -> MercuryHydrocarbonBipResult: ...
+def methane_viscosity(
+    component: str,
+    T: float,
+    P: float,
+    density: float,
+    tc: float,
+    pc: float,
+    molar_mass: float,
+    critical_volume: float,
+) -> MethaneViscosityResult: ...
 def molar_enthalpy_entropy(
     Tc: list[float],
     Pc: list[float],
@@ -9434,6 +9641,13 @@ def multiflash_stability_test(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> MultiflashStabilityTestResult: ...
+def muzny_mod_viscosity(
+    component: str,
+    T: float,
+    P: float,
+    density_leachman: float,
+) -> MuznyModViscosityResult: ...
+def muzny_viscosity(component: str, T: float, density_leachman: float) -> MuznyViscosityResult: ...
 def nitric_sulfuric_acid_vapor_pressure(T: float) -> NitricSulfuricAcidVaporPressureResult: ...
 def nrtl_activity_coefficients(
     alpha: list[float],
@@ -9464,6 +9678,22 @@ def pcsaft_rahmat_phase(
     z: list[float],
     compressed_phase: str,
 ) -> PcsaftRahmatPhaseResult: ...
+def pfct_mod86_viscosity(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    molar_mass: list[float],
+    T: float,
+    P: float,
+    z: list[float],
+    csp_factors: list[float],
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> PfctMod86ViscosityResult: ...
 def ph_flash(
     Tc: list[float],
     Pc: list[float],
@@ -10503,6 +10733,7 @@ def water_compatibility(
     injection_water: list[WaterAnalysis],
     injection_water_percent: list[float],
 ) -> WaterCompatibilityResult: ...
+def water_conductivity(T: float, density: float) -> WaterConductivityResult: ...
 def water_dew_point_line(
     components: list[str],
     z: list[float],
@@ -10541,6 +10772,13 @@ def wilke_chang_diffusivity(
     eta: float,
     VA: float,
 ) -> WilkeChangDiffusivityResult: ...
+def wilke_lee_diffusivity(
+    lj_energy: float,
+    lj_diameter: float,
+    pair_molar_mass: float,
+    T: float,
+    P: float,
+) -> WilkeLeeDiffusivityResult: ...
 def wilke_viscosity(
     Tc: list[float],
     Vc: list[float],

@@ -1,0 +1,55 @@
+id = "eos.amine_viscosity"
+name = "Aqueous amine viscosity from the Weiland and Teng correlations"
+kind = "direct"
+assumptions = [
+    "**the amine type is detected by component name and mole fraction**: MDEA+Piperazine is aMDEA, then MEA, DEA, MDEA; anything else falls through to the MDEA correlation, as the class's `UNKNOWN` does.\n",
+    "**the weight fraction is the neutral amine plus its protonated ion**, `sum(x M)/M_mix`, and the loading is the ion fraction `x_ion/(x_neutral + x_ion)`.\n",
+    "**the class calls the Grunberg-Nissan super and discards its result**; the amine correlations read only `T` and the weight fractions, so the port omits the super and the capture records that the answer does not depend on it.\n",
+    "**the Weiland loading term has no `/T` on its second bracket**, so a 0.25 protonated fraction gives about `1e152` Pa*s; the port carries the formula, and the capture records that state as evidence.\n",
+]
+references = [
+    "Weiland, R. H.; Dingman, J. C.; Cronin, D. B.; Browning, G. J. (1998). \"Density, viscosity, and surface tension of partially carbonated aqueous alkanolamine solutions.\" Journal of Chemical & Engineering Data 43(3), 378-382. DOI 10.1021/je970221b.",
+    "Teng, T. T.; Maham, Y.; Hepler, L. G.; Mather, A. E. (1994). \"Viscosity of aqueous solutions of N-methyldiethanolamine and of diethanolamine.\" Journal of Chemical & Engineering Data 39(2), 290-293. DOI 10.1021/je00014a023.",
+]
+[source]
+standard = "NeqSim master `AmineViscosity`"
+edition = "`calcViscosity`, `detectAmineType`, the four correlations and the loading estimate, ported verbatim; the discarded Grunberg-Nissan super is not run."
+doi = "10.1021/je970221b"
+
+[source.neqsim]
+class = "AmineViscosity"
+members = ["AmineViscosity.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the aqueous amine phase's substances, resolved against the component databank; the names select the correlation.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature of the state.\n"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised.\n"
+[outputs]
+[outputs.mu]
+unit = "Pa*s"
+description = "the aqueous amine dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AmineViscosity.calcViscosity"
+
+[implementations]
+python = "azoth.eos.amine_viscosity"
+rust = "azoth_eos::amine_viscosity"

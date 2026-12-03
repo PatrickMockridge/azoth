@@ -9,7 +9,7 @@ fn available() -> Vec<&'static CalcForm> {
 #[test]
 fn every_calculation_is_listed_once_and_in_order() {
     let ids: Vec<&str> = forms().iter().map(|form| form.id).collect();
-    assert_eq!(ids.len(), 116, "the registry is 116 calculations");
+    assert_eq!(ids.len(), 128, "the registry is 128 calculations");
     let mut sorted = ids.clone();
     sorted.sort_unstable();
     assert_eq!(ids, sorted, "ids are in id order");
@@ -40,7 +40,7 @@ fn the_table_shaped_calculations_are_the_four_that_are_refused() {
             form.id
         );
     }
-    assert_eq!(available().len(), 112);
+    assert_eq!(available().len(), 124);
 }
 
 #[test]

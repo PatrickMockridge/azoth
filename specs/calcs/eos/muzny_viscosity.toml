@@ -1,0 +1,68 @@
+id = "eos.muzny_viscosity"
+name = "Hydrogen viscosity from the Muzny correlation"
+summary = "Normal-hydrogen viscosity from the Muzny 2009 correlation, a function of temperature and the Leachman density. Use it for pure hydrogen."
+equation = "T* = T/epsilon_kb; Tr = T/Tc; rho_r = rho/rho_sc; S* = exp(sum_i a_i (ln T*)**i); B* = sum_i b_i (T*)**-i; eta0 = 0.021357*sqrt(M*T)/(sigma**2*S*); eta1 = B* sigma**3 eta0; eta = eta0 + eta1*rho + c1*rho_r**2*exp(c2*Tr + c3/Tr + c4*rho_r**2/(c5 + Tr) + c6*rho_r**6)"
+latex = '''\eta = \eta_0 + \eta_1\rho + c_1\rho_r^2\exp\!\left(c_2 T_r + \frac{c_3}{T_r} + \frac{c_4\rho_r^2}{c_5+T_r} + c_6\rho_r^6\right)'''
+assumptions = ["**pure hydrogen only**, as the class's own guard: a component that is not `hydrogen` is refused.\n", "**the density is the Leachman hydrogen density**, not the phase's cubic density; it is an explicit input because the Leachman EOS is not in this tree's eos crate.\n", "the constants are the class's: Tc = 33.145 K, rho_sc = 90.909090909 kg/m3, M = 2.01588 g/mol, sigma = 0.297 nm, epsilon/kB = 30.41 K.\n", "the result is `eta * 1e-6`, the class's micropoise-to-Pa*s conversion.\n"]
+notes = ["the class's comment says helium but its guard tests `hydrogen`; the code's guard is what is carried.\n"]
+references = ["Muzny, C. D.; Huber, M. L.; Kazakov, A. F. (2009). \"Correlation for the viscosity of normal hydrogen from ab initio and extended corresponding-states methods.\" Journal of Chemical & Engineering Data 54(12), 3315-3320. DOI 10.1021/je900172k."]
+[source]
+standard = "NeqSim master `MuznyViscosityMethod`"
+edition = "`calcViscosity`, ported verbatim."
+doi = "10.1021/je900172k"
+[source.neqsim]
+class = "MuznyViscosityMethod"
+members = ["MuznyViscosityMethod.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.component]
+type = "string"
+description = "the phase's single component name; the class refuses any name other than `hydrogen`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.density_leachman]
+unit = "kg/m**3"
+description = "the Leachman hydrogen density at the state; the class reads `getDensity_Leachman()` rather than the phase density.\n"
+[outputs.mu]
+unit = "Pa*s"
+description = "the hydrogen dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "density_leachman"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "the correlation is analytic in density and expects a nonnegative mass density.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `hydrogen_300K_10bar`"
+derivation = "normal hydrogen at 300 K, the capture's `viscosity_model=Muzny` row:\n\n  T = 300 K; rho = 0.803472792021696 kg/m3 (the Leachman density)\n  eta = 8.9561390423843860e-06 Pa*s\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "hydrogen"
+T = 300.0
+density_leachman = 0.803472792021696
+[worked_example.expected]
+mu = 8.9561390423843860e-06
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "muzny_viscosity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MuznyViscosityMethod.calcViscosity"
+
+[implementations]
+python = "azoth.eos.muzny_viscosity"
+rust = "azoth_eos::muzny_viscosity"

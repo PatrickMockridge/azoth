@@ -1,0 +1,31 @@
+model = "eos.amine_viscosity"
+
+[[cases]]
+id = "unloaded_mdea_313k"
+tolerance = 1e-09
+[cases.inputs]
+components = ["MDEA", "CO2", "water"]
+T = 313.15
+x = [0.15, 0.05, 0.8]
+[cases.expected]
+mu = 0.005323550803106683
+
+[[cases]]
+id = "trace_loading_mdea_313k"
+tolerance = 1e-09
+[cases.inputs]
+components = ["MDEA", "MDEA+", "CO2", "water"]
+T = 313.15
+x = [0.15, 0.0001, 0.0499, 0.8]
+[cases.expected]
+mu = 0.00532924127512007
+
+[[cases]]
+id = "loaded_mdea_313k_weiland_branch"
+tolerance = 1e-09
+[cases.inputs]
+components = ["MDEA", "MDEA+", "CO2", "water"]
+T = 313.15
+x = [0.15, 0.05, 0.05, 0.75]
+[cases.expected]
+mu = 1.0316716892671983e152
