@@ -2345,7 +2345,7 @@
       ],
       "provenance": {
         "python_sha256": "3e60d0b26b57fdaf67e71c68481d8d9ffb57c09e2d1703280ad388156f612fee",
-        "rust_sha256": "deb5a0b783c51ae28902333c50ebc31eb59bf4fa6b6598fecb580f1858672bb1",
+        "rust_sha256": "93dffaf460c444db445cd6025754127774d60fd070283324a9acdc3b0d1a8ddf",
         "spec_sha256": "57a7a26fb3b219087536d0c03fb3329147e1797cf874a0dd1b0a21e0fd77528e",
         "tests_active": 2,
         "tests_skipped": 0,
