@@ -207,6 +207,22 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TransportMethodsProbe > captures/transport_methods_probe.tsv
 ```
 
+**`TransportSelectorProbe` is the tier-1 transport row's oracle.** It drives every class
+behind `setViscosityModel`, `setConductivityModel` and `setDiffusionCoefficientModel`, the
+automatic pure-water/pure-hydrogen, Span-Wagner CO2, BNS and amine routes, and the two
+orphan classes; it prints the installed model class, the phase state and every
+per-component property the class reads, then each result. The loaded-MDEA rows are
+evidence rather than a case: `AmineViscosity`'s Weiland term has no `/T` on its second
+bracket and answers about `1e152` Pa*s at a 0.25 protonated fraction, and the amine
+diffusivity inherits it. The trace-loading row is the case-able state.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar TransportSelectorProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar TransportSelectorProbe \
+  > captures/transport_selector_probe.tsv
+```
+
 **`LgtProfileProbe` records the gradient-theory profile behind model 2, not only its final
 number.** It prints the influence parameter, aT and b of every component, then the 200-step
 molar-density path, the pressure at each step (negative from step 53 to 198, where the cubic's
