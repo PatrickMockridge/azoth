@@ -5900,6 +5900,48 @@ pub fn siddiqi_lucas_diffusivity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Silica dissolution constant at one atmosphere.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (mineral, temperature))]
+#[pyo3(text_signature = "(mineral, temperature)")]
+pub fn silica_dissolution_constant(
+    py: Python<'_>,
+    mineral: &str,
+    temperature: f64,
+) -> PyResult<crate::transport_gen::PySilicaDissolutionConstantResult> {
+    azoth_eos::silica_dissolution_constant::silica_dissolution_constant(
+        mineral,
+        kelvins(temperature),
+    )
+    .map(|r| crate::transport_gen::PySilicaDissolutionConstantResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Silica scale saturation index.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (log10_silicic_acid_activity, log10_water_activity, log10_dissolution_constant))]
+#[pyo3(
+    text_signature = "(log10_silicic_acid_activity, log10_water_activity, log10_dissolution_constant)"
+)]
+pub fn silica_scale_saturation(
+    py: Python<'_>,
+    log10_silicic_acid_activity: f64,
+    log10_water_activity: f64,
+    log10_dissolution_constant: f64,
+) -> PyResult<crate::transport_gen::PySilicaScaleSaturationResult> {
+    azoth_eos::silica_scale_saturation::silica_scale_saturation(
+        log10_silicic_acid_activity,
+        log10_water_activity,
+        log10_dissolution_constant,
+    )
+    .map(|r| crate::transport_gen::PySilicaScaleSaturationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Soreide-Whitson 2026 aqueous gas-water interaction parameter.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

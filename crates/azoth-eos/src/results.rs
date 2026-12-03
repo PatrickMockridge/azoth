@@ -8561,3 +8561,39 @@ impl CalcResult for CoutinhoWaxFugacityResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.silica_scale_saturation`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SilicaScaleSaturationResult {
+    /// The decimal-log saturation index; `-inf` when silica is absent.
+    pub saturation_index: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SilicaScaleSaturationResult {
+    const CALC_ID: &'static str = "eos.silica_scale_saturation";
+    const FIELDS: &'static [&'static str] = &["saturation_index", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.silica_dissolution_constant`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SilicaDissolutionConstantResult {
+    /// The decimal logarithm of the dissolution constant at 1 atm.
+    pub log10_dissolution_constant: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SilicaDissolutionConstantResult {
+    const CALC_ID: &'static str = "eos.silica_dissolution_constant";
+    const FIELDS: &'static [&'static str] = &["log10_dissolution_constant", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

@@ -228,6 +228,8 @@
 //!   - specs/models/eos/seawater_phase.toml
 //!   - specs/calcs/eos/seawater_properties.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
+//!   - specs/models/eos/silica_dissolution_constant.toml
+//!   - specs/models/eos/silica_scale_saturation.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml
@@ -2903,6 +2905,26 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.siddiqi_lucas_diffusivity", "eta", "dynamic_viscosity"),
+    (
+        "eos.silica_dissolution_constant",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.silica_scale_saturation",
+        "log10_silicic_acid_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.silica_scale_saturation",
+        "log10_water_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.silica_scale_saturation",
+        "log10_dissolution_constant",
+        "dimensionless",
+    ),
     ("eos.solid_fugacity", "heat_of_fusion", "molar_energy"),
     (
         "eos.solid_fugacity",

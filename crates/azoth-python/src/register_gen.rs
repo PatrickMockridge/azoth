@@ -246,6 +246,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySeawaterPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySeawaterPropertiesResult>()?;
     m.add_class::<crate::transport_gen::PySiddiqiLucasDiffusivityResult>()?;
+    m.add_class::<crate::transport_gen::PySilicaDissolutionConstantResult>()?;
+    m.add_class::<crate::transport_gen::PySilicaScaleSaturationResult>()?;
     m.add_class::<crate::transport_gen::PySolidFugacityResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026AqueousKijResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026NonAqueousKijResult>()?;
@@ -1252,6 +1254,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::siddiqi_lucas_diffusivity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::silica_dissolution_constant,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::silica_scale_saturation,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::solid_fugacity, m)?)?;

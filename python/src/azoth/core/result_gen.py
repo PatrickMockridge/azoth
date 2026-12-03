@@ -5676,6 +5676,32 @@ class SiddiqiLucasDiffusivityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SilicaDissolutionConstantResult(_HasWarnings):
+    """Result of ``eos.silica_dissolution_constant``."""
+
+    CALC_ID: ClassVar[str] = "eos.silica_dissolution_constant"
+
+    #: the decimal logarithm of the dissolution constant at 1 atm.
+    log10_dissolution_constant: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SilicaScaleSaturationResult(_HasWarnings):
+    """Result of ``eos.silica_scale_saturation``."""
+
+    CALC_ID: ClassVar[str] = "eos.silica_scale_saturation"
+
+    #: the decimal-log saturation index; `-inf` when silica is absent.
+    saturation_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SolidFugacityResult(_HasWarnings):
     """Result of ``eos.solid_fugacity``."""
 

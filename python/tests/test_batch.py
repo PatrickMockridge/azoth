@@ -311,6 +311,11 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         # `component_role` names which of the class's name branches applies: the same
         # categorical reason, and the arithmetic differs by branch.
         "eos.srk_surface_tension_influence",
+        # The silica pair: the index takes logarithmic activities, which are
+        # dimensionless, and the constant takes a mineral name - neither has a
+        # float-array column to vary.
+        "eos.silica_scale_saturation",
+        "eos.silica_dissolution_constant",
     }, sorted(excluded)
 
 

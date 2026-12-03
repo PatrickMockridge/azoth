@@ -21,7 +21,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 3 — batch 3.3 (2665 loc)
 
-- [ ] [L] Asphaltene and flow assurance — `AsphalteneSolidModel`, `NaphthenateModelFitting`, `NaphthenatePrecipitationModel`, `SilicaScaleSaturation`
+- [ ] [L] Asphaltene and flow assurance — `AsphalteneSolidModel`, `NaphthenateModelFitting`, `NaphthenatePrecipitationModel`, `SilicaScaleSaturation` (1/4 covered)
 
 ## Tier 3 — batch 3.4 (6103 loc)
 

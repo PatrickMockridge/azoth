@@ -270,6 +270,8 @@ pub mod seawater_ph_flash;
 pub mod seawater_phase;
 pub mod seawater_properties;
 pub mod siddiqi_lucas_diffusivity;
+pub mod silica_dissolution_constant;
+pub mod silica_scale_saturation;
 pub mod solid_fugacity;
 pub mod soreide_whitson_2026_aqueous_kij;
 pub mod soreide_whitson_2026_non_aqueous_kij;
@@ -601,6 +603,7 @@ pub use results::{
     ScaleInhibitorPerformanceResult, ScaleKineticsResult, ScaleRemediationAdvisorResult,
     ScenarioChangeRow, ScenarioIndexRow, SchwartzentruberAlphaResult, SeawaterPhFlashResult,
     SeawaterPhaseResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
+    SilicaDissolutionConstantResult, SilicaScaleSaturationResult,
     SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
     SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
     SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult, SrkPenelouxPhaseResult,
@@ -630,6 +633,8 @@ pub use schwartzentruber_alpha::schwartzentruber_alpha;
 pub use seawater_phase::seawater_phase;
 pub use seawater_properties::seawater_properties;
 pub use siddiqi_lucas_diffusivity::{SiddiqiLucasForm, siddiqi_lucas_diffusivity};
+pub use silica_dissolution_constant::silica_dissolution_constant;
+pub use silica_scale_saturation::silica_scale_saturation;
 pub use solid_fugacity::solid_fugacity;
 pub use soreide_whitson_2026_aqueous_kij::soreide_whitson_2026_aqueous_kij;
 pub use soreide_whitson_2026_non_aqueous_kij::soreide_whitson_2026_non_aqueous_kij;

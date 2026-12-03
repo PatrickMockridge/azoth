@@ -522,6 +522,8 @@ from azoth.core.result import (
     ShellAndTubeVibrationResult,
     ShortcutDistillationColumnResult,
     SiddiqiLucasDiffusivityResult,
+    SilicaDissolutionConstantResult,
+    SilicaScaleSaturationResult,
     SilIssue,
     SilVerificationResult,
     SolidFugacityResult,
@@ -1076,6 +1078,8 @@ __all__ = [
     "shortcut_distillation_column",
     "siddiqi_lucas_diffusivity",
     "sil_verification",
+    "silica_dissolution_constant",
+    "silica_scale_saturation",
     "solid_fugacity",
     "soreide_whitson_2026_aqueous_kij",
     "soreide_whitson_2026_non_aqueous_kij",
@@ -5959,6 +5963,32 @@ def siddiqi_lucas_diffusivity(form: str, VA: Q, VB: Q, T: Q, eta: Q) -> SiddiqiL
     )
     return SiddiqiLucasDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def silica_dissolution_constant(mineral: str, temperature: Q) -> SilicaDissolutionConstantResult:
+    """``eos.silica_dissolution_constant``, computed in Rust."""
+    spec = _models_gen.model("eos.silica_dissolution_constant")
+    result = _core.silica_dissolution_constant(
+        mineral,
+        input_to_si(spec, "temperature", temperature),
+    )
+    return SilicaDissolutionConstantResult(
+        log10_dissolution_constant=result.log10_dissolution_constant,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def silica_scale_saturation(log10_silicic_acid_activity: float, log10_water_activity: float, log10_dissolution_constant: float) -> SilicaScaleSaturationResult:
+    """``eos.silica_scale_saturation``, computed in Rust."""
+    result = _core.silica_scale_saturation(
+        log10_silicic_acid_activity,
+        log10_water_activity,
+        log10_dissolution_constant,
+    )
+    return SilicaScaleSaturationResult(
+        saturation_index=result.saturation_index,
         warnings=_warnings(result.warnings),
     )
 

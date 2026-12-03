@@ -14163,6 +14163,80 @@ impl From<&azoth_eos::results::SiddiqiLucasDiffusivityResult> for PySiddiqiLucas
         }
     }
 }
+/// Result of `eos.silica_dissolution_constant`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SilicaDissolutionConstantResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySilicaDissolutionConstantResult {
+    /// the decimal logarithm of the dissolution constant at 1 atm.
+    #[pyo3(get)]
+    pub log10_dissolution_constant: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySilicaDissolutionConstantResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SilicaDissolutionConstantResult(log10_dissolution_constant={:?}, {} warning(s))",
+            self.log10_dissolution_constant,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SilicaDissolutionConstantResult>
+    for PySilicaDissolutionConstantResult
+{
+    fn from(r: &azoth_eos::results::SilicaDissolutionConstantResult) -> Self {
+        Self {
+            log10_dissolution_constant: r.log10_dissolution_constant,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.silica_scale_saturation`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SilicaScaleSaturationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySilicaScaleSaturationResult {
+    /// the decimal-log saturation index; `-inf` when silica is absent.
+    #[pyo3(get)]
+    pub saturation_index: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySilicaScaleSaturationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SilicaScaleSaturationResult(saturation_index={:?}, {} warning(s))",
+            self.saturation_index,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SilicaScaleSaturationResult> for PySilicaScaleSaturationResult {
+    fn from(r: &azoth_eos::results::SilicaScaleSaturationResult) -> Self {
+        Self {
+            saturation_index: r.saturation_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.solid_fugacity`, transported.
 #[pyclass(
     frozen,

@@ -269,6 +269,8 @@ from azoth.core.result import (
     SeawaterPhFlashResult,
     SeawaterPropertiesResult,
     SiddiqiLucasDiffusivityResult,
+    SilicaDissolutionConstantResult,
+    SilicaScaleSaturationResult,
     SolidFugacityResult,
     SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult,
@@ -524,6 +526,8 @@ __all__ = [
     "seawater_phase",
     "seawater_properties",
     "siddiqi_lucas_diffusivity",
+    "silica_dissolution_constant",
+    "silica_scale_saturation",
     "solid_fugacity",
     "soreide_whitson_phase",
     "sound_speed",
@@ -788,6 +792,8 @@ _SEAWATER_PHASE = "eos.seawater_phase"
 _SEAWATER_PH_FLASH = "eos.seawater_ph_flash"
 _SEAWATER_PROPERTIES = "eos.seawater_properties"
 _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
+_SILICA_DISSOLUTION_CONSTANT = "eos.silica_dissolution_constant"
+_SILICA_SCALE_SATURATION = "eos.silica_scale_saturation"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
 _CO2_WATER_DIFFUSIVITY = "eos.co2_water_diffusivity"
 _COOLING_WATER_TRANSPORT = "eos.cooling_water_transport"
@@ -7590,4 +7596,38 @@ def srk_surface_tension_influence(
     """
     return resolve(_SRK_SURFACE_TENSION_INFLUENCE)(  # type: ignore[no-any-return]
         tc=tc, pc=pc, omega=omega, T=T, component_role=component_role
+    )
+
+
+def silica_scale_saturation(
+    log10_silicic_acid_activity: float,
+    log10_water_activity: float,
+    log10_dissolution_constant: float,
+) -> SilicaScaleSaturationResult:
+    """The silica saturation index at a stated equilibrium constant.
+
+    ``log10 a(H4SiO4) - 2 log10 a(H2O) - log10 K``, NeqSim's
+    ``SilicaScaleSaturation.saturationIndex``. A ``-inf`` silicic-acid activity - a
+    water with no dissolved silicon - answers ``-inf``.
+
+    See :func:`azoth.eos.reference.silica_scale_saturation`.
+    """
+    return resolve(_SILICA_SCALE_SATURATION)(  # type: ignore[no-any-return]
+        log10_silicic_acid_activity=log10_silicic_acid_activity,
+        log10_water_activity=log10_water_activity,
+        log10_dissolution_constant=log10_dissolution_constant,
+    )
+
+
+def silica_dissolution_constant(mineral: str, temperature: Q) -> SilicaDissolutionConstantResult:
+    """The decimal logarithm of a silica polymorph's dissolution constant at 1 atm.
+
+    ``mineral`` is ``"amorphous"``, ``"chalcedony"`` or ``"quartz"``;
+    ``"amorphous"`` uses PHREEQC 3.7.3's analytical expression, the others their
+    25 C pair converted with Van't Hoff. The band is 298.15 to 373.15 K.
+
+    See :func:`azoth.eos.reference.silica_dissolution_constant`.
+    """
+    return resolve(_SILICA_DISSOLUTION_CONSTANT)(  # type: ignore[no-any-return]
+        mineral=mineral, temperature=temperature
     )

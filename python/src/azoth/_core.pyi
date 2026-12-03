@@ -4833,6 +4833,16 @@ class SiddiqiLucasDiffusivityResult:
     warnings: list[Warning]
 
 @final
+class SilicaDissolutionConstantResult:
+    log10_dissolution_constant: float
+    warnings: list[Warning]
+
+@final
+class SilicaScaleSaturationResult:
+    saturation_index: float
+    warnings: list[Warning]
+
+@final
 class SolidFugacityResult:
     fugacity_coefficient: float
     warnings: list[Warning]
@@ -10301,6 +10311,15 @@ def siddiqi_lucas_diffusivity(
     T: float,
     eta: float,
 ) -> SiddiqiLucasDiffusivityResult: ...
+def silica_dissolution_constant(
+    mineral: str,
+    temperature: float,
+) -> SilicaDissolutionConstantResult: ...
+def silica_scale_saturation(
+    log10_silicic_acid_activity: float,
+    log10_water_activity: float,
+    log10_dissolution_constant: float,
+) -> SilicaScaleSaturationResult: ...
 def solid_fugacity(
     heat_of_fusion: float,
     triple_point_temperature: float,
