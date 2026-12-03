@@ -20,6 +20,7 @@ by case, and the case files record NeqSim's own numbers beside them.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from typing import Any, NamedTuple
 
 from azoth import _models_gen
@@ -79,9 +80,10 @@ class _Phase(NamedTuple):
     """One phase of the set being solved: an amount, a composition and a root.
 
     ``wax`` is the third kind of phase and **not a third root**: a cubic phase's coefficients
-    are a function of *its own composition* on a chosen root, and the wax solid's are a
-    function of the state alone - the mole fraction cancels out of ``SolidFug/(P x)`` - so
-    there is no root to choose and nothing about the phase's composition enters.
+    are a function of *its own composition* on a chosen root, and the wax solid's are the
+    selected model's - Pedersen's depend on the state alone (the mole fraction cancels out of
+    ``SolidFug/(P x)``), while Won, Wilson and Coutinho add an activity coefficient over the
+    phase's former composition.
     """
 
     fraction: float
@@ -318,20 +320,27 @@ def _solve(hessian: list[list[float]], gradient: list[float]) -> list[float] | N
     return x
 
 
-def _wax(coefficients: list[float] | None) -> list[float]:
-    """The wax phase's coefficients, which its caller computes once for the whole solve.
+def _wax(
+    coefficients: list[float] | Callable[[list[float]], list[float]] | None,
+    composition: list[float],
+) -> list[float]:
+    """The wax phase's coefficients: a fixed vector, or the model's at this composition.
+
+    Pedersen's are the state's and the component's alone, so its caller computes one vector
+    for the whole solve; Won, Wilson and Coutinho add an activity coefficient that reads the
+    phase's own former composition, so theirs are a callable the solve evaluates per step.
 
     Raises:
         InvalidInputError: if a wax phase is in the set and no coefficients came with it.
-            The coefficients do not depend on the phase, so there is nothing the solve could
-            compute for itself.
     """
     if coefficients is None:
         raise InvalidInputError(
             "phase",
-            "a wax phase is in the set and no coefficients came with it; they are the "
-            "state's and the component's, so the caller that knows the mixture computes them",
+            "a wax phase is in the set and no coefficients came with it; the caller that "
+            "knows the mixture computes them",
         )
+    if callable(coefficients):
+        return coefficients(composition)
     return coefficients
 
 
@@ -342,7 +351,7 @@ def _solve_phase_fractions(
     phases: list[_Phase],
     tolerance: float,
     cap: int,
-    wax_coefficients: list[float] | None = None,
+    wax_coefficients: list[float] | Callable[[list[float]], list[float]] | None = None,
 ) -> tuple[list[_Phase], int, float, bool]:
     """The fractions of a set of phases at a state, and their compositions.
 
@@ -367,7 +376,7 @@ def _solve_phase_fractions(
     for step in range(1, cap + 1):
         iterations = step
         phi = [
-            _wax(wax_coefficients)
+            _wax(wax_coefficients, phase.composition)
             if phase.wax
             else [
                 math.exp(value)

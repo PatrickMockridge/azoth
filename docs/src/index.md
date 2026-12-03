@@ -249,6 +249,7 @@ Five sections, and the difference between them is the point:
 - [`eos.co2_brine_phase_equilibrium`](./eos/co2_brine_phase_equilibrium.md) — Constrained CO2/brine phase selection
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state
 - [`eos.component_solubility_in_co2_ppm`](./eos/component_solubility_in_co2_ppm.md) — Water or acid solubility in a CO2 carrier
+- [`eos.coutinho_wax_fugacity`](./eos/coutinho_wax_fugacity.md) — The Coutinho predictive-UNIQUAC wax fugacity coefficients
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point
 - [`eos.csp_phase`](./eos/csp_phase.md) — CSP-SRK phase state against a methane BWRS reference
 - [`eos.desmukh_mather_phase`](./eos/desmukh_mather_phase.md) — Activity coefficients of a Desmukh-Mather electrolyte phase
@@ -391,6 +392,8 @@ Five sections, and the difference between them is the point:
 - [`eos.water_phase`](./eos/water_phase.md) — Water reference phase state
 - [`eos.wilke_viscosity`](./eos/wilke_viscosity.md) — Gas mixture viscosity by Wilke's rule over Chung pure-component viscosities
 - [`eos.wilson_activity_coefficients`](./eos/wilson_activity_coefficients.md) — Activity coefficients from the paraffin-wax Wilson model
+- [`eos.wilson_wax_fugacity`](./eos/wilson_wax_fugacity.md) — The Wilson wax solid-solution fugacity coefficients
+- [`eos.won_wax_fugacity`](./eos/won_wax_fugacity.md) — The Won wax solid-solution fugacity coefficients
 
 **Hydraulics** - [`hydraulics/index.md`](./hydraulics/index.md):
 

@@ -3,7 +3,7 @@
 ```text
 seed   the two-phase flash, plus a wax phase
 solve  Q(beta) = sum_k beta_k - sum_i z_i ln E_i      E_i = sum_k beta_k / phi_ik
-keep   the wax only where the solve converges and it is above the floor
+keep   the wax whenever it is above the floor, and the two-phase answer below it
 ```
 
 Spec: ``specs/models/eos/tp_multiflash_wax.toml``, which carries the seeding, the floor's
@@ -14,12 +14,19 @@ NeqSim's ``TPmultiflashWAX``. **It adds one phase to
 fraction Newton is Michelsen's on the whole vector, and a phase whose coefficients are known
 is a phase it can carry whatever their source.
 
-**A substance that is not a wax former is excluded by a number**: NeqSim's
-``ComponentWax.fugcoef`` returns ``1e50`` for one, and ``x_i = z_i/(E_i phi_i)`` is then zero
-to any precision the answer is read at.
+**The wax phase's coefficient is the selected model's.** Pedersen's comes from
+:func:`azoth.eos.reference.wax_solid_fugacity` and depends on the state alone, so it is one
+vector through the solve; ``won``, ``wilson`` and ``coutinho`` add an activity coefficient over
+the phase's former composition, so their coefficients are computed at every step.
+
+**A substance that is not a wax former is excluded by a number**: NeqSim's ``fugcoef``
+returns its model's marker for one, and ``x_i = z_i/(E_i phi_i)`` is then zero to any
+precision the answer is read at.
 """
 
 from __future__ import annotations
+
+from typing import Any
 
 from azoth import _models_gen
 from azoth.core.errors import InvalidInputError
@@ -29,6 +36,7 @@ from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos.cubic import PR
 from azoth.eos.mixture import Mixture
+from azoth.eos.reference import wax_model as wax_models
 from azoth.eos.reference._mixture_state import reduced_parameters
 from azoth.eos.reference.pt_flash import pt_flash
 from azoth.eos.reference.tp_multiflash import _Phase, _phases_of, _solve_phase_fractions
@@ -86,7 +94,12 @@ def _wax_coefficients(mixture: Mixture, T: Q, P: Q) -> list[float]:
 
 
 def tp_multiflash_wax(
-    components: list[str], T: Q, P: Q, z: list[float], eos: str = "srk"
+    components: list[str],
+    T: Q,
+    P: Q,
+    z: list[float],
+    eos: str = "srk",
+    wax_model: str = "pedersen",
 ) -> TpMultiflashWaxResult:
     """The fraction of a feed that is wax at a temperature and pressure.
 
@@ -100,13 +113,17 @@ def tp_multiflash_wax(
         z: the overall mole fractions. Checked rather than renormalised.
         eos: the cubic the fluid runs, which is also the one each wax former's reference
             liquid is built from.
+        wax_model: one of ``pedersen``, ``won``, ``wilson`` and ``coutinho``. Absent is
+            ``pedersen``.
 
     Returns:
-        The wax fraction, the split, and ``converged`` - which is False where the answer is
-        the two-phase flash's rather than the three-phase solve's.
+        The wax fraction, the split, and ``converged`` - the fraction solve's own flag, not
+        which answer was returned: the three-phase state is reported whenever the wax survives
+        above the floor, and ``phase_count`` says which of the two was solved.
 
     Raises:
-        InvalidInputError: if a wax former carries no melt data.
+        InvalidInputError: if a wax former carries no melt data, or ``wax_model`` is not one
+            of the four names.
         OutOfRangeError: if ``T`` or ``P`` is not positive.
     """
     from azoth.eos import components as databank
@@ -145,12 +162,28 @@ def tp_multiflash_wax(
     if not any(component.wax_former for component in mixture.components):
         return two_phase(0, 0.0, True)
 
-    coefficients = _wax_coefficients(mixture, T, P)
+    model = wax_models.parse(wax_model)
+    if model == "pedersen":
+        coefficients: Any = _wax_coefficients(mixture, T, P)
+        wax_fraction, wax_composition = WAX_FLOOR, list(z)
+    else:
+        # **The model phases need NeqSim's stability seed.** A coefficient that reads the
+        # phase's own composition cannot be grown from the feed's composition by the fraction
+        # Newton, so the class's tangent-plane trial supplies the wax composition and its feed
+        # fraction; a candidate the trial finds stable means there is no wax.
+        seed = wax_models.stability_seed(
+            mixture, t_si, p_si, z, flash.x, flash.ln_phi_liquid, model
+        )
+        if seed is None:
+            return two_phase(0, 0.0, True)
+        wax_composition, wax_fraction = seed
+
+        def coefficients(composition: list[float]) -> list[float]:
+            return wax_models.model_coefficients(mixture, t_si, p_si, composition, model)[0]
+
     phases = [
         *_phases_of(flash, reduced, mixture.effective_kij(reduced.t_kelvin), z),
-        # The wax's starting share is the floor: there is no trial composition to make,
-        # because the phase's coefficients do not depend on one.
-        _Phase(WAX_FLOOR, list(z), liquid=True, wax=True),
+        _Phase(wax_fraction, wax_composition, liquid=True, wax=True),
     ]
     solved, iterations, residual, converged = _solve_phase_fractions(
         reduced,
@@ -162,7 +195,10 @@ def tp_multiflash_wax(
         wax_coefficients=coefficients,
     )
     wax = solved[2].fraction
-    if not converged or wax <= WAX_FLOOR:
+    # Above the floor the wax is a phase, converged or not: the class keeps whatever state its
+    # iteration reached and reports the residual, and the two-phase answer is for a phase the
+    # solve could not grow.
+    if wax <= WAX_FLOOR:
         return two_phase(iterations, residual, converged)
 
     return TpMultiflashWaxResult(

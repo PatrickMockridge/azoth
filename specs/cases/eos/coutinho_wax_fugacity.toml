@@ -1,0 +1,18 @@
+model = "eos.coutinho_wax_fugacity"
+
+# The rows are `validation/neqsim/captures/wax_row_probe.tsv`'s named feed under
+# Coutinho, every former's coefficient and activity coefficient beside the phase's composition.
+
+[[cases]]
+id = "the_named_feed_at_230_k"
+tolerance = 1.0e-12
+source = "The named feed at 230.0 K under Coutinho: methane 70, n-heptane 10, nC14 10 and nC20 10 at 5 bara, with the wax phase's own composition. The non-former takes the model's marker and an activity coefficient of one."
+[cases.inputs]
+components = ["methane", "n-heptane", "nC14", "nC20"]
+eos = "srk"
+T = 230.0
+P = 500000.0
+x = [9.790290242295188e-51, 0.0008269288577832853, 0.9991730711422167, 4.72250289338948e-28]
+[cases.expected]
+fugacity_coefficient = [1e+50, 0.07078213723289652, 1.85972565638453e-11, 21419330092572.105]
+activity_coefficient = [1.0, 68.59728701133193, 1.000000734143574, 1.0543966765432961e+27]

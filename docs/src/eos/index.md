@@ -138,6 +138,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.co2_brine_phase_equilibrium`](./co2_brine_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `CO2BrinePhaseEquilibrium` |
 | [`eos.co2_phase`](./co2_phase.md) | `newton_density_solve` | Span, R.; Wagner, W. (1996) |
 | [`eos.component_solubility_in_co2_ppm`](./component_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm` |
+| [`eos.coutinho_wax_fugacity`](./coutinho_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentCoutinhoWax` |
 | [`eos.critical_point`](./critical_point.md) | `heidemann_khalil_critical` | Heidemann, R. A.; Khalil, A. M. (1980) |
 | [`eos.csp_phase`](./csp_phase.md) | `reference_temperature_fixed_point` | NeqSim master `PhaseCSPsrkEos` |
 | [`eos.desmukh_mather_phase`](./desmukh_mather_phase.md) | `direct composition` | NeqSim master `PhaseDesmukhMather` |
@@ -280,3 +281,5 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.water_phase`](./water_phase.md) | `direct composition` | Wagner, W.; Kretzschmar, H.-J. (2008); IAPWS (2007) |
 | [`eos.wilke_viscosity`](./wilke_viscosity.md) | `direct composition` | Wilke, C. R. (1950); Chung et al. (1988) |
 | [`eos.wilson_activity_coefficients`](./wilson_activity_coefficients.md) | `direct composition` | Coutinho et al. (1995) |
+| [`eos.wilson_wax_fugacity`](./wilson_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentWaxWilson` |
+| [`eos.won_wax_fugacity`](./won_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentWonWax` |

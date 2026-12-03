@@ -116,6 +116,7 @@ from azoth.core.result import (
     CostBomRow,
     CostEstimationResult,
     CostEstimationResultRow,
+    CoutinhoWaxFugacityResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
     CspPhaseResult,
@@ -650,6 +651,8 @@ from azoth.core.result import (
     WilkeLeeDiffusivityResult,
     WilkeViscosityResult,
     WilsonActivityCoefficientsResult,
+    WilsonWaxFugacityResult,
+    WonWaxFugacityResult,
     ZoneRatingResult,
     ZoneRatingRow,
 )
@@ -770,6 +773,7 @@ __all__ = [
     "corresponding_states_diffusivity",
     "cost_estimation",
     "costald_molar_volume",
+    "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
     "crane_k_factors",
     "critical_point",
@@ -1171,6 +1175,8 @@ __all__ = [
     "wilke_lee_diffusivity",
     "wilke_viscosity",
     "wilson_activity_coefficients",
+    "wilson_wax_fugacity",
+    "won_wax_fugacity",
     "zone_rating",
 ]
 
@@ -2630,6 +2636,23 @@ def costald_molar_volume(omega: float, Tc: Q, Vc: Q, M: Q, rho_normal: Q, T: Q) 
     )
     return CostaldMolarVolumeResult(
         v=from_si(result.v.magnitude_si, result.v.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def coutinho_wax_fugacity(components: list[str], x: list[float], T: Q, P: Q, eos: str='srk') -> CoutinhoWaxFugacityResult:
+    """``eos.coutinho_wax_fugacity``, computed in Rust."""
+    spec = _models_gen.model("eos.coutinho_wax_fugacity")
+    result = _core.coutinho_wax_fugacity(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        eos,
+    )
+    return CoutinhoWaxFugacityResult(
+        fugacity_coefficient=tuple(result.fugacity_coefficient),
+        activity_coefficient=tuple(result.activity_coefficient),
         warnings=_warnings(result.warnings),
     )
 
@@ -6549,7 +6572,7 @@ def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashR
     )
 
 
-def tp_multiflash_wax(components: list[str], T: Q, P: Q, z: list[float], eos: str='srk') -> TpMultiflashWaxResult:
+def tp_multiflash_wax(components: list[str], T: Q, P: Q, z: list[float], eos: str='srk', wax_model: str='pedersen') -> TpMultiflashWaxResult:
     """``eos.tp_multiflash_wax``, computed in Rust."""
     spec = _models_gen.model("eos.tp_multiflash_wax")
     result = _core.tp_multiflash_wax(
@@ -6558,6 +6581,7 @@ def tp_multiflash_wax(components: list[str], T: Q, P: Q, z: list[float], eos: st
         input_to_si(spec, "P", P),
         list(z),
         eos,
+        wax_model,
     )
     return TpMultiflashWaxResult(
         wax_fraction=result.wax_fraction,
@@ -7418,6 +7442,40 @@ def wilson_activity_coefficients(mixture: Mixture, T: Q, x: Sequence[float]) -> 
     return WilsonActivityCoefficientsResult(
         ln_gamma=tuple(result.ln_gamma),
         gamma=tuple(result.gamma),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wilson_wax_fugacity(components: list[str], x: list[float], T: Q, P: Q, eos: str='srk') -> WilsonWaxFugacityResult:
+    """``eos.wilson_wax_fugacity``, computed in Rust."""
+    spec = _models_gen.model("eos.wilson_wax_fugacity")
+    result = _core.wilson_wax_fugacity(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        eos,
+    )
+    return WilsonWaxFugacityResult(
+        fugacity_coefficient=tuple(result.fugacity_coefficient),
+        activity_coefficient=tuple(result.activity_coefficient),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def won_wax_fugacity(components: list[str], x: list[float], T: Q, P: Q, eos: str='srk') -> WonWaxFugacityResult:
+    """``eos.won_wax_fugacity``, computed in Rust."""
+    spec = _models_gen.model("eos.won_wax_fugacity")
+    result = _core.won_wax_fugacity(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        eos,
+    )
+    return WonWaxFugacityResult(
+        fugacity_coefficient=tuple(result.fugacity_coefficient),
+        activity_coefficient=tuple(result.activity_coefficient),
         warnings=_warnings(result.warnings),
     )
 

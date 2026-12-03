@@ -73,6 +73,7 @@
 //!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/corresponding_states_diffusivity.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
+//!   - specs/models/eos/coutinho_wax_fugacity.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
@@ -295,6 +296,8 @@
 //!   - specs/calcs/eos/wilke_lee_diffusivity.toml
 //!   - specs/models/eos/wilke_viscosity.toml
 //!   - specs/models/eos/wilson_activity_coefficients.toml
+//!   - specs/models/eos/wilson_wax_fugacity.toml
+//!   - specs/models/eos/won_wax_fugacity.toml
 //!   - specs/calcs/hydraulics/choked_flow_area.toml
 //!   - specs/calcs/hydraulics/control_valve_cv.toml
 //!   - specs/calcs/hydraulics/crane_k_factors.toml
@@ -1381,6 +1384,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.costald_molar_volume", "M", "molar_mass"),
     ("eos.costald_molar_volume", "rho_normal", "mass_density"),
     ("eos.costald_molar_volume", "T", "thermodynamic_temperature"),
+    (
+        "eos.coutinho_wax_fugacity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.coutinho_wax_fugacity", "P", "pressure"),
+    ("eos.coutinho_wax_fugacity", "x", "dimensionless"),
     (
         "eos.cpa_water_caloric_alpha",
         "temperature",
@@ -3293,6 +3303,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.wilson_activity_coefficients", "x", "dimensionless"),
+    ("eos.wilson_wax_fugacity", "T", "thermodynamic_temperature"),
+    ("eos.wilson_wax_fugacity", "P", "pressure"),
+    ("eos.wilson_wax_fugacity", "x", "dimensionless"),
+    ("eos.won_wax_fugacity", "T", "thermodynamic_temperature"),
+    ("eos.won_wax_fugacity", "P", "pressure"),
+    ("eos.won_wax_fugacity", "x", "dimensionless"),
     ("hydraulics.choked_flow_area", "m_dot", "mass_rate"),
     ("hydraulics.choked_flow_area", "P0", "pressure"),
     ("hydraulics.choked_flow_area", "rho0", "mass_density"),

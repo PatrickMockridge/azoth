@@ -1108,8 +1108,8 @@ pub struct TpMultiflashWaxResult {
     pub iterations: u32,
     /// The norm of the last fraction correction.
     pub residual: f64,
-    /// Whether the residual met the tolerance. **False means the two-phase answer was
-    /// returned**, so this is the flag that says which of the two was solved.
+    /// Whether the residual met the tolerance. **Not which answer was returned**: the
+    /// three-phase state is reported whenever the wax survived above the floor.
     pub converged: bool,
     /// Caveats.
     pub warnings: Vec<Warning>,
@@ -8417,6 +8417,69 @@ impl CalcResult for ElectrolytePhaseBoundaryPressureResult {
         "max_absolute_reaction_log_residual",
         "warnings",
     ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.won_wax_fugacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WonWaxFugacityResult {
+    /// Each component's solid fugacity coefficient, `1e30` for a non-former.
+    pub fugacity_coefficient: Vec<f64>,
+    /// Each former's activity coefficient, and one for a non-former.
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WonWaxFugacityResult {
+    const CALC_ID: &'static str = "eos.won_wax_fugacity";
+    const FIELDS: &'static [&'static str] =
+        &["fugacity_coefficient", "activity_coefficient", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.wilson_wax_fugacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WilsonWaxFugacityResult {
+    /// Each component's solid fugacity coefficient, `1e30` for a non-former.
+    pub fugacity_coefficient: Vec<f64>,
+    /// Each former's activity coefficient, and one for a non-former.
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WilsonWaxFugacityResult {
+    const CALC_ID: &'static str = "eos.wilson_wax_fugacity";
+    const FIELDS: &'static [&'static str] =
+        &["fugacity_coefficient", "activity_coefficient", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.coutinho_wax_fugacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoutinhoWaxFugacityResult {
+    /// Each component's solid fugacity coefficient, `1e50` for a non-former.
+    pub fugacity_coefficient: Vec<f64>,
+    /// Each former's activity coefficient, and one for a non-former.
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CoutinhoWaxFugacityResult {
+    const CALC_ID: &'static str = "eos.coutinho_wax_fugacity";
+    const FIELDS: &'static [&'static str] =
+        &["fugacity_coefficient", "activity_coefficient", "warnings"];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

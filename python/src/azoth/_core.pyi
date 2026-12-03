@@ -3457,6 +3457,12 @@ class CostaldMolarVolumeResult:
     warnings: list[Warning]
 
 @final
+class CoutinhoWaxFugacityResult:
+    fugacity_coefficient: list[float]
+    activity_coefficient: list[float]
+    warnings: list[Warning]
+
+@final
 class CpaWaterCaloricAlphaResult:
     alpha: float
     warnings: list[Warning]
@@ -5402,6 +5408,18 @@ class WilkeViscosityResult:
 class WilsonActivityCoefficientsResult:
     ln_gamma: list[float]
     gamma: list[float]
+    warnings: list[Warning]
+
+@final
+class WilsonWaxFugacityResult:
+    fugacity_coefficient: list[float]
+    activity_coefficient: list[float]
+    warnings: list[Warning]
+
+@final
+class WonWaxFugacityResult:
+    fugacity_coefficient: list[float]
+    activity_coefficient: list[float]
     warnings: list[Warning]
 
 @final
@@ -8936,6 +8954,13 @@ def costald_molar_volume(
     rho_normal: float,
     T: float,
 ) -> CostaldMolarVolumeResult: ...
+def coutinho_wax_fugacity(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    eos: str,
+) -> CoutinhoWaxFugacityResult: ...
 def cpa_water_caloric_alpha(
     temperature: float,
     critical_temperature: float,
@@ -10489,6 +10514,7 @@ def tp_multiflash_wax(
     P: float,
     z: list[float],
     eos: str | None = None,
+    wax_model: str | None = None,
 ) -> TpMultiflashWaxResult: ...
 def tp_solid_flash(
     components: list[str],
@@ -10844,6 +10870,20 @@ def wilson_activity_coefficients(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> WilsonActivityCoefficientsResult: ...
+def wilson_wax_fugacity(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    eos: str,
+) -> WilsonWaxFugacityResult: ...
+def won_wax_fugacity(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    eos: str,
+) -> WonWaxFugacityResult: ...
 def choked_flow_area(m_dot: float, P0: float, rho0: float, k: float) -> ChokedFlowAreaResult: ...
 def control_valve_cv(Cv: float, dP: float, SG: float) -> ControlValveCvResult: ...
 def crane_k_factors(fittings: list[str], f_t: float) -> KFactorsResult: ...

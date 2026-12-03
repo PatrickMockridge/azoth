@@ -49,6 +49,7 @@ impl Probe<'_> {
             kelvins(temperature),
             pascals(self.pressure),
             self.z,
+            "pedersen",
         )?;
         if !result.converged
             || result.phase_count < 3

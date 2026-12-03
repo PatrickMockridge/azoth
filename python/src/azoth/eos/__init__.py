@@ -114,6 +114,7 @@ from azoth.core.result import (
     CoolingWaterTransportResult,
     CorrespondingStatesDiffusivityResult,
     CostaldMolarVolumeResult,
+    CoutinhoWaxFugacityResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
     CspPhaseResult,
@@ -336,6 +337,8 @@ from azoth.core.result import (
     WilkeLeeDiffusivityResult,
     WilkeViscosityResult,
     WilsonActivityCoefficientsResult,
+    WilsonWaxFugacityResult,
+    WonWaxFugacityResult,
 )
 from azoth.core.units import Q, from_si
 from azoth.eos.components import (
@@ -404,6 +407,7 @@ __all__ = [
     "component_solubility_in_co2_ppm",
     "cooling_water_transport",
     "corresponding_states_diffusivity",
+    "coutinho_wax_fugacity",
     "costald_molar_volume",
     "cpa_water_caloric_alpha",
     "critical_point",
@@ -573,6 +577,8 @@ __all__ = [
     "wilke_lee_diffusivity",
     "wilke_viscosity",
     "wilson_activity_coefficients",
+    "wilson_wax_fugacity",
+    "won_wax_fugacity",
 ]
 
 _PR_KAPPA = "eos.pr_kappa"
@@ -3746,32 +3752,107 @@ def wax_solid_fugacity(
 
 
 def tp_multiflash_wax(
-    components: list[str], T: Q, P: Q, z: list[float], eos: str = "srk"
+    components: list[str],
+    T: Q,
+    P: Q,
+    z: list[float],
+    eos: str = "srk",
+    wax_model: str = "pedersen",
 ) -> TpMultiflashWaxResult:
     """The fraction of a feed that is wax at a temperature and pressure.
 
-    NeqSim's ``TPmultiflashWAX``, and :func:`tp_multiflash` with one more phase in the set:
-    the wax solid's fugacity coefficient comes from :func:`wax_solid_fugacity` and depends on
-    the state alone, so where a cubic phase's coefficients are rebuilt at every trial the
-    solid's are one vector throughout. A substance that is not a wax former is excluded by
-    NeqSim's ``1e50`` marker rather than by leaving it out of the phase.
+    NeqSim's ``TPmultiflashWAX``, and :func:`tp_multiflash` with one more phase in the set.
+    **The wax phase's coefficient is the selected model's**: Pedersen's comes from
+    :func:`wax_solid_fugacity` and depends on the state alone, so it is one vector through the
+    solve; ``won``, ``wilson`` and ``coutinho`` add an activity coefficient over the phase's
+    former composition and are rebuilt at every trial. A substance that is not a wax former is
+    excluded by its model's marker rather than by leaving it out of the phase.
 
-    ``converged`` is False where the wax does not survive and the answer is the two-phase
-    flash's - which is the same state at those temperatures, and the flag says which of the
-    two was solved.
+    The three-phase state is returned whenever the wax survives above the floor, converged or
+    not - ``phase_count`` says which of the two answers was solved, and ``converged`` only
+    reports whether the fraction solve met its tolerance.
 
     ``components`` names the substances because the wax flag and the melt data are the
     databank's own columns. ``eos`` is the cubic the fluid runs, and it is also the one each
-    wax former's reference liquid is built from.
+    wax former's reference liquid is built from. ``wax_model`` is one of ``pedersen``, ``won``,
+    ``wilson`` and ``coutinho``; absent is ``pedersen``.
 
     Raises:
-        InvalidInputError: if a wax former carries no melt data.
+        InvalidInputError: if a wax former carries no melt data, or ``wax_model`` is not one
+            of the four names.
         OutOfRangeError: if ``T`` or ``P`` is not positive.
 
     See :func:`azoth.eos.reference.tp_multiflash_wax`.
     """
     return resolve("eos.tp_multiflash_wax")(  # type: ignore[no-any-return]
-        components=components, T=T, P=P, z=z, eos=eos
+        components=components, T=T, P=P, z=z, eos=eos, wax_model=wax_model
+    )
+
+
+def won_wax_fugacity(
+    components: list[str], x: list[float], T: Q, P: Q, eos: str = "srk"
+) -> WonWaxFugacityResult:
+    """The Won model's solid fugacity coefficients at a wax phase state.
+
+    NeqSim's ``ComponentWonWax.fugcoef2``: the solid coefficient times the Won
+    solubility-parameter activity coefficient, which reads the wax phase's former composition.
+    A substance that is not a wax former takes ``1e30`` and an activity coefficient of one.
+
+    ``components`` names the substances because the wax flag and the melt data are the
+    databank's own columns; ``x`` is the wax phase's mole fractions, normalised over the
+    formers internally; ``eos`` is the host fluid's cubic and the reference liquid's.
+
+    Raises:
+        InvalidInputError: if ``x`` is not a former composition, a former carries no molar
+            mass or fusion data, or the cubic is not PR or SRK.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.won_wax_fugacity`.
+    """
+    return resolve("eos.won_wax_fugacity")(  # type: ignore[no-any-return]
+        components=components, x=x, T=T, P=P, eos=eos
+    )
+
+
+def wilson_wax_fugacity(
+    components: list[str], x: list[float], T: Q, P: Q, eos: str = "srk"
+) -> WilsonWaxFugacityResult:
+    """The Wilson model's solid fugacity coefficients at a wax phase state.
+
+    NeqSim's ``ComponentWaxWilson.fugcoef2``: the solid coefficient times Wilson's
+    local-composition activity coefficient, whose cross interaction energy is the shorter
+    chain's own. A non-former takes ``1e30`` and an activity coefficient of one.
+
+    Raises:
+        InvalidInputError: if ``x`` is not a former composition, a former carries no molar
+            mass or fusion data, or the cubic is not PR or SRK.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.wilson_wax_fugacity`.
+    """
+    return resolve("eos.wilson_wax_fugacity")(  # type: ignore[no-any-return]
+        components=components, x=x, T=T, P=P, eos=eos
+    )
+
+
+def coutinho_wax_fugacity(
+    components: list[str], x: list[float], T: Q, P: Q, eos: str = "srk"
+) -> CoutinhoWaxFugacityResult:
+    """The Coutinho model's solid fugacity coefficients at a wax phase state.
+
+    NeqSim's ``ComponentCoutinhoWax.fugcoef2``: the solid coefficient times the
+    predictive-UNIQUAC activity coefficient. The card's fusion data are read where positive
+    and the Pedersen correlations otherwise; a non-former takes ``1e50`` and one.
+
+    Raises:
+        InvalidInputError: if ``x`` is not a former composition, a former carries no molar
+            mass, a correlation is not finite or positive, or the cubic is not PR or SRK.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.coutinho_wax_fugacity`.
+    """
+    return resolve("eos.coutinho_wax_fugacity")(  # type: ignore[no-any-return]
+        components=components, x=x, T=T, P=P, eos=eos
     )
 
 

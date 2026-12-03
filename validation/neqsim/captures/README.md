@@ -3770,3 +3770,20 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxModelProbe \
   > captures/wax_model_probe.tsv
 ```
+
+**`WaxStabilityProbe` is the model phases' seed.** `TPmultiflashWAX.stabilityAnalysis` runs
+before the flash and tests each candidate - the heaviest and lightest hydrocarbons and every
+non-hydrocarbon - with a tangent-plane iteration; the first whose distance is below `-1e-8`
+seeds the wax phase with that composition and the candidate's own feed fraction. The probe
+replicates it outside the class: `d_i` from the feed's phase 0, each trial's iteration count,
+distance and composition, and what the flash does with the seed. On the named feed at 230 K
+under Coutinho the nC20 candidate is stable (`tm = 0.8827`) and the nC14 candidate is not
+(`tm = -3.829`), so the seed is the second; at 250 K under Wilson the same candidate's
+`tm = -0.0067`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar WaxStabilityProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxStabilityProbe \
+  > captures/wax_stability_probe.tsv
+```

@@ -1884,6 +1884,22 @@ class CostaldMolarVolumeResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class CoutinhoWaxFugacityResult(_HasWarnings):
+    """Result of ``eos.coutinho_wax_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.coutinho_wax_fugacity"
+
+    #: each component's solid fugacity coefficient, `1e50` for a non-former.
+    fugacity_coefficient: tuple[float, ...]
+
+    #: each former's activity coefficient, `exp` of the class's `calcLnGammaUNIQUAC`, and one for a non-former.
+    activity_coefficient: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class CpaWaterCaloricAlphaResult(_HasWarnings):
     """Result of ``eos.cpa_water_caloric_alpha``."""
 
@@ -7278,6 +7294,38 @@ class WilsonActivityCoefficientsResult(_HasWarnings):
 
     #: the activity coefficient of each component
     gamma: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WilsonWaxFugacityResult(_HasWarnings):
+    """Result of ``eos.wilson_wax_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.wilson_wax_fugacity"
+
+    #: each component's solid fugacity coefficient, `1e30` for a non-former.
+    fugacity_coefficient: tuple[float, ...]
+
+    #: each former's activity coefficient, and one for a non-former.
+    activity_coefficient: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WonWaxFugacityResult(_HasWarnings):
+    """Result of ``eos.won_wax_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.won_wax_fugacity"
+
+    #: each component's solid fugacity coefficient, `1e30` for a non-former.
+    fugacity_coefficient: tuple[float, ...]
+
+    #: each former's activity coefficient, and one for a non-former.
+    activity_coefficient: tuple[float, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

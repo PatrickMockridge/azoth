@@ -21,7 +21,7 @@ not an equation, and both implementations read it from here.
 | Scheme | `multiphase_fraction_newton` |
 | Convergence | `absolute` |
 | Tolerance | `1e-12` |
-| Max iterations | `50` |
+| Max iterations | `200` |
 | Initialisation | `two_phase_flash_plus_wax` |
 
 ## Inputs
@@ -33,6 +33,7 @@ not an equation, and both implementations read it from here.
 | `P` | Pa | absolute pressure |
 | `z` | dimensionless | overall mole fractions. Checked rather than renormalised. |
 | `eos` | pr / srk | *Optional.* the cubic the fluid runs, which is also the one each wax former's reference liquid is built from |
+| `wax_model` | pedersen / won / wilson / coutinho | *Optional.* which of the wax phase's four component models runs. Absent is `pedersen`, the class's default. |
 
 
 ## Outputs
@@ -45,7 +46,7 @@ not an equation, and both implementations read it from here.
 | `x` | dimensionless | the composition of each phase, each row summing to one |
 | `iterations` | dimensionless | fraction-solve steps taken |
 | `residual` | dimensionless | the norm of the last fraction correction |
-| `converged` | dimensionless | whether the residual met the tolerance. **False means the two-phase answer was returned**, so this is the flag that says which of the two was solved. |
+| `converged` | dimensionless | whether the residual met the tolerance. **It is not which answer was returned**: the three-phase state is reported whenever the wax survived above the floor, and `phase_count` says which of the two was solved. |
 
 | Bound | On violation | Why |
 |---|---|---|
@@ -54,10 +55,10 @@ not an equation, and both implementations read it from here.
 
 ## Assumptions
 
-- **the wax phase's fugacity coefficient is `eos.wax_solid_fugacity`'s**, and it depends on the state and the component and *not* on the phase's composition - the mole fraction cancels out of `SolidFug/(P x)` - so where a cubic phase's are rebuilt every trial, the solid's are one vector.
+- **the wax phase's coefficient is the selected model's.** Pedersen's is `eos.wax_solid_fugacity`'s and depends on the state and the component alone - the mole fraction cancels out of `SolidFug/(P x)`, so it is one vector throughout; Won, Wilson and Coutinho add an activity coefficient over the phase's former composition and are rebuilt each trial.
 - **a substance that is not a wax former is excluded by a number**: NeqSim's `ComponentWax.fugcoef` returns `1e50` for one, and `x_i = z_i/(E_i phi_i)` is then zero to any precision the answer is read at. That is why the phase can be in the set at all rather than the set being assembled per state.
 - **the run is `eos.tp_multiflash`'s, with one more phase in the set.** The two-phase flash seeds it, the fraction Newton solves it, and the same merge drops what does not survive - so this model adds a phase and reuses the solve rather than restating it.
-- **the wax phase is kept only when the solve converges with it above the phase floor.** Where no wax forms the three-phase set does not converge - measured, `1.6e1` at 290 K and `8.7e-1` at 275 K - and the answer is the two-phase flash's, which is the same state, to `1e-15` at both.
+- **the wax phase is kept when the solve leaves it above the phase floor**, converged or not; where no wax forms the wax is driven to the floor and the answer is the two-phase flash's, which is the same state to `1e-15`. **The cap is 200 because a model whose coefficients read the phase's own composition converges more slowly**: Wilson's reaches its tolerance at 103 iterations where Pedersen's converges in 21.
 - **`nc15` and `nc17`-`nc24` carry a placeholder melt** - `6000` J/mol at `273.0` K - where `n-hexane` carries its measured `13080` J/mol at `177.83` K. A fluid of the higher alkanes should precipitate far above 265 K and this one does not, and that is the table rather than the model.
 - the phases are reported in the solve's own order with the wax **last** when it is there, and no other order is promised. `wax_fraction` is the answer the phase's index would otherwise have to be read for.
 - an inhibitor, a pour-point depressant and an energy balance are not modelled, as for the rest of this family.
@@ -72,11 +73,14 @@ not an equation, and both implementations read it from here.
 | `the_names_feed_at_265_k` | components = ['methane', 'n-heptane', 'nc14', 'nc20'], eos = srk, T = 265.0, P = 500000.0, z = [0.7, 0.1, 0.1, 0.1] | wax_fraction = 0.0690433780142373, phase_count = 3 |
 | `the_names_feed_at_255_k` | components = ['methane', 'n-heptane', 'nc14', 'nc20'], eos = srk, T = 255.0, P = 500000.0, z = [0.7, 0.1, 0.1, 0.1] | wax_fraction = 0.131014429499445, phase_count = 3 |
 | `the_names_feed_at_245_k` | components = ['methane', 'n-heptane', 'nc14', 'nc20'], eos = srk, T = 245.0, P = 500000.0, z = [0.7, 0.1, 0.1, 0.1] | wax_fraction = 0.153204549426707, phase_count = 3 |
+| `the_names_feed_under_the_won_model` | components = ['methane', 'n-heptane', 'nc14', 'nc20'], eos = srk, wax_model = won, T = 265.0, P = 500000.0, z = [0.7, 0.1, 0.1, 0.1] | wax_fraction = 0.06195029483308109, phase_count = 3 |
+| `the_names_feed_under_the_wilson_model` | components = ['methane', 'n-heptane', 'nc14', 'nc20'], eos = srk, wax_model = wilson, T = 250.0, P = 500000.0, z = [0.7, 0.1, 0.1, 0.1] | wax_fraction = 0.09554760379555187, phase_count = 3 |
+| `the_names_feed_under_the_coutinho_model` | components = ['methane', 'n-heptane', 'nc14', 'nc20'], eos = srk, wax_model = coutinho, T = 230.0, P = 500000.0, z = [0.7, 0.1, 0.1, 0.1] | wax_fraction = 0.0949929194478849, phase_count = 3 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 5 declared, every one run
+- Tests: 8 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`

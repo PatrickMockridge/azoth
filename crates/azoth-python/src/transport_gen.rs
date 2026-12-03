@@ -4517,6 +4517,47 @@ impl From<&azoth_eos::results::CostaldMolarVolumeResult> for PyCostaldMolarVolum
         }
     }
 }
+/// Result of `eos.coutinho_wax_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CoutinhoWaxFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCoutinhoWaxFugacityResult {
+    /// each component's solid fugacity coefficient, `1e50` for a non-former.
+    #[pyo3(get)]
+    pub fugacity_coefficient: Vec<f64>,
+    /// each former's activity coefficient, `exp` of the class's `calcLnGammaUNIQUAC`, and one for a non-former.
+    #[pyo3(get)]
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCoutinhoWaxFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CoutinhoWaxFugacityResult(fugacity_coefficient={:?}, activity_coefficient={:?}, {} warning(s))",
+            self.fugacity_coefficient,
+            self.activity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CoutinhoWaxFugacityResult> for PyCoutinhoWaxFugacityResult {
+    fn from(r: &azoth_eos::results::CoutinhoWaxFugacityResult) -> Self {
+        Self {
+            fugacity_coefficient: r.fugacity_coefficient.clone(),
+            activity_coefficient: r.activity_coefficient.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.cpa_water_caloric_alpha`, transported.
 #[pyclass(
     frozen,
@@ -18162,6 +18203,88 @@ impl From<&azoth_eos::results::WilsonActivityCoefficientsResult>
         Self {
             ln_gamma: r.ln_gamma.clone(),
             gamma: r.gamma.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.wilson_wax_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WilsonWaxFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWilsonWaxFugacityResult {
+    /// each component's solid fugacity coefficient, `1e30` for a non-former.
+    #[pyo3(get)]
+    pub fugacity_coefficient: Vec<f64>,
+    /// each former's activity coefficient, and one for a non-former.
+    #[pyo3(get)]
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWilsonWaxFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WilsonWaxFugacityResult(fugacity_coefficient={:?}, activity_coefficient={:?}, {} warning(s))",
+            self.fugacity_coefficient,
+            self.activity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WilsonWaxFugacityResult> for PyWilsonWaxFugacityResult {
+    fn from(r: &azoth_eos::results::WilsonWaxFugacityResult) -> Self {
+        Self {
+            fugacity_coefficient: r.fugacity_coefficient.clone(),
+            activity_coefficient: r.activity_coefficient.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.won_wax_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WonWaxFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWonWaxFugacityResult {
+    /// each component's solid fugacity coefficient, `1e30` for a non-former.
+    #[pyo3(get)]
+    pub fugacity_coefficient: Vec<f64>,
+    /// each former's activity coefficient, and one for a non-former.
+    #[pyo3(get)]
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWonWaxFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WonWaxFugacityResult(fugacity_coefficient={:?}, activity_coefficient={:?}, {} warning(s))",
+            self.fugacity_coefficient,
+            self.activity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WonWaxFugacityResult> for PyWonWaxFugacityResult {
+    fn from(r: &azoth_eos::results::WonWaxFugacityResult) -> Self {
+        Self {
+            fugacity_coefficient: r.fugacity_coefficient.clone(),
+            activity_coefficient: r.activity_coefficient.clone(),
             warnings: transport(&r.warnings),
         }
     }

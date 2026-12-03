@@ -91,6 +91,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCoolingWaterTransportResult>()?;
     m.add_class::<crate::transport_gen::PyCorrespondingStatesDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyCostaldMolarVolumeResult>()?;
+    m.add_class::<crate::transport_gen::PyCoutinhoWaxFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyCpaWaterCaloricAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
     m.add_class::<crate::transport_gen::PyCspPhaseResult>()?;
@@ -313,6 +314,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyWilkeLeeDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyWilkeViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyWilsonActivityCoefficientsResult>()?;
+    m.add_class::<crate::transport_gen::PyWilsonWaxFugacityResult>()?;
+    m.add_class::<crate::transport_gen::PyWonWaxFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyChokedFlowAreaResult>()?;
     m.add_class::<crate::transport_gen::PyControlValveCvResult>()?;
     m.add_class::<crate::transport_gen::PyKFactorsResult>()?;
@@ -859,6 +862,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::costald_molar_volume,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::coutinho_wax_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::cpa_water_caloric_alpha,
         m
@@ -1399,6 +1403,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::wilson_activity_coefficients,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::wilson_wax_fugacity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::won_wax_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::choked_flow_area, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::control_valve_cv, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::crane_k_factors, m)?)?;

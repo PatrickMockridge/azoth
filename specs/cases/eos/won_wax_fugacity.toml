@@ -1,0 +1,18 @@
+model = "eos.won_wax_fugacity"
+
+# The rows are `validation/neqsim/captures/wax_row_probe.tsv`'s named feed under
+# Won, every former's coefficient and activity coefficient beside the phase's composition.
+
+[[cases]]
+id = "the_named_feed_at_265_k"
+tolerance = 1.0e-12
+source = "The named feed at 265.0 K under Won: methane 70, n-heptane 10, nC14 10 and nC20 10 at 5 bara, with the wax phase's own composition. The non-former takes the model's marker and an activity coefficient of one."
+[cases.inputs]
+components = ["methane", "n-heptane", "nC14", "nC20"]
+eos = "srk"
+T = 265.0
+P = 500000.0
+x = [9.860580501215178e-31, 0.009025078222863456, 0.6534661950177829, 0.33750872675935367]
+[cases.expected]
+fugacity_coefficient = [1e+30, 0.08425320559809177, 4.720995633064315e-08, 2.9313221848754825e-11]
+activity_coefficient = [1.0, 1.4664803855060262, 1.011798426775429, 1.0363947065002852]

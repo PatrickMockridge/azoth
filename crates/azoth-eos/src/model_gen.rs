@@ -26,6 +26,7 @@
 //!   - specs/models/eos/co2_brine_phase_equilibrium.toml
 //!   - specs/models/eos/co2_phase.toml
 //!   - specs/models/eos/component_solubility_in_co2_ppm.toml
+//!   - specs/models/eos/coutinho_wax_fugacity.toml
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
 //!   - specs/models/eos/desmukh_mather_phase.toml
@@ -168,6 +169,8 @@
 //!   - specs/models/eos/water_phase.toml
 //!   - specs/models/eos/wilke_viscosity.toml
 //!   - specs/models/eos/wilson_activity_coefficients.toml
+//!   - specs/models/eos/wilson_wax_fugacity.toml
+//!   - specs/models/eos/won_wax_fugacity.toml
 //!
 //! Regenerate with `python tools/gen_models.py`; CI runs `--check` and fails
 //! on any difference.
@@ -5328,6 +5331,95 @@ pub static COMPONENT_SOLUBILITY_IN_CO2_PPM_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: COMPONENT_SOLUBILITY_IN_CO2_PPM_CHECKS,
     cases: COMPONENT_SOLUBILITY_IN_CO2_PPM_CASES,
+};
+
+static COUTINHO_WAX_FUGACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure",
+        },
+    },
+];
+
+static COUTINHO_WAX_FUGACITY_CASES: &[TestCase] = &[TestCase {
+    id: "the_named_feed_at_230_k",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[("T", 230.0), ("P", 500000.0)],
+    flags: &[],
+    lists: &[("components", &["methane", "n-heptane", "nC14", "nC20"])],
+    strings: &[("eos", "srk")],
+    vectors: &[(
+        "x",
+        &[
+            9.790290242295188e-51,
+            0.0008269288577832853,
+            0.9991730711422167,
+            4.72250289338948e-28,
+        ],
+    )],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[
+        (
+            "fugacity_coefficient",
+            &[
+                1e+50,
+                0.07078213723289652,
+                1.85972565638453e-11,
+                21419330092572.105,
+            ],
+        ),
+        (
+            "activity_coefficient",
+            &[
+                1.0,
+                68.59728701133193,
+                1.000000734143574,
+                1.0543966765432961e+27,
+            ],
+        ),
+    ],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `eos.coutinho_wax_fugacity`.
+pub static COUTINHO_WAX_FUGACITY_SPEC: ModelSpec = ModelSpec {
+    id: "eos.coutinho_wax_fugacity",
+    kind: "direct",
+    algorithm: None,
+    checks: COUTINHO_WAX_FUGACITY_CHECKS,
+    cases: COUTINHO_WAX_FUGACITY_CASES,
 };
 
 static CRITICAL_POINT_CHECKS: &[SpecCheck] = &[
@@ -31540,13 +31632,70 @@ static TP_MULTIFLASH_WAX_CASES: &[TestCase] = &[
         records: &[],
         expected_records: &[],
     },
+    TestCase {
+        id: "the_names_feed_under_the_won_model",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 265.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+        strings: &[("eos", "srk"), ("wax_model", "won")],
+        vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[("wax_fraction", 0.06195029483308109), ("phase_count", 3.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_names_feed_under_the_wilson_model",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 250.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+        strings: &[("eos", "srk"), ("wax_model", "wilson")],
+        vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[("wax_fraction", 0.09554760379555187), ("phase_count", 3.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_names_feed_under_the_coutinho_model",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 230.0), ("P", 500000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "nc14", "nc20"])],
+        strings: &[("eos", "srk"), ("wax_model", "coutinho")],
+        vectors: &[("z", &[0.7, 0.1, 0.1, 0.1])],
+        matrices: &[],
+        expected: &[("wax_fraction", 0.0949929194478849), ("phase_count", 3.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
 ];
 
 static TP_MULTIFLASH_WAX_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
     scheme: "multiphase_fraction_newton",
     convergence: "absolute",
     tolerance: 1e-12,
-    max_iterations: 50,
+    max_iterations: 200,
     bracket: None,
     initialisation: Some("two_phase_flash_plus_wax"),
     initial_temperature: None,
@@ -35493,6 +35642,184 @@ pub static WILSON_ACTIVITY_COEFFICIENTS_SPEC: ModelSpec = ModelSpec {
     cases: WILSON_ACTIVITY_COEFFICIENTS_CASES,
 };
 
+static WILSON_WAX_FUGACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure",
+        },
+    },
+];
+
+static WILSON_WAX_FUGACITY_CASES: &[TestCase] = &[TestCase {
+    id: "the_named_feed_at_250_k",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[("T", 250.0), ("P", 500000.0)],
+    flags: &[],
+    lists: &[("components", &["methane", "n-heptane", "nC14", "nC20"])],
+    strings: &[("eos", "srk")],
+    vectors: &[(
+        "x",
+        &[
+            9.836938579233608e-31,
+            0.009667199228591288,
+            0.7927857048975617,
+            0.19754709587384697,
+        ],
+    )],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[
+        (
+            "fugacity_coefficient",
+            &[
+                1e+30,
+                0.03174229089830629,
+                2.535931991642299e-09,
+                3.5457538533005336e-12,
+            ],
+        ),
+        (
+            "activity_coefficient",
+            &[
+                1.0,
+                2.6920466866941073,
+                1.2206571071018428,
+                2.2514775486234715,
+            ],
+        ),
+    ],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `eos.wilson_wax_fugacity`.
+pub static WILSON_WAX_FUGACITY_SPEC: ModelSpec = ModelSpec {
+    id: "eos.wilson_wax_fugacity",
+    kind: "direct",
+    algorithm: None,
+    checks: WILSON_WAX_FUGACITY_CHECKS,
+    cases: WILSON_WAX_FUGACITY_CASES,
+};
+
+static WON_WAX_FUGACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure",
+        },
+    },
+];
+
+static WON_WAX_FUGACITY_CASES: &[TestCase] = &[TestCase {
+    id: "the_named_feed_at_265_k",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-12,
+    numbers: &[("T", 265.0), ("P", 500000.0)],
+    flags: &[],
+    lists: &[("components", &["methane", "n-heptane", "nC14", "nC20"])],
+    strings: &[("eos", "srk")],
+    vectors: &[(
+        "x",
+        &[
+            9.860580501215178e-31,
+            0.009025078222863456,
+            0.6534661950177829,
+            0.33750872675935367,
+        ],
+    )],
+    matrices: &[],
+    expected: &[],
+    expected_vectors: &[
+        (
+            "fugacity_coefficient",
+            &[
+                1e+30,
+                0.08425320559809177,
+                4.720995633064315e-08,
+                2.9313221848754825e-11,
+            ],
+        ),
+        (
+            "activity_coefficient",
+            &[
+                1.0,
+                1.4664803855060262,
+                1.011798426775429,
+                1.0363947065002852,
+            ],
+        ),
+    ],
+    expected_strings: &[],
+    records: &[],
+    expected_records: &[],
+}];
+
+/// Registry entry for `eos.won_wax_fugacity`.
+pub static WON_WAX_FUGACITY_SPEC: ModelSpec = ModelSpec {
+    id: "eos.won_wax_fugacity",
+    kind: "direct",
+    algorithm: None,
+    checks: WON_WAX_FUGACITY_CHECKS,
+    cases: WON_WAX_FUGACITY_CASES,
+};
+
 static ALL_MODELS: &[&ModelSpec] = &[
     &ACID_SOLUBILITY_IN_CO2_PPM_SPEC,
     &AMINE_DIFFUSIVITY_SPEC,
@@ -35519,6 +35846,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &CO2_BRINE_PHASE_EQUILIBRIUM_SPEC,
     &CO2_PHASE_SPEC,
     &COMPONENT_SOLUBILITY_IN_CO2_PPM_SPEC,
+    &COUTINHO_WAX_FUGACITY_SPEC,
     &CRITICAL_POINT_SPEC,
     &CSP_PHASE_SPEC,
     &DESMUKH_MATHER_PHASE_SPEC,
@@ -35661,6 +35989,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &WATER_PHASE_SPEC,
     &WILKE_VISCOSITY_SPEC,
     &WILSON_ACTIVITY_COEFFICIENTS_SPEC,
+    &WILSON_WAX_FUGACITY_SPEC,
+    &WON_WAX_FUGACITY_SPEC,
 ];
 
 /// Every model in this namespace, in id order.

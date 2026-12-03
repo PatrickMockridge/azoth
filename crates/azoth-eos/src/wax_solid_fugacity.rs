@@ -25,9 +25,7 @@
 use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result, apply_checks};
 
-use crate::Alpha;
 use crate::Cubic;
-use crate::mixture::{Component, Mixture, RootSide};
 use crate::results::WaxSolidFugacityResult;
 use crate::spec_gen;
 
@@ -90,24 +88,8 @@ pub fn wax_solid_fugacity(
     // **The reference liquid: this component alone, on the fluid's own cubic, on the liquid
     // root.** NeqSim's `setSolidRefFluidPhase` clones the host phase's class and adds one
     // component, so the alpha is that cubic's own Soave form at the cut's acentric factor.
-    let alpha = match cubic {
-        Cubic::Pr => Alpha::Pr,
-        _ => Alpha::Srk,
-    };
-    let reference = Mixture::new(
-        vec![
-            Component::new(tc, pc, omega)
-                .map_err(|_| AzothError::out_of_range("tc/pc", tc.value, "the cut's constants"))?
-                .with_molar_mass(Some(molar_mass)),
-        ],
-        vec![0.0],
-    )?
-    .with_cubic(cubic)
-    .with_alpha(alpha);
-    let reduced = reference.reduced_parameters(t, p)?;
-    let state = reference.phase_state(&reduced, &[1.0], RootSide::Liquid)?;
-    let phi_liquid = state.ln_phi[0].exp();
-    let v_liquid = state.z * R * t.value / p.value;
+    let (phi_liquid, v_liquid) =
+        crate::wax_model::reference_liquid(molar_mass, tc, pc, omega, t.value, p.value, cubic)?;
 
     let v_solid = SOLID_VOLUME_RATIO * v_liquid;
     let pressure_term = -(v_liquid - v_solid) * (p.value - REFERENCE_PRESSURE) / R / t.value;
