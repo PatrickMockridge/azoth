@@ -749,6 +749,52 @@ pub fn transfer_binary_interaction_parameters(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// The wax-forming split of the TBP and plus fractions.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, split_a, split_b, split_c, heat_of_fusion_multiplier, triple_point_multiplier))]
+#[pyo3(
+    text_signature = "(components, split_a, split_b, split_c, heat_of_fusion_multiplier, triple_point_multiplier)"
+)]
+pub fn wax_characterise(
+    py: Python<'_>,
+    components: Vec<crate::records_gen::WaxFractionRow>,
+    split_a: Option<f64>,
+    split_b: Option<f64>,
+    split_c: Option<f64>,
+    heat_of_fusion_multiplier: Option<f64>,
+    triple_point_multiplier: Option<f64>,
+) -> PyResult<crate::transport_gen::PyWaxCharacteriseResult> {
+    let components_records: Vec<azoth_characterization::wax_characterise::WaxFractionRow> =
+        components
+            .into_iter()
+            .map(
+                |row| azoth_characterization::wax_characterise::WaxFractionRow {
+                    name: row.name,
+                    moles: row.moles,
+                    molar_mass: kilograms_per_mole(row.molar_mass),
+                    density: kilograms_per_cubic_meter(row.density),
+                    critical_pressure: pascals(row.critical_pressure),
+                    pseudo_component: row.pseudo_component,
+                    wax_former: row.wax_former,
+                    triple_point_temperature: row.triple_point_temperature.map(kelvins),
+                    heat_of_fusion: row.heat_of_fusion.map(joules_per_mole),
+                },
+            )
+            .collect();
+    azoth_characterization::wax_characterise::wax_characterise(
+        &components_records,
+        split_a,
+        split_b,
+        split_c,
+        heat_of_fusion_multiplier,
+        triple_point_multiplier,
+    )
+    .map(|r| crate::transport_gen::PyWaxCharacteriseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Acid solubility in a CO2 carrier.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

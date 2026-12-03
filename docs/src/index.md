@@ -116,6 +116,7 @@ Five sections, and the difference between them is the point:
 - [`characterization.tbp_fraction_component`](./characterization/tbp_fraction_component.md) — The component card NeqSim builds from a TBP cut
 - [`characterization.tbp_grouping`](./characterization/tbp_grouping.md) — A fluid's components grouped into boiling-point bins
 - [`characterization.transfer_binary_interaction_parameters`](./characterization/transfer_binary_interaction_parameters.md) — A fluid's interaction table written onto another fluid's slate
+- [`characterization.wax_characterise`](./characterization/wax_characterise.md) — The wax-forming split of the TBP and plus fractions
 - [`characterization.whitson_gamma_split`](./characterization/whitson_gamma_split.md) — A plus fraction split into carbon-number cuts by Whitson's three-parameter gamma
 
 **Equations of state** - [`eos/index.md`](./eos/index.md):

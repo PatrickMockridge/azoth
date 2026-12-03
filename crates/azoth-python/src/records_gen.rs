@@ -1940,6 +1940,29 @@ pub struct WaterQuery {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct WaxFractionRow {
+    #[pyo3(item)]
+    pub name: String,
+    #[pyo3(item)]
+    pub moles: f64,
+    #[pyo3(item)]
+    pub molar_mass: f64,
+    #[pyo3(item)]
+    pub density: f64,
+    #[pyo3(item)]
+    pub critical_pressure: f64,
+    #[pyo3(item)]
+    pub pseudo_component: bool,
+    #[pyo3(item)]
+    pub wax_former: bool,
+    #[pyo3(item)]
+    pub triple_point_temperature: Option<f64>,
+    #[pyo3(item)]
+    pub heat_of_fusion: Option<f64>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct ZoneDefinitionRow {
     #[pyo3(item)]
     pub zone_name: String,

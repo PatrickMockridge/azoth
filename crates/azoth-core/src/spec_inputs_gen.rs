@@ -26,6 +26,7 @@
 //!   - specs/models/characterization/tbp_fraction_component.toml
 //!   - specs/models/characterization/tbp_grouping.toml
 //!   - specs/models/characterization/transfer_binary_interaction_parameters.toml
+//!   - specs/models/characterization/wax_characterise.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/amine_diffusivity.toml
@@ -876,6 +877,31 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     (
         "characterization.transfer_binary_interaction_parameters",
         "target_kij",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "split_a",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "split_b",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "split_c",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "heat_of_fusion_multiplier",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "triple_point_multiplier",
         "dimensionless",
     ),
     (

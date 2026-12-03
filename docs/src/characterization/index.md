@@ -38,4 +38,5 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`characterization.tbp_fraction_component`](./tbp_fraction_component.md) | `direct composition` | NeqSim master `SystemThermo.addTBPfraction` |
 | [`characterization.tbp_grouping`](./tbp_grouping.md) | `direct composition` | NeqSim master `Phase.groupTBPfractions` |
 | [`characterization.transfer_binary_interaction_parameters`](./transfer_binary_interaction_parameters.md) | `direct composition` | NeqSim master `PseudoComponentCombiner.transferBinaryInteractionParameters` |
+| [`characterization.wax_characterise`](./wax_characterise.md) | `direct composition` | NeqSim master `WaxCharacterise.PedersenWaxModel.addTBPWax` |
 | [`characterization.whitson_gamma_split`](./whitson_gamma_split.md) | `direct composition` | NeqSim master `PlusFractionModel.WhitsonGammaModel` |

@@ -146,6 +146,7 @@ from azoth.core.record_outputs_gen import (
     VesselRuptureStep,
     WaterMixingResult,
     WaterResultRow,
+    WaxFraction,
     ZoneRatingRow,
 )
 from azoth.core.result_base import (
@@ -843,6 +844,19 @@ class TransferBinaryInteractionParametersResult(_HasWarnings):
 
     #: The target's matrix after the transfer: its own values, with the reference's nonzero pairs written over them in both triangles.
     target_kij: tuple[tuple[float, ...], ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WaxCharacteriseResult(_HasWarnings):
+    """Result of ``characterization.wax_characterise``."""
+
+    CALC_ID: ClassVar[str] = "characterization.wax_characterise"
+
+    #: The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.
+    components: tuple[WaxFraction, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

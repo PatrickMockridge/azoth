@@ -45,6 +45,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "characterization.tbp_fraction_component" => azoth_characterization::results::TbpFractionComponentResult::FIELDS.to_vec(),
         "characterization.tbp_grouping" => azoth_characterization::results::TbpGroupingResult::FIELDS.to_vec(),
         "characterization.transfer_binary_interaction_parameters" => azoth_characterization::results::TransferBinaryInteractionParametersResult::FIELDS.to_vec(),
+        "characterization.wax_characterise" => azoth_characterization::results::WaxCharacteriseResult::FIELDS.to_vec(),
         "characterization.whitson_gamma_split" => azoth_characterization::results::WhitsonGammaSplitResult::FIELDS.to_vec(),
         "eos.acid_solubility_in_co2_ppm" => azoth_eos::results::AcidSolubilityInCo2PpmResult::FIELDS.to_vec(),
         "eos.amine_diffusivity" => azoth_eos::results::AmineDiffusivityResult::FIELDS.to_vec(),

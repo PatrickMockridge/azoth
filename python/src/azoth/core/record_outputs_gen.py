@@ -3120,6 +3120,38 @@ class WaterResultRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class WaxFraction:
+    """The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order."""
+
+    #: The row's name, `wax` and the parent's for a split child.
+    name: str
+
+    #: The row's mole amount. A parent's falls by the wax share and a child's rises by it, so each pair's total is the parent's input amount.
+    moles: Q
+
+    #: The row's molar mass, the parent's unchanged for a child.
+    molar_mass: Q
+
+    #: The row's normal liquid density, the parent's unchanged for a child.
+    density: Q
+
+    #: The row's critical pressure, the parent's scaled for a new child and unchanged for an existing one.
+    critical_pressure: Q
+
+    #: Whether the row is a TBP or plus fraction. A new child is one; the input rows keep their own.
+    pseudo_component: bool
+
+    #: Whether the substance forms wax. A new child is one; the input rows keep their own.
+    wax_former: bool
+
+    #: The row's triple-point temperature: the multiplied correlation for a new child or a correlated named former, the input's for every other row, and absent where the input was.
+    triple_point_temperature: Q | None
+
+    #: The row's heat of fusion, from the same rule as the triple-point temperature, with the new child's `Hf` reading the unmultiplied correlation.
+    heat_of_fusion: Q | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ZoneRatingRow:
     """one row per zone, in the input order."""
 

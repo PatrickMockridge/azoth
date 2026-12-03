@@ -36,6 +36,7 @@
   - [The component card NeqSim builds from a TBP cut](./characterization/tbp_fraction_component.md)
   - [A fluid's components grouped into boiling-point bins](./characterization/tbp_grouping.md)
   - [A fluid's interaction table written onto another fluid's slate](./characterization/transfer_binary_interaction_parameters.md)
+  - [The wax-forming split of the TBP and plus fractions](./characterization/wax_characterise.md)
   - [A plus fraction split into carbon-number cuts by Whitson's three-parameter gamma](./characterization/whitson_gamma_split.md)
 - [Equations of state](./eos/index.md)
   - [Antoine vapour pressure from NeqSim's correlation](./eos/antoine_vapor_pressure.md)

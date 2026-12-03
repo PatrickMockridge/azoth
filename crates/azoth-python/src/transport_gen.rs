@@ -47,7 +47,7 @@ use crate::record_outputs_gen::{
     PyTopsidesMtoRow, PyTopsidesProjectLine, PyTopsidesProjectSummaryLine, PyTopsidesSummaryLine,
     PyTopsidesWeightLine, PyTr3001Finding, PyTrappedInventorySegmentResult, PyTypeCostLine,
     PyVesselFillingPoint, PyVesselRuptureStep, PyWaterMixingResult, PyWaterResultRow,
-    PyZoneRatingRow,
+    PyWaxFraction, PyZoneRatingRow,
 };
 use crate::results::{PyQty, PyWarning, transport};
 use pyo3::prelude::*;
@@ -1770,6 +1770,42 @@ impl From<&azoth_characterization::results::TransferBinaryInteractionParametersR
     ) -> Self {
         Self {
             target_kij: r.target_kij.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.wax_characterise`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxCharacteriseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxCharacteriseResult {
+    /// The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.
+    #[pyo3(get)]
+    pub components: Vec<PyWaxFraction>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWaxCharacteriseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxCharacteriseResult(components={:?}, {} warning(s))",
+            self.components,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::WaxCharacteriseResult> for PyWaxCharacteriseResult {
+    fn from(r: &azoth_characterization::results::WaxCharacteriseResult) -> Self {
+        Self {
+            components: r.components.iter().map(PyWaxFraction::from).collect(),
             warnings: transport(&r.warnings),
         }
     }

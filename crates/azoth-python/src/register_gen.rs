@@ -44,6 +44,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTbpFractionComponentResult>()?;
     m.add_class::<crate::transport_gen::PyTbpGroupingResult>()?;
     m.add_class::<crate::transport_gen::PyTransferBinaryInteractionParametersResult>()?;
+    m.add_class::<crate::transport_gen::PyWaxCharacteriseResult>()?;
     m.add_class::<crate::transport_gen::PyWhitsonGammaSplitResult>()?;
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
@@ -629,6 +630,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyVesselRuptureStep>()?;
     m.add_class::<crate::record_outputs_gen::PyWaterMixingResult>()?;
     m.add_class::<crate::record_outputs_gen::PyWaterResultRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyWaxFraction>()?;
     m.add_class::<crate::record_outputs_gen::PyZoneRatingRow>()?;
 
     // The calculations and models themselves.
@@ -717,6 +719,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::transfer_binary_interaction_parameters,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::wax_characterise, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::characterization::whitson_gamma_split,
         m

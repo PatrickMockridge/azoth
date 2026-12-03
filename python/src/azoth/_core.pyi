@@ -379,6 +379,19 @@ class InteractionComponent(TypedDict):
     name: str
     pseudo_component: bool
 
+class WaxFractionRow(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    name: str
+    moles: float
+    molar_mass: float
+    density: float
+    critical_pressure: float
+    pseudo_component: bool
+    wax_former: bool
+    triple_point_temperature: float | None
+    heat_of_fusion: float | None
+
 class BrineAnalysis(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -1470,6 +1483,20 @@ class RefinerySourceBlendingNumber:
 
     source_index: float
     blending_number: float | None
+
+@final
+class WaxFraction:
+    """The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order."""
+
+    name: str
+    moles: Qty
+    molar_mass: Qty
+    density: Qty
+    critical_pressure: Qty
+    pseudo_component: bool
+    wax_former: bool
+    triple_point_temperature: Qty | None
+    heat_of_fusion: Qty | None
 
 @final
 class BrineMixingPointRow:
@@ -3051,6 +3078,11 @@ class TbpGroupingResult:
 @final
 class TransferBinaryInteractionParametersResult:
     target_kij: list[list[float]]
+    warnings: list[Warning]
+
+@final
+class WaxCharacteriseResult:
+    components: list[WaxFraction]
     warnings: list[Warning]
 
 @final
@@ -8540,6 +8572,14 @@ def transfer_binary_interaction_parameters(
     reference_kij: list[list[float]],
     target_kij: list[list[float]],
 ) -> TransferBinaryInteractionParametersResult: ...
+def wax_characterise(
+    components: list[WaxFractionRow],
+    split_a: float | None = None,
+    split_b: float | None = None,
+    split_c: float | None = None,
+    heat_of_fusion_multiplier: float | None = None,
+    triple_point_multiplier: float | None = None,
+) -> WaxCharacteriseResult: ...
 def whitson_gamma_split(
     molar_mass: float,
     density: float,

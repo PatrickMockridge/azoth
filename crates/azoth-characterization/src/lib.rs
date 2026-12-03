@@ -47,6 +47,7 @@ pub mod tbp_grouping;
 pub mod transfer_binary_interaction_parameters;
 pub mod unported;
 pub mod unported_gen;
+pub mod wax_characterise;
 pub mod whitson_gamma_split;
 
 pub use assay_mass_fractions::{AssayBasis, AssayCut, assay_mass_fractions};
@@ -84,7 +85,7 @@ pub use results::{
     RefineryViscosityBinaryTargetResult, RefineryViscosityBlendResult, SetHeavyTbpToPlusResult,
     SubFraction, TbpClosureResult, TbpCutBoundariesResult, TbpCutPropertiesResult,
     TbpDensityResult, TbpFractionComponentResult, TbpGroupingResult,
-    TransferBinaryInteractionParametersResult, WhitsonGammaSplitResult,
+    TransferBinaryInteractionParametersResult, WaxCharacteriseResult, WhitsonGammaSplitResult,
 };
 pub use set_heavy_tbp_to_plus::set_heavy_tbp_to_plus;
 pub use tbp_closure::{TbpClosureKind, tbp_closure};
@@ -94,4 +95,5 @@ pub use tbp_density::tbp_density;
 pub use tbp_fraction_component::tbp_fraction_component;
 pub use tbp_grouping::tbp_grouping;
 pub use transfer_binary_interaction_parameters::transfer_binary_interaction_parameters;
+pub use wax_characterise::{WaxFraction, WaxFractionRow, wax_characterise};
 pub use whitson_gamma_split::{WhitsonDensityModel, gamma, p0_p1, whitson_gamma_split};

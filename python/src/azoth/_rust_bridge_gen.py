@@ -642,6 +642,8 @@ from azoth.core.result import (
     WaterMixingResult,
     WaterPhaseResult,
     WaterResultRow,
+    WaxCharacteriseResult,
+    WaxFraction,
     WaxSolidFugacityResult,
     WhitsonGammaSplitResult,
     WilkeChangDiffusivityResult,
@@ -1162,6 +1164,7 @@ __all__ = [
     "water_dew_point_multiphase",
     "water_dew_point_temperature",
     "water_phase",
+    "wax_characterise",
     "wax_solid_fugacity",
     "whitson_gamma_split",
     "wilke_chang_diffusivity",
@@ -1662,6 +1665,23 @@ def transfer_binary_interaction_parameters(reference_components: Sequence[Mappin
     )
     return TransferBinaryInteractionParametersResult(
         target_kij=tuple(tuple(row) for row in result.target_kij),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wax_characterise(components: Sequence[Mapping[str, Any]], split_a: float | None=None, split_b: float | None=None, split_c: float | None=None, heat_of_fusion_multiplier: float | None=None, triple_point_multiplier: float | None=None) -> WaxCharacteriseResult:
+    """``characterization.wax_characterise``, computed in Rust."""
+    spec = _models_gen.model("characterization.wax_characterise")
+    result = _core.wax_characterise(
+        input_records_to_si(spec, "components", components),
+        None if split_a is None else split_a,
+        None if split_b is None else split_b,
+        None if split_c is None else split_c,
+        None if heat_of_fusion_multiplier is None else heat_of_fusion_multiplier,
+        None if triple_point_multiplier is None else triple_point_multiplier,
+    )
+    return WaxCharacteriseResult(
+        components=tuple(WaxFraction(name=c.name, moles=from_si(c.moles.magnitude_si, c.moles.unit), molar_mass=from_si(c.molar_mass.magnitude_si, c.molar_mass.unit), density=from_si(c.density.magnitude_si, c.density.unit), critical_pressure=from_si(c.critical_pressure.magnitude_si, c.critical_pressure.unit), pseudo_component=c.pseudo_component, wax_former=c.wax_former, triple_point_temperature=None if c.triple_point_temperature is None else from_si(c.triple_point_temperature.magnitude_si, c.triple_point_temperature.unit), heat_of_fusion=None if c.heat_of_fusion is None else from_si(c.heat_of_fusion.magnitude_si, c.heat_of_fusion.unit)) for c in result.components),
         warnings=_warnings(result.warnings),
     )
 

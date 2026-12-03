@@ -1,0 +1,59 @@
+model = "characterization.wax_characterise"
+
+# The slates are `validation/neqsim/captures/wax_row_probe.tsv`'s, before and after the
+# class's `addTBPWax`: the model probe's characterised feed and the named placeholder
+# formers. Densities cross as kg/m3 where the class carries g/cm3, and pressures as Pa
+# where it carries bara.
+
+[[cases]]
+id = "the_model_probe_feed"
+tolerance = 1.0e-12
+source = "The model probe's methane / C19 TBP / C20 plus feed after `characterisePlusFraction`: eight rows in, fifteen out. The `waxPC*_PC` rows are the split children and the `PC*_PC` rows lose their wax share."
+[cases.inputs]
+components = [
+    { name = "methane", moles = 6.78, molar_mass = 0.016042999999999998, density = 422.182073, critical_pressure = 4599000.0, pseudo_component = false, wax_former = false, triple_point_temperature = 90.69, heat_of_fusion = 941.0 },
+    { name = "PC1_PC", moles = 10.13, molar_mass = 0.17, density = 781.4, critical_pressure = 1858629.6394394885, pseudo_component = true, wax_former = false, triple_point_temperature = 260.29007647058825, heat_of_fusion = 26418.606350562084 },
+    { name = "PC2_PC", moles = 3.3120203802996433, molar_mass = 0.2890897769132925, density = 860.1295580744666, critical_pressure = 1494698.7428483039, pseudo_component = true, wax_former = false, triple_point_temperature = 312.2878476984872, heat_of_fusion = 53900.300924559524 },
+    { name = "PC3_PC", moles = 2.279701271977849, molar_mass = 0.33021653457467876, density = 856.176880012543, critical_pressure = 1368029.2243212198, pseudo_component = true, wax_former = false, triple_point_temperature = 322.05457728127766, heat_of_fusion = 63493.85017188066 },
+    { name = "PC4_PC", moles = 1.5691442964451914, molar_mass = 0.3724653628004213, density = 852.6844257519937, critical_pressure = 1272332.2681517096, pseudo_component = true, wax_former = false, triple_point_temperature = 330.0893624816772, heat_of_fusion = 73404.1801262754 },
+    { name = "PC5_PC", moles = 1.6058072875090057, molar_mass = 0.42653707252935946, density = 848.7279767630274, critical_pressure = 1181551.4300635937, pseudo_component = true, wax_former = false, triple_point_temperature = 338.369985744256, heat_of_fusion = 86169.18559465282 },
+    { name = "PC6_PC", moles = 1.0815835186061802, molar_mass = 0.5071162065097438, density = 843.6420594361099, critical_pressure = 1086387.6755267899, pseudo_component = true, wax_former = false, triple_point_temperature = 347.9933661280213, heat_of_fusion = 105361.47123813113 },
+    { name = "PC7_PC", moles = 0.7717432451664517, molar_mass = 0.6713073893088783, density = 835.1104804553414, critical_pressure = 968146.955494411, pseudo_component = true, wax_former = false, triple_point_temperature = 362.0192867900538, heat_of_fusion = 145096.35662959126 },
+]
+[cases.expected]
+components = [
+    { name = "methane", moles = 6.78, molar_mass = 0.016042999999999998, density = 422.182073, critical_pressure = 4599000.0, pseudo_component = false, wax_former = false, triple_point_temperature = 90.69, heat_of_fusion = 941.0 },
+    { name = "PC1_PC", moles = 6.325201445119436, molar_mass = 0.17, density = 781.4, critical_pressure = 1858629.6394394885, pseudo_component = true, wax_former = false, triple_point_temperature = 260.29007647058825, heat_of_fusion = 26418.606350562084 },
+    { name = "PC2_PC", moles = 2.3401780844060607, molar_mass = 0.2890897769132925, density = 860.1295580744666, critical_pressure = 1494698.7428483039, pseudo_component = true, wax_former = false, triple_point_temperature = 312.2878476984872, heat_of_fusion = 53900.300924559524 },
+    { name = "PC3_PC", moles = 1.5583098080682696, molar_mass = 0.33021653457467876, density = 856.176880012543, critical_pressure = 1368029.2243212198, pseudo_component = true, wax_former = false, triple_point_temperature = 322.05457728127766, heat_of_fusion = 63493.85017188066 },
+    { name = "PC4_PC", moles = 1.0358953649479383, molar_mass = 0.3724653628004213, density = 852.6844257519937, critical_pressure = 1272332.2681517096, pseudo_component = true, wax_former = false, triple_point_temperature = 330.0893624816772, heat_of_fusion = 73404.1801262754 },
+    { name = "PC5_PC", moles = 1.010713865971577, molar_mass = 0.42653707252935946, density = 848.7279767630274, critical_pressure = 1181551.4300635937, pseudo_component = true, wax_former = false, triple_point_temperature = 338.369985744256, heat_of_fusion = 86169.18559465282 },
+    { name = "PC6_PC", moles = 0.626176700440525, molar_mass = 0.5071162065097438, density = 843.6420594361099, critical_pressure = 1086387.6755267899, pseudo_component = true, wax_former = false, triple_point_temperature = 347.9933661280213, heat_of_fusion = 105361.47123813113 },
+    { name = "PC7_PC", moles = 0.30287559744758574, molar_mass = 0.6713073893088783, density = 835.1104804553414, critical_pressure = 968146.955494411, pseudo_component = true, wax_former = false, triple_point_temperature = 362.0192867900538, heat_of_fusion = 145096.35662959126 },
+    { name = "waxPC1_PC", moles = 3.804798554880565, molar_mass = 0.17, density = 781.4, critical_pressure = 1526386.9492515184, pseudo_component = true, wax_former = true, triple_point_temperature = 260.29007647058825, heat_of_fusion = 26418.606350562084 },
+    { name = "waxPC2_PC", moles = 0.9718422958935824, molar_mass = 0.2890897769132925, density = 860.1295580744666, critical_pressure = 1037565.8029487735, pseudo_component = true, wax_former = true, triple_point_temperature = 312.2878476984872, heat_of_fusion = 53900.300924559524 },
+    { name = "waxPC3_PC", moles = 0.7213914639095793, molar_mass = 0.33021653457467876, density = 856.176880012543, critical_pressure = 1004173.622816592, pseudo_component = true, wax_former = true, triple_point_temperature = 322.0545772812776, heat_of_fusion = 63493.85017188066 },
+    { name = "waxPC4_PC", moles = 0.533248931497253, molar_mass = 0.3724653628004213, density = 852.6844257519937, critical_pressure = 981684.59654081, pseudo_component = true, wax_former = true, triple_point_temperature = 330.08936248167726, heat_of_fusion = 73404.1801262754 },
+    { name = "waxPC5_PC", moles = 0.5950934215374285, molar_mass = 0.42653707252935946, density = 848.7279767630274, critical_pressure = 964034.6352893529, pseudo_component = true, wax_former = true, triple_point_temperature = 338.36998574425604, heat_of_fusion = 86169.18559465282 },
+    { name = "waxPC6_PC", moles = 0.45540681816565515, molar_mass = 0.5071162065097438, density = 843.6420594361099, critical_pressure = 951546.7520739456, pseudo_component = true, wax_former = true, triple_point_temperature = 347.9933661280213, heat_of_fusion = 105361.47123813113 },
+    { name = "waxPC7_PC", moles = 0.4688676477188659, molar_mass = 0.6713073893088783, density = 835.1104804553414, critical_pressure = 951254.7639389089, pseudo_component = true, wax_former = true, triple_point_temperature = 362.0192867900538, heat_of_fusion = 145096.35662959126 },
+]
+
+[[cases]]
+id = "the_placeholder_formers"
+tolerance = 1.0e-12
+source = "nC15, nC17 and nC24 carry the databank's `273.0` K / `6000` J/mol placeholders; the call replaces them with the Pedersen correlation and leaves methane alone."
+[cases.inputs]
+components = [
+    { name = "methane", moles = 70.0, molar_mass = 0.016042999999999998, density = 422.182073, critical_pressure = 4599000.0, pseudo_component = false, wax_former = false, triple_point_temperature = 90.69, heat_of_fusion = 941.0 },
+    { name = "nC15", moles = 10.0, molar_mass = 0.2124, density = 769.1, critical_pressure = 1480000.0, pseudo_component = false, wax_former = true, triple_point_temperature = 273.0, heat_of_fusion = 6000.0 },
+    { name = "nC17", moles = 10.0, molar_mass = 0.24047, density = 778.0, critical_pressure = 1340000.0, pseudo_component = false, wax_former = true, triple_point_temperature = 273.0, heat_of_fusion = 6000.0 },
+    { name = "nC24", moles = 10.0, molar_mass = 0.33866199999999996, density = 798.4, critical_pressure = 980000.0000000001, pseudo_component = false, wax_former = true, triple_point_temperature = 273.0, heat_of_fusion = 6000.0 },
+]
+[cases.expected]
+components = [
+    { name = "methane", moles = 70.0, molar_mass = 0.016042999999999998, density = 422.182073, critical_pressure = 4599000.0, pseudo_component = false, wax_former = false, triple_point_temperature = 90.69, heat_of_fusion = 941.0 },
+    { name = "nC15", moles = 10.0, molar_mass = 0.2124, density = 769.1, critical_pressure = 1480000.0, pseudo_component = false, wax_former = true, triple_point_temperature = 285.0867565875706, heat_of_fusion = 36152.21630909552 },
+    { name = "nC17", moles = 10.0, molar_mass = 0.24047, density = 778.0, critical_pressure = 1340000.0, pseudo_component = false, wax_former = true, triple_point_temperature = 296.90737610909054, heat_of_fusion = 42627.04836240699 },
+    { name = "nC24", moles = 10.0, molar_mass = 0.33866199999999996, density = 798.4, critical_pressure = 980000.0000000001, pseudo_component = false, wax_former = true, triple_point_temperature = 323.79897165281454, heat_of_fusion = 65470.446885563724 },
+]

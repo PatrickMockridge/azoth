@@ -25,6 +25,7 @@
 //!   - specs/models/characterization/tbp_fraction_component.toml
 //!   - specs/models/characterization/tbp_grouping.toml
 //!   - specs/models/characterization/transfer_binary_interaction_parameters.toml
+//!   - specs/models/characterization/wax_characterise.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!
 //! Regenerate with `python tools/gen_models.py`; CI runs `--check` and fails
@@ -17781,6 +17782,1252 @@ pub static TRANSFER_BINARY_INTERACTION_PARAMETERS_SPEC: ModelSpec = ModelSpec {
     cases: TRANSFER_BINARY_INTERACTION_PARAMETERS_CASES,
 };
 
+static WAX_CHARACTERISE_CHECKS: &[SpecCheck] = &[];
+
+static WAX_CHARACTERISE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_model_probe_feed",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(6.78),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016042999999999998),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(90.69),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(941.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC1_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.13),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.17),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(781.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1858629.6394394885),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(260.29007647058825),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(26418.606350562084),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC2_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.3120203802996433),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2890897769132925),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(860.1295580744666),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1494698.7428483039),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(312.2878476984872),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(53900.300924559524),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC3_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(2.279701271977849),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.33021653457467876),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(856.176880012543),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1368029.2243212198),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(322.05457728127766),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(63493.85017188066),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC4_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1.5691442964451914),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.3724653628004213),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(852.6844257519937),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1272332.2681517096),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(330.0893624816772),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(73404.1801262754),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC5_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1.6058072875090057),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.42653707252935946),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(848.7279767630274),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1181551.4300635937),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(338.369985744256),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(86169.18559465282),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC6_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1.0815835186061802),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.5071162065097438),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(843.6420594361099),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1086387.6755267899),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(347.9933661280213),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(105361.47123813113),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC7_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.7717432451664517),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.6713073893088783),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(835.1104804553414),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(968146.955494411),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(362.0192867900538),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(145096.35662959126),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(6.78),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016042999999999998),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(90.69),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(941.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC1_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(6.325201445119436),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.17),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(781.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1858629.6394394885),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(260.29007647058825),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(26418.606350562084),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC2_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(2.3401780844060607),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2890897769132925),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(860.1295580744666),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1494698.7428483039),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(312.2878476984872),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(53900.300924559524),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC3_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1.5583098080682696),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.33021653457467876),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(856.176880012543),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1368029.2243212198),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(322.05457728127766),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(63493.85017188066),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC4_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1.0358953649479383),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.3724653628004213),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(852.6844257519937),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1272332.2681517096),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(330.0893624816772),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(73404.1801262754),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC5_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1.010713865971577),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.42653707252935946),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(848.7279767630274),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1181551.4300635937),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(338.369985744256),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(86169.18559465282),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC6_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.626176700440525),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.5071162065097438),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(843.6420594361099),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1086387.6755267899),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(347.9933661280213),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(105361.47123813113),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("PC7_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.30287559744758574),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.6713073893088783),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(835.1104804553414),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(968146.955494411),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(362.0192867900538),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(145096.35662959126),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC1_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.804798554880565),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.17),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(781.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1526386.9492515184),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(260.29007647058825),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(26418.606350562084),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC2_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9718422958935824),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2890897769132925),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(860.1295580744666),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1037565.8029487735),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(312.2878476984872),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(53900.300924559524),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC3_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.7213914639095793),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.33021653457467876),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(856.176880012543),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1004173.622816592),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(322.0545772812776),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(63493.85017188066),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC4_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.533248931497253),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.3724653628004213),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(852.6844257519937),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(981684.59654081),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(330.08936248167726),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(73404.1801262754),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC5_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.5950934215374285),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.42653707252935946),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(848.7279767630274),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(964034.6352893529),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(338.36998574425604),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(86169.18559465282),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC6_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.45540681816565515),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.5071162065097438),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(843.6420594361099),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(951546.7520739456),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(347.9933661280213),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(105361.47123813113),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("waxPC7_PC"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.4688676477188659),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.6713073893088783),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(835.1104804553414),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(951254.7639389089),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(362.0192867900538),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(145096.35662959126),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "the_placeholder_formers",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(70.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016042999999999998),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(90.69),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(941.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nC15"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2124),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(769.1),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1480000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(273.0),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(6000.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nC17"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.24047),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(778.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1340000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(273.0),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(6000.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nC24"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.33866199999999996),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(798.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(980000.0000000001),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(273.0),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(6000.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(70.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016042999999999998),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(90.69),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(941.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nC15"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2124),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(769.1),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1480000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(285.0867565875706),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(36152.21630909552),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nC17"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.24047),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(778.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1340000.0),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(296.90737610909054),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(42627.04836240699),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nC24"),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.33866199999999996),
+                    },
+                    RecordField {
+                        name: "density",
+                        value: FieldValue::Number(798.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(980000.0000000001),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "wax_former",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "triple_point_temperature",
+                        value: FieldValue::Number(323.79897165281454),
+                    },
+                    RecordField {
+                        name: "heat_of_fusion",
+                        value: FieldValue::Number(65470.446885563724),
+                    },
+                ],
+            ],
+        )],
+    },
+];
+
+/// Registry entry for `characterization.wax_characterise`.
+pub static WAX_CHARACTERISE_SPEC: ModelSpec = ModelSpec {
+    id: "characterization.wax_characterise",
+    kind: "direct",
+    algorithm: None,
+    checks: WAX_CHARACTERISE_CHECKS,
+    cases: WAX_CHARACTERISE_CASES,
+};
+
 static WHITSON_GAMMA_SPLIT_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -19596,6 +20843,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &TBP_FRACTION_COMPONENT_SPEC,
     &TBP_GROUPING_SPEC,
     &TRANSFER_BINARY_INTERACTION_PARAMETERS_SPEC,
+    &WAX_CHARACTERISE_SPEC,
     &WHITSON_GAMMA_SPLIT_SPEC,
 ];
 

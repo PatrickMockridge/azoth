@@ -290,6 +290,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 2,
         "tests_skipped": 0,
     },
+    'characterization.wax_characterise': {
+        "calc_id": 'characterization.wax_characterise',
+        "name": 'The wax-forming split of the TBP and plus fractions',
+        "spec": {'path': 'specs/models/characterization/wax_characterise.toml', 'sha256': 'ae78e0d5d9bfdb128926b6ec68c54629379983fa34d8edcf8edf0b75ae936733'},
+        "code": [{'path': 'python/src/azoth/characterization/reference/wax_characterise.py', 'sha256': '85ce243dd8a429e41e6fba38053a9a7d3b0f7974b0fc2684dfa3ce6de4acac72'}, {'path': 'crates/azoth-characterization/src/wax_characterise.rs', 'sha256': 'fcd1dc697d7754cba053d5d1adeb1ba16cafb26caf875e7a72dc9b2222342b5e'}],
+        "source": 'NeqSim master `WaxCharacterise.PedersenWaxModel.addTBPWax`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 2,
+        "tests_skipped": 0,
+    },
     'characterization.whitson_gamma_split': {
         "calc_id": 'characterization.whitson_gamma_split',
         "name": "A plus fraction split into carbon-number cuts by Whitson's three-parameter gamma",
