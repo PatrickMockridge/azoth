@@ -20,7 +20,7 @@ fn dilute_viscosity(temperature: f64) -> f64 {
     let cube_root = temperature.cbrt();
     let sixth_root = cube_root.sqrt();
     let square_root = temperature.sqrt();
-    let denominator = 1749.354893188350 - 369.069300007128 * sixth_root
+    let denominator = 1749.35489318835 - 369.069300007128 * sixth_root
         + 5423856.34887691 * (-2.21283852168356 * cube_root).exp()
         + (-269503.247933569 + 73145.021531826 * cube_root) * (-cube_root).exp()
         + 5.34368649509278 * square_root;

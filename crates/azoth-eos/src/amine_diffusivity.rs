@@ -16,6 +16,7 @@ use crate::results::AmineDiffusivityResult;
 /// * [`AzothError::InvalidInput`] if `x` is not a composition, an index is out of
 ///   range, or a coefficient is not finite.
 /// * [`AzothError::OutOfRange`] if `T`, `density` or `viscosity` is not positive.
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn amine_diffusivity(
     t: ThermodynamicTemperature,
     density: f64,
@@ -54,7 +55,7 @@ pub fn amine_diffusivity(
             "mole fractions must be non-negative and sum to one",
         ));
     }
-    if !(molar_mass > 0.0) {
+    if !(molar_mass.is_finite() && molar_mass > 0.0) {
         return Err(AzothError::invalid_input(
             "molar_mass",
             "the mixture molar mass must be positive",

@@ -80,6 +80,7 @@ fn calculate_conductivity(
     let alpha = ideal_gas_cv / R - 1.5;
     let beta = 0.7862 - 0.7109 * acentric + 1.3168 * acentric * acentric;
     let z = 2.0 + 10.5 * tr * tr;
+    #[allow(clippy::approx_constant)] // The class writes 0.6366, not FRAC_2_PI.
     let psi = 1.0
         + alpha * (0.215 + 0.28288 * alpha - 1.061 * beta + 0.26665 * z)
             / (0.6366 + beta * z + 1.061 * alpha * beta);
@@ -234,7 +235,7 @@ pub fn chung_dense_conductivity(
             mixed_association += weight * association_roots[i] * association_roots[j];
         }
     }
-    if !(volume > 0.0) {
+    if !(volume.is_finite() && volume > 0.0) {
         return Err(AzothError::invalid_input(
             "x",
             "the conformal volume is not positive",
