@@ -2320,6 +2320,60 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             push_values(&mut columns, "cp", "J/(mol*K)", cp);
         }
 
+        "eos.water_conductivity" => {
+            let (t, density) = (take(&inputs, "T")?, take(&inputs, "density")?);
+            let mut k = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::water_conductivity(kelvins(t[i]), density[i]),
+                    &mut warnings,
+                )?;
+                k.push(r.k.value);
+            }
+            push_values(&mut columns, "k", "W/(m*K)", k);
+        }
+
+        "eos.hydrogen_conductivity" => {
+            let (t, density) = (take(&inputs, "T")?, take(&inputs, "density")?);
+            let mut k = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::hydrogen_conductivity(kelvins(t[i]), density[i]),
+                    &mut warnings,
+                )?;
+                k.push(r.k.value);
+            }
+            push_values(&mut columns, "k", "W/(m*K)", k);
+        }
+
+        "eos.wilke_lee_diffusivity" => {
+            let (lj_energy, lj_diameter, pair_molar_mass, t, p) = (
+                take(&inputs, "lj_energy")?,
+                take(&inputs, "lj_diameter")?,
+                take(&inputs, "pair_molar_mass")?,
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+            );
+            let mut d = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::wilke_lee_diffusivity(
+                        lj_energy[i],
+                        lj_diameter[i],
+                        pair_molar_mass[i],
+                        kelvins(t[i]),
+                        pascals(p[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                d.push(r.d.value);
+            }
+            push_values(&mut columns, "d", "m**2/s", d);
+        }
+
         other => {
             return Err(pyo3::exceptions::PyNotImplementedError::new_err(format!(
                 "no batch arm for `{other}`"

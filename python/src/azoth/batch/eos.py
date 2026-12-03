@@ -50,6 +50,7 @@ __all__ = [
     "FullerSchettlerGiddingsDiffusivityBatch",
     "GergWaterAlphaBatch",
     "HeatOfVaporizationBatch",
+    "HydrogenConductivityBatch",
     "IapwsSaturationPressureBatch",
     "IdealGasCpBatch",
     "KatzFiroozabadiBipBatch",
@@ -95,7 +96,9 @@ __all__ = [
     "TynCalusDiffusivityBatch",
     "UmrprAlphaBatch",
     "Vdw1fMixBinaryBatch",
+    "WaterConductivityBatch",
     "WilkeChangDiffusivityBatch",
+    "WilkeLeeDiffusivityBatch",
     "bukacek_water_dew_point",
     "bukacek_water_in_gas",
     "chapman_enskog_diffusivity",
@@ -113,6 +116,7 @@ __all__ = [
     "fuller_schettler_giddings_diffusivity",
     "gerg_water_alpha",
     "heat_of_vaporization",
+    "hydrogen_conductivity",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
     "katz_firoozabadi_bip",
@@ -156,7 +160,9 @@ __all__ = [
     "tyn_calus_diffusivity",
     "umrpr_alpha",
     "vdw1f_mix_binary",
+    "water_conductivity",
     "wilke_chang_diffusivity",
+    "wilke_lee_diffusivity",
 ]
 
 _PR_KAPPA = "eos.pr_kappa"
@@ -176,6 +182,9 @@ _PR_Z_FACTOR = "eos.pr_z_factor"
 _PR_DEPARTURE = "eos.pr_departure"
 _VDW1F_MIX_BINARY = "eos.vdw1f_mix_binary"
 _CHUNG_CONDUCTIVITY = "eos.chung_conductivity"
+_WATER_CONDUCTIVITY = "eos.water_conductivity"
+_HYDROGEN_CONDUCTIVITY = "eos.hydrogen_conductivity"
+_WILKE_LEE_DIFFUSIVITY = "eos.wilke_lee_diffusivity"
 _CO2_WATER_DIFFUSIVITY = "eos.co2_water_diffusivity"
 _CO2_NITRIC_ACID_KIJ = "eos.co2_nitric_acid_kij"
 _CO2_NITRIC_ACID_KIJ_FROM_DENSITY = "eos.co2_nitric_acid_kij_from_density"
@@ -3136,5 +3145,110 @@ def brine_mass_fraction(
             "P": sequence(P, "P"),
         },
         _build_brine_mass_fraction,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class WaterConductivityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.water_conductivity`."""
+
+    #: Water or steam thermal conductivity per element, in W/(m*K).
+    k: array[float]
+
+
+def _build_water_conductivity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> WaterConductivityBatch:
+    return WaterConductivityBatch(warnings=warnings, units=units, k=columns["k"])  # type: ignore[arg-type]
+
+
+def water_conductivity(
+    *,
+    T: Sequence[float],
+    density: Sequence[float],
+) -> WaterConductivityBatch:
+    """The pure water or steam thermal conductivity, over arrays."""
+    result: WaterConductivityBatch = run(
+        _WATER_CONDUCTIVITY,
+        {
+            "T": sequence(T, "T"),
+            "density": sequence(density, "density"),
+        },
+        _build_water_conductivity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HydrogenConductivityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.hydrogen_conductivity`."""
+
+    #: Normal-hydrogen thermal conductivity per element, in W/(m*K).
+    k: array[float]
+
+
+def _build_hydrogen_conductivity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HydrogenConductivityBatch:
+    return HydrogenConductivityBatch(warnings=warnings, units=units, k=columns["k"])  # type: ignore[arg-type]
+
+
+def hydrogen_conductivity(
+    *,
+    T: Sequence[float],
+    density: Sequence[float],
+) -> HydrogenConductivityBatch:
+    """The normal-hydrogen thermal conductivity, over arrays."""
+    result: HydrogenConductivityBatch = run(
+        _HYDROGEN_CONDUCTIVITY,
+        {
+            "T": sequence(T, "T"),
+            "density": sequence(density, "density"),
+        },
+        _build_hydrogen_conductivity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class WilkeLeeDiffusivityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.wilke_lee_diffusivity`."""
+
+    #: The pair's binary diffusion coefficient per element, in m2/s.
+    d: array[float]
+
+
+def _build_wilke_lee_diffusivity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> WilkeLeeDiffusivityBatch:
+    return WilkeLeeDiffusivityBatch(warnings=warnings, units=units, d=columns["d"])  # type: ignore[arg-type]
+
+
+def wilke_lee_diffusivity(
+    *,
+    lj_energy: Sequence[float],
+    lj_diameter: Sequence[float],
+    pair_molar_mass: Sequence[float],
+    T: Sequence[float],
+    P: Sequence[float],
+) -> WilkeLeeDiffusivityBatch:
+    """A gas pair's binary diffusion coefficient, from Wilke-Lee, over arrays."""
+    result: WilkeLeeDiffusivityBatch = run(
+        _WILKE_LEE_DIFFUSIVITY,
+        {
+            "lj_energy": sequence(lj_energy, "lj_energy"),
+            "lj_diameter": sequence(lj_diameter, "lj_diameter"),
+            "pair_molar_mass": sequence(pair_molar_mass, "pair_molar_mass"),
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+        },
+        _build_wilke_lee_diffusivity,
     )
     return result
