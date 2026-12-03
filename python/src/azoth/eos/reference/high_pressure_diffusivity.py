@@ -107,7 +107,7 @@ def high_pressure_diffusivity(
         if rho_r < 0.3:
             factor = 1.0
         else:
-            factor = (0.3 / rho_r) ** 1.0
+            factor = (0.3 / rho_r) ** 1
             if tr < 1.0:
                 factor *= tr**0.3
             factor = min(1.0, max(0.1, factor))

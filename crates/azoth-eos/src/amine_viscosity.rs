@@ -18,7 +18,7 @@ enum AmineType {
 
 /// The class's water viscosity, the DIPPR form.
 fn water_viscosity(temperature: f64) -> f64 {
-    (-52.843 + 3703.6 / temperature + 5.866 * temperature.ln() - 5.879e-29 * temperature.powf(10.0))
+    (-52.843 + 3703.6 / temperature + 5.866 * temperature.ln() - 5.879e-29 * temperature.powi(10))
         .exp()
 }
 

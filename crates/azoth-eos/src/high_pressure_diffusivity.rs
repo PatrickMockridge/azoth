@@ -84,7 +84,7 @@ pub fn high_pressure_diffusivity(
         if rho_r < 0.3 {
             1.0
         } else {
-            let mut correction = (0.3 / rho_r).powf(1.0);
+            let mut correction = (0.3 / rho_r).powi(1);
             if tr < 1.0 {
                 correction *= tr.powf(0.3);
             }
