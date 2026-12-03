@@ -47,7 +47,7 @@ use crate::record_outputs_gen::{
     PyTopsidesMtoRow, PyTopsidesProjectLine, PyTopsidesProjectSummaryLine, PyTopsidesSummaryLine,
     PyTopsidesWeightLine, PyTr3001Finding, PyTrappedInventorySegmentResult, PyTypeCostLine,
     PyVesselFillingPoint, PyVesselRuptureStep, PyWaterMixingResult, PyWaterResultRow,
-    PyZoneRatingRow,
+    PyWaxCurvePoint, PyWaxFraction, PyZoneRatingRow,
 };
 use crate::results::{PyQty, PyWarning, transport};
 use pyo3::prelude::*;
@@ -1770,6 +1770,42 @@ impl From<&azoth_characterization::results::TransferBinaryInteractionParametersR
     ) -> Self {
         Self {
             target_kij: r.target_kij.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `characterization.wax_characterise`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxCharacteriseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxCharacteriseResult {
+    /// The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.
+    #[pyo3(get)]
+    pub components: Vec<PyWaxFraction>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWaxCharacteriseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxCharacteriseResult(components={:?}, {} warning(s))",
+            self.components,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_characterization::results::WaxCharacteriseResult> for PyWaxCharacteriseResult {
+    fn from(r: &azoth_characterization::results::WaxCharacteriseResult) -> Self {
+        Self {
+            components: r.components.iter().map(PyWaxFraction::from).collect(),
             warnings: transport(&r.warnings),
         }
     }
@@ -4477,6 +4513,47 @@ impl From<&azoth_eos::results::CostaldMolarVolumeResult> for PyCostaldMolarVolum
                 magnitude_si: r.v.value,
                 unit: "m**3/mol".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.coutinho_wax_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CoutinhoWaxFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCoutinhoWaxFugacityResult {
+    /// each component's solid fugacity coefficient, `1e50` for a non-former.
+    #[pyo3(get)]
+    pub fugacity_coefficient: Vec<f64>,
+    /// each former's activity coefficient, `exp` of the class's `calcLnGammaUNIQUAC`, and one for a non-former.
+    #[pyo3(get)]
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCoutinhoWaxFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CoutinhoWaxFugacityResult(fugacity_coefficient={:?}, activity_coefficient={:?}, {} warning(s))",
+            self.fugacity_coefficient,
+            self.activity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CoutinhoWaxFugacityResult> for PyCoutinhoWaxFugacityResult {
+    fn from(r: &azoth_eos::results::CoutinhoWaxFugacityResult) -> Self {
+        Self {
+            fugacity_coefficient: r.fugacity_coefficient.clone(),
+            activity_coefficient: r.activity_coefficient.clone(),
             warnings: transport(&r.warnings),
         }
     }
@@ -15840,7 +15917,7 @@ pub struct PyTpMultiflashWaxResult {
     /// the norm of the last fraction correction
     #[pyo3(get)]
     pub residual: f64,
-    /// whether the residual met the tolerance. **False means the two-phase answer was returned**, so this is the flag that says which of the two was solved.
+    /// whether the residual met the tolerance. **It is not which answer was returned**: the three-phase state is reported whenever the wax survived above the floor, and `phase_count` says which of the two was solved.
     #[pyo3(get)]
     pub converged: bool,
     /// Caveats, deduplicated.
@@ -17934,6 +18011,127 @@ impl From<&azoth_eos::results::WaterPhaseResult> for PyWaterPhaseResult {
         }
     }
 }
+/// Result of `eos.wax_appearance_temperature`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxAppearanceTemperatureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxAppearanceTemperatureResult {
+    /// the warm endpoint of the final bracket, where the wax is absent: the appearance temperature at the class's `1e-4` K resolution.
+    #[pyo3(get)]
+    pub wax_temperature: PyQty,
+    /// the cold endpoint, where the wax is present.
+    #[pyo3(get)]
+    pub bracket_lower: PyQty,
+    /// the warm endpoint, the same state `wax_temperature` reports.
+    #[pyo3(get)]
+    pub bracket_upper: PyQty,
+    /// how many trial flashes the search took, endpoint verification included.
+    #[pyo3(get)]
+    pub flash_evaluations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWaxAppearanceTemperatureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxAppearanceTemperatureResult(wax_temperature={:?}, bracket_lower={:?}, bracket_upper={:?}, flash_evaluations={:?}, {} warning(s))",
+            self.wax_temperature,
+            self.bracket_lower,
+            self.bracket_upper,
+            self.flash_evaluations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WaxAppearanceTemperatureResult>
+    for PyWaxAppearanceTemperatureResult
+{
+    fn from(r: &azoth_eos::results::WaxAppearanceTemperatureResult) -> Self {
+        Self {
+            wax_temperature: PyQty {
+                magnitude_si: r.wax_temperature.value,
+                unit: "K".to_string(),
+            },
+            bracket_lower: PyQty {
+                magnitude_si: r.bracket_lower.value,
+                unit: "K".to_string(),
+            },
+            bracket_upper: PyQty {
+                magnitude_si: r.bracket_upper.value,
+                unit: "K".to_string(),
+            },
+            flash_evaluations: r.flash_evaluations,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.wax_fraction_curve`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxFractionCurveResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxFractionCurveResult {
+    /// the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message.
+    #[pyo3(get)]
+    pub points: Vec<PyWaxCurvePoint>,
+    /// the grid's interpolated `1e-8` crossing, absent where a failed warm point or the grid prevents bracketing.
+    #[pyo3(get)]
+    pub wax_appearance_temperature: Option<PyQty>,
+    /// how many grid points the flash answered.
+    #[pyo3(get)]
+    pub successful_points: u32,
+    /// how many grid points the flash refused.
+    #[pyo3(get)]
+    pub failed_points: u32,
+    /// how many points the monotonicity pass moved.
+    #[pyo3(get)]
+    pub monotonicity_corrections: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWaxFractionCurveResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxFractionCurveResult(points={:?}, wax_appearance_temperature={:?}, successful_points={:?}, failed_points={:?}, monotonicity_corrections={:?}, {} warning(s))",
+            self.points,
+            self.wax_appearance_temperature,
+            self.successful_points,
+            self.failed_points,
+            self.monotonicity_corrections,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WaxFractionCurveResult> for PyWaxFractionCurveResult {
+    fn from(r: &azoth_eos::results::WaxFractionCurveResult) -> Self {
+        Self {
+            points: r.points.iter().map(PyWaxCurvePoint::from).collect(),
+            wax_appearance_temperature: r.wax_appearance_temperature.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            successful_points: r.successful_points,
+            failed_points: r.failed_points,
+            monotonicity_corrections: r.monotonicity_corrections,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.wax_solid_fugacity`, transported.
 #[pyclass(
     frozen,
@@ -18126,6 +18324,88 @@ impl From<&azoth_eos::results::WilsonActivityCoefficientsResult>
         Self {
             ln_gamma: r.ln_gamma.clone(),
             gamma: r.gamma.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.wilson_wax_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WilsonWaxFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWilsonWaxFugacityResult {
+    /// each component's solid fugacity coefficient, `1e30` for a non-former.
+    #[pyo3(get)]
+    pub fugacity_coefficient: Vec<f64>,
+    /// each former's activity coefficient, and one for a non-former.
+    #[pyo3(get)]
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWilsonWaxFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WilsonWaxFugacityResult(fugacity_coefficient={:?}, activity_coefficient={:?}, {} warning(s))",
+            self.fugacity_coefficient,
+            self.activity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WilsonWaxFugacityResult> for PyWilsonWaxFugacityResult {
+    fn from(r: &azoth_eos::results::WilsonWaxFugacityResult) -> Self {
+        Self {
+            fugacity_coefficient: r.fugacity_coefficient.clone(),
+            activity_coefficient: r.activity_coefficient.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.won_wax_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WonWaxFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWonWaxFugacityResult {
+    /// each component's solid fugacity coefficient, `1e30` for a non-former.
+    #[pyo3(get)]
+    pub fugacity_coefficient: Vec<f64>,
+    /// each former's activity coefficient, and one for a non-former.
+    #[pyo3(get)]
+    pub activity_coefficient: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyWonWaxFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "WonWaxFugacityResult(fugacity_coefficient={:?}, activity_coefficient={:?}, {} warning(s))",
+            self.fugacity_coefficient,
+            self.activity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WonWaxFugacityResult> for PyWonWaxFugacityResult {
+    fn from(r: &azoth_eos::results::WonWaxFugacityResult) -> Self {
+        Self {
+            fugacity_coefficient: r.fugacity_coefficient.clone(),
+            activity_coefficient: r.activity_coefficient.clone(),
             warnings: transport(&r.warnings),
         }
     }

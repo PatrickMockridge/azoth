@@ -1,0 +1,77 @@
+id = "eos.won_wax_fugacity"
+name = "The Won wax solid-solution fugacity coefficients"
+kind = "direct"
+assumptions = [
+    "**the class's `ComponentWonWax`**: the solid coefficient is `phi_liq exp(fusion + heat capacity + Poynting + ln gamma)`, and `ln gamma` is the Won solubility-parameter model's, computed from the wax phase's own former composition.",
+    "**the correlations read g/mol, g/cm3 and calories**: `d25 = 0.8155 + 6.273e-5 M - 13.06/M`, `V = M/d25` cm3/mol, `Tf = 374.5 + 0.02617 M - 20172/M`, `Hf = 0.1426 M Tf` cal/mol, and `delta = sqrt((dHvap + Hf - 1.9858775 T)/V)`.",
+    "**the vaporization enthalpy is Morgan-Kobayashi's PERT2 fit** at the component's Tc and the carbon-number acentric factor `0.0520750 + 0.0448946 M/14 - 0.000185397 (M/14)^2`; `ln gamma_i = V_i (delta_mix - delta_i)^2/(1.9858775 T)` with `delta_mix` the volume-weighted mixture parameter.",
+    "**a non-former takes the class's `1e30` marker and an activity coefficient of one.** The composition normalises over the wax formers alone, and a phase with no former is refused.",
+    "**the reference liquid is the component's own one-component phase on the host's cubic**, which `ComponentSolid.setSolidRefFluidPhase` builds by cloning the host's class; only PR and SRK have a wax route.",
+]
+references = [
+    "Won, K. W. (1986). \"Thermodynamics for solid solution-liquid-vapor equilibria: wax phase formation from heavy hydrocarbon mixtures.\" Fluid Phase Equilibria 30, 265-279. DOI 10.1016/0378-3812(86)80061-9.",
+    "Morgan, D. L.; Kobayashi, R. (1994). \"Extension of Pitzer CSP models for vapor pressures and heats of vaporization.\" Fluid Phase Equilibria 94, 51-87. DOI 10.1016/0378-3812(94)87051-9.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/component/ComponentWonWax.java` is the port source.",
+    "`validation/neqsim/captures/wax_row_probe.tsv` - the named feed at 265 K under this model, with every former's gamma and coefficient.",
+]
+[source]
+standard = "NeqSim master `ComponentWonWax`"
+edition = "Its `fugcoef2`, `getWonActivityCoefficient`, `getWonVolume` and `getWonParam`, over `WaxModelCorrelations`' vaporization enthalpy and solid coefficient."
+
+[source.neqsim]
+class = "ComponentWonWax"
+members = ["ComponentWonWax.fugcoef2", "ComponentWonWax.getWonActivityCoefficient", "ComponentWonWax.getWonParam", "ComponentWonWax.getWonVolume"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the wax phase is made of, by name, resolved against the databank with any keycard overlay applied. The melt data and the wax-former flag are the table's columns.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure\n"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the wax phase's mole fractions. They are normalised over the wax formers, and a phase with no former composition is refused.\n"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the host fluid's cubic, which is also the one the reference liquid is built from.\n"
+[outputs]
+[outputs.fugacity_coefficient]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "each component's solid fugacity coefficient, `1e30` for a non-former.\n"
+[outputs.activity_coefficient]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "each former's activity coefficient, and one for a non-former.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ComponentWonWax.fugcoef2"
+
+[implementations]
+python = "azoth.eos.won_wax_fugacity"
+rust = "azoth_eos::won_wax_fugacity"

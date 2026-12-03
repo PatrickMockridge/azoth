@@ -503,34 +503,32 @@ The specialist physics.
   builds. `process/chemistry/hydrate/` is carried with the process tier.
 - **Wax.** Ported, each with the id that carries it: `ComponentWax` (`eos.wax_solid_fugacity`,
   its `fugcoef2`), `TPmultiflashWAX` (`eos.tp_multiflash_wax`) and `PhaseWax`, which is the
-  class `SystemThermo` adds when the wax check is on. `eos.tbp_fraction_properties` is
-  Pedersen's cut correlations, which `WaxCharacterise` reads. **The three other component
-  models `PhaseWax` can be given by name — `ComponentWonWax` (`Won`), `ComponentWaxWilson`
-  (`Wilson`) and `ComponentCoutinhoWax` (`Coutinho`) — are reachable and cannot compute**, so
-  they are not a port anybody skipped. Measured on the fluid this family's own probe uses
-  (`WaxModelProbe`, `captures/wax_model_probe.tsv`): Pedersen's reports a wax fraction of
-  `0.146` at 275 K, and all three of the others report **`1.0`** — the entire feed as wax,
-  methane included. Two of them do it by returning `NaN`: Won's solubility parameter and
-  Wilson's activity coefficient are `NaN` at every temperature a wax exists at, because their
-  `sqrt` arguments go negative, and Coutinho's activity coefficient is finite while its
-  coefficient comes out at `8.0e+252`. **Not ported** alongside them: `WaxCharacterise`
-  itself, `WaxModelInterface`, and `pvtsimulation/flowassurance/WaxCurveCalculator`, which adds
-  a sweep and a WAT rather than a model: it clones the fluid down a temperature grid, runs the
-  ordinary wax flash at each point and enforces monotonicity on the resulting curve, so the
-  flash it drives is `eos.tp_multiflash_wax`'s. **It is constructed, not dead** —
-  `neqsim/mcp/runners/FlowAssuranceRunner.java:192` builds it, fully qualified, which is why a
-  bare `new WaxCurveCalculator(` grep misses it. `process/chemistry/wax/` is carried with the
-  process tier. **Filed upstream as NeqSim `#3914`, closed and carried by the pin**: the three
-  models' defects are fixed, so the family is an ordinary not-ported slice rather than a
-  blocked one. The solid-vapour-pressure route is `#3913`, also closed.
-  **`WATcalc` belongs here and not in Tier 2's water bullet, where it was filed.** Its own
-  javadoc says *"Wax appearance temperature from a bracket of independent multiphase TP
-  flashes"*, its threshold is a **wax** mass fraction of `1e-8` and its predicate is `hasWax`.
-  **Not ported**: it answers only on a fluid whose wax came from `addTBPWax()` on a
-  *characterized plus fraction*, which is `WaxCharacterise` above. The named-wax-former
-  failure it once showed (`getPhaseFraction("wax", "mass")` returning `-1.6e-52`) is fixed at
-  the pin by NeqSim `#4309`, and the reproduction stays in
-  `captures/water_dew_point_probe.tsv`.
+  class `SystemThermo` adds when the wax check is on. **The three other component models
+  `PhaseWax` can be given by name are ported too** — `ComponentWonWax`
+  (`eos.won_wax_fugacity`), `ComponentWaxWilson` (`eos.wilson_wax_fugacity`) and
+  `ComponentCoutinhoWax` (`eos.coutinho_wax_fugacity`) — and `eos.tp_multiflash_wax` selects
+  them with its `wax_model` input. **The class's defects are closed at the pin** (NeqSim
+  `#3914`): the probe used to report `NaN` via Won's and Wilson's `sqrt` arguments and
+  Coutinho's `8.0e+252`, and the four models now report `0.145` / `0.137` / `0.124` / `0.017`
+  at 275 K. **A model phase needs the class's stability seed**: its coefficient reads the
+  phase's own composition, so `TPmultiflashWAX.stabilityAnalysis`'s tangent-plane trial supplies
+  the wax composition and the candidate's feed fraction — `captures/wax_stability_probe.tsv` —
+  and the flash keeps the state above its floor converged or not, as the class does, with
+  `phase_count` saying which answer was returned. `WaxCharacterise` is
+  `characterization.wax_characterise`: the Pedersen split of the TBP and plus fractions, the
+  placeholder named formers and the wax pseudo-components' fusion data (NeqSim `#5210`), and
+  `eos.tbp_fraction_properties` is the cut correlations it reads. **`WATcalc` belongs here and
+  not in Tier 2's water bullet, where it was filed**: its threshold is a wax mass fraction of
+  `1e-8` and its predicate is `hasWax`; it is `eos.wax_appearance_temperature`, and its old
+  blocker — a characterized plus fraction, which is `WaxCharacterise` — is resolved.
+  **`pvtsimulation/flowassurance/WaxCurveCalculator` is `eos.wax_fraction_curve`**: the
+  temperature sweep, the per-point flash, the grid WAT and the monotonicity pass; its
+  multiple-pressure convenience, its three static array utilities and its `calculateWAT`
+  wrapper are the caller's (this id per pressure, three array passes and
+  `eos.wax_appearance_temperature`). `WaxModelCorrelations` is the internal core the four
+  models share: the Morgan-Kobayashi vaporization enthalpy, the former-composition
+  normalisation, the coefficient guard and the solid coefficient. `process/chemistry/wax/` is
+  carried with the process tier.
 - **Asphaltene, carried on a defect upstream rather than for want of a port.**
   `AsphalteneCharacterization`, `PedersenAsphalteneCharacterization`,
   `AsphalteneOnsetPressureFlash`, `AsphalteneOnsetTemperatureFlash`, the

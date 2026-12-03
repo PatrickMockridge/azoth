@@ -44,6 +44,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTbpFractionComponentResult>()?;
     m.add_class::<crate::transport_gen::PyTbpGroupingResult>()?;
     m.add_class::<crate::transport_gen::PyTransferBinaryInteractionParametersResult>()?;
+    m.add_class::<crate::transport_gen::PyWaxCharacteriseResult>()?;
     m.add_class::<crate::transport_gen::PyWhitsonGammaSplitResult>()?;
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
@@ -90,6 +91,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCoolingWaterTransportResult>()?;
     m.add_class::<crate::transport_gen::PyCorrespondingStatesDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyCostaldMolarVolumeResult>()?;
+    m.add_class::<crate::transport_gen::PyCoutinhoWaxFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyCpaWaterCaloricAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
     m.add_class::<crate::transport_gen::PyCspPhaseResult>()?;
@@ -307,11 +309,15 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyWaterDewPointMultiphaseResult>()?;
     m.add_class::<crate::transport_gen::PyWaterDewPointTemperatureResult>()?;
     m.add_class::<crate::transport_gen::PyWaterPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyWaxAppearanceTemperatureResult>()?;
+    m.add_class::<crate::transport_gen::PyWaxFractionCurveResult>()?;
     m.add_class::<crate::transport_gen::PyWaxSolidFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyWilkeChangDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyWilkeLeeDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyWilkeViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyWilsonActivityCoefficientsResult>()?;
+    m.add_class::<crate::transport_gen::PyWilsonWaxFugacityResult>()?;
+    m.add_class::<crate::transport_gen::PyWonWaxFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyChokedFlowAreaResult>()?;
     m.add_class::<crate::transport_gen::PyControlValveCvResult>()?;
     m.add_class::<crate::transport_gen::PyKFactorsResult>()?;
@@ -629,6 +635,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyVesselRuptureStep>()?;
     m.add_class::<crate::record_outputs_gen::PyWaterMixingResult>()?;
     m.add_class::<crate::record_outputs_gen::PyWaterResultRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyWaxCurvePoint>()?;
+    m.add_class::<crate::record_outputs_gen::PyWaxFraction>()?;
     m.add_class::<crate::record_outputs_gen::PyZoneRatingRow>()?;
 
     // The calculations and models themselves.
@@ -717,6 +725,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::transfer_binary_interaction_parameters,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::wax_characterise, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::characterization::whitson_gamma_split,
         m
@@ -856,6 +865,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::costald_molar_volume,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::coutinho_wax_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::cpa_water_caloric_alpha,
         m
@@ -1382,6 +1392,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::water_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::wax_appearance_temperature, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::wax_fraction_curve, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::wax_solid_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::wilke_chang_diffusivity,
@@ -1396,6 +1408,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::wilson_activity_coefficients,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::wilson_wax_fugacity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::won_wax_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::choked_flow_area, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::control_valve_cv, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::crane_k_factors, m)?)?;

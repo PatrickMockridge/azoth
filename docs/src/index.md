@@ -116,6 +116,7 @@ Five sections, and the difference between them is the point:
 - [`characterization.tbp_fraction_component`](./characterization/tbp_fraction_component.md) — The component card NeqSim builds from a TBP cut
 - [`characterization.tbp_grouping`](./characterization/tbp_grouping.md) — A fluid's components grouped into boiling-point bins
 - [`characterization.transfer_binary_interaction_parameters`](./characterization/transfer_binary_interaction_parameters.md) — A fluid's interaction table written onto another fluid's slate
+- [`characterization.wax_characterise`](./characterization/wax_characterise.md) — The wax-forming split of the TBP and plus fractions
 - [`characterization.whitson_gamma_split`](./characterization/whitson_gamma_split.md) — A plus fraction split into carbon-number cuts by Whitson's three-parameter gamma
 
 **Equations of state** - [`eos/index.md`](./eos/index.md):
@@ -248,6 +249,7 @@ Five sections, and the difference between them is the point:
 - [`eos.co2_brine_phase_equilibrium`](./eos/co2_brine_phase_equilibrium.md) — Constrained CO2/brine phase selection
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state
 - [`eos.component_solubility_in_co2_ppm`](./eos/component_solubility_in_co2_ppm.md) — Water or acid solubility in a CO2 carrier
+- [`eos.coutinho_wax_fugacity`](./eos/coutinho_wax_fugacity.md) — The Coutinho predictive-UNIQUAC wax fugacity coefficients
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point
 - [`eos.csp_phase`](./eos/csp_phase.md) — CSP-SRK phase state against a methane BWRS reference
 - [`eos.desmukh_mather_phase`](./eos/desmukh_mather_phase.md) — Activity coefficients of a Desmukh-Mather electrolyte phase
@@ -388,8 +390,12 @@ Five sections, and the difference between them is the point:
 - [`eos.water_dew_point_multiphase`](./eos/water_dew_point_multiphase.md) — Water dew-point temperature, bracketed on a multiphase flash
 - [`eos.water_dew_point_temperature`](./eos/water_dew_point_temperature.md) — Water dew-point temperature
 - [`eos.water_phase`](./eos/water_phase.md) — Water reference phase state
+- [`eos.wax_appearance_temperature`](./eos/wax_appearance_temperature.md) — Wax appearance temperature from a bracket of flashes
+- [`eos.wax_fraction_curve`](./eos/wax_fraction_curve.md) — Wax mass fraction against temperature
 - [`eos.wilke_viscosity`](./eos/wilke_viscosity.md) — Gas mixture viscosity by Wilke's rule over Chung pure-component viscosities
 - [`eos.wilson_activity_coefficients`](./eos/wilson_activity_coefficients.md) — Activity coefficients from the paraffin-wax Wilson model
+- [`eos.wilson_wax_fugacity`](./eos/wilson_wax_fugacity.md) — The Wilson wax solid-solution fugacity coefficients
+- [`eos.won_wax_fugacity`](./eos/won_wax_fugacity.md) — The Won wax solid-solution fugacity coefficients
 
 **Hydraulics** - [`hydraulics/index.md`](./hydraulics/index.md):
 

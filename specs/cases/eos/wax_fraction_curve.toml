@@ -1,0 +1,45 @@
+model = "eos.wax_fraction_curve"
+
+# The grid is `validation/neqsim/captures/wax_row_probe.tsv`'s Pedersen curve at 5 bara:
+# `-10 ... 80 C` by `5 C`, from the warm end down, enforced and raw identical
+# (the pass finds no violation).
+
+[[cases]]
+id = "the_pedersen_grid"
+tolerance = 1e-05
+source = "The named feed on the class's `-10 ... 80 C` by `5 C` grid. The grid WAT is the linear `1e-8` crossing between 0 and -5 C, and no point fails or is corrected."
+[cases.inputs]
+components = ["methane", "n-heptane", "nc14", "nc20"]
+eos = "srk"
+P = 500000.0
+temperature_start = 263.15
+temperature_end = 353.15
+temperature_step = 5.0
+monotonicity = true
+z = [0.7, 0.1, 0.1, 0.1]
+[cases.expected]
+points = [
+    { temperature = 353.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 348.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 343.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 338.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 333.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 328.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 323.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 318.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 313.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 308.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 303.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 298.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 293.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 288.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 283.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 278.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 273.15, raw_wax_fraction = 0.0, wax_fraction = 0.0 },
+    { temperature = 268.15, raw_wax_fraction = 0.0717126588259381, wax_fraction = 0.0717126588259381 },
+    { temperature = 263.15, raw_wax_fraction = 0.2845138971213211, wax_fraction = 0.2845138971213211 },
+]
+wax_appearance_temperature = 273.149999302773
+successful_points = 19
+failed_points = 0
+monotonicity_corrections = 0

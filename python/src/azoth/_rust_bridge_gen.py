@@ -116,6 +116,7 @@ from azoth.core.result import (
     CostBomRow,
     CostEstimationResult,
     CostEstimationResultRow,
+    CoutinhoWaxFugacityResult,
     CpaWaterCaloricAlphaResult,
     CriticalPointResult,
     CspPhaseResult,
@@ -642,12 +643,19 @@ from azoth.core.result import (
     WaterMixingResult,
     WaterPhaseResult,
     WaterResultRow,
+    WaxAppearanceTemperatureResult,
+    WaxCharacteriseResult,
+    WaxCurvePoint,
+    WaxFraction,
+    WaxFractionCurveResult,
     WaxSolidFugacityResult,
     WhitsonGammaSplitResult,
     WilkeChangDiffusivityResult,
     WilkeLeeDiffusivityResult,
     WilkeViscosityResult,
     WilsonActivityCoefficientsResult,
+    WilsonWaxFugacityResult,
+    WonWaxFugacityResult,
     ZoneRatingResult,
     ZoneRatingRow,
 )
@@ -768,6 +776,7 @@ __all__ = [
     "corresponding_states_diffusivity",
     "cost_estimation",
     "costald_molar_volume",
+    "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
     "crane_k_factors",
     "critical_point",
@@ -1162,12 +1171,17 @@ __all__ = [
     "water_dew_point_multiphase",
     "water_dew_point_temperature",
     "water_phase",
+    "wax_appearance_temperature",
+    "wax_characterise",
+    "wax_fraction_curve",
     "wax_solid_fugacity",
     "whitson_gamma_split",
     "wilke_chang_diffusivity",
     "wilke_lee_diffusivity",
     "wilke_viscosity",
     "wilson_activity_coefficients",
+    "wilson_wax_fugacity",
+    "won_wax_fugacity",
     "zone_rating",
 ]
 
@@ -1662,6 +1676,23 @@ def transfer_binary_interaction_parameters(reference_components: Sequence[Mappin
     )
     return TransferBinaryInteractionParametersResult(
         target_kij=tuple(tuple(row) for row in result.target_kij),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wax_characterise(components: Sequence[Mapping[str, Any]], split_a: float | None=None, split_b: float | None=None, split_c: float | None=None, heat_of_fusion_multiplier: float | None=None, triple_point_multiplier: float | None=None) -> WaxCharacteriseResult:
+    """``characterization.wax_characterise``, computed in Rust."""
+    spec = _models_gen.model("characterization.wax_characterise")
+    result = _core.wax_characterise(
+        input_records_to_si(spec, "components", components),
+        None if split_a is None else split_a,
+        None if split_b is None else split_b,
+        None if split_c is None else split_c,
+        None if heat_of_fusion_multiplier is None else heat_of_fusion_multiplier,
+        None if triple_point_multiplier is None else triple_point_multiplier,
+    )
+    return WaxCharacteriseResult(
+        components=tuple(WaxFraction(name=c.name, moles=from_si(c.moles.magnitude_si, c.moles.unit), molar_mass=from_si(c.molar_mass.magnitude_si, c.molar_mass.unit), density=from_si(c.density.magnitude_si, c.density.unit), critical_pressure=from_si(c.critical_pressure.magnitude_si, c.critical_pressure.unit), pseudo_component=c.pseudo_component, wax_former=c.wax_former, triple_point_temperature=None if c.triple_point_temperature is None else from_si(c.triple_point_temperature.magnitude_si, c.triple_point_temperature.unit), heat_of_fusion=None if c.heat_of_fusion is None else from_si(c.heat_of_fusion.magnitude_si, c.heat_of_fusion.unit)) for c in result.components),
         warnings=_warnings(result.warnings),
     )
 
@@ -2610,6 +2641,23 @@ def costald_molar_volume(omega: float, Tc: Q, Vc: Q, M: Q, rho_normal: Q, T: Q) 
     )
     return CostaldMolarVolumeResult(
         v=from_si(result.v.magnitude_si, result.v.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def coutinho_wax_fugacity(components: list[str], x: list[float], T: Q, P: Q, eos: str='srk') -> CoutinhoWaxFugacityResult:
+    """``eos.coutinho_wax_fugacity``, computed in Rust."""
+    spec = _models_gen.model("eos.coutinho_wax_fugacity")
+    result = _core.coutinho_wax_fugacity(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        eos,
+    )
+    return CoutinhoWaxFugacityResult(
+        fugacity_coefficient=tuple(result.fugacity_coefficient),
+        activity_coefficient=tuple(result.activity_coefficient),
         warnings=_warnings(result.warnings),
     )
 
@@ -6529,7 +6577,7 @@ def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashR
     )
 
 
-def tp_multiflash_wax(components: list[str], T: Q, P: Q, z: list[float], eos: str='srk') -> TpMultiflashWaxResult:
+def tp_multiflash_wax(components: list[str], T: Q, P: Q, z: list[float], eos: str='srk', wax_model: str='pedersen') -> TpMultiflashWaxResult:
     """``eos.tp_multiflash_wax``, computed in Rust."""
     spec = _models_gen.model("eos.tp_multiflash_wax")
     result = _core.tp_multiflash_wax(
@@ -6538,6 +6586,7 @@ def tp_multiflash_wax(components: list[str], T: Q, P: Q, z: list[float], eos: st
         input_to_si(spec, "P", P),
         list(z),
         eos,
+        wax_model,
     )
     return TpMultiflashWaxResult(
         wax_fraction=result.wax_fraction,
@@ -7306,6 +7355,50 @@ def water_phase(T: Q, P: Q) -> WaterPhaseResult:
     )
 
 
+def wax_appearance_temperature(components: list[str], z: list[float], T_start: Q, P: Q, eos: str='srk', wax_model: str='pedersen') -> WaxAppearanceTemperatureResult:
+    """``eos.wax_appearance_temperature``, computed in Rust."""
+    spec = _models_gen.model("eos.wax_appearance_temperature")
+    result = _core.wax_appearance_temperature(
+        list(components),
+        list(z),
+        input_to_si(spec, "T_start", T_start),
+        input_to_si(spec, "P", P),
+        eos,
+        wax_model,
+    )
+    return WaxAppearanceTemperatureResult(
+        wax_temperature=from_si(result.wax_temperature.magnitude_si, result.wax_temperature.unit),
+        bracket_lower=from_si(result.bracket_lower.magnitude_si, result.bracket_lower.unit),
+        bracket_upper=from_si(result.bracket_upper.magnitude_si, result.bracket_upper.unit),
+        flash_evaluations=result.flash_evaluations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wax_fraction_curve(components: list[str], z: list[float], P: Q, temperature_start: Q, temperature_end: Q, temperature_step: Q, monotonicity: bool=True, eos: str='srk', wax_model: str='pedersen') -> WaxFractionCurveResult:
+    """``eos.wax_fraction_curve``, computed in Rust."""
+    spec = _models_gen.model("eos.wax_fraction_curve")
+    result = _core.wax_fraction_curve(
+        list(components),
+        list(z),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "temperature_start", temperature_start),
+        input_to_si(spec, "temperature_end", temperature_end),
+        input_to_si(spec, "temperature_step", temperature_step),
+        eos,
+        monotonicity,
+        wax_model,
+    )
+    return WaxFractionCurveResult(
+        points=tuple(WaxCurvePoint(temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), raw_wax_fraction=c.raw_wax_fraction, wax_fraction=c.wax_fraction, failure=c.failure) for c in result.points),
+        wax_appearance_temperature=None if result.wax_appearance_temperature is None else from_si(result.wax_appearance_temperature.magnitude_si, result.wax_appearance_temperature.unit),
+        successful_points=result.successful_points,
+        failed_points=result.failed_points,
+        monotonicity_corrections=result.monotonicity_corrections,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def wax_solid_fugacity(molar_mass: Q, tc: Q, pc: Q, omega: float, heat_of_fusion: Q, triple_point_temperature: Q, T: Q, P: Q, eos: str='srk') -> WaxSolidFugacityResult:
     """``eos.wax_solid_fugacity``, computed in Rust."""
     spec = _spec_for("eos.wax_solid_fugacity")
@@ -7398,6 +7491,40 @@ def wilson_activity_coefficients(mixture: Mixture, T: Q, x: Sequence[float]) -> 
     return WilsonActivityCoefficientsResult(
         ln_gamma=tuple(result.ln_gamma),
         gamma=tuple(result.gamma),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def wilson_wax_fugacity(components: list[str], x: list[float], T: Q, P: Q, eos: str='srk') -> WilsonWaxFugacityResult:
+    """``eos.wilson_wax_fugacity``, computed in Rust."""
+    spec = _models_gen.model("eos.wilson_wax_fugacity")
+    result = _core.wilson_wax_fugacity(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        eos,
+    )
+    return WilsonWaxFugacityResult(
+        fugacity_coefficient=tuple(result.fugacity_coefficient),
+        activity_coefficient=tuple(result.activity_coefficient),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def won_wax_fugacity(components: list[str], x: list[float], T: Q, P: Q, eos: str='srk') -> WonWaxFugacityResult:
+    """``eos.won_wax_fugacity``, computed in Rust."""
+    spec = _models_gen.model("eos.won_wax_fugacity")
+    result = _core.won_wax_fugacity(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        eos,
+    )
+    return WonWaxFugacityResult(
+        fugacity_coefficient=tuple(result.fugacity_coefficient),
+        activity_coefficient=tuple(result.activity_coefficient),
         warnings=_warnings(result.warnings),
     )
 

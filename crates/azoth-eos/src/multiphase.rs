@@ -45,6 +45,7 @@
 use azoth_core::{AzothError, ModelAlgorithm, Result};
 
 use crate::mixture::{Mixture, ReducedParameters, RootSide};
+use crate::wax_model::WaxModel;
 use crate::wax_solid_fugacity;
 
 /// The floor under the phase-split denominator, upstream's.
@@ -103,20 +104,20 @@ pub struct MultiphaseSplit {
 
 /// How one phase's fugacity coefficients are obtained.
 ///
-/// **The two are not the same kind of thing, which is why this is one enum and not a third
+/// **The kinds are not the same thing, which is why this is one enum and not a third
 /// [`RootSide`].** A cubic phase's coefficients are a function of *its own composition* on a
-/// chosen root - that is what makes a liquid-liquid split answerable at all - and the wax
-/// solid's are a function of the *state alone*: its coefficient is
-/// `phi_liq exp(...)` for one component, with the composition cancelled out of
-/// `SolidFug/(P x)`, so there is no root to choose and nothing about the phase's composition
-/// enters.
+/// chosen root - that is what makes a liquid-liquid split answerable at all. The wax solid's
+/// are the selected model's: Pedersen's are a function of the *state alone* (the composition
+/// cancels out of `SolidFug/(P x)`), while the Won, Wilson and Coutinho models add an activity
+/// coefficient that reads the phase's own former composition.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PhaseKind {
     /// A phase of the cubic, on this root.
     Cubic(RootSide),
-    /// The wax solid, whose coefficient is [`crate::wax_solid_fugacity`]'s for a component
-    /// the fluid marks as a wax former and NeqSim's `1e50` marker for everything else.
-    Wax,
+    /// The wax solid, whose coefficients are the selected model's: Pedersen's from
+    /// [`crate::wax_solid_fugacity`] and the other three from [`crate::wax_model`]. A
+    /// substance that is not a wax former takes its model's marker.
+    Wax(WaxModel),
     /// A GE aqueous phase, whose coefficients are [`crate::pitzer_phase`]'s at its own
     /// composition.
     ///
@@ -173,7 +174,12 @@ pub(crate) fn coefficients_with_dataset(
                 let state = mixture.phase_state(reduced, &phase.composition, side)?;
                 out.push(state.ln_phi.iter().map(|value| value.exp()).collect());
             }
-            PhaseKind::Wax => out.push(wax_coefficients(mixture, reduced)?),
+            PhaseKind::Wax(model) => out.push(wax_coefficients(
+                mixture,
+                reduced,
+                &phase.composition,
+                model,
+            )?),
             PhaseKind::Ge => out.push(ge_coefficients_with_dataset(
                 mixture,
                 reduced,
@@ -232,14 +238,42 @@ fn ge_coefficients_with_dataset(
 /// composition has to be assembled per state.
 const NOT_A_WAX_FORMER: f64 = 1.0e50;
 
-/// The wax solid's fugacity coefficient for every component at a state.
+/// The wax solid's fugacity coefficients under the selected model.
+///
+/// **Pedersen's are the state alone's** and go through [`wax_solid_fugacity`]; the other
+/// three read the phase's own former composition, which is why the composition is an
+/// argument here.
+///
+/// # Errors
+/// * [`AzothError::InvalidInput`] if a wax former carries no melt data, the composition has
+///   no former, or the selected model's correlation is not finite.
+fn wax_coefficients(
+    mixture: &Mixture,
+    reduced: &ReducedParameters,
+    composition: &[f64],
+    model: WaxModel,
+) -> Result<Vec<f64>> {
+    if model == WaxModel::Pedersen {
+        return pedersen_wax_coefficients(mixture, reduced);
+    }
+    let (coefficients, _) = crate::wax_model::model_coefficients(
+        mixture,
+        reduced.t_kelvin,
+        reduced.pressure,
+        composition,
+        model,
+    )?;
+    Ok(coefficients)
+}
+
+/// The Pedersen wax solid's fugacity coefficient for every component at a state.
 ///
 /// # Errors
 /// * [`AzothError::InvalidInput`] if a wax former carries no molar mass, no heat of fusion or
 ///   no triple-point temperature, or if the fluid's cubic is not one the wax model reaches.
 ///   Each is a value the model reads rather than a case to default: a zero heat of fusion
 ///   says the substance does not melt, and a molar mass of zero is not a cut.
-fn wax_coefficients(mixture: &Mixture, reduced: &ReducedParameters) -> Result<Vec<f64>> {
+fn pedersen_wax_coefficients(mixture: &Mixture, reduced: &ReducedParameters) -> Result<Vec<f64>> {
     let cubic = mixture.cubic();
     let eos = match cubic {
         crate::Cubic::Pr => "pr",

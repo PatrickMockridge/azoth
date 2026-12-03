@@ -1,0 +1,53 @@
+model = "eos.wax_appearance_temperature"
+
+# The rows are `validation/neqsim/captures/wax_row_probe.tsv`'s WAT sections:
+# the named feed at 5 bara, from a start on either side of the onset.
+
+[[cases]]
+id = "the_named_feed_under_pedersen_from_above"
+tolerance = 1e-05
+source = "The named feed at 5 bara from a start above the onset under Pedersen; the capture prints the warm endpoint, both bracket ends and the flash count."
+[cases.inputs]
+components = ["methane", "n-heptane", "nc14", "nc20"]
+eos = "srk"
+T_start = 290.0
+P = 500000.0
+z = [0.7, 0.1, 0.1, 0.1]
+[cases.expected]
+wax_temperature = 269.1509246826172
+bracket_lower = 269.1508483886719
+bracket_upper = 269.1509246826172
+flash_evaluations = 23
+
+[[cases]]
+id = "the_named_feed_under_pedersen_from_below"
+tolerance = 1e-05
+source = "The named feed at 5 bara from a start below the onset under Pedersen; the capture prints the warm endpoint, both bracket ends and the flash count."
+[cases.inputs]
+components = ["methane", "n-heptane", "nc14", "nc20"]
+eos = "srk"
+T_start = 260.0
+P = 500000.0
+z = [0.7, 0.1, 0.1, 0.1]
+[cases.expected]
+wax_temperature = 269.1509246826172
+bracket_lower = 269.1508483886719
+bracket_upper = 269.1509246826172
+flash_evaluations = 21
+
+[[cases]]
+id = "the_named_feed_under_won_from_above"
+tolerance = 1e-05
+source = "The named feed at 5 bara from a start above the onset under Won; the capture prints the warm endpoint, both bracket ends and the flash count."
+[cases.inputs]
+components = ["methane", "n-heptane", "nc14", "nc20"]
+eos = "srk"
+T_start = 290.0
+P = 500000.0
+z = [0.7, 0.1, 0.1, 0.1]
+wax_model = "won"
+[cases.expected]
+wax_temperature = 268.7098693847656
+bracket_lower = 268.7097930908203
+bracket_upper = 268.7098693847656
+flash_evaluations = 23

@@ -1,0 +1,124 @@
+id = "characterization.wax_characterise"
+name = "The wax-forming split of the TBP and plus fractions"
+kind = "direct"
+assumptions = [
+    "**the class's `addTBPWax` as a slate transform.** It mutates a fluid; this id takes the component rows and returns the transformed slate, so feeding the answer back in is the class's own pair branch.",
+    "**only the Pedersen model runs.** `WaxCharacterise.getModel(name)` returns a fresh `PedersenWaxModel` for every name, and `setModel` selects it too; the other models are the phase's component classes and are `eos.won_wax_fugacity`, `eos.wilson_wax_fugacity` and `eos.coutinho_wax_fugacity`.",
+    "**the split is `1 - (A + B M)((rho - rhoP)/rhoP)^C`**, with `M` in g/mol, `rho` in g/cm3 and `rhoP = 0.3915 + 0.0675 ln M`; `A = 1.074`, `B = 6.584e-6`, `C = 0.1915`. A row no denser than its paraffin is all wax; the result is clamped to `[0, 1]`.",
+    "**a new `wax<name>` row keeps the parent's molar mass and density** and takes `PC_parent (rhoP/rhoNL)^3.46`, `Tf = 374.5 + 0.02617 M - 20172/M` and `Hf = 0.1426/0.238845 M Tf`, the values the TBP constructor wrote to the parent.",
+    "**the fusion multipliers enter at different places.** A new row's `Hf` uses the *unmultiplied* `Tf` the TBP constructor wrote; a named former's uses the *multiplied* one; a pair re-split uses the row's input `Tf` before overwriting it.",
+    "**a named former with the databank's placeholders is correlated**, on exact equality with `273.0` K and `6000` J/mol; every other value is kept. The class's re-application set is expressed as a function of the slate: a re-tune is the original slate with new multipliers.",
+    "**a `wax`-prefixed row re-splits the pair on its total moles with its parent**, keeps its critical pressure, and passes through unchanged where the parent is absent. The class reads no temperature in the split, and the split reads the row's molar mass and normal liquid density alone.",
+    "**the other properties `addTBPfraction` gives the new row are not this id's.** The critical volume, acentric factor, parachor and the rest come from `characterization.tbp_fraction_component`; this id returns the amount, the molar mass, the density, the critical pressure and the two fusion values.",
+    "**the class's `removeWax` inverse is the original slate**: the wax rows become zero-mole rows and the parents get their moles back, which a caller expresses by using the input rather than the output.",
+]
+references = [
+    "Pedersen, K. S.; Skovborg, P.; Rønningsen, H. P. (1991). \"Wax precipitation from North Sea crude oils. 4. Thermodynamic modeling.\" Energy & Fuels 5(6), 924-932. DOI 10.1021/ef00030a020. The wax-forming fraction and the fusion correlations.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/characterization/WaxCharacterise.java`, `PedersenWaxModel.addTBPWax` and `addNamedWaxFormerProperties`, is the port source. NeqSim `#5210` is the placeholder correlation.",
+    "`validation/neqsim/captures/wax_row_probe.tsv` - the slate before, after, twice and removed, from `validation/neqsim/WaxRowProbe.java`, plus the named-former rows.",
+]
+[source]
+standard = "NeqSim master `WaxCharacterise.PedersenWaxModel.addTBPWax`"
+edition = "Its `addNamedWaxFormerProperties` and `addTBPWax`, in that order: the named formers' placeholder fusion data first, then the TBP/plus split, with an existing `wax<name>` pair re-split on its total."
+
+[source.neqsim]
+class = "WaxCharacterise"
+members = ["WaxCharacterise.addTBPWax", "WaxCharacterise.PedersenWaxModel.addTBPWax", "WaxCharacterise.PedersenWaxModel.addNamedWaxFormerProperties"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "record_list"
+row_type = "WaxFractionRow"
+description = "The fluid's component rows, in the order the fluid carries them. The answer keeps that order and appends each new `wax<name>` row after the last input row.\n"
+[inputs.components.fields.name]
+type = "string"
+description = "The row's name. A `wax`-prefixed row is paired with the row named without the prefix; a TBP or plus row's new child is `wax` and its name, so a name that already begins with `wax` is not split again.\n"
+[inputs.components.fields.moles]
+unit = "mol"
+description = "The row's mole amount. A split parent gives up the wax share; an existing pair is re-split on the parent's and the child's sum.\n"
+[inputs.components.fields.molar_mass]
+unit = "kg/mol"
+description = "The row's molar mass, which the fraction, the paraffin density and both fusion correlations read in g/mol. Required on a TBP or plus row and on a named former.\n"
+[inputs.components.fields.density]
+unit = "kg/m**3"
+description = "The row's normal liquid density, in g/cm3 inside the split, where the paraffin density and the fraction are. Required on a TBP or plus row.\n"
+[inputs.components.fields.critical_pressure]
+unit = "Pa"
+description = "The row's critical pressure, which the new child scales by `(rhoP/rhoNL)^3.46`. Required on a TBP or plus row; the child's parent supplies it.\n"
+[inputs.components.fields.pseudo_component]
+type = "boolean"
+description = "Whether the row is a TBP or plus fraction. Only a pseudo row is split into a wax child; a named former is correlated in place.\n"
+[inputs.components.fields.wax_former]
+type = "boolean"
+description = "Whether the substance forms wax. A named row that does is a candidate for the placeholder correlation; a split child is always one.\n"
+[inputs.components.fields.triple_point_temperature]
+unit = "K"
+optional = true
+description = "The row's triple-point temperature. The pair branch reads an existing child's before overwriting it, and a named former's exact `273.0` marks the placeholder. Absent is a row the table gives none.\n"
+[inputs.components.fields.heat_of_fusion]
+unit = "J/mol"
+optional = true
+description = "The row's heat of fusion. An exact `6000` beside the `273.0` K marks the placeholder; any other value is kept.\n"
+[inputs.split_a]
+unit = "dimensionless"
+optional = true
+description = "The split's `A`. Absent is the class's `1.074`.\n"
+[inputs.split_b]
+unit = "dimensionless"
+optional = true
+description = "The split's `B`, in per-mole-mass units. Absent is the class's `6.584e-6`.\n"
+[inputs.split_c]
+unit = "dimensionless"
+optional = true
+description = "The split's exponent `C`. Absent is the class's `0.1915`.\n"
+[inputs.heat_of_fusion_multiplier]
+unit = "dimensionless"
+optional = true
+description = "The class's `parameterWaxHeatOfFusion[0]`. Absent is one.\n"
+[inputs.triple_point_multiplier]
+unit = "dimensionless"
+optional = true
+description = "The class's `parameterWaxTriplePointTemperature[0]`. Absent is one.\n"
+[outputs]
+[outputs.components]
+type = "record_list"
+description = "The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.\n"
+[outputs.components.fields.name]
+type = "string"
+description = "The row's name, `wax` and the parent's for a split child.\n"
+[outputs.components.fields.moles]
+unit = "mol"
+description = "The row's mole amount. A parent's falls by the wax share and a child's rises by it, so each pair's total is the parent's input amount.\n"
+[outputs.components.fields.molar_mass]
+unit = "kg/mol"
+description = "The row's molar mass, the parent's unchanged for a child.\n"
+[outputs.components.fields.density]
+unit = "kg/m**3"
+description = "The row's normal liquid density, the parent's unchanged for a child.\n"
+[outputs.components.fields.critical_pressure]
+unit = "Pa"
+description = "The row's critical pressure, the parent's scaled for a new child and unchanged for an existing one.\n"
+[outputs.components.fields.pseudo_component]
+type = "boolean"
+description = "Whether the row is a TBP or plus fraction. A new child is one; the input rows keep their own.\n"
+[outputs.components.fields.wax_former]
+type = "boolean"
+description = "Whether the substance forms wax. A new child is one; the input rows keep their own.\n"
+[outputs.components.fields.triple_point_temperature]
+unit = "K"
+optional = true
+description = "The row's triple-point temperature: the multiplied correlation for a new child or a correlated named former, the input's for every other row, and absent where the input was.\n"
+[outputs.components.fields.heat_of_fusion]
+unit = "J/mol"
+optional = true
+description = "The row's heat of fusion, from the same rule as the triple-point temperature, with the new child's `Hf` reading the unmultiplied correlation.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim WaxCharacterise.PedersenWaxModel.addTBPWax"
+
+[implementations]
+python = "azoth.characterization.wax_characterise"
+rust = "azoth_characterization::wax_characterise"

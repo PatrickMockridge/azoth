@@ -18,6 +18,7 @@ own package split: what is here is not an equation of state and is not reached f
 * :func:`whitson_gamma_split` - the same, on Whitson's three-parameter gamma
 * :func:`lumping` - a cut table grouped into equal-mass lumps
 * :func:`delumping` - the same table rebuilt as a finer grid, lumping's inverse
+* :func:`wax_characterise` - the TBP and plus fractions split into their wax formers
 * :func:`combine_reservoir_fluids` - several fluids blended onto one pseudo-component slate
 * :func:`characterize_to_common_slate` - several fluids re-characterized onto one shared slate
 * :func:`transfer_binary_interaction_parameters` - an interaction table moved between two slates
@@ -65,6 +66,7 @@ from azoth.core.result import (
     TbpFractionComponentResult,
     TbpGroupingResult,
     TransferBinaryInteractionParametersResult,
+    WaxCharacteriseResult,
     WhitsonGammaSplitResult,
 )
 from azoth.core.units import Q
@@ -159,6 +161,7 @@ __all__ = [
     "tbp_cut_properties",
     "tbp_density",
     "tbp_grouping",
+    "wax_characterise",
     "whitson_gamma_split",
 ]
 
@@ -177,6 +180,7 @@ _SET_HEAVY_TBP_TO_PLUS = "characterization.set_heavy_tbp_to_plus"
 _OIL_ASSAY_DERIVATION = "characterization.oil_assay_derivation"
 _TBP_CUT_BOUNDARIES = "characterization.tbp_cut_boundaries"
 _DELUMPING = "characterization.delumping"
+_WAX_CHARACTERISE = "characterization.wax_characterise"
 _COMBINE_RESERVOIR_FLUIDS = "characterization.combine_reservoir_fluids"
 _CHARACTERIZE_TO_COMMON_SLATE = "characterization.characterize_to_common_slate"
 _TRANSFER_BINARY_INTERACTION_PARAMETERS = "characterization.transfer_binary_interaction_parameters"
@@ -279,6 +283,45 @@ def delumping(
     return resolve(_DELUMPING)(  # type: ignore[no-any-return]
         lumps=lumps,
         resolution=resolution,
+    )
+
+
+def wax_characterise(
+    components: Sequence[Mapping[str, Any]],
+    split_a: float | None = None,
+    split_b: float | None = None,
+    split_c: float | None = None,
+    heat_of_fusion_multiplier: float | None = None,
+    triple_point_multiplier: float | None = None,
+) -> WaxCharacteriseResult:
+    """The wax-forming split of the TBP and plus fractions.
+
+    ``components`` is a list of records, one per component, keyed by the field names the spec
+    declares - a TBP or plus row with ``pseudo_component`` set is split into a ``wax<name>``
+    child, an existing pair is re-split on its total moles, and a named wax former carrying the
+    databank's ``273.0`` K / ``6000`` J/mol placeholders is correlated in place.
+
+    The ``wax<name>`` children are appended after the last input row, in parent order. A
+    repeated name is refused; the split reads each pseudo row's molar mass and normal liquid
+    density and multiplies the parent's critical pressure by ``(rhoP/rhoNL)^3.46`` for a new
+    child.
+
+    ``split_a``, ``split_b`` and ``split_c`` are the class's ``A = 1.074``, ``B = 6.584e-6`` and
+    ``C = 0.1915``; the two multipliers are the class's fusion tuning knobs, both absent as one.
+
+    Raises:
+        InvalidInputError: for a repeated name, a non-finite or negative amount, or a row the
+            split reads without a positive molar mass or density.
+
+    See :func:`azoth.characterization.reference.wax_characterise`.
+    """
+    return resolve(_WAX_CHARACTERISE)(  # type: ignore[no-any-return]
+        components=components,
+        split_a=split_a,
+        split_b=split_b,
+        split_c=split_c,
+        heat_of_fusion_multiplier=heat_of_fusion_multiplier,
+        triple_point_multiplier=triple_point_multiplier,
     )
 
 

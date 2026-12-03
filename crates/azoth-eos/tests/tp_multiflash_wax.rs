@@ -26,6 +26,7 @@ fn every_case_in_the_spec() {
             kelvins(common::input(case, "T")),
             pascals(common::input(case, "P")),
             case.vector("z").expect("z"),
+            case.string("wax_model").unwrap_or("pedersen"),
         )
         .unwrap_or_else(|e| panic!("case `{}` should compute but failed: {e}", case.id));
 
@@ -58,7 +59,8 @@ fn the_state_balances() {
     let z = [0.7, 0.1, 0.1, 0.1];
 
     for t_k in [290.0, 275.0, 265.0, 255.0, 245.0] {
-        let result = tp_multiflash_wax(&mixture, kelvins(t_k), pascals(5.0e5), &z).expect("runs");
+        let result = tp_multiflash_wax(&mixture, kelvins(t_k), pascals(5.0e5), &z, "pedersen")
+            .expect("runs");
         let mut worst: f64 = 0.0;
         for (i, &total) in z.iter().enumerate() {
             let mut counted = 0.0;
@@ -100,7 +102,8 @@ fn the_wax_takes_from_the_oil_and_rises_as_it_cools() {
         (255.0, 0.131_014_429_499_445),
         (245.0, 0.153_204_549_426_707),
     ] {
-        let result = tp_multiflash_wax(&mixture, kelvins(t_k), pascals(5.0e5), &z).expect("runs");
+        let result = tp_multiflash_wax(&mixture, kelvins(t_k), pascals(5.0e5), &z, "pedersen")
+            .expect("runs");
         assert!(
             result.wax_fraction > previous,
             "T = {t_k}: the fraction is {} and it was {previous} at the warmer state",
@@ -120,7 +123,8 @@ fn the_wax_takes_from_the_oil_and_rises_as_it_cools() {
 
     // Above the appearance the answer is the two-phase flash and `converged` says so.
     for t_k in [290.0, 275.0] {
-        let result = tp_multiflash_wax(&mixture, kelvins(t_k), pascals(5.0e5), &z).expect("runs");
+        let result = tp_multiflash_wax(&mixture, kelvins(t_k), pascals(5.0e5), &z, "pedersen")
+            .expect("runs");
         assert_eq!(result.wax_fraction, 0.0, "T = {t_k}");
         assert_eq!(result.phase_count, 2, "T = {t_k}");
         assert!(
@@ -135,8 +139,14 @@ fn the_wax_takes_from_the_oil_and_rises_as_it_cools() {
 fn a_feed_with_no_wax_former_is_two_phase() {
     let (mixture, _) = databank::mixture_of(&["methane", "n-butane"], Cubic::Srk, None)
         .expect("the pair resolves");
-    let result =
-        tp_multiflash_wax(&mixture, kelvins(280.0), pascals(5.0e5), &[0.7, 0.3]).expect("runs");
+    let result = tp_multiflash_wax(
+        &mixture,
+        kelvins(280.0),
+        pascals(5.0e5),
+        &[0.7, 0.3],
+        "pedersen",
+    )
+    .expect("runs");
     assert_eq!(result.wax_fraction, 0.0);
     assert_eq!(result.phase_count, 2);
     assert!(
@@ -161,8 +171,14 @@ fn a_wax_former_with_no_melt_data_is_refused() {
     let mixture = Mixture::new(components, vec![0.0; 4])
         .expect("two components")
         .with_cubic(Cubic::Srk);
-    let error = tp_multiflash_wax(&mixture, kelvins(250.0), pascals(5.0e5), &[0.7, 0.3])
-        .expect_err("a wax former with no heat of fusion has no fusion term");
+    let error = tp_multiflash_wax(
+        &mixture,
+        kelvins(250.0),
+        pascals(5.0e5),
+        &[0.7, 0.3],
+        "pedersen",
+    )
+    .expect_err("a wax former with no heat of fusion has no fusion term");
     assert!(
         matches!(error, azoth_core::AzothError::InvalidInput { .. }),
         "{error:?}"

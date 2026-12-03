@@ -294,6 +294,23 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         # float-array column to vary it down.
         "eos.soreide_whitson_2026_aqueous_kij",
         "eos.soreide_whitson_2026_non_aqueous_kij",
+        # The transport row's models guard a pure component by its name - `CO2`, `helium`,
+        # `hydrogen`, `methane` - or branch on the phase type: categorical inputs with no
+        # float-array column, the same reason as `form` and `eos` above.
+        "eos.co2_conductivity",
+        "eos.co2_viscosity",
+        "eos.methane_viscosity",
+        "eos.kta_viscosity",
+        "eos.kta_mod_viscosity",
+        "eos.muzny_viscosity",
+        "eos.muzny_mod_viscosity",
+        "eos.letsou_stiel_viscosity",
+        "eos.corresponding_states_diffusivity",
+        # `cubic` names which class states the constants, a categorical choice.
+        "eos.cubic_component_constants",
+        # `component_role` names which of the class's name branches applies: the same
+        # categorical reason, and the arithmetic differs by branch.
+        "eos.srk_surface_tension_influence",
     }, sorted(excluded)
 
 

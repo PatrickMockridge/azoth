@@ -8537,6 +8537,143 @@ impl From<&azoth_pvt::water_correlations::WaterResultRow> for PyWaterResultRow {
     }
 }
 
+/// the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxCurvePoint"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxCurvePoint {
+    /// the point's grid temperature.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the wax mass fraction the flash answered, before the monotonicity pass. Absent where the flash failed.
+    #[pyo3(get)]
+    pub raw_wax_fraction: Option<f64>,
+    /// the monotonicity-enforced fraction, the raw one where the pass is off. Absent where the flash failed.
+    #[pyo3(get)]
+    pub wax_fraction: Option<f64>,
+    /// the refusal's message, where the point failed.
+    #[pyo3(get)]
+    pub failure: Option<String>,
+}
+
+#[pymethods]
+impl PyWaxCurvePoint {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxCurvePoint(temperature={:?}, raw_wax_fraction={:?}, wax_fraction={:?}, failure={:?})",
+            self.temperature, self.raw_wax_fraction, self.wax_fraction, self.failure
+        )
+    }
+}
+
+impl From<&azoth_eos::results::WaxCurvePoint> for PyWaxCurvePoint {
+    fn from(row: &azoth_eos::results::WaxCurvePoint) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: row.temperature.value,
+                unit: "K".to_string(),
+            },
+            raw_wax_fraction: row.raw_wax_fraction,
+            wax_fraction: row.wax_fraction,
+            failure: row.failure.clone(),
+        }
+    }
+}
+
+/// The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "WaxFraction"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyWaxFraction {
+    /// The row's name, `wax` and the parent's for a split child.
+    #[pyo3(get)]
+    pub name: String,
+    /// The row's mole amount. A parent's falls by the wax share and a child's rises by it, so each pair's total is the parent's input amount.
+    #[pyo3(get)]
+    pub moles: PyQty,
+    /// The row's molar mass, the parent's unchanged for a child.
+    #[pyo3(get)]
+    pub molar_mass: PyQty,
+    /// The row's normal liquid density, the parent's unchanged for a child.
+    #[pyo3(get)]
+    pub density: PyQty,
+    /// The row's critical pressure, the parent's scaled for a new child and unchanged for an existing one.
+    #[pyo3(get)]
+    pub critical_pressure: PyQty,
+    /// Whether the row is a TBP or plus fraction. A new child is one; the input rows keep their own.
+    #[pyo3(get)]
+    pub pseudo_component: bool,
+    /// Whether the substance forms wax. A new child is one; the input rows keep their own.
+    #[pyo3(get)]
+    pub wax_former: bool,
+    /// The row's triple-point temperature: the multiplied correlation for a new child or a correlated named former, the input's for every other row, and absent where the input was.
+    #[pyo3(get)]
+    pub triple_point_temperature: Option<PyQty>,
+    /// The row's heat of fusion, from the same rule as the triple-point temperature, with the new child's `Hf` reading the unmultiplied correlation.
+    #[pyo3(get)]
+    pub heat_of_fusion: Option<PyQty>,
+}
+
+#[pymethods]
+impl PyWaxFraction {
+    fn __repr__(&self) -> String {
+        format!(
+            "WaxFraction(name={}, moles={:?}, molar_mass={:?}, density={:?}, critical_pressure={:?}, pseudo_component={:?}, wax_former={:?}, triple_point_temperature={:?}, heat_of_fusion={:?})",
+            self.name,
+            self.moles,
+            self.molar_mass,
+            self.density,
+            self.critical_pressure,
+            self.pseudo_component,
+            self.wax_former,
+            self.triple_point_temperature,
+            self.heat_of_fusion
+        )
+    }
+}
+
+impl From<&azoth_characterization::wax_characterise::WaxFraction> for PyWaxFraction {
+    fn from(row: &azoth_characterization::wax_characterise::WaxFraction) -> Self {
+        Self {
+            name: row.name.clone(),
+            moles: PyQty {
+                magnitude_si: row.moles,
+                unit: "mol".to_string(),
+            },
+            molar_mass: PyQty {
+                magnitude_si: row.molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
+            density: PyQty {
+                magnitude_si: row.density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            critical_pressure: PyQty {
+                magnitude_si: row.critical_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            pseudo_component: row.pseudo_component,
+            wax_former: row.wax_former,
+            triple_point_temperature: row.triple_point_temperature.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            heat_of_fusion: row.heat_of_fusion.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/mol".to_string(),
+            }),
+        }
+    }
+}
+
 /// one row per zone, in the input order.
 #[pyclass(
     frozen,

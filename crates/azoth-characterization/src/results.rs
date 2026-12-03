@@ -9,6 +9,7 @@ use azoth_core::{CalcResult, Warning};
 
 use crate::characterise_plus_fraction::PlusModel;
 use crate::component_row::CharacterizationComponent;
+use crate::wax_characterise::WaxFraction;
 use uom::si::f64::{
     DiffusionCoefficient, DynamicViscosity, Length, Mass, MassDensity, MolarEnergy, MolarMass,
     MolarVolume, Pressure, ThermodynamicTemperature, Volume,
@@ -957,6 +958,25 @@ impl CalcResult for RefineryLinearBlendOptimizerResult {
         "is_maximum_viscosity_binding",
         "warnings",
     ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `characterization.wax_characterise`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct WaxCharacteriseResult {
+    /// The transformed slate: the input rows with their amounts and fusion data updated,
+    /// and each new `wax<name>` row appended in parent order.
+    pub components: Vec<WaxFraction>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for WaxCharacteriseResult {
+    const CALC_ID: &'static str = "characterization.wax_characterise";
+    const FIELDS: &'static [&'static str] = &["components", "warnings"];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

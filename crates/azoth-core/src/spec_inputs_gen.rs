@@ -26,6 +26,7 @@
 //!   - specs/models/characterization/tbp_fraction_component.toml
 //!   - specs/models/characterization/tbp_grouping.toml
 //!   - specs/models/characterization/transfer_binary_interaction_parameters.toml
+//!   - specs/models/characterization/wax_characterise.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/amine_diffusivity.toml
@@ -72,6 +73,7 @@
 //!   - specs/calcs/eos/cooling_water_transport.toml
 //!   - specs/calcs/eos/corresponding_states_diffusivity.toml
 //!   - specs/calcs/eos/costald_molar_volume.toml
+//!   - specs/models/eos/coutinho_wax_fugacity.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
@@ -289,11 +291,15 @@
 //!   - specs/models/eos/water_dew_point_multiphase.toml
 //!   - specs/models/eos/water_dew_point_temperature.toml
 //!   - specs/models/eos/water_phase.toml
+//!   - specs/models/eos/wax_appearance_temperature.toml
+//!   - specs/models/eos/wax_fraction_curve.toml
 //!   - specs/calcs/eos/wax_solid_fugacity.toml
 //!   - specs/calcs/eos/wilke_chang_diffusivity.toml
 //!   - specs/calcs/eos/wilke_lee_diffusivity.toml
 //!   - specs/models/eos/wilke_viscosity.toml
 //!   - specs/models/eos/wilson_activity_coefficients.toml
+//!   - specs/models/eos/wilson_wax_fugacity.toml
+//!   - specs/models/eos/won_wax_fugacity.toml
 //!   - specs/calcs/hydraulics/choked_flow_area.toml
 //!   - specs/calcs/hydraulics/control_valve_cv.toml
 //!   - specs/calcs/hydraulics/crane_k_factors.toml
@@ -879,6 +885,31 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "dimensionless",
     ),
     (
+        "characterization.wax_characterise",
+        "split_a",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "split_b",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "split_c",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "heat_of_fusion_multiplier",
+        "dimensionless",
+    ),
+    (
+        "characterization.wax_characterise",
+        "triple_point_multiplier",
+        "dimensionless",
+    ),
+    (
         "characterization.whitson_gamma_split",
         "molar_mass",
         "molar_mass",
@@ -1355,6 +1386,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.costald_molar_volume", "M", "molar_mass"),
     ("eos.costald_molar_volume", "rho_normal", "mass_density"),
     ("eos.costald_molar_volume", "T", "thermodynamic_temperature"),
+    (
+        "eos.coutinho_wax_fugacity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.coutinho_wax_fugacity", "P", "pressure"),
+    ("eos.coutinho_wax_fugacity", "x", "dimensionless"),
     (
         "eos.cpa_water_caloric_alpha",
         "temperature",
@@ -3218,6 +3256,30 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.water_dew_point_temperature", "P", "pressure"),
     ("eos.water_phase", "T", "thermodynamic_temperature"),
     ("eos.water_phase", "P", "pressure"),
+    ("eos.wax_appearance_temperature", "z", "dimensionless"),
+    (
+        "eos.wax_appearance_temperature",
+        "T_start",
+        "thermodynamic_temperature",
+    ),
+    ("eos.wax_appearance_temperature", "P", "pressure"),
+    ("eos.wax_fraction_curve", "z", "dimensionless"),
+    ("eos.wax_fraction_curve", "P", "pressure"),
+    (
+        "eos.wax_fraction_curve",
+        "temperature_start",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.wax_fraction_curve",
+        "temperature_end",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.wax_fraction_curve",
+        "temperature_step",
+        "thermodynamic_temperature",
+    ),
     ("eos.wax_solid_fugacity", "molar_mass", "molar_mass"),
     ("eos.wax_solid_fugacity", "tc", "thermodynamic_temperature"),
     ("eos.wax_solid_fugacity", "pc", "pressure"),
@@ -3267,6 +3329,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.wilson_activity_coefficients", "x", "dimensionless"),
+    ("eos.wilson_wax_fugacity", "T", "thermodynamic_temperature"),
+    ("eos.wilson_wax_fugacity", "P", "pressure"),
+    ("eos.wilson_wax_fugacity", "x", "dimensionless"),
+    ("eos.won_wax_fugacity", "T", "thermodynamic_temperature"),
+    ("eos.won_wax_fugacity", "P", "pressure"),
+    ("eos.won_wax_fugacity", "x", "dimensionless"),
     ("hydraulics.choked_flow_area", "m_dot", "mass_rate"),
     ("hydraulics.choked_flow_area", "P0", "pressure"),
     ("hydraulics.choked_flow_area", "rho0", "mass_density"),

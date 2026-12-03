@@ -115,7 +115,12 @@ BINDING = REPO_ROOT / "crates" / "azoth-python" / "src"
 #: are extracted by hand.
 #: 77 -> 78 for `pvt.swelling_test`, whose injection gas is an optional record list.
 #: 78 -> 79 for `pvt.regression`, whose four experiment lists are optional record lists.
-KNOWN_HAND_WRITTEN = 79
+#: 79 -> 84 for the wax row's five: the three component models take the mixture, the state
+#: and the wax phase's composition beside the cubic the mixture builder consumes - one
+#: leftover declared input each, which `pairing` reads as a re-ordered signature - and
+#: `eos.wax_appearance_temperature` and `eos.wax_fraction_curve` are the same
+#: mixture-and-`eos` shape with the feed composition and a grid beside it.
+KNOWN_HAND_WRITTEN = 84
 
 
 def _tools_module(name: str) -> ModuleType:

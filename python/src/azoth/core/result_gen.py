@@ -146,6 +146,8 @@ from azoth.core.record_outputs_gen import (
     VesselRuptureStep,
     WaterMixingResult,
     WaterResultRow,
+    WaxCurvePoint,
+    WaxFraction,
     ZoneRatingRow,
 )
 from azoth.core.result_base import (
@@ -843,6 +845,19 @@ class TransferBinaryInteractionParametersResult(_HasWarnings):
 
     #: The target's matrix after the transfer: its own values, with the reference's nonzero pairs written over them in both triangles.
     target_kij: tuple[tuple[float, ...], ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WaxCharacteriseResult(_HasWarnings):
+    """Result of ``characterization.wax_characterise``."""
+
+    CALC_ID: ClassVar[str] = "characterization.wax_characterise"
+
+    #: The transformed slate: the input rows with their moles and, for a correlated named former, their fusion data updated, and each new `wax<name>` row appended in parent order.
+    components: tuple[WaxFraction, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -1864,6 +1879,22 @@ class CostaldMolarVolumeResult(_HasWarnings):
 
     #: The saturated liquid molar volume at `T`.
     v: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CoutinhoWaxFugacityResult(_HasWarnings):
+    """Result of ``eos.coutinho_wax_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.coutinho_wax_fugacity"
+
+    #: each component's solid fugacity coefficient, `1e50` for a non-former.
+    fugacity_coefficient: tuple[float, ...]
+
+    #: each former's activity coefficient, `exp` of the class's `calcLnGammaUNIQUAC`, and one for a non-former.
+    activity_coefficient: tuple[float, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -6357,7 +6388,7 @@ class TpMultiflashWaxResult(_HasWarnings):
     #: the norm of the last fraction correction
     residual: float
 
-    #: whether the residual met the tolerance. **False means the two-phase answer was returned**, so this is the flag that says which of the two was solved.
+    #: whether the residual met the tolerance. **It is not which answer was returned**: the three-phase state is reported whenever the wax survived above the floor, and `phase_count` says which of the two was solved.
     converged: bool
 
     #: Caveats.
@@ -7202,6 +7233,53 @@ class WaterPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class WaxAppearanceTemperatureResult(_HasWarnings):
+    """Result of ``eos.wax_appearance_temperature``."""
+
+    CALC_ID: ClassVar[str] = "eos.wax_appearance_temperature"
+
+    #: the warm endpoint of the final bracket, where the wax is absent: the appearance temperature at the class's `1e-4` K resolution.
+    wax_temperature: Q
+
+    #: the cold endpoint, where the wax is present.
+    bracket_lower: Q
+
+    #: the warm endpoint, the same state `wax_temperature` reports.
+    bracket_upper: Q
+
+    #: how many trial flashes the search took, endpoint verification included.
+    flash_evaluations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WaxFractionCurveResult(_HasWarnings):
+    """Result of ``eos.wax_fraction_curve``."""
+
+    CALC_ID: ClassVar[str] = "eos.wax_fraction_curve"
+
+    #: the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message.
+    points: tuple[WaxCurvePoint, ...]
+
+    #: the grid's interpolated `1e-8` crossing, absent where a failed warm point or the grid prevents bracketing.
+    wax_appearance_temperature: Q | None
+
+    #: how many grid points the flash answered.
+    successful_points: int
+
+    #: how many grid points the flash refused.
+    failed_points: int
+
+    #: how many points the monotonicity pass moved.
+    monotonicity_corrections: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class WaxSolidFugacityResult(_HasWarnings):
     """Result of ``eos.wax_solid_fugacity``."""
 
@@ -7264,6 +7342,38 @@ class WilsonActivityCoefficientsResult(_HasWarnings):
 
     #: the activity coefficient of each component
     gamma: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WilsonWaxFugacityResult(_HasWarnings):
+    """Result of ``eos.wilson_wax_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.wilson_wax_fugacity"
+
+    #: each component's solid fugacity coefficient, `1e30` for a non-former.
+    fugacity_coefficient: tuple[float, ...]
+
+    #: each former's activity coefficient, and one for a non-former.
+    activity_coefficient: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class WonWaxFugacityResult(_HasWarnings):
+    """Result of ``eos.won_wax_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.won_wax_fugacity"
+
+    #: each component's solid fugacity coefficient, `1e30` for a non-former.
+    fugacity_coefficient: tuple[float, ...]
+
+    #: each former's activity coefficient, and one for a non-former.
+    activity_coefficient: tuple[float, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

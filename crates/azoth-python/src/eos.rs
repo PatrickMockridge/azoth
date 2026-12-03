@@ -1656,7 +1656,7 @@ pub fn hydrate_fraction(
 /// **The component names cross unresolved**, and this side resolves them: the wax flag and
 /// the melt data are the databank's own columns.
 #[pyfunction]
-#[pyo3(signature = (components, T, P, z, eos = "srk"))]
+#[pyo3(signature = (components, T, P, z, eos = "srk", wax_model = "pedersen"))]
 #[allow(non_snake_case)] // `T`, `P` and `z` are the symbols in the chemistry
 pub fn tp_multiflash_wax(
     py: Python<'_>,
@@ -1665,14 +1665,141 @@ pub fn tp_multiflash_wax(
     P: f64,
     z: Vec<f64>,
     eos: &str,
+    wax_model: &str,
 ) -> PyResult<crate::transport_gen::PyTpMultiflashWaxResult> {
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
     let (mixture, _) =
         azoth_eos::databank::mixture_of(&names, eos.parse().unwrap_or(azoth_eos::Cubic::Srk), None)
             .map_err(|e| to_pyerr(py, e))?;
-    azoth_eos::tp_multiflash_wax(&mixture, kelvins(T), pascals(P), &z)
+    azoth_eos::tp_multiflash_wax(&mixture, kelvins(T), pascals(P), &z, wax_model)
         .map(|r| crate::transport_gen::PyTpMultiflashWaxResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// The Won model's wax solid fugacity coefficients, computed in Rust.
+///
+/// **The component names cross unresolved**, and this side resolves them: the wax flag and
+/// the melt data are the databank's own columns.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, eos = "srk"))]
+#[allow(non_snake_case)] // `T`, `P` and `x` are the symbols in the chemistry
+pub fn won_wax_fugacity(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    eos: &str,
+) -> PyResult<crate::transport_gen::PyWonWaxFugacityResult> {
+    let names: Vec<&str> = components.iter().map(String::as_str).collect();
+    let (mixture, _) =
+        azoth_eos::databank::mixture_of(&names, eos.parse().unwrap_or(azoth_eos::Cubic::Srk), None)
+            .map_err(|e| to_pyerr(py, e))?;
+    azoth_eos::won_wax_fugacity(&mixture, kelvins(T), pascals(P), &x)
+        .map(|r| crate::transport_gen::PyWonWaxFugacityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// The Wilson model's wax solid fugacity coefficients, computed in Rust.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, eos = "srk"))]
+#[allow(non_snake_case)] // `T`, `P` and `x` are the symbols in the chemistry
+pub fn wilson_wax_fugacity(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    eos: &str,
+) -> PyResult<crate::transport_gen::PyWilsonWaxFugacityResult> {
+    let names: Vec<&str> = components.iter().map(String::as_str).collect();
+    let (mixture, _) =
+        azoth_eos::databank::mixture_of(&names, eos.parse().unwrap_or(azoth_eos::Cubic::Srk), None)
+            .map_err(|e| to_pyerr(py, e))?;
+    azoth_eos::wilson_wax_fugacity(&mixture, kelvins(T), pascals(P), &x)
+        .map(|r| crate::transport_gen::PyWilsonWaxFugacityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// The Coutinho model's wax solid fugacity coefficients, computed in Rust.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, eos = "srk"))]
+#[allow(non_snake_case)] // `T`, `P` and `x` are the symbols in the chemistry
+pub fn coutinho_wax_fugacity(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    eos: &str,
+) -> PyResult<crate::transport_gen::PyCoutinhoWaxFugacityResult> {
+    let names: Vec<&str> = components.iter().map(String::as_str).collect();
+    let (mixture, _) =
+        azoth_eos::databank::mixture_of(&names, eos.parse().unwrap_or(azoth_eos::Cubic::Srk), None)
+            .map_err(|e| to_pyerr(py, e))?;
+    azoth_eos::coutinho_wax_fugacity(&mixture, kelvins(T), pascals(P), &x)
+        .map(|r| crate::transport_gen::PyCoutinhoWaxFugacityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// The wax appearance temperature of a feed, computed in Rust.
+///
+/// **The component names cross unresolved**, and this side resolves them: the wax flag and
+/// the melt data are the databank's own columns.
+#[pyfunction]
+#[pyo3(signature = (components, z, T_start, P, eos = "srk", wax_model = "pedersen"))]
+#[allow(non_snake_case)] // `T_start` and `P` are the symbols in the chemistry
+pub fn wax_appearance_temperature(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    T_start: f64,
+    P: f64,
+    eos: &str,
+    wax_model: &str,
+) -> PyResult<crate::transport_gen::PyWaxAppearanceTemperatureResult> {
+    let names: Vec<&str> = components.iter().map(String::as_str).collect();
+    let (mixture, _) =
+        azoth_eos::databank::mixture_of(&names, eos.parse().unwrap_or(azoth_eos::Cubic::Srk), None)
+            .map_err(|e| to_pyerr(py, e))?;
+    azoth_eos::wax_appearance_temperature(&mixture, kelvins(T_start), pascals(P), &z, wax_model)
+        .map(|r| crate::transport_gen::PyWaxAppearanceTemperatureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// The wax fraction against temperature on a grid, computed in Rust.
+#[pyfunction]
+#[pyo3(signature = (components, z, P, temperature_start, temperature_end, temperature_step, eos = "srk", monotonicity = true, wax_model = "pedersen"))]
+#[allow(non_snake_case)] // `P` is the symbol in the chemistry
+#[allow(clippy::too_many_arguments)] // one per declared input, as the spec states them
+pub fn wax_fraction_curve(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    P: f64,
+    temperature_start: f64,
+    temperature_end: f64,
+    temperature_step: f64,
+    eos: &str,
+    monotonicity: bool,
+    wax_model: &str,
+) -> PyResult<crate::transport_gen::PyWaxFractionCurveResult> {
+    let names: Vec<&str> = components.iter().map(String::as_str).collect();
+    let (mixture, _) =
+        azoth_eos::databank::mixture_of(&names, eos.parse().unwrap_or(azoth_eos::Cubic::Srk), None)
+            .map_err(|e| to_pyerr(py, e))?;
+    azoth_eos::wax_fraction_curve(
+        &mixture,
+        pascals(P),
+        kelvins(temperature_start),
+        kelvins(temperature_end),
+        kelvins(temperature_step),
+        monotonicity,
+        &z,
+        wax_model,
+    )
+    .map(|r| crate::transport_gen::PyWaxFractionCurveResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// The temperature a gas condenses water at, computed in Rust.

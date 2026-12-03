@@ -1,0 +1,138 @@
+id = "eos.wax_fraction_curve"
+name = "Wax mass fraction against temperature"
+kind = "procedure"
+assumptions = [
+    "**NeqSim's `WaxCurveCalculator`.** One independent `TPmultiflashWAX` per grid point, walked from the warmest to the coldest, `ceil((end - start)/step) + 1` points with at least two, the step clamped at `0.1` K and at most 10,001 points.",
+    "**a point the flash refuses is missing, not zero.** The failure's message is carried beside the point, and the grid appearance temperature's scan stops at the first missing point because a failed warm trial can hide an earlier onset.",
+    "**the grid appearance temperature is an interpolation, not a solve**: the first `1e-8` wax mass fraction crossing between two successful adjacent points, linearly. It is coarser than `eos.wax_appearance_temperature`'s bracketed answer and the two are different measurements.",
+    "**the monotonicity pass is the class's running maximum**, reset at a missing point; the raw fractions stay beside the enforced ones and the correction count reports how many points moved. It is a presentation convention, not thermodynamic validation.",
+    "**the trial flash is `eos.tp_multiflash_wax`'s** with the selected `wax_model`. The multiple-pressure convenience, the static array utilities and `calculateWAT` are the caller's: this id per pressure, three array passes and `eos.wax_appearance_temperature`.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/WaxCurveCalculator.java` is the port source.",
+    "`validation/neqsim/captures/wax_row_probe.tsv` - the named feed at 5 bara on the `-10 ... 80 C` by `5 C` grid under Pedersen and Won, enforced and raw.",
+]
+[source]
+standard = "NeqSim master `WaxCurveCalculator.calculate`"
+edition = "Its `setTemperatureRange` guards, the per-point `evaluateWaxFraction`, the grid WAT interpolation and `enforceMonotonicity`."
+
+[source.neqsim]
+class = "WaxCurveCalculator"
+members = ["WaxCurveCalculator.calculate", "WaxCurveCalculator.evaluateWaxFraction", "WaxCurveCalculator.enforceMonotonicity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "temperature_grid_sweep"
+initialisation = "warm_end"
+convergence = "absolute"
+tolerance = 1e-12
+max_iterations = 10001
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the feed is made of, by name. At least one must be a wax former with a nonzero amount.\n"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's overall mole fractions, which every point flashes.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, held fixed across the grid.\n"
+[inputs.temperature_start]
+unit = "K"
+description = "the grid's cold end, which the last point is clamped to.\n"
+[inputs.temperature_end]
+unit = "K"
+description = "the grid's warm end, where the sweep starts.\n"
+[inputs.temperature_step]
+unit = "K"
+description = "the grid step, clamped to at least `0.1` K.\n"
+[inputs.monotonicity]
+type = "boolean"
+optional = true
+description = "whether the running-maximum pass is applied to the enforced fractions. Absent is true.\n"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid runs, which is also the one each wax former's reference liquid is built from.\n"
+[inputs.wax_model]
+type = "enum"
+values = ["pedersen", "won", "wilson", "coutinho"]
+optional = true
+description = "which of the wax phase's four component models runs. Absent is `pedersen`.\n"
+[outputs]
+[outputs.points]
+type = "record_list"
+description = "the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message.\n"
+[outputs.points.fields.temperature]
+unit = "K"
+description = "the point's grid temperature.\n"
+[outputs.points.fields.raw_wax_fraction]
+unit = "dimensionless"
+optional = true
+description = "the wax mass fraction the flash answered, before the monotonicity pass. Absent where the flash failed.\n"
+[outputs.points.fields.wax_fraction]
+unit = "dimensionless"
+optional = true
+description = "the monotonicity-enforced fraction, the raw one where the pass is off. Absent where the flash failed.\n"
+[outputs.points.fields.failure]
+type = "string"
+optional = true
+description = "the refusal's message, where the point failed.\n"
+[outputs.wax_appearance_temperature]
+unit = "K"
+optional = true
+description = "the grid's interpolated `1e-8` crossing, absent where a failed warm point or the grid prevents bracketing.\n"
+[outputs.successful_points]
+unit = "dimensionless"
+description = "how many grid points the flash answered.\n"
+[outputs.failed_points]
+unit = "dimensionless"
+description = "how many grid points the flash refused.\n"
+[outputs.monotonicity_corrections]
+unit = "dimensionless"
+description = "how many points the monotonicity pass moved.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure\n"
+[[valid_range]]
+quantity = "temperature_start"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature\n"
+[[valid_range]]
+quantity = "temperature_end"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim WaxCurveCalculator"
+
+[provenance.algorithm.convergence]
+source = "NeqSim WaxCurveCalculator"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim WaxCurveCalculator"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim WaxCurveCalculator"
+
+[provenance.algorithm.scheme]
+source = "NeqSim WaxCurveCalculator"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim WaxCurveCalculator"
+
+[implementations]
+python = "azoth.eos.wax_fraction_curve"
+rust = "azoth_eos::wax_fraction_curve"
