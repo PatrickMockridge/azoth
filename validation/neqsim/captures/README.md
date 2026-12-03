@@ -3724,3 +3724,49 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-0e34f48.jar PloadingCurveProbe \
   > captures/ploading_curve_probe.tsv
 ```
+
+## The wax row
+
+**`WaxRowProbe` is the tier-3 wax row at `0e34f48`.** Its characterisation section is
+`WaxModelProbe`'s own fluid (methane 6.78, a C19 TBP cut at 170 g/mol and 0.7814, a C20
+plus at 381 g/mol and 0.850872) before `addTBPWax`, after it, after a second call and
+after `removeWax`: the split moves `3.804798554880565` mol of a 10.13-mol C19 into
+`waxPC1_PC` (a PC of `15.263869492515184` bara, `Tf = 260.290076470588` K,
+`Hf = 26418.606350562084` J/mol), the second call changes nothing, and the removal restores
+`10.13`. A named-former section puts `nC15`, `nC17` and `nC24` through the same call:
+their `273.0` K / `6000` J/mol placeholders become `285.086756587571` /
+`36152.216309095520`, `296.907376109091` / `42627.048362406990` and `323.798971652815` /
+`65470.446885563724`.
+
+**The four models run on the named feed `WaxAmountProbe` uses** (methane 70, n-heptane 10,
+nC14 10, nC20 10 at 5 bara), each at a temperature it forms wax at: 265 K for Pedersen and
+Won, 250 K for Wilson and 230 K for Coutinho. The installed class, the wax composition and
+each former's `gamma` and `phi` are printed; **the non-former's `x` is the marker**, about
+`1e-31` under Won and Wilson (`1e30`) and `1e-51` under Pedersen and Coutinho (`1e50`).
+The WAT section is the same feed from a start above and below the onset, with the class's
+private bracket and flash count: `269.1509246826172` K (Pedersen), `268.7098693847656`
+(Won), `263.326416015625` (Wilson) and `233.7664031982422` (Coutinho); a start on either
+side of the onset gives the same bracket, and a feed with no former refuses. The curve
+section is `-10 ... 80 C` by `5 C`: its grid WAT is about `0 C` because the class
+interpolates the `1e-8` threshold between two successful points rather than solving for it,
+and the enforced and raw fractions are identical here, with no monotonicity violations.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar WaxRowProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxRowProbe \
+  > captures/wax_row_probe.tsv
+```
+
+**`WaxModelProbe` is the same row's characterised-feed oracle.** On `WaxProbe`'s fluid at
+275 and 261 K it prints each model's installed class, the wax composition and the Won
+model's volume and solubility parameter; the pin's fix is visible in the fractions
+(`0.1453` / `0.1366` / `0.1236` / `0.0170` at 275 K). It reproduces byte-for-byte at the
+pin.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar WaxModelProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxModelProbe \
+  > captures/wax_model_probe.tsv
+```

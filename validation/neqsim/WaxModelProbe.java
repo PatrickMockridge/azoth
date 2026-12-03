@@ -8,13 +8,13 @@
 // under the other model's name. This probe sets it first, and prints the component class so a
 // reader can see which one answered.
 //
-// **What it measured, and it is why there is nothing to port.** On this fluid the wax fraction
-// is `0.146` at 275 K under Pedersen and **`1.0`** under Won, Wilson and Coutinho - the whole
-// feed as wax, methane included, which is not a state. Two of the three do that by returning
-// `NaN`, and the third by returning `8.0e+252`; the rows below say which layer went first.
-// `ComponentWonWax.getWonParam` is `sqrt` of a negative at every temperature a wax exists at,
-// so its activity coefficient and its coefficient are `NaN`; Wilson's is `NaN` the same way,
-// and Coutinho's `ln gamma` is finite while `exp(thermal + heat-capacity + Poynting)` is not.
+// **What it measured.** On this fluid at 275 K the wax fraction is `0.1453` under Pedersen,
+// `0.1366` under Won, `0.1236` under Wilson and `0.0170` under Coutinho. **The three name
+// models used to report `1.0`** - the whole feed as wax, methane included - through a `NaN`
+// in Won's and Wilson's activity coefficient and an overflow in Coutinho's, which is why this
+// family once had nothing to port; NeqSim `#3914` closed the three defects and the pin carries
+// the fix. The rows below are the four models' compositions and coefficients at two
+// temperatures.
 //
 // **What each key is for.** `wax_volume` and `wax_param` are the Won model's two inputs and
 // are printed for every model, because `ComponentWonWax` builds them from correlations of its
@@ -27,8 +27,8 @@
 // components are printed too.
 //
 // A capture, not a test: run it against the pinned jar and commit what it prints.
-//   javac -proc:none -cp neqsim-b40bb11.jar WaxModelProbe.java
-//   java -cp .:neqsim-b40bb11.jar WaxModelProbe > captures/wax_model_probe.tsv
+//   javac -proc:none -cp neqsim-0e34f48.jar WaxModelProbe.java
+//   java -cp .:neqsim-0e34f48.jar WaxModelProbe > captures/wax_model_probe.tsv
 
 import neqsim.thermo.component.ComponentInterface;
 import neqsim.thermo.component.ComponentWonWax;
@@ -129,9 +129,9 @@ public class WaxModelProbe {
           row("wax_ln_gamma[" + name + "]", coutinho.calcLnGammaUNIQUAC(wax));
         }
         row("wax_phi[" + name + "]", component.getFugacityCoefficient());
-        // **Called directly**, because the flash does not evaluate the wax phase's own
-        // coefficients: its field stays at its zero default and a model that returns NaN
-        // would look like one that returns nothing.
+        // **Called directly too**, so the coefficient the flash stored can be compared with
+        // the model's own answer; a NaN would show in the direct call rather than only in the
+        // field.
         row("wax_phi_direct[" + name + "]", component.fugcoef(wax));
       }
     } catch (Exception error) {
