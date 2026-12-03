@@ -37,7 +37,7 @@ description = "absolute pressure, read by the gas fallback in bara.\n"
 [inputs.phase_type]
 type = "enum"
 values = ["gas", "oil", "aqueous", "liquid"]
-description = "the phase's NeqSim type; only `liquid` takes the liquid branch.\n"
+description = "the phase type; only `liquid` takes the liquid branch.\n"
 [outputs.d]
 unit = "m**2/s"
 description = "the pair's limiting binary diffusion coefficient.\n"

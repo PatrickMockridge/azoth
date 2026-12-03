@@ -777,7 +777,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.corresponding_states_diffusivity': {
         "calc_id": 'eos.corresponding_states_diffusivity',
         "name": 'Liquid binary diffusivity from the corresponding-states correlation',
-        "spec": {'path': 'specs/calcs/eos/corresponding_states_diffusivity.toml', 'sha256': 'a779dbe2e20ab5861b6b89c0a6988c3bd2b7d3e28636269530be5e3e1fba6072'},
+        "spec": {'path': 'specs/calcs/eos/corresponding_states_diffusivity.toml', 'sha256': '231c4f2519cd89363905ce85324cc999a3145c0cdf7cb8df53ac57c426130141'},
         "code": [{'path': 'python/src/azoth/eos/reference/corresponding_states_diffusivity.py', 'sha256': 'd4cb2b0e9b6268ade4117898d6a7beeb37413588f177434ca6038f071896f6ff'}, {'path': 'crates/azoth-eos/src/corresponding_states_diffusivity.rs', 'sha256': '5ccd29e2742cc563df4c74fc5791b9a4d6bfc0a9847d958ec916bb1393674716'}],
         "source": 'NeqSim master `CorrespondingStatesDiffusivity`',
         "verification": 'partially_verified',
@@ -1514,7 +1514,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.letsou_stiel_viscosity': {
         "calc_id": 'eos.letsou_stiel_viscosity',
         "name": 'Saturated-liquid viscosity from the Letsou-Stiel correlation',
-        "spec": {'path': 'specs/calcs/eos/letsou_stiel_viscosity.toml', 'sha256': 'c4763b36cf35d1a05c7f35d375cba6998c65c9f0d3194d0fc3b6259c7757ea90'},
+        "spec": {'path': 'specs/calcs/eos/letsou_stiel_viscosity.toml', 'sha256': 'e0f4b76d8ebb9e5fd93743699047b67c9a5ad21e0fa80039d0d2394968ae80b8'},
         "code": [{'path': 'python/src/azoth/eos/reference/letsou_stiel_viscosity.py', 'sha256': 'd6d80a086933f77412e53cb2ce7f17dfca3fde12176f0a5cb63ab57590e7c862'}, {'path': 'crates/azoth-eos/src/letsou_stiel_viscosity.rs', 'sha256': '0599d8c95c9e91a09106c78959279942abc949263da1f5d94c2b15a78887a360'}],
         "source": 'NeqSim master `LetsouStielViscosity`',
         "verification": 'partially_verified',

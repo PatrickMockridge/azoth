@@ -32,7 +32,7 @@ description = "absolute temperature; the class reads it against `tc`.\n"
 [inputs.phase_type]
 type = "enum"
 values = ["gas", "oil", "aqueous", "liquid"]
-description = "the phase's NeqSim type; the class accepts every liquid kind and refuses a gas.\n"
+description = "the phase type; every liquid kind is accepted and a gas is refused.\n"
 [outputs.mu]
 unit = "Pa*s"
 description = "the saturated-liquid viscosity estimate.\n"
