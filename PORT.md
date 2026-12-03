@@ -9,7 +9,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 1 — batch 1.1 (3184 loc)
 
-- [ ] [L] Transport properties — `AmineDiffusivity`, `AmineViscosity`, `BnsLbcViscosityMethod`, `CO2ConductivityMethod`, `CO2ViscosityMethod`, `ChungDenseConductivityMethod`, `CorrespondingStatesDiffusivity`, `HighPressureDiffusivity`, `HydrogenConductivityMethod`, `KTAViscosityMethod`, `KTAViscosityMethodMod`, `LBCViscosityMethod`, `LeeViscosityMethod`, `LetsouStielViscosity`, `MethaneViscosityMethod`, `MuznyModViscosityMethod`, `MuznyViscosityMethod`, `PFCTViscosityMethod`, `PFCTViscosityMethodMod86`, `SurfaceTension`, `WaterConductivityMethod`, `WilkeLeeDiffusivity`
+- [ ] [L] Transport properties — `AmineDiffusivity`, `AmineViscosity`, `BnsLbcViscosityMethod`, `CO2ConductivityMethod`, `CO2ViscosityMethod`, `ChungDenseConductivityMethod`, `CorrespondingStatesDiffusivity`, `HighPressureDiffusivity`, `HydrogenConductivityMethod`, `KTAViscosityMethod`, `KTAViscosityMethodMod`, `LBCViscosityMethod`, `LeeViscosityMethod`, `LetsouStielViscosity`, `MethaneViscosityMethod`, `MuznyModViscosityMethod`, `MuznyViscosityMethod`, `PFCTViscosityMethod`, `PFCTViscosityMethodMod86`, `SurfaceTension`, `WaterConductivityMethod`, `WilkeLeeDiffusivity` (11/22 covered)
 
 ## Tier 2 — batch 2.1 (1052 loc)
 

@@ -134,6 +134,7 @@ Five sections, and the difference between them is the point:
 - [`eos.co2_nitric_acid_kij_from_density`](./eos/co2_nitric_acid_kij_from_density.md)
 - [`eos.co2_srk_density`](./eos/co2_srk_density.md)
 - [`eos.co2_sulfuric_acid_kij`](./eos/co2_sulfuric_acid_kij.md)
+- [`eos.co2_viscosity`](./eos/co2_viscosity.md)
 - [`eos.co2_water_diffusivity`](./eos/co2_water_diffusivity.md)
 - [`eos.cooling_water_transport`](./eos/cooling_water_transport.md)
 - [`eos.costald_molar_volume`](./eos/costald_molar_volume.md)
@@ -152,6 +153,9 @@ Five sections, and the difference between them is the point:
 - [`eos.iapws_saturation_pressure`](./eos/iapws_saturation_pressure.md)
 - [`eos.ideal_gas_cp`](./eos/ideal_gas_cp.md)
 - [`eos.katz_firoozabadi_bip`](./eos/katz_firoozabadi_bip.md)
+- [`eos.kta_mod_viscosity`](./eos/kta_mod_viscosity.md)
+- [`eos.kta_viscosity`](./eos/kta_viscosity.md)
+- [`eos.letsou_stiel_viscosity`](./eos/letsou_stiel_viscosity.md)
 - [`eos.liquid_heat_capacity`](./eos/liquid_heat_capacity.md)
 - [`eos.liquid_viscosity_pure`](./eos/liquid_viscosity_pure.md)
 - [`eos.matcop5_prumr_alpha`](./eos/matcop5_prumr_alpha.md)
@@ -160,7 +164,10 @@ Five sections, and the difference between them is the point:
 - [`eos.matcop_prumr_alpha`](./eos/matcop_prumr_alpha.md)
 - [`eos.matcop_prumr_new_alpha`](./eos/matcop_prumr_new_alpha.md)
 - [`eos.mercury_hydrocarbon_bip`](./eos/mercury_hydrocarbon_bip.md)
+- [`eos.methane_viscosity`](./eos/methane_viscosity.md)
 - [`eos.mollerup_alpha`](./eos/mollerup_alpha.md)
+- [`eos.muzny_mod_viscosity`](./eos/muzny_mod_viscosity.md)
+- [`eos.muzny_viscosity`](./eos/muzny_viscosity.md)
 - [`eos.nitric_sulfuric_acid_vapor_pressure`](./eos/nitric_sulfuric_acid_vapor_pressure.md)
 - [`eos.parachor_surface_tension`](./eos/parachor_surface_tension.md)
 - [`eos.pitzer_scale_activity`](./eos/pitzer_scale_activity.md)
@@ -212,11 +219,13 @@ Five sections, and the difference between them is the point:
 *Models* — whose specs fix a procedure rather than an equation:
 
 - [`eos.acid_solubility_in_co2_ppm`](./eos/acid_solubility_in_co2_ppm.md) — Acid solubility in a CO2 carrier
+- [`eos.amine_viscosity`](./eos/amine_viscosity.md) — Aqueous amine viscosity from the Weiland and Teng correlations
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
 - [`eos.barite_celestite_solid_solution`](./eos/barite_celestite_solid_solution.md) — Barite-celestite solid-solution composition and saturation
 - [`eos.bns_characterization`](./eos/bns_characterization.md) — BNS fluid characterisation
+- [`eos.bns_lbc_viscosity`](./eos/bns_lbc_viscosity.md) — BNS gas viscosity from the fitted LBC parameters
 - [`eos.bns_phase`](./eos/bns_phase.md) — BNS phase state
 - [`eos.brine_mixing_scale_evaluator`](./eos/brine_mixing_scale_evaluator.md) — Mineral-scale risk of mixing two incompatible brines
 - [`eos.bubble_pressure`](./eos/bubble_pressure.md) — Bubble-point pressure
@@ -277,6 +286,7 @@ Five sections, and the difference between them is the point:
 - [`eos.interface_properties`](./eos/interface_properties.md) — Interface tension by NeqSim's phase-pair dispatch
 - [`eos.ionic_aqueous_phase_equilibrium`](./eos/ionic_aqueous_phase_equilibrium.md) — Ionic aqueous phase selection
 - [`eos.kent_eisenberg_phase`](./eos/kent_eisenberg_phase.md) — Fugacity coefficients of a Kent-Eisenberg phase
+- [`eos.lbc_viscosity`](./eos/lbc_viscosity.md) — Liquid viscosity from the Lohrenz-Bray-Clark correlation
 - [`eos.lgt_surface_tension`](./eos/lgt_surface_tension.md) — Surface tension from the linear-gradient theory
 - [`eos.liquid_conductivity_polynom`](./eos/liquid_conductivity_polynom.md) — Liquid thermal conductivity from the LIQCOND polynomial
 - [`eos.mason_saxena_conductivity`](./eos/mason_saxena_conductivity.md) — Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities
@@ -287,6 +297,7 @@ Five sections, and the difference between them is the point:
 - [`eos.parachor_mixture_surface_tension`](./eos/parachor_mixture_surface_tension.md) — Interface surface tension from the parachor (Weinaug-Katz)
 - [`eos.parahydrogen_solid_phase`](./eos/parahydrogen_solid_phase.md) — Solid para-hydrogen reference phase state
 - [`eos.pcsaft_rahmat_phase`](./eos/pcsaft_rahmat_phase.md) — PC-SAFT (Rahmat) phase state
+- [`eos.pfct_mod86_viscosity`](./eos/pfct_mod86_viscosity.md) — Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation
 - [`eos.ph_flash`](./eos/ph_flash.md) — Pressure-enthalpy flash
 - [`eos.ph_flash_single_comp`](./eos/ph_flash_single_comp.md) — Pressure-enthalpy state of a pure component
 - [`eos.phase_transport`](./eos/phase_transport.md) — A phase's transport properties, by NeqSim's phase-type dispatch

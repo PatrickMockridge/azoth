@@ -28,6 +28,7 @@
 //!   - specs/models/characterization/transfer_binary_interaction_parameters.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
+//!   - specs/models/eos/amine_viscosity.toml
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
@@ -35,6 +36,7 @@
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
 //!   - specs/models/eos/bns_characterization.toml
+//!   - specs/models/eos/bns_lbc_viscosity.toml
 //!   - specs/models/eos/bns_phase.toml
 //!   - specs/calcs/eos/brine_mass_fraction.toml
 //!   - specs/models/eos/brine_mixing_scale_evaluator.toml
@@ -61,6 +63,7 @@
 //!   - specs/models/eos/co2_phase.toml
 //!   - specs/calcs/eos/co2_srk_density.toml
 //!   - specs/calcs/eos/co2_sulfuric_acid_kij.toml
+//!   - specs/calcs/eos/co2_viscosity.toml
 //!   - specs/calcs/eos/co2_water_diffusivity.toml
 //!   - specs/models/eos/component_solubility_in_co2_ppm.toml
 //!   - specs/calcs/eos/cooling_water_transport.toml
@@ -125,6 +128,10 @@
 //!   - specs/models/eos/ionic_aqueous_phase_equilibrium.toml
 //!   - specs/calcs/eos/katz_firoozabadi_bip.toml
 //!   - specs/models/eos/kent_eisenberg_phase.toml
+//!   - specs/calcs/eos/kta_mod_viscosity.toml
+//!   - specs/calcs/eos/kta_viscosity.toml
+//!   - specs/models/eos/lbc_viscosity.toml
+//!   - specs/calcs/eos/letsou_stiel_viscosity.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
 //!   - specs/calcs/eos/liquid_heat_capacity.toml
@@ -136,16 +143,20 @@
 //!   - specs/calcs/eos/matcop_prumr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_new_alpha.toml
 //!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
+//!   - specs/calcs/eos/methane_viscosity.toml
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/calcs/eos/mollerup_alpha.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
 //!   - specs/models/eos/multiflash_stability_test.toml
+//!   - specs/calcs/eos/muzny_mod_viscosity.toml
+//!   - specs/calcs/eos/muzny_viscosity.toml
 //!   - specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml
 //!   - specs/models/eos/nrtl_activity_coefficients.toml
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
 //!   - specs/calcs/eos/parachor_surface_tension.toml
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
 //!   - specs/models/eos/pcsaft_rahmat_phase.toml
+//!   - specs/models/eos/pfct_mod86_viscosity.toml
 //!   - specs/models/eos/ph_flash.toml
 //!   - specs/models/eos/ph_flash_single_comp.toml
 //!   - specs/models/eos/phase_transport.toml
@@ -906,6 +917,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.acid_solubility_in_co2_ppm", "P", "pressure"),
+    ("eos.amine_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.amine_viscosity", "x", "dimensionless"),
     ("eos.ammonia_phase", "T", "thermodynamic_temperature"),
     ("eos.ammonia_phase", "P", "pressure"),
     ("eos.antoine_vapor_pressure", "A", "dimensionless"),
@@ -989,6 +1002,19 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.bns_characterization", "y_n2", "dimensionless"),
     ("eos.bns_characterization", "y_h2", "dimensionless"),
     ("eos.bns_characterization", "y_he", "dimensionless"),
+    ("eos.bns_lbc_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.bns_lbc_viscosity", "P", "pressure"),
+    ("eos.bns_lbc_viscosity", "x", "dimensionless"),
+    ("eos.bns_lbc_viscosity", "tc", "thermodynamic_temperature"),
+    ("eos.bns_lbc_viscosity", "pc", "pressure"),
+    ("eos.bns_lbc_viscosity", "molar_mass", "molar_mass"),
+    ("eos.bns_lbc_viscosity", "critical_volume", "molar_volume"),
+    ("eos.bns_lbc_viscosity", "molar_volume", "molar_volume"),
+    (
+        "eos.bns_lbc_viscosity",
+        "molar_volume_translation",
+        "molar_volume",
+    ),
     ("eos.bns_phase", "tc", "thermodynamic_temperature"),
     ("eos.bns_phase", "pc", "pressure"),
     ("eos.bns_phase", "acentric_factor", "dimensionless"),
@@ -1209,6 +1235,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "T",
         "thermodynamic_temperature",
     ),
+    ("eos.co2_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.co2_viscosity", "P", "pressure"),
+    ("eos.co2_viscosity", "density", "mass_density"),
     (
         "eos.co2_water_diffusivity",
         "T",
@@ -1883,6 +1912,27 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.kent_eisenberg_phase", "T", "thermodynamic_temperature"),
     ("eos.kent_eisenberg_phase", "P", "pressure"),
     ("eos.kent_eisenberg_phase", "x", "dimensionless"),
+    ("eos.kta_mod_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.kta_mod_viscosity", "P", "pressure"),
+    ("eos.kta_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.lbc_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.lbc_viscosity", "P", "pressure"),
+    ("eos.lbc_viscosity", "density", "mass_density"),
+    ("eos.lbc_viscosity", "z", "dimensionless"),
+    ("eos.lbc_viscosity", "critical_volume", "molar_volume"),
+    ("eos.letsou_stiel_viscosity", "molar_mass", "molar_mass"),
+    (
+        "eos.letsou_stiel_viscosity",
+        "tc",
+        "thermodynamic_temperature",
+    ),
+    ("eos.letsou_stiel_viscosity", "pc", "pressure"),
+    ("eos.letsou_stiel_viscosity", "omega", "dimensionless"),
+    (
+        "eos.letsou_stiel_viscosity",
+        "T",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.lgt_surface_tension",
         "influence_parameters",
@@ -1996,6 +2046,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.mercury_hydrocarbon_bip", "molar_mass", "molar_mass"),
+    ("eos.methane_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.methane_viscosity", "P", "pressure"),
+    ("eos.methane_viscosity", "density", "mass_density"),
+    ("eos.methane_viscosity", "tc", "thermodynamic_temperature"),
+    ("eos.methane_viscosity", "pc", "pressure"),
+    ("eos.methane_viscosity", "molar_mass", "molar_mass"),
+    ("eos.methane_viscosity", "critical_volume", "molar_volume"),
     (
         "eos.molar_enthalpy_entropy",
         "T",
@@ -2115,6 +2172,15 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.multiflash_stability_test", "P", "pressure"),
     ("eos.multiflash_stability_test", "z", "dimensionless"),
+    ("eos.muzny_mod_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.muzny_mod_viscosity", "P", "pressure"),
+    (
+        "eos.muzny_mod_viscosity",
+        "density_leachman",
+        "mass_density",
+    ),
+    ("eos.muzny_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.muzny_viscosity", "density_leachman", "mass_density"),
     (
         "eos.nitric_sulfuric_acid_vapor_pressure",
         "T",
@@ -2174,6 +2240,10 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pcsaft_rahmat_phase", "T", "thermodynamic_temperature"),
     ("eos.pcsaft_rahmat_phase", "P", "pressure"),
     ("eos.pcsaft_rahmat_phase", "z", "dimensionless"),
+    ("eos.pfct_mod86_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.pfct_mod86_viscosity", "P", "pressure"),
+    ("eos.pfct_mod86_viscosity", "z", "dimensionless"),
+    ("eos.pfct_mod86_viscosity", "csp_factors", "dimensionless"),
     ("eos.ph_flash", "P", "pressure"),
     ("eos.ph_flash", "H", "molar_energy"),
     ("eos.ph_flash", "z", "dimensionless"),

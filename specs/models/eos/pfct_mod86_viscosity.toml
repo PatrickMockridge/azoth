@@ -1,0 +1,69 @@
+id = "eos.pfct_mod86_viscosity"
+name = "Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation"
+kind = "direct"
+assumptions = [
+    "**the reference is pure methane solved with SRK at 273.15 K and NeqSim's reference pressure**, as the class's constructor builds it; the stable root is the lower-fugacity one.\n",
+    "the Pedersen mixing rules are the class's `PFCTViscosityMethodMod86` forms: `PCmix = 8*tempPC1/tempPC2^2`, `TCmix = tempTC1/tempTC2`, and the molar-mass rule with the `1.304e-4` term.\n",
+    "**the four CSP correction factors are inputs**, defaulting to one; NeqSim's setters carry them, and the class multiplies each exponent by its factor.\n",
+    "the reference viscosity uses the class's `162.66e-3 kg/L` critical density and its `viscRefK` terms; this is not the heavy-oil sibling's reference, which omits them.\n",
+    "the class's reference system is mutated twice per evaluation; this id composes the two methane densities from the state instead of carrying the mutation.\n",
+]
+references = [
+    "Pedersen, K. S.; Fredenslund, A.; Christensen, P. L.; Thomassen, P. (1984). \"Viscosity of crude oils.\" Chemical Engineering Science 39(6), 1011-1016. DOI 10.1016/0009-2509(84)87009-8.",
+]
+[source]
+standard = "NeqSim master `PFCTViscosityMethodMod86`"
+edition = "`calcViscosity`, `getRefComponentViscosity` and `calculateCorrespondingStatesViscosity`, ported verbatim."
+doi = "10.1016/0009-2509(84)87009-8"
+
+[source.neqsim]
+class = "PFCTViscosityMethodMod86"
+members = ["PFCTViscosityMethodMod86.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the mixture's substances, resolved against the component databank.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature of the state.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure of the state.\n"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, checked rather than renormalised.\n"
+[inputs.csp_factors]
+type = "vector"
+unit = "dimensionless"
+length = "four"
+description = "the four corresponding-states correction factors, in the order temperature, pressure, molar mass and alpha.\n"
+[outputs]
+[outputs.mu]
+unit = "Pa*s"
+description = "the liquid dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PFCTViscosityMethodMod86.calcViscosity"
+
+[implementations]
+python = "azoth.eos.pfct_mod86_viscosity"
+rust = "azoth_eos::pfct_mod86_viscosity"

@@ -1,0 +1,67 @@
+id = "eos.kta_mod_viscosity"
+name = "Helium viscosity from the KTA modified correlation"
+summary = "Helium viscosity from the KTA modified correlation, with its pressure term. Use it for pure helium transport screening; the class refuses every other component."
+equation = "A = (2 - T/300)**5.05;  B = (2 - 300/T)**2 - 1;  C = (1 - 0.3/(1 + exp(-0.5*(T - 450))))/(1 + exp(-0.5*(T - 377))) - 1.5/(1 + exp(-0.5*(T - 572)));  mu = 1e-7*(3.817*T**0.6938 + P**A/(T*P_crit) + exp(-(T - 325)**2/1000)*((P/25)**2.7 - T**B) - C)"
+latex = '''\mu = 10^{-7}\left(3.817\,T^{0.6938} + \frac{P^{A}}{T\,P_{crit}} + e^{-(T-325)^2/1000}\left[\left(\frac{P}{25}\right)^{2.7} - T^{B}\right] - C\right)'''
+assumptions = ["**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n", "**the pressure is NeqSim's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.\n", "the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.\n"]
+notes = ["`A`, `B` and `C` are the class's temperature-only terms; `P` enters only through the pressure term.\n"]
+references = ["NeqSim master `KTAViscosityMethodMod`, whose header cites https://www.sciencedirect.com/science/article/pii/S0149197024004670#bib28."]
+[source]
+standard = "NeqSim master `KTAViscosityMethodMod`"
+edition = "`calcViscosity`, ported verbatim."
+[source.neqsim]
+class = "KTAViscosityMethodMod"
+members = ["KTAViscosityMethodMod.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.component]
+type = "string"
+description = "the phase's single component name; the class refuses any name other than `helium`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, which the kernel converts to the bara the class reads.\n"
+[outputs.mu]
+unit = "Pa*s"
+description = "the helium dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `helium_300K_10bar`"
+derivation = "helium at 300 K and 10 bara, the capture's `viscosity_model=KTA_mod` row:\n\n  P = 10 bara;  P_crit = 0.22832\n  A = (2 - 300/300)**5.05 = 1;  B = (2 - 300/300)**2 - 1 = 0\n  C = (1 - 0.3/2)/(1 + exp(-0.5*(300-377))) - 1.5/(1 + exp(-0.5*(300-572)))\n  mu = 1e-7*(3.817*300**0.6938 + 10**1/(300*0.22832) + exp(-625/1000)*((10/25)**2.7 - 300**0) - C)\n     = 1.9934241090774740e-05 Pa*s\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "helium"
+T = 300.0
+P = 1000000.0
+[worked_example.expected]
+mu = 1.9934241090774740e-05
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
+[[tests]]
+id = "kta_mod_viscosity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim KTAViscosityMethodMod.calcViscosity"
+
+[implementations]
+python = "azoth.eos.kta_mod_viscosity"
+rust = "azoth_eos::kta_mod_viscosity"

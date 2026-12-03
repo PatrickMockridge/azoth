@@ -20,6 +20,7 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.co2_nitric_acid_kij_from_density`](./co2_nitric_acid_kij_from_density.md) | The fitted CO2-HNO3 SRK interaction parameter as a quadratic in pure-CO2 density, clamped to its fitted interval. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity` |
 | [`eos.co2_srk_density`](./co2_srk_density.md) | The stable-root density of pure CO2 from the SRK cubic, with the SRK Peneloux shift. Use it where the Van Laar carrier's CO2-HNO3 fit needs a pure-CO2 density. | NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3` |
 | [`eos.co2_sulfuric_acid_kij`](./co2_sulfuric_acid_kij.md) | The fitted CO2-H2SO4 SRK interaction parameter, linear in degrees Celsius. | NeqSim master `SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij` |
+| [`eos.co2_viscosity`](./co2_viscosity.md) | Pure-CO2 background viscosity from Laesecke and Muzny (2017), a function of temperature and mass density with no critical enhancement. Use it for pure CO2. | NeqSim master `CO2ViscosityMethod` |
 | [`eos.co2_water_diffusivity`](./co2_water_diffusivity.md) | Diffusivity of carbon dioxide in water from the Tammi correlation. Use it for CO2 absorption and stripping mass-transfer screening. | NeqSim master `CO2water` |
 | [`eos.cooling_water_transport`](./cooling_water_transport.md) | Viscosity and thermal conductivity of liquid water and seawater at a stated temperature, pressure and salinity. Use it for cooling-water and seawater utility transport properties. | IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015) |
 | [`eos.costald_molar_volume`](./costald_molar_volume.md) | Saturated liquid molar volume from the COSTALD equation. Use it for liquid density and volumetric-flow estimates when critical properties and an acentric factor are known. | Hankinson, R. W.; Thomson, G. H. (1979) |
@@ -38,6 +39,9 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.iapws_saturation_pressure`](./iapws_saturation_pressure.md) | Saturation pressure of water from the IAPWS-IF97 Region 4 formulation. Use it for steam, water and humid-gas calculations where an accurate water vapour pressure is needed. | IAPWS (2007), Region 4 |
 | [`eos.ideal_gas_cp`](./ideal_gas_cp.md) | Ideal-gas heat capacity from a polynomial in temperature. Use it for gas duty and heat-exchanger screening. | NeqSim, developed at NTNU and maintained by Equinor - Apache-2.0 |
 | [`eos.katz_firoozabadi_bip`](./katz_firoozabadi_bip.md) | Katz-Firoozabadi binary interaction parameter. Use it to estimate methane's kij with a heavy hydrocarbon from the heavy component's molar mass. | Katz & Firoozabadi (1978) |
+| [`eos.kta_mod_viscosity`](./kta_mod_viscosity.md) | Helium viscosity from the KTA modified correlation, with its pressure term. Use it for pure helium transport screening; the class refuses every other component. | NeqSim master `KTAViscosityMethodMod` |
+| [`eos.kta_viscosity`](./kta_viscosity.md) | Helium viscosity from the KTA correlation. Use it for pure helium transport screening; the class refuses every other component. | NeqSim master `KTAViscosityMethod` |
+| [`eos.letsou_stiel_viscosity`](./letsou_stiel_viscosity.md) | Saturated-liquid viscosity of a pure component from the Letsou-Stiel correlation. Use it inside its reduced-temperature band; outside it the class refuses. | NeqSim master `LetsouStielViscosity` |
 | [`eos.liquid_heat_capacity`](./liquid_heat_capacity.md) | Liquid heat capacity from a temperature polynomial. Use it for liquid duty and heat-exchanger screening. | NeqSim's `getPureComponentCpLiquid` |
 | [`eos.liquid_viscosity_pure`](./liquid_viscosity_pure.md) | Pure-liquid viscosity from the LIQVISC correlation, with its pressure correction. Use it for pump and line pressure-drop screening when no measured viscosity is available. | NeqSim master `commonphasephysicalproperties/viscosity/Viscosity` and `liquidphysicalproperties/viscosity/Viscosity` |
 | [`eos.matcop5_prumr_alpha`](./matcop5_prumr_alpha.md) | Five-parameter Mathias-Copeman alpha function for a cubic equation of state. Use it when a cubic EOS needs this attraction-temperature form. | NeqSim master `AttractiveTermMatCop5PRUMR` |
@@ -46,7 +50,10 @@ Every calculation in this section is generated from its specification. Each page
 | [`eos.matcop_prumr_alpha`](./matcop_prumr_alpha.md) | Mathias-Copeman alpha function with the UMR-PR fallback. Use it when a cubic EOS needs this form across the critical point. | NeqSim master `AttractiveTermMatCopPRUMR` |
 | [`eos.matcop_prumr_new_alpha`](./matcop_prumr_new_alpha.md) | Five-parameter Mathias-Copeman alpha function, UMR-PR new variant. Use it when a cubic EOS needs this attraction-temperature form. | NeqSim master `AtractiveTermMatCopPRUMRNew` |
 | [`eos.mercury_hydrocarbon_bip`](./mercury_hydrocarbon_bip.md) | Mercury-hydrocarbon binary interaction parameter. Use it to estimate mercury's kij with a hydrocarbon from the hydrocarbon's normal boiling point and molar mass. | the mercury-solubility thesis, Eq. 7.2 and Table 7.3 |
+| [`eos.methane_viscosity`](./methane_viscosity.md) | Pure-methane viscosity from the class's LBC base with four empirical corrections. Use it for pure methane; the class refuses every other component. | NeqSim master `MethaneViscosityMethod` |
 | [`eos.mollerup_alpha`](./mollerup_alpha.md) | Mollerup alpha function for a cubic equation of state. Use it when the attraction term follows the Mollerup temperature form. | NeqSim master `AttractiveTermMollerup` |
+| [`eos.muzny_mod_viscosity`](./muzny_mod_viscosity.md) | Normal-hydrogen viscosity from the Muzny 2009 correlation with the class's A/B/C empirical corrections. Use it for pure hydrogen. | NeqSim master `MuznyModViscosityMethod` |
+| [`eos.muzny_viscosity`](./muzny_viscosity.md) | Normal-hydrogen viscosity from the Muzny 2009 correlation, a function of temperature and the Leachman density. Use it for pure hydrogen. | NeqSim master `MuznyViscosityMethod` |
 | [`eos.nitric_sulfuric_acid_vapor_pressure`](./nitric_sulfuric_acid_vapor_pressure.md) | Vapour pressures of water, nitric acid and sulfuric acid from component-specific correlations. Use it for acid-absorption and condensation screening. | Taleb, D.; Ponche, J. L.; Mirabel, P. (1996) |
 | [`eos.parachor_surface_tension`](./parachor_surface_tension.md) | Surface tension from the parachor (Macleod-Sugden) relation. Use it for multiphase and packing screening when a parachor is available. | NeqSim master `ParachorSurfaceTension` |
 | [`eos.pitzer_scale_activity`](./pitzer_scale_activity.md) | Binary Pitzer activity coefficients for a scale-forming brine. Use it for mineral solubility and scaling estimates in concentrated electrolytes. | NeqSim master `PitzerScaleActivityModel` |
@@ -102,11 +109,13 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | Model | Scheme | Source |
 |---|---|---|
 | [`eos.acid_solubility_in_co2_ppm`](./acid_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm` |
+| [`eos.amine_viscosity`](./amine_viscosity.md) | `direct composition` | NeqSim master `AmineViscosity` |
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
 | [`eos.barite_celestite_solid_solution`](./barite_celestite_solid_solution.md) | `solid_mole_fraction_bisection` | NeqSim master `BariteCelestiteSolidSolution` |
 | [`eos.bns_characterization`](./bns_characterization.md) | `direct composition` | NeqSim master `SystemBnsEos` |
+| [`eos.bns_lbc_viscosity`](./bns_lbc_viscosity.md) | `direct composition` | NeqSim master `BnsLbcViscosityMethod` |
 | [`eos.bns_phase`](./bns_phase.md) | `direct composition` | NeqSim master `PhaseBNS` |
 | [`eos.brine_mixing_scale_evaluator`](./brine_mixing_scale_evaluator.md) | `direct composition` | NeqSim master `BrineMixingScaleEvaluator` |
 | [`eos.bubble_pressure`](./bubble_pressure.md) | `bubble_pressure_newton` | Michelsen, M. L. (1982) |
@@ -167,6 +176,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.interface_properties`](./interface_properties.md) | `direct composition` | NeqSim master `InterfaceProperties` |
 | [`eos.ionic_aqueous_phase_equilibrium`](./ionic_aqueous_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `IonicAqueousPhaseEquilibrium` |
 | [`eos.kent_eisenberg_phase`](./kent_eisenberg_phase.md) | `direct composition` | NeqSim master `PhaseKentEisenberg` |
+| [`eos.lbc_viscosity`](./lbc_viscosity.md) | `direct composition` | NeqSim master `LBCViscosityMethod` |
 | [`eos.lgt_surface_tension`](./lgt_surface_tension.md) | `lgt_density_integration` | NeqSim master `LGTSurfaceTension` |
 | [`eos.liquid_conductivity_polynom`](./liquid_conductivity_polynom.md) | `direct composition` | NeqSim master `liquidphysicalproperties/conductivity/Conductivity` |
 | [`eos.mason_saxena_conductivity`](./mason_saxena_conductivity.md) | `direct composition` | Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988) |
@@ -177,6 +187,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.parachor_mixture_surface_tension`](./parachor_mixture_surface_tension.md) | `direct composition` | NeqSim master `ParachorSurfaceTension` |
 | [`eos.parahydrogen_solid_phase`](./parahydrogen_solid_phase.md) | `bracketed_log_volume_newton` | Sannerhaugen, A. (2026) |
 | [`eos.pcsaft_rahmat_phase`](./pcsaft_rahmat_phase.md) | `direct composition` | Gross, J.; Sadowski, G. (2001) |
+| [`eos.pfct_mod86_viscosity`](./pfct_mod86_viscosity.md) | `direct composition` | NeqSim master `PFCTViscosityMethodMod86` |
 | [`eos.ph_flash`](./ph_flash.md) | `ph_flash_inverse_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
 | [`eos.ph_flash_single_comp`](./ph_flash_single_comp.md) | `saturation_lever_rule_with_ph_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.phase_transport`](./phase_transport.md) | `direct composition` | NeqSim master `PhysicalProperties` and its per-phase subclasses |

@@ -1904,6 +1904,45 @@ impl From<&azoth_eos::results::AcidSolubilityInCo2PpmResult> for PyAcidSolubilit
         }
     }
 }
+/// Result of `eos.amine_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineViscosityResult {
+    /// the aqueous amine dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineViscosityResult> for PyAmineViscosityResult {
+    fn from(r: &azoth_eos::results::AmineViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.ammonia_phase`, transported.
 #[pyclass(
     frozen,
@@ -2486,6 +2525,45 @@ impl From<&azoth_eos::results::BnsCharacterizationResult> for PyBnsCharacterizat
                 })
                 .collect(),
             hydrocarbon_sg: r.hydrocarbon_sg,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.bns_lbc_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BnsLbcViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBnsLbcViscosityResult {
+    /// the BNS phase dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBnsLbcViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BnsLbcViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BnsLbcViscosityResult> for PyBnsLbcViscosityResult {
+    fn from(r: &azoth_eos::results::BnsLbcViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
@@ -3994,6 +4072,45 @@ impl From<&azoth_eos::results::Co2SulfuricAcidKijResult> for PyCo2SulfuricAcidKi
     fn from(r: &azoth_eos::results::Co2SulfuricAcidKijResult) -> Self {
         Self {
             kij: r.kij,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.co2_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Co2ViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCo2ViscosityResult {
+    /// the pure-CO2 background dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCo2ViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Co2ViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::Co2ViscosityResult> for PyCo2ViscosityResult {
+    fn from(r: &azoth_eos::results::Co2ViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
@@ -8092,6 +8209,162 @@ impl From<&azoth_eos::results::KentEisenbergPhaseResult> for PyKentEisenbergPhas
         }
     }
 }
+/// Result of `eos.kta_mod_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "KtaModViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyKtaModViscosityResult {
+    /// the helium dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyKtaModViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "KtaModViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::KtaModViscosityResult> for PyKtaModViscosityResult {
+    fn from(r: &azoth_eos::results::KtaModViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.kta_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "KtaViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyKtaViscosityResult {
+    /// the helium dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyKtaViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "KtaViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::KtaViscosityResult> for PyKtaViscosityResult {
+    fn from(r: &azoth_eos::results::KtaViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.lbc_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LbcViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLbcViscosityResult {
+    /// the liquid dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLbcViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LbcViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::LbcViscosityResult> for PyLbcViscosityResult {
+    fn from(r: &azoth_eos::results::LbcViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.letsou_stiel_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LetsouStielViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLetsouStielViscosityResult {
+    /// the saturated-liquid viscosity estimate.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLetsouStielViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LetsouStielViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::LetsouStielViscosityResult> for PyLetsouStielViscosityResult {
+    fn from(r: &azoth_eos::results::LetsouStielViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.lgt_surface_tension`, transported.
 #[pyclass(
     frozen,
@@ -8510,6 +8783,45 @@ impl From<&azoth_eos::results::MercuryHydrocarbonBipResult> for PyMercuryHydroca
         }
     }
 }
+/// Result of `eos.methane_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MethaneViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMethaneViscosityResult {
+    /// the corrected methane dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMethaneViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MethaneViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MethaneViscosityResult> for PyMethaneViscosityResult {
+    fn from(r: &azoth_eos::results::MethaneViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.molar_enthalpy_entropy`, transported.
 #[pyclass(
     frozen,
@@ -8855,6 +9167,84 @@ impl From<&azoth_eos::results::MultiflashStabilityTestResult> for PyMultiflashSt
         }
     }
 }
+/// Result of `eos.muzny_mod_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MuznyModViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMuznyModViscosityResult {
+    /// the corrected hydrogen dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMuznyModViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MuznyModViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MuznyModViscosityResult> for PyMuznyModViscosityResult {
+    fn from(r: &azoth_eos::results::MuznyModViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.muzny_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MuznyViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMuznyViscosityResult {
+    /// the hydrogen dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMuznyViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MuznyViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MuznyViscosityResult> for PyMuznyViscosityResult {
+    fn from(r: &azoth_eos::results::MuznyViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.nitric_sulfuric_acid_vapor_pressure`, transported.
 #[pyclass(
     frozen,
@@ -9179,6 +9569,45 @@ impl From<&azoth_eos::results::PcsaftRahmatPhaseResult> for PyPcsaftRahmatPhaseR
             s_res: PyQty {
                 magnitude_si: r.s_res.value,
                 unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.pfct_mod86_viscosity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PfctMod86ViscosityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPfctMod86ViscosityResult {
+    /// the liquid dynamic viscosity.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPfctMod86ViscosityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PfctMod86ViscosityResult(mu={:?}, {} warning(s))",
+            self.mu,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PfctMod86ViscosityResult> for PyPfctMod86ViscosityResult {
+    fn from(r: &azoth_eos::results::PfctMod86ViscosityResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
             },
             warnings: transport(&r.warnings),
         }

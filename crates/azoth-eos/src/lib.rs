@@ -43,6 +43,7 @@ pub fn algorithm_of(spec: &ModelSpec) -> Result<&'static ModelAlgorithm> {
 }
 
 pub mod alpha_term;
+pub mod amine_viscosity;
 pub mod ammonia;
 pub mod ammonia_phase;
 pub mod antoine_vapor_pressure;
@@ -52,6 +53,7 @@ pub mod argon_solid_phase;
 pub mod association;
 pub mod barite_celestite_solid_solution;
 pub mod beggs_brill_segment;
+pub mod bns_lbc_viscosity;
 pub mod bns_phase;
 pub mod brine_mass_fraction;
 pub mod brine_mixing_scale_evaluator;
@@ -77,6 +79,7 @@ pub mod chung_viscosity;
 pub mod closed_loop_deposition_solver;
 pub mod co2_brine_phase_equilibrium;
 pub mod co2_phase;
+pub mod co2_viscosity;
 pub mod co2_water_diffusivity;
 pub mod cooling_water_transport;
 pub mod costald_molar_volume;
@@ -160,7 +163,11 @@ pub mod interface_properties;
 pub mod ionic_aqueous_phase_equilibrium;
 pub mod katz_firoozabadi_bip;
 pub mod kent_eisenberg_phase;
+pub mod kta_mod_viscosity;
+pub mod kta_viscosity;
+pub mod lbc_viscosity;
 pub mod leachman;
+pub mod letsou_stiel_viscosity;
 pub mod lgt_surface_tension;
 pub mod liquid_conductivity_polynom;
 pub mod liquid_heat_capacity;
@@ -172,6 +179,7 @@ pub mod matcop_pr_alpha;
 pub mod matcop_prumr_alpha;
 pub mod matcop_prumr_new_alpha;
 pub mod mercury_hydrocarbon_bip;
+pub mod methane_viscosity;
 pub mod mixing_rule;
 pub mod mixture;
 pub mod model_gen;
@@ -180,6 +188,8 @@ pub mod mollerup_alpha;
 pub mod multi_mineral_scale_equilibrium;
 pub mod multiflash_stability_test;
 pub mod multiphase;
+pub mod muzny_mod_viscosity;
+pub mod muzny_viscosity;
 pub mod nitric_sulfuric_acid_vapor_pressure;
 pub mod nrtl_activity_coefficients;
 pub mod parachor_mixture_surface_tension;
@@ -189,6 +199,7 @@ pub mod parahydrogen_solid_phase;
 pub mod pcsaft;
 pub mod pcsaft_phase;
 pub mod pcsaft_rahmat_phase;
+pub mod pfct_mod86_viscosity;
 pub mod ph_flash;
 pub mod ph_flash_single_comp;
 pub mod phase_boundary;
@@ -350,12 +361,14 @@ pub mod wilson_activity_coefficients;
 
 pub use acid_solubility_in_co2_ppm::acid_solubility_in_co2_ppm;
 pub use alpha_term::Alpha;
+pub use amine_viscosity::amine_viscosity;
 pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
 pub use aqueous_viscosity::aqueous_viscosity;
 pub use argon_solid_phase::argon_solid_phase;
 pub use barite_celestite_solid_solution::barite_celestite_solid_solution;
 pub use bns_characterization::bns_characterization;
+pub use bns_lbc_viscosity::bns_lbc_viscosity;
 pub use bns_phase::bns_phase;
 pub use brine_mass_fraction::brine_mass_fraction;
 pub use brine_salinity_correction::brine_salinity_correction;
@@ -381,6 +394,7 @@ pub use co2_nitric_acid_kij_from_density::co2_nitric_acid_kij_from_density;
 pub use co2_phase::co2_phase;
 pub use co2_srk_density::co2_srk_density;
 pub use co2_sulfuric_acid_kij::co2_sulfuric_acid_kij;
+pub use co2_viscosity::co2_viscosity;
 pub use co2_water_diffusivity::co2_water_diffusivity;
 pub use component_solubility_in_co2_ppm::component_solubility_in_co2_ppm;
 pub use cooling_water_transport::cooling_water_transport;
@@ -443,6 +457,10 @@ pub use interface_properties::interface_properties;
 pub use ionic_aqueous_phase_equilibrium::ionic_aqueous_phase_equilibrium;
 pub use katz_firoozabadi_bip::katz_firoozabadi_bip;
 pub use kent_eisenberg_phase::kent_eisenberg_phase;
+pub use kta_mod_viscosity::kta_mod_viscosity;
+pub use kta_viscosity::kta_viscosity;
+pub use lbc_viscosity::lbc_viscosity;
+pub use letsou_stiel_viscosity::letsou_stiel_viscosity;
 pub use lgt_surface_tension::lgt_surface_tension;
 pub use liquid_conductivity_polynom::liquid_conductivity_polynom;
 pub use liquid_heat_capacity::liquid_heat_capacity;
@@ -454,17 +472,21 @@ pub use matcop_prumr_alpha::matcop_prumr_alpha;
 pub use matcop_prumr_new_alpha::matcop_prumr_new_alpha;
 pub use matcop5_prumr_alpha::matcop5_prumr_alpha;
 pub use mercury_hydrocarbon_bip::{CubicSet, HydrocarbonType, mercury_hydrocarbon_bip};
+pub use methane_viscosity::methane_viscosity;
 pub use mixing_rule::{MixingRule, SoreideWhitsonRole};
 pub use mixture::{Component, Mixture, PhaseState, ReducedParameters, RootSide};
 pub use molar_enthalpy_entropy::{IdealGasModel, molar_enthalpy_entropy};
 pub use mollerup_alpha::mollerup_alpha;
 pub use multiflash_stability_test::multiflash_stability_test;
+pub use muzny_mod_viscosity::muzny_mod_viscosity;
+pub use muzny_viscosity::muzny_viscosity;
 pub use nitric_sulfuric_acid_vapor_pressure::nitric_sulfuric_acid_vapor_pressure;
 pub use nrtl_activity_coefficients::nrtl_activity_coefficients;
 pub use parachor_mixture_surface_tension::parachor_mixture_surface_tension;
 pub use parachor_surface_tension::parachor_surface_tension;
 pub use parahydrogen_solid_phase::parahydrogen_solid_phase;
 pub use pcsaft_rahmat_phase::pcsaft_rahmat_phase;
+pub use pfct_mod86_viscosity::pfct_mod86_viscosity;
 pub use ph_flash::ph_flash;
 pub use phase_boundary::{Incipient, PhaseBoundary, phase_boundary_pressure};
 pub use phase_transport::phase_transport;
@@ -501,17 +523,18 @@ pub use pv_flash::pv_flash;
 pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
-    AcidSolubilityInCo2PpmResult, AmmoniaPhaseResult, AntoineVaporPressureResult,
-    ArgonSolidPhaseResult, BeggsBrillSegmentResult, BnsCharacterizationResult, BnsPhaseResult,
-    BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
-    BrineSalinityCorrectionResult, BubblePressureDerResult, BubblePressureResult,
-    BubbleTemperatureNoDerResult, BubbleTemperatureResult, BukacekWaterDewPointResult,
-    BukacekWaterInGasResult, BwrsPhaseResult, CalcIonicCompositionResult,
-    CalciumSulfatePhaseBoundaryQualificationResult, CdftSurfaceTensionResult,
-    ChapmanEnskogDiffusivityResult, ChemicalWarningRow, ChuehPrausnitzBipResult,
-    ChungConductivityResult, ChungViscosityResult, ClosedLoopDepositionSolverResult,
-    Co2BrinePhaseEquilibriumResult, Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult,
-    Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult, Co2WaterDiffusivityResult,
+    AcidSolubilityInCo2PpmResult, AmineViscosityResult, AmmoniaPhaseResult,
+    AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
+    BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult, BrineMassFractionResult,
+    BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BrineSalinityCorrectionResult,
+    BubblePressureDerResult, BubblePressureResult, BubbleTemperatureNoDerResult,
+    BubbleTemperatureResult, BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
+    CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
+    CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
+    ChuehPrausnitzBipResult, ChungConductivityResult, ChungViscosityResult,
+    ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult,
+    Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult, Co2PhaseResult, Co2SrkDensityResult,
+    Co2SulfuricAcidKijResult, Co2ViscosityResult, Co2WaterDiffusivityResult,
     ComponentSolubilityInCo2PpmResult, CooldownVerdict, CoolingWaterTransportResult,
     CorrosionSeverity, CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult,
     CspPhaseResult, CubicComponentConstantsResult, DeWaardMilliamsCorrosionResult,
@@ -531,31 +554,34 @@ pub use results::{
     HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure,
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
     InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
-    KentEisenbergPhaseResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
+    KentEisenbergPhaseResult, KtaModViscosityResult, KtaViscosityResult, LbcViscosityResult,
+    LetsouStielViscosityResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
     LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
     Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
-    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MolarEnthalpyEntropyResult,
-    MollerupAlphaResult, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MethaneViscosityResult,
+    MolarEnthalpyEntropyResult, MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
+    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
-    ParahydrogenSolidPhaseResult, PhFlashSingleCompResult, Phase, PhaseTransportResult,
-    PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset, PitzerPhaseResult,
-    Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult, PrDaneshPhaseResult,
-    PrDelft1998AlphaResult, PrDelft1998PhaseResult, PrDepartureResult, PrGassem2001AlphaResult,
-    PrGassemPhaseResult, PrKappaResult, PrLeeKeslerAlphaResult, PrLeeKeslerPhaseResult,
-    PrMassDensityResult, PrMatcopPhaseResult, PrMolarVolumeResult, PrPenelouxShiftResult,
-    PrVolcorPhaseResult, PrZFactorResult, ProductionChemicalScaleScenarioResult, PsFlashResult,
-    PsFlashSingleCompResult, PsrkPhaseResult, PtFlashResult, PtPhaseEnvelopeGridResult,
-    PtPhaseEnvelopeResult, PuFlashResult, PureSaturationResult, PvRefluxFlashResult,
-    PvfFlashResult, RachfordRiceBinaryResult, RachfordRiceResult, RackettMolarVolumeResult,
-    RemediationOptionRow, RkAlphaAbResult, RkDepartureResult, RkPhaseResult, RootStructure,
-    ScaleControlAssessorResult, ScaleControlRiskRow, ScaleControlRow,
-    ScaleDepositionAccumulatorResult, ScaleInhibitorPerformanceResult, ScaleKineticsResult,
-    ScaleRemediationAdvisorResult, ScenarioChangeRow, ScenarioIndexRow,
-    SchwartzentruberAlphaResult, SeawaterPhFlashResult, SeawaterPhaseResult,
-    SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult, SoreideWhitson2026AqueousKijResult,
-    SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
-    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult,
-    SrkPenelouxPhaseResult, SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
+    ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
+    PhaseTransportResult, PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset,
+    PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult,
+    PrDaneshPhaseResult, PrDelft1998AlphaResult, PrDelft1998PhaseResult, PrDepartureResult,
+    PrGassem2001AlphaResult, PrGassemPhaseResult, PrKappaResult, PrLeeKeslerAlphaResult,
+    PrLeeKeslerPhaseResult, PrMassDensityResult, PrMatcopPhaseResult, PrMolarVolumeResult,
+    PrPenelouxShiftResult, PrVolcorPhaseResult, PrZFactorResult,
+    ProductionChemicalScaleScenarioResult, PsFlashResult, PsFlashSingleCompResult, PsrkPhaseResult,
+    PtFlashResult, PtPhaseEnvelopeGridResult, PtPhaseEnvelopeResult, PuFlashResult,
+    PureSaturationResult, PvRefluxFlashResult, PvfFlashResult, RachfordRiceBinaryResult,
+    RachfordRiceResult, RackettMolarVolumeResult, RemediationOptionRow, RkAlphaAbResult,
+    RkDepartureResult, RkPhaseResult, RootStructure, ScaleControlAssessorResult,
+    ScaleControlRiskRow, ScaleControlRow, ScaleDepositionAccumulatorResult,
+    ScaleInhibitorPerformanceResult, ScaleKineticsResult, ScaleRemediationAdvisorResult,
+    ScenarioChangeRow, ScenarioIndexRow, SchwartzentruberAlphaResult, SeawaterPhFlashResult,
+    SeawaterPhaseResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
+    SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
+    SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
+    SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult, SrkPenelouxPhaseResult,
+    SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
     SrkSurfaceTensionInfluenceResult, SrkTwuCoonPhaseResult, SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult, SrkVolcorPhaseResult, SrkZFactorResult, StabilityTestResult,
     StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow, SurfCooldownResult,

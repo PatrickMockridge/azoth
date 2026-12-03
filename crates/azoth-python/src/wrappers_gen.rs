@@ -775,6 +775,49 @@ pub fn acid_solubility_in_co2_ppm(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Aqueous amine viscosity from the Weiland and Teng correlations.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, molar_mass, T, x, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, molar_mass, T, x, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_viscosity(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    molar_mass: Vec<f64>,
+    T: f64,
+    x: Vec<f64>,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyAmineViscosityResult> {
+    let mixture = build_mixture_with_mass(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        &molar_mass,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::amine_viscosity::amine_viscosity(&mixture, kelvins(T), &x)
+        .map(|r| crate::transport_gen::PyAmineViscosityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Ammonia reference phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -938,6 +981,48 @@ pub fn bns_characterization(
         associated_gas,
     )
     .map(|r| crate::transport_gen::PyBnsCharacterizationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// BNS gas viscosity from the fitted LBC parameters.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, x, tc, pc, molar_mass, critical_volume, molar_volume, molar_volume_translation, phase_type))]
+#[pyo3(
+    text_signature = "(T, P, x, tc, pc, molar_mass, critical_volume, molar_volume, molar_volume_translation, phase_type)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn bns_lbc_viscosity(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    tc: Vec<f64>,
+    pc: Vec<f64>,
+    molar_mass: Vec<f64>,
+    critical_volume: Vec<f64>,
+    molar_volume: f64,
+    molar_volume_translation: f64,
+    phase_type: &str,
+) -> PyResult<crate::transport_gen::PyBnsLbcViscosityResult> {
+    let phase_type_parsed: azoth_eos::lbc_viscosity::ViscosityPhase = phase_type
+        .parse()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::bns_lbc_viscosity::bns_lbc_viscosity(
+        kelvins(T),
+        pascals(P),
+        &x,
+        &tc,
+        &pc,
+        &molar_mass,
+        &critical_volume,
+        cubic_meters_per_mole(molar_volume),
+        cubic_meters_per_mole(molar_volume_translation),
+        phase_type_parsed,
+    )
+    .map(|r| crate::transport_gen::PyBnsLbcViscosityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 
@@ -1660,6 +1745,25 @@ pub fn co2_sulfuric_acid_kij(
 ) -> PyResult<crate::transport_gen::PyCo2SulfuricAcidKijResult> {
     azoth_eos::van_laar_co2::co2_sulfuric_acid_kij(kelvins(T))
         .map(|r| crate::transport_gen::PyCo2SulfuricAcidKijResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Carbon-dioxide viscosity from the Laesecke-Muzny background correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T, P, density))]
+#[pyo3(text_signature = "(component, T, P, density)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn co2_viscosity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+    P: f64,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyCo2ViscosityResult> {
+    azoth_eos::co2_viscosity::co2_viscosity(component, kelvins(T), pascals(P), density)
+        .map(|r| crate::transport_gen::PyCo2ViscosityResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -3004,6 +3108,127 @@ pub fn kent_eisenberg_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Helium viscosity from the KTA modified correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T, P))]
+#[pyo3(text_signature = "(component, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn kta_mod_viscosity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyKtaModViscosityResult> {
+    azoth_eos::kta_mod_viscosity::kta_mod_viscosity(component, kelvins(T), pascals(P))
+        .map(|r| crate::transport_gen::PyKtaModViscosityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Helium viscosity from the KTA correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T))]
+#[pyo3(text_signature = "(component, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn kta_viscosity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyKtaViscosityResult> {
+    azoth_eos::kta_viscosity::kta_viscosity(component, kelvins(T))
+        .map(|r| crate::transport_gen::PyKtaViscosityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Liquid viscosity from the Lohrenz-Bray-Clark correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, molar_mass, T, P, density, z, critical_volume, phase_type, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, molar_mass, T, P, density, z, critical_volume, phase_type, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn lbc_viscosity(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    molar_mass: Vec<f64>,
+    T: f64,
+    P: f64,
+    density: f64,
+    z: Vec<f64>,
+    critical_volume: Vec<f64>,
+    phase_type: &str,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyLbcViscosityResult> {
+    let mixture = build_mixture_with_mass(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        &molar_mass,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    let phase_type_parsed: azoth_eos::lbc_viscosity::ViscosityPhase = phase_type
+        .parse()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    azoth_eos::lbc_viscosity::lbc_viscosity(
+        &mixture,
+        kelvins(T),
+        pascals(P),
+        kilograms_per_cubic_meter(density),
+        &z,
+        &critical_volume,
+        phase_type_parsed,
+    )
+    .map(|r| crate::transport_gen::PyLbcViscosityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Saturated-liquid viscosity from the Letsou-Stiel correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (molar_mass, tc, pc, omega, T, phase_type))]
+#[pyo3(text_signature = "(molar_mass, tc, pc, omega, T, phase_type)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn letsou_stiel_viscosity(
+    py: Python<'_>,
+    molar_mass: f64,
+    tc: f64,
+    pc: f64,
+    omega: f64,
+    T: f64,
+    phase_type: &str,
+) -> PyResult<crate::transport_gen::PyLetsouStielViscosityResult> {
+    azoth_eos::letsou_stiel_viscosity::letsou_stiel_viscosity(
+        kilograms_per_mole(molar_mass),
+        kelvins(tc),
+        pascals(pc),
+        omega,
+        kelvins(T),
+        phase_type,
+    )
+    .map(|r| crate::transport_gen::PyLetsouStielViscosityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Liquid thermal conductivity from the LIQCOND polynomial.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3256,6 +3481,39 @@ pub fn mercury_hydrocarbon_bip(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Methane viscosity from the corrected LBC correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T, P, density, tc, pc, molar_mass, critical_volume))]
+#[pyo3(text_signature = "(component, T, P, density, tc, pc, molar_mass, critical_volume)")]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn methane_viscosity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+    P: f64,
+    density: f64,
+    tc: f64,
+    pc: f64,
+    molar_mass: f64,
+    critical_volume: f64,
+) -> PyResult<crate::transport_gen::PyMethaneViscosityResult> {
+    azoth_eos::methane_viscosity::methane_viscosity(
+        component,
+        kelvins(T),
+        pascals(P),
+        density,
+        kelvins(tc),
+        pascals(pc),
+        kilograms_per_mole(molar_mass),
+        cubic_meters_per_mole(critical_volume),
+    )
+    .map(|r| crate::transport_gen::PyMethaneViscosityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Molar enthalpy and entropy of a mixture.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3449,6 +3707,48 @@ pub fn multiflash_stability_test(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Hydrogen viscosity from the modified Muzny correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T, P, density_leachman))]
+#[pyo3(text_signature = "(component, T, P, density_leachman)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn muzny_mod_viscosity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+    P: f64,
+    density_leachman: f64,
+) -> PyResult<crate::transport_gen::PyMuznyModViscosityResult> {
+    azoth_eos::muzny_mod_viscosity::muzny_mod_viscosity(
+        component,
+        kelvins(T),
+        pascals(P),
+        density_leachman,
+    )
+    .map(|r| crate::transport_gen::PyMuznyModViscosityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Hydrogen viscosity from the Muzny correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, T, density_leachman))]
+#[pyo3(text_signature = "(component, T, density_leachman)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn muzny_viscosity(
+    py: Python<'_>,
+    component: &str,
+    T: f64,
+    density_leachman: f64,
+) -> PyResult<crate::transport_gen::PyMuznyViscosityResult> {
+    azoth_eos::muzny_viscosity::muzny_viscosity(component, kelvins(T), density_leachman)
+        .map(|r| crate::transport_gen::PyMuznyViscosityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Pure-component vapour pressures of water, nitric acid and sulfuric acid.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3560,6 +3860,57 @@ pub fn pcsaft_rahmat_phase(
         compressed_phase,
     )
     .map(|r| crate::transport_gen::PyPcsaftRahmatPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, molar_mass, T, P, z, csp_factors, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, molar_mass, T, P, z, csp_factors, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn pfct_mod86_viscosity(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    molar_mass: Vec<f64>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    csp_factors: Vec<f64>,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyPfctMod86ViscosityResult> {
+    let mixture = build_mixture_with_mass(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        &molar_mass,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::pfct_mod86_viscosity::pfct_mod86_viscosity(
+        &mixture,
+        kelvins(T),
+        pascals(P),
+        &z,
+        &csp_factors,
+    )
+    .map(|r| crate::transport_gen::PyPfctMod86ViscosityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

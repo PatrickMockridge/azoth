@@ -1,0 +1,25 @@
+model = "eos.pfct_mod86_viscosity"
+
+[[cases]]
+id = "methane_gas_300k_10bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["methane"]
+T = 300.0
+P = 1000000.0
+z = [1.0]
+csp_factors = [1.0, 1.0, 1.0, 1.0]
+[cases.expected]
+mu = 1.1403910796393128e-5
+
+[[cases]]
+id = "methane_n_butane_oil_300k_20bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+P = 2000000.0
+z = [0.09542082642782022, 0.9045791735721797]
+csp_factors = [1.0, 1.0, 1.0, 1.0]
+[cases.expected]
+mu = 1.34997602550461e-4

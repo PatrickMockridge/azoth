@@ -995,7 +995,16 @@ def model_kwargs(model: Mapping[str, Any], inputs: Mapping[str, Any]) -> dict[st
             # answering a plausible one. It is the model's decision - the same methanol
             # and water are a classical mixture under an SRK model and an associating one
             # under a CPA model - so a case that wants it says so.
-            fluid, ideal_gas = databank.mixture_of(
+            # `eos.amine_viscosity` reads names and molar masses, never a cubic, and its
+            # amine/ion split is the input: the ion has to stay in the column so the
+            # protonated fraction the loading divides is present. Every other model keeps
+            # the databank's ion refusal.
+            builder = (
+                databank.mixture_of_with_ions
+                if model["id"] == "eos.amine_viscosity"
+                else databank.mixture_of
+            )
+            fluid, ideal_gas = builder(
                 list(names),
                 eos=inputs.get(f"{prefix}eos", "pr"),
                 associating=bool(inputs.get(f"{prefix}associating", False)),

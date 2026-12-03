@@ -1,0 +1,63 @@
+id = "eos.kta_viscosity"
+name = "Helium viscosity from the KTA correlation"
+summary = "Helium viscosity from the KTA correlation. Use it for pure helium transport screening; the class refuses every other component."
+equation = "mu = 3.674e-7*T**0.7"
+latex = '''\mu = 3.674\times10^{-7}\,T^{0.7}'''
+assumptions = ["**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n", "the correlation is a function of temperature alone; no pressure or density term is carried.\n", "the result is in Pa*s, the class's own unit.\n"]
+notes = ["the class's guard rejects a phase with more than one component as well as a non-helium name; this calc takes one name, so the name is the whole guard.\n"]
+references = ["NeqSim master `KTAViscosityMethod`, whose header cites https://www.sciencedirect.com/science/article/pii/S0149197024004670#bib28."]
+[source]
+standard = "NeqSim master `KTAViscosityMethod`"
+edition = "`calcViscosity`, ported verbatim."
+[source.neqsim]
+class = "KTAViscosityMethod"
+members = ["KTAViscosityMethod.calcViscosity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+[inputs.component]
+type = "string"
+description = "the phase's single component name; the class refuses any name other than `helium`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[outputs.mu]
+unit = "Pa*s"
+description = "the helium dynamic viscosity.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[worked_example]
+source = "the class's arithmetic on the probe state `helium_300K_10bar`"
+derivation = "helium at 300 K, the capture's `viscosity_model=KTA` row:\n\n  mu = 3.674e-7 * 300**0.7 = 1.9912419370907547e-05 Pa*s\n\nwhich is the capture's value.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "helium"
+T = 300.0
+[worked_example.expected]
+mu = 1.9912419370907547e-05
+[[tests]]
+id = "helium_500_kelvin"
+type = "reference"
+status = "active"
+source = "the same equation at 500 K; the correlation reads no other state:\n\n  mu = 3.674e-7 * 500**0.7 = 2.8472011801262947e-05 Pa*s\n"
+tolerance = 1e-12
+[tests.inputs]
+component = "helium"
+T = 500.0
+[tests.expected]
+mu = 2.8472011801262947e-05
+[[tests]]
+id = "kta_viscosity_worked_example"
+type = "worked_example"
+status = "active"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim KTAViscosityMethod.calcViscosity"
+
+[implementations]
+python = "azoth.eos.kta_viscosity"
+rust = "azoth_eos::kta_viscosity"

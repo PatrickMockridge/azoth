@@ -23,6 +23,7 @@ from azoth.core.result import (
     ActivityCoefficientRow,
     AlarpAuditResult,
     AlarpEvaluationResult,
+    AmineViscosityResult,
     AmmoniaPhaseResult,
     AntiSurgeRecycleResult,
     AntoineVaporPressureResult,
@@ -45,6 +46,7 @@ from azoth.core.result import (
     BlowbyVerdict,
     BlowdownPressureProfileResult,
     BnsCharacterizationResult,
+    BnsLbcViscosityResult,
     BnsPhaseResult,
     BoilingHeatTransferResult,
     BowTieResult,
@@ -85,6 +87,7 @@ from azoth.core.result import (
     Co2PhaseResult,
     Co2SrkDensityResult,
     Co2SulfuricAcidKijResult,
+    Co2ViscosityResult,
     Co2WaterDiffusivityResult,
     ColebrookResult,
     CombineReservoirFluidsResult,
@@ -269,11 +272,15 @@ from azoth.core.result import (
     KFactorsResult,
     KineticRateLawResult,
     KineticsResult,
+    KtaModViscosityResult,
+    KtaViscosityResult,
+    LbcViscosityResult,
     LeakBlowdownDiagnostic,
     LeakBlowdownPoint,
     LeakBlowdownResult,
     LegacyScreeningReleaseResult,
     LegacyScreeningReleaseStation,
+    LetsouStielViscosityResult,
     LgtSurfaceTensionResult,
     LiquidConductivityPolynomResult,
     LiquidHeatCapacityResult,
@@ -297,6 +304,7 @@ from azoth.core.result import (
     MatcopPrumrNewAlphaResult,
     MdmtResult,
     MercuryHydrocarbonBipResult,
+    MethaneViscosityResult,
     MineralEquilibriumRow,
     MinimalCutSet,
     MixerResult,
@@ -309,6 +317,8 @@ from azoth.core.result import (
     MultiVesselBlowdownStudyResult,
     MultiVesselContributionRow,
     MultiVesselProfileRow,
+    MuznyModViscosityResult,
+    MuznyViscosityResult,
     NaceIssueRow,
     NitricSulfuricAcidVaporPressureResult,
     Nog070SilDeterminationResult,
@@ -341,6 +351,7 @@ from azoth.core.result import (
     PerformanceInstrument,
     PerformanceSif,
     PerformanceVerdict,
+    PfctMod86ViscosityResult,
     PfpDemandResult,
     PhaseTransportResult,
     PhFlashResult,
@@ -673,6 +684,7 @@ __all__ = [
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
     "alarp_audit",
+    "amine_viscosity",
     "ammonia_phase",
     "anti_surge_recycle",
     "antoine_vapor_pressure",
@@ -691,6 +703,7 @@ __all__ = [
     "blocked_outlet_relief",
     "blowdown_pressure_profile",
     "bns_characterization",
+    "bns_lbc_viscosity",
     "bns_phase",
     "boiling_heat_transfer",
     "bow_tie",
@@ -726,6 +739,7 @@ __all__ = [
     "co2_phase",
     "co2_srk_density",
     "co2_sulfuric_acid_kij",
+    "co2_viscosity",
     "co2_water_diffusivity",
     "combine_reservoir_fluids",
     "component_selective_release",
@@ -858,8 +872,12 @@ __all__ = [
     "kent_eisenberg_phase",
     "kinetic_rate_law",
     "kinetics",
+    "kta_mod_viscosity",
+    "kta_viscosity",
+    "lbc_viscosity",
     "leak_blowdown",
     "legacy_screening_release",
+    "letsou_stiel_viscosity",
     "lgt_surface_tension",
     "liquid_conductivity_polynom",
     "liquid_heat_capacity",
@@ -879,6 +897,7 @@ __all__ = [
     "matcop_prumr_new_alpha",
     "mdmt",
     "mercury_hydrocarbon_bip",
+    "methane_viscosity",
     "mixer",
     "mmp",
     "molar_enthalpy_entropy",
@@ -886,6 +905,8 @@ __all__ = [
     "multi_mineral_scale_equilibrium",
     "multi_vessel_blowdown_study",
     "multiflash_stability_test",
+    "muzny_mod_viscosity",
+    "muzny_viscosity",
     "nitric_sulfuric_acid_vapor_pressure",
     "nog070_sil_determination",
     "non_equilibrium_blowdown",
@@ -905,6 +926,7 @@ __all__ = [
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
     "pedersen_plus_split",
+    "pfct_mod86_viscosity",
     "pfp_demand",
     "ph_flash",
     "ph_flash_single_comp",
@@ -1671,6 +1693,29 @@ def acid_solubility_in_co2_ppm(acid: str, acid_weight_percent: float, water_weig
     )
 
 
+def amine_viscosity(mixture: Mixture, T: Q, x: list[float]) -> AmineViscosityResult:
+    """``eos.amine_viscosity``, computed in Rust."""
+    spec = _models_gen.model("eos.amine_viscosity")
+    result = _core.amine_viscosity(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        _molar_masses(mixture, 'a card-added component needs its own molar mass'),
+        input_to_si(spec, "T", T),
+        list(x),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return AmineViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def ammonia_phase(T: Q, P: Q) -> AmmoniaPhaseResult:
     """``eos.ammonia_phase``, computed in Rust."""
     spec = _models_gen.model("eos.ammonia_phase")
@@ -1838,6 +1883,27 @@ def bns_characterization(sg: float, y_co2: float, y_h2s: float, y_n2: float, y_h
         cp_d=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_d),
         cp_e=tuple(from_si(q.magnitude_si, q.unit) for q in result.cp_e),
         hydrocarbon_sg=result.hydrocarbon_sg,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def bns_lbc_viscosity(T: Q, P: Q, x: Sequence[float], tc: Sequence[Q], pc: Sequence[Q], molar_mass: Sequence[Q], critical_volume: Sequence[Q], molar_volume: Q, molar_volume_translation: Q, phase_type: str) -> BnsLbcViscosityResult:
+    """``eos.bns_lbc_viscosity``, computed in Rust."""
+    spec = _models_gen.model("eos.bns_lbc_viscosity")
+    result = _core.bns_lbc_viscosity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        [input_to_si(spec, "tc", v) for v in tc],
+        [input_to_si(spec, "pc", v) for v in pc],
+        [input_to_si(spec, "molar_mass", v) for v in molar_mass],
+        [input_to_si(spec, "critical_volume", v) for v in critical_volume],
+        input_to_si(spec, "molar_volume", molar_volume),
+        input_to_si(spec, "molar_volume_translation", molar_volume_translation),
+        phase_type,
+    )
+    return BnsLbcViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -2374,6 +2440,21 @@ def co2_sulfuric_acid_kij(T: Q) -> Co2SulfuricAcidKijResult:
     )
     return Co2SulfuricAcidKijResult(
         kij=result.kij,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def co2_viscosity(component: str, T: Q, P: Q, density: Q) -> Co2ViscosityResult:
+    """``eos.co2_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.co2_viscosity")
+    result = _core.co2_viscosity(
+        component,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "density", density),
+    )
+    return Co2ViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -3750,6 +3831,77 @@ def kent_eisenberg_phase(components: Sequence[str], T: Q, P: Q, x: Sequence[floa
     )
 
 
+def kta_mod_viscosity(component: str, T: Q, P: Q) -> KtaModViscosityResult:
+    """``eos.kta_mod_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.kta_mod_viscosity")
+    result = _core.kta_mod_viscosity(
+        component,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return KtaModViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def kta_viscosity(component: str, T: Q) -> KtaViscosityResult:
+    """``eos.kta_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.kta_viscosity")
+    result = _core.kta_viscosity(
+        component,
+        input_to_si(spec, "T", T),
+    )
+    return KtaViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def lbc_viscosity(mixture: Mixture, T: Q, P: Q, density: Q, z: list[float], critical_volume: list[float], phase_type: str) -> LbcViscosityResult:
+    """``eos.lbc_viscosity``, computed in Rust."""
+    spec = _models_gen.model("eos.lbc_viscosity")
+    result = _core.lbc_viscosity(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        _molar_masses(mixture, 'a card-added component needs its own molar mass'),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "density", density),
+        list(z),
+        [_si(spec, "critical_volume", v) for v in critical_volume],
+        phase_type,
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return LbcViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def letsou_stiel_viscosity(molar_mass: Q, tc: Q, pc: Q, omega: float, T: Q, phase_type: str) -> LetsouStielViscosityResult:
+    """``eos.letsou_stiel_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.letsou_stiel_viscosity")
+    result = _core.letsou_stiel_viscosity(
+        input_to_si(spec, "molar_mass", molar_mass),
+        input_to_si(spec, "tc", tc),
+        input_to_si(spec, "pc", pc),
+        omega,
+        input_to_si(spec, "T", T),
+        phase_type,
+    )
+    return LetsouStielViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def lgt_surface_tension(components: list[str], eos: str, influence_parameters: Sequence[float], reference_component: float, pair_interactions: Sequence[Sequence[float]], T: Q, P: Q, z: Sequence[float]) -> LgtSurfaceTensionResult:
     """``eos.lgt_surface_tension``, computed in Rust."""
     spec = _models_gen.model("eos.lgt_surface_tension")
@@ -3937,6 +4089,25 @@ def mercury_hydrocarbon_bip(normal_boiling_point: Q, molar_mass: Q, hydrocarbon_
     )
 
 
+def methane_viscosity(component: str, T: Q, P: Q, density: Q, tc: Q, pc: Q, molar_mass: Q, critical_volume: Q) -> MethaneViscosityResult:
+    """``eos.methane_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.methane_viscosity")
+    result = _core.methane_viscosity(
+        component,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "density", density),
+        input_to_si(spec, "tc", tc),
+        input_to_si(spec, "pc", pc),
+        input_to_si(spec, "molar_mass", molar_mass),
+        input_to_si(spec, "critical_volume", critical_volume),
+    )
+    return MethaneViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def molar_enthalpy_entropy(mixture: Mixture, ideal_gas: IdealGasModel, T: Q, P: Q, z: list[float], compressibility: float) -> MolarEnthalpyEntropyResult:
     """``eos.molar_enthalpy_entropy``, computed in Rust."""
     spec = _models_gen.model("eos.molar_enthalpy_entropy")
@@ -4066,6 +4237,35 @@ def multiflash_stability_test(mixture: Mixture, T: Q, P: Q, z: list[float]) -> M
     )
 
 
+def muzny_mod_viscosity(component: str, T: Q, P: Q, density_leachman: Q) -> MuznyModViscosityResult:
+    """``eos.muzny_mod_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.muzny_mod_viscosity")
+    result = _core.muzny_mod_viscosity(
+        component,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "density_leachman", density_leachman),
+    )
+    return MuznyModViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def muzny_viscosity(component: str, T: Q, density_leachman: Q) -> MuznyViscosityResult:
+    """``eos.muzny_viscosity``, computed in Rust."""
+    spec = _spec_for("eos.muzny_viscosity")
+    result = _core.muzny_viscosity(
+        component,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "density_leachman", density_leachman),
+    )
+    return MuznyViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def nitric_sulfuric_acid_vapor_pressure(T: Q) -> NitricSulfuricAcidVaporPressureResult:
     """``eos.nitric_sulfuric_acid_vapor_pressure``, computed in Rust."""
     spec = _spec_for("eos.nitric_sulfuric_acid_vapor_pressure")
@@ -4164,6 +4364,31 @@ def pcsaft_rahmat_phase(components: list[str], T: Q, P: Q, z: list[float], compr
         v=from_si(result.v.magnitude_si, result.v.unit),
         h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
         s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pfct_mod86_viscosity(mixture: Mixture, T: Q, P: Q, z: list[float], csp_factors: list[float]) -> PfctMod86ViscosityResult:
+    """``eos.pfct_mod86_viscosity``, computed in Rust."""
+    spec = _models_gen.model("eos.pfct_mod86_viscosity")
+    result = _core.pfct_mod86_viscosity(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        _molar_masses(mixture, 'a card-added component needs its own molar mass'),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        list(csp_factors),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return PfctMod86ViscosityResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
         warnings=_warnings(result.warnings),
     )
 

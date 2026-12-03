@@ -46,6 +46,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTransferBinaryInteractionParametersResult>()?;
     m.add_class::<crate::transport_gen::PyWhitsonGammaSplitResult>()?;
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyAmmoniaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyAntoineVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAqueousViscosityResult>()?;
@@ -53,6 +54,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyBariteCelestiteSolidSolutionResult>()?;
     m.add_class::<crate::transport_gen::PyBeggsBrillSegmentResult>()?;
     m.add_class::<crate::transport_gen::PyBnsCharacterizationResult>()?;
+    m.add_class::<crate::transport_gen::PyBnsLbcViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyBnsPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyBrineMassFractionResult>()?;
     m.add_class::<crate::transport_gen::PyBrineMixingScaleEvaluatorResult>()?;
@@ -79,6 +81,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCo2PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyCo2SrkDensityResult>()?;
     m.add_class::<crate::transport_gen::PyCo2SulfuricAcidKijResult>()?;
+    m.add_class::<crate::transport_gen::PyCo2ViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyCo2WaterDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSolubilityInCo2PpmResult>()?;
     m.add_class::<crate::transport_gen::PyCoolingWaterTransportResult>()?;
@@ -143,6 +146,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyIonicAqueousPhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyKatzFiroozabadiBipResult>()?;
     m.add_class::<crate::transport_gen::PyKentEisenbergPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyKtaModViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyKtaViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyLbcViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyLetsouStielViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyLiquidConductivityPolynomResult>()?;
     m.add_class::<crate::transport_gen::PyLiquidHeatCapacityResult>()?;
@@ -154,16 +161,20 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMatcopPrumrAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMatcopPrumrNewAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryHydrocarbonBipResult>()?;
+    m.add_class::<crate::transport_gen::PyMethaneViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyMolarEnthalpyEntropyResult>()?;
     m.add_class::<crate::transport_gen::PyMollerupAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMultiMineralScaleEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyMultiflashStabilityTestResult>()?;
+    m.add_class::<crate::transport_gen::PyMuznyModViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyMuznyViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyNitricSulfuricAcidVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PyNrtlActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyParachorMixtureSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyParachorSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyParahydrogenSolidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPcsaftRahmatPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyPfctMod86ViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashSingleCompResult>()?;
     m.add_class::<crate::transport_gen::PyPhaseTransportResult>()?;
@@ -706,6 +717,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::acid_solubility_in_co2_ppm,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ammonia_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::antoine_vapor_pressure,
@@ -725,6 +737,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::bns_characterization,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::bns_lbc_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::bns_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::brine_mass_fraction,
@@ -808,6 +821,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::co2_sulfuric_acid_kij,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::co2_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::co2_water_diffusivity,
         m
@@ -983,6 +997,13 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::kent_eisenberg_phase,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::kta_mod_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::kta_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::lbc_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::letsou_stiel_viscosity,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::lgt_surface_tension, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::liquid_conductivity_polynom,
@@ -1018,6 +1039,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::mercury_hydrocarbon_bip,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::methane_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::molar_enthalpy_entropy,
         m
@@ -1031,6 +1053,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::multiflash_stability_test,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::muzny_mod_viscosity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::muzny_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::nitric_sulfuric_acid_vapor_pressure,
         m
@@ -1050,6 +1077,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pcsaft_rahmat_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::pfct_mod86_viscosity,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ph_flash, m)?)?;

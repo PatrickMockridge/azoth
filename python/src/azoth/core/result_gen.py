@@ -896,6 +896,19 @@ class AcidSolubilityInCo2PpmResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AmineViscosityResult(_HasWarnings):
+    """Result of ``eos.amine_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_viscosity"
+
+    #: the aqueous amine dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmmoniaPhaseResult(_HasWarnings):
     """Result of ``eos.ammonia_phase``."""
 
@@ -1107,6 +1120,19 @@ class BnsCharacterizationResult(_HasWarnings):
 
     #: the hydrocarbon fraction's specific gravity after the non-hydrocarbon contributions are removed, floored at methane's
     hydrocarbon_sg: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BnsLbcViscosityResult(_HasWarnings):
+    """Result of ``eos.bns_lbc_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.bns_lbc_viscosity"
+
+    #: the BNS phase dynamic viscosity.
+    mu: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -1703,6 +1729,19 @@ class Co2SulfuricAcidKijResult(_HasWarnings):
 
     #: the fitted CO2-H2SO4 interaction parameter
     kij: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Co2ViscosityResult(_HasWarnings):
+    """Result of ``eos.co2_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.co2_viscosity"
+
+    #: the pure-CO2 background dynamic viscosity.
+    mu: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3330,6 +3369,58 @@ class KentEisenbergPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class KtaModViscosityResult(_HasWarnings):
+    """Result of ``eos.kta_mod_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.kta_mod_viscosity"
+
+    #: the helium dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class KtaViscosityResult(_HasWarnings):
+    """Result of ``eos.kta_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.kta_viscosity"
+
+    #: the helium dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LbcViscosityResult(_HasWarnings):
+    """Result of ``eos.lbc_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.lbc_viscosity"
+
+    #: the liquid dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LetsouStielViscosityResult(_HasWarnings):
+    """Result of ``eos.letsou_stiel_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.letsou_stiel_viscosity"
+
+    #: the saturated-liquid viscosity estimate.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class LgtSurfaceTensionResult(_HasWarnings):
     """Result of ``eos.lgt_surface_tension``."""
 
@@ -3476,6 +3567,19 @@ class MercuryHydrocarbonBipResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MethaneViscosityResult(_HasWarnings):
+    """Result of ``eos.methane_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.methane_viscosity"
+
+    #: the corrected methane dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MolarEnthalpyEntropyResult(_HasWarnings):
     """Result of ``eos.molar_enthalpy_entropy``."""
 
@@ -3612,6 +3716,32 @@ class MultiflashStabilityTestResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MuznyModViscosityResult(_HasWarnings):
+    """Result of ``eos.muzny_mod_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.muzny_mod_viscosity"
+
+    #: the corrected hydrogen dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MuznyViscosityResult(_HasWarnings):
+    """Result of ``eos.muzny_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.muzny_viscosity"
+
+    #: the hydrogen dynamic viscosity.
+    mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class NitricSulfuricAcidVaporPressureResult(_HasWarnings):
     """Result of ``eos.nitric_sulfuric_acid_vapor_pressure``."""
 
@@ -3723,6 +3853,19 @@ class PcsaftRahmatPhaseResult(_HasWarnings):
 
     #: the residual entropy, real minus ideal gas at the same state
     s_res: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PfctMod86ViscosityResult(_HasWarnings):
+    """Result of ``eos.pfct_mod86_viscosity``."""
+
+    CALC_ID: ClassVar[str] = "eos.pfct_mod86_viscosity"
+
+    #: the liquid dynamic viscosity.
+    mu: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

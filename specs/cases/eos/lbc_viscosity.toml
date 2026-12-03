@@ -1,0 +1,43 @@
+model = "eos.lbc_viscosity"
+
+[[cases]]
+id = "methane_n_butane_oil_300k_20bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+P = 2000000.0
+density = 549.3851668858096
+z = [0.09542082642782022, 0.9045791735721797]
+critical_volume = [9.9e-5, 2.55e-4]
+phase_type = "oil"
+[cases.expected]
+mu = 1.1767253706032406e-4
+
+[[cases]]
+id = "n_heptane_oil_300k_1bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["n-heptane"]
+T = 300.0
+P = 100000.0
+density = 690.6364263276374
+z = [1.0]
+critical_volume = [4.32e-4]
+phase_type = "oil"
+[cases.expected]
+mu = 4.6855410837573215e-4
+
+[[cases]]
+id = "water_aqueous_313k_10bar"
+tolerance = 1e-09
+[cases.inputs]
+components = ["water"]
+T = 313.15
+P = 1000000.0
+density = 987.6938115173352
+z = [1.0]
+critical_volume = [5.6e-5]
+phase_type = "aqueous"
+[cases.expected]
+mu = 6.645876005544638e-4
