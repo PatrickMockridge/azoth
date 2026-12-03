@@ -155,8 +155,12 @@ def vaporization_enthalpy(t: float, tc: float, omega: float) -> float:
             f"T = {t}, Tc = {tc}, omega = {omega}",
         )
     tau = 1.0 - t / tc
+    # numerics-ok: NeqSim `WaxModelCorrelations` writes 0.3333 / 0.8333 / 1.2083, not the
+    # rationals 1/3, 5/6 and 29/24.
     tau13 = tau**0.3333
+    # numerics-ok: the class writes 0.8333, not 5/6.
     tau56 = tau**0.8333
+    # numerics-ok: the class writes 1.2083, not 29/24.
     tau29 = tau**1.2083
     h0 = (
         5.2804 * tau13

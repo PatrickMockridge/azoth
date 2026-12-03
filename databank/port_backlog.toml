@@ -807,13 +807,14 @@ id = "tier3.wax.internal"
 tier = 3
 title = "Wax"
 state = "internal"
-loc = 205
-deps = 6
+loc = 349
+deps = 10
 capture = "validation/neqsim/WaxModelProbe.java"
 new_solver = false
 size = "S"
 classes = [
     "PhaseWax",
+    "WaxModelCorrelations",
     "WaxModelInterface",
 ]
 
@@ -920,26 +921,6 @@ classes = [
     "NeqSimLeachman",
     "PhaseLeachmanEos",
     "SystemLeachmanEos",
-]
-
-[[package]]
-id = "tier3.wax.port"
-tier = 3
-title = "Wax"
-state = "port"
-loc = 1908
-deps = 10
-capture = "validation/neqsim/WaxModelProbe.java"
-new_solver = false
-size = "M"
-classes = [
-    "ComponentCoutinhoWax",
-    "ComponentWaxWilson",
-    "ComponentWonWax",
-    "WATcalc",
-    "WaxCharacterise",
-    "WaxCurveCalculator",
-    "WaxModelCorrelations",
 ]
 
 [[package]]

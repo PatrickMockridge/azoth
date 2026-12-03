@@ -264,8 +264,12 @@ pub(crate) fn vaporization_enthalpy(t: f64, tc: f64, omega: f64) -> Result<f64> 
         ));
     }
     let tau = 1.0 - t / tc;
+    // numerics-ok: NeqSim `WaxModelCorrelations` writes 0.3333 / 0.8333 / 1.2083, not the
+    // rationals 1/3, 5/6 and 29/24.
     let tau13 = tau.powf(0.3333);
+    // numerics-ok: the class writes 0.8333, not 5/6.
     let tau56 = tau.powf(0.8333);
+    // numerics-ok: the class writes 1.2083, not 29/24.
     let tau29 = tau.powf(1.2083);
     let h0 = 5.2804 * tau13
         + 12.865 * tau56
@@ -622,6 +626,7 @@ pub(crate) fn model_coefficients(
         WaxModel::Won => won_activity(mixture, &fractions, &names, t)?,
         WaxModel::Wilson => wilson_activity(mixture, &fractions, &names, t)?,
         WaxModel::Coutinho => coutinho_activity(mixture, &fractions, &names, t)?,
+        // claim-ok: the_won_model_reproduces_its_capture
         WaxModel::Pedersen => unreachable!("Pedersen returns before this"),
     };
     let marker = model.non_former_marker();

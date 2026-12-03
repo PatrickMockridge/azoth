@@ -6,7 +6,7 @@ assumptions = [
     "**a point the flash refuses is missing, not zero.** The failure's message is carried beside the point, and the grid appearance temperature's scan stops at the first missing point because a failed warm trial can hide an earlier onset.",
     "**the grid appearance temperature is an interpolation, not a solve**: the first `1e-8` wax mass fraction crossing between two successful adjacent points, linearly. It is coarser than `eos.wax_appearance_temperature`'s bracketed answer and the two are different measurements.",
     "**the monotonicity pass is the class's running maximum**, reset at a missing point; the raw fractions stay beside the enforced ones and the correction count reports how many points moved. It is a presentation convention, not thermodynamic validation.",
-    "**the trial flash is `eos.tp_multiflash_wax`'s** with the selected `wax_model`. The multiple-pressure convenience, the static array utilities and the class's `calculateWAT` wrapper are the caller's: the first is this id at each pressure, the second three array passes, and the third `eos.wax_appearance_temperature`.",
+    "**the trial flash is `eos.tp_multiflash_wax`'s** with the selected `wax_model`. The multiple-pressure convenience, the static array utilities and `calculateWAT` are the caller's: this id per pressure, three array passes and `eos.wax_appearance_temperature`.",
 ]
 references = [
     "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/WaxCurveCalculator.java` is the port source.",

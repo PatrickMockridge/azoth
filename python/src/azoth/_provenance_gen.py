@@ -2834,7 +2834,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tp_multiflash_wax': {
         "calc_id": 'eos.tp_multiflash_wax',
         "name": 'Wax multiphase flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/tp_multiflash_wax.toml', 'sha256': 'a2e04921046223c85255e812b26f4841ee743465b22fdcc7004eb97a72a50d68'},
+        "spec": {'path': 'specs/models/eos/tp_multiflash_wax.toml', 'sha256': '1e450b6ceca36996b829fc977bbf0196326d31fb0e1af1c183db37bd6e0dc2ae'},
         "code": [{'path': 'python/src/azoth/eos/reference/tp_multiflash_wax.py', 'sha256': '1fdb16bbf5a77e3f7d3fd82709d869b1ffef9ccc2406ca65dac3daa7fffdb00b'}, {'path': 'crates/azoth-eos/src/tp_multiflash_wax.rs', 'sha256': '320fd22db27cdaf98b5e22db41a88d1f5d0963571ebd66b9da9f0eb4573957e8'}],
         "source": 'NeqSim master `TPmultiflashWAX`',
         "verification": 'partially_verified',
@@ -3219,7 +3219,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wax_fraction_curve': {
         "calc_id": 'eos.wax_fraction_curve',
         "name": 'Wax mass fraction against temperature',
-        "spec": {'path': 'specs/models/eos/wax_fraction_curve.toml', 'sha256': '4c39db060a8daf551b6d0149e6b1d018e2a94ec06ff2f6038d9dd0933872ee66'},
+        "spec": {'path': 'specs/models/eos/wax_fraction_curve.toml', 'sha256': '40b05cfebcea766505bc2efe16728191b9914ad3169b4366e9a761330e287e4d'},
         "code": [{'path': 'python/src/azoth/eos/reference/wax_fraction_curve.py', 'sha256': '8047bcdb84e08c6b42f3e58d9ce73057e280b46ce92e823889ae78a44494bf91'}, {'path': 'crates/azoth-eos/src/wax_fraction_curve.rs', 'sha256': 'c25235c260d885bcbe02f057a33d9bdc4e8997a14079f13d1f88cb488d145b39'}],
         "source": 'NeqSim master `WaxCurveCalculator.calculate`',
         "verification": 'partially_verified',
