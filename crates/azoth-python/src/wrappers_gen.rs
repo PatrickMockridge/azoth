@@ -3975,6 +3975,68 @@ pub fn muzny_viscosity(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Naphthenate and calcium soap precipitation in an oil/water system.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (oil_volume, water_volume, oil_density, total_acid_number, acid_molar_mass, arn_concentration, arn_molar_mass, calcium_concentration, sodium_concentration, bicarbonate_concentration, temperature, ionic_strength, ph_source, water_ph, co2_partial_pressure, pka, log_partition_coefficient, pksp_calcium_soap, pk_arn, calcium_soap_dissolution_enthalpy, arn_formation_enthalpy, calibrated))]
+#[pyo3(
+    text_signature = "(oil_volume, water_volume, oil_density, total_acid_number, acid_molar_mass, arn_concentration, arn_molar_mass, calcium_concentration, sodium_concentration, bicarbonate_concentration, temperature, ionic_strength, ph_source, water_ph, co2_partial_pressure, pka, log_partition_coefficient, pksp_calcium_soap, pk_arn, calcium_soap_dissolution_enthalpy, arn_formation_enthalpy, calibrated)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn naphthenate_precipitation_model(
+    py: Python<'_>,
+    oil_volume: f64,
+    water_volume: f64,
+    oil_density: f64,
+    total_acid_number: f64,
+    acid_molar_mass: f64,
+    arn_concentration: f64,
+    arn_molar_mass: f64,
+    calcium_concentration: f64,
+    sodium_concentration: f64,
+    bicarbonate_concentration: f64,
+    temperature: f64,
+    ionic_strength: Option<f64>,
+    ph_source: Option<&str>,
+    water_ph: Option<f64>,
+    co2_partial_pressure: Option<f64>,
+    pka: Option<f64>,
+    log_partition_coefficient: Option<f64>,
+    pksp_calcium_soap: Option<f64>,
+    pk_arn: Option<f64>,
+    calcium_soap_dissolution_enthalpy: Option<f64>,
+    arn_formation_enthalpy: Option<f64>,
+    calibrated: Option<bool>,
+) -> PyResult<crate::transport_gen::PyNaphthenatePrecipitationModelResult> {
+    azoth_eos::naphthenate_precipitation_model::naphthenate_precipitation_model(
+        oil_volume,
+        water_volume,
+        oil_density,
+        total_acid_number,
+        acid_molar_mass,
+        arn_concentration,
+        arn_molar_mass,
+        calcium_concentration,
+        sodium_concentration,
+        bicarbonate_concentration,
+        kelvins(temperature),
+        ionic_strength,
+        ph_source,
+        water_ph,
+        co2_partial_pressure,
+        pka,
+        log_partition_coefficient,
+        pksp_calcium_soap,
+        pk_arn,
+        calcium_soap_dissolution_enthalpy,
+        arn_formation_enthalpy,
+        calibrated,
+    )
+    .map(|r| crate::transport_gen::PyNaphthenatePrecipitationModelResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Pure-component vapour pressures of water, nitric acid and sulfuric acid.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

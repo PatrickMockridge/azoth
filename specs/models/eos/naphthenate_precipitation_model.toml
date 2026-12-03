@@ -1,0 +1,229 @@
+id = "eos.naphthenate_precipitation_model"
+name = "Naphthenate and calcium soap precipitation in an oil/water system"
+kind = "procedure"
+assumptions = [
+    "**NeqSim's `NaphthenatePrecipitationModel.run`.** Two acid classes: the monoprotic naphthenic acids from the total acid number and the tetraprotic ARN acids; Davies activities, a partition coefficient, and a calcium soap and an ARN salt that share the calcium.",
+    "**the boundary is SI and the correlations keep the class's units**: TAN kg KOH/kg, molar masses kg/mol, ion concentrations kg/m3, ionic strength mol/m3, CO2 Pa. The class's mg/g, mg/kg, mg/L, mol/L and bara are applied once inside.",
+    "**the precipitation solve is nested bisection**: the ARN amount is bisected with the soap re-solved to saturation at every trial, because the two salts share the calcium; each branch has its own 100-step cap and relative stop.",
+    "**the CO2 route solves the pH with the alkalinity the acids consume**, 100 bisections between zero and the acid-free carbonate pH to 1e-10, once without precipitation and once with it. The given-pH route evaluates both at the stated pH.",
+    "**the risk rule is the class's**: an ARN ratio above one, then a soap ratio above one, then a low-risk band within 0.5 pH of either onset. The two onset pHs are the class's closed form and 60-step bisection.",
+    "`toMap` and `toJson` are reports, not calculations; the class's own free-text warnings are carried as `OUT_OF_VALID_RANGE` and `MISSING_EVIDENCE` warnings with the class's messages.",
+]
+references = [
+    "Mohammed, M. A.; Sorbie, K. S. (2010). \"Thermodynamic modelling of naphthenic acids speciation in petroleum reservoirs.\" SPE 129956.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/NaphthenatePrecipitationModel.java` is the port source.",
+    "`validation/neqsim/captures/flow_assurance_solids_probe.tsv` - the reference state over pH 5-9, the low/soap/ARN risk states, the CO2 routes, the acid-free and calcium-limited states and every guard.",
+]
+[source]
+standard = "NeqSim master `NaphthenatePrecipitationModel.run`"
+edition = "Its `validateInput`, `calculateIonicStrength`, `calculateSpeciation`, `solveCO2BufferedPH`, `calculateArnOnsetPH`, `calculateCalciumSoapOnsetPH`, `getRisk` and the result getters."
+
+[source.neqsim]
+class = "NaphthenatePrecipitationModel"
+members = [
+    "NaphthenatePrecipitationModel.run",
+    "NaphthenatePrecipitationModel.calculateSpeciation",
+    "NaphthenatePrecipitationModel.solveCO2BufferedPH",
+    "NaphthenatePrecipitationModel.calculateArnOnsetPH",
+    "NaphthenatePrecipitationModel.calculateCalciumSoapOnsetPH",
+    "NaphthenatePrecipitationModel.getRisk",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "coupled_speciation_bisection"
+initialisation = "no_precipitation"
+convergence = "absolute"
+tolerance = 1.0e-14
+max_iterations = 100
+[inputs]
+[inputs.oil_volume]
+unit = "m**3"
+description = "the oil volume in contact with the water.\n"
+[inputs.water_volume]
+unit = "m**3"
+description = "the water volume; `setWaterCut` is the caller's, a pair of volumes.\n"
+[inputs.oil_density]
+unit = "kg/m**3"
+description = "the oil density, which turns the acid number and the ARN content into amounts.\n"
+[inputs.total_acid_number]
+unit = "dimensionless"
+description = "the total acid number as kg KOH per kg oil; the class writes mg KOH/g, which is this times 1000.\n"
+[inputs.acid_molar_mass]
+unit = "kg/mol"
+description = "the monoprotic acids' mean molar mass; typical crude naphthenic acids are 200-500 g/mol.\n"
+[inputs.arn_concentration]
+unit = "dimensionless"
+description = "the ARN tetraacid content of the oil, kg per kg oil; the class writes mg/kg.\n"
+[inputs.arn_molar_mass]
+unit = "kg/mol"
+description = "the ARN tetraacid's molar mass; the C80 tetraacid is 1230 g/mol.\n"
+[inputs.calcium_concentration]
+unit = "kg/m**3"
+description = "the water's calcium concentration; the class writes mg/L.\n"
+[inputs.sodium_concentration]
+unit = "kg/m**3"
+description = "the water's sodium concentration.\n"
+[inputs.bicarbonate_concentration]
+unit = "kg/m**3"
+description = "the bicarbonate alkalinity before contact with the oil acids.\n"
+[inputs.temperature]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.ionic_strength]
+unit = "mol/m**3"
+optional = true
+description = "the ionic strength used for the activity coefficients; absent estimates it from sodium, calcium and bicarbonate with chloride closing the charge balance.\n"
+[inputs.ph_source]
+type = "enum"
+values = ["given", "co2"]
+optional = true
+description = "whether the water pH is given or solved from the CO2 partial pressure and the alkalinity. Absent is `given`.\n"
+[inputs.water_ph]
+unit = "dimensionless"
+optional = true
+description = "the given water pH; absent is 6.0. Read only on the `given` arm.\n"
+[inputs.co2_partial_pressure]
+unit = "Pa"
+optional = true
+description = "the CO2 partial pressure in the gas in contact with the water; absent is 1 bara. Read only on the `co2` arm.\n"
+[inputs.pka]
+unit = "dimensionless"
+optional = true
+description = "the monoprotic acids' dissociation constant's negative logarithm; absent is 4.9.\n"
+[inputs.log_partition_coefficient]
+unit = "dimensionless"
+optional = true
+description = "the oil/water partition coefficient's decimal logarithm; absent uses `4.0 + 0.010 (M - 300)`.\n"
+[inputs.pksp_calcium_soap]
+unit = "dimensionless"
+optional = true
+description = "the calcium soap's solubility product's negative logarithm at 298.15 K; absent is 10.0.\n"
+[inputs.pk_arn]
+unit = "dimensionless"
+optional = true
+description = "the ARN formation constant's negative logarithm at 298.15 K; absent is 14.4.\n"
+[inputs.calcium_soap_dissolution_enthalpy]
+unit = "J/mol"
+optional = true
+description = "the calcium soap's dissolution enthalpy, the Van't Hoff temperature dependence; absent is zero.\n"
+[inputs.arn_formation_enthalpy]
+unit = "J/mol"
+optional = true
+description = "the ARN formation enthalpy, the Van't Hoff temperature dependence; absent is zero.\n"
+[inputs.calibrated]
+type = "boolean"
+optional = true
+description = "whether the parameters were regressed to data; absent is false, which adds the screening-parameter warning.\n"
+[outputs]
+[outputs.water_ph]
+unit = "dimensionless"
+description = "the equilibrium water pH.\n"
+[outputs.water_ph_before_precipitation]
+unit = "dimensionless"
+description = "the water pH without salt precipitation; the given pH on that arm.\n"
+[outputs.ionic_strength]
+unit = "mol/m**3"
+description = "the ionic strength used for the activity coefficients.\n"
+[outputs.calcium_soap_saturation_ratio]
+unit = "dimensionless"
+description = "the calcium soap's ion activity product over its solubility product, before precipitation.\n"
+[outputs.arn_saturation_ratio]
+unit = "dimensionless"
+description = "the ARN salt's saturation ratio before precipitation, zero without ARN.\n"
+[outputs.equilibrium_calcium_soap_saturation_ratio]
+unit = "dimensionless"
+description = "the calcium soap's saturation ratio after precipitation; one where soap precipitated.\n"
+[outputs.equilibrium_arn_saturation_ratio]
+unit = "dimensionless"
+description = "the ARN salt's saturation ratio after precipitation; one where salt precipitated.\n"
+[outputs.calcium_soap_onset_ph]
+unit = "dimensionless"
+optional = true
+description = "the pH above which the calcium soap is supersaturated, absent when the pH-14 metastable state is undersaturated or there is no acid or calcium.\n"
+[outputs.arn_onset_ph]
+unit = "dimensionless"
+optional = true
+description = "the pH above which the ARN salt is supersaturated, absent without ARN or calcium.\n"
+[outputs.precipitated_calcium_soap_mass]
+unit = "kg/m**3"
+description = "the precipitated calcium soap per volume of oil, from the class's soap molar mass.\n"
+[outputs.precipitated_arn_naphthenate_mass]
+unit = "kg/m**3"
+description = "the precipitated ARN calcium naphthenate per volume of oil.\n"
+[outputs.precipitated_arn_fraction]
+unit = "dimensionless"
+description = "the fraction of the ARN tetraacid that precipitated, zero without ARN.\n"
+[outputs.precipitated_acid_fraction]
+unit = "dimensionless"
+description = "the fraction of the monoprotic acid that precipitated as calcium soap.\n"
+[outputs.aqueous_organic_acid_concentration]
+unit = "kg/m**3"
+description = "the dissolved organic acid in the water, dissociated and undissociated, per volume of water.\n"
+[outputs.free_calcium_concentration]
+unit = "kg/m**3"
+description = "the free calcium concentration in the water at equilibrium.\n"
+[outputs.risk]
+type = "enum"
+values = ["no_risk", "low_risk", "soap_risk", "arn_deposit_risk"]
+description = "the class's risk classification: an ARN supersaturation, then a soap supersaturation, then the 0.5-pH band.\n"
+[outputs.risk_description]
+type = "string"
+description = "the class's description of the risk band.\n"
+[[valid_range]]
+quantity = "oil_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a volume\n"
+[[valid_range]]
+quantity = "water_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a volume\n"
+[[valid_range]]
+quantity = "oil_density"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a density\n"
+[[valid_range]]
+quantity = "total_acid_number"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "an acid content\n"
+[[valid_range]]
+quantity = "acid_molar_mass"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a molar mass\n"
+[[valid_range]]
+quantity = "arn_concentration"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "an acid content\n"
+[[valid_range]]
+quantity = "arn_molar_mass"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a molar mass\n"
+[[valid_range]]
+quantity = "temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim NaphthenatePrecipitationModel's result getters"
+
+[implementations]
+python = "azoth.eos.naphthenate_precipitation_model"
+rust = "azoth_eos::naphthenate_precipitation_model"

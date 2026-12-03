@@ -327,6 +327,10 @@ from azoth.core.result import (
     MuznyModViscosityResult,
     MuznyViscosityResult,
     NaceIssueRow,
+    NaphthenateFitParameterRow,
+    NaphthenateModelFittingResult,
+    NaphthenatePrecipitationModelResult,
+    NaphthenateRisk,
     NitricSulfuricAcidVaporPressureResult,
     Nog070SilDeterminationResult,
     NonEquilibriumBlowdownPoint,
@@ -932,6 +936,8 @@ __all__ = [
     "multiflash_stability_test",
     "muzny_mod_viscosity",
     "muzny_viscosity",
+    "naphthenate_model_fitting",
+    "naphthenate_precipitation_model",
     "nitric_sulfuric_acid_vapor_pressure",
     "nog070_sil_determination",
     "non_equilibrium_blowdown",
@@ -4438,6 +4444,79 @@ def muzny_viscosity(component: str, T: Q, density_leachman: Q) -> MuznyViscosity
     )
     return MuznyViscosityResult(
         mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def naphthenate_model_fitting(scenarios: Sequence[Mapping[str, Any]], soap_observations: Sequence[Mapping[str, Any]] | None=None, arn_fraction_observations: Sequence[Mapping[str, Any]] | None=None, acid_observations: Sequence[Mapping[str, Any]] | None=None, ph_observations: Sequence[Mapping[str, Any]] | None=None, onset_observations: Sequence[Mapping[str, Any]] | None=None, parameters: Sequence[Mapping[str, Any]]=(), max_iterations: int | None=None) -> NaphthenateModelFittingResult:
+    """``eos.naphthenate_model_fitting``, computed in Rust."""
+    spec = _models_gen.model("eos.naphthenate_model_fitting")
+    result = _core.naphthenate_model_fitting(
+        input_records_to_si(spec, "scenarios", scenarios),
+        None if soap_observations is None else input_records_to_si(spec, "soap_observations", soap_observations),
+        None if arn_fraction_observations is None else input_records_to_si(spec, "arn_fraction_observations", arn_fraction_observations),
+        None if acid_observations is None else input_records_to_si(spec, "acid_observations", acid_observations),
+        None if ph_observations is None else input_records_to_si(spec, "ph_observations", ph_observations),
+        None if onset_observations is None else input_records_to_si(spec, "onset_observations", onset_observations),
+        input_records_to_si(spec, "parameters", parameters),
+        None if max_iterations is None else _count("max_iterations", max_iterations),
+    )
+    return NaphthenateModelFittingResult(
+        fitted_parameters=tuple(NaphthenateFitParameterRow(parameter=c.parameter, value=c.value, standard_error=c.standard_error) for c in result.fitted_parameters),
+        observation_count=result.observation_count,
+        chi_square=result.chi_square,
+        root_mean_square_weighted_residual=result.root_mean_square_weighted_residual,
+        calculated_values=tuple(result.calculated_values),
+        converged=result.converged,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def naphthenate_precipitation_model(oil_volume: float, water_volume: float, oil_density: float, total_acid_number: float, acid_molar_mass: float, arn_concentration: float, arn_molar_mass: float, calcium_concentration: float, sodium_concentration: float, bicarbonate_concentration: float, temperature: Q, ionic_strength: float | None=None, ph_source: str | None=None, water_ph: float | None=None, co2_partial_pressure: float | None=None, pka: float | None=None, log_partition_coefficient: float | None=None, pksp_calcium_soap: float | None=None, pk_arn: float | None=None, calcium_soap_dissolution_enthalpy: float | None=None, arn_formation_enthalpy: float | None=None, calibrated: bool | None=None) -> NaphthenatePrecipitationModelResult:
+    """``eos.naphthenate_precipitation_model``, computed in Rust."""
+    spec = _models_gen.model("eos.naphthenate_precipitation_model")
+    result = _core.naphthenate_precipitation_model(
+        _si(spec, "oil_volume", oil_volume),
+        _si(spec, "water_volume", water_volume),
+        _si(spec, "oil_density", oil_density),
+        total_acid_number,
+        _si(spec, "acid_molar_mass", acid_molar_mass),
+        arn_concentration,
+        _si(spec, "arn_molar_mass", arn_molar_mass),
+        _si(spec, "calcium_concentration", calcium_concentration),
+        _si(spec, "sodium_concentration", sodium_concentration),
+        _si(spec, "bicarbonate_concentration", bicarbonate_concentration),
+        input_to_si(spec, "temperature", temperature),
+        None if ionic_strength is None else _si(spec, "ionic_strength", ionic_strength),
+        ph_source,
+        None if water_ph is None else water_ph,
+        None if co2_partial_pressure is None else _si(spec, "co2_partial_pressure", co2_partial_pressure),
+        None if pka is None else pka,
+        None if log_partition_coefficient is None else log_partition_coefficient,
+        None if pksp_calcium_soap is None else pksp_calcium_soap,
+        None if pk_arn is None else pk_arn,
+        None if calcium_soap_dissolution_enthalpy is None else _si(spec, "calcium_soap_dissolution_enthalpy", calcium_soap_dissolution_enthalpy),
+        None if arn_formation_enthalpy is None else _si(spec, "arn_formation_enthalpy", arn_formation_enthalpy),
+        calibrated,
+    )
+    return NaphthenatePrecipitationModelResult(
+        water_ph=result.water_ph,
+        water_ph_before_precipitation=result.water_ph_before_precipitation,
+        ionic_strength=from_si(result.ionic_strength.magnitude_si, result.ionic_strength.unit),
+        calcium_soap_saturation_ratio=result.calcium_soap_saturation_ratio,
+        arn_saturation_ratio=result.arn_saturation_ratio,
+        equilibrium_calcium_soap_saturation_ratio=result.equilibrium_calcium_soap_saturation_ratio,
+        equilibrium_arn_saturation_ratio=result.equilibrium_arn_saturation_ratio,
+        calcium_soap_onset_ph=result.calcium_soap_onset_ph,
+        arn_onset_ph=result.arn_onset_ph,
+        precipitated_calcium_soap_mass=from_si(result.precipitated_calcium_soap_mass.magnitude_si, result.precipitated_calcium_soap_mass.unit),
+        precipitated_arn_naphthenate_mass=from_si(result.precipitated_arn_naphthenate_mass.magnitude_si, result.precipitated_arn_naphthenate_mass.unit),
+        precipitated_arn_fraction=result.precipitated_arn_fraction,
+        precipitated_acid_fraction=result.precipitated_acid_fraction,
+        aqueous_organic_acid_concentration=from_si(result.aqueous_organic_acid_concentration.magnitude_si, result.aqueous_organic_acid_concentration.unit),
+        free_calcium_concentration=from_si(result.free_calcium_concentration.magnitude_si, result.free_calcium_concentration.unit),
+        risk=NaphthenateRisk(result.risk),
+        risk_description=result.risk_description,
         warnings=_warnings(result.warnings),
     )
 

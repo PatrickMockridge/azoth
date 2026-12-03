@@ -176,6 +176,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMultiflashStabilityTestResult>()?;
     m.add_class::<crate::transport_gen::PyMuznyModViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyMuznyViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyNaphthenateModelFittingResult>()?;
+    m.add_class::<crate::transport_gen::PyNaphthenatePrecipitationModelResult>()?;
     m.add_class::<crate::transport_gen::PyNitricSulfuricAcidVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PyNrtlActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyParachorMixtureSurfaceTensionResult>()?;
@@ -575,6 +577,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyMultiVesselContributionRow>()?;
     m.add_class::<crate::record_outputs_gen::PyMultiVesselProfileRow>()?;
     m.add_class::<crate::record_outputs_gen::PyNaceIssueRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyNaphthenateFitParameterRow>()?;
     m.add_class::<crate::record_outputs_gen::PyNonEquilibriumBlowdownPoint>()?;
     m.add_class::<crate::record_outputs_gen::PyOpenDrainAssessment>()?;
     m.add_class::<crate::record_outputs_gen::PyOpenDrainResult>()?;
@@ -1096,6 +1099,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::muzny_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::eos::naphthenate_model_fitting, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::naphthenate_precipitation_model,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::nitric_sulfuric_acid_vapor_pressure,
         m

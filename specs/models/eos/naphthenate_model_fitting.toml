@@ -1,0 +1,238 @@
+id = "eos.naphthenate_model_fitting"
+name = "Weighted least-squares regression of the naphthenate scenario parameters"
+kind = "procedure"
+assumptions = [
+    "**NeqSim's `NaphthenateModelFitting.solve`.** Weighted non-linear least squares by Levenberg-Marquardt: the residuals are `(calculated - measured)/sd`, the Jacobian is forward-difference with a `1e-4 max(|v|, 1)` step, and the normal equations are damped by `J_ii (1 + damping) + 1e-12`.",
+    "**the damping ladder is the class's**: 1e-3, divided by ten on an accepted step (floor 1e-12), multiplied by ten on a rejected one (cap 1e12). The loop stops on no improvement, a relative cost change below 1e-12, a cost below 1e-20, or the iteration cap.",
+    "**a model value that does not exist is a large penalty, not a refusal**: a NaN becomes `measured + 100 sd` inside the search. After it, an observation with no value rejects the fit (`converged` false, no parameters).",
+    "**a soap onset the parameters do not reach extrapolates above pH 14** as `14 - 0.5 log10(saturation(14))` so the search has a slope towards parameters that reach it; the reported values do not extrapolate.",
+    "**the standard errors are the covariance's diagonal**: `J^T J` inverted, `dof = N - p`, scale `max(1, chi-square/dof)` when `dof > 0` else 1. They are NaN where the data do not determine a parameter, and absent in the output.",
+    "**the observation order is the class's enum order** - soap, ARN fraction, aqueous acid, water pH, ARN onset, soap onset - and the starting values are the first observation's scenario. `applyTo` and the report map are the caller's.",
+]
+references = [
+    "Levenberg, K. (1944). \"A Method for the Solution of Certain Non-Linear Problems in Least Squares.\" Quarterly of Applied Mathematics 2(2), 164-168.",
+    "Marquardt, D. W. (1963). \"An Algorithm for Least-Squares Estimation of Nonlinear Parameters.\" Journal of the Society for Industrial and Applied Mathematics 11(2), 431-441.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/NaphthenateModelFitting.java` is the port source.",
+    "`validation/neqsim/captures/flow_assurance_solids_probe.tsv` - the synthetic recovery fit (three parameters, ten observations), the unreached soap onset and the impossible ARN onset, with their standard errors.",
+]
+[source]
+standard = "NeqSim master `NaphthenateModelFitting.solve`"
+edition = "Its `calculate`, `residuals`, `jacobian`, `solve` and `calculateStandardErrors`."
+
+[source.neqsim]
+class = "NaphthenateModelFitting"
+members = [
+    "NaphthenateModelFitting.calculate",
+    "NaphthenateModelFitting.residuals",
+    "NaphthenateModelFitting.jacobian",
+    "NaphthenateModelFitting.solve",
+    "NaphthenateModelFitting.calculateStandardErrors",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "levenberg_marquardt"
+initialisation = "first_observation_parameters"
+convergence = "absolute"
+tolerance = 1.0e-12
+max_iterations = 100
+[inputs]
+[inputs.scenarios]
+type = "record_list"
+row_type = "NaphthenateScenarioRow"
+description = "the experimental conditions, one row each, in SI; the parameter values beside them are the starting points for the fitted parameters.\n"
+[inputs.scenarios.fields.oil_volume]
+unit = "m**3"
+description = "the oil volume.\n"
+[inputs.scenarios.fields.water_volume]
+unit = "m**3"
+description = "the water volume.\n"
+[inputs.scenarios.fields.oil_density]
+unit = "kg/m**3"
+description = "the oil density.\n"
+[inputs.scenarios.fields.total_acid_number]
+unit = "dimensionless"
+description = "the total acid number, kg KOH per kg oil.\n"
+[inputs.scenarios.fields.acid_molar_mass]
+unit = "kg/mol"
+description = "the monoprotic acids' mean molar mass.\n"
+[inputs.scenarios.fields.arn_concentration]
+unit = "dimensionless"
+description = "the ARN tetraacid content, kg per kg oil.\n"
+[inputs.scenarios.fields.arn_molar_mass]
+unit = "kg/mol"
+description = "the ARN tetraacid's molar mass.\n"
+[inputs.scenarios.fields.calcium_concentration]
+unit = "kg/m**3"
+description = "the calcium concentration.\n"
+[inputs.scenarios.fields.sodium_concentration]
+unit = "kg/m**3"
+description = "the sodium concentration.\n"
+[inputs.scenarios.fields.bicarbonate_concentration]
+unit = "kg/m**3"
+description = "the bicarbonate alkalinity.\n"
+[inputs.scenarios.fields.ionic_strength]
+unit = "mol/m**3"
+optional = true
+description = "the ionic strength; absent estimates it.\n"
+[inputs.scenarios.fields.temperature]
+unit = "K"
+description = "the temperature.\n"
+[inputs.scenarios.fields.ph_source]
+type = "string"
+description = "`given` or `co2`.\n"
+[inputs.scenarios.fields.water_ph]
+unit = "dimensionless"
+description = "the given water pH; read on the `given` arm.\n"
+[inputs.scenarios.fields.co2_partial_pressure]
+unit = "Pa"
+optional = true
+description = "the CO2 partial pressure; read on the `co2` arm, and absent is 1 bara.\n"
+[inputs.scenarios.fields.pka]
+unit = "dimensionless"
+description = "the acid dissociation constant's negative logarithm.\n"
+[inputs.scenarios.fields.log_partition_coefficient]
+unit = "dimensionless"
+optional = true
+description = "the oil/water partition coefficient's logarithm; absent uses the correlation.\n"
+[inputs.scenarios.fields.pksp_calcium_soap]
+unit = "dimensionless"
+description = "the calcium soap's solubility product's negative logarithm.\n"
+[inputs.scenarios.fields.pk_arn]
+unit = "dimensionless"
+description = "the ARN formation constant's negative logarithm.\n"
+[inputs.scenarios.fields.calcium_soap_dissolution_enthalpy]
+unit = "J/mol"
+description = "the calcium soap's dissolution enthalpy.\n"
+[inputs.scenarios.fields.arn_formation_enthalpy]
+unit = "J/mol"
+description = "the ARN formation enthalpy.\n"
+[inputs.scenarios.fields.calibrated]
+type = "boolean"
+description = "whether the parameters were regressed to data.\n"
+[inputs.soap_observations]
+type = "record_list"
+row_type = "NaphthenateMassObservation"
+optional = true
+description = "precipitated calcium soap, kg/m3 oil, one row per measurement.\n"
+[inputs.soap_observations.fields.scenario]
+unit = "dimensionless"
+description = "the scenario's 0-based row index.\n"
+[inputs.soap_observations.fields.measured]
+unit = "kg/m**3"
+description = "the measured mass per volume of oil.\n"
+[inputs.soap_observations.fields.standard_deviation]
+unit = "kg/m**3"
+description = "its standard deviation, positive.\n"
+[inputs.arn_fraction_observations]
+type = "record_list"
+row_type = "NaphthenateFractionObservation"
+optional = true
+description = "the precipitated ARN fraction, dimensionless, one row per measurement.\n"
+[inputs.arn_fraction_observations.fields.scenario]
+unit = "dimensionless"
+description = "the scenario's 0-based row index.\n"
+[inputs.arn_fraction_observations.fields.measured]
+unit = "dimensionless"
+description = "the measured fraction.\n"
+[inputs.arn_fraction_observations.fields.standard_deviation]
+unit = "dimensionless"
+description = "its standard deviation, positive.\n"
+[inputs.acid_observations]
+type = "record_list"
+row_type = "NaphthenateAcidObservation"
+optional = true
+description = "the aqueous organic acid, kg/m3 water, one row per measurement.\n"
+[inputs.acid_observations.fields.scenario]
+unit = "dimensionless"
+description = "the scenario's 0-based row index.\n"
+[inputs.acid_observations.fields.measured]
+unit = "kg/m**3"
+description = "the measured mass per volume of water.\n"
+[inputs.acid_observations.fields.standard_deviation]
+unit = "kg/m**3"
+description = "its standard deviation, positive.\n"
+[inputs.ph_observations]
+type = "record_list"
+row_type = "NaphthenatePhObservation"
+optional = true
+description = "the equilibrium water pH, one row per measurement.\n"
+[inputs.ph_observations.fields.scenario]
+unit = "dimensionless"
+description = "the scenario's 0-based row index.\n"
+[inputs.ph_observations.fields.measured]
+unit = "dimensionless"
+description = "the measured pH.\n"
+[inputs.ph_observations.fields.standard_deviation]
+unit = "dimensionless"
+description = "its standard deviation, positive.\n"
+[inputs.onset_observations]
+type = "record_list"
+row_type = "NaphthenateOnsetObservation"
+optional = true
+description = "an onset pH, one row per measurement.\n"
+[inputs.onset_observations.fields.scenario]
+unit = "dimensionless"
+description = "the scenario's 0-based row index.\n"
+[inputs.onset_observations.fields.onset]
+type = "string"
+description = "`arn` or `calcium_soap`.\n"
+[inputs.onset_observations.fields.measured]
+unit = "dimensionless"
+description = "the measured onset pH.\n"
+[inputs.onset_observations.fields.standard_deviation]
+unit = "dimensionless"
+description = "its standard deviation, positive.\n"
+[inputs.parameters]
+type = "record_list"
+row_type = "NaphthenateParameterRow"
+description = "the parameters to adjust, by name; a name repeated is one parameter.\n"
+[inputs.parameters.fields.parameter]
+type = "string"
+description = "one of pka, log_partition_coefficient, pksp_calcium_soap, pk_arn, calcium_soap_dissolution_enthalpy, arn_formation_enthalpy.\n"
+[inputs.max_iterations]
+unit = "dimensionless"
+optional = true
+description = "the outer iteration cap; absent is 100.\n"
+[outputs]
+[outputs.fitted_parameters]
+type = "record_list"
+description = "the fitted parameters in the order they were requested; empty when the fit was rejected.\n"
+[outputs.fitted_parameters.fields.parameter]
+type = "string"
+description = "the parameter's name.\n"
+[outputs.fitted_parameters.fields.value]
+unit = "dimensionless"
+description = "its fitted value.\n"
+[outputs.fitted_parameters.fields.standard_error]
+unit = "dimensionless"
+optional = true
+description = "its standard error, absent where the data do not determine it.\n"
+[outputs.observation_count]
+unit = "dimensionless"
+description = "the number of observations.\n"
+[outputs.chi_square]
+unit = "dimensionless"
+optional = true
+description = "the weighted sum of squared residuals, absent when the fit was rejected.\n"
+[outputs.root_mean_square_weighted_residual]
+unit = "dimensionless"
+optional = true
+description = "the root mean square of the weighted residuals, absent when the fit was rejected.\n"
+[outputs.calculated_values]
+type = "vector"
+unit = "dimensionless"
+length = "one per observation, in the class's enum order"
+description = "the model values of the observations after the fit; empty when the fit was rejected.\n"
+[outputs.converged]
+type = "boolean"
+description = "whether the fit completed and the model gives a value for every observation.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim NaphthenateModelFitting's result getters"
+
+[implementations]
+python = "azoth.eos.naphthenate_model_fitting"
+rust = "azoth_eos::naphthenate_model_fitting"

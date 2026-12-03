@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -404,6 +404,73 @@ class BrineAnalysis(TypedDict):
     chloride: float
     sulphate: float
     bicarbonate: float
+
+class NaphthenateScenarioRow(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    oil_volume: float
+    water_volume: float
+    oil_density: float
+    total_acid_number: float
+    acid_molar_mass: float
+    arn_concentration: float
+    arn_molar_mass: float
+    calcium_concentration: float
+    sodium_concentration: float
+    bicarbonate_concentration: float
+    ionic_strength: float | None
+    temperature: float
+    ph_source: str
+    water_ph: float
+    co2_partial_pressure: float | None
+    pka: float
+    log_partition_coefficient: float | None
+    pksp_calcium_soap: float
+    pk_arn: float
+    calcium_soap_dissolution_enthalpy: float
+    arn_formation_enthalpy: float
+    calibrated: bool
+
+class NaphthenateMassObservation(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    scenario: float
+    measured: float
+    standard_deviation: float
+
+class NaphthenateFractionObservation(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    scenario: float
+    measured: float
+    standard_deviation: float
+
+class NaphthenateAcidObservation(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    scenario: float
+    measured: float
+    standard_deviation: float
+
+class NaphthenatePhObservation(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    scenario: float
+    measured: float
+    standard_deviation: float
+
+class NaphthenateOnsetObservation(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    scenario: float
+    onset: str
+    measured: float
+    standard_deviation: float
+
+class NaphthenateParameterRow(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    parameter: str
 
 class ProductionChemicalDose(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
@@ -1563,6 +1630,14 @@ class ActivityCoefficientRow:
 
     ion: str
     activity_coefficient: float
+
+@final
+class NaphthenateFitParameterRow:
+    """the fitted parameters in the order they were requested; empty when the fit was rejected."""
+
+    parameter: str
+    value: float
+    standard_error: float | None
 
 @final
 class ScenarioIndexRow:
@@ -4178,6 +4253,37 @@ class MuznyModViscosityResult:
 @final
 class MuznyViscosityResult:
     mu: Qty
+    warnings: list[Warning]
+
+@final
+class NaphthenateModelFittingResult:
+    fitted_parameters: list[NaphthenateFitParameterRow]
+    observation_count: int
+    chi_square: float | None
+    root_mean_square_weighted_residual: float | None
+    calculated_values: list[float]
+    converged: bool
+    warnings: list[Warning]
+
+@final
+class NaphthenatePrecipitationModelResult:
+    water_ph: float
+    water_ph_before_precipitation: float
+    ionic_strength: Qty
+    calcium_soap_saturation_ratio: float
+    arn_saturation_ratio: float
+    equilibrium_calcium_soap_saturation_ratio: float
+    equilibrium_arn_saturation_ratio: float
+    calcium_soap_onset_ph: float | None
+    arn_onset_ph: float | None
+    precipitated_calcium_soap_mass: Qty
+    precipitated_arn_naphthenate_mass: Qty
+    precipitated_arn_fraction: float
+    precipitated_acid_fraction: float
+    aqueous_organic_acid_concentration: Qty
+    free_calcium_concentration: Qty
+    risk: NaphthenateRisk
+    risk_description: str
     warnings: list[Warning]
 
 @final
@@ -9749,6 +9855,40 @@ def muzny_mod_viscosity(
     density_leachman: float,
 ) -> MuznyModViscosityResult: ...
 def muzny_viscosity(component: str, T: float, density_leachman: float) -> MuznyViscosityResult: ...
+def naphthenate_model_fitting(
+    scenarios: list[NaphthenateScenarioRow],
+    parameters: list[NaphthenateParameterRow],
+    soap_observations: list[NaphthenateMassObservation] | None = None,
+    arn_fraction_observations: list[NaphthenateFractionObservation] | None = None,
+    acid_observations: list[NaphthenateAcidObservation] | None = None,
+    ph_observations: list[NaphthenatePhObservation] | None = None,
+    onset_observations: list[NaphthenateOnsetObservation] | None = None,
+    max_iterations: float | None = None,
+) -> NaphthenateModelFittingResult: ...
+def naphthenate_precipitation_model(
+    oil_volume: float,
+    water_volume: float,
+    oil_density: float,
+    total_acid_number: float,
+    acid_molar_mass: float,
+    arn_concentration: float,
+    arn_molar_mass: float,
+    calcium_concentration: float,
+    sodium_concentration: float,
+    bicarbonate_concentration: float,
+    temperature: float,
+    ionic_strength: float | None = None,
+    ph_source: str | None = None,
+    water_ph: float | None = None,
+    co2_partial_pressure: float | None = None,
+    pka: float | None = None,
+    log_partition_coefficient: float | None = None,
+    pksp_calcium_soap: float | None = None,
+    pk_arn: float | None = None,
+    calcium_soap_dissolution_enthalpy: float | None = None,
+    arn_formation_enthalpy: float | None = None,
+    calibrated: bool | None = None,
+) -> NaphthenatePrecipitationModelResult: ...
 def nitric_sulfuric_acid_vapor_pressure(T: float) -> NitricSulfuricAcidVaporPressureResult: ...
 def nrtl_activity_coefficients(
     alpha: list[float],

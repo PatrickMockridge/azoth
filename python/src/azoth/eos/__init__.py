@@ -64,7 +64,8 @@ see :func:`azoth.backends` and :func:`azoth.use_backend`.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 from azoth import keycard
 from azoth._dispatch import resolve
@@ -199,6 +200,8 @@ from azoth.core.result import (
     MultiMineralScaleEquilibriumResult,
     MuznyModViscosityResult,
     MuznyViscosityResult,
+    NaphthenateModelFittingResult,
+    NaphthenatePrecipitationModelResult,
     NitricSulfuricAcidVaporPressureResult,
     NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult,
@@ -476,6 +479,8 @@ __all__ = [
     "multiflash_stability_test",
     "muzny_mod_viscosity",
     "muzny_viscosity",
+    "naphthenate_model_fitting",
+    "naphthenate_precipitation_model",
     "nitric_sulfuric_acid_vapor_pressure",
     "nrtl_activity_coefficients",
     "parachor_mixture_surface_tension",
@@ -794,6 +799,8 @@ _SEAWATER_PROPERTIES = "eos.seawater_properties"
 _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SILICA_DISSOLUTION_CONSTANT = "eos.silica_dissolution_constant"
 _SILICA_SCALE_SATURATION = "eos.silica_scale_saturation"
+_NAPHTENATE_MODEL_FITTING = "eos.naphthenate_model_fitting"
+_NAPHTENATE_PRECIPITATION_MODEL = "eos.naphthenate_precipitation_model"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
 _CO2_WATER_DIFFUSIVITY = "eos.co2_water_diffusivity"
 _COOLING_WATER_TRANSPORT = "eos.cooling_water_transport"
@@ -7630,4 +7637,92 @@ def silica_dissolution_constant(mineral: str, temperature: Q) -> SilicaDissoluti
     """
     return resolve(_SILICA_DISSOLUTION_CONSTANT)(  # type: ignore[no-any-return]
         mineral=mineral, temperature=temperature
+    )
+
+
+def naphthenate_precipitation_model(
+    oil_volume: float,
+    water_volume: float,
+    oil_density: float,
+    total_acid_number: float,
+    acid_molar_mass: float,
+    arn_concentration: float,
+    arn_molar_mass: float,
+    calcium_concentration: float,
+    sodium_concentration: float,
+    bicarbonate_concentration: float,
+    temperature: Q,
+    ionic_strength: float | None = None,
+    ph_source: str | None = None,
+    water_ph: float | None = None,
+    co2_partial_pressure: float | None = None,
+    pka: float | None = None,
+    log_partition_coefficient: float | None = None,
+    pksp_calcium_soap: float | None = None,
+    pk_arn: float | None = None,
+    calcium_soap_dissolution_enthalpy: float | None = None,
+    arn_formation_enthalpy: float | None = None,
+    calibrated: bool | None = None,
+) -> NaphthenatePrecipitationModelResult:
+    """The equilibrium state of an oil/water naphthenate scenario.
+
+    NeqSim's ``NaphthenatePrecipitationModel.run``: the monoprotic acid and ARN
+    speciation, the coupled soap/salt precipitation solve, and the CO2-buffered pH
+    route. SI inputs; the class's own units are applied once inside.
+
+    See :func:`azoth.eos.reference.naphthenate_precipitation_model`.
+    """
+    return resolve(_NAPHTENATE_PRECIPITATION_MODEL)(  # type: ignore[no-any-return]
+        oil_volume=oil_volume,
+        water_volume=water_volume,
+        oil_density=oil_density,
+        total_acid_number=total_acid_number,
+        acid_molar_mass=acid_molar_mass,
+        arn_concentration=arn_concentration,
+        arn_molar_mass=arn_molar_mass,
+        calcium_concentration=calcium_concentration,
+        sodium_concentration=sodium_concentration,
+        bicarbonate_concentration=bicarbonate_concentration,
+        ionic_strength=ionic_strength,
+        temperature=temperature,
+        ph_source=ph_source,
+        water_ph=water_ph,
+        co2_partial_pressure=co2_partial_pressure,
+        pka=pka,
+        log_partition_coefficient=log_partition_coefficient,
+        pksp_calcium_soap=pksp_calcium_soap,
+        pk_arn=pk_arn,
+        calcium_soap_dissolution_enthalpy=calcium_soap_dissolution_enthalpy,
+        arn_formation_enthalpy=arn_formation_enthalpy,
+        calibrated=calibrated,
+    )
+
+
+def naphthenate_model_fitting(
+    scenarios: Sequence[Mapping[str, Any]],
+    soap_observations: Sequence[Mapping[str, Any]] | None = None,
+    arn_fraction_observations: Sequence[Mapping[str, Any]] | None = None,
+    acid_observations: Sequence[Mapping[str, Any]] | None = None,
+    ph_observations: Sequence[Mapping[str, Any]] | None = None,
+    onset_observations: Sequence[Mapping[str, Any]] | None = None,
+    parameters: Sequence[Mapping[str, Any]] = (),
+    max_iterations: int | None = None,
+) -> NaphthenateModelFittingResult:
+    """The weighted least-squares regression of the scenario parameters.
+
+    NeqSim's ``NaphthenateModelFitting.solve``: Levenberg-Marquardt with a
+    finite-difference Jacobian, the class's damping ladder, and covariance standard
+    errors. A rejected fit answers ``converged`` false with no parameters.
+
+    See :func:`azoth.eos.reference.naphthenate_model_fitting`.
+    """
+    return resolve(_NAPHTENATE_MODEL_FITTING)(  # type: ignore[no-any-return]
+        scenarios=scenarios,
+        soap_observations=soap_observations,
+        arn_fraction_observations=arn_fraction_observations,
+        acid_observations=acid_observations,
+        ph_observations=ph_observations,
+        onset_observations=onset_observations,
+        parameters=parameters,
+        max_iterations=max_iterations,
     )

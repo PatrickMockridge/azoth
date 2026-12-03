@@ -80,6 +80,8 @@
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
 //!   - specs/models/eos/multiflash_stability_test.toml
+//!   - specs/models/eos/naphthenate_model_fitting.toml
+//!   - specs/models/eos/naphthenate_precipitation_model.toml
 //!   - specs/models/eos/nrtl_activity_coefficients.toml
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
@@ -16752,6 +16754,2090 @@ pub static MULTIFLASH_STABILITY_TEST_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&MULTIFLASH_STABILITY_TEST_ALGORITHM),
     checks: MULTIFLASH_STABILITY_TEST_CHECKS,
     cases: MULTIFLASH_STABILITY_TEST_CASES,
+};
+
+static NAPHTHENATE_MODEL_FITTING_CHECKS: &[SpecCheck] = &[];
+
+static NAPHTHENATE_MODEL_FITTING_CASES: &[TestCase] = &[
+    TestCase {
+        id: "recovery",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("observation_count", 10.0)],
+        expected_vectors: &[(
+            "calculated_values",
+            &[
+                3.7050735670627355,
+                4.369902255113763,
+                4.587942559105705,
+                4.657755079792558,
+                0.0210334972518476,
+                0.19252222641515337,
+                1.3888973155959097,
+                3.7030861722861728,
+                4.443960064988918,
+                5.7745769135258085,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[
+            (
+                "scenarios",
+                &[
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(7.5),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(8.5),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "soap_observations",
+                &[
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(3.7050735670627355),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.369902255113763),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.587942559105705),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.657755079792558),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "acid_observations",
+                &[
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(0.0210334972518476),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.000420669945036952),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(0.19252222641515337),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.003850444528303067),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(1.3888973155959097),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.027777946311918194),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(3.7030861722861728),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.07406172344572345),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.443960064988918),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.08887920129977836),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "onset_observations",
+                &[&[
+                    RecordField {
+                        name: "scenario",
+                        value: FieldValue::Number(9.0),
+                    },
+                    RecordField {
+                        name: "onset",
+                        value: FieldValue::Name("arn"),
+                    },
+                    RecordField {
+                        name: "measured",
+                        value: FieldValue::Number(5.7745769135258085),
+                    },
+                    RecordField {
+                        name: "standard_deviation",
+                        value: FieldValue::Number(0.05),
+                    },
+                ]],
+            ),
+            (
+                "parameters",
+                &[
+                    &[RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("log_partition_coefficient"),
+                    }],
+                    &[RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pksp_calcium_soap"),
+                    }],
+                    &[RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pk_arn"),
+                    }],
+                ],
+            ),
+        ],
+        expected_records: &[(
+            "fitted_parameters",
+            &[
+                &[
+                    RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("log_partition_coefficient"),
+                    },
+                    RecordField {
+                        name: "value",
+                        value: FieldValue::Number(3.599999999999989),
+                    },
+                    RecordField {
+                        name: "standard_error",
+                        value: FieldValue::Number(0.005574496666655829),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pksp_calcium_soap"),
+                    },
+                    RecordField {
+                        name: "value",
+                        value: FieldValue::Number(9.300000000000045),
+                    },
+                    RecordField {
+                        name: "standard_error",
+                        value: FieldValue::Number(0.037120772595956746),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pk_arn"),
+                    },
+                    RecordField {
+                        name: "value",
+                        value: FieldValue::Number(13.600000000000001),
+                    },
+                    RecordField {
+                        name: "standard_error",
+                        value: FieldValue::Number(0.20000000000025717),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "unreached_soap_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("observation_count", 1.0)],
+        expected_vectors: &[("calculated_values", &[8.999999999992397])],
+        expected_strings: &[],
+        records: &[
+            (
+                "scenarios",
+                &[&[
+                    RecordField {
+                        name: "oil_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "water_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "oil_density",
+                        value: FieldValue::Number(850.0),
+                    },
+                    RecordField {
+                        name: "total_acid_number",
+                        value: FieldValue::Number(1e-05),
+                    },
+                    RecordField {
+                        name: "acid_molar_mass",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "arn_concentration",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_molar_mass",
+                        value: FieldValue::Number(1.23),
+                    },
+                    RecordField {
+                        name: "calcium_concentration",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "sodium_concentration",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "bicarbonate_concentration",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(333.15),
+                    },
+                    RecordField {
+                        name: "ph_source",
+                        value: FieldValue::Name("given"),
+                    },
+                    RecordField {
+                        name: "water_ph",
+                        value: FieldValue::Number(6.0),
+                    },
+                    RecordField {
+                        name: "pka",
+                        value: FieldValue::Number(4.9),
+                    },
+                    RecordField {
+                        name: "log_partition_coefficient",
+                        value: FieldValue::Number(4.0),
+                    },
+                    RecordField {
+                        name: "pksp_calcium_soap",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "pk_arn",
+                        value: FieldValue::Number(14.4),
+                    },
+                    RecordField {
+                        name: "calcium_soap_dissolution_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_formation_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "calibrated",
+                        value: FieldValue::Flag(false),
+                    },
+                ]],
+            ),
+            (
+                "onset_observations",
+                &[&[
+                    RecordField {
+                        name: "scenario",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "onset",
+                        value: FieldValue::Name("calcium_soap"),
+                    },
+                    RecordField {
+                        name: "measured",
+                        value: FieldValue::Number(9.0),
+                    },
+                    RecordField {
+                        name: "standard_deviation",
+                        value: FieldValue::Number(0.1),
+                    },
+                ]],
+            ),
+            (
+                "parameters",
+                &[&[RecordField {
+                    name: "parameter",
+                    value: FieldValue::Name("pksp_calcium_soap"),
+                }]],
+            ),
+        ],
+        expected_records: &[(
+            "fitted_parameters",
+            &[&[
+                RecordField {
+                    name: "parameter",
+                    value: FieldValue::Name("pksp_calcium_soap"),
+                },
+                RecordField {
+                    name: "value",
+                    value: FieldValue::Number(10.48482758405613),
+                },
+                RecordField {
+                    name: "standard_error",
+                    value: FieldValue::Number(0.0729724192687162),
+                },
+            ]],
+        )],
+    },
+    TestCase {
+        id: "impossible_arn_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("observation_count", 1.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "scenarios",
+                &[&[
+                    RecordField {
+                        name: "oil_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "water_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "oil_density",
+                        value: FieldValue::Number(850.0),
+                    },
+                    RecordField {
+                        name: "total_acid_number",
+                        value: FieldValue::Number(1e-05),
+                    },
+                    RecordField {
+                        name: "acid_molar_mass",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "arn_concentration",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_molar_mass",
+                        value: FieldValue::Number(1.23),
+                    },
+                    RecordField {
+                        name: "calcium_concentration",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "sodium_concentration",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "bicarbonate_concentration",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(333.15),
+                    },
+                    RecordField {
+                        name: "ph_source",
+                        value: FieldValue::Name("given"),
+                    },
+                    RecordField {
+                        name: "water_ph",
+                        value: FieldValue::Number(6.0),
+                    },
+                    RecordField {
+                        name: "pka",
+                        value: FieldValue::Number(4.9),
+                    },
+                    RecordField {
+                        name: "log_partition_coefficient",
+                        value: FieldValue::Number(4.0),
+                    },
+                    RecordField {
+                        name: "pksp_calcium_soap",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "pk_arn",
+                        value: FieldValue::Number(14.4),
+                    },
+                    RecordField {
+                        name: "calcium_soap_dissolution_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_formation_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "calibrated",
+                        value: FieldValue::Flag(false),
+                    },
+                ]],
+            ),
+            (
+                "onset_observations",
+                &[&[
+                    RecordField {
+                        name: "scenario",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "onset",
+                        value: FieldValue::Name("arn"),
+                    },
+                    RecordField {
+                        name: "measured",
+                        value: FieldValue::Number(6.0),
+                    },
+                    RecordField {
+                        name: "standard_deviation",
+                        value: FieldValue::Number(0.1),
+                    },
+                ]],
+            ),
+            (
+                "parameters",
+                &[&[RecordField {
+                    name: "parameter",
+                    value: FieldValue::Name("pk_arn"),
+                }]],
+            ),
+        ],
+        expected_records: &[],
+    },
+];
+
+static NAPHTHENATE_MODEL_FITTING_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "levenberg_marquardt",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("first_observation_parameters"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.naphthenate_model_fitting`.
+pub static NAPHTHENATE_MODEL_FITTING_SPEC: ModelSpec = ModelSpec {
+    id: "eos.naphthenate_model_fitting",
+    kind: "procedure",
+    algorithm: Some(&NAPHTHENATE_MODEL_FITTING_ALGORITHM),
+    checks: NAPHTHENATE_MODEL_FITTING_CHECKS,
+    cases: NAPHTHENATE_MODEL_FITTING_CASES,
+};
+
+static NAPHTHENATE_PRECIPITATION_MODEL_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "oil_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a volume",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "water_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a volume",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "oil_density",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a density",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "total_acid_number",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an acid content",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "acid_molar_mass",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a molar mass",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "arn_concentration",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an acid content",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "arn_molar_mass",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a molar mass",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+];
+
+static NAPHTHENATE_PRECIPITATION_MODEL_CASES: &[TestCase] = &[
+    TestCase {
+        id: "reference_ph_5",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 5.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 5.0),
+            ("water_ph_before_precipitation", 5.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.00024642025500814623),
+            ("arn_saturation_ratio", 0.00012638407258229136),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.00024642025500814623,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.0001263840725822914),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.0012467234687055144),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "reference_ph_6",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 6.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 6.0),
+            ("water_ph_before_precipitation", 6.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.024564880150844504),
+            ("arn_saturation_ratio", 1.2638407258229145),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.024562042013565794,
+            ),
+            ("equilibrium_arn_saturation_ratio", 1.0000000000000004),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.001882639305646861),
+            ("precipitated_arn_fraction", 0.2085781915621775),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.00836473165609166),
+            ("free_calcium_concentration", 0.9998844636219965),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "reference_ph_9",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 9.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 9.0),
+            ("water_ph_before_precipitation", 9.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 3274.7067571830057),
+            ("arn_saturation_ratio", 1263840725822.9138),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.9999999999997834,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.9999634814848374),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 4.73252689461773),
+            ("precipitated_arn_naphthenate_mass", 0.009026060162587142),
+            ("precipitated_arn_fraction", 0.9999999999983953),
+            ("precipitated_acid_fraction", 0.9791460831251122),
+            ("aqueous_organic_acid_concentration", 0.06023883238093164),
+            ("free_calcium_concentration", 0.7021862288178469),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "within_the_low_risk_band",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 5.774576913525808),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 5.774576913525808),
+            ("water_ph_before_precipitation", 5.774576913525808),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.008711258014454005),
+            ("arn_saturation_ratio", 0.15848931924611076),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.008711258014454003,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.15848931924611082),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.005165039223349769),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "low_risk"),
+            (
+                "risk_description",
+                "Close to onset - sensitive to pH increase from CO2 flashing",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "soap_risk_without_arn",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 0.0),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 7.3089361824475905),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 7.3089361824475905),
+            ("water_ph_before_precipitation", 7.3089361824475905),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 9.536491893696011),
+            ("arn_saturation_ratio", 0.0),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                1.0000000000000018,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.0),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("precipitated_calcium_soap_mass", 3.0898850891388436),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.6392882596774694),
+            ("aqueous_organic_acid_concentration", 0.05638368458078218),
+            ("free_calcium_concentration", 0.8059178973163946),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "soap_risk"),
+            (
+                "risk_description",
+                "Calcium carboxylate soap or sludge formation, emulsion stabilisation",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "calcium_limited",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.99),
+            ("water_volume", 0.01),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.005),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 2e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 0.1),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 9.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 9.0),
+            ("water_ph_before_precipitation", 9.0),
+            ("ionic_strength", 442.4571303010022),
+            ("calcium_soap_saturation_ratio", 58611.367869856906),
+            ("arn_saturation_ratio", 24514695701.2157),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.999999999995621,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.9999999999862813),
+            ("calcium_soap_onset_ph", 6.60842821466712),
+            ("arn_onset_ph", 6.402643373310988),
+            ("precipitated_calcium_soap_mass", 0.0009147589982607555),
+            ("precipitated_arn_naphthenate_mass", 0.015522824252314374),
+            ("precipitated_arn_fraction", 0.8598892524908759),
+            ("precipitated_acid_fraction", 3.785219651552847e-05),
+            ("aqueous_organic_acid_concentration", 39.08976246322491),
+            ("free_calcium_concentration", 1.7062828339107842e-06),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_20_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("co2_partial_pressure", 2000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("ph_source", "co2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 4.550940528811935),
+            ("water_ph_before_precipitation", 4.550940528811935),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 3.116413280359125e-05),
+            ("arn_saturation_ratio", 2.020479559277678e-06),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                3.116413280359125e-05,
+            ),
+            ("equilibrium_arn_saturation_ratio", 2.0204795592776786e-06),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.0007362033207412433),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_0_05_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("co2_partial_pressure", 5000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("ph_source", "co2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 6.9255313866382755),
+            ("water_ph_before_precipitation", 7.134019968564663),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 4.3600209050342436),
+            ("arn_saturation_ratio", 43428.2390926446),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                1.0000000000000007,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.9999999999979448),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 1.0017744228614793),
+            ("precipitated_arn_naphthenate_mass", 0.009024443409258513),
+            ("precipitated_arn_fraction", 0.9998208793965486),
+            ("precipitated_acid_fraction", 0.20726422145329787),
+            ("aqueous_organic_acid_concentration", 0.05251277387757182),
+            ("free_calcium_concentration", 0.9365226426318649),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_0_05_bara_acid_free",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.0),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 0.0),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("co2_partial_pressure", 5000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("ph_source", "co2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 7.153050302346814),
+            ("water_ph_before_precipitation", 7.153050302346814),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.0),
+            ("arn_saturation_ratio", 0.0),
+            ("equilibrium_calcium_soap_saturation_ratio", 0.0),
+            ("equilibrium_arn_saturation_ratio", 0.0),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.0),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "defaults",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 0.0),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 6.0),
+            ("water_ph_before_precipitation", 6.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.024564880150844504),
+            ("arn_saturation_ratio", 0.0),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.02456488015084451,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.0),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.00836473165609166),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static NAPHTHENATE_PRECIPITATION_MODEL_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "coupled_speciation_bisection",
+    convergence: "absolute",
+    tolerance: 1e-14,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("no_precipitation"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.naphthenate_precipitation_model`.
+pub static NAPHTHENATE_PRECIPITATION_MODEL_SPEC: ModelSpec = ModelSpec {
+    id: "eos.naphthenate_precipitation_model",
+    kind: "procedure",
+    algorithm: Some(&NAPHTHENATE_PRECIPITATION_MODEL_ALGORITHM),
+    checks: NAPHTHENATE_PRECIPITATION_MODEL_CHECKS,
+    cases: NAPHTHENATE_PRECIPITATION_MODEL_CASES,
 };
 
 static NRTL_ACTIVITY_COEFFICIENTS_CHECKS: &[SpecCheck] = &[SpecCheck {
@@ -37063,6 +39149,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &MOLAR_ENTHALPY_ENTROPY_SPEC,
     &MULTI_MINERAL_SCALE_EQUILIBRIUM_SPEC,
     &MULTIFLASH_STABILITY_TEST_SPEC,
+    &NAPHTHENATE_MODEL_FITTING_SPEC,
+    &NAPHTHENATE_PRECIPITATION_MODEL_SPEC,
     &NRTL_ACTIVITY_COEFFICIENTS_SPEC,
     &PARACHOR_MIXTURE_SURFACE_TENSION_SPEC,
     &PARAHYDROGEN_SOLID_PHASE_SPEC,

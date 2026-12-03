@@ -84,6 +84,7 @@ from azoth.core.record_outputs_gen import (
     MultiVesselContributionRow,
     MultiVesselProfileRow,
     NaceIssueRow,
+    NaphthenateFitParameterRow,
     NonEquilibriumBlowdownPoint,
     OpenDrainAssessment,
     OpenDrainResult,
@@ -169,6 +170,7 @@ from azoth.core.result_base import (
     HydrateRiskLevel,
     HydrateStructure,
     MultiflashSeedPath,
+    NaphthenateRisk,
     OpenDrainVerdict,
     OverallVerdict,
     PerformanceVerdict,
@@ -3854,6 +3856,95 @@ class MuznyViscosityResult(_HasWarnings):
 
     #: the hydrogen dynamic viscosity.
     mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class NaphthenateModelFittingResult(_HasWarnings):
+    """Result of ``eos.naphthenate_model_fitting``."""
+
+    CALC_ID: ClassVar[str] = "eos.naphthenate_model_fitting"
+
+    #: the fitted parameters in the order they were requested; empty when the fit was rejected.
+    fitted_parameters: tuple[NaphthenateFitParameterRow, ...]
+
+    #: the number of observations.
+    observation_count: int
+
+    #: the weighted sum of squared residuals, absent when the fit was rejected.
+    chi_square: float | None
+
+    #: the root mean square of the weighted residuals, absent when the fit was rejected.
+    root_mean_square_weighted_residual: float | None
+
+    #: the model values of the observations after the fit; empty when the fit was rejected.
+    calculated_values: tuple[float, ...]
+
+    #: whether the fit completed and the model gives a value for every observation.
+    converged: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class NaphthenatePrecipitationModelResult(_HasWarnings):
+    """Result of ``eos.naphthenate_precipitation_model``."""
+
+    CALC_ID: ClassVar[str] = "eos.naphthenate_precipitation_model"
+
+    #: the equilibrium water pH.
+    water_ph: float
+
+    #: the water pH without salt precipitation; the given pH on that arm.
+    water_ph_before_precipitation: float
+
+    #: the ionic strength used for the activity coefficients.
+    ionic_strength: Q
+
+    #: the calcium soap's ion activity product over its solubility product, before precipitation.
+    calcium_soap_saturation_ratio: float
+
+    #: the ARN salt's saturation ratio before precipitation, zero without ARN.
+    arn_saturation_ratio: float
+
+    #: the calcium soap's saturation ratio after precipitation; one where soap precipitated.
+    equilibrium_calcium_soap_saturation_ratio: float
+
+    #: the ARN salt's saturation ratio after precipitation; one where salt precipitated.
+    equilibrium_arn_saturation_ratio: float
+
+    #: the pH above which the calcium soap is supersaturated, absent when the pH-14 metastable state is undersaturated or there is no acid or calcium.
+    calcium_soap_onset_ph: float | None
+
+    #: the pH above which the ARN salt is supersaturated, absent without ARN or calcium.
+    arn_onset_ph: float | None
+
+    #: the precipitated calcium soap per volume of oil, from the class's soap molar mass.
+    precipitated_calcium_soap_mass: Q
+
+    #: the precipitated ARN calcium naphthenate per volume of oil.
+    precipitated_arn_naphthenate_mass: Q
+
+    #: the fraction of the ARN tetraacid that precipitated, zero without ARN.
+    precipitated_arn_fraction: float
+
+    #: the fraction of the monoprotic acid that precipitated as calcium soap.
+    precipitated_acid_fraction: float
+
+    #: the dissolved organic acid in the water, dissociated and undissociated, per volume of water.
+    aqueous_organic_acid_concentration: Q
+
+    #: the free calcium concentration in the water at equilibrium.
+    free_calcium_concentration: Q
+
+    #: the class's risk classification: an ARN supersaturation, then a soap supersaturation, then the 0.5-pH band.
+    risk: NaphthenateRisk
+
+    #: the class's description of the risk band.
+    risk_description: str
 
     #: Caveats.
     warnings: tuple[Warning, ...]

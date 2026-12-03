@@ -158,6 +158,8 @@
 //!   - specs/models/eos/multiflash_stability_test.toml
 //!   - specs/calcs/eos/muzny_mod_viscosity.toml
 //!   - specs/calcs/eos/muzny_viscosity.toml
+//!   - specs/models/eos/naphthenate_model_fitting.toml
+//!   - specs/models/eos/naphthenate_precipitation_model.toml
 //!   - specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml
 //!   - specs/models/eos/nrtl_activity_coefficients.toml
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
@@ -2330,6 +2332,111 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.muzny_viscosity", "T", "thermodynamic_temperature"),
     ("eos.muzny_viscosity", "density_leachman", "mass_density"),
+    (
+        "eos.naphthenate_model_fitting",
+        "max_iterations",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "oil_volume",
+        "volume",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "water_volume",
+        "volume",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "oil_density",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "total_acid_number",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "acid_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "arn_concentration",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "arn_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "calcium_concentration",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "sodium_concentration",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "bicarbonate_concentration",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "ionic_strength",
+        "amount_concentration",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "water_ph",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "co2_partial_pressure",
+        "pressure",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "pka",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "log_partition_coefficient",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "pksp_calcium_soap",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "pk_arn",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "calcium_soap_dissolution_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "arn_formation_enthalpy",
+        "molar_energy",
+    ),
     (
         "eos.nitric_sulfuric_acid_vapor_pressure",
         "T",

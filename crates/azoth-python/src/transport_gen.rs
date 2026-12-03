@@ -30,14 +30,14 @@ use crate::record_outputs_gen::{
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
     PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat, PyMineralEquilibriumRow,
     PyMinimalCutSet, PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow,
-    PyNaceIssueRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment, PyOpenDrainResult,
-    PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment, PyPerformanceFinding,
-    PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
-    PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult, PyProcessCostFlag,
-    PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint, PyPulsationModeResult,
-    PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation, PyRefineryBatchSourceReceipt,
-    PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber, PyRegisterFinding,
-    PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
+    PyNaceIssueRow, PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint,
+    PyOpenDrainAssessment, PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult,
+    PyPerformanceAssessment, PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif,
+    PyPipeFireRupturePoint, PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult,
+    PyProcessCostFlag, PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint,
+    PyPulsationModeResult, PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation,
+    PyRefineryBatchSourceReceipt, PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber,
+    PyRegisterFinding, PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
     PyRemediationOptionRow, PyReviewAssessment, PyReviewCoverage, PyReviewVerdict,
     PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem, PySafeChartMissingDevice,
     PyScaleControlRiskRow, PyScaleControlRow, PyScenarioChangeRow, PyScenarioIndexRow,
@@ -9591,6 +9591,204 @@ impl From<&azoth_eos::results::MuznyViscosityResult> for PyMuznyViscosityResult 
                 magnitude_si: r.mu.value,
                 unit: "Pa*s".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.naphthenate_model_fitting`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "NaphthenateModelFittingResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyNaphthenateModelFittingResult {
+    /// the fitted parameters in the order they were requested; empty when the fit was rejected.
+    #[pyo3(get)]
+    pub fitted_parameters: Vec<PyNaphthenateFitParameterRow>,
+    /// the number of observations.
+    #[pyo3(get)]
+    pub observation_count: u32,
+    /// the weighted sum of squared residuals, absent when the fit was rejected.
+    #[pyo3(get)]
+    pub chi_square: Option<f64>,
+    /// the root mean square of the weighted residuals, absent when the fit was rejected.
+    #[pyo3(get)]
+    pub root_mean_square_weighted_residual: Option<f64>,
+    /// the model values of the observations after the fit; empty when the fit was rejected.
+    #[pyo3(get)]
+    pub calculated_values: Vec<f64>,
+    /// whether the fit completed and the model gives a value for every observation.
+    #[pyo3(get)]
+    pub converged: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyNaphthenateModelFittingResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "NaphthenateModelFittingResult(fitted_parameters={:?}, observation_count={:?}, chi_square={:?}, root_mean_square_weighted_residual={:?}, calculated_values={:?}, converged={:?}, {} warning(s))",
+            self.fitted_parameters,
+            self.observation_count,
+            self.chi_square,
+            self.root_mean_square_weighted_residual,
+            self.calculated_values,
+            self.converged,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::NaphthenateModelFittingResult> for PyNaphthenateModelFittingResult {
+    fn from(r: &azoth_eos::results::NaphthenateModelFittingResult) -> Self {
+        Self {
+            fitted_parameters: r
+                .fitted_parameters
+                .iter()
+                .map(PyNaphthenateFitParameterRow::from)
+                .collect(),
+            observation_count: r.observation_count,
+            chi_square: r.chi_square,
+            root_mean_square_weighted_residual: r.root_mean_square_weighted_residual,
+            calculated_values: r.calculated_values.clone(),
+            converged: r.converged,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.naphthenate_precipitation_model`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "NaphthenatePrecipitationModelResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyNaphthenatePrecipitationModelResult {
+    /// the equilibrium water pH.
+    #[pyo3(get)]
+    pub water_ph: f64,
+    /// the water pH without salt precipitation; the given pH on that arm.
+    #[pyo3(get)]
+    pub water_ph_before_precipitation: f64,
+    /// the ionic strength used for the activity coefficients.
+    #[pyo3(get)]
+    pub ionic_strength: PyQty,
+    /// the calcium soap's ion activity product over its solubility product, before precipitation.
+    #[pyo3(get)]
+    pub calcium_soap_saturation_ratio: f64,
+    /// the ARN salt's saturation ratio before precipitation, zero without ARN.
+    #[pyo3(get)]
+    pub arn_saturation_ratio: f64,
+    /// the calcium soap's saturation ratio after precipitation; one where soap precipitated.
+    #[pyo3(get)]
+    pub equilibrium_calcium_soap_saturation_ratio: f64,
+    /// the ARN salt's saturation ratio after precipitation; one where salt precipitated.
+    #[pyo3(get)]
+    pub equilibrium_arn_saturation_ratio: f64,
+    /// the pH above which the calcium soap is supersaturated, absent when the pH-14 metastable state is undersaturated or there is no acid or calcium.
+    #[pyo3(get)]
+    pub calcium_soap_onset_ph: Option<f64>,
+    /// the pH above which the ARN salt is supersaturated, absent without ARN or calcium.
+    #[pyo3(get)]
+    pub arn_onset_ph: Option<f64>,
+    /// the precipitated calcium soap per volume of oil, from the class's soap molar mass.
+    #[pyo3(get)]
+    pub precipitated_calcium_soap_mass: PyQty,
+    /// the precipitated ARN calcium naphthenate per volume of oil.
+    #[pyo3(get)]
+    pub precipitated_arn_naphthenate_mass: PyQty,
+    /// the fraction of the ARN tetraacid that precipitated, zero without ARN.
+    #[pyo3(get)]
+    pub precipitated_arn_fraction: f64,
+    /// the fraction of the monoprotic acid that precipitated as calcium soap.
+    #[pyo3(get)]
+    pub precipitated_acid_fraction: f64,
+    /// the dissolved organic acid in the water, dissociated and undissociated, per volume of water.
+    #[pyo3(get)]
+    pub aqueous_organic_acid_concentration: PyQty,
+    /// the free calcium concentration in the water at equilibrium.
+    #[pyo3(get)]
+    pub free_calcium_concentration: PyQty,
+    /// the class's risk classification: an ARN supersaturation, then a soap supersaturation, then the 0.5-pH band.
+    #[pyo3(get)]
+    pub risk: String,
+    /// the class's description of the risk band.
+    #[pyo3(get)]
+    pub risk_description: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyNaphthenatePrecipitationModelResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "NaphthenatePrecipitationModelResult(water_ph={:?}, water_ph_before_precipitation={:?}, ionic_strength={:?}, calcium_soap_saturation_ratio={:?}, arn_saturation_ratio={:?}, equilibrium_calcium_soap_saturation_ratio={:?}, equilibrium_arn_saturation_ratio={:?}, calcium_soap_onset_ph={:?}, arn_onset_ph={:?}, precipitated_calcium_soap_mass={:?}, precipitated_arn_naphthenate_mass={:?}, precipitated_arn_fraction={:?}, precipitated_acid_fraction={:?}, aqueous_organic_acid_concentration={:?}, free_calcium_concentration={:?}, risk={:?}, risk_description={:?}, {} warning(s))",
+            self.water_ph,
+            self.water_ph_before_precipitation,
+            self.ionic_strength,
+            self.calcium_soap_saturation_ratio,
+            self.arn_saturation_ratio,
+            self.equilibrium_calcium_soap_saturation_ratio,
+            self.equilibrium_arn_saturation_ratio,
+            self.calcium_soap_onset_ph,
+            self.arn_onset_ph,
+            self.precipitated_calcium_soap_mass,
+            self.precipitated_arn_naphthenate_mass,
+            self.precipitated_arn_fraction,
+            self.precipitated_acid_fraction,
+            self.aqueous_organic_acid_concentration,
+            self.free_calcium_concentration,
+            self.risk,
+            self.risk_description,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::NaphthenatePrecipitationModelResult>
+    for PyNaphthenatePrecipitationModelResult
+{
+    fn from(r: &azoth_eos::results::NaphthenatePrecipitationModelResult) -> Self {
+        Self {
+            water_ph: r.water_ph,
+            water_ph_before_precipitation: r.water_ph_before_precipitation,
+            ionic_strength: PyQty {
+                magnitude_si: r.ionic_strength,
+                unit: "mol/m**3".to_string(),
+            },
+            calcium_soap_saturation_ratio: r.calcium_soap_saturation_ratio,
+            arn_saturation_ratio: r.arn_saturation_ratio,
+            equilibrium_calcium_soap_saturation_ratio: r.equilibrium_calcium_soap_saturation_ratio,
+            equilibrium_arn_saturation_ratio: r.equilibrium_arn_saturation_ratio,
+            calcium_soap_onset_ph: r.calcium_soap_onset_ph,
+            arn_onset_ph: r.arn_onset_ph,
+            precipitated_calcium_soap_mass: PyQty {
+                magnitude_si: r.precipitated_calcium_soap_mass,
+                unit: "kg/m**3".to_string(),
+            },
+            precipitated_arn_naphthenate_mass: PyQty {
+                magnitude_si: r.precipitated_arn_naphthenate_mass,
+                unit: "kg/m**3".to_string(),
+            },
+            precipitated_arn_fraction: r.precipitated_arn_fraction,
+            precipitated_acid_fraction: r.precipitated_acid_fraction,
+            aqueous_organic_acid_concentration: PyQty {
+                magnitude_si: r.aqueous_organic_acid_concentration,
+                unit: "kg/m**3".to_string(),
+            },
+            free_calcium_concentration: PyQty {
+                magnitude_si: r.free_calcium_concentration,
+                unit: "kg/m**3".to_string(),
+            },
+            risk: r.risk.as_str().to_string(),
+            risk_description: r.risk_description.clone(),
             warnings: transport(&r.warnings),
         }
     }

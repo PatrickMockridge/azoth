@@ -197,6 +197,9 @@ pub mod multiflash_stability_test;
 pub mod multiphase;
 pub mod muzny_mod_viscosity;
 pub mod muzny_viscosity;
+mod naphthenate;
+pub mod naphthenate_model_fitting;
+pub mod naphthenate_precipitation_model;
 pub mod nitric_sulfuric_acid_vapor_pressure;
 pub mod nrtl_activity_coefficients;
 pub mod parachor_mixture_surface_tension;
@@ -503,6 +506,8 @@ pub use mollerup_alpha::mollerup_alpha;
 pub use multiflash_stability_test::multiflash_stability_test;
 pub use muzny_mod_viscosity::muzny_mod_viscosity;
 pub use muzny_viscosity::muzny_viscosity;
+pub use naphthenate_model_fitting::naphthenate_model_fitting;
+pub use naphthenate_precipitation_model::naphthenate_precipitation_model;
 pub use nitric_sulfuric_acid_vapor_pressure::nitric_sulfuric_acid_vapor_pressure;
 pub use nrtl_activity_coefficients::nrtl_activity_coefficients;
 pub use parachor_mixture_surface_tension::parachor_mixture_surface_tension;
@@ -584,7 +589,8 @@ pub use results::{
     LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
     MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
     MercuryHydrocarbonBipResult, MethaneViscosityResult, MolarEnthalpyEntropyResult,
-    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
+    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
+    NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
     NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
