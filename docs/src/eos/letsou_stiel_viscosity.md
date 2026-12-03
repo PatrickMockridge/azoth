@@ -43,7 +43,7 @@ Implementation detail: where this port departs from its source, which branches a
 | `pc` | Pa | the pure component's critical pressure. |
 | `omega` | dimensionless | the pure component's acentric factor. |
 | `T` | K | absolute temperature; the class reads it against `tc`. |
-| `phase_type` | gas / oil / aqueous / liquid | the phase's NeqSim type; the class accepts every liquid kind and refuses a gas. |
+| `phase_type` | gas / oil / aqueous / liquid | the phase type; every liquid kind is accepted and a gas is refused. |
 
 
 ## Outputs

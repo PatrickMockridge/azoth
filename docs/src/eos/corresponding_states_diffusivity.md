@@ -43,7 +43,7 @@ Implementation detail: where this port departs from its source, which branches a
 | `molar_mass_j` | kg/mol | the second component's molar mass. |
 | `T` | K | absolute temperature, read by the liquid branch. |
 | `P` | Pa | absolute pressure, read by the gas fallback in bara. |
-| `phase_type` | gas / oil / aqueous / liquid | the phase's NeqSim type; only `liquid` takes the liquid branch. |
+| `phase_type` | gas / oil / aqueous / liquid | the phase type; only `liquid` takes the liquid branch. |
 
 
 ## Outputs
