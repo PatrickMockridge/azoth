@@ -1,0 +1,4319 @@
+<Model name="OpenPnID" uri="https://openpnid.invalid/drawing">
+  <Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml" />
+  <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml" />
+  <Object type="Core/EngineeringModel">
+    <Components property="ConceptualModel">
+      <Object type="Plant/PlantModel" id="PlantModel1">
+        <Components property="PipingNetworkSystems">
+          <Object type="Plant/Piping.PipingNetworkSystem" id="L_100">
+            <Data property="LineNumber">
+              <String>L-100</String>
+            </Data>
+            <Data property="FluidCode">
+              <String>P</String>
+            </Data>
+            <Data property="PipingClassCode">
+              <String>A1A</String>
+            </Data>
+            <Data property="NominalDiameterNumericalValueRepresentation">
+              <String>DN50</String>
+            </Data>
+            <Components property="Segments">
+              <Object type="Plant/Piping.PipingNetworkSegment" id="PipingNetworkSystem_1">
+                <Data property="FluidCode">
+                  <String>P</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>A1A</String>
+                </Data>
+                <Data property="NominalDiameterNumericalValueRepresentation">
+                  <String>DN50</String>
+                </Data>
+                <Components property="Items">
+                  <Object type="Plant/Piping.FlowInPipeOffPageConnector" id="FlowInPipeOffPageConnector_1">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000001</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <Data property="PipeConnectorNumber">
+                      <String>CP-101</String>
+                    </Data>
+                    <Components property="Nodes">
+                      <Object type="Plant/Piping.PipingNode" id="out" />
+                    </Components>
+                  </Object>
+                </Components>
+                <Components property="Connections">
+                  <Object type="Plant/Piping.Pipe" id="PipingNetworkSystem_1_2">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000002</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <References objects="#FlowInPipeOffPageConnector_1" property="SourceItem" />
+                    <References objects="#out" property="SourceNode" />
+                    <References objects="#Nozzle_1" property="TargetItem" />
+                    <References objects="#suction" property="TargetNode" />
+                  </Object>
+                </Components>
+                <References objects="#FlowInPipeOffPageConnector_1" property="SourceItem" />
+                <References objects="#Nozzle_1" property="TargetItem" />
+                <References objects="#suction" property="TargetNode" />
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Plant/Piping.PipingNetworkSystem" id="L_101">
+            <Data property="LineNumber">
+              <String>L-101</String>
+            </Data>
+            <Data property="FluidCode">
+              <String>P</String>
+            </Data>
+            <Data property="PipingClassCode">
+              <String>A1A</String>
+            </Data>
+            <Data property="NominalDiameterNumericalValueRepresentation">
+              <String>DN50</String>
+            </Data>
+            <Components property="Segments">
+              <Object type="Plant/Piping.PipingNetworkSegment" id="PipingNetworkSystem_2">
+                <Data property="FluidCode">
+                  <String>P</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>A1A</String>
+                </Data>
+                <Data property="NominalDiameterNumericalValueRepresentation">
+                  <String>DN50</String>
+                </Data>
+                <Data property="InsulationType">
+                  <String>H</String>
+                </Data>
+                <Data property="Inclination">
+                  <AggregatedDataValue type="Core/PhysicalQuantities.PhysicalQuantity">
+                    <Data property="Unit">
+                      <DataReference data="Core/PhysicalQuantities.RatioUnit.Percent" />
+                    </Data>
+                    <Data property="Value">
+                      <Double>1</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Components property="Items">
+                  <Object type="Plant/Piping.GateValve" id="GateValve_1">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000003</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <Data property="PipingComponentNumber">
+                      <String>XV-101</String>
+                    </Data>
+                    <Components property="Nodes">
+                      <Object type="Plant/Piping.PipingNode" id="in" />
+                      <Object type="Plant/Piping.PipingNode" id="out_2" />
+                    </Components>
+                  </Object>
+                </Components>
+                <Components property="Connections">
+                  <Object type="Plant/Piping.Pipe" id="PipingNetworkSystem_2_2">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000004</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <References objects="#Nozzle_2" property="SourceItem" />
+                    <References objects="#discharge" property="SourceNode" />
+                    <References objects="#GateValve_1" property="TargetItem" />
+                    <References objects="#in" property="TargetNode" />
+                  </Object>
+                </Components>
+                <References objects="#Nozzle_2" property="SourceItem" />
+                <References objects="#discharge" property="SourceNode" />
+                <References objects="#GateValve_1" property="TargetItem" />
+                <References objects="#Note_1" property="ReferencedNotes" />
+              </Object>
+              <Object type="Plant/Piping.PipingNetworkSegment" id="PipingNetworkSystem_3">
+                <Data property="FluidCode">
+                  <String>P</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>A1A</String>
+                </Data>
+                <Data property="NominalDiameterNumericalValueRepresentation">
+                  <String>DN50</String>
+                </Data>
+                <Components property="Items">
+                  <Object type="Plant/Piping.GlobeValve" id="GlobeValve_1">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000005</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <Data property="PipingComponentNumber">
+                      <String>FV-101</String>
+                    </Data>
+                    <Components property="Nodes">
+                      <Object type="Plant/Piping.PipingNode" id="in_2" />
+                      <Object type="Plant/Piping.PipingNode" id="out_3" />
+                    </Components>
+                  </Object>
+                </Components>
+                <Components property="Connections">
+                  <Object type="Plant/Piping.Pipe" id="PipingNetworkSystem_3_2">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000006</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <References objects="#GateValve_1" property="SourceItem" />
+                    <References objects="#out_2" property="SourceNode" />
+                    <References objects="#GlobeValve_1" property="TargetItem" />
+                    <References objects="#in_2" property="TargetNode" />
+                  </Object>
+                </Components>
+                <References objects="#GateValve_1" property="SourceItem" />
+                <References objects="#out_2" property="SourceNode" />
+                <References objects="#GlobeValve_1" property="TargetItem" />
+              </Object>
+              <Object type="Plant/Piping.PipingNetworkSegment" id="PipingNetworkSystem_4">
+                <Data property="FluidCode">
+                  <String>P</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>A1A</String>
+                </Data>
+                <Data property="NominalDiameterNumericalValueRepresentation">
+                  <String>DN50</String>
+                </Data>
+                <Components property="Connections">
+                  <Object type="Plant/Piping.Pipe" id="PipingNetworkSystem_4_2">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000007</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <References objects="#GlobeValve_1" property="SourceItem" />
+                    <References objects="#out_3" property="SourceNode" />
+                    <References objects="#Nozzle_4" property="TargetItem" />
+                    <References objects="#in_3" property="TargetNode" />
+                  </Object>
+                </Components>
+                <References objects="#GlobeValve_1" property="SourceItem" />
+                <References objects="#out_3" property="SourceNode" />
+                <References objects="#Nozzle_4" property="TargetItem" />
+                <References objects="#in_3" property="TargetNode" />
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Plant/Piping.PipingNetworkSystem" id="L_102">
+            <Data property="LineNumber">
+              <String>L-102</String>
+            </Data>
+            <Data property="FluidCode">
+              <String>P</String>
+            </Data>
+            <Data property="PipingClassCode">
+              <String>A1A</String>
+            </Data>
+            <Data property="NominalDiameterNumericalValueRepresentation">
+              <String>DN50</String>
+            </Data>
+            <Components property="Segments">
+              <Object type="Plant/Piping.PipingNetworkSegment" id="PipingNetworkSystem_5">
+                <Data property="FluidCode">
+                  <String>P</String>
+                </Data>
+                <Data property="PipingClassCode">
+                  <String>A1A</String>
+                </Data>
+                <Data property="NominalDiameterNumericalValueRepresentation">
+                  <String>DN50</String>
+                </Data>
+                <Components property="Items">
+                  <Object type="Plant/Piping.FlowOutPipeOffPageConnector" id="FlowOutPipeOffPageConnector_1">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000008</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <Data property="PipeConnectorNumber">
+                      <String>CP-102</String>
+                    </Data>
+                    <Components property="Nodes">
+                      <Object type="Plant/Piping.PipingNode" id="in_4" />
+                    </Components>
+                  </Object>
+                </Components>
+                <Components property="Connections">
+                  <Object type="Plant/Piping.Pipe" id="PipingNetworkSystem_5_2">
+                    <Components property="PersistentIdentifiers">
+                      <Object type="Core/PersistentIdentifier">
+                        <Data property="Context">
+                          <String>OpenPnID</String>
+                        </Data>
+                        <Data property="Value">
+                          <String>00000000-0000-0000-0000-000000000009</String>
+                        </Data>
+                      </Object>
+                    </Components>
+                    <References objects="#Nozzle_5" property="SourceItem" />
+                    <References objects="#out_4" property="SourceNode" />
+                    <References objects="#FlowOutPipeOffPageConnector_1" property="TargetItem" />
+                    <References objects="#in_4" property="TargetNode" />
+                  </Object>
+                </Components>
+                <References objects="#Nozzle_5" property="SourceItem" />
+                <References objects="#out_4" property="SourceNode" />
+                <References objects="#FlowOutPipeOffPageConnector_1" property="TargetItem" />
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+        <Components property="TaggedPlantItems">
+          <Object type="Plant/ProcessEquipment.CentrifugalPump" id="CentrifugalPump_1">
+            <Data property="TagName">
+              <String>P-101</String>
+            </Data>
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-00000000000a</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Nozzles">
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_1">
+                <Data property="SubTagName">
+                  <String>suction</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000000b</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="suction" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_2">
+                <Data property="SubTagName">
+                  <String>discharge</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000000c</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="discharge" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_3">
+                <Data property="SubTagName">
+                  <String>drain</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000000d</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="drain" />
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Plant/ProcessEquipment.Tank" id="StorageTank_1">
+            <Data property="TagName">
+              <String>T-101</String>
+            </Data>
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-00000000000e</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Nozzles">
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_4">
+                <Data property="SubTagName">
+                  <String>in</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000000f</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="in_3" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_5">
+                <Data property="SubTagName">
+                  <String>out</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000010</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="out_4" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_6">
+                <Data property="SubTagName">
+                  <String>n2</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000011</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="n2" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_7">
+                <Data property="SubTagName">
+                  <String>vent</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000012</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="vent" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.AccessNozzle" id="Nozzle_8">
+                <Data property="SubTagName">
+                  <String>M1</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000013</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="manhole" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.ProcessNozzle" id="Nozzle_9">
+                <Data property="SubTagName">
+                  <String>drain</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000014</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="drain_2" />
+                </Components>
+              </Object>
+              <Object type="Plant/ProcessEquipment.InstrumentNozzle" id="Nozzle_10">
+                <Data property="SubTagName">
+                  <String>N1</String>
+                </Data>
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000015</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Components property="Nodes">
+                  <Object type="Plant/Piping.PipingNode" id="n1" />
+                </Components>
+              </Object>
+            </Components>
+            <References objects="#Note_1" property="ReferencedNotes" />
+          </Object>
+        </Components>
+        <Components property="ActuatingSystems">
+          <Object type="Plant/Instrumentation.ActuatingSystem" id="ControlledActuator_1">
+            <Data property="ActuatingSystemNumber">
+              <String>FV-101-YC</String>
+            </Data>
+            <Components property="ControlledActuator">
+              <Object type="Plant/Instrumentation.ControlledActuator" id="ControlledActuator_1_2">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000016</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="OperatedValveReference">
+              <Object type="Plant/Instrumentation.OperatedValveReference">
+                <References objects="#GlobeValve_1" property="Valve" />
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+        <Components property="ProcessInstrumentationFunctions">
+          <Object type="Plant/Instrumentation.ProcessInstrumentationFunction" id="FT_101">
+            <Data property="ProcessInstrumentationFunctionCategory">
+              <String>F</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctionNumber">
+              <String>FT-101</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctions">
+              <String>T</String>
+            </Data>
+            <Data property="Location">
+              <DataReference data="Plant/Enumerations.LocationClassification.Field" />
+            </Data>
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-000000000017</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="ProcessSignalGeneratingFunctions">
+              <Object type="Plant/Instrumentation.ProcessSignalGeneratingFunction" id="FT_101_2">
+                <References objects="#PipingNetworkSystem_2" property="SensingLocation" />
+              </Object>
+            </Components>
+            <Components property="SignalConveyingFunctions">
+              <Object type="Plant/Instrumentation.MeasuringLineFunction" id="FT_101_3">
+                <References objects="#FT_101_2" property="Source" />
+                <References objects="#FT_101" property="Target" />
+              </Object>
+              <Object type="Plant/Instrumentation.SignalLineFunction" id="FT_101_5">
+                <References objects="#FT_101" property="Source" />
+                <References objects="#FT_101_4" property="Target" />
+              </Object>
+              <Object type="Plant/Instrumentation.SignalLineFunction" id="Signal_1">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000018</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <References objects="#FT_101" property="Source" />
+                <References objects="#IS_101" property="Target" />
+              </Object>
+            </Components>
+            <Components property="ActuatingFunctions">
+              <Object type="Plant/Instrumentation.ActuatingFunction" id="FT_101_4">
+                <References objects="#ControlledActuator_1" property="Systems" />
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Plant/Instrumentation.ProcessInstrumentationFunction" id="PT_101">
+            <Data property="ProcessInstrumentationFunctionCategory">
+              <String>P</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctionNumber">
+              <String>PT-101</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctions">
+              <String>T</String>
+            </Data>
+            <Data property="Location">
+              <DataReference data="Plant/Enumerations.LocationClassification.Field" />
+            </Data>
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-000000000019</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="ProcessSignalGeneratingFunctions">
+              <Object type="Plant/Instrumentation.ProcessSignalGeneratingFunction" id="PT_101_2">
+                <References objects="#Nozzle_6" property="SensingLocation" />
+              </Object>
+            </Components>
+            <Components property="SignalConveyingFunctions">
+              <Object type="Plant/Instrumentation.MeasuringLineFunction" id="PT_101_3">
+                <References objects="#PT_101_2" property="Source" />
+                <References objects="#PT_101" property="Target" />
+              </Object>
+              <Object type="Plant/Instrumentation.SignalLineFunction" id="PT_101_5">
+                <References objects="#PT_101" property="Source" />
+                <References objects="#PT_101_4" property="Target" />
+              </Object>
+            </Components>
+            <Components property="ActuatingFunctions">
+              <Object type="Plant/Instrumentation.ActuatingFunction" id="PT_101_4">
+                <References objects="#ControlledActuator_1" property="Systems" />
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Plant/Instrumentation.ProcessInstrumentationFunction" id="LT_101">
+            <Data property="ProcessInstrumentationFunctionCategory">
+              <String>L</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctionNumber">
+              <String>LT-101</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctions">
+              <String>T</String>
+            </Data>
+            <Data property="Location">
+              <DataReference data="Plant/Enumerations.LocationClassification.Field" />
+            </Data>
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-00000000001a</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="ProcessSignalGeneratingFunctions">
+              <Object type="Plant/Instrumentation.ProcessSignalGeneratingFunction" id="LT_101_2">
+                <References objects="#Nozzle_10" property="SensingLocation" />
+              </Object>
+            </Components>
+            <Components property="SignalConveyingFunctions">
+              <Object type="Plant/Instrumentation.MeasuringLineFunction" id="LT_101_3">
+                <References objects="#LT_101_2" property="Source" />
+                <References objects="#LT_101" property="Target" />
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Plant/Instrumentation.ProcessSafetyFunction" id="IS_101">
+            <Data property="ProcessInstrumentationFunctionCategory">
+              <String>I</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctionNumber">
+              <String>IS-101</String>
+            </Data>
+            <Data property="ProcessInstrumentationFunctions">
+              <String>S</String>
+            </Data>
+            <Data property="Location">
+              <DataReference data="Plant/Enumerations.LocationClassification.Field" />
+            </Data>
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-00000000001b</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="ActuatingElectricalFunctions">
+              <Object type="Plant/Instrumentation.ActuatingElectricalFunction" id="Trip_1">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000001c</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Data property="ActuatingElectricalFunctionNumber">
+                  <String>停泵 P-101</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="SignalConveyingFunctions">
+              <Object type="Plant/Instrumentation.SignalLineFunction" id="Signal_2">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000001d</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <References objects="#IS_101" property="Source" />
+                <References objects="#Trip_1" property="Target" />
+              </Object>
+              <Object type="Plant/Instrumentation.SignalLineFunction" id="Signal_3">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000001e</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <References objects="#FlowInSignalOffPageConnector_1" property="Source" />
+                <References objects="#IS_101" property="Target" />
+              </Object>
+              <Object type="Plant/Instrumentation.SignalLineFunction" id="Signal_4">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-00000000001f</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <References objects="#IS_101" property="Source" />
+                <References objects="#FlowOutSignalOffPageConnector_1" property="Target" />
+              </Object>
+            </Components>
+            <Components property="SignalConnectors">
+              <Object type="Plant/Instrumentation.FlowInSignalOffPageConnector" id="FlowInSignalOffPageConnector_1">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000020</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Data property="SignalConnectorNumber">
+                  <String>1</String>
+                </Data>
+              </Object>
+              <Object type="Plant/Instrumentation.FlowOutSignalOffPageConnector" id="FlowOutSignalOffPageConnector_1">
+                <Components property="PersistentIdentifiers">
+                  <Object type="Core/PersistentIdentifier">
+                    <Data property="Context">
+                      <String>OpenPnID</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>00000000-0000-0000-0000-000000000021</String>
+                    </Data>
+                  </Object>
+                </Components>
+                <Data property="SignalConnectorNumber">
+                  <String>2</String>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+        <Components property="InstrumentationLoopFunctions">
+          <Object type="Plant/Instrumentation.InstrumentationLoopFunction" id="_101">
+            <Data property="InstrumentationLoopFunctionNumber">
+              <String>101</String>
+            </Data>
+            <References objects="#FT_101 #PT_101 #LT_101 #IS_101" property="ProcessInstrumentationFunctions" />
+          </Object>
+        </Components>
+        <Components property="Notes">
+          <Object type="Core/Note" id="Note_1">
+            <Components property="PersistentIdentifiers">
+              <Object type="Core/PersistentIdentifier">
+                <Data property="Context">
+                  <String>OpenPnID</String>
+                </Data>
+                <Data property="Value">
+                  <String>00000000-0000-0000-0000-000000000022</String>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="LocalNoteIdentifier">
+              <String>1</String>
+            </Data>
+            <Data property="NoteText">
+              <AggregatedDataValue type="Core/DataTypes.MultiLanguageString">
+                <Data property="SingleLanguageStrings">
+                  <AggregatedDataValue type="Core/DataTypes.SingleLanguageString">
+                    <Data property="Language">
+                      <String>zh</String>
+                    </Data>
+                    <Data property="Value">
+                      <String>设备附近严禁明火
+检修时执行盲板抽堵</String>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </AggregatedDataValue>
+            </Data>
+          </Object>
+        </Components>
+      </Object>
+    </Components>
+    <Components property="Diagram">
+      <Object type="Core/Diagram.Diagram">
+        <Data property="Name">
+          <String>PID-101</String>
+        </Data>
+        <Data property="MinX">
+          <Double>0.0</Double>
+        </Data>
+        <Data property="MinY">
+          <Double>0.0</Double>
+        </Data>
+        <Data property="MaxX">
+          <Double>420.0</Double>
+        </Data>
+        <Data property="MaxY">
+          <Double>297.0</Double>
+        </Data>
+        <Data property="BackgroundColor">
+          <AggregatedDataValue type="Core/Diagram.Color">
+            <Data property="R">
+              <Integer>255</Integer>
+            </Data>
+            <Data property="G">
+              <Integer>255</Integer>
+            </Data>
+            <Data property="B">
+              <Integer>255</Integer>
+            </Data>
+          </AggregatedDataValue>
+        </Data>
+        <References objects="#PlantModel1" property="Represents" />
+        <Components property="Groups">
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FlowInPipeOffPageConnector_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>35.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#FlowInPipeOffPageConnector" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.OffPageConnectorNumberLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>35.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>118.800</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>CP-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_out">
+                <References objects="#out" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>35.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#CentrifugalPump_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>70.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#CentrifugalPump" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.EquipmentTagNameLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>70.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>116.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>P-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_suction">
+                <References objects="#suction" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>62.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_discharge">
+                <References objects="#discharge" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>77.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_drain">
+                <References objects="#drain" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>70.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>134.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#GateValve_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>120.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#GateValve" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.ValveLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>120.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>133.200</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>XV-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_in">
+                <References objects="#in" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>115.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_out_2">
+                <References objects="#out_2" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>125.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#GlobeValve_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>180.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#GlobeValve" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.ValveLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>180.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>133.200</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>FV-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_in_2">
+                <References objects="#in_2" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>175.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_out_3">
+                <References objects="#out_3" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>185.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#StorageTank_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>300.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#Tank" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.EquipmentTagNameLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>317.570</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>T-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_in_3">
+                <References objects="#in_3" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>290.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>119.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_out_4">
+                <References objects="#out_4" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>310.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>134.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_n2">
+                <References objects="#n2" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>292.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>112.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_vent">
+                <References objects="#vent" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>307.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>112.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_manhole">
+                <References objects="#manhole" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>300.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>112.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_drain_2">
+                <References objects="#drain_2" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>300.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>142.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_n1">
+                <References objects="#n1" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>310.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>117.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FlowOutPipeOffPageConnector_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>370.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#FlowOutPipeOffPageConnector" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.OffPageConnectorNumberLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>370.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>118.800</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>CP-102</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object type="Plant/Diagram.PipingNodePosition" id="Position_in_4">
+                <References objects="#in_4" property="Node" />
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>370.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>127.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FlowInSignalOffPageConnector_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>55.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#FlowInSignalOffPageConnector" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.OffPageConnectorNumberLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>55.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>59.200</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>SC-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FlowOutSignalOffPageConnector_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>350.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#FlowOutSignalOffPageConnector" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.OffPageConnectorNumberLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>350.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>59.200</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>SC-102</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#ControlledActuator_1_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>180.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>113.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#ControlledActuator" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.CustomLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>180.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>121.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>FV-101-YC</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FT_101" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>150.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>92.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#instrumentation_bubble_shape_field" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.ProcessInstrumentationFunctionLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>150.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>92.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>FT FT-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PT_101" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>270.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>77.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#instrumentation_bubble_shape_field" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.ProcessInstrumentationFunctionLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>270.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>77.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>PT PT-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#LT_101" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>330.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>87.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#instrumentation_bubble_shape_field" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.ProcessInstrumentationFunctionLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>330.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>87.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>LT LT-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#IS_101" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ShapeUsage">
+                    <Data property="IsMirrored">
+                      <Boolean>false</Boolean>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>220.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="ScaleX">
+                      <Double>1.0</Double>
+                    </Data>
+                    <Data property="ScaleY">
+                      <Double>1.0</Double>
+                    </Data>
+                    <References objects="#instrumentation_interlock_shape" property="Shape" />
+                  </Object>
+                </Components>
+              </Object>
+              <Object type="Plant/Diagram.ProcessInstrumentationFunctionLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>220.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>IS IS-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#Trip_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Plant/Diagram.CustomLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.CenterCenter" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>300.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>停泵 P-101</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#Note_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Plant/Diagram.NoteTextLabel">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.LeftBottom" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>40.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>197.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>注1：设备附近严禁明火</String>
+                    </Data>
+                  </Object>
+                  <Object type="Core/Diagram.Text">
+                    <Data property="Alignment">
+                      <DataReference data="Core/Diagram.TextAlignment.LeftBottom" />
+                    </Data>
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Font">
+                      <String>Arial</String>
+                    </Data>
+                    <Data property="Position">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>40.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>201.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Rotation">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Size">
+                      <Double>3.0</Double>
+                    </Data>
+                    <Data property="Text">
+                      <String>检修时执行盲板抽堵</String>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PipingNetworkSystem_1_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <References objects="#Position_out" property="Source" />
+                    <References objects="#Position_suction" property="Target" />
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.5</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PipingNetworkSystem_2_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <References objects="#Position_discharge" property="Source" />
+                    <References objects="#Position_in" property="Target" />
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.5</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PipingNetworkSystem_3_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <References objects="#Position_out_2" property="Source" />
+                    <References objects="#Position_in_2" property="Target" />
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.5</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PipingNetworkSystem_4_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>290.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <References objects="#Position_out_3" property="Source" />
+                    <References objects="#Position_in_3" property="Target" />
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.5</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PipingNetworkSystem_5_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>370.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>134.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <References objects="#Position_out_4" property="Source" />
+                    <References objects="#Position_in_4" property="Target" />
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.5</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FT_101_3" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>115.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>127.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>115.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>92.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>145.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>92.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#FT_101_5" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>150.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>97.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>150.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>113.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>175.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>113.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Dash" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PT_101_3" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>292.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>112.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>292.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>77.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>275.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>77.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#PT_101_5" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>265.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>77.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>180.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>77.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>180.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>109.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Dash" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#LT_101_3" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>310.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>117.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>310.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>87.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>325.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>87.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Solid" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#Signal_1" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>150.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>87.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>150.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>213.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Dash" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#Signal_2" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>226.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>290.720</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Dash" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#Signal_3" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>55.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>58.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>58.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>42.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>220.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>42.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>220.000</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>45.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Dash" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.RepresentationGroup">
+            <References objects="#Signal_4" property="Represents" />
+            <Components property="Groups">
+              <Object type="Core/Diagram.Static">
+                <Components property="Elements">
+                  <Object type="Core/Diagram.ConnectorLine">
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>226.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>229.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>52.000</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>229.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>45.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>353.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>45.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="InnerPoints">
+                      <AggregatedDataValue type="Core/Diagram.Point">
+                        <Data property="X">
+                          <Double>353.500</Double>
+                        </Data>
+                        <Data property="Y">
+                          <Double>48.500</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="Stroke">
+                      <AggregatedDataValue type="Core/Diagram.Stroke">
+                        <Data property="Color">
+                          <AggregatedDataValue type="Core/Diagram.Color">
+                            <Data property="R">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="G">
+                              <Integer>0</Integer>
+                            </Data>
+                            <Data property="B">
+                              <Integer>0</Integer>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                        <Data property="DashStyle">
+                          <DataReference data="Core/Diagram.DashStyle.Dash" />
+                        </Data>
+                        <Data property="Width">
+                          <Double>0.25</Double>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                  </Object>
+                </Components>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+      </Object>
+    </Components>
+    <Data property="ExportDateTime">
+      <DateTime>1970-01-01T00:00:00</DateTime>
+    </Data>
+    <Data property="OriginatingSystemName">
+      <String>OpenPnID</String>
+    </Data>
+    <Data property="OriginatingSystemVendorName">
+      <String>OpenPnID</String>
+    </Data>
+    <Data property="OriginatingSystemVersion">
+      <String>0.1.0</String>
+    </Data>
+    <Components property="ShapeCatalogues">
+      <Object type="Core/Diagram.ShapeCatalogue">
+        <Data property="Name">
+          <String>OpenPnID</String>
+        </Data>
+        <Components property="Shapes">
+          <Object type="Core/Diagram.Shape" id="FlowInPipeOffPageConnector">
+            <Data property="Name">
+              <String>ARROW_FOR_INLET_OF_ESSENTIAL_SUBSTANCES_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ARROW_FOR_INLET_OF_ESSENTIAL_SUBSTANCES_SHAPE</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-5.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.2</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="CentrifugalPump">
+            <Data property="Name">
+              <String>CENTRIFUGAL_PUMP_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ISO10628:2012-2322-A</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.Ellipse">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent" />
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>7.5</Double>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>7.5</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-7.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>7.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>7.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>7.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-7.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="GateValve">
+            <Data property="Name">
+              <String>GATE_VALVE_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ISO10628:2012-X8074-A</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="GlobeValve">
+            <Data property="Name">
+              <String>GLOBE_VALVE_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ISO10628:2012-X8068-A</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Ellipse">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent" />
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>1.25</Double>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>1.25</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="Tank">
+            <Data property="Name">
+              <String>VESSEL_WITH_DISHED_HEADS_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ISO10628:2012-2062-A</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>12.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-12.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.EllipseArc">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>6.250</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="StartAngle">
+                  <Double>241.9275</Double>
+                </Data>
+                <Data property="EndAngle">
+                  <Double>298.0725</Double>
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>21.25</Double>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>21.25</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-12.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>12.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.EllipseArc">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-6.250</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="StartAngle">
+                  <Double>61.92750000000001</Double>
+                </Data>
+                <Data property="EndAngle">
+                  <Double>118.07249999999999</Double>
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>21.25</Double>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>21.25</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.3</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="FlowOutPipeOffPageConnector">
+            <Data property="Name">
+              <String>ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-5.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>10.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>2.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.2</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="FlowInSignalOffPageConnector">
+            <Data property="Name">
+              <String>ARROW_FOR_INLET_OF_SIGNALS_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ARROW_FOR_INLET_OF_SIGNALS_SHAPE</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-7.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-7.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-3.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>3.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-7.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.2</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="FlowOutSignalOffPageConnector">
+            <Data property="Name">
+              <String>ARROW_FOR_OUTLET_OF_SIGNALS_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ARROW_FOR_OUTLET_OF_SIGNALS_SHAPE</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-3.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>7.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>3.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>1.750</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.2</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="ControlledActuator">
+            <Data property="Name">
+              <String>CONTROLLED_ACTUATOR_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>CONTROLLED_ACTUATOR_SHAPE</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.Ellipse">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent" />
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>4.5</Double>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>4.5</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>4.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>13.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="instrumentation_bubble_shape_field">
+            <Data property="Name">
+              <String>INSTRUMENTATION_BUBBLE_SHAPE_FIELD</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>INSTRUMENTATION_BUBBLE_SHAPE_FIELD</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.Ellipse">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent" />
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>5.0</Double>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>5.0</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+          <Object type="Core/Diagram.Shape" id="instrumentation_interlock_shape">
+            <Data property="Name">
+              <String>INSTRUMENTATION_INTERLOCK_SHAPE</String>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>INSTRUMENTATION_INTERLOCK_SHAPE</String>
+            </Data>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-6.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>6.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>6.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-6.500</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.000</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.000</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-6.500</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid" />
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+          </Object>
+        </Components>
+      </Object>
+    </Components>
+  </Object>
+</Model>
