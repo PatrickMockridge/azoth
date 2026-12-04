@@ -18,13 +18,18 @@
 //! calculation. The second implementation is OpenPnID itself at the pin, read
 //! as the oracle in `validation/openpnid/`.
 
+pub mod command;
+pub mod editor;
 pub mod error;
 pub mod model;
 pub mod projection;
 pub mod sheet;
 pub mod symbol;
 mod symbols_gen;
+pub mod tags;
 
+pub use command::Command;
+pub use editor::{Editor, Envelope, Issue};
 pub use error::PnidError;
 pub use model::{Item, LineSpec, PnidDocument, Port, TitleBlock};
 pub use projection::DrawingView;

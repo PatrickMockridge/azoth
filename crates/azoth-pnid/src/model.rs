@@ -366,7 +366,7 @@ impl PnidDocument {
         y: f64,
         tag: Option<&str>,
         rotation: f64,
-    ) -> Result<&Item, crate::error::PnidError> {
+    ) -> Result<&mut Item, crate::error::PnidError> {
         let spec =
             symbol::get(dexpi_class).ok_or_else(|| crate::error::PnidError::UnknownSymbol {
                 key: dexpi_class.to_string(),
@@ -416,7 +416,7 @@ impl PnidDocument {
             persistent_context: None,
             chambers: BTreeMap::new(),
         });
-        Ok(self.items.last().expect("just pushed"))
+        Ok(self.items.last_mut().expect("just pushed"))
     }
 
     /// Rebuild the id counters from the ids on the sheet.

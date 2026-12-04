@@ -18,6 +18,26 @@ pub enum PnidError {
     UnknownTitleField { field: String },
     #[error("the drawing number cannot be empty")]
     EmptyDrawingNumber,
+    #[error("tag `{tag}` is already on the sheet")]
+    DuplicateTag { tag: String },
+    #[error("the sheet has no `{id}`")]
+    NoSuchItem { id: String },
+    #[error("the sheet has no pipe `{id}`")]
+    NoSuchPipe { id: String },
+    #[error("`{id}` is not a piece of equipment, so it has no nozzles")]
+    NotEquipment { id: String },
+    #[error("`{item}` has no nozzle `{port}`")]
+    NoSuchPort { item: String, port: String },
+    #[error("`{item}` already has a nozzle `{port}`")]
+    PortExists { item: String, port: String },
+    #[error("`{item}.{port}` is piped; disconnect it before removing the nozzle")]
+    PipedPort { item: String, port: String },
+    #[error("the batch row names an unknown kind `{kind}`")]
+    UnknownBatchKind { kind: String },
+    #[error("`{id}` cannot be rotated")]
+    NotRotatable { id: String },
+    #[error("reading the command: {0}")]
+    Json(#[from] serde_json::Error),
     #[error("reading the document: {0}")]
     TomlRead(#[from] toml::de::Error),
     #[error("writing the document: {0}")]
