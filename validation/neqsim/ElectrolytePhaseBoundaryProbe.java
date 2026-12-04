@@ -9,13 +9,13 @@ import neqsim.thermodynamicoperations.flashops.saturationops.ElectrolytePhaseBou
 
 /**
  * Probes ElectrolytePhaseBoundaryFlash and ElectrolytePhaseBoundaryResult at
- * neqsim-0e34f48.jar: both dispatcher specifications, the retained state, determinism,
+ * neqsim-588eeac.jar: both dispatcher specifications, the retained state, determinism,
  * the upstream acceptance gates, the refused brackets and the two routes the port does
  * not carry (the electrolyte-CPA fluid and the reactive Pitzer fluid).
  *
  * <pre>
- * javac -proc:none -cp neqsim-0e34f48.jar ElectrolytePhaseBoundaryProbe.java
- * java -cp .:neqsim-0e34f48.jar ElectrolytePhaseBoundaryProbe &gt; captures/electrolyte_phase_boundary_probe.tsv
+ * javac -proc:none -cp neqsim-588eeac.jar ElectrolytePhaseBoundaryProbe.java
+ * java -cp .:neqsim-588eeac.jar ElectrolytePhaseBoundaryProbe &gt; captures/electrolyte_phase_boundary_probe.tsv
  * </pre>
  */
 public final class ElectrolytePhaseBoundaryProbe {

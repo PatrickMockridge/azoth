@@ -14,8 +14,8 @@ import neqsim.thermodynamicoperations.ThermodynamicOperations;
  * and after that call, then the flash.
  *
  * <pre>
- * javac -proc:none -cp neqsim-f0c7436.jar UmrPruProbe.java
- * java -cp .:neqsim-f0c7436.jar UmrPruProbe [T_K P_bara name z ...]
+ * javac -proc:none -cp neqsim-588eeac.jar UmrPruProbe.java
+ * java -cp .:neqsim-588eeac.jar UmrPruProbe [T_K P_bara name z ...]
  * </pre>
  */
 public final class UmrPruProbe {

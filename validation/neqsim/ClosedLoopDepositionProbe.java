@@ -9,8 +9,8 @@
 // line, a brine that deposits nothing, an inhibited line, a tolerance wider than the step, and
 // a Peng-Robinson fluid.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ClosedLoopDepositionProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ClosedLoopDepositionProbe > captures/closed_loop_deposition_probe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ClosedLoopDepositionProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar ClosedLoopDepositionProbe > captures/closed_loop_deposition_probe.tsv
 
 import java.util.List;
 import neqsim.process.chemistry.scale.ClosedLoopDepositionSolver;

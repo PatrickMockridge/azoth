@@ -107,8 +107,15 @@ def _whole(index: int, field: str, value: float) -> float:
 
 
 def _correlation_answer(
-    index: int, row: dict[str, Any], material_factor: float, ratio: float
+    index: int,
+    row: dict[str, Any],
+    material_factor: float,
+    current_cepci: float,
+    reference_cepci: float,
 ) -> float:
+    turton_ratio = current_cepci / _costing.CEPCI_TURTON_2001
+    reference_ratio = current_cepci / reference_cepci
+    seider_ratio = current_cepci / _costing.CEPCI_SEIDER_2013
     correlation = str(_require(index, row, "correlation", "correlation"))
     if correlation not in _CORRELATIONS:
         raise InvalidInputError(
@@ -123,19 +130,19 @@ def _correlation_answer(
         )
 
     if correlation == "vertical_vessel_by_volume":
-        return float(_costing.vertical_vessel_by_volume(capacity(), ratio))
+        return float(_costing.vertical_vessel_by_volume(capacity(), turton_ratio))
     if correlation == "horizontal_vessel_by_volume":
-        return float(_costing.horizontal_vessel_by_volume(capacity(), ratio))
+        return float(_costing.horizontal_vessel_by_volume(capacity(), turton_ratio))
     if correlation == "vertical_vessel_by_weight":
-        return float(_costing.vertical_vessel_by_weight(capacity(), ratio))
+        return float(_costing.vertical_vessel_by_weight(capacity(), turton_ratio))
     if correlation == "horizontal_vessel_by_weight":
-        return float(_costing.horizontal_vessel_by_weight(capacity(), ratio))
+        return float(_costing.horizontal_vessel_by_weight(capacity(), turton_ratio))
     if correlation == "shell_tube":
-        return float(_costing.shell_tube_heat_exchanger(capacity(), ratio))
+        return float(_costing.shell_tube_heat_exchanger(capacity(), turton_ratio))
     if correlation == "plate":
-        return float(_costing.plate_heat_exchanger(capacity(), ratio))
+        return float(_costing.plate_heat_exchanger(capacity(), reference_ratio))
     if correlation == "air_cooler":
-        return float(_costing.air_cooler(capacity(), ratio))
+        return float(_costing.air_cooler(capacity(), turton_ratio))
     if correlation in {"sieve_trays", "valve_trays", "bubble_cap_trays"}:
         diameter = _finite(
             f"queries[{index}].diameter", float(_require(index, row, "diameter", "correlation"))
@@ -144,18 +151,22 @@ def _correlation_answer(
             index, "tray_count", float(_require(index, row, "tray_count", "correlation"))
         )
         if correlation == "valve_trays":
-            return float(_costing.valve_trays(diameter, count, ratio))
+            return float(_costing.valve_trays(diameter, count, seider_ratio))
         if correlation == "bubble_cap_trays":
-            return float(_costing.bubble_cap_trays(diameter, count, ratio))
-        return float(_costing.sieve_trays(diameter, count, ratio))
+            return float(_costing.bubble_cap_trays(diameter, count, seider_ratio))
+        return float(_costing.sieve_trays(diameter, count, seider_ratio))
     if correlation == "packing":
-        return float(_costing.packing(capacity(), str(row.get("packing_type") or "plastic"), ratio))
+        return float(
+            _costing.packing(
+                capacity(), str(row.get("packing_type") or "plastic"), reference_ratio
+            )
+        )
     if correlation == "centrifugal_pump":
-        return float(_costing.centrifugal_pump(capacity(), ratio))
+        return float(_costing.centrifugal_pump(capacity(), turton_ratio))
     if correlation == "centrifugal_compressor":
-        return float(_costing.centrifugal_compressor(capacity(), ratio))
+        return float(_costing.centrifugal_compressor(capacity(), turton_ratio))
     if correlation == "reciprocating_compressor":
-        return float(_costing.reciprocating_compressor(capacity(), ratio))
+        return float(_costing.reciprocating_compressor(capacity(), turton_ratio))
     if correlation == "piping":
         diameter = _finite(
             f"queries[{index}].diameter", float(_require(index, row, "diameter", "correlation"))
@@ -170,12 +181,16 @@ def _correlation_answer(
                 f"queries[{index}].piping_schedule",
                 f"{schedule!r} is not one of the piping schedules",
             )
-        return float(_costing.piping_cost(diameter, length, int(schedule), material_factor, ratio))
+        return float(
+            _costing.piping_cost(
+                diameter, length, int(schedule), material_factor, reference_ratio
+            )
+        )
     if correlation == "control_valve":
         cv = _finite(
             f"queries[{index}].valve_cv", float(_require(index, row, "valve_cv", "correlation"))
         )
-        return float(_costing.control_valve(cv, material_factor, ratio))
+        return float(_costing.control_valve(cv, material_factor, reference_ratio))
     raise InvalidInputError(
         f"queries[{index}].correlation",
         "the correlation is not one this kernel dispatches",
@@ -229,7 +244,7 @@ def cost_estimation(queries: list[dict[str, Any]]) -> CostEstimationResult:
             )
         current_cepci = _finite(
             f"queries[{index}].current_cepci",
-            840.0 if row.get("current_cepci") is None else float(row["current_cepci"]),
+            810.0 if row.get("current_cepci") is None else float(row["current_cepci"]),
         )
         reference_cepci = _finite(
             f"queries[{index}].reference_cepci",
@@ -238,6 +253,7 @@ def cost_estimation(queries: list[dict[str, Any]]) -> CostEstimationResult:
         if current_cepci <= 0.0 or reference_cepci <= 0.0:
             raise InvalidInputError(f"queries[{index}].current_cepci", "a cost index is positive")
         ratio = current_cepci / reference_cepci
+        turton_ratio = current_cepci / _costing.CEPCI_TURTON_2001
 
         if row.get("material_factor") is not None:
             material_factor = _finite(
@@ -313,7 +329,9 @@ def cost_estimation(queries: list[dict[str, Any]]) -> CostEstimationResult:
         cost_in_usd = 0.0
 
         if calculation == "correlation":
-            pec = _correlation_answer(index, row, material_factor, ratio)
+            pec = _correlation_answer(
+                index, row, material_factor, current_cepci, reference_cepci
+            )
         elif calculation == "module_stack":
             purchased = _finite(
                 f"queries[{index}].purchased_cost",
@@ -412,7 +430,7 @@ def cost_estimation(queries: list[dict[str, Any]]) -> CostEstimationResult:
                         internals,
                         material,
                         material_factor,
-                        ratio,
+                        turton_ratio,
                     )
                 )
             )

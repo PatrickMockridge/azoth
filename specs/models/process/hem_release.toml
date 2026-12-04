@@ -28,7 +28,7 @@ edition = "Its `calculate`: the log-spaced pressure scan, the fixed-entropy samp
 [source.neqsim]
 class = "HomogeneousEquilibriumReleaseModel"
 members = ["HomogeneousEquilibriumReleaseModel.calculate"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "log_pressure_scan_golden_section"

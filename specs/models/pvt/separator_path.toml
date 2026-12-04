@@ -10,7 +10,7 @@ assumptions = [
     "**the multiphase flag is the feed's own phase-check setting**, which the class reads from the system rather than taking as a stage parameter.\n",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtSeparatorPath.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtSeparatorPath.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_separator_path.tsv` - the class test's one-stage stock tank, two-stage offgas condensation, three-phase water and gas-only states.",
 ]
 [source]
@@ -20,7 +20,7 @@ edition = "The staged flash, the offgas flashed at the final basis, the oil and 
 [source.neqsim]
 class = "PvtSeparatorPath"
 members = ["PvtSeparatorPath"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

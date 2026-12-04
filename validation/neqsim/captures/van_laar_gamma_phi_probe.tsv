@@ -23,10 +23,10 @@ expected_bubble_pressure_bar=0.003719689312464856
   expected_gas_x[0]=0.997565836699864
   expected_gas_x[1]=0.0024341633001359816
   expected_gas_x[2]=1.1019790913150758E-16
-bubble_pressure_bar=0.0037199513645927475
-  gas_x[water]=0.9975656820841855
-  gas_x[nitric acid]=0.0024343177102595977
-  gas_x[sulfuric acid]=1.1022953407186811E-16
+bubble_pressure_bar=0.0037199513643632826
+  gas_x[water]=0.9975656822893009
+  gas_x[nitric acid]=0.002434317710760101
+  gas_x[sulfuric acid]=1.102295340945269E-16
 pure_water_pressure_bar=0.006103592249571753
-dew_pressure_bar=0.006104296340287941
+dew_pressure_bar=0.006104296340541777
 

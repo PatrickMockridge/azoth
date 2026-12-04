@@ -12,7 +12,7 @@ assumptions = [
     "**the two-phase flash's boundary differs from NeqSim's `TPflash` by about `5e-6` relative**, measured; the saturation-dependent fields are held at `1e-4`, the per-point fields at `1e-6`.",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/ConstantMassExpansion.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/ConstantMassExpansion.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_constant_mass_expansion.tsv` - two seven-point CCEs and a single-phase schedule.",
     "NeqSim #5209 - the class takes the whole-cell corrected saturation volume at the single-phase side of the bracket (fixed by the pin).",
     "NeqSim #5195 (closed) - the relative volume, gas Z and Bg use the Peneloux-corrected volumes (fixed by the pin).",
@@ -24,7 +24,7 @@ edition = "The upward saturation scan, the per-pressure relative volume, density
 [source.neqsim]
 class = "ConstantMassExpansion"
 members = ["ConstantMassExpansion"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

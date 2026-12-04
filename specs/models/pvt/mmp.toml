@@ -12,7 +12,7 @@ assumptions = [
     "**inputs are SI**; a gas sharing no component with the oil is refused, which the class does not do.",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/MMPCalculator.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/MMPCalculator.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_mmp.tsv` - a three-point immiscible slim tube, its rising-bubble twin, the key tie line, a ten-point grid and a wide slim tube that reaches the threshold.",
     "NeqSim #4566 - the rising-bubble delegation, the single-proportion first-contact test and the silent omission of an injection component the oil does not carry.",
 ]
@@ -23,7 +23,7 @@ edition = "The slim-tube recovery curve and its MMP interpolation, the key tie l
 [source.neqsim]
 class = "MMPCalculator"
 members = ["MMPCalculator"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.oil_components]

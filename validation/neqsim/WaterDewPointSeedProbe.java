@@ -2,8 +2,8 @@ package neqsim.thermodynamicoperations.flashops;
 
 // Which construct puts an aqueous phase into NeqSim's multiphase flash, attributed.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar -d . WaterDewPointSeedProbe.java
-//     java -cp .:neqsim-b40bb11.jar neqsim.thermodynamicoperations.flashops.WaterDewPointSeedProbe \
+//     javac -proc:none -cp neqsim-588eeac.jar -d . WaterDewPointSeedProbe.java
+//     java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.flashops.WaterDewPointSeedProbe \
 //       > captures/water_dew_point_seed_probe.tsv
 //
 // # Why this probe declares NeqSim's own package

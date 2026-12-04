@@ -7,8 +7,8 @@
 // its own tiny Gaussian solve, so the capture says whether that vertex is the *only* optimum.
 // A degenerate face has more than one, and no fraction may be pinned on it.
 //
-//   javac -proc:none -cp /path/to/neqsim-b40bb11.jar RefineryLinearBlendProbe.java
-//   java -cp .:/path/to/neqsim-b40bb11.jar RefineryLinearBlendProbe > captures/refinery_linear_blend_probe.tsv
+//   javac -proc:none -cp /path/to/neqsim-588eeac.jar RefineryLinearBlendProbe.java
+//   java -cp .:/path/to/neqsim-588eeac.jar RefineryLinearBlendProbe > captures/refinery_linear_blend_probe.tsv
 
 import java.util.ArrayList;
 import java.util.List;

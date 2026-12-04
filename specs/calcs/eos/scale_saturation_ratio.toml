@@ -18,7 +18,7 @@ edition = "One row of its `compsalt` walk, which is the whole of what the operat
 [source.neqsim]
 class = "CheckScalePotential"
 members = ["CheckScalePotential.compsalt"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.salt]

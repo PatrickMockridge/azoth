@@ -464,7 +464,7 @@ pub fn equipment_cost_estimate(
         }
         let cepci = finite(
             format!("equipment[{index}].cepci"),
-            row.cepci.unwrap_or(840.0),
+            row.cepci.unwrap_or(810.0),
         )?;
         if cepci <= 0.0 {
             return Err(AzothError::invalid_input(
@@ -561,6 +561,7 @@ pub fn equipment_cost_estimate(
                     inner_diameter_m: diameter.unwrap_or(0.0),
                     tangent_length_m: length.unwrap_or(0.0),
                     vessel_volume_m3: volume,
+                    shell_weight_kg: mass(row.shell_weight),
                 })
             }
             "column" => {
@@ -759,6 +760,10 @@ pub fn equipment_cost_estimate(
                         .seal_type
                         .clone()
                         .unwrap_or_else(|| "single-mechanical".to_string()),
+                    number_of_stages: match row.number_of_stages {
+                        Some(value) => whole(index, "number_of_stages", value)?,
+                        None => 1.0,
+                    },
                 })
             }
             "expander" => {

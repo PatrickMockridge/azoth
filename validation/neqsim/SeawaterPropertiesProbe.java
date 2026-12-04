@@ -1,7 +1,7 @@
 // The IAPWS-08 saline Gibbs surface `SeawaterProperties` evaluates on top of IF97.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar SeawaterPropertiesProbe.java
-//     java -cp .:neqsim-b40bb11.jar SeawaterPropertiesProbe > captures/seawater_properties_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar SeawaterPropertiesProbe.java
+//     java -cp .:neqsim-588eeac.jar SeawaterPropertiesProbe > captures/seawater_properties_probe.tsv
 //
 // Units are the class's own: temperature K, pressure bara, salinity g/kg solution.
 // Every derivative with temperatureOrder + pressureOrder <= 2 is printed, because the

@@ -65,7 +65,7 @@ fn factor_tables_are_the_classes() {
     assert_eq!(exchange_rate("XXX"), None);
 
     assert_eq!(cepci_for_year(2019), Some(607.5));
-    assert_eq!(cepci_for_year(2025), Some(840.0));
+    assert_eq!(cepci_for_year(2025), Some(810.0));
     assert_eq!(cepci_for_year(2018), None);
     assert_eq!(cepci_ratio(CEPCI_2019), 1.0);
 }
@@ -244,6 +244,7 @@ fn a_zero_capacity_answers_zero_and_a_well_is_all_in() {
         inner_diameter_m: 0.0,
         tangent_length_m: 0.0,
         vessel_volume_m3: None,
+        shell_weight_kg: 0.0,
     });
     let result = evaluate(&separator, &common("Carbon Steel", true));
     assert_eq!(result.stack.purchased_equipment_cost, 0.0);

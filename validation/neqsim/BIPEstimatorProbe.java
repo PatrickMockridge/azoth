@@ -1,7 +1,7 @@
 // NeqSim's `BIPEstimator`, so azoth's three BIP estimates have an oracle this repo re-runs.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar BIPEstimatorProbe.java
-//     java -cp .:neqsim-b40bb11.jar BIPEstimatorProbe > captures/bip_estimator_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar BIPEstimatorProbe.java
+//     java -cp .:neqsim-588eeac.jar BIPEstimatorProbe > captures/bip_estimator_probe.tsv
 //
 // The upstream `BIPEstimatorTest` gives exact expectations only for the mercury C10 pair and
 // for the two equality branches (same component, and the Katz/Chueh fallback); the general

@@ -1,13 +1,9 @@
 model = "eos.multi_mineral_scale_equilibrium"
-
-# Every row is the capture's, converted to SI: mol/L to mol/m3 by 1e3, mg/L to kg/m3 by 1e-3,
-# grams to kg by 1e-3. The iteration counts and the two residual certificates are not pinned:
-# they report where each loop stopped, and the model's own crate tests bound them.
-
 [[cases]]
 id = "sulphate_limited_davies"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `sulphate_limited_davies` row: calcium 1000, barium 1000 and strontium 3000 mg/L against 1500 mg/L sulphate at 70 C and 100 bara, manual pH 0, Davies coefficients. Barite takes the sulphate it can and celestite and anhydrite stay under saturation; calcite is registered at SI -6.98 and precipitates nothing.\n"
+
 [cases.inputs]
 calcium = 1.0
 barium = 1.0
@@ -19,34 +15,37 @@ bicarbonate = 0.2
 sulphate = 1.5
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "davies"
-[cases.expected]
-total_mass = 1.6994196722154927
-divalent_activity_coefficient = 0.5977037496634197
-maximum_ion_balance_residual = 1.734723475976807e-15
-residual_calcium = 18.42164244793327
-residual_barium = 4.304009826848216e-4
-residual_strontium = 34.238758274366586
-residual_ferrous = 0.0
-residual_sulphate = 2.109334143737786
-residual_carbonate = 2.658084434176394e-11
-activity_coefficients = [{ ion = "divalent", activity_coefficient = 0.5977037496634197 }]
-minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.876927696794577, final_saturation_index = 8.355304428255001e-10, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 7.281458812354825, precipitated_mass = 1.6994196722154927, total_precipitated_mass = 1.6994196722154926e-3, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = 0.6239941092936203, final_saturation_index = -0.024562773607350038, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.5172688634939727, final_saturation_index = -0.13128801940699758, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaCO3", common_name = "calcite", initial_saturation_index = -6.977584279583682, final_saturation_index = -6.977584279583682, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-]
 
+[cases.expected]
+total_mass = 2.081088681605589
+divalent_activity_coefficient = 0.5977037496634197
+maximum_ion_balance_residual = 7.979727989493313e-14
+residual_calcium = 18.42164244793327
+residual_barium = 0.0648283591660565
+residual_strontium = 32.07903022095578
+residual_ferrous = 0.0
+residual_sulphate = 0.014004048510275712
+residual_carbonate = 2.658084434176394e-11
+activity_coefficients = [
+  { ion = "divalent", activity_coefficient = 0.5977037496634197 },
+]
+minerals = [
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.876927696794577, final_saturation_index = 3.552158082551758e-11, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 7.217060854171463, precipitated_mass = 1.684389832755078, total_precipitated_mass = 0.0016843898327550777, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 2.8547454342052094, final_saturation_index = -1.6578766021673878e-11, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 2.159728053410883, precipitated_mass = 0.39669884885051104, total_precipitated_mass = 0.000396698848850511, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.5172688634939727, final_saturation_index = -2.309179795533081, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "CaCO3", common_name = "calcite", initial_saturation_index = -6.977584279583682, final_saturation_index = -6.977584279583682, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+]
 [[cases]]
 id = "sulphate_limited_bdot"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `sulphate_limited_bdot` row: the same water under the B-dot model, where the divalent coefficient falls from 0.5977 to 0.1435 and barite takes slightly less.\n"
+
 [cases.inputs]
 calcium = 1.0
 barium = 1.0
@@ -58,33 +57,36 @@ bicarbonate = 0.2
 sulphate = 1.5
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "bdot"
+
 [cases.expected]
-total_mass = 1.6977826379846324
+total_mass = 2.0393117580608915
 divalent_activity_coefficient = 0.14347698831781966
 residual_calcium = 18.42164244793327
-residual_barium = 0.0074445585338233635
-residual_strontium = 34.238758274366586
+residual_barium = 0.0652868225100175
+residual_strontium = 32.30589173437497
 residual_ferrous = 0.0
-residual_sulphate = 2.1163483012889253
+residual_sulphate = 0.2413240252734808
 residual_carbonate = 2.658084434176394e-11
-activity_coefficients = [{ ion = "divalent", activity_coefficient = 0.14347698831781966 }]
-minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 3.6375202399726745, final_saturation_index = 4.841367472462266e-11, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 7.274444654803687, precipitated_mass = 1.6977826379846324, total_precipitated_mass = 1.6977826379846324e-3, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = -0.615413347528282, final_saturation_index = -1.2625284691246774, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -0.7221385933279296, final_saturation_index = -1.369253714924325, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaCO3", common_name = "calcite", initial_saturation_index = -8.216991736405584, final_saturation_index = -8.216991736405584, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+activity_coefficients = [
+  { ion = "divalent", activity_coefficient = 0.14347698831781966 },
 ]
-
+minerals = [
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 3.6375202399726745, final_saturation_index = 7.883955635481494e-12, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 7.2166023908274886, precipitated_mass = 1.6842828319952277, total_precipitated_mass = 0.0016842828319952275, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 1.615337977383307, final_saturation_index = -1.339547283791237e-12, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 1.9328665399916383, precipitated_mass = 0.35502892606566416, total_precipitated_mass = 0.00035502892606566417, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -0.7221385933279296, final_saturation_index = -2.3122402981379993, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "CaCO3", common_name = "calcite", initial_saturation_index = -8.216991736405584, final_saturation_index = -8.216991736405584, activity_coefficient_product = 0.020585646176751758, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+]
 [[cases]]
 id = "sulphate_limited_pitzer"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `sulphate_limited_pitzer` row: the binary Pitzer model over the same water, where each mineral's product is its own pair of ion coefficients rather than one divalent square, so barite 0.00893, celestite 0.01039, anhydrite 0.01021 and calcite 0.01342 differ.\n"
+
 [cases.inputs]
 calcium = 1.0
 barium = 1.0
@@ -96,43 +98,44 @@ bicarbonate = 0.2
 sulphate = 1.5
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "pitzer_binary"
+
 [cases.expected]
-total_mass = 1.6955336415358588
+total_mass = 1.9958480066867765
 divalent_activity_coefficient = 0.1644721754836052
 residual_calcium = 18.42164244793327
-residual_barium = 0.017080774518967346
-residual_strontium = 34.238758274366586
+residual_barium = 0.07646107030440503
+residual_strontium = 32.528320924713476
 residual_ferrous = 0.0
-residual_sulphate = 2.125984517274069
+residual_sulphate = 0.4749274634064099
 residual_carbonate = 2.658084434176394e-11
 activity_coefficients = [
-    { ion = "Na+", activity_coefficient = 0.64887119535163 },
-    { ion = "Cl-", activity_coefficient = 0.64887119535163 },
-    { ion = "Ca++", activity_coefficient = 0.1644721754836052 },
-    { ion = "Ba++", activity_coefficient = 0.14380790128425686 },
-    { ion = "Sr++", activity_coefficient = 0.1672698534391079 },
-    { ion = "Fe++", activity_coefficient = 0.14969412867150467 },
-    { ion = "SO4--", activity_coefficient = 0.062106948478332785 },
-    { ion = "CO3--", activity_coefficient = 0.08160928637096317 },
-    { ion = "HCO3-", activity_coefficient = 0.38059557316418474 },
+  { ion = "Na+", activity_coefficient = 0.64887119535163 },
+  { ion = "Cl-", activity_coefficient = 0.64887119535163 },
+  { ion = "Ca++", activity_coefficient = 0.1644721754836052 },
+  { ion = "Ba++", activity_coefficient = 0.14380790128425686 },
+  { ion = "Sr++", activity_coefficient = 0.1672698534391079 },
+  { ion = "Fe++", activity_coefficient = 0.14969412867150467 },
+  { ion = "SO4--", activity_coefficient = 0.062106948478332785 },
+  { ion = "CO3--", activity_coefficient = 0.08160928637096317 },
+  { ion = "HCO3-", activity_coefficient = 0.38059557316418474 },
 ]
 minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 3.274878675779998, final_saturation_index = 2.1168916545261838e-11, activity_coefficient_product = 0.008931469915838508, precipitated_amount = 7.26480843881854, precipitated_mass = 1.6955336415358588, total_precipitated_mass = 1.6955336415358588e-3, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = -0.9124199836271142, final_saturation_index = -1.5575621517542084, activity_coefficient_product = 0.01038862016952095, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -1.0264704689060817, final_saturation_index = -1.6716126370331759, activity_coefficient_product = 0.010214864928879578, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaCO3", common_name = "calcite", initial_saturation_index = -8.40272422321372, final_saturation_index = -8.40272422321372, activity_coefficient_product = 0.013422456869096844, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 3.2748786757799975, final_saturation_index = 4.858956805694866e-12, activity_coefficient_product = 0.008931469915838508, precipitated_amount = 7.205428143033101, precipitated_mass = 1.6816748743024956, total_precipitated_mass = 0.0016816748743024954, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 1.3183313412844748, final_saturation_index = -8.009703937198989e-13, activity_coefficient_product = 0.01038862016952095, precipitated_amount = 1.710437349653097, precipitated_mass = 0.31417313238428085, total_precipitated_mass = 0.00031417313238428084, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -1.0264704689060817, final_saturation_index = -2.322545450382305, activity_coefficient_product = 0.010214864928879578, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "CaCO3", common_name = "calcite", initial_saturation_index = -8.40272422321372, final_saturation_index = -8.40272422321372, activity_coefficient_product = 0.013422456869096844, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
 ]
-
 [[cases]]
 id = "high_salinity_davies_precipitates_nothing"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `high_salinity_davies` row: a 200 g/L brine at 90 C and 200 bara where the Davies coefficient is 75.97, every mineral is under saturation, and no step is taken. **Calcite has no row**: the free carbonate is 4.9e-23 mol/L, below the class's 1e-18 registration floor.\n"
+
 [cases.inputs]
 calcium = 15.0
 barium = 0.4
@@ -144,32 +147,35 @@ bicarbonate = 0.2
 sulphate = 0.6
 total_dissolved_solids = 200.0
 temperature = 363.15
-pressure = 2.0e7
-co2_partial_pressure = 1.0e5
+pressure = 20000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "davies"
+
 [cases.expected]
 total_mass = 0.0
 divalent_activity_coefficient = 75.96683436247041
-residual_calcium = 32.535825723316154
+residual_calcium = 32.53582572331615
 residual_barium = 2.912755685335003
-residual_strontium = 9.13033553983109
+residual_strontium = 9.130335539831089
 residual_ferrous = 0.0
-residual_sulphate = 1.8175788587455416e-8
-residual_carbonate = 4.8611986416753326e-20
-activity_coefficients = [{ ion = "divalent", activity_coefficient = 75.96683436247041 }]
-minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = -0.125960782995881, final_saturation_index = -0.125960782995881, activity_coefficient_product = 5770.959923055015, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = -5.247258657156502, final_saturation_index = -5.247258657156502, activity_coefficient_product = 5770.959923055015, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -3.485167640834143, final_saturation_index = -3.485167640834143, activity_coefficient_product = 5770.959923055015, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+residual_sulphate = 1.8175788587455414e-08
+residual_carbonate = 4.8611986416753325e-20
+activity_coefficients = [
+  { ion = "divalent", activity_coefficient = 75.96683436247041 },
 ]
-
+minerals = [
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = -0.125960782995881, final_saturation_index = -0.125960782995881, activity_coefficient_product = 5770.959923055015, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = -2.1239804156287168, final_saturation_index = -2.1239804156287168, activity_coefficient_product = 5770.959923055015, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -3.485167640834143, final_saturation_index = -3.485167640834143, activity_coefficient_product = 5770.959923055015, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+]
 [[cases]]
 id = "co_precipitation_davies"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `co_precipitation` row: barite, celestite and anhydrite drawing on one sulphate pool, with celestite taking 21.79 mol/m3 of it. The assemblage is the class's order and calcite is registered but precipitates nothing.\n"
+
 [cases.inputs]
 calcium = 0.5
 barium = 0.1
@@ -181,33 +187,36 @@ bicarbonate = 0.1
 sulphate = 4.0
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "davies"
-[cases.expected]
-total_mass = 4.292748019675318
-divalent_activity_coefficient = 0.5977037496634197
-residual_calcium = 4.638328974134712
-residual_barium = 8.009740328147105e-5
-residual_strontium = 6.742577689492408
-residual_ferrous = 0.0
-residual_sulphate = 11.334443525572637
-residual_carbonate = 3.533943757312137e-11
-activity_coefficients = [{ ion = "divalent", activity_coefficient = 0.5977037496634197 }]
-minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.445020684845298, final_saturation_index = 3.5926079406150245e-9, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.7281088239304693, precipitated_mass = 0.16993331841713223, total_precipitated_mass = 1.6993331841713222e-4, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = 1.112905851296717, final_saturation_index = -9.575771742875196e-14, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 21.789720872479743, precipitated_mass = 4.00233592985708, total_precipitated_mass = 4.00233592985708e-3, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.562231451720118, final_saturation_index = 8.688590473644248e-14, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.8849623284935045, precipitated_mass = 0.12047877140110569, total_precipitated_mass = 1.2047877140110569e-4, limiting_ion_exhausted = false },
-    { name = "CaCO3", common_name = "calcite", initial_saturation_index = -7.377023818186227, final_saturation_index = -7.452860219247141, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-]
 
+[cases.expected]
+total_mass = 5.395879501312822
+divalent_activity_coefficient = 0.5977037496634197
+residual_calcium = 5.523291302628216
+residual_barium = 0.00016335041601821514
+residual_strontium = 0.08083071943986603
+residual_ferrous = 0.0
+residual_sulphate = 5.557742137026329
+residual_carbonate = 3.533943757312137e-11
+activity_coefficients = [
+  { ion = "divalent", activity_coefficient = 0.5977037496634197 },
+]
+minerals = [
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.445020684845298, final_saturation_index = 1.7587045569571336e-09, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.7280255709177326, precipitated_mass = 0.1699138879964896, total_precipitated_mass = 0.0001699138879964896, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 3.343657176208306, final_saturation_index = 2.979579006146125e-12, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 28.451467842532296, precipitated_mass = 5.225965613316332, total_precipitated_mass = 0.005225965613316333, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.562231451720118, final_saturation_index = -0.23366540894161042, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "CaCO3", common_name = "calcite", initial_saturation_index = -7.377023818186227, final_saturation_index = -7.377023818186227, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+]
 [[cases]]
 id = "single_mineral_barite_pure_water"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `single_mineral_barite_pure_water` row: 1000 mg/L barium and 700 mg/L sulphate in 20 mg/L TDS water at 25 C, pH 7. Only barite is registered, and its SI falls from 5.61 to zero.\n"
+
 [cases.inputs]
 calcium = 0.0
 barium = 1.0
@@ -219,30 +228,33 @@ bicarbonate = 0.0
 sulphate = 0.7
 total_dissolved_solids = 0.02
 temperature = 298.15
-pressure = 1.013e5
+pressure = 101300.0
 co2_partial_pressure = 0.0
 ph = 7.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "davies"
+
 [cases.expected]
-total_mass = 1.6973864119588732
+total_mass = 1.6973864119588733
 divalent_activity_coefficient = 0.9028713356445365
 residual_calcium = 0.0
-residual_barium = 9.142257774402902e-3
+residual_barium = 0.009142257774402902
 residual_strontium = 0.0
 residual_ferrous = 0.0
 residual_sulphate = 0.014365265965106606
 residual_carbonate = 0.0
-activity_coefficients = [{ ion = "divalent", activity_coefficient = 0.9028713356445365 }]
-minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 5.606432391478347, final_saturation_index = 6.427348640123371e-11, activity_coefficient_product = 0.8151766487285492, precipitated_amount = 7.272746955563105, precipitated_mass = 1.6973864119588732, total_precipitated_mass = 1.697386411958873e-3, limiting_ion_exhausted = false },
+activity_coefficients = [
+  { ion = "divalent", activity_coefficient = 0.9028713356445365 },
 ]
-
+minerals = [
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 5.606432391478347, final_saturation_index = 6.427348640123371e-11, activity_coefficient_product = 0.8151766487285492, precipitated_amount = 7.272746955563106, precipitated_mass = 1.6973864119588733, total_precipitated_mass = 0.001697386411958873, limiting_ion_exhausted = false },
+]
 [[cases]]
 id = "no_minerals"
-tolerance = 1.0e-12
+tolerance = 1e-12
 source = "The capture's `no_minerals` row: a water with no scale-forming ion at all. The assemblage is empty and every residual is zero.\n"
+
 [cases.inputs]
 calcium = 0.0
 barium = 0.0
@@ -252,14 +264,15 @@ magnesium = 0.0
 sodium = 0.0
 bicarbonate = 0.0
 sulphate = 0.0
-total_dissolved_solids = 1.0e-3
+total_dissolved_solids = 0.001
 temperature = 298.15
-pressure = 1.013e5
-co2_partial_pressure = 1.0e5
+pressure = 101300.0
+co2_partial_pressure = 100000.0
 ph = 7.0
 auto_ph = false
 second_order_pressure_correction = false
 activity_model = "davies"
+
 [cases.expected]
 total_mass = 0.0
 divalent_activity_coefficient = 0.976903933457206
@@ -270,12 +283,14 @@ residual_ferrous = 0.0
 residual_sulphate = 0.0
 residual_carbonate = 0.0
 maximum_ion_balance_residual = 0.0
-activity_coefficients = [{ ion = "divalent", activity_coefficient = 0.976903933457206 }]
-
+activity_coefficients = [
+  { ion = "divalent", activity_coefficient = 0.976903933457206 },
+]
 [[cases]]
 id = "iteration_limit_one_step"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `iteration_limit_one_step` row: the sulphate-limited water with auto pH on, a cap of one step and a 1e-30 mol/L threshold. The loop stops at the cap with a 4.36 violation, and the answer is that one step - barite at 849.71 mg/L rather than 1699.42.\n"
+
 [cases.inputs]
 calcium = 1.0
 barium = 1.0
@@ -287,33 +302,34 @@ bicarbonate = 0.2
 sulphate = 1.5
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = true
 second_order_pressure_correction = false
 activity_model = "davies"
 max_iterations = 1
-convergence_threshold = 1.0e-27
-[cases.expected]
-total_mass = 0.8497098361078415
-divalent_activity_coefficient = 0.5977037496634197
-residual_calcium = 18.421642448111977
-residual_barium = 3.6411598071596878
-residual_strontium = 34.238758274366586
-residual_ferrous = 0.0
-residual_sulphate = 5.750063549878477
-residual_carbonate = 3.386049682281995e-56
-minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.876927696792897, final_saturation_index = 4.36289374866633, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 3.64072940617782, precipitated_mass = 0.8497098361078415, total_precipitated_mass = 8.497098361078416e-4, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = 0.623994109291941, final_saturation_index = 0.4109644883191465, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.5172688634965064, final_saturation_index = 0.30423924252371193, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-]
+convergence_threshold = 1e-27
 
+[cases.expected]
+total_mass = 0.8607912193829654
+divalent_activity_coefficient = 0.5977037496634197
+residual_calcium = 18.421642448111978
+residual_barium = 7.281889213337508
+residual_strontium = 29.55239492842274
+residual_ferrous = 0.0
+residual_sulphate = 4.704429610112452
+residual_carbonate = 3.3860496822819947e-56
+minerals = [
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.876927696792897, final_saturation_index = 4.576732406066938, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 2.85474543420353, final_saturation_index = 2.4906248195026977, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 4.686363345943844, precipitated_mass = 0.8607912193829654, total_precipitated_mass = 0.0008607912193829654, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.5172688634965064, final_saturation_index = 0.21707357277054734, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+]
 [[cases]]
 id = "water_volume_1000l"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `water_volume_1000l` row: the same auto-pH water over 1000 litres. Only the reported grams move - 1699.42 g rather than 1.70 g - and the per-litre mass is unchanged.\n"
+
 [cases.inputs]
 calcium = 1.0
 barium = 1.0
@@ -325,26 +341,27 @@ bicarbonate = 0.2
 sulphate = 1.5
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = true
 second_order_pressure_correction = false
 activity_model = "davies"
 water_volume = 1000.0
+
 [cases.expected]
-total_mass = 1.6994196722154904
+total_mass = 2.0810886815989185
 divalent_activity_coefficient = 0.5977037496634197
 minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.876927696792897, final_saturation_index = 8.354946662765598e-10, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 7.2814588123548156, precipitated_mass = 1.6994196722154904, total_precipitated_mass = 1.6994196722154904, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = 0.623994109291941, final_saturation_index = -0.024562773614825117, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.5172688634965064, final_saturation_index = -0.1312880194102597, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 4.876927696792897, final_saturation_index = 3.5502872872667976e-11, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 7.217060854171391, precipitated_mass = 1.684389832755061, total_precipitated_mass = 1.6843898327550613, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 2.85474543420353, final_saturation_index = -1.6599402629458907e-11, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 2.1597280533746583, precipitated_mass = 0.3966988488438573, total_precipitated_mass = 0.3966988488438574, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = 0.5172688634965064, final_saturation_index = -2.309179795529378, activity_coefficient_product = 0.35724977236171185, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
 ]
-
 [[cases]]
 id = "pitzer_explicit_strength_1p5"
-tolerance = 1.0e-09
+tolerance = 1e-09
 source = "The capture's `pitzer_explicit_i_1p5` row: the binary Pitzer over the auto-pH water with the strength stated as 1.5 mol/kg rather than taken from sodium or TDS.\n"
+
 [cases.inputs]
 calcium = 1.0
 barium = 1.0
@@ -356,35 +373,36 @@ bicarbonate = 0.2
 sulphate = 1.5
 total_dissolved_solids = 60.0
 temperature = 343.15
-pressure = 1.0e7
-co2_partial_pressure = 1.0e5
+pressure = 10000000.0
+co2_partial_pressure = 100000.0
 ph = 0.0
 auto_ph = true
 second_order_pressure_correction = false
 activity_model = "pitzer_binary"
 pitzer_ionic_strength_molal = 1.5
+
 [cases.expected]
-total_mass = 1.6929491918665149
+total_mass = 1.9442368285619491
 divalent_activity_coefficient = 0.15204348374063842
-residual_calcium = 18.421642448111977
-residual_barium = 0.028154298103285507
-residual_strontium = 34.238758274366586
+residual_calcium = 18.421642448111978
+residual_barium = 0.07968782712220837
+residual_strontium = 32.805205100187784
 residual_ferrous = 0.0
-residual_sulphate = 2.137058040822074
-residual_carbonate = 3.386049682281995e-56
+residual_sulphate = 0.7550383956622048
+residual_carbonate = 3.3860496822819947e-56
 activity_coefficients = [
-    { ion = "Na+", activity_coefficient = 0.6534446620528015 },
-    { ion = "Cl-", activity_coefficient = 0.6534446620528015 },
-    { ion = "Ca++", activity_coefficient = 0.15204348374063842 },
-    { ion = "Ba++", activity_coefficient = 0.1299257576739937 },
-    { ion = "Sr++", activity_coefficient = 0.15617110632619224 },
-    { ion = "Fe++", activity_coefficient = 0.13957170355406656 },
-    { ion = "SO4--", activity_coefficient = 0.04148912889838898 },
-    { ion = "CO3--", activity_coefficient = 0.058650170671863476 },
-    { ion = "HCO3-", activity_coefficient = 0.29880866977922205 },
+  { ion = "Na+", activity_coefficient = 0.6534446620528015 },
+  { ion = "Cl-", activity_coefficient = 0.6534446620528015 },
+  { ion = "Ca++", activity_coefficient = 0.15204348374063842 },
+  { ion = "Ba++", activity_coefficient = 0.1299257576739937 },
+  { ion = "Sr++", activity_coefficient = 0.15617110632619224 },
+  { ion = "Fe++", activity_coefficient = 0.13957170355406656 },
+  { ion = "SO4--", activity_coefficient = 0.04148912889838898 },
+  { ion = "CO3--", activity_coefficient = 0.058650170671863476 },
+  { ion = "HCO3-", activity_coefficient = 0.29880866977922205 },
 ]
 minerals = [
-    { name = "BaSO4", common_name = "barite", initial_saturation_index = 3.055585310712245, final_saturation_index = 1.2888911619520012e-11, activity_coefficient_product = 0.005390506507357176, precipitated_amount = 7.253734915234222, precipitated_mass = 1.6929491918665149, total_precipitated_mass = 1.692949191866515e-3, limiting_ion_exhausted = false },
-    { name = "SrSO4", common_name = "celestite", initial_saturation_index = -1.1174428480400487, final_saturation_index = -1.7603287961427958, activity_coefficient_product = 0.006479403160571401, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
-    { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -1.2358009687706295, final_saturation_index = -1.8786869168733769, activity_coefficient_product = 0.006308151695075457, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
+  { name = "BaSO4", common_name = "barite", initial_saturation_index = 3.055585310712245, final_saturation_index = 4.4537464042535194e-12, activity_coefficient_product = 0.005390506507357176, precipitated_amount = 7.202201386215298, precipitated_mass = 1.6809217815287882, total_precipitated_mass = 0.001680921781528788, limiting_ion_exhausted = false },
+  { name = "SrSO4", common_name = "celestite", initial_saturation_index = 1.1133084768715404, final_saturation_index = -4.3322411434928035e-13, activity_coefficient_product = 0.006479403160571401, precipitated_amount = 1.4335531741787935, precipitated_mass = 0.2633150470331608, total_precipitated_mass = 0.0002633150470331608, limiting_ion_exhausted = false },
+  { name = "CaSO4", common_name = "anhydrite", initial_saturation_index = -1.2358009687706293, final_saturation_index = -2.3305341971030837, activity_coefficient_product = 0.006308151695075457, precipitated_amount = 0.0, precipitated_mass = 0.0, total_precipitated_mass = 0.0, limiting_ion_exhausted = false },
 ]

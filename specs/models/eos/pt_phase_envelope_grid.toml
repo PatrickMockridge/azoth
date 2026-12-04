@@ -16,12 +16,12 @@ references = [
 ]
 [source]
 standard = "NeqSim master `PTphaseEnvelopeNew3`"
-edition = "`thermodynamicoperations/phaseenvelopeops/multicomponentenvelopeops/PTphaseEnvelopeNew3.java` at 0e34f48: coarse()'s `round((max-min)/step)+1` grid of TP flashes, findBettaTransitionsAndRefine()'s adjacent-temperature sign changes, and bisectionBettaTransition()'s five bisections on 0.9999999."
+edition = "`thermodynamicoperations/phaseenvelopeops/multicomponentenvelopeops/PTphaseEnvelopeNew3.java` at 588eeac: coarse()'s `round((max-min)/step)+1` grid of TP flashes, findBettaTransitionsAndRefine()'s adjacent-temperature sign changes, and bisectionBettaTransition()'s five bisections on 0.9999999."
 
 [source.neqsim]
 class = "PTphaseEnvelopeNew3"
 members = ["PTphaseEnvelopeNew3.run", "PTphaseEnvelopeNew3.coarse", "PTphaseEnvelopeNew3.findBettaTransitionsAndRefine"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "beta_grid_transition_bisection"

@@ -130,7 +130,12 @@ def _ksp(temperature_k: float, pressure_bara: float, second_order: bool) -> list
         + 71.595 * _log10(temperature_k)
     )
     barite = 136.035 - 7680.41 / temperature_k - 48.595 * _log10(temperature_k)
-    celestite = -10452.9 / temperature_k + 19.790
+    celestite_p = (
+        -35.3106
+        + 0.00422837 * temperature_k
+        + 318312.0 / (temperature_k * temperature_k)
+        + 14.99586 * _log10(temperature_k)
+    )
     anhydrite = -19966.8 / temperature_k + 454.860 - 69.840 * _log(temperature_k)
     siderite = (
         -59.3498
@@ -146,7 +151,7 @@ def _ksp(temperature_k: float, pressure_bara: float, second_order: bool) -> list
             pressure_bara, second_order, math.pow(10.0, barite), temperature_k, -46.4, -6.0e-3
         ),
         _pressure_correction(
-            pressure_bara, second_order, math.exp(celestite), temperature_k, -47.0, -6.5e-3
+            pressure_bara, second_order, math.pow(10.0, -celestite_p), temperature_k, -47.0, -6.5e-3
         ),
         _pressure_correction(
             pressure_bara, second_order, math.exp(anhydrite), temperature_k, -52.4, -7.0e-3

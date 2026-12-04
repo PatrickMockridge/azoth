@@ -14,7 +14,7 @@ doi = "10.1039/TF9231900038"
 [source.neqsim]
 class = "ParachorSurfaceTension"
 members = ["ParachorSurfaceTension.calcPureComponentSurfaceTension"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.parachor]

@@ -13,7 +13,7 @@ doi = "10.1021/ie50546a056"
 [source.neqsim]
 class = "WilkeLeeDiffusivity"
 members = ["WilkeLeeDiffusivity.calcBinaryDiffusionCoefficient"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 [inputs.lj_energy]
 unit = "K"
 description = "the pair's Lennard-Jones energy over Boltzmann's constant.\n"

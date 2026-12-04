@@ -32,23 +32,22 @@ no_meg_pressure_bara_before	10.000000000000000
 no_meg_fe_before	0.00041758786164526195
 no_meg_temperature_K_after	298.15000000000000
 no_meg_pressure_bara_after	10.000000000000000
-no_meg_fe_after	0.00041758786164526195
+no_meg_fe_after	0.00025920371609222524
 no_meg_table_rows	10.000000000000000
 no_meg_table_columns	3.0000000000000000
 no_meg_table_0_0	Salt
 no_meg_table_0_1	relative solubility
-with_meg_aqueous_phase_number	1.0000000000000000
-with_meg_temperature_K_before	298.15000000000000
-with_meg_pressure_bara_before	10.000000000000000
-with_meg_fe_before	0.00041806150340633616
-with_meg_meg_before	0.099998975678990800
-with_meg_water_before	55.210866344606316
-with_meg_temperature_K_after	298.15000000000000
-with_meg_pressure_bara_after	10.000000000000000
-with_meg_fe_after	0.00041806150340633616
-with_meg_meg_after	0.099998975678990800
-with_meg_water_after	55.210866344606316
-with_meg_table_rows	10.000000000000000
-with_meg_table_columns	3.0000000000000000
-with_meg_table_0_0	Salt
-with_meg_table_0_1	relative solubility
+no_meg_table_0_2	Ksp
+no_meg_table_1_0	Na+ Cl-
+no_meg_table_1_1	5.687972081156297E-12
+no_meg_table_1_2	38.208500153860996
+no_meg_table_2_0	Fe++ CO3--
+no_meg_table_2_1	11.792186346088986
+no_meg_table_2_2	1.3104235022647346E-11
+no_meg_table_3_0	Na+ CO3--
+no_meg_table_3_1	3.0717482035431577E-18
+no_meg_table_3_2	48.52790775201574
+no_meg_table_4_0	Na+ HCO3-
+no_meg_table_4_1	1.0222824265604786E-8
+no_meg_table_4_2	0.4034575600347121
+with_meg_flash_exception	IllegalStateException: Reactive electrolyte-CPA MEG flash failed overall methane closure: feed 90.00226663929874, phase sum 90.00000000000001

@@ -9,8 +9,8 @@
 // recovery fit, and AsphalteneSolidModelTest's host fluid and condensate blends. The component
 // cards are printed because the case inputs are the rows the port assembles a mixture from.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar FlowAssuranceSolidsProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-0e34f48.jar FlowAssuranceSolidsProbe > captures/flow_assurance_solids_probe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar FlowAssuranceSolidsProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar FlowAssuranceSolidsProbe > captures/flow_assurance_solids_probe.tsv
 
 import java.util.Locale;
 import neqsim.pvtsimulation.flowassurance.AsphalteneSolidModel;

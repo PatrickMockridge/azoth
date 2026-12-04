@@ -13,7 +13,7 @@ assumptions = [
 ]
 references = [
     "Havlena, D. & Odeh, A. S. (1963). \"The Material Balance as an Equation of a Straight Line.\" Journal of Petroleum Technology 15(8), 896-900. DOI 10.2118/559-PA.",
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/reservoirproperties/materialbalance/GeneralizedMaterialBalance.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/reservoirproperties/materialbalance/GeneralizedMaterialBalance.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_generalized_material_balance.tsv` - the class's four-observation synthetic history for all four fits, the inventory scaling, the conventional Rv = 0 limit and the refusal rows.",
 ]
 [source]
@@ -23,7 +23,7 @@ edition = "The initial-PVT coefficients, the four fits, the column-scaled least 
 [source.neqsim]
 class = "GeneralizedMaterialBalance"
 members = ["GeneralizedMaterialBalance"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "scaled_least_squares_condition_gate"

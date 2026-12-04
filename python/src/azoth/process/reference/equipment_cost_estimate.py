@@ -114,6 +114,9 @@ def _spec_for_row(index: int, row: dict[str, Any], kind: str) -> dict[str, Any]:
             "inner_diameter_m": 0.0 if diameter is None else float(diameter),
             "tangent_length_m": 0.0 if length is None else float(length),
             "vessel_volume_m3": None if volume is None else float(volume),
+            "vessel_shell_weight_kg": 0.0
+            if row.get("shell_weight") is None
+            else float(row["shell_weight"]),
         }
     if kind == "column":
         diameter = _finite(
@@ -207,6 +210,9 @@ def _machine_spec(index: int, row: dict[str, Any], kind: str) -> dict[str, Any]:
             "include_motor": _boolean(row, "include_motor", True),
             "api_rated": _boolean(row, "api_rated"),
             "seal_type": str(row.get("seal_type") or "single-mechanical"),
+            "number_of_stages": 1.0
+            if row.get("number_of_stages") is None
+            else _whole(index, "number_of_stages", float(row["number_of_stages"])),
         }
     if kind == "heat_exchanger":
         return {
@@ -422,7 +428,7 @@ def equipment_cost_estimate(
             )
         cepci = _finite(
             f"equipment[{index}].cepci",
-            840.0 if row.get("cepci") is None else float(row["cepci"]),
+            810.0 if row.get("cepci") is None else float(row["cepci"]),
         )
         if cepci <= 0.0:
             raise InvalidInputError(f"equipment[{index}].cepci", "a cost index is positive")

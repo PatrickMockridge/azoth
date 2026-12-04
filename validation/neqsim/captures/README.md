@@ -2,13 +2,13 @@
 
 A **capture** is a probe's standard output, committed verbatim. The probes live one
 directory up, are compiled and run by hand against the jar their own recipe names -
-`neqsim-b40bb11.jar` for the databank-pin rows and `neqsim-0e34f48.jar` for the code rows
+`neqsim-588eeac.jar` for the databank-pin rows and `neqsim-588eeac.jar` for the code rows
 taken at that pin - and what they print is what lands here.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar CpaSweep.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CpaSweep > captures/cpa_sweep.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar CpaSweep.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CpaSweep > captures/cpa_sweep.tsv
 ```
 
 **Every capture is taken at the pin.** An earlier refresh took eight captures from `f0c7436c`
@@ -27,8 +27,8 @@ chain of seeding hinges on and which no probe outside the package can read, and
 `SoreideWhitson2026ParameterSetProbe` for the 2026 parameter set's package-private class.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar -d . PcsaftCompositionProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar neqsim.thermo.component.PcsaftCompositionProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . PcsaftCompositionProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar neqsim.thermo.component.PcsaftCompositionProbe \
   > captures/pcsaft_composition_probe.tsv
 ```
 
@@ -42,8 +42,8 @@ builds a new fluid**, because `setMultiPhaseCheck(true)` is a system flag and a 
 makes the next `TPflash` a multiflash rather than the two-phase seed the probe starts from.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar -d . TpMultiflashSeedProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar neqsim.thermodynamicoperations.flashops.TpMultiflashSeedProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . TpMultiflashSeedProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.flashops.TpMultiflashSeedProbe \
   > captures/tp_multiflash_seed_probe.tsv
 ```
 
@@ -60,7 +60,7 @@ takes no argument needs one too**, because the recipe is also what names the cap
 writes - `IapwsIf97Probe` prints its whole state grid and reads nothing.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar IapwsIf97Probe > captures/iapws_if97_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar IapwsIf97Probe > captures/iapws_if97_probe.tsv
 ```
 
 **`BIPEstimatorProbe` and `SoreideWhitson2026ParameterSetProbe` are the mixing-rule
@@ -75,10 +75,10 @@ compiled with `-d .`.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar BIPEstimatorProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar BIPEstimatorProbe > captures/bip_estimator_probe.tsv
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar -d . SoreideWhitson2026ParameterSetProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar neqsim.thermo.mixingrule.SoreideWhitson2026ParameterSetProbe > captures/soreide_whitson_2026_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar BIPEstimatorProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar BIPEstimatorProbe > captures/bip_estimator_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . SoreideWhitson2026ParameterSetProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar neqsim.thermo.mixingrule.SoreideWhitson2026ParameterSetProbe > captures/soreide_whitson_2026_probe.tsv
 ```
 
 **`TwuCoonProbe` is the two SRK Twu-Coon systems.** It prints, for
@@ -94,8 +94,8 @@ grid, which is the check on the alpha term's `psi` and `psi_t`.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TwuCoonProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TwuCoonProbe > captures/twu_coon_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TwuCoonProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TwuCoonProbe > captures/twu_coon_probe.tsv
 ```
 
 **`CubicPhaseBreadthProbe` is the tier-1 batch 1.1 oracle.** It forces the ammonia, BWRS,
@@ -118,8 +118,8 @@ the class's `getDensity` returns: the SRK Peneloux-corrected volume, not the raw
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar CubicPhaseBreadthProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CubicPhaseBreadthProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar CubicPhaseBreadthProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CubicPhaseBreadthProbe \
   > captures/cubic_phase_breadth_probe.tsv
 ```
 
@@ -140,15 +140,15 @@ grid, and the already-ported TST/BWRS/Peneloux states re-measured at this pin.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar CubicSelectorProbe.java \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar CubicSelectorProbe.java \
   VolcorPhaseProbe.java BnsSystemProbe.java CubicComponentProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar CubicSelectorProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CubicSelectorProbe \
   > captures/cubic_selector_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar VolcorPhaseProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar VolcorPhaseProbe \
   > captures/volcor_phase_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar BnsSystemProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar BnsSystemProbe \
   > captures/bns_system_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar CubicComponentProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CubicComponentProbe \
   > captures/cubic_component_probe.tsv
 ```
 
@@ -170,20 +170,20 @@ header-only table and the Fe++ moles unchanged. The port does not repair that.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar SeawaterPropertiesProbe.java \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar SeawaterPropertiesProbe.java \
   CoolingWaterTransportProbe.java BrineSalinityCorrectionProbe.java SystemSeawaterProbe.java \
   CalciumSulfateProbe.java AddIonScaleSaturationProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar SeawaterPropertiesProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar SeawaterPropertiesProbe \
   > captures/seawater_properties_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CoolingWaterTransportProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CoolingWaterTransportProbe \
   > captures/cooling_water_transport_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar BrineSalinityCorrectionProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar BrineSalinityCorrectionProbe \
   > captures/brine_salinity_correction_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar SystemSeawaterProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar SystemSeawaterProbe \
   > captures/system_seawater_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CalciumSulfateProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CalciumSulfateProbe \
   > captures/calcium_sulfate_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar AddIonScaleSaturationProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar AddIonScaleSaturationProbe \
   > captures/add_ion_scale_saturation_probe.tsv
 ```
 
@@ -201,10 +201,10 @@ number alone would hide.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar SurfaceTensionProbe.java TransportMethodsProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar SurfaceTensionProbe > captures/surface_tension_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar SurfaceTensionProbe solvers > captures/surface_tension_solvers_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TransportMethodsProbe > captures/transport_methods_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar SurfaceTensionProbe.java TransportMethodsProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar SurfaceTensionProbe > captures/surface_tension_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar SurfaceTensionProbe solvers > captures/surface_tension_solvers_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TransportMethodsProbe > captures/transport_methods_probe.tsv
 ```
 
 **`TransportSelectorProbe` is the tier-1 transport row's oracle.** It drives every class
@@ -218,8 +218,8 @@ diffusivity inherits it. The trace-loading row is the case-able state.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar TransportSelectorProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar TransportSelectorProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TransportSelectorProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TransportSelectorProbe \
   > captures/transport_selector_probe.tsv
 ```
 
@@ -235,9 +235,9 @@ it is why the profile does not stop at the loop.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar LgtProfileProbe.java LgtLocalProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar LgtProfileProbe > captures/lgt_profile_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar LgtLocalProbe > captures/lgt_local_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar LgtProfileProbe.java LgtLocalProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar LgtProfileProbe > captures/lgt_profile_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar LgtLocalProbe > captures/lgt_local_probe.tsv
 ```
 
 **`GtSimpleProfileProbe` records the profile `GTSurfaceTensionSimple`'s inner Newton
@@ -248,9 +248,9 @@ refuses that state.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar GtSimpleProfileProbe.java GtSimpleInitialProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar GtSimpleProfileProbe > captures/gt_simple_profile_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar GtSimpleInitialProbe > captures/gt_simple_initial_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar GtSimpleProfileProbe.java GtSimpleInitialProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar GtSimpleProfileProbe > captures/gt_simple_profile_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar GtSimpleInitialProbe > captures/gt_simple_initial_probe.tsv
 ```
 
 **`GeHenryProbe` measures `ComponentGE.fugcoef`'s two reference states.** It reads nothing and
@@ -264,8 +264,8 @@ so the raw path can be checked against the intended one.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar GeHenryProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar GeHenryProbe > captures/ge_henry_probe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar GeHenryProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar GeHenryProbe > captures/ge_henry_probe.tsv
 ```
 
 **`BrineProbe` prints the electrolyte-CPA phase's layers and then runs the four brine
@@ -279,7 +279,7 @@ count of the moment, so the other order throws `Index 4 out of bounds for length
 `calcWij`.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar BrineProbe > captures/brine_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar BrineProbe > captures/brine_probe.tsv
 ```
 
 **`ReactiveBrineProbe` carries what that capture does not: the nine species and the residuals.**
@@ -291,13 +291,13 @@ from the pass *before*, and on the first pass that accessor answers `NaN` - whic
 that has solved nothing cannot be accepted.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ReactiveBrineProbe > captures/reactive_brine_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ReactiveBrineProbe > captures/reactive_brine_probe.tsv
 ```
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PcsaftProbe 150 50 methane 1 > captures/pcsaft_probe_methane_150_50.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PcsaftProbe 300 100 propane 1 > captures/pcsaft_probe_propane_300_100.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PcsaftProbe 400 50 methane 1 > captures/pcsaft_probe_methane_400_50.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PcsaftProbe 150 50 methane 1 > captures/pcsaft_probe_methane_150_50.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PcsaftProbe 300 100 propane 1 > captures/pcsaft_probe_propane_300_100.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PcsaftProbe 400 50 methane 1 > captures/pcsaft_probe_methane_400_50.tsv
 ```
 
 **`ProcessProbe` takes a unit operation's name and prints that unit operation's inlet and
@@ -305,22 +305,22 @@ outlet on the palette's record**, so one recipe per unit operation and one captu
 is the only probe here that drives `neqsim.process` rather than `neqsim.thermo`.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pump > captures/process_pump.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe splitter > captures/process_splitter.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe splitter_capacity \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pump > captures/process_pump.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe splitter > captures/process_splitter.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe splitter_capacity \
   > captures/process_splitter_capacity.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe splitter_mechanical_design \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe splitter_mechanical_design \
   > captures/process_splitter_mechanical_design.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe mixer > captures/process_mixer.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator > captures/process_separator.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe throttling_valve > captures/process_throttling_valve.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heat_exchanger > captures/process_heat_exchanger.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe stream > captures/process_stream_properties.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe column > captures/process_column.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe column_solvers > captures/process_column_solvers.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe column_efficiency \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe mixer > captures/process_mixer.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator > captures/process_separator.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe throttling_valve > captures/process_throttling_valve.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heat_exchanger > captures/process_heat_exchanger.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe stream > captures/process_stream_properties.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe column > captures/process_column.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe column_solvers > captures/process_column_solvers.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe column_efficiency \
   > captures/process_column_efficiency.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe column_divergence \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe column_divergence \
   > captures/process_column_divergence.tsv
 ```
 
@@ -334,15 +334,15 @@ half**: NeqSim has no native DEXPI 2.0 Process reader, so the reader is held to 
 to round-trip rather than to this probe.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar Dexpi20ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar Dexpi20ProcessProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar Dexpi20ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Dexpi20ProcessProbe \
   > captures/dexpi_process_simple.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar Dexpi20ProcessProbe simple \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Dexpi20ProcessProbe simple \
   --xml ../dexpi/neqsim/process_simple.dexpi.xml
 ```
 
-The capture committed here was taken with the jar on hand, `neqsim-f0c7436.jar`, because the
-pin's `neqsim-b40bb11.jar` is not built on the machine that wrote it. The writer's
+The capture committed here was taken with the jar on hand, `neqsim-588eeac.jar`, because the
+pin's `neqsim-588eeac.jar` is not built on the machine that wrote it. The writer's
 serialisation is the same in both; refresh the capture at the pin when it is built, which is
 what `tools/oracle_sweep.py` does for every probe.
 
@@ -353,10 +353,10 @@ and the internal edges; the reader side has no NeqSim oracle at all beyond `Dexp
 on Proteus files, which is exercised by hand against the official sample.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar Dexpi20PlantProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar Dexpi20PlantProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar Dexpi20PlantProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Dexpi20PlantProbe \
   > captures/dexpi_plant_simple.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar Dexpi20PlantProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Dexpi20PlantProbe \
   --xml ../dexpi/neqsim/plant_simple.dexpi.xml
 ```
 
@@ -367,8 +367,8 @@ the class perturbs each side by `delta_t`, estimates its capacity from the entha
 sets the side with the larger swing and closes the other by `PHflash`.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heat_exchanger_delta_t \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heat_exchanger_delta_t \
   > captures/process_heat_exchanger_delta_t.tsv
 ```
 
@@ -390,8 +390,8 @@ class's own: a multiphase feed, a capacity clone across a phase transition, and 
 configuration checks.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heat_exchanger_rating \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heat_exchanger_rating \
   > captures/process_heat_exchanger_rating.tsv
 ```
 
@@ -406,8 +406,8 @@ and `calculateStrict()` are printed where they disagree: the permissive path lea
 the strict one throws.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ThermalRatingProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ThermalRatingProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ThermalRatingProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ThermalRatingProbe \
   > captures/thermal_rating_probe.tsv
 ```
 
@@ -422,8 +422,8 @@ state for each of the three critical mechanisms. The degenerate rows print the c
 states at the boundary instead.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TubeVibrationProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TubeVibrationProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TubeVibrationProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TubeVibrationProbe \
   > captures/tube_vibration_probe.tsv
 ```
 
@@ -438,8 +438,8 @@ a per-shell P1**, and an undefined conversion answers 1.0 rather than zero — w
 the cross row reads 1.0 at two passes.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar LmtdCorrectionProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar LmtdCorrectionProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar LmtdCorrectionProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar LmtdCorrectionProbe \
   > captures/lmtd_correction_probe.tsv
 ```
 
@@ -453,8 +453,8 @@ zero** — the clamp sends `x` to one and both terms vanish — and a quality be
 to zero and answers the liquid-only coefficient.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ShahCondensationProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ShahCondensationProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ShahCondensationProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ShahCondensationProbe \
   > captures/shah_condensation_probe.tsv
 ```
 
@@ -468,8 +468,8 @@ each case pins. **The boiling quality clamp is `[0.001, 0.999]`**, unlike the co
 correlation's `[0, 1]`.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar BoilingHeatTransferProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar BoilingHeatTransferProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar BoilingHeatTransferProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar BoilingHeatTransferProbe \
   > captures/boiling_heat_transfer_probe.tsv
 ```
 
@@ -487,8 +487,8 @@ direction-symmetric because the class takes the absolute value of the Simpson su
 span. A zero flux answers zero for every flow term and leaves the gravitational gradient.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TwoPhasePressureDropProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TwoPhasePressureDropProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TwoPhasePressureDropProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TwoPhasePressureDropProbe \
   > captures/two_phase_pressure_drop_probe.tsv
 ```
 
@@ -505,8 +505,8 @@ inside the bracket. The three-hour Euler row pins the stateful `advanceTime` pat
 analytical one.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar FoulingModelProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar FoulingModelProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar FoulingModelProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar FoulingModelProbe \
   > captures/fouling_model_probe.tsv
 ```
 
@@ -521,8 +521,8 @@ so both parameters are carried and unread; the laminar branches read neither Rey
 Prandtl number.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TubeInsertProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TubeInsertProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TubeInsertProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TubeInsertProbe \
   > captures/tube_insert_probe.tsv
 ```
 
@@ -539,8 +539,8 @@ the recommendation itself can return - makes `getConfiguration` answer null, so 
 builds `AJW` instead.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TemaStandardProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TemaStandardProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TemaStandardProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TemaStandardProbe \
   > captures/tema_standard_probe.tsv
 ```
 
@@ -566,8 +566,8 @@ the capture marks them as the class's own unanswered answers. The strict entry p
 for all eight refusal states, and the messages are in the `strict_refusals.*` keys.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ZoneAnalysisProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ZoneAnalysisProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ZoneAnalysisProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ZoneAnalysisProbe \
   > captures/zone_analysis_probe.tsv
 ```
 
@@ -594,8 +594,8 @@ The LMTD falls back to `max(|dt1|,|dt2|)` when either endpoint difference is non
 and to the arithmetic mean when the two differ by less than 0.01 K.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar IncrementalZoneAnalysisProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar IncrementalZoneAnalysisProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar IncrementalZoneAnalysisProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar IncrementalZoneAnalysisProbe \
   > captures/incremental_zone_analysis_probe.tsv
 ```
 
@@ -625,8 +625,8 @@ estimate rather than the reported UHX thickness, and `calculate()` twice duplica
 `appliedStandards`.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ShellAndTubeDesignProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ShellAndTubeDesignProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ShellAndTubeDesignProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ShellAndTubeDesignProbe \
   > captures/shell_and_tube_design_probe.tsv
 ```
 
@@ -641,8 +641,8 @@ clone-and-flash lands its enthalpy elsewhere; the class's `duty` field stays zer
 which is what the estimate reads.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heat_exchanger_mechanical \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heat_exchanger_mechanical \
   > captures/process_heat_exchanger_mechanical_design.tsv
 ```
 
@@ -662,8 +662,8 @@ side answers, a two-phase side answers, and `calculateSteadyState=false` throws 
 `NullPointerException` because `Heater.runTransient` reads its single-stream `outStream`.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heat_exchanger_transient \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heat_exchanger_transient \
   > captures/process_heat_exchanger_transient.tsv
 ```
 
@@ -678,8 +678,8 @@ steps pin the state contract, and the same-UUID row is evidence of the class's p
 which a one-step id keeps outside. `cooler_invalid_design` is the class's own refusal.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe cooler_transient \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe cooler_transient \
   > captures/process_cooler_transient.tsv
 ```
 
@@ -696,8 +696,8 @@ the outlet section's phase velocities; the `profile` rows are the getters' store
 are the case's expected values.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TransientPipeProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TransientPipeProbe > captures/transient_pipe.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TransientPipeProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TransientPipeProbe > captures/transient_pipe.tsv
 ```
 
 ## The compressor's no-chart modes
@@ -706,12 +706,12 @@ Three captures on `CompressorDepositTest`'s machine: the polytropic branch, the
 compression-ratio and fixed-power modes, and the deposit model with its run-time effect.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_polytropic \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_polytropic \
   > captures/process_compressor_polytropic.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_modes \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_modes \
   > captures/process_compressor_modes.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_deposit \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_deposit \
   > captures/process_compressor_deposit.tsv
 ```
 
@@ -732,7 +732,7 @@ What it does pin to its own numbers is the resolution the override reads, printe
 `tray_murphree_efficiency=` and `component_murphree_efficiency=`.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe absorber_efficiency \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe absorber_efficiency \
   > captures/process_absorber_efficiency.tsv
 ```
 
@@ -747,7 +747,7 @@ This capture is the *measurement* behind this port's refusal to carry the pair, 
 a state.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe column_tear \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe column_tear \
   > captures/process_column_tear.tsv
 ```
 
@@ -783,7 +783,7 @@ vapour's and the liquid's density, the liquid's viscosity, and the interphase su
 plus the calculator's own verdicts beside the column's.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe packed_column \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe packed_column \
   > captures/process_packed_column.tsv
 ```
 
@@ -810,7 +810,7 @@ reads - the two mass flows, the four transport properties, the two diffusivities
 packing geometry - so this probe states them and prints both sides.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PackingProbe > captures/packing_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PackingProbe > captures/packing_probe.tsv
 ```
 
 **`PackingProbe size` is the second capture it writes, and the one the sizing path needs.** The
@@ -825,7 +825,7 @@ untouched - and **the light and high-liquid rows share a flooding velocity to th
 which is the Eckert fit's `FLV` clamped at its ceiling of `5` on both.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PackingProbe size \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PackingProbe size \
   > captures/packing_sizing_probe.tsv
 ```
 
@@ -853,7 +853,7 @@ at that same state, a load above flood and a load where weeping trips, the weepi
 are not all one diameter's.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TrayHydraulicsProbe > captures/tray_hydraulics_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TrayHydraulicsProbe > captures/tray_hydraulics_probe.tsv
 ```
 
 **Two behaviours the rows carry that a single state would not show.** A `bubble-cap` tray's minimum
@@ -878,7 +878,7 @@ three rows whose *outlet* is reflashed - because the outlet is what both familie
 on a solved `PackedColumn`, whose two diameters are not one.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe capacity > captures/process_column_capacity.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe capacity > captures/process_column_capacity.tsv
 ```
 
 **Five things the rows carry that one row would not.** `getPhase(0)` of an outlet is not the phase
@@ -935,7 +935,7 @@ class `DistillationColumn.updatePressureProfileFromHydraulics` builds inside its
 `hydraulics.tray_hydraulics` is its arithmetic rather than its report.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe designer > captures/process_internals_designer.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe designer > captures/process_internals_designer.tsv
 ```
 
 Seven rows: the binary column at the designer's own defaults, at the other two tray types, at a
@@ -964,7 +964,7 @@ profile. Six rows: the captured binary column with the coupling off and on, on a
 tolerance and under another internals type, and the lean-oil absorber with it off and on.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe coupling > captures/process_hydraulic_coupling.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe coupling > captures/process_hydraulic_coupling.tsv
 ```
 
 **The flag does not gate the coupling alone.** `hasActiveColumnTearVariables` is
@@ -996,62 +996,62 @@ lean-oil absorber. **No capture in this directory held the class**, which is 1,3
 public surface of forty-odd getters.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe mechanical > captures/process_column_mechanical_design.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe reactor_mechanical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe mechanical > captures/process_column_mechanical_design.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe reactor_mechanical \
   > captures/process_reactor_mechanical_design.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe gibbs_algorithms \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe gibbs_algorithms \
   > captures/process_gibbs_algorithms.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe valve_sizing \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe valve_sizing \
   > captures/process_valve_sizing.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe valve_standards \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe valve_standards \
   > captures/process_valve_standards.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe filter_models \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe filter_models \
   > captures/process_filter_models.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe filter_loading \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe filter_loading \
   > captures/process_filter_loading.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe filter_dynamic \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe filter_dynamic \
   > captures/process_filter_dynamic.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe filter_mechanical_design \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe filter_mechanical_design \
   > captures/process_filter_mechanical_design.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heater_instruments \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heater_instruments \
   > captures/process_heater_instruments.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heater_electrical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heater_electrical \
   > captures/process_heater_electrical.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heater_vfd \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heater_vfd \
   > captures/process_heater_vfd.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heater_utility \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heater_utility \
   > captures/process_heater_utility.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heater_mechanical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heater_mechanical \
   > captures/process_heater_mechanical_design.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pipe_modes \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pipe_modes \
   > captures/process_pipe_modes.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_curve \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_curve \
   > captures/process_compressor_curve.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_map_lookup \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_map_lookup \
   > captures/process_compressor_map_lookup.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_khader \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_khader \
   > captures/process_compressor_khader.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_speed_solve \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_speed_solve \
   > captures/process_compressor_speed_solve.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe expander_steps \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe expander_steps \
   > captures/process_expander_steps.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe expander_capacity \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe expander_capacity \
   > captures/process_expander_capacity.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe expander_power_modes \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe expander_power_modes \
   > captures/process_expander_power_modes.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe expander_chart \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe expander_chart \
   > captures/process_expander_chart.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe turbo_expander \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe turbo_expander \
   > captures/process_turbo_expander.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe map_turbo_expander \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe map_turbo_expander \
   > captures/process_map_turbo_expander.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe equilibrium_sound_speed \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe equilibrium_sound_speed \
   > captures/process_equilibrium_sound_speed.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe anti_surge \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe anti_surge \
   > captures/process_anti_surge.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe sound_speed \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe sound_speed \
   > captures/process_sound_speed.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pump_curve \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pump_curve \
   > captures/process_pump_curve.tsv
 ```
 
@@ -1415,7 +1415,7 @@ would be evidence of nothing. It parses the `NAME` column quote-aware, since nam
 inside them, and its capture is the sorted list of the names that match.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar WaterCpSentinel > captures/water_cp_sentinel.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar WaterCpSentinel > captures/water_cp_sentinel.tsv
 ```
 
 **`ProcessProbe rate_based` runs every state on two cubics.** The probe states an iteration cap
@@ -1427,7 +1427,7 @@ and `teg_circulation` are `SystemSrkCPAstatoil` with mixing rule 10, which PR ca
 represent, so they are evidence for a refusal rather than an oracle for a state.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe rate_based \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe rate_based \
   > captures/process_rate_based_packed_column.tsv
 ```
 
@@ -1441,7 +1441,7 @@ liquid one is `0.6978956` rather than `0.698` because the base `kLa` moved `1.49
 two converged states.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe rate_based_billet \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe rate_based_billet \
   > captures/process_rate_based_billet.tsv
 ```
 
@@ -1459,7 +1459,7 @@ the norm is `30.5` against `1e-5`. **That test asserts finiteness and never conv
 the Newton at two iterations and removes the homotopy - and its companion caps them at one.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe rate_based_solvers \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe rate_based_solvers \
   > captures/process_rate_based_solvers.tsv
 ```
 
@@ -1501,9 +1501,9 @@ last two compose the first, and both inert pH arguments are proven inert by runn
 state twice.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ScalePredictionProbe > captures/scale_prediction_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PitzerScaleActivityProbe > captures/pitzer_scale_activity_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ScaleFamilyProbe > captures/scale_family_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ScalePredictionProbe > captures/scale_prediction_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PitzerScaleActivityProbe > captures/pitzer_scale_activity_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ScaleFamilyProbe > captures/scale_family_probe.tsv
 ```
 
 **The hydrate group's two probes** record the Pitzer-brine saturation the hybrid EoS/GE
@@ -1515,8 +1515,8 @@ the same three salts. The fluid is the upstream test's one-kilogram water basis,
 PHREEQC CO2-chloride parameters at its zero zeta map.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PitzerHydrateProbe > captures/pitzer_hydrate_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PitzerHydrateSalinityProbe > captures/pitzer_hydrate_salinity_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PitzerHydrateProbe > captures/pitzer_hydrate_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PitzerHydrateSalinityProbe > captures/pitzer_hydrate_salinity_probe.tsv
 ```
 
 **The process-scale group's probe** records the five process-chemistry scale calculators:
@@ -1530,7 +1530,7 @@ the `ScaleControlAssessor` over the RCA and skill states, the absent-scale NaN, 
 identity and the 0.999 efficiency cap.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessScaleProbe > captures/process_scale_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessScaleProbe > captures/process_scale_probe.tsv
 ```
 
 **The stream analyser probe** records `StreamScaleAnalyzer` on the equilibrium capture's own
@@ -1541,7 +1541,7 @@ row rather than moving it. Every row prints the per-mineral initial and final in
 precipitated mg/L and the kg/day rate, with the total and the dominant mineral.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar StreamScaleAnalyzerProbe > captures/stream_scale_analyzer_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar StreamScaleAnalyzerProbe > captures/stream_scale_analyzer_probe.tsv
 ```
 
 **The valve drift probe** records `ValveScaleDrift`: a uniform radial deposit on a trim
@@ -1553,7 +1553,7 @@ clean opening already at 100 percent, a negative advance the class ignores, a re
 growth rate taken from the evaluated `ScaleKinetics`.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ValveScaleDriftProbe > captures/valve_scale_drift_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ValveScaleDriftProbe > captures/valve_scale_drift_probe.tsv
 ```
 
 **The deposition probe** records `ScaleDepositionAccumulator` over a real Beggs-and-Brills
@@ -1565,7 +1565,7 @@ segment over the whole length, and a cooled one with eleven segments - across th
 five-year service, doubled base rate and no-calcite corners.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ScaleDepositionProbe > captures/scale_deposition_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ScaleDepositionProbe > captures/scale_deposition_probe.tsv
 ```
 
 **The treatment-scenario probe** records `ProductionChemicalScaleScenario`: caustic, MDEA and
@@ -1576,7 +1576,7 @@ bicarbonate, the dose equivalents, the scavenger capacity and residual H2S, the 
 treated indices and their change, and the warning map with its messages.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProductionChemicalScenarioProbe > captures/production_chemical_scenario_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProductionChemicalScenarioProbe > captures/production_chemical_scenario_probe.tsv
 ```
 
 **The Beggs-and-Brills probe** records the pipe's per-segment state: the pressure, the flow
@@ -1589,7 +1589,7 @@ DISTRIBUTED branches the others do not; one high-flow state is refused upstream 
 negative outlet pressure and is recorded as such.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PipeBeggsAndBrillsProbe > captures/pipe_beggs_and_brills_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PipeBeggsAndBrillsProbe > captures/pipe_beggs_and_brills_probe.tsv
 ```
 
 **The closed-loop deposition probe** records `ClosedLoopDepositionSolver` over the same pipe:
@@ -1600,7 +1600,7 @@ iteration cap reached before convergence, a blocked line, a brine that deposits 
 inhibited line, a tolerance wider than the step, and a Peng-Robinson fluid.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ClosedLoopDepositionProbe > captures/closed_loop_deposition_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ClosedLoopDepositionProbe > captures/closed_loop_deposition_probe.tsv
 ```
 
 **The flow-assurance remainder probe** records the six reachable calculators of
@@ -1613,7 +1613,7 @@ bands, an operating-temperature override, a seabed above the hydrate temperature
 no-water refusal).
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar FlowAssuranceRemainderProbe > captures/flow_assurance_remainder_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar FlowAssuranceRemainderProbe > captures/flow_assurance_remainder_probe.tsv
 ```
 
 **The flow-assurance solids probe is the next flow-assurance row at the `0e34f48` code pin**,
@@ -1627,8 +1627,8 @@ onsets, lower-onset and second-temperature calibrations, exponent fit and guards
 SRK and PR.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar FlowAssuranceSolidsProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar FlowAssuranceSolidsProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar FlowAssuranceSolidsProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar FlowAssuranceSolidsProbe \
   > captures/flow_assurance_solids_probe.tsv
 ```
 
@@ -1643,8 +1643,8 @@ stability band and each branch where a missing RI answers NaN, the critical dilu
 both ends of `(0, 1)`, and the setter arithmetic from API and density.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar AsphalteneScreeningProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar AsphalteneScreeningProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar AsphalteneScreeningProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar AsphalteneScreeningProbe \
   > captures/asphaltene_screening_probe.tsv
 ```
 
@@ -1660,7 +1660,7 @@ source is a real TBP fraction, so the properties are finite and the TBP model's 
 cannot leak into a row.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CharacterizationFluidRebuildProbe > captures/characterization_fluid_rebuild_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CharacterizationFluidRebuildProbe > captures/characterization_fluid_rebuild_probe.tsv
 ```
 
 **The oil-assay probe** resolves six assays on one declared basis each, then the same assay
@@ -1671,7 +1671,7 @@ are mixed on the resolved mass fractions. The bulk getters are linear mass mixin
 positive-yield cuts, and the row's own closure and basis refusals are captured beside them.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar OilAssayProbe > captures/oil_assay_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar OilAssayProbe > captures/oil_assay_probe.tsv
 ```
 
 **The refinery-blend probe** drives the five closed-form classes in
@@ -1683,7 +1683,7 @@ fixed 60 degF water density, and the label-addressable ledger. Each refusal is p
 class's own message, because the port's refusal fields are those messages.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar RefineryBlendProbe > captures/refinery_blend_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar RefineryBlendProbe > captures/refinery_blend_probe.tsv
 ```
 
 **The GE gamma probe** runs the modified-NRTL GE phase's `getExcessGibbsEnergy` and then
@@ -1693,7 +1693,7 @@ load-bearing - the cached field is `1.000002` otherwise - and the probe prints t
 `HValpha`/`HVgij`/`HVgijT` entries beside the logarithms.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar GeGamma > captures/ge_gamma_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar GeGamma > captures/ge_gamma_probe.tsv
 ```
 
 **The UNIFAC-PSRK system probe** flashes `SystemUNIFACpsrk` on methanol/water at 298.15 K and
@@ -1701,7 +1701,7 @@ load-bearing - the cached field is `1.000002` otherwise - and the probe prints t
 the oracle for `eos.ge_flash`'s `liquid_model = "unifac_psrk"`.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar UnifacPsrkSystemProbe > captures/unifac_psrk_system_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar UnifacPsrkSystemProbe > captures/unifac_psrk_system_probe.tsv
 ```
 
 **The refinery linear-blend probe** captures `RefineryLinearBlendOptimizer`'s Commons Math
@@ -1712,7 +1712,7 @@ vertices, which is why its row's fractions are not pinned. The receipt margins a
 flags are printed for the three solved cases.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar RefineryLinearBlendProbe > captures/refinery_linear_blend_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar RefineryLinearBlendProbe > captures/refinery_linear_blend_probe.tsv
 ```
 
 **The TBP fraction component probe** records what `SystemThermo.addTBPfraction` makes of one
@@ -1723,7 +1723,7 @@ boiling-point switch at 540 g/mol and the heavy coefficient switch at 1120, and 
 pins the class's clamp on a fitted `m` whose root runs past -0.99.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TbpFractionComponentProbe > captures/tbp_fraction_component_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar TbpFractionComponentProbe > captures/tbp_fraction_component_probe.tsv
 ```
 
 ## Which captures a layer diff can read
@@ -1752,8 +1752,8 @@ that meets it.
 the states those tests only reach through a builder or a flag.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe hem_release \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe hem_release \
   > captures/process_hem_release.tsv
 ```
 
@@ -1785,26 +1785,26 @@ one: `ideal_gas_release`, `legacy_screening_release`, `prescribed_slip_release`,
 are the tests' EOS and evidence beside the oracle.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe ideal_gas_release \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe ideal_gas_release \
   > captures/process_ideal_gas_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe legacy_screening_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe legacy_screening_release \
   > captures/process_legacy_screening_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe prescribed_slip_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe prescribed_slip_release \
   > captures/process_prescribed_slip_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe drift_flux_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe drift_flux_release \
   > captures/process_drift_flux_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe finite_rate_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe finite_rate_release \
   > captures/process_finite_rate_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe component_selective_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe component_selective_release \
   > captures/process_component_selective_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe ranz_marshall_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe ranz_marshall_release \
   > captures/process_ranz_marshall_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe bubble_transfer_zone_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe bubble_transfer_zone_release \
   > captures/process_bubble_transfer_zone_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe ideal_gas_fanno_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe ideal_gas_fanno_release \
   > captures/process_ideal_gas_fanno_release.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe real_gas_fanno_release \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe real_gas_fanno_release \
   > captures/process_real_gas_fanno_release.tsv
 ```
 
@@ -1827,8 +1827,8 @@ states, re-cased on PR, plus the propane, subsonic, no-forward-flow, mixture and
 over-depletion rows. The SRK rows are the tests' own EOS and evidence beside the oracle.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe leak_blowdown \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe leak_blowdown \
   > captures/process_leak_blowdown.tsv
 ```
 
@@ -1856,8 +1856,8 @@ methane/n-butane fluid as `process_separator.tsv`, swept over the vessel, the or
 the design liquid level, plus the pin's `SeparatorTest` states re-cased on SRK.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_capacity \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_capacity \
   > captures/process_separator_capacity.tsv
 ```
 
@@ -1882,8 +1882,8 @@ densities instead.
 orientation, the operating level and the safety factor.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_sizing \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_sizing \
   > captures/process_separator_sizing.tsv
 ```
 
@@ -1910,8 +1910,8 @@ class's own `SeparatorMechanicalDesignTest` fixture, in two rows: the test's SRK
 same composition on PR, which is the cubic this port's separator carries.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_mechanical \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_mechanical \
   > captures/process_separator_mechanical_design.tsv
 ```
 
@@ -1932,8 +1932,8 @@ though it were m3/hr, which is the row's `394 159` s.
 the class's no-argument `1.2` and at an overridden `1.5`.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_autosize \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_autosize \
   > captures/process_separator_autosize.tsv
 ```
 
@@ -1949,8 +1949,8 @@ zero and `volumeTotal` at the class's `2.0`.
 same two-cubic fixture, through a `GasScrubber` rather than a `Separator`.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe gas_scrubber_mechanical \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe gas_scrubber_mechanical \
   > captures/process_gas_scrubber_mechanical_design.tsv
 ```
 
@@ -1968,8 +1968,8 @@ defaults; the third configures a pad on the sized vessel (`setMeshPad` and
 capacity capture's states plus the pin's #3154 state, swept over the status branches.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_capacity_assessment \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_capacity_assessment \
   > captures/process_separator_capacity_assessment.tsv
 ```
 
@@ -1998,7 +1998,7 @@ diameter and 3 m tan-tan length, a stated pair of levels, a negative pair, and t
 the same vessel.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe three_phase_separator \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe three_phase_separator \
   > captures/process_three_phase_separator.tsv
 ```
 
@@ -2018,8 +2018,8 @@ the stated-level row carries the same two times as the bare-vessel row.
 vessels - 1 m x 3 m and 1.2 m x 4 m - with the same feed.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe three_phase_settling \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe three_phase_settling \
   > captures/process_three_phase_settling.tsv
 ```
 
@@ -2041,8 +2041,8 @@ gravity-section-off state and a log-normal distribution with custom lookup table
 internals and coalescer.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_performance \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_performance \
   > captures/process_separator_performance.tsv
 ```
 
@@ -2056,8 +2056,8 @@ weir-position setters, the vane-pack and axial-cyclone design-K records, and the
 inlet-device overrides.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe separator_performance_enhanced \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe separator_performance_enhanced \
   > captures/process_separator_performance_enhanced.tsv
 ```
 
@@ -2081,7 +2081,7 @@ m3/hr over `{80, 72, 70, 65}` kJ/kg. **Three states**: 0.30 MSm3/day at a 0.05 c
 the one above it.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe anti_surge_recycle \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe anti_surge_recycle \
   > captures/process_anti_surge_recycle.tsv
 ```
 
@@ -2109,7 +2109,7 @@ the point-source radiation flux at a stated ground distance and its inverse for 
 threshold, the tip's dispersion surrogate, and the three-axis capacity check.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe flare \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe flare \
   > captures/process_flare.tsv
 ```
 
@@ -2131,9 +2131,9 @@ their branches divide: radial/axial and brake/generator for the expander; the pl
 multistage, chart, purchaser, sealless, zero-flow and vendor-NPSH states for the pump.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe expander_mechanical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe expander_mechanical \
   > captures/process_expander_mechanical_design.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pump_mechanical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pump_mechanical \
   > captures/process_pump_mechanical_design.tsv
 ```
 
@@ -2154,7 +2154,7 @@ the states its branches divide: two polytropic efficiencies, the three casing th
 machines at `3` and `1` MSm3/day.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe compressor_mechanical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe compressor_mechanical \
   > captures/process_compressor_mechanical_design.tsv
 ```
 
@@ -2174,7 +2174,7 @@ expander's states size its wheel and casing, the compressor's suction and discha
 impeller and casing, and the shared shaft takes the two powers.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe turbo_expander_mechanical \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe turbo_expander_mechanical \
   > captures/process_turbo_expander_mechanical_design.tsv
 ```
 
@@ -2192,8 +2192,8 @@ are not in this capture.
 plus the source-term, manual-LFL and forced-model states those tests leave implicit.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe gas_dispersion \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe gas_dispersion \
   > captures/process_gas_dispersion.tsv
 ```
 
@@ -2211,7 +2211,7 @@ own refusal of a non-positive rate, printed as evidence.
 centreline and distance-to-threshold on the states its test uses and on the scan's two ends.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe gaussian_plume \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe gaussian_plume \
   > captures/process_gaussian_plume.tsv
 ```
 
@@ -2226,7 +2226,7 @@ constructor's own zero.
 on the five factory triples and the class's two monotonic test pairs.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe probit \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe probit \
   > captures/process_probit.tsv
 ```
 
@@ -2241,7 +2241,7 @@ heat flux and distance-to-flux on its own test state, the humidity range, a sub-
 distance and a small target.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe jet_fire \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe jet_fire \
   > captures/process_jet_fire.tsv
 ```
 
@@ -2257,7 +2257,7 @@ view factor, incident flux and distance-to-flux on its own test state, plus the
 unreachable-target and dead-parameter states.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pool_fire \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pool_fire \
   > captures/process_pool_fire.tsv
 ```
 
@@ -2276,7 +2276,7 @@ overpressure, side-on overpressure and distance-to-overpressure on its own test 
 ten strength classes at one distance, and the unreachable-target state.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe vce \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe vce \
   > captures/process_vce.tsv
 ```
 
@@ -2293,7 +2293,7 @@ incident flux and distance-to-flux on its own test state, a small target, the un
 target, and a negative radiative fraction.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe bleve \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe bleve \
   > captures/process_bleve.tsv
 ```
 
@@ -2310,7 +2310,7 @@ three-branch tests, a no-branch tree and a certain/impossible pair, plus the cla
 refusals and the shift count the port's cap rests on.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe event_tree \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe event_tree \
   > captures/process_event_tree.tsv
 ```
 
@@ -2327,7 +2327,7 @@ test state, each branch alone, a mixed scenario, a zero exposure, a zero emissio
 zero-distance and negative-probability evidence.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe consequence_analysis \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe consequence_analysis \
   > captures/process_consequence_analysis.tsv
 ```
 
@@ -2346,7 +2346,7 @@ floor, every optional override, the two non-physical temperature states and the 
 seven refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pfp_demand \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pfp_demand \
   > captures/process_pfp_demand.tsv
 ```
 
@@ -2365,7 +2365,7 @@ the horizontal-vessel wetted area, a zero area demand and a negative object the 
 accepts.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe fire_water_demand \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe fire_water_demand \
   > captures/process_fire_water_demand.tsv
 ```
 
@@ -2381,7 +2381,7 @@ the class's three nozzle factories, a pressure below the nozzle minimum, a reduc
 efficiency and a failed clearance check.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe deluge_nozzle_layout \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe deluge_nozzle_layout \
   > captures/process_deluge_nozzle_layout.tsv
 ```
 
@@ -2395,7 +2395,7 @@ screening on the class's large-deck, drift, obstructed and three further states,
 a state where the drift removes all coverage.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe fire_monitor_coverage \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe fire_monitor_coverage \
   > captures/process_fire_monitor_coverage.tsv
 ```
 
@@ -2410,7 +2410,7 @@ coverage/flow/pressure priority on the class's four tests, a coverage gap with s
 hand, and the unset-supply state.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe fire_water_coverage_assessment \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe fire_water_coverage_assessment \
   > captures/process_fire_water_coverage_assessment.tsv
 ```
 
@@ -2425,7 +2425,7 @@ scenarios, the blowdown margin both ways, the class's NaN times and a negative d
 setter accepts.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe active_fire_protection_screening \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe active_fire_protection_screening \
   > captures/process_active_fire_protection_screening.tsv
 ```
 
@@ -2440,7 +2440,7 @@ sterile zones and noise on the class's test state, no wind, tilted wind, the doc
 example, a zero flow, a reduced transmissivity, the three clamps and the five refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe api537_flare_flame \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe api537_flare_flame \
   > captures/process_api537_flare_flame.tsv
 ```
 
@@ -2455,7 +2455,7 @@ publishes flame geometry below grade.
 minimal-cut-set states, plus the gates the class does not validate.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe fault_tree \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe fault_tree \
   > captures/process_fault_tree.tsv
 ```
 
@@ -2472,7 +2472,7 @@ prevention-barrier product, the maximum severity and the RRF, on the class's own
 state and the degenerate ones.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe bow_tie \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe bow_tie \
   > captures/process_bow_tie.tsv
 ```
 
@@ -2489,7 +2489,7 @@ mitigated frequency, required PFD and SIL, the proof-test interval, the three ar
 PFD formulas and the spurious-trip availability.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe safety_instrumented_function \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe safety_instrumented_function \
   > captures/process_safety_instrumented_function.tsv
 ```
 
@@ -2507,7 +2507,7 @@ one step away, zero mitigated, zero target, and the four STS0131 bands with thei
 boundaries.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe lopa \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe lopa \
   > captures/process_lopa.tsv
 ```
 
@@ -2524,7 +2524,7 @@ conditions, over the canonical state, each issue class, the architecture table a
 states the class accepts.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe sil_verification \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe sil_verification \
   > captures/process_sil_verification.tsv
 ```
 
@@ -2540,7 +2540,7 @@ the 18-row minimum-SIL catalogue, the compliant, non-compliant and CUSTOM states
 class's guards.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe nog070_sil_determination \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe nog070_sil_determination \
   > captures/process_nog070_sil_determination.tsv
 ```
 
@@ -2556,7 +2556,7 @@ class's band tests, the boundaries, a cost state, zero failures, and the inputs 
 silently maps to its top category.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe risk_matrix \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe risk_matrix \
   > captures/process_risk_matrix.tsv
 ```
 
@@ -2578,7 +2578,7 @@ a low-overpressure liquid, a back pressure above the relieving pressure and the 
 class does not guard.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe psv_sizing \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe psv_sizing \
   > captures/process_psv_sizing.tsv
 ```
 
@@ -2599,7 +2599,7 @@ and the next-orifice lookup over a peak-dominated and an average-dominated state
 states and two rows identical except `initialPressure` and `vesselVolume`.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe psv_fire_sizing \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe psv_fire_sizing \
   > captures/process_psv_fire_sizing.tsv
 ```
 
@@ -2615,7 +2615,7 @@ still T / 26.0 in². The 50 K superheat is the class's constant.
 no area, the default and a negative latent heat, and the firefighting flag.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe fire_case_relief \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe fire_case_relief \
   > captures/process_fire_case_relief.tsv
 ```
 
@@ -2633,7 +2633,7 @@ and a two-phase fluid, the no-fluid branch, a zero inflow and a negative inflow,
 raw `ReliefFluidState` readings printed beside each row.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe blocked_outlet_relief \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe blocked_outlet_relief \
   > captures/process_blocked_outlet_relief.tsv
 ```
 
@@ -2652,7 +2652,7 @@ explicit area, the default downstream pressure, a Cv, a Cv with an erosion margi
 subcritical downstream pressure, no area and the no-fluid branch.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe control_valve_failure_relief \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe control_valve_failure_relief \
   > captures/process_control_valve_failure_relief.tsv
 ```
 
@@ -2667,7 +2667,7 @@ is 2.596 against the choked 2.888. Neither an area nor a Cv answers zero with a 
 zero diameter and the no-fluid branch.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe check_valve_leak_relief \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe check_valve_leak_relief \
   > captures/process_check_valve_leak_relief.tsv
 ```
 
@@ -2681,7 +2681,7 @@ zero.
 open end, a subcritical low-pressure side, zero open ends and the no-fluid branch.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe tube_rupture_relief \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe tube_rupture_relief \
   > captures/process_tube_rupture_relief.tsv
 ```
 
@@ -2697,7 +2697,7 @@ two-phase case with the omega inputs, no credible scenario, a zero-rate governin
 capacity shortfall, an acceptance failure, a fire case and an empty study.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe overpressure_protection_study \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe overpressure_protection_study \
   > captures/process_overpressure_protection_study.tsv
 ```
 
@@ -2715,7 +2715,7 @@ factor, allowable pressure, margin and verdict over the fire, single non-fire, m
 non-fire, equality and exceeded states.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe overpressure_acceptance \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe overpressure_acceptance \
   > captures/process_overpressure_acceptance.tsv
 ```
 
@@ -2729,7 +2729,7 @@ maximum incidental pressure, design margin, the three booleans and the three-ver
 screening.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pipeline_pressure_protection \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pipeline_pressure_protection \
   > captures/process_pipeline_pressure_protection.tsv
 ```
 
@@ -2743,7 +2743,7 @@ single contribution, governing contributor and the per-row kg/hr echoes over all
 mixed, tied, all-zero and empty networks and a negative rate.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe relief_disposal_network \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe relief_disposal_network \
   > captures/process_relief_disposal_network.tsv
 ```
 
@@ -2760,7 +2760,7 @@ an acceptance failure, the fire-basis review, a non-fire cause, a null acceptanc
 empty scenario list.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe tr3001_compliance \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe tr3001_compliance \
   > captures/process_tr3001_compliance.tsv
 ```
 
@@ -2779,7 +2779,7 @@ parameter and downwind distance to a concentration ratio, over the identical sta
 a source lighter than air, and the constructor and ratio guards.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe heavy_gas_dispersion \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe heavy_gas_dispersion \
   > captures/process_heavy_gas_dispersion.tsv
 ```
 
@@ -2799,7 +2799,7 @@ the safety-factor and ambient-density overrides, a tenfold flow, both other rele
 and the constructor and setter guards.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe hazardous_area \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe hazardous_area \
   > captures/process_hazardous_area.tsv
 ```
 
@@ -2816,7 +2816,7 @@ pressures plus the class's unguarded negative-ppm, zero-temperature, zero-pressu
 zero-molar-mass states.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe toxic_library \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe toxic_library \
   > captures/process_toxic_library.tsv
 ```
 
@@ -2836,7 +2836,7 @@ lookups over the workbook profile, the 87/80/74 bara linear profile, both endpoi
 the absolute `1e-10` near-equality on both sides and the gauge offset.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe blowdown_pressure_profile \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe blowdown_pressure_profile \
   > captures/process_blowdown_pressure_profile.tsv
 ```
 
@@ -2854,7 +2854,7 @@ gauge pressure is the absolute minus the offset, default 1 bara.
 substring aliases.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pipe_fire_rupture_material \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pipe_fire_rupture_material \
   > captures/process_pipe_fire_rupture_material.tsv
 ```
 
@@ -2875,7 +2875,7 @@ pair, SS 316, a liquid state, the gas-thermal-mass pair, the pool fire, a PFP fa
 constructor and builder refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pipe_fire_rupture \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pipe_fire_rupture \
   > captures/process_pipe_fire_rupture.tsv
 ```
 
@@ -2897,7 +2897,7 @@ temperature in its `sqrt(MW/max(1, T0+273))` denominator, and the gas mass uses
 fourteen API 5L grades, X90 and the `L450` alias, and the constructor and history guards.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe vessel_rupture \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe vessel_rupture \
   > captures/process_vessel_rupture.tsv
 ```
 
@@ -2918,7 +2918,7 @@ test's V = 0.01 m3, S = 0.3 m2, h = 10 W/(m2 K), E = 110 kJ/mol and P = 5e13 W/m
 body, a marginal-ratio row and a state whose critical temperature cannot be bracketed.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe semenov_self_heating \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe semenov_self_heating \
   > captures/process_semenov_self_heating.tsv
 ```
 
@@ -2935,7 +2935,7 @@ five geometries at one state, the slab at its reported critical half-dimension, 
 the `setKinetics` identity pair.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe porous_media_self_heating \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe porous_media_self_heating \
   > captures/process_porous_media_self_heating.tsv
 ```
 
@@ -2954,7 +2954,7 @@ critical temperature, 60 K above, on the sphere, from a pre-heated start, and 0.
 the critical point; the cube refusal closes it.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe self_heating_induction \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe self_heating_induction \
   > captures/process_self_heating_induction.tsv
 ```
 
@@ -2975,7 +2975,7 @@ cube/sphere/cylinder set, a fit without a conductivity, a two-point fit and the 
 refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe basket_test_regression \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe basket_test_regression \
   > captures/process_basket_test_regression.tsv
 ```
 
@@ -2992,7 +2992,7 @@ parameter and none, the manual row from the class test, and the seed table
 a ThrottlingValve, a Separator, a Compressor, a Cooler, a Pump and a PipeBeggsAndBrills).
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe hazop_template \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe hazop_template \
   > captures/process_hazop_template.tsv
 ```
 
@@ -3010,7 +3010,7 @@ which is the one order the class's own API produces.
 threshold equal to an RPN, an empty worksheet and the S/O/D refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe fmea_worksheet \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe fmea_worksheet \
   > captures/process_fmea_worksheet.tsv
 ```
 
@@ -3025,7 +3025,7 @@ manual lookup, and six populated nodes (a manual node, a compressor, a separator
 stream, a preserved row) plus an empty node.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe hazop_consequence_population \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe hazop_consequence_population \
   > captures/process_hazop_consequence_population.tsv
 ```
 
@@ -3042,7 +3042,7 @@ scrubber, the heat-exchanger words, pipe, else other.
 types, with the null-type refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe mah_bow_tie_skeleton \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe mah_bow_tie_skeleton \
   > captures/process_mah_bow_tie_skeleton.tsv
 ```
 
@@ -3060,7 +3060,7 @@ PipeBeggsAndBrills, a Compressor, a Pump, a Cooler and a WellFlow), with `V-101`
 present `PSH` and `PSV`, the assuming-complete build, and the empty chart.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe api14c_safe_chart \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe api14c_safe_chart \
   > captures/process_api14c_safe_chart.tsv
 ```
 
@@ -3076,7 +3076,7 @@ empty present set; `buildAssumingComplete` ignores declarations.
 and one register per rule, plus the linked-twice, shared-standard and unlinked states.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe barrier_register_validation \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe barrier_register_validation \
   > captures/process_barrier_register_validation.tsv
 ```
 
@@ -3092,7 +3092,7 @@ pass, a missing basis, null and false leakage, an explicit target, proof-test in
 13, -6 and 0, and the empty criteria.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe s001_secondary_pressure_protection \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe s001_secondary_pressure_protection \
   > captures/process_s001_secondary_pressure_protection.tsv
 ```
 
@@ -3107,7 +3107,7 @@ false and missing, a gated item, an alias-only item, a duplicate function id, a 
 parse failure and the value-coercion block.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe s001_clause10_review \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe s001_clause10_review \
   > captures/process_s001_clause10_review.tsv
 ```
 
@@ -3124,7 +3124,7 @@ subcritical and inadequate state, the critical-ratio boundary, a zero margin, th
 state, the unit-string aliases and the restriction-diameter setter.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe gas_blowby \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe gas_blowby \
   > captures/process_gas_blowby.tsv
 ```
 
@@ -3138,7 +3138,7 @@ exceeded rating, rating equality, no rating, an exceeded temperature rise, the a
 density/specific-heat path, the unit-string aliases and a changed minimum-flow efficiency.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pump_deadhead \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pump_deadhead \
   > captures/process_pump_deadhead.tsv
 ```
 
@@ -3152,7 +3152,7 @@ external rating, no rating (the class's 0-bara full-vacuum assumption), a make-u
 five cooling steps, the unit-string aliases and a cold end above the initial temperature.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe vacuum_collapse \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe vacuum_collapse \
   > captures/process_vacuum_collapse.tsv
 ```
 
@@ -3166,7 +3166,7 @@ compartments, a within and an exceeded rating, rating equality, a stated settle 
 no rating, the unit-string aliases and the one-compartment refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe settle_out_pressure \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe settle_out_pressure \
   > captures/process_settle_out_pressure.tsv
 ```
 
@@ -3179,7 +3179,7 @@ equality with the rating is within it; the class refuses fewer than two compartm
 TMR pair and the unit-string aliases.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe runaway_reaction \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe runaway_reaction \
   > captures/process_runaway_reaction.tsv
 ```
 
@@ -3193,7 +3193,7 @@ activation energy and a positive initial heat-release rate.
 passing and a failing cold-service state.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe mdmt \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe mdmt \
   > captures/process_mdmt.tsv
 ```
 
@@ -3206,7 +3206,7 @@ at or below 0.35, zero at or above 1.0, and linear between. The capture prints b
 both ends of the pulsation and support-quality clamps, and each refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe piping_fiv_gas \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe piping_fiv_gas \
   > captures/process_piping_fiv_gas.tsv
 ```
 
@@ -3219,7 +3219,7 @@ silent in the class, and the port publishes the applied value. The D/t factor is
 and clamps, with the liquid energy term `v/6` and the 0.10 branch coefficient.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe piping_fiv_liquid \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe piping_fiv_liquid \
   > captures/process_piping_fiv_liquid.tsv
 ```
 
@@ -3229,7 +3229,7 @@ zero downstream pressure, `bandFor` at the exact -10, 0 and +10 dB boundaries an
 below each, and every refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe aiv \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe aiv \
   > captures/process_acoustic_induced_vibration_screening.tsv
 ```
 
@@ -3244,7 +3244,7 @@ Strouhal number, one-three-and-five-mode evaluations, all four likelihood bands,
 but negligible state, and each refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe pulsation \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe pulsation \
   > captures/process_flow_induced_pulsation_screening.tsv
 ```
 
@@ -3258,7 +3258,7 @@ criteria passing, all seven failing, equality at each default limit, custom limi
 recorded checks and the empty checker.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe norsok_p002 \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe norsok_p002 \
   > captures/process_norsok_p002_compliance.tsv
 ```
 
@@ -3271,7 +3271,7 @@ checks, not conformity with the whole standard.
 passing and failing, a mixed gate and the non-positive-area refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe sts0131 \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe sts0131 \
   > captures/process_sts0131_gate.tsv
 ```
 
@@ -3284,7 +3284,7 @@ is package-private, so the trapped rows are built by reflection.
 zero-initialised evaluator, the 0 and 10 boundaries and both out-of-range refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe inherent \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe inherent \
   > captures/process_inherent_safety.tsv
 ```
 
@@ -3296,7 +3296,7 @@ measure, the exact threshold, zero risk (the class's +Infinity), zero cost, a cu
 disproportion factor, the empty audit and both negative refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe alarp \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe alarp \
   > captures/process_alarp_audit.tsv
 ```
 
@@ -3309,7 +3309,7 @@ no-propagation state, threshold equality, a two-path cumulative load, a star, a 
 duplicate item row and the unknown-initiator and unknown-exposure refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe escalation \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe escalation \
   > captures/process_escalation_graph.tsv
 ```
 
@@ -3325,7 +3325,7 @@ set pressure, latched above the reseat pressure, reseating below it, a second po
 closed two-cycle state, a subcritical discharge and the constructor and mass-flow refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe psv_valve \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe psv_valve \
   > captures/process_psv_valve.tsv
 ```
 
@@ -3343,7 +3343,7 @@ explicit flux overload, a two-phase inventory under vapour, bulk and auto withdr
 supercritical gas and a pure two-phase liquid.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe depressurization \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe depressurization \
   > captures/process_depressurization.tsv
 ```
 
@@ -3367,7 +3367,7 @@ rate, no criteria at all, an escape-limited state, equality at every limit, a li
 the last sample and the empty-trajectory refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe depressurization_acceptance \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe depressurization_acceptance \
   > captures/process_depressurization_acceptance.tsv
 ```
 
@@ -3384,7 +3384,7 @@ methane with no wall, a lumped wall, the Woodfield mixed-convection film coeffic
 liner-limited state that the charging heat violates.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe vessel_filling \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe vessel_filling \
   > captures/process_vessel_filling.tsv
 ```
 
@@ -3401,7 +3401,7 @@ the temperature clamps live in the class, not the caller.
 relief set pressure in 71 s from a 2 kg/s feed, and not reaching it in a 20 s low-flow state.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe blocked_outlet \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe blocked_outlet \
   > captures/process_blocked_outlet_overpressure.tsv
 ```
 
@@ -3416,7 +3416,7 @@ propane/butane inventory, fire-exposed with the class's test parameters, with th
 parameters, and the single-phase-feed refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe non_equilibrium \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe non_equilibrium \
   > captures/process_non_equilibrium_blowdown.tsv
 ```
 
@@ -3434,7 +3434,7 @@ a common grid with no header, a 0.2 m header that exceeds Mach 0.7 and a 0.8 m h
 passes, plus the empty-study refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe multi_vessel \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe multi_vessel \
   > captures/process_multi_vessel_blowdown_study.tsv
 ```
 
@@ -3450,7 +3450,7 @@ simulator instance is not a record row.
 low-pressure small-vessel corner, plus the constructor and blowdown refusals.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe dynamic_psv_sizing \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe dynamic_psv_sizing \
   > captures/process_dynamic_psv_sizing.tsv
 ```
 
@@ -3466,7 +3466,7 @@ only through the flash and Z. The two states give oversizing ratios of 2.50 and 
 no-budget state, a zero-time detection against an equal budget and the empty-list refusal.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe esd_response_time \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe esd_response_time \
   > captures/process_esd_response_time.tsv
 ```
 
@@ -3481,7 +3481,7 @@ a methane/ethane inlet and outlet, with no linepack, a 100 m3 linepack at 0.1 ba
 both flows zero, the negative setter clamps, and an SRK evidence row.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe mass_balance_leak_detection \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe mass_balance_leak_detection \
   > captures/process_mass_balance_leak_detection.tsv
 ```
 
@@ -3497,7 +3497,7 @@ methane/ethane/n-butane state with equipment and pipe segments, a gas-only fallb
 missing-evidence segment, a water-bearing multiphase state and an SRK evidence row.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe trapped_inventory \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe trapped_inventory \
   > captures/process_trapped_inventory.tsv
 ```
 
@@ -3512,7 +3512,7 @@ so it is declared uncased.
 wax feed and a methane/ethane binary, each with the five arms and an operating point.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe safety_envelope \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe safety_envelope \
   > captures/process_safety_envelope.tsv
 ```
 
@@ -3530,7 +3530,7 @@ two-phase inventory and a 10 bar one, with the no-failure, flange, pipe, relief,
 protection and vapor-pocket states; the preamble prints the two inventories' masses.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe trapped_liquid_fire_rupture \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe trapped_liquid_fire_rupture \
   > captures/process_trapped_liquid_fire_rupture.tsv
 ```
 
@@ -3548,8 +3548,8 @@ Each assessment prints its metrics (a NaN skipped), its findings in the class's 
 message and severity, its instrument tags and its SIF names.
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ProcessProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe safety_system_performance \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ProcessProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe safety_system_performance \
   > captures/process_safety_system_performance.tsv
 ```
 
@@ -3566,7 +3566,7 @@ materials. Costs are USD magnitudes; the class's 2025 CEPCI of 840 against the c
 2019 reference of 607.5 is the ratio every correlation carries.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe cost_estimation \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe cost_estimation \
   > captures/process_cost_calculator.tsv
 ```
 
@@ -3583,7 +3583,7 @@ own SRK feed. The separator block also prints the design's weight components and
 class's bill of materials, so the port's weighted MTO can be held to it.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe equipment_cost \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe equipment_cost \
   > captures/process_cost_equipment.tsv
 ```
 
@@ -3601,7 +3601,7 @@ unit's summary row, then the totals, the type and discipline splits, the project
 nine operating-cost lines and the economics.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe process_cost \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe process_cost \
   > captures/process_cost_process.tsv
 ```
 
@@ -3618,7 +3618,7 @@ summary lines, the module breakdown, the four project lines, the total topsides 
 weight basis, the nine MTO rows and the quality flags.
 
 ```bash
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ProcessProbe topsides_cost \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ProcessProbe topsides_cost \
   > captures/process_cost_topsides.tsv
 ```
 
@@ -3632,24 +3632,24 @@ own strings, and a Class 4 or coarser basis adds its not-detailed flag after the
 units and with absent fields omitted. Compile once, then run each:
 
 ```bash
-../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar -d . PvtProbe.java
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe saturation > captures/pvt_saturation.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe cce > captures/pvt_constant_mass_expansion.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe dle > captures/pvt_differential_liberation.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe cvd > captures/pvt_constant_volume_depletion.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe separator > captures/pvt_separator.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe swelling > captures/pvt_swelling.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe mmp > captures/pvt_mmp.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe property_sweep > captures/pvt_property_sweep.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe regression > captures/pvt_regression.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe tuning > captures/pvt_tune_to_saturation.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe aquifer > captures/pvt_van_everdingen_hurst.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe fetkovich > captures/pvt_fetkovich_aquifer.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe generalized_mb > captures/pvt_generalized_material_balance.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe relperm > captures/pvt_relative_permeability.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe cvd_mb > captures/pvt_cvd_material_balance.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe density_consistency > captures/pvt_gas_density_consistency.tsv
-../../tools/gated.sh java -cp .:neqsim-b40bb11.jar PvtProbe separator_path > captures/pvt_separator_path.tsv
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . PvtProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe saturation > captures/pvt_saturation.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe cce > captures/pvt_constant_mass_expansion.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe dle > captures/pvt_differential_liberation.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe cvd > captures/pvt_constant_volume_depletion.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe separator > captures/pvt_separator.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe swelling > captures/pvt_swelling.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe mmp > captures/pvt_mmp.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe property_sweep > captures/pvt_property_sweep.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe regression > captures/pvt_regression.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe tuning > captures/pvt_tune_to_saturation.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe aquifer > captures/pvt_van_everdingen_hurst.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe fetkovich > captures/pvt_fetkovich_aquifer.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe generalized_mb > captures/pvt_generalized_material_balance.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe relperm > captures/pvt_relative_permeability.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe cvd_mb > captures/pvt_cvd_material_balance.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe density_consistency > captures/pvt_gas_density_consistency.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PvtProbe separator_path > captures/pvt_separator_path.tsv
 ```
 
 The evidence captures are the classes' own states. The CVD accounting is the analytic
@@ -3700,21 +3700,25 @@ The flash-breadth capture is the row at `0e34f48`: `PHflashSingleComp` and
 above-critical targets; `SeawaterPHflash` over the whole 273.15-353 K bracket, with the
 out-of-bracket, non-finite and empty-system prompts; the ionic aqueous search on a
 CO2/water/ion feed, a methane/MEG/water/ion feed and two refusals; `VHflashQfunc` on its
-own `main` state and on the 330 K/25 bar case, where the class answers 289.99 K and
-23.486 bar; the VU dispatcher on a supercritical and a gas state, with the operation class
+own `main` state and on the 330 K/25 bar case, where at `0e34f48` the class answered
+289.99 K and 23.486 bar and at `588eeac` it returns the 330 K/25 bar state; the VU
+dispatcher on a supercritical and a gas state, with the operation class
 read by reflection (`OptimizedVUflash` in both, which is the pre-filter's evidence); and
 the six re-pointed classes round-tripping their own case states. Totals and molar values
 are printed beside each other so the amount basis is visible.
 
-The VH trace capture is NeqSim's `VHflashQfunc.solveQ` step by step on the 330 K/25 bar
-methane/n-butane state asked back from its volume and enthalpy, with `T`, `P`, the stored
-volume, enthalpy, `Cp`, `dVdP`, `dVdT` and the five Q derivatives at each of the 500
-iterations. The loop oscillates - iteration 499 is 289.99 K, iteration 500 starts at
-347.42 K and updates back to 289.99 K - and stops at its cap on 289.9919 K and 23.4863 bar,
-a state whose volume and enthalpy are 33% and 19x from the specified pair. The capture is
-the evidence for `eos.vh_flash_qfunc`'s stop-and-report: a faithful port reproduces the
-printed iterates to about 1e-7 but not the path-sensitive 500-iteration endpoint, so the
-class is left to the register rather than pinned as a model.
+The VH trace capture is `VHflashQfunc.run` on the 330 K/25 bar methane/n-butane state
+asked back from its volume and enthalpy: the specification, the solved pressure,
+temperature, volume and enthalpy, both residuals, and the Q-derivative quartet at the
+answer. At `588eeac` the class closes the pair (volume residual `8.5e-13`, enthalpy
+`8.5e-12`) and returns the state it was asked from; at `0e34f48` its coupled loop stopped
+on its cap at 289.99 K and 23.486 bar, 33% and 19x from the specified pair. The capture is
+the evidence that the blocked row is portable.
+
+```sh
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar \
+  neqsim.thermodynamicoperations.flashops.VhQfuncTraceProbe > captures/vh_qfunc_trace.tsv
+```
 
 ## The electrolyte phase boundary and the reactive loading curve
 
@@ -3749,11 +3753,11 @@ alive after `main` returns, so the probe exits explicitly.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar ElectrolytePhaseBoundaryProbe.java
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar PloadingCurveProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar ElectrolytePhaseBoundaryProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ElectrolytePhaseBoundaryProbe.java
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar PloadingCurveProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ElectrolytePhaseBoundaryProbe \
   > captures/electrolyte_phase_boundary_probe.tsv
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar PloadingCurveProbe \
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar PloadingCurveProbe \
   > captures/ploading_curve_probe.tsv
 ```
 
@@ -3785,8 +3789,8 @@ and the enforced and raw fractions are identical here, with no monotonicity viol
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar WaxRowProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxRowProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar WaxRowProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar WaxRowProbe \
   > captures/wax_row_probe.tsv
 ```
 
@@ -3798,8 +3802,8 @@ pin.
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar WaxModelProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxModelProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar WaxModelProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar WaxModelProbe \
   > captures/wax_model_probe.tsv
 ```
 
@@ -3815,7 +3819,7 @@ under Coutinho the nC20 candidate is stable (`tm = 0.8827`) and the nC14 candida
 
 ```bash
 cd validation/neqsim
-../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar WaxStabilityProbe.java
-../../tools/gated.sh java -cp .:neqsim-0e34f48.jar WaxStabilityProbe \
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar WaxStabilityProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar WaxStabilityProbe \
   > captures/wax_stability_probe.tsv
 ```

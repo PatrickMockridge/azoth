@@ -1,7 +1,7 @@
 // The pure-water and seawater transport references in `CoolingWaterTransport`.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar CoolingWaterTransportProbe.java
-//     java -cp .:neqsim-b40bb11.jar CoolingWaterTransportProbe > captures/cooling_water_transport_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar CoolingWaterTransportProbe.java
+//     java -cp .:neqsim-588eeac.jar CoolingWaterTransportProbe > captures/cooling_water_transport_probe.tsv
 //
 // `waterViscosity`/`waterConductivity` take T [K] and the pure-water density [kg/m3].
 // `viscosity`/`conductivity` take T [K], P [bara] and salinity [g/kg solution], and derive

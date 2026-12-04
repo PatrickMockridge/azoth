@@ -10,8 +10,8 @@
 //   - the HNO3 critical-constant tuning and the CO2-water/CO2-acid kij fits;
 //   - the public acid/water solubility helpers and the pure-CO2 density.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar VanLaarCarrierProbe.java
-//     java -cp .:neqsim-0e34f48.jar VanLaarCarrierProbe > captures/van_laar_carrier_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar VanLaarCarrierProbe.java
+//     java -cp .:neqsim-588eeac.jar VanLaarCarrierProbe > captures/van_laar_carrier_probe.tsv
 
 import java.util.Locale;
 import neqsim.thermo.component.ComponentInterface;

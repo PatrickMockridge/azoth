@@ -300,11 +300,19 @@ fn size_type(
             let tube_length = 6.0_f64.max((required_area / (PI * 0.019 * 40.0)).min(12.0));
             let count = (required_area / (PI * 0.019 * tube_length)).ceil().max(2.0);
             let passes = if count > 100.0 { 4.0 } else { 2.0 };
-            let pitch = 0.019 * 1.25;
-            let bundle = count.sqrt() * pitch;
-            let inner = bundle.max(0.3);
+            let k1 = if passes == 4.0 { 0.175 } else { 0.249 };
+            let n1 = if passes == 4.0 { 2.285 } else { 2.207 };
+            let bundle = 0.019 * (count / k1).powf(1.0 / n1);
+            let inner = (bundle + 0.06).max(0.3);
             let outer = inner + 2.0 * 0.012;
-            let wetted = PI * inner * tube_length;
+            let shell_volume = PI * inner * tube_length * 0.012;
+            let tube_volume = count * PI * (0.019 - 0.00211) * 0.00211 * tube_length;
+            let disc = PI / 4.0 * inner * inner;
+            let tubesheet_thickness = (0.05 * inner).max(0.025);
+            let tubesheet_volume = 2.0 * disc * tubesheet_thickness * 0.75;
+            let channel_volume = 2.0 * (PI * inner * 0.5 * inner + disc) * 0.012;
+            let baffles = (tube_length / (0.4 * inner).max(0.2)).floor().max(2.0);
+            let baffle_volume = baffles * 0.75 * disc * 0.006;
             row.estimated_length_m = tube_length;
             row.inner_diameter_m = inner;
             row.outer_diameter_m = outer;
@@ -312,7 +320,12 @@ fn size_type(
             row.tube_count = count;
             row.tube_passes = passes;
             row.estimated_pressure_drop_bar = 0.05 * passes * tube_length;
-            row.estimated_weight_kg = wetted * 0.012 * 7850.0;
+            row.estimated_weight_kg = (shell_volume
+                + tube_volume
+                + tubesheet_volume
+                + channel_volume
+                + baffle_volume)
+                * 7850.0;
             row.module_length_m = tube_length + 1.5;
             row.module_width_m = outer + 0.8;
             row.module_height_m = outer + 0.8;

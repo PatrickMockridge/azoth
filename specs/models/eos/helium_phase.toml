@@ -11,7 +11,7 @@ assumptions = [
 references = [
     "Arp, V. D.; McCarty, R. D.; Friend, D. G. (1998). \"Thermophysical Properties of Helium-4 from 0.8 to 1500 K with Pressures to 2000 MPa.\" NIST Technical Note 1334 (revised).",
     "NIST IR 8474 (2023), the helium fundamental equation of state.",
-    "NeqSim master, `thermo/util/Vega/Vega.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `thermo/util/Vega/Vega.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]
 [source]
 standard = "Vega (NIST IR 8474) helium equation of state"
@@ -20,7 +20,7 @@ edition = "The multiparameter Helmholtz equation for helium, evaluated in the re
 [source.neqsim]
 class = "Vega"
 members = ["Vega"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "newton_density_solve"

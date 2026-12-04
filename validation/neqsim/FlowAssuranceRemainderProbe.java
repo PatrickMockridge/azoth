@@ -5,8 +5,8 @@
 // cooldown march, the hydrate risk map over a profile, and the surface cooldown no-touch-time
 // analyser. Each section prints the class's own units; the cases convert once.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar FlowAssuranceRemainderProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar FlowAssuranceRemainderProbe > captures/flow_assurance_remainder_probe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar FlowAssuranceRemainderProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar FlowAssuranceRemainderProbe > captures/flow_assurance_remainder_probe.tsv
 
 import java.util.List;
 import neqsim.pvtsimulation.flowassurance.DeWaardMilliamsCorrosion;

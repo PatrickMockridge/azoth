@@ -5,8 +5,8 @@ import neqsim.thermo.system.SystemSrkEos;
 
 // `AttractiveTermCPAWaterCaloric.alpha` for water across its calibration window and beyond.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar CpaWaterCaloricProbe.java
-//     java -cp .:neqsim-b40bb11.jar CpaWaterCaloricProbe
+//     javac -proc:none -cp neqsim-588eeac.jar CpaWaterCaloricProbe.java
+//     java -cp .:neqsim-588eeac.jar CpaWaterCaloricProbe
 //
 // The class adds no algebra of its own: it passes five coefficients to
 // `AttractiveTermMatCop5PRUMR` and keeps the parent's five-term polynomial.

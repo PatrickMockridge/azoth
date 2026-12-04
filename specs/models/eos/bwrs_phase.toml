@@ -11,7 +11,7 @@ assumptions = [
 ]
 references = [
     "Younglove, B. A.; Ely, J. F. (1987). \"Thermophysical Properties of Fluids. II. Methane, Ethane, Propane, Isobutane, and Normal Butane.\" Journal of Physical and Chemical Reference Data 16(4), 577-798. DOI 10.1063/1.555785",
-    "NeqSim master, `ComponentBWRS.java` / `PhaseBWRSEos.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `ComponentBWRS.java` / `PhaseBWRSEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]
 
 # The class's own liquid seed is not carried; the gas root is the one this id answers.
@@ -23,7 +23,7 @@ doi = "10.1063/1.555785"
 [source.neqsim]
 class = "PhaseBWRSEos"
 members = ["PhaseBWRSEos.computeMixedParameters", "PhaseBWRSEos.getF", "PhaseBWRSEos.getdFdN", "PhaseBWRSEos.molarVolume2", "ComponentBWRS.init", "SystemBWRSEos"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "newton_density_solve"

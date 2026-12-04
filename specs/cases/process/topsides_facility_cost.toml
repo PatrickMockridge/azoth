@@ -1,15 +1,16 @@
 model = "process.topsides_facility_cost"
 [[cases]]
 id = "fixed_platform"
-tolerance = 1.0e-12
+tolerance = 1e-12
 source = "`TopsidesFacilityCostEstimatorTest`'s fixed-platform North Sea state re-run in `validation/neqsim/captures/process_cost_topsides.tsv`: the four-unit gas train, a Class 3 basis at a 1.35 location, the fixed-platform factors and a greenfield context."
+
 [cases.inputs]
 equipment = [
   { name = "Feed", equipment_type = "Streams", total_module_cost = 0.0, weight = 0.0 },
-  { name = "Inlet Separator", equipment_type = "Vessels", total_module_cost = 14905.679819876523, weight = 1312.8218157927067 },
-  { name = "Export Compressor", equipment_type = "Compressors", total_module_cost = 1997444.3385886613, weight = 695625.7181328537 },
-  { name = "Aftercooler", equipment_type = "Heat Exchangers", total_module_cost = 9387.9, weight = 228.0 },
-  { name = "Export Control Valve", equipment_type = "Valves", total_module_cost = 272641.47134845454, weight = 274.7412026459561 },
+  { name = "Inlet Separator", equipment_type = "Vessels", total_module_cost = 63949.44108501936, weight = 1312.8218157927067 },
+  { name = "Export Compressor", equipment_type = "Compressors", total_module_cost = 3379049.142624886, weight = 73487.97782097761 },
+  { name = "Aftercooler", equipment_type = "Heat Exchangers", total_module_cost = 57277.1772721118, weight = 228.0 },
+  { name = "Export Control Valve", equipment_type = "Valves", total_module_cost = 262904.27594315266, weight = 274.7412026459561 },
 ]
 facility_type = "fixed_platform"
 project_context = "greenfield"
@@ -21,58 +22,59 @@ hvac_telecom_safety_factor = 0.08
 engineering_procurement_factor = 0.14
 construction_management_factor = 0.06
 project_contingency_factor = 0.15
-owner_cost_factor = 0.10
+owner_cost_factor = 0.1
 include_utilities_and_offsites = true
 estimate_class = 3.0
+
 [cases.expected]
 capital_costs = [
-  { name = "processEquipmentModules", cost = 3097412.17617194 },
-  { name = "structuralSteel", cost = 8473911.565988204 },
-  { name = "pipingBulk", cost = 774353.044042985 },
-  { name = "electricalAndInstrumentation", cost = 495585.94818751037 },
-  { name = "insulationPaintFireproofing", cost = 185844.73057031637 },
-  { name = "hvacTelecomAndSafetySystems", cost = 247792.97409375518 },
-  { name = "utilitiesAndOffsites", cost = 557534.1917109492 },
-  { name = "moduleFabricationAndIntegration", cost = 557534.1917109492 },
-  { name = "offshoreInstallation", cost = 2877993.7644953215 },
-  { name = "hookUpAndCommissioning", cost = 1726796.2586971927 },
+  { name = "processEquipmentModules", cost = 5080293.049848979 },
+  { name = "structuralSteel", cost = 914938.0211989078 },
+  { name = "pipingBulk", cost = 1270073.2624622448 },
+  { name = "electricalAndInstrumentation", cost = 812846.8879758368 },
+  { name = "insulationPaintFireproofing", cost = 304817.58299093874 },
+  { name = "hvacTelecomAndSafetySystems", cost = 406423.4439879184 },
+  { name = "utilitiesAndOffsites", cost = 914452.7489728163 },
+  { name = "moduleFabricationAndIntegration", cost = 914452.7489728163 },
+  { name = "offshoreInstallation", cost = 2123659.5492820917 },
+  { name = "hookUpAndCommissioning", cost = 1274195.729569255 },
 ]
 capital_cost_summary = [
-  { name = "directFieldCost", cost = 1.899475884566912E7 },
+  { name = "directFieldCost", cost = 14016153.025261803 },
   { name = "excludedNonTopsidesScope", cost = 0.0 },
 ]
 capital_cost_breakdown = [
   { name = "module.miscellaneousProcessPackages", cost = 0.0 },
-  { name = "module.separationAndTreatmentModules", cost = 20122.667756833307 },
-  { name = "module.compressionAndRotatingEquipment", cost = 2696549.857094693 },
-  { name = "module.heatTransferAndCooling", cost = 12673.665 },
-  { name = "module.pipingAndFlowControl", cost = 368065.98632041365 },
+  { name = "module.separationAndTreatmentModules", cost = 86331.74546477615 },
+  { name = "module.compressionAndRotatingEquipment", cost = 4561716.342543596 },
+  { name = "module.heatTransferAndCooling", cost = 77324.18931735095 },
+  { name = "module.pipingAndFlowControl", cost = 354920.77252325614 },
 ]
 project_costs = [
-  { name = "engineeringProcurementProjectManagement", cost = 2659266.238393677 },
-  { name = "constructionManagement", cost = 1139685.5307401472 },
-  { name = "projectContingency", cost = 2849213.826850368 },
-  { name = "ownerCost", cost = 1899475.8845669122 },
+  { name = "engineeringProcurementProjectManagement", cost = 1962261.4235366525 },
+  { name = "constructionManagement", cost = 840969.1815157081 },
+  { name = "projectContingency", cost = 2102422.9537892705 },
+  { name = "ownerCost", cost = 1401615.3025261804 },
 ]
 project_cost_summary = [
-  { name = "totalTopsidesCapex", cost = 2.754240032622022E7 },
+  { name = "totalTopsidesCapex", cost = 20323421.886629615 },
 ]
 weight_basis = [
-  { name = "equipmentDryWeight", weight_kg = 697441.2811512924 },
-  { name = "structuralSteelWeight", weight_kg = 627697.1530361632 },
-  { name = "pipingBulkWeight", weight_kg = 244104.44840295232 },
-  { name = "totalEstimatedDryWeight", weight_kg = 1569242.882590408 },
+  { name = "equipmentDryWeight", weight_kg = 75303.54083941627 },
+  { name = "structuralSteelWeight", weight_kg = 67773.18675547464 },
+  { name = "pipingBulkWeight", weight_kg = 26356.23929379569 },
+  { name = "totalEstimatedDryWeight", weight_kg = 169432.9668886866 },
 ]
 material_take_off = [
   { item = "Feed", category = "equipment", quantity = 0.0, unit = "kg", weight_kg = 0.0, has_weight = true, cost_usd = 0.0, source = "process-cost-estimate" },
-  { item = "Inlet Separator", category = "equipment", quantity = 1312.8218157927067, unit = "kg", weight_kg = 1312.8218157927067, has_weight = true, cost_usd = 20122.667756833307, source = "process-cost-estimate" },
-  { item = "Export Compressor", category = "equipment", quantity = 695625.7181328537, unit = "kg", weight_kg = 695625.7181328537, has_weight = true, cost_usd = 2696549.857094693, source = "process-cost-estimate" },
-  { item = "Aftercooler", category = "equipment", quantity = 228.0, unit = "kg", weight_kg = 228.0, has_weight = true, cost_usd = 12673.665, source = "process-cost-estimate" },
-  { item = "Export Control Valve", category = "equipment", quantity = 274.7412026459561, unit = "kg", weight_kg = 274.7412026459561, has_weight = true, cost_usd = 368065.98632041365, source = "process-cost-estimate" },
-  { item = "Structural steel allowance", category = "structural", quantity = 627697.1530361632, unit = "kg", weight_kg = 627697.1530361632, has_weight = true, cost_usd = 8473911.565988204, source = "topsides-allowance" },
-  { item = "Piping bulk allowance", category = "piping", quantity = 244104.44840295232, unit = "kg", weight_kg = 244104.44840295232, has_weight = true, cost_usd = 774353.044042985, source = "topsides-allowance" },
-  { item = "Electrical and instrumentation allowance", category = "electrical", quantity = 1.0, unit = "allowance", weight_kg = 0.0, has_weight = false, cost_usd = 495585.94818751037, source = "topsides-allowance" },
-  { item = "HVAC, telecom, fire and gas allowance", category = "safety-systems", quantity = 1.0, unit = "allowance", weight_kg = 0.0, has_weight = false, cost_usd = 247792.97409375518, source = "topsides-allowance" },
+  { item = "Inlet Separator", category = "equipment", quantity = 1312.8218157927067, unit = "kg", weight_kg = 1312.8218157927067, has_weight = true, cost_usd = 86331.74546477615, source = "process-cost-estimate" },
+  { item = "Export Compressor", category = "equipment", quantity = 73487.97782097761, unit = "kg", weight_kg = 73487.97782097761, has_weight = true, cost_usd = 4561716.342543596, source = "process-cost-estimate" },
+  { item = "Aftercooler", category = "equipment", quantity = 228.0, unit = "kg", weight_kg = 228.0, has_weight = true, cost_usd = 77324.18931735095, source = "process-cost-estimate" },
+  { item = "Export Control Valve", category = "equipment", quantity = 274.7412026459561, unit = "kg", weight_kg = 274.7412026459561, has_weight = true, cost_usd = 354920.77252325614, source = "process-cost-estimate" },
+  { item = "Structural steel allowance", category = "structural", quantity = 67773.18675547464, unit = "kg", weight_kg = 67773.18675547464, has_weight = true, cost_usd = 914938.0211989078, source = "topsides-allowance" },
+  { item = "Piping bulk allowance", category = "piping", quantity = 26356.23929379569, unit = "kg", weight_kg = 26356.23929379569, has_weight = true, cost_usd = 1270073.2624622448, source = "topsides-allowance" },
+  { item = "Electrical and instrumentation allowance", category = "electrical", quantity = 1.0, unit = "allowance", weight_kg = 0.0, has_weight = false, cost_usd = 812846.8879758368, source = "topsides-allowance" },
+  { item = "HVAC, telecom, fire and gas allowance", category = "safety-systems", quantity = 1.0, unit = "allowance", weight_kg = 0.0, has_weight = false, cost_usd = 406423.4439879184, source = "topsides-allowance" },
 ]
 quality_flags = [
   { message = "Facility type factor set: Fixed platform" },

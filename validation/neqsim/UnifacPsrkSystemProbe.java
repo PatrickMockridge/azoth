@@ -3,8 +3,8 @@
 // `FlashTp` already flashes this system for its activity coefficients; this probe prints the
 // phase split the port's `eos.ge_flash` with `liquid_model = "unifac_psrk"` must reproduce.
 //
-//   javac -proc:none -cp neqsim-b40bb11.jar UnifacPsrkSystemProbe.java
-//   java -cp .:neqsim-b40bb11.jar UnifacPsrkSystemProbe > captures/unifac_psrk_system_probe.tsv
+//   javac -proc:none -cp neqsim-588eeac.jar UnifacPsrkSystemProbe.java
+//   java -cp .:neqsim-588eeac.jar UnifacPsrkSystemProbe > captures/unifac_psrk_system_probe.tsv
 
 import neqsim.thermodynamicoperations.ThermodynamicOperations;
 import neqsim.thermo.system.SystemInterface;

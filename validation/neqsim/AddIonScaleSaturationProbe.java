@@ -1,13 +1,12 @@
 // `AddIonToScaleSaturation`: the COMPSALT column names, the table it actually returns,
 // and the composition and MEG it leaves behind.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar AddIonScaleSaturationProbe.java
-//     java -cp .:neqsim-b40bb11.jar AddIonScaleSaturationProbe > captures/add_ion_scale_saturation_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar AddIonScaleSaturationProbe.java
+//     java -cp .:neqsim-588eeac.jar AddIonScaleSaturationProbe > captures/add_ion_scale_saturation_probe.tsv
 //
-// The class reads `Ksp-water`..`Ksp-water5` but COMPSALT.csv spells them `Kspwater`..
-// `Kspwater5`; the SQLException is inside the outer try and its catch only logs, so the
-// loop never runs and the table is header-only. This probe prints the metadata and the
-// table so that behaviour is measured rather than assumed.
+// At `588eeac` the Ksp-water columns are found and the no-MEG table is populated. The MEG
+// state is refused by the reactive electrolyte-CPA balance guard, so the probe records the
+// exception rather than aborting the run.
 
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
@@ -61,7 +60,12 @@ public class AddIonScaleSaturationProbe {
     system.setMultiPhaseCheck(true);
 
     ThermodynamicOperations operations = new ThermodynamicOperations(system);
-    operations.TPflash();
+    try {
+      operations.TPflash();
+    } catch (RuntimeException ex) {
+      line(tag + "_flash_exception", ex.getClass().getSimpleName() + ": " + ex.getMessage());
+      return;
+    }
     int phase = system.getPhaseNumberOfPhase("aqueous");
     line(tag + "_aqueous_phase_number", phase);
     line(tag + "_temperature_K_before", system.getTemperature());

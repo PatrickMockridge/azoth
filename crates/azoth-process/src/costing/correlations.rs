@@ -152,8 +152,14 @@ pub fn sieve_trays(diameter_m: f64, number_of_trays: f64, cepci_ratio: f64) -> f
     if diameter_m <= 0.0 || number_of_trays <= 0.0 {
         return 0.0;
     }
-    let d = diameter_m.clamp(0.3, 5.0);
-    468.0 * (0.1739 * d).exp() * number_of_trays * cepci_ratio
+    let diameter_ft = diameter_m.clamp(0.3, 5.0) * 3.280_84;
+    let per_tray = 468.0 * (0.1482 * diameter_ft).exp();
+    let tray_factor = if number_of_trays < 20.0 {
+        2.25 / 1.0414_f64.powf(number_of_trays)
+    } else {
+        1.0
+    };
+    per_tray * tray_factor * number_of_trays * cepci_ratio
 }
 
 /// Valve trays, 1.2 times sieve.

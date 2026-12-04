@@ -21,7 +21,7 @@ edition = "Its `fugcoef2`, `getWonActivityCoefficient`, `getWonVolume` and `getW
 [source.neqsim]
 class = "ComponentWonWax"
 members = ["ComponentWonWax.fugcoef2", "ComponentWonWax.getWonActivityCoefficient", "ComponentWonWax.getWonParam", "ComponentWonWax.getWonVolume"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

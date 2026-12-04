@@ -5,7 +5,7 @@ equation = "T0 = 273.15 K; at each iteration x_k = bukacek(T_{k-1}, pressure), T
 latex = '''T_0 = 273.15\ \mathrm{K}, \qquad T_k = T_{k-1} - 10^5\left(x_{\mathrm{Bukacek}}(T_{k-1}, P) - x\right)'''
 assumptions = ["**the loop is the class's own fixed step, with no bracket and no convergence flag.** It tests the pre-update `x_k`, updates `T`, and returns the post-update iterate; a converged state therefore returns the temperature after one more (tiny) step.\n", "**the step is dimensionally large.** `1e5` is K per unit mole fraction, so the map is coarse and is not contractive at every state.\n", "**the forward calculation is `eos.bukacek_water_in_gas`.** Its constants and its bar convention are that id's, not repeated here.\n"]
 notes = ["**the 1,000-iteration cap returns the last iterate, not an error.** The class has no converged flag; the port carries the same return.\n", "**a capped state is decided by the arithmetic's last bit.** At `500e-6` and 50 bar the map cycles and reaches the cap: the Java capture and an independent evaluation return 295.3188 and 260.7299 K. No case asserts a capped state.\n", "**the class's `main` state.** `getWaterInGas(273.15 - 18.0, 70.0)` and `waterDewPointTemperature(20.0e-6, 70.0)` are the class's own two printed values; the first is a forward state and the second is the dew-point case below.\n"]
-references = ["NeqSim master `thermo/util/empiric/BukacekWaterInGas.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.", "`validation/neqsim/captures/bukacek_probe.tsv` - the forward states, the inverse at three states, and the trajectory at the capped one.\n"]
+references = ["NeqSim master `thermo/util/empiric/BukacekWaterInGas.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.", "`validation/neqsim/captures/bukacek_probe.tsv` - the forward states, the inverse at three states, and the trajectory at the capped one.\n"]
 [source]
 standard = "NeqSim master `BukacekWaterInGas`"
 edition = "`waterDewPointTemperature(moleFractionWaterInGas, pressure)`, ported verbatim, including its 273.15 K start, its `1e5` step, its `1e-8` relative test and its 1,000-iteration cap"
@@ -13,7 +13,7 @@ edition = "`waterDewPointTemperature(moleFractionWaterInGas, pressure)`, ported 
 [source.neqsim]
 class = "BukacekWaterInGas"
 members = ["BukacekWaterInGas.waterDewPointTemperature"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.water_mole_fraction]

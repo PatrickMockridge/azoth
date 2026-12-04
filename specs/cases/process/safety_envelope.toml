@@ -50,7 +50,7 @@ queries = [
   { envelope = "hydrate", safe = true },
   { envelope = "wax", temperature = 269.3570990311472, safe_temperature = 264.3570990311472, margin = 0.642900968852814, safe = true },
   { envelope = "co2_freezing", temperature = 211.36615023369686, safe_temperature = 208.36615023369686, margin = 58.63384976630314, safe = true },
-  { envelope = "mdmt", temperature = 299.9999931606415, safe_temperature = 289.9999931606415, margin = -29.99999316064151, safe = false },
+  { envelope = "mdmt", temperature = 276.2034655979554, safe_temperature = 266.2034655979554, margin = -6.2034655979554145, safe = true },
 ]
 most_limiting_envelope = "MDMT"
 [[cases]]

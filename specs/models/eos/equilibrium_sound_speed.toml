@@ -24,7 +24,7 @@ edition = "Its `calculate`: the fixed-entropy pressure stencil, the bracketed TP
 [source.neqsim]
 class = "EquilibriumSoundSpeed"
 members = ["EquilibriumSoundSpeed.calculate"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "fixed_entropy_pressure_stencil"

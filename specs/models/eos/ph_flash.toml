@@ -22,7 +22,7 @@ edition = "The procedure is the ordinary one: the enthalpy of a mixture at fixed
 [source.neqsim]
 class = "PHflash"
 members = ["PHflash.run"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "ph_flash_inverse_temperature_newton"

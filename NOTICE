@@ -79,7 +79,7 @@ NeqSim
 --------------------------------------------------------------------------------
 
   Project:   NeqSim - https://github.com/equinor/neqsim
-  Version:   master (commit b40bb1134508faa24b07aed9a23c4d52865e5c2a)
+  Version:   master (commit 588eeac33876026318887e4ef4a5697e0cfe9a80)
   Licence:   Apache License, Version 2.0
              http://www.apache.org/licenses/LICENSE-2.0
   Copyright: Copyright 2018 neqsim

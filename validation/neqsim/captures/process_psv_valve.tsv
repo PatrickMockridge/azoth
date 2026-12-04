@@ -136,14 +136,14 @@ valve_zero_area_refusal
 refusal=IllegalArgumentException: orificeAreaM2 must be positive
 
 valve_gamma_refusal
-refusal=IllegalArgumentException: heatCapacityRatio must be greater than one
+refusal=IllegalArgumentException: heatCapacityRatio must be finite and greater than one
 
 valve_temperature_refusal
-refusal=IllegalArgumentException: upstreamPressurePa and upstreamTempK must be positive
+refusal=IllegalArgumentException: upstreamTempK must be finite and positive
 
 valve_molar_mass_refusal
-refusal=IllegalArgumentException: molarMassKgPerMol must be positive
+refusal=IllegalArgumentException: molarMassKgPerMol must be finite and positive
 
 valve_compressibility_refusal
-refusal=IllegalArgumentException: compressibility must be positive
+refusal=IllegalArgumentException: compressibility must be finite and positive
 

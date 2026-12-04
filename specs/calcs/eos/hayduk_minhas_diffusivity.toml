@@ -14,7 +14,7 @@ doi = "10.1002/cjce.5450600213"
 [source.neqsim]
 class = "HaydukMinhasDiffusivity"
 members = ["HaydukMinhasDiffusivity"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.form]

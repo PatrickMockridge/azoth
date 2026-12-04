@@ -12,7 +12,7 @@ assumptions = [
 references = [
     "Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). \"An Equation of State for Associating Fluids.\" Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203",
     "Michelsen, M. L.; Hendriks, E. M. (2001). \"Physical properties from association models.\" Fluid Phase Equilibria 180(1-2), 165-174. DOI 10.1016/S0378-3812(01)00355-7",
-    "NeqSim master, `PhaseSrkCPA.java` / `ComponentSrkCPA.java` / `CPAMixingRuleHandler.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `PhaseSrkCPA.java` / `ComponentSrkCPA.java` / `CPAMixingRuleHandler.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]
 [source]
 standard = "Kontogeorgis, G. M. et al. (1996)"
@@ -22,7 +22,7 @@ doi = "10.1021/ie9600203"
 [source.neqsim]
 class = "PhaseSrkCPA"
 members = ["PhaseSrkCPA"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

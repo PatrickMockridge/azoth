@@ -5,8 +5,8 @@ import neqsim.thermo.system.SystemSrkEos;
 
 // `AttractiveTermGERG.alpha` for water, on both sides of its 273.15 K switch.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar GergWaterAlphaProbe.java
-//     java -cp .:neqsim-b40bb11.jar GergWaterAlphaProbe
+//     javac -proc:none -cp neqsim-588eeac.jar GergWaterAlphaProbe.java
+//     java -cp .:neqsim-588eeac.jar GergWaterAlphaProbe
 //
 // The class keeps two three-parameter sets, `parametersGERG` above 273.15 K and
 // `parametersSolidGERG` below it, and `alpha()` copies one into `parameters` on every call.

@@ -132,7 +132,7 @@ generated into the wrong tree.
 ## What none of this can tell you
 
 **Whether the vendored slice is current.** `manifest.toml` records the NeqSim commit it
-was last checked against (`b40bb1134508faa24b07aed9a23c4d52865e5c2a`, master), and
+was last checked against (`588eeac33876026318887e4ef4a5697e0cfe9a80`, master), and
 nothing here can tell you a newer NeqSim exists. The `not_vendored` list was built by
 expanding NeqSim's resource directory by hand, at that commit.
 

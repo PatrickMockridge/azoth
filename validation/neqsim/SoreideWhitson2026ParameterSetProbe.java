@@ -3,8 +3,8 @@ package neqsim.thermo.mixingrule;
 // NeqSim's Burgoyne-Nielsen (2026) Soreide-Whitson parameter set, so azoth's two calcs have an
 // oracle this repo re-runs.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar -d . SoreideWhitson2026ParameterSetProbe.java
-//     java -cp .:neqsim-b40bb11.jar neqsim.thermo.mixingrule.SoreideWhitson2026ParameterSetProbe \
+//     javac -proc:none -cp neqsim-588eeac.jar -d . SoreideWhitson2026ParameterSetProbe.java
+//     java -cp .:neqsim-588eeac.jar neqsim.thermo.mixingrule.SoreideWhitson2026ParameterSetProbe \
 //         > captures/soreide_whitson_2026_probe.tsv
 //
 // **The class and its methods are package-private**, which is why this probe declares NeqSim's

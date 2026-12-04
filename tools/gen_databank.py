@@ -144,6 +144,14 @@ PHREEQC_CATALOG = (
     "PitzerPhreeqc.csv",
 )
 
+#: Where the catalogue lives in a source checkout. NeqSim 3.30.0 moved it out of
+#: `src/main/resources/data/`, so `resource_dir` no longer finds it; the vendored copy
+#: keeps the old `phreeqc/` layout.
+PHREEQC_UPSTREAM = (
+    "src/main/resources/neqsim/thermo/phase/phreeqc/"
+    "pitzer-b0b3be767158ccc3322d2c816625cf470045e67e.dat"
+)
+
 #: The Fürst electrolyte's fitted parameters, which are **Java rather than data**.
 #:
 #: `FurstElectrolyteConstants` is 937 lines of hardcoded `static double[]` and does no file
@@ -530,6 +538,17 @@ ROUND_TRIP = {
         "molar_mass_kg_per_mol": 0.016043,
     },
 }
+
+
+def phreeqc_source(checkout: Path, resources: Path) -> Path:
+    """The PHREEQC catalogue, which is no longer under the `data/` directory."""
+    for candidate in (resources / PHREEQC_CATALOG[1], checkout / PHREEQC_UPSTREAM):
+        if candidate.is_file():
+            return candidate
+    raise ValueError(
+        f"no PHREEQC catalogue at {resources / PHREEQC_CATALOG[1]} "
+        f"or {checkout / PHREEQC_UPSTREAM}"
+    )
 
 
 def resource_dir(checkout: Path) -> Path:
@@ -1202,7 +1221,7 @@ def main(argv: list[str] | None = None) -> int:
         components = build_components(resources)
         # The catalogue is a `.dat` and its own parser, so its refusals - a short row, a
         # duplicate key - arrive here rather than from the shared path.
-        phreeqc = build_phreeqc(resources / PHREEQC_CATALOG[1])
+        phreeqc = build_phreeqc(phreeqc_source(args.neqsim, resources))
         # Java rather than data, so its own parser too. See `FURST_CONSTANTS`.
         furst = build_furst(SOURCES / FURST_CONSTANTS[1])
         # And the same again: two arrays of different lengths in a class that does no I/O.

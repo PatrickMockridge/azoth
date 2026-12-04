@@ -19,7 +19,7 @@ edition = "`getFoulingResistance` at a time, `calcEbertPanchalFoulingRate`, `cal
 [source.neqsim]
 class = "FoulingModel"
 members = ["FoulingModel.getFoulingResistance"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.model]
@@ -186,7 +186,7 @@ min = 0
 severity = "error"
 rationale = "a rate threshold cannot be negative; zero asks for any deposition.\n"
 [worked_example]
-source = "the capture's `ebert_crude` row at NeqSim f0c7436c, the crude-oil factory at stated conditions."
+source = "the capture's `ebert_crude` row at NeqSim 588eeac, the crude-oil factory at stated conditions."
 derivation = "alpha = 0.5, beta = -0.66, E = 48000 J/mol, gamma = 5e-9, R = 8.314, v = 1.5 m/s, rho = 800, mu = 5e-4, Tw = 473.15 K, D = 0.01905 m, t = 1000 h, target = 1e-4, threshold rate = 1e-10, no Euler steps.\n\n  Re = 800*1.5*0.01905/5e-4 = 45720;  f = 0.25/log10(5.74/Re**0.9)**2 = 0.0284\n  tau_w = f/8*800*1.5**2 = 4.76675238185679 Pa\n  deposition = 0.5*45720**-0.66*exp(-48000/(8.314*473.15)) = 2.108735550734699e-9 1/s\n  removalCoeff = 5e-9*4.76675238185679 = 2.383376190928395e-8\n  Rf_inf = deposition/removalCoeff = 0.08847682603403932\n  tau_hours = 1/(removalCoeff*3600) = 11.6517...;  Rf(1000) = Rf_inf*(1 - exp(-1000/tau_hours)) = 0.0072748873640877685\n  rate at zero resistance = deposition*3600 = 7.5914481822639434e-6 m2K/(W*h)\n  time to 1e-4 = -tau_hours*ln(1 - 1e-4/Rf_inf) = 13.18016697054171 h\n  threshold wall = -48000/(8.314*ln(1e-10/(0.5*45720**-0.66))) = 378.5655661038693 K\n"
 tolerance = 1e-9
 [worked_example.inputs]

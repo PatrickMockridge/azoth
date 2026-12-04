@@ -8,8 +8,8 @@
 // keeps that evidence. This probe is the fixed state, and every previously-NaN
 // field is printed so the port's cases can pin it.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar PhaseCSPsrkEosProbe.java
-//     java -cp .:neqsim-0e34f48.jar PhaseCSPsrkEosProbe > captures/phase_csp_srk_eos_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar PhaseCSPsrkEosProbe.java
+//     java -cp .:neqsim-588eeac.jar PhaseCSPsrkEosProbe > captures/phase_csp_srk_eos_probe.tsv
 //
 // NeqSim's phase molar volume and total volume are internal units (1e5 x m3/mol and
 // 1e5 x m3); both the internal and SI values are printed.

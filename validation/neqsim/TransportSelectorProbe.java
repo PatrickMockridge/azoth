@@ -5,8 +5,8 @@
 // reads, then every result. The two orphan classes are evaluated directly, and the
 // `SurfaceTension` base's helpers are exercised through a subclass.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar TransportSelectorProbe.java
-//     java -cp .:neqsim-0e34f48.jar TransportSelectorProbe > captures/transport_selector_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar TransportSelectorProbe.java
+//     java -cp .:neqsim-588eeac.jar TransportSelectorProbe > captures/transport_selector_probe.tsv
 //
 // NeqSim 3.30.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1. The pressure the
 // classes read is `getPressure()` in bara; the probe prints it as the class sees it.

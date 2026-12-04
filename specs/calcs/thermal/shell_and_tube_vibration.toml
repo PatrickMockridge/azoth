@@ -19,7 +19,7 @@ edition = "`performScreening` and the four helpers it reads: `calcNaturalFrequen
 [source.neqsim]
 class = "VibrationAnalysis"
 members = ["VibrationAnalysis.performScreening"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.tube_outside_diameter]
@@ -165,7 +165,7 @@ min = 0
 severity = "error"
 rationale = "Connors' criterion takes the square root of the damping; zero is the undamped limit."
 [worked_example]
-source = "the capture's `screening_pass` row at NeqSim f0c7436c, the class's own `testPerformScreeningPass` state."
+source = "the capture's `screening_pass` row at NeqSim 588eeac, the class's own `testPerformScreeningPass` state."
 derivation = "The class's test state, and every line below is the capture's:\n\n  I = pi/64*(0.01905**4 - 0.01483**4) = 4.2721e-9 m**4\n  A_t = pi/4*(0.01905**2 - 0.01483**2) = 1.1231e-4 m**2; A_c = pi/4*0.01483**2 = 1.7273e-4 m**2\n  m_eff = 7800*A_t + 800*A_c + 50*pi/4*0.01905**2 = 0.87615 + 0.13818 + 0.01425 = 1.02858 kg/m\n  C_n = 9.87 (pinned);  f_n = 9.87/(2*pi)*sqrt(2e11*I/(m_eff*0.4**4)) = 276.9204652574603 Hz\n  r = 0.02381/0.01905 = 1.249868;  St = 0.22*(1 + 0.2/(r - 0.8)) = 0.3178063\n  f_vs = St*0.5/0.01905 = 8.341372730975722 Hz;  ratio = 0.030121907830902014, not critical\n  V_crit = 3.3*276.9205*0.01905*sqrt(2*pi*0.03*m_eff/(50*0.01905**2)) = 56.897887868483934 m/s\n  velocity ratio = 0.5/(0.5*56.89789) = 0.017575344840768784, not critical\n  f_ac = 340/(2*0.5) = 340 Hz;  acoustic ratio = 0.024533449208752126, not critical\n  passed = true\n\nThe three bands are strict `0.8 < ratio < 1.2`; the captured 0.030, 0.018 and 0.025 are all far inside them.\n"
 tolerance = 1e-9
 [worked_example.inputs]

@@ -10692,7 +10692,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
         expected: &[
             ("max_caco3", -0.5354413918208152),
             ("max_baso4", 1.048081964483009),
-            ("max_srso4", -2.220118043642967),
+            ("max_srso4", -2.361761427059773),
             ("max_caso4", -2.1200032759616736),
         ],
         expected_vectors: &[],
@@ -10724,7 +10724,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-5.045556020614717),
+                        value: FieldValue::Number(-2.361761427059773),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10754,7 +10754,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-4.8039375023781465),
+                        value: FieldValue::Number(-2.3902994801531623),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10784,7 +10784,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-4.554593996910108),
+                        value: FieldValue::Number(-2.4161368900077678),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10814,7 +10814,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-4.297070613643547),
+                        value: FieldValue::Number(-2.4389653506586533),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10844,7 +10844,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-4.030882947803879),
+                        value: FieldValue::Number(-2.458449918071069),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10874,7 +10874,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-3.7555140165260084),
+                        value: FieldValue::Number(-2.474225524765412),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10904,7 +10904,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-3.470410884071624),
+                        value: FieldValue::Number(-2.485893058945126),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10934,7 +10934,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-3.1749809277468573),
+                        value: FieldValue::Number(-2.4930149325733932),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10964,7 +10964,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.8685876892688653),
+                        value: FieldValue::Number(-2.4951100500855667),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -10994,7 +10994,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.5505462481242245),
+                        value: FieldValue::Number(-2.491648073947315),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -11024,7 +11024,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.220118043642967),
+                        value: FieldValue::Number(-2.482042864471638),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -11093,7 +11093,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-5.045556020614717),
+                        value: FieldValue::Number(-2.361761427059773),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -11123,7 +11123,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-3.7555140165260084),
+                        value: FieldValue::Number(-2.474225524765412),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -11153,7 +11153,7 @@ static FLOWLINE_SCALE_PROFILE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.220118043642967),
+                        value: FieldValue::Number(-2.482042864471638),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -17884,14 +17884,14 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 1.6994196722154926),
+            ("total_mass", 2.081088681605589),
             ("divalent_activity_coefficient", 0.5977037496634197),
-            ("maximum_ion_balance_residual", 1.734723475976807e-15),
+            ("maximum_ion_balance_residual", 7.979727989493313e-14),
             ("residual_calcium", 18.42164244793327),
-            ("residual_barium", 0.0004304009826848216),
-            ("residual_strontium", 34.23875827436659),
+            ("residual_barium", 0.0648283591660565),
+            ("residual_strontium", 32.07903022095578),
             ("residual_ferrous", 0.0),
-            ("residual_sulphate", 2.109334143737786),
+            ("residual_sulphate", 0.014004048510275712),
             ("residual_carbonate", 2.658084434176394e-11),
         ],
         expected_vectors: &[],
@@ -17929,7 +17929,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(8.355304428255001e-10),
+                            value: FieldValue::Number(3.552158082551758e-11),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -17937,15 +17937,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(7.281458812354825),
+                            value: FieldValue::Number(7.217060854171463),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(1.6994196722154926),
+                            value: FieldValue::Number(1.684389832755078),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0016994196722154927),
+                            value: FieldValue::Number(0.0016843898327550777),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -17963,11 +17963,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(0.6239941092936203),
+                            value: FieldValue::Number(2.8547454342052094),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-0.024562773607350038),
+                            value: FieldValue::Number(-1.6578766021673878e-11),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -17975,15 +17975,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(2.159728053410883),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.39669884885051104),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.000396698848850511),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18005,7 +18005,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-0.13128801940699758),
+                            value: FieldValue::Number(-2.309179795533081),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18101,13 +18101,13 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 1.6977826379846324),
+            ("total_mass", 2.0393117580608915),
             ("divalent_activity_coefficient", 0.14347698831781966),
             ("residual_calcium", 18.42164244793327),
-            ("residual_barium", 0.0074445585338233635),
-            ("residual_strontium", 34.23875827436659),
+            ("residual_barium", 0.0652868225100175),
+            ("residual_strontium", 32.30589173437497),
             ("residual_ferrous", 0.0),
-            ("residual_sulphate", 2.1163483012889253),
+            ("residual_sulphate", 0.2413240252734808),
             ("residual_carbonate", 2.658084434176394e-11),
         ],
         expected_vectors: &[],
@@ -18145,7 +18145,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(4.841367472462266e-11),
+                            value: FieldValue::Number(7.883955635481494e-12),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18153,15 +18153,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(7.274444654803687),
+                            value: FieldValue::Number(7.2166023908274886),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(1.6977826379846324),
+                            value: FieldValue::Number(1.6842828319952277),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0016977826379846325),
+                            value: FieldValue::Number(0.0016842828319952275),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18179,11 +18179,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(-0.615413347528282),
+                            value: FieldValue::Number(1.615337977383307),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-1.2625284691246774),
+                            value: FieldValue::Number(-1.339547283791237e-12),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18191,15 +18191,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(1.9328665399916383),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.35502892606566416),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.00035502892606566417),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18221,7 +18221,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-1.369253714924325),
+                            value: FieldValue::Number(-2.3122402981379993),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18317,13 +18317,13 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 1.6955336415358588),
+            ("total_mass", 1.9958480066867765),
             ("divalent_activity_coefficient", 0.1644721754836052),
             ("residual_calcium", 18.42164244793327),
-            ("residual_barium", 0.017080774518967345),
-            ("residual_strontium", 34.23875827436659),
+            ("residual_barium", 0.07646107030440503),
+            ("residual_strontium", 32.528320924713476),
             ("residual_ferrous", 0.0),
-            ("residual_sulphate", 2.125984517274069),
+            ("residual_sulphate", 0.4749274634064099),
             ("residual_carbonate", 2.658084434176394e-11),
         ],
         expected_vectors: &[],
@@ -18439,11 +18439,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(3.274878675779998),
+                            value: FieldValue::Number(3.2748786757799975),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(2.1168916545261838e-11),
+                            value: FieldValue::Number(4.858956805694866e-12),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18451,15 +18451,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(7.26480843881854),
+                            value: FieldValue::Number(7.205428143033101),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(1.6955336415358588),
+                            value: FieldValue::Number(1.6816748743024956),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0016955336415358589),
+                            value: FieldValue::Number(0.0016816748743024954),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18477,11 +18477,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(-0.9124199836271142),
+                            value: FieldValue::Number(1.3183313412844748),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-1.5575621517542084),
+                            value: FieldValue::Number(-8.009703937198989e-13),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18489,15 +18489,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(1.710437349653097),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.31417313238428085),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.00031417313238428084),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18519,7 +18519,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-1.6716126370331759),
+                            value: FieldValue::Number(-2.322545450382305),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18619,7 +18619,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
             ("divalent_activity_coefficient", 75.96683436247041),
             ("residual_calcium", 32.53582572331615),
             ("residual_barium", 2.912755685335003),
-            ("residual_strontium", 9.13033553983109),
+            ("residual_strontium", 9.130335539831089),
             ("residual_ferrous", 0.0),
             ("residual_sulphate", 1.8175788587455414e-08),
             ("residual_carbonate", 4.8611986416753325e-20),
@@ -18693,11 +18693,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(-5.247258657156502),
+                            value: FieldValue::Number(-2.1239804156287168),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-5.247258657156502),
+                            value: FieldValue::Number(-2.1239804156287168),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18793,13 +18793,13 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 4.292748019675318),
+            ("total_mass", 5.395879501312822),
             ("divalent_activity_coefficient", 0.5977037496634197),
-            ("residual_calcium", 4.638328974134712),
-            ("residual_barium", 8.009740328147105e-05),
-            ("residual_strontium", 6.742577689492408),
+            ("residual_calcium", 5.523291302628216),
+            ("residual_barium", 0.00016335041601821514),
+            ("residual_strontium", 0.08083071943986603),
             ("residual_ferrous", 0.0),
-            ("residual_sulphate", 11.334443525572636),
+            ("residual_sulphate", 5.557742137026329),
             ("residual_carbonate", 3.533943757312137e-11),
         ],
         expected_vectors: &[],
@@ -18837,7 +18837,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(3.5926079406150245e-09),
+                            value: FieldValue::Number(1.7587045569571336e-09),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18845,15 +18845,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(0.7281088239304693),
+                            value: FieldValue::Number(0.7280255709177326),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(0.16993331841713222),
+                            value: FieldValue::Number(0.1699138879964896),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.00016993331841713222),
+                            value: FieldValue::Number(0.0001699138879964896),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18871,11 +18871,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(1.112905851296717),
+                            value: FieldValue::Number(3.343657176208306),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-9.575771742875196e-14),
+                            value: FieldValue::Number(2.979579006146125e-12),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18883,15 +18883,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(21.789720872479744),
+                            value: FieldValue::Number(28.451467842532296),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(4.00233592985708),
+                            value: FieldValue::Number(5.225965613316332),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.00400233592985708),
+                            value: FieldValue::Number(0.005225965613316333),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18913,7 +18913,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(8.688590473644248e-14),
+                            value: FieldValue::Number(-0.23366540894161042),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -18921,15 +18921,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(0.8849623284935045),
+                            value: FieldValue::Number(0.0),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(0.12047877140110569),
+                            value: FieldValue::Number(0.0),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.00012047877140110569),
+                            value: FieldValue::Number(0.0),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -18951,7 +18951,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-7.452860219247141),
+                            value: FieldValue::Number(-7.377023818186227),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -19060,7 +19060,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "precipitated_amount",
-                        value: FieldValue::Number(7.272746955563105),
+                        value: FieldValue::Number(7.272746955563106),
                     },
                     RecordField {
                         name: "precipitated_mass",
@@ -19169,14 +19169,14 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 0.8497098361078415),
+            ("total_mass", 0.8607912193829654),
             ("divalent_activity_coefficient", 0.5977037496634197),
             ("residual_calcium", 18.421642448111978),
-            ("residual_barium", 3.641159807159688),
-            ("residual_strontium", 34.23875827436659),
+            ("residual_barium", 7.281889213337508),
+            ("residual_strontium", 29.55239492842274),
             ("residual_ferrous", 0.0),
-            ("residual_sulphate", 5.750063549878477),
-            ("residual_carbonate", 3.386049682281995e-56),
+            ("residual_sulphate", 4.704429610112452),
+            ("residual_carbonate", 3.3860496822819947e-56),
         ],
         expected_vectors: &[],
         expected_strings: &[],
@@ -19199,7 +19199,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_saturation_index",
-                        value: FieldValue::Number(4.36289374866633),
+                        value: FieldValue::Number(4.576732406066938),
                     },
                     RecordField {
                         name: "activity_coefficient_product",
@@ -19207,15 +19207,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "precipitated_amount",
-                        value: FieldValue::Number(3.64072940617782),
+                        value: FieldValue::Number(0.0),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.8497098361078415),
+                        value: FieldValue::Number(0.0),
                     },
                     RecordField {
                         name: "total_precipitated_mass",
-                        value: FieldValue::Number(0.0008497098361078416),
+                        value: FieldValue::Number(0.0),
                     },
                     RecordField {
                         name: "limiting_ion_exhausted",
@@ -19233,11 +19233,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_saturation_index",
-                        value: FieldValue::Number(0.623994109291941),
+                        value: FieldValue::Number(2.85474543420353),
                     },
                     RecordField {
                         name: "final_saturation_index",
-                        value: FieldValue::Number(0.4109644883191465),
+                        value: FieldValue::Number(2.4906248195026977),
                     },
                     RecordField {
                         name: "activity_coefficient_product",
@@ -19245,15 +19245,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "precipitated_amount",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(4.686363345943844),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.8607912193829654),
                     },
                     RecordField {
                         name: "total_precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.0008607912193829654),
                     },
                     RecordField {
                         name: "limiting_ion_exhausted",
@@ -19275,7 +19275,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_saturation_index",
-                        value: FieldValue::Number(0.30423924252371193),
+                        value: FieldValue::Number(0.21707357277054734),
                     },
                     RecordField {
                         name: "activity_coefficient_product",
@@ -19333,7 +19333,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 1.6994196722154904),
+            ("total_mass", 2.0810886815989185),
             ("divalent_activity_coefficient", 0.5977037496634197),
         ],
         expected_vectors: &[],
@@ -19357,7 +19357,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_saturation_index",
-                        value: FieldValue::Number(8.354946662765598e-10),
+                        value: FieldValue::Number(3.5502872872667976e-11),
                     },
                     RecordField {
                         name: "activity_coefficient_product",
@@ -19365,15 +19365,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "precipitated_amount",
-                        value: FieldValue::Number(7.281458812354815),
+                        value: FieldValue::Number(7.217060854171391),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(1.6994196722154904),
+                        value: FieldValue::Number(1.684389832755061),
                     },
                     RecordField {
                         name: "total_precipitated_mass",
-                        value: FieldValue::Number(1.6994196722154904),
+                        value: FieldValue::Number(1.6843898327550613),
                     },
                     RecordField {
                         name: "limiting_ion_exhausted",
@@ -19391,11 +19391,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_saturation_index",
-                        value: FieldValue::Number(0.623994109291941),
+                        value: FieldValue::Number(2.85474543420353),
                     },
                     RecordField {
                         name: "final_saturation_index",
-                        value: FieldValue::Number(-0.024562773614825117),
+                        value: FieldValue::Number(-1.6599402629458907e-11),
                     },
                     RecordField {
                         name: "activity_coefficient_product",
@@ -19403,15 +19403,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "precipitated_amount",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(2.1597280533746583),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.3966988488438573),
                     },
                     RecordField {
                         name: "total_precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.3966988488438574),
                     },
                     RecordField {
                         name: "limiting_ion_exhausted",
@@ -19433,7 +19433,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_saturation_index",
-                        value: FieldValue::Number(-0.1312880194102597),
+                        value: FieldValue::Number(-2.309179795529378),
                     },
                     RecordField {
                         name: "activity_coefficient_product",
@@ -19491,14 +19491,14 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_mass", 1.692949191866515),
+            ("total_mass", 1.9442368285619491),
             ("divalent_activity_coefficient", 0.15204348374063842),
             ("residual_calcium", 18.421642448111978),
-            ("residual_barium", 0.028154298103285506),
-            ("residual_strontium", 34.23875827436659),
+            ("residual_barium", 0.07968782712220837),
+            ("residual_strontium", 32.805205100187784),
             ("residual_ferrous", 0.0),
-            ("residual_sulphate", 2.137058040822074),
-            ("residual_carbonate", 3.386049682281995e-56),
+            ("residual_sulphate", 0.7550383956622048),
+            ("residual_carbonate", 3.3860496822819947e-56),
         ],
         expected_vectors: &[],
         expected_strings: &[],
@@ -19617,7 +19617,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(1.2888911619520012e-11),
+                            value: FieldValue::Number(4.4537464042535194e-12),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -19625,15 +19625,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(7.253734915234222),
+                            value: FieldValue::Number(7.202201386215298),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(1.692949191866515),
+                            value: FieldValue::Number(1.6809217815287882),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.001692949191866515),
+                            value: FieldValue::Number(0.001680921781528788),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -19651,11 +19651,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(-1.1174428480400487),
+                            value: FieldValue::Number(1.1133084768715404),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-1.7603287961427958),
+                            value: FieldValue::Number(-4.3322411434928035e-13),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -19663,15 +19663,15 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "precipitated_amount",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(1.4335531741787935),
                         },
                         RecordField {
                             name: "precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.2633150470331608),
                         },
                         RecordField {
                             name: "total_precipitated_mass",
-                            value: FieldValue::Number(0.0),
+                            value: FieldValue::Number(0.0002633150470331608),
                         },
                         RecordField {
                             name: "limiting_ion_exhausted",
@@ -19689,11 +19689,11 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "initial_saturation_index",
-                            value: FieldValue::Number(-1.2358009687706295),
+                            value: FieldValue::Number(-1.2358009687706293),
                         },
                         RecordField {
                             name: "final_saturation_index",
-                            value: FieldValue::Number(-1.8786869168733769),
+                            value: FieldValue::Number(-2.3305341971030837),
                         },
                         RecordField {
                             name: "activity_coefficient_product",
@@ -26709,7 +26709,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -26729,7 +26729,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -26764,7 +26764,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6564148549680096),
+                            value: FieldValue::Number(0.10706494078560193),
                         },
                     ],
                     &[
@@ -26784,7 +26784,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.24836279383147514),
+                            value: FieldValue::Number(-0.2483627938314751),
                         },
                     ],
                     &[
@@ -26794,7 +26794,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.516801978049319),
+                            value: FieldValue::Number(-0.5168019780493192),
                         },
                     ],
                 ],
@@ -26819,7 +26819,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(0.0033453720183882485),
+                            value: FieldValue::Number(0.0033453720183883595),
                         },
                     ],
                     &[
@@ -26839,7 +26839,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(0.1517345028756344),
+                            value: FieldValue::Number(0.15173450287563447),
                         },
                     ],
                     &[
@@ -26849,7 +26849,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(0.15601875143585409),
+                            value: FieldValue::Number(0.15601875143585398),
                         },
                     ],
                 ],
@@ -26886,7 +26886,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
         expected: &[
             ("treated_ph", 6.574404485391451),
             ("treated_bicarbonate", 0.8511049682652292),
-            ("base_dose_equivalents", 0.839186660288848),
+            ("base_dose_equivalents", 0.8391866602888481),
             ("scavenger_capacity", 0.0),
             ("residual_dissolved_h2s", 0.02),
         ],
@@ -26938,7 +26938,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -26958,7 +26958,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -26993,7 +26993,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6575134376911118),
+                            value: FieldValue::Number(0.1059663580624997),
                         },
                     ],
                     &[
@@ -27003,7 +27003,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.4629334211803143),
+                            value: FieldValue::Number(-0.46293342118031433),
                         },
                     ],
                     &[
@@ -27048,7 +27048,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(0.002246789295285989),
+                            value: FieldValue::Number(0.002246789295286128),
                         },
                     ],
                     &[
@@ -27058,7 +27058,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(-0.0006291632006144021),
+                            value: FieldValue::Number(-0.0006291632006144576),
                         },
                     ],
                     &[
@@ -27068,7 +27068,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(0.10128072260416726),
+                            value: FieldValue::Number(0.10128072260416732),
                         },
                     ],
                     &[
@@ -27167,7 +27167,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27187,7 +27187,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -27222,7 +27222,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6608632096905587),
+                            value: FieldValue::Number(0.10261658606305278),
                         },
                     ],
                     &[
@@ -27277,7 +27277,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(-0.0011029827041608709),
+                            value: FieldValue::Number(-0.0011029827041607876),
                         },
                     ],
                     &[
@@ -27297,7 +27297,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(-0.04916089003419899),
+                            value: FieldValue::Number(-0.049160890034198934),
                         },
                     ],
                     &[
@@ -27396,7 +27396,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27416,7 +27416,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -27451,7 +27451,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27471,7 +27471,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -27654,7 +27654,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27674,7 +27674,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -27709,7 +27709,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27729,7 +27729,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -27912,7 +27912,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27932,7 +27932,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -27967,7 +27967,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -27987,7 +27987,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -28156,7 +28156,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -28176,7 +28176,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -28211,7 +28211,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -28231,7 +28231,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -28348,7 +28348,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
         expected: &[
             ("treated_ph", 12.52246120309228),
             ("treated_bicarbonate", 0.005387695012895745),
-            ("base_dose_equivalents", 62.504687851588855),
+            ("base_dose_equivalents", 62.50468785158887),
             ("scavenger_capacity", 0.0),
             ("residual_dissolved_h2s", 0.02),
         ],
@@ -28400,7 +28400,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -28420,7 +28420,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -28455,7 +28455,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.4863553015274698),
+                            value: FieldValue::Number(0.2771244942261416),
                         },
                     ],
                     &[
@@ -28592,7 +28592,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
         expected: &[
             ("treated_ph", 6.51828261991834),
             ("treated_bicarbonate", 0.8127783997063651),
-            ("base_dose_equivalents", 0.209796665072212),
+            ("base_dose_equivalents", 0.20979666507221204),
             ("scavenger_capacity", 0.0),
             ("residual_dissolved_h2s", 0.02),
         ],
@@ -28644,7 +28644,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-3.4127024157772334),
+                            value: FieldValue::Number(-1.6492226200236217),
                         },
                     ],
                     &[
@@ -28699,7 +28699,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-3.412140323315909),
+                            value: FieldValue::Number(-1.6486605275622979),
                         },
                     ],
                     &[
@@ -28754,7 +28754,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "change",
-                            value: FieldValue::Number(0.0005620924613243261),
+                            value: FieldValue::Number(0.000562092461323882),
                         },
                     ],
                     &[
@@ -28822,7 +28822,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
         expected: &[
             ("treated_ph", 6.51828261991834),
             ("treated_bicarbonate", 0.8127783997063651),
-            ("base_dose_equivalents", 0.209796665072212),
+            ("base_dose_equivalents", 0.20979666507221204),
             ("scavenger_capacity", 0.0),
             ("residual_dissolved_h2s", 0.02),
         ],
@@ -28874,7 +28874,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-3.7575856531386673),
+                            value: FieldValue::Number(-1.9941058573850559),
                         },
                     ],
                     &[
@@ -28929,7 +28929,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-3.7570235606773434),
+                            value: FieldValue::Number(-1.993543764923732),
                         },
                     ],
                     &[
@@ -29103,7 +29103,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -29123,7 +29123,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -29158,7 +29158,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-1.6597602269863978),
+                            value: FieldValue::Number(0.10371956876721357),
                         },
                     ],
                     &[
@@ -29178,7 +29178,7 @@ static PRODUCTION_CHEMICAL_SCALE_SCENARIO_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "saturation_index",
-                            value: FieldValue::Number(-0.40009729670710953),
+                            value: FieldValue::Number(-0.4000972967071096),
                         },
                     ],
                     &[
@@ -35830,8 +35830,8 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_scale_mass", 1.6994196722154926),
-            ("total_scale_rate", 0.001966920916916079),
+            ("total_scale_mass", 2.081088681605589),
+            ("total_scale_rate", 0.0024086674555620245),
         ],
         expected_vectors: &[],
         expected_strings: &[("dominant_scale", "BaSO4")],
@@ -35850,15 +35850,15 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(8.355304428255001e-10),
+                        value: FieldValue::Number(3.552158082551758e-11),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(1.6994196722154926),
+                        value: FieldValue::Number(1.684389832755078),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.001966920916916079),
+                        value: FieldValue::Number(0.0019495252693924512),
                     },
                 ],
                 &[
@@ -35868,19 +35868,19 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_si",
-                        value: FieldValue::Number(0.6239941092936203),
+                        value: FieldValue::Number(2.8547454342052094),
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-0.024562773607350038),
+                        value: FieldValue::Number(-1.6578766021673878e-11),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.39669884885051104),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.0004591421861695729),
                     },
                 ],
                 &[
@@ -35894,7 +35894,7 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-0.13128801940699758),
+                        value: FieldValue::Number(-2.309179795533081),
                     },
                     RecordField {
                         name: "precipitated_mass",
@@ -35962,8 +35962,8 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_scale_mass", 1.6977826379846324),
-            ("total_scale_rate", 0.001965026201371102),
+            ("total_scale_mass", 2.0393117580608915),
+            ("total_scale_rate", 0.0023603145347926985),
         ],
         expected_vectors: &[],
         expected_strings: &[("dominant_scale", "BaSO4")],
@@ -35982,15 +35982,15 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(4.841367472462266e-11),
+                        value: FieldValue::Number(7.883955635481494e-12),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(1.6977826379846324),
+                        value: FieldValue::Number(1.6842828319952277),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.001965026201371102),
+                        value: FieldValue::Number(0.0019494014259204024),
                     },
                 ],
                 &[
@@ -36000,19 +36000,19 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_si",
-                        value: FieldValue::Number(-0.615413347528282),
+                        value: FieldValue::Number(1.615337977383307),
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-1.2625284691246774),
+                        value: FieldValue::Number(-1.339547283791237e-12),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.35502892606566416),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.0004109131088722965),
                     },
                 ],
                 &[
@@ -36026,7 +36026,7 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-1.369253714924325),
+                        value: FieldValue::Number(-2.3122402981379993),
                     },
                     RecordField {
                         name: "precipitated_mass",
@@ -36094,8 +36094,8 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_scale_mass", 4.292748019675318),
-            ("total_scale_rate", 0.012421145890264228),
+            ("total_scale_mass", 5.395879501312822),
+            ("total_scale_rate", 0.01561307726074312),
         ],
         expected_vectors: &[],
         expected_strings: &[("dominant_scale", "SrSO4")],
@@ -36114,15 +36114,15 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(3.5926079406150245e-09),
+                        value: FieldValue::Number(1.7587045569571336e-09),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.16993331841713222),
+                        value: FieldValue::Number(0.1699138879964896),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.000491705203753276),
+                        value: FieldValue::Number(0.000491648981471324),
                     },
                 ],
                 &[
@@ -36132,19 +36132,19 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_si",
-                        value: FieldValue::Number(1.112905851296717),
+                        value: FieldValue::Number(3.343657176208306),
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-9.575771742875196e-14),
+                        value: FieldValue::Number(2.979579006146125e-12),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(4.00233592985708),
+                        value: FieldValue::Number(5.225965613316332),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.011580833130373494),
+                        value: FieldValue::Number(0.015121428279271794),
                     },
                 ],
                 &[
@@ -36158,15 +36158,15 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(8.688590473644248e-14),
+                        value: FieldValue::Number(-0.23366540894161042),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.12047877140110569),
+                        value: FieldValue::Number(0.0),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.0003486075561374586),
+                        value: FieldValue::Number(0.0),
                     },
                 ],
                 &[
@@ -36180,7 +36180,7 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-7.452860219247141),
+                        value: FieldValue::Number(-7.377023818186227),
                     },
                     RecordField {
                         name: "precipitated_mass",
@@ -36226,7 +36226,7 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_scale_mass", 1.6994196722154926),
+            ("total_scale_mass", 2.081088681605589),
             ("total_scale_rate", 0.0),
         ],
         expected_vectors: &[],
@@ -36246,11 +36246,11 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(8.355304428255001e-10),
+                        value: FieldValue::Number(3.552158082551758e-11),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(1.6994196722154926),
+                        value: FieldValue::Number(1.684389832755078),
                     },
                     RecordField {
                         name: "scale_rate",
@@ -36264,15 +36264,15 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_si",
-                        value: FieldValue::Number(0.6239941092936203),
+                        value: FieldValue::Number(2.8547454342052094),
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-0.024562773607350038),
+                        value: FieldValue::Number(-1.6578766021673878e-11),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.39669884885051104),
                     },
                     RecordField {
                         name: "scale_rate",
@@ -36290,7 +36290,7 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-0.13128801940699758),
+                        value: FieldValue::Number(-2.309179795533081),
                     },
                     RecordField {
                         name: "precipitated_mass",
@@ -36483,8 +36483,8 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
         vectors: &[],
         matrices: &[],
         expected: &[
-            ("total_scale_mass", 1.6994196722154904),
-            ("total_scale_rate", 0.0019669209169160765),
+            ("total_scale_mass", 2.0810886815989185),
+            ("total_scale_rate", 0.0024086674555543037),
         ],
         expected_vectors: &[],
         expected_strings: &[("dominant_scale", "BaSO4")],
@@ -36503,15 +36503,15 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(8.354946662765598e-10),
+                        value: FieldValue::Number(3.5502872872667976e-11),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(1.6994196722154904),
+                        value: FieldValue::Number(1.684389832755061),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.0019669209169160765),
+                        value: FieldValue::Number(0.0019495252693924317),
                     },
                 ],
                 &[
@@ -36521,19 +36521,19 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "initial_si",
-                        value: FieldValue::Number(0.623994109291941),
+                        value: FieldValue::Number(2.85474543420353),
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-0.024562773614825117),
+                        value: FieldValue::Number(-1.6599402629458907e-11),
                     },
                     RecordField {
                         name: "precipitated_mass",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.3966988488438573),
                     },
                     RecordField {
                         name: "scale_rate",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(0.00045914218616187184),
                     },
                 ],
                 &[
@@ -36547,7 +36547,7 @@ static STREAM_SCALE_ANALYZER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "final_si",
-                        value: FieldValue::Number(-0.1312880194102597),
+                        value: FieldValue::Number(-2.309179795529378),
                     },
                     RecordField {
                         name: "precipitated_mass",
@@ -40821,7 +40821,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-4.969173263694933),
+                        value: FieldValue::Number(-2.285378670139988),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40843,7 +40843,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-3.3530486565514037),
+                        value: FieldValue::Number(-0.9394106343264199),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40865,7 +40865,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.8883691542865044),
+                        value: FieldValue::Number(-0.7499120473841638),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40887,7 +40887,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.5431124629212425),
+                        value: FieldValue::Number(-0.6850071999363487),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40909,7 +40909,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.2487561101245497),
+                        value: FieldValue::Number(-0.6763230803917395),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40931,7 +40931,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.9855274005854462),
+                        value: FieldValue::Number(-0.7042389088248502),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40953,7 +40953,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.7481732117116864),
+                        value: FieldValue::Number(-0.7636553865851886),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40975,7 +40975,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.5408930492447657),
+                        value: FieldValue::Number(-0.8589270540713019),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -40997,7 +40997,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.3828487269252006),
+                        value: FieldValue::Number(-1.0093710877419022),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -41019,7 +41019,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.3449733380534985),
+                        value: FieldValue::Number(-1.286075163876589),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -41187,7 +41187,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "si_srso4",
-                    value: FieldValue::Number(-4.969173263694933),
+                    value: FieldValue::Number(-2.285378670139988),
                 },
                 RecordField {
                     name: "si_caso4",
@@ -41341,7 +41341,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-4.969173263694933),
+                        value: FieldValue::Number(-2.285378670139988),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -41363,7 +41363,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-2.707112847072343),
+                        value: FieldValue::Number(-0.7081760177774649),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -41385,7 +41385,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.9855274005854462),
+                        value: FieldValue::Number(-0.7042389088248502),
                     },
                     RecordField {
                         name: "si_caso4",
@@ -41407,7 +41407,7 @@ static WATER_COMPATIBILITY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "si_srso4",
-                        value: FieldValue::Number(-1.45344308301058),
+                        value: FieldValue::Number(-0.9249695056423914),
                     },
                     RecordField {
                         name: "si_caso4",

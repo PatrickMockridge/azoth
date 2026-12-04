@@ -20,7 +20,7 @@ edition = "`calcLiquidOnlyHTC`, `calcLocalHTC`, `calcAverageHTC`, `calcVerticalT
 [source.neqsim]
 class = "ShahCondensation"
 members = ["ShahCondensation.calcLiquidOnlyHTC"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.mass_flux]
@@ -128,7 +128,7 @@ min_inclusive = false
 severity = "error"
 rationale = "the class's guards return zero for a non-positive reduced pressure.\n"
 [worked_example]
-source = "the capture's `composed_test_fluid` row at NeqSim f0c7436c, the class's own R134a-like test fluid."
+source = "the capture's `composed_test_fluid` row at NeqSim 588eeac, the class's own R134a-like test fluid."
 derivation = "The class's test fluid: G = 300 kg/(m2 s), D = 0.01905 m, rho_l = 1147, mu_l = 1.65e-4, cp_l = 1480, k_l = 0.078, rho_v = 50.1, P_r = 0.1, x = 0.5, quality 0.9 to 0.1, 20 intervals.\n\n  Re_lo = 300*0.01905/1.65e-4 = 34636.36363636363\n  Pr_l = 1480*1.65e-4/0.078 = 3.130769\n  Nu = 0.023*Re_lo**0.8*Pr_l**0.4;  h_lo = Nu*0.078/0.01905 = 636.5224326345639\n  local: term1 = 0.5**0.8 = 0.574349;  term2 = 3.8*0.5**0.76*0.5**0.04/0.1**0.38 = 5.235516\n  h_local = 636.5224*(0.574349 + 5.235516) = 3698.110351929876\n  average = 2860.9227997298617;  vertical = 3698.110351929876 (Jg = 1.48, shear-dominated)\n  in_valid_range = true\n\nAt x = 1 the local and vertical answers are zero; below zero the local is the liquid-only coefficient and the vertical takes the gravity branch.\n"
 tolerance = 1e-9
 [worked_example.inputs]

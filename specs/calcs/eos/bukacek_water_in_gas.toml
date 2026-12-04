@@ -5,7 +5,7 @@ equation = "tau = (TC_WATER - temperature)/TC_WATER; exponent = (A1*tau + A2*tau
 latex = '''\tau = \frac{T_c - T}{T_c}, \qquad e = \frac{a_1\tau + a_2\tau^{1.5} + a_3\tau^3 + a_4\tau^{3.5} + a_5\tau^4 + a_6\tau^{7.5}}{1-\tau}'''
 assumptions = ["**the class is written in bar.** `PC_WATER_BAR` is 220.64 and the pressure divides it directly; this spec takes Pa and converts with `PA_PER_BAR`.\n", "**the gas molar mass is a fixed constant, not the mixture's.** The class uses `0.6*28.0 g/mol` = 16.8 g/mol for every gas.\n", "**the standard cubic metre is the class's 288.15 K and 1 atm**, the `molgasSm3` it divides by.\n", "**the value is the water content at the water dew point**, as the class's own comment states; it is not a humidity at an arbitrary relative humidity.\n"]
 notes = ["**the returned quantity is a mole fraction.** `getWaterInGas` returns `ans/molgasSm3`, moles of water per standard cubic metre over moles of gas per standard cubic metre; despite the class's name it is not a ppm value, and the class's own `main` prints it as the raw fraction.\n"]
-references = ["NeqSim master `thermo/util/empiric/BukacekWaterInGas.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.", "`validation/neqsim/captures/bukacek_probe.tsv` - `getWaterInGas` at four states and the class's inverse at three.\n"]
+references = ["NeqSim master `thermo/util/empiric/BukacekWaterInGas.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.", "`validation/neqsim/captures/bukacek_probe.tsv` - `getWaterInGas` at four states and the class's inverse at three.\n"]
 [source]
 standard = "NeqSim master `BukacekWaterInGas`"
 edition = "`getWaterInGas(temperature, pressure)`, ported verbatim; pressure in bar as the class reads it"
@@ -13,7 +13,7 @@ edition = "`getWaterInGas(temperature, pressure)`, ported verbatim; pressure in 
 [source.neqsim]
 class = "BukacekWaterInGas"
 members = ["BukacekWaterInGas.getWaterInGas"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.temperature]
@@ -39,7 +39,7 @@ min_inclusive = false
 severity = "error"
 rationale = "the first term divides by it.\n"
 [worked_example]
-source = "the capture's `water_in_gas_T_288.15_P_1` row at NeqSim b40bb113."
+source = "the capture's `water_in_gas_T_288.15_P_1` row at NeqSim 588eeac."
 derivation = "T = 288.15 K, P = 1 bar = 100000 Pa:\n\n  tau = (667.14 - 288.15)/667.14 = 0.5680816620199658\n  exponent = -10.043864144698594\n  psw_bar = 220.64*exp(-10.043864144698594) = 0.009587148927854984\n  10**(-1716.26/288.15 + 6.69449) = 0.999... ; the offset term is 16.0 mg/Sm3\n  mg_per_sm3 = 761900.42*0.009587148927854984/1 + 16.016*10**(-1716.26/288.15 + 6.69449) = 7392.134725030488\n  water_mole_fraction = (7392.134725030488/16800)/(101325/(8.3144621*288.15)) = 0.4400080193506/42.29254601480821 = 0.01040391418367174\n"
 tolerance = 1e-12
 [worked_example.inputs]

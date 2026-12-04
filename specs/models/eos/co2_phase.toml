@@ -9,7 +9,7 @@ assumptions = [
 ]
 references = [
     "Span, R.; Wagner, W. (1996). \"A New Equation of State for Carbon Dioxide Covering the Fluid Region from the Triple-Point Temperature to 1100 K at Pressures up to 800 MPa.\" Journal of Physical and Chemical Reference Data 25(6), 1509-1596.",
-    "NeqSim master, `thermo/util/spanwagner/NeqSimSpanWagner.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `thermo/util/spanwagner/NeqSimSpanWagner.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]
 [source]
 standard = "Span, R.; Wagner, W. (1996)"
@@ -18,7 +18,7 @@ edition = "The multiparameter Helmholtz equation for carbon dioxide, evaluated i
 [source.neqsim]
 class = "NeqSimSpanWagner"
 members = ["NeqSimSpanWagner"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "newton_density_solve"

@@ -26,7 +26,7 @@ edition = "Its `run`: the zone split, the vapour-controlled pressure, the wetted
 [source.neqsim]
 class = "NonEquilibriumBlowdownModel"
 members = ["NonEquilibriumBlowdownModel"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "explicit_euler_two_zone_blowdown"

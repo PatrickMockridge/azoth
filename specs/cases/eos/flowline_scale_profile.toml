@@ -27,20 +27,20 @@ segments = 10
 [cases.expected]
 max_caco3 = -0.5354413918208152
 max_baso4 = 1.048081964483009
-max_srso4 = -2.220118043642967
+max_srso4 = -2.361761427059773
 max_caso4 = -2.1200032759616736
 segments = [
-    { distance_fraction = 0.0, temperature = 353.15, pressure = 2.0e7, si_caco3 = -0.5354413918208152, si_baso4 = 0.33344821269580377, si_srso4 = -5.045556020614717, si_caso4 = -2.1200032759616736 },
-    { distance_fraction = 0.1, temperature = 347.15, pressure = 1.85e7, si_caco3 = -0.5829624143384334, si_baso4 = 0.3670291527860441, si_srso4 = -4.8039375023781465, si_caso4 = -2.1949909075284944 },
-    { distance_fraction = 0.2, temperature = 341.15, pressure = 1.7e7, si_caco3 = -0.6300423460027208, si_baso4 = 0.40743293150656873, si_srso4 = -4.554593996910108, si_caso4 = -2.2641649463242195 },
-    { distance_fraction = 0.3, temperature = 335.15, pressure = 1.55e7, si_caco3 = -0.6769249965150664, si_baso4 = 0.4551808540992592, si_srso4 = -4.297070613643547, si_caso4 = -2.3270082326603387 },
-    { distance_fraction = 0.4, temperature = 329.15, pressure = 1.4e7, si_caco3 = -0.7238917201390003, si_baso4 = 0.5108327710599033, si_srso4 = -4.030882947803879, si_caso4 = -2.3829635510641864 },
-    { distance_fraction = 0.5, temperature = 323.15, pressure = 1.25e7, si_caco3 = -0.7712656160518646, si_baso4 = 0.5749912137808355, si_srso4 = -3.7555140165260084, si_caso4 = -2.431429252072116 },
-    { distance_fraction = 0.6, temperature = 317.15, pressure = 1.1e7, si_caco3 = -0.8194163016629658, si_baso4 = 0.6483059804134023, si_srso4 = -3.470410884071624, si_caso4 = -2.4717543881216555 },
-    { distance_fraction = 0.7, temperature = 311.15, pressure = 9.5e6, si_caco3 = -0.8687653264730618, si_baso4 = 0.7314792408594665, si_srso4 = -3.1749809277468573, si_caso4 = -2.5032332890860074 },
-    { distance_fraction = 0.8, temperature = 305.15, pressure = 8.0e6, si_caco3 = -0.9197923093616684, si_baso4 = 0.8252712400802729, si_srso4 = -2.8685876892688653, si_caso4 = -2.5250994918023997 },
-    { distance_fraction = 0.9, temperature = 299.15, pressure = 6.5e6, si_caco3 = -0.9730419020429558, si_baso4 = 0.9305066911905926, si_srso4 = -2.5505462481242245, si_caso4 = -2.5365189245728623 },
-    { distance_fraction = 1.0, temperature = 293.15, pressure = 5.0e6, si_caco3 = -1.0291317074510238, si_baso4 = 1.048081964483009, si_srso4 = -2.220118043642967, si_caso4 = -2.5365822316268236 },
+    { distance_fraction = 0.0, temperature = 353.15, pressure = 2.0e7, si_caco3 = -0.5354413918208152, si_baso4 = 0.33344821269580377, si_srso4 = -2.361761427059773, si_caso4 = -2.1200032759616736 },
+    { distance_fraction = 0.1, temperature = 347.15, pressure = 1.85e7, si_caco3 = -0.5829624143384334, si_baso4 = 0.3670291527860441, si_srso4 = -2.3902994801531623, si_caso4 = -2.1949909075284944 },
+    { distance_fraction = 0.2, temperature = 341.15, pressure = 1.7e7, si_caco3 = -0.6300423460027208, si_baso4 = 0.40743293150656873, si_srso4 = -2.4161368900077678, si_caso4 = -2.2641649463242195 },
+    { distance_fraction = 0.3, temperature = 335.15, pressure = 1.55e7, si_caco3 = -0.6769249965150664, si_baso4 = 0.4551808540992592, si_srso4 = -2.4389653506586533, si_caso4 = -2.3270082326603387 },
+    { distance_fraction = 0.4, temperature = 329.15, pressure = 1.4e7, si_caco3 = -0.7238917201390003, si_baso4 = 0.5108327710599033, si_srso4 = -2.458449918071069, si_caso4 = -2.3829635510641864 },
+    { distance_fraction = 0.5, temperature = 323.15, pressure = 1.25e7, si_caco3 = -0.7712656160518646, si_baso4 = 0.5749912137808355, si_srso4 = -2.474225524765412, si_caso4 = -2.431429252072116 },
+    { distance_fraction = 0.6, temperature = 317.15, pressure = 1.1e7, si_caco3 = -0.8194163016629658, si_baso4 = 0.6483059804134023, si_srso4 = -2.485893058945126, si_caso4 = -2.4717543881216555 },
+    { distance_fraction = 0.7, temperature = 311.15, pressure = 9.5e6, si_caco3 = -0.8687653264730618, si_baso4 = 0.7314792408594665, si_srso4 = -2.4930149325733932, si_caso4 = -2.5032332890860074 },
+    { distance_fraction = 0.8, temperature = 305.15, pressure = 8.0e6, si_caco3 = -0.9197923093616684, si_baso4 = 0.8252712400802729, si_srso4 = -2.4951100500855667, si_caso4 = -2.5250994918023997 },
+    { distance_fraction = 0.9, temperature = 299.15, pressure = 6.5e6, si_caco3 = -0.9730419020429558, si_baso4 = 0.9305066911905926, si_srso4 = -2.491648073947315, si_caso4 = -2.5365189245728623 },
+    { distance_fraction = 1.0, temperature = 293.15, pressure = 5.0e6, si_caco3 = -1.0291317074510238, si_baso4 = 1.048081964483009, si_srso4 = -2.482042864471638, si_caso4 = -2.5365822316268236 },
 ]
 
 [[cases]]
@@ -67,9 +67,9 @@ segments = 1
 [cases.expected]
 max_baso4 = 1.048081964483009
 segments = [
-    { distance_fraction = 0.0, temperature = 353.15, pressure = 2.0e7, si_caco3 = -0.5354413918208152, si_baso4 = 0.33344821269580377, si_srso4 = -5.045556020614717, si_caso4 = -2.1200032759616736 },
-    { distance_fraction = 0.5, temperature = 323.15, pressure = 1.25e7, si_caco3 = -0.7712656160518646, si_baso4 = 0.5749912137808355, si_srso4 = -3.7555140165260084, si_caso4 = -2.431429252072116 },
-    { distance_fraction = 1.0, temperature = 293.15, pressure = 5.0e6, si_caco3 = -1.0291317074510238, si_baso4 = 1.048081964483009, si_srso4 = -2.220118043642967, si_caso4 = -2.5365822316268236 },
+    { distance_fraction = 0.0, temperature = 353.15, pressure = 2.0e7, si_caco3 = -0.5354413918208152, si_baso4 = 0.33344821269580377, si_srso4 = -2.361761427059773, si_caso4 = -2.1200032759616736 },
+    { distance_fraction = 0.5, temperature = 323.15, pressure = 1.25e7, si_caco3 = -0.7712656160518646, si_baso4 = 0.5749912137808355, si_srso4 = -2.474225524765412, si_caso4 = -2.431429252072116 },
+    { distance_fraction = 1.0, temperature = 293.15, pressure = 5.0e6, si_caco3 = -1.0291317074510238, si_baso4 = 1.048081964483009, si_srso4 = -2.482042864471638, si_caso4 = -2.5365822316268236 },
 ]
 
 [[cases]]

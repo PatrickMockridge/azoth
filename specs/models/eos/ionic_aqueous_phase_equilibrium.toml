@@ -22,7 +22,7 @@ edition = "Its `run`, which delegates to `CO2BrinePhaseEquilibrium.run(true)`: t
 [source.neqsim]
 class = "IonicAqueousPhaseEquilibrium"
 members = ["IonicAqueousPhaseEquilibrium.run", "IonicAqueousPhaseEquilibrium.isApplicable"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "normalized_tangent_plane_with_ion_confined_split"

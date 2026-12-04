@@ -23,7 +23,7 @@ edition = "Its steady-state `run`: each stream expands isentropically to the est
 [source.neqsim]
 class = "Ejector"
 members = ["Ejector.updateDesign"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.motive_components]

@@ -4,8 +4,8 @@
 // `ComponentAmmoniaEos`, plus the already-ported TST/BWRS/Peneloux phase states
 // re-measured at this pin.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar CubicComponentProbe.java
-//     java -cp .:neqsim-0e34f48.jar CubicComponentProbe > captures/cubic_component_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar CubicComponentProbe.java
+//     java -cp .:neqsim-588eeac.jar CubicComponentProbe > captures/cubic_component_probe.tsv
 //
 // NeqSim 3.30.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
 

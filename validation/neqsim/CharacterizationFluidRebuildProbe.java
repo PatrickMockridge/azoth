@@ -12,8 +12,8 @@
 // Every source below is a real TBP fraction (`addTBPfraction` with a specific gravity), so every
 // property profile.applyTo sets is finite - the TBP model's own defaults cannot leak into a row.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar CharacterizationFluidRebuildProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar CharacterizationFluidRebuildProbe > captures/characterization_fluid_rebuild_probe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar CharacterizationFluidRebuildProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar CharacterizationFluidRebuildProbe > captures/characterization_fluid_rebuild_probe.tsv
 
 import java.util.ArrayList;
 import java.util.List;

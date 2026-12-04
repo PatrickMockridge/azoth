@@ -23,7 +23,7 @@ edition = "Every rate, cumulative, conversion, forecast, fit and summary method;
 [source.neqsim]
 class = "DeclineCurveAnalysis"
 members = ["DeclineCurveAnalysis"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.calculation]

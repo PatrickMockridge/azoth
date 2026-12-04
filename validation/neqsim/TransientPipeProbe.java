@@ -7,8 +7,8 @@
 // per-section primitive state, the allocated pressure history, and the step and inventory
 // counters.  The capture is the expected-value source for eos.transient_pipe.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar TransientPipeProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar TransientPipeProbe > captures/transient_pipe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar TransientPipeProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar TransientPipeProbe > captures/transient_pipe.tsv
 
 import java.util.Arrays;
 import neqsim.process.equipment.pipeline.twophasepipe.PipeSection;

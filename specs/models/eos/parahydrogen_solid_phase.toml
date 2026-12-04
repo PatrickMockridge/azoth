@@ -9,7 +9,7 @@ assumptions = [
 ]
 references = [
     "Sannerhaugen, A. (2026). \"Equation of State for Solid Para-hydrogen.\" (thesis).",
-    "NeqSim master, `thermo/util/solid/ParaHydrogenSolidHelmholtzEquation.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `thermo/util/solid/ParaHydrogenSolidHelmholtzEquation.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]
 [source]
 standard = "Sannerhaugen, A. (2026)"
@@ -18,7 +18,7 @@ edition = "The fundamental Helmholtz equation for solid para-hydrogen, evaluated
 [source.neqsim]
 class = "ParaHydrogenSolidHelmholtzEquation"
 members = ["ParaHydrogenSolidHelmholtzEquation"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "bracketed_log_volume_newton"

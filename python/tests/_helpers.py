@@ -532,6 +532,16 @@ def assert_results_equal(
                     name = row_field.name
                     va, vb = getattr(ra, name), getattr(rb, name)
                     at = f"{context}.{field}[{index}].{name}"
+                    # A saturation index the solver drove to zero is a convergence
+                    # certificate, not a physical value; the two kernels can differ by a
+                    # few ulp and both still mean "at equilibrium".
+                    field_floor = absolute_floor
+                    if (
+                        name.endswith("saturation_index")
+                        and isinstance(vb, (int, float))
+                        and abs(float(vb)) < 1.0e-9
+                    ):
+                        field_floor = max(field_floor or 0.0, 1.0e-9)
                     if va is None or vb is None:
                         assert va is None and vb is None, f"{at}: one side is absent"
                     elif name in _DIAGNOSTIC_FIELDS:
@@ -562,7 +572,7 @@ def assert_results_equal(
                             float(vb.to_base_units().magnitude),
                             tolerance,
                             at,
-                            absolute_floor,
+                            field_floor,
                         )
                     elif isinstance(va, float):
                         # **A row can carry the caller's NaN**, as a scalar field can: the
@@ -571,7 +581,7 @@ def assert_results_equal(
                         # level down - both kernels carried it to the same row.
                         if nan_agrees and _both_nan(va, vb):
                             continue
-                        assert_close(va, float(vb), tolerance, at, absolute_floor)
+                        assert_close(va, float(vb), tolerance, at, field_floor)
                     else:
                         assert va == vb, f"{at}: {va!r} against {vb!r}"
         elif isinstance(a, (tuple, list)) and a and isinstance(a[0], pint.Quantity):

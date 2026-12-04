@@ -977,7 +977,7 @@ fn the_captured_polytropic_design_is_reproduced() {
     );
     close_mechanical(
         result.design_casing_weight.expect("a weight").value,
-        82_341.535_831_707_3,
+        8_234.153_583_170_73,
         1e-2,
         "casing weight",
     );
@@ -1019,7 +1019,7 @@ fn the_captured_polytropic_design_is_reproduced() {
     );
     close_mechanical(
         result.design_weight_total.expect("a weight").value,
-        154_076.225_715_114_12,
+        24_017.769_868_932_475,
         1e-2,
         "total weight",
     );

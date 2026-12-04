@@ -24,7 +24,7 @@ edition = "Its steady-state `run`: the outlet pressure iterated to `1e-2` bar, t
 [source.neqsim]
 class = "AdiabaticPipe"
 members = ["AdiabaticPipe.calcFlow"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

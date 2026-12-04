@@ -6,12 +6,12 @@ pitzer_hydrate_flash
   co2_nacl_1molal_30bara status=solved temperature_k=277.8689919091802 structure=1 residual=5.617808868970387E-9 water_activity=0.9421844192511913 converged=true
   co2_nacl_5wt_30bara status=solved temperature_k=278.0989682144884 structure=1 residual=5.607598591959426E-9 water_activity=0.9454799549354393 converged=true
   co2_nacl_10wt_30bara status=solved temperature_k=275.7223565939862 structure=1 residual=9.964333797550205E-10 water_activity=0.9116592593140112 converged=true
-  co2_nacl_20wt_30bara status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7052447594600049
+  co2_nacl_20wt_30bara status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7052447594600049. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
   co2_mgcl2_5wt_30bara status=solved temperature_k=278.15787436457356 structure=1 residual=5.449857217314373E-9 water_activity=0.9463248359060416 converged=true
-  co2_mgcl2_15wt_30bara status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.6686771092030135
+  co2_mgcl2_15wt_30bara status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.6686771092030135. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
   methane_water_50bara status=solved temperature_k=279.8284805987489 structure=1 residual=2.9461277857402185E-10 water_activity=0.9999999999991899 converged=true
   methane_water_100bara status=solved temperature_k=286.3140995871058 structure=1 residual=8.983036536806719E-12 water_activity=0.9999999999985014 converged=true
-  co2_methane_water_50bara status=solved temperature_k=282.73889608198857 structure=2 residual=3.3555336281719945E-10 water_activity=0.9842564675701154 converged=true
+  co2_methane_water_50bara status=solved temperature_k=282.73889608198857 structure=2 residual=3.355566934862722E-10 water_activity=0.9842564675701156 converged=true
  pressure_solve
   co2_water_274.5k status=solved pressure_bara=14.30320135957685 structure=1 residual=-5.385260918378992E-9 water_activity=0.9845210426574513 converged=true
   co2_water_278.0k status=solved pressure_bara=22.211361327531208 structure=1 residual=-1.886963918629588E-10 water_activity=0.9795219491303602 converged=true
