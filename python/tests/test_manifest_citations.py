@@ -27,7 +27,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-VENDORED = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+VENDORED = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 STALE = "dedba8735d030c6411e09b6fd7e69f6c4a136114"
 
 
