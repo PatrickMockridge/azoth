@@ -546,8 +546,7 @@ def phreeqc_source(checkout: Path, resources: Path) -> Path:
         if candidate.is_file():
             return candidate
     raise ValueError(
-        f"no PHREEQC catalogue at {resources / PHREEQC_CATALOG[1]} "
-        f"or {checkout / PHREEQC_UPSTREAM}"
+        f"no PHREEQC catalogue at {resources / PHREEQC_CATALOG[1]} or {checkout / PHREEQC_UPSTREAM}"
     )
 
 
