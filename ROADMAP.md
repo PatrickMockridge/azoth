@@ -237,7 +237,8 @@ process model needs.
   `HydrateRiskMapper` (`eos.hydrate_risk_map`) and `SurfCooldownAnalyzer`
   (`eos.surf_cooldown`). **One class is left**: `CO2CorrosionAnalyzer`, whose pH comes from an
   electrolyte-CPA flash this tree does not carry the system route for; it is Tier 4's alone.
-  The six asphaltene screens stay carried on NeqSim defect `#3913`, and the one wax
+  The asphaltene screens still owed stay carried on NeqSim defect `#3913` - the two pure
+  De Boer and refractive-index screens are Tier 3's and are ported there - and the one wax
   (`WaxCurveCalculator`) belongs to Tier 3's wax bullet. **The correlation and reservoir half
   of `pvtsimulation/` is here, as six `pvt.*` ids**: `pvt.black_oil_correlations`,
   `pvt.gas_correlations` and `pvt.water_correlations` are the three scalar tables,
@@ -546,8 +547,9 @@ The specialist physics.
   sequence of states, and only its endpoint — reached where a solid forms and `SolidFlash`
   re-derives the phases — is a state at all. The coefficient the family's solid is built on is
   ported (`eos.solid_fugacity`, `eos.tp_solid_flash`); the solid-check defect is **filed
-  upstream as NeqSim `#3913` and closed at the pin**, so this family is an ordinary not-ported
-  slice, not a blocked one. The wax family's three models above are `#3914`.
+  upstream as NeqSim `#3913` and closed at the pin**, so this family is an ordinary slice,
+  not a blocked one, ported in dependency order. The wax family's three models above are
+  `#3914`.
   **The flow-assurance solids are ported**: `AsphalteneSolidModel`
   (`eos.asphaltene_solid_calibration`, `eos.asphaltene_solid_model`,
   `eos.asphaltene_solid_onset`), whose `sizeAsymmetryKij` is what the family row's
@@ -556,6 +558,16 @@ The specialist physics.
   (`eos.naphthenate_model_fitting`); and `SilicaScaleSaturation`
   (`eos.silica_scale_saturation`, `eos.silica_dissolution_constant`). The fitting's
   `applyTo` and the model's report maps are the caller's.
+  **The two pure screens are ported**: `DeBoerAsphalteneScreening` as
+  `eos.de_boer_boundaries` and `eos.de_boer_asphaltene_screening`, and
+  `RefractiveIndexAsphalteneScreening` as `eos.refractive_index_from_density`,
+  `eos.refractive_index_onset_from_sara` and `eos.refractive_index_stability`. Their report
+  methods and the system-backed bubble-point and in-situ-density helpers are the caller's.
+  The remaining eight are chained: `FloryHugginsAsphalteneModel` waits on the flash and the
+  `PedersenAsphalteneCharacterization` gamma split; the two onset flashes wait on a fresh pin
+  probe, because the committed capture pins no onset; and `AsphalteneStabilityAnalyzer`,
+  `AsphalteneOnsetFunction`, `AsphalteneOnsetFitting`, `AsphalteneMethodComparison` and
+  `AsphalteneMultiMethodBenchmark` wait on the flash pair and the LM stack.
 - **Hydrogen and cryogenic.** Ported, each with the id that carries it:
   `thermo/util/leachman/` as `eos.hydrogen_phase`, the Leachman equation of state for the two
   spin isomers with both the dilute and the dense root selectable;

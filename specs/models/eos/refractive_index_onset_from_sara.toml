@@ -1,0 +1,46 @@
+id = "eos.refractive_index_onset_from_sara"
+name = "The onset refractive index estimated from SARA fractions"
+kind = "direct"
+assumptions = [
+    "**the fractions are used as given**, not renormalised: the class reads the four mass fractions the caller supplies.",
+    "**every fraction is raised by 1e-10 before the ratios and the effects**, not only the two ratios: the class adds the epsilon to the four stored fractions, so the asphaltene and saturate/aromatic effects read it too.",
+    "**the correlation is `1.442 + 0.10 asp + 0.12 (s/(s+a) - 0.45) - 0.008 clamp(r/asp - 1.5, 0, 6)`**, clamped to `[1.42, 1.55]`.",
+]
+references = [
+    "Buckley, J.S. et al. (2007); Fan, T.; Wang, J.; Buckley, J.S. (2002). \"Evaluating Crude Oils by SARA Analysis.\" SPE 75228; Wattana, P. et al. (2003). \"Characterization of Polarity-Based Asphaltene Subfractions.\" Energy and Fuels 17, 1532-1539.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/RefractiveIndexAsphalteneScreening.java` is the port source.",
+    "`validation/neqsim/captures/asphaltene_screening_probe.tsv` - a representative SARA set, an all-zero set, both `raRatio` clamps and both ends of the output clamp.",
+]
+[source]
+standard = "NeqSim `RefractiveIndexAsphalteneScreening`"
+edition = "Its `estimateOnsetRIFromSARA`."
+[source.neqsim]
+class = "RefractiveIndexAsphalteneScreening"
+members = ["RefractiveIndexAsphalteneScreening.estimateOnsetRIFromSARA"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs.saturates]
+unit = "dimensionless"
+description = "the saturates mass fraction.\n"
+[inputs.aromatics]
+unit = "dimensionless"
+description = "the aromatics mass fraction.\n"
+[inputs.resins]
+unit = "dimensionless"
+description = "the resins mass fraction.\n"
+[inputs.asphaltenes]
+unit = "dimensionless"
+description = "the asphaltenes mass fraction.\n"
+[outputs.onset_refractive_index]
+unit = "dimensionless"
+description = "The onset refractive index, clamped to `[1.42, 1.55]`.\n"
+
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefractiveIndexAsphalteneScreening.estimateOnsetRIFromSARA"
+
+[implementations]
+python = "azoth.eos.refractive_index_onset_from_sara"
+rust = "azoth_eos::refractive_index_onset_from_sara"

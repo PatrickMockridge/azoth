@@ -8854,3 +8854,212 @@ impl CalcResult for AsphalteneSolidOnsetResult {
         &self.warnings
     }
 }
+
+/// The De Boer plot's risk classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DeBoerRisk {
+    /// No asphaltene problems expected.
+    NoProblem,
+    /// Minor asphaltene issues possible.
+    SlightProblem,
+    /// Asphaltene management recommended.
+    ModerateProblem,
+    /// Significant asphaltene precipitation expected.
+    SevereProblem,
+}
+
+impl DeBoerRisk {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::NoProblem => "no_problem",
+            Self::SlightProblem => "slight_problem",
+            Self::ModerateProblem => "moderate_problem",
+            Self::SevereProblem => "severe_problem",
+        }
+    }
+
+    /// The class's own description of the band.
+    #[must_use]
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::NoProblem => "No Problem - Asphaltene precipitation unlikely",
+            Self::SlightProblem => "Slight Problem - Minor asphaltene issues possible",
+            Self::ModerateProblem => "Moderate Problem - Asphaltene management recommended",
+            Self::SevereProblem => "Severe Problem - Significant asphaltene precipitation expected",
+        }
+    }
+}
+
+/// Result of `eos.de_boer_boundaries`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DeBoerBoundariesResult {
+    /// The no-problem boundary, capped at the slight one.
+    pub no_problem_pressure: Pressure,
+    /// The slight-problem boundary.
+    pub slight_pressure: Pressure,
+    /// The severe-problem boundary.
+    pub severe_pressure: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for DeBoerBoundariesResult {
+    const CALC_ID: &'static str = "eos.de_boer_boundaries";
+    const FIELDS: &'static [&'static str] = &[
+        "no_problem_pressure",
+        "slight_pressure",
+        "severe_pressure",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.de_boer_asphaltene_screening`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DeBoerAsphalteneScreeningResult {
+    /// The reservoir pressure minus the saturation pressure.
+    pub undersaturation_pressure: Pressure,
+    /// The no-problem boundary at the in-situ density, the risk index's denominator.
+    pub critical_undersaturation_pressure: Pressure,
+    /// The API gravity, absent when the specific gravity is not positive.
+    pub api_gravity: Option<f64>,
+    /// The undersaturation over the critical one, scaled by the asphaltene content.
+    pub risk_index: f64,
+    /// The risk classification.
+    pub risk: DeBoerRisk,
+    /// The class's description of the risk band.
+    pub risk_description: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for DeBoerAsphalteneScreeningResult {
+    const CALC_ID: &'static str = "eos.de_boer_asphaltene_screening";
+    const FIELDS: &'static [&'static str] = &[
+        "undersaturation_pressure",
+        "critical_undersaturation_pressure",
+        "api_gravity",
+        "risk_index",
+        "risk",
+        "risk_description",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// The refractive-index stability classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RiStability {
+    /// A large refractive-index margin; precipitation very unlikely.
+    VeryStable,
+    /// An adequate margin for normal operations.
+    Stable,
+    /// A small margin; monitor during pressure changes.
+    Marginal,
+    /// The refractive index is near or below the onset; precipitation likely.
+    Unstable,
+    /// The refractive index is well below the onset; severe precipitation expected.
+    HighlyUnstable,
+}
+
+impl RiStability {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::VeryStable => "very_stable",
+            Self::Stable => "stable",
+            Self::Marginal => "marginal",
+            Self::Unstable => "unstable",
+            Self::HighlyUnstable => "highly_unstable",
+        }
+    }
+
+    /// The class's own description of the band.
+    #[must_use]
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::VeryStable => "Very Stable - Large RI margin, precipitation very unlikely",
+            Self::Stable => "Stable - Adequate RI margin for normal operations",
+            Self::Marginal => "Marginal - Small RI margin, monitor during pressure changes",
+            Self::Unstable => "Unstable - RI near or below onset, precipitation likely",
+            Self::HighlyUnstable => {
+                "Highly Unstable - RI well below onset, severe precipitation expected"
+            }
+        }
+    }
+}
+
+/// Result of `eos.refractive_index_from_density`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefractiveIndexFromDensityResult {
+    /// The refractive index estimated from the density.
+    pub refractive_index: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefractiveIndexFromDensityResult {
+    const CALC_ID: &'static str = "eos.refractive_index_from_density";
+    const FIELDS: &'static [&'static str] = &["refractive_index", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.refractive_index_onset_from_sara`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefractiveIndexOnsetFromSaraResult {
+    /// The onset refractive index estimated from the SARA fractions.
+    pub onset_refractive_index: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefractiveIndexOnsetFromSaraResult {
+    const CALC_ID: &'static str = "eos.refractive_index_onset_from_sara";
+    const FIELDS: &'static [&'static str] = &["onset_refractive_index", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.refractive_index_stability`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RefractiveIndexStabilityResult {
+    /// The oil's refractive index minus the onset's, absent without both.
+    pub stability_margin: Option<f64>,
+    /// The stability classification.
+    pub stability: RiStability,
+    /// The class's description of the band.
+    pub stability_description: String,
+    /// The critical dilution ratio, absent unless the heptane fraction is inside `(0, 1)`.
+    pub critical_dilution_ratio: Option<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for RefractiveIndexStabilityResult {
+    const CALC_ID: &'static str = "eos.refractive_index_stability";
+    const FIELDS: &'static [&'static str] = &[
+        "stability_margin",
+        "stability",
+        "stability_description",
+        "critical_dilution_ratio",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

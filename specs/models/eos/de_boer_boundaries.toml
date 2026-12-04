@@ -1,0 +1,43 @@
+id = "eos.de_boer_boundaries"
+name = "The De Boer plot's undersaturation boundaries"
+kind = "direct"
+assumptions = [
+    "**the three quadratics are the class's digitised fits** from the 1995 plot, `a rho^2 + b rho + c` with `rho` in kg/m3 and the answer in bar; this id converts the answer to Pa and leaves the density as given.",
+    "**the no-problem boundary is capped at the slight boundary**, and the severe boundary is raised to the slight one. The fitted no-problem curve lies above the slight curve between about 587 and 788 kg/m3 (98 against 90 bar at 700 kg/m3), and where the curves cross the slight band has zero width.",
+    "**no density guard is added**: the class evaluates the quadratics at any density, and the spec states no range rather than invent one.",
+]
+references = [
+    "de Boer, R.B.; Leerlooyer, K.; Eigner, M.R.P.; van Bergen, A.R.D. (1995). \"Screening of Crude Oils for Asphalt Precipitation: Theory, Practice, and the Selection of Inhibitors.\" SPE Production & Facilities, February 1995.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/DeBoerAsphalteneScreening.java` is the port source.",
+    "`validation/neqsim/captures/asphaltene_screening_probe.tsv` - the nine densities' raw quadratics beside the capped triple.",
+]
+[source]
+standard = "NeqSim `DeBoerAsphalteneScreening`"
+edition = "Its static `boundaries` over the three digitised quadratics, with the cap that orders them."
+[source.neqsim]
+class = "DeBoerAsphalteneScreening"
+members = ["DeBoerAsphalteneScreening.boundaries"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs.density]
+unit = "kg/m**3"
+description = "the crude's in-situ density.\n"
+[outputs.no_problem_pressure]
+unit = "Pa"
+description = "The no-problem boundary, capped at the slight boundary.\n"
+[outputs.slight_pressure]
+unit = "Pa"
+description = "The slight-problem boundary.\n"
+[outputs.severe_pressure]
+unit = "Pa"
+description = "The severe-problem boundary, raised to the slight boundary where the fits cross.\n"
+
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim DeBoerAsphalteneScreening.boundaries"
+
+[implementations]
+python = "azoth.eos.de_boer_boundaries"
+rust = "azoth_eos::de_boer_boundaries"

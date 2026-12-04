@@ -81,6 +81,8 @@
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
 //!   - specs/calcs/eos/cubic_component_constants.toml
+//!   - specs/models/eos/de_boer_asphaltene_screening.toml
+//!   - specs/models/eos/de_boer_boundaries.toml
 //!   - specs/calcs/eos/de_waard_milliams_corrosion.toml
 //!   - specs/models/eos/desmukh_mather_phase.toml
 //!   - specs/models/eos/dew_pressure.toml
@@ -214,6 +216,9 @@
 //!   - specs/models/eos/rachford_rice.toml
 //!   - specs/calcs/eos/rachford_rice_binary.toml
 //!   - specs/calcs/eos/rackett_molar_volume.toml
+//!   - specs/models/eos/refractive_index_from_density.toml
+//!   - specs/models/eos/refractive_index_onset_from_sara.toml
+//!   - specs/models/eos/refractive_index_stability.toml
 //!   - specs/calcs/eos/rk_alpha_ab.toml
 //!   - specs/calcs/eos/rk_departure.toml
 //!   - specs/models/eos/rk_phase.toml
@@ -1544,6 +1549,27 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.cubic_component_constants", "pc", "pressure"),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "reservoir_pressure",
+        "pressure",
+    ),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "saturation_pressure",
+        "pressure",
+    ),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "in_situ_density",
+        "mass_density",
+    ),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "asphaltene_content",
+        "dimensionless",
+    ),
+    ("eos.de_boer_boundaries", "density", "mass_density"),
     (
         "eos.de_waard_milliams_corrosion",
         "temperature",
@@ -2930,6 +2956,46 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.rackett_molar_volume", "Pc", "pressure"),
     ("eos.rackett_molar_volume", "T", "thermodynamic_temperature"),
+    (
+        "eos.refractive_index_from_density",
+        "density",
+        "mass_density",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "saturates",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "aromatics",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "resins",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "asphaltenes",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_stability",
+        "oil_refractive_index",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_stability",
+        "onset_refractive_index",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_stability",
+        "heptane_fraction_at_onset",
+        "dimensionless",
+    ),
     ("eos.rk_alpha_ab", "Tr", "dimensionless"),
     ("eos.rk_alpha_ab", "Pr", "dimensionless"),
     ("eos.rk_departure", "a_reduced", "dimensionless"),

@@ -1,0 +1,139 @@
+model = "eos.refractive_index_stability"
+
+# The rows are `validation/neqsim/captures/asphaltene_screening_probe.tsv`'s stability
+# section. An absent margin or dilution ratio is an omitted field; the class answers NaN.
+
+[[cases]]
+id = "a_margin_just_above_three_percent"
+tolerance = 1.0e-09
+source = "The capture's `stability[oil=1.50,onset=1.47]`: the double difference is 0.030000000000000027, above the strict 0.03 boundary, so very stable."
+[cases.inputs]
+oil_refractive_index = 1.50
+onset_refractive_index = 1.47
+[cases.expected]
+stability_margin = 0.030000000000000027
+stability = "very_stable"
+stability_description = "Very Stable - Large RI margin, precipitation very unlikely"
+
+[[cases]]
+id = "a_margin_just_above_two_percent"
+tolerance = 1.0e-09
+source = "The capture's `stability[oil=1.50,onset=1.48]`: 0.020000000000000018 is above 0.02, so stable."
+[cases.inputs]
+oil_refractive_index = 1.50
+onset_refractive_index = 1.48
+[cases.expected]
+stability_margin = 0.020000000000000018
+stability = "stable"
+stability_description = "Stable - Adequate RI margin for normal operations"
+
+[[cases]]
+id = "a_margin_just_above_one_percent"
+tolerance = 1.0e-09
+source = "The capture's `stability[oil=1.50,onset=1.49]`: 0.010000000000000009 is above 0.01, so marginal."
+[cases.inputs]
+oil_refractive_index = 1.50
+onset_refractive_index = 1.49
+[cases.expected]
+stability_margin = 0.010000000000000009
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"
+
+[[cases]]
+id = "a_margin_below_one_percent"
+tolerance = 1.0e-09
+source = "The capture's `stability[oil=1.50,onset=1.495]`: 0.004999999999999893 is positive but not above 0.01, so unstable."
+[cases.inputs]
+oil_refractive_index = 1.50
+onset_refractive_index = 1.495
+[cases.expected]
+stability_margin = 0.004999999999999893
+stability = "unstable"
+stability_description = "Unstable - RI near or below onset, precipitation likely"
+
+[[cases]]
+id = "a_zero_margin"
+tolerance = 1.0e-09
+source = "The capture's `stability[oil=1.50,onset=1.50]`: exactly zero is highly unstable."
+[cases.inputs]
+oil_refractive_index = 1.50
+onset_refractive_index = 1.50
+[cases.expected]
+stability_margin = 0.0
+stability = "highly_unstable"
+stability_description = "Highly Unstable - RI well below onset, severe precipitation expected"
+
+[[cases]]
+id = "a_negative_margin"
+tolerance = 1.0e-09
+source = "The capture's `stability[oil=1.49,onset=1.50]`: the oil is below the onset, so highly unstable."
+[cases.inputs]
+oil_refractive_index = 1.49
+onset_refractive_index = 1.50
+[cases.expected]
+stability_margin = -0.010000000000000009
+stability = "highly_unstable"
+stability_description = "Highly Unstable - RI well below onset, severe precipitation expected"
+
+[[cases]]
+id = "a_missing_oil_ri_is_marginal"
+tolerance = 1.0e-09
+source = "The capture's `stability[onset_only]`: a missing margin answers the conservative marginal band and an absent margin."
+[cases.inputs]
+onset_refractive_index = 1.47
+[cases.expected]
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"
+
+[[cases]]
+id = "neither_ri_but_a_dilution_ratio"
+tolerance = 1.0e-09
+source = "The capture's `stability[neither]` and `cdr[heptane=0.5]`: no margin, the marginal default, and a dilution ratio of one from the heptane fraction alone."
+[cases.inputs]
+heptane_fraction_at_onset = 0.5
+[cases.expected]
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"
+critical_dilution_ratio = 1.0
+
+[[cases]]
+id = "a_quarter_heptane"
+tolerance = 1.0e-09
+source = "The capture's `cdr[heptane=0.25]`: 0.25/0.75."
+[cases.inputs]
+heptane_fraction_at_onset = 0.25
+[cases.expected]
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"
+critical_dilution_ratio = 0.3333333333333333
+
+[[cases]]
+id = "three_quarters_heptane"
+tolerance = 1.0e-09
+source = "The capture's `cdr[heptane=0.75]`: 0.75/0.25."
+[cases.inputs]
+heptane_fraction_at_onset = 0.75
+[cases.expected]
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"
+critical_dilution_ratio = 3.0
+
+[[cases]]
+id = "zero_heptane_has_no_ratio"
+tolerance = 1.0e-09
+source = "The capture's `cdr[heptane=0]`: the class answers NaN, so the dilution ratio is omitted here."
+[cases.inputs]
+heptane_fraction_at_onset = 0.0
+[cases.expected]
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"
+
+[[cases]]
+id = "all_heptane_has_no_ratio"
+tolerance = 1.0e-09
+source = "The capture's `cdr[heptane=1]`: the class answers NaN, so the dilution ratio is omitted here."
+[cases.inputs]
+heptane_fraction_at_onset = 1.0
+[cases.expected]
+stability = "marginal"
+stability_description = "Marginal - Small RI margin, monitor during pressure changes"

@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -3627,6 +3627,23 @@ class CubicComponentConstantsResult:
     warnings: list[Warning]
 
 @final
+class DeBoerAsphalteneScreeningResult:
+    undersaturation_pressure: Qty
+    critical_undersaturation_pressure: Qty
+    api_gravity: float | None
+    risk_index: float
+    risk: DeBoerRisk
+    risk_description: str
+    warnings: list[Warning]
+
+@final
+class DeBoerBoundariesResult:
+    no_problem_pressure: Qty
+    slight_pressure: Qty
+    severe_pressure: Qty
+    warnings: list[Warning]
+
+@final
 class DeWaardMilliamsCorrosionResult:
     baseline_rate: Qty
     ph_correction_factor: float
@@ -4790,6 +4807,24 @@ class RachfordRiceBinaryResult:
 @final
 class RackettMolarVolumeResult:
     v: Qty
+    warnings: list[Warning]
+
+@final
+class RefractiveIndexFromDensityResult:
+    refractive_index: float
+    warnings: list[Warning]
+
+@final
+class RefractiveIndexOnsetFromSaraResult:
+    onset_refractive_index: float
+    warnings: list[Warning]
+
+@final
+class RefractiveIndexStabilityResult:
+    stability_margin: float | None
+    stability: RiStability
+    stability_description: str
+    critical_dilution_ratio: float | None
     warnings: list[Warning]
 
 @final
@@ -9216,6 +9251,13 @@ def cubic_component_constants(
     pc: float,
     cubic: str,
 ) -> CubicComponentConstantsResult: ...
+def de_boer_asphaltene_screening(
+    reservoir_pressure: float,
+    saturation_pressure: float,
+    in_situ_density: float,
+    asphaltene_content: float | None = None,
+) -> DeBoerAsphalteneScreeningResult: ...
+def de_boer_boundaries(density: float) -> DeBoerBoundariesResult: ...
 def de_waard_milliams_corrosion(
     temperature: float,
     co2_partial_pressure: float,
@@ -10396,6 +10438,18 @@ def rackett_molar_volume(
     Pc: float,
     T: float,
 ) -> RackettMolarVolumeResult: ...
+def refractive_index_from_density(density: float) -> RefractiveIndexFromDensityResult: ...
+def refractive_index_onset_from_sara(
+    saturates: float,
+    aromatics: float,
+    resins: float,
+    asphaltenes: float,
+) -> RefractiveIndexOnsetFromSaraResult: ...
+def refractive_index_stability(
+    oil_refractive_index: float | None = None,
+    onset_refractive_index: float | None = None,
+    heptane_fraction_at_onset: float | None = None,
+) -> RefractiveIndexStabilityResult: ...
 def rk_alpha_ab(Tr: float, Pr: float) -> RkAlphaAbResult: ...
 def rk_departure(a_reduced: float, b_reduced: float, z: float) -> RkDepartureResult: ...
 def rk_phase(

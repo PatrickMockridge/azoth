@@ -236,6 +236,19 @@ class EmulsionType(StrEnum):
     OIL_IN_WATER = "oil_in_water"
 
 
+class DeBoerRisk(StrEnum):
+    """The De Boer plot's risk classification."""
+
+    #: No asphaltene problems expected.
+    NO_PROBLEM = "no_problem"
+    #: Minor asphaltene issues possible.
+    SLIGHT_PROBLEM = "slight_problem"
+    #: Asphaltene management recommended.
+    MODERATE_PROBLEM = "moderate_problem"
+    #: Significant asphaltene precipitation expected.
+    SEVERE_PROBLEM = "severe_problem"
+
+
 class NaphthenateRisk(StrEnum):
     """The naphthenate and calcium soap risk classification."""
 
@@ -269,6 +282,21 @@ class FeSMorphology(StrEnum):
     MACKINAWITE = "mackinawite"
     CUBIC_FES_TROILITE = "cubic_fes_troilite"
     PYRRHOTITE = "pyrrhotite"
+
+
+class RiStability(StrEnum):
+    """The refractive-index stability classification."""
+
+    #: A large refractive-index margin; precipitation very unlikely.
+    VERY_STABLE = "very_stable"
+    #: An adequate margin for normal operations.
+    STABLE = "stable"
+    #: A small margin; monitor during pressure changes.
+    MARGINAL = "marginal"
+    #: The refractive index is near or below the onset; precipitation likely.
+    UNSTABLE = "unstable"
+    #: The refractive index is well below the onset; severe precipitation expected.
+    HIGHLY_UNSTABLE = "highly_unstable"
 
 
 class RootStructure(StrEnum):

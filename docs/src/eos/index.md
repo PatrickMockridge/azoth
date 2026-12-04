@@ -144,6 +144,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.coutinho_wax_fugacity`](./coutinho_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentCoutinhoWax` |
 | [`eos.critical_point`](./critical_point.md) | `heidemann_khalil_critical` | Heidemann, R. A.; Khalil, A. M. (1980) |
 | [`eos.csp_phase`](./csp_phase.md) | `reference_temperature_fixed_point` | NeqSim master `PhaseCSPsrkEos` |
+| [`eos.de_boer_asphaltene_screening`](./de_boer_asphaltene_screening.md) | `direct composition` | NeqSim `DeBoerAsphalteneScreening` |
+| [`eos.de_boer_boundaries`](./de_boer_boundaries.md) | `direct composition` | NeqSim `DeBoerAsphalteneScreening` |
 | [`eos.desmukh_mather_phase`](./desmukh_mather_phase.md) | `direct composition` | NeqSim master `PhaseDesmukhMather` |
 | [`eos.dew_pressure`](./dew_pressure.md) | `dew_pressure_newton` | Michelsen, M. L. (1982) |
 | [`eos.dew_temperature`](./dew_temperature.md) | `dew_temperature_successive_substitution` | Michelsen, M. L. (1982) |
@@ -231,6 +233,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pv_reflux_flash`](./pv_reflux_flash.md) | `reflux_flash_secant_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.pvf_flash`](./pvf_flash.md) | `pvf_flash_illinois_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.rachford_rice`](./rachford_rice.md) | `rachford_rice_nielsen_2023` | Nielsen, L. (2023) |
+| [`eos.refractive_index_from_density`](./refractive_index_from_density.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
+| [`eos.refractive_index_onset_from_sara`](./refractive_index_onset_from_sara.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
+| [`eos.refractive_index_stability`](./refractive_index_stability.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
 | [`eos.rk_phase`](./rk_phase.md) | `direct composition` | NeqSim master `SystemRKEos` |
 | [`eos.saft_vr_mie_phase`](./saft_vr_mie_phase.md) | `direct composition` | Lafitte, T. et al. (2013) |
 | [`eos.salt_precipitation`](./salt_precipitation.md) | `removal_extent_bisection` | NeqSim master `MultiSaltPrecipitation` |

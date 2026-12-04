@@ -2240,6 +2240,46 @@ pub fn cubic_component_constants(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// The De Boer plot's screening of a crude.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (reservoir_pressure, saturation_pressure, in_situ_density, asphaltene_content))]
+#[pyo3(
+    text_signature = "(reservoir_pressure, saturation_pressure, in_situ_density, asphaltene_content)"
+)]
+pub fn de_boer_asphaltene_screening(
+    py: Python<'_>,
+    reservoir_pressure: f64,
+    saturation_pressure: f64,
+    in_situ_density: f64,
+    asphaltene_content: Option<f64>,
+) -> PyResult<crate::transport_gen::PyDeBoerAsphalteneScreeningResult> {
+    azoth_eos::de_boer_asphaltene_screening::de_boer_asphaltene_screening(
+        pascals(reservoir_pressure),
+        pascals(saturation_pressure),
+        kilograms_per_cubic_meter(in_situ_density),
+        asphaltene_content,
+    )
+    .map(|r| crate::transport_gen::PyDeBoerAsphalteneScreeningResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The De Boer plot's undersaturation boundaries.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (density))]
+#[pyo3(text_signature = "(density)")]
+pub fn de_boer_boundaries(
+    py: Python<'_>,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyDeBoerBoundariesResult> {
+    azoth_eos::de_boer_boundaries::de_boer_boundaries(kilograms_per_cubic_meter(density))
+        .map(|r| crate::transport_gen::PyDeBoerBoundariesResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// De Waard-Milliams CO2, H2S and elemental-sulfur corrosion rate.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -5564,6 +5604,69 @@ pub fn rackett_molar_volume(
         kelvins(T),
     )
     .map(|r| crate::transport_gen::PyRackettMolarVolumeResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The refractive index estimated from oil density.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (density))]
+#[pyo3(text_signature = "(density)")]
+pub fn refractive_index_from_density(
+    py: Python<'_>,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyRefractiveIndexFromDensityResult> {
+    azoth_eos::refractive_index_from_density::refractive_index_from_density(
+        kilograms_per_cubic_meter(density),
+    )
+    .map(|r| crate::transport_gen::PyRefractiveIndexFromDensityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The onset refractive index estimated from SARA fractions.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (saturates, aromatics, resins, asphaltenes))]
+#[pyo3(text_signature = "(saturates, aromatics, resins, asphaltenes)")]
+pub fn refractive_index_onset_from_sara(
+    py: Python<'_>,
+    saturates: f64,
+    aromatics: f64,
+    resins: f64,
+    asphaltenes: f64,
+) -> PyResult<crate::transport_gen::PyRefractiveIndexOnsetFromSaraResult> {
+    azoth_eos::refractive_index_onset_from_sara::refractive_index_onset_from_sara(
+        saturates,
+        aromatics,
+        resins,
+        asphaltenes,
+    )
+    .map(|r| crate::transport_gen::PyRefractiveIndexOnsetFromSaraResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The refractive-index stability screen.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (oil_refractive_index, onset_refractive_index, heptane_fraction_at_onset))]
+#[pyo3(
+    text_signature = "(oil_refractive_index, onset_refractive_index, heptane_fraction_at_onset)"
+)]
+pub fn refractive_index_stability(
+    py: Python<'_>,
+    oil_refractive_index: Option<f64>,
+    onset_refractive_index: Option<f64>,
+    heptane_fraction_at_onset: Option<f64>,
+) -> PyResult<crate::transport_gen::PyRefractiveIndexStabilityResult> {
+    azoth_eos::refractive_index_stability::refractive_index_stability(
+        oil_refractive_index,
+        onset_refractive_index,
+        heptane_fraction_at_onset,
+    )
+    .map(|r| crate::transport_gen::PyRefractiveIndexStabilityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

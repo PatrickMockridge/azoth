@@ -255,6 +255,8 @@ Five sections, and the difference between them is the point:
 - [`eos.coutinho_wax_fugacity`](./eos/coutinho_wax_fugacity.md) — The Coutinho predictive-UNIQUAC wax fugacity coefficients
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point
 - [`eos.csp_phase`](./eos/csp_phase.md) — CSP-SRK phase state against a methane BWRS reference
+- [`eos.de_boer_asphaltene_screening`](./eos/de_boer_asphaltene_screening.md) — The De Boer plot's screening of a crude
+- [`eos.de_boer_boundaries`](./eos/de_boer_boundaries.md) — The De Boer plot's undersaturation boundaries
 - [`eos.desmukh_mather_phase`](./eos/desmukh_mather_phase.md) — Activity coefficients of a Desmukh-Mather electrolyte phase
 - [`eos.dew_pressure`](./eos/dew_pressure.md) — Dew-point pressure
 - [`eos.dew_temperature`](./eos/dew_temperature.md) — Dew-point temperature
@@ -342,6 +344,9 @@ Five sections, and the difference between them is the point:
 - [`eos.pv_reflux_flash`](./eos/pv_reflux_flash.md) — Pressure and reflux-ratio flash
 - [`eos.pvf_flash`](./eos/pvf_flash.md) — Pressure and vapour-fraction flash
 - [`eos.rachford_rice`](./eos/rachford_rice.md) — Vapour fraction from the Rachford-Rice equation
+- [`eos.refractive_index_from_density`](./eos/refractive_index_from_density.md) — The refractive index estimated from oil density
+- [`eos.refractive_index_onset_from_sara`](./eos/refractive_index_onset_from_sara.md) — The onset refractive index estimated from SARA fractions
+- [`eos.refractive_index_stability`](./eos/refractive_index_stability.md) — The refractive-index stability screen
 - [`eos.rk_phase`](./eos/rk_phase.md) — Redlich-Kwong phase state
 - [`eos.saft_vr_mie_phase`](./eos/saft_vr_mie_phase.md) — SAFT-VR-Mie phase state
 - [`eos.salt_precipitation`](./eos/salt_precipitation.md) — Scale precipitation of one mineral

@@ -123,6 +123,8 @@ from azoth.core.result import (
     CriticalPointResult,
     CspPhaseResult,
     CubicComponentConstantsResult,
+    DeBoerAsphalteneScreeningResult,
+    DeBoerBoundariesResult,
     DesmukhMatherPhaseResult,
     DeWaardMilliamsCorrosionResult,
     DewPressureResult,
@@ -256,6 +258,9 @@ from azoth.core.result import (
     RachfordRiceBinaryResult,
     RachfordRiceResult,
     RackettMolarVolumeResult,
+    RefractiveIndexFromDensityResult,
+    RefractiveIndexOnsetFromSaraResult,
+    RefractiveIndexStabilityResult,
     RkAlphaAbResult,
     RkDepartureResult,
     RkPhaseResult,
@@ -426,6 +431,8 @@ __all__ = [
     "critical_point",
     "csp_phase",
     "cubic_component_constants",
+    "de_boer_asphaltene_screening",
+    "de_boer_boundaries",
     "desmukh_mather_phase",
     "dew_pressure",
     "dew_temperature",
@@ -526,6 +533,9 @@ __all__ = [
     "rachford_rice",
     "rachford_rice_binary",
     "rackett_molar_volume",
+    "refractive_index_from_density",
+    "refractive_index_onset_from_sara",
+    "refractive_index_stability",
     "rk_alpha_ab",
     "rk_departure",
     "rk_phase",
@@ -907,6 +917,39 @@ def closed_loop_deposition_solver(
         tolerance=tolerance,
         max_iterations=max_iterations,
         eos=eos,
+    )
+
+
+def de_boer_boundaries(density: Q) -> DeBoerBoundariesResult:
+    """The De Boer plot's three undersaturation boundaries.
+
+    NeqSim's ``DeBoerAsphalteneScreening.boundaries``: the no-problem boundary capped at
+    the slight one, and the severe boundary raised to it, so the triple is ordered.
+
+    See :func:`azoth.eos.reference.de_boer_boundaries`.
+    """
+    return resolve("eos.de_boer_boundaries")(  # type: ignore[no-any-return]
+        density=density,
+    )
+
+
+def de_boer_asphaltene_screening(
+    reservoir_pressure: Q,
+    saturation_pressure: Q,
+    in_situ_density: Q,
+    asphaltene_content: float | None = None,
+) -> DeBoerAsphalteneScreeningResult:
+    """The undersaturation, API gravity, risk index and De Boer classification of a crude.
+
+    NeqSim's ``DeBoerAsphalteneScreening``.
+
+    See :func:`azoth.eos.reference.de_boer_asphaltene_screening`.
+    """
+    return resolve("eos.de_boer_asphaltene_screening")(  # type: ignore[no-any-return]
+        reservoir_pressure=reservoir_pressure,
+        saturation_pressure=saturation_pressure,
+        in_situ_density=in_situ_density,
+        asphaltene_content=asphaltene_content,
     )
 
 
@@ -1956,6 +1999,58 @@ def rackett_molar_volume(omega: float, Tc: Q, Pc: Q, T: Q) -> RackettMolarVolume
     See :func:`azoth.eos.reference.rackett_molar_volume`.
     """
     return resolve(_RACKETT_MOLAR_VOLUME)(omega=omega, Tc=Tc, Pc=Pc, T=T)  # type: ignore[no-any-return]
+
+
+def refractive_index_from_density(density: Q) -> RefractiveIndexFromDensityResult:
+    """The refractive index estimated from oil density.
+
+    NeqSim's ``RefractiveIndexAsphalteneScreening.estimateRIFromDensity``: the
+    Lorentz-Lorenz form, with ``n**2`` floored at one past the correlation's domain.
+
+    See :func:`azoth.eos.reference.refractive_index_from_density`.
+    """
+    return resolve("eos.refractive_index_from_density")(  # type: ignore[no-any-return]
+        density=density,
+    )
+
+
+def refractive_index_onset_from_sara(
+    saturates: float,
+    aromatics: float,
+    resins: float,
+    asphaltenes: float,
+) -> RefractiveIndexOnsetFromSaraResult:
+    """The onset refractive index estimated from four SARA mass fractions.
+
+    NeqSim's ``RefractiveIndexAsphalteneScreening.estimateOnsetRIFromSARA``.
+
+    See :func:`azoth.eos.reference.refractive_index_onset_from_sara`.
+    """
+    return resolve("eos.refractive_index_onset_from_sara")(  # type: ignore[no-any-return]
+        saturates=saturates,
+        aromatics=aromatics,
+        resins=resins,
+        asphaltenes=asphaltenes,
+    )
+
+
+def refractive_index_stability(
+    oil_refractive_index: float | None = None,
+    onset_refractive_index: float | None = None,
+    heptane_fraction_at_onset: float | None = None,
+) -> RefractiveIndexStabilityResult:
+    """The refractive-index stability margin, classification and dilution ratio.
+
+    NeqSim's ``RefractiveIndexAsphalteneScreening`` stability screen; a missing margin
+    answers the class's conservative ``marginal`` band.
+
+    See :func:`azoth.eos.reference.refractive_index_stability`.
+    """
+    return resolve("eos.refractive_index_stability")(  # type: ignore[no-any-return]
+        oil_refractive_index=oil_refractive_index,
+        onset_refractive_index=onset_refractive_index,
+        heptane_fraction_at_onset=heptane_fraction_at_onset,
+    )
 
 
 def costald_molar_volume(

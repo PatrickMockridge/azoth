@@ -1,0 +1,37 @@
+id = "eos.refractive_index_from_density"
+name = "The refractive index estimated from oil density"
+kind = "direct"
+assumptions = [
+    "**the correlation is the class's Lorentz-Lorenz form**, `fri = 0.2898 sg + 0.07602 sg^2` with `sg = rho/1000`, and `n^2 = (1 + 2 fri)/(1 - fri)`. The javadoc mentions a second Buckley correlation; the code is this one, and that precedence is the class's.",
+    "**`n^2` is floored at one**, so a density past the correlation's domain - where `1 - fri` is negative and the ratio would be negative - answers 1.0 rather than a complex number.",
+    "**the division's domain is `fri < 1`**, a density below about 2191 kg/m3. The class adds no guard, and the spec states the domain rather than inventing a range; exactly `fri = 1` is a division by zero and not a grid state.",
+]
+references = [
+    "Buckley, J.S.; Hirasaki, G.J.; Liu, Y.; Von Drasek, S.; Wang, J.-X.; Gill, B.S. (1998). \"Asphaltene Precipitation and Solvent Properties of Crude Oils.\" Petroleum Science and Technology 16(3-4), 251-285.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/RefractiveIndexAsphalteneScreening.java` is the port source.",
+    "`validation/neqsim/captures/asphaltene_screening_probe.tsv` - densities across the correlation and both sides of the `fri = 1` domain end.",
+]
+[source]
+standard = "NeqSim `RefractiveIndexAsphalteneScreening`"
+edition = "Its `estimateRIFromDensity`."
+[source.neqsim]
+class = "RefractiveIndexAsphalteneScreening"
+members = ["RefractiveIndexAsphalteneScreening.estimateRIFromDensity"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs.density]
+unit = "kg/m**3"
+description = "the oil's density at the conditions.\n"
+[outputs.refractive_index]
+unit = "dimensionless"
+description = "The estimated refractive index.\n"
+
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefractiveIndexAsphalteneScreening.estimateRIFromDensity"
+
+[implementations]
+python = "azoth.eos.refractive_index_from_density"
+rust = "azoth_eos::refractive_index_from_density"

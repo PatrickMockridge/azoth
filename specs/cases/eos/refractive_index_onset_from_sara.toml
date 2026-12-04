@@ -1,0 +1,76 @@
+model = "eos.refractive_index_onset_from_sara"
+
+# The rows are `validation/neqsim/captures/asphaltene_screening_probe.tsv`'s
+# `onset_ri` section.
+
+[[cases]]
+id = "a_representative_crude"
+tolerance = 1.0e-09
+source = "The capture's `onset_ri[sat=0.45,aro=0.25,res=0.20,asph=0.10]`: the class's epsilon is inside the effects, so the answer is not the epsilon-free 1.471."
+[cases.inputs]
+saturates = 0.45
+aromatics = 0.25
+resins = 0.20
+asphaltenes = 0.10
+[cases.expected]
+onset_refractive_index = 1.4711428571559593
+
+[[cases]]
+id = "an_all_zero_set"
+tolerance = 1.0e-09
+source = "The capture's all-zero row: both ratios are one, the saturate/aromatic ratio is one half, and the epsilon moves the answer to 1.44800000001."
+[cases.inputs]
+saturates = 0.0
+aromatics = 0.0
+resins = 0.0
+asphaltenes = 0.0
+[cases.expected]
+onset_refractive_index = 1.4480000000100000
+
+[[cases]]
+id = "below_the_resin_ratio_clamp"
+tolerance = 1.0e-09
+source = "The capture's `onset_ri[sat=0.45,aro=0.25,res=0.01,asph=0.10]`: `r/asp` is below 1.5 and the resin effect is not applied."
+[cases.inputs]
+saturates = 0.45
+aromatics = 0.25
+resins = 0.01
+asphaltenes = 0.10
+[cases.expected]
+onset_refractive_index = 1.4751428571479592
+
+[[cases]]
+id = "at_the_resin_ratio_clamp"
+tolerance = 1.0e-09
+source = "The capture's `onset_ri[sat=0.45,aro=0.25,res=0.90,asph=0.10]`: `r/asp` is nine and the effect is clamped at six, so the resin effect is 0.048."
+[cases.inputs]
+saturates = 0.45
+aromatics = 0.25
+resins = 0.90
+asphaltenes = 0.10
+[cases.expected]
+onset_refractive_index = 1.4271428571479592
+
+[[cases]]
+id = "the_lower_clamp"
+tolerance = 1.0e-09
+source = "The capture's `onset_ri[sat=0,aro=1,res=0,asph=0.01]`: the correlation answers 1.389, clamped to 1.42."
+[cases.inputs]
+saturates = 0.0
+aromatics = 1.0
+resins = 0.0
+asphaltenes = 0.01
+[cases.expected]
+onset_refractive_index = 1.42
+
+[[cases]]
+id = "the_upper_clamp"
+tolerance = 1.0e-09
+source = "The capture's `onset_ri[sat=0.90,aro=0.10,res=0,asph=0.90]`: the correlation answers 1.586, clamped to 1.55."
+[cases.inputs]
+saturates = 0.90
+aromatics = 0.10
+resins = 0.0
+asphaltenes = 0.90
+[cases.expected]
+onset_refractive_index = 1.55

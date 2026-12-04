@@ -1,0 +1,71 @@
+model = "eos.de_boer_boundaries"
+
+# The rows are `validation/neqsim/captures/asphaltene_screening_probe.tsv`'s boundaries
+# section: the class's static `boundaries` at nine densities. The capture prints bar;
+# the cases record Pa, the spec's unit.
+
+[[cases]]
+id = "at_600"
+tolerance = 1.0e-09
+source = "The capture's `boundaries[rho=600]`: the raw no-problem 62 bar is capped to the slight 60, and the severe boundary is 110 bar."
+[cases.inputs]
+density = 600.0
+[cases.expected]
+no_problem_pressure = 6000000.0
+slight_pressure = 6000000.0
+severe_pressure = 11000000.0
+
+[[cases]]
+id = "at_700_the_crossing"
+tolerance = 1.0e-09
+source = "The capture's `boundaries[rho=700]`: the raw no-problem 98 bar is capped to the slight 90, the slight band has zero width, and the severe boundary is 165 bar."
+[cases.inputs]
+density = 700.0
+[cases.expected]
+no_problem_pressure = 9000000.000000034
+slight_pressure = 9000000.000000034
+severe_pressure = 16500000.000000023
+
+[[cases]]
+id = "at_750"
+tolerance = 1.0e-09
+source = "The capture's `boundaries[rho=750]`: the raw no-problem 125 bar is capped to the slight 120, and the severe boundary is 218.75 bar."
+[cases.inputs]
+density = 750.0
+[cases.expected]
+no_problem_pressure = 12000000.000000023
+slight_pressure = 12000000.000000023
+severe_pressure = 21875000.0
+
+[[cases]]
+id = "at_800_the_cap_lifts"
+tolerance = 1.0e-09
+source = "The capture's `boundaries[rho=800]`: the no-problem curve is now below the slight one, 158 against 160 bar, so the cap leaves both."
+[cases.inputs]
+density = 800.0
+[cases.expected]
+no_problem_pressure = 15800000.0
+slight_pressure = 16000000.000000023
+severe_pressure = 29000000.0
+
+[[cases]]
+id = "at_850"
+tolerance = 1.0e-09
+source = "The capture's `boundaries[rho=850]`: 197, 210 and 378.75 bar."
+[cases.inputs]
+density = 850.0
+[cases.expected]
+no_problem_pressure = 19700000.0
+slight_pressure = 21000000.000000023
+severe_pressure = 37875000.0
+
+[[cases]]
+id = "at_1000"
+tolerance = 1.0e-09
+source = "The capture's `boundaries[rho=1000]`: 350, 420 and 750 bar."
+[cases.inputs]
+density = 1000.0
+[cases.expected]
+no_problem_pressure = 35000000.0
+slight_pressure = 42000000.0
+severe_pressure = 75000000.0

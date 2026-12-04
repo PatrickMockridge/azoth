@@ -99,6 +99,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
     m.add_class::<crate::transport_gen::PyCspPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyCubicComponentConstantsResult>()?;
+    m.add_class::<crate::transport_gen::PyDeBoerAsphalteneScreeningResult>()?;
+    m.add_class::<crate::transport_gen::PyDeBoerBoundariesResult>()?;
     m.add_class::<crate::transport_gen::PyDeWaardMilliamsCorrosionResult>()?;
     m.add_class::<crate::transport_gen::PyDesmukhMatherPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyDewPressureResult>()?;
@@ -232,6 +234,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyRachfordRiceResult>()?;
     m.add_class::<crate::transport_gen::PyRachfordRiceBinaryResult>()?;
     m.add_class::<crate::transport_gen::PyRackettMolarVolumeResult>()?;
+    m.add_class::<crate::transport_gen::PyRefractiveIndexFromDensityResult>()?;
+    m.add_class::<crate::transport_gen::PyRefractiveIndexOnsetFromSaraResult>()?;
+    m.add_class::<crate::transport_gen::PyRefractiveIndexStabilityResult>()?;
     m.add_class::<crate::transport_gen::PyRkAlphaAbResult>()?;
     m.add_class::<crate::transport_gen::PyRkDepartureResult>()?;
     m.add_class::<crate::transport_gen::PyRkPhaseResult>()?;
@@ -897,6 +902,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::de_boer_asphaltene_screening,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::de_boer_boundaries,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::de_waard_milliams_corrosion,
         m
     )?)?;
@@ -1231,6 +1244,18 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::rackett_molar_volume,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refractive_index_from_density,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refractive_index_onset_from_sara,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::refractive_index_stability,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::rk_alpha_ab, m)?)?;

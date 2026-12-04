@@ -5026,6 +5026,130 @@ impl From<&azoth_eos::results::CubicComponentConstantsResult> for PyCubicCompone
         }
     }
 }
+/// Result of `eos.de_boer_asphaltene_screening`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "DeBoerAsphalteneScreeningResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyDeBoerAsphalteneScreeningResult {
+    /// The reservoir pressure minus the saturation pressure; negative when the reservoir is below saturation.
+    #[pyo3(get)]
+    pub undersaturation_pressure: PyQty,
+    /// The no-problem boundary at the in-situ density, the risk index's denominator; 50 bar where that boundary is not positive.
+    #[pyo3(get)]
+    pub critical_undersaturation_pressure: PyQty,
+    /// The API gravity; absent when the specific gravity is not positive.
+    #[pyo3(get)]
+    pub api_gravity: Option<f64>,
+    /// The undersaturation over the critical one, scaled by the asphaltene content and floored at zero.
+    #[pyo3(get)]
+    pub risk_index: f64,
+    /// The De Boer plot's risk classification.
+    #[pyo3(get)]
+    pub risk: String,
+    /// The class's own description of the risk band.
+    #[pyo3(get)]
+    pub risk_description: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyDeBoerAsphalteneScreeningResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "DeBoerAsphalteneScreeningResult(undersaturation_pressure={:?}, critical_undersaturation_pressure={:?}, api_gravity={:?}, risk_index={:?}, risk={:?}, risk_description={:?}, {} warning(s))",
+            self.undersaturation_pressure,
+            self.critical_undersaturation_pressure,
+            self.api_gravity,
+            self.risk_index,
+            self.risk,
+            self.risk_description,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::DeBoerAsphalteneScreeningResult>
+    for PyDeBoerAsphalteneScreeningResult
+{
+    fn from(r: &azoth_eos::results::DeBoerAsphalteneScreeningResult) -> Self {
+        Self {
+            undersaturation_pressure: PyQty {
+                magnitude_si: r.undersaturation_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            critical_undersaturation_pressure: PyQty {
+                magnitude_si: r.critical_undersaturation_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            api_gravity: r.api_gravity,
+            risk_index: r.risk_index,
+            risk: r.risk.as_str().to_string(),
+            risk_description: r.risk_description.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.de_boer_boundaries`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "DeBoerBoundariesResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyDeBoerBoundariesResult {
+    /// The no-problem boundary, capped at the slight boundary.
+    #[pyo3(get)]
+    pub no_problem_pressure: PyQty,
+    /// The slight-problem boundary.
+    #[pyo3(get)]
+    pub slight_pressure: PyQty,
+    /// The severe-problem boundary, raised to the slight boundary where the fits cross.
+    #[pyo3(get)]
+    pub severe_pressure: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyDeBoerBoundariesResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "DeBoerBoundariesResult(no_problem_pressure={:?}, slight_pressure={:?}, severe_pressure={:?}, {} warning(s))",
+            self.no_problem_pressure,
+            self.slight_pressure,
+            self.severe_pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::DeBoerBoundariesResult> for PyDeBoerBoundariesResult {
+    fn from(r: &azoth_eos::results::DeBoerBoundariesResult) -> Self {
+        Self {
+            no_problem_pressure: PyQty {
+                magnitude_si: r.no_problem_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            slight_pressure: PyQty {
+                magnitude_si: r.slight_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            severe_pressure: PyQty {
+                magnitude_si: r.severe_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.de_waard_milliams_corrosion`, transported.
 #[pyclass(
     frozen,
@@ -13270,6 +13394,135 @@ impl From<&azoth_eos::results::RackettMolarVolumeResult> for PyRackettMolarVolum
                 magnitude_si: r.v.value,
                 unit: "m**3/mol".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.refractive_index_from_density`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefractiveIndexFromDensityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefractiveIndexFromDensityResult {
+    /// The estimated refractive index.
+    #[pyo3(get)]
+    pub refractive_index: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefractiveIndexFromDensityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefractiveIndexFromDensityResult(refractive_index={:?}, {} warning(s))",
+            self.refractive_index,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::RefractiveIndexFromDensityResult>
+    for PyRefractiveIndexFromDensityResult
+{
+    fn from(r: &azoth_eos::results::RefractiveIndexFromDensityResult) -> Self {
+        Self {
+            refractive_index: r.refractive_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.refractive_index_onset_from_sara`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefractiveIndexOnsetFromSaraResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefractiveIndexOnsetFromSaraResult {
+    /// The onset refractive index, clamped to `[1.42, 1.55]`.
+    #[pyo3(get)]
+    pub onset_refractive_index: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefractiveIndexOnsetFromSaraResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefractiveIndexOnsetFromSaraResult(onset_refractive_index={:?}, {} warning(s))",
+            self.onset_refractive_index,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::RefractiveIndexOnsetFromSaraResult>
+    for PyRefractiveIndexOnsetFromSaraResult
+{
+    fn from(r: &azoth_eos::results::RefractiveIndexOnsetFromSaraResult) -> Self {
+        Self {
+            onset_refractive_index: r.onset_refractive_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.refractive_index_stability`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefractiveIndexStabilityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefractiveIndexStabilityResult {
+    /// The oil's refractive index minus the onset's; absent without both.
+    #[pyo3(get)]
+    pub stability_margin: Option<f64>,
+    /// The class's stability classification; a missing margin answers marginal.
+    #[pyo3(get)]
+    pub stability: String,
+    /// The class's own description of the band.
+    #[pyo3(get)]
+    pub stability_description: String,
+    /// `h/(1-h)`; absent unless the heptane fraction is strictly inside `(0, 1)`.
+    #[pyo3(get)]
+    pub critical_dilution_ratio: Option<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefractiveIndexStabilityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefractiveIndexStabilityResult(stability_margin={:?}, stability={:?}, stability_description={:?}, critical_dilution_ratio={:?}, {} warning(s))",
+            self.stability_margin,
+            self.stability,
+            self.stability_description,
+            self.critical_dilution_ratio,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::RefractiveIndexStabilityResult>
+    for PyRefractiveIndexStabilityResult
+{
+    fn from(r: &azoth_eos::results::RefractiveIndexStabilityResult) -> Self {
+        Self {
+            stability_margin: r.stability_margin,
+            stability: r.stability.as_str().to_string(),
+            stability_description: r.stability_description.clone(),
+            critical_dilution_ratio: r.critical_dilution_ratio,
             warnings: transport(&r.warnings),
         }
     }

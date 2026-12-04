@@ -158,6 +158,7 @@ from azoth.core.result_base import (
     CooldownVerdict,
     CorrosionSeverity,
     DeadheadVerdict,
+    DeBoerRisk,
     EmulsionType,
     ErosionRiskLevel,
     FailureMode,
@@ -177,6 +178,7 @@ from azoth.core.result_base import (
     Phase,
     PlusModel,
     ReliefPhase,
+    RiStability,
     RootStructure,
     RunawayVerdict,
     RuptureStatus,
@@ -2084,6 +2086,53 @@ class CubicComponentConstantsResult(_HasWarnings):
 
     #: the covolume `b`
     b: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class DeBoerAsphalteneScreeningResult(_HasWarnings):
+    """Result of ``eos.de_boer_asphaltene_screening``."""
+
+    CALC_ID: ClassVar[str] = "eos.de_boer_asphaltene_screening"
+
+    #: The reservoir pressure minus the saturation pressure; negative when the reservoir is below saturation.
+    undersaturation_pressure: Q
+
+    #: The no-problem boundary at the in-situ density, the risk index's denominator; 50 bar where that boundary is not positive.
+    critical_undersaturation_pressure: Q
+
+    #: The API gravity; absent when the specific gravity is not positive.
+    api_gravity: float | None
+
+    #: The undersaturation over the critical one, scaled by the asphaltene content and floored at zero.
+    risk_index: float
+
+    #: The De Boer plot's risk classification.
+    risk: DeBoerRisk
+
+    #: The class's own description of the risk band.
+    risk_description: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class DeBoerBoundariesResult(_HasWarnings):
+    """Result of ``eos.de_boer_boundaries``."""
+
+    CALC_ID: ClassVar[str] = "eos.de_boer_boundaries"
+
+    #: The no-problem boundary, capped at the slight boundary.
+    no_problem_pressure: Q
+
+    #: The slight-problem boundary.
+    slight_pressure: Q
+
+    #: The severe-problem boundary, raised to the slight boundary where the fits cross.
+    severe_pressure: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -5316,6 +5365,54 @@ class RackettMolarVolumeResult(_HasWarnings):
 
     #: The saturated liquid molar volume at `T`.
     v: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefractiveIndexFromDensityResult(_HasWarnings):
+    """Result of ``eos.refractive_index_from_density``."""
+
+    CALC_ID: ClassVar[str] = "eos.refractive_index_from_density"
+
+    #: The estimated refractive index.
+    refractive_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefractiveIndexOnsetFromSaraResult(_HasWarnings):
+    """Result of ``eos.refractive_index_onset_from_sara``."""
+
+    CALC_ID: ClassVar[str] = "eos.refractive_index_onset_from_sara"
+
+    #: The onset refractive index, clamped to `[1.42, 1.55]`.
+    onset_refractive_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefractiveIndexStabilityResult(_HasWarnings):
+    """Result of ``eos.refractive_index_stability``."""
+
+    CALC_ID: ClassVar[str] = "eos.refractive_index_stability"
+
+    #: The oil's refractive index minus the onset's; absent without both.
+    stability_margin: float | None
+
+    #: The class's stability classification; a missing margin answers marginal.
+    stability: RiStability
+
+    #: The class's own description of the band.
+    stability_description: str
+
+    #: `h/(1-h)`; absent unless the heptane fraction is strictly inside `(0, 1)`.
+    critical_dilution_ratio: float | None
 
     #: Caveats.
     warnings: tuple[Warning, ...]

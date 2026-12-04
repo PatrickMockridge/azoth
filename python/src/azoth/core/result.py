@@ -28,6 +28,7 @@ from azoth.core.result_base import ConvergenceReason as ConvergenceReason
 from azoth.core.result_base import CooldownVerdict as CooldownVerdict
 from azoth.core.result_base import CorrosionSeverity as CorrosionSeverity
 from azoth.core.result_base import DeadheadVerdict as DeadheadVerdict
+from azoth.core.result_base import DeBoerRisk as DeBoerRisk
 from azoth.core.result_base import EmulsionType as EmulsionType
 from azoth.core.result_base import ErosionRiskLevel as ErosionRiskLevel
 from azoth.core.result_base import FailureMode as FailureMode
@@ -50,6 +51,7 @@ from azoth.core.result_base import PerformanceVerdict as PerformanceVerdict
 from azoth.core.result_base import Phase as Phase
 from azoth.core.result_base import PlusModel as PlusModel
 from azoth.core.result_base import ReliefPhase as ReliefPhase
+from azoth.core.result_base import RiStability as RiStability
 from azoth.core.result_base import RootStructure as RootStructure
 from azoth.core.result_base import RunawayVerdict as RunawayVerdict
 from azoth.core.result_base import RuptureStatus as RuptureStatus

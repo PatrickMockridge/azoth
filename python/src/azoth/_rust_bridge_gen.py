@@ -129,6 +129,9 @@ from azoth.core.result import (
     CvdStage,
     DarcyWeisbachResult,
     DeadheadVerdict,
+    DeBoerAsphalteneScreeningResult,
+    DeBoerBoundariesResult,
+    DeBoerRisk,
     DeclineCurveResult,
     DelugeNozzleLayoutResult,
     DelumpingResult,
@@ -459,6 +462,9 @@ from azoth.core.result import (
     RefinerySourceBlendingNumber,
     RefineryViscosityBinaryTargetResult,
     RefineryViscosityBlendResult,
+    RefractiveIndexFromDensityResult,
+    RefractiveIndexOnsetFromSaraResult,
+    RefractiveIndexStabilityResult,
     RegisterFinding,
     RegressionObjectiveRow,
     RegressionResult,
@@ -474,6 +480,7 @@ from azoth.core.result import (
     ReynoldsNumberResult,
     RiskAssessmentRow,
     RiskMatrixResult,
+    RiStability,
     RkAlphaAbResult,
     RkDepartureResult,
     RkPhaseResult,
@@ -796,6 +803,8 @@ __all__ = [
     "cubic_component_constants",
     "cvd_material_balance",
     "darcy_weisbach",
+    "de_boer_asphaltene_screening",
+    "de_boer_boundaries",
     "de_waard_milliams_corrosion",
     "decline_curve",
     "deluge_nozzle_layout",
@@ -1044,6 +1053,9 @@ __all__ = [
     "refinery_linear_blend_optimizer",
     "refinery_viscosity_binary_target",
     "refinery_viscosity_blend",
+    "refractive_index_from_density",
+    "refractive_index_onset_from_sara",
+    "refractive_index_stability",
     "regression",
     "relative_permeability",
     "relief_disposal_network",
@@ -2840,6 +2852,40 @@ def cubic_component_constants(tc: Q, pc: Q, cubic: str) -> CubicComponentConstan
     return CubicComponentConstantsResult(
         a=from_si(result.a.magnitude_si, result.a.unit),
         b=from_si(result.b.magnitude_si, result.b.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def de_boer_asphaltene_screening(reservoir_pressure: Q, saturation_pressure: Q, in_situ_density: Q, asphaltene_content: float | None=None) -> DeBoerAsphalteneScreeningResult:
+    """``eos.de_boer_asphaltene_screening``, computed in Rust."""
+    spec = _models_gen.model("eos.de_boer_asphaltene_screening")
+    result = _core.de_boer_asphaltene_screening(
+        input_to_si(spec, "reservoir_pressure", reservoir_pressure),
+        input_to_si(spec, "saturation_pressure", saturation_pressure),
+        input_to_si(spec, "in_situ_density", in_situ_density),
+        None if asphaltene_content is None else asphaltene_content,
+    )
+    return DeBoerAsphalteneScreeningResult(
+        undersaturation_pressure=from_si(result.undersaturation_pressure.magnitude_si, result.undersaturation_pressure.unit),
+        critical_undersaturation_pressure=from_si(result.critical_undersaturation_pressure.magnitude_si, result.critical_undersaturation_pressure.unit),
+        api_gravity=result.api_gravity,
+        risk_index=result.risk_index,
+        risk=DeBoerRisk(result.risk),
+        risk_description=result.risk_description,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def de_boer_boundaries(density: Q) -> DeBoerBoundariesResult:
+    """``eos.de_boer_boundaries``, computed in Rust."""
+    spec = _models_gen.model("eos.de_boer_boundaries")
+    result = _core.de_boer_boundaries(
+        input_to_si(spec, "density", density),
+    )
+    return DeBoerBoundariesResult(
+        no_problem_pressure=from_si(result.no_problem_pressure.magnitude_si, result.no_problem_pressure.unit),
+        slight_pressure=from_si(result.slight_pressure.magnitude_si, result.slight_pressure.unit),
+        severe_pressure=from_si(result.severe_pressure.magnitude_si, result.severe_pressure.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -5716,6 +5762,48 @@ def rackett_molar_volume(omega: float, Tc: Q, Pc: Q, T: Q) -> RackettMolarVolume
     )
     return RackettMolarVolumeResult(
         v=from_si(result.v.magnitude_si, result.v.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refractive_index_from_density(density: Q) -> RefractiveIndexFromDensityResult:
+    """``eos.refractive_index_from_density``, computed in Rust."""
+    spec = _models_gen.model("eos.refractive_index_from_density")
+    result = _core.refractive_index_from_density(
+        input_to_si(spec, "density", density),
+    )
+    return RefractiveIndexFromDensityResult(
+        refractive_index=result.refractive_index,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refractive_index_onset_from_sara(saturates: float, aromatics: float, resins: float, asphaltenes: float) -> RefractiveIndexOnsetFromSaraResult:
+    """``eos.refractive_index_onset_from_sara``, computed in Rust."""
+    result = _core.refractive_index_onset_from_sara(
+        saturates,
+        aromatics,
+        resins,
+        asphaltenes,
+    )
+    return RefractiveIndexOnsetFromSaraResult(
+        onset_refractive_index=result.onset_refractive_index,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refractive_index_stability(oil_refractive_index: float | None=None, onset_refractive_index: float | None=None, heptane_fraction_at_onset: float | None=None) -> RefractiveIndexStabilityResult:
+    """``eos.refractive_index_stability``, computed in Rust."""
+    result = _core.refractive_index_stability(
+        None if oil_refractive_index is None else oil_refractive_index,
+        None if onset_refractive_index is None else onset_refractive_index,
+        None if heptane_fraction_at_onset is None else heptane_fraction_at_onset,
+    )
+    return RefractiveIndexStabilityResult(
+        stability_margin=result.stability_margin,
+        stability=RiStability(result.stability),
+        stability_description=result.stability_description,
+        critical_dilution_ratio=result.critical_dilution_ratio,
         warnings=_warnings(result.warnings),
     )
 
