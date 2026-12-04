@@ -28,6 +28,7 @@ pub mod layout;
 pub mod marks;
 pub mod model;
 pub mod projection;
+pub mod proteus_import;
 pub mod routing;
 pub mod sheet;
 pub mod symbol;

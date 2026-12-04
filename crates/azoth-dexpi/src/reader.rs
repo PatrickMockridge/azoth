@@ -225,19 +225,20 @@ fn parse_f64(element: &RawElement, text: &str) -> Result<f64, DexpiDiagnostic> {
 
 // --- the untyped tree -------------------------------------------------------------------
 
-pub(crate) struct RawElement {
-    pub(crate) name: String,
-    attributes: Vec<(String, String)>,
-    pub(crate) children: Vec<RawNode>,
+pub struct RawElement {
+    pub name: String,
+    pub attributes: Vec<(String, String)>,
+    pub children: Vec<RawNode>,
 }
 
-pub(crate) enum RawNode {
+pub enum RawNode {
     Element(RawElement),
     Text(String),
 }
 
 impl RawElement {
-    pub(crate) fn attribute(&self, name: &str) -> Option<String> {
+    #[must_use]
+    pub fn attribute(&self, name: &str) -> Option<String> {
         self.attributes
             .iter()
             .find(|(key, _)| key == name)
@@ -254,14 +255,28 @@ impl RawElement {
         })
     }
 
-    pub(crate) fn elements(&self) -> impl Iterator<Item = &RawElement> {
+    pub fn elements(&self) -> impl Iterator<Item = &RawElement> {
         self.children.iter().filter_map(|child| match child {
             RawNode::Element(element) => Some(element),
             RawNode::Text(_) => None,
         })
     }
 
-    pub(crate) fn text(&self) -> String {
+    #[must_use]
+    pub fn child(&self, name: &str) -> Option<&RawElement> {
+        self.elements().find(|element| element.name == name)
+    }
+
+    #[must_use]
+    pub fn children_named<'a>(
+        &'a self,
+        name: &'a str,
+    ) -> impl Iterator<Item = &'a RawElement> + 'a {
+        self.elements().filter(move |element| element.name == name)
+    }
+
+    #[must_use]
+    pub fn text(&self) -> String {
         let mut text = String::new();
         for child in &self.children {
             if let RawNode::Text(chunk) = child {
@@ -296,7 +311,7 @@ fn resolve_reference(name: &str) -> Option<String> {
     char::from_u32(value).map(String::from)
 }
 
-pub(crate) fn parse_tree(xml: &str) -> Result<RawElement, DexpiDiagnostic> {
+pub fn parse_tree(xml: &str) -> Result<RawElement, DexpiDiagnostic> {
     let mut reader = Reader::from_str(xml);
     reader.config_mut().check_end_names = true;
     let mut stack: Vec<RawElement> = Vec::new();

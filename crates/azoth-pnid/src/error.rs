@@ -70,6 +70,8 @@ pub enum PnidError {
     NotOperableValve { id: String },
     #[error("`{id}` is not an off-page connector")]
     NotAnOffPageConnector { id: String },
+    #[error("reading the Proteus file: {0}")]
+    ProteusImport(String),
     #[error("reading the command: {0}")]
     Json(#[from] serde_json::Error),
     #[error("writing the DEXPI file: {0}")]
