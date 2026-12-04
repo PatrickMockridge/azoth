@@ -2273,7 +2273,9 @@ pub fn naphthenate_model_fitting(
 /// generator leaves to a hand binding.
 #[pyfunction]
 #[pyo3(signature = (components, eos, reference_temperature, reference_pressure, asphaltene_component = None, kij_exponent = None, lower_onset_pressure = None, second_temperature = None, second_onset_pressure = None, fit_components = None, fit_temperature = None, fit_measured_onset_pressure = None, fit_maximum_pressure = None, fit_minimum_pressure = None))]
-#[pyo3(text_signature = "(components, eos, reference_temperature, reference_pressure, asphaltene_component=None, kij_exponent=None, lower_onset_pressure=None, second_temperature=None, second_onset_pressure=None, fit_components=None, fit_temperature=None, fit_measured_onset_pressure=None, fit_maximum_pressure=None, fit_minimum_pressure=None)")]
+#[pyo3(
+    text_signature = "(components, eos, reference_temperature, reference_pressure, asphaltene_component=None, kij_exponent=None, lower_onset_pressure=None, second_temperature=None, second_onset_pressure=None, fit_components=None, fit_temperature=None, fit_measured_onset_pressure=None, fit_maximum_pressure=None, fit_minimum_pressure=None)"
+)]
 #[allow(clippy::too_many_arguments)]
 pub fn asphaltene_solid_calibration(
     py: Python<'_>,

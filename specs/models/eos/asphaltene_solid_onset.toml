@@ -119,6 +119,21 @@ description = "the lower onset, absent when no crossing is found.\n"
 [outputs.unstable_at_maximum_pressure]
 type = "boolean"
 description = "whether the maximum pressure is itself supersaturated.\n"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
 [provenance.inputs]
 default = "caller"
 

@@ -783,7 +783,7 @@ pub(crate) fn observation_value(
                     scenario.aqueous_organic_acid(&outcome) * 1.0e-3
                 }
                 ObservationType::WaterPh => outcome.water_ph,
-                // claim-ok: the_two_onset_kinds_are_handled_in_the_outer_arm
+                // claim-ok: the_fit_refuses_its_guards
                 _ => unreachable!("the onset kinds are handled above"),
             })
         }

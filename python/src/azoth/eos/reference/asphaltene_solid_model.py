@@ -49,10 +49,8 @@ def asphaltene_solid_model(
         raise InvalidInputError(
             "kij_exponent", "the interaction exponent must be finite and positive"
         )
-    rows = [
-        core.row_from_mapping(row)
-        for row in input_records_to_si(spec, "components", list(components))
-    ]
+    converted: list[dict[str, Any]] = input_records_to_si(spec, "components", list(components))
+    rows: list[core.Row] = [core.row_from_mapping(row) for row in converted]
     asphaltene = core.asphaltene_index(rows, asphaltene_component)
     t = input_to_si(spec, "temperature", temperature)
     volume = input_to_si(spec, "solid_molar_volume", solid_molar_volume)

@@ -213,11 +213,12 @@ def naphthenate_model_fitting(
             onset, or a non-positive standard deviation.
     """
     spec = _models_gen.model(MODEL_ID)
-    scenario_rows = input_records_to_si(spec, "scenarios", list(scenarios))
+    scenario_rows: list[dict[str, Any]] = input_records_to_si(spec, "scenarios", list(scenarios))
     built = [_scenario_from_row(row) for row in scenario_rows]
 
     fit_parameters: list[str] = []
-    for row in input_records_to_si(spec, "parameters", list(parameters)):
+    parameter_rows: list[dict[str, Any]] = input_records_to_si(spec, "parameters", list(parameters))
+    for row in parameter_rows:
         name = str(row["parameter"])
         if name not in core.PARAMETER_NAMES:
             raise InvalidInputError(
@@ -293,11 +294,11 @@ def naphthenate_model_fitting(
         count = len(values)
         normal = [[0.0] * count for _ in range(count)]
         gradient = [0.0] * count
-        for row in range(len(residual)):
+        for observation in range(len(residual)):
             for i in range(count):
-                gradient[i] += jacobian[row][i] * residual[row]
+                gradient[i] += jacobian[observation][i] * residual[observation]
                 for j in range(count):
-                    normal[i][j] += jacobian[row][i] * jacobian[row][j]
+                    normal[i][j] += jacobian[observation][i] * jacobian[observation][j]
         improved = False
         relative_change = 0.0
         while damping < 1.0e12:
@@ -325,15 +326,15 @@ def naphthenate_model_fitting(
     calculated: list[float] = []
     reproducible = True
     for index, kind, _measured, _ in observations:
-        trial = _copy(built[index])
+        experiment = _copy(built[index])
         for name, value in zip(fit_parameters, values, strict=True):
-            trial.set_parameter(name, value)
-        value = core.observation_value(trial, kind, False)
-        if value is None or math.isnan(value):
+            experiment.set_parameter(name, value)
+        calculated_value = core.observation_value(experiment, kind, False)
+        if calculated_value is None or math.isnan(calculated_value):
             reproducible = False
             calculated.append(math.nan)
         else:
-            calculated.append(value)
+            calculated.append(calculated_value)
     if not reproducible:
         return NaphthenateModelFittingResult(
             fitted_parameters=(),
@@ -348,10 +349,10 @@ def naphthenate_model_fitting(
     jacobian = _jacobian(built, observations, fit_parameters, values, residual)
     count = len(values)
     normal = [[0.0] * count for _ in range(count)]
-    for row in jacobian:
+    for jacobian_row in jacobian:
         for i in range(count):
             for j in range(count):
-                normal[i][j] += row[i] * row[j]
+                normal[i][j] += jacobian_row[i] * jacobian_row[j]
     covariance = _inverse(normal)
     errors: list[float | None] = [None] * count
     if covariance is not None:

@@ -227,6 +227,21 @@ description = "the model values of the observations after the fit; empty when th
 [outputs.converged]
 type = "boolean"
 description = "whether the fit completed and the model gives a value for every observation.\n"
+[provenance.algorithm.scheme]
+source = "NeqSim NaphthenateModelFitting.solve"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim NaphthenateModelFitting.solve"
+
+[provenance.algorithm.convergence]
+source = "NeqSim NaphthenateModelFitting.solve"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim NaphthenateModelFitting.solve"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim NaphthenateModelFitting.solve"
+
 [provenance.inputs]
 default = "caller"
 

@@ -17,6 +17,7 @@ from azoth.core.errors import InvalidInputError
 from azoth.core.result import AsphalteneSolidCalibrationResult
 from azoth.core.units import Q, from_si, input_records_to_si, input_to_si
 from azoth.core.warnings import Warning
+from azoth.eos import components as databank
 from azoth.eos.reference import asphaltene_solid as core
 from azoth.eos.reference.asphaltene_solid import Row
 
@@ -26,7 +27,7 @@ MODEL_ID = "eos.asphaltene_solid_calibration"
 def _rows(spec: Any, name: str, rows: Sequence[Mapping[str, Any]] | None) -> list[Row]:
     if rows is None:
         return []
-    converted = input_records_to_si(spec, name, list(rows))
+    converted: list[dict[str, Any]] = input_records_to_si(spec, name, list(rows))
     return [core.row_from_mapping(row) for row in converted]
 
 
@@ -184,7 +185,7 @@ def asphaltene_solid_calibration(
         raise InvalidInputError("components", "the asphaltene row states no molar mass")
     density = rows[asphaltene].normal_liquid_density
     if density is None:
-        entry = core.databank.entry(rows[asphaltene].name)
+        entry = databank.entry(rows[asphaltene].name)
         density = (
             None if entry.liquid_density is None else entry.liquid_density.to("kg/m**3").magnitude
         )
@@ -290,7 +291,7 @@ def asphaltene_solid_calibration(
         tc = row.critical_temperature
         pc = row.critical_pressure
         if tc is None or pc is None:
-            entry = core.databank.entry(row.name)
+            entry = databank.entry(row.name)
             tc = entry.Tc.to("K").magnitude if tc is None else tc
             pc = entry.Pc.to("Pa").magnitude if pc is None else pc
         interaction.append(core.size_asymmetry_kij(asph_tc / asph_pc, tc / pc, exponent))

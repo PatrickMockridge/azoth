@@ -218,6 +218,21 @@ min = 0
 min_inclusive = false
 severity = "error"
 rationale = "an absolute temperature\n"
+[provenance.algorithm.scheme]
+source = "NeqSim NaphthenatePrecipitationModel.run"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim NaphthenatePrecipitationModel.run"
+
+[provenance.algorithm.convergence]
+source = "NeqSim NaphthenatePrecipitationModel.run"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim NaphthenatePrecipitationModel.run"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim NaphthenatePrecipitationModel.run"
+
 [provenance.inputs]
 default = "caller"
 

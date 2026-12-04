@@ -84,7 +84,7 @@ def size_asymmetry_kij(
     a = asphaltene_tc_over_pc ** (1.0 / 3.0)
     c = component_tc_over_pc ** (1.0 / 3.0)
     ratio = 2.0 * math.sqrt(a * c) / (a + c)
-    return 1.0 - ratio**exponent
+    return float(1.0 - ratio**exponent)
 
 
 def asphaltene_index(rows: Sequence[Row], named: str | None) -> int:

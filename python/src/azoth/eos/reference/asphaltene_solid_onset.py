@@ -50,10 +50,8 @@ def asphaltene_solid_onset(
         raise InvalidInputError(
             "kij_exponent", "the interaction exponent must be finite and positive"
         )
-    rows = [
-        core.row_from_mapping(row)
-        for row in input_records_to_si(spec, "components", list(components))
-    ]
+    converted: list[dict[str, Any]] = input_records_to_si(spec, "components", list(components))
+    rows: list[core.Row] = [core.row_from_mapping(row) for row in converted]
     asphaltene = core.asphaltene_index(rows, asphaltene_component)
     enthalpy = (
         0.0 if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy)

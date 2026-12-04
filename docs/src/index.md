@@ -230,6 +230,9 @@ Five sections, and the difference between them is the point:
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
+- [`eos.asphaltene_solid_calibration`](./eos/asphaltene_solid_calibration.md) — Calibration of the solid asphaltene model from measured onsets
+- [`eos.asphaltene_solid_model`](./eos/asphaltene_solid_model.md) — The calibrated solid asphaltene model at a state
+- [`eos.asphaltene_solid_onset`](./eos/asphaltene_solid_onset.md) — Upper and lower asphaltene onset pressures
 - [`eos.barite_celestite_solid_solution`](./eos/barite_celestite_solid_solution.md) — Barite-celestite solid-solution composition and saturation
 - [`eos.bns_characterization`](./eos/bns_characterization.md) — BNS fluid characterisation
 - [`eos.bns_lbc_viscosity`](./eos/bns_lbc_viscosity.md) — BNS gas viscosity from the fitted LBC parameters
@@ -303,6 +306,8 @@ Five sections, and the difference between them is the point:
 - [`eos.molar_enthalpy_entropy`](./eos/molar_enthalpy_entropy.md) — Molar enthalpy and entropy of a mixture
 - [`eos.multi_mineral_scale_equilibrium`](./eos/multi_mineral_scale_equilibrium.md) — Coupled multi-mineral scale equilibrium of a water analysis
 - [`eos.multiflash_stability_test`](./eos/multiflash_stability_test.md) — Multiflash seeding stability test
+- [`eos.naphthenate_model_fitting`](./eos/naphthenate_model_fitting.md) — Weighted least-squares regression of the naphthenate scenario parameters
+- [`eos.naphthenate_precipitation_model`](./eos/naphthenate_precipitation_model.md) — Naphthenate and calcium soap precipitation in an oil/water system
 - [`eos.nrtl_activity_coefficients`](./eos/nrtl_activity_coefficients.md) — Activity coefficients from the NRTL local-composition model
 - [`eos.parachor_mixture_surface_tension`](./eos/parachor_mixture_surface_tension.md) — Interface surface tension from the parachor (Weinaug-Katz)
 - [`eos.parahydrogen_solid_phase`](./eos/parahydrogen_solid_phase.md) — Solid para-hydrogen reference phase state
@@ -346,6 +351,8 @@ Five sections, and the difference between them is the point:
 - [`eos.scale_remediation_advisor`](./eos/scale_remediation_advisor.md) — Dissolver and solvent recommendations for a scaled or fouled deposit
 - [`eos.seawater_ph_flash`](./eos/seawater_ph_flash.md) — Seawater pressure-enthalpy state
 - [`eos.seawater_phase`](./eos/seawater_phase.md) — Seawater utility phase state
+- [`eos.silica_dissolution_constant`](./eos/silica_dissolution_constant.md) — Silica dissolution constant at one atmosphere
+- [`eos.silica_scale_saturation`](./eos/silica_scale_saturation.md) — Silica scale saturation index
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state

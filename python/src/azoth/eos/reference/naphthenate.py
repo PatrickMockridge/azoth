@@ -132,7 +132,9 @@ def davies_activity_coefficient(charge: int, ionic_strength: float, t: float) ->
     limited = min(max(ionic_strength, 0.0), 1.0)
     debye_huckel_a = 0.4883 + 8.074e-4 * (t - 273.15)
     root = math.sqrt(limited)
-    return 10.0 ** (-debye_huckel_a * charge * charge * (root / (1.0 + root) - 0.3 * limited))
+    return float(
+        10.0 ** (-debye_huckel_a * charge * charge * (root / (1.0 + root) - 0.3 * limited))
+    )
 
 
 def _validate(s: Scenario) -> None:
@@ -576,4 +578,7 @@ def observation_value(s: Scenario, kind: str, extrapolate_onset: bool) -> float 
         return aqueous_organic_acid(s, outcome) * 1.0e-3
     if kind == "water_ph":
         return outcome.water_ph
-    raise AssertionError(f"unknown observation kind {kind!r}")
+    raise InvalidInputError(
+        "kind",
+        f"{kind!r} is not an observation kind; expected one of the six the class has",
+    )

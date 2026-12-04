@@ -121,6 +121,21 @@ description = "the fraction of the asphaltene that precipitates as solid.\n"
 [outputs.asphaltene_liquid_split]
 type = "boolean"
 description = "whether a flashed phase is more than half asphaltene by mass.\n"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneSolidModel.precipitatedFraction"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneSolidModel.precipitatedFraction"
+
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneSolidModel.precipitatedFraction"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneSolidModel.precipitatedFraction"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneSolidModel.precipitatedFraction"
+
 [provenance.inputs]
 default = "caller"
 

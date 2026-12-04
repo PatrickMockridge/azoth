@@ -182,6 +182,21 @@ description = "the size-asymmetry parameter of each row; water's is computed but
 [outputs.asphaltene_component]
 type = "string"
 description = "the asphaltene row's name.\n"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneSolidModel.fitKijExponent"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneSolidModel.fitKijExponent"
+
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneSolidModel.fitKijExponent"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneSolidModel.fitKijExponent"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneSolidModel.fitKijExponent"
+
 [provenance.inputs]
 default = "caller"
 

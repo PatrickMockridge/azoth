@@ -9,6 +9,7 @@ class's units and the outcome back into SI outputs.
 from __future__ import annotations
 
 from azoth import _models_gen
+from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import NaphthenatePrecipitationModelResult, NaphthenateRisk
 from azoth.core.units import Q, from_si, input_to_si
@@ -129,7 +130,7 @@ def naphthenate_precipitation_model(
         calibrated=False if calibrated is None else calibrated,
     )
     if scenario.ph_source not in (core.PhSource.GIVEN, core.PhSource.CO2):
-        raise core.InvalidInputError(
+        raise InvalidInputError(
             "ph_source",
             f"{scenario.ph_source!r} is not a pH source; expected `given` or `co2`",
         )
