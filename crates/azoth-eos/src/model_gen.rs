@@ -170,6 +170,7 @@
 //!   - specs/models/eos/valve_scale_drift.toml
 //!   - specs/models/eos/van_laar_acid_activity_coefficients.toml
 //!   - specs/models/eos/vh_flash.toml
+//!   - specs/models/eos/vh_flash_qfunc.toml
 //!   - specs/models/eos/viscosity.toml
 //!   - specs/models/eos/vs_flash.toml
 //!   - specs/models/eos/vu_flash.toml
@@ -40268,6 +40269,91 @@ pub static VH_FLASH_SPEC: ModelSpec = ModelSpec {
     cases: VH_FLASH_CASES,
 };
 
+static VH_FLASH_QFUNC_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "V",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "a molar volume; zero and below are not states",
+    },
+}];
+
+static VH_FLASH_QFUNC_CASES: &[TestCase] = &[
+    TestCase {
+        id: "two_phase_round_trip",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[("V", 0.0008190137327126912), ("H", -367.86935398147466)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[("P", 2500000.0), ("T", 330.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "class_main_state",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[("V", 0.0004447249403987959), ("H", 1267.267856846828)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "n-heptane"])],
+        strings: &[],
+        vectors: &[(
+            "z",
+            &[
+                0.8806818181818181,
+                0.11363636363636363,
+                0.005681818181818182,
+            ],
+        )],
+        matrices: &[],
+        expected: &[("P", 5615325.304242307), ("T", 333.16581929372427)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static VH_FLASH_QFUNC_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "vh_flash_qfunc_coupled_newton",
+    convergence: "relative",
+    tolerance: 1e-08,
+    max_iterations: 60,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: Some(300.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.vh_flash_qfunc`.
+pub static VH_FLASH_QFUNC_SPEC: ModelSpec = ModelSpec {
+    id: "eos.vh_flash_qfunc",
+    kind: "procedure",
+    algorithm: Some(&VH_FLASH_QFUNC_ALGORITHM),
+    checks: VH_FLASH_QFUNC_CHECKS,
+    cases: VH_FLASH_QFUNC_CASES,
+};
+
 static VISCOSITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -42979,6 +43065,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &VALVE_SCALE_DRIFT_SPEC,
     &VAN_LAAR_ACID_ACTIVITY_COEFFICIENTS_SPEC,
     &VH_FLASH_SPEC,
+    &VH_FLASH_QFUNC_SPEC,
     &VISCOSITY_SPEC,
     &VS_FLASH_SPEC,
     &VU_FLASH_SPEC,

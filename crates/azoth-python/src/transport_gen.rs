@@ -18091,6 +18091,64 @@ impl From<&azoth_eos::results::VhFlashResult> for PyVhFlashResult {
         }
     }
 }
+/// Result of `eos.vh_flash_qfunc`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "VhFlashQfuncResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+#[allow(non_snake_case)] // the spec's own symbol
+pub struct PyVhFlashQfuncResult {
+    /// the pressure that closes the volume and enthalpy
+    #[pyo3(get)]
+    pub P: PyQty,
+    /// the temperature that closes the volume and enthalpy
+    #[pyo3(get)]
+    pub T: PyQty,
+    /// `|V - Vspec| / Vspec` at the answer
+    #[pyo3(get)]
+    pub residual_V: f64,
+    /// `|H - Hspec| / max(|Hspec|, 1 mol)` at the answer
+    #[pyo3(get)]
+    pub residual_H: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyVhFlashQfuncResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "VhFlashQfuncResult(P={:?}, T={:?}, residual_V={:?}, residual_H={:?}, {} warning(s))",
+            self.P,
+            self.T,
+            self.residual_V,
+            self.residual_H,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::VhFlashQfuncResult> for PyVhFlashQfuncResult {
+    fn from(r: &azoth_eos::results::VhFlashQfuncResult) -> Self {
+        Self {
+            P: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            T: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            residual_V: r.residual_v,
+            residual_H: r.residual_h,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.viscosity`, transported.
 #[pyclass(
     frozen,

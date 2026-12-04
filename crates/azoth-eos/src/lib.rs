@@ -368,6 +368,7 @@ pub mod van_laar_co2;
 pub mod vdw1f_mix_binary;
 pub mod vega;
 pub mod vh_flash;
+pub mod vh_flash_qfunc;
 pub mod viscosity;
 mod volcor_phase;
 pub mod volume_solve;
@@ -644,7 +645,7 @@ pub use results::{
     UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
     ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
-    VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult,
+    VhFlashQfuncResult, VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult,
     WaterConductivityResult, WaterPhaseResult, WilkeChangDiffusivityResult,
     WilkeLeeDiffusivityResult, WilkeViscosityResult, WilsonActivityCoefficientsResult,
 };

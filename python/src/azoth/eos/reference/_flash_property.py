@@ -864,6 +864,125 @@ def solve_pressure_temperature(
     }
 
 
+def solve_vh_qfunc(
+    mixture: Mixture,
+    ideal_gas: IdealGasModel,
+    v_spec: float,
+    h_spec: float,
+    z: list[float],
+    tolerance: float,
+    cap: float,
+    start_temperature: float,
+    start_pressure: float | None = None,
+) -> dict[str, float]:
+    """The coupled ``VHflashQfunc`` Newton, with the cross term.
+
+    The two-phase analytic Jacobian is replaced by the class's own finite-difference
+    fallback (dt = 1e-5 T, dp = 1e-5 P); the converged root and the two residuals are the
+    contract.
+    """
+    if not math.isfinite(v_spec) or v_spec <= 0.0 or not math.isfinite(h_spec):
+        raise InvalidInputError(
+            "V", "VH flash requires a finite positive volume and finite enthalpy"
+        )
+    enthalpy_scale = max(abs(h_spec), 1.0)
+    temperature = max(start_temperature, 1.0)
+    pressure = (
+        min(max(MOLAR_GAS_CONSTANT * temperature / v_spec, 100.0), 2.0e8)
+        if start_pressure is None
+        else start_pressure
+    )
+    value, cp, volume, flash = _evaluate(mixture, ideal_gas, temperature, pressure, z, "h")
+    iterations = 0
+    last_error = math.inf
+
+    for iteration in range(1, int(cap) + 1):
+        iterations = iteration
+        dv = v_spec - volume
+        dh = h_spec - value
+        residual_v = abs(dv / v_spec)
+        residual_h = abs(dh / enthalpy_scale)
+        error = max(residual_v, residual_h)
+        last_error = error
+        if error <= tolerance:
+            return {
+                "pressure": pressure,
+                "temperature": temperature,
+                "residual_v": residual_v,
+                "residual_h": residual_h,
+                "iterations": float(iterations),
+            }
+
+        dt = 1.0e-5 * temperature
+        dp = 1.0e-5 * pressure
+        try:
+            hot = _evaluate(mixture, ideal_gas, temperature + dt, pressure, z, "h")
+            cold = _evaluate(mixture, ideal_gas, max(temperature - dt, 1.0), pressure, z, "h")
+            compressed = _evaluate(mixture, ideal_gas, temperature, pressure + dp, z, "h")
+            expanded = _evaluate(mixture, ideal_gas, temperature, max(pressure - dp, 1.0), z, "h")
+        except Exception:
+            break
+        if str(flash.phase) == TWO_PHASE:
+            # The class's `flashedJacobian`: a central stencil can straddle a phase change,
+            # and a frozen `V - T dVdT` ignores the composition transfer.
+            d_v_dt = (hot[2] - volume) / dt
+            d_v_dp = (compressed[2] - volume) / dp
+            d_h_dt = (hot[0] - value) / dt
+            d_h_dp = (compressed[0] - value) / dp
+        else:
+            d_v_dt = (hot[2] - cold[2]) / (2.0 * dt)
+            d_v_dp = (compressed[2] - expanded[2]) / (2.0 * dp)
+            d_h_dt = cp
+            d_h_dp = volume - temperature * d_v_dt
+        determinant = d_v_dt * d_h_dp - d_v_dp * d_h_dt
+        if not math.isfinite(determinant) or abs(determinant) < 1.0e-30:
+            break
+        step_t = (dv * d_h_dp - d_v_dp * dh) / determinant
+        step_p = (d_v_dt * dh - d_h_dt * dv) / determinant
+        if not math.isfinite(step_t) or not math.isfinite(step_p):
+            break
+        scale = max(
+            1.0,
+            max(abs(step_t) / (0.25 * temperature), abs(step_p) / (0.5 * pressure)),
+        )
+        step_t /= scale
+        step_p /= scale
+
+        accepted = False
+        damping = 1.0
+        for _ in range(12):
+            trial_t = temperature + step_t * damping
+            trial_p = pressure + step_p * damping
+            if trial_t > 0.0 and trial_p > 0.0:
+                try:
+                    trial_value, trial_cp, trial_volume, trial_flash = _evaluate(
+                        mixture, ideal_gas, trial_t, trial_p, z, "h"
+                    )
+                except Exception:
+                    pass
+                else:
+                    trial_error = max(
+                        abs((v_spec - trial_volume) / v_spec),
+                        abs(h_spec - trial_value) / enthalpy_scale,
+                    )
+                    if trial_error < error:
+                        temperature = trial_t
+                        pressure = trial_p
+                        value, cp, volume, flash = (
+                            trial_value,
+                            trial_cp,
+                            trial_volume,
+                            trial_flash,
+                        )
+                        accepted = True
+                        break
+            damping *= 0.5
+        if not accepted:
+            break
+
+    raise SolverNotConvergedError(iterations, last_error, tolerance)
+
+
 def distinct_warnings(warnings: list[Warning]) -> tuple[Warning, ...]:
     """One of each distinct warning, in first-seen order.
 

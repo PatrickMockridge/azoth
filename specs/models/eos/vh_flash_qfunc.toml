@@ -1,0 +1,95 @@
+id = "eos.vh_flash_qfunc"
+name = "NeqSim's coupled volume-enthalpy flash"
+kind = "procedure"
+assumptions = [
+    "**A coupled 2x2 Newton, with the cross term.** The class solves `Qp = P (V - Vspec)/(RT)` and `Qt = (Hspec - H)/(RT)` together, with `dQdTP` in the Jacobian; this is not the decoupled map of `eos.vh_flash`.",
+    "the answer is accepted on a `1e-8` relative volume and enthalpy residual, the class's own gate; a loop that misses it is refused rather than published.",
+    "**a two-phase state uses the class's own finite-difference fallback** (`flashedJacobian`, dt = 1e-5 T, dp = 1e-5 P); the converged root and residuals are the contract.",
+    "the solver starts at 300 K and `P = RT/V` and uses the coupled Newton; the converged root is the one the class's predictor leads to.",
+    "the volume basis is NeqSim's: `getVolume()` is molar volume in m3/mol times moles times `1e5`, so the model takes a molar volume in m3/mol and converts at the edge.",
+]
+references = [
+    "Michelsen, M. L.; Mollerup, J. M. (2004). Thermodynamic Models: Fundamentals and Computational Aspects. Tie-Line Publications.",
+]
+[source]
+standard = "NeqSim master `thermodynamicoperations/flashops/VHflashQfunc`"
+edition = "`solveQ`, `run`, the five Q derivatives, `residualNorm`, `equilibrium` and the coupled Newton, ported."
+
+[source.neqsim]
+class = "VHflashQfunc"
+members = [
+    "VHflashQfunc.solveQ",
+    "VHflashQfunc.run",
+    "VHflashQfunc.calcdQdP",
+    "VHflashQfunc.calcdQdT",
+    "VHflashQfunc.calcdQdPP",
+    "VHflashQfunc.calcdQdTT",
+    "VHflashQfunc.calcdQdTP",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "vh_flash_qfunc_coupled_newton"
+convergence = "relative"
+tolerance = 1e-08
+max_iterations = 60
+initial_temperature = 300.0
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied"
+[inputs.V]
+unit = "m**3/mol"
+description = "the one-mole-basis molar volume the state is held at"
+[inputs.H]
+unit = "J/mol"
+description = "the one-mole-basis molar enthalpy, a difference from the ideal-gas datum the model carries"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions"
+[outputs]
+[outputs.P]
+unit = "Pa"
+description = "the pressure that closes the volume and enthalpy"
+[outputs.T]
+unit = "K"
+description = "the temperature that closes the volume and enthalpy"
+[outputs.residual_V]
+unit = "dimensionless"
+description = "`|V - Vspec| / Vspec` at the answer"
+[outputs.residual_H]
+unit = "dimensionless"
+description = "`|H - Hspec| / max(|Hspec|, 1 mol)` at the answer"
+[[valid_range]]
+quantity = "V"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a molar volume; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim VHflashQfunc"
+
+[provenance.algorithm.scheme]
+source = "NeqSim VHflashQfunc"
+
+[provenance.algorithm.convergence]
+source = "NeqSim VHflashQfunc"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim VHflashQfunc"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim VHflashQfunc"
+
+[provenance.algorithm.initial_temperature]
+source = "NeqSim VHflashQfunc"
+
+[implementations]
+python = "azoth.eos.vh_flash_qfunc"
+rust = "azoth_eos::vh_flash_qfunc"

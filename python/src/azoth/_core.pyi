@@ -5495,6 +5495,14 @@ class VhFlashResult:
     warnings: list[Warning]
 
 @final
+class VhFlashQfuncResult:
+    P: Qty
+    T: Qty
+    residual_V: float
+    residual_H: float
+    warnings: list[Warning]
+
+@final
 class ViscosityResult:
     mu: Qty
     warnings: list[Warning]
@@ -11046,6 +11054,25 @@ def vh_flash(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> VhFlashResult: ...
+def vh_flash_qfunc(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    cp_a: list[float],
+    cp_b: list[float],
+    cp_c: list[float],
+    cp_d: list[float],
+    cp_e: list[float],
+    V: float,
+    H: float,
+    z: list[float],
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> VhFlashQfuncResult: ...
 def viscosity(
     Tc: list[float],
     Pc: list[float],

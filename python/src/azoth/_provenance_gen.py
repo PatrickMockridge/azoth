@@ -3227,6 +3227,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 3,
         "tests_skipped": 0,
     },
+    'eos.vh_flash_qfunc': {
+        "calc_id": 'eos.vh_flash_qfunc',
+        "name": "NeqSim's coupled volume-enthalpy flash",
+        "spec": {'path': 'specs/models/eos/vh_flash_qfunc.toml', 'sha256': '58215d4064d8aebf29e7b836938c0f83ab034fc5f832359f6188cb35f742e2d2'},
+        "code": [{'path': 'python/src/azoth/eos/reference/vh_flash_qfunc.py', 'sha256': '39c39f856375cbd4ab328af9edb9812c7e0ccc07bd2feef6e2724173da2a5663'}, {'path': 'crates/azoth-eos/src/vh_flash_qfunc.rs', 'sha256': '892c69a961bd22da71fe06c1b1be74686c79a77f10b2d8e1c90ff0c2666f155a'}],
+        "source": 'NeqSim master `thermodynamicoperations/flashops/VHflashQfunc`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 2,
+        "tests_skipped": 0,
+    },
     'eos.viscosity': {
         "calc_id": 'eos.viscosity',
         "name": 'Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation',

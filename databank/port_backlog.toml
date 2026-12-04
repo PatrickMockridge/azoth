@@ -461,20 +461,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.vh_flash_qfunc.port"
-tier = 1
-title = "VHflashQfunc"
-state = "port"
-loc = 384
-deps = 15
-capture = "validation/neqsim/VhQfuncTraceProbe.java"
-new_solver = true
-size = "M"
-classes = [
-    "VHflashQfunc",
-]
-
-[[package]]
 id = "tier1.flash_breadth_internal.internal"
 tier = 1
 title = "Flash breadth (dead and unreachable)"

@@ -25,5 +25,16 @@ main_V 1602.5123116701840
 main_H 47534.939891197370
 main_residual_V 4.2565727661634650e-16
 main_residual_H 1.5306546365341687e-16
+main_pr_Vspec 1565.4317902037617
+main_pr_Hspec 44607.828561008350
+main_pr_moles 35.200000000000000
+main_pr_molar_volume_si 0.00044472494039879590
+main_pr_molar_enthalpy 1267.2678568468280
+main_pr_P_bar 56.153253042423070
+main_pr_T_K 333.16581929372427
+main_pr_V 1565.4317902037620
+main_pr_H 44607.828561008160
+main_pr_residual_V 1.4524661940948341e-16
+main_pr_residual_H 4.2408452523090670e-15
 refusal_type IllegalArgumentException
 refusal_message VH flash requires a finite positive volume and finite enthalpy

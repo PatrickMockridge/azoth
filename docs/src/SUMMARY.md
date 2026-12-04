@@ -308,6 +308,7 @@
   - [Valve trim fouling from a deposit growth rate](./eos/valve_scale_drift.md)
   - [Activity coefficients from the Van Laar model for the water-nitric-sulfuric acid system](./eos/van_laar_acid_activity_coefficients.md)
   - [Volume-enthalpy flash](./eos/vh_flash.md)
+  - [NeqSim's coupled volume-enthalpy flash](./eos/vh_flash_qfunc.md)
   - [Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation](./eos/viscosity.md)
   - [Volume-entropy flash](./eos/vs_flash.md)
   - [Volume-internal-energy flash](./eos/vu_flash.md)

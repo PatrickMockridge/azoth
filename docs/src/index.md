@@ -393,6 +393,7 @@ Five sections, and the difference between them is the point:
 - [`eos.valve_scale_drift`](./eos/valve_scale_drift.md) — Valve trim fouling from a deposit growth rate
 - [`eos.van_laar_acid_activity_coefficients`](./eos/van_laar_acid_activity_coefficients.md) — Activity coefficients from the Van Laar model for the water-nitric-sulfuric acid system
 - [`eos.vh_flash`](./eos/vh_flash.md) — Volume-enthalpy flash
+- [`eos.vh_flash_qfunc`](./eos/vh_flash_qfunc.md) — NeqSim's coupled volume-enthalpy flash
 - [`eos.viscosity`](./eos/viscosity.md) — Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation
 - [`eos.vs_flash`](./eos/vs_flash.md) — Volume-entropy flash
 - [`eos.vu_flash`](./eos/vu_flash.md) — Volume-internal-energy flash

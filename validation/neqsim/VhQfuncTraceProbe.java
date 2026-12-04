@@ -82,6 +82,27 @@ public final class VhQfuncTraceProbe {
     mainOps.VHflash(mainVSpec, mainHSpec);
     answer("main", mainState, mainVSpec, mainHSpec);
 
+    // The same protocol on Peng-Robinson, which is the port's default fluid.
+    SystemInterface prMain = new SystemPrEos(273.15 + 55.0, 50.0);
+    prMain.addComponent("methane", 31.0);
+    prMain.addComponent("ethane", 4.0);
+    prMain.addComponent("n-heptane", 0.2);
+    prMain.setMixingRule("classic");
+    prMain.init(0);
+    ThermodynamicOperations prOps = new ThermodynamicOperations(prMain);
+    prOps.TPflash();
+    prMain.init(3);
+    double prVSpec = 0.9 * prMain.getVolume();
+    double prHSpec = 1.1 * prMain.getEnthalpy();
+    double prMoles = prMain.getTotalNumberOfMoles();
+    System.out.printf(Locale.ROOT, "main_pr_Vspec %.17g%nmain_pr_Hspec %.17g%n", prVSpec,
+        prHSpec);
+    System.out.printf(Locale.ROOT, "main_pr_moles %.17g%n", prMoles);
+    System.out.printf(Locale.ROOT, "main_pr_molar_volume_si %.17g%n", prVSpec / prMoles / 1.0e5);
+    System.out.printf(Locale.ROOT, "main_pr_molar_enthalpy %.17g%n", prHSpec / prMoles);
+    prOps.VHflash(prVSpec, prHSpec);
+    answer("main_pr", prMain, prVSpec, prHSpec);
+
     // The class refuses a non-positive volume before it flashes.
     SystemInterface refused = binary(300.0, 12.5);
     VHflashQfunc bad = new VHflashQfunc(refused, -1.0, hSpec);

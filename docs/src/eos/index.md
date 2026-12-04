@@ -282,6 +282,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.valve_scale_drift`](./valve_scale_drift.md) | `direct composition` | NeqSim master `ValveScaleDrift` |
 | [`eos.van_laar_acid_activity_coefficients`](./van_laar_acid_activity_coefficients.md) | `direct composition` | Taleb, D.; Ponche, J. L.; Mirabel, P. (1996) |
 | [`eos.vh_flash`](./vh_flash.md) | `vh_flash_newton_2x2` | Standard thermodynamics, as in Michelsen & Mollerup |
+| [`eos.vh_flash_qfunc`](./vh_flash_qfunc.md) | `vh_flash_qfunc_coupled_newton` | NeqSim master `thermodynamicoperations/flashops/VHflashQfunc` |
 | [`eos.viscosity`](./viscosity.md) | `direct composition` | NeqSim master `PFCTViscosityMethodHeavyOil` |
 | [`eos.vs_flash`](./vs_flash.md) | `vs_flash_newton_2x2` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.vu_flash`](./vu_flash.md) | `vu_flash_newton_2x2` | Standard thermodynamics, as in Michelsen & Mollerup |

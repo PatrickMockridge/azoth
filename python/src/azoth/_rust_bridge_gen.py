@@ -645,6 +645,7 @@ from azoth.core.result import (
     VesselFillingResult,
     VesselRuptureResult,
     VesselRuptureStep,
+    VhFlashQfuncResult,
     VhFlashResult,
     ViscosityResult,
     VsFlashResult,
@@ -1188,6 +1189,7 @@ __all__ = [
     "vessel_filling",
     "vessel_rupture",
     "vh_flash",
+    "vh_flash_qfunc",
     "viscosity",
     "vs_flash",
     "vu_flash",
@@ -7403,6 +7405,37 @@ def vh_flash(mixture: Mixture, ideal_gas: IdealGasModel, V: Q, H: Q, z: list[flo
         z_vapour=result.z_vapour,
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def vh_flash_qfunc(mixture: Mixture, ideal_gas: IdealGasModel, V: Q, H: Q, z: list[float]) -> VhFlashQfuncResult:
+    """``eos.vh_flash_qfunc``, computed in Rust."""
+    spec = _models_gen.model("eos.vh_flash_qfunc")
+    result = _core.vh_flash_qfunc(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        list(ideal_gas.cp_a),
+        list(ideal_gas.cp_b),
+        list(ideal_gas.cp_c),
+        list(ideal_gas.cp_d),
+        list(ideal_gas.cp_e),
+        input_to_si(spec, "V", V),
+        input_to_si(spec, "H", H),
+        list(z),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return VhFlashQfuncResult(
+        P=from_si(result.P.magnitude_si, result.P.unit),
+        T=from_si(result.T.magnitude_si, result.T.unit),
+        residual_V=result.residual_V,
+        residual_H=result.residual_H,
         warnings=_warnings(result.warnings),
     )
 
