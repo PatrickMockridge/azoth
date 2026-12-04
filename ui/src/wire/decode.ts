@@ -107,6 +107,7 @@ import type {
   PnidCatalogue,
   PnidDexpiExport,
   PnidDrawing,
+  PnidDxfExport,
   PnidEnvelope,
   PnidMark,
   PnidNote,
@@ -1582,6 +1583,16 @@ export const parsePnidDrawing = (json: string): PnidDrawing =>
   parse(json, (value) => pnidDrawing(value, "the p&id drawing"));
 export const parsePnidCatalogue = (json: string): PnidCatalogue =>
   parse(json, decodePnidCatalogue);
+export const parsePnidDxfExport = (json: string): PnidDxfExport =>
+  parse(json, (value) => {
+    const raw = obj(value, "the dxf export");
+    return {
+      dxf: str(raw.dxf, "dxf"),
+      entities: num(raw.entities, "entities"),
+      blocks: num(raw.blocks, "blocks"),
+    };
+  });
+
 export const parsePnidDexpiExport = (json: string): PnidDexpiExport =>
   parse(json, (value) => {
     const path = "the p&id dexpi export";

@@ -28,6 +28,7 @@ import type {
   ExchangeOptions,
   PnidCatalogue,
   PnidDexpiExport,
+  PnidDxfExport,
   PnidEnvelope,
   SafetyEnvelope,
   SheetEnvelope,
@@ -163,6 +164,8 @@ export interface PnidSession {
   redo(): Promise<PnidEnvelope>;
   /** The DEXPI 2.0.1 XML and the report of what it could not carry. */
   exportDexpi(): Promise<PnidDexpiExport>;
+  /** The DXF text and its size. */
+  exportDxf(): Promise<PnidDxfExport>;
 }
 
 /** A P&ID session, and the envelope it was opened with. */
@@ -173,9 +176,10 @@ export interface PnidOpened {
 
 /** The P&ID editor: blank or opened, and the palette it draws from. */
 export interface PnidDoor {
-  readonly kind: "openable";
+  readonly kind: "openable" | "hosted";
   blank(): Promise<PnidOpened>;
   open(document: string): Promise<PnidOpened>;
+  importProteus(xml: string): Promise<PnidOpened>;
   catalogue(): Promise<PnidCatalogue>;
 }
 

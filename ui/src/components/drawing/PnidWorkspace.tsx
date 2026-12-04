@@ -41,6 +41,7 @@ export function PnidWorkspace({
   const [pending, setPending] = useState<string | null>(null);
   const [fault, setFault] = useState<string | null>(null);
   const opening = useRef<HTMLInputElement>(null);
+  const importing = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (door === null) {
@@ -96,6 +97,22 @@ export function PnidWorkspace({
     setFault(null);
     try {
       const opened = await door.open(text);
+      setSession(opened.session);
+      setEnvelope(opened.envelope);
+      setSelected(null);
+      setPending(null);
+    } catch (error) {
+      setFault(String(error));
+    }
+  };
+
+  const importProteus = async (xml: string) => {
+    if (door === null) {
+      return;
+    }
+    setFault(null);
+    try {
+      const opened = await door.importProteus(xml);
       setSession(opened.session);
       setEnvelope(opened.envelope);
       setSelected(null);
@@ -241,6 +258,36 @@ export function PnidWorkspace({
       hint: "write the Plant and Diagram packages",
     },
     {
+      id: "pnid-export-dxf",
+      label: "Export DXF…",
+      menu: "case",
+      run: () => {
+        if (session === null) {
+          return;
+        }
+        void session.exportDxf().then(
+          (report) => {
+            void saveText(
+              `${envelope?.drawing.id ?? "drawing"}.dxf`,
+              report.dxf,
+              "application/dxf",
+            );
+          },
+          (error: unknown) => setFault(String(error)),
+        );
+      },
+      enabled: session !== null,
+      hint: "write the CAD exchange",
+    },
+    {
+      id: "pnid-import-proteus",
+      label: "Import Proteus…",
+      menu: "case",
+      run: () => importing.current?.click(),
+      enabled: door !== null,
+      hint: "read a DEXPI 1.x P&ID",
+    },
+    {
       id: "pnid-print",
       label: "Print / PDF…",
       menu: "case",
@@ -367,6 +414,19 @@ export function PnidWorkspace({
             const file = event.target.files?.[0];
             if (file !== undefined) {
               void file.text().then(openText);
+            }
+            event.target.value = "";
+          }}
+        />
+        <input
+          ref={importing}
+          type="file"
+          accept=".xml,application/xml,text/xml"
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file !== undefined) {
+              void file.text().then(importProteus);
             }
             event.target.value = "";
           }}

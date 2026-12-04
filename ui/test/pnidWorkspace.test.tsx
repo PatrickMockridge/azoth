@@ -66,11 +66,13 @@ function fakeDoor(): PnidDoor {
       dropped: [],
       stand_ins: [],
     })),
+    exportDxf: vi.fn(async () => ({ dxf: "0\nEOF\n", entities: 0, blocks: 0 })),
   };
   return {
     kind: "openable",
     blank: vi.fn(async () => ({ session, envelope })),
     open: vi.fn(async () => ({ session, envelope })),
+    importProteus: vi.fn(async () => ({ session, envelope })),
     catalogue: vi.fn(async () => catalogue),
   };
 }

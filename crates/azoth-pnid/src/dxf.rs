@@ -98,6 +98,25 @@ pub struct DxfBlock {
     pub entities: Vec<DxfEntity>,
 }
 
+/// What an export wrote.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct DxfExport {
+    pub dxf: String,
+    pub entities: usize,
+    pub blocks: usize,
+}
+
+/// Write the sheet as DXF text and report its size.
+#[must_use]
+pub fn export(view: &DrawingView) -> DxfExport {
+    let drawing = records(view);
+    DxfExport {
+        dxf: write(&drawing),
+        entities: drawing.entities.len(),
+        blocks: drawing.blocks.len(),
+    }
+}
+
 /// The whole CAD file, before it is spelt out as group codes.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct DxfDrawing {

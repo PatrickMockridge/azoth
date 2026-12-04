@@ -22,6 +22,7 @@ pub mod forms;
 pub mod mcp;
 pub mod mcp_http;
 pub mod pipe;
+pub mod pnid;
 pub mod report;
 pub mod run;
 pub mod safety;

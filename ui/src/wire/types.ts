@@ -1238,3 +1238,10 @@ export interface PnidDexpiExport {
   dropped: string[];
   stand_ins: string[];
 }
+
+/** The DXF text and its size. */
+export interface PnidDxfExport {
+  dxf: string;
+  entities: number;
+  blocks: number;
+}
