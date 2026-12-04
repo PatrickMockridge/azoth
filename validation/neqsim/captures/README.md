@@ -3708,12 +3708,17 @@ the six re-pointed classes round-tripping their own case states. Totals and mola
 are printed beside each other so the amount basis is visible.
 
 The VH trace capture is `VHflashQfunc.run` on the 330 K/25 bar methane/n-butane state
-asked back from its volume and enthalpy: the specification, the solved pressure,
-temperature, volume and enthalpy, both residuals, and the Q-derivative quartet at the
-answer. At `588eeac` the class closes the pair (volume residual `8.5e-13`, enthalpy
-`8.5e-12`) and returns the state it was asked from; at `0e34f48` its coupled loop stopped
-on its cap at 289.99 K and 23.486 bar, 33% and 19x from the specified pair. The capture is
-the evidence that the blocked row is portable.
+asked back from its volume and enthalpy: the specification and its volume basis
+(`getVolume()` is molar volume in m3/mol times moles times `1e5`, printed as
+`molar_volume_si`), the solved pressure, temperature, volume and enthalpy, both residuals,
+and the Q-derivative quartet at the answer. At `588eeac` the class closes the pair (volume
+residual `8.5e-13`, enthalpy `8.5e-12`) and returns the state it was asked from; at
+`0e34f48` its coupled loop stopped on its cap at 289.99 K and 23.486 bar, 33% and 19x from
+the specified pair. It also holds the class's own `main` state - SRK
+methane/ethane/n-heptane at 55 C and 50 bara, 90 % of its volume and 110 % of its enthalpy
+- which closes to `4.3e-16` and `1.5e-16`, and the class's refusal of a non-positive volume
+(`VH flash requires a finite positive volume and finite enthalpy`). The capture is the
+evidence that the blocked row is portable.
 
 ```sh
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar \
