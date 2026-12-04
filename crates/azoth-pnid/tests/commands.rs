@@ -84,7 +84,7 @@ fn assert_view(view: &DrawingView, expected: &Value) {
 }
 
 fn expected(capture: &Value, name: &str) -> Value {
-    capture
+    capture["commands"]
         .as_array()
         .expect("commands")
         .iter()

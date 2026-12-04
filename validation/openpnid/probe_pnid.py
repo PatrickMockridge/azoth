@@ -637,7 +637,10 @@ def main() -> int:
             )
             _write_json(args.out / f"sheet_{name}.json", capture)
     if args.all or args.commands:
-        _write_json(args.out / "commands.json", _command_capture(api))
+        _write_json(
+            args.out / "commands.json",
+            {"pin": PIN, "commands": _command_capture(api)},
+        )
     if args.all or args.dexpi:
         _write_json(args.out / "dexpi_report.json", _dexpi_capture(api, args.out / "dexpi"))
     print(f"captures written to {args.out}")
