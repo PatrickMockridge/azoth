@@ -819,23 +819,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier3.asphaltene_and_flow_assurance.port"
-tier = 3
-title = "Asphaltene and flow assurance"
-state = "port"
-loc = 2665
-deps = 7
-capture = ""
-new_solver = false
-size = "L"
-classes = [
-    "AsphalteneSolidModel",
-    "NaphthenateModelFitting",
-    "NaphthenatePrecipitationModel",
-    "SilicaScaleSaturation",
-]
-
-[[package]]
 id = "tier3.asphaltene_carried_on_a_defect_upstream_rather_than_for_want_of_a_port.port"
 tier = 3
 title = "Asphaltene, carried on a defect upstream rather than for want of a port"

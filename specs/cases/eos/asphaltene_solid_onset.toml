@@ -1,0 +1,64 @@
+model = "eos.asphaltene_solid_onset"
+
+# The rows are `validation/neqsim/captures/flow_assurance_solids_probe.tsv`'s asphaltene
+# section: the host fluid's 500-to-20 bara scans, with and without the lower-onset
+# calibration (which fits the solid volume to 0.0005007114 m3/mol).
+
+[[cases]]
+id = "the_host"
+tolerance = 1.0e-09
+source = "The capture's `asph.host.onset`: the upper onset is 249.98 bara and the scan finds no lower one."
+[cases.inputs]
+eos = "srk"
+solid_molar_volume = 0.00086956521739130440
+ln_reference_fugacity = -29.107315406329210
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+temperature = 363.15
+maximum_pressure = 5.0e7
+minimum_pressure = 2.0e6
+pressure_step = 1.0e6
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+upper_onset_pressure = 2.4998046875e7
+unstable_at_maximum_pressure = false
+
+[[cases]]
+id = "the_lower_onset_envelope"
+tolerance = 1.0e-09
+source = "The capture's `asph.lower`: with the lower-onset solid volume, the envelope is 249.98 bara and 80.02 bara."
+[cases.inputs]
+eos = "srk"
+solid_molar_volume = 0.00050071141269332610
+ln_reference_fugacity = -29.107315406329210
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+temperature = 363.15
+maximum_pressure = 5.0e7
+minimum_pressure = 2.0e6
+pressure_step = 5.0e5
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+upper_onset_pressure = 2.4998046875e7
+lower_onset_pressure = 8.001953125e6
+unstable_at_maximum_pressure = false

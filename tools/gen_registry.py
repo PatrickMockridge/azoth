@@ -164,8 +164,19 @@ def rust_f64(value: float) -> str:
     A spec may write a whole number (`0`), whose Python repr produces an integer
     literal in Rust that will not compile where an `f64` is expected, so the type
     is forced first. `repr` round-trips exactly, so no precision is lost.
+
+    **The infinities and NaN are Rust constants, not words.** TOML writes `-inf`
+    and Python's repr repeats it, and `-inf` is not a Rust literal - a case that
+    states an absent quantity would generate a file that does not compile.
     """
-    return repr(float(value))
+    numeric = float(value)
+    if numeric != numeric:
+        return "f64::NAN"
+    if numeric == float("inf"):
+        return "f64::INFINITY"
+    if numeric == float("-inf"):
+        return "f64::NEG_INFINITY"
+    return repr(numeric)
 
 
 def rust_opt_f64(value: float | None) -> str:
@@ -196,6 +207,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "has_unit_cost",
         "has_cost",
         "contributing",
+        # The asphaltene solid model's two flags. `python/tests/models/test_model_cases.py`
+        # compares every expected key of a case, boolean or not, with the model's answer.
+        "asphaltene_liquid_split",
+        "unstable_at_maximum_pressure",
         # The optimizer's flags, asserted by its own test and by the case ids.
         "unique_optimum",
         "is_minimum_api_binding",

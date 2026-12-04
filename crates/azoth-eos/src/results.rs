@@ -8561,3 +8561,296 @@ impl CalcResult for CoutinhoWaxFugacityResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.silica_scale_saturation`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SilicaScaleSaturationResult {
+    /// The decimal-log saturation index; `-inf` when silica is absent.
+    pub saturation_index: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SilicaScaleSaturationResult {
+    const CALC_ID: &'static str = "eos.silica_scale_saturation";
+    const FIELDS: &'static [&'static str] = &["saturation_index", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.silica_dissolution_constant`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SilicaDissolutionConstantResult {
+    /// The decimal logarithm of the dissolution constant at 1 atm.
+    pub log10_dissolution_constant: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SilicaDissolutionConstantResult {
+    const CALC_ID: &'static str = "eos.silica_dissolution_constant";
+    const FIELDS: &'static [&'static str] = &["log10_dissolution_constant", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// The naphthenate risk classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NaphthenateRisk {
+    /// The pH is more than 0.5 units below every onset pH.
+    NoRisk,
+    /// The pH is within 0.5 units below an onset pH.
+    LowRisk,
+    /// The calcium carboxylate soap of the monoprotic acids is supersaturated.
+    SoapRisk,
+    /// The ARN calcium naphthenate is supersaturated.
+    ArnDepositRisk,
+}
+
+impl NaphthenateRisk {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::NoRisk => "no_risk",
+            Self::LowRisk => "low_risk",
+            Self::SoapRisk => "soap_risk",
+            Self::ArnDepositRisk => "arn_deposit_risk",
+        }
+    }
+
+    /// The class's own description of the band.
+    #[must_use]
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::NoRisk => "No naphthenate or soap formation expected",
+            Self::LowRisk => "Close to onset - sensitive to pH increase from CO2 flashing",
+            Self::SoapRisk => {
+                "Calcium carboxylate soap or sludge formation, emulsion stabilisation"
+            }
+            Self::ArnDepositRisk => "ARN calcium naphthenate deposition",
+        }
+    }
+}
+
+/// Result of `eos.naphthenate_precipitation_model`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NaphthenatePrecipitationModelResult {
+    /// The equilibrium water pH.
+    pub water_ph: f64,
+    /// The water pH before salt precipitation.
+    pub water_ph_before_precipitation: f64,
+    /// The ionic strength used for the activity coefficients, mol/m3.
+    pub ionic_strength: f64,
+    /// The calcium soap's saturation ratio before precipitation.
+    pub calcium_soap_saturation_ratio: f64,
+    /// The ARN calcium naphthenate's saturation ratio before precipitation.
+    pub arn_saturation_ratio: f64,
+    /// The calcium soap's saturation ratio after precipitation.
+    pub equilibrium_calcium_soap_saturation_ratio: f64,
+    /// The ARN calcium naphthenate's saturation ratio after precipitation.
+    pub equilibrium_arn_saturation_ratio: f64,
+    /// The water pH above which the calcium soap is supersaturated, absent when unreached.
+    pub calcium_soap_onset_ph: Option<f64>,
+    /// The water pH above which the ARN salt is supersaturated, absent without ARN or calcium.
+    pub arn_onset_ph: Option<f64>,
+    /// The precipitated calcium soap's mass, kg/m3 oil.
+    pub precipitated_calcium_soap_mass: f64,
+    /// The precipitated ARN calcium naphthenate's mass, kg/m3 oil.
+    pub precipitated_arn_naphthenate_mass: f64,
+    /// The fraction of the ARN tetraacid that precipitated.
+    pub precipitated_arn_fraction: f64,
+    /// The fraction of the monoprotic acid that precipitated as calcium soap.
+    pub precipitated_acid_fraction: f64,
+    /// The aqueous organic acid concentration, kg/m3 water.
+    pub aqueous_organic_acid_concentration: f64,
+    /// The free calcium concentration, kg/m3 water.
+    pub free_calcium_concentration: f64,
+    /// The risk classification.
+    pub risk: NaphthenateRisk,
+    /// The class's description of the risk band.
+    pub risk_description: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for NaphthenatePrecipitationModelResult {
+    const CALC_ID: &'static str = "eos.naphthenate_precipitation_model";
+    const FIELDS: &'static [&'static str] = &[
+        "water_ph",
+        "water_ph_before_precipitation",
+        "ionic_strength",
+        "calcium_soap_saturation_ratio",
+        "arn_saturation_ratio",
+        "equilibrium_calcium_soap_saturation_ratio",
+        "equilibrium_arn_saturation_ratio",
+        "calcium_soap_onset_ph",
+        "arn_onset_ph",
+        "precipitated_calcium_soap_mass",
+        "precipitated_arn_naphthenate_mass",
+        "precipitated_arn_fraction",
+        "precipitated_acid_fraction",
+        "aqueous_organic_acid_concentration",
+        "free_calcium_concentration",
+        "risk",
+        "risk_description",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// One fitted parameter of the naphthenate regression.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NaphthenateFitParameterRow {
+    /// The parameter's name.
+    pub parameter: String,
+    /// Its fitted value.
+    pub value: f64,
+    /// Its standard error, absent where the data do not determine it.
+    pub standard_error: Option<f64>,
+}
+
+/// Result of `eos.naphthenate_model_fitting`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NaphthenateModelFittingResult {
+    /// The fitted parameters, empty when the fit was rejected.
+    pub fitted_parameters: Vec<NaphthenateFitParameterRow>,
+    /// The number of observations.
+    pub observation_count: u32,
+    /// The weighted sum of squared residuals, absent when the fit was rejected.
+    pub chi_square: Option<f64>,
+    /// The root mean square weighted residual, absent when the fit was rejected.
+    pub root_mean_square_weighted_residual: Option<f64>,
+    /// The model values of the observations after the fit, empty when rejected.
+    pub calculated_values: Vec<f64>,
+    /// Whether the fit completed and the model gives a value for every observation.
+    pub converged: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for NaphthenateModelFittingResult {
+    const CALC_ID: &'static str = "eos.naphthenate_model_fitting";
+    const FIELDS: &'static [&'static str] = &[
+        "fitted_parameters",
+        "observation_count",
+        "chi_square",
+        "root_mean_square_weighted_residual",
+        "calculated_values",
+        "converged",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.asphaltene_solid_calibration`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneSolidCalibrationResult {
+    /// The solid molar volume, m3/mol.
+    pub solid_molar_volume: f64,
+    /// The effective solid enthalpy, J/mol.
+    pub solid_enthalpy: f64,
+    /// The asphaltene's reference fugacity, `ln(bar)`.
+    pub ln_reference_fugacity: f64,
+    /// The reference temperature, K.
+    pub reference_temperature: f64,
+    /// The reference pressure, Pa.
+    pub reference_pressure: f64,
+    /// The interaction exponent.
+    pub kij_exponent: f64,
+    /// The size-asymmetry interaction parameter of each row.
+    pub interaction_parameters: Vec<f64>,
+    /// The asphaltene component's name.
+    pub asphaltene_component: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneSolidCalibrationResult {
+    const CALC_ID: &'static str = "eos.asphaltene_solid_calibration";
+    const FIELDS: &'static [&'static str] = &[
+        "solid_molar_volume",
+        "solid_enthalpy",
+        "ln_reference_fugacity",
+        "reference_temperature",
+        "reference_pressure",
+        "kij_exponent",
+        "interaction_parameters",
+        "asphaltene_component",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.asphaltene_solid_model`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneSolidModelResult {
+    /// The asphaltene's fugacity in the fluid, `ln(bar)`.
+    pub ln_asphaltene_fugacity: f64,
+    /// The solid's fugacity, `ln(bar)`.
+    pub ln_solid_fugacity: f64,
+    /// `ln(f_L / f_s)`; positive means the asphaltene precipitates.
+    pub supersaturation: f64,
+    /// The precipitated fraction of the asphaltene.
+    pub precipitated_fraction: f64,
+    /// Whether a flashed phase is more than half asphaltene by mass.
+    pub asphaltene_liquid_split: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneSolidModelResult {
+    const CALC_ID: &'static str = "eos.asphaltene_solid_model";
+    const FIELDS: &'static [&'static str] = &[
+        "ln_asphaltene_fugacity",
+        "ln_solid_fugacity",
+        "supersaturation",
+        "precipitated_fraction",
+        "asphaltene_liquid_split",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.asphaltene_solid_onset`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneSolidOnsetResult {
+    /// The upper onset pressure, Pa, absent when no crossing is found.
+    pub upper_onset_pressure: Option<f64>,
+    /// The lower onset pressure, Pa, absent when no crossing is found.
+    pub lower_onset_pressure: Option<f64>,
+    /// Whether the maximum pressure is itself supersaturated.
+    pub unstable_at_maximum_pressure: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneSolidOnsetResult {
+    const CALC_ID: &'static str = "eos.asphaltene_solid_onset";
+    const FIELDS: &'static [&'static str] = &[
+        "upper_onset_pressure",
+        "lower_onset_pressure",
+        "unstable_at_maximum_pressure",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

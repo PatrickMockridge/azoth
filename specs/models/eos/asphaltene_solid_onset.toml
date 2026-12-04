@@ -1,0 +1,145 @@
+id = "eos.asphaltene_solid_onset"
+name = "Upper and lower asphaltene onset pressures"
+kind = "procedure"
+assumptions = [
+    "**the scan walks down from the maximum by the step to the minimum**: the upper onset is the first `<= 0 -> > 0` supersaturation crossing, the lower the first `> 0 -> <= 0` after it or after an unstable maximum.",
+    "**each crossing is bisected to 0.05 bar or 60 steps**, the class's `PRESSURE_TOLERANCE` and iteration cap.",
+    "**the supersaturation is `eos.asphaltene_solid_model`'s**, evaluated at the calibrated parameters and the size-asymmetry interaction law.",
+    "**`asphaltene_component` names the row**; absent requires exactly one name containing `asphalten` or starting `asph_`.",
+]
+references = [
+    "Nghiem, L. X.; Coombe, D. A. (1997). \"Modeling asphaltene precipitation during primary depletion.\" SPE Journal 2(2), 170-176.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/AsphalteneSolidModel.java` is the port source.",
+    "`validation/neqsim/captures/flow_assurance_solids_probe.tsv` - the host's 500-to-20 scan, the blend scans at 0.1 and 0.3, and the lower onset after the two-point calibration.",
+]
+[source]
+standard = "NeqSim master `AsphalteneSolidModel`"
+edition = "Its `onsetPressures` and the private `bisect`."
+
+[source.neqsim]
+class = "AsphalteneSolidModel"
+members = [
+    "AsphalteneSolidModel.onsetPressures",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[algorithm]
+scheme = "scan_and_bisection"
+initialisation = "maximum_pressure"
+convergence = "absolute"
+tolerance = 0.05
+max_iterations = 60
+[inputs]
+[inputs.components]
+type = "record_list"
+row_type = "AsphalteneComponent"
+description = "the fluid's components, one record each; a base row names a databank substance and a pseudo row states its own constants.\n"
+[inputs.components.fields.name]
+type = "string"
+description = "the component's name; `asphalten` in it marks the asphaltene row.\n"
+[inputs.components.fields.pseudo_component]
+type = "boolean"
+description = "whether the row states its own constants rather than reading the databank.\n"
+[inputs.components.fields.moles]
+unit = "mol"
+description = "the component's mole amount.\n"
+[inputs.components.fields.molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the pseudo row's molar mass; a base row reads the databank's.\n"
+[inputs.components.fields.critical_temperature]
+unit = "K"
+optional = true
+description = "the pseudo row's critical temperature.\n"
+[inputs.components.fields.critical_pressure]
+unit = "Pa"
+optional = true
+description = "the pseudo row's critical pressure.\n"
+[inputs.components.fields.acentric_factor]
+unit = "dimensionless"
+optional = true
+description = "the pseudo row's acentric factor.\n"
+[inputs.components.fields.attractive_m]
+unit = "dimensionless"
+optional = true
+description = "the pseudo row's fitted Soave `m`, read only under SRK; absent takes the acentric factor's.\n"
+[inputs.components.fields.normal_liquid_density]
+unit = "kg/m**3"
+optional = true
+description = "the row's normal liquid density; the asphaltene's sets the default solid molar volume.\n"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under.\n"
+[inputs.solid_molar_volume]
+unit = "m**3/mol"
+description = "the calibrated solid molar volume, from `eos.asphaltene_solid_calibration`.\n"
+[inputs.ln_reference_fugacity]
+unit = "dimensionless"
+description = "the asphaltene's fugacity at the anchor, `ln(bar)`, from the calibration.\n"
+[inputs.reference_temperature]
+unit = "K"
+description = "the anchor temperature.\n"
+[inputs.reference_pressure]
+unit = "Pa"
+description = "the anchor pressure.\n"
+[inputs.temperature]
+unit = "K"
+description = "the scan's absolute temperature.\n"
+[inputs.maximum_pressure]
+unit = "Pa"
+description = "the top of the search, where the scan starts.\n"
+[inputs.minimum_pressure]
+unit = "Pa"
+description = "the bottom of the search.\n"
+[inputs.pressure_step]
+unit = "Pa"
+description = "the scan's step; the class's own default is 10 bar.\n"
+[inputs.asphaltene_component]
+type = "string"
+optional = true
+description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`.\n"
+[inputs.kij_exponent]
+unit = "dimensionless"
+optional = true
+description = "the size-asymmetry exponent; absent is 1.0.\n"
+[inputs.solid_enthalpy]
+unit = "J/mol"
+optional = true
+description = "the calibrated solid enthalpy; absent is zero.\n"
+[outputs]
+[outputs.upper_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the upper onset, absent when no crossing is found.\n"
+[outputs.lower_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the lower onset, absent when no crossing is found.\n"
+[outputs.unstable_at_maximum_pressure]
+type = "boolean"
+description = "whether the maximum pressure is itself supersaturated.\n"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneSolidModel.onsetPressures"
+
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AsphalteneSolidModel.onsetPressures's OnsetResult"
+
+[implementations]
+python = "azoth.eos.asphaltene_solid_onset"
+rust = "azoth_eos::asphaltene_solid_onset"

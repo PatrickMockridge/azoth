@@ -33,6 +33,9 @@ from azoth.core.result import (
     AppliedStandardRow,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneSolidCalibrationResult,
+    AsphalteneSolidModelResult,
+    AsphalteneSolidOnsetResult,
     AssayMassFractionsResult,
     BariteCelestiteSolidSolutionResult,
     BarrierRegisterValidationResult,
@@ -327,6 +330,10 @@ from azoth.core.result import (
     MuznyModViscosityResult,
     MuznyViscosityResult,
     NaceIssueRow,
+    NaphthenateFitParameterRow,
+    NaphthenateModelFittingResult,
+    NaphthenatePrecipitationModelResult,
+    NaphthenateRisk,
     NitricSulfuricAcidVaporPressureResult,
     Nog070SilDeterminationResult,
     NonEquilibriumBlowdownPoint,
@@ -522,6 +529,8 @@ from azoth.core.result import (
     ShellAndTubeVibrationResult,
     ShortcutDistillationColumnResult,
     SiddiqiLucasDiffusivityResult,
+    SilicaDissolutionConstantResult,
+    SilicaScaleSaturationResult,
     SilIssue,
     SilVerificationResult,
     SolidFugacityResult,
@@ -709,6 +718,9 @@ __all__ = [
     "api537_flare_flame_model",
     "aqueous_viscosity",
     "argon_solid_phase",
+    "asphaltene_solid_calibration",
+    "asphaltene_solid_model",
+    "asphaltene_solid_onset",
     "assay_mass_fractions",
     "barite_celestite_solid_solution",
     "barrier_register_validation",
@@ -930,6 +942,8 @@ __all__ = [
     "multiflash_stability_test",
     "muzny_mod_viscosity",
     "muzny_viscosity",
+    "naphthenate_model_fitting",
+    "naphthenate_precipitation_model",
     "nitric_sulfuric_acid_vapor_pressure",
     "nog070_sil_determination",
     "non_equilibrium_blowdown",
@@ -1076,6 +1090,8 @@ __all__ = [
     "shortcut_distillation_column",
     "siddiqi_lucas_diffusivity",
     "sil_verification",
+    "silica_dissolution_constant",
+    "silica_scale_saturation",
     "solid_fugacity",
     "soreide_whitson_2026_aqueous_kij",
     "soreide_whitson_2026_non_aqueous_kij",
@@ -1866,6 +1882,90 @@ def argon_solid_phase(T: Q, P: Q) -> ArgonSolidPhaseResult:
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_solid_calibration(components: Sequence[Mapping[str, Any]], eos: str, reference_temperature: Q, reference_pressure: Q, asphaltene_component: str | None=None, kij_exponent: float | None=None, lower_onset_pressure: Q | None=None, second_temperature: Q | None=None, second_onset_pressure: Q | None=None, fit_components: Sequence[Mapping[str, Any]] | None=None, fit_temperature: Q | None=None, fit_measured_onset_pressure: Q | None=None, fit_maximum_pressure: Q | None=None, fit_minimum_pressure: Q | None=None) -> AsphalteneSolidCalibrationResult:
+    """``eos.asphaltene_solid_calibration``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_solid_calibration")
+    result = _core.asphaltene_solid_calibration(
+        input_records_to_si(spec, "components", components),
+        eos,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        input_to_si(spec, "reference_pressure", reference_pressure),
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        None if lower_onset_pressure is None else input_to_si(spec, "lower_onset_pressure", lower_onset_pressure),
+        None if second_temperature is None else input_to_si(spec, "second_temperature", second_temperature),
+        None if second_onset_pressure is None else input_to_si(spec, "second_onset_pressure", second_onset_pressure),
+        None if fit_components is None else input_records_to_si(spec, "fit_components", fit_components),
+        None if fit_temperature is None else input_to_si(spec, "fit_temperature", fit_temperature),
+        None if fit_measured_onset_pressure is None else input_to_si(spec, "fit_measured_onset_pressure", fit_measured_onset_pressure),
+        None if fit_maximum_pressure is None else input_to_si(spec, "fit_maximum_pressure", fit_maximum_pressure),
+        None if fit_minimum_pressure is None else input_to_si(spec, "fit_minimum_pressure", fit_minimum_pressure),
+    )
+    return AsphalteneSolidCalibrationResult(
+        solid_molar_volume=from_si(result.solid_molar_volume.magnitude_si, result.solid_molar_volume.unit),
+        solid_enthalpy=from_si(result.solid_enthalpy.magnitude_si, result.solid_enthalpy.unit),
+        ln_reference_fugacity=result.ln_reference_fugacity,
+        reference_temperature=from_si(result.reference_temperature.magnitude_si, result.reference_temperature.unit),
+        reference_pressure=from_si(result.reference_pressure.magnitude_si, result.reference_pressure.unit),
+        kij_exponent=result.kij_exponent,
+        interaction_parameters=tuple(result.interaction_parameters),
+        asphaltene_component=result.asphaltene_component,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_solid_model(components: Sequence[Mapping[str, Any]], eos: str, solid_molar_volume: float, ln_reference_fugacity: float, reference_temperature: Q, reference_pressure: Q, temperature: Q, pressure: Q, asphaltene_component: str | None=None, kij_exponent: float | None=None, solid_enthalpy: Q | None=None) -> AsphalteneSolidModelResult:
+    """``eos.asphaltene_solid_model``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_solid_model")
+    result = _core.asphaltene_solid_model(
+        input_records_to_si(spec, "components", components),
+        eos,
+        _si(spec, "solid_molar_volume", solid_molar_volume),
+        ln_reference_fugacity,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        input_to_si(spec, "reference_pressure", reference_pressure),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "pressure", pressure),
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
+    )
+    return AsphalteneSolidModelResult(
+        ln_asphaltene_fugacity=result.ln_asphaltene_fugacity,
+        ln_solid_fugacity=result.ln_solid_fugacity,
+        supersaturation=result.supersaturation,
+        precipitated_fraction=result.precipitated_fraction,
+        asphaltene_liquid_split=result.asphaltene_liquid_split,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_solid_onset(components: Sequence[Mapping[str, Any]], eos: str, solid_molar_volume: float, ln_reference_fugacity: float, reference_temperature: Q, reference_pressure: Q, temperature: Q, maximum_pressure: Q, minimum_pressure: Q, pressure_step: Q, asphaltene_component: str | None=None, kij_exponent: float | None=None, solid_enthalpy: Q | None=None) -> AsphalteneSolidOnsetResult:
+    """``eos.asphaltene_solid_onset``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_solid_onset")
+    result = _core.asphaltene_solid_onset(
+        input_records_to_si(spec, "components", components),
+        eos,
+        _si(spec, "solid_molar_volume", solid_molar_volume),
+        ln_reference_fugacity,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        input_to_si(spec, "reference_pressure", reference_pressure),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "maximum_pressure", maximum_pressure),
+        input_to_si(spec, "minimum_pressure", minimum_pressure),
+        input_to_si(spec, "pressure_step", pressure_step),
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
+    )
+    return AsphalteneSolidOnsetResult(
+        upper_onset_pressure=None if result.upper_onset_pressure is None else from_si(result.upper_onset_pressure.magnitude_si, result.upper_onset_pressure.unit),
+        lower_onset_pressure=None if result.lower_onset_pressure is None else from_si(result.lower_onset_pressure.magnitude_si, result.lower_onset_pressure.unit),
+        unstable_at_maximum_pressure=result.unstable_at_maximum_pressure,
         warnings=_warnings(result.warnings),
     )
 
@@ -4438,6 +4538,79 @@ def muzny_viscosity(component: str, T: Q, density_leachman: Q) -> MuznyViscosity
     )
 
 
+def naphthenate_model_fitting(scenarios: Sequence[Mapping[str, Any]], soap_observations: Sequence[Mapping[str, Any]] | None=None, arn_fraction_observations: Sequence[Mapping[str, Any]] | None=None, acid_observations: Sequence[Mapping[str, Any]] | None=None, ph_observations: Sequence[Mapping[str, Any]] | None=None, onset_observations: Sequence[Mapping[str, Any]] | None=None, parameters: Sequence[Mapping[str, Any]]=(), max_iterations: int | None=None) -> NaphthenateModelFittingResult:
+    """``eos.naphthenate_model_fitting``, computed in Rust."""
+    spec = _models_gen.model("eos.naphthenate_model_fitting")
+    result = _core.naphthenate_model_fitting(
+        input_records_to_si(spec, "scenarios", scenarios),
+        input_records_to_si(spec, "parameters", parameters),
+        None if soap_observations is None else input_records_to_si(spec, "soap_observations", soap_observations),
+        None if arn_fraction_observations is None else input_records_to_si(spec, "arn_fraction_observations", arn_fraction_observations),
+        None if acid_observations is None else input_records_to_si(spec, "acid_observations", acid_observations),
+        None if ph_observations is None else input_records_to_si(spec, "ph_observations", ph_observations),
+        None if onset_observations is None else input_records_to_si(spec, "onset_observations", onset_observations),
+        None if max_iterations is None else _count("max_iterations", max_iterations),
+    )
+    return NaphthenateModelFittingResult(
+        fitted_parameters=tuple(NaphthenateFitParameterRow(parameter=c.parameter, value=c.value, standard_error=c.standard_error) for c in result.fitted_parameters),
+        observation_count=result.observation_count,
+        chi_square=result.chi_square,
+        root_mean_square_weighted_residual=result.root_mean_square_weighted_residual,
+        calculated_values=tuple(result.calculated_values),
+        converged=result.converged,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def naphthenate_precipitation_model(oil_volume: float, water_volume: float, oil_density: float, total_acid_number: float, acid_molar_mass: float, arn_concentration: float, arn_molar_mass: float, calcium_concentration: float, sodium_concentration: float, bicarbonate_concentration: float, temperature: Q, ionic_strength: float | None=None, ph_source: str | None=None, water_ph: float | None=None, co2_partial_pressure: float | None=None, pka: float | None=None, log_partition_coefficient: float | None=None, pksp_calcium_soap: float | None=None, pk_arn: float | None=None, calcium_soap_dissolution_enthalpy: float | None=None, arn_formation_enthalpy: float | None=None, calibrated: bool | None=None) -> NaphthenatePrecipitationModelResult:
+    """``eos.naphthenate_precipitation_model``, computed in Rust."""
+    spec = _models_gen.model("eos.naphthenate_precipitation_model")
+    result = _core.naphthenate_precipitation_model(
+        _si(spec, "oil_volume", oil_volume),
+        _si(spec, "water_volume", water_volume),
+        _si(spec, "oil_density", oil_density),
+        total_acid_number,
+        _si(spec, "acid_molar_mass", acid_molar_mass),
+        arn_concentration,
+        _si(spec, "arn_molar_mass", arn_molar_mass),
+        _si(spec, "calcium_concentration", calcium_concentration),
+        _si(spec, "sodium_concentration", sodium_concentration),
+        _si(spec, "bicarbonate_concentration", bicarbonate_concentration),
+        input_to_si(spec, "temperature", temperature),
+        None if ionic_strength is None else _si(spec, "ionic_strength", ionic_strength),
+        ph_source,
+        None if water_ph is None else water_ph,
+        None if co2_partial_pressure is None else _si(spec, "co2_partial_pressure", co2_partial_pressure),
+        None if pka is None else pka,
+        None if log_partition_coefficient is None else log_partition_coefficient,
+        None if pksp_calcium_soap is None else pksp_calcium_soap,
+        None if pk_arn is None else pk_arn,
+        None if calcium_soap_dissolution_enthalpy is None else _si(spec, "calcium_soap_dissolution_enthalpy", calcium_soap_dissolution_enthalpy),
+        None if arn_formation_enthalpy is None else _si(spec, "arn_formation_enthalpy", arn_formation_enthalpy),
+        calibrated,
+    )
+    return NaphthenatePrecipitationModelResult(
+        water_ph=result.water_ph,
+        water_ph_before_precipitation=result.water_ph_before_precipitation,
+        ionic_strength=from_si(result.ionic_strength.magnitude_si, result.ionic_strength.unit),
+        calcium_soap_saturation_ratio=result.calcium_soap_saturation_ratio,
+        arn_saturation_ratio=result.arn_saturation_ratio,
+        equilibrium_calcium_soap_saturation_ratio=result.equilibrium_calcium_soap_saturation_ratio,
+        equilibrium_arn_saturation_ratio=result.equilibrium_arn_saturation_ratio,
+        calcium_soap_onset_ph=result.calcium_soap_onset_ph,
+        arn_onset_ph=result.arn_onset_ph,
+        precipitated_calcium_soap_mass=from_si(result.precipitated_calcium_soap_mass.magnitude_si, result.precipitated_calcium_soap_mass.unit),
+        precipitated_arn_naphthenate_mass=from_si(result.precipitated_arn_naphthenate_mass.magnitude_si, result.precipitated_arn_naphthenate_mass.unit),
+        precipitated_arn_fraction=result.precipitated_arn_fraction,
+        precipitated_acid_fraction=result.precipitated_acid_fraction,
+        aqueous_organic_acid_concentration=from_si(result.aqueous_organic_acid_concentration.magnitude_si, result.aqueous_organic_acid_concentration.unit),
+        free_calcium_concentration=from_si(result.free_calcium_concentration.magnitude_si, result.free_calcium_concentration.unit),
+        risk=NaphthenateRisk(result.risk),
+        risk_description=result.risk_description,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def nitric_sulfuric_acid_vapor_pressure(T: Q) -> NitricSulfuricAcidVaporPressureResult:
     """``eos.nitric_sulfuric_acid_vapor_pressure``, computed in Rust."""
     spec = _spec_for("eos.nitric_sulfuric_acid_vapor_pressure")
@@ -5959,6 +6132,32 @@ def siddiqi_lucas_diffusivity(form: str, VA: Q, VB: Q, T: Q, eta: Q) -> SiddiqiL
     )
     return SiddiqiLucasDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def silica_dissolution_constant(mineral: str, temperature: Q) -> SilicaDissolutionConstantResult:
+    """``eos.silica_dissolution_constant``, computed in Rust."""
+    spec = _models_gen.model("eos.silica_dissolution_constant")
+    result = _core.silica_dissolution_constant(
+        mineral,
+        input_to_si(spec, "temperature", temperature),
+    )
+    return SilicaDissolutionConstantResult(
+        log10_dissolution_constant=result.log10_dissolution_constant,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def silica_scale_saturation(log10_silicic_acid_activity: float, log10_water_activity: float, log10_dissolution_constant: float) -> SilicaScaleSaturationResult:
+    """``eos.silica_scale_saturation``, computed in Rust."""
+    result = _core.silica_scale_saturation(
+        log10_silicic_acid_activity,
+        log10_water_activity,
+        log10_dissolution_constant,
+    )
+    return SilicaScaleSaturationResult(
+        saturation_index=result.saturation_index,
         warnings=_warnings(result.warnings),
     )
 

@@ -1,0 +1,193 @@
+model = "eos.silica_scale_saturation"
+
+# The rows are `validation/neqsim/captures/flow_assurance_solids_probe.tsv`'s silica
+# section: the five PHREEQC-Pitzer reference rows over the three minerals, each with the
+# log K `eos.silica_dissolution_constant` answers for it, the pure identity and the
+# absent-silica answer.
+
+[[cases]]
+id = "identity"
+tolerance = 1e-12
+source = "The capture's `silica.identity`: -3 - 2(-0.1) - (-3) = 0.2."
+[cases.inputs]
+log10_silicic_acid_activity = -3.0
+log10_water_activity = -0.1
+log10_dissolution_constant = -3.0
+[cases.expected]
+saturation_index = 0.20000000000000018
+
+[[cases]]
+id = "absent_silica"
+tolerance = 1e-12
+source = "The capture's `silica.absent`: no dissolved silica is -inf, not a refusal."
+[cases.inputs]
+log10_silicic_acid_activity = -inf
+log10_water_activity = 0.0
+log10_dissolution_constant = -3.0
+[cases.expected]
+saturation_index = -inf
+
+[[cases]]
+id = "row0_amorphous"
+tolerance = 1e-12
+source = "The capture's `silica[row0,AMORPHOUS,298.15]`: the first PHREEQC row against SiO2(a)'s analytical log K."
+[cases.inputs]
+log10_silicic_acid_activity = -2.6024645131680124
+log10_water_activity = -1.9577236205136687e-5
+log10_dissolution_constant = -2.6614998396192533
+[cases.expected]
+saturation_index = 0.059074480923650974
+
+[[cases]]
+id = "row0_chalcedony"
+tolerance = 1e-12
+source = "The capture's `silica[row0,CHALCEDONY,298.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.6024645131680124
+log10_water_activity = -1.9577236205136687e-5
+log10_dissolution_constant = -3.5500000000000000
+[cases.expected]
+saturation_index = 0.94757464130439750
+
+[[cases]]
+id = "row0_quartz"
+tolerance = 1e-12
+source = "The capture's `silica[row0,QUARTZ,298.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.6024645131680124
+log10_water_activity = -1.9577236205136687e-5
+log10_dissolution_constant = -3.9800000000000000
+[cases.expected]
+saturation_index = 1.3775746413043977
+
+[[cases]]
+id = "row1_amorphous"
+tolerance = 1e-12
+source = "The capture's `silica[row1,AMORPHOUS,298.15]`: the second 25 C row."
+[cases.inputs]
+log10_silicic_acid_activity = -2.4808901183401524
+log10_water_activity = -0.03966418697871293
+log10_dissolution_constant = -2.6614998396192533
+[cases.expected]
+saturation_index = 0.25993809523652667
+
+[[cases]]
+id = "row1_chalcedony"
+tolerance = 1e-12
+source = "The capture's `silica[row1,CHALCEDONY,298.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.4808901183401524
+log10_water_activity = -0.03966418697871293
+log10_dissolution_constant = -3.5500000000000000
+[cases.expected]
+saturation_index = 1.1484382556172732
+
+[[cases]]
+id = "row1_quartz"
+tolerance = 1e-12
+source = "The capture's `silica[row1,QUARTZ,298.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.4808901183401524
+log10_water_activity = -0.03966418697871293
+log10_dissolution_constant = -3.9800000000000000
+[cases.expected]
+saturation_index = 1.5784382556172734
+
+[[cases]]
+id = "row2_amorphous"
+tolerance = 1e-12
+source = "The capture's `silica[row2,AMORPHOUS,328.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.573382762360055
+log10_water_activity = -0.011706918067225952
+log10_dissolution_constant = -2.4305752517116055
+[cases.expected]
+saturation_index = -0.11939367451399763
+
+[[cases]]
+id = "row2_chalcedony"
+tolerance = 1e-12
+source = "The capture's `silica[row2,CHALCEDONY,328.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.573382762360055
+log10_water_activity = -0.011706918067225952
+log10_dissolution_constant = -3.2337100198081807
+[cases.expected]
+saturation_index = 0.68374109358257760
+
+[[cases]]
+id = "row2_quartz"
+tolerance = 1e-12
+source = "The capture's `silica[row2,QUARTZ,328.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.573382762360055
+log10_water_activity = -0.011706918067225952
+log10_dissolution_constant = -3.5786065717480940
+[cases.expected]
+saturation_index = 1.0286376455224908
+
+[[cases]]
+id = "row3_amorphous"
+tolerance = 1e-12
+source = "The capture's `silica[row3,AMORPHOUS,353.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.559338291169346
+log10_water_activity = -0.022658115924079264
+log10_dissolution_constant = -2.2759233274058595
+[cases.expected]
+saturation_index = -0.23809873191532782
+
+[[cases]]
+id = "row3_chalcedony"
+tolerance = 1e-12
+source = "The capture's `silica[row3,CHALCEDONY,353.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.559338291169346
+log10_water_activity = -0.022658115924079264
+log10_dissolution_constant = -3.0111845169666340
+[cases.expected]
+saturation_index = 0.49716245764544675
+
+[[cases]]
+id = "row3_quartz"
+tolerance = 1e-12
+source = "The capture's `silica[row3,QUARTZ,353.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.559338291169346
+log10_water_activity = -0.022658115924079264
+log10_dissolution_constant = -3.2962066221674020
+[cases.expected]
+saturation_index = 0.78218456284621450
+
+[[cases]]
+id = "row4_amorphous"
+tolerance = 1e-12
+source = "The capture's `silica[row4,AMORPHOUS,373.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.5928886682787713
+log10_water_activity = -0.007167049761486513
+log10_dissolution_constant = -2.1710798824784234
+[cases.expected]
+saturation_index = -0.40747468627737504
+
+[[cases]]
+id = "row4_chalcedony"
+tolerance = 1e-12
+source = "The capture's `silica[row4,CHALCEDONY,373.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.5928886682787713
+log10_water_activity = -0.007167049761486513
+log10_dissolution_constant = -2.8546324735364770
+[cases.expected]
+saturation_index = 0.27607790478067873
+
+[[cases]]
+id = "row4_quartz"
+tolerance = 1e-12
+source = "The capture's `silica[row4,QUARTZ,373.15]`."
+[cases.inputs]
+log10_silicic_acid_activity = -2.5928886682787713
+log10_water_activity = -0.007167049761486513
+log10_dissolution_constant = -3.0975314653566737
+[cases.expected]
+saturation_index = 0.51897689660087520

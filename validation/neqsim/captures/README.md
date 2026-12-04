@@ -1616,6 +1616,22 @@ no-water refusal).
 ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar FlowAssuranceRemainderProbe > captures/flow_assurance_remainder_probe.tsv
 ```
 
+**The flow-assurance solids probe is the next flow-assurance row at the `0e34f48` code pin**,
+and the one the remainder probe does not cover: `SilicaScaleSaturation`’s five PHREEQC-Pitzer
+reference rows and its guards; `NaphthenatePrecipitationModel`’s reference state over pH 5–9,
+the CO2-buffered route, the acid-free and calcium-limited states and every guard;
+`NaphthenateModelFitting`’s synthetic recovery, unreached-onset and impossible fits with their
+standard errors; and `AsphalteneSolidModel`’s host fluid and condensate blends — the component
+cards printed as the rows a mixture is assembled from — with its calibration, fugacity traces,
+onsets, lower-onset and second-temperature calibrations, exponent fit and guards, under both
+SRK and PR.
+
+```bash
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar FlowAssuranceSolidsProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar FlowAssuranceSolidsProbe \
+  > captures/flow_assurance_solids_probe.tsv
+```
+
 **The characterization fluid-rebuild probe** records `PseudoComponentCombiner`'s two fluid
 builders and its binary-interaction transfer: two and three unequal reservoir fluids combined at
 a target pseudo-component count, a target beyond the pool, base-only fluids and a base-only fluid

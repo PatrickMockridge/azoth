@@ -236,6 +236,19 @@ class EmulsionType(StrEnum):
     OIL_IN_WATER = "oil_in_water"
 
 
+class NaphthenateRisk(StrEnum):
+    """The naphthenate and calcium soap risk classification."""
+
+    #: The pH is more than 0.5 units below every onset pH.
+    NO_RISK = "no_risk"
+    #: The pH is within 0.5 units below an onset pH.
+    LOW_RISK = "low_risk"
+    #: The calcium carboxylate soap of the monoprotic acids is supersaturated.
+    SOAP_RISK = "soap_risk"
+    #: The ARN calcium naphthenate is supersaturated.
+    ARN_DEPOSIT_RISK = "arn_deposit_risk"
+
+
 class ErosionRiskLevel(StrEnum):
     """The rate-and-ratio risk band an erosion screen reports."""
 

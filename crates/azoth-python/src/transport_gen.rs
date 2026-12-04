@@ -30,14 +30,14 @@ use crate::record_outputs_gen::{
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
     PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat, PyMineralEquilibriumRow,
     PyMinimalCutSet, PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow,
-    PyNaceIssueRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment, PyOpenDrainResult,
-    PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment, PyPerformanceFinding,
-    PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
-    PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult, PyProcessCostFlag,
-    PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint, PyPulsationModeResult,
-    PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation, PyRefineryBatchSourceReceipt,
-    PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber, PyRegisterFinding,
-    PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
+    PyNaceIssueRow, PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint,
+    PyOpenDrainAssessment, PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult,
+    PyPerformanceAssessment, PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif,
+    PyPipeFireRupturePoint, PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult,
+    PyProcessCostFlag, PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint,
+    PyPulsationModeResult, PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation,
+    PyRefineryBatchSourceReceipt, PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber,
+    PyRegisterFinding, PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
     PyRemediationOptionRow, PyReviewAssessment, PyReviewCoverage, PyReviewVerdict,
     PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem, PySafeChartMissingDevice,
     PyScaleControlRiskRow, PyScaleControlRow, PyScenarioChangeRow, PyScenarioIndexRow,
@@ -2289,6 +2289,199 @@ impl From<&azoth_eos::results::ArgonSolidPhaseResult> for PyArgonSolidPhaseResul
                 magnitude_si: r.g.value,
                 unit: "J/mol".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_solid_calibration`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneSolidCalibrationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneSolidCalibrationResult {
+    /// the calibrated solid molar volume.
+    #[pyo3(get)]
+    pub solid_molar_volume: PyQty,
+    /// the effective solid enthalpy, zero without a second temperature.
+    #[pyo3(get)]
+    pub solid_enthalpy: PyQty,
+    /// the asphaltene's fugacity at the anchor, `ln(bar)`.
+    #[pyo3(get)]
+    pub ln_reference_fugacity: f64,
+    /// the anchor temperature.
+    #[pyo3(get)]
+    pub reference_temperature: PyQty,
+    /// the anchor pressure.
+    #[pyo3(get)]
+    pub reference_pressure: PyQty,
+    /// the interaction exponent, fitted where the blend was given.
+    #[pyo3(get)]
+    pub kij_exponent: f64,
+    /// the size-asymmetry parameter of each row; water's is computed but the class does not install it.
+    #[pyo3(get)]
+    pub interaction_parameters: Vec<f64>,
+    /// the asphaltene row's name.
+    #[pyo3(get)]
+    pub asphaltene_component: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneSolidCalibrationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneSolidCalibrationResult(solid_molar_volume={:?}, solid_enthalpy={:?}, ln_reference_fugacity={:?}, reference_temperature={:?}, reference_pressure={:?}, kij_exponent={:?}, interaction_parameters={:?}, asphaltene_component={:?}, {} warning(s))",
+            self.solid_molar_volume,
+            self.solid_enthalpy,
+            self.ln_reference_fugacity,
+            self.reference_temperature,
+            self.reference_pressure,
+            self.kij_exponent,
+            self.interaction_parameters,
+            self.asphaltene_component,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneSolidCalibrationResult>
+    for PyAsphalteneSolidCalibrationResult
+{
+    fn from(r: &azoth_eos::results::AsphalteneSolidCalibrationResult) -> Self {
+        Self {
+            solid_molar_volume: PyQty {
+                magnitude_si: r.solid_molar_volume,
+                unit: "m**3/mol".to_string(),
+            },
+            solid_enthalpy: PyQty {
+                magnitude_si: r.solid_enthalpy,
+                unit: "J/mol".to_string(),
+            },
+            ln_reference_fugacity: r.ln_reference_fugacity,
+            reference_temperature: PyQty {
+                magnitude_si: r.reference_temperature,
+                unit: "K".to_string(),
+            },
+            reference_pressure: PyQty {
+                magnitude_si: r.reference_pressure,
+                unit: "Pa".to_string(),
+            },
+            kij_exponent: r.kij_exponent,
+            interaction_parameters: r.interaction_parameters.clone(),
+            asphaltene_component: r.asphaltene_component.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_solid_model`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneSolidModelResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneSolidModelResult {
+    /// the asphaltene's fugacity in the flashed fluid, `ln(bar)`.
+    #[pyo3(get)]
+    pub ln_asphaltene_fugacity: f64,
+    /// the pure solid's fugacity, `ln(bar)`.
+    #[pyo3(get)]
+    pub ln_solid_fugacity: f64,
+    /// `ln(f_L / f_s)`; positive means the asphaltene precipitates.
+    #[pyo3(get)]
+    pub supersaturation: f64,
+    /// the fraction of the asphaltene that precipitates as solid.
+    #[pyo3(get)]
+    pub precipitated_fraction: f64,
+    /// whether a flashed phase is more than half asphaltene by mass.
+    #[pyo3(get)]
+    pub asphaltene_liquid_split: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneSolidModelResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneSolidModelResult(ln_asphaltene_fugacity={:?}, ln_solid_fugacity={:?}, supersaturation={:?}, precipitated_fraction={:?}, asphaltene_liquid_split={:?}, {} warning(s))",
+            self.ln_asphaltene_fugacity,
+            self.ln_solid_fugacity,
+            self.supersaturation,
+            self.precipitated_fraction,
+            self.asphaltene_liquid_split,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneSolidModelResult> for PyAsphalteneSolidModelResult {
+    fn from(r: &azoth_eos::results::AsphalteneSolidModelResult) -> Self {
+        Self {
+            ln_asphaltene_fugacity: r.ln_asphaltene_fugacity,
+            ln_solid_fugacity: r.ln_solid_fugacity,
+            supersaturation: r.supersaturation,
+            precipitated_fraction: r.precipitated_fraction,
+            asphaltene_liquid_split: r.asphaltene_liquid_split,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_solid_onset`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneSolidOnsetResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneSolidOnsetResult {
+    /// the upper onset, absent when no crossing is found.
+    #[pyo3(get)]
+    pub upper_onset_pressure: Option<PyQty>,
+    /// the lower onset, absent when no crossing is found.
+    #[pyo3(get)]
+    pub lower_onset_pressure: Option<PyQty>,
+    /// whether the maximum pressure is itself supersaturated.
+    #[pyo3(get)]
+    pub unstable_at_maximum_pressure: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneSolidOnsetResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneSolidOnsetResult(upper_onset_pressure={:?}, lower_onset_pressure={:?}, unstable_at_maximum_pressure={:?}, {} warning(s))",
+            self.upper_onset_pressure,
+            self.lower_onset_pressure,
+            self.unstable_at_maximum_pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneSolidOnsetResult> for PyAsphalteneSolidOnsetResult {
+    fn from(r: &azoth_eos::results::AsphalteneSolidOnsetResult) -> Self {
+        Self {
+            upper_onset_pressure: r.upper_onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            lower_onset_pressure: r.lower_onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            unstable_at_maximum_pressure: r.unstable_at_maximum_pressure,
             warnings: transport(&r.warnings),
         }
     }
@@ -9595,6 +9788,204 @@ impl From<&azoth_eos::results::MuznyViscosityResult> for PyMuznyViscosityResult 
         }
     }
 }
+/// Result of `eos.naphthenate_model_fitting`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "NaphthenateModelFittingResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyNaphthenateModelFittingResult {
+    /// the fitted parameters in the order they were requested; empty when the fit was rejected.
+    #[pyo3(get)]
+    pub fitted_parameters: Vec<PyNaphthenateFitParameterRow>,
+    /// the number of observations.
+    #[pyo3(get)]
+    pub observation_count: u32,
+    /// the weighted sum of squared residuals, absent when the fit was rejected.
+    #[pyo3(get)]
+    pub chi_square: Option<f64>,
+    /// the root mean square of the weighted residuals, absent when the fit was rejected.
+    #[pyo3(get)]
+    pub root_mean_square_weighted_residual: Option<f64>,
+    /// the model values of the observations after the fit; empty when the fit was rejected.
+    #[pyo3(get)]
+    pub calculated_values: Vec<f64>,
+    /// whether the fit completed and the model gives a value for every observation.
+    #[pyo3(get)]
+    pub converged: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyNaphthenateModelFittingResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "NaphthenateModelFittingResult(fitted_parameters={:?}, observation_count={:?}, chi_square={:?}, root_mean_square_weighted_residual={:?}, calculated_values={:?}, converged={:?}, {} warning(s))",
+            self.fitted_parameters,
+            self.observation_count,
+            self.chi_square,
+            self.root_mean_square_weighted_residual,
+            self.calculated_values,
+            self.converged,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::NaphthenateModelFittingResult> for PyNaphthenateModelFittingResult {
+    fn from(r: &azoth_eos::results::NaphthenateModelFittingResult) -> Self {
+        Self {
+            fitted_parameters: r
+                .fitted_parameters
+                .iter()
+                .map(PyNaphthenateFitParameterRow::from)
+                .collect(),
+            observation_count: r.observation_count,
+            chi_square: r.chi_square,
+            root_mean_square_weighted_residual: r.root_mean_square_weighted_residual,
+            calculated_values: r.calculated_values.clone(),
+            converged: r.converged,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.naphthenate_precipitation_model`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "NaphthenatePrecipitationModelResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyNaphthenatePrecipitationModelResult {
+    /// the equilibrium water pH.
+    #[pyo3(get)]
+    pub water_ph: f64,
+    /// the water pH without salt precipitation; the given pH on that arm.
+    #[pyo3(get)]
+    pub water_ph_before_precipitation: f64,
+    /// the ionic strength used for the activity coefficients.
+    #[pyo3(get)]
+    pub ionic_strength: PyQty,
+    /// the calcium soap's ion activity product over its solubility product, before precipitation.
+    #[pyo3(get)]
+    pub calcium_soap_saturation_ratio: f64,
+    /// the ARN salt's saturation ratio before precipitation, zero without ARN.
+    #[pyo3(get)]
+    pub arn_saturation_ratio: f64,
+    /// the calcium soap's saturation ratio after precipitation; one where soap precipitated.
+    #[pyo3(get)]
+    pub equilibrium_calcium_soap_saturation_ratio: f64,
+    /// the ARN salt's saturation ratio after precipitation; one where salt precipitated.
+    #[pyo3(get)]
+    pub equilibrium_arn_saturation_ratio: f64,
+    /// the pH above which the calcium soap is supersaturated, absent when the pH-14 metastable state is undersaturated or there is no acid or calcium.
+    #[pyo3(get)]
+    pub calcium_soap_onset_ph: Option<f64>,
+    /// the pH above which the ARN salt is supersaturated, absent without ARN or calcium.
+    #[pyo3(get)]
+    pub arn_onset_ph: Option<f64>,
+    /// the precipitated calcium soap per volume of oil, from the class's soap molar mass.
+    #[pyo3(get)]
+    pub precipitated_calcium_soap_mass: PyQty,
+    /// the precipitated ARN calcium naphthenate per volume of oil.
+    #[pyo3(get)]
+    pub precipitated_arn_naphthenate_mass: PyQty,
+    /// the fraction of the ARN tetraacid that precipitated, zero without ARN.
+    #[pyo3(get)]
+    pub precipitated_arn_fraction: f64,
+    /// the fraction of the monoprotic acid that precipitated as calcium soap.
+    #[pyo3(get)]
+    pub precipitated_acid_fraction: f64,
+    /// the dissolved organic acid in the water, dissociated and undissociated, per volume of water.
+    #[pyo3(get)]
+    pub aqueous_organic_acid_concentration: PyQty,
+    /// the free calcium concentration in the water at equilibrium.
+    #[pyo3(get)]
+    pub free_calcium_concentration: PyQty,
+    /// the class's risk classification: an ARN supersaturation, then a soap supersaturation, then the 0.5-pH band.
+    #[pyo3(get)]
+    pub risk: String,
+    /// the class's description of the risk band.
+    #[pyo3(get)]
+    pub risk_description: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyNaphthenatePrecipitationModelResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "NaphthenatePrecipitationModelResult(water_ph={:?}, water_ph_before_precipitation={:?}, ionic_strength={:?}, calcium_soap_saturation_ratio={:?}, arn_saturation_ratio={:?}, equilibrium_calcium_soap_saturation_ratio={:?}, equilibrium_arn_saturation_ratio={:?}, calcium_soap_onset_ph={:?}, arn_onset_ph={:?}, precipitated_calcium_soap_mass={:?}, precipitated_arn_naphthenate_mass={:?}, precipitated_arn_fraction={:?}, precipitated_acid_fraction={:?}, aqueous_organic_acid_concentration={:?}, free_calcium_concentration={:?}, risk={:?}, risk_description={:?}, {} warning(s))",
+            self.water_ph,
+            self.water_ph_before_precipitation,
+            self.ionic_strength,
+            self.calcium_soap_saturation_ratio,
+            self.arn_saturation_ratio,
+            self.equilibrium_calcium_soap_saturation_ratio,
+            self.equilibrium_arn_saturation_ratio,
+            self.calcium_soap_onset_ph,
+            self.arn_onset_ph,
+            self.precipitated_calcium_soap_mass,
+            self.precipitated_arn_naphthenate_mass,
+            self.precipitated_arn_fraction,
+            self.precipitated_acid_fraction,
+            self.aqueous_organic_acid_concentration,
+            self.free_calcium_concentration,
+            self.risk,
+            self.risk_description,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::NaphthenatePrecipitationModelResult>
+    for PyNaphthenatePrecipitationModelResult
+{
+    fn from(r: &azoth_eos::results::NaphthenatePrecipitationModelResult) -> Self {
+        Self {
+            water_ph: r.water_ph,
+            water_ph_before_precipitation: r.water_ph_before_precipitation,
+            ionic_strength: PyQty {
+                magnitude_si: r.ionic_strength,
+                unit: "mol/m**3".to_string(),
+            },
+            calcium_soap_saturation_ratio: r.calcium_soap_saturation_ratio,
+            arn_saturation_ratio: r.arn_saturation_ratio,
+            equilibrium_calcium_soap_saturation_ratio: r.equilibrium_calcium_soap_saturation_ratio,
+            equilibrium_arn_saturation_ratio: r.equilibrium_arn_saturation_ratio,
+            calcium_soap_onset_ph: r.calcium_soap_onset_ph,
+            arn_onset_ph: r.arn_onset_ph,
+            precipitated_calcium_soap_mass: PyQty {
+                magnitude_si: r.precipitated_calcium_soap_mass,
+                unit: "kg/m**3".to_string(),
+            },
+            precipitated_arn_naphthenate_mass: PyQty {
+                magnitude_si: r.precipitated_arn_naphthenate_mass,
+                unit: "kg/m**3".to_string(),
+            },
+            precipitated_arn_fraction: r.precipitated_arn_fraction,
+            precipitated_acid_fraction: r.precipitated_acid_fraction,
+            aqueous_organic_acid_concentration: PyQty {
+                magnitude_si: r.aqueous_organic_acid_concentration,
+                unit: "kg/m**3".to_string(),
+            },
+            free_calcium_concentration: PyQty {
+                magnitude_si: r.free_calcium_concentration,
+                unit: "kg/m**3".to_string(),
+            },
+            risk: r.risk.as_str().to_string(),
+            risk_description: r.risk_description.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.nitric_sulfuric_acid_vapor_pressure`, transported.
 #[pyclass(
     frozen,
@@ -14159,6 +14550,80 @@ impl From<&azoth_eos::results::SiddiqiLucasDiffusivityResult> for PySiddiqiLucas
                 magnitude_si: r.d.value,
                 unit: "m**2/s".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.silica_dissolution_constant`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SilicaDissolutionConstantResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySilicaDissolutionConstantResult {
+    /// the decimal logarithm of the dissolution constant at 1 atm.
+    #[pyo3(get)]
+    pub log10_dissolution_constant: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySilicaDissolutionConstantResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SilicaDissolutionConstantResult(log10_dissolution_constant={:?}, {} warning(s))",
+            self.log10_dissolution_constant,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SilicaDissolutionConstantResult>
+    for PySilicaDissolutionConstantResult
+{
+    fn from(r: &azoth_eos::results::SilicaDissolutionConstantResult) -> Self {
+        Self {
+            log10_dissolution_constant: r.log10_dissolution_constant,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.silica_scale_saturation`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SilicaScaleSaturationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySilicaScaleSaturationResult {
+    /// the decimal-log saturation index; `-inf` when silica is absent.
+    #[pyo3(get)]
+    pub saturation_index: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySilicaScaleSaturationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SilicaScaleSaturationResult(saturation_index={:?}, {} warning(s))",
+            self.saturation_index,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SilicaScaleSaturationResult> for PySilicaScaleSaturationResult {
+    fn from(r: &azoth_eos::results::SilicaScaleSaturationResult) -> Self {
+        Self {
+            saturation_index: r.saturation_index,
             warnings: transport(&r.warnings),
         }
     }

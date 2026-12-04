@@ -1,0 +1,49 @@
+id = "eos.silica_dissolution_constant"
+name = "Silica dissolution constant at one atmosphere"
+kind = "direct"
+assumptions = [
+    "**the amorphous mineral's analytical expression takes precedence over its tabulated pair**: PHREEQC's `20.42 + 0.003107 T - 1492/T - 7.68 log10 T` is returned, not the `(-2.71, 3.340)` Van't Hoff pair the enum also carries.",
+    "**chalcedony and quartz use the Van't Hoff conversion** from their 25 C log K and dissolution enthalpy in kcal/mol: `logK0 + 4184 dH/(ln 10 * 8.3147) (1/298.15 - 1/T)`.",
+    "**the band is the class's**: 298.15 to 373.15 K inclusive; outside it the class refuses and this id refuses with it. The reference is the 25-100 C screening band at 1 atm.",
+]
+references = [
+    "Parkhurst, D. L.; Appelo, C. A. J. (2013). \"Description and user's guide to PHREEQC (Version 2).\" USGS Water-Resources Investigations Report 99-4259, and the PHREEQC 3.7.3 Pitzer database.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/SilicaScaleSaturation.java` is the port source.",
+    "`validation/neqsim/captures/flow_assurance_solids_probe.tsv` - the five PHREEQC-Pitzer rows over the three minerals and the temperature guard.",
+]
+[source]
+standard = "NeqSim master `SilicaScaleSaturation.log10DissolutionConstantAtOneAtmosphere`"
+edition = "Its `log10DissolutionConstantAtOneAtmosphere`, the amorphous analytical expression and the two Van't Hoff pairs."
+
+[source.neqsim]
+class = "SilicaScaleSaturation"
+members = ["SilicaScaleSaturation.log10DissolutionConstantAtOneAtmosphere"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.mineral]
+type = "enum"
+values = ["amorphous", "chalcedony", "quartz"]
+description = "the silica polymorph: PHREEQC's SiO2(a), chalcedony or quartz.\n"
+[inputs.temperature]
+unit = "K"
+description = "absolute temperature, inside 298.15 to 373.15 K.\n"
+[outputs]
+[outputs.log10_dissolution_constant]
+unit = "dimensionless"
+description = "the decimal logarithm of the dissolution constant at 1 atm.\n"
+[[valid_range]]
+quantity = "temperature"
+min = 298.15
+max = 373.15
+severity = "error"
+rationale = "the class's 25-100 C screening band at 1 atm\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SilicaScaleSaturation.log10DissolutionConstantAtOneAtmosphere"
+
+[implementations]
+python = "azoth.eos.silica_dissolution_constant"
+rust = "azoth_eos::silica_dissolution_constant"

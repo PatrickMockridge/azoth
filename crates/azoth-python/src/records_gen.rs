@@ -22,6 +22,29 @@ pub struct AlarpMeasure {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct AsphalteneComponent {
+    #[pyo3(item)]
+    pub name: String,
+    #[pyo3(item)]
+    pub pseudo_component: bool,
+    #[pyo3(item)]
+    pub moles: f64,
+    #[pyo3(item)]
+    pub molar_mass: Option<f64>,
+    #[pyo3(item)]
+    pub critical_temperature: Option<f64>,
+    #[pyo3(item)]
+    pub critical_pressure: Option<f64>,
+    #[pyo3(item)]
+    pub acentric_factor: Option<f64>,
+    #[pyo3(item)]
+    pub attractive_m: Option<f64>,
+    #[pyo3(item)]
+    pub normal_liquid_density: Option<f64>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct AssayCut {
     #[pyo3(item)]
     pub declared_fraction: f64,
@@ -1112,6 +1135,119 @@ pub struct MultiVesselSample {
     pub time: f64,
     #[pyo3(item)]
     pub mass_flow: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenateAcidObservation {
+    #[pyo3(item)]
+    pub scenario: f64,
+    #[pyo3(item)]
+    pub measured: f64,
+    #[pyo3(item)]
+    pub standard_deviation: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenateFractionObservation {
+    #[pyo3(item)]
+    pub scenario: f64,
+    #[pyo3(item)]
+    pub measured: f64,
+    #[pyo3(item)]
+    pub standard_deviation: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenateMassObservation {
+    #[pyo3(item)]
+    pub scenario: f64,
+    #[pyo3(item)]
+    pub measured: f64,
+    #[pyo3(item)]
+    pub standard_deviation: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenateOnsetObservation {
+    #[pyo3(item)]
+    pub scenario: f64,
+    #[pyo3(item)]
+    pub onset: String,
+    #[pyo3(item)]
+    pub measured: f64,
+    #[pyo3(item)]
+    pub standard_deviation: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenateParameterRow {
+    #[pyo3(item)]
+    pub parameter: String,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenatePhObservation {
+    #[pyo3(item)]
+    pub scenario: f64,
+    #[pyo3(item)]
+    pub measured: f64,
+    #[pyo3(item)]
+    pub standard_deviation: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct NaphthenateScenarioRow {
+    #[pyo3(item)]
+    pub oil_volume: f64,
+    #[pyo3(item)]
+    pub water_volume: f64,
+    #[pyo3(item)]
+    pub oil_density: f64,
+    #[pyo3(item)]
+    pub total_acid_number: f64,
+    #[pyo3(item)]
+    pub acid_molar_mass: f64,
+    #[pyo3(item)]
+    pub arn_concentration: f64,
+    #[pyo3(item)]
+    pub arn_molar_mass: f64,
+    #[pyo3(item)]
+    pub calcium_concentration: f64,
+    #[pyo3(item)]
+    pub sodium_concentration: f64,
+    #[pyo3(item)]
+    pub bicarbonate_concentration: f64,
+    #[pyo3(item)]
+    pub ionic_strength: Option<f64>,
+    #[pyo3(item)]
+    pub temperature: f64,
+    #[pyo3(item)]
+    pub ph_source: String,
+    #[pyo3(item)]
+    pub water_ph: f64,
+    #[pyo3(item)]
+    pub co2_partial_pressure: Option<f64>,
+    #[pyo3(item)]
+    pub pka: f64,
+    #[pyo3(item)]
+    pub log_partition_coefficient: Option<f64>,
+    #[pyo3(item)]
+    pub pksp_calcium_soap: f64,
+    #[pyo3(item)]
+    pub pk_arn: f64,
+    #[pyo3(item)]
+    pub calcium_soap_dissolution_enthalpy: f64,
+    #[pyo3(item)]
+    pub arn_formation_enthalpy: f64,
+    #[pyo3(item)]
+    pub calibrated: bool,
 }
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.

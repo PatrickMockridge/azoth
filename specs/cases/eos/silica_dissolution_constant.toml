@@ -1,0 +1,125 @@
+model = "eos.silica_dissolution_constant"
+
+# The rows are `validation/neqsim/captures/flow_assurance_solids_probe.tsv`'s silica
+# section: each mineral's log K at the five PHREEQC-Pitzer temperatures. The two 298.15 K
+# rows answer the same log K, so the 25 C pair is stated once.
+
+[[cases]]
+id = "amorphous_298_15"
+tolerance = 1e-12
+source = "The capture's `silica[row0,AMORPHOUS,298.15].logK`: PHREEQC's analytical SiO2(a) expression."
+[cases.inputs]
+mineral = "amorphous"
+temperature = 298.15
+[cases.expected]
+log10_dissolution_constant = -2.6614998396192533
+
+[[cases]]
+id = "chalcedony_298_15"
+tolerance = 1e-12
+source = "The capture's `silica[row0,CHALCEDONY,298.15].logK`: the tabulated 25 C value, the Van't Hoff term vanishing."
+[cases.inputs]
+mineral = "chalcedony"
+temperature = 298.15
+[cases.expected]
+log10_dissolution_constant = -3.5500000000000000
+
+[[cases]]
+id = "quartz_298_15"
+tolerance = 1e-12
+source = "The capture's `silica[row0,QUARTZ,298.15].logK`."
+[cases.inputs]
+mineral = "quartz"
+temperature = 298.15
+[cases.expected]
+log10_dissolution_constant = -3.9800000000000000
+
+[[cases]]
+id = "amorphous_328_15"
+tolerance = 1e-12
+source = "The capture's `silica[row2,AMORPHOUS,328.15].logK`."
+[cases.inputs]
+mineral = "amorphous"
+temperature = 328.15
+[cases.expected]
+log10_dissolution_constant = -2.4305752517116055
+
+[[cases]]
+id = "chalcedony_328_15"
+tolerance = 1e-12
+source = "The capture's `silica[row2,CHALCEDONY,328.15].logK`."
+[cases.inputs]
+mineral = "chalcedony"
+temperature = 328.15
+[cases.expected]
+log10_dissolution_constant = -3.2337100198081807
+
+[[cases]]
+id = "quartz_328_15"
+tolerance = 1e-12
+source = "The capture's `silica[row2,QUARTZ,328.15].logK`."
+[cases.inputs]
+mineral = "quartz"
+temperature = 328.15
+[cases.expected]
+log10_dissolution_constant = -3.5786065717480940
+
+[[cases]]
+id = "amorphous_353_15"
+tolerance = 1e-12
+source = "The capture's `silica[row3,AMORPHOUS,353.15].logK`."
+[cases.inputs]
+mineral = "amorphous"
+temperature = 353.15
+[cases.expected]
+log10_dissolution_constant = -2.2759233274058595
+
+[[cases]]
+id = "chalcedony_353_15"
+tolerance = 1e-12
+source = "The capture's `silica[row3,CHALCEDONY,353.15].logK`."
+[cases.inputs]
+mineral = "chalcedony"
+temperature = 353.15
+[cases.expected]
+log10_dissolution_constant = -3.0111845169666340
+
+[[cases]]
+id = "quartz_353_15"
+tolerance = 1e-12
+source = "The capture's `silica[row3,QUARTZ,353.15].logK`."
+[cases.inputs]
+mineral = "quartz"
+temperature = 353.15
+[cases.expected]
+log10_dissolution_constant = -3.2962066221674020
+
+[[cases]]
+id = "amorphous_373_15"
+tolerance = 1e-12
+source = "The capture's `silica[row4,AMORPHOUS,373.15].logK`."
+[cases.inputs]
+mineral = "amorphous"
+temperature = 373.15
+[cases.expected]
+log10_dissolution_constant = -2.1710798824784234
+
+[[cases]]
+id = "chalcedony_373_15"
+tolerance = 1e-12
+source = "The capture's `silica[row4,CHALCEDONY,373.15].logK`."
+[cases.inputs]
+mineral = "chalcedony"
+temperature = 373.15
+[cases.expected]
+log10_dissolution_constant = -2.8546324735364770
+
+[[cases]]
+id = "quartz_373_15"
+tolerance = 1e-12
+source = "The capture's `silica[row4,QUARTZ,373.15].logK`."
+[cases.inputs]
+mineral = "quartz"
+temperature = 373.15
+[cases.expected]
+log10_dissolution_constant = -3.0975314653566737

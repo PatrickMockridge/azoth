@@ -1733,6 +1733,20 @@ class NaceIssueRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class NaphthenateFitParameterRow:
+    """the fitted parameters in the order they were requested; empty when the fit was rejected."""
+
+    #: the parameter's name.
+    parameter: str
+
+    #: its fitted value.
+    value: float
+
+    #: its standard error, absent where the data do not determine it.
+    standard_error: float | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class NonEquilibriumBlowdownPoint:
     """one row per step, in time order."""
 

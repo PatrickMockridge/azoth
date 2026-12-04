@@ -7,6 +7,9 @@
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_solid_calibration.toml
+//!   - specs/models/eos/asphaltene_solid_model.toml
+//!   - specs/models/eos/asphaltene_solid_onset.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/models/eos/bns_characterization.toml
 //!   - specs/models/eos/bns_lbc_viscosity.toml
@@ -80,6 +83,8 @@
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
 //!   - specs/models/eos/multiflash_stability_test.toml
+//!   - specs/models/eos/naphthenate_model_fitting.toml
+//!   - specs/models/eos/naphthenate_precipitation_model.toml
 //!   - specs/models/eos/nrtl_activity_coefficients.toml
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
@@ -123,6 +128,8 @@
 //!   - specs/models/eos/scale_remediation_advisor.toml
 //!   - specs/models/eos/seawater_ph_flash.toml
 //!   - specs/models/eos/seawater_phase.toml
+//!   - specs/models/eos/silica_dissolution_constant.toml
+//!   - specs/models/eos/silica_scale_saturation.toml
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
@@ -1002,6 +1009,2612 @@ pub static ARGON_SOLID_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&ARGON_SOLID_PHASE_ALGORITHM),
     checks: ARGON_SOLID_PHASE_CHECKS,
     cases: ARGON_SOLID_PHASE_CASES,
+};
+
+static ASPHALTENE_SOLID_CALIBRATION_CHECKS: &[SpecCheck] = &[];
+
+static ASPHALTENE_SOLID_CALIBRATION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_anchor",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("solid_enthalpy", 0.0),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("kij_exponent", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("asphaltene_component", "Asphaltene_PC")],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_lower_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("lower_onset_pressure", 8000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0005007114126933261),
+            ("solid_enthalpy", 0.0),
+            ("ln_reference_fugacity", -29.10731540632921),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_second_temperature",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("second_temperature", 393.15),
+            ("second_onset_pressure", 22000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("solid_enthalpy", 186471.21302475184),
+            ("ln_reference_fugacity", -29.10731540632921),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_exponent_fit",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("fit_temperature", 363.15),
+            ("fit_measured_onset_pressure", 27443359.375),
+            ("fit_maximum_pressure", 60000000.0),
+            ("fit_minimum_pressure", 2000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("solid_enthalpy", 0.0),
+            ("kij_exponent", 1.6015181959532285),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "components",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("methane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(30.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("ethane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(7.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("propane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(5.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-butane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(3.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-hexane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(3.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C10_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(15.0),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.14),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(601.5580137503758),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(2313258.960230181),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.593055254908462),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.351567213),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(790.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C20_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(15.000001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.28),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(740.1931149319203),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1524797.7284019373),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.9426265011724371),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.807310242),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(860.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C40_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(12.000001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.56),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(936.3407161134647),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1300680.5419390313),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.346994085594984),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.2808355110000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(930.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("Asphaltene_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(1015.0),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1570000.0),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.5),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.4450000000000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(1150.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "fit_components",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("methane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(38.4),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("ethane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(7.4),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("propane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(5.2),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-butane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(3.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("n-hexane"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(2.8),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C10_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(12.4),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.14),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(601.5580137503758),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(2313258.960230181),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.593055254908462),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.351567213),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(790.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C20_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(12.000001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.28),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(740.1931149319203),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1524797.7284019373),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(0.9426265011724371),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(1.807310242),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(860.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("C40_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(9.600001),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(0.56),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(936.3407161134647),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1300680.5419390313),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.346994085594984),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.2808355110000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(930.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("Asphaltene_PC"),
+                        },
+                        RecordField {
+                            name: "pseudo_component",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "moles",
+                            value: FieldValue::Number(0.24),
+                        },
+                        RecordField {
+                            name: "molar_mass",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "critical_temperature",
+                            value: FieldValue::Number(1015.0),
+                        },
+                        RecordField {
+                            name: "critical_pressure",
+                            value: FieldValue::Number(1570000.0),
+                        },
+                        RecordField {
+                            name: "acentric_factor",
+                            value: FieldValue::Number(1.5),
+                        },
+                        RecordField {
+                            name: "attractive_m",
+                            value: FieldValue::Number(2.4450000000000003),
+                        },
+                        RecordField {
+                            name: "normal_liquid_density",
+                            value: FieldValue::Number(1150.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_SOLID_CALIBRATION_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "golden_section_onset_fit",
+    convergence: "absolute",
+    tolerance: 0.01,
+    max_iterations: 25,
+    bracket: None,
+    initialisation: Some("asphaltene_density_volume"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_solid_calibration`.
+pub static ASPHALTENE_SOLID_CALIBRATION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_solid_calibration",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_SOLID_CALIBRATION_ALGORITHM),
+    checks: ASPHALTENE_SOLID_CALIBRATION_CHECKS,
+    cases: ASPHALTENE_SOLID_CALIBRATION_CASES,
+};
+
+static ASPHALTENE_SOLID_MODEL_CHECKS: &[SpecCheck] = &[];
+
+static ASPHALTENE_SOLID_MODEL_CASES: &[TestCase] = &[
+    TestCase {
+        id: "at_the_anchor",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("pressure", 25000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("ln_asphaltene_fugacity", -29.10731540632921),
+            ("ln_solid_fugacity", -29.10731540632921),
+            ("precipitated_fraction", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_240_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("pressure", 24000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("ln_asphaltene_fugacity", -29.25868903894282),
+            ("ln_solid_fugacity", -29.395308402503847),
+            ("supersaturation", 0.136619363561028),
+            ("precipitated_fraction", 0.133516788482666),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_200_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("pressure", 20000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("ln_asphaltene_fugacity", -29.862326537704757),
+            ("ln_solid_fugacity", -30.5472803872024),
+            ("supersaturation", 0.6849538494976422),
+            ("precipitated_fraction", 0.5088391304016114),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_SOLID_MODEL_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "flash_and_bisection",
+    convergence: "absolute",
+    tolerance: 1e-06,
+    max_iterations: 50,
+    bracket: None,
+    initialisation: Some("calibrated_solid"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_solid_model`.
+pub static ASPHALTENE_SOLID_MODEL_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_solid_model",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_SOLID_MODEL_ALGORITHM),
+    checks: ASPHALTENE_SOLID_MODEL_CHECKS,
+    cases: ASPHALTENE_SOLID_MODEL_CASES,
+};
+
+static ASPHALTENE_SOLID_ONSET_CHECKS: &[SpecCheck] = &[];
+
+static ASPHALTENE_SOLID_ONSET_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_host",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0008695652173913044),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("maximum_pressure", 50000000.0),
+            ("minimum_pressure", 2000000.0),
+            ("pressure_step", 1000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("upper_onset_pressure", 24998046.875)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_lower_onset_envelope",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("solid_molar_volume", 0.0005007114126933261),
+            ("ln_reference_fugacity", -29.10731540632921),
+            ("reference_temperature", 363.15),
+            ("reference_pressure", 25000000.0),
+            ("temperature", 363.15),
+            ("maximum_pressure", 50000000.0),
+            ("minimum_pressure", 2000000.0),
+            ("pressure_step", 500000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("eos", "srk")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("upper_onset_pressure", 24998046.875),
+            ("lower_onset_pressure", 8001953.125),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "components",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(30.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(7.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(5.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(3.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.0),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(601.5580137503758),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2313258.960230181),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.593055254908462),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.351567213),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(790.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(15.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(740.1931149319203),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1524797.7284019373),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.9426265011724371),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(1.807310242),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(860.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C40_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(12.000001),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.56),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(936.3407161134647),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1300680.5419390313),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.346994085594984),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.2808355110000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(930.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("Asphaltene_PC"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1015.0),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1570000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.5),
+                    },
+                    RecordField {
+                        name: "attractive_m",
+                        value: FieldValue::Number(2.4450000000000003),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1150.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_SOLID_ONSET_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "scan_and_bisection",
+    convergence: "absolute",
+    tolerance: 0.05,
+    max_iterations: 60,
+    bracket: None,
+    initialisation: Some("maximum_pressure"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_solid_onset`.
+pub static ASPHALTENE_SOLID_ONSET_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_solid_onset",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_SOLID_ONSET_ALGORITHM),
+    checks: ASPHALTENE_SOLID_ONSET_CHECKS,
+    cases: ASPHALTENE_SOLID_ONSET_CASES,
 };
 
 static BARITE_CELESTITE_SOLID_SOLUTION_CHECKS: &[SpecCheck] = &[
@@ -16752,6 +19365,2090 @@ pub static MULTIFLASH_STABILITY_TEST_SPEC: ModelSpec = ModelSpec {
     cases: MULTIFLASH_STABILITY_TEST_CASES,
 };
 
+static NAPHTHENATE_MODEL_FITTING_CHECKS: &[SpecCheck] = &[];
+
+static NAPHTHENATE_MODEL_FITTING_CASES: &[TestCase] = &[
+    TestCase {
+        id: "recovery",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("observation_count", 10.0)],
+        expected_vectors: &[(
+            "calculated_values",
+            &[
+                3.7050735670627355,
+                4.369902255113763,
+                4.587942559105705,
+                4.657755079792558,
+                0.0210334972518476,
+                0.19252222641515337,
+                1.3888973155959097,
+                3.7030861722861728,
+                4.443960064988918,
+                5.7745769135258085,
+            ],
+        )],
+        expected_strings: &[],
+        records: &[
+            (
+                "scenarios",
+                &[
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(7.5),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(8.5),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "oil_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "water_volume",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "oil_density",
+                            value: FieldValue::Number(850.0),
+                        },
+                        RecordField {
+                            name: "total_acid_number",
+                            value: FieldValue::Number(0.001),
+                        },
+                        RecordField {
+                            name: "acid_molar_mass",
+                            value: FieldValue::Number(0.3),
+                        },
+                        RecordField {
+                            name: "arn_concentration",
+                            value: FieldValue::Number(1e-05),
+                        },
+                        RecordField {
+                            name: "arn_molar_mass",
+                            value: FieldValue::Number(1.23),
+                        },
+                        RecordField {
+                            name: "calcium_concentration",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "sodium_concentration",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "bicarbonate_concentration",
+                            value: FieldValue::Number(0.5),
+                        },
+                        RecordField {
+                            name: "temperature",
+                            value: FieldValue::Number(333.15),
+                        },
+                        RecordField {
+                            name: "ph_source",
+                            value: FieldValue::Name("given"),
+                        },
+                        RecordField {
+                            name: "water_ph",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "pka",
+                            value: FieldValue::Number(4.9),
+                        },
+                        RecordField {
+                            name: "log_partition_coefficient",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "pksp_calcium_soap",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "pk_arn",
+                            value: FieldValue::Number(14.4),
+                        },
+                        RecordField {
+                            name: "calcium_soap_dissolution_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "arn_formation_enthalpy",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "calibrated",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "soap_observations",
+                &[
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(3.7050735670627355),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.369902255113763),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.587942559105705),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.657755079792558),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.05),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "acid_observations",
+                &[
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(0.0210334972518476),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.000420669945036952),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(0.19252222641515337),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.003850444528303067),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(1.3888973155959097),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.027777946311918194),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(3.7030861722861728),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.07406172344572345),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "scenario",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "measured",
+                            value: FieldValue::Number(4.443960064988918),
+                        },
+                        RecordField {
+                            name: "standard_deviation",
+                            value: FieldValue::Number(0.08887920129977836),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "onset_observations",
+                &[&[
+                    RecordField {
+                        name: "scenario",
+                        value: FieldValue::Number(9.0),
+                    },
+                    RecordField {
+                        name: "onset",
+                        value: FieldValue::Name("arn"),
+                    },
+                    RecordField {
+                        name: "measured",
+                        value: FieldValue::Number(5.7745769135258085),
+                    },
+                    RecordField {
+                        name: "standard_deviation",
+                        value: FieldValue::Number(0.05),
+                    },
+                ]],
+            ),
+            (
+                "parameters",
+                &[
+                    &[RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("log_partition_coefficient"),
+                    }],
+                    &[RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pksp_calcium_soap"),
+                    }],
+                    &[RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pk_arn"),
+                    }],
+                ],
+            ),
+        ],
+        expected_records: &[(
+            "fitted_parameters",
+            &[
+                &[
+                    RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("log_partition_coefficient"),
+                    },
+                    RecordField {
+                        name: "value",
+                        value: FieldValue::Number(3.599999999999989),
+                    },
+                    RecordField {
+                        name: "standard_error",
+                        value: FieldValue::Number(0.005574496666655829),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pksp_calcium_soap"),
+                    },
+                    RecordField {
+                        name: "value",
+                        value: FieldValue::Number(9.300000000000045),
+                    },
+                    RecordField {
+                        name: "standard_error",
+                        value: FieldValue::Number(0.037120772595956746),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "parameter",
+                        value: FieldValue::Name("pk_arn"),
+                    },
+                    RecordField {
+                        name: "value",
+                        value: FieldValue::Number(13.600000000000001),
+                    },
+                    RecordField {
+                        name: "standard_error",
+                        value: FieldValue::Number(0.20000000000025717),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "unreached_soap_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("observation_count", 1.0)],
+        expected_vectors: &[("calculated_values", &[8.999999999992397])],
+        expected_strings: &[],
+        records: &[
+            (
+                "scenarios",
+                &[&[
+                    RecordField {
+                        name: "oil_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "water_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "oil_density",
+                        value: FieldValue::Number(850.0),
+                    },
+                    RecordField {
+                        name: "total_acid_number",
+                        value: FieldValue::Number(1e-05),
+                    },
+                    RecordField {
+                        name: "acid_molar_mass",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "arn_concentration",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_molar_mass",
+                        value: FieldValue::Number(1.23),
+                    },
+                    RecordField {
+                        name: "calcium_concentration",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "sodium_concentration",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "bicarbonate_concentration",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(333.15),
+                    },
+                    RecordField {
+                        name: "ph_source",
+                        value: FieldValue::Name("given"),
+                    },
+                    RecordField {
+                        name: "water_ph",
+                        value: FieldValue::Number(6.0),
+                    },
+                    RecordField {
+                        name: "pka",
+                        value: FieldValue::Number(4.9),
+                    },
+                    RecordField {
+                        name: "log_partition_coefficient",
+                        value: FieldValue::Number(4.0),
+                    },
+                    RecordField {
+                        name: "pksp_calcium_soap",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "pk_arn",
+                        value: FieldValue::Number(14.4),
+                    },
+                    RecordField {
+                        name: "calcium_soap_dissolution_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_formation_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "calibrated",
+                        value: FieldValue::Flag(false),
+                    },
+                ]],
+            ),
+            (
+                "onset_observations",
+                &[&[
+                    RecordField {
+                        name: "scenario",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "onset",
+                        value: FieldValue::Name("calcium_soap"),
+                    },
+                    RecordField {
+                        name: "measured",
+                        value: FieldValue::Number(9.0),
+                    },
+                    RecordField {
+                        name: "standard_deviation",
+                        value: FieldValue::Number(0.1),
+                    },
+                ]],
+            ),
+            (
+                "parameters",
+                &[&[RecordField {
+                    name: "parameter",
+                    value: FieldValue::Name("pksp_calcium_soap"),
+                }]],
+            ),
+        ],
+        expected_records: &[(
+            "fitted_parameters",
+            &[&[
+                RecordField {
+                    name: "parameter",
+                    value: FieldValue::Name("pksp_calcium_soap"),
+                },
+                RecordField {
+                    name: "value",
+                    value: FieldValue::Number(10.48482758405613),
+                },
+                RecordField {
+                    name: "standard_error",
+                    value: FieldValue::Number(0.0729724192687162),
+                },
+            ]],
+        )],
+    },
+    TestCase {
+        id: "impossible_arn_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("observation_count", 1.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "scenarios",
+                &[&[
+                    RecordField {
+                        name: "oil_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "water_volume",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "oil_density",
+                        value: FieldValue::Number(850.0),
+                    },
+                    RecordField {
+                        name: "total_acid_number",
+                        value: FieldValue::Number(1e-05),
+                    },
+                    RecordField {
+                        name: "acid_molar_mass",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "arn_concentration",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_molar_mass",
+                        value: FieldValue::Number(1.23),
+                    },
+                    RecordField {
+                        name: "calcium_concentration",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "sodium_concentration",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "bicarbonate_concentration",
+                        value: FieldValue::Number(0.5),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(333.15),
+                    },
+                    RecordField {
+                        name: "ph_source",
+                        value: FieldValue::Name("given"),
+                    },
+                    RecordField {
+                        name: "water_ph",
+                        value: FieldValue::Number(6.0),
+                    },
+                    RecordField {
+                        name: "pka",
+                        value: FieldValue::Number(4.9),
+                    },
+                    RecordField {
+                        name: "log_partition_coefficient",
+                        value: FieldValue::Number(4.0),
+                    },
+                    RecordField {
+                        name: "pksp_calcium_soap",
+                        value: FieldValue::Number(10.0),
+                    },
+                    RecordField {
+                        name: "pk_arn",
+                        value: FieldValue::Number(14.4),
+                    },
+                    RecordField {
+                        name: "calcium_soap_dissolution_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "arn_formation_enthalpy",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "calibrated",
+                        value: FieldValue::Flag(false),
+                    },
+                ]],
+            ),
+            (
+                "onset_observations",
+                &[&[
+                    RecordField {
+                        name: "scenario",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "onset",
+                        value: FieldValue::Name("arn"),
+                    },
+                    RecordField {
+                        name: "measured",
+                        value: FieldValue::Number(6.0),
+                    },
+                    RecordField {
+                        name: "standard_deviation",
+                        value: FieldValue::Number(0.1),
+                    },
+                ]],
+            ),
+            (
+                "parameters",
+                &[&[RecordField {
+                    name: "parameter",
+                    value: FieldValue::Name("pk_arn"),
+                }]],
+            ),
+        ],
+        expected_records: &[],
+    },
+];
+
+static NAPHTHENATE_MODEL_FITTING_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "levenberg_marquardt",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("first_observation_parameters"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.naphthenate_model_fitting`.
+pub static NAPHTHENATE_MODEL_FITTING_SPEC: ModelSpec = ModelSpec {
+    id: "eos.naphthenate_model_fitting",
+    kind: "procedure",
+    algorithm: Some(&NAPHTHENATE_MODEL_FITTING_ALGORITHM),
+    checks: NAPHTHENATE_MODEL_FITTING_CHECKS,
+    cases: NAPHTHENATE_MODEL_FITTING_CASES,
+};
+
+static NAPHTHENATE_PRECIPITATION_MODEL_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "oil_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a volume",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "water_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a volume",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "oil_density",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a density",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "total_acid_number",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an acid content",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "acid_molar_mass",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a molar mass",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "arn_concentration",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an acid content",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "arn_molar_mass",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a molar mass",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature",
+        },
+    },
+];
+
+static NAPHTHENATE_PRECIPITATION_MODEL_CASES: &[TestCase] = &[
+    TestCase {
+        id: "reference_ph_5",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 5.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 5.0),
+            ("water_ph_before_precipitation", 5.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.00024642025500814623),
+            ("arn_saturation_ratio", 0.00012638407258229136),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.00024642025500814623,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.0001263840725822914),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.0012467234687055144),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "reference_ph_6",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 6.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 6.0),
+            ("water_ph_before_precipitation", 6.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.024564880150844504),
+            ("arn_saturation_ratio", 1.2638407258229145),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.024562042013565794,
+            ),
+            ("equilibrium_arn_saturation_ratio", 1.0000000000000004),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.001882639305646861),
+            ("precipitated_arn_fraction", 0.2085781915621775),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.00836473165609166),
+            ("free_calcium_concentration", 0.9998844636219965),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "reference_ph_9",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 9.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 9.0),
+            ("water_ph_before_precipitation", 9.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 3274.7067571830057),
+            ("arn_saturation_ratio", 1263840725822.9138),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.9999999999997834,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.9999634814848374),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 4.73252689461773),
+            ("precipitated_arn_naphthenate_mass", 0.009026060162587142),
+            ("precipitated_arn_fraction", 0.9999999999983953),
+            ("precipitated_acid_fraction", 0.9791460831251122),
+            ("aqueous_organic_acid_concentration", 0.06023883238093164),
+            ("free_calcium_concentration", 0.7021862288178469),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "within_the_low_risk_band",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 5.774576913525808),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 5.774576913525808),
+            ("water_ph_before_precipitation", 5.774576913525808),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.008711258014454005),
+            ("arn_saturation_ratio", 0.15848931924611076),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.008711258014454003,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.15848931924611082),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.005165039223349769),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "low_risk"),
+            (
+                "risk_description",
+                "Close to onset - sensitive to pH increase from CO2 flashing",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "soap_risk_without_arn",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 0.0),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 7.3089361824475905),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 7.3089361824475905),
+            ("water_ph_before_precipitation", 7.3089361824475905),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 9.536491893696011),
+            ("arn_saturation_ratio", 0.0),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                1.0000000000000018,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.0),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("precipitated_calcium_soap_mass", 3.0898850891388436),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.6392882596774694),
+            ("aqueous_organic_acid_concentration", 0.05638368458078218),
+            ("free_calcium_concentration", 0.8059178973163946),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "soap_risk"),
+            (
+                "risk_description",
+                "Calcium carboxylate soap or sludge formation, emulsion stabilisation",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "calcium_limited",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.99),
+            ("water_volume", 0.01),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.005),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 2e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 0.1),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("water_ph", 9.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 9.0),
+            ("water_ph_before_precipitation", 9.0),
+            ("ionic_strength", 442.4571303010022),
+            ("calcium_soap_saturation_ratio", 58611.367869856906),
+            ("arn_saturation_ratio", 24514695701.2157),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.999999999995621,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.9999999999862813),
+            ("calcium_soap_onset_ph", 6.60842821466712),
+            ("arn_onset_ph", 6.402643373310988),
+            ("precipitated_calcium_soap_mass", 0.0009147589982607555),
+            ("precipitated_arn_naphthenate_mass", 0.015522824252314374),
+            ("precipitated_arn_fraction", 0.8598892524908759),
+            ("precipitated_acid_fraction", 3.785219651552847e-05),
+            ("aqueous_organic_acid_concentration", 39.08976246322491),
+            ("free_calcium_concentration", 1.7062828339107842e-06),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_20_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("co2_partial_pressure", 2000000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("ph_source", "co2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 4.550940528811935),
+            ("water_ph_before_precipitation", 4.550940528811935),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 3.116413280359125e-05),
+            ("arn_saturation_ratio", 2.020479559277678e-06),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                3.116413280359125e-05,
+            ),
+            ("equilibrium_arn_saturation_ratio", 2.0204795592776786e-06),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.0007362033207412433),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_0_05_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 1e-05),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("co2_partial_pressure", 5000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("ph_source", "co2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 6.9255313866382755),
+            ("water_ph_before_precipitation", 7.134019968564663),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 4.3600209050342436),
+            ("arn_saturation_ratio", 43428.2390926446),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                1.0000000000000007,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.9999999999979448),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("arn_onset_ph", 5.974576913525808),
+            ("precipitated_calcium_soap_mass", 1.0017744228614793),
+            ("precipitated_arn_naphthenate_mass", 0.009024443409258513),
+            ("precipitated_arn_fraction", 0.9998208793965486),
+            ("precipitated_acid_fraction", 0.20726422145329787),
+            ("aqueous_organic_acid_concentration", 0.05251277387757182),
+            ("free_calcium_concentration", 0.9365226426318649),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "arn_deposit_risk"),
+            ("risk_description", "ARN calcium naphthenate deposition"),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_0_05_bara_acid_free",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.0),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 0.0),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+            ("co2_partial_pressure", 5000.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("ph_source", "co2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 7.153050302346814),
+            ("water_ph_before_precipitation", 7.153050302346814),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.0),
+            ("arn_saturation_ratio", 0.0),
+            ("equilibrium_calcium_soap_saturation_ratio", 0.0),
+            ("equilibrium_arn_saturation_ratio", 0.0),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.0),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "defaults",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("oil_volume", 0.5),
+            ("water_volume", 0.5),
+            ("oil_density", 850.0),
+            ("total_acid_number", 0.001),
+            ("acid_molar_mass", 0.3),
+            ("arn_concentration", 0.0),
+            ("arn_molar_mass", 1.23),
+            ("calcium_concentration", 1.0),
+            ("sodium_concentration", 10.0),
+            ("bicarbonate_concentration", 0.5),
+            ("temperature", 333.15),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("water_ph", 6.0),
+            ("water_ph_before_precipitation", 6.0),
+            ("ionic_strength", 509.8257614702223),
+            ("calcium_soap_saturation_ratio", 0.024564880150844504),
+            ("arn_saturation_ratio", 0.0),
+            (
+                "equilibrium_calcium_soap_saturation_ratio",
+                0.02456488015084451,
+            ),
+            ("equilibrium_arn_saturation_ratio", 0.0),
+            ("calcium_soap_onset_ph", 6.8089361824475905),
+            ("precipitated_calcium_soap_mass", 0.0),
+            ("precipitated_arn_naphthenate_mass", 0.0),
+            ("precipitated_arn_fraction", 0.0),
+            ("precipitated_acid_fraction", 0.0),
+            ("aqueous_organic_acid_concentration", 0.00836473165609166),
+            ("free_calcium_concentration", 1.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[
+            ("risk", "no_risk"),
+            (
+                "risk_description",
+                "No naphthenate or soap formation expected",
+            ),
+        ],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static NAPHTHENATE_PRECIPITATION_MODEL_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "coupled_speciation_bisection",
+    convergence: "absolute",
+    tolerance: 1e-14,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("no_precipitation"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.naphthenate_precipitation_model`.
+pub static NAPHTHENATE_PRECIPITATION_MODEL_SPEC: ModelSpec = ModelSpec {
+    id: "eos.naphthenate_precipitation_model",
+    kind: "procedure",
+    algorithm: Some(&NAPHTHENATE_PRECIPITATION_MODEL_ALGORITHM),
+    checks: NAPHTHENATE_PRECIPITATION_MODEL_CHECKS,
+    cases: NAPHTHENATE_PRECIPITATION_MODEL_CASES,
+};
+
 static NRTL_ACTIVITY_COEFFICIENTS_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
     check: RangeCheck {
@@ -27818,6 +32515,667 @@ pub static SEAWATER_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: SEAWATER_PHASE_CASES,
 };
 
+static SILICA_DISSOLUTION_CONSTANT_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "temperature",
+        min: Some(298.15),
+        min_inclusive: true,
+        max: Some(373.15),
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "the class's 25-100 C screening band at 1 atm",
+    },
+}];
+
+static SILICA_DISSOLUTION_CONSTANT_CASES: &[TestCase] = &[
+    TestCase {
+        id: "amorphous_298_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "amorphous")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -2.6614998396192533)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "chalcedony_298_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "chalcedony")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.55)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "quartz_298_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "quartz")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.98)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "amorphous_328_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 328.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "amorphous")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -2.4305752517116055)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "chalcedony_328_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 328.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "chalcedony")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.2337100198081807)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "quartz_328_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 328.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "quartz")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.578606571748094)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "amorphous_353_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 353.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "amorphous")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -2.2759233274058595)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "chalcedony_353_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 353.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "chalcedony")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.011184516966634)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "quartz_353_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 353.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "quartz")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.296206622167402)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "amorphous_373_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 373.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "amorphous")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -2.1710798824784234)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "chalcedony_373_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 373.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "chalcedony")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -2.854632473536477)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "quartz_373_15",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("temperature", 373.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mineral", "quartz")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("log10_dissolution_constant", -3.0975314653566737)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.silica_dissolution_constant`.
+pub static SILICA_DISSOLUTION_CONSTANT_SPEC: ModelSpec = ModelSpec {
+    id: "eos.silica_dissolution_constant",
+    kind: "direct",
+    algorithm: None,
+    checks: SILICA_DISSOLUTION_CONSTANT_CHECKS,
+    cases: SILICA_DISSOLUTION_CONSTANT_CASES,
+};
+
+static SILICA_SCALE_SATURATION_CHECKS: &[SpecCheck] = &[];
+
+static SILICA_SCALE_SATURATION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "identity",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -3.0),
+            ("log10_water_activity", -0.1),
+            ("log10_dissolution_constant", -3.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.20000000000000018)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "absent_silica",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", f64::NEG_INFINITY),
+            ("log10_water_activity", 0.0),
+            ("log10_dissolution_constant", -3.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", f64::NEG_INFINITY)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row0_amorphous",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.6024645131680124),
+            ("log10_water_activity", -1.9577236205136687e-05),
+            ("log10_dissolution_constant", -2.6614998396192533),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.059074480923650974)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row0_chalcedony",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.6024645131680124),
+            ("log10_water_activity", -1.9577236205136687e-05),
+            ("log10_dissolution_constant", -3.55),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.9475746413043975)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row0_quartz",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.6024645131680124),
+            ("log10_water_activity", -1.9577236205136687e-05),
+            ("log10_dissolution_constant", -3.98),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 1.3775746413043977)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row1_amorphous",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.4808901183401524),
+            ("log10_water_activity", -0.03966418697871293),
+            ("log10_dissolution_constant", -2.6614998396192533),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.25993809523652667)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row1_chalcedony",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.4808901183401524),
+            ("log10_water_activity", -0.03966418697871293),
+            ("log10_dissolution_constant", -3.55),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 1.1484382556172732)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row1_quartz",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.4808901183401524),
+            ("log10_water_activity", -0.03966418697871293),
+            ("log10_dissolution_constant", -3.98),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 1.5784382556172734)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row2_amorphous",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.573382762360055),
+            ("log10_water_activity", -0.011706918067225952),
+            ("log10_dissolution_constant", -2.4305752517116055),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", -0.11939367451399763)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row2_chalcedony",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.573382762360055),
+            ("log10_water_activity", -0.011706918067225952),
+            ("log10_dissolution_constant", -3.2337100198081807),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.6837410935825776)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row2_quartz",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.573382762360055),
+            ("log10_water_activity", -0.011706918067225952),
+            ("log10_dissolution_constant", -3.578606571748094),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 1.0286376455224908)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row3_amorphous",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.559338291169346),
+            ("log10_water_activity", -0.022658115924079264),
+            ("log10_dissolution_constant", -2.2759233274058595),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", -0.23809873191532782)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row3_chalcedony",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.559338291169346),
+            ("log10_water_activity", -0.022658115924079264),
+            ("log10_dissolution_constant", -3.011184516966634),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.49716245764544675)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row3_quartz",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.559338291169346),
+            ("log10_water_activity", -0.022658115924079264),
+            ("log10_dissolution_constant", -3.296206622167402),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.7821845628462145)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row4_amorphous",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.5928886682787713),
+            ("log10_water_activity", -0.007167049761486513),
+            ("log10_dissolution_constant", -2.1710798824784234),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", -0.40747468627737504)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row4_chalcedony",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.5928886682787713),
+            ("log10_water_activity", -0.007167049761486513),
+            ("log10_dissolution_constant", -2.854632473536477),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.27607790478067873)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "row4_quartz",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("log10_silicic_acid_activity", -2.5928886682787713),
+            ("log10_water_activity", -0.007167049761486513),
+            ("log10_dissolution_constant", -3.0975314653566737),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("saturation_index", 0.5189768966008752)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.silica_scale_saturation`.
+pub static SILICA_SCALE_SATURATION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.silica_scale_saturation",
+    kind: "direct",
+    algorithm: None,
+    checks: SILICA_SCALE_SATURATION_CHECKS,
+    cases: SILICA_SCALE_SATURATION_CASES,
+};
+
 static SOREIDE_WHITSON_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -36327,6 +41685,9 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &AMMONIA_PHASE_SPEC,
     &AQUEOUS_VISCOSITY_SPEC,
     &ARGON_SOLID_PHASE_SPEC,
+    &ASPHALTENE_SOLID_CALIBRATION_SPEC,
+    &ASPHALTENE_SOLID_MODEL_SPEC,
+    &ASPHALTENE_SOLID_ONSET_SPEC,
     &BARITE_CELESTITE_SOLID_SOLUTION_SPEC,
     &BNS_CHARACTERIZATION_SPEC,
     &BNS_LBC_VISCOSITY_SPEC,
@@ -36400,6 +41761,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &MOLAR_ENTHALPY_ENTROPY_SPEC,
     &MULTI_MINERAL_SCALE_EQUILIBRIUM_SPEC,
     &MULTIFLASH_STABILITY_TEST_SPEC,
+    &NAPHTHENATE_MODEL_FITTING_SPEC,
+    &NAPHTHENATE_PRECIPITATION_MODEL_SPEC,
     &NRTL_ACTIVITY_COEFFICIENTS_SPEC,
     &PARACHOR_MIXTURE_SURFACE_TENSION_SPEC,
     &PARAHYDROGEN_SOLID_PHASE_SPEC,
@@ -36443,6 +41806,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SCALE_REMEDIATION_ADVISOR_SPEC,
     &SEAWATER_PH_FLASH_SPEC,
     &SEAWATER_PHASE_SPEC,
+    &SILICA_DISSOLUTION_CONSTANT_SPEC,
+    &SILICA_SCALE_SATURATION_SPEC,
     &SOREIDE_WHITSON_PHASE_SPEC,
     &SOUND_SPEED_SPEC,
     &SRK_CPA_PHASE_SPEC,

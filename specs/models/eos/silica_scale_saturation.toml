@@ -1,0 +1,45 @@
+id = "eos.silica_scale_saturation"
+name = "Silica scale saturation index"
+kind = "direct"
+assumptions = [
+    "**NeqSim's `SilicaScaleSaturation.saturationIndex`**: the index is `log10 a(H4SiO4) - 2 log10 a(H2O) - log10 K`, the class's three-term arithmetic, with the water activity weighted by the dissolution stoichiometry's two waters.",
+    "**an absent silica answers `-infinity`**: a `-inf` acid activity, a water with no dissolved silicon, returns `-inf`; a NaN or `+inf` acid activity, a non-finite water activity and a non-finite log K are refused.",
+    "**the log K is the caller's**: this id evaluates the index at a stated log K, and `eos.silica_dissolution_constant` is the class's own PHREEQC 3.7.3 expression at 1 atm.",
+]
+references = [
+    "Parkhurst, D. L.; Appelo, C. A. J. (2013). \"Description of and user's guide to PHREEQC (Version 2).\" USGS Water-Resources Investigations Report 99-4259, and the PHREEQC 3.7.3 Pitzer database's SiO2 phases.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/SilicaScaleSaturation.java` is the port source.",
+    "`validation/neqsim/captures/flow_assurance_solids_probe.tsv` - the five PHREEQC-Pitzer reference rows over the three minerals, the pure identity and every guard.",
+]
+[source]
+standard = "NeqSim master `SilicaScaleSaturation.saturationIndex`"
+edition = "Its `saturationIndex`, with the class's own activity and equilibrium-constant inputs."
+
+[source.neqsim]
+class = "SilicaScaleSaturation"
+members = ["SilicaScaleSaturation.saturationIndex"]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs]
+[inputs.log10_silicic_acid_activity]
+unit = "dimensionless"
+description = "the decimal logarithm of the molality-standard-state H4SiO4 activity, or `-inf` when dissolved silica is absent.\n"
+[inputs.log10_water_activity]
+unit = "dimensionless"
+description = "the decimal logarithm of the solvent water activity.\n"
+[inputs.log10_dissolution_constant]
+unit = "dimensionless"
+description = "the decimal logarithm of the mineral-specific dissolution constant at the same temperature and pressure as the activities.\n"
+[outputs]
+[outputs.saturation_index]
+unit = "dimensionless"
+description = "the decimal-log saturation index; `-inf` when silica is absent.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SilicaScaleSaturation.saturationIndex"
+
+[implementations]
+python = "azoth.eos.silica_scale_saturation"
+rust = "azoth_eos::silica_scale_saturation"

@@ -51,6 +51,10 @@ pub mod antoine_vapor_pressure;
 pub mod aqueous_viscosity;
 pub mod argon_solid;
 pub mod argon_solid_phase;
+pub mod asphaltene_solid;
+pub mod asphaltene_solid_calibration;
+pub mod asphaltene_solid_model;
+pub mod asphaltene_solid_onset;
 pub mod association;
 pub mod barite_celestite_solid_solution;
 pub mod beggs_brill_segment;
@@ -197,6 +201,9 @@ pub mod multiflash_stability_test;
 pub mod multiphase;
 pub mod muzny_mod_viscosity;
 pub mod muzny_viscosity;
+mod naphthenate;
+pub mod naphthenate_model_fitting;
+pub mod naphthenate_precipitation_model;
 pub mod nitric_sulfuric_acid_vapor_pressure;
 pub mod nrtl_activity_coefficients;
 pub mod parachor_mixture_surface_tension;
@@ -270,6 +277,8 @@ pub mod seawater_ph_flash;
 pub mod seawater_phase;
 pub mod seawater_properties;
 pub mod siddiqi_lucas_diffusivity;
+pub mod silica_dissolution_constant;
+pub mod silica_scale_saturation;
 pub mod solid_fugacity;
 pub mod soreide_whitson_2026_aqueous_kij;
 pub mod soreide_whitson_2026_non_aqueous_kij;
@@ -381,6 +390,9 @@ pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
 pub use aqueous_viscosity::aqueous_viscosity;
 pub use argon_solid_phase::argon_solid_phase;
+pub use asphaltene_solid_calibration::asphaltene_solid_calibration;
+pub use asphaltene_solid_model::asphaltene_solid_model;
+pub use asphaltene_solid_onset::asphaltene_solid_onset;
 pub use barite_celestite_solid_solution::barite_celestite_solid_solution;
 pub use bns_characterization::bns_characterization;
 pub use bns_lbc_viscosity::bns_lbc_viscosity;
@@ -501,6 +513,8 @@ pub use mollerup_alpha::mollerup_alpha;
 pub use multiflash_stability_test::multiflash_stability_test;
 pub use muzny_mod_viscosity::muzny_mod_viscosity;
 pub use muzny_viscosity::muzny_viscosity;
+pub use naphthenate_model_fitting::naphthenate_model_fitting;
+pub use naphthenate_precipitation_model::naphthenate_precipitation_model;
 pub use nitric_sulfuric_acid_vapor_pressure::nitric_sulfuric_acid_vapor_pressure;
 pub use nrtl_activity_coefficients::nrtl_activity_coefficients;
 pub use parachor_mixture_surface_tension::parachor_mixture_surface_tension;
@@ -545,7 +559,8 @@ pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
 pub use results::{
     AcidSolubilityInCo2PpmResult, AmineDiffusivityResult, AmineViscosityResult, AmmoniaPhaseResult,
-    AntoineVaporPressureResult, ArgonSolidPhaseResult, BeggsBrillSegmentResult,
+    AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneSolidCalibrationResult,
+    AsphalteneSolidModelResult, AsphalteneSolidOnsetResult, BeggsBrillSegmentResult,
     BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult, BrineMassFractionResult,
     BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BrineSalinityCorrectionResult,
     BubblePressureDerResult, BubblePressureResult, BubbleTemperatureNoDerResult,
@@ -582,7 +597,8 @@ pub use results::{
     LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
     MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
     MercuryHydrocarbonBipResult, MethaneViscosityResult, MolarEnthalpyEntropyResult,
-    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
+    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
+    NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
     NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
@@ -601,6 +617,7 @@ pub use results::{
     ScaleInhibitorPerformanceResult, ScaleKineticsResult, ScaleRemediationAdvisorResult,
     ScenarioChangeRow, ScenarioIndexRow, SchwartzentruberAlphaResult, SeawaterPhFlashResult,
     SeawaterPhaseResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
+    SilicaDissolutionConstantResult, SilicaScaleSaturationResult,
     SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
     SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
     SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult, SrkPenelouxPhaseResult,
@@ -630,6 +647,8 @@ pub use schwartzentruber_alpha::schwartzentruber_alpha;
 pub use seawater_phase::seawater_phase;
 pub use seawater_properties::seawater_properties;
 pub use siddiqi_lucas_diffusivity::{SiddiqiLucasForm, siddiqi_lucas_diffusivity};
+pub use silica_dissolution_constant::silica_dissolution_constant;
+pub use silica_scale_saturation::silica_scale_saturation;
 pub use solid_fugacity::solid_fugacity;
 pub use soreide_whitson_2026_aqueous_kij::soreide_whitson_2026_aqueous_kij;
 pub use soreide_whitson_2026_non_aqueous_kij::soreide_whitson_2026_non_aqueous_kij;

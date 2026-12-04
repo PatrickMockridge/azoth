@@ -1,0 +1,128 @@
+model = "eos.asphaltene_solid_calibration"
+
+# The rows are `validation/neqsim/captures/flow_assurance_solids_probe.tsv`'s asphaltene
+# section. The host fluid is the upstream test's: methane/ethane/propane/n-butane/n-hexane
+# 30/7/5/3/3 mol, C10 15 (M 0.14, density 0.79), C20 15.000001 (0.28, 0.86), C40 12.000001
+# (0.56, 0.93) and Asphaltene 0.3 (M 1.0, 1.15, Tc 1015 K, Pc 15.7 bara, omega 1.5). The
+# card's bara pressures are converted to Pa by 1e5 and g/cm3 densities to kg/m3 by 1e3.
+
+[[cases]]
+id = "the_anchor"
+tolerance = 1.0e-09
+source = "The capture's `asph[host]`: the calibration at 363.15 K and 250 bara, the constructor's M/rho solid volume and the fugacity at the anchor."
+[cases.inputs]
+eos = "srk"
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+solid_molar_volume = 0.00086956521739130440
+solid_enthalpy = 0.0
+ln_reference_fugacity = -29.107315406329210
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+kij_exponent = 1.0
+asphaltene_component = "Asphaltene_PC"
+
+[[cases]]
+id = "the_lower_onset"
+tolerance = 1.0e-09
+source = "The capture's `asph[lower_onset]`: the 80 bara lower onset fits the solid volume to 0.0005007114 m3/mol."
+[cases.inputs]
+eos = "srk"
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+lower_onset_pressure = 8.0e6
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+solid_molar_volume = 0.00050071141269332610
+solid_enthalpy = 0.0
+ln_reference_fugacity = -29.107315406329210
+
+[[cases]]
+id = "the_second_temperature"
+tolerance = 1.0e-09
+source = "The capture's `asph[second_temperature]`: the 393.15 K, 220 bara onset fits the solid enthalpy to 186471.2 J/mol."
+[cases.inputs]
+eos = "srk"
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+second_temperature = 393.15
+second_onset_pressure = 2.2e7
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+solid_molar_volume = 0.00086956521739130440
+solid_enthalpy = 186471.21302475184
+ln_reference_fugacity = -29.107315406329210
+
+[[cases]]
+id = "the_exponent_fit"
+tolerance = 1.0e-06
+source = "The capture's `asph.exponent`: a 0.2-condensate blend's measured 274.43 bara onset fits the interaction exponent to 1.60152."
+[cases.inputs]
+eos = "srk"
+reference_temperature = 363.15
+reference_pressure = 2.5e7
+fit_temperature = 363.15
+fit_measured_onset_pressure = 2.7443359375e7
+fit_maximum_pressure = 6.0e7
+fit_minimum_pressure = 2.0e6
+components = [
+  {name = "methane", pseudo_component = false, moles = 30.0},
+  {name = "ethane", pseudo_component = false, moles = 7.0},
+  {name = "propane", pseudo_component = false, moles = 5.0},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 3.0},
+  {name = "C10_PC", pseudo_component = true, moles = 15.0, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 15.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.3, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+fit_components = [
+  {name = "methane", pseudo_component = false, moles = 38.4},
+  {name = "ethane", pseudo_component = false, moles = 7.4},
+  {name = "propane", pseudo_component = false, moles = 5.2},
+  {name = "n-butane", pseudo_component = false, moles = 3.0},
+  {name = "n-hexane", pseudo_component = false, moles = 2.8},
+  {name = "C10_PC", pseudo_component = true, moles = 12.4, molar_mass = 0.14, critical_temperature = 601.55801375037580, critical_pressure = 2.3132589602301810e6, acentric_factor = 0.59305525490846200, attractive_m = 1.3515672130000000e0, normal_liquid_density = 790.0},
+  {name = "C20_PC", pseudo_component = true, moles = 12.000001, molar_mass = 0.28, critical_temperature = 740.19311493192030, critical_pressure = 1.5247977284019372e6, acentric_factor = 0.94262650117243710, attractive_m = 1.8073102420000000e0, normal_liquid_density = 860.0},
+  {name = "C40_PC", pseudo_component = true, moles = 9.600001, molar_mass = 0.56, critical_temperature = 936.34071611346470, critical_pressure = 1.3006805419390313e6, acentric_factor = 1.3469940855949840, attractive_m = 2.2808355110000003e0, normal_liquid_density = 930.0},
+  {name = "Asphaltene_PC", pseudo_component = true, moles = 0.24, molar_mass = 1.0, critical_temperature = 1015.0, critical_pressure = 1.57e6, acentric_factor = 1.5, attractive_m = 2.4450000000000003e0, normal_liquid_density = 1150.0},
+]
+[cases.expected]
+# The fit re-anchors at every trial exponent, so the reference fugacity here is the
+# anchor at 1.6015, not the exponent-1 value `the_anchor` pins; only the exponent and
+# the solid volume are the capture's to state.
+solid_molar_volume = 0.00086956521739130440
+solid_enthalpy = 0.0
+kij_exponent = 1.6015181959532285

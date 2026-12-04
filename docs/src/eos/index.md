@@ -119,6 +119,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
+| [`eos.asphaltene_solid_calibration`](./asphaltene_solid_calibration.md) | `golden_section_onset_fit` | NeqSim master `AsphalteneSolidModel` |
+| [`eos.asphaltene_solid_model`](./asphaltene_solid_model.md) | `flash_and_bisection` | NeqSim master `AsphalteneSolidModel` |
+| [`eos.asphaltene_solid_onset`](./asphaltene_solid_onset.md) | `scan_and_bisection` | NeqSim master `AsphalteneSolidModel` |
 | [`eos.barite_celestite_solid_solution`](./barite_celestite_solid_solution.md) | `solid_mole_fraction_bisection` | NeqSim master `BariteCelestiteSolidSolution` |
 | [`eos.bns_characterization`](./bns_characterization.md) | `direct composition` | NeqSim master `SystemBnsEos` |
 | [`eos.bns_lbc_viscosity`](./bns_lbc_viscosity.md) | `direct composition` | NeqSim master `BnsLbcViscosityMethod` |
@@ -192,6 +195,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.molar_enthalpy_entropy`](./molar_enthalpy_entropy.md) | `direct composition` | The composition of ideal-gas and residual contributions |
 | [`eos.multi_mineral_scale_equilibrium`](./multi_mineral_scale_equilibrium.md) | `greedy_coordinate_descent` | NeqSim master `MultiMineralScaleEquilibrium` |
 | [`eos.multiflash_stability_test`](./multiflash_stability_test.md) | `multiflash_stability_seeding` | NeqSim master `TPmultiflash.stabilityAnalysis` |
+| [`eos.naphthenate_model_fitting`](./naphthenate_model_fitting.md) | `levenberg_marquardt` | NeqSim master `NaphthenateModelFitting.solve` |
+| [`eos.naphthenate_precipitation_model`](./naphthenate_precipitation_model.md) | `coupled_speciation_bisection` | NeqSim master `NaphthenatePrecipitationModel.run` |
 | [`eos.nrtl_activity_coefficients`](./nrtl_activity_coefficients.md) | `direct composition` | Renon, H.; Prausnitz, J. M. (1968) |
 | [`eos.parachor_mixture_surface_tension`](./parachor_mixture_surface_tension.md) | `direct composition` | NeqSim master `ParachorSurfaceTension` |
 | [`eos.parahydrogen_solid_phase`](./parahydrogen_solid_phase.md) | `bracketed_log_volume_newton` | Sannerhaugen, A. (2026) |
@@ -235,6 +240,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.scale_remediation_advisor`](./scale_remediation_advisor.md) | `direct composition` | NeqSim master `ScaleRemediationAdvisor` |
 | [`eos.seawater_ph_flash`](./seawater_ph_flash.md) | `seawater_ph_bracketed_newton` | IAPWS-IF97 (2007) + IAPWS-08 (2008) |
 | [`eos.seawater_phase`](./seawater_phase.md) | `direct composition` | IAPWS-IF97 (2007) + IAPWS-08 (2008) |
+| [`eos.silica_dissolution_constant`](./silica_dissolution_constant.md) | `direct composition` | NeqSim master `SilicaScaleSaturation.log10DissolutionConstantAtOneAtmosphere` |
+| [`eos.silica_scale_saturation`](./silica_scale_saturation.md) | `direct composition` | NeqSim master `SilicaScaleSaturation.saturationIndex` |
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |

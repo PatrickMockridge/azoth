@@ -1,0 +1,105 @@
+model = "eos.naphthenate_model_fitting"
+
+# The rows are `validation/neqsim/captures/flow_assurance_solids_probe.tsv`'s fitting
+# section. The recovery case is the upstream test's: ten synthetic bottle-test
+# observations generated with pKsp 9.3, log P 3.6 and pK of ARN 13.6, fitted from the
+# starting values 10.0 / 4.0 / 14.4. The measured values are the truth's, which the
+# capture prints as the model values at the recovered parameters (the fit reproduced
+# the truth to 1e-14); the mg/L acid values are converted to kg/m3 by 1e-3.
+
+[[cases]]
+id = "recovery"
+tolerance = 1.0e-08
+source = "The capture's `fit.recovery`: the 10-observation three-parameter recovery, its standard errors and its calculated values."
+[cases.inputs]
+scenarios = [
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 1.0e-5, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 7.5, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 1.0e-5, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 8.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 1.0e-5, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 8.5, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 1.0e-5, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 9.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 0.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 6.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 0.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 7.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 0.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 8.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 0.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 9.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 0.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 10.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-3, acid_molar_mass = 0.3, arn_concentration = 1.0e-5, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 6.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+]
+soap_observations = [
+  {scenario = 0.0, measured = 3.7050735670627355, standard_deviation = 0.05},
+  {scenario = 1.0, measured = 4.3699022551137630, standard_deviation = 0.05},
+  {scenario = 2.0, measured = 4.5879425591057050, standard_deviation = 0.05},
+  {scenario = 3.0, measured = 4.6577550797925580, standard_deviation = 0.05},
+]
+acid_observations = [
+  {scenario = 4.0, measured = 0.021033497251847600, standard_deviation = 4.206699450369520e-4},
+  {scenario = 5.0, measured = 0.19252222641515337, standard_deviation = 3.850444528303067e-3},
+  {scenario = 6.0, measured = 1.3888973155959097, standard_deviation = 0.027777946311918194},
+  {scenario = 7.0, measured = 3.7030861722861728, standard_deviation = 0.07406172344572346},
+  {scenario = 8.0, measured = 4.4439600649889180, standard_deviation = 0.08887920129977836},
+]
+onset_observations = [
+  {scenario = 9.0, onset = "arn", measured = 5.7745769135258085, standard_deviation = 0.05},
+]
+parameters = [
+  {parameter = "log_partition_coefficient"},
+  {parameter = "pksp_calcium_soap"},
+  {parameter = "pk_arn"},
+]
+[cases.expected]
+converged = true
+observation_count = 10
+fitted_parameters = [
+  {parameter = "log_partition_coefficient", value = 3.5999999999999890, standard_error = 0.0055744966666558290},
+  {parameter = "pksp_calcium_soap", value = 9.3000000000000450, standard_error = 0.037120772595956746},
+  {parameter = "pk_arn", value = 13.600000000000001, standard_error = 0.20000000000025717},
+]
+calculated_values = [
+  3.7050735670627355,
+  4.3699022551137630,
+  4.5879425591057050,
+  4.6577550797925580,
+  0.021033497251847600,
+  0.19252222641515337,
+  1.3888973155959097,
+  3.7030861722861728,
+  4.4439600649889180,
+  5.7745769135258085,
+]
+
+[[cases]]
+id = "unreached_soap_onset"
+tolerance = 1.0e-08
+source = "The capture's `fit.unreached`: a soap onset the starting parameters never reach is still fitted, the extrapolation giving the search a slope."
+[cases.inputs]
+scenarios = [
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-5, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 6.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+]
+onset_observations = [
+  {scenario = 0.0, onset = "calcium_soap", measured = 9.0, standard_deviation = 0.1},
+]
+parameters = [{parameter = "pksp_calcium_soap"}]
+[cases.expected]
+converged = true
+observation_count = 1
+fitted_parameters = [
+  {parameter = "pksp_calcium_soap", value = 10.484827584056130, standard_error = 0.0729724192687162},
+]
+calculated_values = [8.9999999999923970]
+
+[[cases]]
+id = "impossible_arn_onset"
+tolerance = 1.0e-08
+source = "The capture's `fit.impossible`: an ARN onset with no ARN has no model value, so the fit is rejected rather than marking the parameters calibrated."
+[cases.inputs]
+scenarios = [
+  {oil_volume = 0.5, water_volume = 0.5, oil_density = 850.0, total_acid_number = 1.0e-5, acid_molar_mass = 0.3, arn_concentration = 0.0, arn_molar_mass = 1.23, calcium_concentration = 1.0, sodium_concentration = 10.0, bicarbonate_concentration = 0.5, temperature = 333.15, ph_source = "given", water_ph = 6.0, pka = 4.9, log_partition_coefficient = 4.0, pksp_calcium_soap = 10.0, pk_arn = 14.4, calcium_soap_dissolution_enthalpy = 0.0, arn_formation_enthalpy = 0.0, calibrated = false},
+]
+onset_observations = [
+  {scenario = 0.0, onset = "arn", measured = 6.0, standard_deviation = 0.1},
+]
+parameters = [{parameter = "pk_arn"}]
+# A rejected fit carries no parameters and no calculated values; the case schema has no
+# empty list, so the crate test asserts the two vectors are empty and this pins the flag.
+[cases.expected]
+converged = false
+observation_count = 1

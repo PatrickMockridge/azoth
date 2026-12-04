@@ -4683,6 +4683,46 @@ impl From<&azoth_thermal::results::NaceIssueRow> for PyNaceIssueRow {
     }
 }
 
+/// the fitted parameters in the order they were requested; empty when the fit was rejected.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "NaphthenateFitParameterRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyNaphthenateFitParameterRow {
+    /// the parameter's name.
+    #[pyo3(get)]
+    pub parameter: String,
+    /// its fitted value.
+    #[pyo3(get)]
+    pub value: f64,
+    /// its standard error, absent where the data do not determine it.
+    #[pyo3(get)]
+    pub standard_error: Option<f64>,
+}
+
+#[pymethods]
+impl PyNaphthenateFitParameterRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "NaphthenateFitParameterRow(parameter={}, value={}, standard_error={:?})",
+            self.parameter, self.value, self.standard_error
+        )
+    }
+}
+
+impl From<&azoth_eos::results::NaphthenateFitParameterRow> for PyNaphthenateFitParameterRow {
+    fn from(row: &azoth_eos::results::NaphthenateFitParameterRow) -> Self {
+        Self {
+            parameter: row.parameter.clone(),
+            value: row.value,
+            standard_error: row.standard_error,
+        }
+    }
+}
+
 /// one row per step, in time order.
 #[pyclass(
     frozen,

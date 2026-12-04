@@ -548,6 +548,14 @@ The specialist physics.
   ported (`eos.solid_fugacity`, `eos.tp_solid_flash`); the solid-check defect is **filed
   upstream as NeqSim `#3913` and closed at the pin**, so this family is an ordinary not-ported
   slice, not a blocked one. The wax family's three models above are `#3914`.
+  **The flow-assurance solids are ported**: `AsphalteneSolidModel`
+  (`eos.asphaltene_solid_calibration`, `eos.asphaltene_solid_model`,
+  `eos.asphaltene_solid_onset`), whose `sizeAsymmetryKij` is what the family row's
+  `AsphalteneOnsetFunction` reads; `NaphthenatePrecipitationModel`
+  (`eos.naphthenate_precipitation_model`) and `NaphthenateModelFitting`
+  (`eos.naphthenate_model_fitting`); and `SilicaScaleSaturation`
+  (`eos.silica_scale_saturation`, `eos.silica_dissolution_constant`). The fitting's
+  `applyTo` and the model's report maps are the caller's.
 - **Hydrogen and cryogenic.** Ported, each with the id that carries it:
   `thermo/util/leachman/` as `eos.hydrogen_phase`, the Leachman equation of state for the two
   spin isomers with both the dilute and the dense root selectable;
@@ -580,11 +588,13 @@ Port on demand, as a caller needs them:
   correlation to an **electrolyte-CPA flash for pH**, and this tree carries the
   electrolyte-CPA phase without the system route that solves an aqueous pH - so the coupled
   analyzer has no route here. **Everything else in `pvtsimulation/flowassurance/` is ported**:
-  the seven scale calculations (Tier 2's salts bullet), `DeWaardMilliamsCorrosion`,
-  `ErosionPredictionCalculator`, `EmulsionViscosityCalculator`, `PipelineCooldownCalculator`,
-  `HydrateRiskMapper` and `SurfCooldownAnalyzer` (Tier 1's flow-assurance bullet). The six
-  asphaltene screens belong to Tier 3's asphaltene bullet and `WaxCurveCalculator` to its
-  wax bullet; neither is here.
+  the flow-assurance solids (Tier 3's asphaltene bullet: `AsphalteneSolidModel`, the
+  naphthenate pair and `SilicaScaleSaturation`), the seven scale calculations (Tier 2's
+  salts bullet), `DeWaardMilliamsCorrosion`, `ErosionPredictionCalculator`,
+  `EmulsionViscosityCalculator`, `PipelineCooldownCalculator`, `HydrateRiskMapper` and
+  `SurfCooldownAnalyzer` (Tier 1's flow-assurance bullet). The six asphaltene screens
+  belong to Tier 3's asphaltene bullet and `WaxCurveCalculator` to its wax bullet; neither
+  is here.
 - **Solids.** Ported, each with the id that carries it: `ComponentSolid`
   (`eos.solid_fugacity`, the tabulated coefficient) and `SolidFlash`
   (`eos.tp_solid_flash`, the fluid flash carrying one pure solid), over the

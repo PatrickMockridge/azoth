@@ -405,6 +405,36 @@ def emit_rust_unported(models: list[dict[str, Any]], namespace: str) -> str:
     return banner + body + "];\n"
 
 
+def python_literal(value: Any) -> str:
+    """A Python literal, with the non-finite floats spelled as constructors.
+
+    `repr` of `float('-inf')` is `-inf`, which is not Python - a TOML case that
+    states an absent quantity would generate a module that fails to import. The
+    finite floats keep `repr`'s exact round-trip.
+    """
+    if isinstance(value, float):
+        if value != value:
+            return 'float("nan")'
+        if value == float("inf"):
+            return 'float("inf")'
+        if value == float("-inf"):
+            return 'float("-inf")'
+        return repr(value)
+    if value is None or isinstance(value, (bool, int, str)):
+        return repr(value)
+    if isinstance(value, list):
+        return "[" + ", ".join(python_literal(item) for item in value) + "]"
+    if isinstance(value, tuple):
+        inner = ", ".join(python_literal(item) for item in value)
+        return "(" + inner + ("," if len(value) == 1 else "") + ")"
+    if isinstance(value, dict):
+        inner = ", ".join(
+            f"{python_literal(key)}: {python_literal(item)}" for key, item in value.items()
+        )
+        return "{" + inner + "}"
+    raise TypeError(f"no Python literal for {type(value).__name__}")
+
+
 def emit_python(models: list[dict[str, Any]]) -> str:
     header = (
         '"""GENERATED FILE - DO NOT EDIT BY HAND.\n\n'
@@ -415,7 +445,7 @@ def emit_python(models: list[dict[str, Any]]) -> str:
         "from typing import Any, Final\n\n"
         "MODELS: Final[tuple[dict[str, Any], ...]] = (\n"
     )
-    entries = "".join(f"    {m!r},\n" for m in models)
+    entries = "".join(f"    {python_literal(m)},\n" for m in models)
     lookups = """
 
 MODEL_BY_ID: Final[dict[str, dict[str, Any]]] = {m["id"]: m for m in MODELS}

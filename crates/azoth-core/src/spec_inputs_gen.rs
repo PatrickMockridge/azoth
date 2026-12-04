@@ -35,6 +35,9 @@
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_solid_calibration.toml
+//!   - specs/models/eos/asphaltene_solid_model.toml
+//!   - specs/models/eos/asphaltene_solid_onset.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
 //!   - specs/models/eos/bns_characterization.toml
@@ -158,6 +161,8 @@
 //!   - specs/models/eos/multiflash_stability_test.toml
 //!   - specs/calcs/eos/muzny_mod_viscosity.toml
 //!   - specs/calcs/eos/muzny_viscosity.toml
+//!   - specs/models/eos/naphthenate_model_fitting.toml
+//!   - specs/models/eos/naphthenate_precipitation_model.toml
 //!   - specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml
 //!   - specs/models/eos/nrtl_activity_coefficients.toml
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
@@ -228,6 +233,8 @@
 //!   - specs/models/eos/seawater_phase.toml
 //!   - specs/calcs/eos/seawater_properties.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
+//!   - specs/models/eos/silica_dissolution_constant.toml
+//!   - specs/models/eos/silica_scale_saturation.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml
@@ -989,6 +996,130 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.aqueous_viscosity", "z", "dimensionless"),
     ("eos.argon_solid_phase", "T", "thermodynamic_temperature"),
     ("eos.argon_solid_phase", "P", "pressure"),
+    (
+        "eos.asphaltene_solid_calibration",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "reference_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "lower_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "second_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "second_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_measured_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_maximum_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_calibration",
+        "fit_minimum_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "solid_molar_volume",
+        "molar_volume",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "ln_reference_fugacity",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "reference_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.asphaltene_solid_model", "pressure", "pressure"),
+    (
+        "eos.asphaltene_solid_model",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "solid_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "solid_molar_volume",
+        "molar_volume",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "ln_reference_fugacity",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "reference_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.asphaltene_solid_onset", "maximum_pressure", "pressure"),
+    ("eos.asphaltene_solid_onset", "minimum_pressure", "pressure"),
+    ("eos.asphaltene_solid_onset", "pressure_step", "pressure"),
+    (
+        "eos.asphaltene_solid_onset",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "solid_enthalpy",
+        "molar_energy",
+    ),
     (
         "eos.barite_celestite_solid_solution",
         "margules",
@@ -2329,6 +2460,111 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.muzny_viscosity", "T", "thermodynamic_temperature"),
     ("eos.muzny_viscosity", "density_leachman", "mass_density"),
     (
+        "eos.naphthenate_model_fitting",
+        "max_iterations",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "oil_volume",
+        "volume",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "water_volume",
+        "volume",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "oil_density",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "total_acid_number",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "acid_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "arn_concentration",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "arn_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "calcium_concentration",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "sodium_concentration",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "bicarbonate_concentration",
+        "mass_density",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "ionic_strength",
+        "amount_concentration",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "water_ph",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "co2_partial_pressure",
+        "pressure",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "pka",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "log_partition_coefficient",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "pksp_calcium_soap",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "pk_arn",
+        "dimensionless",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "calcium_soap_dissolution_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.naphthenate_precipitation_model",
+        "arn_formation_enthalpy",
+        "molar_energy",
+    ),
+    (
         "eos.nitric_sulfuric_acid_vapor_pressure",
         "T",
         "thermodynamic_temperature",
@@ -2903,6 +3139,26 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.siddiqi_lucas_diffusivity", "eta", "dynamic_viscosity"),
+    (
+        "eos.silica_dissolution_constant",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.silica_scale_saturation",
+        "log10_silicic_acid_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.silica_scale_saturation",
+        "log10_water_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.silica_scale_saturation",
+        "log10_dissolution_constant",
+        "dimensionless",
+    ),
     ("eos.solid_fugacity", "heat_of_fusion", "molar_energy"),
     (
         "eos.solid_fugacity",

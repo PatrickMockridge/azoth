@@ -120,7 +120,12 @@ BINDING = REPO_ROOT / "crates" / "azoth-python" / "src"
 #: leftover declared input each, which `pairing` reads as a re-ordered signature - and
 #: `eos.wax_appearance_temperature` and `eos.wax_fraction_curve` are the same
 #: mixture-and-`eos` shape with the feed composition and a grid beside it.
-KNOWN_HAND_WRITTEN = 84
+#:
+#: 84 -> 85 for `eos.naphthenate_model_fitting`: its five observation lists are optional
+#: record lists, which the deriver refuses (a required slice it can build, an absent one it
+#: cannot), so the binding maps each row field by field in `eos.rs`. 85 -> 86 for
+#: `eos.asphaltene_solid_calibration`, whose optional `fit_components` is the same shape.
+KNOWN_HAND_WRITTEN = 86
 
 
 def _tools_module(name: str) -> ModuleType:

@@ -84,6 +84,7 @@ from azoth.core.record_outputs_gen import (
     MultiVesselContributionRow,
     MultiVesselProfileRow,
     NaceIssueRow,
+    NaphthenateFitParameterRow,
     NonEquilibriumBlowdownPoint,
     OpenDrainAssessment,
     OpenDrainResult,
@@ -169,6 +170,7 @@ from azoth.core.result_base import (
     HydrateRiskLevel,
     HydrateStructure,
     MultiflashSeedPath,
+    NaphthenateRisk,
     OpenDrainVerdict,
     OverallVerdict,
     PerformanceVerdict,
@@ -1028,6 +1030,84 @@ class ArgonSolidPhaseResult(_HasWarnings):
 
     #: the Gibbs energy, `h - T s`
     g: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneSolidCalibrationResult(_HasWarnings):
+    """Result of ``eos.asphaltene_solid_calibration``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_solid_calibration"
+
+    #: the calibrated solid molar volume.
+    solid_molar_volume: Q
+
+    #: the effective solid enthalpy, zero without a second temperature.
+    solid_enthalpy: Q
+
+    #: the asphaltene's fugacity at the anchor, `ln(bar)`.
+    ln_reference_fugacity: float
+
+    #: the anchor temperature.
+    reference_temperature: Q
+
+    #: the anchor pressure.
+    reference_pressure: Q
+
+    #: the interaction exponent, fitted where the blend was given.
+    kij_exponent: float
+
+    #: the size-asymmetry parameter of each row; water's is computed but the class does not install it.
+    interaction_parameters: tuple[float, ...]
+
+    #: the asphaltene row's name.
+    asphaltene_component: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneSolidModelResult(_HasWarnings):
+    """Result of ``eos.asphaltene_solid_model``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_solid_model"
+
+    #: the asphaltene's fugacity in the flashed fluid, `ln(bar)`.
+    ln_asphaltene_fugacity: float
+
+    #: the pure solid's fugacity, `ln(bar)`.
+    ln_solid_fugacity: float
+
+    #: `ln(f_L / f_s)`; positive means the asphaltene precipitates.
+    supersaturation: float
+
+    #: the fraction of the asphaltene that precipitates as solid.
+    precipitated_fraction: float
+
+    #: whether a flashed phase is more than half asphaltene by mass.
+    asphaltene_liquid_split: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneSolidOnsetResult(_HasWarnings):
+    """Result of ``eos.asphaltene_solid_onset``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_solid_onset"
+
+    #: the upper onset, absent when no crossing is found.
+    upper_onset_pressure: Q | None
+
+    #: the lower onset, absent when no crossing is found.
+    lower_onset_pressure: Q | None
+
+    #: whether the maximum pressure is itself supersaturated.
+    unstable_at_maximum_pressure: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3860,6 +3940,95 @@ class MuznyViscosityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class NaphthenateModelFittingResult(_HasWarnings):
+    """Result of ``eos.naphthenate_model_fitting``."""
+
+    CALC_ID: ClassVar[str] = "eos.naphthenate_model_fitting"
+
+    #: the fitted parameters in the order they were requested; empty when the fit was rejected.
+    fitted_parameters: tuple[NaphthenateFitParameterRow, ...]
+
+    #: the number of observations.
+    observation_count: int
+
+    #: the weighted sum of squared residuals, absent when the fit was rejected.
+    chi_square: float | None
+
+    #: the root mean square of the weighted residuals, absent when the fit was rejected.
+    root_mean_square_weighted_residual: float | None
+
+    #: the model values of the observations after the fit; empty when the fit was rejected.
+    calculated_values: tuple[float, ...]
+
+    #: whether the fit completed and the model gives a value for every observation.
+    converged: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class NaphthenatePrecipitationModelResult(_HasWarnings):
+    """Result of ``eos.naphthenate_precipitation_model``."""
+
+    CALC_ID: ClassVar[str] = "eos.naphthenate_precipitation_model"
+
+    #: the equilibrium water pH.
+    water_ph: float
+
+    #: the water pH without salt precipitation; the given pH on that arm.
+    water_ph_before_precipitation: float
+
+    #: the ionic strength used for the activity coefficients.
+    ionic_strength: Q
+
+    #: the calcium soap's ion activity product over its solubility product, before precipitation.
+    calcium_soap_saturation_ratio: float
+
+    #: the ARN salt's saturation ratio before precipitation, zero without ARN.
+    arn_saturation_ratio: float
+
+    #: the calcium soap's saturation ratio after precipitation; one where soap precipitated.
+    equilibrium_calcium_soap_saturation_ratio: float
+
+    #: the ARN salt's saturation ratio after precipitation; one where salt precipitated.
+    equilibrium_arn_saturation_ratio: float
+
+    #: the pH above which the calcium soap is supersaturated, absent when the pH-14 metastable state is undersaturated or there is no acid or calcium.
+    calcium_soap_onset_ph: float | None
+
+    #: the pH above which the ARN salt is supersaturated, absent without ARN or calcium.
+    arn_onset_ph: float | None
+
+    #: the precipitated calcium soap per volume of oil, from the class's soap molar mass.
+    precipitated_calcium_soap_mass: Q
+
+    #: the precipitated ARN calcium naphthenate per volume of oil.
+    precipitated_arn_naphthenate_mass: Q
+
+    #: the fraction of the ARN tetraacid that precipitated, zero without ARN.
+    precipitated_arn_fraction: float
+
+    #: the fraction of the monoprotic acid that precipitated as calcium soap.
+    precipitated_acid_fraction: float
+
+    #: the dissolved organic acid in the water, dissociated and undissociated, per volume of water.
+    aqueous_organic_acid_concentration: Q
+
+    #: the free calcium concentration in the water at equilibrium.
+    free_calcium_concentration: Q
+
+    #: the class's risk classification: an ARN supersaturation, then a soap supersaturation, then the 0.5-pH band.
+    risk: NaphthenateRisk
+
+    #: the class's description of the risk band.
+    risk_description: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class NitricSulfuricAcidVaporPressureResult(_HasWarnings):
     """Result of ``eos.nitric_sulfuric_acid_vapor_pressure``."""
 
@@ -5670,6 +5839,32 @@ class SiddiqiLucasDiffusivityResult(_HasWarnings):
 
     #: The binary diffusion coefficient at infinite dilution, the published equation's D.
     d: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SilicaDissolutionConstantResult(_HasWarnings):
+    """Result of ``eos.silica_dissolution_constant``."""
+
+    CALC_ID: ClassVar[str] = "eos.silica_dissolution_constant"
+
+    #: the decimal logarithm of the dissolution constant at 1 atm.
+    log10_dissolution_constant: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SilicaScaleSaturationResult(_HasWarnings):
+    """Result of ``eos.silica_scale_saturation``."""
+
+    CALC_ID: ClassVar[str] = "eos.silica_scale_saturation"
+
+    #: the decimal-log saturation index; `-inf` when silica is absent.
+    saturation_index: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]

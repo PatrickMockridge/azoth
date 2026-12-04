@@ -2154,3 +2154,180 @@ pub fn wax_solid_fugacity(
     .map(|r| crate::transport_gen::PyWaxSolidFugacityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
+
+/// The naphthenate regression: optional record lists are the shape the wrapper
+/// generator leaves to a hand binding, so every row is mapped field by field.
+#[pyfunction]
+#[pyo3(signature = (scenarios, parameters = Vec::new(), soap_observations = None, arn_fraction_observations = None, acid_observations = None, ph_observations = None, onset_observations = None, max_iterations = None))]
+#[pyo3(
+    text_signature = "(scenarios, parameters=(), soap_observations=None, arn_fraction_observations=None, acid_observations=None, ph_observations=None, onset_observations=None, max_iterations=None)"
+)]
+#[allow(clippy::too_many_arguments)]
+pub fn naphthenate_model_fitting(
+    py: Python<'_>,
+    scenarios: Vec<crate::records_gen::NaphthenateScenarioRow>,
+    parameters: Vec<crate::records_gen::NaphthenateParameterRow>,
+    soap_observations: Option<Vec<crate::records_gen::NaphthenateMassObservation>>,
+    arn_fraction_observations: Option<Vec<crate::records_gen::NaphthenateFractionObservation>>,
+    acid_observations: Option<Vec<crate::records_gen::NaphthenateAcidObservation>>,
+    ph_observations: Option<Vec<crate::records_gen::NaphthenatePhObservation>>,
+    onset_observations: Option<Vec<crate::records_gen::NaphthenateOnsetObservation>>,
+    max_iterations: Option<u32>,
+) -> PyResult<crate::transport_gen::PyNaphthenateModelFittingResult> {
+    use azoth_eos::naphthenate_model_fitting as kernel;
+    let scenarios: Vec<kernel::NaphthenateScenarioRow> = scenarios
+        .into_iter()
+        .map(|row| kernel::NaphthenateScenarioRow {
+            oil_volume: row.oil_volume,
+            water_volume: row.water_volume,
+            oil_density: row.oil_density,
+            total_acid_number: row.total_acid_number,
+            acid_molar_mass: row.acid_molar_mass,
+            arn_concentration: row.arn_concentration,
+            arn_molar_mass: row.arn_molar_mass,
+            calcium_concentration: row.calcium_concentration,
+            sodium_concentration: row.sodium_concentration,
+            bicarbonate_concentration: row.bicarbonate_concentration,
+            ionic_strength: row.ionic_strength,
+            temperature: row.temperature,
+            ph_source: row.ph_source,
+            water_ph: row.water_ph,
+            co2_partial_pressure: row.co2_partial_pressure,
+            pka: row.pka,
+            log_partition_coefficient: row.log_partition_coefficient,
+            pksp_calcium_soap: row.pksp_calcium_soap,
+            pk_arn: row.pk_arn,
+            calcium_soap_dissolution_enthalpy: row.calcium_soap_dissolution_enthalpy,
+            arn_formation_enthalpy: row.arn_formation_enthalpy,
+            calibrated: row.calibrated,
+        })
+        .collect();
+    let soap = soap_observations.map(|rows| {
+        rows.into_iter()
+            .map(|row| kernel::NaphthenateMassObservation {
+                scenario: row.scenario,
+                measured: row.measured,
+                standard_deviation: row.standard_deviation,
+            })
+            .collect::<Vec<_>>()
+    });
+    let fraction = arn_fraction_observations.map(|rows| {
+        rows.into_iter()
+            .map(|row| kernel::NaphthenateFractionObservation {
+                scenario: row.scenario,
+                measured: row.measured,
+                standard_deviation: row.standard_deviation,
+            })
+            .collect::<Vec<_>>()
+    });
+    let acid = acid_observations.map(|rows| {
+        rows.into_iter()
+            .map(|row| kernel::NaphthenateAcidObservation {
+                scenario: row.scenario,
+                measured: row.measured,
+                standard_deviation: row.standard_deviation,
+            })
+            .collect::<Vec<_>>()
+    });
+    let ph = ph_observations.map(|rows| {
+        rows.into_iter()
+            .map(|row| kernel::NaphthenatePhObservation {
+                scenario: row.scenario,
+                measured: row.measured,
+                standard_deviation: row.standard_deviation,
+            })
+            .collect::<Vec<_>>()
+    });
+    let onset = onset_observations.map(|rows| {
+        rows.into_iter()
+            .map(|row| kernel::NaphthenateOnsetObservation {
+                scenario: row.scenario,
+                onset: row.onset,
+                measured: row.measured,
+                standard_deviation: row.standard_deviation,
+            })
+            .collect::<Vec<_>>()
+    });
+    let parameters: Vec<kernel::NaphthenateParameterRow> = parameters
+        .into_iter()
+        .map(|row| kernel::NaphthenateParameterRow {
+            parameter: row.parameter,
+        })
+        .collect();
+
+    kernel::naphthenate_model_fitting(
+        &scenarios,
+        soap.as_deref(),
+        fraction.as_deref(),
+        acid.as_deref(),
+        ph.as_deref(),
+        onset.as_deref(),
+        &parameters,
+        max_iterations,
+    )
+    .map(|r| crate::transport_gen::PyNaphthenateModelFittingResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The asphaltene calibration: an optional record list is the shape the wrapper
+/// generator leaves to a hand binding.
+#[pyfunction]
+#[pyo3(signature = (components, eos, reference_temperature, reference_pressure, asphaltene_component = None, kij_exponent = None, lower_onset_pressure = None, second_temperature = None, second_onset_pressure = None, fit_components = None, fit_temperature = None, fit_measured_onset_pressure = None, fit_maximum_pressure = None, fit_minimum_pressure = None))]
+#[pyo3(
+    text_signature = "(components, eos, reference_temperature, reference_pressure, asphaltene_component=None, kij_exponent=None, lower_onset_pressure=None, second_temperature=None, second_onset_pressure=None, fit_components=None, fit_temperature=None, fit_measured_onset_pressure=None, fit_maximum_pressure=None, fit_minimum_pressure=None)"
+)]
+#[allow(clippy::too_many_arguments)]
+pub fn asphaltene_solid_calibration(
+    py: Python<'_>,
+    components: Vec<crate::records_gen::AsphalteneComponent>,
+    eos: &str,
+    reference_temperature: f64,
+    reference_pressure: f64,
+    asphaltene_component: Option<&str>,
+    kij_exponent: Option<f64>,
+    lower_onset_pressure: Option<f64>,
+    second_temperature: Option<f64>,
+    second_onset_pressure: Option<f64>,
+    fit_components: Option<Vec<crate::records_gen::AsphalteneComponent>>,
+    fit_temperature: Option<f64>,
+    fit_measured_onset_pressure: Option<f64>,
+    fit_maximum_pressure: Option<f64>,
+    fit_minimum_pressure: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAsphalteneSolidCalibrationResult> {
+    use azoth_eos::asphaltene_solid::AsphalteneComponent;
+    let convert = |rows: Vec<crate::records_gen::AsphalteneComponent>| {
+        rows.into_iter()
+            .map(|row| AsphalteneComponent {
+                name: row.name,
+                pseudo_component: row.pseudo_component,
+                moles: row.moles,
+                molar_mass: row.molar_mass,
+                critical_temperature: row.critical_temperature,
+                critical_pressure: row.critical_pressure,
+                acentric_factor: row.acentric_factor,
+                attractive_m: row.attractive_m,
+                normal_liquid_density: row.normal_liquid_density,
+            })
+            .collect::<Vec<_>>()
+    };
+    let components = convert(components);
+    let fit_rows = fit_components.map(convert);
+    azoth_eos::asphaltene_solid_calibration::asphaltene_solid_calibration(
+        &components,
+        eos,
+        asphaltene_component,
+        kij_exponent,
+        kelvins(reference_temperature),
+        pascals(reference_pressure),
+        lower_onset_pressure.map(pascals),
+        second_temperature.map(kelvins),
+        second_onset_pressure.map(pascals),
+        fit_rows.as_deref(),
+        fit_temperature.map(kelvins),
+        fit_measured_onset_pressure.map(pascals),
+        fit_maximum_pressure.map(pascals),
+        fit_minimum_pressure.map(pascals),
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneSolidCalibrationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
