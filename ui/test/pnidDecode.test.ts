@@ -108,6 +108,11 @@ const envelope = {
       },
     ],
     marks: [],
+    bubbles: [],
+    valve_bubbles: [],
+    signals: [],
+    trips: [],
+    notes: [],
   },
   issues: [
     { kind: "open_port", item: "CentrifugalPump-1", port: "drain", detail: "open" },

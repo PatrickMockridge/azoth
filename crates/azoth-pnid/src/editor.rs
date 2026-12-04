@@ -62,6 +62,9 @@ pub struct Removed {
     pub relations: Vec<String>,
     pub actuations: Vec<String>,
     pub bubbles: Vec<String>,
+    pub notes: Vec<String>,
+    pub signals: Vec<String>,
+    pub trips: Vec<String>,
 }
 
 /// What one command did, for the UI's toast and the capture comparison.
@@ -83,6 +86,8 @@ pub struct Outcome {
     pub turned: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub ports: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub signal: Option<String>,
 }
 
 /// The answer to every call: the document, the drawing, the issues and the
@@ -273,13 +278,15 @@ impl Editor {
                 tag,
                 rotation,
                 mirrored,
+                actuated,
             } => {
                 let tag = tag.as_deref().unwrap_or("").trim().to_string();
                 if !tag.is_empty() && tags::taken(&self.document, &tag, None).is_some() {
                     return Err(PnidError::DuplicateTag { tag });
                 }
+                let actuated = actuated.unwrap_or(false);
                 let tag = if tag.is_empty() {
-                    tags::next_tag(&self.document, dexpi_class, false)
+                    tags::next_tag(&self.document, dexpi_class, actuated)
                 } else {
                     Some(tag)
                 };
@@ -293,6 +300,16 @@ impl Editor {
                 )?;
                 item.mirrored = mirrored.unwrap_or(false);
                 let id = item.id.clone();
+                let kind = item.kind;
+                let (px, py) = (item.x, item.y);
+                if kind == SymbolKind::Actuator {
+                    if let Some(valve) = self.document.nearest_free_valve(px, py, 20.0) {
+                        self.document.make_control_valve(&valve, Some(&id))?;
+                    }
+                }
+                if actuated && self.document.can_actuate(&id) {
+                    self.document.make_control_valve(&id, None)?;
+                }
                 Ok(Outcome {
                     placed: Some(id),
                     tag,
@@ -302,10 +319,33 @@ impl Editor {
             Command::Move { item, x, y } => {
                 let (x, y) = on_sheet(&self.document, snap(*x), snap(*y));
                 let mut moved = Vec::new();
-                if let Some(found) = self.document.items.iter_mut().find(|i| i.id == *item) {
-                    found.x = x;
-                    found.y = y;
-                    moved.push(found.id.clone());
+                let shift = self
+                    .document
+                    .items
+                    .iter_mut()
+                    .find(|i| i.id == *item)
+                    .map(|found| {
+                        let shift = (x - found.x, y - found.y);
+                        found.x = x;
+                        found.y = y;
+                        moved.push(found.id.clone());
+                        (found.id.clone(), shift)
+                    });
+                if let Some((id, (dx, dy))) = shift {
+                    let actuations = self.document.actuations.clone();
+                    for actuation in actuations {
+                        if actuation.valve == id {
+                            if let Some(actuator) = self
+                                .document
+                                .items
+                                .iter_mut()
+                                .find(|i| i.id == actuation.actuator)
+                            {
+                                actuator.x += dx;
+                                actuator.y += dy;
+                            }
+                        }
+                    }
                 }
                 Ok(Outcome {
                     moved,
@@ -322,6 +362,21 @@ impl Editor {
                         moved.push(item.id.clone());
                     }
                 }
+                let chosen: BTreeSet<&str> = moved.iter().map(String::as_str).collect();
+                let actuations = self.document.actuations.clone();
+                for actuation in actuations {
+                    if chosen.contains(actuation.valve.as_str()) {
+                        if let Some(actuator) = self
+                            .document
+                            .items
+                            .iter_mut()
+                            .find(|i| i.id == actuation.actuator)
+                        {
+                            actuator.x += dx;
+                            actuator.y += dy;
+                        }
+                    }
+                }
                 Ok(Outcome {
                     moved,
                     ..Outcome::default()
@@ -329,18 +384,42 @@ impl Editor {
             }
             Command::Rotate { item, by } => {
                 let by = by.unwrap_or(90.0);
-                let found = self
-                    .document
-                    .items
-                    .iter_mut()
-                    .find(|i| i.id == *item)
-                    .ok_or_else(|| PnidError::NoSuchItem { id: item.clone() })?;
-                if found.kind == SymbolKind::Annotation {
-                    return Err(PnidError::NotRotatable { id: item.clone() });
+                let turned = {
+                    let found = self
+                        .document
+                        .items
+                        .iter_mut()
+                        .find(|i| i.id == *item)
+                        .ok_or_else(|| PnidError::NoSuchItem { id: item.clone() })?;
+                    if found.kind == SymbolKind::Annotation {
+                        return Err(PnidError::NotRotatable { id: item.clone() });
+                    }
+                    found.rotation = (found.rotation + by).rem_euclid(360.0);
+                    (found.id.clone(), found.x, found.y)
+                };
+                let (id, centre_x, centre_y) = turned;
+                let actuations = self.document.actuations.clone();
+                for actuation in actuations {
+                    if actuation.valve == id {
+                        if let Some(actuator) = self
+                            .document
+                            .items
+                            .iter_mut()
+                            .find(|i| i.id == actuation.actuator)
+                        {
+                            let (ox, oy) = crate::symbol::rotate_point(
+                                actuator.x - centre_x,
+                                actuator.y - centre_y,
+                                by,
+                            );
+                            actuator.x = (centre_x + ox * 1000.0).round() / 1000.0;
+                            actuator.y = (centre_y + oy * 1000.0).round() / 1000.0;
+                            actuator.rotation = (actuator.rotation + by).rem_euclid(360.0);
+                        }
+                    }
                 }
-                found.rotation = (found.rotation + by).rem_euclid(360.0);
                 Ok(Outcome {
-                    turned: vec![found.id.clone()],
+                    turned: vec![id],
                     ..Outcome::default()
                 })
             }
@@ -421,6 +500,7 @@ impl Editor {
                 dexpi_class,
                 item,
                 tag,
+                actuated,
             } => {
                 let tag = tag.as_deref().unwrap_or("").trim().to_string();
                 if !tag.is_empty() && tags::taken(&self.document, &tag, None).is_some() {
@@ -439,8 +519,9 @@ impl Editor {
                         });
                     }
                 };
+                let actuated = actuated.unwrap_or(false);
                 let tag = if tag.is_empty() && item.is_none() {
-                    tags::next_tag(&self.document, &class, false)
+                    tags::next_tag(&self.document, &class, actuated)
                 } else if tag.is_empty() {
                     None
                 } else {
@@ -454,6 +535,9 @@ impl Editor {
                     tag.as_deref(),
                     item.as_deref(),
                 )?;
+                if actuated && self.document.can_actuate(&placed) {
+                    self.document.make_control_valve(&placed, None)?;
+                }
                 Ok(Outcome {
                     placed: Some(placed),
                     tag,
@@ -590,23 +674,466 @@ impl Editor {
                     ..Outcome::default()
                 })
             }
+            Command::AddBubble {
+                tag,
+                first,
+                succ,
+                x,
+                y,
+                attached_to,
+                attached_port,
+                modifier,
+                signal_to,
+                loop_id,
+                panel,
+                kind,
+            } => {
+                let location = if panel.unwrap_or(false) {
+                    Some(crate::model::CENTRAL)
+                } else {
+                    None
+                };
+                let id = self.document.add_bubble(
+                    tag,
+                    first,
+                    succ,
+                    *x,
+                    *y,
+                    attached_to.as_deref(),
+                    signal_to.as_deref(),
+                    loop_id.as_deref(),
+                    location,
+                    attached_port.as_deref(),
+                    modifier.as_deref(),
+                    kind.as_deref(),
+                )?;
+                Ok(Outcome {
+                    placed: Some(id),
+                    ..Outcome::default()
+                })
+            }
+            Command::UpdateBubble { bubble, set } => {
+                self.document.update_bubble(bubble, set)?;
+                Ok(Outcome::default())
+            }
+            Command::AddSignal { source, target } => {
+                let signal = self.document.add_signal(source, target)?;
+                Ok(Outcome {
+                    signal,
+                    ..Outcome::default()
+                })
+            }
+            Command::AddTrip { text, x, y, from } => {
+                let id = self.document.add_trip(text, *x, *y)?;
+                if let Some(source) = from {
+                    self.document.add_signal(source, &id)?;
+                }
+                Ok(Outcome {
+                    placed: Some(id),
+                    ..Outcome::default()
+                })
+            }
+            Command::UpdateTrip { trip, text, x, y } => {
+                self.document.update_trip(trip, text.as_deref(), *x, *y)?;
+                Ok(Outcome::default())
+            }
+            Command::AddNote {
+                text,
+                x,
+                y,
+                number,
+                size,
+            } => {
+                let id =
+                    self.document
+                        .add_note(text, *x, *y, number.as_deref(), size.unwrap_or(3.0))?;
+                Ok(Outcome {
+                    placed: Some(id),
+                    ..Outcome::default()
+                })
+            }
+            Command::UpdateNote { note, set } => {
+                self.document.update_note(note, set)?;
+                Ok(Outcome::default())
+            }
+            Command::Actuate { valve, actuator } => {
+                let id = self
+                    .document
+                    .make_control_valve(valve, actuator.as_deref())?;
+                Ok(Outcome {
+                    placed: Some(id),
+                    ..Outcome::default()
+                })
+            }
+            Command::Wire {
+                bubble,
+                kind,
+                pipe,
+                item,
+                port,
+                x,
+                y,
+                target,
+            } => {
+                self.wire(
+                    bubble,
+                    kind,
+                    pipe.as_deref(),
+                    item.as_deref(),
+                    port.as_deref(),
+                    *x,
+                    *y,
+                    target.as_deref(),
+                )?;
+                Ok(Outcome::default())
+            }
+            Command::AddNozzleAt {
+                item,
+                x,
+                y,
+                nozzle_class,
+            } => {
+                let port = self.add_nozzle_at(item, *x, *y, nozzle_class.as_deref())?;
+                Ok(Outcome {
+                    ports: vec![port],
+                    ..Outcome::default()
+                })
+            }
+            Command::SetOffPage {
+                item,
+                number,
+                ref_drawing,
+                ref_connector,
+                ref_item,
+                linked_persistent,
+            } => {
+                let found = self
+                    .document
+                    .items
+                    .iter_mut()
+                    .find(|found| found.id == *item)
+                    .ok_or_else(|| PnidError::NoSuchItem { id: item.clone() })?;
+                if !found.dexpi_class.contains("OffPageConnector") {
+                    return Err(PnidError::NotAnOffPageConnector { id: item.clone() });
+                }
+                found.off_page = Some(crate::model::OffPageRef {
+                    number: number.clone(),
+                    ref_drawing: ref_drawing.clone(),
+                    ref_connector: ref_connector.clone(),
+                    ref_item: ref_item.clone(),
+                    linked_persistent: linked_persistent.clone(),
+                });
+                Ok(Outcome::default())
+            }
         }
+    }
+
+    fn add_nozzle_at(
+        &mut self,
+        id: &str,
+        x: f64,
+        y: f64,
+        nozzle_class: Option<&str>,
+    ) -> Result<String, PnidError> {
+        let item = self
+            .document
+            .get(id)
+            .ok_or_else(|| PnidError::NoSuchItem { id: id.to_string() })?;
+        if item.kind != SymbolKind::Equipment {
+            return Err(PnidError::NotEquipment { id: id.to_string() });
+        }
+        let spec = crate::symbol::get(&item.dexpi_class)
+            .ok_or_else(|| PnidError::NotEquipment { id: id.to_string() })?;
+        let (mut lx, ly) = crate::symbol::rotate_point(x - item.x, y - item.y, -item.rotation);
+        if item.mirrored {
+            lx = -lx;
+        }
+        let bbox = spec.bbox();
+        let grid = |value: f64, lo: f64, hi: f64| ((value / 2.5).round() * 2.5).clamp(lo, hi);
+        let edges = [
+            ("west", (lx - bbox.min_x).abs()),
+            ("east", (lx - bbox.max_x).abs()),
+            ("south", (ly - bbox.min_y).abs()),
+            ("north", (ly - bbox.max_y).abs()),
+        ];
+        let side_name = edges
+            .iter()
+            .min_by(|left, right| {
+                left.1
+                    .partial_cmp(&right.1)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            })
+            .map(|(side, _)| *side)
+            .expect("four edges");
+        let (side, dx, dy) = match side_name {
+            "west" => (Side::West, bbox.min_x, grid(ly, bbox.min_y, bbox.max_y)),
+            "east" => (Side::East, bbox.max_x, grid(ly, bbox.min_y, bbox.max_y)),
+            "south" => (Side::South, grid(lx, bbox.min_x, bbox.max_x), bbox.min_y),
+            _ => (Side::North, grid(lx, bbox.min_x, bbox.max_x), bbox.max_y),
+        };
+        if item
+            .ports
+            .iter()
+            .any(|port| (port.dx - dx).abs() < 1.0 && (port.dy - dy).abs() < 1.0)
+        {
+            return Err(PnidError::PortExists {
+                item: id.to_string(),
+                port: String::new(),
+            });
+        }
+        let names: BTreeSet<String> = item
+            .ports
+            .iter()
+            .flat_map(|port| {
+                let mut names = vec![port.name.clone()];
+                if let Some(sub_tag) = &port.sub_tag {
+                    names.push(sub_tag.clone());
+                }
+                names
+            })
+            .collect();
+        let mut number = 1;
+        while names.contains(&format!("N{number}")) || names.contains(&format!("n{number}")) {
+            number += 1;
+        }
+        let name = format!("n{number}");
+        self.add_nozzle(id, &name, side, dx, dy, nozzle_class)?;
+        if let Some(found) = self
+            .document
+            .items
+            .iter_mut()
+            .find(|item| item.id == id)
+            .and_then(|item| item.ports.iter_mut().find(|port| port.name == name))
+        {
+            found.sub_tag = Some(format!("N{number}"));
+        }
+        Ok(name)
+    }
+
+    fn wire(
+        &mut self,
+        bubble: &str,
+        kind: &str,
+        pipe: Option<&str>,
+        item: Option<&str>,
+        port: Option<&str>,
+        x: Option<f64>,
+        y: Option<f64>,
+        target: Option<&str>,
+    ) -> Result<(), PnidError> {
+        let found = self
+            .document
+            .bubble(bubble)
+            .ok_or_else(|| PnidError::NoSuchBubble {
+                id: bubble.to_string(),
+            })?;
+        let (interlock, signal_to) = (found.interlock(), found.signal_to.clone());
+        match kind {
+            "measure" if pipe.is_some() => {
+                let pipe_id = pipe.expect("just matched").to_string();
+                if !self.document.pipes.iter().any(|pipe| pipe.id == pipe_id) {
+                    return Err(PnidError::NoSuchPipe { id: pipe_id });
+                }
+                self.document.update_bubble(
+                    bubble,
+                    &crate::model::BubbleUpdate {
+                        attached_to: Some(pipe_id.clone()),
+                        ..crate::model::BubbleUpdate::default()
+                    },
+                )?;
+                if let Some(x) = x {
+                    if let Some(y) = y {
+                        let pipe = self
+                            .document
+                            .pipes
+                            .iter()
+                            .find(|pipe| pipe.id == pipe_id)
+                            .expect("just checked");
+                        let tap = self.document.point_on(pipe, x, y);
+                        if let Some(index) = self
+                            .document
+                            .bubbles
+                            .iter()
+                            .position(|found| found.id == bubble)
+                        {
+                            self.document.bubbles[index].tap = Some([tap.0, tap.1]);
+                        }
+                    }
+                }
+            }
+            "measure" => {
+                let item_id = item.unwrap_or("").to_string();
+                let item = self
+                    .document
+                    .get(&item_id)
+                    .ok_or_else(|| PnidError::NoSuchItem {
+                        id: item_id.clone(),
+                    })?;
+                let port = if item.kind == SymbolKind::Equipment {
+                    port.map(str::to_string)
+                } else {
+                    None
+                };
+                if let Some(port) = &port {
+                    if item.port(port).is_none() {
+                        return Err(PnidError::NoSuchPort {
+                            item: item_id,
+                            port: port.clone(),
+                        });
+                    }
+                }
+                self.document.update_bubble(
+                    bubble,
+                    &crate::model::BubbleUpdate {
+                        attached_to: Some(item_id),
+                        attached_port: Some(port.unwrap_or_default()),
+                        ..crate::model::BubbleUpdate::default()
+                    },
+                )?;
+            }
+            "signal" => {
+                let item_id = item.unwrap_or("").to_string();
+                if self.document.get(&item_id).is_none() {
+                    return Err(PnidError::NoSuchItem { id: item_id });
+                }
+                let valve = self
+                    .document
+                    .actuations
+                    .iter()
+                    .find(|actuation| actuation.actuator == item_id)
+                    .map_or_else(|| item_id.clone(), |actuation| actuation.valve.clone());
+                if self.document.actuator_of(&valve).is_none() && !self.document.can_actuate(&valve)
+                {
+                    return Err(PnidError::NotOperableValve { id: valve });
+                }
+                if interlock && signal_to.is_some() && signal_to.as_deref() != Some(&valve) {
+                    self.document.add_signal(bubble, &valve)?;
+                } else {
+                    if self.document.actuator_of(&valve).is_none() {
+                        self.document.make_control_valve(&valve, None)?;
+                    }
+                    self.document.update_bubble(
+                        bubble,
+                        &crate::model::BubbleUpdate {
+                            signal_to: Some(valve),
+                            ..crate::model::BubbleUpdate::default()
+                        },
+                    )?;
+                }
+            }
+            "link" => {
+                let other = target.unwrap_or("").to_string();
+                let incoming = self.document.items.iter().any(|item| {
+                    item.id == other && item.dexpi_class == "FlowInSignalOffPageConnector"
+                });
+                if incoming {
+                    self.document.add_signal(&other, bubble)?;
+                } else {
+                    self.document.add_signal(bubble, &other)?;
+                }
+            }
+            _ => {
+                return Err(PnidError::SignalTargetUnsupported);
+            }
+        }
+        Ok(())
     }
 
     fn remove_item(&mut self, id: &str) -> Removed {
         let mut removed = Removed::default();
-        if self.document.items.iter().any(|item| item.id == id) {
-            removed.items.push(id.to_string());
-            self.document.items.retain(|item| item.id != id);
+        if let Some(pipe) = self.document.pipes.iter().find(|pipe| pipe.id == id) {
+            let pipe_id = pipe.id.clone();
+            for bubble in &mut self.document.bubbles {
+                if bubble.attached_to.as_deref() == Some(pipe_id.as_str()) {
+                    bubble.attached_to = None;
+                    bubble.tap = None;
+                }
+            }
+            self.document.pipes.retain(|pipe| pipe.id != pipe_id);
+            removed.pipes.push(pipe_id);
+            return removed;
         }
-        for pipe in &self.document.pipes {
-            if pipe.from_item == id || pipe.to_item == id {
-                removed.pipes.push(pipe.id.clone());
+        if self.document.bubbles.iter().any(|bubble| bubble.id == id) {
+            self.document.bubbles.retain(|bubble| bubble.id != id);
+            removed.bubbles.push(id.to_string());
+            self.document.signals.retain(|signal| {
+                if signal.source == id || signal.target == id {
+                    removed.signals.push(signal.id.clone());
+                    false
+                } else {
+                    true
+                }
+            });
+            return removed;
+        }
+        if self.document.notes.iter().any(|note| note.id == id) {
+            self.document.notes.retain(|note| note.id != id);
+            removed.notes.push(id.to_string());
+            return removed;
+        }
+        if self.document.signals.iter().any(|signal| signal.id == id) {
+            self.document.signals.retain(|signal| signal.id != id);
+            removed.signals.push(id.to_string());
+            return removed;
+        }
+        if let Some(owner) = id.strip_prefix("drive:") {
+            if let Some(bubble) = self
+                .document
+                .bubbles
+                .iter_mut()
+                .find(|bubble| bubble.id == owner)
+            {
+                bubble.signal_to = None;
+                removed.signals.push(id.to_string());
+            }
+            return removed;
+        }
+        if self.document.trips.iter().any(|trip| trip.id == id) {
+            self.document.trips.retain(|trip| trip.id != id);
+            removed.trips.push(id.to_string());
+            self.document
+                .signals
+                .retain(|signal| signal.source != id && signal.target != id);
+            return removed;
+        }
+        if !self.document.items.iter().any(|item| item.id == id) {
+            return removed;
+        }
+
+        let actuators: Vec<String> = self
+            .document
+            .actuations
+            .iter()
+            .filter(|actuation| actuation.valve == id && actuation.actuator != id)
+            .map(|actuation| actuation.actuator.clone())
+            .collect();
+        for actuator in actuators {
+            merge_removed(&mut removed, self.remove_item(&actuator));
+        }
+
+        let pipes: Vec<String> = self
+            .document
+            .pipes
+            .iter()
+            .filter(|pipe| pipe.from_item == id || pipe.to_item == id)
+            .map(|pipe| pipe.id.clone())
+            .collect();
+        for pipe_id in &pipes {
+            if let Some(index) = self
+                .document
+                .bubbles
+                .iter()
+                .position(|bubble| bubble.attached_to.as_deref() == Some(pipe_id.as_str()))
+            {
+                self.document.bubbles[index].attached_to = None;
+                self.document.bubbles[index].tap = None;
             }
         }
         self.document
             .pipes
             .retain(|pipe| pipe.from_item != id && pipe.to_item != id);
+        removed.pipes.extend(pipes);
+
         for relation in &self.document.relations {
             if relation.owner == id || relation.target == id {
                 removed.relations.push(format!(
@@ -628,6 +1155,29 @@ impl Editor {
         self.document
             .actuations
             .retain(|actuation| actuation.actuator != id && actuation.valve != id);
+        for bubble in &mut self.document.bubbles {
+            if bubble.attached_to.as_deref() == Some(id) {
+                bubble.attached_to = None;
+                bubble.attached_port = None;
+                bubble.tap = None;
+            }
+            if bubble.signal_to.as_deref() == Some(id) {
+                bubble.signal_to = None;
+            }
+        }
+        self.document.signals.retain(|signal| {
+            if signal.source == id || signal.target == id {
+                removed.signals.push(signal.id.clone());
+                false
+            } else {
+                true
+            }
+        });
+        for note in &mut self.document.notes {
+            note.about.retain(|target| target != id);
+        }
+        self.document.items.retain(|item| item.id != id);
+        removed.items.push(id.to_string());
         removed
     }
 
@@ -704,6 +1254,7 @@ impl Editor {
                 });
             }
         }
+        let mut retag = None;
         let found = self
             .document
             .items
@@ -720,7 +1271,8 @@ impl Editor {
             };
             if new != old {
                 found.attrs.remove("TagNote");
-                found.tag = new;
+                found.tag = new.clone();
+                retag = Some((old, new));
             }
             found.attrs.insert("Ident".to_string(), tag.to_string());
         }
@@ -728,6 +1280,10 @@ impl Editor {
             for (key, value) in attrs {
                 found.attrs.insert(key.clone(), value.clone());
             }
+        }
+        if let Some((old, new)) = retag {
+            self.document
+                .retag_actuator(id, old.as_deref(), new.as_deref());
         }
         Ok(())
     }
@@ -774,6 +1330,28 @@ impl Editor {
                 self.update_item(&change.id, tag, Some(&attrs))
             }
             "pipe" => self.update_pipe(&change.id, &change.set),
+            "bubble" => {
+                let set = &change.set;
+                let update = crate::model::BubbleUpdate {
+                    attached_to: set.get("attached_to").cloned(),
+                    signal_to: set.get("signal_to").cloned(),
+                    attached_port: set.get("attached_port").cloned(),
+                    kind: set.get("kind").cloned(),
+                    voting: set.get("voting").cloned(),
+                    sil: set.get("sil").cloned(),
+                    tag: set.get("tag").cloned(),
+                    first: set.get("first").cloned(),
+                    succ: set.get("succ").cloned(),
+                    loop_id: set.get("loop").cloned(),
+                    sensor_tag: set.get("sensor_tag").cloned(),
+                    actuator_tag: set.get("actuator_tag").cloned(),
+                    modifier: set.get("modifier").cloned(),
+                    location: set.get("location").cloned(),
+                    x: set.get("x").and_then(|value| value.parse().ok()),
+                    y: set.get("y").and_then(|value| value.parse().ok()),
+                };
+                self.document.update_bubble(&change.id, &update)
+            }
             other => Err(PnidError::UnknownBatchKind {
                 kind: other.to_string(),
             }),
@@ -948,4 +1526,7 @@ fn merge_removed(into: &mut Removed, other: Removed) {
     into.relations.extend(other.relations);
     into.actuations.extend(other.actuations);
     into.bubbles.extend(other.bubbles);
+    into.notes.extend(other.notes);
+    into.signals.extend(other.signals);
+    into.trips.extend(other.trips);
 }

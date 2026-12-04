@@ -15,7 +15,7 @@ import { sheetPoint, snap } from "../../state/pnid";
 import type { PnidDrawing, PnidPoint, PnidPrimitive } from "../../wire/types";
 
 export interface PnidSelection {
-  kind: "item" | "pipe";
+  kind: "item" | "pipe" | "bubble" | "note" | "trip";
   id: string;
 }
 
@@ -226,6 +226,13 @@ export function PnidCanvas({
             ))}
           </g>
         ))}
+        {drawing.signals.map((signal, index) => (
+          <g className={`pnid-signal ${signal.kind}`} key={`${signal.bubble}-${index}`}>
+            {signal.primitives.map((primitive, at) => (
+              <Primitive key={at} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
+        ))}
         {drawing.items.map((item) => {
           const offset = drag?.id === item.id ? drag : null;
           return (
@@ -289,6 +296,69 @@ export function PnidCanvas({
             </g>
           );
         })}
+        {drawing.bubbles.map((bubble) => (
+          <g
+            key={bubble.id}
+            className={`pnid-bubble${selected?.kind === "bubble" && selected.id === bubble.id ? " selected" : ""}`}
+            onPointerDown={(event) => {
+              event.stopPropagation();
+              onSelect({ kind: "bubble", id: bubble.id });
+            }}
+          >
+            {bubble.primitives.map((primitive, index) => (
+              <Primitive key={index} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
+        ))}
+        {drawing.valve_bubbles.map((bubble) => (
+          <g
+            key={bubble.valve}
+            className="pnid-bubble valve"
+            onPointerDown={(event) => {
+              event.stopPropagation();
+              onSelect({ kind: "item", id: bubble.valve });
+            }}
+          >
+            {bubble.primitives.map((primitive, index) => (
+              <Primitive key={index} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
+        ))}
+        {drawing.trips.map((trip) => (
+          <g
+            key={trip.id}
+            className={`pnid-trip${selected?.kind === "trip" && selected.id === trip.id ? " selected" : ""}`}
+            onPointerDown={(event) => {
+              event.stopPropagation();
+              onSelect({ kind: "trip", id: trip.id });
+            }}
+          >
+            {trip.primitives.map((primitive, index) => (
+              <Primitive key={index} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
+        ))}
+        {drawing.notes.map((note) => (
+          <g
+            key={note.id}
+            className={`pnid-note${selected?.kind === "note" && selected.id === note.id ? " selected" : ""}`}
+            onPointerDown={(event) => {
+              event.stopPropagation();
+              onSelect({ kind: "note", id: note.id });
+            }}
+          >
+            <rect
+              x={note.bounds.min_x}
+              y={drawing.height - note.bounds.max_y}
+              width={note.bounds.max_x - note.bounds.min_x}
+              height={note.bounds.max_y - note.bounds.min_y}
+              fill="transparent"
+            />
+            {note.primitives.map((primitive, index) => (
+              <Primitive key={index} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
+        ))}
         {drawing.marks.map((mark, index) => (
           <g className={`pnid-mark ${mark.kind}`} key={`${mark.symbol}-${index}`}>
             {mark.primitives.map((primitive, at) => (

@@ -1063,6 +1063,70 @@ export interface PnidLabel {
   kind: string;
 }
 
+/** One ISA balloon, placed and drawn. */
+export interface PnidBubble {
+  id: string;
+  tag: string;
+  first: string;
+  succ: string;
+  kind: string;
+  location: string;
+  voting: string | null;
+  sil: string | null;
+  attached_to: string | null;
+  attached_port: string | null;
+  signal_to: string | null;
+  x: number;
+  y: number;
+  bounds: PnidRect;
+  vote_box: PnidRect | null;
+  vote_stem: [PnidPoint, PnidPoint] | null;
+  primitives: PnidPrimitive[];
+}
+
+/** The bubble a control valve carries. */
+export interface PnidValveBubble {
+  valve: string;
+  x: number;
+  y: number;
+  letters: string;
+  number: string;
+  primitives: PnidPrimitive[];
+}
+
+/** One instrument line. */
+export interface PnidSignal {
+  kind: string;
+  bubble: string;
+  other: string;
+  points: PnidPoint[];
+  link: string | null;
+  primitives: PnidPrimitive[];
+}
+
+/** One electrical action. */
+export interface PnidTrip {
+  id: string;
+  text: string;
+  x: number;
+  y: number;
+  bounds: PnidRect;
+  primitives: PnidPrimitive[];
+}
+
+/** One note and where it prints. */
+export interface PnidNote {
+  id: string;
+  text: string;
+  number: string | null;
+  size: number;
+  about: string[];
+  x: number;
+  y: number;
+  bounds: PnidRect;
+  primitives: PnidPrimitive[];
+}
+
 /** A flow arrow, insulation band or slope mark on a pipe. */
 export interface PnidMark {
   kind: string;
@@ -1085,6 +1149,11 @@ export interface PnidDrawing {
   pipes: PnidPipe[];
   labels: PnidLabel[];
   marks: PnidMark[];
+  bubbles: PnidBubble[];
+  valve_bubbles: PnidValveBubble[];
+  signals: PnidSignal[];
+  trips: PnidTrip[];
+  notes: PnidNote[];
 }
 
 /** One connectivity finding. */

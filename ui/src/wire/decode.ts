@@ -103,17 +103,22 @@ import type {
   UnitProvenance,
 } from "./types";
 import type {
+  PnidBubble,
   PnidCatalogue,
   PnidDexpiExport,
   PnidDrawing,
   PnidEnvelope,
   PnidMark,
+  PnidNote,
   PnidOffPage,
   PnidOutcome,
   PnidPoint,
   PnidPort,
   PnidPrimitive,
   PnidRect,
+  PnidSignal,
+  PnidTrip,
+  PnidValveBubble,
 } from "./types";
 
 /** What crossed was not the shape the declaration says, and this says which path was wrong. */
@@ -1361,6 +1366,86 @@ function pnidMark(value: unknown, path: string): PnidMark {
   };
 }
 
+function pnidBubble(value: unknown, path: string): PnidBubble {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    tag: str(raw.tag, `${path}.tag`),
+    first: str(raw.first, `${path}.first`),
+    succ: str(raw.succ, `${path}.succ`),
+    kind: str(raw.kind, `${path}.kind`),
+    location: str(raw.location, `${path}.location`),
+    voting: nullable(raw.voting, `${path}.voting`, str),
+    sil: nullable(raw.sil, `${path}.sil`, str),
+    attached_to: nullable(raw.attached_to, `${path}.attached_to`, str),
+    attached_port: nullable(raw.attached_port, `${path}.attached_port`, str),
+    signal_to: nullable(raw.signal_to, `${path}.signal_to`, str),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    bounds: pnidRect(raw.bounds, `${path}.bounds`),
+    vote_box: nullable(raw.vote_box, `${path}.vote_box`, pnidRect),
+    vote_stem: nullable(raw.vote_stem, `${path}.vote_stem`, (stem, at) => {
+      const pair = list(stem, at, (point, pointAt) => pnidPoint(point, pointAt));
+      if (pair.length !== 2) {
+        return fail(at, "two points", pair.length);
+      }
+      return [pair[0], pair[1]] as [PnidPoint, PnidPoint];
+    }),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidValveBubble(value: unknown, path: string): PnidValveBubble {
+  const raw = obj(value, path);
+  return {
+    valve: str(raw.valve, `${path}.valve`),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    letters: str(raw.letters, `${path}.letters`),
+    number: str(raw.number, `${path}.number`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidSignal(value: unknown, path: string): PnidSignal {
+  const raw = obj(value, path);
+  return {
+    kind: str(raw.kind, `${path}.kind`),
+    bubble: str(raw.bubble, `${path}.bubble`),
+    other: str(raw.other, `${path}.other`),
+    points: list(raw.points, `${path}.points`, pnidPoint),
+    link: nullable(raw.link, `${path}.link`, str),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidTrip(value: unknown, path: string): PnidTrip {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    text: str(raw.text, `${path}.text`),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    bounds: pnidRect(raw.bounds, `${path}.bounds`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidNote(value: unknown, path: string): PnidNote {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    text: str(raw.text, `${path}.text`),
+    number: nullable(raw.number, `${path}.number`, str),
+    size: num(raw.size, `${path}.size`),
+    about: list(raw.about, `${path}.about`, str),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    bounds: pnidRect(raw.bounds, `${path}.bounds`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
 function pnidDrawing(value: unknown, path: string): PnidDrawing {
   const raw = obj(value, path);
   return {
@@ -1383,6 +1468,11 @@ function pnidDrawing(value: unknown, path: string): PnidDrawing {
       };
     }),
     marks: list(raw.marks, `${path}.marks`, pnidMark),
+    bubbles: list(raw.bubbles, `${path}.bubbles`, pnidBubble),
+    valve_bubbles: list(raw.valve_bubbles, `${path}.valve_bubbles`, pnidValveBubble),
+    signals: list(raw.signals, `${path}.signals`, pnidSignal),
+    trips: list(raw.trips, `${path}.trips`, pnidTrip),
+    notes: list(raw.notes, `${path}.notes`, pnidNote),
   };
 }
 

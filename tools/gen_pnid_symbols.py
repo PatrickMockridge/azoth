@@ -30,6 +30,8 @@ import tomllib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SYMBOL_DIR = ROOT / "crates" / "azoth-pnid" / "data" / "openpnid" / "symbols"
 TAG_FILE = SYMBOL_DIR.parent / "tag_letters.toml"
+OPERATED_FILE = ROOT / "validation" / "openpnid" / "captures" / "operated_valves.toml"
+SENSING_FILE = ROOT / "validation" / "openpnid" / "captures" / "sensing_locations.toml"
 MANIFEST = ROOT / "databank" / "openpnid" / "manifest.toml"
 OUT = ROOT / "crates" / "azoth-pnid" / "src" / "symbols_gen.rs"
 PIN = "4dd152a4121948a25197cc0f0e1e157e7e2232b6"
@@ -49,6 +51,8 @@ EXPECTED = {
     "text": 8,
     "ccby": 23,
     "iso": 93,
+    "operated": 11,
+    "sensing": 51,
 }
 
 KIND = {
@@ -142,6 +146,12 @@ def read_symbols() -> list[dict]:
     if len(paths) != EXPECTED["files"]:
         fail(f"expected {EXPECTED['files']} symbol files, found {len(paths)}")
     letters = tomllib.loads(TAG_FILE.read_text(encoding="utf-8")).get("letters") or {}
+    operated = set(
+        tomllib.loads(OPERATED_FILE.read_text(encoding="utf-8")).get("operated") or []
+    )
+    sensing = set(
+        tomllib.loads(SENSING_FILE.read_text(encoding="utf-8")).get("sensing_locations") or []
+    )
     rows = []
     for path in paths:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -163,6 +173,8 @@ def read_symbols() -> list[dict]:
                 "licence": upstream_licence(raw),
                 "geometry_source": geometry_source(raw),
                 "tag_letter": letters.get(raw.get("dexpi_class")),
+                "operated": raw.get("dexpi_class") in operated,
+                "sensing_location": raw.get("dexpi_class") in sensing,
             }
         )
     rows.sort(key=lambda row: row["key"])
@@ -235,6 +247,21 @@ def assert_counts(rows: list[dict]) -> None:
             fail(f"{row['path']}: draft symbol (todo)")
         if row["raw"].get("dexpi_class") and not row["tag_letter"]:
             fail(f"{row['path']}: no tag letter for {row['raw']['dexpi_class']}")
+
+    operated = set(
+        tomllib.loads(OPERATED_FILE.read_text(encoding="utf-8")).get("operated") or []
+    )
+    sensing = set(
+        tomllib.loads(SENSING_FILE.read_text(encoding="utf-8")).get("sensing_locations") or []
+    )
+    if len(operated) != EXPECTED["operated"]:
+        fail(f"expected {EXPECTED['operated']} operated classes, found {len(operated)}")
+    if len(sensing) != EXPECTED["sensing"]:
+        fail(f"expected {EXPECTED['sensing']} sensing classes, found {len(sensing)}")
+    for label, classes_in_capture in (("operated", operated), ("sensing", sensing)):
+        unknown = sorted(classes_in_capture - set(classes))
+        if unknown:
+            fail(f"{label} capture names classes with no symbol: {unknown[:4]}")
 
     groups = json.loads((SYMBOL_DIR / "_groups.json").read_text(encoding="utf-8"))
     sections = groups.get("sections") or {}
@@ -321,6 +348,8 @@ def rust_rows(rows: list[dict]) -> str:
                     "        ],",
                     f"        piped: {str(bool(raw.get('piped', True))).lower()},",
                     f"        label_above: {str(bool(raw.get('label_above'))).lower()},",
+                    f"        operated: {str(row['operated']).lower()},",
+                    f"        sensing_location: {str(row['sensing_location']).lower()},",
                     "    },",
                 ]
             )

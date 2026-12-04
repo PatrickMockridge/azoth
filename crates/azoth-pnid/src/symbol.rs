@@ -144,6 +144,10 @@ pub struct SymbolSpec {
     pub geometry: &'static [SymbolPrimitive],
     pub piped: bool,
     pub label_above: bool,
+    /// DEXPI lineage: `Plant/Piping.OperatedValve`; an actuator can drive it.
+    pub operated: bool,
+    /// DEXPI lineage: `Plant/Instrumentation.SensingLocation`.
+    pub sensing_location: bool,
 }
 
 /// One palette section from `_groups.json`.

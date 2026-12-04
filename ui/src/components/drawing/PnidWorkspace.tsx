@@ -156,7 +156,7 @@ export function PnidWorkspace({
           void undo();
         }
       } else if (event.key === "Delete" || event.key === "Backspace") {
-        if (selected?.kind === "item") {
+        if (selected !== null) {
           event.preventDefault();
           void send({ command: "delete", id: selected.id });
           setSelected(null);
@@ -279,12 +279,12 @@ export function PnidWorkspace({
       label: "Delete",
       menu: "edit",
       run: () => {
-        if (selected?.kind === "item") {
+        if (selected !== null) {
           void send({ command: "delete", id: selected.id });
           setSelected(null);
         }
       },
-      enabled: selected?.kind === "item",
+      enabled: selected !== null,
       shortcut: "Del",
     },
     {
