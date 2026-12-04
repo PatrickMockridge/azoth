@@ -18,6 +18,8 @@ on:
     paths:
       - "ui/**"
       - "crates/azoth-wasm/**"
+      - "crates/azoth-dexpi/**"
+      - "crates/azoth-pnid/**"
       - "crates/azoth-core/**"
       - "crates/azoth-eos/**"
       - "crates/azoth-hydraulics/**"
