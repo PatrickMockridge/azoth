@@ -1,0 +1,26 @@
+model = "eos.vh_flash_qfunc"
+[[cases]]
+id = "two_phase_round_trip"
+tolerance = 1e-03
+source = "`validation/neqsim/captures/vh_qfunc_trace.tsv`'s 330 K/25 bar methane/n-butane state: the class closes the molar volume 0.0008190137327126912 m3/mol and enthalpy -367.86935398147466 J/mol to residuals 8.5e-13 and 8.5e-12. The tolerance is 1e-3 because the two libraries' flashed states differ at the fourth figure, the same reason `eos.vh_flash` uses it; the residuals themselves are asserted in the hand test."
+[cases.inputs]
+components = ["methane", "n-butane"]
+V = 0.0008190137327126912
+H = -367.86935398147466
+z = [0.6, 0.4]
+[cases.expected]
+P = 2500000.0
+T = 330.0
+
+[[cases]]
+id = "class_main_state"
+tolerance = 1e-03
+source = "The class's own `main` protocol on Peng-Robinson: methane/ethane/n-heptane 31/4/0.2 mol at 328.15 K and 50 bara, asked back from 90 % of its volume and 110 % of its enthalpy. The captured raw volume and enthalpy are divided by the 35.2 mol and the `1e5` volume scale; the 1e-3 tolerance is the two flash states' fourth-figure difference."
+[cases.inputs]
+components = ["methane", "ethane", "n-heptane"]
+V = 0.0004447249403987959
+H = 1267.267856846828
+z = [0.8806818181818181, 0.11363636363636363, 0.005681818181818182]
+[cases.expected]
+P = 5615325.304242307
+T = 333.16581929372427

@@ -3867,6 +3867,30 @@ impl CalcResult for VhFlashResult {
     }
 }
 
+/// Result of `eos.vh_flash_qfunc`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct VhFlashQfuncResult {
+    /// The pressure that closes the volume and enthalpy.
+    pub pressure: Pressure,
+    /// The temperature that closes the volume and enthalpy.
+    pub temperature: ThermodynamicTemperature,
+    /// `|V - Vspec| / Vspec` at the answer.
+    pub residual_v: f64,
+    /// `|H - Hspec| / max(|Hspec|, 1 mol)` at the answer.
+    pub residual_h: f64,
+    /// Caveats, deduplicated.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for VhFlashQfuncResult {
+    const CALC_ID: &'static str = "eos.vh_flash_qfunc";
+    const FIELDS: &'static [&'static str] = &["P", "T", "residual_V", "residual_H", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.pvf_flash`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PvfFlashResult {

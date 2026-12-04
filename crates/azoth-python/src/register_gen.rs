@@ -311,6 +311,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyVanLaarAcidActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyVdw1fMixBinaryResult>()?;
     m.add_class::<crate::transport_gen::PyVhFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyVhFlashQfuncResult>()?;
     m.add_class::<crate::transport_gen::PyViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyVsFlashResult>()?;
     m.add_class::<crate::transport_gen::PyVuFlashResult>()?;
@@ -1428,6 +1429,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vdw1f_mix_binary, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vh_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::vh_flash_qfunc, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vs_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vu_flash, m)?)?;

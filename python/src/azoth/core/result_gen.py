@@ -7272,6 +7272,28 @@ class VhFlashResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class VhFlashQfuncResult(_HasWarnings):
+    """Result of ``eos.vh_flash_qfunc``."""
+
+    CALC_ID: ClassVar[str] = "eos.vh_flash_qfunc"
+
+    #: the pressure that closes the volume and enthalpy
+    P: Q
+
+    #: the temperature that closes the volume and enthalpy
+    T: Q
+
+    #: `|V - Vspec| / Vspec` at the answer
+    residual_V: float
+
+    #: `|H - Hspec| / max(|Hspec|, 1 mol)` at the answer
+    residual_H: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ViscosityResult(_HasWarnings):
     """Result of ``eos.viscosity``."""
 

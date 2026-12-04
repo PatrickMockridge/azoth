@@ -334,6 +334,7 @@ from azoth.core.result import (
     ValveScaleDriftResult,
     VanLaarAcidActivityCoefficientsResult,
     Vdw1fMixBinaryResult,
+    VhFlashQfuncResult,
     VhFlashResult,
     ViscosityResult,
     VsFlashResult,
@@ -590,6 +591,7 @@ __all__ = [
     "van_laar_acid_activity_coefficients",
     "vdw1f_mix_binary",
     "vh_flash",
+    "vh_flash_qfunc",
     "vs_flash",
     "vu_flash",
     "vu_flash_single_comp",
@@ -831,6 +833,7 @@ _FRICTION_THEORY_CONDUCTIVITY = "eos.friction_theory_conductivity"
 _FRICTION_THEORY_VISCOSITY = "eos.friction_theory_viscosity"
 _VDW1F_MIX_BINARY = "eos.vdw1f_mix_binary"
 _VH_FLASH = "eos.vh_flash"
+_VH_FLASH_QFUNC = "eos.vh_flash_qfunc"
 _VS_FLASH = "eos.vs_flash"
 _VU_FLASH = "eos.vu_flash"
 _VU_FLASH_SINGLE_COMP = "eos.vu_flash_single_comp"
@@ -2963,6 +2966,21 @@ def vh_flash(
     See :func:`azoth.eos.reference.vu_flash`.
     """
     return resolve(_VH_FLASH)(  # type: ignore[no-any-return]
+        mixture=mixture, ideal_gas=ideal_gas, V=V, H=H, z=z
+    )
+
+
+def vh_flash_qfunc(
+    mixture: Mixture, ideal_gas: IdealGasModel, V: Q, H: Q, z: list[float]
+) -> VhFlashQfuncResult:
+    """NeqSim's coupled volume-enthalpy flash.
+
+    ``V`` is the one-mole-basis molar volume and ``H`` the molar enthalpy. The answer is
+    accepted only when both relative residuals are at or below ``1e-8``.
+
+    See :func:`azoth.eos.reference.vh_flash_qfunc`.
+    """
+    return resolve("eos.vh_flash_qfunc")(  # type: ignore[no-any-return]
         mixture=mixture, ideal_gas=ideal_gas, V=V, H=H, z=z
     )
 

@@ -7536,6 +7536,65 @@ pub fn vh_flash(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// NeqSim's coupled volume-enthalpy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, cp_a, cp_b, cp_c, cp_d, cp_e, V, H, z, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, cp_a, cp_b, cp_c, cp_d, cp_e, V, H, z, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn vh_flash_qfunc(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    cp_a: Vec<f64>,
+    cp_b: Vec<f64>,
+    cp_c: Vec<f64>,
+    cp_d: Vec<f64>,
+    cp_e: Vec<f64>,
+    V: f64,
+    H: f64,
+    z: Vec<f64>,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyVhFlashQfuncResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::vh_flash_qfunc::vh_flash_qfunc(
+        &mixture,
+        &azoth_eos::molar_enthalpy_entropy::IdealGasModel {
+            cp_a,
+            cp_b,
+            cp_c,
+            cp_d,
+            cp_e,
+        },
+        cubic_meters_per_mole(V),
+        joules_per_mole(H),
+        &z,
+    )
+    .map(|r| crate::transport_gen::PyVhFlashQfuncResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

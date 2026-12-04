@@ -293,6 +293,7 @@
 //!   - specs/models/eos/van_laar_acid_activity_coefficients.toml
 //!   - specs/calcs/eos/vdw1f_mix_binary.toml
 //!   - specs/models/eos/vh_flash.toml
+//!   - specs/models/eos/vh_flash_qfunc.toml
 //!   - specs/models/eos/viscosity.toml
 //!   - specs/models/eos/vs_flash.toml
 //!   - specs/models/eos/vu_flash.toml
@@ -3550,6 +3551,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.vh_flash", "V", "molar_volume"),
     ("eos.vh_flash", "H", "molar_energy"),
     ("eos.vh_flash", "z", "dimensionless"),
+    ("eos.vh_flash_qfunc", "V", "molar_volume"),
+    ("eos.vh_flash_qfunc", "H", "molar_energy"),
+    ("eos.vh_flash_qfunc", "z", "dimensionless"),
     ("eos.viscosity", "T", "thermodynamic_temperature"),
     ("eos.viscosity", "P", "pressure"),
     ("eos.viscosity", "z", "dimensionless"),

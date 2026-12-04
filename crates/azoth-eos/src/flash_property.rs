@@ -1174,6 +1174,185 @@ pub fn solve_pressure_temperature(
     })
 }
 
+/// The coupled volume-enthalpy answer of `VHflashQfunc`.
+#[derive(Clone, Copy, Debug)]
+pub struct QfuncSolution {
+    /// Absolute pressure, Pa.
+    pub pressure: f64,
+    /// Temperature, K.
+    pub temperature: f64,
+    /// `|V - Vspec| / Vspec`.
+    pub residual_v: f64,
+    /// `|H - Hspec| / max(|Hspec|, 1 mol)`.
+    pub residual_h: f64,
+    /// Outer iterations taken.
+    pub iterations: u32,
+}
+
+/// Solve the coupled `VHflashQfunc` system: a 2x2 Newton on `(T, P)` with the cross term.
+///
+/// **The two-phase analytic Jacobian is replaced by the class's own finite-difference
+/// fallback.** `VHflashQfunc` uses `DifferentiableFlash` when both phases are gas and oil
+/// in a simple cubic; that derivative surface needs fugacity and phase-split Jacobians the
+/// port does not carry, and the class itself falls back to `flashedJacobian` (dt = 1e-5 T,
+/// dp = 1e-5 P) whenever the analytic branch is unavailable. The converged root and the
+/// two residuals are the contract; the step path is not.
+#[allow(clippy::too_many_arguments)]
+pub fn solve_vh_qfunc(
+    mixture: &Mixture,
+    ideal_gas: &IdealGasModel,
+    v_spec: f64,
+    h_spec: f64,
+    z: &[f64],
+    tolerance: f64,
+    cap: u32,
+    start_temperature: f64,
+) -> Result<QfuncSolution> {
+    if !v_spec.is_finite() || v_spec <= 0.0 || !h_spec.is_finite() {
+        return Err(AzothError::invalid_input(
+            "V",
+            "VH flash requires a finite positive volume and finite enthalpy",
+        ));
+    }
+    let enthalpy_scale = h_spec.abs().max(1.0);
+    let mut temperature = start_temperature.max(1.0);
+    let mut pressure = (MOLAR_GAS_CONSTANT * temperature / v_spec).clamp(100.0, 2.0e8);
+    let mut evaluation = evaluate(
+        mixture,
+        ideal_gas,
+        kelvins(temperature),
+        pascals(pressure),
+        z,
+        Property::Enthalpy,
+    )?;
+    let mut iterations = 0;
+    let mut last_error = f64::MAX;
+
+    for iteration in 1..=cap {
+        iterations = iteration;
+        let dv = v_spec - evaluation.volume;
+        let dh = h_spec - evaluation.value;
+        let residual_v = (dv / v_spec).abs();
+        let residual_h = (dh / enthalpy_scale).abs();
+        let error = residual_v.max(residual_h);
+        last_error = error;
+        if error <= tolerance {
+            return Ok(QfuncSolution {
+                pressure,
+                temperature,
+                residual_v,
+                residual_h,
+                iterations,
+            });
+        }
+
+        let dt = 1.0e-5 * temperature;
+        let dp = 1.0e-5 * pressure;
+        let hot = evaluate(
+            mixture,
+            ideal_gas,
+            kelvins(temperature + dt),
+            pascals(pressure),
+            z,
+            Property::Enthalpy,
+        )?;
+        let cold = evaluate(
+            mixture,
+            ideal_gas,
+            kelvins((temperature - dt).max(1.0)),
+            pascals(pressure),
+            z,
+            Property::Enthalpy,
+        )?;
+        let compressed = evaluate(
+            mixture,
+            ideal_gas,
+            kelvins(temperature),
+            pascals(pressure + dp),
+            z,
+            Property::Enthalpy,
+        )?;
+        let expanded = evaluate(
+            mixture,
+            ideal_gas,
+            kelvins(temperature),
+            pascals((pressure - dp).max(1.0)),
+            z,
+            Property::Enthalpy,
+        )?;
+        // The class's two branches: a two-phase state uses every forward difference of
+        // `flashedJacobian` (a central stencil can straddle a phase change, and the frozen
+        // `V - T dVdT` ignores the composition transfer), a single-phase state the
+        // fixed-composition slopes.
+        let (d_v_dt, d_v_dp, d_h_dt, d_h_dp) = if evaluation.flash.phase == Phase::TwoPhase {
+            (
+                (hot.volume - evaluation.volume) / dt,
+                (compressed.volume - evaluation.volume) / dp,
+                (hot.value - evaluation.value) / dt,
+                (compressed.value - evaluation.value) / dp,
+            )
+        } else {
+            let d_v_dt = (hot.volume - cold.volume) / (2.0 * dt);
+            (
+                d_v_dt,
+                (compressed.volume - expanded.volume) / (2.0 * dp),
+                evaluation.cp,
+                evaluation.volume - temperature * d_v_dt,
+            )
+        };
+        let determinant = d_v_dt * d_h_dp - d_v_dp * d_h_dt;
+        if !determinant.is_finite() || determinant.abs() < 1.0e-30 {
+            break;
+        }
+        let mut step_t = (dv * d_h_dp - d_v_dp * dh) / determinant;
+        let mut step_p = (d_v_dt * dh - d_h_dt * dv) / determinant;
+        if !step_t.is_finite() || !step_p.is_finite() {
+            break;
+        }
+        let scale =
+            1.0_f64.max((step_t.abs() / (0.25 * temperature)).max(step_p.abs() / (0.5 * pressure)));
+        step_t /= scale;
+        step_p /= scale;
+
+        let mut accepted = false;
+        let mut damping = 1.0;
+        for _ in 0..12 {
+            let trial_t = temperature + step_t * damping;
+            let trial_p = pressure + step_p * damping;
+            if trial_t > 0.0 && trial_p > 0.0 {
+                if let Ok(trial) = evaluate(
+                    mixture,
+                    ideal_gas,
+                    kelvins(trial_t),
+                    pascals(trial_p),
+                    z,
+                    Property::Enthalpy,
+                ) {
+                    let trial_error = (((v_spec - trial.volume) / v_spec).abs())
+                        .max((h_spec - trial.value).abs() / enthalpy_scale);
+                    if trial_error < error {
+                        temperature = trial_t;
+                        pressure = trial_p;
+                        evaluation = trial;
+                        accepted = true;
+                        break;
+                    }
+                }
+            }
+            damping *= 0.5;
+        }
+        if !accepted {
+            break;
+        }
+    }
+
+    Err(AzothError::SolverNotConverged {
+        iterations,
+        residual: last_error,
+        tolerance,
+    })
+}
+
 /// One of each distinct warning, in first-seen order.
 ///
 /// The search evaluates the flash many times, so the same caveat arrives many times.
