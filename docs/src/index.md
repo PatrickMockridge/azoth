@@ -344,6 +344,9 @@ Five sections, and the difference between them is the point:
 - [`eos.pv_reflux_flash`](./eos/pv_reflux_flash.md) — Pressure and reflux-ratio flash
 - [`eos.pvf_flash`](./eos/pvf_flash.md) — Pressure and vapour-fraction flash
 - [`eos.rachford_rice`](./eos/rachford_rice.md) — Vapour fraction from the Rachford-Rice equation
+- [`eos.refractive_index_from_density`](./eos/refractive_index_from_density.md) — The refractive index estimated from oil density
+- [`eos.refractive_index_onset_from_sara`](./eos/refractive_index_onset_from_sara.md) — The onset refractive index estimated from SARA fractions
+- [`eos.refractive_index_stability`](./eos/refractive_index_stability.md) — The refractive-index stability screen
 - [`eos.rk_phase`](./eos/rk_phase.md) — Redlich-Kwong phase state
 - [`eos.saft_vr_mie_phase`](./eos/saft_vr_mie_phase.md) — SAFT-VR-Mie phase state
 - [`eos.salt_precipitation`](./eos/salt_precipitation.md) — Scale precipitation of one mineral

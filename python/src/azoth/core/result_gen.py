@@ -178,6 +178,7 @@ from azoth.core.result_base import (
     Phase,
     PlusModel,
     ReliefPhase,
+    RiStability,
     RootStructure,
     RunawayVerdict,
     RuptureStatus,
@@ -5364,6 +5365,54 @@ class RackettMolarVolumeResult(_HasWarnings):
 
     #: The saturated liquid molar volume at `T`.
     v: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefractiveIndexFromDensityResult(_HasWarnings):
+    """Result of ``eos.refractive_index_from_density``."""
+
+    CALC_ID: ClassVar[str] = "eos.refractive_index_from_density"
+
+    #: The estimated refractive index.
+    refractive_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefractiveIndexOnsetFromSaraResult(_HasWarnings):
+    """Result of ``eos.refractive_index_onset_from_sara``."""
+
+    CALC_ID: ClassVar[str] = "eos.refractive_index_onset_from_sara"
+
+    #: The onset refractive index, clamped to `[1.42, 1.55]`.
+    onset_refractive_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RefractiveIndexStabilityResult(_HasWarnings):
+    """Result of ``eos.refractive_index_stability``."""
+
+    CALC_ID: ClassVar[str] = "eos.refractive_index_stability"
+
+    #: The oil's refractive index minus the onset's; absent without both.
+    stability_margin: float | None
+
+    #: The class's stability classification; a missing margin answers marginal.
+    stability: RiStability
+
+    #: The class's own description of the band.
+    stability_description: str
+
+    #: `h/(1-h)`; absent unless the heptane fraction is strictly inside `(0, 1)`.
+    critical_dilution_ratio: float | None
 
     #: Caveats.
     warnings: tuple[Warning, ...]

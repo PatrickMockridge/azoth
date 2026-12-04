@@ -258,6 +258,10 @@ pub mod pvf_flash;
 pub mod rachford_rice;
 pub mod rachford_rice_binary;
 pub mod rackett_molar_volume;
+mod refractive_index;
+pub mod refractive_index_from_density;
+pub mod refractive_index_onset_from_sara;
+pub mod refractive_index_stability;
 pub mod results;
 pub mod rk_alpha_ab;
 pub mod rk_departure;
@@ -562,6 +566,9 @@ pub use pure_saturation::pure_saturation;
 pub use pv_flash::pv_flash;
 pub use rachford_rice_binary::rachford_rice_binary;
 pub use rackett_molar_volume::rackett_molar_volume;
+pub use refractive_index_from_density::refractive_index_from_density;
+pub use refractive_index_onset_from_sara::refractive_index_onset_from_sara;
+pub use refractive_index_stability::refractive_index_stability;
 pub use results::{
     AcidSolubilityInCo2PpmResult, AmineDiffusivityResult, AmineViscosityResult, AmmoniaPhaseResult,
     AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneSolidCalibrationResult,
@@ -616,17 +623,18 @@ pub use results::{
     ProductionChemicalScaleScenarioResult, PsFlashResult, PsFlashSingleCompResult, PsrkPhaseResult,
     PtFlashResult, PtPhaseEnvelopeGridResult, PtPhaseEnvelopeResult, PuFlashResult,
     PureSaturationResult, PvRefluxFlashResult, PvfFlashResult, RachfordRiceBinaryResult,
-    RachfordRiceResult, RackettMolarVolumeResult, RemediationOptionRow, RkAlphaAbResult,
-    RkDepartureResult, RkPhaseResult, RootStructure, ScaleControlAssessorResult,
-    ScaleControlRiskRow, ScaleControlRow, ScaleDepositionAccumulatorResult,
-    ScaleInhibitorPerformanceResult, ScaleKineticsResult, ScaleRemediationAdvisorResult,
-    ScenarioChangeRow, ScenarioIndexRow, SchwartzentruberAlphaResult, SeawaterPhFlashResult,
-    SeawaterPhaseResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
-    SilicaDissolutionConstantResult, SilicaScaleSaturationResult,
-    SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
-    SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
-    SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult, SrkPenelouxPhaseResult,
-    SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
+    RachfordRiceResult, RackettMolarVolumeResult, RefractiveIndexFromDensityResult,
+    RefractiveIndexOnsetFromSaraResult, RefractiveIndexStabilityResult, RemediationOptionRow,
+    RiStability, RkAlphaAbResult, RkDepartureResult, RkPhaseResult, RootStructure,
+    ScaleControlAssessorResult, ScaleControlRiskRow, ScaleControlRow,
+    ScaleDepositionAccumulatorResult, ScaleInhibitorPerformanceResult, ScaleKineticsResult,
+    ScaleRemediationAdvisorResult, ScenarioChangeRow, ScenarioIndexRow,
+    SchwartzentruberAlphaResult, SeawaterPhFlashResult, SeawaterPhaseResult,
+    SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult, SilicaDissolutionConstantResult,
+    SilicaScaleSaturationResult, SoreideWhitson2026AqueousKijResult,
+    SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
+    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult,
+    SrkPenelouxPhaseResult, SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
     SrkSurfaceTensionInfluenceResult, SrkTwuCoonPhaseResult, SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult, SrkVolcorPhaseResult, SrkZFactorResult, StabilityTestResult,
     StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow, SurfCooldownResult,

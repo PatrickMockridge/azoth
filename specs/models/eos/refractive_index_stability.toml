@@ -1,0 +1,62 @@
+id = "eos.refractive_index_stability"
+name = "The refractive-index stability screen"
+kind = "direct"
+assumptions = [
+    "**the margin is the oil's refractive index minus the onset's**, absent when either is absent; the class answers NaN there, which this port reports as an absent value.",
+    "**the classification uses strict `>` in the order 0.03, 0.02, 0.01, 0**: exactly 0.03 is `stable`, exactly 0.02 is `marginal`, exactly 0.01 is `unstable`, and exactly zero is `highly_unstable`. A missing margin answers `marginal`, the class's conservative default, rather than refusing.",
+    "**the critical dilution ratio is `h/(1-h)`** and is absent unless `0 < h < 1`; the class answers NaN at both ends.",
+]
+references = [
+    "Buckley, J.S. et al. (1998). \"Asphaltene Precipitation and Solvent Properties of Crude Oils.\" Petroleum Science and Technology 16(3-4), 251-285.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/RefractiveIndexAsphalteneScreening.java` is the port source.",
+    "`validation/neqsim/captures/asphaltene_screening_probe.tsv` - every band, the margins either side of 0.03 and 0.02, and each missing-RI branch.",
+]
+[source]
+standard = "NeqSim `RefractiveIndexAsphalteneScreening`"
+edition = "Its `getRIStabilityMargin`, `evaluateStability` and `getCriticalDilutionRatio`, and the enum's own descriptions."
+[source.neqsim]
+class = "RefractiveIndexAsphalteneScreening"
+members = [
+    "RefractiveIndexAsphalteneScreening.getRIStabilityMargin",
+    "RefractiveIndexAsphalteneScreening.evaluateStability",
+    "RefractiveIndexAsphalteneScreening.getCriticalDilutionRatio",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs.oil_refractive_index]
+unit = "dimensionless"
+optional = true
+description = "The crude oil's refractive index.\n"
+[inputs.onset_refractive_index]
+unit = "dimensionless"
+optional = true
+description = "The refractive index at the asphaltene onset.\n"
+[inputs.heptane_fraction_at_onset]
+unit = "dimensionless"
+optional = true
+description = "The n-heptane volume fraction at onset.\n"
+[outputs.stability_margin]
+unit = "dimensionless"
+optional = true
+description = "The oil's refractive index minus the onset's; absent without both.\n"
+[outputs.stability]
+type = "enum"
+values = ["very_stable", "stable", "marginal", "unstable", "highly_unstable"]
+description = "The class's stability classification; a missing margin answers marginal.\n"
+[outputs.stability_description]
+type = "string"
+description = "The class's own description of the band.\n"
+[outputs.critical_dilution_ratio]
+unit = "dimensionless"
+optional = true
+description = "`h/(1-h)`; absent unless the heptane fraction is strictly inside `(0, 1)`.\n"
+
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim RefractiveIndexAsphalteneScreening's margin, classification and dilution ratio"
+
+[implementations]
+python = "azoth.eos.refractive_index_stability"
+rust = "azoth_eos::refractive_index_stability"

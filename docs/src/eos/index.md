@@ -233,6 +233,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pv_reflux_flash`](./pv_reflux_flash.md) | `reflux_flash_secant_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.pvf_flash`](./pvf_flash.md) | `pvf_flash_illinois_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.rachford_rice`](./rachford_rice.md) | `rachford_rice_nielsen_2023` | Nielsen, L. (2023) |
+| [`eos.refractive_index_from_density`](./refractive_index_from_density.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
+| [`eos.refractive_index_onset_from_sara`](./refractive_index_onset_from_sara.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
+| [`eos.refractive_index_stability`](./refractive_index_stability.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
 | [`eos.rk_phase`](./rk_phase.md) | `direct composition` | NeqSim master `SystemRKEos` |
 | [`eos.saft_vr_mie_phase`](./saft_vr_mie_phase.md) | `direct composition` | Lafitte, T. et al. (2013) |
 | [`eos.salt_precipitation`](./salt_precipitation.md) | `removal_extent_bisection` | NeqSim master `MultiSaltPrecipitation` |

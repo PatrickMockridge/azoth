@@ -5607,6 +5607,69 @@ pub fn rackett_molar_volume(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// The refractive index estimated from oil density.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (density))]
+#[pyo3(text_signature = "(density)")]
+pub fn refractive_index_from_density(
+    py: Python<'_>,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyRefractiveIndexFromDensityResult> {
+    azoth_eos::refractive_index_from_density::refractive_index_from_density(
+        kilograms_per_cubic_meter(density),
+    )
+    .map(|r| crate::transport_gen::PyRefractiveIndexFromDensityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The onset refractive index estimated from SARA fractions.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (saturates, aromatics, resins, asphaltenes))]
+#[pyo3(text_signature = "(saturates, aromatics, resins, asphaltenes)")]
+pub fn refractive_index_onset_from_sara(
+    py: Python<'_>,
+    saturates: f64,
+    aromatics: f64,
+    resins: f64,
+    asphaltenes: f64,
+) -> PyResult<crate::transport_gen::PyRefractiveIndexOnsetFromSaraResult> {
+    azoth_eos::refractive_index_onset_from_sara::refractive_index_onset_from_sara(
+        saturates,
+        aromatics,
+        resins,
+        asphaltenes,
+    )
+    .map(|r| crate::transport_gen::PyRefractiveIndexOnsetFromSaraResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The refractive-index stability screen.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (oil_refractive_index, onset_refractive_index, heptane_fraction_at_onset))]
+#[pyo3(
+    text_signature = "(oil_refractive_index, onset_refractive_index, heptane_fraction_at_onset)"
+)]
+pub fn refractive_index_stability(
+    py: Python<'_>,
+    oil_refractive_index: Option<f64>,
+    onset_refractive_index: Option<f64>,
+    heptane_fraction_at_onset: Option<f64>,
+) -> PyResult<crate::transport_gen::PyRefractiveIndexStabilityResult> {
+    azoth_eos::refractive_index_stability::refractive_index_stability(
+        oil_refractive_index,
+        onset_refractive_index,
+        heptane_fraction_at_onset,
+    )
+    .map(|r| crate::transport_gen::PyRefractiveIndexStabilityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Redlich-Kwong alpha function and reduced attraction parameters.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

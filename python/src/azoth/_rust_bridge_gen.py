@@ -462,6 +462,9 @@ from azoth.core.result import (
     RefinerySourceBlendingNumber,
     RefineryViscosityBinaryTargetResult,
     RefineryViscosityBlendResult,
+    RefractiveIndexFromDensityResult,
+    RefractiveIndexOnsetFromSaraResult,
+    RefractiveIndexStabilityResult,
     RegisterFinding,
     RegressionObjectiveRow,
     RegressionResult,
@@ -477,6 +480,7 @@ from azoth.core.result import (
     ReynoldsNumberResult,
     RiskAssessmentRow,
     RiskMatrixResult,
+    RiStability,
     RkAlphaAbResult,
     RkDepartureResult,
     RkPhaseResult,
@@ -1049,6 +1053,9 @@ __all__ = [
     "refinery_linear_blend_optimizer",
     "refinery_viscosity_binary_target",
     "refinery_viscosity_blend",
+    "refractive_index_from_density",
+    "refractive_index_onset_from_sara",
+    "refractive_index_stability",
     "regression",
     "relative_permeability",
     "relief_disposal_network",
@@ -5755,6 +5762,48 @@ def rackett_molar_volume(omega: float, Tc: Q, Pc: Q, T: Q) -> RackettMolarVolume
     )
     return RackettMolarVolumeResult(
         v=from_si(result.v.magnitude_si, result.v.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refractive_index_from_density(density: Q) -> RefractiveIndexFromDensityResult:
+    """``eos.refractive_index_from_density``, computed in Rust."""
+    spec = _models_gen.model("eos.refractive_index_from_density")
+    result = _core.refractive_index_from_density(
+        input_to_si(spec, "density", density),
+    )
+    return RefractiveIndexFromDensityResult(
+        refractive_index=result.refractive_index,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refractive_index_onset_from_sara(saturates: float, aromatics: float, resins: float, asphaltenes: float) -> RefractiveIndexOnsetFromSaraResult:
+    """``eos.refractive_index_onset_from_sara``, computed in Rust."""
+    result = _core.refractive_index_onset_from_sara(
+        saturates,
+        aromatics,
+        resins,
+        asphaltenes,
+    )
+    return RefractiveIndexOnsetFromSaraResult(
+        onset_refractive_index=result.onset_refractive_index,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def refractive_index_stability(oil_refractive_index: float | None=None, onset_refractive_index: float | None=None, heptane_fraction_at_onset: float | None=None) -> RefractiveIndexStabilityResult:
+    """``eos.refractive_index_stability``, computed in Rust."""
+    result = _core.refractive_index_stability(
+        None if oil_refractive_index is None else oil_refractive_index,
+        None if onset_refractive_index is None else onset_refractive_index,
+        None if heptane_fraction_at_onset is None else heptane_fraction_at_onset,
+    )
+    return RefractiveIndexStabilityResult(
+        stability_margin=result.stability_margin,
+        stability=RiStability(result.stability),
+        stability_description=result.stability_description,
+        critical_dilution_ratio=result.critical_dilution_ratio,
         warnings=_warnings(result.warnings),
     )
 

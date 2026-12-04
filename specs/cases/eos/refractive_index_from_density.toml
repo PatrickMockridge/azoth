@@ -1,0 +1,58 @@
+model = "eos.refractive_index_from_density"
+
+# The rows are `validation/neqsim/captures/asphaltene_screening_probe.tsv`'s
+# `ri_from_density` section.
+
+[[cases]]
+id = "at_zero_density"
+tolerance = 1.0e-09
+source = "The capture's `ri_from_density[rho=0]`: the correlation's zero-density limit is 1."
+[cases.inputs]
+density = 0.0
+[cases.expected]
+refractive_index = 1.0
+
+[[cases]]
+id = "at_650"
+tolerance = 1.0e-09
+source = "The capture's `ri_from_density[rho=650]`."
+[cases.inputs]
+density = 650.0
+[cases.expected]
+refractive_index = 1.3596190223500135
+
+[[cases]]
+id = "at_800"
+tolerance = 1.0e-09
+source = "The capture's `ri_from_density[rho=800]`."
+[cases.inputs]
+density = 800.0
+[cases.expected]
+refractive_index = 1.4729292147926119
+
+[[cases]]
+id = "at_1000"
+tolerance = 1.0e-09
+source = "The capture's `ri_from_density[rho=1000]`."
+[cases.inputs]
+density = 1000.0
+[cases.expected]
+refractive_index = 1.6524279558943864
+
+[[cases]]
+id = "just_below_the_domain_end"
+tolerance = 1.0e-09
+source = "The capture's `ri_from_density[rho=2150]`: `fri` is below one and the ratio is large but finite, 10.748."
+[cases.inputs]
+density = 2150.0
+[cases.expected]
+refractive_index = 10.748027309180829
+
+[[cases]]
+id = "past_the_domain_end_answers_one"
+tolerance = 1.0e-09
+source = "The capture's `ri_from_density[rho=2400]`: `fri` is above one, the ratio is negative, and the class's own floor answers 1.0."
+[cases.inputs]
+density = 2400.0
+[cases.expected]
+refractive_index = 1.0

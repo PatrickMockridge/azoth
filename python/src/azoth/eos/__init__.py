@@ -258,6 +258,9 @@ from azoth.core.result import (
     RachfordRiceBinaryResult,
     RachfordRiceResult,
     RackettMolarVolumeResult,
+    RefractiveIndexFromDensityResult,
+    RefractiveIndexOnsetFromSaraResult,
+    RefractiveIndexStabilityResult,
     RkAlphaAbResult,
     RkDepartureResult,
     RkPhaseResult,
@@ -530,6 +533,9 @@ __all__ = [
     "rachford_rice",
     "rachford_rice_binary",
     "rackett_molar_volume",
+    "refractive_index_from_density",
+    "refractive_index_onset_from_sara",
+    "refractive_index_stability",
     "rk_alpha_ab",
     "rk_departure",
     "rk_phase",
@@ -1993,6 +1999,58 @@ def rackett_molar_volume(omega: float, Tc: Q, Pc: Q, T: Q) -> RackettMolarVolume
     See :func:`azoth.eos.reference.rackett_molar_volume`.
     """
     return resolve(_RACKETT_MOLAR_VOLUME)(omega=omega, Tc=Tc, Pc=Pc, T=T)  # type: ignore[no-any-return]
+
+
+def refractive_index_from_density(density: Q) -> RefractiveIndexFromDensityResult:
+    """The refractive index estimated from oil density.
+
+    NeqSim's ``RefractiveIndexAsphalteneScreening.estimateRIFromDensity``: the
+    Lorentz-Lorenz form, with ``n**2`` floored at one past the correlation's domain.
+
+    See :func:`azoth.eos.reference.refractive_index_from_density`.
+    """
+    return resolve("eos.refractive_index_from_density")(  # type: ignore[no-any-return]
+        density=density,
+    )
+
+
+def refractive_index_onset_from_sara(
+    saturates: float,
+    aromatics: float,
+    resins: float,
+    asphaltenes: float,
+) -> RefractiveIndexOnsetFromSaraResult:
+    """The onset refractive index estimated from four SARA mass fractions.
+
+    NeqSim's ``RefractiveIndexAsphalteneScreening.estimateOnsetRIFromSARA``.
+
+    See :func:`azoth.eos.reference.refractive_index_onset_from_sara`.
+    """
+    return resolve("eos.refractive_index_onset_from_sara")(  # type: ignore[no-any-return]
+        saturates=saturates,
+        aromatics=aromatics,
+        resins=resins,
+        asphaltenes=asphaltenes,
+    )
+
+
+def refractive_index_stability(
+    oil_refractive_index: float | None = None,
+    onset_refractive_index: float | None = None,
+    heptane_fraction_at_onset: float | None = None,
+) -> RefractiveIndexStabilityResult:
+    """The refractive-index stability margin, classification and dilution ratio.
+
+    NeqSim's ``RefractiveIndexAsphalteneScreening`` stability screen; a missing margin
+    answers the class's conservative ``marginal`` band.
+
+    See :func:`azoth.eos.reference.refractive_index_stability`.
+    """
+    return resolve("eos.refractive_index_stability")(  # type: ignore[no-any-return]
+        oil_refractive_index=oil_refractive_index,
+        onset_refractive_index=onset_refractive_index,
+        heptane_fraction_at_onset=heptane_fraction_at_onset,
+    )
 
 
 def costald_molar_volume(

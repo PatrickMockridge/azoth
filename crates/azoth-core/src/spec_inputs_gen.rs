@@ -216,6 +216,9 @@
 //!   - specs/models/eos/rachford_rice.toml
 //!   - specs/calcs/eos/rachford_rice_binary.toml
 //!   - specs/calcs/eos/rackett_molar_volume.toml
+//!   - specs/models/eos/refractive_index_from_density.toml
+//!   - specs/models/eos/refractive_index_onset_from_sara.toml
+//!   - specs/models/eos/refractive_index_stability.toml
 //!   - specs/calcs/eos/rk_alpha_ab.toml
 //!   - specs/calcs/eos/rk_departure.toml
 //!   - specs/models/eos/rk_phase.toml
@@ -2953,6 +2956,46 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.rackett_molar_volume", "Pc", "pressure"),
     ("eos.rackett_molar_volume", "T", "thermodynamic_temperature"),
+    (
+        "eos.refractive_index_from_density",
+        "density",
+        "mass_density",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "saturates",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "aromatics",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "resins",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_onset_from_sara",
+        "asphaltenes",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_stability",
+        "oil_refractive_index",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_stability",
+        "onset_refractive_index",
+        "dimensionless",
+    ),
+    (
+        "eos.refractive_index_stability",
+        "heptane_fraction_at_onset",
+        "dimensionless",
+    ),
     ("eos.rk_alpha_ab", "Tr", "dimensionless"),
     ("eos.rk_alpha_ab", "Pr", "dimensionless"),
     ("eos.rk_departure", "a_reduced", "dimensionless"),

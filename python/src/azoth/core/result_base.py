@@ -284,6 +284,21 @@ class FeSMorphology(StrEnum):
     PYRRHOTITE = "pyrrhotite"
 
 
+class RiStability(StrEnum):
+    """The refractive-index stability classification."""
+
+    #: A large refractive-index margin; precipitation very unlikely.
+    VERY_STABLE = "very_stable"
+    #: An adequate margin for normal operations.
+    STABLE = "stable"
+    #: A small margin; monitor during pressure changes.
+    MARGINAL = "marginal"
+    #: The refractive index is near or below the onset; precipitation likely.
+    UNSTABLE = "unstable"
+    #: The refractive index is well below the onset; severe precipitation expected.
+    HIGHLY_UNSTABLE = "highly_unstable"
+
+
 class RootStructure(StrEnum):
     """How many admissible real roots a cubic equation of state had.
 

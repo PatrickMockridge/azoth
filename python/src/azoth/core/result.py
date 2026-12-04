@@ -51,6 +51,7 @@ from azoth.core.result_base import PerformanceVerdict as PerformanceVerdict
 from azoth.core.result_base import Phase as Phase
 from azoth.core.result_base import PlusModel as PlusModel
 from azoth.core.result_base import ReliefPhase as ReliefPhase
+from azoth.core.result_base import RiStability as RiStability
 from azoth.core.result_base import RootStructure as RootStructure
 from azoth.core.result_base import RunawayVerdict as RunawayVerdict
 from azoth.core.result_base import RuptureStatus as RuptureStatus

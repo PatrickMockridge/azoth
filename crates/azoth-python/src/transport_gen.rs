@@ -13398,6 +13398,135 @@ impl From<&azoth_eos::results::RackettMolarVolumeResult> for PyRackettMolarVolum
         }
     }
 }
+/// Result of `eos.refractive_index_from_density`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefractiveIndexFromDensityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefractiveIndexFromDensityResult {
+    /// The estimated refractive index.
+    #[pyo3(get)]
+    pub refractive_index: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefractiveIndexFromDensityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefractiveIndexFromDensityResult(refractive_index={:?}, {} warning(s))",
+            self.refractive_index,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::RefractiveIndexFromDensityResult>
+    for PyRefractiveIndexFromDensityResult
+{
+    fn from(r: &azoth_eos::results::RefractiveIndexFromDensityResult) -> Self {
+        Self {
+            refractive_index: r.refractive_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.refractive_index_onset_from_sara`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefractiveIndexOnsetFromSaraResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefractiveIndexOnsetFromSaraResult {
+    /// The onset refractive index, clamped to `[1.42, 1.55]`.
+    #[pyo3(get)]
+    pub onset_refractive_index: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefractiveIndexOnsetFromSaraResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefractiveIndexOnsetFromSaraResult(onset_refractive_index={:?}, {} warning(s))",
+            self.onset_refractive_index,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::RefractiveIndexOnsetFromSaraResult>
+    for PyRefractiveIndexOnsetFromSaraResult
+{
+    fn from(r: &azoth_eos::results::RefractiveIndexOnsetFromSaraResult) -> Self {
+        Self {
+            onset_refractive_index: r.onset_refractive_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.refractive_index_stability`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "RefractiveIndexStabilityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyRefractiveIndexStabilityResult {
+    /// The oil's refractive index minus the onset's; absent without both.
+    #[pyo3(get)]
+    pub stability_margin: Option<f64>,
+    /// The class's stability classification; a missing margin answers marginal.
+    #[pyo3(get)]
+    pub stability: String,
+    /// The class's own description of the band.
+    #[pyo3(get)]
+    pub stability_description: String,
+    /// `h/(1-h)`; absent unless the heptane fraction is strictly inside `(0, 1)`.
+    #[pyo3(get)]
+    pub critical_dilution_ratio: Option<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyRefractiveIndexStabilityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "RefractiveIndexStabilityResult(stability_margin={:?}, stability={:?}, stability_description={:?}, critical_dilution_ratio={:?}, {} warning(s))",
+            self.stability_margin,
+            self.stability,
+            self.stability_description,
+            self.critical_dilution_ratio,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::RefractiveIndexStabilityResult>
+    for PyRefractiveIndexStabilityResult
+{
+    fn from(r: &azoth_eos::results::RefractiveIndexStabilityResult) -> Self {
+        Self {
+            stability_margin: r.stability_margin,
+            stability: r.stability.as_str().to_string(),
+            stability_description: r.stability_description.clone(),
+            critical_dilution_ratio: r.critical_dilution_ratio,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.rk_alpha_ab`, transported.
 #[pyclass(
     frozen,

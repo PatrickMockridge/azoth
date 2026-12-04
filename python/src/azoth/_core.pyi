@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -4807,6 +4807,24 @@ class RachfordRiceBinaryResult:
 @final
 class RackettMolarVolumeResult:
     v: Qty
+    warnings: list[Warning]
+
+@final
+class RefractiveIndexFromDensityResult:
+    refractive_index: float
+    warnings: list[Warning]
+
+@final
+class RefractiveIndexOnsetFromSaraResult:
+    onset_refractive_index: float
+    warnings: list[Warning]
+
+@final
+class RefractiveIndexStabilityResult:
+    stability_margin: float | None
+    stability: RiStability
+    stability_description: str
+    critical_dilution_ratio: float | None
     warnings: list[Warning]
 
 @final
@@ -10420,6 +10438,18 @@ def rackett_molar_volume(
     Pc: float,
     T: float,
 ) -> RackettMolarVolumeResult: ...
+def refractive_index_from_density(density: float) -> RefractiveIndexFromDensityResult: ...
+def refractive_index_onset_from_sara(
+    saturates: float,
+    aromatics: float,
+    resins: float,
+    asphaltenes: float,
+) -> RefractiveIndexOnsetFromSaraResult: ...
+def refractive_index_stability(
+    oil_refractive_index: float | None = None,
+    onset_refractive_index: float | None = None,
+    heptane_fraction_at_onset: float | None = None,
+) -> RefractiveIndexStabilityResult: ...
 def rk_alpha_ab(Tr: float, Pr: float) -> RkAlphaAbResult: ...
 def rk_departure(a_reduced: float, b_reduced: float, z: float) -> RkDepartureResult: ...
 def rk_phase(
