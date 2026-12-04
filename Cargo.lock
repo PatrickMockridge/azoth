@@ -260,6 +260,7 @@ version = "0.1.5"
 dependencies = [
  "azoth-core",
  "azoth-dexpi",
+ "azoth-pnid",
  "azoth-process",
  "azoth-safety",
  "azoth-sheets",

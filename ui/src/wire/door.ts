@@ -11,7 +11,7 @@
  * JSON `POST` is not a "simple" request and the answer is unreadable without the CORS header.
  */
 
-import { moduleDoors } from "./client";
+import { lazyPnidDoor, moduleDoors } from "./client";
 import { HttpDoor, HttpExchange, HttpSafetyDoor, HttpSheetDoor } from "./http";
 import type { Doors } from "./session";
 
@@ -40,5 +40,8 @@ export async function door(search: string): Promise<Doors> {
         sheets: new HttpSheetDoor(base),
         safety: new HttpSafetyDoor(base),
         exchange: new HttpExchange(base),
+        // The drawing editor is wasm-only in this tranche; a served page
+        // loads the module only when the drawing window asks for it.
+        pnid: lazyPnidDoor(),
       };
 }

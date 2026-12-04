@@ -1,0 +1,398 @@
+/**
+ * The P&ID editor: palette, canvas, properties and checks over one envelope.
+ *
+ * The session is the door's; every edit is one command and every answer is
+ * the whole envelope. The canvas draws the envelope's absolute drawing, so a
+ * placement, a drag or a wire shows the library's reading of the document and
+ * not a local preview that could disagree with it.
+ */
+
+import { useEffect, useRef, useState } from "react";
+
+import { caseMenuCommands, type InterfaceId } from "../../interfaces";
+import { manualHome } from "../../manual";
+import { saveText } from "../../save";
+import { standardMenus, type CommandSpec, type MenuSpec } from "../../commands/model";
+import { pickPipe } from "../../state/pnid";
+import type { PnidCommand } from "../../wire/pnidCommands";
+import type { PnidDoor, PnidSession } from "../../wire/session";
+import type { PnidCatalogue, PnidEnvelope } from "../../wire/types";
+import { MenuBar } from "../MenuBar";
+import { PnidCanvas, type PnidSelection } from "./PnidCanvas";
+import { PnidIssues } from "./PnidIssues";
+import { PnidPalette } from "./PnidPalette";
+import { PnidProperties } from "./PnidProperties";
+
+export function PnidWorkspace({
+  door,
+  hidden,
+  onInspect,
+  onInterface,
+}: {
+  door: PnidDoor | null;
+  hidden: boolean;
+  onInspect: () => void;
+  onInterface: (id: InterfaceId) => void;
+}) {
+  const [session, setSession] = useState<PnidSession | null>(null);
+  const [envelope, setEnvelope] = useState<PnidEnvelope | null>(null);
+  const [catalogue, setCatalogue] = useState<PnidCatalogue | null>(null);
+  const [selected, setSelected] = useState<PnidSelection | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  const [fault, setFault] = useState<string | null>(null);
+  const opening = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (door === null) {
+      return;
+    }
+    let live = true;
+    void door.blank().then(
+      (opened) => {
+        if (live) {
+          setSession(opened.session);
+          setEnvelope(opened.envelope);
+        }
+      },
+      (error: unknown) => {
+        if (live) {
+          setFault(String(error));
+        }
+      },
+    );
+    void door.catalogue().then(
+      (found) => {
+        if (live) {
+          setCatalogue(found);
+        }
+      },
+      (error: unknown) => {
+        if (live) {
+          setFault(String(error));
+        }
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [door]);
+
+  const send = async (command: PnidCommand) => {
+    if (session === null) {
+      return;
+    }
+    setFault(null);
+    try {
+      setEnvelope(await session.apply(command));
+    } catch (error) {
+      setFault(String(error));
+    }
+  };
+
+  const openText = async (text: string) => {
+    if (door === null) {
+      return;
+    }
+    setFault(null);
+    try {
+      const opened = await door.open(text);
+      setSession(opened.session);
+      setEnvelope(opened.envelope);
+      setSelected(null);
+      setPending(null);
+    } catch (error) {
+      setFault(String(error));
+    }
+  };
+
+  const newSheet = async () => {
+    if (door === null) {
+      return;
+    }
+    try {
+      const opened = await door.blank();
+      setSession(opened.session);
+      setEnvelope(opened.envelope);
+      setSelected(null);
+    } catch (error) {
+      setFault(String(error));
+    }
+  };
+
+  const undo = async () => {
+    if (session !== null) {
+      setEnvelope(await session.undo());
+    }
+  };
+  const redo = async () => {
+    if (session !== null) {
+      setEnvelope(await session.redo());
+    }
+  };
+
+  const chosen =
+    selected?.kind === "item"
+      ? (envelope?.drawing.items.find((item) => item.id === selected.id) ?? null)
+      : null;
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (hidden) {
+        return;
+      }
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+      ) {
+        return;
+      }
+      const modifier = event.metaKey || event.ctrlKey;
+      if (modifier && event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        if (event.shiftKey) {
+          void redo();
+        } else {
+          void undo();
+        }
+      } else if (event.key === "Delete" || event.key === "Backspace") {
+        if (selected?.kind === "item") {
+          event.preventDefault();
+          void send({ command: "delete", id: selected.id });
+          setSelected(null);
+        }
+      } else if (event.key.toLowerCase() === "r" && selected?.kind === "item") {
+        void send({ command: "rotate", item: selected.id });
+      } else if (event.key.toLowerCase() === "m" && selected?.kind === "item") {
+        void send({ command: "mirror", item: selected.id });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const place = (key: string, x: number, y: number) => {
+    const symbol = catalogue?.symbols.find((entry) => entry.key === key);
+    const pipe =
+      envelope === null ? null : pickPipe(envelope.drawing, { x, y }, 4);
+    if (symbol?.kind === "piping_component" && pipe !== null) {
+      void send({
+        command: "insert_on_pipe",
+        pipe,
+        dexpi_class: key,
+        x,
+        y,
+      });
+    } else {
+      void send({ command: "place", dexpi_class: key, x, y });
+    }
+    setPending(null);
+  };
+
+  const caseCommands: CommandSpec[] = [
+    {
+      id: "pnid-new",
+      label: "New P&ID",
+      menu: "case",
+      run: () => void newSheet(),
+      enabled: door !== null,
+      hint: "a blank A3 sheet",
+    },
+    {
+      id: "pnid-open",
+      label: "Open…",
+      menu: "case",
+      run: () => opening.current?.click(),
+      enabled: door !== null,
+      hint: "open a native .pnid.toml",
+    },
+    {
+      id: "pnid-save",
+      label: "Save",
+      menu: "case",
+      run: () => {
+        if (envelope !== null) {
+          void saveText(`${envelope.drawing.id}.pnid.toml`, envelope.document, "text/plain");
+        }
+      },
+      enabled: envelope !== null,
+      hint: "save the native TOML",
+    },
+    {
+      id: "pnid-inspect",
+      label: "Inspect a DEXPI drawing…",
+      menu: "case",
+      run: onInspect,
+      enabled: true,
+      hint: "switch to the read-only DEXPI viewer",
+    },
+  ];
+  const editCommands: CommandSpec[] = [
+    {
+      id: "pnid-undo",
+      label: "Undo",
+      menu: "edit",
+      run: () => void undo(),
+      enabled: (envelope?.history.undo ?? 0) > 0,
+      shortcut: "Ctrl/Cmd+Z",
+    },
+    {
+      id: "pnid-redo",
+      label: "Redo",
+      menu: "edit",
+      run: () => void redo(),
+      enabled: (envelope?.history.redo ?? 0) > 0,
+      shortcut: "Ctrl/Cmd+Shift+Z",
+    },
+    {
+      id: "pnid-delete",
+      label: "Delete",
+      menu: "edit",
+      run: () => {
+        if (selected?.kind === "item") {
+          void send({ command: "delete", id: selected.id });
+          setSelected(null);
+        }
+      },
+      enabled: selected?.kind === "item",
+      shortcut: "Del",
+    },
+    {
+      id: "pnid-rotate",
+      label: "Rotate 90°",
+      menu: "edit",
+      run: () => {
+        if (selected?.kind === "item") {
+          void send({ command: "rotate", item: selected.id });
+        }
+      },
+      enabled: selected?.kind === "item",
+      shortcut: "R",
+    },
+    {
+      id: "pnid-mirror",
+      label: "Mirror",
+      menu: "edit",
+      run: () => {
+        if (selected?.kind === "item") {
+          void send({ command: "mirror", item: selected.id });
+        }
+      },
+      enabled: selected?.kind === "item",
+      shortcut: "M",
+    },
+    {
+      id: "pnid-duplicate",
+      label: "Duplicate",
+      menu: "edit",
+      run: () => {
+        if (selected?.kind === "item") {
+          void send({ command: "duplicate", ids: [selected.id] });
+        }
+      },
+      enabled: selected?.kind === "item",
+      shortcut: "Ctrl/Cmd+D",
+    },
+    {
+      id: "pnid-align-flow",
+      label: "Straighten flow",
+      menu: "edit",
+      run: () => void send({ command: "align_flow" }),
+      enabled: envelope !== null && envelope.counts.pipes > 0,
+      hint: "turn every pipe drawn against the flow it makes plain",
+    },
+  ];
+  const helpCommands: CommandSpec[] = [
+    {
+      id: "pnid-manual",
+      label: "User manual",
+      menu: "help",
+      run: () => window.open(manualHome(), "_blank", "noopener"),
+      enabled: true,
+    },
+  ];
+  const menus: MenuSpec[] = standardMenus([
+    ...caseMenuCommands(caseCommands, {
+      active: "drawing",
+      onChoose: onInterface,
+    }),
+    ...editCommands,
+    ...helpCommands,
+  ]);
+
+  return (
+    <div className="app pnid-workspace" hidden={hidden}>
+      <header className="pnid-header">
+        <MenuBar menus={menus} />
+        <span className="pnid-mode">P&ID editor</span>
+        <button type="button" className="pnid-inspect" onClick={onInspect}>
+          Inspect DEXPI
+        </button>
+        <input
+          ref={opening}
+          type="file"
+          accept=".toml,text/plain"
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file !== undefined) {
+              void file.text().then(openText);
+            }
+            event.target.value = "";
+          }}
+        />
+      </header>
+      {fault === null ? null : (
+        <p className="pnid-fault" role="alert">
+          {fault}
+        </p>
+      )}
+      <div className="pnid-body">
+        {catalogue === null ? (
+          <p className="pnid-hint">Loading the symbol palette…</p>
+        ) : (
+          <PnidPalette
+            catalogue={catalogue}
+            pending={pending}
+            onPick={(key) => setPending((current) => (current === key ? null : key))}
+          />
+        )}
+        {envelope === null ? (
+          <p className="pnid-hint">The P&ID editor needs the browser module.</p>
+        ) : (
+          <PnidCanvas
+            drawing={envelope.drawing}
+            selected={selected}
+            pending={pending}
+            onSelect={setSelected}
+            onPlace={place}
+            onMove={(id, x, y) => void send({ command: "move", item: id, x, y })}
+            onConnect={(from, to) =>
+              void send({
+                command: "connect",
+                from_item: from.item,
+                from_port: from.port,
+                to_item: to.item,
+                to_port: to.port,
+              })
+            }
+          />
+        )}
+        <div className="pnid-side">
+          <PnidProperties
+            item={chosen}
+            onChangeTag={(item, tag) =>
+              void send({ command: "update_item", item, tag })
+            }
+          />
+          <PnidIssues issues={envelope?.issues ?? []} />
+        </div>
+      </div>
+      <footer className="pnid-status">
+        {envelope === null
+          ? "no sheet"
+          : `${envelope.counts.items} items · ${envelope.counts.pipes} pipes · ${envelope.counts.open_ports} open nozzles · ${envelope.history.undo} undo`}
+      </footer>
+    </div>
+  );
+}

@@ -29,6 +29,8 @@
 
 use wasm_bindgen::prelude::*;
 
+mod pnid;
+
 use azoth_process::load_palette_text;
 use azoth_process::middleware::command::Command;
 use azoth_process::middleware::session::Workspace;

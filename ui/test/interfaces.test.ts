@@ -38,15 +38,12 @@ describe("the interface model", () => {
     expect(INTERFACES.filter((spec) => spec.mount === "first-visit")).toHaveLength(3);
   });
 
-  it("gives the documents a save format and the viewer none", () => {
+  it("gives every interface a save format, the drawing included", () => {
     for (const spec of INTERFACES) {
-      if (spec.kind === "viewer") {
-        expect(spec.saveFormat).toBeNull();
-      } else {
-        expect(spec.saveFormat).toBe("TOML");
-      }
+      expect(spec.saveFormat).toBe("TOML");
     }
-    expect(interfaceOf("drawing").kind).toBe("viewer");
+    expect(interfaceOf("drawing").kind).toBe("document");
+    expect(interfaceOf("drawing").route).toBe("/pnid");
     expect(interfaceOf("safety").noun).toBe("safety study");
   });
 });

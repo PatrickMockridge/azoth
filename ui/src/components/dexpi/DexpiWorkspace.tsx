@@ -38,6 +38,7 @@ export function DexpiWorkspace({
   hidden,
   onOpenFlowsheet,
   onInterface,
+  onEdit,
 }: {
   exchange: ExchangeDoor | null;
   document: string;
@@ -45,6 +46,7 @@ export function DexpiWorkspace({
   hidden: boolean;
   onOpenFlowsheet: (toml: string) => boolean;
   onInterface: (id: InterfaceId) => void;
+  onEdit?: () => void;
 }) {
   const [sourceName, setSourceName] = useState<string | null>(null);
   // ui-ok: the DEXPI view is a second document, not part of the flowsheet envelope.
@@ -151,6 +153,14 @@ export function DexpiWorkspace({
       run: openFlowsheet,
       enabled: openable && view !== null && view.scaffold !== null,
       hint: "load the scaffold into the process simulation",
+    },
+    {
+      id: "edit-pnid",
+      label: "Edit P&ID…",
+      menu: "case",
+      run: onEdit ?? (() => {}),
+      enabled: onEdit !== undefined,
+      hint: "open the editable P&ID window",
     },
   ];
   const otherCommands: CommandSpec[] = [

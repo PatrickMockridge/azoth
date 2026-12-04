@@ -947,3 +947,178 @@ export interface DexpiExport {
   diagram_groups: number;
   diagram_primitives: number;
 }
+
+// -- the P&ID editor, from `azoth_pnid` -------------------------------------
+
+/** A point in the P&ID's millimetre, Y-up frame. */
+export interface PnidPoint {
+  x: number;
+  y: number;
+}
+
+/** An axis-aligned rectangle in the same frame. */
+export interface PnidRect {
+  min_x: number;
+  min_y: number;
+  max_x: number;
+  max_y: number;
+}
+
+export type PnidFill = "white" | "stroke";
+
+/** One symbol primitive after mirror, rotation and translation. */
+export type PnidPrimitive =
+  | { kind: "polyline"; points: PnidPoint[]; width: number; fill: PnidFill | null }
+  | {
+      kind: "circle";
+      center: PnidPoint;
+      radius: number;
+      width: number;
+      fill: PnidFill | null;
+    }
+  | {
+      kind: "arc";
+      center: PnidPoint;
+      radius: number;
+      start: number;
+      end: number;
+      width: number;
+    }
+  | { kind: "text"; at: PnidPoint; text: string; height: number; rotation: number };
+
+export type PnidSide = "west" | "east" | "north" | "south";
+
+/** One nozzle, where it actually is on the sheet. */
+export interface PnidPort {
+  name: string;
+  side: PnidSide;
+  x: number;
+  y: number;
+  angle: number;
+  nozzle_id: string;
+  nozzle_class: string | null;
+  sub_tag: string | null;
+}
+
+/** One placed item, resolved for drawing and hit-testing. */
+export interface PnidItem {
+  id: string;
+  dexpi_class: string;
+  kind: string;
+  tag: string | null;
+  attrs: Record<string, string>;
+  x: number;
+  y: number;
+  rotation: number;
+  mirrored: boolean;
+  bbox: PnidRect;
+  hit: PnidRect;
+  ports: PnidPort[];
+  primitives: PnidPrimitive[];
+}
+
+/** One pipe's routed centre line. */
+export interface PnidPipe {
+  id: string;
+  from_item: string;
+  from_port: string;
+  to_item: string;
+  to_port: string;
+  line_number: string | null;
+  fluid_code: string | null;
+  route: PnidPoint[];
+  pinned: boolean;
+}
+
+/** One label the layout engine placed. */
+export interface PnidLabel {
+  at: PnidPoint;
+  text: string;
+  size: number;
+}
+
+/** The whole sheet as the canvas reads it. */
+export interface PnidDrawing {
+  id: string;
+  width: number;
+  height: number;
+  title_block: Record<string, unknown>;
+  frame: PnidPrimitive[];
+  items: PnidItem[];
+  pipes: PnidPipe[];
+  labels: PnidLabel[];
+}
+
+/** One connectivity finding. */
+export interface PnidIssue {
+  kind: string;
+  item: string | null;
+  port: string | null;
+  detail: string;
+}
+
+/** What a delete took with it. */
+export interface PnidRemoved {
+  items: string[];
+  pipes: string[];
+  relations: string[];
+  actuations: string[];
+  bubbles: string[];
+}
+
+/** What one command did. */
+export interface PnidOutcome {
+  placed?: string;
+  tag?: string | null;
+  removed?: PnidRemoved;
+  mirrored?: boolean;
+  moved?: string[];
+  duplicated?: string[];
+  turned?: string[];
+  ports?: string[];
+}
+
+/** The answer to every P&ID call. */
+export interface PnidEnvelope {
+  ok: boolean;
+  document: string;
+  drawing: PnidDrawing;
+  issues: PnidIssue[];
+  history: { undo: number; redo: number };
+  counts: { items: number; pipes: number; open_ports: number };
+  outcome?: PnidOutcome;
+}
+
+/** One palette section. */
+export interface PnidSection {
+  key: string;
+  label: string;
+}
+
+/** The DEXPI parent group of one symbol. */
+export interface PnidGroup {
+  key: string;
+  group: string;
+  label: string;
+}
+
+/** One palette symbol: name, extent and tag letter; geometry is in the drawing. */
+export interface PnidSymbol {
+  key: string;
+  dexpi_class: string | null;
+  kind: string;
+  label: string;
+  label_en: string;
+  role: string;
+  width: number;
+  height: number;
+  tag_letter: string | null;
+  placeable: boolean;
+}
+
+/** The six sections, the parent groups and every symbol. */
+export interface PnidCatalogue {
+  sections: PnidSection[];
+  groups: PnidGroup[];
+  symbols: PnidSymbol[];
+}

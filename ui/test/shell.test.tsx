@@ -174,9 +174,9 @@ it("shows the Drawing workspace instead of the flowsheet", async () => {
   }
   chooseInterface("Drawing");
   await waitFor(() => {
-    expect(container.querySelector(".app.dexpi-workspace")).not.toBeNull();
+    expect(container.querySelector(".app.pnid-workspace")).not.toBeNull();
   });
-  const drawing = container.querySelector<HTMLElement>(".app.dexpi-workspace");
+  const drawing = container.querySelector<HTMLElement>(".app.pnid-workspace");
   expect(drawing?.hidden).toBe(false);
   expect(flowsheet.hidden).toBe(true);
 });
@@ -186,13 +186,13 @@ it("reaches every interface through the Case menu in every shell", async () => {
     stubFetch();
     const container = await openLayout(layout);
     const flowsheet = container.querySelector<HTMLElement>(
-      ".app:not(.calculations):not(.safety):not(.dexpi-workspace)",
+      ".app:not(.calculations):not(.safety):not(.dexpi-workspace):not(.pnid-workspace)",
     );
     if (flowsheet === null) {
       throw new Error("the flowsheet should be mounted");
     }
     for (const [label, selector] of [
-      ["Drawing", ".app.dexpi-workspace"],
+      ["Drawing", ".app.pnid-workspace"],
       ["Calculation", ".app.calculations"],
       ["Safety study", ".app.safety"],
     ] as const) {

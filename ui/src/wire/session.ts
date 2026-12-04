@@ -26,9 +26,12 @@ import type {
   Envelope,
   ExecutionOrder,
   ExchangeOptions,
+  PnidCatalogue,
+  PnidEnvelope,
   SafetyEnvelope,
   SheetEnvelope,
 } from "./types";
+import type { PnidCommand } from "./pnidCommands";
 
 /** A live document, as the editor holds it. */
 export interface Session {
@@ -151,10 +154,33 @@ export interface ExchangeDoor {
   ): Promise<DexpiExport>;
 }
 
-/** Every document a page talks to: the flowsheet, the book, the study and the exchange. */
+/** A live P&ID. */
+export interface PnidSession {
+  /** Apply one edit, and answer with the whole P&ID envelope. */
+  apply(command: PnidCommand): Promise<PnidEnvelope>;
+  undo(): Promise<PnidEnvelope>;
+  redo(): Promise<PnidEnvelope>;
+}
+
+/** A P&ID session, and the envelope it was opened with. */
+export interface PnidOpened {
+  session: PnidSession;
+  envelope: PnidEnvelope;
+}
+
+/** The P&ID editor: blank or opened, and the palette it draws from. */
+export interface PnidDoor {
+  readonly kind: "openable";
+  blank(): Promise<PnidOpened>;
+  open(document: string): Promise<PnidOpened>;
+  catalogue(): Promise<PnidCatalogue>;
+}
+
+/** Every document a page talks to: the flowsheet, the book, the study, the exchange and the P&ID. */
 export interface Doors {
   flowsheet: Door;
   sheets: SheetDoor;
   safety: SafetyDoor;
   exchange: ExchangeDoor;
+  pnid: PnidDoor;
 }
