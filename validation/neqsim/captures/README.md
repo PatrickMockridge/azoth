@@ -1632,6 +1632,22 @@ SRK and PR.
   > captures/flow_assurance_solids_probe.tsv
 ```
 
+**The asphaltene-screens probe is the two pure screening classes of the asphaltene row at the
+`0e34f48` code pin**: `DeBoerAsphalteneScreening.boundaries` at nine densities — the raw
+quadratics beside the capped triple, so the no-problem cap and the zero-width slight band are
+visible — and the screening over the upstream test states with the asphaltene-content multiplier
+and its 0.5 floor, a negative undersaturation, and the NaN API at zero and negative density;
+`RefractiveIndexAsphalteneScreening`'s density correlation across the `fri = 1` domain end, its
+SARA onset correlation at both `raRatio` clamps and both ends of the `[1.42, 1.55]` clamp, every
+stability band and each branch where a missing RI answers NaN, the critical dilution ratio at
+both ends of `(0, 1)`, and the setter arithmetic from API and density.
+
+```bash
+../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar AsphalteneScreeningProbe.java
+../../tools/gated.sh java -cp .:neqsim-0e34f48.jar AsphalteneScreeningProbe \
+  > captures/asphaltene_screening_probe.tsv
+```
+
 **The characterization fluid-rebuild probe** records `PseudoComponentCombiner`'s two fluid
 builders and its binary-interaction transfer: two and three unequal reservoir fluids combined at
 a target pseudo-component count, a target beyond the pool, base-only fluids and a base-only fluid
