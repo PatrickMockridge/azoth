@@ -1048,18 +1048,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     (
         "eos.asphaltene_solid_model",
-        "kij_exponent",
-        "dimensionless",
-    ),
-    (
-        "eos.asphaltene_solid_model",
         "solid_molar_volume",
         "molar_volume",
-    ),
-    (
-        "eos.asphaltene_solid_model",
-        "solid_enthalpy",
-        "molar_energy",
     ),
     (
         "eos.asphaltene_solid_model",
@@ -1083,19 +1073,19 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.asphaltene_solid_model", "pressure", "pressure"),
     (
-        "eos.asphaltene_solid_onset",
+        "eos.asphaltene_solid_model",
         "kij_exponent",
         "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_model",
+        "solid_enthalpy",
+        "molar_energy",
     ),
     (
         "eos.asphaltene_solid_onset",
         "solid_molar_volume",
         "molar_volume",
-    ),
-    (
-        "eos.asphaltene_solid_onset",
-        "solid_enthalpy",
-        "molar_energy",
     ),
     (
         "eos.asphaltene_solid_onset",
@@ -1120,6 +1110,16 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.asphaltene_solid_onset", "maximum_pressure", "pressure"),
     ("eos.asphaltene_solid_onset", "minimum_pressure", "pressure"),
     ("eos.asphaltene_solid_onset", "pressure_step", "pressure"),
+    (
+        "eos.asphaltene_solid_onset",
+        "kij_exponent",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_solid_onset",
+        "solid_enthalpy",
+        "molar_energy",
+    ),
     (
         "eos.barite_celestite_solid_solution",
         "margules",

@@ -975,24 +975,24 @@ pub fn argon_solid_phase(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, eos, asphaltene_component, kij_exponent, solid_molar_volume, solid_enthalpy, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, pressure))]
+#[pyo3(signature = (components, eos, solid_molar_volume, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, pressure, asphaltene_component, kij_exponent, solid_enthalpy))]
 #[pyo3(
-    text_signature = "(components, eos, asphaltene_component, kij_exponent, solid_molar_volume, solid_enthalpy, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, pressure)"
+    text_signature = "(components, eos, solid_molar_volume, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, pressure, asphaltene_component, kij_exponent, solid_enthalpy)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn asphaltene_solid_model(
     py: Python<'_>,
     components: Vec<crate::records_gen::AsphalteneComponent>,
     eos: &str,
-    asphaltene_component: Option<&str>,
-    kij_exponent: Option<f64>,
     solid_molar_volume: f64,
-    solid_enthalpy: Option<f64>,
     ln_reference_fugacity: f64,
     reference_temperature: f64,
     reference_pressure: f64,
     temperature: f64,
     pressure: f64,
+    asphaltene_component: Option<&str>,
+    kij_exponent: Option<f64>,
+    solid_enthalpy: Option<f64>,
 ) -> PyResult<crate::transport_gen::PyAsphalteneSolidModelResult> {
     let components_records: Vec<azoth_eos::asphaltene_solid::AsphalteneComponent> = components
         .into_iter()
@@ -1011,15 +1011,15 @@ pub fn asphaltene_solid_model(
     azoth_eos::asphaltene_solid_model::asphaltene_solid_model(
         &components_records,
         eos,
-        asphaltene_component,
-        kij_exponent,
         solid_molar_volume,
-        solid_enthalpy,
         ln_reference_fugacity,
         kelvins(reference_temperature),
         pascals(reference_pressure),
         kelvins(temperature),
         pascals(pressure),
+        asphaltene_component,
+        kij_exponent,
+        solid_enthalpy,
     )
     .map(|r| crate::transport_gen::PyAsphalteneSolidModelResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
@@ -1029,19 +1029,16 @@ pub fn asphaltene_solid_model(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, eos, asphaltene_component, kij_exponent, solid_molar_volume, solid_enthalpy, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, maximum_pressure, minimum_pressure, pressure_step))]
+#[pyo3(signature = (components, eos, solid_molar_volume, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, maximum_pressure, minimum_pressure, pressure_step, asphaltene_component, kij_exponent, solid_enthalpy))]
 #[pyo3(
-    text_signature = "(components, eos, asphaltene_component, kij_exponent, solid_molar_volume, solid_enthalpy, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, maximum_pressure, minimum_pressure, pressure_step)"
+    text_signature = "(components, eos, solid_molar_volume, ln_reference_fugacity, reference_temperature, reference_pressure, temperature, maximum_pressure, minimum_pressure, pressure_step, asphaltene_component, kij_exponent, solid_enthalpy)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn asphaltene_solid_onset(
     py: Python<'_>,
     components: Vec<crate::records_gen::AsphalteneComponent>,
     eos: &str,
-    asphaltene_component: Option<&str>,
-    kij_exponent: Option<f64>,
     solid_molar_volume: f64,
-    solid_enthalpy: Option<f64>,
     ln_reference_fugacity: f64,
     reference_temperature: f64,
     reference_pressure: f64,
@@ -1049,6 +1046,9 @@ pub fn asphaltene_solid_onset(
     maximum_pressure: f64,
     minimum_pressure: f64,
     pressure_step: f64,
+    asphaltene_component: Option<&str>,
+    kij_exponent: Option<f64>,
+    solid_enthalpy: Option<f64>,
 ) -> PyResult<crate::transport_gen::PyAsphalteneSolidOnsetResult> {
     let components_records: Vec<azoth_eos::asphaltene_solid::AsphalteneComponent> = components
         .into_iter()
@@ -1067,10 +1067,7 @@ pub fn asphaltene_solid_onset(
     azoth_eos::asphaltene_solid_onset::asphaltene_solid_onset(
         &components_records,
         eos,
-        asphaltene_component,
-        kij_exponent,
         solid_molar_volume,
-        solid_enthalpy,
         ln_reference_fugacity,
         kelvins(reference_temperature),
         pascals(reference_pressure),
@@ -1078,6 +1075,9 @@ pub fn asphaltene_solid_onset(
         pascals(maximum_pressure),
         pascals(minimum_pressure),
         pascals(pressure_step),
+        asphaltene_component,
+        kij_exponent,
+        solid_enthalpy,
     )
     .map(|r| crate::transport_gen::PyAsphalteneSolidOnsetResult::from(&r))
     .map_err(|e| to_pyerr(py, e))

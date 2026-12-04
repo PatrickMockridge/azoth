@@ -403,8 +403,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_solid_model': {
         "calc_id": 'eos.asphaltene_solid_model',
         "name": 'The calibrated solid asphaltene model at a state',
-        "spec": {'path': 'specs/models/eos/asphaltene_solid_model.toml', 'sha256': '5f03ae9afbb2a818d76b73060f817a3cdcb9a3a7f28cad02ae9cb3a9833c0bdd'},
-        "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_model.py', 'sha256': '94a01e3da26ccf3bcf7e012f23e01f551df68a5758bfd227d273dbf5a92074ad'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_model.rs', 'sha256': '7f5613166b3693ca62b9a0a7aa1bf94a368d75691ebba51a4fb24a053ea58a45'}],
+        "spec": {'path': 'specs/models/eos/asphaltene_solid_model.toml', 'sha256': 'b8b73bfa3bf422dc2fe662b82476b322fdfcfb4eb9084e58c0903e3759cb99fb'},
+        "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_model.py', 'sha256': '94a01e3da26ccf3bcf7e012f23e01f551df68a5758bfd227d273dbf5a92074ad'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_model.rs', 'sha256': '88674cd9d263290542a9da3f5c5b56be463fcb192857c7fdd03e4c7abb457e77'}],
         "source": 'NeqSim master `AsphalteneSolidModel`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -414,8 +414,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_solid_onset': {
         "calc_id": 'eos.asphaltene_solid_onset',
         "name": 'Upper and lower asphaltene onset pressures',
-        "spec": {'path': 'specs/models/eos/asphaltene_solid_onset.toml', 'sha256': '5d79d176c03413a360b376e773f9821954b65a4cfc3ab1416053e81918e59d3e'},
-        "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_onset.py', 'sha256': 'ecaf2afa22a55a5420ff540a0071b7dd735ff1beb1b4a3c1d48222ed8027ea9f'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_onset.rs', 'sha256': '21b7b1edd3193e747b12aca1555112044ce8f302a1cd27470ddda732c75bc52c'}],
+        "spec": {'path': 'specs/models/eos/asphaltene_solid_onset.toml', 'sha256': '11325afa748026b1f5135c987cf0e4f17abe7551663a825762f430311092f8b3'},
+        "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_onset.py', 'sha256': 'ecaf2afa22a55a5420ff540a0071b7dd735ff1beb1b4a3c1d48222ed8027ea9f'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_onset.rs', 'sha256': '5a99e6748efed953a218f6d2321ededc3c269253e306919a4ec6d9f00d33378d'}],
         "source": 'NeqSim master `AsphalteneSolidModel`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -1778,7 +1778,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.naphthenate_model_fitting': {
         "calc_id": 'eos.naphthenate_model_fitting',
         "name": 'Weighted least-squares regression of the naphthenate scenario parameters',
-        "spec": {'path': 'specs/models/eos/naphthenate_model_fitting.toml', 'sha256': '843895a4771ecd23d2cbdfcb96b31324e88eaf4e4913a2e932f5c520190f80c4'},
+        "spec": {'path': 'specs/models/eos/naphthenate_model_fitting.toml', 'sha256': 'f3a7ab83865b656a778f429a200be3c4b95dd1dfd24609961d8f676a066080f7'},
         "code": [{'path': 'python/src/azoth/eos/reference/naphthenate_model_fitting.py', 'sha256': '1ba87c185a25729cd645b90b894453b37440a883664f4fca9de993d4a972e021'}, {'path': 'crates/azoth-eos/src/naphthenate_model_fitting.rs', 'sha256': 'b18600f76c3c3079ebcdf44b7e0815462ae3767e34a73121f3281108313d4b22'}],
         "source": 'NeqSim master `NaphthenateModelFitting.solve`',
         "verification": 'partially_verified',

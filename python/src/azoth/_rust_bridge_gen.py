@@ -1924,15 +1924,15 @@ def asphaltene_solid_model(components: Sequence[Mapping[str, Any]], eos: str, so
     result = _core.asphaltene_solid_model(
         input_records_to_si(spec, "components", components),
         eos,
-        asphaltene_component,
-        None if kij_exponent is None else kij_exponent,
         _si(spec, "solid_molar_volume", solid_molar_volume),
-        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
         ln_reference_fugacity,
         input_to_si(spec, "reference_temperature", reference_temperature),
         input_to_si(spec, "reference_pressure", reference_pressure),
         input_to_si(spec, "temperature", temperature),
         input_to_si(spec, "pressure", pressure),
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
     )
     return AsphalteneSolidModelResult(
         ln_asphaltene_fugacity=result.ln_asphaltene_fugacity,
@@ -1950,10 +1950,7 @@ def asphaltene_solid_onset(components: Sequence[Mapping[str, Any]], eos: str, so
     result = _core.asphaltene_solid_onset(
         input_records_to_si(spec, "components", components),
         eos,
-        asphaltene_component,
-        None if kij_exponent is None else kij_exponent,
         _si(spec, "solid_molar_volume", solid_molar_volume),
-        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
         ln_reference_fugacity,
         input_to_si(spec, "reference_temperature", reference_temperature),
         input_to_si(spec, "reference_pressure", reference_pressure),
@@ -1961,6 +1958,9 @@ def asphaltene_solid_onset(components: Sequence[Mapping[str, Any]], eos: str, so
         input_to_si(spec, "maximum_pressure", maximum_pressure),
         input_to_si(spec, "minimum_pressure", minimum_pressure),
         input_to_si(spec, "pressure_step", pressure_step),
+        asphaltene_component,
+        None if kij_exponent is None else kij_exponent,
+        None if solid_enthalpy is None else input_to_si(spec, "solid_enthalpy", solid_enthalpy),
     )
     return AsphalteneSolidOnsetResult(
         upper_onset_pressure=None if result.upper_onset_pressure is None else from_si(result.upper_onset_pressure.magnitude_si, result.upper_onset_pressure.unit),
@@ -4543,12 +4543,12 @@ def naphthenate_model_fitting(scenarios: Sequence[Mapping[str, Any]], soap_obser
     spec = _models_gen.model("eos.naphthenate_model_fitting")
     result = _core.naphthenate_model_fitting(
         input_records_to_si(spec, "scenarios", scenarios),
+        input_records_to_si(spec, "parameters", parameters),
         None if soap_observations is None else input_records_to_si(spec, "soap_observations", soap_observations),
         None if arn_fraction_observations is None else input_records_to_si(spec, "arn_fraction_observations", arn_fraction_observations),
         None if acid_observations is None else input_records_to_si(spec, "acid_observations", acid_observations),
         None if ph_observations is None else input_records_to_si(spec, "ph_observations", ph_observations),
         None if onset_observations is None else input_records_to_si(spec, "onset_observations", onset_observations),
-        input_records_to_si(spec, "parameters", parameters),
         None if max_iterations is None else _count("max_iterations", max_iterations),
     )
     return NaphthenateModelFittingResult(

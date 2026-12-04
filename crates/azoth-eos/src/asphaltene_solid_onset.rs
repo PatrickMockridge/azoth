@@ -20,10 +20,7 @@ use crate::results::AsphalteneSolidOnsetResult;
 pub fn asphaltene_solid_onset(
     components: &[AsphalteneComponent],
     eos: &str,
-    asphaltene_component: Option<&str>,
-    kij_exponent: Option<f64>,
     solid_molar_volume: f64,
-    solid_enthalpy: Option<f64>,
     ln_reference_fugacity: f64,
     reference_temperature: ThermodynamicTemperature,
     reference_pressure: Pressure,
@@ -31,6 +28,9 @@ pub fn asphaltene_solid_onset(
     maximum_pressure: Pressure,
     minimum_pressure: Pressure,
     pressure_step: Pressure,
+    asphaltene_component: Option<&str>,
+    kij_exponent: Option<f64>,
+    solid_enthalpy: Option<f64>,
 ) -> Result<AsphalteneSolidOnsetResult> {
     let cubic = cubic_from(eos)?;
     let exponent = kij_exponent.unwrap_or(1.0);

@@ -110,6 +110,13 @@ description = "the ARN formation enthalpy.\n"
 [inputs.scenarios.fields.calibrated]
 type = "boolean"
 description = "whether the parameters were regressed to data.\n"
+[inputs.parameters]
+type = "record_list"
+row_type = "NaphthenateParameterRow"
+description = "the parameters to adjust, by name; a name repeated is one parameter.\n"
+[inputs.parameters.fields.parameter]
+type = "string"
+description = "one of pka, log_partition_coefficient, pksp_calcium_soap, pk_arn, calcium_soap_dissolution_enthalpy, arn_formation_enthalpy.\n"
 [inputs.soap_observations]
 type = "record_list"
 row_type = "NaphthenateMassObservation"
@@ -183,13 +190,6 @@ description = "the measured onset pH.\n"
 [inputs.onset_observations.fields.standard_deviation]
 unit = "dimensionless"
 description = "its standard deviation, positive.\n"
-[inputs.parameters]
-type = "record_list"
-row_type = "NaphthenateParameterRow"
-description = "the parameters to adjust, by name; a name repeated is one parameter.\n"
-[inputs.parameters.fields.parameter]
-type = "string"
-description = "one of pka, log_partition_coefficient, pksp_calcium_soap, pk_arn, calcium_soap_dissolution_enthalpy, arn_formation_enthalpy.\n"
 [inputs.max_iterations]
 unit = "dimensionless"
 optional = true

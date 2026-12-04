@@ -30,10 +30,7 @@ not an equation, and both implementations read it from here.
 |---|---|---|
 | `components` | - | the fluid's components, one record each; a base row names a databank substance and a pseudo row states its own constants. |
 | `eos` | pr / srk | the cubic the fluid is flashed under. |
-| `asphaltene_component` | - | *Optional.* the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`. |
-| `kij_exponent` | dimensionless | *Optional.* the size-asymmetry exponent; absent is 1.0. |
 | `solid_molar_volume` | m**3/mol | the calibrated solid molar volume, from `eos.asphaltene_solid_calibration`. |
-| `solid_enthalpy` | J/mol | *Optional.* the calibrated solid enthalpy; absent is zero. |
 | `ln_reference_fugacity` | dimensionless | the asphaltene's fugacity at the anchor, `ln(bar)`, from the calibration. |
 | `reference_temperature` | K | the anchor temperature. |
 | `reference_pressure` | Pa | the anchor pressure. |
@@ -41,6 +38,9 @@ not an equation, and both implementations read it from here.
 | `maximum_pressure` | Pa | the top of the search, where the scan starts. |
 | `minimum_pressure` | Pa | the bottom of the search. |
 | `pressure_step` | Pa | the scan's step; the class's own default is 10 bar. |
+| `asphaltene_component` | - | *Optional.* the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`. |
+| `kij_exponent` | dimensionless | *Optional.* the size-asymmetry exponent; absent is 1.0. |
+| `solid_enthalpy` | J/mol | *Optional.* the calibrated solid enthalpy; absent is zero. |
 
 
 ## Outputs

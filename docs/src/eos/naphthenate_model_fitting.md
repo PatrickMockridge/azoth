@@ -29,12 +29,12 @@ not an equation, and both implementations read it from here.
 | Name | Unit | Description |
 |---|---|---|
 | `scenarios` | - | the experimental conditions, one row each, in SI; the parameter values beside them are the starting points for the fitted parameters. |
+| `parameters` | - | the parameters to adjust, by name; a name repeated is one parameter. |
 | `soap_observations` | - | *Optional.* precipitated calcium soap, kg/m3 oil, one row per measurement. |
 | `arn_fraction_observations` | - | *Optional.* the precipitated ARN fraction, dimensionless, one row per measurement. |
 | `acid_observations` | - | *Optional.* the aqueous organic acid, kg/m3 water, one row per measurement. |
 | `ph_observations` | - | *Optional.* the equilibrium water pH, one row per measurement. |
 | `onset_observations` | - | *Optional.* an onset pH, one row per measurement. |
-| `parameters` | - | the parameters to adjust, by name; a name repeated is one parameter. |
 | `max_iterations` | dimensionless | *Optional.* the outer iteration cap; absent is 100. |
 
 

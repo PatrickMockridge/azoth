@@ -22,15 +22,15 @@ use crate::results::AsphalteneSolidModelResult;
 pub fn asphaltene_solid_model(
     components: &[AsphalteneComponent],
     eos: &str,
-    asphaltene_component: Option<&str>,
-    kij_exponent: Option<f64>,
     solid_molar_volume: f64,
-    solid_enthalpy: Option<f64>,
     ln_reference_fugacity: f64,
     reference_temperature: ThermodynamicTemperature,
     reference_pressure: Pressure,
     temperature: ThermodynamicTemperature,
     pressure: Pressure,
+    asphaltene_component: Option<&str>,
+    kij_exponent: Option<f64>,
+    solid_enthalpy: Option<f64>,
 ) -> Result<AsphalteneSolidModelResult> {
     let cubic = cubic_from(eos)?;
     let exponent = kij_exponent.unwrap_or(1.0);

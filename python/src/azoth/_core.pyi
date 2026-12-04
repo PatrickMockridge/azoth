@@ -444,6 +444,11 @@ class NaphthenateScenarioRow(TypedDict):
     arn_formation_enthalpy: float
     calibrated: bool
 
+class NaphthenateParameterRow(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    parameter: str
+
 class NaphthenateMassObservation(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -479,11 +484,6 @@ class NaphthenateOnsetObservation(TypedDict):
     onset: str
     measured: float
     standard_deviation: float
-
-class NaphthenateParameterRow(TypedDict):
-    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
-
-    parameter: str
 
 class ProductionChemicalDose(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""

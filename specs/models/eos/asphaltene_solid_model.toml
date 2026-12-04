@@ -75,21 +75,9 @@ description = "the row's normal liquid density; the asphaltene's sets the defaul
 type = "enum"
 values = ["pr", "srk"]
 description = "the cubic the fluid is flashed under.\n"
-[inputs.asphaltene_component]
-type = "string"
-optional = true
-description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`.\n"
-[inputs.kij_exponent]
-unit = "dimensionless"
-optional = true
-description = "the size-asymmetry exponent; absent is 1.0.\n"
 [inputs.solid_molar_volume]
 unit = "m**3/mol"
 description = "the calibrated solid molar volume, from `eos.asphaltene_solid_calibration`.\n"
-[inputs.solid_enthalpy]
-unit = "J/mol"
-optional = true
-description = "the calibrated solid enthalpy; absent is zero.\n"
 [inputs.ln_reference_fugacity]
 unit = "dimensionless"
 description = "the asphaltene's fugacity at the anchor, `ln(bar)`, from the calibration.\n"
@@ -105,6 +93,18 @@ description = "the state's absolute temperature.\n"
 [inputs.pressure]
 unit = "Pa"
 description = "the state's absolute pressure.\n"
+[inputs.asphaltene_component]
+type = "string"
+optional = true
+description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`.\n"
+[inputs.kij_exponent]
+unit = "dimensionless"
+optional = true
+description = "the size-asymmetry exponent; absent is 1.0.\n"
+[inputs.solid_enthalpy]
+unit = "J/mol"
+optional = true
+description = "the calibrated solid enthalpy; absent is zero.\n"
 [outputs]
 [outputs.ln_asphaltene_fugacity]
 unit = "dimensionless"

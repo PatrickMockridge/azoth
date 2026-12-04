@@ -2158,20 +2158,20 @@ pub fn wax_solid_fugacity(
 /// The naphthenate regression: optional record lists are the shape the wrapper
 /// generator leaves to a hand binding, so every row is mapped field by field.
 #[pyfunction]
-#[pyo3(signature = (scenarios, soap_observations = None, arn_fraction_observations = None, acid_observations = None, ph_observations = None, onset_observations = None, parameters = Vec::new(), max_iterations = None))]
+#[pyo3(signature = (scenarios, parameters = Vec::new(), soap_observations = None, arn_fraction_observations = None, acid_observations = None, ph_observations = None, onset_observations = None, max_iterations = None))]
 #[pyo3(
-    text_signature = "(scenarios, soap_observations=None, arn_fraction_observations=None, acid_observations=None, ph_observations=None, onset_observations=None, parameters=(), max_iterations=None)"
+    text_signature = "(scenarios, parameters=(), soap_observations=None, arn_fraction_observations=None, acid_observations=None, ph_observations=None, onset_observations=None, max_iterations=None)"
 )]
 #[allow(clippy::too_many_arguments)]
 pub fn naphthenate_model_fitting(
     py: Python<'_>,
     scenarios: Vec<crate::records_gen::NaphthenateScenarioRow>,
+    parameters: Vec<crate::records_gen::NaphthenateParameterRow>,
     soap_observations: Option<Vec<crate::records_gen::NaphthenateMassObservation>>,
     arn_fraction_observations: Option<Vec<crate::records_gen::NaphthenateFractionObservation>>,
     acid_observations: Option<Vec<crate::records_gen::NaphthenateAcidObservation>>,
     ph_observations: Option<Vec<crate::records_gen::NaphthenatePhObservation>>,
     onset_observations: Option<Vec<crate::records_gen::NaphthenateOnsetObservation>>,
-    parameters: Vec<crate::records_gen::NaphthenateParameterRow>,
     max_iterations: Option<u32>,
 ) -> PyResult<crate::transport_gen::PyNaphthenateModelFittingResult> {
     use azoth_eos::naphthenate_model_fitting as kernel;

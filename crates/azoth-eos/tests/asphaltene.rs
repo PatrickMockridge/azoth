@@ -105,10 +105,7 @@ fn a_non_positive_step_is_refused() {
     let err = asphaltene_solid_onset(
         &rows,
         "srk",
-        None,
-        None,
         8.695_652_173_913_044e-4,
-        None,
         -29.0,
         kelvins(363.15),
         pascals(2.5e7),
@@ -116,6 +113,9 @@ fn a_non_positive_step_is_refused() {
         pascals(5.0e7),
         pascals(2.0e6),
         pascals(0.0),
+        None,
+        None,
+        None,
     )
     .expect_err("zero step");
     assert!(matches!(err, AzothError::InvalidInput { .. }));
@@ -128,15 +128,15 @@ fn a_calibrated_state_answers_finitely() {
     let state = asphaltene_solid_model(
         &rows,
         "srk",
-        None,
-        Some(calibrated.kij_exponent),
         calibrated.solid_molar_volume,
-        Some(calibrated.solid_enthalpy),
         calibrated.ln_reference_fugacity,
         kelvins(calibrated.reference_temperature),
         pascals(calibrated.reference_pressure),
         kelvins(363.15),
         pascals(2.5e7),
+        None,
+        Some(calibrated.kij_exponent),
+        Some(calibrated.solid_enthalpy),
     )
     .expect("computes");
     assert!(state.ln_asphaltene_fugacity.is_finite());
