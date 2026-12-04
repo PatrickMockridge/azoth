@@ -104,6 +104,7 @@ import type {
 } from "./types";
 import type {
   PnidCatalogue,
+  PnidDexpiExport,
   PnidDrawing,
   PnidEnvelope,
   PnidOutcome,
@@ -1454,6 +1455,17 @@ export const parsePnidDrawing = (json: string): PnidDrawing =>
   parse(json, (value) => pnidDrawing(value, "the p&id drawing"));
 export const parsePnidCatalogue = (json: string): PnidCatalogue =>
   parse(json, decodePnidCatalogue);
+export const parsePnidDexpiExport = (json: string): PnidDexpiExport =>
+  parse(json, (value) => {
+    const path = "the p&id dexpi export";
+    const raw = obj(value, path);
+    return {
+      xml: str(raw.xml, `${path}.xml`),
+      written: num(raw.written, `${path}.written`),
+      dropped: list(raw.dropped, `${path}.dropped`, str),
+      stand_ins: list(raw.stand_ins, `${path}.stand_ins`, str),
+    };
+  });
 
 const COVERAGE_STATUSES = [
   "modelled",

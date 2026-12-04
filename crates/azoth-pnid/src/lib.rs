@@ -19,6 +19,7 @@
 //! as the oracle in `validation/openpnid/`.
 
 pub mod command;
+pub mod dexpi;
 pub mod editor;
 pub mod error;
 pub mod flow;

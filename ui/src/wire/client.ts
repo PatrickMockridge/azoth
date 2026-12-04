@@ -22,6 +22,7 @@ import {
   parseDexpiView,
   parseEnvelope,
   parsePnidCatalogue,
+  parsePnidDexpiExport,
   parsePnidEnvelope,
   parseSafetyEnvelope,
   parseSheetEnvelope,
@@ -196,6 +197,10 @@ class WasmPnidSession implements PnidSession {
 
   async redo(): Promise<ReturnType<typeof parsePnidEnvelope>> {
     return parsePnidEnvelope(this.#editor.redo());
+  }
+
+  async exportDexpi() {
+    return parsePnidDexpiExport(this.#editor.export_dexpi());
   }
 }
 

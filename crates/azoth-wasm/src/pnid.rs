@@ -92,6 +92,15 @@ impl PnidEditor {
     pub fn check(&self) -> Result<String, JsValue> {
         serde_json::to_string(&self.editor.issues()).map_err(failed)
     }
+
+    /// The DEXPI 2.0.1 XML and the report of what it could not carry.
+    ///
+    /// # Errors
+    /// A non-finite quantity or a writer failure.
+    pub fn export_dexpi(&self) -> Result<String, JsValue> {
+        let report = azoth_pnid::dexpi::export(self.editor.document()).map_err(failed)?;
+        serde_json::to_string(&report).map_err(failed)
+    }
 }
 
 /// A blank A3 sheet, as the TOML a `PnidEditor` opens.

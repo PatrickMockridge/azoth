@@ -27,6 +27,7 @@ import type {
   ExecutionOrder,
   ExchangeOptions,
   PnidCatalogue,
+  PnidDexpiExport,
   PnidEnvelope,
   SafetyEnvelope,
   SheetEnvelope,
@@ -160,6 +161,8 @@ export interface PnidSession {
   apply(command: PnidCommand): Promise<PnidEnvelope>;
   undo(): Promise<PnidEnvelope>;
   redo(): Promise<PnidEnvelope>;
+  /** The DEXPI 2.0.1 XML and the report of what it could not carry. */
+  exportDexpi(): Promise<PnidDexpiExport>;
 }
 
 /** A P&ID session, and the envelope it was opened with. */

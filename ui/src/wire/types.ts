@@ -1122,3 +1122,11 @@ export interface PnidCatalogue {
   groups: PnidGroup[];
   symbols: PnidSymbol[];
 }
+
+/** The DEXPI XML and the report of what it could not carry. */
+export interface PnidDexpiExport {
+  xml: string;
+  written: number;
+  dropped: string[];
+  stand_ins: string[];
+}

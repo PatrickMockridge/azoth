@@ -46,6 +46,8 @@ pub enum PnidError {
     NotReversible { id: String },
     #[error("reading the command: {0}")]
     Json(#[from] serde_json::Error),
+    #[error("writing the DEXPI file: {0}")]
+    Dexpi(#[from] azoth_dexpi::writer::WriteError),
     #[error("reading the document: {0}")]
     TomlRead(#[from] toml::de::Error),
     #[error("writing the document: {0}")]

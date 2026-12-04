@@ -134,6 +134,7 @@ dependencies = [
 name = "azoth-pnid"
 version = "0.1.5"
 dependencies = [
+ "azoth-dexpi",
  "serde",
  "serde_json",
  "thiserror",

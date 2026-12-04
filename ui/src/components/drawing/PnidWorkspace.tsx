@@ -219,6 +219,28 @@ export function PnidWorkspace({
       hint: "save the native TOML",
     },
     {
+      id: "pnid-export-dexpi",
+      label: "Export DEXPI XML…",
+      menu: "case",
+      run: () => {
+        if (session === null) {
+          return;
+        }
+        void session.exportDexpi().then(
+          (report) => {
+            void saveText(
+              `${envelope?.drawing.id ?? "drawing"}.dexpi.xml`,
+              report.xml,
+              "application/xml",
+            );
+          },
+          (error: unknown) => setFault(String(error)),
+        );
+      },
+      enabled: session !== null,
+      hint: "write the Plant and Diagram packages",
+    },
+    {
       id: "pnid-inspect",
       label: "Inspect a DEXPI drawing…",
       menu: "case",

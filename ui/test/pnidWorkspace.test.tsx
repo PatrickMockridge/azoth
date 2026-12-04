@@ -54,6 +54,12 @@ function fakeDoor(): PnidDoor {
     apply: vi.fn(async () => envelope),
     undo: vi.fn(async () => envelope),
     redo: vi.fn(async () => envelope),
+    exportDexpi: vi.fn(async () => ({
+      xml: "<Model/>",
+      written: 1,
+      dropped: [],
+      stand_ins: [],
+    })),
   };
   return {
     kind: "openable",

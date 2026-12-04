@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   parsePnidCatalogue,
+  parsePnidDexpiExport,
   parsePnidEnvelope,
   WireError,
 } from "../src/wire/decode";
@@ -139,5 +140,21 @@ describe("the P&ID catalogue", () => {
     expect(catalogue.groups[0]?.group).toBe("Pump");
     expect(catalogue.symbols[0]?.placeable).toBe(true);
     expect(catalogue.symbols[0]?.tag_letter).toBe("P");
+  });
+});
+
+describe("the DEXPI export report", () => {
+  it("carries the XML and what was dropped", () => {
+    const report = parsePnidDexpiExport(
+      JSON.stringify({
+        xml: "<Model/>",
+        written: 75,
+        dropped: ["CentrifugalPump-1:Service"],
+        stand_ins: [],
+      }),
+    );
+    expect(report.written).toBe(75);
+    expect(report.dropped).toEqual(["CentrifugalPump-1:Service"]);
+    expect(report.xml).toBe("<Model/>");
   });
 });
