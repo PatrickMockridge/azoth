@@ -34,7 +34,7 @@ pub fn asphaltene_solid_onset(
 ) -> Result<AsphalteneSolidOnsetResult> {
     let cubic = cubic_from(eos)?;
     let exponent = kij_exponent.unwrap_or(1.0);
-    if !(exponent > 0.0) || !exponent.is_finite() {
+    if exponent <= 0.0 || !exponent.is_finite() {
         return Err(azoth_core::AzothError::invalid_input(
             "kij_exponent",
             "the interaction exponent must be finite and positive",

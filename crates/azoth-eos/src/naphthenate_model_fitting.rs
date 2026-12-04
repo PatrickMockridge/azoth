@@ -409,7 +409,7 @@ fn scenario_index(value: f64, count: usize) -> Result<usize> {
 }
 
 fn checked_sigma(value: f64) -> Result<f64> {
-    if !(value > 0.0) || !value.is_finite() {
+    if value <= 0.0 || !value.is_finite() {
         return Err(AzothError::invalid_input(
             "standard_deviation",
             "standard deviation must be positive",
@@ -482,8 +482,10 @@ fn solve_linear(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Option<Vec<f64>> {
         b.swap(column, pivot);
         for row in (column + 1)..n {
             let factor = a[row][column] / a[column][column];
-            for k in column..n {
-                a[row][k] -= factor * a[column][k];
+            let (upper, lower) = a.split_at_mut(row);
+            let pivot = &upper[column];
+            for (value, reference) in lower[0][column..n].iter_mut().zip(&pivot[column..n]) {
+                *value -= factor * reference;
             }
             b[row] -= factor * b[column];
         }

@@ -43,7 +43,7 @@ pub fn asphaltene_solid_calibration(
 ) -> Result<AsphalteneSolidCalibrationResult> {
     let cubic = cubic_from(eos)?;
     let mut exponent = kij_exponent.unwrap_or(1.0);
-    if !(exponent > 0.0) || !exponent.is_finite() {
+    if exponent <= 0.0 || !exponent.is_finite() {
         return Err(AzothError::invalid_input(
             "kij_exponent",
             "the interaction exponent must be finite and positive",
@@ -229,7 +229,7 @@ fn calibrate_at(
     let mut solid_volume = initial_volume;
     let mut solid_enthalpy = 0.0;
     if let Some(lower_p) = lower {
-        if !(lower_p > 0.0) || lower_p >= reference_p {
+        if lower_p.is_nan() || lower_p <= 0.0 || lower_p >= reference_p {
             return Err(AzothError::invalid_input(
                 "lower_onset_pressure",
                 "the lower onset must be positive and below the upper onset",
@@ -237,7 +237,7 @@ fn calibrate_at(
         }
         let (ln_lower, _) = ln_asphaltene_fugacity(&built, reference_t, lower_p)?;
         solid_volume = (ln_lower - ln_reference) * R * reference_t / (lower_p - reference_p);
-        if !(solid_volume > 0.0) || !solid_volume.is_finite() {
+        if solid_volume <= 0.0 || !solid_volume.is_finite() {
             return Err(AzothError::invalid_input(
                 "lower_onset_pressure",
                 "the lower onset gives a non-positive solid molar volume; the fluid model "

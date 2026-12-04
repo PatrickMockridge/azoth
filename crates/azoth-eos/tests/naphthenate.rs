@@ -81,7 +81,7 @@ fn the_reference_state_is_the_captures() {
         result.risk_description,
         "ARN calcium naphthenate deposition"
     );
-    assert!((result.precipitated_arn_fraction - 0.20857819156217750).abs() < 1.0e-9);
+    assert!((result.precipitated_arn_fraction - 0.2085781915621775).abs() < 1.0e-9);
     assert!((result.ionic_strength - 509.8257614702223).abs() < 1.0e-9);
     // The class's two warnings: the Davies band and the screening parameters.
     assert_eq!(result.warnings.len(), 2);
@@ -295,6 +295,6 @@ fn the_unreached_soap_onset_is_fitted() {
     )
     .expect("the fit answers");
     assert!(result.converged);
-    assert!((result.fitted_parameters[0].value - 10.484827584056130).abs() < 1.0e-8);
+    assert!((result.fitted_parameters[0].value - 10.48482758405613).abs() < 1.0e-8);
     assert!((result.calculated_values[0] - 9.0).abs() < 1.0e-8);
 }

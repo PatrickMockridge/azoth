@@ -270,16 +270,24 @@ impl Scenario {
                 ));
             }
         }
-        if !(self.oil_volume > 0.0) || !(self.water_volume > 0.0) {
+        if self.oil_volume.is_nan()
+            || self.oil_volume <= 0.0
+            || self.water_volume.is_nan()
+            || self.water_volume <= 0.0
+        {
             return Err(AzothError::invalid_input(
                 "oil_volume",
                 "oil and water volumes must be positive",
             ));
         }
-        if !(self.oil_density > 0.0)
-            || !(self.acid_molar_mass > 0.0)
-            || !(self.arn_molar_mass > 0.0)
-            || !(self.temperature > 0.0)
+        if self.oil_density.is_nan()
+            || self.oil_density <= 0.0
+            || self.acid_molar_mass.is_nan()
+            || self.acid_molar_mass <= 0.0
+            || self.arn_molar_mass.is_nan()
+            || self.arn_molar_mass <= 0.0
+            || self.temperature.is_nan()
+            || self.temperature <= 0.0
         {
             return Err(AzothError::invalid_input(
                 "oil_density",
@@ -298,7 +306,10 @@ impl Scenario {
             ));
         }
         if self.ph_source == PhSource::Co2
-            && (!(self.co2_partial_pressure > 0.0) || !(self.bicarbonate > 0.0))
+            && (self.co2_partial_pressure.is_nan()
+                || self.co2_partial_pressure <= 0.0
+                || self.bicarbonate.is_nan()
+                || self.bicarbonate <= 0.0)
         {
             return Err(AzothError::invalid_input(
                 "co2_partial_pressure",
@@ -487,7 +498,7 @@ impl Scenario {
         self.validate().ok()?;
         let arn_molarity = self.total_arn_moles() / (self.oil_volume * 1000.0);
         let calcium = self.calcium / 1000.0 / CALCIUM_MOLAR_MASS;
-        if !(arn_molarity > 0.0) || !(calcium > 0.0) {
+        if arn_molarity.is_nan() || arn_molarity <= 0.0 || calcium.is_nan() || calcium <= 0.0 {
             return None;
         }
         let gamma2 =
@@ -502,7 +513,11 @@ impl Scenario {
     /// The class's `calculateCalciumSoapOnsetPH`.
     pub(crate) fn calcium_soap_onset_ph(&self) -> Option<f64> {
         self.validate().ok()?;
-        if !(self.total_acid_number > 0.0) || !(self.calcium > 0.0) {
+        if self.total_acid_number.is_nan()
+            || self.total_acid_number <= 0.0
+            || self.calcium.is_nan()
+            || self.calcium <= 0.0
+        {
             return None;
         }
         let ionic_strength = self.calculate_ionic_strength();
@@ -662,6 +677,7 @@ impl Scenario {
     }
 }
 
+#[allow(clippy::too_many_arguments)] // the class's own scalar coupling
 fn coupled_arn_saturation(
     precipitated: f64,
     arn_moles: f64,
@@ -707,7 +723,7 @@ fn solve_soap_precipitation(
     soap_driving: f64,
 ) -> f64 {
     let mut upper = (acid_moles / 2.0).min(calcium_moles);
-    if !(upper > 0.0) {
+    if upper.is_nan() || upper <= 0.0 {
         return 0.0;
     }
     let mut lower = 0.0;

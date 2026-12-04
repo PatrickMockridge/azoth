@@ -81,7 +81,11 @@ pub(crate) fn size_asymmetry_kij(
     component_tc_over_pc: f64,
     exponent: f64,
 ) -> f64 {
-    if !(asphaltene_tc_over_pc > 0.0) || !(component_tc_over_pc > 0.0) {
+    if asphaltene_tc_over_pc.is_nan()
+        || asphaltene_tc_over_pc <= 0.0
+        || component_tc_over_pc.is_nan()
+        || component_tc_over_pc <= 0.0
+    {
         return 0.0;
     }
     let a = asphaltene_tc_over_pc.cbrt();
@@ -395,6 +399,7 @@ pub(crate) fn ln_solid_fugacity(
 }
 
 /// The supersaturation `ln(f_L / f_s)` at a state.
+#[allow(clippy::too_many_arguments)] // the fluid's state and the calibrated constants
 pub(crate) fn supersaturation(
     rows: &[AsphalteneComponent],
     cubic: Cubic,
@@ -494,19 +499,22 @@ pub(crate) fn onset_pressures(
     reference_temperature: f64,
     reference_pressure: f64,
 ) -> Result<(Option<f64>, Option<f64>, bool)> {
-    if !(step > 0.0) {
+    if step.is_nan() || step <= 0.0 {
         return Err(AzothError::invalid_input(
             "pressure_step",
             "the pressure step must be positive",
         ));
     }
-    if !(minimum_pressure > 0.0) {
+    if minimum_pressure.is_nan() || minimum_pressure <= 0.0 {
         return Err(AzothError::invalid_input(
             "minimum_pressure",
             "the minimum pressure must be positive",
         ));
     }
-    if !(maximum_pressure > minimum_pressure) {
+    if maximum_pressure.is_nan()
+        || minimum_pressure.is_nan()
+        || maximum_pressure <= minimum_pressure
+    {
         return Err(AzothError::invalid_input(
             "maximum_pressure",
             "the maximum pressure must exceed the minimum",
