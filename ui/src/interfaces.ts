@@ -74,9 +74,9 @@ export const INTERFACES = [
     label: "Drawing",
     short: "Drawing",
     noun: "drawing",
-    kind: "viewer",
-    route: "/dexpi",
-    saveFormat: null,
+    kind: "document",
+    route: "/pnid",
+    saveFormat: "TOML",
     mount: "first-visit",
     menu: "case",
   },
@@ -115,10 +115,7 @@ export function interfaceCommands({
     enabled: true,
     current: spec.id === active,
     keywords: `switch interface ${spec.short} ${spec.id} ${spec.noun}`,
-    hint:
-      spec.kind === "viewer"
-        ? `the read-only ${spec.noun}`
-        : `the ${spec.noun}${spec.saveFormat === null ? "" : ` · ${spec.saveFormat}`}`,
+    hint: `the ${spec.noun}${spec.saveFormat ? ` · ${spec.saveFormat}` : ""}`,
   }));
 }
 

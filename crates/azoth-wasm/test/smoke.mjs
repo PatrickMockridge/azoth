@@ -156,6 +156,23 @@ check("and does not stale the result", moved.dirty === false);
 // 9. And the module is still alive after every refusal - a trap would have taken it with them.
 check("the module survives its refusals", editor.value("p1.outlet.T") > 300.0);
 
+// 10. The P&ID editor, a fourth document on the same module.
+const pnid = new azoth.PnidEditor(azoth.pnid_blank());
+const placed = JSON.parse(
+  pnid.apply(
+    '{"command":"place","dexpi_class":"CentrifugalPump","x":100.0,"y":150.0,"tag":"P-101"}',
+  ),
+);
+check("a pump is placed", placed.counts.items === 1, `${placed.counts.items}`);
+const pnidCatalogue = JSON.parse(azoth.pnid_catalogue_json());
+check("143 symbols", pnidCatalogue.symbols.length === 143, `${pnidCatalogue.symbols.length}`);
+const exported = JSON.parse(pnid.export_dexpi());
+check("the DEXPI export wrote objects", exported.written > 20, `${exported.written}`);
+check(
+  "and names the EngineeringModel",
+  exported.xml.includes("Core/EngineeringModel"),
+);
+
 if (failures.length > 0) {
   console.error(`wasm smoke: ${failures.length} failure(s)`);
   for (const failure of failures) console.error(`  ${failure}`);

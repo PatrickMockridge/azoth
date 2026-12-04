@@ -30,6 +30,7 @@ import {
 } from "./interfaces";
 import { DiagnosticsPanel } from "./components/DiagnosticsPanel";
 import { DexpiWorkspace } from "./components/dexpi/DexpiWorkspace";
+import { PnidWorkspace } from "./components/drawing/PnidWorkspace";
 import { SafetyApp } from "./components/safety/SafetyApp";
 import { Dock } from "./components/dock/Dock";
 import { Flowsheet } from "./components/Flowsheet";
@@ -64,6 +65,7 @@ import type {
   Door,
   ExchangeDoor,
   Opened,
+  PnidDoor,
   SafetyDoor,
   Session,
   SheetDoor,
@@ -109,6 +111,9 @@ export function App() {
   const [sheetDoor, setSheetDoor] = useState<SheetDoor | null>(null);
   const [safetyDoor, setSafetyDoor] = useState<SafetyDoor | null>(null);
   const [exchange, setExchange] = useState<ExchangeDoor | null>(null);
+  const [pnidDoor, setPnidDoor] = useState<PnidDoor | null>(null);
+  /** The Drawing window opens on the editable P&ID; Inspect is the DEXPI viewer. */
+  const [drawingMode, setDrawingMode] = useState<"edit" | "inspect">("edit");
 
   /**
    * The unit set a reader wants values in, which is remembered like the theme and for the same
@@ -461,6 +466,7 @@ export function App() {
         setSheetDoor(loaded.sheets);
         setSafetyDoor(loaded.safety);
         setExchange(loaded.exchange);
+        setPnidDoor(loaded.pnid);
         setOpenable(loaded.flowsheet.kind === "openable");
         void loaded.flowsheet.catalogue(true).then(
           (palette) => {
@@ -1053,14 +1059,24 @@ export function App() {
       />
     ) : null}
     {isMounted("drawing") ? (
-      <DexpiWorkspace
-        exchange={exchange}
-        document={envelope?.flowsheet.document ?? ""}
-        openable={openable}
-        hidden={interfaceId !== "drawing"}
-        onOpenFlowsheet={open}
-        onInterface={chooseInterface}
-      />
+      drawingMode === "edit" ? (
+        <PnidWorkspace
+          door={pnidDoor}
+          hidden={interfaceId !== "drawing"}
+          onInspect={() => setDrawingMode("inspect")}
+          onInterface={chooseInterface}
+        />
+      ) : (
+        <DexpiWorkspace
+          exchange={exchange}
+          document={envelope?.flowsheet.document ?? ""}
+          openable={openable}
+          hidden={interfaceId !== "drawing"}
+          onOpenFlowsheet={open}
+          onInterface={chooseInterface}
+          onEdit={() => setDrawingMode("edit")}
+        />
+      )
     ) : null}
     {isMounted("safety") ? (
       <SafetyApp

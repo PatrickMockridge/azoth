@@ -224,6 +224,12 @@ jobs:
       # the vendored schema's digest checked on the way. Stdlib plus `rustfmt`, like the two
       # above.
       - run: python tools/gen_dexpi_mapping.py --check
+      # The vendored OpenPnID symbols: the generated const table and the
+      # per-file manifest, held to the byte-for-byte files at the pin. Stdlib
+      # plus `rustfmt`, like the generators above; the manifest check also
+      # reads NOTICE and the crate's AGPL-3.0-only declaration.
+      - run: python tools/gen_pnid_symbols.py --check
+      - run: python tools/check_pnid_manifest.py
       # The guard theorems, against the manifest and the specs. Both are stdlib-only: the
       # checker answers "is every edge-case class owned", and Lean is what answers whether the
       # claims are true - which is the `lean-verify` job's, because it needs the toolchain.

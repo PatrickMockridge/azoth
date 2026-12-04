@@ -9,15 +9,21 @@
 import init, {
   Editor,
   Exchange,
+  PnidEditor,
   SafetyEditor,
   SheetEditor,
   palette_json,
+  pnid_blank,
+  pnid_catalogue_json,
 } from "../wasm/pkg/azoth_wasm.js";
 import {
   parseCatalogue,
   parseDexpiExport,
   parseDexpiView,
   parseEnvelope,
+  parsePnidCatalogue,
+  parsePnidDexpiExport,
+  parsePnidEnvelope,
   parseSafetyEnvelope,
   parseSheetEnvelope,
 } from "./decode";
@@ -26,6 +32,9 @@ import type {
   ExchangeDoor,
   Opened,
   OpenableDoor,
+  PnidDoor,
+  PnidOpened,
+  PnidSession,
   SafetyOpened,
   SafetySession,
   SafetyTarget,
@@ -33,6 +42,7 @@ import type {
   SheetOpened,
   SheetSession,
 } from "./session";
+import type { PnidCommand } from "./pnidCommands";
 import type { SafetyCommand } from "./safetyCommands";
 import type { SheetCommand } from "./sheetCommands";
 import type {
@@ -169,6 +179,81 @@ class WasmExchange implements ExchangeDoor {
   }
 }
 
+/** The P&ID editor behind the same module. */
+class WasmPnidSession implements PnidSession {
+  readonly #editor: PnidEditor;
+
+  constructor(editor: PnidEditor) {
+    this.#editor = editor;
+  }
+
+  async apply(command: PnidCommand): Promise<ReturnType<typeof parsePnidEnvelope>> {
+    return parsePnidEnvelope(this.#editor.apply(JSON.stringify(command)));
+  }
+
+  async undo(): Promise<ReturnType<typeof parsePnidEnvelope>> {
+    return parsePnidEnvelope(this.#editor.undo());
+  }
+
+  async redo(): Promise<ReturnType<typeof parsePnidEnvelope>> {
+    return parsePnidEnvelope(this.#editor.redo());
+  }
+
+  async exportDexpi() {
+    return parsePnidDexpiExport(this.#editor.export_dexpi());
+  }
+}
+
+class WasmPnidDoor implements PnidDoor {
+  readonly kind = "openable" as const;
+
+  async blank(): Promise<PnidOpened> {
+    return this.open(pnid_blank());
+  }
+
+  async open(document: string): Promise<PnidOpened> {
+    const editor = new PnidEditor(document);
+    return {
+      session: new WasmPnidSession(editor),
+      envelope: parsePnidEnvelope(editor.envelope()),
+    };
+  }
+
+  async catalogue() {
+    return parsePnidCatalogue(pnid_catalogue_json());
+  }
+}
+
+/**
+ * The P&ID editor on its own, for a page whose other doors are served.
+ *
+ * The drawing window is wasm-only in this tranche: `azoth serve` has no P&ID
+ * session, and a served page still needs the module for the editor.
+ */
+export async function pnidDoor(): Promise<PnidDoor> {
+  await init();
+  return new WasmPnidDoor();
+}
+
+/**
+ * The P&ID door for a served page, loading the module only when it is used.
+ *
+ * **A served page must not fetch the wasm module just because it exists.** The
+ * drawing editor needs it, but a page whose other four doors are `azoth serve`
+ * is loaded over the socket; its first call to `blank`, `open` or `catalogue`
+ * is what brings the module in, and not before.
+ */
+export function lazyPnidDoor(): PnidDoor {
+  let ready: Promise<PnidDoor> | null = null;
+  const module = (): Promise<PnidDoor> => (ready ??= pnidDoor());
+  return {
+    kind: "openable",
+    blank: async () => (await module()).blank(),
+    open: async (document) => (await module()).open(document),
+    catalogue: async () => (await module()).catalogue(),
+  };
+}
+
 /**
  * Load the module, and both doors with it.
  *
@@ -183,5 +268,6 @@ export async function moduleDoors(): Promise<Doors> {
     sheets: new WasmSheetDoor(),
     safety: new WasmSafetyDoor(),
     exchange: new WasmExchange(),
+    pnid: new WasmPnidDoor(),
   };
 }

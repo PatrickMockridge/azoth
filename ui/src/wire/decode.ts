@@ -102,6 +102,17 @@ import type {
   TearRecord,
   UnitProvenance,
 } from "./types";
+import type {
+  PnidCatalogue,
+  PnidDexpiExport,
+  PnidDrawing,
+  PnidEnvelope,
+  PnidOutcome,
+  PnidPoint,
+  PnidPort,
+  PnidPrimitive,
+  PnidRect,
+} from "./types";
 
 /** What crossed was not the shape the declaration says, and this says which path was wrong. */
 export class WireError extends Error {
@@ -1206,6 +1217,255 @@ export const parseDexpiView = (json: string): DexpiViewResponse =>
   parse(json, decodeDexpiView);
 export const parseDexpiExport = (json: string): DexpiExport =>
   parse(json, decodeDexpiExport);
+
+const PNID_SIDES = ["west", "east", "north", "south"] as const;
+const PNID_FILLS = ["white", "stroke"] as const;
+
+function pnidPoint(value: unknown, path: string): PnidPoint {
+  const raw = obj(value, path);
+  return { x: num(raw.x, `${path}.x`), y: num(raw.y, `${path}.y`) };
+}
+
+function pnidRect(value: unknown, path: string): PnidRect {
+  const raw = obj(value, path);
+  return {
+    min_x: num(raw.min_x, `${path}.min_x`),
+    min_y: num(raw.min_y, `${path}.min_y`),
+    max_x: num(raw.max_x, `${path}.max_x`),
+    max_y: num(raw.max_y, `${path}.max_y`),
+  };
+}
+
+function pnidPrimitive(value: unknown, path: string): PnidPrimitive {
+  const raw = obj(value, path);
+  const kind = str(raw.kind, `${path}.kind`);
+  switch (kind) {
+    case "polyline":
+      return {
+        kind,
+        points: list(raw.points, `${path}.points`, pnidPoint),
+        width: num(raw.width, `${path}.width`),
+        fill: nullable(raw.fill, `${path}.fill`, (entry, at) =>
+          oneOf(entry, at, PNID_FILLS),
+        ),
+      };
+    case "circle":
+      return {
+        kind,
+        center: pnidPoint(raw.center, `${path}.center`),
+        radius: num(raw.radius, `${path}.radius`),
+        width: num(raw.width, `${path}.width`),
+        fill: nullable(raw.fill, `${path}.fill`, (entry, at) =>
+          oneOf(entry, at, PNID_FILLS),
+        ),
+      };
+    case "arc":
+      return {
+        kind,
+        center: pnidPoint(raw.center, `${path}.center`),
+        radius: num(raw.radius, `${path}.radius`),
+        start: num(raw.start, `${path}.start`),
+        end: num(raw.end, `${path}.end`),
+        width: num(raw.width, `${path}.width`),
+      };
+    case "text":
+      return {
+        kind,
+        at: pnidPoint(raw.at, `${path}.at`),
+        text: str(raw.text, `${path}.text`),
+        height: num(raw.height, `${path}.height`),
+        rotation: num(raw.rotation, `${path}.rotation`),
+      };
+    default:
+      return fail(`${path}.kind`, "a p&id primitive kind", kind);
+  }
+}
+
+function pnidPort(value: unknown, path: string): PnidPort {
+  const raw = obj(value, path);
+  return {
+    name: str(raw.name, `${path}.name`),
+    side: oneOf(raw.side, `${path}.side`, PNID_SIDES),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    angle: num(raw.angle, `${path}.angle`),
+    nozzle_id: str(raw.nozzle_id, `${path}.nozzle_id`),
+    nozzle_class: nullable(raw.nozzle_class, `${path}.nozzle_class`, str),
+    sub_tag: nullable(raw.sub_tag, `${path}.sub_tag`, str),
+  };
+}
+
+function pnidItem(value: unknown, path: string) {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    dexpi_class: str(raw.dexpi_class, `${path}.dexpi_class`),
+    kind: str(raw.kind, `${path}.kind`),
+    tag: nullable(raw.tag, `${path}.tag`, str),
+    attrs: mapOf(raw.attrs, `${path}.attrs`, str),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    rotation: num(raw.rotation, `${path}.rotation`),
+    mirrored: bool(raw.mirrored, `${path}.mirrored`),
+    bbox: pnidRect(raw.bbox, `${path}.bbox`),
+    hit: pnidRect(raw.hit, `${path}.hit`),
+    ports: list(raw.ports, `${path}.ports`, pnidPort),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidPipe(value: unknown, path: string) {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    from_item: str(raw.from_item, `${path}.from_item`),
+    from_port: str(raw.from_port, `${path}.from_port`),
+    to_item: str(raw.to_item, `${path}.to_item`),
+    to_port: str(raw.to_port, `${path}.to_port`),
+    line_number: nullable(raw.line_number, `${path}.line_number`, str),
+    fluid_code: nullable(raw.fluid_code, `${path}.fluid_code`, str),
+    route: list(raw.route, `${path}.route`, pnidPoint),
+    pinned: bool(raw.pinned, `${path}.pinned`),
+  };
+}
+
+function pnidDrawing(value: unknown, path: string): PnidDrawing {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    width: num(raw.width, `${path}.width`),
+    height: num(raw.height, `${path}.height`),
+    title_block: obj(raw.title_block, `${path}.title_block`),
+    frame: list(raw.frame, `${path}.frame`, pnidPrimitive),
+    items: list(raw.items, `${path}.items`, pnidItem),
+    pipes: list(raw.pipes, `${path}.pipes`, pnidPipe),
+    labels: list(raw.labels, `${path}.labels`, (entry, at) => {
+      const label = obj(entry, at);
+      return {
+        at: pnidPoint(label.at, `${at}.at`),
+        text: str(label.text, `${at}.text`),
+        size: num(label.size, `${at}.size`),
+      };
+    }),
+  };
+}
+
+function pnidOutcome(value: unknown, path: string): PnidOutcome {
+  const raw = obj(value, path);
+  const outcome: PnidOutcome = {};
+  if (raw.placed !== undefined && raw.placed !== null) {
+    outcome.placed = str(raw.placed, `${path}.placed`);
+  }
+  if (raw.tag !== undefined) {
+    outcome.tag = nullable(raw.tag, `${path}.tag`, str);
+  }
+  if (raw.mirrored !== undefined && raw.mirrored !== null) {
+    outcome.mirrored = bool(raw.mirrored, `${path}.mirrored`);
+  }
+  if (raw.moved !== undefined) {
+    outcome.moved = list(raw.moved, `${path}.moved`, str);
+  }
+  if (raw.duplicated !== undefined) {
+    outcome.duplicated = list(raw.duplicated, `${path}.duplicated`, str);
+  }
+  if (raw.turned !== undefined) {
+    outcome.turned = list(raw.turned, `${path}.turned`, str);
+  }
+  if (raw.ports !== undefined) {
+    outcome.ports = list(raw.ports, `${path}.ports`, str);
+  }
+  return outcome;
+}
+
+function decodePnidEnvelope(value: unknown): PnidEnvelope {
+  const path = "the p&id envelope";
+  const raw = obj(value, path);
+  const history = obj(raw.history, `${path}.history`);
+  const counts = obj(raw.counts, `${path}.counts`);
+  const outcome = nullable(raw.outcome, `${path}.outcome`, pnidOutcome);
+  const envelope: PnidEnvelope = {
+    ok: bool(raw.ok, `${path}.ok`),
+    document: str(raw.document, `${path}.document`),
+    drawing: pnidDrawing(raw.drawing, `${path}.drawing`),
+    issues: list(raw.issues, `${path}.issues`, (entry, at) => {
+      const issue = obj(entry, at);
+      return {
+        kind: str(issue.kind, `${at}.kind`),
+        item: nullable(issue.item, `${at}.item`, str),
+        port: nullable(issue.port, `${at}.port`, str),
+        detail: str(issue.detail, `${at}.detail`),
+      };
+    }),
+    history: {
+      undo: num(history.undo, `${path}.history.undo`),
+      redo: num(history.redo, `${path}.history.redo`),
+    },
+    counts: {
+      items: num(counts.items, `${path}.counts.items`),
+      pipes: num(counts.pipes, `${path}.counts.pipes`),
+      open_ports: num(counts.open_ports, `${path}.counts.open_ports`),
+    },
+  };
+  if (outcome !== null) {
+    envelope.outcome = outcome;
+  }
+  return envelope;
+}
+
+function decodePnidCatalogue(value: unknown): PnidCatalogue {
+  const path = "the p&id catalogue";
+  const raw = obj(value, path);
+  return {
+    sections: list(raw.sections, `${path}.sections`, (entry, at) => {
+      const section = obj(entry, at);
+      return {
+        key: str(section.key, `${at}.key`),
+        label: str(section.label, `${at}.label`),
+      };
+    }),
+    groups: list(raw.groups, `${path}.groups`, (entry, at) => {
+      const group = obj(entry, at);
+      return {
+        key: str(group.key, `${at}.key`),
+        group: str(group.group, `${at}.group`),
+        label: str(group.label, `${at}.label`),
+      };
+    }),
+    symbols: list(raw.symbols, `${path}.symbols`, (entry, at) => {
+      const symbol = obj(entry, at);
+      return {
+        key: str(symbol.key, `${at}.key`),
+        dexpi_class: nullable(symbol.dexpi_class, `${at}.dexpi_class`, str),
+        kind: str(symbol.kind, `${at}.kind`),
+        label: str(symbol.label, `${at}.label`),
+        label_en: str(symbol.label_en, `${at}.label_en`),
+        role: str(symbol.role, `${at}.role`),
+        width: num(symbol.width, `${at}.width`),
+        height: num(symbol.height, `${at}.height`),
+        tag_letter: nullable(symbol.tag_letter, `${at}.tag_letter`, str),
+        placeable: bool(symbol.placeable, `${at}.placeable`),
+      };
+    }),
+  };
+}
+
+export const parsePnidEnvelope = (json: string): PnidEnvelope =>
+  parse(json, decodePnidEnvelope);
+export const parsePnidDrawing = (json: string): PnidDrawing =>
+  parse(json, (value) => pnidDrawing(value, "the p&id drawing"));
+export const parsePnidCatalogue = (json: string): PnidCatalogue =>
+  parse(json, decodePnidCatalogue);
+export const parsePnidDexpiExport = (json: string): PnidDexpiExport =>
+  parse(json, (value) => {
+    const path = "the p&id dexpi export";
+    const raw = obj(value, path);
+    return {
+      xml: str(raw.xml, `${path}.xml`),
+      written: num(raw.written, `${path}.written`),
+      dropped: list(raw.dropped, `${path}.dropped`, str),
+      stand_ins: list(raw.stand_ins, `${path}.stand_ins`, str),
+    };
+  });
 
 const COVERAGE_STATUSES = [
   "modelled",

@@ -1,0 +1,57 @@
+{
+  "document": {
+    "actuations": [],
+    "bubbles": [],
+    "doc_attr_meta": {},
+    "doc_attrs": {},
+    "drawing_no": "PID-101",
+    "height": 297.0,
+    "issues": [
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "items": [],
+    "lines": {},
+    "meta_attr_meta": {},
+    "meta_attrs": {},
+    "notes": [],
+    "open_ends": [],
+    "persistent_context": null,
+    "pipes": [],
+    "relations": [],
+    "signals": [],
+    "title_block": {
+      "approver": "",
+      "checker": "",
+      "date": "2026-12-04",
+      "designer": "",
+      "drawing_no": "PID-101",
+      "owner": "",
+      "plant": "",
+      "project": "",
+      "project_no": "",
+      "reviewer": "",
+      "revision": "0",
+      "revisions": [],
+      "scale": "NTS",
+      "sheet": "1/1",
+      "title": "管道及仪表流程图"
+    },
+    "trips": [],
+    "width": 420.0
+  },
+  "issues": [
+    {
+      "detail": "还没有管段，不是智能图",
+      "kind": "no_piping"
+    }
+  ],
+  "items": [],
+  "name": "blank",
+  "obstacles": [],
+  "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+  "pipes": [],
+  "routes": {}
+}

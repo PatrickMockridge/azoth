@@ -131,6 +131,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "azoth-pnid"
+version = "0.1.5"
+dependencies = [
+ "azoth-dexpi",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "toml",
+]
+
+[[package]]
 name = "azoth-process"
 version = "0.1.5"
 dependencies = [
@@ -250,6 +261,7 @@ version = "0.1.5"
 dependencies = [
  "azoth-core",
  "azoth-dexpi",
+ "azoth-pnid",
  "azoth-process",
  "azoth-safety",
  "azoth-sheets",

@@ -457,7 +457,9 @@ RUST_GENERATORS = SPEC_GENERATORS
 #: A hand-written Python reference module is hashed into the provenance block `gen_registry`
 #: emits; nothing else generated reads it.
 PYTHON_GENERATORS = frozenset({"gen_registry"})
-DATA_GENERATORS = frozenset({"gen_databank", "gen_keycard", "gen_port_checklist"})
+DATA_GENERATORS = frozenset(
+    {"gen_databank", "gen_keycard", "gen_port_checklist", "gen_pnid_symbols"}
+)
 CAPTURE_GENERATORS = frozenset({"gen_neqsim_cases"})
 
 #: A tree that cannot make any generated file stale.
@@ -828,6 +830,7 @@ NAMELESS_CRATES = (
     "azoth-cli",
     "azoth-core",
     "azoth-dexpi",
+    "azoth-pnid",
     "azoth-python",
     "azoth-safety",
     "azoth-sheets",
@@ -877,6 +880,11 @@ def crate_claim(crate: str) -> Claim:
         return Claim(jobs=("ui",))
     if crate == "azoth-wasm":
         return Claim(jobs=("ui",))
+    if crate == "azoth-pnid":
+        # The P&ID editor is the UI's fourth document. Its Rust tests cover the
+        # model and the symbol table; the `ui` job joins this claim when
+        # `azoth-wasm` depends on the crate and the Drawing window edits it.
+        return Claim()
     if crate == "azoth-test-support":
         # A dev-dependency: `reaches` puts every crate that uses it in the Rust set, and their
         # namespaces are theirs to claim.
@@ -1107,10 +1115,17 @@ def claims(path: str) -> Claim:
             jobs=("wheel-data",),
         )
 
+    if path.startswith("databank/openpnid/"):
+        # The OpenPnID symbol manifest is not wheel data; the checker holds it
+        # to the vendored bytes and to NOTICE.
+        return Claim(tools=("check_pnid_manifest",))
     if parts[0] in ("databank", "data"):
         # The databank is packaged into the wheel, which is what `wheel-data` builds and checks.
         return Claim(data=True, jobs=("wheel-data",))
 
+    if path.startswith("validation/openpnid/"):
+        # The OpenPnID probe and captures: the Rust crate is the only reader.
+        return Claim(crates=("azoth-pnid",))
     if parts[0] == "validation":
         # The NeqSim captures: read by `python/tests/validation`, which its own job runs.
         return Claim(data=True, jobs=("validation",))
@@ -1266,6 +1281,7 @@ def triggered_generators(paths: list[str]) -> frozenset[str] | None:
             ("crates/", RUST_GENERATORS),
             ("python/src/azoth/", PYTHON_GENERATORS),
             ("data/", DATA_GENERATORS),
+            ("databank/openpnid/", ("gen_pnid_symbols",)),
             ("databank/", DATA_GENERATORS),
             ("validation/neqsim/captures/", CAPTURE_GENERATORS),
         ):

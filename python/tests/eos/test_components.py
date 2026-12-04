@@ -491,7 +491,7 @@ def test_the_salt_table_is_read() -> None:
     assert databank.salt("CaSO4_A") != databank.salt("CaSO4_G")
     assert databank.salt("KBr") is None
     assert databank.salt("hydromagnesite (3MgCO3-Mg(OH)2-3H2O)") is not None
-    assert len(databank.salts()) == 22
+    assert len(databank.salts()) == 24
 
 
 def test_a_cpa_mixture_reads_the_cpa_parachor_column() -> None:

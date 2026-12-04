@@ -1,0 +1,1387 @@
+{
+  "after": {
+    "document": {
+      "actuations": [],
+      "bubbles": [],
+      "doc_attr_meta": {},
+      "doc_attrs": {},
+      "drawing_no": "PID-101",
+      "height": 297.0,
+      "issues": [
+        {
+          "detail": "P-101.suction 未接管",
+          "item": "CentrifugalPump-1",
+          "kind": "open_port",
+          "port": "suction"
+        },
+        {
+          "detail": "P-101.drain 未接管",
+          "item": "CentrifugalPump-1",
+          "kind": "open_port",
+          "port": "drain"
+        },
+        {
+          "detail": "T-101.out 未接管",
+          "item": "Tank-1",
+          "kind": "open_port",
+          "port": "out"
+        },
+        {
+          "detail": "CV-101 装反了（L-301）：按管线两头的设备和跨页符，流体是从它的出口进来的——选中它点“调向”",
+          "item": "SwingCheckValve-1",
+          "kind": "installed_backwards"
+        }
+      ],
+      "items": [
+        {
+          "attr_meta": {},
+          "attrs": {
+            "Capacity": "",
+            "DesignP": "",
+            "DesignT": "",
+            "Fluid": "",
+            "Head": "",
+            "Ident": "P-101",
+            "Material": "",
+            "Power": "",
+            "Service": "",
+            "Spare": "",
+            "Speed": "",
+            "Type": ""
+          },
+          "chambers": {},
+          "dexpi_class": "CentrifugalPump",
+          "id": "CentrifugalPump-1",
+          "kind": "equipment",
+          "mirrored": false,
+          "off_page": null,
+          "persistent_context": "OpenPnID",
+          "ports": [
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": -7.5,
+              "dy": 0.0,
+              "name": "suction",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-1",
+              "persistent_context": "OpenPnID",
+              "side": "west",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 7.5,
+              "dy": 0.0,
+              "name": "discharge",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-2",
+              "persistent_context": "OpenPnID",
+              "side": "east",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 0.0,
+              "dy": -7.5,
+              "name": "drain",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-3",
+              "persistent_context": "OpenPnID",
+              "side": "south",
+              "sub_tag": null
+            }
+          ],
+          "rotation": 0.0,
+          "tag": "P-101",
+          "x": 80.0,
+          "y": 150.0
+        },
+        {
+          "attr_meta": {},
+          "attrs": {
+            "Ident": "CV-101",
+            "Size": "",
+            "Type": ""
+          },
+          "chambers": {},
+          "dexpi_class": "SwingCheckValve",
+          "id": "SwingCheckValve-1",
+          "kind": "piping_component",
+          "mirrored": false,
+          "off_page": null,
+          "persistent_context": "OpenPnID",
+          "ports": [
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": -5.0,
+              "dy": 0.0,
+              "name": "in",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "SwingCheckValve-1-in",
+              "persistent_context": null,
+              "side": "west",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 5.0,
+              "dy": 0.0,
+              "name": "out",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "SwingCheckValve-1-out",
+              "persistent_context": null,
+              "side": "east",
+              "sub_tag": null
+            }
+          ],
+          "rotation": 0.0,
+          "tag": "CV-101",
+          "x": 160.0,
+          "y": 150.0
+        },
+        {
+          "attr_meta": {},
+          "attrs": {
+            "DesignP": "",
+            "DesignT": "",
+            "Fluid": "",
+            "Ident": "T-101",
+            "Material": "",
+            "Service": "",
+            "Volume": ""
+          },
+          "chambers": {},
+          "dexpi_class": "Tank",
+          "id": "Tank-1",
+          "kind": "equipment",
+          "mirrored": false,
+          "off_page": null,
+          "persistent_context": "OpenPnID",
+          "ports": [
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": -10.0,
+              "dy": 7.5,
+              "name": "in",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-4",
+              "persistent_context": "OpenPnID",
+              "side": "west",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 10.0,
+              "dy": -7.5,
+              "name": "out",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-5",
+              "persistent_context": "OpenPnID",
+              "side": "east",
+              "sub_tag": null
+            }
+          ],
+          "rotation": 0.0,
+          "tag": "T-101",
+          "x": 260.0,
+          "y": 150.0
+        }
+      ],
+      "lines": {},
+      "meta_attr_meta": {},
+      "meta_attrs": {},
+      "notes": [],
+      "open_ends": [],
+      "persistent_context": null,
+      "pipes": [
+        {
+          "attr_meta": {},
+          "attrs": {},
+          "design_p": null,
+          "design_t": null,
+          "dn": null,
+          "fluid_code": null,
+          "from_item": "CentrifugalPump-1",
+          "from_port": "discharge",
+          "id": "PipingNetworkSystem-1",
+          "inferred_end": null,
+          "insulation": null,
+          "line": null,
+          "line_number": "L-301",
+          "material": null,
+          "persistent_context": "OpenPnID",
+          "piping_class": null,
+          "route_anchor": null,
+          "route_points": null,
+          "slope": null,
+          "to_item": "SwingCheckValve-1",
+          "to_port": "out"
+        },
+        {
+          "attr_meta": {},
+          "attrs": {},
+          "design_p": null,
+          "design_t": null,
+          "dn": null,
+          "fluid_code": null,
+          "from_item": "SwingCheckValve-1",
+          "from_port": "in",
+          "id": "PipingNetworkSystem-2",
+          "inferred_end": null,
+          "insulation": null,
+          "line": null,
+          "line_number": "L-301",
+          "material": null,
+          "persistent_context": "OpenPnID",
+          "piping_class": null,
+          "route_anchor": null,
+          "route_points": null,
+          "slope": null,
+          "to_item": "Tank-1",
+          "to_port": "in"
+        }
+      ],
+      "relations": [],
+      "signals": [],
+      "title_block": {
+        "approver": "",
+        "checker": "",
+        "date": "2026-12-04",
+        "designer": "",
+        "drawing_no": "PID-101",
+        "owner": "",
+        "plant": "",
+        "project": "",
+        "project_no": "",
+        "reviewer": "",
+        "revision": "0",
+        "revisions": [],
+        "scale": "NTS",
+        "sheet": "1/1",
+        "title": "管道及仪表流程图"
+      },
+      "trips": [],
+      "width": 420.0
+    },
+    "issues": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "T-101.out 未接管",
+        "item": "Tank-1",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "CV-101 装反了（L-301）：按管线两头的设备和跨页符，流体是从它的出口进来的——选中它点“调向”",
+        "item": "SwingCheckValve-1",
+        "kind": "installed_backwards"
+      }
+    ],
+    "items": [
+      {
+        "attrs": {
+          "Capacity": "",
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Head": "",
+          "Ident": "P-101",
+          "Material": "",
+          "Power": "",
+          "Service": "",
+          "Spare": "",
+          "Speed": "",
+          "Type": ""
+        },
+        "bbox": [
+          72.5,
+          142.5,
+          87.5,
+          157.5
+        ],
+        "chambers": {},
+        "dexpi_class": "CentrifugalPump",
+        "id": "CentrifugalPump-1",
+        "kind": "equipment",
+        "mirrored": false,
+        "ports": [
+          {
+            "angle": 180.0,
+            "at": [
+              72.5,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -7.5,
+            "dy": 0.0,
+            "name": "suction",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-1",
+            "persistent_context": "OpenPnID",
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "angle": 0.0,
+            "at": [
+              87.5,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 7.5,
+            "dy": 0.0,
+            "name": "discharge",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-2",
+            "persistent_context": "OpenPnID",
+            "side": "east",
+            "sub_tag": null
+          },
+          {
+            "angle": 270.0,
+            "at": [
+              80.0,
+              142.5
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 0.0,
+            "dy": -7.5,
+            "name": "drain",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-3",
+            "persistent_context": "OpenPnID",
+            "side": "south",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "P-101",
+        "x": 80.0,
+        "y": 150.0
+      },
+      {
+        "attrs": {
+          "Ident": "CV-101",
+          "Size": "",
+          "Type": ""
+        },
+        "bbox": [
+          153.75,
+          147.5,
+          165.0,
+          153.75
+        ],
+        "chambers": {},
+        "dexpi_class": "SwingCheckValve",
+        "id": "SwingCheckValve-1",
+        "kind": "piping_component",
+        "mirrored": false,
+        "ports": [
+          {
+            "angle": 180.0,
+            "at": [
+              155.0,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -5.0,
+            "dy": 0.0,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "SwingCheckValve-1-in",
+            "persistent_context": null,
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "angle": 0.0,
+            "at": [
+              165.0,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 5.0,
+            "dy": 0.0,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "SwingCheckValve-1-out",
+            "persistent_context": null,
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "CV-101",
+        "x": 160.0,
+        "y": 150.0
+      },
+      {
+        "attrs": {
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Ident": "T-101",
+          "Material": "",
+          "Service": "",
+          "Volume": ""
+        },
+        "bbox": [
+          249.99999572476813,
+          135.0,
+          270.00000427523184,
+          165.0
+        ],
+        "chambers": {},
+        "dexpi_class": "Tank",
+        "id": "Tank-1",
+        "kind": "equipment",
+        "mirrored": false,
+        "ports": [
+          {
+            "angle": 180.0,
+            "at": [
+              250.0,
+              157.5
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -10.0,
+            "dy": 7.5,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-4",
+            "persistent_context": "OpenPnID",
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "angle": 0.0,
+            "at": [
+              270.0,
+              142.5
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 10.0,
+            "dy": -7.5,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-5",
+            "persistent_context": "OpenPnID",
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "T-101",
+        "x": 260.0,
+        "y": 150.0
+      }
+    ],
+    "name": "flow",
+    "obstacles": [
+      {
+        "owner": "CentrifugalPump-1",
+        "x0": 72.5,
+        "x1": 87.5,
+        "y0": 142.5,
+        "y1": 157.5
+      },
+      {
+        "owner": "SwingCheckValve-1",
+        "x0": 153.75,
+        "x1": 165.0,
+        "y0": 147.5,
+        "y1": 153.75
+      },
+      {
+        "owner": "Tank-1",
+        "x0": 249.99999572476813,
+        "x1": 270.00000427523184,
+        "y0": 135.0,
+        "y1": 165.0
+      }
+    ],
+    "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+    "pipes": [
+      {
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": null,
+        "ends": [
+          [
+            87.5,
+            150.0
+          ],
+          [
+            165.0,
+            150.0
+          ]
+        ],
+        "fluid_code": null,
+        "from_item": "CentrifugalPump-1",
+        "from_port": "discharge",
+        "id": "PipingNetworkSystem-1",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-301",
+        "material": null,
+        "piping_class": null,
+        "route": [
+          [
+            87.5,
+            150.0
+          ],
+          [
+            165.0,
+            150.0
+          ]
+        ],
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "SwingCheckValve-1",
+        "to_port": "out"
+      },
+      {
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": null,
+        "ends": [
+          [
+            155.0,
+            150.0
+          ],
+          [
+            250.0,
+            157.5
+          ]
+        ],
+        "fluid_code": null,
+        "from_item": "SwingCheckValve-1",
+        "from_port": "in",
+        "id": "PipingNetworkSystem-2",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-301",
+        "material": null,
+        "piping_class": null,
+        "route": [
+          [
+            155.0,
+            150.0
+          ],
+          [
+            155.0,
+            157.5
+          ],
+          [
+            250.0,
+            157.5
+          ]
+        ],
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "Tank-1",
+        "to_port": "in"
+      }
+    ],
+    "routes": {
+      "PipingNetworkSystem-1": [
+        [
+          87.5,
+          150.0
+        ],
+        [
+          165.0,
+          150.0
+        ]
+      ],
+      "PipingNetworkSystem-2": [
+        [
+          155.0,
+          150.0
+        ],
+        [
+          155.0,
+          157.5
+        ],
+        [
+          250.0,
+          157.5
+        ]
+      ]
+    }
+  },
+  "against_flow": [],
+  "backwards": [
+    [
+      "SwingCheckValve-1",
+      "L-301"
+    ]
+  ],
+  "before": {
+    "document": {
+      "actuations": [],
+      "bubbles": [],
+      "doc_attr_meta": {},
+      "doc_attrs": {},
+      "drawing_no": "PID-101",
+      "height": 297.0,
+      "issues": [
+        {
+          "detail": "P-101.suction 未接管",
+          "item": "CentrifugalPump-1",
+          "kind": "open_port",
+          "port": "suction"
+        },
+        {
+          "detail": "P-101.drain 未接管",
+          "item": "CentrifugalPump-1",
+          "kind": "open_port",
+          "port": "drain"
+        },
+        {
+          "detail": "T-101.out 未接管",
+          "item": "Tank-1",
+          "kind": "open_port",
+          "port": "out"
+        },
+        {
+          "detail": "CV-101 装反了（L-301）：按管线两头的设备和跨页符，流体是从它的出口进来的——选中它点“调向”",
+          "item": "SwingCheckValve-1",
+          "kind": "installed_backwards"
+        }
+      ],
+      "items": [
+        {
+          "attr_meta": {},
+          "attrs": {
+            "Capacity": "",
+            "DesignP": "",
+            "DesignT": "",
+            "Fluid": "",
+            "Head": "",
+            "Ident": "P-101",
+            "Material": "",
+            "Power": "",
+            "Service": "",
+            "Spare": "",
+            "Speed": "",
+            "Type": ""
+          },
+          "chambers": {},
+          "dexpi_class": "CentrifugalPump",
+          "id": "CentrifugalPump-1",
+          "kind": "equipment",
+          "mirrored": false,
+          "off_page": null,
+          "persistent_context": "OpenPnID",
+          "ports": [
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": -7.5,
+              "dy": 0.0,
+              "name": "suction",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-1",
+              "persistent_context": "OpenPnID",
+              "side": "west",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 7.5,
+              "dy": 0.0,
+              "name": "discharge",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-2",
+              "persistent_context": "OpenPnID",
+              "side": "east",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 0.0,
+              "dy": -7.5,
+              "name": "drain",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-3",
+              "persistent_context": "OpenPnID",
+              "side": "south",
+              "sub_tag": null
+            }
+          ],
+          "rotation": 0.0,
+          "tag": "P-101",
+          "x": 80.0,
+          "y": 150.0
+        },
+        {
+          "attr_meta": {},
+          "attrs": {
+            "Ident": "CV-101",
+            "Size": "",
+            "Type": ""
+          },
+          "chambers": {},
+          "dexpi_class": "SwingCheckValve",
+          "id": "SwingCheckValve-1",
+          "kind": "piping_component",
+          "mirrored": false,
+          "off_page": null,
+          "persistent_context": "OpenPnID",
+          "ports": [
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": -5.0,
+              "dy": 0.0,
+              "name": "in",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "SwingCheckValve-1-in",
+              "persistent_context": null,
+              "side": "west",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 5.0,
+              "dy": 0.0,
+              "name": "out",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "SwingCheckValve-1-out",
+              "persistent_context": null,
+              "side": "east",
+              "sub_tag": null
+            }
+          ],
+          "rotation": 0.0,
+          "tag": "CV-101",
+          "x": 160.0,
+          "y": 150.0
+        },
+        {
+          "attr_meta": {},
+          "attrs": {
+            "DesignP": "",
+            "DesignT": "",
+            "Fluid": "",
+            "Ident": "T-101",
+            "Material": "",
+            "Service": "",
+            "Volume": ""
+          },
+          "chambers": {},
+          "dexpi_class": "Tank",
+          "id": "Tank-1",
+          "kind": "equipment",
+          "mirrored": false,
+          "off_page": null,
+          "persistent_context": "OpenPnID",
+          "ports": [
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": -10.0,
+              "dy": 7.5,
+              "name": "in",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-4",
+              "persistent_context": "OpenPnID",
+              "side": "west",
+              "sub_tag": null
+            },
+            {
+              "attr_meta": {},
+              "attrs": {},
+              "chamber_id": null,
+              "dx": 10.0,
+              "dy": -7.5,
+              "name": "out",
+              "node_attr_meta": {},
+              "node_attrs": {},
+              "nozzle_class": null,
+              "nozzle_id": "Nozzle-5",
+              "persistent_context": "OpenPnID",
+              "side": "east",
+              "sub_tag": null
+            }
+          ],
+          "rotation": 0.0,
+          "tag": "T-101",
+          "x": 260.0,
+          "y": 150.0
+        }
+      ],
+      "lines": {},
+      "meta_attr_meta": {},
+      "meta_attrs": {},
+      "notes": [],
+      "open_ends": [],
+      "persistent_context": null,
+      "pipes": [
+        {
+          "attr_meta": {},
+          "attrs": {},
+          "design_p": null,
+          "design_t": null,
+          "dn": null,
+          "fluid_code": null,
+          "from_item": "CentrifugalPump-1",
+          "from_port": "discharge",
+          "id": "PipingNetworkSystem-1",
+          "inferred_end": null,
+          "insulation": null,
+          "line": null,
+          "line_number": "L-301",
+          "material": null,
+          "persistent_context": "OpenPnID",
+          "piping_class": null,
+          "route_anchor": null,
+          "route_points": null,
+          "slope": null,
+          "to_item": "SwingCheckValve-1",
+          "to_port": "out"
+        },
+        {
+          "attr_meta": {},
+          "attrs": {},
+          "design_p": null,
+          "design_t": null,
+          "dn": null,
+          "fluid_code": null,
+          "from_item": "SwingCheckValve-1",
+          "from_port": "in",
+          "id": "PipingNetworkSystem-2",
+          "inferred_end": null,
+          "insulation": null,
+          "line": null,
+          "line_number": "L-301",
+          "material": null,
+          "persistent_context": "OpenPnID",
+          "piping_class": null,
+          "route_anchor": null,
+          "route_points": null,
+          "slope": null,
+          "to_item": "Tank-1",
+          "to_port": "in"
+        }
+      ],
+      "relations": [],
+      "signals": [],
+      "title_block": {
+        "approver": "",
+        "checker": "",
+        "date": "2026-12-04",
+        "designer": "",
+        "drawing_no": "PID-101",
+        "owner": "",
+        "plant": "",
+        "project": "",
+        "project_no": "",
+        "reviewer": "",
+        "revision": "0",
+        "revisions": [],
+        "scale": "NTS",
+        "sheet": "1/1",
+        "title": "管道及仪表流程图"
+      },
+      "trips": [],
+      "width": 420.0
+    },
+    "issues": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "T-101.out 未接管",
+        "item": "Tank-1",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "CV-101 装反了（L-301）：按管线两头的设备和跨页符，流体是从它的出口进来的——选中它点“调向”",
+        "item": "SwingCheckValve-1",
+        "kind": "installed_backwards"
+      }
+    ],
+    "items": [
+      {
+        "attrs": {
+          "Capacity": "",
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Head": "",
+          "Ident": "P-101",
+          "Material": "",
+          "Power": "",
+          "Service": "",
+          "Spare": "",
+          "Speed": "",
+          "Type": ""
+        },
+        "bbox": [
+          72.5,
+          142.5,
+          87.5,
+          157.5
+        ],
+        "chambers": {},
+        "dexpi_class": "CentrifugalPump",
+        "id": "CentrifugalPump-1",
+        "kind": "equipment",
+        "mirrored": false,
+        "ports": [
+          {
+            "angle": 180.0,
+            "at": [
+              72.5,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -7.5,
+            "dy": 0.0,
+            "name": "suction",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-1",
+            "persistent_context": "OpenPnID",
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "angle": 0.0,
+            "at": [
+              87.5,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 7.5,
+            "dy": 0.0,
+            "name": "discharge",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-2",
+            "persistent_context": "OpenPnID",
+            "side": "east",
+            "sub_tag": null
+          },
+          {
+            "angle": 270.0,
+            "at": [
+              80.0,
+              142.5
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 0.0,
+            "dy": -7.5,
+            "name": "drain",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-3",
+            "persistent_context": "OpenPnID",
+            "side": "south",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "P-101",
+        "x": 80.0,
+        "y": 150.0
+      },
+      {
+        "attrs": {
+          "Ident": "CV-101",
+          "Size": "",
+          "Type": ""
+        },
+        "bbox": [
+          153.75,
+          147.5,
+          165.0,
+          153.75
+        ],
+        "chambers": {},
+        "dexpi_class": "SwingCheckValve",
+        "id": "SwingCheckValve-1",
+        "kind": "piping_component",
+        "mirrored": false,
+        "ports": [
+          {
+            "angle": 180.0,
+            "at": [
+              155.0,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -5.0,
+            "dy": 0.0,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "SwingCheckValve-1-in",
+            "persistent_context": null,
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "angle": 0.0,
+            "at": [
+              165.0,
+              150.0
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 5.0,
+            "dy": 0.0,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "SwingCheckValve-1-out",
+            "persistent_context": null,
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "CV-101",
+        "x": 160.0,
+        "y": 150.0
+      },
+      {
+        "attrs": {
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Ident": "T-101",
+          "Material": "",
+          "Service": "",
+          "Volume": ""
+        },
+        "bbox": [
+          249.99999572476813,
+          135.0,
+          270.00000427523184,
+          165.0
+        ],
+        "chambers": {},
+        "dexpi_class": "Tank",
+        "id": "Tank-1",
+        "kind": "equipment",
+        "mirrored": false,
+        "ports": [
+          {
+            "angle": 180.0,
+            "at": [
+              250.0,
+              157.5
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -10.0,
+            "dy": 7.5,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-4",
+            "persistent_context": "OpenPnID",
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "angle": 0.0,
+            "at": [
+              270.0,
+              142.5
+            ],
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 10.0,
+            "dy": -7.5,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-5",
+            "persistent_context": "OpenPnID",
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "T-101",
+        "x": 260.0,
+        "y": 150.0
+      }
+    ],
+    "name": "flow",
+    "obstacles": [
+      {
+        "owner": "CentrifugalPump-1",
+        "x0": 72.5,
+        "x1": 87.5,
+        "y0": 142.5,
+        "y1": 157.5
+      },
+      {
+        "owner": "SwingCheckValve-1",
+        "x0": 153.75,
+        "x1": 165.0,
+        "y0": 147.5,
+        "y1": 153.75
+      },
+      {
+        "owner": "Tank-1",
+        "x0": 249.99999572476813,
+        "x1": 270.00000427523184,
+        "y0": 135.0,
+        "y1": 165.0
+      }
+    ],
+    "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+    "pipes": [
+      {
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": null,
+        "ends": [
+          [
+            87.5,
+            150.0
+          ],
+          [
+            165.0,
+            150.0
+          ]
+        ],
+        "fluid_code": null,
+        "from_item": "CentrifugalPump-1",
+        "from_port": "discharge",
+        "id": "PipingNetworkSystem-1",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-301",
+        "material": null,
+        "piping_class": null,
+        "route": [
+          [
+            87.5,
+            150.0
+          ],
+          [
+            165.0,
+            150.0
+          ]
+        ],
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "SwingCheckValve-1",
+        "to_port": "out"
+      },
+      {
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": null,
+        "ends": [
+          [
+            155.0,
+            150.0
+          ],
+          [
+            250.0,
+            157.5
+          ]
+        ],
+        "fluid_code": null,
+        "from_item": "SwingCheckValve-1",
+        "from_port": "in",
+        "id": "PipingNetworkSystem-2",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-301",
+        "material": null,
+        "piping_class": null,
+        "route": [
+          [
+            155.0,
+            150.0
+          ],
+          [
+            155.0,
+            157.5
+          ],
+          [
+            250.0,
+            157.5
+          ]
+        ],
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "Tank-1",
+        "to_port": "in"
+      }
+    ],
+    "routes": {
+      "PipingNetworkSystem-1": [
+        [
+          87.5,
+          150.0
+        ],
+        [
+          165.0,
+          150.0
+        ]
+      ],
+      "PipingNetworkSystem-2": [
+        [
+          155.0,
+          150.0
+        ],
+        [
+          155.0,
+          157.5
+        ],
+        [
+          250.0,
+          157.5
+        ]
+      ]
+    }
+  },
+  "infer": {
+    "flow": {
+      "PipingNetworkSystem-1": 1,
+      "PipingNetworkSystem-2": 1
+    },
+    "unknown": []
+  },
+  "name": "flow",
+  "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+  "turned": []
+}
