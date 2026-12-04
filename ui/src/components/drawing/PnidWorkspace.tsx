@@ -241,6 +241,14 @@ export function PnidWorkspace({
       hint: "write the Plant and Diagram packages",
     },
     {
+      id: "pnid-print",
+      label: "Print / PDF…",
+      menu: "case",
+      run: () => window.print(),
+      enabled: envelope !== null,
+      hint: "print the sheet at its ISO size",
+    },
+    {
       id: "pnid-inspect",
       label: "Inspect a DEXPI drawing…",
       menu: "case",

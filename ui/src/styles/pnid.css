@@ -193,3 +193,30 @@
   color: var(--text-dim);
   font-size: 0.75rem;
 }
+
+@media print {
+  @page {
+    size: 420mm 297mm;
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .pnid-canvas,
+  .pnid-canvas * {
+    visibility: visible;
+  }
+
+  .pnid-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pnid-zoom {
+    display: none;
+  }
+}

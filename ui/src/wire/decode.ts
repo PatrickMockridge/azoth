@@ -107,6 +107,8 @@ import type {
   PnidDexpiExport,
   PnidDrawing,
   PnidEnvelope,
+  PnidMark,
+  PnidOffPage,
   PnidOutcome,
   PnidPoint,
   PnidPort,
@@ -1220,6 +1222,7 @@ export const parseDexpiExport = (json: string): DexpiExport =>
 
 const PNID_SIDES = ["west", "east", "north", "south"] as const;
 const PNID_FILLS = ["white", "stroke"] as const;
+const PNID_ANCHORS = ["start", "middle", "end"] as const;
 
 function pnidPoint(value: unknown, path: string): PnidPoint {
   const raw = obj(value, path);
@@ -1275,6 +1278,8 @@ function pnidPrimitive(value: unknown, path: string): PnidPrimitive {
         text: str(raw.text, `${path}.text`),
         height: num(raw.height, `${path}.height`),
         rotation: num(raw.rotation, `${path}.rotation`),
+        anchor: oneOf(raw.anchor, `${path}.anchor`, PNID_ANCHORS),
+        bold: bool(raw.bold, `${path}.bold`),
       };
     default:
       return fail(`${path}.kind`, "a p&id primitive kind", kind);
@@ -1295,6 +1300,17 @@ function pnidPort(value: unknown, path: string): PnidPort {
   };
 }
 
+function pnidOffPage(value: unknown, path: string): PnidOffPage {
+  const raw = obj(value, path);
+  return {
+    number: nullable(raw.number, `${path}.number`, str),
+    ref_drawing: nullable(raw.ref_drawing, `${path}.ref_drawing`, str),
+    ref_connector: nullable(raw.ref_connector, `${path}.ref_connector`, str),
+    ref_item: nullable(raw.ref_item, `${path}.ref_item`, str),
+    linked_persistent: nullable(raw.linked_persistent, `${path}.linked_persistent`, str),
+  };
+}
+
 function pnidItem(value: unknown, path: string) {
   const raw = obj(value, path);
   return {
@@ -1311,6 +1327,7 @@ function pnidItem(value: unknown, path: string) {
     hit: pnidRect(raw.hit, `${path}.hit`),
     ports: list(raw.ports, `${path}.ports`, pnidPort),
     primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+    off_page: nullable(raw.off_page, `${path}.off_page`, pnidOffPage),
   };
 }
 
@@ -1325,7 +1342,22 @@ function pnidPipe(value: unknown, path: string) {
     line_number: nullable(raw.line_number, `${path}.line_number`, str),
     fluid_code: nullable(raw.fluid_code, `${path}.fluid_code`, str),
     route: list(raw.route, `${path}.route`, pnidPoint),
+    jumps: list(raw.jumps, `${path}.jumps`, pnidPoint),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
     pinned: bool(raw.pinned, `${path}.pinned`),
+  };
+}
+
+function pnidMark(value: unknown, path: string): PnidMark {
+  const raw = obj(value, path);
+  return {
+    kind: str(raw.kind, `${path}.kind`),
+    symbol: str(raw.symbol, `${path}.symbol`),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    angle: num(raw.angle, `${path}.angle`),
+    primary: bool(raw.primary, `${path}.primary`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
   };
 }
 
@@ -1345,8 +1377,12 @@ function pnidDrawing(value: unknown, path: string): PnidDrawing {
         at: pnidPoint(label.at, `${at}.at`),
         text: str(label.text, `${at}.text`),
         size: num(label.size, `${at}.size`),
+        anchor: oneOf(label.anchor, `${at}.anchor`, PNID_ANCHORS),
+        owner: str(label.owner, `${at}.owner`),
+        kind: str(label.kind, `${at}.kind`),
       };
     }),
+    marks: list(raw.marks, `${path}.marks`, pnidMark),
   };
 }
 

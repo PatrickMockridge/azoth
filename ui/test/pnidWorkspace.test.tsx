@@ -43,6 +43,7 @@ const envelope: PnidEnvelope = {
     items: [],
     pipes: [],
     labels: [],
+    marks: [],
   },
   issues: [],
   history: { undo: 0, redo: 0 },

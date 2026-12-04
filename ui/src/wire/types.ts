@@ -984,7 +984,18 @@ export type PnidPrimitive =
       end: number;
       width: number;
     }
-  | { kind: "text"; at: PnidPoint; text: string; height: number; rotation: number };
+  | {
+      kind: "text";
+      at: PnidPoint;
+      text: string;
+      height: number;
+      rotation: number;
+      anchor: PnidTextAnchor;
+      bold: boolean;
+    };
+
+/** Which end of a text baseline the insertion point is. */
+export type PnidTextAnchor = "start" | "middle" | "end";
 
 export type PnidSide = "west" | "east" | "north" | "south";
 
@@ -998,6 +1009,15 @@ export interface PnidPort {
   nozzle_id: string;
   nozzle_class: string | null;
   sub_tag: string | null;
+}
+
+/** Where a line goes when it leaves the sheet. */
+export interface PnidOffPage {
+  number: string | null;
+  ref_drawing: string | null;
+  ref_connector: string | null;
+  ref_item: string | null;
+  linked_persistent: string | null;
 }
 
 /** One placed item, resolved for drawing and hit-testing. */
@@ -1015,9 +1035,10 @@ export interface PnidItem {
   hit: PnidRect;
   ports: PnidPort[];
   primitives: PnidPrimitive[];
+  off_page: PnidOffPage | null;
 }
 
-/** One pipe's routed centre line. */
+/** One pipe's routed centre line and the primitives that draw it. */
 export interface PnidPipe {
   id: string;
   from_item: string;
@@ -1027,6 +1048,8 @@ export interface PnidPipe {
   line_number: string | null;
   fluid_code: string | null;
   route: PnidPoint[];
+  jumps: PnidPoint[];
+  primitives: PnidPrimitive[];
   pinned: boolean;
 }
 
@@ -1035,6 +1058,20 @@ export interface PnidLabel {
   at: PnidPoint;
   text: string;
   size: number;
+  anchor: PnidTextAnchor;
+  owner: string;
+  kind: string;
+}
+
+/** A flow arrow, insulation band or slope mark on a pipe. */
+export interface PnidMark {
+  kind: string;
+  symbol: string;
+  x: number;
+  y: number;
+  angle: number;
+  primary: boolean;
+  primitives: PnidPrimitive[];
 }
 
 /** The whole sheet as the canvas reads it. */
@@ -1047,6 +1084,7 @@ export interface PnidDrawing {
   items: PnidItem[];
   pipes: PnidPipe[];
   labels: PnidLabel[];
+  marks: PnidMark[];
 }
 
 /** One connectivity finding. */

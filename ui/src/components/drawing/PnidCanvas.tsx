@@ -33,8 +33,16 @@ interface Drag {
 }
 
 interface View {
+  x: number;
+  y: number;
   w: number;
   h: number;
+}
+
+interface Pan {
+  clientX: number;
+  clientY: number;
+  view: View;
 }
 
 export function PnidCanvas({
@@ -55,9 +63,40 @@ export function PnidCanvas({
   onConnect: (from: Wire, to: Wire) => void;
 }) {
   const svg = useRef<SVGSVGElement | null>(null);
-  const [view, setView] = useState<View>({ w: drawing.width, h: drawing.height });
+  const [view, setView] = useState<View>({
+    x: 0,
+    y: 0,
+    w: drawing.width,
+    h: drawing.height,
+  });
   const [drag, setDrag] = useState<Drag | null>(null);
+  const [pan, setPan] = useState<Pan | null>(null);
   const [wire, setWire] = useState<Wire | null>(null);
+
+  const zoomAbout = (scale: number, clientX: number, clientY: number) => {
+    const element = svg.current;
+    if (element === null) {
+      return;
+    }
+    const rect = element.getBoundingClientRect();
+    const px = view.x + ((clientX - rect.left) / rect.width) * view.w;
+    const py = view.y + ((clientY - rect.top) / rect.height) * view.h;
+    setView({
+      x: px - (px - view.x) * scale,
+      y: py - (py - view.y) * scale,
+      w: view.w * scale,
+      h: view.h * scale,
+    });
+  };
+
+  const zoom = (scale: number) => {
+    setView((current) => ({
+      x: current.x + (current.w * (1 - scale)) / 2,
+      y: current.y + (current.h * (1 - scale)) / 2,
+      w: current.w * scale,
+      h: current.h * scale,
+    }));
+  };
 
   const pointOf = (event: { clientX: number; clientY: number }): PnidPoint | null => {
     const element = svg.current;
@@ -79,51 +118,47 @@ export function PnidCanvas({
       <div className="pnid-zoom">
         <button
           type="button"
-          onClick={() => setView({ w: drawing.width, h: drawing.height })}
+          onClick={() =>
+            setView({ x: 0, y: 0, w: drawing.width, h: drawing.height })
+          }
         >
           Fit
         </button>
-        <button
-          type="button"
-          onClick={() =>
-            setView((current) => ({
-              ...current,
-              w: current.w * 1.1,
-              h: current.h * 1.1,
-            }))
-          }
-        >
+        <button type="button" onClick={() => zoom(1.1)}>
           +
         </button>
-        <button
-          type="button"
-          onClick={() =>
-            setView((current) => ({
-              ...current,
-              w: current.w * 0.9,
-              h: current.h * 0.9,
-            }))
-          }
-        >
+        <button type="button" onClick={() => zoom(0.9)}>
           −
         </button>
       </div>
       <svg
         ref={svg}
         className="pnid-svg"
-        viewBox={`0 0 ${view.w} ${view.h}`}
+        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         role="img"
         aria-label={drawing.id}
         onWheel={(event) => {
           event.preventDefault();
-          const scale = event.deltaY < 0 ? 0.9 : 1.1;
-          setView((current) => ({
-            ...current,
-            w: current.w * scale,
-            h: current.h * scale,
-          }));
+          zoomAbout(event.deltaY < 0 ? 0.9 : 1.1, event.clientX, event.clientY);
+        }}
+        onPointerDown={(event) => {
+          if (event.button !== 1 && !event.shiftKey) {
+            return;
+          }
+          event.preventDefault();
+          setPan({ clientX: event.clientX, clientY: event.clientY, view });
         }}
         onPointerMove={(event) => {
+          if (pan !== null) {
+            const rect = svg.current?.getBoundingClientRect();
+            if (rect === undefined) {
+              return;
+            }
+            const dx = ((event.clientX - pan.clientX) / rect.width) * pan.view.w;
+            const dy = ((event.clientY - pan.clientY) / rect.height) * pan.view.h;
+            setView({ ...pan.view, x: pan.view.x - dx, y: pan.view.y - dy });
+            return;
+          }
           const point = pointOf(event);
           if (point === null) {
             return;
@@ -136,8 +171,14 @@ export function PnidCanvas({
             });
           }
         }}
-        onPointerUp={finishDrag}
-        onPointerLeave={finishDrag}
+        onPointerUp={() => {
+          setPan(null);
+          finishDrag();
+        }}
+        onPointerLeave={() => {
+          setPan(null);
+          finishDrag();
+        }}
         onClick={(event) => {
           if (event.target !== event.currentTarget) {
             return;
@@ -152,6 +193,9 @@ export function PnidCanvas({
           width={drawing.width}
           height={drawing.height}
           onPointerDown={(event) => {
+            if (event.shiftKey || event.button === 1) {
+              return;
+            }
             const point = pointOf(event);
             if (point === null) {
               return;
@@ -163,18 +207,24 @@ export function PnidCanvas({
             onSelect(null);
           }}
         />
+        <g className="pnid-frame">
+          {drawing.frame.map((primitive, index) => (
+            <Primitive key={index} primitive={primitive} height={drawing.height} />
+          ))}
+        </g>
         {drawing.pipes.map((pipe) => (
-          <polyline
+          <g
             key={pipe.id}
             className={`pnid-pipe${selected?.kind === "pipe" && selected.id === pipe.id ? " selected" : ""}`}
-            points={pipe.route
-              .map((point) => `${point.x},${drawing.height - point.y}`)
-              .join(" ")}
             onPointerDown={(event) => {
               event.stopPropagation();
               onSelect({ kind: "pipe", id: pipe.id });
             }}
-          />
+          >
+            {pipe.primitives.map((primitive, index) => (
+              <Primitive key={index} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
         ))}
         {drawing.items.map((item) => {
           const offset = drag?.id === item.id ? drag : null;
@@ -239,6 +289,25 @@ export function PnidCanvas({
             </g>
           );
         })}
+        {drawing.marks.map((mark, index) => (
+          <g className={`pnid-mark ${mark.kind}`} key={`${mark.symbol}-${index}`}>
+            {mark.primitives.map((primitive, at) => (
+              <Primitive key={at} primitive={primitive} height={drawing.height} />
+            ))}
+          </g>
+        ))}
+        {drawing.labels.map((label, index) => (
+          <text
+            key={`${label.kind}-${label.owner}-${index}`}
+            className={`pnid-label ${label.kind}`}
+            x={label.at.x}
+            y={drawing.height - label.at.y}
+            fontSize={label.size}
+            textAnchor={label.anchor === "start" ? "start" : label.anchor === "end" ? "end" : "middle"}
+          >
+            {label.text}
+          </text>
+        ))}
       </svg>
     </div>
   );
@@ -287,8 +356,9 @@ function Primitive({ primitive, height }: { primitive: PnidPrimitive; height: nu
           x={primitive.at.x}
           y={height - primitive.at.y}
           fontSize={primitive.height}
-          textAnchor="middle"
+          textAnchor={primitive.anchor}
           dominantBaseline="middle"
+          fontWeight={primitive.bold ? 600 : "normal"}
           fill="#111"
           transform={
             primitive.rotation === 0

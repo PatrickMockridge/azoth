@@ -23,6 +23,8 @@ pub mod dexpi;
 pub mod editor;
 pub mod error;
 pub mod flow;
+pub mod layout;
+pub mod marks;
 pub mod model;
 pub mod projection;
 pub mod routing;
@@ -30,6 +32,7 @@ pub mod sheet;
 pub mod symbol;
 mod symbols_gen;
 pub mod tags;
+pub mod wording;
 
 pub use command::Command;
 pub use editor::{Editor, Envelope, Issue};
