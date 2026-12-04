@@ -20,8 +20,11 @@ OpenPnID's own modules; the Flask application is not started.
 ## What is captured
 
 - `symbols.json` — every symbol file: key, shape, DEXPI class, kind, RDL,
-  ISO registration number, label, role, datasheet, ports, geometry (polyline,
-  circle, arc, text), bbox, source and a geometry hash.
+  ISO registration number, tag letter, label, role, datasheet, ports, geometry
+  (polyline, circle, arc, text), bbox, source and a geometry hash.
+- `tag_letters.toml` — `tags.family`'s letters per DEXPI class, vendored at
+  `crates/azoth-pnid/data/openpnid/tag_letters.toml`; the Rust port looks the
+  answer up rather than carrying OpenPnID's class-lineage model.
 - `sheet_<name>.json` — the native document, every item with absolute nozzles
   and transformed bounds, every pipe with its endpoints and routed centre line,
   the routing obstacles, and the connectivity issues. Sheets: `blank`, `place`,

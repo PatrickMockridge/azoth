@@ -72,6 +72,7 @@
       "scale": 1.0,
       "shape": "AGITATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2672 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "M",
       "todo": [],
       "width": 10.0
     },
@@ -272,6 +273,7 @@
       "scale": 1.0,
       "shape": "AIR_COOLER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2505 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 20.0
     },
@@ -390,6 +392,7 @@
       "scale": 1.0,
       "shape": "AIR_EJECTOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8163 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -526,6 +529,7 @@
       "scale": 1.0,
       "shape": "ALTERNATING_CURRENT_GENERATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8154 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -662,6 +666,7 @@
       "scale": 1.0,
       "shape": "ALTERNATING_CURRENT_MOTOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8157 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -758,6 +763,7 @@
       "scale": 1.0,
       "shape": "ANGLE_BALL_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8072 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -854,6 +860,7 @@
       "scale": 1.0,
       "shape": "ANGLE_GLOBE_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8069 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -976,6 +983,7 @@
       "scale": 1.0,
       "shape": "ANGLE_PLUG_VALVE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。PCA RDL 里没有此类，按 C01 的做法用 DEXPI 命名空间（不可 HTTP 解析）。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -1062,6 +1070,7 @@
       "scale": 1.0,
       "shape": "ANGLE_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2102 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -1221,6 +1230,7 @@
       "scale": 1.0,
       "shape": "AXIAL_BLOWER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8164 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -1323,6 +1333,7 @@
       "scale": 1.0,
       "shape": "AXIAL_COMPRESSOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8102 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -1482,6 +1493,7 @@
       "scale": 1.0,
       "shape": "AXIAL_FAN_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8164 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -1578,6 +1590,7 @@
       "scale": 1.0,
       "shape": "BALL_VALVE_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -1710,6 +1723,7 @@
       "scale": 1.0,
       "shape": "BATCH_WEIGHER_SHAPE",
       "source": "OpenPnID 自绘。几何按 ISO 10628 常见画法在 2.5 mm 网格上绘制，未描摹标准图样，因此不声明 ISO 登记号（iso_symbol 为 null）。RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -1765,6 +1779,7 @@
       "scale": 1.0,
       "shape": "BLIND_COVER_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 0.0
     },
@@ -1862,6 +1877,7 @@
       "scale": 1.0,
       "shape": "BOILER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2532 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "F",
       "todo": [],
       "width": 20.0
     },
@@ -1952,6 +1968,7 @@
       "scale": 1.0,
       "shape": "BREATHER_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8088 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 12.5
     },
@@ -2065,6 +2082,7 @@
       "scale": 1.0,
       "shape": "BURNER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8107 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 20.0
     },
@@ -2166,6 +2184,7 @@
       "scale": 1.0,
       "shape": "BUTTERFLY_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8075 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -2325,6 +2344,7 @@
       "scale": 1.0,
       "shape": "CENTRIFUGAL_BLOWER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8164 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -2432,6 +2452,7 @@
       "scale": 1.0,
       "shape": "CENTRIFUGAL_COMPRESSOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8179 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -2538,6 +2559,7 @@
       "scale": 1.0,
       "shape": "CENTRIFUGAL_PUMP_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "P",
       "todo": [],
       "width": 15.0
     },
@@ -2617,6 +2639,7 @@
       "scale": 1.0,
       "shape": "CHIMNEY_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2041 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -2740,6 +2763,7 @@
       "scale": 1.0,
       "shape": "CLAMPED_COUPLING_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 513 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -2823,6 +2847,7 @@
       "scale": 1.0,
       "shape": "COMBUSTION_ENGINE_SHAPE",
       "source": "OpenPnID 自绘。几何按 ISO 10628 常见画法在 2.5 mm 网格上绘制，未描摹标准图样，因此不声明 ISO 登记号（iso_symbol 为 null）。RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 18.0
     },
@@ -2896,6 +2921,7 @@
       "scale": 1.0,
       "shape": "COMPENSATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 533 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -3029,6 +3055,7 @@
       "scale": 1.0,
       "shape": "CONICAL_STRAINER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8150 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -3161,6 +3188,7 @@
       "scale": 1.0,
       "shape": "CONTINUOUS_WEIGHER_SHAPE",
       "source": "OpenPnID 自绘。几何按 ISO 10628 常见画法在 2.5 mm 网格上绘制，未描摹标准图样，因此不声明 ISO 登记号（iso_symbol 为 null）。RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -3218,6 +3246,7 @@
       "scale": 1.0,
       "shape": "CONTROLLED_ACTUATOR_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 9.0
     },
@@ -3317,6 +3346,7 @@
       "scale": 1.0,
       "shape": "CONVECTION_DRYER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 C0046 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 20.0
     },
@@ -3431,6 +3461,7 @@
       "scale": 1.0,
       "shape": "CONVEYOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8060 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -3536,6 +3567,7 @@
       "scale": 1.0,
       "shape": "CRUSHER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8085 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -3612,6 +3644,7 @@
       "scale": 1.0,
       "shape": "DIRECT_CURRENT_GENERATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8155 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -3688,6 +3721,7 @@
       "scale": 1.0,
       "shape": "DIRECT_CURRENT_MOTOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8158 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -3786,6 +3820,7 @@
       "scale": 1.0,
       "shape": "DRY_COOLING_TOWER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2521 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 20.0
     },
@@ -3897,6 +3932,7 @@
       "scale": 1.0,
       "shape": "EJECTOR_PUMP_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8096 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "P",
       "todo": [],
       "width": 15.0
     },
@@ -4255,6 +4291,7 @@
       "scale": 1.0,
       "shape": "ELECTRIC_HEATER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8132 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "F",
       "todo": [],
       "width": 30.0
     },
@@ -4400,6 +4437,7 @@
       "scale": 1.0,
       "shape": "ELECTRICAL_SEPARATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8125 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 15.0
     },
@@ -4498,6 +4536,7 @@
       "scale": 1.0,
       "shape": "MAGNETIC_FLOW_METER_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -4600,6 +4639,7 @@
       "scale": 1.0,
       "shape": "FEEDER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 C2056 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -4797,6 +4837,7 @@
       "scale": 1.0,
       "shape": "FILTERING_CENTRIFUGE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2614 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 20.0
     },
@@ -4930,6 +4971,7 @@
       "scale": 1.0,
       "shape": "FLAME_ARRESTOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2036 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -4995,6 +5037,7 @@
       "scale": 1.0,
       "shape": "FLANGE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8152 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 0.0
     },
@@ -5074,6 +5117,7 @@
       "scale": 1.0,
       "shape": "FLANGED_CONNECTION_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 511 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 2.5
     },
@@ -5179,6 +5223,7 @@
       "scale": 1.0,
       "shape": "FLARE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2591 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -5259,6 +5304,7 @@
       "scale": 1.0,
       "shape": "ARROW_FOR_INLET_OF_ESSENTIAL_SUBSTANCES_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -5331,6 +5377,7 @@
       "scale": 1.0,
       "shape": "ARROW_FOR_INLET_OF_SIGNALS_SHAPE",
       "source": "OpenPnID 自绘。DEXPI Specification 2.0 p.293 对 SignalOffPageConnector 只说 'Graphically, it is usually represented as an arrow'，官方参考图（TrainingTestCases）里没有对应的 ShapeCatalogue 条目。因此几何照 FlowInPipeOffPageConnector 的箭头轮廓按 0.7 倍画——同为箭头是规范要求，画小一号是本工具的判断，为的是同一张图上信号连接器和管道连接器不会读成同一个东西。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.0
     },
@@ -5425,6 +5472,7 @@
       "scale": 1.0,
       "shape": "ORIFICE_PLATE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。PCA RDL 里没有此类，按 C01 的做法用 DEXPI 命名空间（不可 HTTP 解析）。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -5513,6 +5561,7 @@
       "scale": 1.0,
       "shape": "FLOW_NOZZLE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -5593,6 +5642,7 @@
       "scale": 1.0,
       "shape": "ARROW_FOR_OUTLET_OF_ESSENTIAL_SUBSTANCES_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -5665,6 +5715,7 @@
       "scale": 1.0,
       "shape": "ARROW_FOR_OUTLET_OF_SIGNALS_SHAPE",
       "source": "OpenPnID 自绘。DEXPI Specification 2.0 p.293 对 SignalOffPageConnector 只说 'Graphically, it is usually represented as an arrow'，官方参考图（TrainingTestCases）里没有对应的 ShapeCatalogue 条目。因此几何照 FlowInPipeOffPageConnector 的箭头轮廓按 0.7 倍画——同为箭头是规范要求，画小一号是本工具的判断，为的是同一张图上信号连接器和管道连接器不会读成同一个东西。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.0
     },
@@ -5806,6 +5857,7 @@
       "scale": 1.0,
       "shape": "FORKLIFT_TRUCK_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 3862 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 32.5
     },
@@ -5889,6 +5941,7 @@
       "scale": 1.0,
       "shape": "FUNNEL_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2040 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -6020,6 +6073,7 @@
       "scale": 1.0,
       "shape": "FURNACE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2533 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "F",
       "todo": [],
       "width": 20.0
     },
@@ -6185,6 +6239,7 @@
       "scale": 1.0,
       "shape": "GAS_FILTER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8122 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 15.0
     },
@@ -6283,6 +6338,7 @@
       "scale": 1.0,
       "shape": "GAS_TURBINE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2571 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 12.5
     },
@@ -6375,6 +6431,7 @@
       "scale": 1.0,
       "shape": "GATE_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8074 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -6471,6 +6528,7 @@
       "scale": 1.0,
       "shape": "GLOBE_CHECK_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2113 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 11.25
     },
@@ -6559,6 +6617,7 @@
       "scale": 1.0,
       "shape": "GLOBE_VALVE_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -6685,6 +6744,7 @@
       "scale": 1.0,
       "shape": "GRAVITATIONAL_SEPARATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8031 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 15.0
     },
@@ -6790,6 +6850,7 @@
       "scale": 1.0,
       "shape": "GRINDER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8086 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -6882,6 +6943,7 @@
       "scale": 1.0,
       "shape": "HEATED_SURFACE_DRYER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 C0046 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 20.0
     },
@@ -6999,6 +7061,7 @@
       "scale": 1.0,
       "shape": "HOSE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X411 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -7122,6 +7185,7 @@
       "scale": 1.0,
       "shape": "ILLUMINATED_SIGHT_GLASS_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8089 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -7220,6 +7284,7 @@
       "scale": 1.0,
       "shape": "IN_LINE_MIXER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2673 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -7327,6 +7392,7 @@
       "scale": 1.0,
       "shape": "KNEADER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8134 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "M",
       "todo": [],
       "width": 27.5
     },
@@ -7453,6 +7519,7 @@
       "scale": 1.0,
       "shape": "LIFT_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 3842 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -7540,6 +7607,7 @@
       "scale": 1.0,
       "shape": "SPECTACLE_BLIND_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 11.0
     },
@@ -7659,6 +7727,7 @@
       "scale": 1.0,
       "shape": "LIQUID_FILTER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8116 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 15.0
     },
@@ -7766,6 +7835,7 @@
       "scale": 1.0,
       "shape": "LOADING_UNLOADING_SYSTEM_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8143 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -7857,6 +7927,7 @@
       "scale": 1.0,
       "shape": "CORIOLIS_METER_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -7965,6 +8036,7 @@
       "scale": 1.0,
       "shape": "MECHANICAL_SEPARATOR_SHAPE",
       "source": "OpenPnID 自绘。几何按 ISO 10628 常见画法在 2.5 mm 网格上绘制，未描摹标准图样，因此不声明 ISO 登记号（iso_symbol 为 null）。RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 25.0
     },
@@ -8066,6 +8138,7 @@
       "scale": 1.0,
       "shape": "NEEDLE_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8076 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -8185,6 +8258,7 @@
       "scale": 1.0,
       "shape": "PACKAGING_SYSTEM_SHAPE",
       "source": "OpenPnID 自绘。几何按 ISO 10628 常见画法在 2.5 mm 网格上绘制，未描摹标准图样，因此不声明 ISO 登记号（iso_symbol 为 null）。RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -8458,6 +8532,7 @@
       "scale": 1.0,
       "shape": "PENETRATION_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 C0108 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 4.0
     },
@@ -8545,6 +8620,7 @@
       "scale": 1.0,
       "shape": "PIPE_COUPLING_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 C0100 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -8667,6 +8743,7 @@
       "scale": 1.0,
       "shape": "SPACER_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -8775,6 +8852,7 @@
       "scale": 1.0,
       "shape": "SPADE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -8846,6 +8924,7 @@
       "scale": 1.0,
       "shape": "REDUCER_GENERAL_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -8907,6 +8986,7 @@
       "scale": 1.0,
       "shape": null,
       "source": "OpenPnID。三通本身不画符号，由相交的工艺线画出，因此没有几何、也没有 ShapeCatalogue 条目。此前挂着 ISO10628:2012-X8069-A，该号不在 DEXPI C01 参考图里，看形式像是在截止阀的 X8068 上加一，无从核实，已删。RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行）。",
+      "tag_letter": "X",
       "todo": [],
       "width": 16.0
     },
@@ -9069,6 +9149,7 @@
       "scale": 1.0,
       "shape": "PLATE_TYPE_HEAT_EXCHANGER_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 30.0
     },
@@ -9173,6 +9254,7 @@
       "scale": 1.0,
       "shape": "PLUG_VALVE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -9269,6 +9351,7 @@
       "scale": 1.0,
       "shape": "PD_FLOW_METER_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -9386,6 +9469,7 @@
       "scale": 1.0,
       "shape": "HORIZONTAL_VESSEL_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2062 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "V",
       "todo": [],
       "width": 45.0
     },
@@ -9930,6 +10014,7 @@
       "scale": 1.0,
       "shape": "TRAY_COLUMN_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8101 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "T",
       "todo": [],
       "width": 20.0
     },
@@ -10066,6 +10151,7 @@
       "scale": 1.0,
       "shape": "PROPERTY_BREAK_SHAPE",
       "source": "DEXPI C02 example P&ID (TrainingTestCases, ComponentName DEXPI-PROPERTYBREAK), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -10225,6 +10311,7 @@
       "scale": 1.0,
       "shape": "RADIAL_FAN_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8164 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -10338,6 +10425,7 @@
       "scale": 1.0,
       "shape": "RAIL_WAGGON_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 3874 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -10459,6 +10547,7 @@
       "scale": 1.0,
       "shape": "RECIPROCATING_COMPRESSOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8097 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -10580,6 +10669,7 @@
       "scale": 1.0,
       "shape": "RECIPROCATING_EXTRUDER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8059 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 27.5
     },
@@ -10727,6 +10817,7 @@
       "scale": 1.0,
       "shape": "RECIPROCATING_PRESSURE_AGGLOMERATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8056 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -10849,6 +10940,7 @@
       "scale": 1.0,
       "shape": "RECIPROCATING_PUMP_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "P",
       "todo": [],
       "width": 15.0
     },
@@ -10952,6 +11044,7 @@
       "scale": 1.0,
       "shape": "RESTRICTION_ORIFICE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -11118,6 +11211,7 @@
       "scale": 1.0,
       "shape": "REVOLVING_SIEVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8029 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -11247,6 +11341,7 @@
       "scale": 1.0,
       "shape": "ROTARY_COMPRESSOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8105 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "C",
       "todo": [],
       "width": 15.0
     },
@@ -11382,6 +11477,7 @@
       "scale": 1.0,
       "shape": "ROTARY_MIXER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2672 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "M",
       "todo": [],
       "width": 32.5
     },
@@ -11466,6 +11562,7 @@
       "scale": 1.0,
       "shape": "ROTARY_PUMP_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2301 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "P",
       "todo": [],
       "width": 15.0
     },
@@ -11603,6 +11700,7 @@
       "scale": 1.0,
       "shape": "ROTATING_EXTRUDER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8058 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 27.5
     },
@@ -11731,6 +11829,7 @@
       "scale": 1.0,
       "shape": "ROTATING_GROWTH_AGGLOMERATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8057 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -11868,6 +11967,7 @@
       "scale": 1.0,
       "shape": "ROTATING_PRESSURE_AGGLOMERATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8055 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -11984,6 +12084,7 @@
       "scale": 1.0,
       "shape": "RUPTURE_DISC_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8080 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -12139,6 +12240,7 @@
       "scale": 1.0,
       "shape": "SCRUBBING_SEPARATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8124 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 15.0
     },
@@ -12260,6 +12362,7 @@
       "scale": 1.0,
       "shape": "SEDIMENTAL_CENTRIFUGE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8035 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "S",
       "todo": [],
       "width": 20.0
     },
@@ -12333,6 +12436,7 @@
       "scale": 1.0,
       "shape": "THERMOWELL_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 2.5
     },
@@ -12456,6 +12560,7 @@
       "scale": 1.0,
       "shape": "SHIP_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 3881 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 25.0
     },
@@ -12541,6 +12646,7 @@
       "scale": 1.0,
       "shape": "SIGHT_GLASS_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2034 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -12659,6 +12765,7 @@
       "scale": 1.0,
       "shape": "SILENCER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2033 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -12736,6 +12843,7 @@
       "scale": 1.0,
       "shape": "SILO_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2064 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "V",
       "todo": [],
       "width": 15.0
     },
@@ -12884,6 +12992,7 @@
       "scale": 1.0,
       "shape": "SPIRAL_HEAT_EXCHANGER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2517 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 20.0
     },
@@ -13052,6 +13161,7 @@
       "scale": 1.0,
       "shape": "SPRAY_COOLER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2504 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 20.0
     },
@@ -13211,6 +13321,7 @@
       "scale": 1.0,
       "shape": "ANGLE_SAFETY_VALVE_SPRING_LOADED_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -13363,6 +13474,7 @@
       "scale": 1.0,
       "shape": "GLOBE_SAFETY_VALVE_SPRING_LOADED_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2124 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -13461,6 +13573,7 @@
       "scale": 1.0,
       "shape": "STATIC_MIXER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2673 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "M",
       "todo": [],
       "width": 15.0
     },
@@ -13606,6 +13719,7 @@
       "scale": 1.0,
       "shape": "STATIONARY_SIEVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8123 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -13724,6 +13838,7 @@
       "scale": 1.0,
       "shape": "STEAM_GENERATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8103 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "F",
       "todo": [],
       "width": 20.0
     },
@@ -13847,6 +13962,7 @@
       "scale": 1.0,
       "shape": "STEAM_TRAP_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2181 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -13945,6 +14061,7 @@
       "scale": 1.0,
       "shape": "STEAM_TURBINE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2571 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 12.5
     },
@@ -14076,6 +14193,7 @@
       "scale": 1.0,
       "shape": "VESSEL_WITH_DISHED_HEADS_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": "V",
       "todo": [],
       "width": 20.000008550463725
     },
@@ -14154,6 +14272,7 @@
       "scale": 1.0,
       "shape": "STRAIGHTWAY_VALVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2101 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -14287,6 +14406,7 @@
       "scale": 1.0,
       "shape": "STRAINER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8090 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 5.0
     },
@@ -14376,6 +14496,7 @@
       "scale": 1.0,
       "shape": "SWING_CHECK_VALVE_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 11.25
     },
@@ -14479,6 +14600,7 @@
       "scale": 1.0,
       "shape": "VESSEL_WITH_DISHED_HEADS_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "V",
       "todo": [],
       "width": 20.000008550463725
     },
@@ -14682,6 +14804,7 @@
       "scale": 1.0,
       "shape": "THIN_FILM_EVAPORATOR_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X8133 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 15.0
     },
@@ -14860,6 +14983,7 @@
       "scale": 1.0,
       "shape": "TRANSPORTABLE_CONTAINER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 C0001 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -14937,6 +15061,7 @@
       "scale": 1.0,
       "shape": "TRUCK_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 3871 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 30.0
     },
@@ -15144,6 +15269,7 @@
       "scale": 1.0,
       "shape": "FLOATING_HEAD_TUBE_BUNDLE_HEAT_EXCHANGER_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V. RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 35.0
     },
@@ -15260,6 +15386,7 @@
       "scale": 1.0,
       "shape": "TURBINE_FLOW_METER_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -15348,6 +15475,7 @@
       "scale": 1.0,
       "shape": "ROTAMETER_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 7.5
     },
@@ -15424,6 +15552,7 @@
       "scale": 1.0,
       "shape": "VENT_LINE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2039 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -15520,6 +15649,7 @@
       "scale": 1.0,
       "shape": "VENTURI_TUBE_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -15739,6 +15869,7 @@
       "scale": 1.0,
       "shape": "VIBRATING_SIEVE_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 X2605 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 15.0
     },
@@ -15825,6 +15956,7 @@
       "scale": 1.0,
       "shape": "VOLUME_FLOW_ELEMENT_SHAPE",
       "source": "OpenPnID。几何按 ISO 10628 / HG-T 20519 常见画法在 2.5 mm 网格上自绘。PCA RDL 里没有此类，按 C01 的做法用 DEXPI 命名空间（不可 HTTP 解析）。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "X",
       "todo": [],
       "width": 10.0
     },
@@ -15923,6 +16055,7 @@
       "scale": 1.0,
       "shape": "WET_COOLING_TOWER_SHAPE",
       "source": "几何按 ISO 10628-2:2012 表 2 的图样在 2.5 mm 网格上重绘（OpenPnID 手写矢量，逐格对照标准图样，不含标准原图）；登记号 2521 取自同表。 RDL URI 取自 DEXPI Specification 2.0 正文（该类页上印的 RDL 行），这是 DEXPI 自己声明的标识符。",
+      "tag_letter": "E",
       "todo": [],
       "width": 20.0
     },
@@ -15971,6 +16104,7 @@
       "scale": 1.0,
       "shape": "DIRECTION_OF_FLOW_SHAPE_FOR_PRIMARY_SEGMENT",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 2.5
     },
@@ -16019,6 +16153,7 @@
       "scale": 1.0,
       "shape": "DIRECTION_OF_FLOW_SHAPE_FOR_SECONDARY_SEGMENT",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 2.5
     },
@@ -16072,6 +16207,7 @@
       "scale": 1.0,
       "shape": "INSTRUMENTATION_BUBBLE_SHAPE_CENTRAL",
       "source": "OpenPnID 自绘。正圆，上半写功能字母、下半写回路号（ISA 5.1，国内设计院同此画法）；控制室安装的加一横线。DEXPI C01 的椭圆形不再使用。",
+      "tag_letter": null,
       "todo": [],
       "width": 10.0
     },
@@ -16111,6 +16247,7 @@
       "scale": 1.0,
       "shape": "INSTRUMENTATION_BUBBLE_SHAPE_FIELD",
       "source": "OpenPnID 自绘。正圆，上半写功能字母、下半写回路号（ISA 5.1，国内设计院同此画法）；控制室安装的加一横线。DEXPI C01 的椭圆形不再使用。",
+      "tag_letter": null,
       "todo": [],
       "width": 10.0
     },
@@ -16167,6 +16304,7 @@
       "scale": 1.0,
       "shape": "INSTRUMENTATION_INTERLOCK_SHAPE",
       "source": "ISA 5.1 的联锁逻辑菱形（binary logic / interlock），OpenPnID 按 2.5 mm 网格手画；DEXPI 2.0.1 没有为 ProcessSafetyFunction 规定图形",
+      "tag_letter": null,
       "todo": [],
       "width": 13.0
     },
@@ -16247,6 +16385,7 @@
       "scale": 1.0,
       "shape": "MANHOLE_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 13.5
     },
@@ -16305,6 +16444,7 @@
       "scale": 1.0,
       "shape": "NOZZLE_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 5.0
     },
@@ -16461,6 +16601,7 @@
       "scale": 1.0,
       "shape": "PIPING_INSULATED_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 30.0
     },
@@ -16513,6 +16654,7 @@
       "scale": 1.0,
       "shape": "SLOPE_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 10.0
     },
@@ -16571,8 +16713,143 @@
       "scale": 1.0,
       "shape": "T_TYPE_CONNECTION_SHAPE",
       "source": "DEXPI C01 reference P&ID (TrainingTestCases), CC BY 4.0, DEXPI e.V.",
+      "tag_letter": null,
       "todo": [],
       "width": 20.0
     }
-  ]
+  ],
+  "tag_letters": {
+    "Agitator": "M",
+    "AirCoolingSystem": "E",
+    "AirEjector": "C",
+    "AlternatingCurrentGenerator": "X",
+    "AlternatingCurrentMotor": "X",
+    "AngleBallValve": "X",
+    "AngleGlobeValve": "X",
+    "AnglePlugValve": "X",
+    "AngleValve": "X",
+    "AxialBlower": "C",
+    "AxialCompressor": "C",
+    "AxialFan": "C",
+    "BallValve": "X",
+    "BatchWeigher": "X",
+    "BlindFlange": "X",
+    "Boiler": "F",
+    "BreatherValve": "X",
+    "Burner": "X",
+    "ButterflyValve": "X",
+    "CentrifugalBlower": "C",
+    "CentrifugalCompressor": "C",
+    "CentrifugalPump": "P",
+    "Chimney": "X",
+    "ClampedFlangeCoupling": "X",
+    "CombustionEngine": "X",
+    "Compensator": "X",
+    "ConicalStrainer": "X",
+    "ContinuousWeigher": "X",
+    "ControlledActuator": "X",
+    "ConvectionDryer": "X",
+    "Conveyor": "X",
+    "Crusher": "X",
+    "DirectCurrentGenerator": "X",
+    "DirectCurrentMotor": "X",
+    "DryCoolingTower": "E",
+    "EjectorPump": "P",
+    "ElectricHeater": "F",
+    "ElectricalSeparator": "S",
+    "ElectromagneticFlowMeter": "X",
+    "Feeder": "X",
+    "FilteringCentrifuge": "S",
+    "FlameArrestor": "X",
+    "Flange": "X",
+    "FlangedConnection": "X",
+    "Flare": "X",
+    "FlowInPipeOffPageConnector": "X",
+    "FlowInSignalOffPageConnector": "X",
+    "FlowMeasuringElement": "X",
+    "FlowNozzle": "X",
+    "FlowOutPipeOffPageConnector": "X",
+    "FlowOutSignalOffPageConnector": "X",
+    "ForkliftTruck": "X",
+    "Funnel": "X",
+    "Furnace": "F",
+    "GasFilter": "S",
+    "GasTurbine": "X",
+    "GateValve": "X",
+    "GlobeCheckValve": "X",
+    "GlobeValve": "X",
+    "GravitationalSeparator": "S",
+    "Grinder": "X",
+    "HeatedSurfaceDryer": "X",
+    "Hose": "X",
+    "IlluminatedSightGlass": "X",
+    "InLineMixer": "X",
+    "Kneader": "M",
+    "Lift": "X",
+    "LineBlind": "X",
+    "LiquidFilter": "S",
+    "LoadingUnloadingSystem": "X",
+    "MassFlowMeasuringElement": "X",
+    "MechanicalSeparator": "S",
+    "NeedleValve": "X",
+    "PackagingSystem": "X",
+    "Penetration": "X",
+    "PipeCoupling": "X",
+    "PipeFlangeSpacer": "X",
+    "PipeFlangeSpade": "X",
+    "PipeReducer": "X",
+    "PipeTee": "X",
+    "PlateHeatExchanger": "E",
+    "PlugValve": "X",
+    "PositiveDisplacementFlowMeter": "X",
+    "PressureVessel": "V",
+    "ProcessColumn": "T",
+    "PropertyBreak": "X",
+    "RadialFan": "C",
+    "RailWaggon": "X",
+    "ReciprocatingCompressor": "C",
+    "ReciprocatingExtruder": "X",
+    "ReciprocatingPressureAgglomerator": "X",
+    "ReciprocatingPump": "P",
+    "RestrictionOrifice": "X",
+    "RevolvingSieve": "X",
+    "RotaryCompressor": "C",
+    "RotaryMixer": "M",
+    "RotaryPump": "P",
+    "RotatingExtruder": "X",
+    "RotatingGrowthAgglomerator": "X",
+    "RotatingPressureAgglomerator": "X",
+    "RuptureDisc": "X",
+    "ScrubbingSeparator": "S",
+    "SedimentalCentrifuge": "S",
+    "Sensorwell": "X",
+    "Ship": "X",
+    "SightGlass": "X",
+    "Silencer": "X",
+    "Silo": "V",
+    "SpiralHeatExchanger": "E",
+    "SprayCooler": "E",
+    "SpringLoadedAngleGlobeSafetyValve": "X",
+    "SpringLoadedGlobeSafetyValve": "X",
+    "StaticMixer": "M",
+    "StationarySieve": "X",
+    "SteamGenerator": "F",
+    "SteamTrap": "X",
+    "SteamTurbine": "X",
+    "StraightwayValve": "X",
+    "Strainer": "X",
+    "SwingCheckValve": "X",
+    "Tank": "V",
+    "ThinFilmEvaporator": "E",
+    "TransportableContainer": "X",
+    "Truck": "X",
+    "TubularHeatExchanger": "E",
+    "TurbineFlowMeter": "X",
+    "VariableAreaFlowMeter": "X",
+    "VentLine": "X",
+    "VenturiTube": "X",
+    "VibratingSieve": "X",
+    "VolumeFlowMeasuringElement": "X",
+    "WetCoolingTower": "E"
+  }
 }

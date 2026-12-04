@@ -17,6 +17,11 @@ sha256 = "12adc45963f97ec78f85d028ff05c733e90d6faf84e7765927c57711394b6476"
 sections = 6
 entries = 132
 
+[tag_letters]
+vendored = "crates/azoth-pnid/data/openpnid/tag_letters.toml"
+sha256 = "5b18593279ce8e7dab79a81a860b972914f6ad0ab394b2d8d92a6274720069a3"
+entries = 132
+
 [[files]]
 path = "Agitator.json"
 vendored = "crates/azoth-pnid/data/openpnid/symbols/Agitator.json"

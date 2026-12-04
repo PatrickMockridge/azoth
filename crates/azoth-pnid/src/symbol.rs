@@ -130,6 +130,9 @@ pub struct SymbolSpec {
     pub kind: SymbolKind,
     pub rdl: Option<&'static str>,
     pub iso_symbol: Option<&'static str>,
+    /// The letters `tags.family` gives this class, captured from OpenPnID at
+    /// the pin; `None` for an annotation with no DEXPI class.
+    pub tag_letter: Option<&'static str>,
     /// The vendored Chinese label; kept unmodified.
     pub label: &'static str,
     /// A Latin palette name derived from the DEXPI class, not a translation.

@@ -21,6 +21,7 @@ import tomllib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "databank" / "openpnid" / "manifest.toml"
 SYMBOL_DIR = ROOT / "crates" / "azoth-pnid" / "data" / "openpnid" / "symbols"
+TAG_FILE = SYMBOL_DIR.parent / "tag_letters.toml"
 CRATE = ROOT / "crates" / "azoth-pnid" / "Cargo.toml"
 NOTICE = ROOT / "NOTICE"
 PIN = "4dd152a4121948a25197cc0f0e1e157e7e2232b6"
@@ -32,6 +33,7 @@ EXPECTED = {
     "iso": 93,
     "agpl": 120,
     "sections": 6,
+    "letters": 132,
 }
 
 
@@ -113,7 +115,7 @@ def main() -> int:
             problems.append(f"{name}: vendored path is not the crate's data path")
 
     for key, expected in EXPECTED.items():
-        if key in {"files", "sections"}:
+        if key in {"files", "sections", "letters"}:
             continue
         if counts[key] != expected:
             problems.append(f"{key}: {counts[key]}, expected {expected}")
@@ -130,6 +132,21 @@ def main() -> int:
             problems.append("_groups.json section count differs")
         if group_row.get("sections") != EXPECTED["sections"]:
             problems.append("manifest groups.sections is not 6")
+
+    letter_row = manifest.get("tag_letters") or {}
+    if not TAG_FILE.is_file():
+        problems.append("tag_letters.toml is missing")
+    else:
+        if letter_row.get("sha256") != sha256(TAG_FILE):
+            problems.append("tag_letters.toml sha256 differs")
+        letters = tomllib.loads(TAG_FILE.read_text(encoding="utf-8")).get("letters") or {}
+        if len(letters) != EXPECTED["letters"]:
+            problems.append(f"tag_letters.toml has {len(letters)} entries, expected 132")
+        classes = {row.get("dexpi_class") for row in rows if row.get("dexpi_class")}
+        if set(letters) != classes:
+            problems.append("tag_letters.toml does not cover exactly the symbol classes")
+        if letter_row.get("entries") != len(letters):
+            problems.append("manifest tag_letters.entries differs")
 
     notice = NOTICE.read_text(encoding="utf-8")
     for needle in ("OpenPnID", PIN, "AGPL-3.0-only", "CC BY 4.0", "DEXPI e.V."):

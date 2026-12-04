@@ -148,6 +148,10 @@ fn the_table_is_the_captured_catalogue() {
             same_optional(symbol.iso_symbol, &row["iso_symbol"]),
             "{key}: iso"
         );
+        assert!(
+            same_optional(symbol.tag_letter, &row["tag_letter"]),
+            "{key}: tag letter"
+        );
         assert_eq!(symbol.label, row["label"].as_str().unwrap(), "{key}");
         assert_eq!(symbol.role, row["role"].as_str().unwrap(), "{key}");
         assert!(close(symbol.scale, number(&row["scale"])), "{key}: scale");
