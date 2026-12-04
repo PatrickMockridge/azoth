@@ -158,6 +158,7 @@ from azoth.core.result_base import (
     CooldownVerdict,
     CorrosionSeverity,
     DeadheadVerdict,
+    DeBoerRisk,
     EmulsionType,
     ErosionRiskLevel,
     FailureMode,
@@ -2084,6 +2085,53 @@ class CubicComponentConstantsResult(_HasWarnings):
 
     #: the covolume `b`
     b: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class DeBoerAsphalteneScreeningResult(_HasWarnings):
+    """Result of ``eos.de_boer_asphaltene_screening``."""
+
+    CALC_ID: ClassVar[str] = "eos.de_boer_asphaltene_screening"
+
+    #: The reservoir pressure minus the saturation pressure; negative when the reservoir is below saturation.
+    undersaturation_pressure: Q
+
+    #: The no-problem boundary at the in-situ density, the risk index's denominator; 50 bar where that boundary is not positive.
+    critical_undersaturation_pressure: Q
+
+    #: The API gravity; absent when the specific gravity is not positive.
+    api_gravity: float | None
+
+    #: The undersaturation over the critical one, scaled by the asphaltene content and floored at zero.
+    risk_index: float
+
+    #: The De Boer plot's risk classification.
+    risk: DeBoerRisk
+
+    #: The class's own description of the risk band.
+    risk_description: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class DeBoerBoundariesResult(_HasWarnings):
+    """Result of ``eos.de_boer_boundaries``."""
+
+    CALC_ID: ClassVar[str] = "eos.de_boer_boundaries"
+
+    #: The no-problem boundary, capped at the slight boundary.
+    no_problem_pressure: Q
+
+    #: The slight-problem boundary.
+    slight_pressure: Q
+
+    #: The severe-problem boundary, raised to the slight boundary where the fits cross.
+    severe_pressure: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

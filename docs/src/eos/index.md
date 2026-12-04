@@ -144,6 +144,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.coutinho_wax_fugacity`](./coutinho_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentCoutinhoWax` |
 | [`eos.critical_point`](./critical_point.md) | `heidemann_khalil_critical` | Heidemann, R. A.; Khalil, A. M. (1980) |
 | [`eos.csp_phase`](./csp_phase.md) | `reference_temperature_fixed_point` | NeqSim master `PhaseCSPsrkEos` |
+| [`eos.de_boer_asphaltene_screening`](./de_boer_asphaltene_screening.md) | `direct composition` | NeqSim `DeBoerAsphalteneScreening` |
+| [`eos.de_boer_boundaries`](./de_boer_boundaries.md) | `direct composition` | NeqSim `DeBoerAsphalteneScreening` |
 | [`eos.desmukh_mather_phase`](./desmukh_mather_phase.md) | `direct composition` | NeqSim master `PhaseDesmukhMather` |
 | [`eos.dew_pressure`](./dew_pressure.md) | `dew_pressure_newton` | Michelsen, M. L. (1982) |
 | [`eos.dew_temperature`](./dew_temperature.md) | `dew_temperature_successive_substitution` | Michelsen, M. L. (1982) |

@@ -96,6 +96,9 @@ pub mod cpa_water_caloric_alpha;
 pub mod critical_point;
 pub mod cubic;
 pub mod databank;
+mod de_boer;
+pub mod de_boer_asphaltene_screening;
+pub mod de_boer_boundaries;
 pub mod de_waard_milliams_corrosion;
 pub mod desmukh_mather_phase;
 pub mod dew_pressure;
@@ -435,6 +438,8 @@ pub use critical_point::critical_point;
 pub use csp_phase::csp_phase;
 pub use cubic::Cubic;
 pub use cubic_component_constants::cubic_component_constants;
+pub use de_boer_asphaltene_screening::de_boer_asphaltene_screening;
+pub use de_boer_boundaries::de_boer_boundaries;
 pub use de_waard_milliams_corrosion::de_waard_milliams_corrosion;
 pub use desmukh_mather_phase::desmukh_mather_phase;
 pub use dew_pressure::dew_pressure;
@@ -574,32 +579,32 @@ pub use results::{
     Co2WaterDiffusivityResult, ComponentSolubilityInCo2PpmResult, CooldownVerdict,
     CoolingWaterTransportResult, CorrespondingStatesDiffusivityResult, CorrosionSeverity,
     CostaldMolarVolumeResult, CpaWaterCaloricAlphaResult, CriticalPointResult, CspPhaseResult,
-    CubicComponentConstantsResult, DeWaardMilliamsCorrosionResult, DepositionSegmentRow,
-    DesmukhMatherPhaseResult, DewPressureResult, DewTemperatureDerResult, DewTemperatureResult,
-    EffectiveDiffusionResult, ElectrolyteCpaStatoilPhaseResult,
-    ElectrolytePhaseBoundaryPressureResult, ElectrolyteScaleCalculatorResult, EmulsionType,
-    EmulsionViscosityResult, EosCgPhaseResult, FeSMorphology, FilippovConductivityResult,
-    FirozabadiRamleyInterfaceTensionResult, FreezingPointResult, FrictionTheoryConductivityResult,
-    FrictionTheoryViscosityResult, FullerSchettlerGiddingsDiffusivityResult,
-    FurstElectrolyteMod2004PhaseResult, FurstElectrolytePhaseResult, GeFlashResult,
-    GeNrtlFlashResult, GeNrtlPhaseResult, GeUnifacPhaseResult, GeUnifacPsrkPhaseResult,
-    GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult, GeVanLaarAcidPhaseResult, GeWilsonPhaseResult,
-    GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhaseResult,
-    GergWaterAlphaResult, GtSurfaceTensionResult, GtSurfaceTensionSimpleResult,
-    HaydukMinhasDiffusivityResult, HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus,
-    HighPressureDiffusivityResult, HybridEosGeFlashResult, HydrateFormationTemperatureResult,
-    HydrateFractionResult, HydrateRiskLevel, HydrateRiskMapResult, HydrateRiskPoint,
-    HydrateStructure, HydrogenConductivityResult, HydrogenPhaseResult, IapwsHenryLawResult,
-    IapwsSaturationPressureResult, IdealGasCpResult, InterfacePropertiesResult,
-    IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult, KentEisenbergPhaseResult,
-    KtaModViscosityResult, KtaViscosityResult, LbcViscosityResult, LetsouStielViscosityResult,
-    LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
-    LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
-    MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
-    MercuryHydrocarbonBipResult, MethaneViscosityResult, MolarEnthalpyEntropyResult,
-    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
-    NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
-    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    CubicComponentConstantsResult, DeBoerAsphalteneScreeningResult, DeBoerBoundariesResult,
+    DeBoerRisk, DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
+    DewPressureResult, DewTemperatureDerResult, DewTemperatureResult, EffectiveDiffusionResult,
+    ElectrolyteCpaStatoilPhaseResult, ElectrolytePhaseBoundaryPressureResult,
+    ElectrolyteScaleCalculatorResult, EmulsionType, EmulsionViscosityResult, EosCgPhaseResult,
+    FeSMorphology, FilippovConductivityResult, FirozabadiRamleyInterfaceTensionResult,
+    FreezingPointResult, FrictionTheoryConductivityResult, FrictionTheoryViscosityResult,
+    FullerSchettlerGiddingsDiffusivityResult, FurstElectrolyteMod2004PhaseResult,
+    FurstElectrolytePhaseResult, GeFlashResult, GeNrtlFlashResult, GeNrtlPhaseResult,
+    GeUnifacPhaseResult, GeUnifacPsrkPhaseResult, GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult,
+    GeVanLaarAcidPhaseResult, GeWilsonPhaseResult, GenrtlModifiedActivityCoefficientsResult,
+    GenrtlModifiedPhaseResult, Gerg2008PhaseResult, GergWaterAlphaResult, GtSurfaceTensionResult,
+    GtSurfaceTensionSimpleResult, HaydukMinhasDiffusivityResult, HeatOfVaporizationResult,
+    HeliumPhaseResult, HenryStatus, HighPressureDiffusivityResult, HybridEosGeFlashResult,
+    HydrateFormationTemperatureResult, HydrateFractionResult, HydrateRiskLevel,
+    HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrogenConductivityResult,
+    HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
+    InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
+    KentEisenbergPhaseResult, KtaModViscosityResult, KtaViscosityResult, LbcViscosityResult,
+    LetsouStielViscosityResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
+    LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
+    Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
+    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MethaneViscosityResult,
+    MolarEnthalpyEntropyResult, MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
+    NaphthenateFitParameterRow, NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult,
+    NaphthenateRisk, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
     PhaseTransportResult, PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset,

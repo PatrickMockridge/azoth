@@ -100,6 +100,8 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.critical_point" => azoth_eos::results::CriticalPointResult::FIELDS.to_vec(),
         "eos.csp_phase" => azoth_eos::results::CspPhaseResult::FIELDS.to_vec(),
         "eos.cubic_component_constants" => azoth_eos::results::CubicComponentConstantsResult::FIELDS.to_vec(),
+        "eos.de_boer_asphaltene_screening" => azoth_eos::results::DeBoerAsphalteneScreeningResult::FIELDS.to_vec(),
+        "eos.de_boer_boundaries" => azoth_eos::results::DeBoerBoundariesResult::FIELDS.to_vec(),
         "eos.de_waard_milliams_corrosion" => azoth_eos::results::DeWaardMilliamsCorrosionResult::FIELDS.to_vec(),
         "eos.desmukh_mather_phase" => azoth_eos::results::DesmukhMatherPhaseResult::FIELDS.to_vec(),
         "eos.dew_pressure" => azoth_eos::results::DewPressureResult::FIELDS.to_vec(),

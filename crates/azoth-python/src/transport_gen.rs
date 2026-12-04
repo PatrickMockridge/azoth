@@ -5026,6 +5026,130 @@ impl From<&azoth_eos::results::CubicComponentConstantsResult> for PyCubicCompone
         }
     }
 }
+/// Result of `eos.de_boer_asphaltene_screening`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "DeBoerAsphalteneScreeningResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyDeBoerAsphalteneScreeningResult {
+    /// The reservoir pressure minus the saturation pressure; negative when the reservoir is below saturation.
+    #[pyo3(get)]
+    pub undersaturation_pressure: PyQty,
+    /// The no-problem boundary at the in-situ density, the risk index's denominator; 50 bar where that boundary is not positive.
+    #[pyo3(get)]
+    pub critical_undersaturation_pressure: PyQty,
+    /// The API gravity; absent when the specific gravity is not positive.
+    #[pyo3(get)]
+    pub api_gravity: Option<f64>,
+    /// The undersaturation over the critical one, scaled by the asphaltene content and floored at zero.
+    #[pyo3(get)]
+    pub risk_index: f64,
+    /// The De Boer plot's risk classification.
+    #[pyo3(get)]
+    pub risk: String,
+    /// The class's own description of the risk band.
+    #[pyo3(get)]
+    pub risk_description: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyDeBoerAsphalteneScreeningResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "DeBoerAsphalteneScreeningResult(undersaturation_pressure={:?}, critical_undersaturation_pressure={:?}, api_gravity={:?}, risk_index={:?}, risk={:?}, risk_description={:?}, {} warning(s))",
+            self.undersaturation_pressure,
+            self.critical_undersaturation_pressure,
+            self.api_gravity,
+            self.risk_index,
+            self.risk,
+            self.risk_description,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::DeBoerAsphalteneScreeningResult>
+    for PyDeBoerAsphalteneScreeningResult
+{
+    fn from(r: &azoth_eos::results::DeBoerAsphalteneScreeningResult) -> Self {
+        Self {
+            undersaturation_pressure: PyQty {
+                magnitude_si: r.undersaturation_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            critical_undersaturation_pressure: PyQty {
+                magnitude_si: r.critical_undersaturation_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            api_gravity: r.api_gravity,
+            risk_index: r.risk_index,
+            risk: r.risk.as_str().to_string(),
+            risk_description: r.risk_description.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.de_boer_boundaries`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "DeBoerBoundariesResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyDeBoerBoundariesResult {
+    /// The no-problem boundary, capped at the slight boundary.
+    #[pyo3(get)]
+    pub no_problem_pressure: PyQty,
+    /// The slight-problem boundary.
+    #[pyo3(get)]
+    pub slight_pressure: PyQty,
+    /// The severe-problem boundary, raised to the slight boundary where the fits cross.
+    #[pyo3(get)]
+    pub severe_pressure: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyDeBoerBoundariesResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "DeBoerBoundariesResult(no_problem_pressure={:?}, slight_pressure={:?}, severe_pressure={:?}, {} warning(s))",
+            self.no_problem_pressure,
+            self.slight_pressure,
+            self.severe_pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::DeBoerBoundariesResult> for PyDeBoerBoundariesResult {
+    fn from(r: &azoth_eos::results::DeBoerBoundariesResult) -> Self {
+        Self {
+            no_problem_pressure: PyQty {
+                magnitude_si: r.no_problem_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            slight_pressure: PyQty {
+                magnitude_si: r.slight_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            severe_pressure: PyQty {
+                magnitude_si: r.severe_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.de_waard_milliams_corrosion`, transported.
 #[pyclass(
     frozen,

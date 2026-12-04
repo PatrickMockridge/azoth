@@ -2240,6 +2240,46 @@ pub fn cubic_component_constants(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// The De Boer plot's screening of a crude.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (reservoir_pressure, saturation_pressure, in_situ_density, asphaltene_content))]
+#[pyo3(
+    text_signature = "(reservoir_pressure, saturation_pressure, in_situ_density, asphaltene_content)"
+)]
+pub fn de_boer_asphaltene_screening(
+    py: Python<'_>,
+    reservoir_pressure: f64,
+    saturation_pressure: f64,
+    in_situ_density: f64,
+    asphaltene_content: Option<f64>,
+) -> PyResult<crate::transport_gen::PyDeBoerAsphalteneScreeningResult> {
+    azoth_eos::de_boer_asphaltene_screening::de_boer_asphaltene_screening(
+        pascals(reservoir_pressure),
+        pascals(saturation_pressure),
+        kilograms_per_cubic_meter(in_situ_density),
+        asphaltene_content,
+    )
+    .map(|r| crate::transport_gen::PyDeBoerAsphalteneScreeningResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The De Boer plot's undersaturation boundaries.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (density))]
+#[pyo3(text_signature = "(density)")]
+pub fn de_boer_boundaries(
+    py: Python<'_>,
+    density: f64,
+) -> PyResult<crate::transport_gen::PyDeBoerBoundariesResult> {
+    azoth_eos::de_boer_boundaries::de_boer_boundaries(kilograms_per_cubic_meter(density))
+        .map(|r| crate::transport_gen::PyDeBoerBoundariesResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// De Waard-Milliams CO2, H2S and elemental-sulfur corrosion rate.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

@@ -8854,3 +8854,103 @@ impl CalcResult for AsphalteneSolidOnsetResult {
         &self.warnings
     }
 }
+
+/// The De Boer plot's risk classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DeBoerRisk {
+    /// No asphaltene problems expected.
+    NoProblem,
+    /// Minor asphaltene issues possible.
+    SlightProblem,
+    /// Asphaltene management recommended.
+    ModerateProblem,
+    /// Significant asphaltene precipitation expected.
+    SevereProblem,
+}
+
+impl DeBoerRisk {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::NoProblem => "no_problem",
+            Self::SlightProblem => "slight_problem",
+            Self::ModerateProblem => "moderate_problem",
+            Self::SevereProblem => "severe_problem",
+        }
+    }
+
+    /// The class's own description of the band.
+    #[must_use]
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::NoProblem => "No Problem - Asphaltene precipitation unlikely",
+            Self::SlightProblem => "Slight Problem - Minor asphaltene issues possible",
+            Self::ModerateProblem => "Moderate Problem - Asphaltene management recommended",
+            Self::SevereProblem => "Severe Problem - Significant asphaltene precipitation expected",
+        }
+    }
+}
+
+/// Result of `eos.de_boer_boundaries`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DeBoerBoundariesResult {
+    /// The no-problem boundary, capped at the slight one.
+    pub no_problem_pressure: Pressure,
+    /// The slight-problem boundary.
+    pub slight_pressure: Pressure,
+    /// The severe-problem boundary.
+    pub severe_pressure: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for DeBoerBoundariesResult {
+    const CALC_ID: &'static str = "eos.de_boer_boundaries";
+    const FIELDS: &'static [&'static str] = &[
+        "no_problem_pressure",
+        "slight_pressure",
+        "severe_pressure",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.de_boer_asphaltene_screening`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DeBoerAsphalteneScreeningResult {
+    /// The reservoir pressure minus the saturation pressure.
+    pub undersaturation_pressure: Pressure,
+    /// The no-problem boundary at the in-situ density, the risk index's denominator.
+    pub critical_undersaturation_pressure: Pressure,
+    /// The API gravity, absent when the specific gravity is not positive.
+    pub api_gravity: Option<f64>,
+    /// The undersaturation over the critical one, scaled by the asphaltene content.
+    pub risk_index: f64,
+    /// The risk classification.
+    pub risk: DeBoerRisk,
+    /// The class's description of the risk band.
+    pub risk_description: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for DeBoerAsphalteneScreeningResult {
+    const CALC_ID: &'static str = "eos.de_boer_asphaltene_screening";
+    const FIELDS: &'static [&'static str] = &[
+        "undersaturation_pressure",
+        "critical_undersaturation_pressure",
+        "api_gravity",
+        "risk_index",
+        "risk",
+        "risk_description",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

@@ -236,6 +236,19 @@ class EmulsionType(StrEnum):
     OIL_IN_WATER = "oil_in_water"
 
 
+class DeBoerRisk(StrEnum):
+    """The De Boer plot's risk classification."""
+
+    #: No asphaltene problems expected.
+    NO_PROBLEM = "no_problem"
+    #: Minor asphaltene issues possible.
+    SLIGHT_PROBLEM = "slight_problem"
+    #: Asphaltene management recommended.
+    MODERATE_PROBLEM = "moderate_problem"
+    #: Significant asphaltene precipitation expected.
+    SEVERE_PROBLEM = "severe_problem"
+
+
 class NaphthenateRisk(StrEnum):
     """The naphthenate and calcium soap risk classification."""
 

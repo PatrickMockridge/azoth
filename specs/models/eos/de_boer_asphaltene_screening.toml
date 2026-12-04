@@ -1,0 +1,71 @@
+id = "eos.de_boer_asphaltene_screening"
+name = "The De Boer plot's screening of a crude"
+kind = "direct"
+assumptions = [
+    "**the pressures are the class's bara**: the undersaturation is the reservoir pressure minus the saturation pressure, and each boundary is evaluated in bar before being answered in Pa.",
+    "**the critical undersaturation is the no-problem boundary**, capped at the slight boundary by `eos.de_boer_boundaries`. A non-positive critical value falls back to 50 bar; the discriminants are negative, so the branch is unreachable for a finite density.",
+    "**the risk index is the undersaturation over that critical value**, scaled by the asphaltene content when it is positive. 2 wt% leaves the index unchanged and 5 wt% doubles it; the multiplier is floored at 0.5. The index is floored at zero, so an undersaturated state answers zero.",
+    "**the classification reads the capped boundaries in order**: severe, then moderate, then slight, each threshold floored at zero.",
+    "**the API gravity is the class's `141.5/(rho/1000) - 131.5`**, absent when the specific gravity is not positive; the class answers NaN there, which this port reports as an absent value.",
+]
+references = [
+    "de Boer, R.B.; Leerlooyer, K.; Eigner, M.R.P.; van Bergen, A.R.D. (1995). \"Screening of Crude Oils for Asphalt Precipitation: Theory, Practice, and the Selection of Inhibitors.\" SPE Production & Facilities, February 1995.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/DeBoerAsphalteneScreening.java` is the port source.",
+    "`validation/neqsim/captures/asphaltene_screening_probe.tsv` - the upstream test states, the asphaltene-content multiplier, a negative undersaturation, and the NaN API.",
+]
+[source]
+standard = "NeqSim `DeBoerAsphalteneScreening`"
+edition = "Its `getUndersaturationPressure`, `getAPIGravity`, `calculateRiskIndex` and `evaluateRisk`, and the enum's own descriptions."
+[source.neqsim]
+class = "DeBoerAsphalteneScreening"
+members = [
+    "DeBoerAsphalteneScreening.getUndersaturationPressure",
+    "DeBoerAsphalteneScreening.getAPIGravity",
+    "DeBoerAsphalteneScreening.calculateRiskIndex",
+    "DeBoerAsphalteneScreening.evaluateRisk",
+]
+commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+
+[inputs.reservoir_pressure]
+unit = "Pa"
+description = "the reservoir pressure.\n"
+[inputs.saturation_pressure]
+unit = "Pa"
+description = "the crude's saturation (bubble-point) pressure.\n"
+[inputs.in_situ_density]
+unit = "kg/m**3"
+description = "the crude's in-situ density.\n"
+[inputs.asphaltene_content]
+unit = "dimensionless"
+optional = true
+description = "The asphaltene weight fraction; absent is zero, the class's default.\n"
+[outputs.undersaturation_pressure]
+unit = "Pa"
+description = "The reservoir pressure minus the saturation pressure; negative when the reservoir is below saturation.\n"
+[outputs.critical_undersaturation_pressure]
+unit = "Pa"
+description = "The no-problem boundary at the in-situ density, the risk index's denominator; 50 bar where that boundary is not positive.\n"
+[outputs.api_gravity]
+unit = "dimensionless"
+optional = true
+description = "The API gravity; absent when the specific gravity is not positive.\n"
+[outputs.risk_index]
+unit = "dimensionless"
+description = "The undersaturation over the critical one, scaled by the asphaltene content and floored at zero.\n"
+[outputs.risk]
+type = "enum"
+values = ["no_problem", "slight_problem", "moderate_problem", "severe_problem"]
+description = "The De Boer plot's risk classification.\n"
+[outputs.risk_description]
+type = "string"
+description = "The class's own description of the risk band.\n"
+
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim DeBoerAsphalteneScreening's undersaturation, API, risk index and classification"
+
+[implementations]
+python = "azoth.eos.de_boer_asphaltene_screening"
+rust = "azoth_eos::de_boer_asphaltene_screening"

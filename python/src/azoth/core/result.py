@@ -28,6 +28,7 @@ from azoth.core.result_base import ConvergenceReason as ConvergenceReason
 from azoth.core.result_base import CooldownVerdict as CooldownVerdict
 from azoth.core.result_base import CorrosionSeverity as CorrosionSeverity
 from azoth.core.result_base import DeadheadVerdict as DeadheadVerdict
+from azoth.core.result_base import DeBoerRisk as DeBoerRisk
 from azoth.core.result_base import EmulsionType as EmulsionType
 from azoth.core.result_base import ErosionRiskLevel as ErosionRiskLevel
 from azoth.core.result_base import FailureMode as FailureMode

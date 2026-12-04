@@ -81,6 +81,8 @@
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
 //!   - specs/calcs/eos/cubic_component_constants.toml
+//!   - specs/models/eos/de_boer_asphaltene_screening.toml
+//!   - specs/models/eos/de_boer_boundaries.toml
 //!   - specs/calcs/eos/de_waard_milliams_corrosion.toml
 //!   - specs/models/eos/desmukh_mather_phase.toml
 //!   - specs/models/eos/dew_pressure.toml
@@ -1544,6 +1546,27 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.cubic_component_constants", "pc", "pressure"),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "reservoir_pressure",
+        "pressure",
+    ),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "saturation_pressure",
+        "pressure",
+    ),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "in_situ_density",
+        "mass_density",
+    ),
+    (
+        "eos.de_boer_asphaltene_screening",
+        "asphaltene_content",
+        "dimensionless",
+    ),
+    ("eos.de_boer_boundaries", "density", "mass_density"),
     (
         "eos.de_waard_milliams_corrosion",
         "temperature",

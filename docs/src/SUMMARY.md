@@ -170,6 +170,8 @@
   - [The Coutinho predictive-UNIQUAC wax fugacity coefficients](./eos/coutinho_wax_fugacity.md)
   - [Mixture critical point](./eos/critical_point.md)
   - [CSP-SRK phase state against a methane BWRS reference](./eos/csp_phase.md)
+  - [The De Boer plot's screening of a crude](./eos/de_boer_asphaltene_screening.md)
+  - [The De Boer plot's undersaturation boundaries](./eos/de_boer_boundaries.md)
   - [Activity coefficients of a Desmukh-Mather electrolyte phase](./eos/desmukh_mather_phase.md)
   - [Dew-point pressure](./eos/dew_pressure.md)
   - [Dew-point temperature](./eos/dew_temperature.md)

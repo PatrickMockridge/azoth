@@ -123,6 +123,8 @@ from azoth.core.result import (
     CriticalPointResult,
     CspPhaseResult,
     CubicComponentConstantsResult,
+    DeBoerAsphalteneScreeningResult,
+    DeBoerBoundariesResult,
     DesmukhMatherPhaseResult,
     DeWaardMilliamsCorrosionResult,
     DewPressureResult,
@@ -426,6 +428,8 @@ __all__ = [
     "critical_point",
     "csp_phase",
     "cubic_component_constants",
+    "de_boer_asphaltene_screening",
+    "de_boer_boundaries",
     "desmukh_mather_phase",
     "dew_pressure",
     "dew_temperature",
@@ -907,6 +911,39 @@ def closed_loop_deposition_solver(
         tolerance=tolerance,
         max_iterations=max_iterations,
         eos=eos,
+    )
+
+
+def de_boer_boundaries(density: Q) -> DeBoerBoundariesResult:
+    """The De Boer plot's three undersaturation boundaries.
+
+    NeqSim's ``DeBoerAsphalteneScreening.boundaries``: the no-problem boundary capped at
+    the slight one, and the severe boundary raised to it, so the triple is ordered.
+
+    See :func:`azoth.eos.reference.de_boer_boundaries`.
+    """
+    return resolve("eos.de_boer_boundaries")(  # type: ignore[no-any-return]
+        density=density,
+    )
+
+
+def de_boer_asphaltene_screening(
+    reservoir_pressure: Q,
+    saturation_pressure: Q,
+    in_situ_density: Q,
+    asphaltene_content: float | None = None,
+) -> DeBoerAsphalteneScreeningResult:
+    """The undersaturation, API gravity, risk index and De Boer classification of a crude.
+
+    NeqSim's ``DeBoerAsphalteneScreening``.
+
+    See :func:`azoth.eos.reference.de_boer_asphaltene_screening`.
+    """
+    return resolve("eos.de_boer_asphaltene_screening")(  # type: ignore[no-any-return]
+        reservoir_pressure=reservoir_pressure,
+        saturation_pressure=saturation_pressure,
+        in_situ_density=in_situ_density,
+        asphaltene_content=asphaltene_content,
     )
 
 

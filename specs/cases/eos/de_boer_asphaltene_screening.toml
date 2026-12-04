@@ -1,0 +1,167 @@
+model = "eos.de_boer_asphaltene_screening"
+
+# The rows are `validation/neqsim/captures/asphaltene_screening_probe.tsv`'s screening
+# section. The capture prints bara; the cases record Pa, the spec's unit. An absent API
+# gravity is an omitted field, because TOML has no null and the class's NaN is the absence.
+
+[[cases]]
+id = "moderate_at_800"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=400,sat=150,rho=800,content=0]`: 250 bar under a 158 bar critical, API 45.375, index 1.582, moderate."
+[cases.inputs]
+reservoir_pressure = 40000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 800.0
+[cases.expected]
+undersaturation_pressure = 25000000.0
+critical_undersaturation_pressure = 15800000.0
+api_gravity = 45.375
+risk_index = 1.5822784810126582
+risk = "moderate_problem"
+risk_description = "Moderate Problem - Asphaltene management recommended"
+
+[[cases]]
+id = "no_problem_at_20_bar"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=200,sat=180,rho=850,content=0]`: 20 bar under a 197 bar critical, API 34.9706, index 0.1015, no problem."
+[cases.inputs]
+reservoir_pressure = 20000000.0
+saturation_pressure = 18000000.0
+in_situ_density = 850.0
+[cases.expected]
+undersaturation_pressure = 2000000.0
+critical_undersaturation_pressure = 19700000.0
+api_gravity = 34.970588235294116
+risk_index = 0.10152284263959391
+risk = "no_problem"
+risk_description = "No Problem - Asphaltene precipitation unlikely"
+
+[[cases]]
+id = "severe_at_700"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=600,sat=100,rho=700,content=0]`: 500 bar under the capped 90 bar critical, API 70.6429, index 5.556, severe."
+[cases.inputs]
+reservoir_pressure = 60000000.0
+saturation_pressure = 10000000.0
+in_situ_density = 700.0
+[cases.expected]
+undersaturation_pressure = 50000000.00000001
+critical_undersaturation_pressure = 9000000.000000034
+api_gravity = 70.64285714285717
+risk_index = 5.555555555555535
+risk = "severe_problem"
+risk_description = "Severe Problem - Significant asphaltene precipitation expected"
+
+[[cases]]
+id = "content_two_percent_is_neutral"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=350,sat=150,rho=750,content=0.02]`: the index is the content-free 1.6666666666666634, because 2 wt% leaves the multiplier at one."
+[cases.inputs]
+reservoir_pressure = 35000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 750.0
+asphaltene_content = 0.02
+[cases.expected]
+undersaturation_pressure = 20000000.0
+critical_undersaturation_pressure = 12000000.000000023
+api_gravity = 57.16666666666666
+risk_index = 1.6666666666666634
+risk = "moderate_problem"
+risk_description = "Moderate Problem - Asphaltene management recommended"
+
+[[cases]]
+id = "content_five_percent_doubles"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=350,sat=150,rho=750,content=0.05]`: the index doubles to 3.333333333333327."
+[cases.inputs]
+reservoir_pressure = 35000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 750.0
+asphaltene_content = 0.05
+[cases.expected]
+undersaturation_pressure = 20000000.0
+critical_undersaturation_pressure = 12000000.000000023
+api_gravity = 57.16666666666666
+risk_index = 3.333333333333327
+risk = "moderate_problem"
+risk_description = "Moderate Problem - Asphaltene management recommended"
+
+[[cases]]
+id = "content_floor_below_half_a_percent"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=350,sat=150,rho=750,content=0.001]`: the raw multiplier 0.3667 is floored at 0.5, so the index is half the content-free 1.6666666666666634."
+[cases.inputs]
+reservoir_pressure = 35000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 750.0
+asphaltene_content = 0.001
+[cases.expected]
+undersaturation_pressure = 20000000.0
+critical_undersaturation_pressure = 12000000.000000023
+api_gravity = 57.16666666666666
+risk_index = 0.8333333333333317
+risk = "moderate_problem"
+risk_description = "Moderate Problem - Asphaltene management recommended"
+
+[[cases]]
+id = "content_floor_at_one_percent"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=350,sat=150,rho=750,content=0.01]`: the raw multiplier 0.6667 is not below the 0.5 floor, so the index is 1.111111111111109."
+[cases.inputs]
+reservoir_pressure = 35000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 750.0
+asphaltene_content = 0.01
+[cases.expected]
+undersaturation_pressure = 20000000.0
+critical_undersaturation_pressure = 12000000.000000023
+api_gravity = 57.16666666666666
+risk_index = 1.111111111111109
+risk = "moderate_problem"
+risk_description = "Moderate Problem - Asphaltene management recommended"
+
+[[cases]]
+id = "negative_undersaturation_floors_at_zero"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=100,sat=150,rho=850,content=0]`: the reservoir is 50 bar below saturation, the index is floored at zero, and the class answers no problem."
+[cases.inputs]
+reservoir_pressure = 10000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 850.0
+[cases.expected]
+undersaturation_pressure = -5000000.0
+critical_undersaturation_pressure = 19700000.0
+api_gravity = 34.970588235294116
+risk_index = 0.0
+risk = "no_problem"
+risk_description = "No Problem - Asphaltene precipitation unlikely"
+
+[[cases]]
+id = "zero_density_has_no_api"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=400,sat=150,rho=0,content=0]`: the class answers NaN API; this port reports an absent value, so the field is omitted here."
+[cases.inputs]
+reservoir_pressure = 40000000.0
+saturation_pressure = 15000000.0
+in_situ_density = 0.0
+[cases.expected]
+undersaturation_pressure = 25000000.0
+critical_undersaturation_pressure = 35000000.0
+risk_index = 0.7142857142857143
+risk = "no_problem"
+risk_description = "No Problem - Asphaltene precipitation unlikely"
+
+[[cases]]
+id = "negative_density_has_no_api"
+tolerance = 1.0e-09
+source = "The capture's `screening[res=400,sat=150,rho=-100,content=0]`: the API is absent, and the quadratics are evaluated at the negative density."
+[cases.inputs]
+reservoir_pressure = 40000000.0
+saturation_pressure = 15000000.0
+in_situ_density = -100.0
+[cases.expected]
+undersaturation_pressure = 25000000.0
+critical_undersaturation_pressure = 48200000.0
+risk_index = 0.5186721991701245
+risk = "no_problem"
+risk_description = "No Problem - Asphaltene precipitation unlikely"

@@ -255,6 +255,8 @@ Five sections, and the difference between them is the point:
 - [`eos.coutinho_wax_fugacity`](./eos/coutinho_wax_fugacity.md) — The Coutinho predictive-UNIQUAC wax fugacity coefficients
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point
 - [`eos.csp_phase`](./eos/csp_phase.md) — CSP-SRK phase state against a methane BWRS reference
+- [`eos.de_boer_asphaltene_screening`](./eos/de_boer_asphaltene_screening.md) — The De Boer plot's screening of a crude
+- [`eos.de_boer_boundaries`](./eos/de_boer_boundaries.md) — The De Boer plot's undersaturation boundaries
 - [`eos.desmukh_mather_phase`](./eos/desmukh_mather_phase.md) — Activity coefficients of a Desmukh-Mather electrolyte phase
 - [`eos.dew_pressure`](./eos/dew_pressure.md) — Dew-point pressure
 - [`eos.dew_temperature`](./eos/dew_temperature.md) — Dew-point temperature

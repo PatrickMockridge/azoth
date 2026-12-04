@@ -99,6 +99,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
     m.add_class::<crate::transport_gen::PyCspPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyCubicComponentConstantsResult>()?;
+    m.add_class::<crate::transport_gen::PyDeBoerAsphalteneScreeningResult>()?;
+    m.add_class::<crate::transport_gen::PyDeBoerBoundariesResult>()?;
     m.add_class::<crate::transport_gen::PyDeWaardMilliamsCorrosionResult>()?;
     m.add_class::<crate::transport_gen::PyDesmukhMatherPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyDewPressureResult>()?;
@@ -894,6 +896,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::csp_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::cubic_component_constants,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::de_boer_asphaltene_screening,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::de_boer_boundaries,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
