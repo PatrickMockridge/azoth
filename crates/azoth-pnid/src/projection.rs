@@ -265,6 +265,7 @@ fn project_item(item: &Item) -> Option<ItemView> {
 /// Resolve the document into the canvas's absolute drawing.
 #[must_use]
 pub fn project(document: &PnidDocument) -> DrawingView {
+    let routes = document.routes();
     DrawingView {
         id: document.id.clone(),
         width: document.width,
@@ -283,10 +284,14 @@ pub fn project(document: &PnidDocument) -> DrawingView {
                 to_port: pipe.to_port.clone(),
                 line_number: pipe.line_number.clone(),
                 fluid_code: pipe.fluid_code.clone(),
-                route: pipe
-                    .route_points
-                    .as_ref()
-                    .map(|points| points.iter().map(|p| Point::new(p[0], p[1])).collect())
+                route: routes
+                    .get(&pipe.id)
+                    .map(|points| {
+                        points
+                            .iter()
+                            .map(|point| Point::new(point.0, point.1))
+                            .collect()
+                    })
                     .unwrap_or_default(),
                 pinned: pipe.route_points.is_some(),
             })

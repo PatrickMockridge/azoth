@@ -389,6 +389,144 @@ impl Editor {
                 self.update_pipe(pipe, set)?;
                 Ok(Outcome::default())
             }
+            Command::Connect {
+                from_item,
+                from_port,
+                to_item,
+                to_port,
+                line_number,
+                fluid_code,
+                dn,
+                piping_class,
+                insulation,
+                slope,
+            } => {
+                let options = crate::model::ConnectOptions {
+                    line_number: line_number.clone(),
+                    fluid_code: fluid_code.clone(),
+                    dn: dn.clone(),
+                    piping_class: piping_class.clone(),
+                    insulation: insulation.clone(),
+                    slope: slope.clone(),
+                    follow_flow: true,
+                };
+                self.document
+                    .connect(from_item, from_port, to_item, to_port, &options)?;
+                Ok(Outcome::default())
+            }
+            Command::InsertOnPipe {
+                pipe,
+                x,
+                y,
+                dexpi_class,
+                item,
+                tag,
+            } => {
+                let tag = tag.as_deref().unwrap_or("").trim().to_string();
+                if !tag.is_empty() && tags::taken(&self.document, &tag, None).is_some() {
+                    return Err(PnidError::DuplicateTag { tag });
+                }
+                let class = match (dexpi_class, item) {
+                    (Some(class), _) => class.clone(),
+                    (None, Some(id)) => self
+                        .document
+                        .get(id)
+                        .map(|item| item.dexpi_class.clone())
+                        .ok_or_else(|| PnidError::NoSuchItem { id: id.clone() })?,
+                    (None, None) => {
+                        return Err(PnidError::NotInsertable {
+                            class: String::new(),
+                        });
+                    }
+                };
+                let tag = if tag.is_empty() && item.is_none() {
+                    tags::next_tag(&self.document, &class, false)
+                } else if tag.is_empty() {
+                    None
+                } else {
+                    Some(tag)
+                };
+                let (placed, _) = self.document.insert_on_pipe(
+                    pipe,
+                    &class,
+                    *x,
+                    *y,
+                    tag.as_deref(),
+                    item.as_deref(),
+                )?;
+                Ok(Outcome {
+                    placed: Some(placed),
+                    tag,
+                    ..Outcome::default()
+                })
+            }
+            Command::Branch { pipe, x, y, tag } => {
+                let tag = tag.as_deref().unwrap_or("").trim().to_string();
+                if !tag.is_empty() && tags::taken(&self.document, &tag, None).is_some() {
+                    return Err(PnidError::DuplicateTag { tag });
+                }
+                let tag = if tag.is_empty() {
+                    tags::next_tag(&self.document, "PipeTee", false)
+                } else {
+                    Some(tag)
+                };
+                let (placed, ports) =
+                    self.document
+                        .branch_from_pipe(pipe, *x, *y, tag.as_deref())?;
+                Ok(Outcome {
+                    placed: Some(placed),
+                    tag,
+                    ports,
+                    ..Outcome::default()
+                })
+            }
+            Command::SetRoute { pipe, points } => {
+                if !self.document.pipes.iter().any(|found| found.id == *pipe) {
+                    return Err(PnidError::NoSuchPipe { id: pipe.clone() });
+                }
+                let route_points = points.as_ref().map(|points| {
+                    points
+                        .iter()
+                        .map(|point| [snap(point[0]), snap(point[1])])
+                        .collect::<Vec<_>>()
+                });
+                let anchor = route_points.as_ref().map(|_| {
+                    let found = self
+                        .document
+                        .pipes
+                        .iter()
+                        .find(|found| found.id == *pipe)
+                        .expect("just checked");
+                    let endpoints = self.document.endpoints(found);
+                    [
+                        [endpoints.0.0, endpoints.0.1],
+                        [endpoints.1.0, endpoints.1.1],
+                    ]
+                });
+                let found = self
+                    .document
+                    .pipes
+                    .iter_mut()
+                    .find(|found| found.id == *pipe)
+                    .expect("just checked");
+                found.route_points = route_points;
+                found.route_anchor = anchor;
+                Ok(Outcome::default())
+            }
+            Command::Reverse { id } => {
+                let turned = self.document.reverse(id)?;
+                Ok(Outcome {
+                    turned,
+                    ..Outcome::default()
+                })
+            }
+            Command::AlignFlow => {
+                let turned = self.document.align_to_flow();
+                Ok(Outcome {
+                    turned,
+                    ..Outcome::default()
+                })
+            }
             Command::Batch { changes } => {
                 for change in changes {
                     self.apply_batch(change)?;

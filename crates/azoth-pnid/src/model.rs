@@ -14,7 +14,7 @@
 //! refusal live in [`crate::editor`]. `place` is OpenPnID's own method; a
 //! duplicate tag is the server's refusal, and it stays there.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -22,6 +22,17 @@ use crate::symbol::{self, Side, SymbolKind};
 
 /// The native document schema this crate writes.
 pub const SCHEMA_VERSION: u32 = 1;
+/// How far from a leg's bends an inserted component keeps.
+pub const INSERT_CLEARANCE: f64 = 2.5;
+/// A leg too short to hold the component counts as this much farther away.
+pub const SHORT_LEG_PENALTY: f64 = 10.0;
+
+type RoutingPoint = crate::routing::Point;
+type LaidRoute = (
+    BTreeSet<(String, String)>,
+    Vec<(RoutingPoint, RoutingPoint)>,
+);
+type NozzleEnds = BTreeMap<String, Vec<(isize, Option<(i32, i32)>)>>;
 
 /// One sheet, its items, pipes and line records.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -289,6 +300,19 @@ pub struct Actuation {
     pub valve: String,
 }
 
+/// What a new pipe carries, from `server.py::connect`.
+#[derive(Debug, Clone, Default)]
+pub struct ConnectOptions {
+    pub line_number: Option<String>,
+    pub fluid_code: Option<String>,
+    pub dn: Option<String>,
+    pub piping_class: Option<String>,
+    pub insulation: Option<String>,
+    pub slope: Option<String>,
+    /// Order the ends outlet-to-inlet, whichever was clicked first.
+    pub follow_flow: bool,
+}
+
 impl PnidDocument {
     /// A blank A3 sheet.
     #[must_use]
@@ -349,6 +373,650 @@ impl PnidDocument {
     #[must_use]
     pub fn get(&self, id: &str) -> Option<&Item> {
         self.items.iter().find(|item| item.id == id)
+    }
+
+    /// Turn one item about its own point.
+    ///
+    /// # Errors
+    /// A missing item, or an annotation, which has no orientation.
+    pub fn rotate_item(&mut self, id: &str, by: f64) -> Result<&mut Item, crate::error::PnidError> {
+        let item = self
+            .items
+            .iter_mut()
+            .find(|item| item.id == id)
+            .ok_or_else(|| crate::error::PnidError::NoSuchItem { id: id.to_string() })?;
+        if item.kind == SymbolKind::Annotation {
+            return Err(crate::error::PnidError::NotRotatable { id: id.to_string() });
+        }
+        item.rotation = (item.rotation + by).rem_euclid(360.0);
+        Ok(item)
+    }
+
+    /// Join two nozzles with one piping-network segment.
+    ///
+    /// `follow_flow` orders the ends outlet-to-inlet, whichever was clicked
+    /// first; an import or a copy that already knows the order leaves it off.
+    ///
+    /// # Errors
+    /// A missing item or port, a self-connection, or a pair already joined.
+    pub fn connect(
+        &mut self,
+        from_item: &str,
+        from_port: &str,
+        to_item: &str,
+        to_port: &str,
+        options: &ConnectOptions,
+    ) -> Result<&mut Pipe, crate::error::PnidError> {
+        let a = self
+            .get(from_item)
+            .ok_or_else(|| crate::error::PnidError::NoSuchItem {
+                id: from_item.to_string(),
+            })?;
+        let b = self
+            .get(to_item)
+            .ok_or_else(|| crate::error::PnidError::NoSuchItem {
+                id: to_item.to_string(),
+            })?;
+        if a.port(from_port).is_none() {
+            return Err(crate::error::PnidError::NoSuchPort {
+                item: from_item.to_string(),
+                port: from_port.to_string(),
+            });
+        }
+        if b.port(to_port).is_none() {
+            return Err(crate::error::PnidError::NoSuchPort {
+                item: to_item.to_string(),
+                port: to_port.to_string(),
+            });
+        }
+        if from_item == to_item && from_port == to_port {
+            return Err(crate::error::PnidError::SelfConnection {
+                item: from_item.to_string(),
+                port: from_port.to_string(),
+            });
+        }
+        for pipe in &self.pipes {
+            let ends = [
+                (pipe.from_item.as_str(), pipe.from_port.as_str()),
+                (pipe.to_item.as_str(), pipe.to_port.as_str()),
+            ];
+            if ends.contains(&(from_item, from_port)) && ends.contains(&(to_item, to_port)) {
+                return Err(crate::error::PnidError::DuplicatePipe);
+            }
+        }
+        let a_role = crate::flow::port_role(a, from_port);
+        let b_role = crate::flow::port_role(b, to_port);
+        let lean = i32::from(a_role == Some("out")) + i32::from(b_role == Some("in"))
+            - i32::from(a_role == Some("in"))
+            - i32::from(b_role == Some("out"));
+        let (from_item, from_port, to_item, to_port) = if options.follow_flow && lean < 0 {
+            (to_item, to_port, from_item, from_port)
+        } else {
+            (from_item, from_port, to_item, to_port)
+        };
+        let id = self.next_id("PipingNetworkSystem");
+        self.pipes.push(Pipe {
+            id,
+            from_item: from_item.to_string(),
+            from_port: from_port.to_string(),
+            to_item: to_item.to_string(),
+            to_port: to_port.to_string(),
+            line_number: options.line_number.clone(),
+            fluid_code: options.fluid_code.clone(),
+            dn: options.dn.clone(),
+            piping_class: options.piping_class.clone(),
+            insulation: options.insulation.clone(),
+            slope: options.slope.clone(),
+            material: None,
+            design_p: None,
+            design_t: None,
+            route_points: None,
+            route_anchor: None,
+            line: None,
+            inferred_end: None,
+            attrs: BTreeMap::new(),
+        });
+        let toward_to = {
+            let item = self.get(to_item).expect("just checked");
+            let port = item.port(to_port).expect("just checked");
+            item.xy(port)
+        };
+        let toward_from = {
+            let item = self.get(from_item).expect("just checked");
+            let port = item.port(from_port).expect("just checked");
+            item.xy(port)
+        };
+        self.face(from_item, toward_to)?;
+        self.face(to_item, toward_from)?;
+        Ok(self.pipes.last_mut().expect("just pushed"))
+    }
+
+    /// The two nozzle positions of a pipe.
+    #[must_use]
+    pub fn endpoints(&self, pipe: &Pipe) -> ((f64, f64), (f64, f64)) {
+        let from = self.get(&pipe.from_item).expect("a pipe names a live item");
+        let to = self.get(&pipe.to_item).expect("a pipe names a live item");
+        (
+            from.xy(from.port(&pipe.from_port).expect("a live port")),
+            to.xy(to.port(&pipe.to_port).expect("a live port")),
+        )
+    }
+
+    /// A one-ended fitting turns to face the pipe just joined to it.
+    fn face(&mut self, id: &str, toward: (f64, f64)) -> Result<(), crate::error::PnidError> {
+        let Some(item) = self.get(id) else {
+            return Ok(());
+        };
+        let Some(spec) = symbol::get(&item.dexpi_class) else {
+            return Ok(());
+        };
+        if spec.kind != SymbolKind::PipingComponent || spec.ports.len() != 1 {
+            return Ok(());
+        }
+        let (dx, dy) = (toward.0 - item.x, toward.1 - item.y);
+        if dx.abs() < 1e-6 && dy.abs() < 1e-6 {
+            return Ok(());
+        }
+        let want = if dx.abs() >= dy.abs() {
+            if dx > 0.0 { Side::East } else { Side::West }
+        } else if dy > 0.0 {
+            Side::North
+        } else {
+            Side::South
+        };
+        let mut base = spec.ports[0].side;
+        if item.mirrored {
+            base = base.mirrored();
+        }
+        let turned = (want.angle() - base.angle()).rem_euclid(360.0);
+        let delta = (turned - item.rotation).rem_euclid(360.0);
+        if delta != 0.0 {
+            self.rotate_item(id, delta)?;
+        }
+        Ok(())
+    }
+
+    /// Put a fitting into a line, splitting the line around it.
+    ///
+    /// # Errors
+    /// A missing pipe, a class that cannot sit in a line, or an item already
+    /// piped.
+    pub fn insert_on_pipe(
+        &mut self,
+        pipe_id: &str,
+        dexpi_class: &str,
+        x: f64,
+        y: f64,
+        tag: Option<&str>,
+        item_id: Option<&str>,
+    ) -> Result<(String, String), crate::error::PnidError> {
+        let index = self
+            .pipes
+            .iter()
+            .position(|pipe| pipe.id == pipe_id)
+            .ok_or_else(|| crate::error::PnidError::NoSuchPipe {
+                id: pipe_id.to_string(),
+            })?;
+        let pipe = self.pipes[index].clone();
+        let class = if let Some(existing) = item_id {
+            let item = self
+                .get(existing)
+                .ok_or_else(|| crate::error::PnidError::NoSuchItem {
+                    id: existing.to_string(),
+                })?;
+            if self
+                .pipes
+                .iter()
+                .any(|pipe| pipe.from_item == existing || pipe.to_item == existing)
+            {
+                return Err(crate::error::PnidError::NotInsertable {
+                    class: item.dexpi_class.clone(),
+                });
+            }
+            item.dexpi_class.clone()
+        } else {
+            dexpi_class.to_string()
+        };
+        let spec = symbol::get(&class)
+            .ok_or_else(|| crate::error::PnidError::UnknownSymbol { key: class.clone() })?;
+        if spec.kind != SymbolKind::PipingComponent || spec.ports.len() < 2 {
+            return Err(crate::error::PnidError::NotInsertable { class });
+        }
+        let route = self.route(&pipe);
+        let first = spec.ports[0];
+        let second = spec.ports[1];
+        let half = (second.dx - first.dx).hypot(second.dy - first.dy) / 2.0 + INSERT_CLEARANCE;
+        let mut best: Option<(f64, f64, f64, f64, f64)> = None;
+        for pair in route.windows(2) {
+            let ((ax, ay), (bx, by)) = (pair[0], pair[1]);
+            let (dx, dy) = (bx - ax, by - ay);
+            let length = dx * dx + dy * dy;
+            let mut t = if length == 0.0 {
+                0.0
+            } else {
+                (((x - ax) * dx + (y - ay) * dy) / length).clamp(0.0, 1.0)
+            };
+            let fits = length.sqrt() >= 2.0 * half;
+            if fits {
+                let room = half / length.sqrt();
+                t = t.clamp(room, 1.0 - room);
+            }
+            let (px, py) = (ax + t * dx, ay + t * dy);
+            let score = (px - x).hypot(py - y) + if fits { 0.0 } else { SHORT_LEG_PENALTY };
+            if best.is_none_or(|(best_score, ..)| score < best_score) {
+                best = Some((score, px, py, dx, dy));
+            }
+        }
+        let (_, px, py, dx, dy) = best.ok_or(crate::error::PnidError::NoSuchPipe {
+            id: pipe_id.to_string(),
+        })?;
+        let (px, py) = (round1(px), round1(py));
+        let (item_id, was, mirrored) = if let Some(existing) = item_id {
+            let item = self
+                .items
+                .iter_mut()
+                .find(|item| item.id == existing)
+                .expect("just checked");
+            item.x = px;
+            item.y = py;
+            (existing.to_string(), item.rotation, item.mirrored)
+        } else {
+            let item = self.place(&class, px, py, tag, 0.0)?;
+            (item.id.clone(), item.rotation, item.mirrored)
+        };
+        if let Some(item) = self.items.iter_mut().find(|item| item.id == item_id) {
+            for (key, value) in [
+                ("Size", pipe.dn.as_deref()),
+                ("SizeIn", pipe.dn.as_deref()),
+                ("PipingClass", pipe.piping_class.as_deref()),
+            ] {
+                if let (Some(value), Some(field)) = (value, item.attrs.get_mut(key)) {
+                    if field.is_empty() {
+                        *field = value.to_string();
+                    }
+                }
+            }
+        }
+        let dot_for = |rotation: f64| {
+            let (fx, fy) = symbol::place_point(first.dx, first.dy, rotation, mirrored);
+            let (bx, by) = symbol::place_point(second.dx, second.dy, rotation, mirrored);
+            (bx - fx) * dx + (by - fy) * dy
+        };
+        let chosen = if (first.dx, first.dy) == (second.dx, second.dy) {
+            if dx.abs() < dy.abs() { 270.0 } else { 0.0 }
+        } else {
+            let mut chosen = 0.0;
+            let mut best_dot = f64::NEG_INFINITY;
+            for rotation in [0.0, 90.0, 180.0, 270.0] {
+                let dot = dot_for(rotation);
+                if dot > best_dot {
+                    best_dot = dot;
+                    chosen = rotation;
+                }
+            }
+            chosen
+        };
+        self.rotate_item(&item_id, (chosen - was).rem_euclid(360.0))?;
+        let mut rest = pipe.clone();
+        rest.id = self.next_id("PipingNetworkSystem");
+        rest.from_item = item_id.clone();
+        rest.from_port = second.name.to_string();
+        rest.route_points = None;
+        rest.route_anchor = None;
+        rest.inferred_end = None;
+        let rest_id = rest.id.clone();
+        self.pipes[index].to_item = item_id.clone();
+        self.pipes[index].to_port = first.name.to_string();
+        self.pipes[index].route_points = None;
+        self.pipes[index].route_anchor = None;
+        self.pipes[index].inferred_end = None;
+        self.pipes.insert(index + 1, rest);
+        Ok((item_id, rest_id))
+    }
+
+    /// Put a tee into a line and return its unused ports.
+    ///
+    /// # Errors
+    /// A missing pipe.
+    pub fn branch_from_pipe(
+        &mut self,
+        pipe_id: &str,
+        x: f64,
+        y: f64,
+        tag: Option<&str>,
+    ) -> Result<(String, Vec<String>), crate::error::PnidError> {
+        let (tee, _) = self.insert_on_pipe(pipe_id, "PipeTee", x, y, tag, None)?;
+        let item = self
+            .get(&tee)
+            .ok_or_else(|| crate::error::PnidError::NoSuchItem { id: tee.clone() })?;
+        let mut used: BTreeSet<&str> = BTreeSet::new();
+        for pipe in &self.pipes {
+            if pipe.from_item == tee {
+                used.insert(pipe.from_port.as_str());
+            }
+            if pipe.to_item == tee {
+                used.insert(pipe.to_port.as_str());
+            }
+        }
+        let free = item
+            .ports
+            .iter()
+            .filter(|port| !used.contains(port.name.as_str()))
+            .map(|port| port.name.clone())
+            .collect();
+        Ok((tee, free))
+    }
+
+    /// Turn a pipe, or a component in a line, to run the other way.
+    ///
+    /// A check valve found shut against its own flow swaps its inlet and
+    /// outlet with the pipes staying where they are, and the pipes either
+    /// side turn to match. Returns the pipes that changed direction.
+    ///
+    /// # Errors
+    /// A missing object, or one with no turnable direction.
+    pub fn reverse(&mut self, obj_id: &str) -> Result<Vec<String>, crate::error::PnidError> {
+        if self.pipes.iter().any(|pipe| pipe.id == obj_id) {
+            self.turn_pipe(obj_id);
+            return Ok(vec![obj_id.to_string()]);
+        }
+        let item = self
+            .get(obj_id)
+            .ok_or_else(|| crate::error::PnidError::NoSuchItem {
+                id: obj_id.to_string(),
+            })?;
+        let sides: BTreeMap<String, Side> = item
+            .ports
+            .iter()
+            .map(|port| {
+                (
+                    port.name.clone(),
+                    if item.mirrored {
+                        port.side.mirrored()
+                    } else {
+                        port.side
+                    },
+                )
+            })
+            .collect();
+        if item.kind != SymbolKind::PipingComponent
+            || sides.len() != 2
+            || !sides.contains_key("in")
+            || !sides.contains_key("out")
+        {
+            return Err(crate::error::PnidError::NotReversible {
+                id: obj_id.to_string(),
+            });
+        }
+        let pair = BTreeSet::from([sides["in"], sides["out"]]);
+        if pair == BTreeSet::from([Side::East, Side::West]) {
+            if let Some(item) = self.items.iter_mut().find(|item| item.id == obj_id) {
+                item.mirrored = !item.mirrored;
+            }
+        } else if pair == BTreeSet::from([Side::North, Side::South]) {
+            self.rotate_item(obj_id, 180.0)?;
+        } else {
+            return Err(crate::error::PnidError::NotReversible {
+                id: obj_id.to_string(),
+            });
+        }
+        for pipe in &mut self.pipes {
+            if pipe.from_item == obj_id {
+                pipe.from_port = swap_port(&pipe.from_port);
+            }
+            if pipe.to_item == obj_id {
+                pipe.to_port = swap_port(&pipe.to_port);
+            }
+        }
+        let turned: Vec<String> = self
+            .pipes
+            .iter()
+            .filter(|pipe| {
+                (pipe.from_item == obj_id && pipe.from_port == "in")
+                    || (pipe.to_item == obj_id && pipe.to_port == "out")
+            })
+            .map(|pipe| pipe.id.clone())
+            .collect();
+        for id in &turned {
+            self.turn_pipe(id);
+        }
+        Ok(turned)
+    }
+
+    /// Turn every pipe drawn against a flow that can be worked out.
+    pub fn align_to_flow(&mut self) -> Vec<String> {
+        let turned = crate::flow::against_flow(self, None);
+        for id in &turned {
+            self.turn_pipe(id);
+        }
+        turned
+    }
+
+    fn turn_pipe(&mut self, id: &str) {
+        let Some(pipe) = self.pipes.iter_mut().find(|pipe| pipe.id == id) else {
+            return;
+        };
+        std::mem::swap(&mut pipe.from_item, &mut pipe.to_item);
+        std::mem::swap(&mut pipe.from_port, &mut pipe.to_port);
+        if let Some(points) = &mut pipe.route_points {
+            points.reverse();
+        }
+        if let Some(anchor) = &mut pipe.route_anchor {
+            anchor.swap(0, 1);
+        }
+        pipe.inferred_end = match pipe.inferred_end.as_deref() {
+            Some("source") => Some("target".to_string()),
+            Some("target") => Some("source".to_string()),
+            other => other.map(str::to_string),
+        };
+    }
+
+    /// One pipe's orthogonal centre line.
+    #[must_use]
+    pub fn route(&self, pipe: &Pipe) -> Vec<crate::routing::Point> {
+        self.routes().get(&pipe.id).cloned().unwrap_or_default()
+    }
+
+    /// Every pipe's centre line, routed in the order the pipes were drawn.
+    #[must_use]
+    pub fn routes(&self) -> BTreeMap<String, Vec<crate::routing::Point>> {
+        let obstacles = self.obstacles();
+        let by_owner: BTreeMap<String, crate::routing::Obstacle> = obstacles
+            .iter()
+            .map(|obstacle| (obstacle.owner.clone(), obstacle.clone()))
+            .collect();
+        let mut out = BTreeMap::new();
+        let mut laid: Vec<LaidRoute> = Vec::new();
+        for pipe in &self.pipes {
+            let ports: BTreeSet<(String, String)> = [
+                (pipe.from_item.clone(), pipe.from_port.clone()),
+                (pipe.to_item.clone(), pipe.to_port.clone()),
+            ]
+            .into();
+            let points = if let Some(points) = &pipe.route_points {
+                let mut points: Vec<crate::routing::Point> =
+                    points.iter().map(|point| (point[0], point[1])).collect();
+                let ends = self.endpoints(pipe);
+                if let Some(anchor) = &pipe.route_anchor {
+                    let anchor = ((anchor[0][0], anchor[0][1]), (anchor[1][0], anchor[1][1]));
+                    if anchor != ends {
+                        points = crate::routing::reattach(&points, ends.0, ends.1);
+                    }
+                }
+                points
+            } else {
+                let ends: BTreeSet<String> = [pipe.from_item.clone(), pipe.to_item.clone()].into();
+                let mounted: BTreeSet<String> = self
+                    .actuations
+                    .iter()
+                    .filter(|actuation| ends.contains(&actuation.valve))
+                    .map(|actuation| actuation.actuator.clone())
+                    .collect();
+                let here: Vec<crate::routing::Obstacle> = obstacles
+                    .iter()
+                    .filter(|obstacle| {
+                        !ends.contains(&obstacle.owner) && !mounted.contains(&obstacle.owner)
+                    })
+                    .cloned()
+                    .collect();
+                let seen: Vec<(crate::routing::Point, crate::routing::Point)> = laid
+                    .iter()
+                    .filter(|(other, _)| other.is_disjoint(&ports))
+                    .flat_map(|(_, segments)| segments.iter().cloned())
+                    .collect();
+                let (start, end) = self.endpoints(pipe);
+                let points = crate::routing::route(start, end, &here, &seen);
+                self.off_nozzles(pipe, &points, &by_owner, &here, &seen)
+            };
+            laid.push((
+                ports,
+                points.windows(2).map(|pair| (pair[0], pair[1])).collect(),
+            ));
+            let points = if pipe.route_points.is_some() && pipe.route_anchor.is_none() {
+                points
+            } else {
+                self.tee_ends(pipe, &points)
+            };
+            out.insert(pipe.id.clone(), points);
+        }
+        out
+    }
+
+    fn obstacles(&self) -> Vec<crate::routing::Obstacle> {
+        let mut out = Vec::new();
+        for item in &self.items {
+            let Some(spec) = symbol::get(&item.dexpi_class) else {
+                continue;
+            };
+            let bbox = spec.bbox();
+            let corners = [
+                (bbox.min_x, bbox.min_y),
+                (bbox.max_x, bbox.min_y),
+                (bbox.min_x, bbox.max_y),
+                (bbox.max_x, bbox.max_y),
+            ];
+            let placed: Vec<(f64, f64)> = corners
+                .iter()
+                .map(|(x, y)| symbol::place_point(*x, *y, item.rotation, item.mirrored))
+                .collect();
+            let min_x = placed.iter().map(|p| p.0).fold(f64::INFINITY, f64::min);
+            let min_y = placed.iter().map(|p| p.1).fold(f64::INFINITY, f64::min);
+            let max_x = placed.iter().map(|p| p.0).fold(f64::NEG_INFINITY, f64::max);
+            let max_y = placed.iter().map(|p| p.1).fold(f64::NEG_INFINITY, f64::max);
+            out.push(crate::routing::Obstacle {
+                owner: item.id.clone(),
+                x0: item.x + min_x,
+                y0: item.y + min_y,
+                x1: item.x + max_x,
+                y1: item.y + max_y,
+            });
+        }
+        out
+    }
+
+    fn nozzle_dir(&self, item_id: &str, port_name: &str) -> Option<(i32, i32)> {
+        let item = self.get(item_id)?;
+        let port = item.port(port_name)?;
+        let angle = (item.port_angle(port).round() as i64).rem_euclid(360);
+        match angle {
+            0 => Some((1, 0)),
+            90 => Some((0, 1)),
+            180 => Some((-1, 0)),
+            270 => Some((0, -1)),
+            _ => None,
+        }
+    }
+
+    fn off_nozzles(
+        &self,
+        pipe: &Pipe,
+        points: &[crate::routing::Point],
+        by_owner: &BTreeMap<String, crate::routing::Obstacle>,
+        here: &[crate::routing::Obstacle],
+        seen: &[(crate::routing::Point, crate::routing::Point)],
+    ) -> Vec<crate::routing::Point> {
+        let ends = [
+            (0isize, pipe.from_item.as_str(), pipe.from_port.as_str()),
+            (-1, pipe.to_item.as_str(), pipe.to_port.as_str()),
+        ];
+        let mut own: NozzleEnds = BTreeMap::new();
+        for (index, item_id, port) in ends {
+            let Some(item) = self.get(item_id) else {
+                continue;
+            };
+            if !by_owner.contains_key(item_id) || item.kind != SymbolKind::Equipment {
+                continue;
+            }
+            own.entry(item_id.to_string())
+                .or_default()
+                .push((index, self.nozzle_dir(item_id, port)));
+        }
+        if !own
+            .iter()
+            .any(|(item_id, ends)| crate::routing::through_own(points, &by_owner[item_id], ends))
+        {
+            return points.to_vec();
+        }
+        let mut stubs = Vec::new();
+        let mut blocking = Vec::new();
+        for (index, item_id, port) in ends {
+            let point = if index == 0 {
+                points[0]
+            } else {
+                *points.last().expect("a route has an end")
+            };
+            let box_ = by_owner.get(item_id);
+            let direction = if box_.is_none()
+                || self
+                    .get(item_id)
+                    .is_some_and(|item| item.dexpi_class == "PipeTee")
+            {
+                None
+            } else {
+                self.nozzle_dir(item_id, port)
+            };
+            let Some(direction) = direction else {
+                stubs.push(point);
+                continue;
+            };
+            let exit = box_
+                .expect("a direction needs a box")
+                .exit_along(point, direction)
+                + crate::routing::NOZZLE_STUB;
+            stubs.push((
+                point.0 + f64::from(direction.0) * exit,
+                point.1 + f64::from(direction.1) * exit,
+            ));
+            if let Some(box_) = box_ {
+                blocking.push(box_.clone());
+            }
+        }
+        let mut all = here.to_vec();
+        all.extend(blocking);
+        let middle = crate::routing::route(stubs[0], stubs[1], &all, seen);
+        let mut out = vec![points[0]];
+        out.extend(middle);
+        out.push(*points.last().expect("a route has an end"));
+        crate::routing::tidy(&out)
+    }
+
+    fn tee_ends(
+        &self,
+        pipe: &Pipe,
+        points: &[crate::routing::Point],
+    ) -> Vec<crate::routing::Point> {
+        let mut out = points.to_vec();
+        if let Some(item) = self.get(&pipe.from_item) {
+            if item.dexpi_class == "PipeTee" {
+                out.insert(0, (item.x, item.y));
+            }
+        }
+        if let Some(item) = self.get(&pipe.to_item) {
+            if item.dexpi_class == "PipeTee" {
+                out.push((item.x, item.y));
+            }
+        }
+        out
     }
 
     /// Put one symbol on the sheet.
@@ -484,5 +1152,18 @@ impl PnidDocument {
             }
         }
         Ok(())
+    }
+}
+
+/// Python's `round(value, 1)`: ties go to even.
+fn round1(value: f64) -> f64 {
+    (value * 10.0).round_ties_even() / 10.0
+}
+
+fn swap_port(port: &str) -> String {
+    match port {
+        "in" => "out".to_string(),
+        "out" => "in".to_string(),
+        other => other.to_string(),
     }
 }

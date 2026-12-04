@@ -36,6 +36,14 @@ pub enum PnidError {
     UnknownBatchKind { kind: String },
     #[error("`{id}` cannot be rotated")]
     NotRotatable { id: String },
+    #[error("cannot connect `{item}.{port}` to itself")]
+    SelfConnection { item: String, port: String },
+    #[error("those two nozzles are already joined")]
+    DuplicatePipe,
+    #[error("`{class}` cannot be inserted into a line")]
+    NotInsertable { class: String },
+    #[error("`{id}` has no direction that can be turned")]
+    NotReversible { id: String },
     #[error("reading the command: {0}")]
     Json(#[from] serde_json::Error),
     #[error("reading the document: {0}")]

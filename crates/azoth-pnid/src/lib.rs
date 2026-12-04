@@ -21,8 +21,10 @@
 pub mod command;
 pub mod editor;
 pub mod error;
+pub mod flow;
 pub mod model;
 pub mod projection;
+pub mod routing;
 pub mod sheet;
 pub mod symbol;
 mod symbols_gen;

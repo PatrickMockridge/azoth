@@ -73,6 +73,51 @@ pub enum Command {
         #[serde(default)]
         set: BTreeMap<String, String>,
     },
+    Connect {
+        from_item: String,
+        from_port: String,
+        to_item: String,
+        to_port: String,
+        #[serde(default)]
+        line_number: Option<String>,
+        #[serde(default)]
+        fluid_code: Option<String>,
+        #[serde(default)]
+        dn: Option<String>,
+        #[serde(default)]
+        piping_class: Option<String>,
+        #[serde(default)]
+        insulation: Option<String>,
+        #[serde(default)]
+        slope: Option<String>,
+    },
+    InsertOnPipe {
+        pipe: String,
+        x: f64,
+        y: f64,
+        #[serde(default)]
+        dexpi_class: Option<String>,
+        #[serde(default)]
+        item: Option<String>,
+        #[serde(default)]
+        tag: Option<String>,
+    },
+    Branch {
+        pipe: String,
+        x: f64,
+        y: f64,
+        #[serde(default)]
+        tag: Option<String>,
+    },
+    SetRoute {
+        pipe: String,
+        #[serde(default)]
+        points: Option<Vec<[f64; 2]>>,
+    },
+    Reverse {
+        id: String,
+    },
+    AlignFlow,
     Batch {
         changes: Vec<BatchChange>,
     },
