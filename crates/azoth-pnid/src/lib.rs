@@ -23,6 +23,7 @@ pub mod dexpi;
 pub mod editor;
 pub mod error;
 pub mod flow;
+pub mod issues;
 pub mod layout;
 pub mod marks;
 pub mod model;

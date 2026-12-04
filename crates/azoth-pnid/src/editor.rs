@@ -24,20 +24,12 @@ use crate::sheet;
 use crate::symbol::{Side, SymbolKind};
 use crate::tags;
 
+pub use crate::issues::Issue;
+
 /// Everything lands on the symbols' 2.5 mm grid (`server.py::GRID`).
 pub const GRID: f64 = 2.5;
 /// How many snapshots the session keeps (`server.py::UNDO_DEPTH`).
 pub const UNDO_DEPTH: usize = 40;
-
-/// One connectivity finding. The detail is English; the kind and the ids are
-/// the comparison.
-#[derive(Debug, Clone, PartialEq, Serialize)]
-pub struct Issue {
-    pub kind: String,
-    pub item: Option<String>,
-    pub port: Option<String>,
-    pub detail: String,
-}
 
 /// What the session can undo and redo.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -227,46 +219,10 @@ impl Editor {
         })
     }
 
-    /// The connectivity findings the first tranche carries.
+    /// Every authoring finding, in `Drawing.issues`' order.
     #[must_use]
     pub fn issues(&self) -> Vec<Issue> {
-        let mut issues = Vec::new();
-        for item in &self.document.items {
-            if item.x < 0.0
-                || item.x > self.document.width
-                || item.y < 0.0
-                || item.y > self.document.height
-            {
-                issues.push(Issue {
-                    kind: "off_sheet".to_string(),
-                    item: Some(item.id.clone()),
-                    port: None,
-                    detail: format!(
-                        "{} is off the paper",
-                        item.tag.as_deref().unwrap_or(item.id.as_str())
-                    ),
-                });
-            }
-            for port in &item.ports {
-                let connected = self.document.pipes.iter().any(|pipe| {
-                    (pipe.from_item == item.id && pipe.from_port == port.name)
-                        || (pipe.to_item == item.id && pipe.to_port == port.name)
-                });
-                if !connected {
-                    issues.push(Issue {
-                        kind: "open_port".to_string(),
-                        item: Some(item.id.clone()),
-                        port: Some(port.name.clone()),
-                        detail: format!(
-                            "{}.{} is not connected",
-                            item.tag.as_deref().unwrap_or(item.id.as_str()),
-                            port.name
-                        ),
-                    });
-                }
-            }
-        }
-        issues
+        crate::issues::issues(&self.document)
     }
 
     fn apply_inner(&mut self, command: &Command) -> Result<Outcome, PnidError> {

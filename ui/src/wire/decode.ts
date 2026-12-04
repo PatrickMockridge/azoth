@@ -1519,6 +1519,7 @@ function decodePnidEnvelope(value: unknown): PnidEnvelope {
         kind: str(issue.kind, `${at}.kind`),
         item: nullable(issue.item, `${at}.item`, str),
         port: nullable(issue.port, `${at}.port`, str),
+        other: nullable(issue.other, `${at}.other`, str),
         detail: str(issue.detail, `${at}.detail`),
       };
     }),

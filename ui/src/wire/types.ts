@@ -1161,6 +1161,7 @@ export interface PnidIssue {
   kind: string;
   item: string | null;
   port: string | null;
+  other: string | null;
   detail: string;
 }
 
