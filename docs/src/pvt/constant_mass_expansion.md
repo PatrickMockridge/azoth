@@ -71,7 +71,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/ConstantMassExpansion.java` at commit b40bb113 is the port source.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/ConstantMassExpansion.java` at commit 588eeac is the port source.
 - `validation/neqsim/captures/pvt_constant_mass_expansion.tsv` - two seven-point CCEs and a single-phase schedule.
 - NeqSim #5209 - the class takes the whole-cell corrected saturation volume at the single-phase side of the bracket (fixed by the pin).
 - NeqSim #5195 (closed) - the relative volume, gas Z and Bg use the Peneloux-corrected volumes (fixed by the pin).

@@ -465,12 +465,11 @@ id = "tier1.vh_flash_qfunc.port"
 tier = 1
 title = "VHflashQfunc"
 state = "port"
-loc = 232
-deps = 9
+loc = 384
+deps = 15
 capture = "validation/neqsim/VhQfuncTraceProbe.java"
 new_solver = true
-size = "S"
-blocked_by = "upstream: the class's coupled loop stops on its `T, P` step rule at a state that satisfies neither the specified volume nor the enthalpy; validation/neqsim/captures/vh_qfunc_trace.tsv is the trace. Upstream issue: https://github.com/equinor/neqsim/issues/5464."
+size = "M"
 classes = [
     "VHflashQfunc",
 ]
@@ -501,17 +500,17 @@ id = "tier1.phase_envelopes_criconden.port"
 tier = 1
 title = "Criconden refinements and HC dew pressure"
 state = "port"
-loc = 1464
-deps = 11
+loc = 521
+deps = 12
 capture = "validation/neqsim/PhaseEnvelopeBreadthProbe.java"
 new_solver = true
 size = "M"
-blocked_by = "upstream: the direct cricondenbar/cricondentherm refinements return their seed unchanged, saturationops.CricondenbarFlash returns a 46-bar state with T=712 K, and HCdewPointPressureFlash returns its seed plus 0.3 bar (or a negative pressure) while its dispatcher throws. Captures: validation/neqsim/captures/criconden_probe.tsv and phase_envelope_breadth.tsv. Upstream issues: https://github.com/equinor/neqsim/issues/5465 and https://github.com/equinor/neqsim/issues/5466."
 classes = [
     "CricondenBarFlash",
     "CricondenThermFlash",
     "CricondenbarFlash",
     "HCdewPointPressureFlash",
+    "EnvelopeExtremum",
 ]
 
 [[package]]
@@ -661,18 +660,34 @@ classes = [
 ]
 
 [[package]]
-id = "tier2.salts_and_scale.unreachable"
+id = "tier2.salts_and_scale.port"
 tier = 2
 title = "Salts and scale"
-state = "unreachable"
-loc = 177
-deps = 6
+state = "port"
+loc = 205
+deps = 8
 capture = ""
 new_solver = false
 size = "S"
-blocked_by = "upstream defect: AddIonToScaleSaturation reads Ksp-water columns absent from COMPSALT.csv (equinor/neqsim#5353)"
 classes = [
     "AddIonToScaleSaturation",
+]
+
+[[package]]
+id = "tier2.upstream_support_types.internal"
+tier = 2
+title = "Upstream support types"
+state = "internal"
+loc = 547
+deps = 7
+capture = ""
+new_solver = false
+size = "M"
+classes = [
+    "AntoineForm",
+    "SaturationPressureResult",
+    "ReactiveMegFlash",
+    "ScaleSaltEquilibrium",
 ]
 
 [[package]]
@@ -874,7 +889,7 @@ id = "tier3.hydrogen_and_cryogenic.port"
 tier = 3
 title = "Hydrogen and cryogenic"
 state = "port"
-loc = 1233
+loc = 1238
 deps = 9
 capture = ""
 new_solver = false
@@ -894,7 +909,7 @@ id = "tier3.leachman.port"
 tier = 3
 title = "Leachman"
 state = "port"
-loc = 1092
+loc = 1093
 deps = 21
 capture = "validation/neqsim/GeGamma.java"
 new_solver = true
@@ -1025,7 +1040,7 @@ id = "tier4.cpa.port"
 tier = 4
 title = "CPA"
 state = "port"
-loc = 9591
+loc = 9682
 deps = 27
 capture = "validation/neqsim/CpaSchemeProbe.java"
 new_solver = true
@@ -1109,7 +1124,7 @@ id = "tier4.reference_equations_of_state.port"
 tier = 4
 title = "Reference equations of state"
 state = "port"
-loc = 2824
+loc = 2849
 deps = 24
 capture = "validation/neqsim/GeGamma.java"
 new_solver = false
@@ -1138,7 +1153,7 @@ id = "tier4.saft.port"
 tier = 4
 title = "SAFT"
 state = "port"
-loc = 3457
+loc = 3458
 deps = 17
 capture = "validation/neqsim/PcsaftCompositionProbe.java"
 new_solver = true
@@ -1159,8 +1174,8 @@ id = "tier4.solids.port"
 tier = 4
 title = "Solids"
 state = "port"
-loc = 552
-deps = 15
+loc = 555
+deps = 16
 capture = ""
 new_solver = false
 size = "M"

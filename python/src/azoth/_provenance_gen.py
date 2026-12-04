@@ -3219,7 +3219,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vh_flash': {
         "calc_id": 'eos.vh_flash',
         "name": 'Volume-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/vh_flash.toml', 'sha256': '79af30f7e812d457b75101b7d0deee5a51ce4cfd8a051a58958b24996339557e'},
+        "spec": {'path': 'specs/models/eos/vh_flash.toml', 'sha256': '4ccb518ba5843ee9ba9b53a2c9b2634140c6c2bcbaaeb8fd5bfc5ec1e79f5e57'},
         "code": [{'path': 'python/src/azoth/eos/reference/vh_flash.py', 'sha256': 'd86c5783b17c88c0c554bef0dadfb373c3878626b06960061027e21c365b7423'}, {'path': 'crates/azoth-eos/src/vh_flash.rs', 'sha256': '48fdbe4b25e6e724cb131603a0069a3a552c747bed2bbc759ac6800b93af924f'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3824,8 +3824,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.cost_estimation': {
         "calc_id": 'process.cost_estimation',
         "name": 'Cost-estimation calculator',
-        "spec": {'path': 'specs/models/process/cost_estimation.toml', 'sha256': 'a5bb8a8266ba994e0f58e2563e124100c7ec81012cc8cd42bf79b55b46892cf2'},
-        "code": [{'path': 'python/src/azoth/process/reference/cost_estimation.py', 'sha256': 'd008cf7aa92bb864585036bcc8a31fcc54c6f79aa6e0045dfcc77756d8889cd8'}, {'path': 'crates/azoth-process/src/models/cost_estimation.rs', 'sha256': '56cebf9591de0ab1ba943c62b81a445aaa1cffaebef0c1fd0efa0891087f87b7'}],
+        "spec": {'path': 'specs/models/process/cost_estimation.toml', 'sha256': 'db01e455941820e81f612f21c01270f281721d07c6666d2b1094192b5debda2c'},
+        "code": [{'path': 'python/src/azoth/process/reference/cost_estimation.py', 'sha256': 'a59849535c1941f97af93c0c6c8d42462efc6a5a659a1562d5fad3d224c29e52'}, {'path': 'crates/azoth-process/src/models/cost_estimation.rs', 'sha256': '7f9ecefca475a452231b193c1025af0a04e1e04329e2daf764234097a022cbf0'}],
         "source": 'NeqSim process/costestimation/CostEstimationCalculator.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -3869,7 +3869,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'process.distillation_column',
         "name": 'Distillation column',
         "spec": {'path': 'specs/models/process/distillation_column.toml', 'sha256': 'b899ceb634e726b0fcb8e7c68dceacb31c9b011212c6af0c5efafe0cc7b1e528'},
-        "code": [{'path': 'python/src/azoth/process/reference/distillation_column.py', 'sha256': '9b18da7c21881de1018fa6239c49899bd969228259cdfc82bf98eae079a5beaf'}, {'path': 'crates/azoth-process/src/models/distillation_column.rs', 'sha256': '2660ae778b954a9b4a3fad245fe2f46efd98ba5642e957121ebe5e561d04066f'}],
+        "code": [{'path': 'python/src/azoth/process/reference/distillation_column.py', 'sha256': '292e8e9d7af419e9d8b0e069ddedae7be3216f48647ae11310c4acdbdb91408f'}, {'path': 'crates/azoth-process/src/models/distillation_column.rs', 'sha256': '2660ae778b954a9b4a3fad245fe2f46efd98ba5642e957121ebe5e561d04066f'}],
         "source": 'NeqSim process/equipment/distillation/DistillationColumn.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -3912,7 +3912,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.equipment_cost_estimate': {
         "calc_id": 'process.equipment_cost_estimate',
         "name": 'Equipment cost estimate',
-        "spec": {'path': 'specs/models/process/equipment_cost_estimate.toml', 'sha256': '9285beff0e3225e493bea71b45ddb64f59d0899f6f1d1d370f17332a9beae18d'},
+        "spec": {'path': 'specs/models/process/equipment_cost_estimate.toml', 'sha256': '9e5f48c8a83a2d87e97a95632ca83ada29af09430a355f603a35da0802d0a3ef'},
         "code": [{'path': 'python/src/azoth/process/reference/equipment_cost_estimate.py', 'sha256': '30d0ae1182e74cf81237def14a837c818e2feb37f8b6dc52e7c8ac8298605bf7'}, {'path': 'crates/azoth-process/src/models/equipment_cost_estimate.rs', 'sha256': 'd9d141513c80744cc43caeac0760aadb95e87b4b5fa46eac63eaffbc56b10ae1'}],
         "source": 'NeqSim process/costestimation/UnitCostEstimateBaseClass.java',
         "verification": 'partially_verified',

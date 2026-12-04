@@ -157,9 +157,7 @@ def _correlation_answer(
         return float(_costing.sieve_trays(diameter, count, seider_ratio))
     if correlation == "packing":
         return float(
-            _costing.packing(
-                capacity(), str(row.get("packing_type") or "plastic"), reference_ratio
-            )
+            _costing.packing(capacity(), str(row.get("packing_type") or "plastic"), reference_ratio)
         )
     if correlation == "centrifugal_pump":
         return float(_costing.centrifugal_pump(capacity(), turton_ratio))
@@ -182,9 +180,7 @@ def _correlation_answer(
                 f"{schedule!r} is not one of the piping schedules",
             )
         return float(
-            _costing.piping_cost(
-                diameter, length, int(schedule), material_factor, reference_ratio
-            )
+            _costing.piping_cost(diameter, length, int(schedule), material_factor, reference_ratio)
         )
     if correlation == "control_valve":
         cv = _finite(
@@ -329,9 +325,7 @@ def cost_estimation(queries: list[dict[str, Any]]) -> CostEstimationResult:
         cost_in_usd = 0.0
 
         if calculation == "correlation":
-            pec = _correlation_answer(
-                index, row, material_factor, current_cepci, reference_cepci
-            )
+            pec = _correlation_answer(index, row, material_factor, current_cepci, reference_cepci)
         elif calculation == "module_stack":
             purchased = _finite(
                 f"queries[{index}].purchased_cost",

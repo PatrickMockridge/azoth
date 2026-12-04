@@ -88,6 +88,6 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/GOR.java`, `SeparatorTest.java` and `MultiStageSeparatorTest.java` at commit b40bb113 are the port source.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/GOR.java`, `SeparatorTest.java` and `MultiStageSeparatorTest.java` at commit 588eeac are the port source.
 - `validation/neqsim/captures/pvt_separator.tsv` - the continuous and staged cascades on a binary, the upstream 11-component train, and its first-stage optimisation.
 - NeqSim #5208 - the train reports the oil flashed at each stage (fixed by the pin).

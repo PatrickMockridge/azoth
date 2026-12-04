@@ -66,5 +66,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtGasDensityConsistency.java` at commit b40bb113 is the port source.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtGasDensityConsistency.java` at commit 588eeac is the port source.
 - `validation/neqsim/captures/pvt_gas_density_consistency.tsv` - the Duvernay Table 18 nine-row set with the class's printed-precision bounds, and the point, touching, gap, dilute and corner states.

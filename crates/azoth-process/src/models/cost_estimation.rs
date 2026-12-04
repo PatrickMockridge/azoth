@@ -608,9 +608,7 @@ fn correlation_answer(
             )?;
             Ok(match correlation.as_str() {
                 "valve_trays" => correlations::valve_trays(diameter, count, seider_ratio),
-                "bubble_cap_trays" => {
-                    correlations::bubble_cap_trays(diameter, count, seider_ratio)
-                }
+                "bubble_cap_trays" => correlations::bubble_cap_trays(diameter, count, seider_ratio),
                 _ => correlations::sieve_trays(diameter, count, seider_ratio),
             })
         }
@@ -622,10 +620,7 @@ fn correlation_answer(
                 reference_ratio,
             ))
         }
-        "centrifugal_pump" => Ok(correlations::centrifugal_pump(
-            capacity()?,
-            turton_ratio,
-        )),
+        "centrifugal_pump" => Ok(correlations::centrifugal_pump(capacity()?, turton_ratio)),
         "centrifugal_compressor" => Ok(correlations::centrifugal_compressor(
             capacity()?,
             turton_ratio,

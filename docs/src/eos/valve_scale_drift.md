@@ -87,5 +87,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/chemistry/scale/ValveScaleDrift.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `process/chemistry/scale/ValveScaleDrift.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - `validation/neqsim/captures/valve_scale_drift_probe.tsv` - the not-advanced, thirty-day, one-year and pinned states, zero growth, an unset port, a clean opening at 100 percent, a reset, and a growth rate taken from the evaluated `ScaleKinetics`.

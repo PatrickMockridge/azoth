@@ -165,7 +165,7 @@ equipment = [
 [[cases]]
 id = "heat_exchanger"
 tolerance = 1e-12
-source = "`HeatExchangerCostEstimate` on the class's two-stream exchanger (`equipment_heat_exchanger`): **the mechanical design's `getHeatTransferArea` is the base class's 0.0 and no subclass overrides it**, so the estimator falls through to the weight basis even though the design sized 1.724 m2 of shell-and-tube. The case pins the fallback."
+source = "`HeatExchangerCostEstimate` on the class's two-stream exchanger (`equipment_heat_exchanger`): the mechanical design publishes the 1.724 m2 it sized, and the estimator prices that area against the shell-and-tube correlation with the `AES` TEMA factor."
 
 [cases.inputs]
 equipment = [

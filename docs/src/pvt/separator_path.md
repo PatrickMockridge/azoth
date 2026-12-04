@@ -77,5 +77,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtSeparatorPath.java` at commit b40bb113 is the port source.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtSeparatorPath.java` at commit 588eeac is the port source.
 - `validation/neqsim/captures/pvt_separator_path.tsv` - the class test's one-stage stock tank, two-stage offgas condensation, three-phase water and gas-only states.

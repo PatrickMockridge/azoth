@@ -7,7 +7,7 @@ assumptions = [
     "a trial state the inner flash cannot settle is backed off, not fatal: the damping is reduced.",
     "the flash at each trial state is converged, not exact: the volume and enthalpy inverted are those of a converged approximation.",
     "no check that the feed is stable: the model asks where the volume and enthalpy are satisfied, not whether the state found is the equilibrium one.",
-    "NeqSim's reachable V,H class is `VHflashQfunc`, which adds a cross term to the 2x2. Ported faithfully it does not converge here, and NeqSim's own copy reports 23.5 bar and 290 K for the 330 K, 25 bar state. `VHflash` itself has no construction site; `ROADMAP.md` names both.",
+    "NeqSim's reachable V,H class is `VHflashQfunc`, which adds a cross term to the 2x2 and closes the 330 K, 25 bar state to volume and enthalpy residuals below `1e-11`. `VHflash` itself has no construction site; `ROADMAP.md` names both.",
 ]
 references = [
     "Michelsen, M. L.; Mollerup, J. M. (2004). Thermodynamic Models: Fundamentals and Computational Aspects. Tie-Line Publications.",

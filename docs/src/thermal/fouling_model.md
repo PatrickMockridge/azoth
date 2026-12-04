@@ -121,7 +121,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `ebert_crude` row at NeqSim f0c7436c, the crude-oil factory at stated conditions.
+Source: the capture's `ebert_crude` row at NeqSim 588eeac, the crude-oil factory at stated conditions.
 
 | Input | Value |
 |---|---|

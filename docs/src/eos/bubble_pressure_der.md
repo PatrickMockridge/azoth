@@ -8,7 +8,7 @@
 
 **NeqSim master `BubblePointPressureFlashDer`**
 
-`BubblePointPressureFlashDer.java` at 0e34f48: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the recursive guards, unbounded upstream (equinor/neqsim#5468).
+`BubblePointPressureFlashDer.java` at 588eeac: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the recursive guards, unbounded upstream (equinor/neqsim#5468).
 
 
 ## Algorithm

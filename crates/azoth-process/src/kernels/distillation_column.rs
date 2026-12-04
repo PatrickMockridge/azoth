@@ -1133,7 +1133,21 @@ fn solve_once(setup: &ColumnSetup) -> Result<ColumnOutcome> {
 
     if setup.solver_type == SolverType::NaphtaliSandholm {
         refuse_murphree_mesh(setup)?;
-        return crate::column::naphtali_sandholm::solve(setup, &pressures);
+        // **The factory's damped fallback, on the gate.** A requested simultaneous solve that
+        // fails, or whose products miss the mass-balance gate, is retried from an untouched
+        // copy of the column with damped substitution; the published state and the reported
+        // solver are the fallback's, which is why a `naphtali_sandholm` row can report
+        // `damped_substitution`. Our setup is immutable, so re-running the substitution path
+        // is that untouched copy.
+        match crate::column::naphtali_sandholm::solve(setup, &pressures) {
+            Ok(outcome) if outcome.mass_residual <= MASS_BALANCE_TOLERANCE => return Ok(outcome),
+            Ok(_) => {}
+            Err(AzothError::SolverNotConverged { .. }) => {}
+            Err(error) => return Err(error),
+        }
+        let mut fallback = setup.clone();
+        fallback.solver_type = SolverType::DampedSubstitution;
+        return distillation_column(&fallback);
     }
     // **An end's mode, and a direct specification is what changes it.** `applyDirectSpecification`
     // writes a reflux ratio or a duty onto the end itself, so those two types never reach the

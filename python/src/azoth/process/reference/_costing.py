@@ -903,9 +903,7 @@ def _equipment_pec(
         if stages > 1.0:
             cost *= 1.0 + (stages - 1.0) * 0.25
         if _b(spec, "include_driver", True):
-            cost += _driver_cost(
-                _s(spec, "driver_type", "electric-motor"), power, ratio, towler
-            )
+            cost += _driver_cost(_s(spec, "driver_type", "electric-motor"), power, ratio, towler)
         if _b(spec, "include_intercoolers") and stages > 1.0:
             area = power * 0.7 * 1000.0 / (500.0 * 30.0)
             cost += shell_tube_heat_exchanger(area, turton) * (stages - 1.0)
@@ -1199,9 +1197,7 @@ def _equipment_pec(
             cost = steam()
         cost *= fm
         if _b(spec, "include_intercondensers") and stages > 1.0:
-            cost += (
-                (stages - 1.0) * shell_tube_heat_exchanger(capacity * 0.1, turton) * fm
-            )
+            cost += (stages - 1.0) * shell_tube_heat_exchanger(capacity * 0.1, turton) * fm
         if _b(spec, "include_aftercondenser", True):
             cost += shell_tube_heat_exchanger(capacity * 0.15, turton) * fm
         return cost

@@ -99,6 +99,6 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `physicalproperties/interfaceproperties/surfacetension/GTSurfaceTensionSimple.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `physicalproperties/interfaceproperties/surfacetension/GTSurfaceTensionSimple.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - `validation/neqsim/captures/gt_simple_profile_probe.tsv` - the 200-step path, its pressures and `z`, and the last step's `dmudn` matrix.
 

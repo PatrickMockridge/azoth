@@ -109,7 +109,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/equipment/pipeline/twophasepipe/TransientPipe.java`, `DriftFluxModel.java`, `FlowRegimeDetector.java` and `PipeSection.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `process/equipment/pipeline/twophasepipe/TransientPipe.java`, `DriftFluxModel.java`, `FlowRegimeDetector.java` and `PipeSection.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - Taitel, Y. and Dukler, A. E. (1976), AIChE Journal 22(1); Barnea, D. (1987), Int. J. Multiphase Flow 13(1); Bendiksen, K. H. (1984), Int. J. Multiphase Flow 10(4); Zuber, N. and Findlay, J. A. (1965), J. Heat Transfer 87(4) - the regime map and drift-flux closures the class cites.
 - Liou, M.-S. (1996), J. Comput. Phys. 129 - the AUSM+ split the class names, whose `beta` term its code omits.
 - `validation/neqsim/captures/transient_pipe.tsv` - the class on a 100 m, 100 mm, five-cell methane/n-butane line, a flowing inlet and a closed inlet, at the pinned jar.

@@ -650,12 +650,8 @@ pub fn evaluate(spec: &EquipmentSpec, common: &Common) -> EquipmentResult {
                 separator.inner_diameter_m,
             )
         };
-        let bare = module_stack::vessel_bare_module(
-            pec,
-            pressure_factor,
-            common.material_factor,
-            true,
-        );
+        let bare =
+            module_stack::vessel_bare_module(pec, pressure_factor, common.material_factor, true);
         let total = module_stack::total_module(bare, common.contingency, common.engineering);
         stack.bare_module_cost = bare;
         stack.total_module_cost = total;

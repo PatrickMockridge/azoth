@@ -320,12 +320,9 @@ fn size_type(
             row.tube_count = count;
             row.tube_passes = passes;
             row.estimated_pressure_drop_bar = 0.05 * passes * tube_length;
-            row.estimated_weight_kg = (shell_volume
-                + tube_volume
-                + tubesheet_volume
-                + channel_volume
-                + baffle_volume)
-                * 7850.0;
+            row.estimated_weight_kg =
+                (shell_volume + tube_volume + tubesheet_volume + channel_volume + baffle_volume)
+                    * 7850.0;
             row.module_length_m = tube_length + 1.5;
             row.module_width_m = outer + 0.8;
             row.module_height_m = outer + 0.8;

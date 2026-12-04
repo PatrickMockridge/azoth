@@ -1214,35 +1214,45 @@ def _states(
                 "`solveWithSpecificationTargets`, which is a second integration this port does "
                 "not carry: state the ends' temperatures instead",
             )
+        from azoth.core.errors import SolverNotConvergedError
         from azoth.process.reference._column_mesh import mesh_states
 
-        return mesh_states(
-            components,
-            feed_n,
-            list(feed_z),
-            feed_t,
-            feed_p,
-            feed_stage,
-            list(pressures),
-            [pinned if (pinned := pin(i)) is not None else float("nan") for i in range(tray_count)],
-            seed=_states(
+        # **The factory's damped fallback, on the gate.** A simultaneous solve that misses its
+        # gate is retried from the untouched column with damped substitution; the published
+        # state and the reported solver are the fallback's.
+        try:
+            return mesh_states(
                 components,
                 feed_n,
-                feed_z,
+                list(feed_z),
                 feed_t,
                 feed_p,
-                number_of_stages,
                 feed_stage,
-                has_reboiler,
-                has_condenser,
-                top_pressure,
-                bottom_pressure,
-                reboiler_temperature,
-                condenser_temperature,
-                temperature_tolerance,
-                max_iterations,
-            ),
-        )
+                list(pressures),
+                [
+                    pinned if (pinned := pin(i)) is not None else float("nan")
+                    for i in range(tray_count)
+                ],
+                seed=_states(
+                    components,
+                    feed_n,
+                    feed_z,
+                    feed_t,
+                    feed_p,
+                    number_of_stages,
+                    feed_stage,
+                    has_reboiler,
+                    has_condenser,
+                    top_pressure,
+                    bottom_pressure,
+                    reboiler_temperature,
+                    condenser_temperature,
+                    temperature_tolerance,
+                    max_iterations,
+                ),
+            )
+        except SolverNotConvergedError:
+            solver_type = "damped_substitution"
 
     def end_temperature(i: int) -> float | None:
         """The temperature the tray's own mode states, where it states a finite one.

@@ -118,10 +118,7 @@ fn correlations_match_the_capture() {
     assert!(close(rows[2].purchased_equipment_cost, 765873.5868409659));
     assert!(close(rows[3].purchased_equipment_cost, 308635.7075906805));
     assert!(close(rows[3].material_factor, 2.1));
-    assert!(close(
-        rows[4].purchased_equipment_cost,
-        110140.80148882362
-    ));
+    assert!(close(rows[4].purchased_equipment_cost, 110140.80148882362));
 }
 
 #[test]

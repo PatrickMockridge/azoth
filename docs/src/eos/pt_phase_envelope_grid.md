@@ -8,7 +8,7 @@
 
 **NeqSim master `PTphaseEnvelopeNew3`**
 
-`thermodynamicoperations/phaseenvelopeops/multicomponentenvelopeops/PTphaseEnvelopeNew3.java` at 0e34f48: coarse()'s `round((max-min)/step)+1` grid of TP flashes, findBettaTransitionsAndRefine()'s adjacent-temperature sign changes, and bisectionBettaTransition()'s five bisections on 0.9999999.
+`thermodynamicoperations/phaseenvelopeops/multicomponentenvelopeops/PTphaseEnvelopeNew3.java` at 588eeac: coarse()'s `round((max-min)/step)+1` grid of TP flashes, findBettaTransitionsAndRefine()'s adjacent-temperature sign changes, and bisectionBettaTransition()'s five bisections on 0.9999999.
 
 
 ## Algorithm

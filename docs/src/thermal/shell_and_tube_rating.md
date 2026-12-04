@@ -155,7 +155,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `defaults_kern` row at NeqSim f0c7436c, the calculator's own constructor defaults driven through `calculate()`.
+Source: the capture's `defaults_kern` row at NeqSim 588eeac, the calculator's own constructor defaults driven through `calculate()`.
 
 | Input | Value |
 |---|---|
