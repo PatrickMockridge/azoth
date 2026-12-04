@@ -1,7 +1,7 @@
 // The wax row: the characterisation, the four solid-solution models, the WAT and the curve.
 //
-//   javac -proc:none -cp neqsim-0e34f48.jar WaxRowProbe.java
-//   java -cp .:neqsim-0e34f48.jar WaxRowProbe > captures/wax_row_probe.tsv
+//   javac -proc:none -cp neqsim-588eeac.jar WaxRowProbe.java
+//   java -cp .:neqsim-588eeac.jar WaxRowProbe > captures/wax_row_probe.tsv
 //
 // **Two feeds and why.** `WaxModelProbe`'s characterised feed (a C19 TBP cut and a C20 plus
 // fraction, split by `characterisePlusFraction` and then by `addTBPWax`) is what the classes

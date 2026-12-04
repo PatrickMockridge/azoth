@@ -4,8 +4,8 @@
 // The installed term after `init(0)` decides whether the table parameters
 // survive or a fallback replaces them.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar CubicSelectorProbe.java
-//     java -cp .:neqsim-0e34f48.jar CubicSelectorProbe > captures/cubic_selector_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar CubicSelectorProbe.java
+//     java -cp .:neqsim-588eeac.jar CubicSelectorProbe > captures/cubic_selector_probe.tsv
 //
 // NeqSim 3.30.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
 

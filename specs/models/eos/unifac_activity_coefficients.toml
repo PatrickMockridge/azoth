@@ -22,7 +22,7 @@ doi = "10.1002/aic.690210607"
 [source.neqsim]
 class = "ComponentGEUnifac"
 members = ["ComponentGEUnifac.getGamma"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

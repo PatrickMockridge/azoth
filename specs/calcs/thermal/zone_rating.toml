@@ -16,7 +16,7 @@ edition = "`calculateZones(ZoneDefinition[])` over the permissive `calculate()`;
 [source.neqsim]
 class = "ThermalDesignCalculator"
 members = ["ThermalDesignCalculator.calculateZones"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.tube_outside_diameter]
@@ -284,7 +284,7 @@ min = 0
 severity = "error"
 rationale = "a bypass area cannot be negative; zero selects the class's estimate."
 [worked_example]
-source = "the capture's `doc_single_desuperheating` row at NeqSim f0c7436c: the class's documented zone example on its constructor defaults."
+source = "the capture's `doc_single_desuperheating` row at NeqSim 588eeac: the class's documented zone example on its constructor defaults."
 derivation = "The base request is the class's constructor state; the zone overrides the eight transport properties. The capture gives h_tube = 3313.408891395497, h_shell = 2642.339167648388 and U = 823.6629043830286 W/(m**2 K), and the area is 0.15 * 150000 / (823.6629043830286 * 40) = 0.6829250133843835 m**2.\n\nThe base's own 800/5e-4/2500/0.13 and 1.5/1.5e-5/1100/0.025 fluid properties are never read, because every zone overrides all eight.\n"
 tolerance = 1e-9
 [worked_example.inputs]

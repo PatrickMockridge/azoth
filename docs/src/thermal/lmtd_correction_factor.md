@@ -88,7 +88,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `class_rp_state` row at NeqSim f0c7436c, the class's own `testCalcRandP` state.
+Source: the capture's `class_rp_state` row at NeqSim 588eeac, the class's own `testCalcRandP` state.
 
 | Input | Value |
 |---|---|

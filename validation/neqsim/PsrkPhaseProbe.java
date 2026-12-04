@@ -9,8 +9,8 @@
 // classic block is the port target; the HV block is printed as evidence and is
 // not carried.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar PsrkPhaseProbe.java
-//     java -cp .:neqsim-0e34f48.jar PsrkPhaseProbe > captures/psrk_phase_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar PsrkPhaseProbe.java
+//     java -cp .:neqsim-588eeac.jar PsrkPhaseProbe > captures/psrk_phase_probe.tsv
 
 import java.util.Locale;
 import neqsim.thermo.component.ComponentEos;

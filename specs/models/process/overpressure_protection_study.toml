@@ -24,7 +24,7 @@ edition = "Its `evaluate`: the governing-case selection, the three sizing branch
 [source.neqsim]
 class = "OverpressureProtectionStudy"
 members = ["OverpressureProtectionStudy.evaluate"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "overpressure_protection_study"

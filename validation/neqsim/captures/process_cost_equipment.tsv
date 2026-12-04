@@ -1,5 +1,5 @@
 equipment_column_trayed
-purchased_equipment_cost=186272.12543695548
+purchased_equipment_cost=287336.5135071735
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -7,7 +7,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_column_stainless
-purchased_equipment_cost=391171.4634176065
+purchased_equipment_cost=603406.6783650644
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -15,7 +15,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_column_packed
-purchased_equipment_cost=149981.67037473136
+purchased_equipment_cost=193338.37828629988
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -31,7 +31,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_absorber_packed
-purchased_equipment_cost=155322.29397076587
+purchased_equipment_cost=174775.10389652016
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -39,7 +39,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_absorber_trayed
-purchased_equipment_cost=62090.37414978155
+purchased_equipment_cost=107355.01498490153
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -52,12 +52,12 @@ tangent_length_m=1.6723730045466896
 vessel_volume_m3=0.9183946289926509
 weight_total_kg=3315.9396795551834
 max_design_pressure_barg=110.00000000000001
-purchased_equipment_cost=4823.880926503424
-bare_module_cost=19862.329714877847
-total_module_cost=24827.91214359731
-grass_roots_cost=37241.86821539597
+purchased_equipment_cost=7118.001699979527
+bare_module_cost=91148.18809099509
+total_module_cost=113935.23511374385
+grass_roots_cost=170902.85267061577
 installation_man_hours=99.47819038665551
-total_cost=24827.91214359731
+total_cost=113935.23511374385
 shell_weight_kg=2098.6959997184704
 internals_weight_kg=0.0
 nozzle_weight_kg=0.0
@@ -90,38 +90,38 @@ number_of_beds=1
 total_equipped_weight_kg=839.1623792871716
 weight_total_kg=839.1623792871716
 max_design_pressure_barg=110.00000000000001
-purchased_equipment_cost=32507.612368330385
-bare_module_cost=133850.09392660036
-total_module_cost=167312.61740825046
-grass_roots_cost=250968.9261123757
+purchased_equipment_cost=35480.688428689864
+bare_module_cost=146091.7346051305
+total_module_cost=182614.66825641313
+grass_roots_cost=273922.0023846197
 installation_man_hours=29.370683275051004
-total_cost=167312.61740825046
+total_cost=182614.66825641313
 
 equipment_compressor
 power_kw=1314.898215238133
-weight_total_kg=702848.7190347943
+weight_total_kg=74238.60548006778
 max_design_pressure_barg=110.00000000000001
 number_of_stages=3
-purchased_equipment_cost=566585.9790593369
-bare_module_cost=2332917.7687768196
-total_module_cost=2916147.2109710244
-grass_roots_cost=4374220.816456537
-installation_man_hours=42170.92314208765
-total_cost=2916147.2109710244
+purchased_equipment_cost=940242.6286291826
+bare_module_cost=3871449.023380659
+total_module_cost=4839311.2792258235
+grass_roots_cost=7258966.918838736
+installation_man_hours=4454.316328804066
+total_cost=4839311.2792258235
 
 equipment_pump
 power_kw=75.0
 weight_total_kg=753.7347107302816
 max_design_pressure_barg=110.00000000000001
-purchased_equipment_cost=22458.556775479567
-bare_module_cost=92473.1075230371
-total_module_cost=115591.38440379639
-grass_roots_cost=173387.07660569457
+purchased_equipment_cost=65559.63184309719
+bare_module_cost=269941.78411395266
+total_module_cost=337427.2301424408
+grass_roots_cost=506140.8452136612
 installation_man_hours=37.68673553651408
-total_cost=115591.38440379639
+total_cost=337427.2301424408
 
 equipment_expander
-purchased_equipment_cost=1464123.3831943076
+purchased_equipment_cost=1411833.2623659396
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -130,19 +130,19 @@ total_cost=0.0
 
 process_duty_w=-6386.94902869549
 equipment_heat_exchanger
-area_m2=0.0
+area_m2=1.7241379310344827
 duty_kw=0.0
-weight_total_kg=532.6884503426853
+weight_total_kg=694.724064656654
 max_design_pressure_barg=110.00000000000001
-purchased_equipment_cost=4261.5076027414825
-bare_module_cost=17546.75755428805
-total_module_cost=21933.446942860064
-grass_roots_cost=32900.1704142901
-installation_man_hours=21.307538013707415
-total_cost=21933.446942860064
+purchased_equipment_cost=35932.90692415647
+bare_module_cost=147953.74426021427
+total_module_cost=184942.18032526784
+grass_roots_cost=277413.27048790175
+installation_man_hours=27.788962586266162
+total_cost=184942.18032526784
 
 equipment_tank
-purchased_equipment_cost=179613.0916761046
+purchased_equipment_cost=173198.33840195803
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -158,12 +158,12 @@ material_grade=SA-516-70
 empty_vessel_weight_kg=323.91707924523325
 weight_total_kg=431.0922030188032
 max_design_pressure_barg=55.00000000000001
-purchased_equipment_cost=7651.934577484859
-bare_module_cost=29957.323870853223
-total_module_cost=37446.65483856653
-grass_roots_cost=56169.9822578498
+purchased_equipment_cost=10857.640678499047
+bare_module_cost=42507.663256323765
+total_module_cost=53134.57907040471
+grass_roots_cost=79701.86860560707
 installation_man_hours=15.088227105658111
-total_cost=37446.65483856653
+total_cost=53134.57907040471
 
 equipment_manifold
 inlets=2
@@ -200,15 +200,15 @@ equipment_electrolyzer
 power_kw=3271.185
 weight_total_kg=27805.0725
 max_design_pressure_barg=33.0
-purchased_equipment_cost=3594170.3093879404
-bare_module_cost=1.3100750777719043E7
-total_module_cost=1.6375938472148804E7
-grass_roots_cost=2.4563907708223205E7
+purchased_equipment_cost=3465807.084052657
+bare_module_cost=1.2632866821371933E7
+total_module_cost=1.5791083526714917E7
+grass_roots_cost=2.3686625290072374E7
 installation_man_hours=973.1775375
-total_cost=1.6375938472148804E7
+total_cost=1.5791083526714917E7
 
 equipment_psa
-purchased_equipment_cost=1638000.0
+purchased_equipment_cost=1579500.0
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -216,7 +216,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_ejector
-purchased_equipment_cost=150282.87211884474
+purchased_equipment_cost=160066.84067313818
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -224,7 +224,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_pipe
-purchased_equipment_cost=795792.2151429062
+purchased_equipment_cost=767371.064602088
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -232,7 +232,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_valve
-purchased_equipment_cost=82335.92259507756
+purchased_equipment_cost=79395.35393096766
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -240,7 +240,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_mixer
-purchased_equipment_cost=13180.74384039505
+purchased_equipment_cost=12710.002988952368
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0
@@ -248,7 +248,7 @@ installation_man_hours=0.0
 total_cost=0.0
 
 equipment_splitter
-purchased_equipment_cost=4004.770953582229
+purchased_equipment_cost=3861.7434195257206
 bare_module_cost=0.0
 total_module_cost=0.0
 grass_roots_cost=0.0

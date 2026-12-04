@@ -189,6 +189,18 @@ impl Common {
     fn ratio(&self) -> f64 {
         ratio_of(self.cepci)
     }
+
+    fn turton_ratio(&self) -> f64 {
+        self.cepci / crate::costing::factors::CEPCI_TURTON_2001
+    }
+
+    fn seider_ratio(&self) -> f64 {
+        self.cepci / crate::costing::factors::CEPCI_SEIDER_2013
+    }
+
+    fn towler_ratio(&self) -> f64 {
+        self.cepci / crate::costing::factors::CEPCI_TOWLER_2010
+    }
 }
 
 /// Per-kind outputs beside the cost stack.
@@ -272,6 +284,7 @@ spec_struct!(SeparatorSpec {
     inner_diameter_m: f64,
     tangent_length_m: f64,
     vessel_volume_m3: Option<f64>,
+    shell_weight_kg: f64,
 });
 
 spec_struct!(ReactorSpec {
@@ -331,6 +344,7 @@ spec_struct!(PumpSpec {
     include_motor: bool,
     api_rated: bool,
     seal_type: String,
+    number_of_stages: f64,
 });
 
 spec_struct!(ExpanderSpec {
@@ -607,7 +621,7 @@ pub fn evaluate(spec: &EquipmentSpec, common: &Common) -> EquipmentResult {
         };
     }
 
-    let stack = module_stack::equipment_stack(
+    let mut stack = module_stack::equipment_stack(
         pec,
         &module_stack::StackInput {
             design_present: common.design_present,
@@ -619,6 +633,30 @@ pub fn evaluate(spec: &EquipmentSpec, common: &Common) -> EquipmentResult {
             engineering: common.engineering,
         },
     );
+    if common.design_present
+        && let EquipmentSpec::Separator(separator) = spec
+    {
+        let pressure_factor = if separator.shell_weight_kg > 0.0
+            && separator.inner_diameter_m > 0.0
+            && separator.tangent_length_m > 0.0
+        {
+            let wall_m = separator.shell_weight_kg
+                / (0.032 * (separator.inner_diameter_m * 1.0e3) * separator.tangent_length_m)
+                / 1.0e3;
+            module_stack::vessel_pressure_factor_from_wall(wall_m)
+        } else {
+            module_stack::vessel_pressure_factor(
+                common.max_design_pressure_barg,
+                separator.inner_diameter_m,
+            )
+        };
+        let bare =
+            module_stack::vessel_bare_module(pec, pressure_factor, common.material_factor, true);
+        let total = module_stack::total_module(bare, common.contingency, common.engineering);
+        stack.bare_module_cost = bare;
+        stack.total_module_cost = total;
+        stack.grass_roots_cost = module_stack::grass_roots(total);
+    }
 
     let total_cost = if kind.total_cost_is_module_only() || stack.total_module_cost > 0.0 {
         stack.total_module_cost
@@ -723,7 +761,7 @@ fn separator_pec(spec: &SeparatorSpec, common: &Common) -> f64 {
     }
     // The class prices by the separator's orientation, whose default is horizontal. These
     // inputs carry no orientation, so the default is the one case they can express.
-    horizontal_vessel_by_volume(volume, common.ratio())
+    horizontal_vessel_by_volume(volume, common.turton_ratio())
 }
 
 fn reactor_pec(spec: &ReactorSpec, common: &Common) -> f64 {
@@ -735,7 +773,7 @@ fn reactor_pec(spec: &ReactorSpec, common: &Common) -> f64 {
     } else {
         0.0
     };
-    let vessel_cost = vertical_vessel_by_volume(volume, common.ratio());
+    let vessel_cost = vertical_vessel_by_volume(volume, common.turton_ratio());
     let pressure = pressure_factor((spec.design_pressure_bara - 1.01325).max(0.0));
     let catalyst = spec.catalyst_mass_kg * spec.catalyst_cost_per_kg;
     let internals = vessel_cost * spec.internals_fraction
@@ -760,9 +798,10 @@ fn column_pressure_factor(design_pressure_barg: f64) -> f64 {
 
 fn column_pec(spec: &ColumnSpec, common: &Common) -> f64 {
     let ratio = common.ratio();
+    let turton = common.turton_ratio();
     let area = std::f64::consts::FRAC_PI_4 * spec.diameter_m * spec.diameter_m;
     let volume = area * spec.height_m;
-    let shell = vertical_vessel_by_volume(volume, ratio)
+    let shell = vertical_vessel_by_volume(volume, turton)
         * column_pressure_factor(spec.design_pressure_barg)
         * common.material_factor;
     let internals = if spec.column_type.eq_ignore_ascii_case("packed") {
@@ -774,18 +813,18 @@ fn column_pec(spec: &ColumnSpec, common: &Common) -> f64 {
             &spec.tray_type,
             spec.diameter_m,
             spec.number_of_trays,
-            ratio,
+            common.seider_ratio(),
         ) * common.material_factor
     };
     let reboiler = if spec.include_reboiler && spec.reboiler_duty_kw > 0.0 {
         let area = spec.reboiler_duty_kw * 1000.0 / (1000.0 * 30.0);
-        shell_tube_heat_exchanger(area, ratio) * 1.3 * common.material_factor
+        shell_tube_heat_exchanger(area, turton) * 1.3 * common.material_factor
     } else {
         0.0
     };
     let condenser = if spec.include_condenser && spec.condenser_duty_kw > 0.0 {
         let area = spec.condenser_duty_kw * 1000.0 / (800.0 * 20.0);
-        shell_tube_heat_exchanger(area, ratio) * common.material_factor
+        shell_tube_heat_exchanger(area, turton) * common.material_factor
     } else {
         0.0
     };
@@ -804,15 +843,16 @@ fn trays(tray_type: &str, diameter_m: f64, count: f64, ratio: f64) -> f64 {
 
 fn absorber_pec(spec: &AbsorberSpec, common: &Common) -> f64 {
     let ratio = common.ratio();
+    let turton = common.turton_ratio();
     let area = std::f64::consts::FRAC_PI_4 * spec.diameter_m * spec.diameter_m;
     let volume = area * spec.height_m;
-    let shell = vertical_vessel_by_volume(volume, ratio);
+    let shell = vertical_vessel_by_volume(volume, turton);
     let internals = if spec.absorber_type.eq_ignore_ascii_case("trayed") {
         trays(
             &spec.tray_type,
             spec.diameter_m,
             spec.number_of_stages,
-            ratio,
+            common.seider_ratio(),
         )
     } else if spec.absorber_type.eq_ignore_ascii_case("spray") {
         (5000.0 + 2000.0 * area) * ratio
@@ -828,13 +868,13 @@ fn absorber_pec(spec: &AbsorberSpec, common: &Common) -> f64 {
     }
     if spec.include_reboiler {
         let reboiler_area = spec.reboiler_duty_kw * 1000.0 / (800.0 * 30.0);
-        total += shell_tube_heat_exchanger(reboiler_area, ratio) * common.material_factor;
+        total += shell_tube_heat_exchanger(reboiler_area, turton) * common.material_factor;
     }
     if spec.include_reflux_system {
         let drum_volume = 0.1 * volume;
         let drum_weight = drum_volume * 100.0;
-        let drum = horizontal_vessel_by_weight(drum_weight, ratio);
-        let pump = centrifugal_pump(10.0, ratio);
+        let drum = horizontal_vessel_by_weight(drum_weight, turton);
+        let pump = centrifugal_pump(10.0, turton);
         total += (drum + pump) * common.material_factor;
     }
     total
@@ -845,30 +885,36 @@ fn compressor_pec(spec: &CompressorSpec, common: &Common) -> f64 {
         return common.weight_total_kg * 20.0;
     }
     let ratio = common.ratio();
+    let turton = common.turton_ratio();
     let mut cost = if spec.compressor_type.eq_ignore_ascii_case("reciprocating") {
-        reciprocating_compressor(spec.power_kw, ratio)
+        reciprocating_compressor(spec.power_kw, turton)
     } else if spec.compressor_type.eq_ignore_ascii_case("screw") {
-        centrifugal_compressor(spec.power_kw, ratio) * 0.8
+        centrifugal_compressor(spec.power_kw, turton) * 0.8
     } else if spec.compressor_type.eq_ignore_ascii_case("axial") {
-        centrifugal_compressor(spec.power_kw, ratio) * 1.3
+        centrifugal_compressor(spec.power_kw, turton) * 1.3
     } else {
-        centrifugal_compressor(spec.power_kw, ratio)
+        centrifugal_compressor(spec.power_kw, turton)
     };
     if spec.number_of_stages > 1.0 {
         cost *= 1.0 + (spec.number_of_stages - 1.0) * 0.25;
     }
     if spec.include_driver {
-        cost += driver_cost(&spec.driver_type, spec.power_kw, ratio);
+        cost += driver_cost(
+            &spec.driver_type,
+            spec.power_kw,
+            ratio,
+            common.towler_ratio(),
+        );
     }
     if spec.include_intercoolers && spec.number_of_stages > 1.0 {
         let heat_duty = spec.power_kw * 0.7 * 1000.0;
         let area = heat_duty / (500.0 * 30.0);
-        cost += shell_tube_heat_exchanger(area, ratio) * (spec.number_of_stages - 1.0);
+        cost += shell_tube_heat_exchanger(area, turton) * (spec.number_of_stages - 1.0);
     }
     cost
 }
 
-fn driver_cost(driver_type: &str, power_kw: f64, ratio: f64) -> f64 {
+fn driver_cost(driver_type: &str, power_kw: f64, ratio: f64, towler: f64) -> f64 {
     if power_kw <= 0.0 {
         return 0.0;
     }
@@ -879,8 +925,18 @@ fn driver_cost(driver_type: &str, power_kw: f64, ratio: f64) -> f64 {
     } else if driver_type.eq_ignore_ascii_case("gas-engine") {
         500.0 * power_kw.powf(0.85) * ratio
     } else {
-        300.0 * (power_kw / 0.95).powf(0.75) * ratio
+        motor_cost(power_kw / 0.95, towler)
     }
+}
+
+fn motor_cost(rating_kw: f64, towler_ratio: f64) -> f64 {
+    let rating = rating_kw.max(1.0);
+    let cost = if rating <= 2500.0 {
+        -1100.0 + 2100.0 * rating.powf(0.6)
+    } else {
+        (-1100.0 + 2100.0 * 2500.0_f64.powf(0.6)) * (rating / 2500.0).powf(0.6)
+    };
+    cost.max(0.0) * towler_ratio
 }
 
 fn pump_pec(spec: &PumpSpec, common: &Common) -> f64 {
@@ -888,16 +944,17 @@ fn pump_pec(spec: &PumpSpec, common: &Common) -> f64 {
         return common.weight_total_kg * 15.0;
     }
     let ratio = common.ratio();
+    let turton = common.turton_ratio();
     let mut cost = if spec.pump_type.eq_ignore_ascii_case("reciprocating") {
-        centrifugal_pump(spec.power_kw, ratio) * 1.5
+        centrifugal_pump(spec.power_kw, turton) * 1.5
     } else if spec.pump_type.eq_ignore_ascii_case("gear") {
         400.0 * spec.power_kw.max(1.0).powf(0.7) * ratio
     } else if spec.pump_type.eq_ignore_ascii_case("screw") {
-        centrifugal_pump(spec.power_kw, ratio) * 2.0
+        centrifugal_pump(spec.power_kw, turton) * 2.0
     } else if spec.pump_type.eq_ignore_ascii_case("diaphragm") {
         600.0 * spec.power_kw.max(1.0).powf(0.6) * ratio
     } else {
-        centrifugal_pump(spec.power_kw, ratio)
+        centrifugal_pump(spec.power_kw, turton)
     };
     if spec.api_rated {
         cost *= 1.5;
@@ -915,8 +972,16 @@ fn pump_pec(spec: &PumpSpec, common: &Common) -> f64 {
     } else {
         1.0
     };
+    if !spec.pump_type.eq_ignore_ascii_case("reciprocating")
+        && !spec.pump_type.eq_ignore_ascii_case("gear")
+        && !spec.pump_type.eq_ignore_ascii_case("screw")
+        && !spec.pump_type.eq_ignore_ascii_case("diaphragm")
+        && spec.number_of_stages > 1.0
+    {
+        cost *= spec.number_of_stages.sqrt();
+    }
     if spec.include_motor {
-        cost += 200.0 * (spec.power_kw / 0.9).powf(0.75) * ratio;
+        cost += motor_cost(spec.power_kw / 0.9, common.towler_ratio());
     }
     cost
 }
@@ -947,7 +1012,7 @@ fn expander_pec(spec: &ExpanderSpec, common: &Common) -> f64 {
         cost += if spec.load_type.eq_ignore_ascii_case("generator") {
             400.0 * power.powf(0.7) * ratio
         } else if spec.load_type.eq_ignore_ascii_case("compressor") {
-            centrifugal_compressor(power, ratio)
+            centrifugal_compressor(power, common.turton_ratio())
         } else {
             150.0 * power.powf(0.6) * ratio
         };
@@ -973,16 +1038,17 @@ fn heat_exchanger_pec(spec: &HeatExchangerSpec, common: &Common) -> f64 {
     if area <= 0.0 {
         return common.weight_total_kg * 8.0;
     }
+    let turton = common.turton_ratio();
     let mut cost = if spec.exchanger_type.eq_ignore_ascii_case("plate") {
         plate_heat_exchanger(area, ratio)
     } else if spec.exchanger_type.eq_ignore_ascii_case("air-cooler")
         || spec.exchanger_type.eq_ignore_ascii_case("aircooler")
     {
-        air_cooler(area, ratio)
+        air_cooler(area, turton)
     } else if spec.exchanger_type.eq_ignore_ascii_case("double-pipe") {
-        shell_tube_heat_exchanger(area, ratio) * 0.6
+        shell_tube_heat_exchanger(area, turton) * 0.6
     } else {
-        shell_tube_heat_exchanger(area, ratio)
+        shell_tube_heat_exchanger(area, turton)
     };
     cost *= tema_factor(&spec.tema_type);
     if spec.shell_passes > 1.0 {
@@ -1107,7 +1173,7 @@ fn filter_pec(spec: &FilterSpec, common: &Common) -> f64 {
     } else {
         0.0
     };
-    let vessel = horizontal_vessel_by_volume(volume, common.ratio());
+    let vessel = horizontal_vessel_by_volume(volume, common.turton_ratio());
     let elements = spec.required_elements.max(1.0) * spec.element_cost_usd;
     let correlation = (vessel + elements) * (1.0 + spec.auxiliaries_fraction);
     let fallback = spec.empty_vessel_weight_kg * spec.fallback_steel_rate_usd_per_kg
@@ -1265,12 +1331,12 @@ fn ejector_pec(spec: &EjectorSpec, common: &Common) -> f64 {
     if spec.include_intercondensers && spec.number_of_stages > 1.0 {
         let area = spec.suction_capacity_kg_per_h * 0.1;
         cost += (spec.number_of_stages - 1.0)
-            * shell_tube_heat_exchanger(area, ratio)
+            * shell_tube_heat_exchanger(area, common.turton_ratio())
             * common.material_factor;
     }
     if spec.include_aftercondenser {
         let area = spec.suction_capacity_kg_per_h * 0.15;
-        cost += shell_tube_heat_exchanger(area, ratio) * common.material_factor;
+        cost += shell_tube_heat_exchanger(area, common.turton_ratio()) * common.material_factor;
     }
     cost
 }

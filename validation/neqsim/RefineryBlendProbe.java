@@ -5,8 +5,8 @@
 // receipt, and the label-addressable source ledger. None constructs a Phase, a System or a
 // flash. The linear optimiser is a separate probe because it needs an optimal-vertex count.
 //
-//   javac -proc:none -cp /path/to/neqsim-b40bb11.jar RefineryBlendProbe.java
-//   java -cp .:/path/to/neqsim-b40bb11.jar RefineryBlendProbe > captures/refinery_blend_probe.tsv
+//   javac -proc:none -cp /path/to/neqsim-588eeac.jar RefineryBlendProbe.java
+//   java -cp .:/path/to/neqsim-588eeac.jar RefineryBlendProbe > captures/refinery_blend_probe.tsv
 
 import java.util.Arrays;
 import neqsim.thermo.characterization.RefineryAssayBlend;

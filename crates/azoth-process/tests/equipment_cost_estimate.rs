@@ -174,7 +174,7 @@ fn a_trayed_column_matches_the_capture() {
     let row = &result.equipment[0];
     assert_eq!(row.name, "Depropaniser");
     assert_eq!(row.equipment_type, "column");
-    assert!(close(row.purchased_equipment_cost, 186272.12543695548));
+    assert!(close(row.purchased_equipment_cost, 287336.5135071735));
     assert_eq!(row.bare_module_cost, 0.0);
     assert_eq!(row.total_cost, 0.0);
     assert_eq!(row.installation_man_hours, 0.0);
@@ -200,7 +200,7 @@ fn the_stainless_column_carries_the_material_factor_twice() {
     let result = run(vec![carbon, stainless]);
     assert!(close(
         result.equipment[1].purchased_equipment_cost,
-        391171.4634176065
+        603406.6783650644
     ));
     assert!(close(result.equipment[1].material_factor, 2.1));
     assert!(close(
@@ -232,7 +232,7 @@ fn the_packed_column_and_zero_column_match_the_capture() {
     let result = run(vec![packed, zero]);
     assert!(close(
         result.equipment[0].purchased_equipment_cost,
-        149981.67037473136
+        193338.37828629988
     ));
     assert_eq!(result.equipment[1].purchased_equipment_cost, 0.0);
     assert_eq!(result.quality_flags.len(), 1);
@@ -262,11 +262,11 @@ fn the_absorber_states_match_the_capture() {
     let result = run(vec![packed, trayed]);
     assert!(close(
         result.equipment[0].purchased_equipment_cost,
-        155322.29397076587
+        174775.10389652016
     ));
     assert!(close(
         result.equipment[1].purchased_equipment_cost,
-        62090.37414978155
+        107355.01498490153
     ));
 }
 
@@ -287,11 +287,11 @@ fn the_separator_carries_its_stack_and_bill_of_materials() {
 
     let result = run(vec![separator]);
     let row = &result.equipment[0];
-    assert!(close(row.purchased_equipment_cost, 4823.880926503424));
-    assert!(close(row.bare_module_cost, 19862.329714877847));
-    assert!(close(row.total_module_cost, 24827.91214359731));
-    assert!(close(row.grass_roots_cost, 37241.86821539597));
-    assert!(close(row.total_cost, 24827.91214359731));
+    assert!(close(row.purchased_equipment_cost, 7118.001699979527));
+    assert!(close(row.bare_module_cost, 91148.18809099509));
+    assert!(close(row.total_module_cost, 113935.23511374385));
+    assert!(close(row.grass_roots_cost, 170902.85267061577));
+    assert!(close(row.total_cost, 113935.23511374385));
     assert!(close(
         row.installation_man_hours,
         99.47819038665551 * 3600.0
@@ -361,7 +361,7 @@ fn the_machines_and_reactor_match_the_capture() {
     compressor.power = Some(Power::new::<kilowatt>(1314.898215238133));
     compressor.mechanical_design_present = Some(true);
     compressor.max_design_pressure = Some(Pressure::new::<bar>(110.00000000000001));
-    compressor.weight_total = Some(Mass::new::<kilogram>(702848.7190347943));
+    compressor.weight_total = Some(Mass::new::<kilogram>(74238.60548006778));
 
     let mut pump = row("pump");
     pump.power = Some(Power::new::<kilowatt>(75.0));
@@ -377,11 +377,11 @@ fn the_machines_and_reactor_match_the_capture() {
     let result = run(vec![reactor, compressor, pump, expander]);
     assert!(close(
         result.equipment[0].purchased_equipment_cost,
-        32507.612368330385
+        35480.688428689864
     ));
     assert!(close(
         result.equipment[0].bare_module_cost,
-        133850.09392660036
+        146091.7346051305
     ));
     assert!(close(
         result.equipment[0].installation_man_hours,
@@ -389,19 +389,19 @@ fn the_machines_and_reactor_match_the_capture() {
     ));
     assert!(close(
         result.equipment[1].purchased_equipment_cost,
-        566585.9790593369
+        940242.6286291826
     ));
     assert!(close(
         result.equipment[1].installation_man_hours,
-        42170.92314208765 * 3600.0
+        4454.316328804066 * 3600.0
     ));
     assert!(close(
         result.equipment[2].purchased_equipment_cost,
-        22458.556775479567
+        65559.63184309719
     ));
     assert!(close(
         result.equipment[3].purchased_equipment_cost,
-        1464123.3831943076
+        1411833.2623659396
     ));
     assert_eq!(result.equipment[3].bare_module_cost, 0.0);
     assert_eq!(result.equipment[3].total_cost, 0.0);
@@ -413,7 +413,10 @@ fn the_exchanger_tank_and_filter_match_the_capture() {
     exchanger.exchanger_type = Some("shell-tube".to_string());
     exchanger.mechanical_design_present = Some(true);
     exchanger.max_design_pressure = Some(Pressure::new::<bar>(110.00000000000001));
-    exchanger.weight_total = Some(Mass::new::<kilogram>(532.6884503426853));
+    exchanger.weight_total = Some(Mass::new::<kilogram>(694.724064656654));
+    exchanger.area = Some(azoth_core::units::Area::new::<
+        azoth_core::units::square_meter,
+    >(1.7241379310344827));
 
     let mut tank = row("tank");
     tank.tank_type = Some("fixed-cone-roof".to_string());
@@ -436,20 +439,20 @@ fn the_exchanger_tank_and_filter_match_the_capture() {
     let result = run(vec![exchanger, tank, filter]);
     assert!(close(
         result.equipment[0].purchased_equipment_cost,
-        4261.5076027414825
+        35932.90692415647
     ));
     assert!(close(
         result.equipment[0].total_module_cost,
-        21933.446942860064
+        184942.18032526784
     ));
     assert!(close(
         result.equipment[1].purchased_equipment_cost,
-        179613.0916761046
+        173198.33840195803
     ));
     assert_eq!(result.equipment[1].total_cost, 0.0);
     assert!(close(
         result.equipment[2].purchased_equipment_cost,
-        7651.934577484859
+        10857.640678499047
     ));
     assert!(close(
         result.equipment[2].installation_man_hours,
@@ -523,16 +526,16 @@ fn the_manifold_mercury_electrolyzer_psa_and_ejector_match_the_capture() {
     ));
     assert!(close(
         result.equipment[2].purchased_equipment_cost,
-        3594170.3093879404
+        3465807.084052657
     ));
     assert!(close(result.equipment[2].specific_capex_per_kw, 1250.0));
     assert!(close(
         result.equipment[3].purchased_equipment_cost,
-        1638000.0
+        1579500.0
     ));
     assert!(close(
         result.equipment[4].purchased_equipment_cost,
-        150282.87211884474
+        160066.84067313818
     ));
     assert_eq!(result.equipment[4].total_cost, 0.0);
 }
@@ -579,19 +582,19 @@ fn the_pipework_states_match_the_capture() {
     let result = run(vec![pipe, valve, mixer, splitter, well]);
     assert!(close(
         result.equipment[0].purchased_equipment_cost,
-        795792.2151429062
+        767371.064602088
     ));
     assert!(close(
         result.equipment[1].purchased_equipment_cost,
-        82335.92259507756
+        79395.35393096766
     ));
     assert!(close(
         result.equipment[2].purchased_equipment_cost,
-        13180.74384039505
+        12710.002988952368
     ));
     assert!(close(
         result.equipment[3].purchased_equipment_cost,
-        4004.770953582229
+        3861.7434195257206
     ));
     assert_eq!(result.equipment[4].purchased_equipment_cost, 80.0e6);
     assert_eq!(result.equipment[4].bare_module_cost, 80.0e6);

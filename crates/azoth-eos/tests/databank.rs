@@ -1463,7 +1463,7 @@ fn the_salt_table_is_read() {
     // A salt the table does not carry, and one whose name carries punctuation.
     assert!(databank::salt("KBr").is_none());
     assert!(databank::salt("hydromagnesite (3MgCO3-Mg(OH)2-3H2O)").is_some());
-    assert_eq!(databank::salts().len(), 22);
+    assert_eq!(databank::salts().len(), 24);
 }
 
 /// **The cubic's interaction column is the cubic's, and the table says so 194 times.**

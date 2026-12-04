@@ -15,12 +15,12 @@ references = [
 ]
 [source]
 standard = "NeqSim master `DewPointTemperatureFlashDer`"
-edition = "`thermodynamicoperations/flashops/saturationops/DewPointTemperatureFlashDer.java` at 0e34f48: run()'s `xtotal = sum z/K`, `dfdT -= (z/K)(getdfugdt(liq) - getdfugdt(vap))`, the first five relaxation passes, the `i/(10+i)` Newton damping and the three-iteration minimum."
+edition = "`thermodynamicoperations/flashops/saturationops/DewPointTemperatureFlashDer.java` at 588eeac: run()'s `xtotal = sum z/K`, `dfdT -= (z/K)(getdfugdt(liq) - getdfugdt(vap))`, the first five relaxation passes, the `i/(10+i)` Newton damping and the three-iteration minimum."
 
 [source.neqsim]
 class = "DewPointTemperatureFlashDer"
 members = ["DewPointTemperatureFlashDer.run"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "dew_temperature_derivative_newton"

@@ -1,20 +1,26 @@
 //! The factor tables: cost indices, materials, locations, currencies and the
 //! pressure-factor step function.
 
-/// CEPCI 2019, the reference year of the Turton correlations.
+/// CEPCI 2019, the reference of the class's non-Turton correlations.
 pub const CEPCI_2019: f64 = 607.5;
 /// CEPCI 2020.
 pub const CEPCI_2020: f64 = 596.2;
-/// CEPCI 2021.
-pub const CEPCI_2021: f64 = 708.0;
+/// CEPCI 2021, the published annual average.
+pub const CEPCI_2021: f64 = 708.8;
 /// CEPCI 2022.
 pub const CEPCI_2022: f64 = 816.0;
-/// CEPCI 2023.
-pub const CEPCI_2023: f64 = 800.0;
-/// CEPCI 2024 (estimated in the class).
-pub const CEPCI_2024: f64 = 820.0;
-/// CEPCI 2025 (estimated in the class), the default current index.
-pub const CEPCI_2025: f64 = 840.0;
+/// CEPCI 2023, the published annual average.
+pub const CEPCI_2023: f64 = 797.9;
+/// CEPCI 2024 (approximate in the class).
+pub const CEPCI_2024: f64 = 797.0;
+/// CEPCI 2025 (approximate in the class), the default current index.
+pub const CEPCI_2025: f64 = 810.0;
+/// CEPCI of the Turton purchased-cost correlations.
+pub const CEPCI_TURTON_2001: f64 = 397.0;
+/// CEPCI basis of the Seider et al. (2016) tray correlation.
+pub const CEPCI_SEIDER_2013: f64 = 567.0;
+/// CEPCI basis of the Towler and Sinnott (2013) motor correlation.
+pub const CEPCI_TOWLER_2010: f64 = 532.9;
 
 /// The bare-module constant `B1`.
 pub const BARE_MODULE_B1: f64 = 1.89;

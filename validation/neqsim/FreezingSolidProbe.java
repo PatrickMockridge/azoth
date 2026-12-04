@@ -21,8 +21,8 @@
 // measurement rather than an assumption.
 //
 // A capture, not a test: run it against the pinned jar and commit what it prints.
-//   javac -proc:none -cp neqsim-b40bb11.jar FreezingSolidProbe.java
-//   java -cp .:neqsim-b40bb11.jar FreezingSolidProbe > captures/freezing_solid_probe.tsv
+//   javac -proc:none -cp neqsim-588eeac.jar FreezingSolidProbe.java
+//   java -cp .:neqsim-588eeac.jar FreezingSolidProbe > captures/freezing_solid_probe.tsv
 
 import neqsim.thermo.phase.PhaseInterface;
 import neqsim.thermodynamicoperations.ThermodynamicOperations;

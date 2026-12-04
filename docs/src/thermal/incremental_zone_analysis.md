@@ -111,7 +111,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `single_liquid_default` row at NeqSim f0c7436c: one liquid zone on the class's default geometry.
+Source: the capture's `single_liquid_default` row at NeqSim 588eeac: one liquid zone on the class's default geometry.
 
 | Input | Value |
 |---|---|

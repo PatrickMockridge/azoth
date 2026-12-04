@@ -10,7 +10,7 @@ assumptions = [
     "**inputs are SI** and the fluid is the characterization row list; SRK and the databank kij are the defaults.",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/DensitySim.java` and `ViscositySim.java` at commit b40bb113 are the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/DensitySim.java` and `ViscositySim.java` at commit 588eeac are the port source.",
     "`validation/neqsim/captures/pvt_property_sweep.tsv` - a two-phase binary and a pure-gas sweep, in both modes.",
     "NeqSim #5210 - the named-paraffin wax feed and the per-phase beta convergence (fixed by the pin).",
 ]
@@ -21,7 +21,7 @@ edition = "The density and viscosity sweeps: one flash per state, the present ph
 [source.neqsim]
 class = "DensitySim"
 members = ["DensitySim"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

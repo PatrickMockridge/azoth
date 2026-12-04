@@ -29,7 +29,7 @@ edition = "Its `calculateCostEstimate`, `calcPurchasedEquipmentCost`, `getTotalC
 [source.neqsim]
 class = "UnitCostEstimateBaseClass"
 members = ["UnitCostEstimateBaseClass.calculateCostEstimate"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "equipment_cost_dispatch"
@@ -62,7 +62,7 @@ description = "a stated material factor that supersedes the material name.\n"
 [inputs.equipment.fields.cepci]
 unit = "dimensionless"
 optional = true
-description = "the current cost index; absent is 840, the class's 2025 estimate.\n"
+description = "the current cost index; absent is 810, the class's 2025 estimate.\n"
 [inputs.equipment.fields.mechanical_design_present]
 type = "boolean"
 optional = true

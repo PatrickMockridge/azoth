@@ -11,7 +11,7 @@ assumptions = [
     "**TBP and plus fluids cannot cross as rows**, so the upstream tests' characterized fluids are an owed parity item rather than retyped here; the capture pins databank states.",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/SaturationPressure.java` and `SaturationTemperature.java` at commit b40bb113 are the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/SaturationPressure.java` and `SaturationTemperature.java` at commit 588eeac are the port source.",
     "`validation/neqsim/captures/pvt_saturation.tsv` - two pressure searches, an unbracketed pressure fallback, a temperature search and its unbracketed fallback.",
 ]
 [source]
@@ -21,7 +21,7 @@ edition = "The upper saturation pressure at a stated temperature and the upper s
 [source.neqsim]
 class = "SaturationPressure"
 members = ["SaturationPressure"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

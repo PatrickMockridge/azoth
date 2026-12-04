@@ -1218,12 +1218,24 @@ def _geometry(name: str, area: float, ua: float, approach: float) -> HeaterMecha
         length = max(6.0, min(area / (math.pi * 0.019 * 40.0), 12.0))
         tubes = max(math.ceil(area / (math.pi * 0.019 * length)), 2)
         passes = 4.0 if tubes > 100 else 2.0
-        bundle = math.sqrt(tubes) * (0.019 * 1.25)
-        inner = max(bundle, 0.3)
+        k1 = 0.175 if passes == 4.0 else 0.249
+        n1 = 2.285 if passes == 4.0 else 2.207
+        bundle = 0.019 * (tubes / k1) ** (1.0 / n1)
+        inner = max(bundle + 0.06, 0.3)
         outer = inner + 2.0 * 0.012
         thickness = 0.012
         drop = 0.05 * passes * length
-        weight = math.pi * inner * length * 0.012 * 7850.0
+        shell_volume = math.pi * inner * length * 0.012
+        tube_volume = tubes * math.pi * (0.019 - 0.00211) * 0.00211 * length
+        disc = math.pi / 4.0 * inner * inner
+        tubesheet_thickness = max(0.05 * inner, 0.025)
+        tubesheet_volume = 2.0 * disc * tubesheet_thickness * 0.75
+        channel_volume = 2.0 * (math.pi * inner * 0.5 * inner + disc) * 0.012
+        baffles = max(math.floor(length / max(0.4 * inner, 0.2)), 2.0)
+        baffle_volume = baffles * 0.75 * disc * 0.006
+        weight = (
+            shell_volume + tube_volume + tubesheet_volume + channel_volume + baffle_volume
+        ) * 7850.0
         width = height = outer + 0.8
     elif name == "plate_and_frame":
         passes = max(math.ceil(area / 2.2), 5)

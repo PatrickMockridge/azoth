@@ -92,8 +92,8 @@ feed_z=hydrogen:0.75 nitrogen:0.25 ammonia:0.0
 product_n=0.5190307735528396
 product_P=300.0
 product_T=450.0
-product_h=-1166.893262164461
-product_s=-37.56123369916688
+product_h=-3016.175355727145
+product_s=-42.63377694811903
 product_z=hydrogen:0.05499897459616265 nitrogen:0.018332991532054307 ammonia:0.9266680338717829
 outlet_moles=hydrogen:0.028546160329259402 nitrogen:0.009515386776419802 ammonia:0.4809692264471604
 energy_mode=ISOTHERMAL	damping=1.0	max_iterations=5000	tolerance=0.001	armijo=true	adaptive=false
@@ -176,8 +176,8 @@ feed_z=hydrogen:0.75 nitrogen:0.25 ammonia:0.0
 product_n=0.519526473036117
 product_P=300.0
 product_T=450.0
-product_h=-1119.2748485452385
-product_s=-37.43677567701649
+product_h=-2964.8883934115966
+product_s=-42.499256171352805
 product_z=hydrogen:0.05637769616306928 nitrogen:0.01879256538768977 ammonia:0.9248297384492409
 outlet_moles=hydrogen:0.029289705645501197 nitrogen:0.009763235215167069 ammonia:0.4804735321754487
 energy_mode=ISOTHERMAL	damping=0.05	max_iterations=5000	tolerance=0.001	armijo=false	adaptive=false

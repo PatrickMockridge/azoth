@@ -31,8 +31,8 @@ import neqsim.thermo.system.SystemPrEos;
  * Usage:
  *
  * <pre>
- * javac -proc:none -cp neqsim-b40bb11.jar CubicFdProbe.java
- * java -cp .:neqsim-b40bb11.jar CubicFdProbe
+ * javac -proc:none -cp neqsim-588eeac.jar CubicFdProbe.java
+ * java -cp .:neqsim-588eeac.jar CubicFdProbe
  * </pre>
  */
 public final class CubicFdProbe {

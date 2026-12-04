@@ -109,7 +109,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `twisted_tape_turbulent` row at NeqSim f0c7436c, the class's default tape at Re 10000 and Pr 5.
+Source: the capture's `twisted_tape_turbulent` row at NeqSim 588eeac, the class's default tape at Re 10000 and Pr 5.
 
 | Input | Value |
 |---|---|

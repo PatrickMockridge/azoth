@@ -2,7 +2,7 @@ id = "process.cost_estimation"
 name = "Cost-estimation calculator"
 kind = "procedure"
 assumptions = [
-    "**the calculator is the class's factor tables and correlations**: CEPCI 2019 = 607.5 to 2025 = 840, nine material factors, eleven location factors, six exchange rates and the pressure-factor step table.",
+    "**the calculator is the class's factor tables and correlations**: CEPCI 2019 = 607.5 to 2025 = 810, the Turton 397, Seider 567 and Towler 532.9 bases, nine material factors, eleven location factors, six exchange rates and the pressure-factor step table.",
     "**costs are USD magnitudes, declared dimensionless** because the vocabulary has no currency unit, the `total_pressure_drop_mbar` precedent; the currency code and cost year are outputs of the basis.",
     "**the two weight-based vessel routes are the class's deprecated ones and are carried as it answers them**, the volume routes being the ones its subclasses reach.",
     "**the summary route applies the material and location factors to the purchased cost and `Fm = 1.0` in the bare module**, where the unit estimators' stack reuses the same material factor; both are the class's own.",
@@ -27,7 +27,7 @@ edition = "Its factor tables and correlation methods, `calcBareModuleCost`, `cal
 [source.neqsim]
 class = "CostEstimationCalculator"
 members = ["CostEstimationCalculator.calcBareModuleCost"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "cost_correlation_dispatch"
@@ -150,7 +150,7 @@ description = "the internals weight, for the bill of materials.\n"
 [inputs.queries.fields.current_cepci]
 unit = "dimensionless"
 optional = true
-description = "the current cost index; absent is 840, the class's 2025 estimate.\n"
+description = "the current cost index; absent is 810, the class's 2025 estimate.\n"
 [inputs.queries.fields.reference_cepci]
 unit = "dimensionless"
 optional = true

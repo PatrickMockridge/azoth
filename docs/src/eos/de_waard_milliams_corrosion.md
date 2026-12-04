@@ -199,7 +199,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `pvtsimulation/flowassurance/DeWaardMilliamsCorrosion.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `pvtsimulation/flowassurance/DeWaardMilliamsCorrosion.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - `validation/neqsim/captures/flow_assurance_remainder_probe.tsv` - the thirty-one states: the four severity bands, both sides of the pH saturation, the scale and glycol and flow branches, both inhibitor clamps, the sulfur and FeS contributions and the FeS cap, and the four morphologies.
 - NORSOK M-506 and NACE MR0175 / ISO 15156.
 

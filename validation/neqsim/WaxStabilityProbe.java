@@ -1,7 +1,7 @@
 // The wax stability trial `TPmultiflashWAX.stabilityAnalysis` runs before the flash.
 //
-//   javac -proc:none -cp neqsim-0e34f48.jar WaxStabilityProbe.java
-//   java -cp .:neqsim-0e34f48.jar WaxStabilityProbe > captures/wax_stability_probe.tsv
+//   javac -proc:none -cp neqsim-588eeac.jar WaxStabilityProbe.java
+//   java -cp .:neqsim-588eeac.jar WaxStabilityProbe > captures/wax_stability_probe.tsv
 //
 // **It is the seed the model phases need.** A wax component model whose coefficient reads the
 // phase's own composition has no path to the wax state from the feed's composition, so the

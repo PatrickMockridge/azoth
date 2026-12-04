@@ -13,7 +13,7 @@ doi = "10.1063/1.4977429"
 [source.neqsim]
 class = "CO2ViscosityMethod"
 members = ["CO2ViscosityMethod.calcViscosity"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 [inputs.component]
 type = "string"
 description = "the phase's single component name; the class refuses any name other than `CO2`.\n"

@@ -119,7 +119,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `aes_r` row at NeqSim f0c7436c, the most common configuration at class R.
+Source: the capture's `aes_r` row at NeqSim 588eeac, the most common configuration at class R.
 
 | Input | Value |
 |---|---|

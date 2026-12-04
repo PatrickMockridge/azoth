@@ -70,7 +70,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/DifferentialLiberation.java` at commit b40bb113 is the port source.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/DifferentialLiberation.java` at commit 588eeac is the port source.
 - `validation/neqsim/captures/pvt_differential_liberation.tsv` - a ten-point schedule, a 350 K evidence block, and a seven-point schedule whose first point is single phase.
 - NeqSim #5209 - the saturation volume is the whole cell's corrected volume at the single-phase side of the bracket (fixed by the pin); the old phase-0 trace-gas defect is the 350 K evidence block.
 - NeqSim #5195 (closed) - the gas gravity is relative to air's 28.96546 g/mol, and the gas Z, Bg and standard volumes use the corrected volume with Z = 1 at standard conditions (fixed by the pin).

@@ -65,6 +65,6 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`acidSolubilityInCarbonDioxidePpm`, `componentSolubilityInCarbonDioxidePpm`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
+- NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`acidSolubilityInCarbonDioxidePpm`, `componentSolubilityInCarbonDioxidePpm`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - `validation/neqsim/captures/van_laar_carrier_probe.tsv` - the helper values over the solubility states.
 - `SystemVanLaarActivitySRKTest.testAcidSolubilityHelperMatchesHighPriorityCo2Data` - the measured data the class was fitted against.

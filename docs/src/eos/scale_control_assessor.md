@@ -95,5 +95,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/chemistry/scale/ScaleControlAssessor.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `process/chemistry/scale/ScaleControlAssessor.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - `validation/neqsim/captures/process_scale_probe.tsv` - the `control_assessor` rows: the RCA state with calcite inhibition, the skill state with barite inhibition, no inhibitor, a zero dose and a dose past the cap.

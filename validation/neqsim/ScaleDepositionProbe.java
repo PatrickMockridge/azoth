@@ -9,8 +9,8 @@
 // thicknesses and its summaries, across the inhibitor, service-time, base-rate and
 // no-scaling corners.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-b40bb11.jar ScaleDepositionProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-b40bb11.jar ScaleDepositionProbe > captures/scale_deposition_probe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar ScaleDepositionProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar ScaleDepositionProbe > captures/scale_deposition_probe.tsv
 
 import java.util.List;
 import neqsim.process.chemistry.scale.ScaleDepositionAccumulator;

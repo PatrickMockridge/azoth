@@ -79,4 +79,4 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Gernert, J.; Span, R. (2016). "EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures." Journal of Chemical Thermodynamics 93, 274-293.
-- NeqSim master, `thermo/util/gerg/EOSCGModel.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `thermo/util/gerg/EOSCGModel.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.

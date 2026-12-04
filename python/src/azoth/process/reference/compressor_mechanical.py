@@ -352,7 +352,7 @@ def _weights(
     shaft_weight = bearing_span / 1000.0 * STEEL_DENSITY * math.pi * (shaft_diameter / 2000.0) ** 2
     rotor = impeller_weight + shaft_weight
 
-    casing_thickness = max(design_pressure_bara * impeller_diameter / (2.0 * 150.0), 10.0)
+    casing_thickness = max(design_pressure_bara / 10.0 * impeller_diameter / (2.0 * 150.0), 10.0)
     casing_length = bearing_span * 1.3
     casing_outer_diameter = impeller_diameter * 1.5
     casing = (

@@ -11,7 +11,7 @@ assumptions = [
     "**inputs are SI** and the temperature defaults to the class's constructor value, 298.15 K.",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/SwellingTest.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/SwellingTest.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_swelling.tsv` - the pinned upstream case, a mixed injection gas, and a zero-injection schedule.",
 ]
 [source]
@@ -21,7 +21,7 @@ edition = "The base bubble point, the cumulative gas additions and the relative 
 [source.neqsim]
 class = "SwellingTest"
 members = ["SwellingTest"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

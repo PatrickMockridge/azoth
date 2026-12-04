@@ -14,7 +14,7 @@ doi = "10.1016/j.fluid.2026.114824"
 [source.neqsim]
 class = "SoreideWhitson2026ParameterSet"
 members = ["SoreideWhitson2026ParameterSet.aqueousKij", "SoreideWhitson2026ParameterSet.aqueousKijdT", "SoreideWhitson2026ParameterSet.aqueousKijdTdT"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.gas]

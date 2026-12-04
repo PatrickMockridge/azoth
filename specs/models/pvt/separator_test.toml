@@ -12,7 +12,7 @@ assumptions = [
     "**inputs are SI** and the fluid is the characterization row list; SRK and the databank kij are the defaults.",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/GOR.java`, `SeparatorTest.java` and `MultiStageSeparatorTest.java` at commit b40bb113 are the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/simulation/GOR.java`, `SeparatorTest.java` and `MultiStageSeparatorTest.java` at commit 588eeac are the port source.",
     "`validation/neqsim/captures/pvt_separator.tsv` - the continuous and staged cascades on a binary, the upstream 11-component train, and its first-stage optimisation.",
     "NeqSim #5208 - the train reports the oil flashed at each stage (fixed by the pin).",
 ]
@@ -23,7 +23,7 @@ edition = "The continuous GOR, the staged cascade and the multi-stage train, wit
 [source.neqsim]
 class = "GOR"
 members = ["GOR"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

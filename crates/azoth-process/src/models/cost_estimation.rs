@@ -284,7 +284,7 @@ pub fn cost_estimation(queries: &[CostEstimationQuery]) -> Result<CostEstimation
         }
         let current_cepci = finite(
             format!("queries[{index}].current_cepci"),
-            query.current_cepci.unwrap_or(840.0),
+            query.current_cepci.unwrap_or(810.0),
         )?;
         let reference_cepci = finite(
             format!("queries[{index}].reference_cepci"),
@@ -297,6 +297,7 @@ pub fn cost_estimation(queries: &[CostEstimationQuery]) -> Result<CostEstimation
             ));
         }
         let ratio = current_cepci / reference_cepci;
+        let turton_ratio = current_cepci / crate::costing::factors::CEPCI_TURTON_2001;
         let material_factor = match (&query.material, query.material_factor) {
             (_, Some(value)) => finite(format!("queries[{index}].material_factor"), value)?,
             (Some(name), None) => {
@@ -388,8 +389,13 @@ pub fn cost_estimation(queries: &[CostEstimationQuery]) -> Result<CostEstimation
 
         match query.calculation.as_str() {
             "correlation" => {
-                row.purchased_equipment_cost =
-                    correlation_answer(index, query, material_factor, ratio)?;
+                row.purchased_equipment_cost = correlation_answer(
+                    index,
+                    query,
+                    material_factor,
+                    current_cepci,
+                    reference_cepci,
+                )?;
             }
             "module_stack" => {
                 let purchased = require(
@@ -516,7 +522,7 @@ pub fn cost_estimation(queries: &[CostEstimationQuery]) -> Result<CostEstimation
                     internals,
                     canonical,
                     material_factor,
-                    ratio,
+                    turton_ratio,
                 );
                 bom.extend(bom_rows(&rows));
             }
@@ -542,8 +548,12 @@ fn correlation_answer(
     index: usize,
     query: &CostEstimationQuery,
     material_factor: f64,
-    ratio: f64,
+    current_cepci: f64,
+    reference_cepci: f64,
 ) -> Result<f64> {
+    let turton_ratio = current_cepci / crate::costing::factors::CEPCI_TURTON_2001;
+    let reference_ratio = current_cepci / reference_cepci;
+    let seider_ratio = current_cepci / crate::costing::factors::CEPCI_SEIDER_2013;
     let correlation = require(
         index,
         "correlation",
@@ -561,23 +571,31 @@ fn correlation_answer(
         finite(format!("queries[{index}].capacity"), value)
     };
     match correlation.as_str() {
-        "vertical_vessel_by_volume" => {
-            Ok(correlations::vertical_vessel_by_volume(capacity()?, ratio))
-        }
+        "vertical_vessel_by_volume" => Ok(correlations::vertical_vessel_by_volume(
+            capacity()?,
+            turton_ratio,
+        )),
         "horizontal_vessel_by_volume" => Ok(correlations::horizontal_vessel_by_volume(
             capacity()?,
-            ratio,
+            turton_ratio,
         )),
-        "vertical_vessel_by_weight" => {
-            Ok(correlations::vertical_vessel_by_weight(capacity()?, ratio))
-        }
+        "vertical_vessel_by_weight" => Ok(correlations::vertical_vessel_by_weight(
+            capacity()?,
+            turton_ratio,
+        )),
         "horizontal_vessel_by_weight" => Ok(correlations::horizontal_vessel_by_weight(
             capacity()?,
-            ratio,
+            turton_ratio,
         )),
-        "shell_tube" => Ok(correlations::shell_tube_heat_exchanger(capacity()?, ratio)),
-        "plate" => Ok(correlations::plate_heat_exchanger(capacity()?, ratio)),
-        "air_cooler" => Ok(correlations::air_cooler(capacity()?, ratio)),
+        "shell_tube" => Ok(correlations::shell_tube_heat_exchanger(
+            capacity()?,
+            turton_ratio,
+        )),
+        "plate" => Ok(correlations::plate_heat_exchanger(
+            capacity()?,
+            reference_ratio,
+        )),
+        "air_cooler" => Ok(correlations::air_cooler(capacity()?, turton_ratio)),
         "sieve_trays" | "valve_trays" | "bubble_cap_trays" => {
             let diameter = finite(
                 format!("queries[{index}].diameter"),
@@ -589,20 +607,28 @@ fn correlation_answer(
                 require(index, "tray_count", query.tray_count, "correlation")?,
             )?;
             Ok(match correlation.as_str() {
-                "valve_trays" => correlations::valve_trays(diameter, count, ratio),
-                "bubble_cap_trays" => correlations::bubble_cap_trays(diameter, count, ratio),
-                _ => correlations::sieve_trays(diameter, count, ratio),
+                "valve_trays" => correlations::valve_trays(diameter, count, seider_ratio),
+                "bubble_cap_trays" => correlations::bubble_cap_trays(diameter, count, seider_ratio),
+                _ => correlations::sieve_trays(diameter, count, seider_ratio),
             })
         }
         "packing" => {
             let packing_type = query.packing_type.as_deref().unwrap_or("plastic");
-            Ok(correlations::packing(capacity()?, packing_type, ratio))
+            Ok(correlations::packing(
+                capacity()?,
+                packing_type,
+                reference_ratio,
+            ))
         }
-        "centrifugal_pump" => Ok(correlations::centrifugal_pump(capacity()?, ratio)),
-        "centrifugal_compressor" => Ok(correlations::centrifugal_compressor(capacity()?, ratio)),
-        "reciprocating_compressor" => {
-            Ok(correlations::reciprocating_compressor(capacity()?, ratio))
-        }
+        "centrifugal_pump" => Ok(correlations::centrifugal_pump(capacity()?, turton_ratio)),
+        "centrifugal_compressor" => Ok(correlations::centrifugal_compressor(
+            capacity()?,
+            turton_ratio,
+        )),
+        "reciprocating_compressor" => Ok(correlations::reciprocating_compressor(
+            capacity()?,
+            turton_ratio,
+        )),
         "piping" => {
             let diameter = finite(
                 format!("queries[{index}].diameter"),
@@ -629,7 +655,7 @@ fn correlation_answer(
                 length,
                 schedule,
                 material_factor,
-                ratio,
+                reference_ratio,
             ))
         }
         "control_valve" => {
@@ -637,7 +663,11 @@ fn correlation_answer(
                 format!("queries[{index}].valve_cv"),
                 require(index, "valve_cv", query.valve_cv, "correlation")?,
             )?;
-            Ok(correlations::control_valve(cv, material_factor, ratio))
+            Ok(correlations::control_valve(
+                cv,
+                material_factor,
+                reference_ratio,
+            ))
         }
         _ => Err(AzothError::invalid_input(
             format!("queries[{index}].correlation"),

@@ -11564,20 +11564,20 @@ static COMPRESSOR_CASES: &[TestCase] = &[
             ("design_first_critical_speed", 1296788.6656177964),
             ("design_head_per_stage", 18.418234531599214),
             ("design_bearing_span", 1.045721195882849),
-            ("design_casing_weight", 1525.0074734966545),
+            ("design_casing_weight", 185.60441027861222),
             ("design_bundle_weight", 118.23800251570177),
             ("design_rotor_weight", 55.17382607287274),
             ("design_outer_diameter", 0.46134758641890383),
             ("design_inner_diameter", 0.30756505761260255),
             ("design_wall_thickness", 0.07689126440315064),
             ("design_tantan_length", 1.3594375546477035),
-            ("design_weight_vessel_shell", 1525.0074734966545),
+            ("design_weight_vessel_shell", 185.60441027861222),
             ("design_weight_internals", 118.23800251570177),
             ("design_weight_nozzle", 0.0),
-            ("design_weight_piping", 396.5019431091302),
+            ("design_weight_piping", 48.25714667243918),
             ("design_weight_electro_instrument", 642.9631785844358),
-            ("design_weight_structural_steel", 297.37645733184763),
-            ("design_weight_total", 3834.723668640864),
+            ("design_weight_structural_steel", 36.19286000432938),
+            ("design_weight_total", 1484.0712926932),
             ("design_module_length", 5.854508150993145),
             ("design_module_width", 3.4613475864189036),
             ("design_module_height", 3.0),
@@ -25843,20 +25843,20 @@ static COMPRESSOR_CASES: &[TestCase] = &[
             ("design_first_critical_speed", 148122.89888010925),
             ("design_head_per_stage", 13.383686664255393),
             ("design_bearing_span", 8.540766593851506),
-            ("design_casing_weight", 82341.5358317073),
+            ("design_casing_weight", 8234.15358317073),
             ("design_bundle_weight", 5503.578227574426),
             ("design_rotor_weight", 3333.8966686615813),
             ("design_outer_diameter", 1.562335352533812),
             ("design_inner_diameter", 1.041556901689208),
             ("design_wall_thickness", 0.26038922542230203),
             ("design_tantan_length", 11.102996572006958),
-            ("design_weight_vessel_shell", 82341.5358317073),
+            ("design_weight_vessel_shell", 8234.15358317073),
             ("design_weight_internals", 5503.578227574426),
             ("design_weight_nozzle", 0.0),
-            ("design_weight_piping", 21408.799316243898),
+            ("design_weight_piping", 2140.87993162439),
             ("design_weight_electro_instrument", 3067.094860558528),
-            ("design_weight_structural_steel", 16056.599487182923),
-            ("design_weight_total", 154076.22571511412),
+            ("design_weight_structural_steel", 1605.6599487182923),
+            ("design_weight_total", 24017.769868932475),
             ("design_module_length", 21.945339611894315),
             ("design_module_width", 4.562335352533812),
             ("design_module_height", 3.562335352533812),
@@ -27883,7 +27883,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -27891,7 +27891,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -27961,7 +27961,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -27969,7 +27969,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28039,7 +28039,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28047,7 +28047,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28117,7 +28117,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28125,7 +28125,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28195,7 +28195,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28203,7 +28203,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28273,7 +28273,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28281,7 +28281,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28434,7 +28434,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(92200.44216287117),
+                        value: FieldValue::Number(136048.7362879178),
                     },
                     RecordField {
                         name: "pressure_factor",
@@ -28478,7 +28478,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28486,7 +28486,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28512,7 +28512,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(65227.84098527246),
+                        value: FieldValue::Number(96248.62016561096),
                     },
                     RecordField {
                         name: "pressure_factor",
@@ -28556,7 +28556,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28564,7 +28564,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28590,7 +28590,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(26442.288629302795),
+                        value: FieldValue::Number(39017.59978788585),
                     },
                     RecordField {
                         name: "pressure_factor",
@@ -28634,7 +28634,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28642,7 +28642,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28668,7 +28668,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(519033.7321337709),
+                        value: FieldValue::Number(765873.5868409659),
                     },
                     RecordField {
                         name: "pressure_factor",
@@ -28712,7 +28712,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28720,7 +28720,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28746,7 +28746,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(320066.6597236687),
+                        value: FieldValue::Number(308635.7075906805),
                     },
                     RecordField {
                         name: "pressure_factor",
@@ -28790,7 +28790,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28798,7 +28798,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -28824,7 +28824,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(114220.09043285412),
+                        value: FieldValue::Number(110140.80148882362),
                     },
                     RecordField {
                         name: "pressure_factor",
@@ -28868,7 +28868,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -28876,7 +28876,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -29027,7 +29027,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -29035,7 +29035,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -29105,7 +29105,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -29113,7 +29113,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -29183,7 +29183,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -29191,7 +29191,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -29312,7 +29312,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "current_cepci",
-                        value: FieldValue::Number(840.0),
+                        value: FieldValue::Number(810.0),
                     },
                     RecordField {
                         name: "reference_cepci",
@@ -29320,7 +29320,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "cepci_ratio",
-                        value: FieldValue::Number(1.382716049382716),
+                        value: FieldValue::Number(1.3333333333333333),
                     },
                     RecordField {
                         name: "contingency_factor",
@@ -29370,7 +29370,7 @@ static COST_ESTIMATION_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "cost_usd",
-                            value: FieldValue::Number(535037.5394461319),
+                            value: FieldValue::Number(789488.4167654893),
                         },
                         RecordField {
                             name: "source",
@@ -33646,7 +33646,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(186272.12543695548),
+                    value: FieldValue::Number(287336.5135071735),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -33793,7 +33793,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(391171.4634176065),
+                    value: FieldValue::Number(603406.6783650644),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -33936,7 +33936,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(149981.67037473136),
+                    value: FieldValue::Number(193338.37828629988),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -34195,7 +34195,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(155322.29397076587),
+                    value: FieldValue::Number(174775.10389652016),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -34326,7 +34326,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(62090.37414978155),
+                    value: FieldValue::Number(107355.01498490153),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -34474,23 +34474,23 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(4823.880926503424),
+                        value: FieldValue::Number(7118.001699979527),
                     },
                     RecordField {
                         name: "bare_module_cost",
-                        value: FieldValue::Number(19862.329714877847),
+                        value: FieldValue::Number(91148.18809099509),
                     },
                     RecordField {
                         name: "total_module_cost",
-                        value: FieldValue::Number(24827.91214359731),
+                        value: FieldValue::Number(113935.23511374385),
                     },
                     RecordField {
                         name: "grass_roots_cost",
-                        value: FieldValue::Number(37241.86821539597),
+                        value: FieldValue::Number(170902.85267061577),
                     },
                     RecordField {
                         name: "total_cost",
-                        value: FieldValue::Number(24827.91214359731),
+                        value: FieldValue::Number(113935.23511374385),
                     },
                     RecordField {
                         name: "installation_man_hours",
@@ -34783,23 +34783,23 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(32507.612368330385),
+                    value: FieldValue::Number(35480.688428689864),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(133850.09392660036),
+                    value: FieldValue::Number(146091.7346051305),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(167312.61740825046),
+                    value: FieldValue::Number(182614.66825641313),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(250968.9261123757),
+                    value: FieldValue::Number(273922.0023846197),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(167312.61740825046),
+                    value: FieldValue::Number(182614.66825641313),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -34881,7 +34881,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "weight_total",
-                    value: FieldValue::Number(702848.7190347943),
+                    value: FieldValue::Number(74238.60548006778),
                 },
             ]],
         )],
@@ -34898,27 +34898,27 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(566585.9790593369),
+                    value: FieldValue::Number(940242.6286291826),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(2332917.7687768196),
+                    value: FieldValue::Number(3871449.023380659),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(2916147.2109710244),
+                    value: FieldValue::Number(4839311.2792258235),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(4374220.816456537),
+                    value: FieldValue::Number(7258966.918838736),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(2916147.2109710244),
+                    value: FieldValue::Number(4839311.2792258235),
                 },
                 RecordField {
                     name: "installation_man_hours",
-                    value: FieldValue::Number(42170.92314208765),
+                    value: FieldValue::Number(4454.316328804066),
                 },
                 RecordField {
                     name: "material_factor",
@@ -35013,23 +35013,23 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(22458.556775479567),
+                    value: FieldValue::Number(65559.63184309719),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(92473.1075230371),
+                    value: FieldValue::Number(269941.78411395266),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(115591.38440379639),
+                    value: FieldValue::Number(337427.2301424408),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(173387.07660569457),
+                    value: FieldValue::Number(506140.8452136612),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(115591.38440379639),
+                    value: FieldValue::Number(337427.2301424408),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -35124,7 +35124,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(1464123.3831943076),
+                    value: FieldValue::Number(1411833.2623659396),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -35222,7 +35222,11 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "weight_total",
-                    value: FieldValue::Number(532.6884503426853),
+                    value: FieldValue::Number(694.724064656654),
+                },
+                RecordField {
+                    name: "area",
+                    value: FieldValue::Number(1.7241379310344827),
                 },
             ]],
         )],
@@ -35239,27 +35243,27 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(4261.5076027414825),
+                    value: FieldValue::Number(35932.90692415647),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(17546.75755428805),
+                    value: FieldValue::Number(147953.74426021427),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(21933.446942860064),
+                    value: FieldValue::Number(184942.18032526784),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(32900.1704142901),
+                    value: FieldValue::Number(277413.27048790175),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(21933.446942860064),
+                    value: FieldValue::Number(184942.18032526784),
                 },
                 RecordField {
                     name: "installation_man_hours",
-                    value: FieldValue::Number(21.307538013707415),
+                    value: FieldValue::Number(27.788962586266162),
                 },
                 RecordField {
                     name: "material_factor",
@@ -35358,7 +35362,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(179613.0916761046),
+                    value: FieldValue::Number(173198.33840195803),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -35493,23 +35497,23 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(7651.934577484859),
+                    value: FieldValue::Number(10857.640678499047),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(29957.323870853223),
+                    value: FieldValue::Number(42507.663256323765),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(37446.65483856653),
+                    value: FieldValue::Number(53134.57907040471),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(56169.9822578498),
+                    value: FieldValue::Number(79701.86860560707),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(37446.65483856653),
+                    value: FieldValue::Number(53134.57907040471),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -35886,23 +35890,23 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(3594170.3093879404),
+                    value: FieldValue::Number(3465807.0840526572),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(13100750.777719043),
+                    value: FieldValue::Number(12632866.821371935),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(16375938.472148804),
+                    value: FieldValue::Number(15791083.52671492),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(24563907.708223205),
+                    value: FieldValue::Number(23686625.290072378),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(16375938.472148804),
+                    value: FieldValue::Number(15791083.52671492),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -36001,7 +36005,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(1638000.0),
+                    value: FieldValue::Number(1579500.0),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -36120,7 +36124,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(150282.87211884474),
+                    value: FieldValue::Number(160066.84067313818),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -36251,7 +36255,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(795792.2151429062),
+                    value: FieldValue::Number(767371.064602088),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -36374,7 +36378,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(82335.92259507756),
+                    value: FieldValue::Number(79395.35393096766),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -36493,7 +36497,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(13180.74384039505),
+                    value: FieldValue::Number(12710.002988952368),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -36620,7 +36624,7 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(4004.770953582229),
+                    value: FieldValue::Number(3861.7434195257206),
                 },
                 RecordField {
                     name: "bare_module_cost",
@@ -49414,7 +49418,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -49804,7 +49808,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -50197,7 +50201,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -50590,7 +50594,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -50983,7 +50987,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -51373,7 +51377,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(684.1774548097276),
                     },
                     RecordField {
                         name: "module_length",
@@ -51764,7 +51768,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -52154,7 +52158,7 @@ static HEAT_EXCHANGER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(678.9041498862645),
                     },
                     RecordField {
                         name: "module_length",
@@ -56022,7 +56026,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(794.9168582024552),
                     },
                     RecordField {
                         name: "module_length",
@@ -56407,7 +56411,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(694.724064656654),
                     },
                     RecordField {
                         name: "module_length",
@@ -56793,7 +56797,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(694.724064656654),
                     },
                     RecordField {
                         name: "module_length",
@@ -57179,7 +57183,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(694.724064656654),
                     },
                     RecordField {
                         name: "module_length",
@@ -57565,7 +57569,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(784.3702483555287),
                     },
                     RecordField {
                         name: "module_length",
@@ -57950,7 +57954,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(694.724064656654),
                     },
                     RecordField {
                         name: "module_length",
@@ -58335,7 +58339,7 @@ static HEATER_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "estimated_weight",
-                        value: FieldValue::Number(532.6884503426853),
+                        value: FieldValue::Number(715.817284350507),
                     },
                     RecordField {
                         name: "module_length",
@@ -78063,7 +78067,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
         ("complexity_factor", 1.0),
         ("project_contingency", 0.1),
         ("working_capital", 0.15),
-        ("system_total_weight", 601995.8012041049),
+        ("system_total_weight", 63882.5697832311),
         ("capex_per_weight", 1000.0),
         ("operating_hours", 8000.0),
         ("electricity_cost_per_kwh", 0.08),
@@ -78080,18 +78084,18 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
     vectors: &[],
     matrices: &[],
     expected: &[
-        ("total_purchased_equipment_cost", 293683.07900098007),
-        ("total_bare_module_cost", 1209240.0777865353),
-        ("total_module_cost", 1511550.0972331692),
-        ("total_grass_roots_cost", 1738282.6118181446),
-        ("total_installation_man_hours", 36104.73644733804),
-        ("total_project_cost", 2172853.2647726806),
-        ("total_annual_operating_cost", 1851641.1872564566),
-        ("payback_period_years", 0.5521234126117187),
-        ("roi_percent", 181.118926884423),
-        ("npv", 17607019.385921277),
-        ("summed_unit_total_cost", 1511550.0972331692),
-        ("weight_based_capex", 601995801.2041049),
+        ("total_purchased_equipment_cost", 461844.1235850964),
+        ("total_bare_module_cost", 1912130.0640806486),
+        ("total_module_cost", 2390162.5801008106),
+        ("total_grass_roots_cost", 2748686.967115932),
+        ("total_installation_man_hours", 3817.942562085612),
+        ("total_project_cost", 3435858.7088949154),
+        ("total_annual_operating_cost", 1910332.501112015),
+        ("payback_period_years", 0.88963843782712),
+        ("roi_percent", 112.40521513913342),
+        ("npv", 16235982.314116033),
+        ("summed_unit_total_cost", 2390162.5801008106),
+        ("weight_based_capex", 63882569.783231094),
     ],
     expected_vectors: &[],
     expected_strings: &[],
@@ -78147,23 +78151,23 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(2710.0997797401924),
+                    value: FieldValue::Number(3793.97541313501),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(11158.835843080242),
+                    value: FieldValue::Number(26108.578982597908),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(13948.544803850302),
+                    value: FieldValue::Number(32635.723728247387),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(20922.817205775453),
+                    value: FieldValue::Number(48953.58559237108),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(13948.544803850302),
+                    value: FieldValue::Number(32635.723728247387),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -78185,31 +78189,31 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(236944.74435086618),
+                    value: FieldValue::Number(401174.1502484832),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(975619.9848646914),
+                    value: FieldValue::Number(1651834.5636481293),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(1219524.9810808643),
+                    value: FieldValue::Number(2064793.2045601616),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(1829287.4716212964),
+                    value: FieldValue::Number(3097189.8068402424),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(1219524.9810808643),
+                    value: FieldValue::Number(2064793.2045601616),
                 },
                 RecordField {
                     name: "installation_man_hours",
-                    value: FieldValue::Number(36086.44083680164),
+                    value: FieldValue::Number(3799.6469515492136),
                 },
                 RecordField {
                     name: "weight",
-                    value: FieldValue::Number(601440.6806133607),
+                    value: FieldValue::Number(63327.44919248689),
                 },
                 RecordField {
                     name: "power",
@@ -78227,23 +78231,23 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(1056.0),
+                    value: FieldValue::Number(5795.628584189277),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(4348.08),
+                    value: FieldValue::Number(23863.500695399347),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(5435.1),
+                    value: FieldValue::Number(29829.375869249183),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(8152.650000000001),
+                    value: FieldValue::Number(44744.063803873774),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(5435.1),
+                    value: FieldValue::Number(29829.375869249183),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -78269,23 +78273,23 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "purchased_equipment_cost",
-                    value: FieldValue::Number(52972.234870373686),
+                    value: FieldValue::Number(51080.36933928892),
                 },
                 RecordField {
                     name: "bare_module_cost",
-                    value: FieldValue::Number(218113.17707876363),
+                    value: FieldValue::Number(210323.4207545221),
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(272641.47134845454),
+                    value: FieldValue::Number(262904.27594315266),
                 },
                 RecordField {
                     name: "grass_roots_cost",
-                    value: FieldValue::Number(408962.20702268183),
+                    value: FieldValue::Number(394356.413914729),
                 },
                 RecordField {
                     name: "total_cost",
-                    value: FieldValue::Number(272641.47134845454),
+                    value: FieldValue::Number(262904.27594315266),
                 },
                 RecordField {
                     name: "installation_man_hours",
@@ -78367,23 +78371,23 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(2710.0997797401924),
+                        value: FieldValue::Number(3793.97541313501),
                     },
                     RecordField {
                         name: "bare_module_cost",
-                        value: FieldValue::Number(11158.835843080242),
+                        value: FieldValue::Number(26108.578982597908),
                     },
                     RecordField {
                         name: "total_module_cost",
-                        value: FieldValue::Number(13948.544803850302),
+                        value: FieldValue::Number(32635.723728247387),
                     },
                     RecordField {
                         name: "grass_roots_cost",
-                        value: FieldValue::Number(20922.817205775453),
+                        value: FieldValue::Number(48953.58559237108),
                     },
                     RecordField {
                         name: "total_cost",
-                        value: FieldValue::Number(13948.544803850302),
+                        value: FieldValue::Number(32635.723728247387),
                     },
                     RecordField {
                         name: "installation_man_hours",
@@ -78395,7 +78399,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "located_purchased_equipment_cost",
-                        value: FieldValue::Number(2710.0997797401924),
+                        value: FieldValue::Number(3793.97541313501),
                     },
                     RecordField {
                         name: "location_factor",
@@ -78417,35 +78421,35 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(236944.74435086618),
+                        value: FieldValue::Number(401174.1502484832),
                     },
                     RecordField {
                         name: "bare_module_cost",
-                        value: FieldValue::Number(975619.9848646914),
+                        value: FieldValue::Number(1651834.5636481293),
                     },
                     RecordField {
                         name: "total_module_cost",
-                        value: FieldValue::Number(1219524.9810808643),
+                        value: FieldValue::Number(2064793.2045601616),
                     },
                     RecordField {
                         name: "grass_roots_cost",
-                        value: FieldValue::Number(1829287.4716212964),
+                        value: FieldValue::Number(3097189.8068402424),
                     },
                     RecordField {
                         name: "total_cost",
-                        value: FieldValue::Number(1219524.9810808643),
+                        value: FieldValue::Number(2064793.2045601616),
                     },
                     RecordField {
                         name: "installation_man_hours",
-                        value: FieldValue::Number(36086.44083680164),
+                        value: FieldValue::Number(3799.6469515492136),
                     },
                     RecordField {
                         name: "weight",
-                        value: FieldValue::Number(601440.6806133607),
+                        value: FieldValue::Number(63327.44919248689),
                     },
                     RecordField {
                         name: "located_purchased_equipment_cost",
-                        value: FieldValue::Number(236944.74435086618),
+                        value: FieldValue::Number(401174.1502484832),
                     },
                     RecordField {
                         name: "location_factor",
@@ -78467,23 +78471,23 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(1056.0),
+                        value: FieldValue::Number(5795.628584189277),
                     },
                     RecordField {
                         name: "bare_module_cost",
-                        value: FieldValue::Number(4348.08),
+                        value: FieldValue::Number(23863.500695399347),
                     },
                     RecordField {
                         name: "total_module_cost",
-                        value: FieldValue::Number(5435.1),
+                        value: FieldValue::Number(29829.375869249183),
                     },
                     RecordField {
                         name: "grass_roots_cost",
-                        value: FieldValue::Number(8152.650000000001),
+                        value: FieldValue::Number(44744.063803873774),
                     },
                     RecordField {
                         name: "total_cost",
-                        value: FieldValue::Number(5435.1),
+                        value: FieldValue::Number(29829.375869249183),
                     },
                     RecordField {
                         name: "installation_man_hours",
@@ -78495,7 +78499,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "located_purchased_equipment_cost",
-                        value: FieldValue::Number(1056.0),
+                        value: FieldValue::Number(5795.628584189277),
                     },
                     RecordField {
                         name: "location_factor",
@@ -78517,23 +78521,23 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "purchased_equipment_cost",
-                        value: FieldValue::Number(52972.234870373686),
+                        value: FieldValue::Number(51080.36933928892),
                     },
                     RecordField {
                         name: "bare_module_cost",
-                        value: FieldValue::Number(218113.17707876363),
+                        value: FieldValue::Number(210323.4207545221),
                     },
                     RecordField {
                         name: "total_module_cost",
-                        value: FieldValue::Number(272641.47134845454),
+                        value: FieldValue::Number(262904.27594315266),
                     },
                     RecordField {
                         name: "grass_roots_cost",
-                        value: FieldValue::Number(408962.20702268183),
+                        value: FieldValue::Number(394356.413914729),
                     },
                     RecordField {
                         name: "total_cost",
-                        value: FieldValue::Number(272641.47134845454),
+                        value: FieldValue::Number(262904.27594315266),
                     },
                     RecordField {
                         name: "installation_man_hours",
@@ -78545,7 +78549,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "located_purchased_equipment_cost",
-                        value: FieldValue::Number(52972.234870373686),
+                        value: FieldValue::Number(51080.36933928892),
                     },
                     RecordField {
                         name: "location_factor",
@@ -78574,7 +78578,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(2710.0997797401924),
+                        value: FieldValue::Number(3793.97541313501),
                     },
                 ],
                 &[
@@ -78584,7 +78588,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(236944.74435086618),
+                        value: FieldValue::Number(401174.1502484832),
                     },
                 ],
                 &[
@@ -78594,7 +78598,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(1056.0),
+                        value: FieldValue::Number(5795.628584189277),
                     },
                 ],
                 &[
@@ -78604,7 +78608,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(52972.234870373686),
+                        value: FieldValue::Number(51080.36933928892),
                     },
                 ],
             ],
@@ -78619,7 +78623,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(293683.07900098007),
+                        value: FieldValue::Number(461844.1235850964),
                     },
                 ],
                 &[
@@ -78629,7 +78633,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(1007700.0648221128),
+                        value: FieldValue::Number(1593441.7200672072),
                     },
                 ],
                 &[
@@ -78639,7 +78643,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(604620.0388932676),
+                        value: FieldValue::Number(956065.0320403243),
                     },
                 ],
                 &[
@@ -78649,7 +78653,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(403080.0259288451),
+                        value: FieldValue::Number(637376.6880268829),
                     },
                 ],
                 &[
@@ -78659,7 +78663,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(806160.0518576902),
+                        value: FieldValue::Number(1274753.3760537659),
                     },
                 ],
             ],
@@ -78674,7 +78678,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(1511550.0972331692),
+                        value: FieldValue::Number(2390162.5801008106),
                     },
                 ],
                 &[
@@ -78684,7 +78688,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(226732.51458497532),
+                        value: FieldValue::Number(358524.3870151215),
                     },
                 ],
                 &[
@@ -78694,7 +78698,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(173828.26118181448),
+                        value: FieldValue::Number(274868.69671159325),
                     },
                 ],
                 &[
@@ -78704,7 +78708,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(260742.39177272166),
+                        value: FieldValue::Number(412303.0450673898),
                     },
                 ],
                 &[
@@ -78714,7 +78718,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(2172853.2647726806),
+                        value: FieldValue::Number(3435858.7088949154),
                     },
                 ],
             ],
@@ -78759,7 +78763,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(60462.00388932677),
+                        value: FieldValue::Number(95606.50320403243),
                     },
                 ],
                 &[
@@ -78789,7 +78793,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(7255.440466719212),
+                        value: FieldValue::Number(11472.78038448389),
                     },
                 ],
                 &[
@@ -78809,7 +78813,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(552454.1021391298),
+                        value: FieldValue::Number(571783.5767622179),
                     },
                 ],
             ],
@@ -78850,7 +78854,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(2710.0997797401924),
+                        value: FieldValue::Number(3793.97541313501),
                     },
                 ],
                 &[
@@ -78864,11 +78868,11 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(601440.6806133607),
+                        value: FieldValue::Number(63327.44919248689),
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(236944.74435086618),
+                        value: FieldValue::Number(401174.1502484832),
                     },
                 ],
                 &[
@@ -78886,7 +78890,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(1056.0),
+                        value: FieldValue::Number(5795.628584189277),
                     },
                 ],
                 &[
@@ -78904,7 +78908,7 @@ static PROCESS_COST_ESTIMATE_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(52972.234870373686),
+                        value: FieldValue::Number(51080.36933928892),
                     },
                 ],
             ],
@@ -90417,19 +90421,19 @@ static SAFETY_ENVELOPE_CASES: &[TestCase] = &[
                         },
                         RecordField {
                             name: "temperature",
-                            value: FieldValue::Number(299.9999931606415),
+                            value: FieldValue::Number(276.2034655979554),
                         },
                         RecordField {
                             name: "safe_temperature",
-                            value: FieldValue::Number(289.9999931606415),
+                            value: FieldValue::Number(266.2034655979554),
                         },
                         RecordField {
                             name: "margin",
-                            value: FieldValue::Number(-29.99999316064151),
+                            value: FieldValue::Number(-6.2034655979554145),
                         },
                         RecordField {
                             name: "safe",
-                            value: FieldValue::Flag(false),
+                            value: FieldValue::Flag(true),
                         },
                     ],
                 ],
@@ -102257,7 +102261,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(14905.679819876523),
+                    value: FieldValue::Number(63949.44108501936),
                 },
                 RecordField {
                     name: "weight",
@@ -102275,11 +102279,11 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(1997444.3385886613),
+                    value: FieldValue::Number(3379049.142624886),
                 },
                 RecordField {
                     name: "weight",
-                    value: FieldValue::Number(695625.7181328537),
+                    value: FieldValue::Number(73487.97782097761),
                 },
             ],
             &[
@@ -102293,7 +102297,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(9387.9),
+                    value: FieldValue::Number(57277.1772721118),
                 },
                 RecordField {
                     name: "weight",
@@ -102311,7 +102315,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "total_module_cost",
-                    value: FieldValue::Number(272641.47134845454),
+                    value: FieldValue::Number(262904.27594315266),
                 },
                 RecordField {
                     name: "weight",
@@ -102331,7 +102335,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(3097412.17617194),
+                        value: FieldValue::Number(5080293.049848979),
                     },
                 ],
                 &[
@@ -102341,7 +102345,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(8473911.565988204),
+                        value: FieldValue::Number(914938.0211989078),
                     },
                 ],
                 &[
@@ -102351,7 +102355,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(774353.044042985),
+                        value: FieldValue::Number(1270073.2624622448),
                     },
                 ],
                 &[
@@ -102361,7 +102365,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(495585.94818751037),
+                        value: FieldValue::Number(812846.8879758368),
                     },
                 ],
                 &[
@@ -102371,7 +102375,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(185844.73057031637),
+                        value: FieldValue::Number(304817.58299093874),
                     },
                 ],
                 &[
@@ -102381,7 +102385,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(247792.97409375518),
+                        value: FieldValue::Number(406423.4439879184),
                     },
                 ],
                 &[
@@ -102391,7 +102395,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(557534.1917109492),
+                        value: FieldValue::Number(914452.7489728163),
                     },
                 ],
                 &[
@@ -102401,7 +102405,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(557534.1917109492),
+                        value: FieldValue::Number(914452.7489728163),
                     },
                 ],
                 &[
@@ -102411,7 +102415,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(2877993.7644953215),
+                        value: FieldValue::Number(2123659.5492820917),
                     },
                 ],
                 &[
@@ -102421,7 +102425,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(1726796.2586971927),
+                        value: FieldValue::Number(1274195.729569255),
                     },
                 ],
             ],
@@ -102436,7 +102440,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(18994758.84566912),
+                        value: FieldValue::Number(14016153.025261803),
                     },
                 ],
                 &[
@@ -102471,7 +102475,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(20122.667756833307),
+                        value: FieldValue::Number(86331.74546477615),
                     },
                 ],
                 &[
@@ -102481,7 +102485,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(2696549.857094693),
+                        value: FieldValue::Number(4561716.342543596),
                     },
                 ],
                 &[
@@ -102491,7 +102495,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(12673.665),
+                        value: FieldValue::Number(77324.18931735095),
                     },
                 ],
                 &[
@@ -102501,7 +102505,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(368065.98632041365),
+                        value: FieldValue::Number(354920.77252325614),
                     },
                 ],
             ],
@@ -102516,7 +102520,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(2659266.238393677),
+                        value: FieldValue::Number(1962261.4235366525),
                     },
                 ],
                 &[
@@ -102526,7 +102530,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(1139685.5307401472),
+                        value: FieldValue::Number(840969.1815157081),
                     },
                 ],
                 &[
@@ -102536,7 +102540,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(2849213.826850368),
+                        value: FieldValue::Number(2102422.9537892705),
                     },
                 ],
                 &[
@@ -102546,7 +102550,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost",
-                        value: FieldValue::Number(1899475.8845669122),
+                        value: FieldValue::Number(1401615.3025261804),
                     },
                 ],
             ],
@@ -102560,7 +102564,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                 },
                 RecordField {
                     name: "cost",
-                    value: FieldValue::Number(27542400.32622022),
+                    value: FieldValue::Number(20323421.886629615),
                 },
             ]],
         ),
@@ -102574,7 +102578,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(697441.2811512924),
+                        value: FieldValue::Number(75303.54083941627),
                     },
                 ],
                 &[
@@ -102584,7 +102588,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(627697.1530361632),
+                        value: FieldValue::Number(67773.18675547464),
                     },
                 ],
                 &[
@@ -102594,7 +102598,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(244104.44840295232),
+                        value: FieldValue::Number(26356.23929379569),
                     },
                 ],
                 &[
@@ -102604,7 +102608,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(1569242.882590408),
+                        value: FieldValue::Number(169432.9668886866),
                     },
                 ],
             ],
@@ -102673,7 +102677,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(20122.667756833307),
+                        value: FieldValue::Number(86331.74546477615),
                     },
                     RecordField {
                         name: "source",
@@ -102691,7 +102695,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "quantity",
-                        value: FieldValue::Number(695625.7181328537),
+                        value: FieldValue::Number(73487.97782097761),
                     },
                     RecordField {
                         name: "unit",
@@ -102699,7 +102703,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(695625.7181328537),
+                        value: FieldValue::Number(73487.97782097761),
                     },
                     RecordField {
                         name: "has_weight",
@@ -102707,7 +102711,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(2696549.857094693),
+                        value: FieldValue::Number(4561716.342543596),
                     },
                     RecordField {
                         name: "source",
@@ -102741,7 +102745,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(12673.665),
+                        value: FieldValue::Number(77324.18931735095),
                     },
                     RecordField {
                         name: "source",
@@ -102775,7 +102779,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(368065.98632041365),
+                        value: FieldValue::Number(354920.77252325614),
                     },
                     RecordField {
                         name: "source",
@@ -102793,7 +102797,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "quantity",
-                        value: FieldValue::Number(627697.1530361632),
+                        value: FieldValue::Number(67773.18675547464),
                     },
                     RecordField {
                         name: "unit",
@@ -102801,7 +102805,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(627697.1530361632),
+                        value: FieldValue::Number(67773.18675547464),
                     },
                     RecordField {
                         name: "has_weight",
@@ -102809,7 +102813,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(8473911.565988204),
+                        value: FieldValue::Number(914938.0211989078),
                     },
                     RecordField {
                         name: "source",
@@ -102827,7 +102831,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "quantity",
-                        value: FieldValue::Number(244104.44840295232),
+                        value: FieldValue::Number(26356.23929379569),
                     },
                     RecordField {
                         name: "unit",
@@ -102835,7 +102839,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "weight_kg",
-                        value: FieldValue::Number(244104.44840295232),
+                        value: FieldValue::Number(26356.23929379569),
                     },
                     RecordField {
                         name: "has_weight",
@@ -102843,7 +102847,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(774353.044042985),
+                        value: FieldValue::Number(1270073.2624622448),
                     },
                     RecordField {
                         name: "source",
@@ -102877,7 +102881,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(495585.94818751037),
+                        value: FieldValue::Number(812846.8879758368),
                     },
                     RecordField {
                         name: "source",
@@ -102911,7 +102915,7 @@ static TOPSIDES_FACILITY_COST_CASES: &[TestCase] = &[TestCase {
                     },
                     RecordField {
                         name: "cost_usd",
-                        value: FieldValue::Number(247792.97409375518),
+                        value: FieldValue::Number(406423.4439879184),
                     },
                     RecordField {
                         name: "source",

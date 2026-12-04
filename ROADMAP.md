@@ -194,19 +194,18 @@ process model needs.
   reached only from `VUflashSingleComp`'s fallback, which
   `ThermodynamicOperations.VUflash`'s `isPureComponentWithinInternalEnergyRange` pre-filter
   makes unreachable. The EOS-CG pure-VU chain (`VUflashPureEOSCG`,
-  `EOSCGSinglePhaseVUFlash`) moves to the reference-EOS row. **`VHflashQfunc` is left
-  unported**: the coupled loop's printed iterates are reproduced to about `1e-7`, but its
-  500-iteration endpoint (289.9919 K, 23.4863 bar) is path-sensitive and satisfies neither
-  the specified volume nor the enthalpy; `validation/neqsim/captures/vh_qfunc_trace.tsv`
-  is the class's own per-iteration trace.
+  `EOSCGSinglePhaseVUFlash`) moves to the reference-EOS row. **`VHflashQfunc` is now
+  portable**: at the pin its coupled solve closes the 330 K, 25 bar state to volume and
+  enthalpy residuals below `1e-11`; `validation/neqsim/captures/vh_qfunc_trace.tsv` is the
+  answer and its residuals.
 - **Phase envelopes.** The derivative and derivative-free saturation variants
   (`eos.bubble_pressure_der`, `eos.bubble_temperature_no_der`, `eos.dew_temperature_der`)
   and NeqSim's beta-grid envelope (`eos.pt_phase_envelope_grid`) are ported. **Not work**:
   `PTphaseEnvelope` is never constructed (`calcPTphaseEnvelope` uses
   `PTPhaseEnvelopeMichelsen`), `HPTphaseEnvelope` is a fixed 10x10 TPflash grid with a
   Swing progress bar, and `CricondenBarTemp`/`CricondenBarTemp1`/`PloadingCurve` have no
-  construction site. **Blocked upstream**: the direct criconden refinements return their
-  seed, and `HCdewPointPressureFlash` returns its seed or a negative pressure;
+  construction site. The direct criconden refinements and `HCdewPointPressureFlash` are
+  open ports: at the pin they leave their seed and answer the bracket.
   `validation/neqsim/captures/criconden_probe.tsv` and `phase_envelope_breadth.tsv` are
   the evidence.
 - **Electrolyte phase boundary.** `ElectrolytePhaseBoundaryFlash` is
@@ -419,9 +418,9 @@ reaches equilibrium through.
   named in Tier 1's flow-assurance bullet: the water-analysis screen, its Pitzer coefficients,
   the solid solution, the mass estimate, the coupled equilibrium and the two composers.
   **`CalciumSulfatePhaseBoundaryQualification` is `eos.calcium_sulfate_phase_boundary_qualification`**,
-  the class's fail-closed evidence view. **`AddIonToScaleSaturation` is unreachable at the pin**:
-  its query reads `Ksp-water`..`Ksp-water5` where `COMPSALT.csv` spells `Kspwater`..`Kspwater5`,
-  and the swallowed `SQLException` leaves a header-only table (equinor/neqsim#5353).
+  the class's fail-closed evidence view. **`AddIonToScaleSaturation` reads the Ksp-water columns
+  it names at the pin**, and the no-MEG table is populated; the MEG state is refused by the
+  reactive electrolyte-CPA balance guard.
   **All eleven `process/chemistry/scale/` classes are ported**, each with the id that carries it:
   `ElectrolyteScaleCalculator` (`eos.electrolyte_scale_calculator`),
   `BrineMixingScaleEvaluator` (`eos.brine_mixing_scale_evaluator`),

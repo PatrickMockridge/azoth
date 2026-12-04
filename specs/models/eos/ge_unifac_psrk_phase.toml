@@ -19,7 +19,7 @@ edition = "`ComponentGE.fugcoef` over the UNIFAC-PSRK gamma, with the shared GE 
 [source.neqsim]
 class = "PhaseGEUnifacPSRK"
 members = ["PhaseGEUnifacPSRK"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

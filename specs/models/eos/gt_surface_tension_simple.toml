@@ -13,7 +13,7 @@ assumptions = [
     "the outer walk has no stopping test - it takes 200 fixed steps - so the declared outer tolerance is the accuracy the answer is held to, not a test the class runs; the only convergence test is the inner Newton's.\n",
 ]
 references = [
-    "NeqSim master, `physicalproperties/interfaceproperties/surfacetension/GTSurfaceTensionSimple.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `physicalproperties/interfaceproperties/surfacetension/GTSurfaceTensionSimple.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
     "`validation/neqsim/captures/gt_simple_profile_probe.tsv` - the 200-step path, its pressures and `z`, and the last step's `dmudn` matrix.\n",
 ]
 [source]
@@ -23,7 +23,7 @@ edition = "`calcSurfaceTension`, ported: the linear density interpolation, the i
 [source.neqsim]
 class = "GTSurfaceTensionSimple"
 members = ["GTSurfaceTensionSimple.calcSurfaceTension"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "gt_simple_density_newton"

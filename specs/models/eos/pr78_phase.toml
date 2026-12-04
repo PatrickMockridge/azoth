@@ -19,7 +19,7 @@ edition = "PR78 with `attractiveTermNumber = 6`, the classic `KIJPR` matrix and 
 [source.neqsim]
 class = "SystemPrEos1978"
 members = ["SystemPrEos1978"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.components]

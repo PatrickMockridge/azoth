@@ -8,8 +8,8 @@
 // after the first `init(3)` and after a second, because the SRK class fills its
 // C caches after `super.init` and the PR class solves the untranslated cubic first.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar VolcorPhaseProbe.java
-//     java -cp .:neqsim-0e34f48.jar VolcorPhaseProbe > captures/volcor_phase_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar VolcorPhaseProbe.java
+//     java -cp .:neqsim-588eeac.jar VolcorPhaseProbe > captures/volcor_phase_probe.tsv
 //
 // NeqSim 3.30.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
 

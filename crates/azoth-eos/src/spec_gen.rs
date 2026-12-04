@@ -13438,7 +13438,7 @@ static SCALE_PREDICTION_TESTS: &[TestCase] = &[
         expected: &[
             ("log10_ksp_calcite", -8.479829875153825),
             ("log10_ksp_barite", -9.970381135949722),
-            ("log10_ksp_celestite", -6.631328603894335),
+            ("log10_ksp_celestite", -6.63719392721195),
             ("log10_ksp_anhydrite", -4.355595801363143),
             ("log10_ksp_siderite", -10.890916960581862),
         ],

@@ -19,7 +19,7 @@ edition = "`calcFt`, `calcFtFromRP` and the four helpers behind them - `calcR`, 
 [source.neqsim]
 class = "LMTDcorrectionFactor"
 members = ["LMTDcorrectionFactor.calcFt"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.hot_inlet_temperature]
@@ -82,7 +82,7 @@ min_inclusive = false
 severity = "error"
 rationale = "an absolute temperature.\n"
 [worked_example]
-source = "the capture's `class_rp_state` row at NeqSim f0c7436c, the class's own `testCalcRandP` state."
+source = "the capture's `class_rp_state` row at NeqSim 588eeac, the class's own `testCalcRandP` state."
 derivation = "Hot 150 to 90 K, cold 30 to 80 K, the class's own test state:\n\n  R = (150 - 90)/(80 - 30) = 1.2\n  P = (80 - 30)/(150 - 30) = 0.4166666666666667\n  W = sqrt(1.2**2 + 1) = 1.5620499351813308\n  (1-P)/(1-R P) = 0.5833333333333334/0.5 = 1.1666666666666667, ln = 0.15415067982725836\n  arg2 = (2 - P(R+1-W))/(2 - P(R+1+W)) = 1.7341897/0.4324772 = 4.009898, ln = 1.3888462\n  F_t = 1.56205*0.15415/((1.2-1)*1.38885) = 0.8669282341207655\n  F_t(2 passes) = 0.969546690791266\n  required shell passes = 1, because the one-pass factor already clears 0.75\n\nA temperature cross at one pass reads 0.0, but at two passes the per-shell conversion of P is undefined and the class answers 1.0; the `temperature_cross` row records that.\n"
 tolerance = 1e-9
 [worked_example.inputs]

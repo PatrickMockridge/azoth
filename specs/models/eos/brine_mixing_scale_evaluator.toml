@@ -9,7 +9,7 @@ assumptions = [
     "each blend is `eos.electrolyte_scale_calculator`'s own state; the class's Gson report is not a calculation.\n",
 ]
 references = [
-    "NeqSim master, `process/chemistry/scale/BrineMixingScaleEvaluator.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `process/chemistry/scale/BrineMixingScaleEvaluator.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
     "`validation/neqsim/captures/process_scale_probe.tsv` - the `brine_mixing` rows: the two upstream formation/seawater pairs at 11 and 21 points, and the steps floor.",
 ]
 [source]
@@ -19,7 +19,7 @@ edition = "`evaluate`, `blend`, `updateWorst` and the two loops, ported. The con
 [source.neqsim]
 class = "BrineMixingScaleEvaluator"
 members = ["BrineMixingScaleEvaluator.evaluate"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.brine_a]

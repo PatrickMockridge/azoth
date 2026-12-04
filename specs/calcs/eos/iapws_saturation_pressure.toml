@@ -17,7 +17,7 @@ edition = "The revised release's saturation equation, as NeqSim master implement
 [source.neqsim]
 class = "Iapws_if97"
 members = ["Iapws_if97.p4_T"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.T]

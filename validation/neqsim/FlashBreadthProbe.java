@@ -21,8 +21,8 @@ import neqsim.thermodynamicoperations.ThermodynamicOperations;
  * molar values beside each other so the amount basis is visible.
  *
  * <pre>
- * javac -proc:none -cp neqsim-0e34f48.jar -d . FlashBreadthProbe.java
- * java -cp .:neqsim-0e34f48.jar neqsim.thermodynamicoperations.flashops.FlashBreadthProbe
+ * javac -proc:none -cp neqsim-588eeac.jar -d . FlashBreadthProbe.java
+ * java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.flashops.FlashBreadthProbe
  * </pre>
  */
 public final class FlashBreadthProbe {

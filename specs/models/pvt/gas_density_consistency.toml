@@ -10,7 +10,7 @@ assumptions = [
     "**a composition, phase or EOS is not involved**: this is an identity check on observed numbers, so an incompatible row is a result rather than a refusal.\n",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtGasDensityConsistency.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/PvtGasDensityConsistency.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_gas_density_consistency.tsv` - the Duvernay Table 18 nine-row set with the class's printed-precision bounds, and the point, touching, gap, dilute and corner states.",
 ]
 [source]
@@ -20,7 +20,7 @@ edition = "The outward-rounded interval propagation of the gas-density identity,
 [source.neqsim]
 class = "PvtGasDensityConsistency"
 members = ["PvtGasDensityConsistency"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.observations]

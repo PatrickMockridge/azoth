@@ -1,7 +1,7 @@
 // The COMPSALT gypsum/anhydrite phase-boundary qualification.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar CalciumSulfateProbe.java
-//     java -cp .:neqsim-b40bb11.jar CalciumSulfateProbe > captures/calcium_sulfate_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar CalciumSulfateProbe.java
+//     java -cp .:neqsim-588eeac.jar CalciumSulfateProbe > captures/calcium_sulfate_probe.tsv
 //
 // The class reads only the system's temperature and pressure; the Ksp path is
 // `CalcSaltSatauration` over the COMPSALT rows. The atmospheric answer is REJECTED on the

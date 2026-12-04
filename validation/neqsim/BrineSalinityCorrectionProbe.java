@@ -1,7 +1,7 @@
 // The Batzle-Wang brine/fresh ratios `BrineSalinityCorrection` exposes.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar BrineSalinityCorrectionProbe.java
-//     java -cp .:neqsim-b40bb11.jar BrineSalinityCorrectionProbe > captures/brine_salinity_correction_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar BrineSalinityCorrectionProbe.java
+//     java -cp .:neqsim-588eeac.jar BrineSalinityCorrectionProbe > captures/brine_salinity_correction_probe.tsv
 //
 // `densityRatio` and its two finite-difference derivatives take T [K], P [bara] and the
 // NaCl mass fraction [kg/kg solution]. `viscosityRatio` takes T [K] and the fraction.

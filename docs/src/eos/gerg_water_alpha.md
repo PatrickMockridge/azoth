@@ -74,7 +74,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `alpha_T_300` row at NeqSim b40bb113.
+Source: the capture's `alpha_T_300` row at NeqSim 588eeac.
 
 | Input | Value |
 |---|---|
@@ -124,7 +124,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master `thermo/component/attractiveeosterm/AttractiveTermGERG.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master `thermo/component/attractiveeosterm/AttractiveTermGERG.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - Mathias, P. M.; Copeman, T. W. (1983). "Extension of the Peng-Robinson equation of state to complex mixtures: evaluation of the various forms of the local composition concept." Fluid Phase Equilib. 13, 91-108. DOI 10.1016/0378-3812(83)80084-3. The three-parameter alpha form.
 - `validation/neqsim/captures/gerg_water_alpha_probe.tsv` - the component's parameters and alpha at six temperatures either side of the switch.
 

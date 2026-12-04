@@ -159,8 +159,8 @@ fn the_wax_state_is_limited_by_mdmt() {
         270.1856994628906,
         "wax",
     );
-    assert!(!query(&result, EnvelopeKind::Mdmt).safe);
-    assert_eq!(result.all_safe, Some(false));
+    assert!(query(&result, EnvelopeKind::Mdmt).safe);
+    assert_eq!(result.all_safe, Some(true));
     assert_eq!(result.most_limiting_envelope.as_deref(), Some("MDMT"));
     assert!(
         point(&result, EnvelopeKind::Hydrate, 0)

@@ -3,10 +3,10 @@ schema_version = 2
 id = "neqsim"
 project = "NeqSim"
 url = "https://github.com/equinor/neqsim"
-version = "3.29.0"
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+version = "3.30.0"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 licence = "Apache-2.0"
-retrieved = 2026-11-24
+retrieved = 2026-12-04
 notice = "NOTICE"
 [[upstreams.files]]
 id = "neqsim/COMP.csv"
@@ -2830,8 +2830,8 @@ id = "neqsim/COMPSALT.csv"
 compiled_to = "data/components/COMPSALT.csv"
 upstream_path = "src/main/resources/data/COMPSALT.csv"
 vendored_source = "databank/sources/neqsim/COMPSALT.csv"
-source_rows = 22
-compiled_rows = 22
+source_rows = 24
+compiled_rows = 24
 [[upstreams.files.columns]]
 name = "ID"
 disposition = "vendored"

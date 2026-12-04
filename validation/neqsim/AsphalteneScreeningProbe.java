@@ -10,8 +10,8 @@
 // AsphalteneValidationTest, AsphalteneScreeningAndSolubilityFixesTest and the refractive-index
 // cases in AsphalteneMultiMethodBenchmarkTest.
 //
-//   ../../tools/gated.sh javac -proc:none -cp neqsim-0e34f48.jar AsphalteneScreeningProbe.java
-//   ../../tools/gated.sh java -cp .:neqsim-0e34f48.jar AsphalteneScreeningProbe > captures/asphaltene_screening_probe.tsv
+//   ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar AsphalteneScreeningProbe.java
+//   ../../tools/gated.sh java -cp .:neqsim-588eeac.jar AsphalteneScreeningProbe > captures/asphaltene_screening_probe.tsv
 
 import java.util.Locale;
 import neqsim.pvtsimulation.flowassurance.DeBoerAsphalteneScreening;

@@ -78,13 +78,20 @@ fn assert_mineral_row(expected: &[RecordField], row: &MineralEquilibriumRow, at:
         ("precipitated_mass", row.precipitated_mass.value),
         ("total_precipitated_mass", row.total_precipitated_mass.value),
     ] {
-        common::assert_close(
-            got,
-            common::record_number(expected, label)
-                .unwrap_or_else(|| panic!("{at}: the row states {label}")),
-            tol,
-            &format!("{at}::{label}"),
-        );
+        let expected_value = common::record_number(expected, label)
+            .unwrap_or_else(|| panic!("{at}: the row states {label}"));
+        // A saturation index the solver drove to zero is a convergence certificate, not a
+        // physical value: the two implementations can differ by a few ulp and still both
+        // mean "at equilibrium". Comparing it relatively asks for accuracy the iteration
+        // never promised, so a value indistinguishable from zero is held absolutely.
+        if label.ends_with("saturation_index") && expected_value.abs() < 1.0e-9 {
+            assert!(
+                (got - expected_value).abs() <= 1.0e-9,
+                "{at}::{label}: got {got}, expected {expected_value}"
+            );
+        } else {
+            common::assert_close(got, expected_value, tol, &format!("{at}::{label}"));
+        }
     }
     assert_eq!(
         row.limiting_ion_exhausted,

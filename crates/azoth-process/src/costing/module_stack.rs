@@ -26,6 +26,44 @@ pub fn bare_module(purchased_cost: f64, pressure_factor: f64, material_factor: f
     purchased_cost * (BARE_MODULE_B1 + BARE_MODULE_B2 * pressure_factor * material_factor)
 }
 
+/// A vessel's Turton pressure factor from design pressure and diameter.
+#[must_use]
+pub fn vessel_pressure_factor(design_pressure_barg: f64, diameter_m: f64) -> f64 {
+    if diameter_m <= 0.0 || design_pressure_barg.is_nan() {
+        return 1.0;
+    }
+    if design_pressure_barg < -0.5 {
+        return 1.25;
+    }
+    let p = design_pressure_barg + 1.0;
+    ((p * diameter_m / (2.0 * (850.0 - 0.6 * p)) + 0.00315) / 0.0063).max(1.0)
+}
+
+/// A vessel's pressure factor from its code wall thickness, over Turton's 6.3 mm base.
+#[must_use]
+pub fn vessel_pressure_factor_from_wall(wall_thickness_m: f64) -> f64 {
+    if wall_thickness_m <= 0.0 || wall_thickness_m.is_nan() {
+        return 1.0;
+    }
+    (wall_thickness_m / 0.0063).max(1.0)
+}
+
+/// The vessel bare-module cost, with Turton's vessel B1/B2 constants.
+#[must_use]
+pub fn vessel_bare_module(
+    purchased_cost: f64,
+    pressure_factor: f64,
+    material_factor: f64,
+    horizontal: bool,
+) -> f64 {
+    let (b1, b2) = if horizontal {
+        (1.49, 1.52)
+    } else {
+        (2.25, 1.82)
+    };
+    purchased_cost * (b1 + b2 * pressure_factor * material_factor)
+}
+
 /// The total module cost, `BMC * (1 + contingency + engineering)`.
 #[must_use]
 pub fn total_module(bare_module_cost: f64, contingency: f64, engineering: f64) -> f64 {

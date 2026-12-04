@@ -12,7 +12,7 @@ assumptions = [
 ]
 references = [
     "Fetkovich, M. J. (1971). \"A Simplified Approach to Water Influx Calculations - Finite Aquifer Systems.\" Journal of Petroleum Technology 23(7), 814-828. DOI 10.2118/2603-PA.",
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/reservoirproperties/materialbalance/FetkovichAquifer.java` at commit b40bb113 is the port source.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/reservoirproperties/materialbalance/FetkovichAquifer.java` at commit 588eeac is the port source.",
     "`validation/neqsim/captures/pvt_fetkovich_aquifer.tsv` - the constant-pressure identity, the linear ramps, the small-exposure boundary, the infinite-capacity and zero-productivity limits, the recharge replay and the inventory refusals.",
 ]
 [source]
@@ -22,7 +22,7 @@ edition = "The exact prescribed-pressure march, the within-interval extrema, the
 [source.neqsim]
 class = "FetkovichAquifer"
 members = ["FetkovichAquifer"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "fetkovich_exact_ramp_march"

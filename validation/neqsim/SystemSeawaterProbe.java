@@ -1,7 +1,7 @@
 // The `SystemSeawater` utility fluid: IF97 water plus the IAPWS-08 saline Gibbs energy.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar SystemSeawaterProbe.java
-//     java -cp .:neqsim-b40bb11.jar SystemSeawaterProbe > captures/system_seawater_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar SystemSeawaterProbe.java
+//     java -cp .:neqsim-588eeac.jar SystemSeawaterProbe > captures/system_seawater_probe.tsv
 //
 // The nine-state grid is NeqSim's own independent-implementation check (iapws 1.5.5
 // SeaWater, IF97=True); it is the port's density/enthalpy/cp oracle. The probe also prints

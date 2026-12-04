@@ -5,9 +5,9 @@
 // inventory the Rust test compares - item tag and type, nozzle sub-tags, and the internal
 // edges between tagged items - from the document it wrote, not from the objects it built.
 //
-//     javac -proc:none -cp neqsim-f0c7436.jar Dexpi20PlantProbe.java
-//     java -cp .:neqsim-f0c7436.jar Dexpi20PlantProbe > captures/dexpi_plant_simple.tsv
-//     java -cp .:neqsim-f0c7436.jar Dexpi20PlantProbe --xml ../dexpi/neqsim/plant_simple.dexpi.xml
+//     javac -proc:none -cp neqsim-588eeac.jar Dexpi20PlantProbe.java
+//     java -cp .:neqsim-588eeac.jar Dexpi20PlantProbe > captures/dexpi_plant_simple.tsv
+//     java -cp .:neqsim-588eeac.jar Dexpi20PlantProbe --xml ../dexpi/neqsim/plant_simple.dexpi.xml
 //
 // NeqSim's writer draws boundary segments only when `Dexpi20PlantExportOptions` asks for
 // off-page connectors; the default run does not, so the reference has the internal edges and

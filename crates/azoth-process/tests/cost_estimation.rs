@@ -82,7 +82,7 @@ fn factor_boundaries_match_the_capture() {
     assert!(close(rows[4].cost_in_usd, 1_000_000.0));
     assert!(close(rows[5].installation_man_hours, 1_800_000.0));
     for row in rows {
-        assert!(close(row.current_cepci, 840.0));
+        assert!(close(row.current_cepci, 810.0));
         assert!(close(row.reference_cepci, 607.5));
         assert!(close(row.installation_factor, 3.0));
     }
@@ -113,12 +113,12 @@ fn correlations_match_the_capture() {
 
     let result = run(vec![vessel, exchanger, compressor, piping, valve]);
     let rows = &result.queries;
-    assert!(close(rows[0].purchased_equipment_cost, 92200.44216287117));
-    assert!(close(rows[1].purchased_equipment_cost, 26442.288629302795));
-    assert!(close(rows[2].purchased_equipment_cost, 519033.7321337709));
-    assert!(close(rows[3].purchased_equipment_cost, 320066.6597236687));
+    assert!(close(rows[0].purchased_equipment_cost, 136048.7362879178));
+    assert!(close(rows[1].purchased_equipment_cost, 39017.59978788585));
+    assert!(close(rows[2].purchased_equipment_cost, 765873.5868409659));
+    assert!(close(rows[3].purchased_equipment_cost, 308635.7075906805));
     assert!(close(rows[3].material_factor, 2.1));
-    assert!(close(rows[4].purchased_equipment_cost, 114220.09043285412));
+    assert!(close(rows[4].purchased_equipment_cost, 110140.80148882362));
 }
 
 #[test]
@@ -163,7 +163,7 @@ fn the_vessel_bom_matches_the_capture() {
     let rows = &result.bom;
     assert_eq!(rows.len(), 4);
     assert_eq!(rows[0].item, "Vessel Shell");
-    assert!(close(rows[0].cost_usd, 535037.5394461319));
+    assert!(close(rows[0].cost_usd, 789488.4167654893));
     assert!(rows[0].has_weight);
     assert!(!rows[0].has_quantity);
     assert!(close(rows[1].cost_usd, 1600.0));

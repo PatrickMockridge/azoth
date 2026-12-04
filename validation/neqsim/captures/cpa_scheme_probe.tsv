@@ -7,7 +7,7 @@
 # water alone (4C) at 300 K, 100 bara
    water          scheme=4C  sites=4
    phase sites              = 4
-   hcpa  the association    = 3.69488732211839
+   hcpa  the association    = 3.69488732211838
    (hcpa = 0 means every association term was computed over nothing)
 
 # H2S alone (2A, eps = 5000 J/mol) at 300 K, 100 bara
@@ -20,7 +20,7 @@
    H2S            scheme=2A  sites=2
    water          scheme=4C  sites=4
    phase sites              = 6
-   hcpa  the association    = 1.90280580289391
+   hcpa  the association    = 1.90280580289382
    (hcpa = 0 means every association term was computed over nothing)
 
 # asphaltene alone (1A with one site, eps = 3500 J/mol) at 300 K, 100 bara

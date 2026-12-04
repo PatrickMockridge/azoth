@@ -2,8 +2,8 @@ import neqsim.thermo.util.empiric.BukacekWaterInGas;
 
 // `BukacekWaterInGas`, forward and inverse.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar BukacekProbe.java
-//     java -cp .:neqsim-b40bb11.jar BukacekProbe
+//     javac -proc:none -cp neqsim-588eeac.jar BukacekProbe.java
+//     java -cp .:neqsim-588eeac.jar BukacekProbe
 //
 // `getWaterInGas` reads pressure in bar (its `PCwater` is 220.64) and returns a mole
 // fraction. `waterDewPointTemperature` is the class's own fixed-step inverse: 273.15 K

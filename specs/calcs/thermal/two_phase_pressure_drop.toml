@@ -19,7 +19,7 @@ edition = "`calcFriedelGradient`, `calcFriedelPressureDrop`, `calcFriedelAverage
 [source.neqsim]
 class = "TwoPhasePressureDrop"
 members = ["TwoPhasePressureDrop.calcFriedelGradient"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.mass_flux]
@@ -125,7 +125,7 @@ min = 0
 severity = "error"
 rationale = "zero selects the class's `1e6` Weber sentinel; a negative surface tension is refused.\n"
 [worked_example]
-source = "the capture's `composed_test_fluid` row at NeqSim f0c7436c, the class's own R134a-like test fluid."
+source = "the capture's `composed_test_fluid` row at NeqSim 588eeac, the class's own R134a-like test fluid."
 derivation = "G = 300 kg/(m2 s), x = 0.5, D = 0.01905 m, L = 5 m, rho_l = 1147, rho_v = 50.1, mu_l = 1.65e-4, mu_v = 1.25e-5, sigma = 0.006, quality 0.1 to 0.9, 20 intervals.\n\n  Re_lo = 300*0.01905/1.65e-4 = 34636.36;  f_lo = 0.079*Re_lo**-0.25 = 0.005790872708824305\n  dPdz_lo = 4 f_lo G**2/(2 rho_l D) = 47.7043657235868\n  Re_vo = 457200;  f_vo = 0.003038089305047381\n  E = 3.2527710345419627;  F = 0.49861562567603473;  H = 10.011322746507915\n  rho_h = 96.00651574638711;  Fr = 52.24889436272037;  We = 2976.36048739487\n  FrWe = 1.5808565510452752;  phi_lo**2 = 13.483578076340299\n  friedel gradient = 643.2255398162746;  drop = 3216.127699081373;  average = 3170.093601996102\n  MSH A = 47.7043657235868, B = 572.9811504639314;  gradient = 526.3980843101883\n  alpha = 0.9581488597443824;  rho_tp = 96.006515746387;  gravity = 941.8239194720564\n  M_in(0.1) = 0.0027806636073972367, M_out(0.9) = 0.018051255814439126;  acceleration = 1374.35329863377\n"
 tolerance = 1e-9
 [worked_example.inputs]

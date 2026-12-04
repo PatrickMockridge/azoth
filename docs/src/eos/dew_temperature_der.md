@@ -8,7 +8,7 @@
 
 **NeqSim master `DewPointTemperatureFlashDer`**
 
-`thermodynamicoperations/flashops/saturationops/DewPointTemperatureFlashDer.java` at 0e34f48: run()'s `xtotal = sum z/K`, `dfdT -= (z/K)(getdfugdt(liq) - getdfugdt(vap))`, the first five relaxation passes, the `i/(10+i)` Newton damping and the three-iteration minimum.
+`thermodynamicoperations/flashops/saturationops/DewPointTemperatureFlashDer.java` at 588eeac: run()'s `xtotal = sum z/K`, `dfdT -= (z/K)(getdfugdt(liq) - getdfugdt(vap))`, the first five relaxation passes, the `i/(10+i)` Newton damping and the three-iteration minimum.
 
 
 ## Algorithm

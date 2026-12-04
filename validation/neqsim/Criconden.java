@@ -1,7 +1,7 @@
 // NeqSim's cricondenbar and cricondentherm, scanned and refined, at 0e34f48.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar Criconden.java
-//     java -cp .:neqsim-0e34f48.jar Criconden
+//     javac -proc:none -cp neqsim-588eeac.jar Criconden.java
+//     java -cp .:neqsim-588eeac.jar Criconden
 //
 // Both quantities come two ways, and the driver prints both because they are not the same
 // number:

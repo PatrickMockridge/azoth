@@ -25,7 +25,7 @@ edition = "Its `run`: the single-aqueous reference, the two normalised tangent-p
 [source.neqsim]
 class = "CO2BrinePhaseEquilibrium"
 members = ["CO2BrinePhaseEquilibrium.verify"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "normalized_tangent_plane_with_ion_confined_split"

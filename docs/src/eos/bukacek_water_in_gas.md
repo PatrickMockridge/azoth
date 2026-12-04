@@ -74,7 +74,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `water_in_gas_T_288.15_P_1` row at NeqSim b40bb113.
+Source: the capture's `water_in_gas_T_288.15_P_1` row at NeqSim 588eeac.
 
 | Input | Value |
 |---|---|
@@ -121,7 +121,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master `thermo/util/empiric/BukacekWaterInGas.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master `thermo/util/empiric/BukacekWaterInGas.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
 - `validation/neqsim/captures/bukacek_probe.tsv` - `getWaterInGas` at four states and the class's inverse at three.
 
 

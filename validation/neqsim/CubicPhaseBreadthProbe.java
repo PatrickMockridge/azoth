@@ -11,8 +11,8 @@
 // BWRS liquid states are recorded to show the root the two gas-root-only port ids do not
 // claim.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar CubicPhaseBreadthProbe.java
-//     java -cp .:neqsim-b40bb11.jar CubicPhaseBreadthProbe \
+//     javac -proc:none -cp neqsim-588eeac.jar CubicPhaseBreadthProbe.java
+//     java -cp .:neqsim-588eeac.jar CubicPhaseBreadthProbe \
 //       > captures/cubic_phase_breadth_probe.tsv
 //
 // NeqSim's `PhaseInterface.getMolarVolume()` is in internal units (1e5 x m3/mol); both the

@@ -1,7 +1,7 @@
 // What the two SRK Twu-Coon systems compute, before either is ported.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar TwuCoonProbe.java
-//     java -cp .:neqsim-b40bb11.jar TwuCoonProbe > captures/twu_coon_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar TwuCoonProbe.java
+//     java -cp .:neqsim-588eeac.jar TwuCoonProbe > captures/twu_coon_probe.tsv
 //
 // The register's `capture` pointer for `tier1.cubic_eos_breadth_system` is
 // `FreezingProbe`, which does not touch either class, and upstream has no test for

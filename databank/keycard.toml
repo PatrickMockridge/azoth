@@ -471,23 +471,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1,2,4,5-tetramethylbenzene".dielectric_1]
-value = -19.2905
+value = 2.6834
 unit = "dimensionless"
 
 [components."1,2,4,5-tetramethylbenzene".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1,2,4,5-tetramethylbenzene".dielectric_3]
-value = -0.019678
+value = -0.0010327
 unit = "1/K"
 
 [components."1,2,4,5-tetramethylbenzene".dielectric_4]
-value = 0.000132
+value = -7.3533e-07
 unit = "1/K**2"
 
 [components."1,2,4,5-tetramethylbenzene".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1,2,4-trimethylbenzene".Tc]
@@ -531,23 +531,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1,2,4-trimethylbenzene".dielectric_1]
-value = -19.2905
+value = 3.1517
 unit = "dimensionless"
 
 [components."1,2,4-trimethylbenzene".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1,2,4-trimethylbenzene".dielectric_3]
-value = -0.019678
+value = -0.0030634
 unit = "1/K"
 
 [components."1,2,4-trimethylbenzene".dielectric_4]
-value = 0.000132
+value = 1.4286e-06
 unit = "1/K**2"
 
 [components."1,2,4-trimethylbenzene".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1,2,4-trimethylcyclopentane".Tc]
@@ -591,23 +591,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1,2,4-trimethylcyclopentane".dielectric_1]
-value = -19.2905
+value = 1.989792
 unit = "dimensionless"
 
 [components."1,2,4-trimethylcyclopentane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1,2,4-trimethylcyclopentane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."1,2,4-trimethylcyclopentane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."1,2,4-trimethylcyclopentane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1,2-diethylbenzene".Tc]
@@ -651,23 +651,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1,2-diethylbenzene".dielectric_1]
-value = -19.2905
+value = 2.594
 unit = "dimensionless"
 
 [components."1,2-diethylbenzene".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1,2-diethylbenzene".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."1,2-diethylbenzene".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."1,2-diethylbenzene".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1,3,5-triethylbenzene".Tc]
@@ -711,23 +711,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1,3,5-triethylbenzene".dielectric_1]
-value = -19.2905
+value = 2.256
 unit = "dimensionless"
 
 [components."1,3,5-triethylbenzene".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1,3,5-triethylbenzene".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."1,3,5-triethylbenzene".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."1,3,5-triethylbenzene".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1,3-diethylcyclopentane".Tc]
@@ -831,23 +831,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1,4-diethylbenzene".dielectric_1]
-value = -19.2905
+value = 2.259
 unit = "dimensionless"
 
 [components."1,4-diethylbenzene".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1,4-diethylbenzene".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."1,4-diethylbenzene".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."1,4-diethylbenzene".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1,5-dimethylcyclopentene".Tc]
@@ -923,23 +923,23 @@ value = 0.192
 unit = "dimensionless"
 
 [components.1-butene.cp_a]
-value = 37.978352
+value = 29.517237762
 unit = "J/(mol*K)"
 
 [components.1-butene.cp_b]
-value = -0.07461815
+value = 0.11458151874
 unit = "J/(mol*K**2)"
 
 [components.1-butene.cp_c]
-value = 0.000301881
+value = 0.00040631873331
 unit = "J/(mol*K**3)"
 
 [components.1-butene.cp_d]
-value = -2.83e-07
+value = -6.0036545839e-07
 unit = "J/(mol*K**4)"
 
 [components.1-butene.cp_e]
-value = 9.070574e-11
+value = 2.4679029432e-10
 unit = "J/(mol*K**5)"
 
 [components.1-butene.ionic_charge]
@@ -1251,23 +1251,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.1-heptene.dielectric_1]
-value = -19.2905
+value = 2.1755
 unit = "dimensionless"
 
 [components.1-heptene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.1-heptene.dielectric_3]
-value = -0.019678
+value = 0.0013896
 unit = "1/K"
 
 [components.1-heptene.dielectric_4]
-value = 0.000132
+value = -5.7049e-06
 unit = "1/K**2"
 
 [components.1-heptene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.1-hexene.Tc]
@@ -1311,23 +1311,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.1-hexene.dielectric_1]
-value = -19.2905
+value = 3.1476
 unit = "dimensionless"
 
 [components.1-hexene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.1-hexene.dielectric_3]
-value = -0.019678
+value = -0.0050003
 unit = "1/K"
 
 [components.1-hexene.dielectric_4]
-value = 0.000132
+value = 4.6673e-06
 unit = "1/K**2"
 
 [components.1-hexene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.1-methyl-1-ethylcyclohexane.Tc]
@@ -1491,23 +1491,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.1-methyl-2-propylcyclopentane.dielectric_1]
-value = -19.2905
+value = 2.057216
 unit = "dimensionless"
 
 [components.1-methyl-2-propylcyclopentane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.1-methyl-2-propylcyclopentane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.1-methyl-2-propylcyclopentane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.1-methyl-2-propylcyclopentane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.1-methylcyclohexene.Tc]
@@ -1671,23 +1671,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.1-methylnaphthalene.dielectric_1]
-value = -19.2905
+value = 4.5126
 unit = "dimensionless"
 
 [components.1-methylnaphthalene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.1-methylnaphthalene.dielectric_3]
-value = -0.019678
+value = -0.007648
 unit = "1/K"
 
 [components.1-methylnaphthalene.dielectric_4]
-value = 0.000132
+value = 7.5e-06
 unit = "1/K**2"
 
 [components.1-methylnaphthalene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.1-pentene.Tc]
@@ -1731,23 +1731,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.1-pentene.dielectric_1]
-value = -19.2905
+value = -1.1438
 unit = "dimensionless"
 
 [components.1-pentene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.1-pentene.dielectric_3]
-value = -0.019678
+value = 0.02542
 unit = "1/K"
 
 [components.1-pentene.dielectric_4]
-value = 0.000132
+value = -5e-05
 unit = "1/K**2"
 
 [components.1-pentene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.1-propanol.Tc]
@@ -1763,23 +1763,23 @@ value = 0.6218
 unit = "dimensionless"
 
 [components.1-propanol.cp_a]
-value = 36.548344
+value = 31.823243309
 unit = "J/(mol*K)"
 
 [components.1-propanol.cp_b]
-value = 0.005221192
+value = 0.10736177657
 unit = "J/(mol*K**2)"
 
 [components.1-propanol.cp_c]
-value = 0.000461094
+value = 0.00040275261736
 unit = "J/(mol*K**3)"
 
 [components.1-propanol.cp_d]
-value = -5.83e-07
+value = -5.8793611429e-07
 unit = "J/(mol*K**4)"
 
 [components.1-propanol.cp_e]
-value = 2.232309e-10
+value = 2.3994888243e-10
 unit = "J/(mol*K**5)"
 
 [components.1-propanol.ionic_charge]
@@ -1791,23 +1791,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.1-propanol.dielectric_1]
-value = -19.2905
+value = 98.045
 unit = "dimensionless"
 
 [components.1-propanol.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.1-propanol.dielectric_3]
-value = -0.019678
+value = -0.3686
 unit = "1/K"
 
 [components.1-propanol.dielectric_4]
-value = 0.013189
+value = 0.00036422
 unit = "1/K**2"
 
 [components.1-propanol.dielectric_5]
-value = 0.031144
+value = 0.0
 unit = "1/K**3"
 
 [components."1.1.3-tm-cy-c6".Tc]
@@ -1851,23 +1851,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1.1.3-tm-cy-c6".dielectric_1]
-value = -19.2905
+value = 2.04347
 unit = "dimensionless"
 
 [components."1.1.3-tm-cy-c6".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1.1.3-tm-cy-c6".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."1.1.3-tm-cy-c6".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."1.1.3-tm-cy-c6".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1.2-dm-cyc5".Tc]
@@ -1971,23 +1971,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."1.2.3-tm-benzene".dielectric_1]
-value = -19.2905
+value = 7.6006
 unit = "dimensionless"
 
 [components."1.2.3-tm-benzene".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."1.2.3-tm-benzene".dielectric_3]
-value = -0.019678
+value = -0.029118
 unit = "1/K"
 
 [components."1.2.3-tm-benzene".dielectric_4]
-value = 0.000132
+value = 4.1786e-05
 unit = "1/K**2"
 
 [components."1.2.3-tm-benzene".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."1.2.3-tmcyc6".Tc]
@@ -2063,19 +2063,19 @@ value = 0.2619
 unit = "dimensionless"
 
 [components."1.2.4-tmcyc6".cp_a]
-value = 32.239
+value = -59.02
 unit = "J/(mol*K)"
 
 [components."1.2.4-tmcyc6".cp_b]
-value = 0.00191
+value = 0.92796
 unit = "J/(mol*K**2)"
 
 [components."1.2.4-tmcyc6".cp_c]
-value = 1.06e-05
+value = -0.000436
 unit = "J/(mol*K**3)"
 
 [components."1.2.4-tmcyc6".cp_d]
-value = -3e-09
+value = 4.91e-08
 unit = "J/(mol*K**4)"
 
 [components."1.2.4-tmcyc6".cp_e]
@@ -2271,23 +2271,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.11-dm-cy-c5.dielectric_1]
-value = -19.2905
+value = 1.998265
 unit = "dimensionless"
 
 [components.11-dm-cy-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.11-dm-cy-c5.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.11-dm-cy-c5.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.11-dm-cy-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.113-tm-cy-c5.Tc]
@@ -2331,23 +2331,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.113-tm-cy-c5.dielectric_1]
-value = -19.2905
+value = 1.991485
 unit = "dimensionless"
 
 [components.113-tm-cy-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.113-tm-cy-c5.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.113-tm-cy-c5.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.113-tm-cy-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,2,3-trimethylhexane".Tc]
@@ -2451,23 +2451,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,2,3-trimethylpentane".dielectric_1]
-value = -19.2905
+value = 1.96
 unit = "dimensionless"
 
 [components."2,2,3-trimethylpentane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,2,3-trimethylpentane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,2,3-trimethylpentane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,2,3-trimethylpentane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,2,4-trimethylheptane".Tc]
@@ -2571,23 +2571,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,2,5-trimethylhexane".dielectric_1]
-value = -19.2905
+value = 1.95916
 unit = "dimensionless"
 
 [components."2,2,5-trimethylhexane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,2,5-trimethylhexane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,2,5-trimethylhexane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,2,5-trimethylhexane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,2,6-trimethyloctane".Tc]
@@ -2871,23 +2871,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,3,3-trimethylpentane".dielectric_1]
-value = -19.2905
+value = 1.978
 unit = "dimensionless"
 
 [components."2,3,3-trimethylpentane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,3,3-trimethylpentane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,3,3-trimethylpentane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,3,3-trimethylpentane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,3,4-trimethyl-1,4-pentadiene".Tc]
@@ -2991,23 +2991,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,3,5-trimethylhexane".dielectric_1]
-value = -19.2905
+value = 1.974306
 unit = "dimensionless"
 
 [components."2,3,5-trimethylhexane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,3,5-trimethylhexane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,3,5-trimethylhexane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,3,5-trimethylhexane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,3-dimethyl-1-hexene".Tc]
@@ -3291,23 +3291,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,3-dimethylheptane".dielectric_1]
-value = -19.2905
+value = 1.984717
 unit = "dimensionless"
 
 [components."2,3-dimethylheptane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,3-dimethylheptane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,3-dimethylheptane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,3-dimethylheptane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,3-dimethyloctane".Tc]
@@ -3471,23 +3471,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,4-dimethylheptane".dielectric_1]
-value = -19.2905
+value = 1.89
 unit = "dimensionless"
 
 [components."2,4-dimethylheptane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,4-dimethylheptane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,4-dimethylheptane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,4-dimethylheptane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,4-dimethyloctane".Tc]
@@ -3651,23 +3651,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,5-dimethylheptane".dielectric_1]
-value = -19.2905
+value = 1.89
 unit = "dimensionless"
 
 [components."2,5-dimethylheptane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,5-dimethylheptane".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2,5-dimethylheptane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,5-dimethylheptane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2,5-dimethyloctane".Tc]
@@ -3891,23 +3891,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2,7-dimethyloctane".dielectric_1]
-value = -19.2905
+value = 2.3846155
 unit = "dimensionless"
 
 [components."2,7-dimethyloctane".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2,7-dimethyloctane".dielectric_3]
-value = -0.019678
+value = -0.00137
 unit = "1/K"
 
 [components."2,7-dimethyloctane".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2,7-dimethyloctane".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.2-e-p-xylene.Tc]
@@ -4131,23 +4131,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-m-c5.dielectric_1]
-value = -19.2905
+value = 2.0745
 unit = "dimensionless"
 
 [components.2-m-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.2-m-c5.dielectric_3]
-value = -0.019678
+value = 0.00050871
 unit = "1/K"
 
 [components.2-m-c5.dielectric_4]
-value = 0.000132
+value = -3.9286e-06
 unit = "1/K**2"
 
 [components.2-m-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.2-m-c6.Tc]
@@ -4191,23 +4191,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-m-c6.dielectric_1]
-value = -19.2905
+value = 2.4759
 unit = "dimensionless"
 
 [components.2-m-c6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.2-m-c6.dielectric_3]
-value = -0.019678
+value = -0.0022535
 unit = "1/K"
 
 [components.2-m-c6.dielectric_4]
-value = 0.000132
+value = 1.25e-06
 unit = "1/K**2"
 
 [components.2-m-c6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.2-m-c7.Tc]
@@ -4251,7 +4251,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-m-c7.dielectric_1]
-value = 2.0
+value = 1.9519
 unit = "dimensionless"
 
 [components.2-m-c7.dielectric_2]
@@ -4311,23 +4311,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-m-c8.dielectric_1]
-value = -19.2905
+value = 1.967
 unit = "dimensionless"
 
 [components.2-m-c8.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.2-m-c8.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.2-m-c8.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.2-m-c8.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.2-methyl-1-butene.Tc]
@@ -4371,23 +4371,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-methyl-1-butene.dielectric_1]
-value = -19.2905
+value = 2.18
 unit = "dimensionless"
 
 [components.2-methyl-1-butene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.2-methyl-1-butene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.2-methyl-1-butene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.2-methyl-1-butene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.2-methyl-1-heptene.Tc]
@@ -4611,23 +4611,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-methyl-2-butene.dielectric_1]
-value = -19.2905
+value = 2.6064
 unit = "dimensionless"
 
 [components.2-methyl-2-butene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.2-methyl-2-butene.dielectric_3]
-value = -0.019678
+value = -0.0019578
 unit = "1/K"
 
 [components.2-methyl-2-butene.dielectric_4]
-value = 0.000132
+value = -5.3908e-07
 unit = "1/K**2"
 
 [components.2-methyl-2-butene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.2-methyl-2-hexene.Tc]
@@ -4851,23 +4851,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.2-methylnaphthalene.dielectric_1]
-value = -19.2905
+value = 2.747
 unit = "dimensionless"
 
 [components.2-methylnaphthalene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.2-methylnaphthalene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.2-methylnaphthalene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.2-methylnaphthalene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2.2-dm-c7".Tc]
@@ -4911,23 +4911,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2.2-dm-c7".dielectric_1]
-value = -19.2905
+value = 1.964483
 unit = "dimensionless"
 
 [components."2.2-dm-c7".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2.2-dm-c7".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2.2-dm-c7".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2.2-dm-c7".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."2.3-dm-c6".Tc]
@@ -5031,23 +5031,23 @@ value = 1.0
 unit = "angstrom"
 
 [components."2.6-dm-c7".dielectric_1]
-value = -19.2905
+value = 1.987
 unit = "dimensionless"
 
 [components."2.6-dm-c7".dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components."2.6-dm-c7".dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components."2.6-dm-c7".dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components."2.6-dm-c7".dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.22-dim-c3.Tc]
@@ -5151,23 +5151,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.22-dim-c4.dielectric_1]
-value = -19.2905
+value = 2.274
 unit = "dimensionless"
 
 [components.22-dim-c4.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.22-dim-c4.dielectric_3]
-value = -0.019678
+value = -0.00096229
 unit = "1/K"
 
 [components.22-dim-c4.dielectric_4]
-value = 0.000132
+value = -1.4286e-06
 unit = "1/K**2"
 
 [components.22-dim-c4.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.22-dm-c5.Tc]
@@ -5211,23 +5211,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.22-dm-c5.dielectric_1]
-value = -19.2905
+value = 2.3414
 unit = "dimensionless"
 
 [components.22-dm-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.22-dm-c5.dielectric_3]
-value = -0.019678
+value = -0.0014362
 unit = "1/K"
 
 [components.22-dm-c5.dielectric_4]
-value = 0.000132
+value = -5.1322e-08
 unit = "1/K**2"
 
 [components.22-dm-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.22-dm-c6.Tc]
@@ -5271,23 +5271,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.22-dm-c6.dielectric_1]
-value = -19.2905
+value = 1.9498
 unit = "dimensionless"
 
 [components.22-dm-c6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.22-dm-c6.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.22-dm-c6.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.22-dm-c6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.223-tm-c4.Tc]
@@ -5331,23 +5331,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.223-tm-c4.dielectric_1]
-value = -19.2905
+value = 2.308095
 unit = "dimensionless"
 
 [components.223-tm-c4.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.223-tm-c4.dielectric_3]
-value = -0.019678
+value = -0.0013
 unit = "1/K"
 
 [components.223-tm-c4.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.223-tm-c4.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.224-tm-c5.Tc]
@@ -5391,23 +5391,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.224-tm-c5.dielectric_1]
-value = -19.2905
+value = 2.3677
 unit = "dimensionless"
 
 [components.224-tm-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.224-tm-c5.dielectric_3]
-value = -0.019678
+value = -0.0014768
 unit = "1/K"
 
 [components.224-tm-c5.dielectric_4]
-value = 0.000132
+value = 9.4261e-08
 unit = "1/K**2"
 
 [components.224-tm-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.23-dim-c4.Tc]
@@ -5451,23 +5451,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.23-dim-c4.dielectric_1]
-value = -19.2905
+value = 2.4305
 unit = "dimensionless"
 
 [components.23-dim-c4.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.23-dim-c4.dielectric_3]
-value = -0.019678
+value = -0.0020081
 unit = "1/K"
 
 [components.23-dim-c4.dielectric_4]
-value = 0.000132
+value = 5.3571e-07
 unit = "1/K**2"
 
 [components.23-dim-c4.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.23-dm-c5.Tc]
@@ -5511,23 +5511,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.23-dm-c5.dielectric_1]
-value = -19.2905
+value = 2.5637
 unit = "dimensionless"
 
 [components.23-dm-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.23-dm-c5.dielectric_3]
-value = -0.019678
+value = -0.0026328
 unit = "1/K"
 
 [components.23-dm-c5.dielectric_4]
-value = 0.000132
+value = 1.6071e-06
 unit = "1/K**2"
 
 [components.23-dm-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.234-tm-c5.Tc]
@@ -5571,7 +5571,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.234-tm-c5.dielectric_1]
-value = 2.0
+value = 1.9738
 unit = "dimensionless"
 
 [components.234-tm-c5.dielectric_2]
@@ -5631,23 +5631,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.24-dm-c5.dielectric_1]
-value = -19.2905
+value = 2.3979
 unit = "dimensionless"
 
 [components.24-dm-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.24-dm-c5.dielectric_3]
-value = -0.019678
+value = -0.0017436
 unit = "1/K"
 
 [components.24-dm-c5.dielectric_4]
-value = 0.000132
+value = 1.7857e-07
 unit = "1/K**2"
 
 [components.24-dm-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.24-dm-c6.Tc]
@@ -5751,23 +5751,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.25-dm-c6.dielectric_1]
-value = -19.2905
+value = 2.5821
 unit = "dimensionless"
 
 [components.25-dm-c6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.25-dm-c6.dielectric_3]
-value = -0.019678
+value = -0.0026804
 unit = "1/K"
 
 [components.25-dm-c6.dielectric_4]
-value = 0.000132
+value = 1.9404e-06
 unit = "1/K**2"
 
 [components.25-dm-c6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."3,3-dimethyl-1-butene".Tc]
@@ -6051,23 +6051,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-e-c6.dielectric_1]
-value = -19.2905
+value = 1.9617
 unit = "dimensionless"
 
 [components.3-e-c6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-e-c6.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.3-e-c6.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-e-c6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-ethyl-2-pentene.Tc]
@@ -6111,23 +6111,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-ethyl-2-pentene.dielectric_1]
-value = -19.2905
+value = 2.051
 unit = "dimensionless"
 
 [components.3-ethyl-2-pentene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-ethyl-2-pentene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.3-ethyl-2-pentene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-ethyl-2-pentene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-ethyl-3-hexene.Tc]
@@ -6291,23 +6291,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-ethylheptane.dielectric_1]
-value = -19.2905
+value = 1.986126
 unit = "dimensionless"
 
 [components.3-ethylheptane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-ethylheptane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.3-ethylheptane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-ethylheptane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-ethylnonane.Tc]
@@ -6471,23 +6471,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-ethylpentane.dielectric_1]
-value = -19.2905
+value = 2.3771
 unit = "dimensionless"
 
 [components.3-ethylpentane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-ethylpentane.dielectric_3]
-value = -0.019678
+value = -0.001514
 unit = "1/K"
 
 [components.3-ethylpentane.dielectric_4]
-value = 0.000132
+value = 1.0093e-07
 unit = "1/K**2"
 
 [components.3-ethylpentane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."3-m-4.4-de-heptane".Tc]
@@ -6591,23 +6591,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-m-c5.dielectric_1]
-value = -19.2905
+value = 2.4739
 unit = "dimensionless"
 
 [components.3-m-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-m-c5.dielectric_3]
-value = -0.019678
+value = -0.002319
 unit = "1/K"
 
 [components.3-m-c5.dielectric_4]
-value = 0.000132
+value = 1.0714e-06
 unit = "1/K**2"
 
 [components.3-m-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-m-c6.Tc]
@@ -6651,23 +6651,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-m-c6.dielectric_1]
-value = -19.2905
+value = 2.33741
 unit = "dimensionless"
 
 [components.3-m-c6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-m-c6.dielectric_3]
-value = -0.019678
+value = -0.0014
 unit = "1/K"
 
 [components.3-m-c6.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-m-c6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-m-c7.Tc]
@@ -6711,23 +6711,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-m-c7.dielectric_1]
-value = -19.2905
+value = 1.949095
 unit = "dimensionless"
 
 [components.3-m-c7.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-m-c7.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.3-m-c7.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-m-c7.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-m-c8.Tc]
@@ -6771,23 +6771,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-m-c8.dielectric_1]
-value = -19.2905
+value = 1.971216
 unit = "dimensionless"
 
 [components.3-m-c8.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-m-c8.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.3-m-c8.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-m-c8.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.3-methyl-1-butene.Tc]
@@ -6803,23 +6803,23 @@ value = 0.2274
 unit = "dimensionless"
 
 [components.3-methyl-1-butene.cp_a]
-value = 37.978352
+value = 14.361971266
 unit = "J/(mol*K)"
 
 [components.3-methyl-1-butene.cp_b]
-value = -0.07461815
+value = 0.36152394156
 unit = "J/(mol*K**2)"
 
 [components.3-methyl-1-butene.cp_c]
-value = 0.000301881
+value = -4.7240475384e-05
 unit = "J/(mol*K**3)"
 
 [components.3-methyl-1-butene.cp_d]
-value = -2.83e-07
+value = -1.6601240355e-07
 unit = "J/(mol*K**4)"
 
 [components.3-methyl-1-butene.cp_e]
-value = 9.070574e-11
+value = 8.7352087335e-11
 unit = "J/(mol*K**5)"
 
 [components.3-methyl-1-butene.ionic_charge]
@@ -7071,23 +7071,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.3-methylnonane.dielectric_1]
-value = -19.2905
+value = 1.995156
 unit = "dimensionless"
 
 [components.3-methylnonane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.3-methylnonane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.3-methylnonane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.3-methylnonane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.33-dm-c5.Tc]
@@ -7131,23 +7131,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.33-dm-c5.dielectric_1]
-value = -19.2905
+value = 2.4007
 unit = "dimensionless"
 
 [components.33-dm-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.33-dm-c5.dielectric_3]
-value = -0.019678
+value = -0.0016802
 unit = "1/K"
 
 [components.33-dm-c5.dielectric_4]
-value = 0.000132
+value = 3.6069e-07
 unit = "1/K**2"
 
 [components.33-dm-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.33-dm-c6.Tc]
@@ -7163,23 +7163,23 @@ value = 0.326000005
 unit = "dimensionless"
 
 [components.33-dm-c6.cp_a]
-value = -3.99072
+value = -17.765558123
 unit = "J/(mol*K)"
 
 [components.33-dm-c6.cp_b]
-value = 0.61037231
+value = 0.78380048066
 unit = "J/(mol*K**2)"
 
 [components.33-dm-c6.cp_c]
-value = -6.1523e-05
+value = -0.00021293393627
 unit = "J/(mol*K**3)"
 
 [components.33-dm-c6.cp_d]
-value = -2.96e-07
+value = -2.7736745696e-07
 unit = "J/(mol*K**4)"
 
 [components.33-dm-c6.cp_e]
-value = 1.5148108e-10
+value = 1.7750852695e-10
 unit = "J/(mol*K**5)"
 
 [components.33-dm-c6.ionic_charge]
@@ -7191,23 +7191,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.33-dm-c6.dielectric_1]
-value = -19.2905
+value = 1.9645
 unit = "dimensionless"
 
 [components.33-dm-c6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.33-dm-c6.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.33-dm-c6.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.33-dm-c6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.4-ethylheptane.Tc]
@@ -7311,23 +7311,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.4-m-c8.dielectric_1]
-value = -19.2905
+value = 1.967
 unit = "dimensionless"
 
 [components.4-m-c8.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.4-m-c8.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.4-m-c8.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.4-m-c8.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.4-methyl-1-hexene.Tc]
@@ -7431,23 +7431,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.4-methylheptane.dielectric_1]
-value = -19.2905
+value = 1.954124
 unit = "dimensionless"
 
 [components.4-methylheptane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.4-methylheptane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.4-methylheptane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.4-methylheptane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.4-methylnonane.Tc]
@@ -7491,23 +7491,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.4-methylnonane.dielectric_1]
-value = -19.2905
+value = 1.994591
 unit = "dimensionless"
 
 [components.4-methylnonane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.4-methylnonane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.4-methylnonane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.4-methylnonane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.5-ethyltetralin.Tc]
@@ -7731,23 +7731,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.5-methylnonane.dielectric_1]
-value = -19.2905
+value = 1.992615
 unit = "dimensionless"
 
 [components.5-methylnonane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.5-methylnonane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.5-methylnonane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.5-methylnonane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.5-undecene.Tc]
@@ -7971,23 +7971,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.acetone.dielectric_1]
-value = -19.2905
+value = 88.157
 unit = "dimensionless"
 
 [components.acetone.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.acetone.dielectric_3]
-value = -0.019678
+value = -0.343
 unit = "1/K"
 
 [components.acetone.dielectric_4]
-value = 0.013189
+value = 0.00038925
 unit = "1/K**2"
 
 [components.acetone.dielectric_5]
-value = 0.031144
+value = 0.0
 unit = "1/K**3"
 
 [components.ammonia.Tc]
@@ -8003,23 +8003,23 @@ value = 0.25
 unit = "dimensionless"
 
 [components.ammonia.cp_a]
-value = 39.192196
+value = 35.2358
 unit = "J/(mol*K)"
 
 [components.ammonia.cp_b]
-value = -0.058081604
+value = -0.035045
 unit = "J/(mol*K**2)"
 
 [components.ammonia.cp_c]
-value = 0.000350102
+value = 0.000169696
 unit = "J/(mol*K**3)"
 
 [components.ammonia.cp_d]
-value = -3.69e-07
+value = -1.76764e-07
 unit = "J/(mol*K**4)"
 
 [components.ammonia.cp_e]
-value = 1.276199e-10
+value = 6.3272e-11
 unit = "J/(mol*K**5)"
 
 [components.ammonia.ionic_charge]
@@ -8211,23 +8211,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.benzene.dielectric_1]
-value = -19.2905
+value = 2.6706
 unit = "dimensionless"
 
 [components.benzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.benzene.dielectric_3]
-value = -0.019678
+value = -0.00091648
 unit = "1/K"
 
 [components.benzene.dielectric_4]
-value = 0.000132
+value = -1.4257e-06
 unit = "1/K**2"
 
 [components.benzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.biphenyl.Tc]
@@ -8271,23 +8271,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.biphenyl.dielectric_1]
-value = -19.2905
+value = 2.6869
 unit = "dimensionless"
 
 [components.biphenyl.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.biphenyl.dielectric_3]
-value = -0.019678
+value = 0.00063072
 unit = "1/K"
 
 [components.biphenyl.dielectric_4]
-value = 0.000132
+value = -3.0995e-06
 unit = "1/K**2"
 
 [components.biphenyl.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.br-.Tc]
@@ -8391,23 +8391,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.butylbenzene.dielectric_1]
-value = -19.2905
+value = 2.359
 unit = "dimensionless"
 
 [components.butylbenzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.butylbenzene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.butylbenzene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.butylbenzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.c-c4.Tc]
@@ -8423,23 +8423,23 @@ value = 0.209
 unit = "dimensionless"
 
 [components.c-c4.cp_a]
-value = -50.3
+value = 27.320272867
 unit = "J/(mol*K)"
 
 [components.c-c4.cp_b]
-value = 0.5024
+value = -0.046705744444
 unit = "J/(mol*K**2)"
 
 [components.c-c4.cp_c]
-value = 0.5024
+value = 0.00098602734568
 unit = "J/(mol*K**3)"
 
 [components.c-c4.cp_d]
-value = -1.803e-06
+value = -1.2915674175e-06
 unit = "J/(mol*K**4)"
 
 [components.c-c4.cp_e]
-value = 6.829951e-10
+value = 5.2411065187e-10
 unit = "J/(mol*K**5)"
 
 [components.c-c4.ionic_charge]
@@ -8511,23 +8511,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.c-c5.dielectric_1]
-value = -19.2905
+value = 2.4287
 unit = "dimensionless"
 
 [components.c-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.c-c5.dielectric_3]
-value = -0.019678
+value = -0.0015304
 unit = "1/K"
 
 [components.c-c5.dielectric_4]
-value = 0.000132
+value = -1.31e-07
 unit = "1/K**2"
 
 [components.c-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.c-c7.Tc]
@@ -8571,23 +8571,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.c-c7.dielectric_1]
-value = -19.2905
+value = 2.5136
 unit = "dimensionless"
 
 [components.c-c7.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.c-c7.dielectric_3]
-value = -0.019678
+value = -0.0015089
 unit = "1/K"
 
 [components.c-c7.dielectric_4]
-value = 0.000132
+value = 8.4915e-08
 unit = "1/K**2"
 
 [components.c-c7.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.c-c8.Tc]
@@ -8631,23 +8631,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.c-c8.dielectric_1]
-value = -19.2905
+value = 2.5036
 unit = "dimensionless"
 
 [components.c-c8.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.c-c8.dielectric_3]
-value = -0.019678
+value = -0.001246
 unit = "1/K"
 
 [components.c-c8.dielectric_4]
-value = 0.000132
+value = -2.3175e-07
 unit = "1/K**2"
 
 [components.c-c8.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.c-hexane.Tc]
@@ -8691,23 +8691,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.c-hexane.dielectric_1]
-value = -19.2905
+value = 2.4293
 unit = "dimensionless"
 
 [components.c-hexane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.c-hexane.dielectric_3]
-value = -0.019678
+value = -0.0012095
 unit = "1/K"
 
 [components.c-hexane.dielectric_4]
-value = 0.000132
+value = -5.8741e-07
 unit = "1/K**2"
 
 [components.c-hexane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.c-propane.Tc]
@@ -9231,7 +9231,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.cis-12-dm-cy-c6.dielectric_1]
-value = 2.0
+value = 2.062096
 unit = "dimensionless"
 
 [components.cis-12-dm-cy-c6.dielectric_2]
@@ -9711,23 +9711,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.cis-3-octene.dielectric_1]
-value = -19.2905
+value = 2.062
 unit = "dimensionless"
 
 [components.cis-3-octene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.cis-3-octene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.cis-3-octene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.cis-3-octene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.cis-4-octene.Tc]
@@ -10371,23 +10371,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.cumene.dielectric_1]
-value = -19.2905
+value = 3.1149
 unit = "dimensionless"
 
 [components.cumene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.cumene.dielectric_3]
-value = -0.019678
+value = -0.0030801
 unit = "1/K"
 
 [components.cumene.dielectric_4]
-value = 0.000132
+value = 1.9643e-06
 unit = "1/K**2"
 
 [components.cumene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.cy-c9.Tc]
@@ -10431,23 +10431,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.cy-c9.dielectric_1]
-value = -19.2905
+value = 2.150916
 unit = "dimensionless"
 
 [components.cy-c9.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.cy-c9.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.cy-c9.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.cy-c9.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.cyclohexene.Tc]
@@ -10491,23 +10491,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.cyclohexene.dielectric_1]
-value = -19.2905
+value = 3.0598
 unit = "dimensionless"
 
 [components.cyclohexene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.cyclohexene.dielectric_3]
-value = -0.019678
+value = -0.0039841
 unit = "1/K"
 
 [components.cyclohexene.dielectric_4]
-value = 0.000132
+value = 3.7554e-06
 unit = "1/K**2"
 
 [components.cyclohexene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.cyclopentene.Tc]
@@ -10551,23 +10551,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.cyclopentene.dielectric_1]
-value = -19.2905
+value = 2.8177
 unit = "dimensionless"
 
 [components.cyclopentene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.cyclopentene.dielectric_3]
-value = -0.019678
+value = -0.0027597
 unit = "1/K"
 
 [components.cyclopentene.dielectric_4]
-value = 0.000132
+value = 8.9346e-07
 unit = "1/K**2"
 
 [components.cyclopentene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.dea.Tc]
@@ -10911,23 +10911,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.e-cy-c5.dielectric_1]
-value = -19.2905
+value = 2.015832
 unit = "dimensionless"
 
 [components.e-cy-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.e-cy-c5.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.e-cy-c5.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.e-cy-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.ethane.Tc]
@@ -11151,23 +11151,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.ethylbenzene.dielectric_1]
-value = -19.2905
+value = 3.5969
 unit = "dimensionless"
 
 [components.ethylbenzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.ethylbenzene.dielectric_3]
-value = -0.019678
+value = -0.0053169
 unit = "1/K"
 
 [components.ethylbenzene.dielectric_4]
-value = 0.000132
+value = 4.75e-06
 unit = "1/K**2"
 
 [components.ethylbenzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.ethylcyclohexane.Tc]
@@ -11211,23 +11211,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.ethylcyclohexane.dielectric_1]
-value = -19.2905
+value = 2.053489
 unit = "dimensionless"
 
 [components.ethylcyclohexane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.ethylcyclohexane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.ethylcyclohexane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.ethylcyclohexane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.ethylene.Tc]
@@ -11451,7 +11451,7 @@ value = 0.0
 unit = "angstrom"
 
 [components."formic acid".dielectric_1]
-value = 8.16976
+value = 140.4
 unit = "dimensionless"
 
 [components."formic acid".dielectric_2]
@@ -11459,11 +11459,11 @@ value = 0.0
 unit = "K"
 
 [components."formic acid".dielectric_3]
-value = 0.0
+value = -0.24673
 unit = "1/K"
 
 [components."formic acid".dielectric_4]
-value = 0.0
+value = -0.00017151
 unit = "1/K**2"
 
 [components."formic acid".dielectric_5]
@@ -11691,7 +11691,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.h2o2.dielectric_1]
-value = 0.0
+value = 485.11
 unit = "dimensionless"
 
 [components.h2o2.dielectric_2]
@@ -11699,11 +11699,11 @@ value = 0.0
 unit = "K"
 
 [components.h2o2.dielectric_3]
-value = 0.0
+value = -2.3145
 unit = "1/K"
 
 [components.h2o2.dielectric_4]
-value = 0.0
+value = 0.003102
 unit = "1/K**2"
 
 [components.h2o2.dielectric_5]
@@ -11783,23 +11783,23 @@ value = 0.27640701720972727
 unit = "dimensionless"
 
 [components.h2so4.cp_a]
-value = 37.978352
+value = 7.5326427913
 unit = "J/(mol*K)"
 
 [components.h2so4.cp_b]
-value = -0.07461815
+value = 0.37848331365
 unit = "J/(mol*K**2)"
 
 [components.h2so4.cp_c]
-value = 0.0003018813
+value = -0.00050847013633
 unit = "J/(mol*K**3)"
 
 [components.h2so4.cp_d]
-value = 0.0
+value = 3.5851039587e-07
 unit = "J/(mol*K**4)"
 
 [components.h2so4.cp_e]
-value = 0.0
+value = -1.035521472e-10
 unit = "J/(mol*K**5)"
 
 [components.h2so4.ionic_charge]
@@ -11811,7 +11811,7 @@ value = 0.0
 unit = "angstrom"
 
 [components.h2so4.dielectric_1]
-value = 8.16976
+value = 106.0
 unit = "dimensionless"
 
 [components.h2so4.dielectric_2]
@@ -12203,23 +12203,23 @@ value = 0.205
 unit = "dimensionless"
 
 [components.hno3.cp_a]
-value = 37.978352
+value = 8.21704248
 unit = "J/(mol*K)"
 
 [components.hno3.cp_b]
-value = -0.07461815
+value = 0.20082301329
 unit = "J/(mol*K**2)"
 
 [components.hno3.cp_c]
-value = 0.0003018813
+value = -0.00018625665504
 unit = "J/(mol*K**3)"
 
 [components.hno3.cp_d]
-value = 0.0
+value = 8.1708948689e-08
 unit = "J/(mol*K**4)"
 
 [components.hno3.cp_e]
-value = 0.0
+value = -1.2609910302e-11
 unit = "J/(mol*K**5)"
 
 [components.hno3.ionic_charge]
@@ -12231,7 +12231,7 @@ value = 0.0
 unit = "angstrom"
 
 [components.hno3.dielectric_1]
-value = 8.16976
+value = 50.0
 unit = "dimensionless"
 
 [components.hno3.dielectric_2]
@@ -12651,7 +12651,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.i-p-cy-c5.dielectric_1]
-value = 2.0
+value = 2.032906
 unit = "dimensionless"
 
 [components.i-p-cy-c5.dielectric_2]
@@ -12711,23 +12711,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.i-pentane.dielectric_1]
-value = -19.2905
+value = 2.2384
 unit = "dimensionless"
 
 [components.i-pentane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.i-pentane.dielectric_3]
-value = -0.019678
+value = -0.0012985
 unit = "1/K"
 
 [components.i-pentane.dielectric_4]
-value = 0.013189
+value = -1.6182e-07
 unit = "1/K**2"
 
 [components.i-pentane.dielectric_5]
-value = 0.031144
+value = 0.0
 unit = "1/K**3"
 
 [components.i-propanol.Tc]
@@ -12743,23 +12743,23 @@ value = 0.6677
 unit = "dimensionless"
 
 [components.i-propanol.cp_a]
-value = 36.548344
+value = 20.789584747
 unit = "J/(mol*K)"
 
 [components.i-propanol.cp_b]
-value = 0.005221192
+value = 0.20724729902
 unit = "J/(mol*K**2)"
 
 [components.i-propanol.cp_c]
-value = 0.000461094
+value = 0.00018239297042
 unit = "J/(mol*K**3)"
 
 [components.i-propanol.cp_d]
-value = -5.83e-07
+value = -3.9708592445e-07
 unit = "J/(mol*K**4)"
 
 [components.i-propanol.cp_e]
-value = 2.232309e-10
+value = 1.785869291e-10
 unit = "J/(mol*K**5)"
 
 [components.i-propanol.ionic_charge]
@@ -12771,23 +12771,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.i-propanol.dielectric_1]
-value = -19.2905
+value = 104.16
 unit = "dimensionless"
 
 [components.i-propanol.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.i-propanol.dielectric_3]
-value = -0.019678
+value = -0.41011
 unit = "1/K"
 
 [components.i-propanol.dielectric_4]
-value = 0.013189
+value = 0.00042049
 unit = "1/K**2"
 
 [components.i-propanol.dielectric_5]
-value = 0.031144
+value = 0.0
 unit = "1/K**3"
 
 [components.iso-butene.Tc]
@@ -12891,23 +12891,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.isobutylbenzene.dielectric_1]
-value = -19.2905
+value = 2.8055
 unit = "dimensionless"
 
 [components.isobutylbenzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.isobutylbenzene.dielectric_3]
-value = -0.019678
+value = -0.00092614
 unit = "1/K"
 
 [components.isobutylbenzene.dielectric_4]
-value = 0.000132
+value = -2.5e-06
 unit = "1/K**2"
 
 [components.isobutylbenzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.isobutylcyclohexane.Tc]
@@ -12951,23 +12951,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.isobutylcyclohexane.dielectric_1]
-value = -19.2905
+value = 2.06957
 unit = "dimensionless"
 
 [components.isobutylcyclohexane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.isobutylcyclohexane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.isobutylcyclohexane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.isobutylcyclohexane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.isoprene.Tc]
@@ -13011,23 +13011,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.isoprene.dielectric_1]
-value = -19.2905
+value = 2.817
 unit = "dimensionless"
 
 [components.isoprene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.isoprene.dielectric_3]
-value = -0.019678
+value = -0.0023147
 unit = "1/K"
 
 [components.isoprene.dielectric_4]
-value = 0.000132
+value = -4.3975e-07
 unit = "1/K**2"
 
 [components.isoprene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."k+".Tc]
@@ -13191,23 +13191,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.m-cy-c5.dielectric_1]
-value = -19.2905
+value = 2.1587
 unit = "dimensionless"
 
 [components.m-cy-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.m-cy-c5.dielectric_3]
-value = -0.019678
+value = -0.0002245
 unit = "1/K"
 
 [components.m-cy-c5.dielectric_4]
-value = 0.000132
+value = -1.25e-06
 unit = "1/K**2"
 
 [components.m-cy-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.m-cy-c6.Tc]
@@ -13251,7 +13251,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.m-cy-c6.dielectric_1]
-value = 2.0
+value = 2.024
 unit = "dimensionless"
 
 [components.m-cy-c6.dielectric_2]
@@ -13311,23 +13311,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.m-xylene.dielectric_1]
-value = -19.2905
+value = 2.8421
 unit = "dimensionless"
 
 [components.m-xylene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.m-xylene.dielectric_3]
-value = -0.019678
+value = -0.0010191
 unit = "1/K"
 
 [components.m-xylene.dielectric_4]
-value = 0.000132
+value = -2.1429e-06
 unit = "1/K**2"
 
 [components.m-xylene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.mdea.Tc]
@@ -13911,23 +13911,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.mesitylene.dielectric_1]
-value = -19.2905
+value = 3.8998
 unit = "dimensionless"
 
 [components.mesitylene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.mesitylene.dielectric_3]
-value = -0.019678
+value = -0.0088072
 unit = "1/K"
 
 [components.mesitylene.dielectric_4]
-value = 0.000132
+value = 1.1149e-05
 unit = "1/K**2"
 
 [components.mesitylene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.methane.Tc]
@@ -14183,23 +14183,23 @@ value = 0.361990004
 unit = "dimensionless"
 
 [components.n-bcychexane.cp_a]
-value = -3.99072
+value = 21.986349402
 unit = "J/(mol*K)"
 
 [components.n-bcychexane.cp_b]
-value = 0.61037231
+value = 0.49072287336
 unit = "J/(mol*K**2)"
 
 [components.n-bcychexane.cp_c]
-value = -6.1523e-05
+value = 0.00085204827826
 unit = "J/(mol*K**3)"
 
 [components.n-bcychexane.cp_d]
-value = -2.96e-07
+value = -1.4569471715e-06
 unit = "J/(mol*K**4)"
 
 [components.n-bcychexane.cp_e]
-value = 1.5148108e-10
+value = 6.1226174088e-10
 unit = "J/(mol*K**5)"
 
 [components.n-bcychexane.ionic_charge]
@@ -14211,23 +14211,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.n-bcychexane.dielectric_1]
-value = -19.2905
+value = 2.075905
 unit = "dimensionless"
 
 [components.n-bcychexane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.n-bcychexane.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.n-bcychexane.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.n-bcychexane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.n-butane.Tc]
@@ -14331,7 +14331,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.n-heptane.dielectric_1]
-value = 2.0
+value = 2.474
 unit = "dimensionless"
 
 [components.n-heptane.dielectric_2]
@@ -14339,11 +14339,11 @@ value = 0.0
 unit = "K"
 
 [components.n-heptane.dielectric_3]
-value = 0.0
+value = -0.0022577
 unit = "1/K"
 
 [components.n-heptane.dielectric_4]
-value = 0.0
+value = 1.2428e-06
 unit = "1/K**2"
 
 [components.n-heptane.dielectric_5]
@@ -14391,23 +14391,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.n-hexane.dielectric_1]
-value = -19.2905
+value = 2.32076447
 unit = "dimensionless"
 
 [components.n-hexane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.n-hexane.dielectric_3]
-value = -0.019678
+value = -0.00147866667
 unit = "1/K"
 
 [components.n-hexane.dielectric_4]
-value = 0.013189
+value = 0.0
 unit = "1/K**2"
 
 [components.n-hexane.dielectric_5]
-value = 0.031144
+value = 0.0
 unit = "1/K**3"
 
 [components.n-nonane.Tc]
@@ -14451,23 +14451,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.n-nonane.dielectric_1]
-value = -19.2905
+value = 2.3894
 unit = "dimensionless"
 
 [components.n-nonane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.n-nonane.dielectric_3]
-value = -0.019678
+value = -0.001483
 unit = "1/K"
 
 [components.n-nonane.dielectric_4]
-value = 0.000132
+value = 1.4881e-07
 unit = "1/K**2"
 
 [components.n-nonane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.n-octane.Tc]
@@ -14511,23 +14511,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.n-octane.dielectric_1]
-value = -19.2905
+value = 2.259
 unit = "dimensionless"
 
 [components.n-octane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.n-octane.dielectric_3]
-value = -0.019678
+value = -0.00084212
 unit = "1/K"
 
 [components.n-octane.dielectric_4]
-value = 0.000132
+value = -7.5758e-07
 unit = "1/K**2"
 
 [components.n-octane.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.n-pentane.Tc]
@@ -14571,23 +14571,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.n-pentane.dielectric_1]
-value = -19.2905
+value = 2.31304
 unit = "dimensionless"
 
 [components.n-pentane.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.n-pentane.dielectric_3]
-value = -0.019678
+value = -0.0016
 unit = "1/K"
 
 [components.n-pentane.dielectric_4]
-value = 0.013189
+value = 0.0
 unit = "1/K**2"
 
 [components.n-pentane.dielectric_5]
-value = 0.031144
+value = 0.0
 unit = "1/K**3"
 
 [components.n2h4-.Tc]
@@ -15143,23 +15143,23 @@ value = 0.302
 unit = "dimensionless"
 
 [components.naphthalene.cp_a]
-value = -50.3
+value = -10.999441408
 unit = "J/(mol*K)"
 
 [components.naphthalene.cp_b]
-value = 0.5024
+value = 0.40405722123
 unit = "J/(mol*K**2)"
 
 [components.naphthalene.cp_c]
-value = 0.5024
+value = 0.00054490333415
 unit = "J/(mol*K**3)"
 
 [components.naphthalene.cp_d]
-value = -1.803e-06
+value = -1.118790533e-06
 unit = "J/(mol*K**4)"
 
 [components.naphthalene.cp_e]
-value = 6.829951e-10
+value = 5.1145960275e-10
 unit = "J/(mol*K**5)"
 
 [components.naphthalene.ionic_charge]
@@ -15171,23 +15171,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.naphthalene.dielectric_1]
-value = -19.2905
+value = 2.54
 unit = "dimensionless"
 
 [components.naphthalene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.naphthalene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.naphthalene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.naphthalene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nbutanepvtsim.Tc]
@@ -15291,23 +15291,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc10.dielectric_1]
-value = -19.2905
+value = 2.4054
 unit = "dimensionless"
 
 [components.nc10.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc10.dielectric_3]
-value = -0.019678
+value = -0.0015445
 unit = "1/K"
 
 [components.nc10.dielectric_4]
-value = 0.000132
+value = 4.4643e-07
 unit = "1/K**2"
 
 [components.nc10.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc10-benzene.Tc]
@@ -15411,23 +15411,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc10-cy-c5.dielectric_1]
-value = -19.2905
+value = 2.098442
 unit = "dimensionless"
 
 [components.nc10-cy-c5.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc10-cy-c5.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.nc10-cy-c5.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.nc10-cy-c5.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc11.Tc]
@@ -15471,23 +15471,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc11.dielectric_1]
-value = -19.2905
+value = 2.3637
 unit = "dimensionless"
 
 [components.nc11.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc11.dielectric_3]
-value = -0.019678
+value = -0.00125
 unit = "1/K"
 
 [components.nc11.dielectric_4]
-value = 0.000132
+value = -8.5869e-17
 unit = "1/K**2"
 
 [components.nc11.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc12.Tc]
@@ -15531,23 +15531,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc12.dielectric_1]
-value = -19.2905
+value = 2.3697
 unit = "dimensionless"
 
 [components.nc12.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc12.dielectric_3]
-value = -0.019678
+value = -0.00122
 unit = "1/K"
 
 [components.nc12.dielectric_4]
-value = 0.000132
+value = -3.6375e-17
 unit = "1/K**2"
 
 [components.nc12.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc12-cy-c5.Tc]
@@ -15651,23 +15651,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc13.dielectric_1]
-value = -19.2905
+value = 2.3731
 unit = "dimensionless"
 
 [components.nc13.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc13.dielectric_3]
-value = -0.019678
+value = -0.0012
 unit = "1/K"
 
 [components.nc13.dielectric_4]
-value = 0.000132
+value = -2.1841e-16
 unit = "1/K**2"
 
 [components.nc13.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc14.Tc]
@@ -15711,23 +15711,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc14.dielectric_1]
-value = -19.2905
+value = 2.3832
 unit = "dimensionless"
 
 [components.nc14.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc14.dielectric_3]
-value = -0.019678
+value = -0.00119
 unit = "1/K"
 
 [components.nc14.dielectric_4]
-value = 0.000132
+value = -5.1229e-17
 unit = "1/K**2"
 
 [components.nc14.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc14-cy-c5.Tc]
@@ -15831,23 +15831,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc15.dielectric_1]
-value = -19.2905
+value = 2.3792
 unit = "dimensionless"
 
 [components.nc15.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc15.dielectric_3]
-value = -0.019678
+value = -0.00116
 unit = "1/K"
 
 [components.nc15.dielectric_4]
-value = 0.000132
+value = -7.1069e-17
 unit = "1/K**2"
 
 [components.nc15.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc16.Tc]
@@ -15891,23 +15891,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc16.dielectric_1]
-value = -19.2905
+value = 2.3861
 unit = "dimensionless"
 
 [components.nc16.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc16.dielectric_3]
-value = -0.019678
+value = -0.00116
 unit = "1/K"
 
 [components.nc16.dielectric_4]
-value = 0.000132
+value = 2.5555e-16
 unit = "1/K**2"
 
 [components.nc16.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc17.Tc]
@@ -15951,23 +15951,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc17.dielectric_1]
-value = -19.2905
+value = 2.3627
 unit = "dimensionless"
 
 [components.nc17.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc17.dielectric_3]
-value = -0.019678
+value = -0.00104
 unit = "1/K"
 
 [components.nc17.dielectric_4]
-value = 0.000132
+value = -1.0397e-13
 unit = "1/K**2"
 
 [components.nc17.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc17-cy-c5.Tc]
@@ -16223,23 +16223,23 @@ value = 0.942
 unit = "dimensionless"
 
 [components.nc21.cp_a]
-value = 230.829896
+value = -19.986755838
 unit = "J/(mol*K)"
 
 [components.nc21.cp_b]
-value = -0.086374146
+value = 2.0218338809
 unit = "J/(mol*K**2)"
 
 [components.nc21.cp_c]
-value = 0.00443793
+value = -0.0011755193399
 unit = "J/(mol*K**3)"
 
 [components.nc21.cp_d]
-value = 95.008038
+value = 2.9508101091e-07
 unit = "J/(mol*K**4)"
 
 [components.nc21.cp_e]
-value = 0.040390996
+value = -1.6295153352e-11
 unit = "J/(mol*K**5)"
 
 [components.nc21.ionic_charge]
@@ -16283,23 +16283,23 @@ value = 0.973
 unit = "dimensionless"
 
 [components.nc22.cp_a]
-value = 230.829896
+value = -21.081140648
 unit = "J/(mol*K)"
 
 [components.nc22.cp_b]
-value = -0.086374146
+value = 2.1182218028
 unit = "J/(mol*K**2)"
 
 [components.nc22.cp_c]
-value = 0.00443793
+value = -0.0012338094943
 unit = "J/(mol*K**3)"
 
 [components.nc22.cp_d]
-value = 95.008038
+value = 3.1093362348e-07
 unit = "J/(mol*K**4)"
 
 [components.nc22.cp_e]
-value = 0.040390996
+value = -1.7503726137e-11
 unit = "J/(mol*K**5)"
 
 [components.nc22.ionic_charge]
@@ -16343,23 +16343,23 @@ value = 1.0262
 unit = "dimensionless"
 
 [components.nc23.cp_a]
-value = 230.829896
+value = -22.175502718
 unit = "J/(mol*K)"
 
 [components.nc23.cp_b]
-value = -0.086374146
+value = 2.2146095807
 unit = "J/(mol*K**2)"
 
 [components.nc23.cp_c]
-value = 0.00443793
+value = -0.0012920993474
 unit = "J/(mol*K**3)"
 
 [components.nc23.cp_d]
-value = 95.008038
+value = 3.2678598496e-07
 unit = "J/(mol*K**4)"
 
 [components.nc23.cp_e]
-value = 0.040390996
+value = -1.8712227133e-11
 unit = "J/(mol*K**5)"
 
 [components.nc23.ionic_charge]
@@ -16403,23 +16403,23 @@ value = 1.071
 unit = "dimensionless"
 
 [components.nc24.cp_a]
-value = 230.829896
+value = -23.26984484
 unit = "J/(mol*K)"
 
 [components.nc24.cp_b]
-value = -0.086374146
+value = 2.3109972323
 unit = "J/(mol*K**2)"
 
 [components.nc24.cp_c]
-value = 0.00443793
+value = -0.0013503889361
 unit = "J/(mol*K**3)"
 
 [components.nc24.cp_d]
-value = 95.008038
+value = 3.4263812619e-07
 unit = "J/(mol*K**4)"
 
 [components.nc24.cp_e]
-value = 0.040390996
+value = -1.9920665158e-11
 unit = "J/(mol*K**5)"
 
 [components.nc24.ionic_charge]
@@ -16643,23 +16643,23 @@ value = 1.2375
 unit = "dimensionless"
 
 [components.nc28.cp_a]
-value = -55.0
+value = -27.647055942
 unit = "J/(mol*K)"
 
 [components.nc28.cp_b]
-value = 0.324
+value = 2.6965468421
 unit = "J/(mol*K**2)"
 
 [components.nc28.cp_c]
-value = 0.00287
+value = -0.0015835452055
 unit = "J/(mol*K**3)"
 
 [components.nc28.cp_d]
-value = -7.11e-07
+value = 4.0604495347e-07
 unit = "J/(mol*K**4)"
 
 [components.nc28.cp_e]
-value = 0.0
+value = -2.4753920464e-11
 unit = "J/(mol*K**5)"
 
 [components.nc28.ionic_charge]
@@ -16703,23 +16703,23 @@ value = 1.2005
 unit = "dimensionless"
 
 [components.nc29.cp_a]
-value = -55.0
+value = -28.741327391
 unit = "J/(mol*K)"
 
 [components.nc29.cp_b]
-value = 0.324
+value = 2.7929340461
 unit = "J/(mol*K**2)"
 
 [components.nc29.cp_c]
-value = 0.00287
+value = -0.0016418338577
 unit = "J/(mol*K**3)"
 
 [components.nc29.cp_d]
-value = -7.11e-07
+value = 4.2189631444e-07
 unit = "J/(mol*K**4)"
 
 [components.nc29.cp_e]
-value = 0.0
+value = -2.5962135416e-11
 unit = "J/(mol*K**5)"
 
 [components.nc29.ionic_charge]
@@ -16791,23 +16791,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc30.dielectric_1]
-value = -19.2905
+value = 1.9112
 unit = "dimensionless"
 
 [components.nc30.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc30.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.nc30.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.nc30.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc34.Tc]
@@ -17031,23 +17031,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc6-benzene.dielectric_1]
-value = -19.2905
+value = 2.3
 unit = "dimensionless"
 
 [components.nc6-benzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc6-benzene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.nc6-benzene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.nc6-benzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc7-benzene.Tc]
@@ -17091,23 +17091,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc7-benzene.dielectric_1]
-value = -19.2905
+value = 2.26
 unit = "dimensionless"
 
 [components.nc7-benzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc7-benzene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.nc7-benzene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.nc7-benzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc8-benzene.Tc]
@@ -17151,23 +17151,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.nc8-benzene.dielectric_1]
-value = -19.2905
+value = 2.26
 unit = "dimensionless"
 
 [components.nc8-benzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.nc8-benzene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.nc8-benzene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.nc8-benzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.nc9-benzene.Tc]
@@ -17723,23 +17723,23 @@ value = 0.7144
 unit = "dimensionless"
 
 [components."nitric acid".cp_a]
-value = 37.978352
+value = 8.21704248
 unit = "J/(mol*K)"
 
 [components."nitric acid".cp_b]
-value = -0.07461815
+value = 0.20082301329
 unit = "J/(mol*K**2)"
 
 [components."nitric acid".cp_c]
-value = 0.0003018813
+value = -0.00018625665504
 unit = "J/(mol*K**3)"
 
 [components."nitric acid".cp_d]
-value = 0.0
+value = 8.1708948689e-08
 unit = "J/(mol*K**4)"
 
 [components."nitric acid".cp_e]
-value = 0.0
+value = -1.2609910302e-11
 unit = "J/(mol*K**5)"
 
 [components."nitric acid".ionic_charge]
@@ -17751,7 +17751,7 @@ value = 1.0
 unit = "angstrom"
 
 [components."nitric acid".dielectric_1]
-value = 2.0
+value = 50.0
 unit = "dimensionless"
 
 [components."nitric acid".dielectric_2]
@@ -18171,23 +18171,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.o-e-toluene.dielectric_1]
-value = -19.2905
+value = 2.595
 unit = "dimensionless"
 
 [components.o-e-toluene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.o-e-toluene.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.o-e-toluene.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.o-e-toluene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.o-xylene.Tc]
@@ -18231,23 +18231,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.o-xylene.dielectric_1]
-value = -19.2905
+value = 3.6163
 unit = "dimensionless"
 
 [components.o-xylene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.o-xylene.dielectric_3]
-value = -0.019678
+value = -0.0040177
 unit = "1/K"
 
 [components.o-xylene.dielectric_4]
-value = 0.000132
+value = 1.4286e-06
 unit = "1/K**2"
 
 [components.o-xylene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.oh-.Tc]
@@ -18471,23 +18471,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.p-xylene.dielectric_1]
-value = -19.2905
+value = 2.314
 unit = "dimensionless"
 
 [components.p-xylene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.p-xylene.dielectric_3]
-value = -0.019678
+value = 0.00097221
 unit = "1/K"
 
 [components.p-xylene.dielectric_4]
-value = 0.000132
+value = -3.75e-06
 unit = "1/K**2"
 
 [components.p-xylene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.para-hydrogen.Tc]
@@ -18623,23 +18623,23 @@ value = 0.412999004
 unit = "dimensionless"
 
 [components.pent-cc6.cp_a]
-value = -3.99072
+value = 28.599679015
 unit = "J/(mol*K)"
 
 [components.pent-cc6.cp_b]
-value = 0.61037231
+value = 0.52400662953
 unit = "J/(mol*K**2)"
 
 [components.pent-cc6.cp_c]
-value = -6.1523e-05
+value = 0.00097125678381
 unit = "J/(mol*K**3)"
 
 [components.pent-cc6.cp_d]
-value = -2.96e-07
+value = -1.641147431e-06
 unit = "J/(mol*K**4)"
 
 [components.pent-cc6.cp_e]
-value = 1.5148108e-10
+value = 6.879473696e-10
 unit = "J/(mol*K**5)"
 
 [components.pent-cc6.ionic_charge]
@@ -18651,23 +18651,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.pent-cc6.dielectric_1]
-value = -19.2905
+value = 2.08427
 unit = "dimensionless"
 
 [components.pent-cc6.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.pent-cc6.dielectric_3]
-value = -0.019678
+value = 0.0
 unit = "1/K"
 
 [components.pent-cc6.dielectric_4]
-value = 0.000132
+value = 0.0
 unit = "1/K**2"
 
 [components.pent-cc6.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.pentamethylbenzene.Tc]
@@ -18711,23 +18711,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.pentamethylbenzene.dielectric_1]
-value = -19.2905
+value = 3.0196
 unit = "dimensionless"
 
 [components.pentamethylbenzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.pentamethylbenzene.dielectric_3]
-value = -0.019678
+value = -0.0022619
 unit = "1/K"
 
 [components.pentamethylbenzene.dielectric_4]
-value = 0.000132
+value = 8.3831e-07
 unit = "1/K**2"
 
 [components.pentamethylbenzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.pg.Tc]
@@ -18743,23 +18743,23 @@ value = 1.102
 unit = "dimensionless"
 
 [components.pg.cp_a]
-value = 35.7
+value = -122.86218817
 unit = "J/(mol*K)"
 
 [components.pg.cp_b]
-value = 0.2484
+value = 0.96560533264
 unit = "J/(mol*K**2)"
 
 [components.pg.cp_c]
-value = -0.0001497
+value = -0.00063829427257
 unit = "J/(mol*K**3)"
 
 [components.pg.cp_d]
-value = 3e-08
+value = -1.3828352544e-07
 unit = "J/(mol*K**4)"
 
 [components.pg.cp_e]
-value = 0.0
+value = 2.080423138e-10
 unit = "J/(mol*K**5)"
 
 [components.pg.ionic_charge]
@@ -18771,23 +18771,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.pg.dielectric_1]
-value = -19.29054
+value = 245.46
 unit = "dimensionless"
 
 [components.pg.dielectric_2]
-value = 29814.53
+value = 0.0
 unit = "K"
 
 [components.pg.dielectric_3]
-value = -0.0196785
+value = -1.5738
 unit = "1/K"
 
 [components.pg.dielectric_4]
-value = 0.013189
+value = 0.0038068
 unit = "1/K**2"
 
 [components.pg.dielectric_5]
-value = 0.031144
+value = -3.2544e-06
 unit = "1/K**3"
 
 [components.piperazine.Tc]
@@ -19191,23 +19191,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.propylbenzene.dielectric_1]
-value = -19.2905
+value = 2.6933
 unit = "dimensionless"
 
 [components.propylbenzene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.propylbenzene.dielectric_3]
-value = -0.019678
+value = 0.00021679
 unit = "1/K"
 
 [components.propylbenzene.dielectric_4]
-value = 0.000132
+value = -4.4643e-06
 unit = "1/K**2"
 
 [components.propylbenzene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components.pzcoo-.Tc]
@@ -19271,31 +19271,31 @@ value = 0.0
 unit = "1/K**3"
 
 [components.r12.Tc]
-value = 385.0
+value = 385.12
 unit = "K"
 
 [components.r12.Pc]
-value = 4140000.0
+value = 4136099.9999999995
 unit = "Pa"
 
 [components.r12.omega]
-value = 0.176
+value = 0.17948
 unit = "dimensionless"
 
 [components.r12.cp_a]
-value = 0.0
+value = 31.6
 unit = "J/(mol*K)"
 
 [components.r12.cp_b]
-value = 0.0
+value = 0.1782
 unit = "J/(mol*K**2)"
 
 [components.r12.cp_c]
-value = 0.0
+value = -0.0001509
 unit = "J/(mol*K**3)"
 
 [components.r12.cp_d]
-value = 0.0
+value = 4.342e-08
 unit = "J/(mol*K**4)"
 
 [components.r12.cp_e]
@@ -19331,35 +19331,35 @@ value = 0.0
 unit = "1/K**3"
 
 [components.r134a.Tc]
-value = 374.0
+value = 374.21
 unit = "K"
 
 [components.r134a.Pc]
-value = 4070000.0000000005
+value = 4059300.0000000005
 unit = "Pa"
 
 [components.r134a.omega]
-value = 0.332
+value = 0.32684
 unit = "dimensionless"
 
 [components.r134a.cp_a]
-value = 0.0
+value = 13.8962205
 unit = "J/(mol*K)"
 
 [components.r134a.cp_b]
-value = 0.0
+value = 0.32512233
 unit = "J/(mol*K**2)"
 
 [components.r134a.cp_c]
-value = 0.0
+value = -0.000412565006
 unit = "J/(mol*K**3)"
 
 [components.r134a.cp_d]
-value = 0.0
+value = 4.87558306e-07
 unit = "J/(mol*K**4)"
 
 [components.r134a.cp_e]
-value = 0.0
+value = -2.58791233e-10
 unit = "J/(mol*K**5)"
 
 [components.r134a.ionic_charge]
@@ -19583,23 +19583,23 @@ value = 0.2059
 unit = "dimensionless"
 
 [components.s8.cp_a]
-value = 89.990736
+value = 44.279115569
 unit = "J/(mol*K)"
 
 [components.s8.cp_b]
-value = 0.041428662
+value = 0.68197674853
 unit = "J/(mol*K**2)"
 
 [components.s8.cp_c]
-value = 0.001475818
+value = -0.0013731471173
 unit = "J/(mol*K**3)"
 
 [components.s8.cp_d]
-value = -1.923e-06
+value = 1.2599786089e-06
 unit = "J/(mol*K**4)"
 
 [components.s8.cp_e]
-value = 7.465972e-10
+value = -4.3377824948e-10
 unit = "J/(mol*K**5)"
 
 [components.s8.ionic_charge]
@@ -19943,23 +19943,23 @@ value = 0.2059
 unit = "dimensionless"
 
 [components."sulfur(s8)".cp_a]
-value = 89.990736
+value = 44.279115569
 unit = "J/(mol*K)"
 
 [components."sulfur(s8)".cp_b]
-value = 0.041428662
+value = 0.68197674853
 unit = "J/(mol*K**2)"
 
 [components."sulfur(s8)".cp_c]
-value = 0.001475818
+value = -0.0013731471173
 unit = "J/(mol*K**3)"
 
 [components."sulfur(s8)".cp_d]
-value = -1.923e-06
+value = 1.2599786089e-06
 unit = "J/(mol*K**4)"
 
 [components."sulfur(s8)".cp_e]
-value = 7.465972e-10
+value = -4.3377824948e-10
 unit = "J/(mol*K**5)"
 
 [components."sulfur(s8)".ionic_charge]
@@ -20003,23 +20003,23 @@ value = 0.481623142957687
 unit = "dimensionless"
 
 [components."sulfuric acid".cp_a]
-value = 37.978352
+value = 7.5326427913
 unit = "J/(mol*K)"
 
 [components."sulfuric acid".cp_b]
-value = -0.07461815
+value = 0.37848331365
 unit = "J/(mol*K**2)"
 
 [components."sulfuric acid".cp_c]
-value = 0.0003018813
+value = -0.00050847013633
 unit = "J/(mol*K**3)"
 
 [components."sulfuric acid".cp_d]
-value = 0.0
+value = 3.5851039587e-07
 unit = "J/(mol*K**4)"
 
 [components."sulfuric acid".cp_e]
-value = 0.0
+value = -1.035521472e-10
 unit = "J/(mol*K**5)"
 
 [components."sulfuric acid".ionic_charge]
@@ -20031,7 +20031,7 @@ value = 1.0
 unit = "angstrom"
 
 [components."sulfuric acid".dielectric_1]
-value = 2.0
+value = 106.0
 unit = "dimensionless"
 
 [components."sulfuric acid".dielectric_2]
@@ -20151,23 +20151,23 @@ value = 1.0
 unit = "angstrom"
 
 [components.toluene.dielectric_1]
-value = -19.2905
+value = 3.2584
 unit = "dimensionless"
 
 [components.toluene.dielectric_2]
-value = 29814.5
+value = 0.0
 unit = "K"
 
 [components.toluene.dielectric_3]
-value = -0.019678
+value = -0.003441
 unit = "1/K"
 
 [components.toluene.dielectric_4]
-value = 0.000132
+value = 1.5937e-06
 unit = "1/K**2"
 
 [components.toluene.dielectric_5]
-value = -3.11e-07
+value = 0.0
 unit = "1/K**3"
 
 [components."trans-1,3-pentadiene".Tc]
@@ -20511,7 +20511,7 @@ value = 1.0
 unit = "angstrom"
 
 [components.trans-14-dm-cy-c6.dielectric_1]
-value = 2.0
+value = 2.012142
 unit = "dimensionless"
 
 [components.trans-14-dm-cy-c6.dielectric_2]

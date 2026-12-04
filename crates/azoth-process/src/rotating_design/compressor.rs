@@ -446,7 +446,8 @@ fn weights(
         * (shaft_diameter / 2000.0).powi(2);
     let rotor = impeller_weight + shaft_weight;
 
-    let casing_thickness = (design_pressure_bara * impeller_diameter / (2.0 * 150.0)).max(10.0);
+    let casing_thickness =
+        (design_pressure_bara / 10.0 * impeller_diameter / (2.0 * 150.0)).max(10.0);
     let casing_length = bearing_span * 1.3;
     let casing_outer_diameter = impeller_diameter * 1.5;
     let mut casing = std::f64::consts::PI

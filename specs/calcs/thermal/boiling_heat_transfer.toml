@@ -20,7 +20,7 @@ edition = "`calcChenHTC`, `calcGungorWintertonHTC`, `calcGungorWintertonCorrecte
 [source.neqsim]
 class = "BoilingHeatTransfer"
 members = ["BoilingHeatTransfer.calcChenHTC"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.mass_flux]
@@ -178,7 +178,7 @@ min = 0
 severity = "error"
 rationale = "a heat flux cannot be negative; zero makes the boiling number zero.\n"
 [worked_example]
-source = "the capture's `composed_test_fluid` row at NeqSim f0c7436c, the class's own R134a-like test fluid."
+source = "the capture's `composed_test_fluid` row at NeqSim 588eeac, the class's own R134a-like test fluid."
 derivation = "G = 300 kg/(m2 s), x = 0.3, D = 0.01905 m, rho_l = 1147, rho_v = 50.1, mu_l = 1.65e-4, mu_v = 1.25e-5, cp_l = 1480, k_l = 0.078, sigma = 0.006, h_fg = 163000, dT_sat = 5 K, dP_sat = 50000 Pa, q = 20000 W/m2, quality 0.1 to 0.9, 20 intervals.\n\n  X_tt = ((1-0.3)/0.3)**0.9*(50.1/1147)**0.5*(1.65e-4/1.25e-5)**0.1 = 0.5799274339133583\n  F = 2.35*(0.213 + 1/X_tt)**0.736 = 3.823434196686962\n  Re_l = 300*0.7*0.01905/1.65e-4 = 24245.45;  Pr_l = 3.130769\n  h_l = 0.023*Re_l**0.8*Pr_l**0.4*0.078/0.01905\n  h_nuc = 0.00122*(k**0.79 cp**0.45 rho_l**0.49)/(sigma**0.5 mu_l**0.29 h_fg**0.24 rho_v**0.24)*5**0.24*50000**0.75\n  Re_tp = Re_l*F**1.25;  S = 1/(1 + 2.53e-6 Re_tp**1.17) = 0.2918448293001838\n  h_Chen = h_l F + h_nuc S = 2526.2127147050714\n  h_GW  = 3253.478374625191;  corrected = 3253.478374625191 (vertical)\n  average = 3092.2347498731165\n"
 tolerance = 1e-9
 [worked_example.inputs]

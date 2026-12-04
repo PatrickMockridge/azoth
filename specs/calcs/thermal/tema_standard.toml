@@ -17,7 +17,7 @@ edition = "the seven enum tables and `TEMAConfiguration`'s cost and head predica
 [source.neqsim]
 class = "TEMAStandard"
 members = ["TEMAStandard.recommendConfiguration"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.front_head]
@@ -152,7 +152,7 @@ min = 1
 severity = "error"
 rationale = "a bundle has at least one pass; a non-integral count is refused.\n"
 [worked_example]
-source = "the capture's `aes_r` row at NeqSim f0c7436c, the most common configuration at class R."
+source = "the capture's `aes_r` row at NeqSim 588eeac, the most common configuration at class R."
 derivation = "AES, class R, 3/4 inch tubes, triangular 30, single segmental, D = 0.5 m, pitch = 0.02381 m, 2 passes, carbon steel, no recommendation flags.\n\n  cost = 1 + 0.15 (A) + 0 (E) + 0.2 (S) = 1.3499999999999999\n  shell dp factor = 1.0 (E);  rear S is floating, so removable and good expansion\n  class R: cost 1.0, wall 0.0127 m, corrosion 0.00476 m\n  tube 3/4 inch: OD 0.01905 m, 0.7500000000000001 in\n  triangular 30: angle 30, ratio 1.25, heat factor 1.1;  single segmental: 0.75, 1.0\n  min pitch = 0.01905*1.25 = 0.0238125 m\n  A_eff = pi*((0.5 - 2*0.01905)/2)**2*(1 - 0.05) = 1.59215e-1 m2;  a_tube = 0.02381**2*sqrt(3)/2 = 4.909e-4 m2\n  count = int(324.3) = 324\n  span = 889 mm * 1.0 = 0.889 m;  min baffle = max(0.1, 0.0508) = 0.1 m;  max = 0.5 m\n  recommendation(false, false, false, false) = BEM\n"
 tolerance = 1e-9
 [worked_example.inputs]

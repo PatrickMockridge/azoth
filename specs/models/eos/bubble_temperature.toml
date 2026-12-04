@@ -21,7 +21,7 @@ doi = "10.1016/0378-3812(82)85002-4"
 [source.neqsim]
 class = "BubblePointTemperatureFlash"
 members = ["BubblePointTemperatureFlash"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "bubble_temperature_successive_substitution"

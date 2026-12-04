@@ -20,7 +20,7 @@ edition = "NeqSim master `thermodynamicoperations/flashops/PHflashSingleComp`: t
 [source.neqsim]
 class = "PHflashSingleComp"
 members = ["PHflashSingleComp.run"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "saturation_lever_rule_with_ph_inversion"

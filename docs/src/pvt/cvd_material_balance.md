@@ -80,5 +80,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Whitson, C. H. & Torp, S. B. (1983). "Evaluating Constant-Volume Depletion Data." Journal of Petroleum Technology 35(3), 610-620. DOI 10.2118/10067-PA.
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/CvdMaterialBalance.java` at commit b40bb113 is the port source.
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/util/CvdMaterialBalance.java` at commit 588eeac is the port source.
 - `validation/neqsim/captures/pvt_cvd_material_balance.tsv` - the analytic binary and ternary paths, the published NS-1 Table 1, and the absent, unresolved and inconsistent states.

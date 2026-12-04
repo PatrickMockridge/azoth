@@ -18,7 +18,7 @@ doi = "10.1021/ie00076a024"
 [source.neqsim]
 class = "ChungDenseConductivityMethod"
 members = ["ChungDenseConductivityMethod.calcConductivity"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.T]

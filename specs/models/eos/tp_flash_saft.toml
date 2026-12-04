@@ -14,7 +14,7 @@ assumptions = [
 references = [
     "Lafitte, T.; Apostolakou, A.; Avendano, C.; Galindo, A.; Adjiman, C. S.; Muller, E. A.; Jackson, G. (2013). \"Accurate statistical associating fluid theory for chain molecules formed from Mie segments.\" The Journal of Chemical Physics 139(15), 154504. DOI 10.1063/1.4819786",
     "Wilson, G. M. (1969). \"A Modified Redlich-Kwong Equation of State, Application to General Physical Data Calculations.\" Paper 15C, AIChE 65th National Meeting.",
-    "NeqSim master, `TPflashSAFT.java` / `SystemSAFTVRMie.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.",
+    "NeqSim master, `TPflashSAFT.java` / `SystemSAFTVRMie.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]
 [source]
 standard = "Lafitte, T. et al. (2013)"
@@ -24,7 +24,7 @@ doi = "10.1063/1.4819786"
 [source.neqsim]
 class = "TPflashSAFT"
 members = ["TPflashSAFT"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "successive_substitution_flash"

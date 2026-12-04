@@ -456,8 +456,11 @@ fn barite_ksp(temperature_k: f64, inputs: &ScaleInputs) -> f64 {
 }
 
 fn celestite_ksp(temperature_k: f64, inputs: &ScaleInputs) -> f64 {
-    let ln_ksp = -10452.9 / temperature_k + 19.790;
-    pressure_correction(inputs, ln_ksp.exp(), temperature_k, -47.0, -6.5e-3)
+    let p_ksp = -35.3106
+        + 0.00422837 * temperature_k
+        + 318312.0 / (temperature_k * temperature_k)
+        + 14.99586 * temperature_k.log10();
+    pressure_correction(inputs, 10.0_f64.powf(-p_ksp), temperature_k, -47.0, -6.5e-3)
 }
 
 fn anhydrite_ksp(temperature_k: f64, inputs: &ScaleInputs) -> f64 {

@@ -12,11 +12,14 @@ from typing import Any
 
 CEPCI_2019 = 607.5
 CEPCI_2020 = 596.2
-CEPCI_2021 = 708.0
+CEPCI_2021 = 708.8
 CEPCI_2022 = 816.0
-CEPCI_2023 = 800.0
-CEPCI_2024 = 820.0
-CEPCI_2025 = 840.0
+CEPCI_2023 = 797.9
+CEPCI_2024 = 797.0
+CEPCI_2025 = 810.0
+CEPCI_TURTON_2001 = 397.0
+CEPCI_SEIDER_2013 = 567.0
+CEPCI_TOWLER_2010 = 532.9
 
 BARE_MODULE_B1 = 1.89
 BARE_MODULE_B2 = 1.35
@@ -268,8 +271,10 @@ def air_cooler(area_m2: float, ratio: float) -> float:
 def sieve_trays(diameter_m: float, number_of_trays: float, ratio: float) -> float:
     if diameter_m <= 0.0 or number_of_trays <= 0.0:
         return 0.0
-    d = min(max(diameter_m, 0.3), 5.0)
-    return 468.0 * math.exp(0.1739 * d) * number_of_trays * ratio
+    diameter_ft = min(max(diameter_m, 0.3), 5.0) * 3.28084
+    per_tray = 468.0 * math.exp(0.1482 * diameter_ft)
+    tray_factor = 2.25 / (1.0414**number_of_trays) if number_of_trays < 20.0 else 1.0
+    return per_tray * tray_factor * number_of_trays * ratio
 
 
 def valve_trays(diameter_m: float, number_of_trays: float, ratio: float) -> float:
@@ -475,6 +480,30 @@ def bare_module(purchased_cost: float, pressure_factor_value: float, fm: float) 
     return purchased_cost * (BARE_MODULE_B1 + BARE_MODULE_B2 * pressure_factor_value * fm)
 
 
+def vessel_pressure_factor(design_pressure_barg: float, diameter_m: float) -> float:
+    """The Turton vessel pressure factor from design pressure and diameter."""
+    if diameter_m <= 0.0 or math.isnan(design_pressure_barg):
+        return 1.0
+    if design_pressure_barg < -0.5:
+        return 1.25
+    p = design_pressure_barg + 1.0
+    return max(1.0, (p * diameter_m / (2.0 * (850.0 - 0.6 * p)) + 0.00315) / 0.0063)
+
+
+def vessel_pressure_factor_from_wall(wall_thickness_m: float) -> float:
+    """The vessel pressure factor from the code wall over Turton's 6.3 mm base."""
+    if wall_thickness_m <= 0.0 or math.isnan(wall_thickness_m):
+        return 1.0
+    return max(1.0, wall_thickness_m / 0.0063)
+
+
+def vessel_bare_module(
+    purchased_cost: float, pressure_factor_value: float, fm: float, horizontal: bool
+) -> float:
+    b1, b2 = (1.49, 1.52) if horizontal else (2.25, 1.82)
+    return purchased_cost * (b1 + b2 * pressure_factor_value * fm)
+
+
 def total_module(bare_module_cost: float, contingency: float, engineering: float) -> float:
     return bare_module_cost * (1.0 + contingency + engineering)
 
@@ -626,7 +655,17 @@ def _column_pressure_factor(design_pressure_barg: float) -> float:
     return 2.5
 
 
-def _driver_cost(driver_type: str, power_kw: float, ratio: float) -> float:
+def motor_cost(rating_kw: float, towler_ratio: float) -> float:
+    """The explosion-proof motor cost, Towler and Sinnott Table 7.2."""
+    rating = max(rating_kw, 1.0)
+    if rating <= 2500.0:
+        cost = -1100.0 + 2100.0 * math.pow(rating, 0.6)
+    else:
+        cost = (-1100.0 + 2100.0 * math.pow(2500.0, 0.6)) * math.pow(rating / 2500.0, 0.6)
+    return max(cost, 0.0) * towler_ratio
+
+
+def _driver_cost(driver_type: str, power_kw: float, ratio: float, towler: float) -> float:
     if power_kw <= 0.0:
         return 0.0
     lowered = driver_type.lower()
@@ -636,7 +675,7 @@ def _driver_cost(driver_type: str, power_kw: float, ratio: float) -> float:
         return 2000.0 * math.pow(power_kw, 0.75) * ratio
     if lowered == "gas-engine":
         return 500.0 * math.pow(power_kw, 0.85) * ratio
-    return 300.0 * math.pow(power_kw / 0.95, 0.75) * ratio
+    return motor_cost(power_kw / 0.95, towler)
 
 
 def _tema_factor(tema_type: str) -> float:
@@ -745,7 +784,11 @@ def _equipment_pec(
     spec: dict[str, Any], common: dict[str, Any], extras: dict[str, float | None]
 ) -> float:
     kind = _s(spec, "kind")
-    ratio = cepci_ratio(float(common["cepci"]))
+    cepci = float(common["cepci"])
+    ratio = cepci_ratio(cepci)
+    turton = cepci / CEPCI_TURTON_2001
+    seider = cepci / CEPCI_SEIDER_2013
+    towler = cepci / CEPCI_TOWLER_2010
     fm = float(common["material_factor"])
     weight_total = float(common["weight_total_kg"])
     design_present = bool(common["design_present"])
@@ -759,7 +802,7 @@ def _equipment_pec(
         if volume <= 0.0:
             volume = _f(spec, "vessel_volume_m3")
         # The class prices by the separator's orientation, whose default is horizontal.
-        return 0.0 if volume <= 0.0 else horizontal_vessel_by_volume(volume, ratio)
+        return 0.0 if volume <= 0.0 else horizontal_vessel_by_volume(volume, turton)
 
     if kind == "reactor":
         diameter = _f(spec, "vessel_diameter_m")
@@ -767,7 +810,7 @@ def _equipment_pec(
         volume = (
             math.pi / 4.0 * diameter * diameter * length if diameter > 0.0 and length > 0.0 else 0.0
         )
-        vessel = vertical_vessel_by_volume(volume, ratio)
+        vessel = vertical_vessel_by_volume(volume, turton)
         pressure = pressure_factor(max(_f(spec, "design_pressure_bara") - 1.01325, 0.0))
         catalyst = _f(spec, "catalyst_mass_kg") * _f(spec, "catalyst_cost_per_kg", 8.0)
         internals = vessel * _f(spec, "internals_fraction", 0.45) + max(
@@ -781,7 +824,7 @@ def _equipment_pec(
         height = _f(spec, "height_m")
         area = math.pi / 4.0 * diameter * diameter
         shell = (
-            vertical_vessel_by_volume(area * height, ratio)
+            vertical_vessel_by_volume(area * height, turton)
             * _column_pressure_factor(_f(spec, "design_pressure_barg"))
             * fm
         )
@@ -796,32 +839,32 @@ def _equipment_pec(
                     _s(spec, "tray_type"),
                     diameter,
                     _f(spec, "number_of_trays"),
-                    ratio,
+                    seider,
                 )
                 * fm
             )
         reboiler = 0.0
         if _b(spec, "include_reboiler") and _f(spec, "reboiler_duty_kw") > 0.0:
             reboiler_area = _f(spec, "reboiler_duty_kw") * 1000.0 / (1000.0 * 30.0)
-            reboiler = shell_tube_heat_exchanger(reboiler_area, ratio) * 1.3 * fm
+            reboiler = shell_tube_heat_exchanger(reboiler_area, turton) * 1.3 * fm
         condenser = 0.0
         if _b(spec, "include_condenser") and _f(spec, "condenser_duty_kw") > 0.0:
             condenser_area = _f(spec, "condenser_duty_kw") * 1000.0 / (800.0 * 20.0)
-            condenser = shell_tube_heat_exchanger(condenser_area, ratio) * fm
+            condenser = shell_tube_heat_exchanger(condenser_area, turton) * fm
         return shell + internals + reboiler + condenser
 
     if kind == "absorber":
         diameter = _f(spec, "diameter_m")
         height = _f(spec, "height_m")
         area = math.pi / 4.0 * diameter * diameter
-        shell = vertical_vessel_by_volume(area * height, ratio)
+        shell = vertical_vessel_by_volume(area * height, turton)
         absorber_type = _s(spec, "absorber_type").lower()
         if absorber_type == "trayed":
             internals = _trays(
                 _s(spec, "tray_type"),
                 diameter,
                 _f(spec, "number_of_stages"),
-                ratio,
+                seider,
             )
         elif absorber_type == "spray":
             internals = (5000.0 + 2000.0 * area) * ratio
@@ -836,11 +879,11 @@ def _equipment_pec(
             total += 1500.0 * area * fm * ratio
         if _b(spec, "include_reboiler"):
             reboiler_area = _f(spec, "reboiler_duty_kw") * 1000.0 / (800.0 * 30.0)
-            total += shell_tube_heat_exchanger(reboiler_area, ratio) * fm
+            total += shell_tube_heat_exchanger(reboiler_area, turton) * fm
         if _b(spec, "include_reflux_system"):
             drum_volume = 0.1 * area * height
-            drum = horizontal_vessel_by_weight(drum_volume * 100.0, ratio)
-            total += (drum + centrifugal_pump(10.0, ratio)) * fm
+            drum = horizontal_vessel_by_weight(drum_volume * 100.0, turton)
+            total += (drum + centrifugal_pump(10.0, turton)) * fm
         return total
 
     if kind == "compressor":
@@ -849,21 +892,21 @@ def _equipment_pec(
             return weight_total * 20.0
         compressor_type = _s(spec, "compressor_type").lower()
         if compressor_type == "reciprocating":
-            cost = reciprocating_compressor(power, ratio)
+            cost = reciprocating_compressor(power, turton)
         elif compressor_type == "screw":
-            cost = centrifugal_compressor(power, ratio) * 0.8
+            cost = centrifugal_compressor(power, turton) * 0.8
         elif compressor_type == "axial":
-            cost = centrifugal_compressor(power, ratio) * 1.3
+            cost = centrifugal_compressor(power, turton) * 1.3
         else:
-            cost = centrifugal_compressor(power, ratio)
+            cost = centrifugal_compressor(power, turton)
         stages = _f(spec, "number_of_stages", 1.0)
         if stages > 1.0:
             cost *= 1.0 + (stages - 1.0) * 0.25
         if _b(spec, "include_driver", True):
-            cost += _driver_cost(_s(spec, "driver_type", "electric-motor"), power, ratio)
+            cost += _driver_cost(_s(spec, "driver_type", "electric-motor"), power, ratio, towler)
         if _b(spec, "include_intercoolers") and stages > 1.0:
             area = power * 0.7 * 1000.0 / (500.0 * 30.0)
-            cost += shell_tube_heat_exchanger(area, ratio) * (stages - 1.0)
+            cost += shell_tube_heat_exchanger(area, turton) * (stages - 1.0)
         return cost
 
     if kind == "pump":
@@ -872,15 +915,15 @@ def _equipment_pec(
             return weight_total * 15.0
         pump_type = _s(spec, "pump_type").lower()
         if pump_type == "reciprocating":
-            cost = centrifugal_pump(power, ratio) * 1.5
+            cost = centrifugal_pump(power, turton) * 1.5
         elif pump_type == "gear":
             cost = 400.0 * math.pow(max(power, 1.0), 0.7) * ratio
         elif pump_type == "screw":
-            cost = centrifugal_pump(power, ratio) * 2.0
+            cost = centrifugal_pump(power, turton) * 2.0
         elif pump_type == "diaphragm":
             cost = 600.0 * math.pow(max(power, 1.0), 0.6) * ratio
         else:
-            cost = centrifugal_pump(power, ratio)
+            cost = centrifugal_pump(power, turton)
         if _b(spec, "api_rated"):
             cost *= 1.5
         seal = _s(spec, "seal_type", "single-mechanical").lower()
@@ -895,8 +938,12 @@ def _equipment_pec(
             if seal == "canned"
             else 1.0
         )
+        if pump_type not in {"reciprocating", "gear", "screw", "diaphragm"}:
+            stages = _f(spec, "number_of_stages", 1.0)
+            if stages > 1.0:
+                cost *= math.sqrt(stages)
         if _b(spec, "include_motor", True):
-            cost += 200.0 * math.pow(power / 0.9, 0.75) * ratio
+            cost += motor_cost(power / 0.9, towler)
         return cost
 
     if kind == "expander":
@@ -920,7 +967,7 @@ def _equipment_pec(
             if load_type == "generator":
                 cost += 400.0 * math.pow(power, 0.7) * ratio
             elif load_type == "compressor":
-                cost += centrifugal_compressor(power, ratio)
+                cost += centrifugal_compressor(power, turton)
             else:
                 cost += 150.0 * math.pow(power, 0.6) * ratio
         if _b(spec, "include_gearbox"):
@@ -941,11 +988,11 @@ def _equipment_pec(
         if exchanger_type == "plate":
             cost = plate_heat_exchanger(area, ratio)
         elif exchanger_type in {"air-cooler", "aircooler"}:
-            cost = air_cooler(area, ratio)
+            cost = air_cooler(area, turton)
         elif exchanger_type == "double-pipe":
-            cost = shell_tube_heat_exchanger(area, ratio) * 0.6
+            cost = shell_tube_heat_exchanger(area, turton) * 0.6
         else:
-            cost = shell_tube_heat_exchanger(area, ratio)
+            cost = shell_tube_heat_exchanger(area, turton)
         cost *= _tema_factor(_s(spec, "tema_type", "AES"))
         shell_passes = _f(spec, "shell_passes", 1.0)
         if shell_passes > 1.0:
@@ -1019,7 +1066,7 @@ def _equipment_pec(
         volume = (
             math.pi / 4.0 * diameter * diameter * length if diameter > 0.0 and length > 0.0 else 0.0
         )
-        vessel = horizontal_vessel_by_volume(volume, ratio)
+        vessel = horizontal_vessel_by_volume(volume, turton)
         elements = max(_f(spec, "required_elements"), 1.0) * _f(spec, "element_cost_usd", 450.0)
         correlation = (vessel + elements) * (1.0 + _f(spec, "auxiliaries_fraction", 0.35))
         fallback = _f(spec, "empty_vessel_weight_kg") * _f(
@@ -1150,9 +1197,9 @@ def _equipment_pec(
             cost = steam()
         cost *= fm
         if _b(spec, "include_intercondensers") and stages > 1.0:
-            cost += (stages - 1.0) * shell_tube_heat_exchanger(capacity * 0.1, ratio) * fm
+            cost += (stages - 1.0) * shell_tube_heat_exchanger(capacity * 0.1, turton) * fm
         if _b(spec, "include_aftercondenser", True):
-            cost += shell_tube_heat_exchanger(capacity * 0.15, ratio) * fm
+            cost += shell_tube_heat_exchanger(capacity * 0.15, turton) * fm
         return cost
 
     if kind == "pipe":
@@ -1319,6 +1366,24 @@ def estimate_equipment(spec: dict[str, Any], common: dict[str, Any]) -> dict[str
             float(common["contingency"]),
             float(common["engineering"]),
         )
+        if design_present and kind == "separator":
+            diameter = _f(spec, "inner_diameter_m")
+            length = _f(spec, "tangent_length_m")
+            shell_weight = _f(spec, "vessel_shell_weight_kg")
+            if shell_weight > 0.0 and diameter > 0.0 and length > 0.0:
+                wall_m = shell_weight / (0.032 * diameter * 1.0e3 * length) / 1.0e3
+                fp = vessel_pressure_factor_from_wall(wall_m)
+            else:
+                fp = vessel_pressure_factor(float(common["max_design_pressure_barg"]), diameter)
+            bmc = vessel_bare_module(pec, fp, fm, True)
+            tmc = total_module(bmc, float(common["contingency"]), float(common["engineering"]))
+            stack = {
+                "purchased_equipment_cost": pec,
+                "bare_module_cost": bmc,
+                "total_module_cost": tmc,
+                "grass_roots_cost": grass_roots(tmc),
+                "installation_man_hours": stack["installation_man_hours"],
+            }
         if kind in _MODULE_ONLY_TOTAL or stack["total_module_cost"] > 0.0:
             total_cost = stack["total_module_cost"]
         elif design_present:

@@ -10,7 +10,7 @@ assumptions = [
     "the case tolerance is measured: the density agrees with the capture to `4.4e-9` relative, the residue of the two Rackett correlations.",
 ]
 references = [
-    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`pureCarbonDioxideDensityKgM3`), Apache-2.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.",
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`pureCarbonDioxideDensityKgM3`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
     "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the helper's density over the solubility states.",
 ]
 [source]
@@ -20,7 +20,7 @@ edition = "A pure-CO2 SRK TP flash, read through `getDensity(\"kg/m3\")`."
 [source.neqsim]
 class = "SystemVanLaarActivitySRK"
 members = ["SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3"]
-commit = "0e34f48d4fea4810feab5404541d7faf3f6fd8b1"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.T]

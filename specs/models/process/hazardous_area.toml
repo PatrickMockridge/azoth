@@ -25,7 +25,7 @@ edition = "Its `effectiveDiameterM`, `lflMassFraction`, `hazardousDistanceM`, th
 [source.neqsim]
 class = "HazardousAreaCalculator"
 members = ["HazardousAreaCalculator.effectiveDiameterM"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [algorithm]
 scheme = "iec_60079_10_1_jet_axial_decay"

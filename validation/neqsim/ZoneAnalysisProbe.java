@@ -3,8 +3,8 @@
 //
 // Compile and run from this directory:
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar ZoneAnalysisProbe.java
-//     java -cp .:neqsim-b40bb11.jar ZoneAnalysisProbe > captures/zone_analysis_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar ZoneAnalysisProbe.java
+//     java -cp .:neqsim-588eeac.jar ZoneAnalysisProbe > captures/zone_analysis_probe.tsv
 //
 // `calculateZones` calls the permissive `calculate()`, not `calculateStrict()`. Each zone
 // overrides only the eight transport properties, runs the full rating, and restores them; the

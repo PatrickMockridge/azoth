@@ -5,29 +5,29 @@ pitzer_hydrate_salinity
   nacl_2.0wt status=solved temperature_k=279.3624792008518 structure=1 residual=2.4207302828897615E-12 water_activity=0.9636691574707457
   nacl_5.0wt status=solved temperature_k=278.0989682144884 structure=1 residual=5.607598591959426E-9 water_activity=0.9454799549354393
   nacl_10.0wt status=solved temperature_k=275.7223565939862 structure=1 residual=9.964333797550205E-10 water_activity=0.9116592593140112
-  nacl_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.644778189299487
-  nacl_20.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7052447594600049
-  nacl_25.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7838008445650594
+  nacl_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.644778189299487. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
+  nacl_20.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7052447594600049. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
+  nacl_25.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7838008445650594. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
  nacl_60bara
   nacl_0.0wt status=solved temperature_k=282.7387841854995 structure=1 residual=1.8853041332525557E-9 water_activity=0.9684024541371306
   nacl_1.0wt status=solved temperature_k=282.2679137796199 structure=1 residual=1.2010277209988044E-9 water_activity=0.9627343992196677
   nacl_2.0wt status=solved temperature_k=281.7928737532727 structure=1 residual=9.009244457508044E-10 water_activity=0.9570354432079475
   nacl_5.0wt status=solved temperature_k=280.3036909378959 structure=1 residual=1.1348566530311445E-10 water_activity=0.9392964018079235
   nacl_10.0wt status=solved temperature_k=277.4941535500418 structure=1 residual=1.202920651253515E-9 water_activity=0.9063595276172166
-  nacl_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.5833753590050516
-  nacl_20.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.6432998518980717
-  nacl_25.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7211955853201184
+  nacl_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.5833753590050516. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
+  nacl_20.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.6432998518980717. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
+  nacl_25.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.7211955853201184. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
  mgcl2_30bara
   mgcl2_0.0wt status=solved temperature_k=280.174751018728 structure=1 residual=4.4608028372293157E-10 water_activity=0.9754346764528251
   mgcl2_1.0wt status=solved temperature_k=279.82166883448934 structure=1 residual=1.0912293290603303E-10 water_activity=0.9703135822396779
   mgcl2_2.0wt status=solved temperature_k=279.45524530889224 structure=1 residual=8.638867399175953E-12 water_activity=0.9650100346510214
   mgcl2_5.0wt status=solved temperature_k=278.15787436457356 structure=1 residual=5.449857217314373E-9 water_activity=0.9463248359060416
   mgcl2_10.0wt status=solved temperature_k=274.99792868628487 structure=1 residual=1.5377277228151384E-10 water_activity=0.9014580649508442
-  mgcl2_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.6686771092030135
-  mgcl2_20.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.773448814128053
-  mgcl2_25.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.931218968989509
+  mgcl2_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.6686771092030135. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
+  mgcl2_20.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.773448814128053. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
+  mgcl2_25.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.931218968989509. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.
  cacl2_30bara
   cacl2_1.0wt status=solved temperature_k=279.8744508755975 structure=1 residual=1.3744361203770469E-10 water_activity=0.9710784705264758
   cacl2_5.0wt status=solved temperature_k=278.54615841280315 structure=1 residual=4.5977319623522225E-9 water_activity=0.951901636616332
   cacl2_10.0wt status=solved temperature_k=276.25495454369377 structure=1 residual=1.9798416220181315E-9 water_activity=0.919192085382017
-  cacl2_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.632849674167858
+  cacl2_15.0wt status=refused reason=IllegalStateException:No Pitzer hydrate equilibrium bracket in 274.19-323.15 K; last log fugacity residual=0.632849674167858. The lower bound is the Henry-reference limit of the dissolved gases; a hydrate temperature below it cannot be calculated with this model.

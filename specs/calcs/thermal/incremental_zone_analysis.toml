@@ -20,7 +20,7 @@ edition = "`calculate()` with `calcTubeSideHTC`, `calcShellSideHTC`, `calcSingle
 [source.neqsim]
 class = "IncrementalZoneAnalysis"
 members = ["IncrementalZoneAnalysis.calcTubeSideHTC"]
-commit = "b40bb1134508faa24b07aed9a23c4d52865e5c2a"
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
 [inputs.tube_inside_diameter]
@@ -301,7 +301,7 @@ min = 0
 severity = "error"
 rationale = "a fouling resistance cannot be negative."
 [worked_example]
-source = "the capture's `single_liquid_default` row at NeqSim f0c7436c: one liquid zone on the class's default geometry."
+source = "the capture's `single_liquid_default` row at NeqSim 588eeac: one liquid zone on the class's default geometry."
 derivation = "The tube-side mass flux is 10/(pi/4*0.01483**2*50) = 1157.4 kg/(m**2 s); Re is 34342.27 and the Gnielinski coefficient is 2353.2086219276475 W/(m**2 K), the same as the rating's default. The shell side is Kern with the liquid properties: h_shell = 5663.977997811559. With 1/U = 1/h_shell + 0.000176 + d_o ln(d_o/d_i)/(2*52) + (d_o/d_i)*0.000176 + (d_o/d_i)/h_tube the answer is 854.4225155154656, and 150000/(854.4225155154656*80) = 2.1944646424361007 m**2.\n"
 tolerance = 1e-9
 [worked_example.inputs]

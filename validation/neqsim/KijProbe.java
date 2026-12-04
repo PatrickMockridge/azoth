@@ -2,8 +2,8 @@
 // methane/n-butane, so a mixture difference between the two libraries can be traced to the
 // data rather than to the algebra.
 //
-//     javac -proc:none -cp neqsim-b40bb11.jar KijProbe.java
-//     java -cp .:neqsim-b40bb11.jar KijProbe
+//     javac -proc:none -cp neqsim-588eeac.jar KijProbe.java
+//     java -cp .:neqsim-588eeac.jar KijProbe
 //
 // NeqSim holds bar throughout.
 

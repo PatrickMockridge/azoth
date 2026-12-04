@@ -115,7 +115,7 @@ satisfy for the result to mean what it says.
 
 ## Worked example
 
-Source: the capture's `composed_test_fluid` row at NeqSim f0c7436c, the class's own R134a-like test fluid.
+Source: the capture's `composed_test_fluid` row at NeqSim 588eeac, the class's own R134a-like test fluid.
 
 | Input | Value |
 |---|---|

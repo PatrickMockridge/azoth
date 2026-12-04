@@ -9,9 +9,9 @@
 // The topology is the one `crates/azoth-dexpi/tests/fixtures/oracle_simple.toml` mirrors:
 // a feed, a separator, a compressor, a cooler, a throttling valve, and two product streams.
 //
-//     javac -proc:none -cp neqsim-f0c7436.jar Dexpi20ProcessProbe.java
-//     java -cp .:neqsim-f0c7436.jar Dexpi20ProcessProbe > captures/dexpi_process_simple.tsv
-//     java -cp .:neqsim-f0c7436.jar Dexpi20ProcessProbe simple \
+//     javac -proc:none -cp neqsim-588eeac.jar Dexpi20ProcessProbe.java
+//     java -cp .:neqsim-588eeac.jar Dexpi20ProcessProbe > captures/dexpi_process_simple.tsv
+//     java -cp .:neqsim-588eeac.jar Dexpi20ProcessProbe simple \
 //       --xml ../dexpi/neqsim/process_simple.dexpi.xml
 //
 // The default run writes no file and prints only the inventory, so `tools/oracle_sweep.py` is

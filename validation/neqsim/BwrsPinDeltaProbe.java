@@ -3,8 +3,8 @@
 // `s_res` and `cp_res`, which the fix rewrote, so its three states are printed
 // again here and compared with the old `cubic_phase_breadth_probe.tsv` block.
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar BwrsPinDeltaProbe.java
-//     java -cp .:neqsim-0e34f48.jar BwrsPinDeltaProbe > captures/bwrs_pin_delta_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar BwrsPinDeltaProbe.java
+//     java -cp .:neqsim-588eeac.jar BwrsPinDeltaProbe > captures/bwrs_pin_delta_probe.tsv
 
 import java.util.Locale;
 import neqsim.thermo.component.ComponentInterface;

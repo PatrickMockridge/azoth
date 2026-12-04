@@ -25,8 +25,8 @@ import neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops
  * supercritical flag, the dispatchers a caller uses, and the New3 grid/transitions.
  *
  * <pre>
- * javac -proc:none -cp neqsim-0e34f48.jar -d . PhaseEnvelopeBreadthProbe.java
- * java -cp .:neqsim-0e34f48.jar neqsim.thermodynamicoperations.PhaseEnvelopeBreadthProbe
+ * javac -proc:none -cp neqsim-588eeac.jar -d . PhaseEnvelopeBreadthProbe.java
+ * java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.PhaseEnvelopeBreadthProbe
  * </pre>
  */
 public final class PhaseEnvelopeBreadthProbe {

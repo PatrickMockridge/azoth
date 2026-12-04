@@ -85,4 +85,4 @@ declared checks *that call* could not evaluate.
 - Filippov, L. P. (1955). "Teploprovodnost' zhidkikh smesey." Vestnik Moskovskogo Universiteta, Seriya Fiziko-Matematicheskikh i Estestvennykh Nauk 8, 67-69.
 - Missenard, F. A. (1965). Comptes Rendus 260, 5521. The pressure correction.
 - Poling, B. E.; Prausnitz, J. M.; O'Connell, J. P. (2001). "The Properties of Gases and Liquids", 5th edition, Chapter 10.
-- NeqSim master, `physicalproperties/methods/liquidphysicalproperties/conductivity/FilippovConductivityMethod.java`, Apache-2.0, commit b40bb1134508faa24b07aed9a23c4d52865e5c2a.
+- NeqSim master, `physicalproperties/methods/liquidphysicalproperties/conductivity/FilippovConductivityMethod.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.

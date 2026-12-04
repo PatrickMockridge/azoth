@@ -4,8 +4,8 @@
 // reads them reflectively, prints them beside the phase's own component state,
 // and records the composition-call statefulness (helum, once present, stays).
 //
-//     javac -proc:none -cp neqsim-0e34f48.jar BnsSystemProbe.java
-//     java -cp .:neqsim-0e34f48.jar BnsSystemProbe > captures/bns_system_probe.tsv
+//     javac -proc:none -cp neqsim-588eeac.jar BnsSystemProbe.java
+//     java -cp .:neqsim-588eeac.jar BnsSystemProbe > captures/bns_system_probe.tsv
 //
 // NeqSim 3.30.0, commit 0e34f48d4fea4810feab5404541d7faf3f6fd8b1.
 
