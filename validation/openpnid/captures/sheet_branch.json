@@ -1,0 +1,1197 @@
+{
+  "document": {
+    "actuations": [],
+    "bubbles": [],
+    "doc_attr_meta": {},
+    "doc_attrs": {},
+    "drawing_no": "PID-101",
+    "height": 297.0,
+    "issues": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "T-101.out 未接管",
+        "item": "Tank-1",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "XV-103.out 未接管",
+        "item": "BallValve-2",
+        "kind": "open_port",
+        "port": "out"
+      }
+    ],
+    "items": [
+      {
+        "attr_meta": {},
+        "attrs": {
+          "Capacity": "",
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Head": "",
+          "Ident": "P-101",
+          "Material": "",
+          "Power": "",
+          "Service": "",
+          "Spare": "",
+          "Speed": "",
+          "Type": ""
+        },
+        "chambers": {},
+        "dexpi_class": "CentrifugalPump",
+        "id": "CentrifugalPump-1",
+        "kind": "equipment",
+        "mirrored": false,
+        "off_page": null,
+        "persistent_context": "OpenPnID",
+        "ports": [
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -7.5,
+            "dy": 0.0,
+            "name": "suction",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-1",
+            "persistent_context": "OpenPnID",
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 7.5,
+            "dy": 0.0,
+            "name": "discharge",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-2",
+            "persistent_context": "OpenPnID",
+            "side": "east",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 0.0,
+            "dy": -7.5,
+            "name": "drain",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-3",
+            "persistent_context": "OpenPnID",
+            "side": "south",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "P-101",
+        "x": 100.0,
+        "y": 150.0
+      },
+      {
+        "attr_meta": {},
+        "attrs": {
+          "Ident": "XV-101",
+          "Material": "",
+          "PipingClass": "",
+          "Service": "",
+          "Size": ""
+        },
+        "chambers": {},
+        "dexpi_class": "BallValve",
+        "id": "BallValve-1",
+        "kind": "piping_component",
+        "mirrored": false,
+        "off_page": null,
+        "persistent_context": "OpenPnID",
+        "ports": [
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -5.0,
+            "dy": 0.0,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "BallValve-1-in",
+            "persistent_context": null,
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 5.0,
+            "dy": 0.0,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "BallValve-1-out",
+            "persistent_context": null,
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "XV-101",
+        "x": 160.0,
+        "y": 150.0
+      },
+      {
+        "attr_meta": {},
+        "attrs": {
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Ident": "T-101",
+          "Material": "",
+          "Service": "",
+          "Volume": ""
+        },
+        "chambers": {},
+        "dexpi_class": "Tank",
+        "id": "Tank-1",
+        "kind": "equipment",
+        "mirrored": false,
+        "off_page": null,
+        "persistent_context": "OpenPnID",
+        "ports": [
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -10.0,
+            "dy": 7.5,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-4",
+            "persistent_context": "OpenPnID",
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 10.0,
+            "dy": -7.5,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "Nozzle-5",
+            "persistent_context": "OpenPnID",
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "T-101",
+        "x": 240.0,
+        "y": 150.0
+      },
+      {
+        "attr_meta": {},
+        "attrs": {
+          "Ident": "TEE-101",
+          "Size": "DN50"
+        },
+        "chambers": {},
+        "dexpi_class": "PipeTee",
+        "id": "PipeTee-1",
+        "kind": "piping_component",
+        "mirrored": false,
+        "off_page": null,
+        "persistent_context": "OpenPnID",
+        "ports": [
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -8.0,
+            "dy": 0.0,
+            "name": "a",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "PipeTee-1-a",
+            "persistent_context": null,
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 8.0,
+            "dy": 0.0,
+            "name": "b",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "PipeTee-1-b",
+            "persistent_context": null,
+            "side": "east",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 0.0,
+            "dy": 8.0,
+            "name": "c",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "PipeTee-1-c",
+            "persistent_context": null,
+            "side": "north",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 0.0,
+            "dy": -8.0,
+            "name": "d",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "PipeTee-1-d",
+            "persistent_context": null,
+            "side": "south",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "TEE-101",
+        "x": 130.0,
+        "y": 150.0
+      },
+      {
+        "attr_meta": {},
+        "attrs": {
+          "Ident": "XV-103",
+          "Material": "",
+          "PipingClass": "",
+          "Service": "",
+          "Size": ""
+        },
+        "chambers": {},
+        "dexpi_class": "BallValve",
+        "id": "BallValve-2",
+        "kind": "piping_component",
+        "mirrored": false,
+        "off_page": null,
+        "persistent_context": "OpenPnID",
+        "ports": [
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": -5.0,
+            "dy": 0.0,
+            "name": "in",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "BallValve-2-in",
+            "persistent_context": null,
+            "side": "west",
+            "sub_tag": null
+          },
+          {
+            "attr_meta": {},
+            "attrs": {},
+            "chamber_id": null,
+            "dx": 5.0,
+            "dy": 0.0,
+            "name": "out",
+            "node_attr_meta": {},
+            "node_attrs": {},
+            "nozzle_class": null,
+            "nozzle_id": "BallValve-2-out",
+            "persistent_context": null,
+            "side": "east",
+            "sub_tag": null
+          }
+        ],
+        "rotation": 0.0,
+        "tag": "XV-103",
+        "x": 130.0,
+        "y": 210.0
+      }
+    ],
+    "lines": {
+      "L-101": {
+        "attr_meta": {},
+        "attrs": {
+          "FluidCode": "P",
+          "LineNumber": "L-101",
+          "NominalDiameterRepresentation": "DN50",
+          "PipingClassCode": "A1A"
+        },
+        "id": null
+      }
+    },
+    "meta_attr_meta": {},
+    "meta_attrs": {},
+    "notes": [],
+    "open_ends": [],
+    "persistent_context": null,
+    "pipes": [
+      {
+        "attr_meta": {},
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": "DN50",
+        "fluid_code": "P",
+        "from_item": "CentrifugalPump-1",
+        "from_port": "discharge",
+        "id": "PipingNetworkSystem-1",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-101",
+        "material": null,
+        "persistent_context": "OpenPnID",
+        "piping_class": "A1A",
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "PipeTee-1",
+        "to_port": "a"
+      },
+      {
+        "attr_meta": {},
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": "DN50",
+        "fluid_code": "P",
+        "from_item": "PipeTee-1",
+        "from_port": "b",
+        "id": "PipingNetworkSystem-3",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-101",
+        "material": null,
+        "persistent_context": "OpenPnID",
+        "piping_class": "A1A",
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "BallValve-1",
+        "to_port": "in"
+      },
+      {
+        "attr_meta": {},
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": "DN50",
+        "fluid_code": "P",
+        "from_item": "BallValve-1",
+        "from_port": "out",
+        "id": "PipingNetworkSystem-2",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-101",
+        "material": null,
+        "persistent_context": "OpenPnID",
+        "piping_class": "A1A",
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "Tank-1",
+        "to_port": "in"
+      },
+      {
+        "attr_meta": {},
+        "attrs": {},
+        "design_p": null,
+        "design_t": null,
+        "dn": "DN50",
+        "fluid_code": "P",
+        "from_item": "PipeTee-1",
+        "from_port": "c",
+        "id": "PipingNetworkSystem-4",
+        "inferred_end": null,
+        "insulation": null,
+        "line": null,
+        "line_number": "L-102",
+        "material": null,
+        "persistent_context": "OpenPnID",
+        "piping_class": "A1A",
+        "route_anchor": null,
+        "route_points": null,
+        "slope": null,
+        "to_item": "BallValve-2",
+        "to_port": "in"
+      }
+    ],
+    "relations": [],
+    "signals": [],
+    "title_block": {
+      "approver": "",
+      "checker": "",
+      "date": "2026-12-04",
+      "designer": "",
+      "drawing_no": "PID-101",
+      "owner": "",
+      "plant": "",
+      "project": "",
+      "project_no": "",
+      "reviewer": "",
+      "revision": "0",
+      "revisions": [],
+      "scale": "NTS",
+      "sheet": "1/1",
+      "title": "管道及仪表流程图"
+    },
+    "trips": [],
+    "width": 420.0
+  },
+  "issues": [
+    {
+      "detail": "P-101.suction 未接管",
+      "item": "CentrifugalPump-1",
+      "kind": "open_port",
+      "port": "suction"
+    },
+    {
+      "detail": "P-101.drain 未接管",
+      "item": "CentrifugalPump-1",
+      "kind": "open_port",
+      "port": "drain"
+    },
+    {
+      "detail": "T-101.out 未接管",
+      "item": "Tank-1",
+      "kind": "open_port",
+      "port": "out"
+    },
+    {
+      "detail": "XV-103.out 未接管",
+      "item": "BallValve-2",
+      "kind": "open_port",
+      "port": "out"
+    }
+  ],
+  "items": [
+    {
+      "attrs": {
+        "Capacity": "",
+        "DesignP": "",
+        "DesignT": "",
+        "Fluid": "",
+        "Head": "",
+        "Ident": "P-101",
+        "Material": "",
+        "Power": "",
+        "Service": "",
+        "Spare": "",
+        "Speed": "",
+        "Type": ""
+      },
+      "bbox": [
+        92.5,
+        142.5,
+        107.5,
+        157.5
+      ],
+      "chambers": {},
+      "dexpi_class": "CentrifugalPump",
+      "id": "CentrifugalPump-1",
+      "kind": "equipment",
+      "mirrored": false,
+      "ports": [
+        {
+          "angle": 180.0,
+          "at": [
+            92.5,
+            150.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": -7.5,
+          "dy": 0.0,
+          "name": "suction",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "Nozzle-1",
+          "persistent_context": "OpenPnID",
+          "side": "west",
+          "sub_tag": null
+        },
+        {
+          "angle": 0.0,
+          "at": [
+            107.5,
+            150.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 7.5,
+          "dy": 0.0,
+          "name": "discharge",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "Nozzle-2",
+          "persistent_context": "OpenPnID",
+          "side": "east",
+          "sub_tag": null
+        },
+        {
+          "angle": 270.0,
+          "at": [
+            100.0,
+            142.5
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 0.0,
+          "dy": -7.5,
+          "name": "drain",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "Nozzle-3",
+          "persistent_context": "OpenPnID",
+          "side": "south",
+          "sub_tag": null
+        }
+      ],
+      "rotation": 0.0,
+      "tag": "P-101",
+      "x": 100.0,
+      "y": 150.0
+    },
+    {
+      "attrs": {
+        "Ident": "XV-101",
+        "Material": "",
+        "PipingClass": "",
+        "Service": "",
+        "Size": ""
+      },
+      "bbox": [
+        155.0,
+        147.5,
+        165.0,
+        152.5
+      ],
+      "chambers": {},
+      "dexpi_class": "BallValve",
+      "id": "BallValve-1",
+      "kind": "piping_component",
+      "mirrored": false,
+      "ports": [
+        {
+          "angle": 180.0,
+          "at": [
+            155.0,
+            150.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": -5.0,
+          "dy": 0.0,
+          "name": "in",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "BallValve-1-in",
+          "persistent_context": null,
+          "side": "west",
+          "sub_tag": null
+        },
+        {
+          "angle": 0.0,
+          "at": [
+            165.0,
+            150.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 5.0,
+          "dy": 0.0,
+          "name": "out",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "BallValve-1-out",
+          "persistent_context": null,
+          "side": "east",
+          "sub_tag": null
+        }
+      ],
+      "rotation": 0.0,
+      "tag": "XV-101",
+      "x": 160.0,
+      "y": 150.0
+    },
+    {
+      "attrs": {
+        "DesignP": "",
+        "DesignT": "",
+        "Fluid": "",
+        "Ident": "T-101",
+        "Material": "",
+        "Service": "",
+        "Volume": ""
+      },
+      "bbox": [
+        229.99999572476813,
+        135.0,
+        250.00000427523187,
+        165.0
+      ],
+      "chambers": {},
+      "dexpi_class": "Tank",
+      "id": "Tank-1",
+      "kind": "equipment",
+      "mirrored": false,
+      "ports": [
+        {
+          "angle": 180.0,
+          "at": [
+            230.0,
+            157.5
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": -10.0,
+          "dy": 7.5,
+          "name": "in",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "Nozzle-4",
+          "persistent_context": "OpenPnID",
+          "side": "west",
+          "sub_tag": null
+        },
+        {
+          "angle": 0.0,
+          "at": [
+            250.0,
+            142.5
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 10.0,
+          "dy": -7.5,
+          "name": "out",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "Nozzle-5",
+          "persistent_context": "OpenPnID",
+          "side": "east",
+          "sub_tag": null
+        }
+      ],
+      "rotation": 0.0,
+      "tag": "T-101",
+      "x": 240.0,
+      "y": 150.0
+    },
+    {
+      "attrs": {
+        "Ident": "TEE-101",
+        "Size": "DN50"
+      },
+      "bbox": [
+        122.0,
+        142.0,
+        138.0,
+        158.0
+      ],
+      "chambers": {},
+      "dexpi_class": "PipeTee",
+      "id": "PipeTee-1",
+      "kind": "piping_component",
+      "mirrored": false,
+      "ports": [
+        {
+          "angle": 180.0,
+          "at": [
+            122.0,
+            150.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": -8.0,
+          "dy": 0.0,
+          "name": "a",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "PipeTee-1-a",
+          "persistent_context": null,
+          "side": "west",
+          "sub_tag": null
+        },
+        {
+          "angle": 0.0,
+          "at": [
+            138.0,
+            150.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 8.0,
+          "dy": 0.0,
+          "name": "b",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "PipeTee-1-b",
+          "persistent_context": null,
+          "side": "east",
+          "sub_tag": null
+        },
+        {
+          "angle": 90.0,
+          "at": [
+            130.0,
+            158.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 0.0,
+          "dy": 8.0,
+          "name": "c",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "PipeTee-1-c",
+          "persistent_context": null,
+          "side": "north",
+          "sub_tag": null
+        },
+        {
+          "angle": 270.0,
+          "at": [
+            130.0,
+            142.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 0.0,
+          "dy": -8.0,
+          "name": "d",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "PipeTee-1-d",
+          "persistent_context": null,
+          "side": "south",
+          "sub_tag": null
+        }
+      ],
+      "rotation": 0.0,
+      "tag": "TEE-101",
+      "x": 130.0,
+      "y": 150.0
+    },
+    {
+      "attrs": {
+        "Ident": "XV-103",
+        "Material": "",
+        "PipingClass": "",
+        "Service": "",
+        "Size": ""
+      },
+      "bbox": [
+        125.0,
+        207.5,
+        135.0,
+        212.5
+      ],
+      "chambers": {},
+      "dexpi_class": "BallValve",
+      "id": "BallValve-2",
+      "kind": "piping_component",
+      "mirrored": false,
+      "ports": [
+        {
+          "angle": 180.0,
+          "at": [
+            125.0,
+            210.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": -5.0,
+          "dy": 0.0,
+          "name": "in",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "BallValve-2-in",
+          "persistent_context": null,
+          "side": "west",
+          "sub_tag": null
+        },
+        {
+          "angle": 0.0,
+          "at": [
+            135.0,
+            210.0
+          ],
+          "attr_meta": {},
+          "attrs": {},
+          "chamber_id": null,
+          "dx": 5.0,
+          "dy": 0.0,
+          "name": "out",
+          "node_attr_meta": {},
+          "node_attrs": {},
+          "nozzle_class": null,
+          "nozzle_id": "BallValve-2-out",
+          "persistent_context": null,
+          "side": "east",
+          "sub_tag": null
+        }
+      ],
+      "rotation": 0.0,
+      "tag": "XV-103",
+      "x": 130.0,
+      "y": 210.0
+    }
+  ],
+  "name": "branch",
+  "obstacles": [
+    {
+      "owner": "CentrifugalPump-1",
+      "x0": 92.5,
+      "x1": 107.5,
+      "y0": 142.5,
+      "y1": 157.5
+    },
+    {
+      "owner": "BallValve-1",
+      "x0": 155.0,
+      "x1": 165.0,
+      "y0": 147.5,
+      "y1": 152.5
+    },
+    {
+      "owner": "Tank-1",
+      "x0": 229.99999572476813,
+      "x1": 250.00000427523187,
+      "y0": 135.0,
+      "y1": 165.0
+    },
+    {
+      "owner": "PipeTee-1",
+      "x0": 122.0,
+      "x1": 138.0,
+      "y0": 142.0,
+      "y1": 158.0
+    },
+    {
+      "owner": "BallValve-2",
+      "x0": 125.0,
+      "x1": 135.0,
+      "y0": 207.5,
+      "y1": 212.5
+    }
+  ],
+  "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+  "pipes": [
+    {
+      "attrs": {},
+      "design_p": null,
+      "design_t": null,
+      "dn": "DN50",
+      "ends": [
+        [
+          107.5,
+          150.0
+        ],
+        [
+          122.0,
+          150.0
+        ]
+      ],
+      "fluid_code": "P",
+      "from_item": "CentrifugalPump-1",
+      "from_port": "discharge",
+      "id": "PipingNetworkSystem-1",
+      "inferred_end": null,
+      "insulation": null,
+      "line": null,
+      "line_number": "L-101",
+      "material": null,
+      "piping_class": "A1A",
+      "route": [
+        [
+          107.5,
+          150.0
+        ],
+        [
+          122.0,
+          150.0
+        ],
+        [
+          130.0,
+          150.0
+        ]
+      ],
+      "route_anchor": null,
+      "route_points": null,
+      "slope": null,
+      "to_item": "PipeTee-1",
+      "to_port": "a"
+    },
+    {
+      "attrs": {},
+      "design_p": null,
+      "design_t": null,
+      "dn": "DN50",
+      "ends": [
+        [
+          138.0,
+          150.0
+        ],
+        [
+          155.0,
+          150.0
+        ]
+      ],
+      "fluid_code": "P",
+      "from_item": "PipeTee-1",
+      "from_port": "b",
+      "id": "PipingNetworkSystem-3",
+      "inferred_end": null,
+      "insulation": null,
+      "line": null,
+      "line_number": "L-101",
+      "material": null,
+      "piping_class": "A1A",
+      "route": [
+        [
+          130.0,
+          150.0
+        ],
+        [
+          138.0,
+          150.0
+        ],
+        [
+          155.0,
+          150.0
+        ]
+      ],
+      "route_anchor": null,
+      "route_points": null,
+      "slope": null,
+      "to_item": "BallValve-1",
+      "to_port": "in"
+    },
+    {
+      "attrs": {},
+      "design_p": null,
+      "design_t": null,
+      "dn": "DN50",
+      "ends": [
+        [
+          165.0,
+          150.0
+        ],
+        [
+          230.0,
+          157.5
+        ]
+      ],
+      "fluid_code": "P",
+      "from_item": "BallValve-1",
+      "from_port": "out",
+      "id": "PipingNetworkSystem-2",
+      "inferred_end": null,
+      "insulation": null,
+      "line": null,
+      "line_number": "L-101",
+      "material": null,
+      "piping_class": "A1A",
+      "route": [
+        [
+          165.0,
+          150.0
+        ],
+        [
+          230.0,
+          150.0
+        ],
+        [
+          230.0,
+          157.5
+        ]
+      ],
+      "route_anchor": null,
+      "route_points": null,
+      "slope": null,
+      "to_item": "Tank-1",
+      "to_port": "in"
+    },
+    {
+      "attrs": {},
+      "design_p": null,
+      "design_t": null,
+      "dn": "DN50",
+      "ends": [
+        [
+          130.0,
+          158.0
+        ],
+        [
+          125.0,
+          210.0
+        ]
+      ],
+      "fluid_code": "P",
+      "from_item": "PipeTee-1",
+      "from_port": "c",
+      "id": "PipingNetworkSystem-4",
+      "inferred_end": null,
+      "insulation": null,
+      "line": null,
+      "line_number": "L-102",
+      "material": null,
+      "piping_class": "A1A",
+      "route": [
+        [
+          130.0,
+          150.0
+        ],
+        [
+          130.0,
+          158.0
+        ],
+        [
+          125.0,
+          158.0
+        ],
+        [
+          125.0,
+          210.0
+        ]
+      ],
+      "route_anchor": null,
+      "route_points": null,
+      "slope": null,
+      "to_item": "BallValve-2",
+      "to_port": "in"
+    }
+  ],
+  "routes": {
+    "PipingNetworkSystem-1": [
+      [
+        107.5,
+        150.0
+      ],
+      [
+        122.0,
+        150.0
+      ],
+      [
+        130.0,
+        150.0
+      ]
+    ],
+    "PipingNetworkSystem-2": [
+      [
+        165.0,
+        150.0
+      ],
+      [
+        230.0,
+        150.0
+      ],
+      [
+        230.0,
+        157.5
+      ]
+    ],
+    "PipingNetworkSystem-3": [
+      [
+        130.0,
+        150.0
+      ],
+      [
+        138.0,
+        150.0
+      ],
+      [
+        155.0,
+        150.0
+      ]
+    ],
+    "PipingNetworkSystem-4": [
+      [
+        130.0,
+        150.0
+      ],
+      [
+        130.0,
+        158.0
+      ],
+      [
+        125.0,
+        158.0
+      ],
+      [
+        125.0,
+        210.0
+      ]
+    ]
+  }
+}

@@ -75,6 +75,29 @@ its theorems, and `Azoth/Axioms.lean` enforces that automatically by reporting
 the transitive axiom set of every theorem this project claims.
 
 --------------------------------------------------------------------------------
+OpenPnID
+--------------------------------------------------------------------------------
+
+  Project:   OpenPnID - https://github.com/DravenYe/OpenPnID
+  Version:   commit 4dd152a4121948a25197cc0f0e1e157e7e2232b6
+  Licence:   GNU Affero General Public License, version 3 only (AGPL-3.0-only)
+  Vendored:  crates/azoth-pnid/data/openpnid/symbols/, 143 symbol files and
+             _groups.json, unmodified
+
+OpenPnID is a P&ID editor whose native model is DEXPI 2.0.1. `crates/azoth-pnid`
+translates its drawing model, edit commands and orthogonal router; those
+translations are derivative works and are AGPL-3.0-only. The combined
+distribution is offered under AGPL-3.0, while the rest of azoth remains
+AGPL-3.0-or-later.
+
+23 of the 143 vendored symbol files carry `source` text naming DEXPI C01/C02
+reference drawings; the upstream project records those geometries as CC BY 4.0,
+and they are attributed here to DEXPI e.V. (https://creativecommons.org/licenses/by/4.0/).
+The remaining files are OpenPnID's own or are redrawn from ISO 10628-2:2012.
+All 143 files are distributed under AGPL-3.0-only; the per-file record is
+`databank/openpnid/manifest.toml`.
+
+--------------------------------------------------------------------------------
 NeqSim
 --------------------------------------------------------------------------------
 
