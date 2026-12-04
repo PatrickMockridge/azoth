@@ -7,7 +7,40 @@ use azoth_pnid::symbol::Side;
 pub fn rich() -> PnidDocument {
     let mut document = PnidDocument::blank();
     document.id = "PID-101".to_string();
-    document.title_block.drawing_no = "PID-101".to_string();
+    document.title_block = azoth_pnid::model::TitleBlock {
+        owner: "Azoth".to_string(),
+        project: "OpenPnID port".to_string(),
+        project_no: "PRJ-101".to_string(),
+        plant: "Unit 100".to_string(),
+        title: "Demo P&ID".to_string(),
+        drawing_no: "PID-101".to_string(),
+        revision: "B".to_string(),
+        scale: "1:100".to_string(),
+        date: "1970-01-01".to_string(),
+        sheet: "1/2".to_string(),
+        designer: "PM".to_string(),
+        checker: "QA".to_string(),
+        reviewer: "RV".to_string(),
+        approver: "AP".to_string(),
+        revisions: vec![
+            [
+                ("rev".to_string(), "A".to_string()),
+                ("date".to_string(), "2026-01-01".to_string()),
+                ("note".to_string(), "Issued for design".to_string()),
+                ("by".to_string(), "PM".to_string()),
+            ]
+            .into_iter()
+            .collect(),
+            [
+                ("rev".to_string(), "B".to_string()),
+                ("date".to_string(), "2026-02-01".to_string()),
+                ("note".to_string(), "Instrumentation added".to_string()),
+                ("by".to_string(), "PM".to_string()),
+            ]
+            .into_iter()
+            .collect(),
+        ],
+    };
     let pipe_in = document
         .place(
             "FlowInPipeOffPageConnector",

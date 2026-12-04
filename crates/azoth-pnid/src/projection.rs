@@ -129,6 +129,7 @@ pub struct PipeView {
     pub to_port: String,
     pub line_number: Option<String>,
     pub fluid_code: Option<String>,
+    pub dn: Option<String>,
     pub route: Vec<Point>,
     pub jumps: Vec<Point>,
     pub primitives: Vec<PlacedPrimitive>,
@@ -151,6 +152,7 @@ pub struct LabelView {
 pub struct MarkView {
     pub kind: &'static str,
     pub symbol: &'static str,
+    pub pipe: String,
     pub x: f64,
     pub y: f64,
     pub angle: f64,
@@ -588,15 +590,16 @@ pub fn project(document: &PnidDocument) -> DrawingView {
         });
     }
     let marks = crate::marks::pipe_marks(document, &lettered)
-        .into_values()
-        .flatten()
-        .map(|mark| {
+        .into_iter()
+        .flat_map(|(pipe, marks)| marks.into_iter().map(move |mark| (pipe.clone(), mark)))
+        .map(|(pipe, mark)| {
             let primitives = symbol::get(mark.symbol)
                 .map(|spec| place_geometry(spec, mark.x, mark.y, mark.angle, false))
                 .unwrap_or_default();
             MarkView {
                 kind: mark.kind,
                 symbol: mark.symbol,
+                pipe,
                 x: mark.x,
                 y: mark.y,
                 angle: mark.angle,
@@ -707,6 +710,7 @@ pub fn project(document: &PnidDocument) -> DrawingView {
                     to_port: pipe.to_port.clone(),
                     line_number: pipe.line_number.clone(),
                     fluid_code: pipe.fluid_code.clone(),
+                    dn: pipe.dn.clone(),
                     route: route.iter().map(|&(x, y)| Point::new(x, y)).collect(),
                     jumps: pipe_jumps.iter().map(|&(x, y)| Point::new(x, y)).collect(),
                     primitives: crate::layout::pipe_primitives(&route, &pipe_jumps),

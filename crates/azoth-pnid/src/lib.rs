@@ -20,6 +20,7 @@
 
 pub mod command;
 pub mod dexpi;
+pub mod dxf;
 pub mod editor;
 pub mod error;
 pub mod flow;
