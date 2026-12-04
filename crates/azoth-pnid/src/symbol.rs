@@ -10,10 +10,10 @@
 //! the generated table in `symbols_gen.rs` is the same data, compiled so the
 //! browser carries no filesystem and no second parser.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// What a symbol represents, which decides the palette section.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SymbolKind {
     Equipment,
@@ -38,7 +38,7 @@ impl SymbolKind {
 }
 
 /// Which way a nozzle faces before rotation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Side {
     West,
