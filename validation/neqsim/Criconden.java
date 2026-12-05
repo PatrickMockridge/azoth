@@ -1,155 +1,273 @@
-// NeqSim's cricondenbar and cricondentherm, scanned and refined, at 0e34f48.
+// NeqSim's criconden refinements and HC dew pressure, at 588eeac.
 //
-//     javac -proc:none -cp neqsim-588eeac.jar Criconden.java
-//     java -cp .:neqsim-588eeac.jar Criconden
+//     javac -proc:none -cp neqsim-588eeac.jar -d . Criconden.java
+//     java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.flashops.saturationops.Criconden
 //
-// Both quantities come two ways, and the driver prints both because they are not the same
-// number:
+// The probe declares NeqSim's `flashops.saturationops` package because
+// `WilsonSaturationEstimate` is package-private and its dew-pressure estimate is what
+// `HCdewPointPressureFlash` retries from. The measured facts, at the pin:
 //
-//   1. **Scanned** by `calcPTphaseEnvelope(1.0)` and read back with `get("cricondenbar")` /
-//      `get("cricondentherm")` - the extreme of the traced locus, accurate to the trace's step.
-//   2. **Refined** by `calcCricoP` / `calcCricoT`, which build a `CricondenBarFlash` /
-//      `CricondenThermFlash` and Newton the `(ln K, ln T, ln P)` system with a third residual
-//      standing in for `dP/dT = 0`. They need a starting `(T, P)` and two starting
-//      compositions; the scanned extreme is what a caller has, so that is what this feeds them.
+//   - `calcPTphaseEnvelope(1.0)` returns the scanned extrema and the phase compositions
+//     at each. `calcCricoP` / `calcCricoT` seed `CricondenBarFlash` / `CricondenThermFlash`
+//     from them; both call `EnvelopeExtremum.refine`, the bordered-continuation corrector
+//     added by upstream #5474.
+//   - `HCdewPointPressureFlash` runs `DewPointPressureFlash`, retries once from
+//     `WilsonSaturationEstimate.dewPressure` when the first run is supercritical, and
+//     restores the initial pressure when the retry is supercritical too.
+//   - `ThermodynamicOperations.calcCricondenBar` is the `saturationops.CricondenbarFlash`
+//     entry: a trace, then the same `calcCricoP` refinement.
 //
-// `CricondenbarAnalyser` does the same thing publicly - clone, `calcPTphaseEnvelope(false, 1.)`,
-// `get("cricondenbar")[1]` - so the scan is the intended entry and the refinement is the extra
-// step.
-//
-// **What this measures: neither refinement produces anything.** Measured 2026-12-02 at
-// `0e34f48` on methane/n-butane 50/50 and methane/n-butane/n-heptane 40/30/30 under
-// `SystemPrEos`, and on the SRK condensate `CricondenBarThermFlashTest` uses:
-//
-//   - `calcCricoP` and `calcCricoT` return their seed **unchanged to the last digit** on
-//     both cubics - the `run()` revert path at `CricondenBarFlash.java:170`.
-//   - `saturationops.CricondenbarFlash` via `calcCricondenBar()` throws
-//     `IsNaNException: PhasePrEos:molarVolumeAnalytical` on the PR 50/50 feed, and on the
-//     condensate returns `P=46 bar` with `T=712 K` (PR) / `670 K` (SRK) - a pressure ramp
-//     whose temperature has blown up.
-//
-// So NeqSim has three reachable cricondenbar implementations and none of them refines anything.
-// The test that exercises them cannot see it: `CricondenBarThermFlashTest` tolerates
-// `T=-1, P=-1` ("If not converged, the algorithm falls back to envelope estimate") and asserts
-// the result is within **5%** of the envelope estimate, which the reverted value *is* by
-// construction. A refinement that fails and a refinement that succeeds both pass.
-//
-// The third residual is a proxy in any case, and the class says so: "We use the direct
-// specification: g_{n+1} = sum_i dgdlnT[i] * dgdlnP[i] as proxy for the cross-sensitivity. The
-// proper form is from the bordered matrix approach" - a comment that does not match the line
-// below it, in a file that also carries unresolved working notes at `:323-328` and `:358`.
+// Every value is printed at full precision and with a stable key, so a pin move can be
+// diffed rather than re-read. The phase state is printed after `init(3)`, which is what the
+// classes themselves leave behind.
 
+package neqsim.thermodynamicoperations.flashops.saturationops;
+
+import java.util.Arrays;
+import java.util.Locale;
+import neqsim.thermo.phase.PhaseInterface;
 import neqsim.thermo.system.SystemInterface;
 import neqsim.thermo.system.SystemPrEos;
 import neqsim.thermo.system.SystemSrkEos;
 import neqsim.thermodynamicoperations.ThermodynamicOperations;
 
-public class Criconden {
+public final class Criconden {
 
-  static SystemInterface fluid(String eos, String[] names, double[] moles) {
-    SystemInterface fluid = eos.equals("srk") ? new SystemSrkEos(273.15, 1.0)
-        : new SystemPrEos(273.15, 1.0);
-    for (int i = 0; i < names.length; i++) {
-      fluid.addComponent(names[i], moles[i]);
-    }
-    fluid.setMixingRule("classic");
-    if (eos.equals("pr")) {
-      fluid.setAttractiveTerm(1);
-    }
-    return fluid;
+  private Criconden() {}
+
+  static void section(String name) {
+    System.out.printf("%n=== %s%n", name);
   }
 
-  static void one(String eos, String label, String[] names, double[] moles) {
-    SystemInterface fluid = fluid(eos, names, moles);
-    ThermodynamicOperations ops = new ThermodynamicOperations(fluid);
+  static void kv(String key, double value) {
+    System.out.printf(Locale.ROOT, "%-64s %.17g%n", key, value);
+  }
 
+  static void txt(String key, String value) {
+    System.out.printf("%-64s %s%n", key, value);
+  }
+
+  static SystemInterface fluid(String eos, double tK, double pBar, String[] names, double[] z) {
+    SystemInterface system = eos.equals("srk") ? new SystemSrkEos(tK, pBar) : new SystemPrEos(tK, pBar);
+    for (int i = 0; i < names.length; i++) {
+      system.addComponent(names[i], z[i]);
+    }
+    system.setMixingRule("classic");
+    if (eos.equals("pr")) {
+      system.setAttractiveTerm(1);
+    }
+    return system;
+  }
+
+  static void printState(String tag, SystemInterface system) {
+    system.init(3);
+    kv(tag + ".T_K", system.getTemperature());
+    kv(tag + ".P_bara", system.getPressure());
+    kv(tag + ".phases", system.getNumberOfPhases());
+    kv(tag + ".system_beta", system.getBeta());
+    for (int p = 0; p < system.getNumberOfPhases(); p++) {
+      PhaseInterface phase = system.getPhase(p);
+      txt(tag + ".phase" + p + ".type", phase.getType().toString());
+      kv(tag + ".phase" + p + ".beta", phase.getBeta());
+      kv(tag + ".phase" + p + ".molar_volume", phase.getMolarVolume());
+      for (int i = 0; i < phase.getNumberOfComponents(); i++) {
+        String name = phase.getComponent(i).getName();
+        kv(tag + ".phase" + p + ".x." + name, phase.getComponent(i).getx());
+        kv(tag + ".phase" + p + ".K." + name, phase.getComponent(i).getK());
+      }
+    }
+  }
+
+  static void refine(String tag, String eos, String[] names, double[] z) {
+    section(tag);
+    SystemInterface system;
+    try {
+      system = fluid(eos, 273.15, 1.0, names, z);
+    } catch (Throwable ex) {
+      txt(tag + ".build.error", ex.getClass().getSimpleName());
+      txt(tag + ".build.message", String.valueOf(ex.getMessage()));
+      return;
+    }
+    ThermodynamicOperations ops = new ThermodynamicOperations(system);
     double[] bar;
     double[] therm;
-    double[] barX0;
-    double[] barY0;
-    double[] thermX0;
-    double[] thermY0;
+    double[] barX;
+    double[] barY;
+    double[] thermX;
+    double[] thermY;
     try {
       ops.calcPTphaseEnvelope(1.0);
       bar = (double[]) ops.get("cricondenbar");
       therm = (double[]) ops.get("cricondentherm");
-      // The trace exposes the phase compositions at both extremes, and `CricondenBarFlash` seeds
-      // `ln K` from them. Passing the feed instead - which the first version of this driver did -
-      // starts the Newton at `ln K = 0` for a two-phase point, and it does not recover.
-      barX0 = (double[]) ops.get("cricondenbarX");
-      barY0 = (double[]) ops.get("cricondenbarY");
-      thermX0 = (double[]) ops.get("cricondenthermX");
-      thermY0 = (double[]) ops.get("cricondenthermY");
-    } catch (Exception ex) {
-      System.out.printf("%n=== %s [%s]%n  scan -> %s: %s%n", label, eos,
-          ex.getClass().getSimpleName(), ex.getMessage());
+      barX = (double[]) ops.get("cricondenbarX");
+      barY = (double[]) ops.get("cricondenbarY");
+      thermX = (double[]) ops.get("cricondenthermX");
+      thermY = (double[]) ops.get("cricondenthermY");
+    } catch (Throwable ex) {
+      txt(tag + ".trace.error", ex.getClass().getSimpleName());
+      txt(tag + ".trace.message", String.valueOf(ex.getMessage()));
       return;
     }
+    kv(tag + ".seed.bar.T_K", bar[0]);
+    kv(tag + ".seed.bar.P_bara", bar[1]);
+    kv(tag + ".seed.bar.x_len", barX.length);
+    kv(tag + ".seed.bar.y_len", barY.length);
+    txt(tag + ".seed.bar.x", Arrays.toString(barX));
+    txt(tag + ".seed.bar.y", Arrays.toString(barY));
+    kv(tag + ".seed.therm.T_K", therm[0]);
+    kv(tag + ".seed.therm.P_bara", therm[1]);
+    kv(tag + ".seed.therm.x_len", thermX.length);
+    kv(tag + ".seed.therm.y_len", thermY.length);
+    txt(tag + ".seed.therm.x", Arrays.toString(thermX));
+    txt(tag + ".seed.therm.y", Arrays.toString(thermY));
 
-    System.out.printf("%n=== %s [%s]%n", label, eos);
-    System.out.printf("scanned cricondenbar   T=%.10f K  P=%.10f bar%n", bar[0], bar[1]);
-    System.out.printf("scanned cricondentherm T=%.10f K  P=%.10f bar%n", therm[0], therm[1]);
-
-    int nc = fluid.getPhase(0).getNumberOfComponents();
-
-    double[] barRefined = new double[3];
-    barRefined[0] = bar[0];
-    barRefined[1] = bar[1];
-    double[] barX = new double[nc];
-    double[] barY = new double[nc];
-    for (int i = 0; i < nc; i++) {
-      barX[i] = barX0[i];
-      barY[i] = barY0[i];
-    }
-    System.out.printf("  seed x=%s%n  seed y=%s%n", java.util.Arrays.toString(barX0),
-        java.util.Arrays.toString(barY0));
+    double[] barRefined = {bar[0], bar[1], 0.0};
+    double[] barXRefined = barX.clone();
+    double[] barYRefined = barY.clone();
     try {
-      ops.calcCricoP(barRefined, barX, barY);
-      System.out.printf("refined cricondenbar   T=%.10f K  P=%.10f bar%n", barRefined[0],
-          barRefined[1]);
-      for (int i = 0; i < nc; i++) {
-        System.out.printf("     x[%s]=%.10g  y[%s]=%.10g%n", names[i], barX[i], names[i], barY[i]);
-      }
-    } catch (Exception ex) {
-      System.out.printf("refined cricondenbar   -> %s: %s%n", ex.getClass().getSimpleName(),
-          ex.getMessage());
+      ops.calcCricoP(barRefined, barXRefined, barYRefined);
+      kv(tag + ".refined.bar.T_K", barRefined[0]);
+      kv(tag + ".refined.bar.P_bara", barRefined[1]);
+      txt(tag + ".refined.bar.x", Arrays.toString(barXRefined));
+      txt(tag + ".refined.bar.y", Arrays.toString(barYRefined));
+      printState(tag + ".refined.bar.state", system);
+    } catch (Throwable ex) {
+      txt(tag + ".refined.bar.error", ex.getClass().getSimpleName());
+      txt(tag + ".refined.bar.message", String.valueOf(ex.getMessage()));
     }
 
-    double[] thermRefined = new double[3];
-    thermRefined[0] = therm[0];
-    thermRefined[1] = therm[1];
-    double[] thermX = new double[nc];
-    double[] thermY = new double[nc];
-    for (int i = 0; i < nc; i++) {
-      thermX[i] = thermX0[i];
-      thermY[i] = thermY0[i];
-    }
+    double[] thermRefined = {therm[0], therm[1], 0.0};
+    double[] thermXRefined = thermX.clone();
+    double[] thermYRefined = thermY.clone();
     try {
-      ops.calcCricoT(thermRefined, thermX, thermY);
-      System.out.printf("refined cricondentherm T=%.10f K  P=%.10f bar%n", thermRefined[0],
-          thermRefined[1]);
-      for (int i = 0; i < nc; i++) {
-        System.out.printf("     x[%s]=%.10g  y[%s]=%.10g%n", names[i], thermX[i], names[i], thermY[i]);
-      }
-    } catch (Exception ex) {
-      System.out.printf("refined cricondentherm -> %s: %s%n", ex.getClass().getSimpleName(),
-          ex.getMessage());
+      ops.calcCricoT(thermRefined, thermXRefined, thermYRefined);
+      kv(tag + ".refined.therm.T_K", thermRefined[0]);
+      kv(tag + ".refined.therm.P_bara", thermRefined[1]);
+      txt(tag + ".refined.therm.x", Arrays.toString(thermXRefined));
+      txt(tag + ".refined.therm.y", Arrays.toString(thermYRefined));
+      printState(tag + ".refined.therm.state", system);
+    } catch (Throwable ex) {
+      txt(tag + ".refined.therm.error", ex.getClass().getSimpleName());
+      txt(tag + ".refined.therm.message", String.valueOf(ex.getMessage()));
     }
   }
 
-  /// The `saturationops` cricondenbar: a pressure ramp with an inner Newton on `T` that calls a
-  /// real `TPflash` at every step. A different algorithm from the Michelsen system, and the only
-  /// other reachable cricondenbar NeqSim has.
-  static void saturationOps(String eos, String label, String[] names, double[] moles) {
-    SystemInterface fluid = fluid(eos, names, moles);
-    ThermodynamicOperations ops = new ThermodynamicOperations(fluid);
+  static void cricondenBar(String tag, String eos, String[] names, double[] z) {
+    section(tag);
+    SystemInterface system;
     try {
-      ops.calcCricondenBar();
-      System.out.printf("%n=== saturationops %s [%s]%n  P=%.10f bar  T=%.10f K%n", label, eos,
-          fluid.getPressure(), fluid.getTemperature());
-    } catch (Exception ex) {
-      System.out.printf("%n=== saturationops %s [%s]%n  -> %s: %s%n", label, eos,
-          ex.getClass().getSimpleName(), ex.getMessage());
+      system = fluid(eos, 273.15, 1.0, names, z);
+    } catch (Throwable ex) {
+      txt(tag + ".build.error", ex.getClass().getSimpleName());
+      return;
+    }
+    ThermodynamicOperations ops = new ThermodynamicOperations(system);
+    try {
+      double pressure = ops.calcCricondenBar();
+      kv(tag + ".P_bara", pressure);
+      kv(tag + ".T_K", system.getTemperature());
+      printState(tag + ".state", system);
+    } catch (Throwable ex) {
+      txt(tag + ".error", ex.getClass().getSimpleName());
+      txt(tag + ".message", String.valueOf(ex.getMessage()));
+    }
+  }
+
+  static void hcDew(String tag, String eos, double tK, double pBar, String[] names, double[] z) {
+    section(tag);
+    SystemInterface first;
+    try {
+      first = fluid(eos, tK, pBar, names, z);
+    } catch (Throwable ex) {
+      txt(tag + ".build.error", ex.getClass().getSimpleName());
+      return;
+    }
+    kv(tag + ".initial.T_K", first.getTemperature());
+    kv(tag + ".initial.P_bara", first.getPressure());
+    kv(tag + ".components", names.length);
+    try {
+      DewPointPressureFlash dew = new DewPointPressureFlash(first);
+      dew.run();
+      kv(tag + ".first.supercritical", dew.isSuperCritical() ? 1.0 : 0.0);
+      kv(tag + ".first.P_bara", first.getPressure());
+      if (dew.isSuperCritical() && names.length > 1) {
+        kv(tag + ".first.wilson_estimate_bara", WilsonSaturationEstimate.dewPressure(first));
+      }
+      printState(tag + ".first", first);
+    } catch (Throwable ex) {
+      txt(tag + ".first.error", ex.getClass().getSimpleName());
+      txt(tag + ".first.message", String.valueOf(ex.getMessage()));
+      kv(tag + ".first.P_bara_left", first.getPressure());
+      kv(tag + ".first.T_K_left", first.getTemperature());
+    }
+
+    SystemInterface hc;
+    try {
+      hc = fluid(eos, tK, pBar, names, z);
+    } catch (Throwable ex) {
+      txt(tag + ".hc.build.error", ex.getClass().getSimpleName());
+      return;
+    }
+    try {
+      HCdewPointPressureFlash op = new HCdewPointPressureFlash(hc);
+      op.run();
+      kv(tag + ".hc.supercritical", op.isSuperCritical() ? 1.0 : 0.0);
+      kv(tag + ".hc.P_bara", hc.getPressure());
+      printState(tag + ".hc", hc);
+    } catch (Throwable ex) {
+      txt(tag + ".hc.error", ex.getClass().getSimpleName());
+      txt(tag + ".hc.message", String.valueOf(ex.getMessage()));
+      kv(tag + ".hc.P_bara_left", hc.getPressure());
+      kv(tag + ".hc.T_K_left", hc.getTemperature());
+    }
+  }
+
+  static void filtered() {
+    String tag = "criconden.pr.filtered";
+    section(tag);
+    String[] names = {"methane", "n-butane", "n-heptane"};
+    double[] z = {0.5, 0.5, 0.0};
+    SystemInterface system;
+    try {
+      system = fluid("pr", 273.15, 1.0, names, z);
+    } catch (Throwable ex) {
+      txt(tag + ".build.error", ex.getClass().getSimpleName());
+      txt(tag + ".build.message", String.valueOf(ex.getMessage()));
+      return;
+    }
+    ThermodynamicOperations ops = new ThermodynamicOperations(system);
+    double[] bar;
+    double[] barX;
+    double[] barY;
+    try {
+      ops.calcPTphaseEnvelope(1.0);
+      bar = (double[]) ops.get("cricondenbar");
+      barX = (double[]) ops.get("cricondenbarX");
+      barY = (double[]) ops.get("cricondenbarY");
+    } catch (Throwable ex) {
+      txt(tag + ".trace.error", ex.getClass().getSimpleName());
+      txt(tag + ".trace.message", String.valueOf(ex.getMessage()));
+      return;
+    }
+    kv(tag + ".seed.T_K", bar[0]);
+    kv(tag + ".seed.P_bara", bar[1]);
+    kv(tag + ".seed.x_len", barX.length);
+    kv(tag + ".seed.y_len", barY.length);
+    txt(tag + ".seed.x", Arrays.toString(barX));
+    txt(tag + ".seed.y", Arrays.toString(barY));
+    double[] refined = {bar[0], bar[1], 0.0};
+    double[] xRefined = barX.clone();
+    double[] yRefined = barY.clone();
+    try {
+      ops.calcCricoP(refined, xRefined, yRefined);
+      kv(tag + ".refined.T_K", refined[0]);
+      kv(tag + ".refined.P_bara", refined[1]);
+      txt(tag + ".refined.x", Arrays.toString(xRefined));
+      txt(tag + ".refined.y", Arrays.toString(yRefined));
+      printState(tag + ".refined.state", system);
+    } catch (Throwable ex) {
+      txt(tag + ".refined.error", ex.getClass().getSimpleName());
+      txt(tag + ".refined.message", String.valueOf(ex.getMessage()));
     }
   }
 
@@ -160,12 +278,23 @@ public class Criconden {
     double[] fourThreeThree = {0.4, 0.3, 0.3};
     String[] condensate = {"methane", "ethane", "propane", "n-butane", "n-pentane"};
     double[] condensateMoles = {0.80, 0.10, 0.05, 0.03, 0.02};
+    String[] propane = {"propane"};
+    double[] one = {1.0};
 
-    one("pr", "methane/n-butane 50/50", binary, half);
-    one("pr", "methane/n-butane/n-heptane 40/30/30", ternary, fourThreeThree);
-    one("srk", "SRK condensate (CricondenBarThermFlashTest)", condensate, condensateMoles);
-    saturationOps("pr", "methane/n-butane 50/50", binary, half);
-    saturationOps("pr", "condensate", condensate, condensateMoles);
-    saturationOps("srk", "condensate", condensate, condensateMoles);
+    refine("criconden.pr.binary", "pr", binary, half);
+    refine("criconden.pr.ternary", "pr", ternary, fourThreeThree);
+    refine("criconden.srk.condensate", "srk", condensate, condensateMoles);
+    cricondenBar("cricondenbar.pr.binary", "pr", binary, half);
+    cricondenBar("cricondenbar.pr.ternary", "pr", ternary, fourThreeThree);
+    cricondenBar("cricondenbar.srk.condensate", "srk", condensate, condensateMoles);
+
+    hcDew("hcdew.pr.binary_300K_1bar", "pr", 300.0, 1.0, binary, half);
+    hcDew("hcdew.pr.binary_300K_50bar", "pr", 300.0, 50.0, binary, half);
+    hcDew("hcdew.pr.binary_300K_100bar", "pr", 300.0, 100.0, binary, half);
+    hcDew("hcdew.pr.binary_300K_200bar", "pr", 300.0, 200.0, binary, half);
+    hcDew("hcdew.pr.binary_400K_1bar", "pr", 400.0, 1.0, binary, half);
+    hcDew("hcdew.pr.propane_300K_1bar", "pr", 300.0, 1.0, propane, one);
+    hcDew("hcdew.pr.propane_380K_1bar", "pr", 380.0, 1.0, propane, one);
+    filtered();
   }
 }

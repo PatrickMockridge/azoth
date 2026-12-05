@@ -20,11 +20,13 @@ and the file's plastic ring is reachable as `Pall-Ring-50-plastic` (`111.1`, `0.
 
 **A probe that declares NeqSim's own package compiles with `-d .` and runs under that
 package's name**, because what it needs is package-private; `WaxReferenceProbe`,
-`PcsaftCompositionProbe`, `WaterDewPointSeedProbe` and
-`SoreideWhitson2026ParameterSetProbe` are the four, and each says in its header why -
-`WaterDewPointSeedProbe` for `TPmultiflash.multiPhaseTest`, which is the flag its whole
-chain of seeding hinges on and which no probe outside the package can read, and
-`SoreideWhitson2026ParameterSetProbe` for the 2026 parameter set's package-private class.
+`PcsaftCompositionProbe`, `WaterDewPointSeedProbe`,
+`SoreideWhitson2026ParameterSetProbe` and `Criconden` are the five, and each says in its
+header why - `WaterDewPointSeedProbe` for `TPmultiflash.multiPhaseTest`, which is the flag
+its whole chain of seeding hinges on and which no probe outside the package can read,
+`SoreideWhitson2026ParameterSetProbe` for the 2026 parameter set's package-private class, and
+`Criconden` for `WilsonSaturationEstimate`, the package-private estimate
+`HCdewPointPressureFlash` retries from.
 
 ```bash
 ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . PcsaftCompositionProbe.java
@@ -45,6 +47,21 @@ makes the next `TPflash` a multiflash rather than the two-phase seed the probe s
 ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . TpMultiflashSeedProbe.java
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.flashops.TpMultiflashSeedProbe \
   > captures/tp_multiflash_seed_probe.tsv
+```
+
+**`Criconden` is the criconden refinement and HC dew probe.** It prints, at full precision
+and with a stable key, the scanned cricondenbar and cricondentherm with their phase
+compositions, the refined `CricondenBarFlash` / `CricondenThermFlash` state (temperature,
+pressure, both compositions, K, phase types, beta and molar volumes), the
+`saturationops.CricondenbarFlash` entry, and each HC dew case's first-run supercritical flag,
+Wilson estimate, final flag and phase state - including the pure-propane refusal. The probe
+declares NeqSim's `flashops.saturationops` package for `WilsonSaturationEstimate`, so it is
+compiled with `-d .` and run under its package name.
+
+```bash
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . Criconden.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar neqsim.thermodynamicoperations.flashops.saturationops.Criconden \
+  > captures/criconden_probe.tsv
 ```
 
 **A state is passed as `T_K P_bara name z name z ...`** - the name and its mole fraction are
