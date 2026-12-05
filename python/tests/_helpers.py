@@ -70,6 +70,11 @@ _DIAGNOSTIC_FIELDS: frozenset[str] = frozenset(
         "bottom_specification_residual",
         "balance_error",
         "residual",
+        # `eos.vh_flash_qfunc`'s coupled Newton's two residues: both ~3e-13 on the
+        # accepted state, so their difference is the arithmetic's last bits rather
+        # than the answer. The boundary is the model's declared convergence bound.
+        "residual_V",
+        "residual_H",
         "tm",
         # `reactions.reactive_phase_equilibrium`'s certificate. Each is a difference of
         # `O(100)` logarithms - `sum(nu_i (ln x_i + ln gamma_i)) - ln K` - whose own value is
