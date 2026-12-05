@@ -29,11 +29,11 @@ Each function below dispatches to the Rust extension when it is built, and to
 # Not for design work yet
 
 :func:`crane_k_factors` reads coefficients from
-``data/fittings/crane_k_factors.csv``, where every row is currently an **estimated
-dummy value** - a placeholder for software testing, not engineering data. Nothing
-in this package should be used for design work until that file is populated from
-a primary standard. The placeholder status is recorded in the data file and in
-the calc's spec, not announced by a warning on the result.
+``data/fittings/crane_k_factors.csv``. The 23 rows are NeqSim's equivalent-length
+defaults, cited but **not verified against a licensed copy of Crane TP-410**; each
+carries ``unverified`` in the ``verify_status`` column. No row is a placeholder.
+That status is recorded in the data file and in the calc's spec, not announced by
+a warning on the result.
 """
 
 from __future__ import annotations

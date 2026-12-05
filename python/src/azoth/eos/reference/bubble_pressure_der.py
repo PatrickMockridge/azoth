@@ -3,10 +3,12 @@
 Spec: ``specs/models/eos/bubble_pressure_der.toml``
 
 ``BubblePointPressureFlashDer`` Newtons the pressure with
-``deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)``. Its restart guards call
-``run()`` recursively with no bound, so a state that would recurse forever here is a
-``SolverNotConverged`` after a counted number of restarts. The class's supercritical
-flag is an output, not a refusal.
+``deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)``. When that fails - a non-finite
+or non-positive step, a step past five times the old pressure, or a final residual
+that misses - the class calls its ``runBaseFlash``, which runs
+``BubblePointPressureFlash`` and takes that result's supercritical flag. The recursive
+guards this port used to model were replaced upstream by that fallback (PR #5474,
+closing #5468) at the pin.
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ from azoth.eos.reference._saturation_variant import (
     pair_derivatives,
     wilson_k,
 )
+from azoth.eos.reference.bubble_pressure import bubble_pressure
 
 MODEL_ID = "eos.bubble_pressure_der"
 
@@ -36,9 +39,60 @@ INNER_TOLERANCE = 1.0e-8
 INNER_MAX_ITERATIONS = 100
 PRESSURE_TOLERANCE = 1.0e-6
 RESIDUAL_TOLERANCE = 1.0e-7
-SUPERCRITICAL_RESIDUAL = 1.0e-4
+#: ``BubblePointPressureFlash``'s final residual test, which sets its supercritical flag.
+BASE_RESIDUAL_TOLERANCE = 1.0e-4
 COLLAPSED_K = 1.0e-3
-MAX_RESTARTS = 20
+
+
+def _try_normalise(values: list[float], tolerance: float) -> list[float] | None:
+    """A composition, or ``None`` where the checked form would raise."""
+    try:
+        return normalise_checked(values, tolerance)
+    except SolverNotConvergedError:
+        return None
+
+
+def _base_flash(
+    mixture: Mixture,
+    temperature: float,
+    x: list[float],
+    warnings: list[Warning],
+) -> BubblePressureDerResult:
+    """``runBaseFlash``: run ``BubblePointPressureFlash`` and take its state.
+
+    The Java resets the system to the caller's start pressure first; this port's base
+    model brackets its own pressure, and the probe returns the same answer from a 1-bar
+    and a 50-bar start, so the start is not carried. The base class has no supercritical
+    output in this tree, so the flag is derived from the tests it sets it by: an invalid
+    pressure, a final residual above ``1e-4``, or a collapsed K with more than one
+    component. The unmodelled ``compositionChange`` arm is stated in the spec.
+    """
+    base = bubble_pressure(mixture, Q(temperature, "K"), x)
+    ktot = sum(abs(k - 1.0) for k in base.k)
+    pressure = base.pressure.to("Pa").magnitude
+    supercritical = (
+        not math.isfinite(pressure)
+        or pressure <= 0.0
+        or base.residual > BASE_RESIDUAL_TOLERANCE
+        or (ktot < COLLAPSED_K and len(base.k) > 1)
+    )
+    seen = {warning.code for warning in warnings}
+    for warning in base.warnings:
+        if warning.code not in seen:
+            warnings.append(warning)
+            seen.add(warning.code)
+    return BubblePressureDerResult(
+        pressure=base.pressure,
+        incipient=base.incipient,
+        k=base.k,
+        z_liquid=base.z_liquid,
+        z_vapour=base.z_vapour,
+        min_t_over_tc=base.min_t_over_tc,
+        supercritical=supercritical,
+        iterations=base.iterations,
+        residual=base.residual,
+        warnings=tuple(warnings),
+    )
 
 
 def bubble_pressure_der(
@@ -93,12 +147,13 @@ def bubble_pressure_der(
             f"{pressure} Pa is not a state",
         )
 
-    other = normalise_checked(
+    other = _try_normalise(
         [xi * ki for xi, ki in zip(x, wilson_k(mixture, temperature, pressure), strict=True)],
         tolerance,
     )
+    if other is None:
+        return _base_flash(mixture, temperature, x, warnings)
     iterations = 0
-    restarts = 0
     ytotal = 1.0
     ktot = 0.0
     last_k = [0.0] * n
@@ -106,7 +161,9 @@ def bubble_pressure_der(
         iterations += 1
         if iterations > algorithm["max_iterations"]:
             break
-        trial = normalise_checked(other, tolerance)
+        trial = _try_normalise(other, tolerance)
+        if trial is None:
+            return _base_flash(mixture, temperature, x, warnings)
         raw = trial
         for _ in range(INNER_MAX_ITERATIONS):
             last_k, _, _ = evaluate(mixture, temperature, pressure, x, trial, VAPOUR)
@@ -115,7 +172,9 @@ def bubble_pressure_der(
                 abs((a - b) / b) if b != 0.0 else abs(a - b)
                 for a, b in zip(raw, trial, strict=True)
             )
-            trial = normalise_checked(raw, tolerance)
+            trial = _try_normalise(raw, tolerance)
+            if trial is None:
+                return _base_flash(mixture, temperature, x, warnings)
             if change <= INNER_TOLERANCE:
                 break
         other = trial
@@ -134,25 +193,14 @@ def bubble_pressure_der(
             )
         )
         if not math.isfinite(deriv) or deriv == 0.0:
-            raise SolverNotConvergedError(iterations, abs(ytotal - 1.0), tolerance)
+            return _base_flash(mixture, temperature, x, warnings)
 
         old_pressure = pressure
         pressure -= (ytotal - 1.0) / deriv
-        if not math.isfinite(pressure):
-            raise SolverNotConvergedError(iterations, abs(ytotal - 1.0), tolerance)
-        if pressure <= 0.0 or pressure > 5.0 * old_pressure:
-            restarts += 1
-            if restarts > MAX_RESTARTS:
-                raise SolverNotConvergedError(iterations, abs(ytotal - 1.0), tolerance)
-            pressure = old_pressure / 2.0 if pressure <= 0.0 else old_pressure * 5.0
-            other = normalise_checked(
-                [
-                    xi * ki
-                    for xi, ki in zip(x, wilson_k(mixture, temperature, pressure), strict=True)
-                ],
-                tolerance,
-            )
-            continue
+        # The class's guard: a non-finite, non-positive or five-times step is the
+        # fallback to ``BubblePointPressureFlash``, not a restart.
+        if not math.isfinite(pressure) or pressure <= 0.0 or pressure > 5.0 * old_pressure:
+            return _base_flash(mixture, temperature, x, warnings)
 
         clamped = min(max(ytotal, 0.5), 1.5)
         residual_test = abs(clamped - 1.0) > RESIDUAL_TOLERANCE
@@ -163,7 +211,9 @@ def bubble_pressure_der(
         ):
             break
 
-    result_incipient = normalise_checked(other, tolerance)
+    result_incipient = _try_normalise(other, tolerance)
+    if result_incipient is None:
+        return _base_flash(mixture, temperature, x, warnings)
     k, liquid, vapour = evaluate(mixture, temperature, pressure, x, result_incipient, VAPOUR)
     min_t_over_tc = min(temperature / c.Tc.to_base_units().magnitude for c in mixture.components)
     apply_checks(
@@ -171,8 +221,12 @@ def bubble_pressure_der(
         lambda name: min_t_over_tc if name == "min_t_over_tc" else None,
         warnings,
     )
-    clamped = min(max(ytotal, 0.5), 1.5)
-    supercritical = abs(clamped - 1.0) > SUPERCRITICAL_RESIDUAL or (ktot < COLLAPSED_K and n > 1)
+    # The class's final tests: a residual that misses, a non-finite vapour sum or a
+    # collapsed K cancels the derivative answer and runs the base flash.
+    if not math.isfinite(ytotal) or abs(ytotal - 1.0) > RESIDUAL_TOLERANCE or (
+        ktot < COLLAPSED_K and n > 1
+    ):
+        return _base_flash(mixture, temperature, x, warnings)
     return BubblePressureDerResult(
         pressure=from_si(pressure, "Pa"),
         incipient=tuple(result_incipient),
@@ -180,7 +234,9 @@ def bubble_pressure_der(
         z_liquid=liquid.z,
         z_vapour=vapour.z,
         min_t_over_tc=min_t_over_tc,
-        supercritical=supercritical,
+        # The derivative route leaves the class's flag false; a flagged state comes
+        # from the base flash this function falls back to.
+        supercritical=False,
         iterations=iterations,
         residual=abs(ytotal - 1.0),
         warnings=tuple(warnings),

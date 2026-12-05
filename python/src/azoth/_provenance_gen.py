@@ -524,12 +524,12 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bubble_pressure_der': {
         "calc_id": 'eos.bubble_pressure_der',
         "name": 'Bubble-point pressure, derivative',
-        "spec": {'path': 'specs/models/eos/bubble_pressure_der.toml', 'sha256': '3a75aea14e1684ae220b8f7abe192dfef58c33273a7d5f4c5ecc0adfa67d5d03'},
-        "code": [{'path': 'python/src/azoth/eos/reference/bubble_pressure_der.py', 'sha256': '34474e83918eca1d276ccb61dd40fc4a49594904a812def742785b6187ef0923'}, {'path': 'crates/azoth-eos/src/bubble_pressure_der.rs', 'sha256': '66394fe6d3b79491db5c69a528924874aedd233d35d3648de195ca22e8a4ff99'}],
+        "spec": {'path': 'specs/models/eos/bubble_pressure_der.toml', 'sha256': '81fff6547d971ecd722838a4b06c43b4f8cff3206d87d2b2256dd2ad0afaddc3'},
+        "code": [{'path': 'python/src/azoth/eos/reference/bubble_pressure_der.py', 'sha256': '0bf4f260e737e809d8b583566c1fb2d93317eeca890b9e674cf058c9288a8a7c'}, {'path': 'crates/azoth-eos/src/bubble_pressure_der.rs', 'sha256': 'a44911436cee8652ffd9e0bbeb421755d08bfc0651368ab5bec4680d43f7c801'}],
         "source": 'NeqSim master `BubblePointPressureFlashDer`',
         "verification": 'partially_verified',
         "validation_cases": 0,
-        "tests_active": 4,
+        "tests_active": 5,
         "tests_skipped": 0,
     },
     'eos.bubble_temperature': {
@@ -3505,8 +3505,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.crane_k_factors': {
         "calc_id": 'hydraulics.crane_k_factors',
         "name": 'Fitting resistance coefficients by the equivalent-length method',
-        "spec": {'path': 'specs/calcs/hydraulics/crane_k_factors.toml', 'sha256': '227e9ffbf7d91326163f1f6a79bb003b3995aa4dc8646ede2a02ccaacc477f78'},
-        "code": [{'path': 'python/src/azoth/hydraulics/reference/crane_k_factors.py', 'sha256': 'da3c2817aac4a8a31485f7e9e18375a74067d3663b649782da08e61f93da1ab7'}, {'path': 'crates/azoth-hydraulics/src/crane_k_factors.rs', 'sha256': '67500619b58a96c6098b0cbed9e1312c0a2a917b6de56008ebe5b6a8016a7613'}],
+        "spec": {'path': 'specs/calcs/hydraulics/crane_k_factors.toml', 'sha256': 'd5e14924f83c9e2c8ad62e9354d066913b66d8a959dadd389a7c24a704be0fcc'},
+        "code": [{'path': 'python/src/azoth/hydraulics/reference/crane_k_factors.py', 'sha256': 'da175ea1296c8b5c0d717fb737b5d609c1d0783d76f9f723d540cc09f2f6ce71'}, {'path': 'crates/azoth-hydraulics/src/crane_k_factors.rs', 'sha256': 'a71941573b07c6be1543d531728cbfc11849a48e3a204465d090717b7eda5dc8'}],
         "source": 'Crane TP-410',
         "verification": 'partially_verified',
         "validation_cases": 0,

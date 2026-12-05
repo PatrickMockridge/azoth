@@ -295,9 +295,9 @@ pub fn render_fittings() -> Result<String> {
     }
     out.push_str(
         "\nThe coefficients above are NeqSim equivalent-length defaults, cited but not\n\
-         verified against Crane TP-410, apart from the one estimated dummy marked.\n\
-         See data/fittings/crane_k_factors.csv. Do not size equipment with them\n\
-         without a licensed source.\n\n",
+         verified against a licensed copy of Crane TP-410. No row is a placeholder.\n\
+         See data/fittings/crane_k_factors.csv. Use them at your own risk; size\n\
+         equipment only from a licensed source.\n\n",
     );
     Ok(out)
 }

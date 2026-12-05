@@ -140,17 +140,17 @@ fn components_echo_the_registry_coefficients() {
 }
 
 #[test]
-fn only_the_plug_valve_is_estimated_dummy() {
-    // The NeqSim defaults are cited but unverified; the plug valve has no
-    // NeqSim counterpart and remains a placeholder. If a primary source is
-    // transcribed, this list shrinks and the spec's notes move with it.
+fn no_row_is_a_placeholder() {
+    // Every row is a cited NeqSim equivalent-length default; the invented plug
+    // valve is gone. If a primary source is transcribed, the statuses move to
+    // `verified` and the spec's notes with them.
     let rows = fittings::registry().unwrap();
     let estimated: Vec<&str> = rows
         .iter()
         .filter(|r| r.is_estimated())
         .map(|r| r.id.as_str())
         .collect();
-    assert_eq!(estimated, vec!["plug_valve_straightway"]);
+    assert!(estimated.is_empty(), "unexpected placeholders: {estimated:?}");
 }
 
 #[test]

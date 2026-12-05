@@ -63,17 +63,18 @@ export function TitleStrip({
     <header className="bar">
       <div className="bar-identity">
         <h1>azoth</h1>
-        {/* **The status, before any number is believable.** The port is incomplete and every
-            result ships `unverified` or `partially_verified`; a process engineer must meet that
-            fact here rather than in a footnote. The link is the book's own front-door statement. */}
+        {/* **The status, before any number is believable.** azoth is in beta: the port is
+            incomplete and every result ships `unverified` or `partially_verified`, so a process
+            engineer must meet the risk here rather than in a footnote. The link is the book's own
+            front-door statement. */}
         <a
           className="screening"
-          href={`${manualHome()}index.html#not-for-design-work-yet`}
+          href={`${manualHome()}index.html#use-at-your-own-risk`}
           target="_blank"
           rel="noreferrer"
-          title="the port is incomplete, so these are screening values and not design deliverables"
+          title="azoth is in beta: the port is incomplete and every result is unverified, so use it at your own risk"
         >
-          not for design work yet
+          use at your own risk
         </a>
         <MenuBar menus={menus} />
         {envelope === null ? null : (

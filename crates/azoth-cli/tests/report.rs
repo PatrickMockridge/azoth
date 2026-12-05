@@ -129,13 +129,13 @@ fn warnings_are_printed_in_full_rather_than_counted() {
 }
 
 #[test]
-fn the_fitting_list_marks_the_placeholders() {
+fn the_fitting_list_states_the_data_are_unverified() {
     let out = report::render_fittings().expect("the embedded registry should parse");
 
     assert!(out.contains("90_elbow"), "{out}");
     assert!(
-        out.contains("ESTIMATED DUMMY") || out.contains("placeholder"),
-        "the fitting table is placeholder data and the listing must say so:\n{out}"
+        out.contains("not verified") && out.contains("No row is a placeholder"),
+        "the fitting table is unverified data and the listing must say so:\n{out}"
     );
 }
 

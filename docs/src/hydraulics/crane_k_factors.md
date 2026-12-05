@@ -60,7 +60,7 @@ satisfy for the result to mean what it says.
 - fittings are separated by enough straight pipe that their losses do not interact
 - the fitting and the pipe are the same nominal size
 - single-phase, incompressible flow
-- the coefficients are equivalent-length defaults, not a verified transcription of Crane TP-410; design use requires a licensed copy of the standard or manufacturer data
+- the coefficients are NeqSim equivalent-length defaults, not a verified transcription of Crane TP-410; every row is `unverified`, so use them at your own risk
 
 
 
@@ -118,7 +118,7 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Crane Technical Paper No. 410, "Flow of Fluids Through Valves, Fittings and Pipe" (2013).
-- NeqSim master (588eeac), `process/equipment/pipeline/Fittings.java` `STANDARD_LD_VALUES`, Apache-2.0: equivalent-length defaults, not a verified Crane TP-410 transcription. The one azoth-only row, `plug_valve_straightway`, remains an estimated dummy.
+- NeqSim master (588eeac), `Fittings.java` `STANDARD_LD_VALUES`, Apache-2.0: the 23 equivalent-length defaults, R/D-qualified, not a verified Crane TP-410 transcription. `designdata/Fittings.csv` corroborates the elbows; its catalogue is not redistributed (licence).
 
 
 ---

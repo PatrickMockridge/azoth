@@ -8,7 +8,7 @@
 
 **NeqSim master `BubblePointPressureFlashDer`**
 
-`BubblePointPressureFlashDer.java` at 588eeac: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the recursive guards, unbounded upstream (equinor/neqsim#5468).
+`BubblePointPressureFlashDer.java` at 588eeac: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the `runBaseFlash` fallback added by PR #5474 (closing equinor/neqsim#5468).
 
 
 ## Algorithm
@@ -61,9 +61,10 @@ not an equation, and both implementations read it from here.
 
 - A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied.
 - the feed's own cubic (Peng-Robinson or SRK); NeqSim's class accepts any system, and the port carries these two.
-- the class's route is reproduced: `P -= (funk-1)/deriv` with `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`, the `[0.5, 1.5]` stopping clamp, the five-iteration minimum and its supercritical flag.
-- the class's restart guards call `run()` recursively with no bound; the port counts 20 restarts and reports `SolverNotConverged` beyond, so a state that overflows the class is a refusal here.
-- `initial_pressure` is the pressure the class's own system holds when `run()` starts; a model has no system, so the caller states it.
+- the class's route is reproduced: `P -= (funk-1)/deriv` with `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`, the `[0.5, 1.5]` stopping clamp and the five-iteration minimum.
+- when the Newton fails, the class calls `runBaseFlash`, which runs `BubblePointPressureFlash` (PR #5474, closing #5468); this port runs the base model and takes its state.
+- the base class's supercritical flag is derived here from the tests it sets it by: an invalid pressure, a final residual above `1e-4`, or a collapsed K with more than one component. Its `compositionChange` arm is not modelled.
+- `initial_pressure` is the pressure the class's own system holds when `run()` starts; a model has no system, so the caller states it. The fallback's base flash is bracketed in this port and does not read it; the probe returns the same answer from a 1-bar and a 50-bar start.
 - one component delegates to the base bubble flash's cubic saturation; `T >= Tc` is refused as the class throws.
 - the class's SAFT pure fall-through and `solveChemEq` interleave are not modelled.
 
@@ -71,15 +72,16 @@ not an equation, and both implementations read it from here.
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `methane_butane_50_50_at_300_k_pr_from_50_bar` | components = ['methane', 'n-butane'], T = 300.0, x = [0.5, 0.5], initial_pressure = 5000000.0 | pressure = 10085077.109833945, incipient = [0.8890152025140553, 0.11098479750468983], k = [1.7780304050281106, 0.22196959500937966], supercritical = 0.0 |
-| `methane_butane_50_50_at_300_k_srk_from_50_bar` | components = ['methane', 'n-butane'], eos = srk, T = 300.0, x = [0.5, 0.5], initial_pressure = 5000000.0 | pressure = 10162693.058759173, incipient = [0.8954846689969534, 0.10451533104426208], k = [1.790969337993907, 0.20903066208852417], supercritical = 0.0 |
+| `methane_butane_50_50_at_300_k_pr_from_50_bar` | components = ['methane', 'n-butane'], T = 300.0, x = [0.5, 0.5], initial_pressure = 5000000.0 | pressure = 10085077.110003315, incipient = [0.8890141771324591, 0.11098582286753968], k = [1.7780283542649182, 0.22197164573507935], supercritical = 0.0 |
+| `methane_butane_50_50_at_300_k_pr_from_1_bar` | components = ['methane', 'n-butane'], T = 300.0, x = [0.5, 0.5], initial_pressure = 100000.0 | pressure = 10085077.110003334, incipient = [0.8890141773974587, 0.11098582260254117], k = [1.7780283547949174, 0.22197164520508234], supercritical = 0.0 |
+| `methane_butane_50_50_at_300_k_srk_from_50_bar` | components = ['methane', 'n-butane'], eos = srk, T = 300.0, x = [0.5, 0.5], initial_pressure = 5000000.0 | pressure = 10162693.059099713, incipient = [0.8954832732411472, 0.10451672675885258], k = [1.7909665464822944, 0.20903345351770516], supercritical = 0.0 |
 | `propane_at_300_k_pr` | components = ['propane'], T = 300.0, x = [1.0], initial_pressure = 500000.0 | pressure = 997905.585109621, incipient = [1.0], k = [1.0], supercritical = 0.0 |
 | `propane_at_300_k_srk` | components = ['propane'], eos = srk, T = 300.0, x = [1.0], initial_pressure = 500000.0 | pressure = 1008914.7211198878, incipient = [1.0], k = [1.0], supercritical = 0.0 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 4 declared, every one run
+- Tests: 5 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`

@@ -43,9 +43,10 @@ different states and the API keeps them different.
 
 # Not for design work yet
 
-The fitting coefficients in ``data/fittings/crane_k_factors.csv`` are estimated
-placeholder values, not engineering data. See that file's header; no warning on a
-result announces the placeholder status.
+The fitting coefficients in ``data/fittings/crane_k_factors.csv`` are NeqSim's 23
+equivalent-length defaults, cited but not verified against a licensed copy of Crane
+TP-410. Each row carries ``unverified`` in its ``verify_status`` column, and no
+warning on a result announces that status; read the data file and the calc's spec.
 """
 
 from __future__ import annotations

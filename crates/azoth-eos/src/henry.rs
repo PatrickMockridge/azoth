@@ -27,8 +27,9 @@
 //! remains the model's rule for an ion, and it still catches a value that would overflow.
 //!
 //! **Filed upstream as [`equinor/neqsim#4044`](https://github.com/equinor/neqsim/issues/4044)**
-//! and closed by PR #4045: the four sets and the `exp(900)` sentinel were the table's, and
-//! the issue said what each row count was rather than what this library did about it.
+//! and partly addressed by PR #4045: the four sets and the `exp(900)` sentinel were the
+//! table's. **The issue is still open at the pin** for the DEA identity rows, so the
+//! replacement is not the whole table's.
 
 use azoth_core::{AzothError, Result};
 

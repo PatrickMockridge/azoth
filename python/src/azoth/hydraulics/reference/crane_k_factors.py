@@ -11,9 +11,9 @@ Spec: ``specs/calcs/hydraulics/crane_k_factors.toml``
 
 The *method* is standard: a fitting's resistance coefficient is its equivalent
 length ratio times the friction factor. The **coefficients** come from
-``data/fittings/crane_k_factors.csv``: twenty-three are NeqSim's equivalent-length
-defaults, cited but not verified against Crane TP-410, and one is an estimated
-dummy.
+``data/fittings/crane_k_factors.csv``: all twenty-three are NeqSim's
+equivalent-length defaults, cited but not verified against a licensed copy of
+Crane TP-410.
 
 The consequence is unusual and worth stating plainly: because no coefficient is a
 verified transcription of the standard, there is no authoritative value for this

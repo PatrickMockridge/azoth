@@ -3,14 +3,17 @@
 //! Spec: `specs/models/eos/bubble_pressure_der.toml`
 //!
 //! `BubblePointPressureFlashDer` Newtons the pressure with
-//! `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`. Its restart guards call
-//! `run()` recursively with no bound, so a state that would recurse forever here is a
-//! `SolverNotConverged` after a counted number of restarts. The class's supercritical
-//! flag is an output, not a refusal: the probe shows it returning a flagged state.
+//! `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`. When that fails - a non-finite
+//! or non-positive step, a step past five times the old pressure, or a final residual
+//! that misses - the class calls its `runBaseFlash`, which runs
+//! `BubblePointPressureFlash` from the caller's pressure and takes that result's
+//! supercritical flag. The recursive guards this port used to model were replaced
+//! upstream by that fallback (PR #5474, closing #5468) at the pin.
 
 use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins, pascals};
-use azoth_core::{AzothError, Result, apply_checks};
+use azoth_core::{AzothError, Result, Warning, apply_checks};
 
+use crate::bubble_pressure::bubble_pressure;
 use crate::mixture::Mixture;
 use crate::phase_boundary::{Incipient, check_composition};
 use crate::pure_saturation_pressure::pure_saturation_pressure;
@@ -25,14 +28,13 @@ const INNER_TOLERANCE: f64 = 1.0e-8;
 const INNER_MAX_ITERATIONS: u32 = 100;
 /// The class's outer pressure-step threshold.
 const PRESSURE_TOLERANCE: f64 = 1.0e-6;
-/// The class's outer residual threshold.
+/// The class's outer residual threshold, and the final test that routes to the base
+/// flash.
 const RESIDUAL_TOLERANCE: f64 = 1.0e-7;
-/// The class's supercritical flag threshold.
-const SUPERCRITICAL_RESIDUAL: f64 = 1.0e-4;
+/// `BubblePointPressureFlash`'s final residual test, which sets its supercritical flag.
+const BASE_RESIDUAL_TOLERANCE: f64 = 1.0e-4;
 /// The class's "K-values have collapsed" threshold.
 const COLLAPSED_K: f64 = 1.0e-3;
-/// How many times the class's unbounded restart may fire before the port reports.
-const MAX_RESTARTS: u32 = 20;
 
 /// The bubble-point pressure of a mixture.
 ///
@@ -43,8 +45,8 @@ const MAX_RESTARTS: u32 = 20;
 /// * [`AzothError::OutOfRange`] if `T` is not positive or there is no bubble point.
 /// * [`AzothError::InvalidInput`] if `x` is not a composition, or `initial_pressure` is
 ///   not positive.
-/// * [`AzothError::SolverNotConverged`] if the K loop, the pressure Newton or the
-///   restart bound fails.
+/// * [`AzothError::SolverNotConverged`] if both the derivative Newton and the base flash
+///   the class falls back to fail.
 pub fn bubble_pressure_der(
     mixture: &Mixture,
     t: ThermodynamicTemperature,
@@ -108,15 +110,10 @@ pub fn bubble_pressure_der(
         .map(|(xi, k)| xi * k)
         .collect::<Vec<f64>>();
     if !normalise(&mut other) {
-        return Err(AzothError::SolverNotConverged {
-            iterations: 0,
-            residual: f64::NAN,
-            tolerance: algorithm.tolerance,
-        });
+        return base_flash(mixture, t, x, warnings);
     }
 
     let mut iterations = 0u32;
-    let mut restarts = 0u32;
     let mut ytotal = 1.0;
     let mut ktot = 0.0;
     let mut last_k = vec![0.0; n];
@@ -127,11 +124,7 @@ pub fn bubble_pressure_der(
         }
         let mut trial = other.clone();
         if !normalise(&mut trial) {
-            return Err(AzothError::SolverNotConverged {
-                iterations,
-                residual: f64::NAN,
-                tolerance: algorithm.tolerance,
-            });
+            return base_flash(mixture, t, x, warnings);
         }
         let mut raw = trial.clone();
         for _ in 0..INNER_MAX_ITERATIONS {
@@ -162,11 +155,7 @@ pub fn bubble_pressure_der(
                 .fold(0.0, f64::max);
             trial = raw.clone();
             if !normalise(&mut trial) {
-                return Err(AzothError::SolverNotConverged {
-                    iterations,
-                    residual: f64::NAN,
-                    tolerance: algorithm.tolerance,
-                });
+                return base_flash(mixture, t, x, warnings);
             }
             if change <= INNER_TOLERANCE {
                 break;
@@ -197,47 +186,15 @@ pub fn bubble_pressure_der(
             .map(|((xi, k), (liq, vap))| xi * k * (liq - vap))
             .sum();
         if !deriv.is_finite() || deriv == 0.0 {
-            return Err(AzothError::SolverNotConverged {
-                iterations,
-                residual: (ytotal - 1.0).abs(),
-                tolerance: algorithm.tolerance,
-            });
+            return base_flash(mixture, t, x, warnings);
         }
 
         let old_p = p;
         p -= (ytotal - 1.0) / deriv;
-        if !p.is_finite() {
-            return Err(AzothError::SolverNotConverged {
-                iterations,
-                residual: (ytotal - 1.0).abs(),
-                tolerance: algorithm.tolerance,
-            });
-        }
-        // The class's guards: halve the old pressure below zero, cap at five times it
-        // above, and re-enter `run()` recursively. The re-entry is counted here.
-        if p <= 0.0 || p > 5.0 * old_p {
-            restarts += 1;
-            if restarts > MAX_RESTARTS {
-                return Err(AzothError::SolverNotConverged {
-                    iterations,
-                    residual: (ytotal - 1.0).abs(),
-                    tolerance: algorithm.tolerance,
-                });
-            }
-            p = if p <= 0.0 { old_p / 2.0 } else { old_p * 5.0 };
-            other = x
-                .iter()
-                .zip(wilson_k(mixture, kelvins(t.value), pascals(p)))
-                .map(|(xi, k)| xi * k)
-                .collect::<Vec<f64>>();
-            if !normalise(&mut other) {
-                return Err(AzothError::SolverNotConverged {
-                    iterations,
-                    residual: f64::NAN,
-                    tolerance: algorithm.tolerance,
-                });
-            }
-            continue;
+        // The class's guard: a non-finite, non-positive or five-times step is the
+        // fallback to `BubblePointPressureFlash`, not a restart.
+        if !p.is_finite() || p <= 0.0 || p > 5.0 * old_p {
+            return base_flash(mixture, t, x, warnings);
         }
 
         let clamped = ytotal.clamp(0.5, 1.5);
@@ -252,11 +209,7 @@ pub fn bubble_pressure_der(
 
     let mut result_incipient = other;
     if !normalise(&mut result_incipient) {
-        return Err(AzothError::SolverNotConverged {
-            iterations,
-            residual: f64::NAN,
-            tolerance: algorithm.tolerance,
-        });
+        return base_flash(mixture, t, x, warnings);
     }
     let final_state = evaluate(
         mixture,
@@ -276,9 +229,14 @@ pub fn bubble_pressure_der(
         |quantity| (quantity == "min_t_over_tc").then_some(min_t_over_tc),
         &mut warnings,
     )?;
-    let clamped = ytotal.clamp(0.5, 1.5);
-    let supercritical =
-        (clamped - 1.0).abs() > SUPERCRITICAL_RESIDUAL || (ktot < COLLAPSED_K && n > 1);
+    // The class's final tests: a residual that misses, a non-finite vapour sum or a
+    // collapsed K cancels the derivative answer and runs the base flash.
+    if !ytotal.is_finite()
+        || (ytotal - 1.0).abs() > RESIDUAL_TOLERANCE
+        || (ktot < COLLAPSED_K && n > 1)
+    {
+        return base_flash(mixture, t, x, warnings);
+    }
 
     Ok(BubblePressureDerResult {
         pressure: pascals(p),
@@ -287,9 +245,51 @@ pub fn bubble_pressure_der(
         z_liquid: final_state.liquid.z,
         z_vapour: final_state.vapour.z,
         min_t_over_tc,
-        supercritical,
+        // The derivative route leaves the class's flag false; a flagged state comes from
+        // the base flash this function falls back to.
+        supercritical: false,
         iterations,
         residual: (ytotal - 1.0).abs(),
         warnings,
+    })
+}
+
+/// `runBaseFlash`: run `BubblePointPressureFlash` and take its state.
+///
+/// The Java resets the system to the caller's start pressure first; azoth's base port
+/// brackets its own pressure, and the probe shows the same answer from a 1-bar and a
+/// 50-bar start, so the start is not carried. The base class has no supercritical output
+/// in this tree, so the flag is derived from the tests it sets it by: an invalid
+/// pressure, a final residual above `1e-4`, or a collapsed K with more than one
+/// component. The unmodelled `compositionChange` arm is stated in the spec.
+fn base_flash(
+    mixture: &Mixture,
+    t: ThermodynamicTemperature,
+    x: &[f64],
+    warnings: Vec<Warning>,
+) -> Result<BubblePressureDerResult> {
+    let base = bubble_pressure(mixture, t, x)?;
+    let ktot: f64 = base.k.iter().map(|k| (k - 1.0).abs()).sum();
+    let supercritical = !base.pressure.value.is_finite()
+        || base.pressure.value <= 0.0
+        || base.residual > BASE_RESIDUAL_TOLERANCE
+        || (ktot < COLLAPSED_K && base.k.len() > 1);
+    let mut merged = warnings;
+    for warning in base.warnings {
+        if !merged.iter().any(|seen| seen.code == warning.code) {
+            merged.push(warning);
+        }
+    }
+    Ok(BubblePressureDerResult {
+        pressure: base.pressure,
+        incipient: base.incipient,
+        k: base.k,
+        z_liquid: base.z_liquid,
+        z_vapour: base.z_vapour,
+        min_t_over_tc: base.min_t_over_tc,
+        supercritical,
+        iterations: base.iterations,
+        residual: base.residual,
+        warnings: merged,
     })
 }

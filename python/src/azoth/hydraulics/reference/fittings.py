@@ -11,10 +11,10 @@ side reads against the bytes the Rust core embedded. The second check is the str
 one - parsed values can agree across two different files, and a stale copy bundled
 into a wheel would look exactly like that.
 
-**Most coefficients are cited NeqSim defaults, not verified engineering data,
-and one is an estimated dummy.** See the file's header. :attr:`Fitting.is_estimated`
-reports the placeholder row, so a computed pressure drop need not be mistaken for
-a design-grade one.
+**All 23 coefficients are cited NeqSim equivalent-length defaults, none verified
+against a licensed copy of Crane TP-410.** See the file's header. The
+``verify_status`` column records that, and :attr:`Fitting.is_estimated` reports a
+placeholder if one is ever introduced; no row is one today.
 """
 
 from __future__ import annotations
