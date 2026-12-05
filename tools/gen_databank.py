@@ -714,9 +714,7 @@ def build_fittings(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]
     text = re.sub(r"//[^\n]*", "", text)
 
     values: dict[str, float] = {}
-    for match in re.finditer(
-        r'STANDARD_LD_VALUES\.put\(\s*"([^"]+)"\s*,\s*([0-9.]+)\s*\)', text
-    ):
+    for match in re.finditer(r'STANDARD_LD_VALUES\.put\(\s*"([^"]+)"\s*,\s*([0-9.]+)\s*\)', text):
         key, raw = match.groups()
         if key in values:
             raise ValueError(f"{source.name}: `{key}` is declared twice")
