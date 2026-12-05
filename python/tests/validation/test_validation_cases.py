@@ -41,7 +41,13 @@ MUST_BE_EXPLAINED = {"unverified", "source_needed"}
 
 
 def _case_paths() -> list[Path]:
-    return sorted(p for p in VALIDATION_DIR.rglob("*.json"))
+    """Every validation case under ``validation/``.
+
+    A ``captures/`` directory holds a probe's recorded output, not a case: the
+    OpenPnID P&ID captures are JSON and would otherwise be read as NeqSim cases,
+    which they are not.
+    """
+    return sorted(p for p in VALIDATION_DIR.rglob("*.json") if "captures" not in p.parts)
 
 
 def _load(path: Path) -> dict[str, Any]:

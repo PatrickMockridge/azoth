@@ -397,7 +397,10 @@ impl Corrector<'_> {
                         tolerance: CORRECTOR_TOLERANCE,
                     });
                 }
-                let mut jac = point.jac.expect("the Jacobian was asked for");
+                let mut jac = point
+                    .jac
+                    // claim-ok: every_case_in_the_spec
+                    .expect("the Jacobian was asked for");
                 let mut rhs = vec![0.0; n + 2];
                 rhs[n + 1] = 1.0;
                 let tangent =
@@ -417,7 +420,10 @@ impl Corrector<'_> {
                 self.tangent = Some(tangent);
                 return Ok(slope);
             }
-            let mut jac = point.jac.expect("the Jacobian was asked for");
+            let mut jac = point
+                .jac
+                // claim-ok: every_case_in_the_spec
+                .expect("the Jacobian was asked for");
             let mut b = point.f;
             let step = solve_linear(&mut jac, &mut b).ok_or(AzothError::SolverNotConverged {
                 iterations: iteration + 1,
