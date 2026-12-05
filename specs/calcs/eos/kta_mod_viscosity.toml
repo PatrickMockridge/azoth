@@ -3,7 +3,7 @@ name = "Helium viscosity from the KTA modified correlation"
 summary = "Helium viscosity from the KTA modified correlation, with its pressure term. Use it for pure helium transport screening; the class refuses every other component."
 equation = "A = (2 - T/300)**5.05;  B = (2 - 300/T)**2 - 1;  C = (1 - 0.3/(1 + exp(-0.5*(T - 450))))/(1 + exp(-0.5*(T - 377))) - 1.5/(1 + exp(-0.5*(T - 572)));  mu = 1e-7*(3.817*T**0.6938 + P**A/(T*P_crit) + exp(-(T - 325)**2/1000)*((P/25)**2.7 - T**B) - C)"
 latex = '''\mu = 10^{-7}\left(3.817\,T^{0.6938} + \frac{P^{A}}{T\,P_{crit}} + e^{-(T-325)^2/1000}\left[\left(\frac{P}{25}\right)^{2.7} - T^{B}\right] - C\right)'''
-assumptions = ["**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n", "**the pressure is NeqSim's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.\n", "the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.\n"]
+assumptions = ["**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n", "**the pressure is the source's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.\n", "the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.\n"]
 notes = ["`A`, `B` and `C` are the class's temperature-only terms; `P` enters only through the pressure term.\n"]
 references = ["NeqSim master `KTAViscosityMethodMod`, whose header cites https://www.sciencedirect.com/science/article/pii/S0149197024004670#bib28."]
 [source]

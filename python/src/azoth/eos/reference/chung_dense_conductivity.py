@@ -227,7 +227,7 @@ def chung_dense_conductivity(
             omega_numerator += weight * pair_volume * 0.5 * (omega[i] + omega[j])
             dipole_numerator += weight * dipoles_squared[i] * dipoles_squared[j] / pair_volume
             mixed_association += weight * association_roots[i] * association_roots[j]
-    if volume <= 0.0:
+    if not math.isfinite(volume) or volume <= 0.0:
         raise InvalidInputError("x", "the conformal volume is not positive")
     effective_tc = temperature_numerator / volume
     effective_mass_root = mass_numerator / (effective_tc * volume ** (2.0 / 3.0))

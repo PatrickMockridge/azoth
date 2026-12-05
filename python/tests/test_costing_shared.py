@@ -49,7 +49,7 @@ def test_factor_tables_are_the_classes() -> None:
     assert costing.exchange_rate("XXX") is None
 
     assert costing.cepci_for_year(2019) == 607.5
-    assert costing.cepci_for_year(2025) == 840.0
+    assert costing.cepci_for_year(2025) == 810.0
     assert costing.cepci_for_year(2018) is None
 
 

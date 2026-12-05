@@ -2711,6 +2711,7 @@ pub static CALCS: &[CalcForm] = &[
         ),
         assumptions: &[
             "**the liquid branch fires only for `PhaseType.LIQUID`**: an OIL or AQUEOUS phase takes the gas fallback `1.8e-5/P` with P in bara, and the capture records both branches.\n",
+            "`rho_nl` is the component's normal liquid density, which the databank stores in g/cm3; the input is kg/m3 and the kernel converts, so `M*1e6/rho` is its cm3/mol molar volume.\n",
             "the viscosity is the phase's own, an explicit input, because the class reads `phase.getViscosity()`.\n",
             "the correlation is not symmetric: exchanging the pair exchanges the two molar-volume exponents, and the capture records the two directions.\n",
         ],
@@ -6095,6 +6096,7 @@ pub static CALCS: &[CalcForm] = &[
         ),
         assumptions: &[
             "**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n",
+            "**the pressure is the source's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.\n",
             "the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.\n",
         ],
         references: &[],
@@ -7860,6 +7862,7 @@ pub static CALCS: &[CalcForm] = &[
         assumptions: &[
             "**pure hydrogen only**, as the class's own guard: a component that is not `hydrogen` is refused.\n",
             "**the density is the Leachman hydrogen density**, an explicit input because the Leachman EOS is not in this tree's eos crate.\n",
+            "**the pressure is the source's bara divided by ten**, so the corrections see MPa; the input is SI Pa and the kernel divides by 1e6.\n",
             "A, B and C are the class's sigmoid corrections on T and P; the base eta is `eos.muzny_viscosity`'s, with the same constants.\n",
         ],
         references: &[
@@ -13314,6 +13317,7 @@ pub static CALCS: &[CalcForm] = &[
             "c = aT*1e-5*(b*1e-5)**(2/3)*(AA*TR + BB)/N_A**(2/3),  AA = p0 + p1*w,  BB = p2 + p3*w + p4*w**2,  TR = 1 - T/Tc",
         ),
         assumptions: &[
+            "the value is in the source's own unit; the class states no dimension and this library does not invent one, so the result is dimensionless in the registry and the constant is the class's.\n",
             "`a(T)` is the SRK attraction with `m = 0.48 + 1.574 w - 0.176 w**2` and the component's critical constants; `b` is the SRK covolume.\n",
             "the name rules are the class's: water, MEG and TEG return fixed constants whatever their criticals, and CO2's supercritical clamp is `TR = 0.1` where every other component's is `0.6`.\n",
         ],
@@ -14858,6 +14862,7 @@ pub static CALCS: &[CalcForm] = &[
         ),
         assumptions: &[
             "**the pair's parameters are inputs**, the Poling/BSL Lennard-Jones values the dispatch installs with `setUseDiffusionLJOverride(true)`, not the databank's general-purpose LJ columns.\n",
+            "**the pressure is the source's bara where the published form names atm**, so the same ~1% unit gap is carried, not corrected.\n",
             "the diameter is the pair's in metres and the kernel converts to angstrom; the molar mass is the pair's in kg/mol and the kernel converts to g/mol.\n",
         ],
         references: &[
@@ -15275,6 +15280,7 @@ pub static CALCS: &[CalcForm] = &[
             "fittings are separated by enough straight pipe that their losses do not interact",
             "the fitting and the pipe are the same nominal size",
             "single-phase, incompressible flow",
+            "the coefficients are upstream equivalent-length defaults, not a verified transcription of Crane TP-410; every row is `unverified`, so use them at your own risk",
         ],
         references: &[
             "Crane Technical Paper No. 410, \"Flow of Fluids Through Valves, Fittings and Pipe\" (2013).",

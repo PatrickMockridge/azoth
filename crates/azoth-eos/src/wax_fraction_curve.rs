@@ -61,6 +61,18 @@ pub fn wax_fraction_curve(
             ),
         ));
     }
+    // A per-point flash refusal is a missing grid point, but a feed that is not a
+    // composition is not a grid state at all: refusing it here keeps the answer from
+    // being a grid of forty identical refusals under a field no caller named.
+    if z.iter().any(|&value| !value.is_finite())
+        || z.iter().any(|&value| value < 0.0)
+        || (z.iter().sum::<f64>() - 1.0).abs() > 1.0e-09
+    {
+        return Err(AzothError::invalid_input(
+            "z",
+            "the feed is not a composition",
+        ));
+    }
     let start = temperature_start.value;
     let end = temperature_end.value;
     let step = temperature_step.value.max(MIN_STEP);

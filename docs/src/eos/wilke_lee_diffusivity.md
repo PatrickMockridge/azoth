@@ -69,7 +69,7 @@ satisfy for the result to mean what it says.
 
 - **the pair's parameters are inputs**, the Poling/BSL Lennard-Jones values the dispatch installs with `setUseDiffusionLJOverride(true)`, not the databank's general-purpose LJ columns.
 
-- **the pressure is NeqSim's bara where the published form names atm**, so the same ~1% unit gap is carried, not corrected.
+- **the pressure is the source's bara where the published form names atm**, so the same ~1% unit gap is carried, not corrected.
 
 - the diameter is the pair's in metres and the kernel converts to angstrom; the molar mass is the pair's in kg/mol and the kernel converts to g/mol.
 
