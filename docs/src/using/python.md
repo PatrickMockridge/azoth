@@ -259,6 +259,6 @@ different states, and this is where they stay different.
 
 ## Before you rely on a number
 
-The port is incomplete and every shipped model is `unverified` or `partially_verified`.
-**These are screening values, not design deliverables** — [the front page](../index.md#not-for-design-work-yet)
+azoth is in beta. The port is incomplete and every shipped model is `unverified` or
+`partially_verified`. **Use the results at your own risk** — [the front page](../index.md#use-at-your-own-risk)
 says what is missing.

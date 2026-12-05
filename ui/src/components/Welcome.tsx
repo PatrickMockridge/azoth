@@ -64,8 +64,8 @@ export function Welcome({ examples, onDemo, onBlank, onExample, onHelp, onDismis
         </>
       )}
       <p className="note">
-        The port is incomplete and every model is marked unverified or partially verified. These
-        are screening values, not design deliverables.
+        azoth is in beta: the port is incomplete and every model is marked unverified or partially
+        verified. Use the results at your own risk.
       </p>
     </section>
   );

@@ -19,7 +19,7 @@ from azoth import _models_gen
 from azoth.core.errors import InvalidInputError, SolverNotConvergedError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import BubblePressureDerResult
-from azoth.core.units import Q, from_si, input_to_si
+from azoth.core.units import Q, from_si, input_to_si, quantity
 from azoth.core.warnings import Warning
 from azoth.eos.mixture import Mixture
 from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
@@ -67,7 +67,7 @@ def _base_flash(
     pressure, a final residual above ``1e-4``, or a collapsed K with more than one
     component. The unmodelled ``compositionChange`` arm is stated in the spec.
     """
-    base = bubble_pressure(mixture, Q(temperature, "K"), x)
+    base = bubble_pressure(mixture, quantity(temperature, "K"), x)
     ktot = sum(abs(k - 1.0) for k in base.k)
     pressure = base.pressure.to("Pa").magnitude
     supercritical = (
@@ -223,8 +223,10 @@ def bubble_pressure_der(
     )
     # The class's final tests: a residual that misses, a non-finite vapour sum or a
     # collapsed K cancels the derivative answer and runs the base flash.
-    if not math.isfinite(ytotal) or abs(ytotal - 1.0) > RESIDUAL_TOLERANCE or (
-        ktot < COLLAPSED_K and n > 1
+    if (
+        not math.isfinite(ytotal)
+        or abs(ytotal - 1.0) > RESIDUAL_TOLERANCE
+        or (ktot < COLLAPSED_K and n > 1)
     ):
         return _base_flash(mixture, temperature, x, warnings)
     return BubblePressureDerResult(

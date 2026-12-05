@@ -194,10 +194,10 @@ large or many concurrent simulations.
 What is not. Port coverage is incomplete. Everything ported ships `unverified`, and a port
 is accepted on azoth's own tests rather than on its provenance — that NeqSim implements
 something is evidence it can be implemented, not evidence it is right. The fitting
-coefficients this repository ships are `estimated_dummy` placeholders, which is why
-[the front door](./index.md#not-for-design-work-yet) says not for design work yet. A
-standalone simulator is a longer-term aim, and `ROADMAP.md` is where the order is
-normative.
+coefficients this repository ships are cited NeqSim defaults, none verified against a
+licensed copy of Crane TP-410, which is why [the front door](./index.md#use-at-your-own-risk)
+says use at your own risk. A standalone simulator is a longer-term aim, and `ROADMAP.md`
+is where the order is normative.
 
 ## What this does not claim
 
@@ -208,7 +208,7 @@ normative.
 - **The oracle does not gate the build.** It is a second opinion, not a source of truth,
   and a divergence from it is a finding to explain.
 - **Some shipped data is cited but unverified.** The fitting coefficients are NeqSim
-  equivalent-length defaults, not a verified Crane TP-410 transcription, and one row is
-  still an estimated dummy. A pressure drop computed from them can be wrong by a factor
-  of two while looking entirely reasonable, and the library says so rather than rounding
-  the difference away.
+  equivalent-length defaults, not a verified Crane TP-410 transcription, and no row is
+  verified. A pressure drop computed from them can be wrong by a factor of two while
+  looking entirely reasonable, and the library says so rather than rounding the
+  difference away.

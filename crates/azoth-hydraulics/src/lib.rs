@@ -20,9 +20,9 @@
 //! are computed by different methods and adding them is a modelling decision the
 //! caller should be able to see.
 //!
-//! # Not for design work yet
+//! # Use at your own risk
 //!
-//! `crane_k_factors` reads coefficients from `data/fittings/crane_k_factors.csv`.
+//! azoth is in beta. `crane_k_factors` reads coefficients from `data/fittings/crane_k_factors.csv`.
 //! The 23 rows are NeqSim's equivalent-length defaults, cited but **not verified
 //! against a licensed copy of Crane TP-410**; each carries `unverified` in its
 //! `verify_status` column. No row is a placeholder. That status is recorded in the

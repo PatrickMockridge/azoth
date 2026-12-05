@@ -674,16 +674,17 @@ scaled by the *same* `f`. Feeding the fitting calculation with anything other
 than the friction factor actually used for the pipe would make the two
 contributions inconsistent with each other.
 
-## Not for design work yet
+## Use at your own risk
 
-The fitting coefficients in `data/fittings/crane_k_factors.csv` are **NeqSim's
-equivalent-length defaults**, cited but not verified against Crane TP-410; one
-azoth-only row is still an estimated dummy. NeqSim itself states that its values
-are engineering defaults, not a verified transcription of the standard. A
-pressure drop computed from them can be wrong by a factor of two while looking
-entirely reasonable. The `verify_status` column records that, and the
-[`crane_k_factors`](./hydraulics/crane_k_factors.md) page says so at the top.
-Design use still requires a licensed copy of TP-410 or manufacturer data.
+azoth is in beta. The fitting coefficients in `data/fittings/crane_k_factors.csv`
+are **NeqSim's 23 equivalent-length defaults**, R/D-qualified as upstream names
+them, cited but not verified against a licensed copy of Crane TP-410. NeqSim
+itself states that its values are engineering defaults, not a verified
+transcription of the standard. A pressure drop computed from them can be wrong by
+a factor of two while looking entirely reasonable. The `verify_status` column
+records that, and the [`crane_k_factors`](./hydraulics/crane_k_factors.md) page
+says so at the top. No row is verified: use them at your own risk, and size
+equipment only from a licensed copy of TP-410 or manufacturer data.
 
 Water and air properties are a different case: real published values, marked
 `unverified` because they have not been checked against a primary formulation.

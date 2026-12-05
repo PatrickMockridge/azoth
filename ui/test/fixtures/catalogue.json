@@ -14436,8 +14436,7 @@
         "valves are fully open; a throttled or partly open valve has a much higher coefficient and should be sized by its flow coefficient instead",
         "fittings are separated by enough straight pipe that their losses do not interact",
         "the fitting and the pipe are the same nominal size",
-        "single-phase, incompressible flow",
-        "the coefficients are equivalent-length defaults, not a verified transcription of Crane TP-410; design use requires a licensed copy of the standard or manufacturer data"
+        "single-phase, incompressible flow"
       ],
       "available": false,
       "equation": "K = f_t * sum(n_ld for each fitting)",
@@ -14510,9 +14509,9 @@
         }
       ],
       "provenance": {
-        "python_sha256": "da3c2817aac4a8a31485f7e9e18375a74067d3663b649782da08e61f93da1ab7",
-        "rust_sha256": "67500619b58a96c6098b0cbed9e1312c0a2a917b6de56008ebe5b6a8016a7613",
-        "spec_sha256": "227e9ffbf7d91326163f1f6a79bb003b3995aa4dc8646ede2a02ccaacc477f78",
+        "python_sha256": "da175ea1296c8b5c0d717fb737b5d609c1d0783d76f9f723d540cc09f2f6ce71",
+        "rust_sha256": "a71941573b07c6be1543d531728cbfc11849a48e3a204465d090717b7eda5dc8",
+        "spec_sha256": "d5e14924f83c9e2c8ad62e9354d066913b66d8a959dadd389a7c24a704be0fcc",
         "tests_active": 4,
         "tests_skipped": 0,
         "validation_cases": 0,

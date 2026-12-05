@@ -10,7 +10,7 @@
 #
 #  IF YOU RAN tools/gen_user_data.py TO MAKE THIS FILE: do not commit it. Values
 #  that came from a standard you licensed are redistributed by committing them.
-#  `git checkout -- data/` brings the shipped placeholders back.
+#  `git checkout -- data/` brings the shipped defaults back.
 # ============================================================================
 #
 # Numbers in these rows are rendered from their values, not from the text written in

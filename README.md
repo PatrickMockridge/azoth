@@ -24,9 +24,9 @@ your browser; no case is uploaded and no server is behind the page.
 3. Click a unit operation or a stream to read its inputs, its results and where the model came
    from. Case → Examples opens other worked cases.
 
-The port is incomplete and every shipped model is marked `unverified` or `partially_verified`, so
-these are **screening values, not design deliverables** — [the book says why and what is
-missing](docs/src/index.md#not-for-design-work-yet).
+azoth is in beta. The port is incomplete and every shipped model is marked `unverified` or
+`partially_verified`, so **use the results at your own risk** — [the book says why and what is
+missing](docs/src/index.md#use-at-your-own-risk).
 
 ## Every number says what it rests on
 
@@ -204,8 +204,8 @@ rather than a global in force, so a Rust-native caller supplies their own author
 of inheriting a Python session's, and the unit-operation and executor layers compose into
 large or many concurrent simulations. There is a CLI. Being a standalone simulator is the aim
 rather than the status: port coverage is incomplete, everything ported ships `unverified`,
-and the book's front door says [not for design work
-yet](docs/src/index.md#not-for-design-work-yet) about the placeholder fitting coefficients.
+and the book's front door says [use at your own
+risk](docs/src/index.md#use-at-your-own-risk) about the cited fitting coefficients.
 
 ## Install
 

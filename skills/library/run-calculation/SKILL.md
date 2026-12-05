@@ -87,14 +87,14 @@ not know is refused when the card is loaded, not when it is finally used.
 | A plausible wrong answer | A quantity in the wrong unit | Check the unit against the calc page |
 | A result used as validated | `r.warnings` never read | Read warnings, or `r.is_clean` |
 | Two answers for one call | A card assumed global | Pass `card=` explicitly |
-| A pressure drop that looks fine | The shipped `crane_k_factors.csv` is placeholder data | Supply your own fittings via a keycard |
+| A pressure drop that looks fine | The shipped `crane_k_factors.csv` is unverified data | Supply your own fittings via a keycard |
 
 ## Limitations
 
-azoth is early: the implemented set is the table in `README.md`. The shipped fitting
-coefficients under `data/fittings/crane_k_factors.csv` are estimated placeholders,
-not engineering data — a pressure drop from them can be wrong by a factor of two and
-look reasonable. See "Not for design work yet" in `README.md`.
+azoth is in beta: the implemented set is the table in `README.md`. The shipped fitting
+coefficients under `data/fittings/crane_k_factors.csv` are cited NeqSim defaults, none
+verified against a licensed copy of Crane TP-410 — a pressure drop from them can be
+wrong by a factor of two and look reasonable. See "Use at your own risk" in `README.md`.
 
 ## Related Azoth functionality
 

@@ -26,9 +26,9 @@ Each function below dispatches to the Rust extension when it is built, and to
 :mod:`azoth.hydraulics.reference` otherwise. Both are always reachable - see
 :func:`azoth.backends` and :func:`azoth.use_backend`.
 
-# Not for design work yet
+# Use at your own risk
 
-:func:`crane_k_factors` reads coefficients from
+azoth is in beta. :func:`crane_k_factors` reads coefficients from
 ``data/fittings/crane_k_factors.csv``. The 23 rows are NeqSim's equivalent-length
 defaults, cited but **not verified against a licensed copy of Crane TP-410**; each
 carries ``unverified`` in the ``verify_status`` column. No row is a placeholder.

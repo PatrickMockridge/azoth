@@ -37,10 +37,10 @@ that makes a badly-formed input produce an undefined result rather than an error
 
 - **Being outside the validated range.** That is what the range is for, and the
   result says so. If the warning is missing, that *is* in scope.
-- **Known placeholder data.** The fitting coefficients are labelled
-  `estimated_dummy` in the data file's `verify_status` column. They are not a
-  vulnerability; they are a documented limitation. Using them for design work is
-  a misuse of the library, not a flaw in it.
+- **Unverified shipped data.** The fitting coefficients are labelled
+  `unverified` in the data file's `verify_status` column; none is a verified
+  transcription of Crane TP-410. They are not a vulnerability; they are a
+  documented limitation, and azoth is in beta. Using them is at your own risk.
 - **The Rust core being slower than Python for a single call.** Stated in the
   README; not a bug.
 - **A dependency's own vulnerability** unless this project's use of it is what
@@ -77,5 +77,5 @@ it was wrong.
 
 ## Supported versions
 
-Only the latest release. This project is at an early stage and does not maintain
-back-ported fixes.
+Only the latest release. This project is in beta and does not maintain back-ported
+fixes.

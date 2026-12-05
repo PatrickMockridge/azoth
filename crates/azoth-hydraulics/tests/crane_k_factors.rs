@@ -150,7 +150,10 @@ fn no_row_is_a_placeholder() {
         .filter(|r| r.is_estimated())
         .map(|r| r.id.as_str())
         .collect();
-    assert!(estimated.is_empty(), "unexpected placeholders: {estimated:?}");
+    assert!(
+        estimated.is_empty(),
+        "unexpected placeholders: {estimated:?}"
+    );
 }
 
 #[test]

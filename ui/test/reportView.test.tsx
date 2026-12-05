@@ -82,7 +82,7 @@ describe("the report view", () => {
     // **Two layers, and the boundary is on the page.** The cover ends and the machine record
     // begins; one standing notice replaces the paragraphs that used to repeat over every table.
     expect(screen.getByRole("heading", { name: /machine-readable record/ })).toBeDefined();
-    expect(screen.getByText(/Screening values/)).toBeDefined();
+    expect(screen.getByText(/use at your own risk/)).toBeDefined();
     expect(screen.queryByText(/Results and caveats/)).toBeNull();
     expect(screen.getByRole("button", { name: "Download run record (JSON)" })).toBeDefined();
 

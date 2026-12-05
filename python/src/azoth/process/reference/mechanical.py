@@ -30,8 +30,9 @@ designer's sum at 512, so this computes only the second.
 **The two tray-0 density reads were upstream defect #4140**, fixed upstream by #4143 and carried
 by the pin: the class now initialises the fluid before reading, so the capture's absorber row holds
 ``645.1757007405688`` kg/m3 and a weir loading of ``2.6646762835777706``, not the
-``0.0``/``Infinity`` the pre-fix class read. The port matches the repaired values; there is no
-divergence left to state.
+``0.0``/``Infinity`` the pre-fix class read. The port matches those, and the tray pressure drop
+(``8.164586812132491``); **the internals designer's summed total is ``0.023630`` bar against the
+capture's ``0.023522``, a 0.46% divergence recorded with the case**.
 """
 
 from __future__ import annotations

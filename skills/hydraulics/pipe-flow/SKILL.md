@@ -43,8 +43,9 @@ r.dp  # 22455 Pa, with RANGE_CHECK_SKIPPED because viscosity was omitted
 ## The keycard
 
 The fitting coefficients come from `data/fittings/crane_k_factors.csv`, which ships as
-estimated placeholders. Supply real coefficients via a keycard's `fittings` section
-before any design use.
+cited NeqSim defaults, none verified against a licensed copy of Crane TP-410. azoth is
+in beta: use them at your own risk, and supply real coefficients via a keycard's
+`fittings` section for design work.
 
 ## Validation checklist
 
