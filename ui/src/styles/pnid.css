@@ -1,4 +1,4 @@
-/* The editable P&ID window: palette, sheet and the selected item's card. */
+/* The editable P&ID window: the sheet and an optional properties/checks panel. */
 
 .pnid-workspace {
   display: flex;
@@ -7,70 +7,104 @@
   min-height: 0;
 }
 
+/*
+ * **The layout files set `[data-layout="…"] .app { display: block }` at (0,2,0).**
+ * pnid.css is imported after them, so the same specificity here restores the
+ * column in the Mac and Cyberpunk shells. It deliberately repeats no `height`:
+ * XP's `[data-layout="xp"] .app { height: calc(100% - 2 * var(--desktop-gap)) }`
+ * must keep winning, or the workspace overflows the XP frame.
+ */
+.app.pnid-workspace {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A (0,2,0) display rule outranks `.app[hidden]` at (0,1,1); hiding is restored here. */
+.app.pnid-workspace[hidden] {
+  display: none;
+}
+
 .pnid-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.25rem 0.75rem;
+  gap: var(--s2) var(--s4);
+  padding: var(--s1) var(--s4);
   border-bottom: 1px solid var(--line);
+}
+
+.pnid-header-spacer {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .pnid-mode {
   font-weight: 600;
 }
 
-.pnid-inspect {
-  margin-left: auto;
+.pnid-symbol-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.pnid-symbol-label {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.pnid-symbol-select {
+  min-width: 10rem;
+  max-width: 20rem;
+  height: var(--ctl-h);
+  padding: 0 var(--s3);
+  border: var(--bevel-w) solid var(--well-border);
+  border-radius: var(--r2);
+  background: var(--well);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.pnid-placing {
+  color: var(--accent);
+  font-size: var(--fs-xs);
+}
+
+.pnid-badge {
+  margin-inline-start: var(--s2);
+  padding: 0 var(--s2);
+  border: 1px solid var(--warn-tint);
+  border-radius: var(--r-pill);
+  color: var(--warn);
+  font-size: var(--fs-2xs);
 }
 
 .pnid-body {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 250px;
+  grid-template-columns: minmax(0, 1fr) 250px;
   flex: 1;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
-.pnid-palette {
-  overflow: auto;
-  padding: 0.5rem;
-  border-right: 1px solid var(--line);
+.pnid-body.side-collapsed {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.pnid-palette summary {
-  cursor: pointer;
-  padding: 0.2rem 0;
-  font-weight: 600;
-}
-
-.pnid-count {
-  color: var(--text-dim);
-  font-weight: 400;
-}
-
-.pnid-symbols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.15rem;
-  padding: 0.2rem 0 0.5rem 0;
-}
-
-.pnid-symbols button {
-  text-align: left;
-  font-size: 0.72rem;
-  padding: 0.2rem 0.25rem;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-}
-
-.pnid-symbols button:hover,
-.pnid-symbols button.pending {
-  border-color: var(--accent);
+.pnid-body.side-collapsed .pnid-side,
+.pnid-side[hidden] {
+  display: none;
 }
 
 .pnid-canvas {
   position: relative;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
   background: var(--bg-canvas);
 }
 
@@ -134,7 +168,10 @@
 }
 
 .pnid-side {
-  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 0.5rem;
   border-left: 1px solid var(--line);
 }
@@ -192,6 +229,33 @@
   border-top: 1px solid var(--line);
   color: var(--text-dim);
   font-size: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .pnid-header {
+    gap: var(--s1) var(--s2);
+    padding-inline: var(--s3);
+  }
+
+  .pnid-symbol-select {
+    min-width: 0;
+    max-width: 14rem;
+  }
+
+  .pnid-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .pnid-side {
+    max-height: 12rem;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pnid-body.side-collapsed {
+    grid-template-rows: minmax(0, 1fr);
+  }
 }
 
 @media print {
