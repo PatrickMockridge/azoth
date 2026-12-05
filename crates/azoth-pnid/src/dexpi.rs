@@ -209,6 +209,7 @@ fn plant_model(
                 ids,
                 item_ids,
                 port_ids,
+                nozzle_ids,
                 pipe_ids,
                 connection_ids,
                 &line,
@@ -786,7 +787,28 @@ fn notes(document: &PnidDocument, plant_ids: &PlantIds) -> Vec<Object> {
                     DataValue::String(number.clone()),
                 ));
             }
-            children.push(data("NoteText", DataValue::String(note.text.clone())));
+            children.push(data(
+                "NoteText",
+                DataValue::Aggregated {
+                    ty: "Core/DataTypes.MultiLanguageString".to_string(),
+                    data: vec![Data {
+                        property: "SingleLanguageStrings".to_string(),
+                        values: vec![DataValue::Aggregated {
+                            ty: "Core/DataTypes.SingleLanguageString".to_string(),
+                            data: vec![
+                                Data {
+                                    property: "Language".to_string(),
+                                    values: vec![DataValue::String("zh".to_string())],
+                                },
+                                Data {
+                                    property: "Value".to_string(),
+                                    values: vec![DataValue::String(note.text.clone())],
+                                },
+                            ],
+                        }],
+                    }],
+                },
+            ));
             Object {
                 id: plant_ids.note.get(&note.id).cloned(),
                 name: None,
@@ -803,6 +825,7 @@ fn line_system(
     ids: &mut Ids,
     item_ids: &BTreeMap<String, String>,
     port_ids: &BTreeMap<(String, String), String>,
+    nozzle_ids: &BTreeMap<(String, String), String>,
     pipe_ids: &BTreeMap<String, String>,
     connection_ids: &BTreeMap<String, String>,
     line: &str,
@@ -822,6 +845,7 @@ fn line_system(
                 document,
                 item_ids,
                 port_ids,
+                nozzle_ids,
                 pipe_ids,
                 connection_ids,
                 pipe,
@@ -914,6 +938,7 @@ fn segment(
     document: &PnidDocument,
     item_ids: &BTreeMap<String, String>,
     port_ids: &BTreeMap<(String, String), String>,
+    nozzle_ids: &BTreeMap<(String, String), String>,
     pipe_ids: &BTreeMap<String, String>,
     connection_ids: &BTreeMap<String, String>,
     pipe: &Pipe,
@@ -940,9 +965,21 @@ fn segment(
         children.push(components("Items", inline_items));
     }
     let inline = inline_to.is_some();
-    let source_item = item_ids.get(&pipe.from_item).cloned().unwrap_or_default();
+    let source_item = endpoint_item(
+        document,
+        item_ids,
+        nozzle_ids,
+        &pipe.from_item,
+        &pipe.from_port,
+    );
     let source_node = node_id(port_ids, &pipe.from_item, &pipe.from_port);
-    let target_item = item_ids.get(&pipe.to_item).cloned().unwrap_or_default();
+    let target_item = endpoint_item(
+        document,
+        item_ids,
+        nozzle_ids,
+        &pipe.to_item,
+        &pipe.to_port,
+    );
     let target_node = node_id(port_ids, &pipe.to_item, &pipe.to_port);
     let connection = Object {
         id: Some(connection_id),
@@ -1105,7 +1142,17 @@ fn diagram(
     let mut groups: Vec<Object> = document
         .items
         .iter()
-        .map(|item| item_group(document, ids, item, item_ids, port_ids, &shape_ids))
+        .map(|item| {
+            item_group(
+                document,
+                ids,
+                item,
+                item_ids,
+                port_ids,
+                plant_ids,
+                &shape_ids,
+            )
+        })
         .chain(
             document
                 .pipes
@@ -1153,6 +1200,7 @@ fn item_group(
     item: &Item,
     item_ids: &BTreeMap<String, String>,
     port_ids: &BTreeMap<(String, String), String>,
+    plant_ids: &PlantIds,
     shape_ids: &BTreeMap<&'static str, String>,
 ) -> Object {
     let Some(spec) = symbol::get(&item.dexpi_class) else {
@@ -1163,7 +1211,12 @@ fn item_group(
             children: Vec::new(),
         };
     };
-    let item_id = item_ids.get(&item.id).cloned().unwrap_or_default();
+    let item_id = plant_ids
+        .connector
+        .get(&item.id)
+        .or_else(|| item_ids.get(&item.id))
+        .cloned()
+        .unwrap_or_default();
     let shape = shape_ids.get(spec.key).cloned().unwrap_or_default();
     let mut elements = vec![Child::Object(Object {
         id: None,
@@ -1717,6 +1770,26 @@ fn slope_percent(text: &str) -> Option<(f64, String)> {
         }
     }
     None
+}
+
+fn endpoint_item(
+    document: &PnidDocument,
+    item_ids: &BTreeMap<String, String>,
+    nozzle_ids: &BTreeMap<(String, String), String>,
+    item: &str,
+    port: &str,
+) -> String {
+    if document
+        .get(item)
+        .is_some_and(|found| found.kind == SymbolKind::Equipment)
+    {
+        nozzle_ids
+            .get(&(item.to_string(), port.to_string()))
+            .cloned()
+            .unwrap_or_default()
+    } else {
+        item_ids.get(item).cloned().unwrap_or_default()
+    }
 }
 
 fn node_id(port_ids: &BTreeMap<(String, String), String>, item: &str, port: &str) -> String {

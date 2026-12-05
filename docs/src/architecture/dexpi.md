@@ -36,8 +36,10 @@ that attribute — is its identity. The file is CC BY 4.0, unmodified, attribute
 the crate around it is AGPL-3.0-or-later.
 
 DEXPI 1.4 — the last P&ID release serialised as Proteus XML — and the native 2.0 Plant
-(P&ID) model are **not ported** in this tranche. The classes that would close them are named
-at the end of this page.
+(P&ID) model are **not ported into `azoth-dexpi`**. The P&ID editor is a separate crate,
+[`azoth-pnid`](./pnid.md), which reads Proteus into its own document and writes the Plant
+and Diagram packages itself. The classes that would close the exchange crate are named at
+the end of this page.
 
 ## The metamodel
 

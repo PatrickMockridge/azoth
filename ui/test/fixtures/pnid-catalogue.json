@@ -1,0 +1,2408 @@
+{
+  "groups": [
+    {
+      "group": "Agitator",
+      "key": "Agitator",
+      "label": "搅拌器"
+    },
+    {
+      "group": "HeatExchanger",
+      "key": "AirCoolingSystem",
+      "label": "换热器"
+    },
+    {
+      "group": "Compressor",
+      "key": "AirEjector",
+      "label": "压缩机"
+    },
+    {
+      "group": "ElectricGenerator",
+      "key": "AlternatingCurrentGenerator",
+      "label": "发电机"
+    },
+    {
+      "group": "Motor",
+      "key": "AlternatingCurrentMotor",
+      "label": "电动机"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "AngleBallValve",
+      "label": "阀门"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "AngleGlobeValve",
+      "label": "阀门"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "AnglePlugValve",
+      "label": "阀门"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "AngleValve",
+      "label": "阀门"
+    },
+    {
+      "group": "Blower",
+      "key": "AxialBlower",
+      "label": "鼓风机"
+    },
+    {
+      "group": "Compressor",
+      "key": "AxialCompressor",
+      "label": "压缩机"
+    },
+    {
+      "group": "Fan",
+      "key": "AxialFan",
+      "label": "通风机"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "BallValve",
+      "label": "阀门"
+    },
+    {
+      "group": "Weigher",
+      "key": "BatchWeigher",
+      "label": "计量设备"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "BlindFlange",
+      "label": "管件"
+    },
+    {
+      "group": "Heater",
+      "key": "Boiler",
+      "label": "加热设备"
+    },
+    {
+      "group": "SafetyValveOrFitting",
+      "key": "BreatherValve",
+      "label": "安全泄放"
+    },
+    {
+      "group": "Burner",
+      "key": "Burner",
+      "label": "燃烧器"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "ButterflyValve",
+      "label": "阀门"
+    },
+    {
+      "group": "Blower",
+      "key": "CentrifugalBlower",
+      "label": "鼓风机"
+    },
+    {
+      "group": "Compressor",
+      "key": "CentrifugalCompressor",
+      "label": "压缩机"
+    },
+    {
+      "group": "Pump",
+      "key": "CentrifugalPump",
+      "label": "泵"
+    },
+    {
+      "group": "WasteGasEmitter",
+      "key": "Chimney",
+      "label": "排放设备"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "ClampedFlangeCoupling",
+      "label": "管件"
+    },
+    {
+      "group": "Motor",
+      "key": "CombustionEngine",
+      "label": "电动机"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Compensator",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "ConicalStrainer",
+      "label": "管件"
+    },
+    {
+      "group": "Weigher",
+      "key": "ContinuousWeigher",
+      "label": "计量设备"
+    },
+    {
+      "group": "ActuatingSystemComponent",
+      "key": "ControlledActuator",
+      "label": "执行机构"
+    },
+    {
+      "group": "Dryer",
+      "key": "ConvectionDryer",
+      "label": "干燥设备"
+    },
+    {
+      "group": "StationaryTransportSystem",
+      "key": "Conveyor",
+      "label": "固定输送"
+    },
+    {
+      "group": "Mill",
+      "key": "Crusher",
+      "label": "粉碎设备"
+    },
+    {
+      "group": "ElectricGenerator",
+      "key": "DirectCurrentGenerator",
+      "label": "发电机"
+    },
+    {
+      "group": "Motor",
+      "key": "DirectCurrentMotor",
+      "label": "电动机"
+    },
+    {
+      "group": "CoolingTower",
+      "key": "DryCoolingTower",
+      "label": "冷却塔"
+    },
+    {
+      "group": "Pump",
+      "key": "EjectorPump",
+      "label": "泵"
+    },
+    {
+      "group": "Heater",
+      "key": "ElectricHeater",
+      "label": "加热设备"
+    },
+    {
+      "group": "Separator",
+      "key": "ElectricalSeparator",
+      "label": "分离设备"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "ElectromagneticFlowMeter",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "Feeder",
+      "key": "Feeder",
+      "label": "给料机"
+    },
+    {
+      "group": "Centrifuge",
+      "key": "FilteringCentrifuge",
+      "label": "离心设备"
+    },
+    {
+      "group": "SafetyValveOrFitting",
+      "key": "FlameArrestor",
+      "label": "安全泄放"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Flange",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "FlangedConnection",
+      "label": "管件"
+    },
+    {
+      "group": "WasteGasEmitter",
+      "key": "Flare",
+      "label": "排放设备"
+    },
+    {
+      "group": "PipeOffPageConnector",
+      "key": "FlowInPipeOffPageConnector",
+      "label": "管道跨页"
+    },
+    {
+      "group": "SignalOffPageConnector",
+      "key": "FlowInSignalOffPageConnector",
+      "label": "信号跨页"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "FlowMeasuringElement",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "FlowNozzle",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "PipeOffPageConnector",
+      "key": "FlowOutPipeOffPageConnector",
+      "label": "管道跨页"
+    },
+    {
+      "group": "SignalOffPageConnector",
+      "key": "FlowOutSignalOffPageConnector",
+      "label": "信号跨页"
+    },
+    {
+      "group": "MobileTransportSystem",
+      "key": "ForkliftTruck",
+      "label": "移动运输"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Funnel",
+      "label": "管件"
+    },
+    {
+      "group": "Heater",
+      "key": "Furnace",
+      "label": "加热设备"
+    },
+    {
+      "group": "Filter",
+      "key": "GasFilter",
+      "label": "过滤设备"
+    },
+    {
+      "group": "Turbine",
+      "key": "GasTurbine",
+      "label": "透平"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "GateValve",
+      "label": "阀门"
+    },
+    {
+      "group": "CheckValve",
+      "key": "GlobeCheckValve",
+      "label": "止回阀"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "GlobeValve",
+      "label": "阀门"
+    },
+    {
+      "group": "Separator",
+      "key": "GravitationalSeparator",
+      "label": "分离设备"
+    },
+    {
+      "group": "Mill",
+      "key": "Grinder",
+      "label": "粉碎设备"
+    },
+    {
+      "group": "Dryer",
+      "key": "HeatedSurfaceDryer",
+      "label": "干燥设备"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Hose",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "IlluminatedSightGlass",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "InLineMixer",
+      "label": "管件"
+    },
+    {
+      "group": "Mixer",
+      "key": "Kneader",
+      "label": "混合设备"
+    },
+    {
+      "group": "StationaryTransportSystem",
+      "key": "Lift",
+      "label": "固定输送"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "LineBlind",
+      "label": "管件"
+    },
+    {
+      "group": "Filter",
+      "key": "LiquidFilter",
+      "label": "过滤设备"
+    },
+    {
+      "group": "StationaryTransportSystem",
+      "key": "LoadingUnloadingSystem",
+      "label": "固定输送"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "MassFlowMeasuringElement",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "Separator",
+      "key": "MechanicalSeparator",
+      "label": "分离设备"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "NeedleValve",
+      "label": "阀门"
+    },
+    {
+      "group": "PackagingSystem",
+      "key": "PackagingSystem",
+      "label": "包装设备"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Penetration",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "PipeCoupling",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "PipeFlangeSpacer",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "PipeFlangeSpade",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "PipeReducer",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "PipeTee",
+      "label": "管件"
+    },
+    {
+      "group": "HeatExchanger",
+      "key": "PlateHeatExchanger",
+      "label": "换热器"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "PlugValve",
+      "label": "阀门"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "PositiveDisplacementFlowMeter",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "Vessel",
+      "key": "PressureVessel",
+      "label": "容器"
+    },
+    {
+      "group": "ProcessColumn",
+      "key": "ProcessColumn",
+      "label": "塔"
+    },
+    {
+      "group": "PropertyBreak",
+      "key": "PropertyBreak",
+      "label": "管线标记"
+    },
+    {
+      "group": "Fan",
+      "key": "RadialFan",
+      "label": "通风机"
+    },
+    {
+      "group": "MobileTransportSystem",
+      "key": "RailWaggon",
+      "label": "移动运输"
+    },
+    {
+      "group": "Compressor",
+      "key": "ReciprocatingCompressor",
+      "label": "压缩机"
+    },
+    {
+      "group": "Extruder",
+      "key": "ReciprocatingExtruder",
+      "label": "挤出设备"
+    },
+    {
+      "group": "Agglomerator",
+      "key": "ReciprocatingPressureAgglomerator",
+      "label": "造粒设备"
+    },
+    {
+      "group": "Pump",
+      "key": "ReciprocatingPump",
+      "label": "泵"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "RestrictionOrifice",
+      "label": "管件"
+    },
+    {
+      "group": "Sieve",
+      "key": "RevolvingSieve",
+      "label": "筛分设备"
+    },
+    {
+      "group": "Compressor",
+      "key": "RotaryCompressor",
+      "label": "压缩机"
+    },
+    {
+      "group": "Mixer",
+      "key": "RotaryMixer",
+      "label": "混合设备"
+    },
+    {
+      "group": "Pump",
+      "key": "RotaryPump",
+      "label": "泵"
+    },
+    {
+      "group": "Extruder",
+      "key": "RotatingExtruder",
+      "label": "挤出设备"
+    },
+    {
+      "group": "Agglomerator",
+      "key": "RotatingGrowthAgglomerator",
+      "label": "造粒设备"
+    },
+    {
+      "group": "Agglomerator",
+      "key": "RotatingPressureAgglomerator",
+      "label": "造粒设备"
+    },
+    {
+      "group": "SafetyValveOrFitting",
+      "key": "RuptureDisc",
+      "label": "安全泄放"
+    },
+    {
+      "group": "Separator",
+      "key": "ScrubbingSeparator",
+      "label": "分离设备"
+    },
+    {
+      "group": "Centrifuge",
+      "key": "SedimentalCentrifuge",
+      "label": "离心设备"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Sensorwell",
+      "label": "管件"
+    },
+    {
+      "group": "MobileTransportSystem",
+      "key": "Ship",
+      "label": "移动运输"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "SightGlass",
+      "label": "管件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Silencer",
+      "label": "管件"
+    },
+    {
+      "group": "Vessel",
+      "key": "Silo",
+      "label": "容器"
+    },
+    {
+      "group": "HeatExchanger",
+      "key": "SpiralHeatExchanger",
+      "label": "换热器"
+    },
+    {
+      "group": "CoolingTower",
+      "key": "SprayCooler",
+      "label": "冷却塔"
+    },
+    {
+      "group": "SafetyValveOrFitting",
+      "key": "SpringLoadedAngleGlobeSafetyValve",
+      "label": "安全泄放"
+    },
+    {
+      "group": "SafetyValveOrFitting",
+      "key": "SpringLoadedGlobeSafetyValve",
+      "label": "安全泄放"
+    },
+    {
+      "group": "Mixer",
+      "key": "StaticMixer",
+      "label": "混合设备"
+    },
+    {
+      "group": "Sieve",
+      "key": "StationarySieve",
+      "label": "筛分设备"
+    },
+    {
+      "group": "Heater",
+      "key": "SteamGenerator",
+      "label": "加热设备"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "SteamTrap",
+      "label": "管件"
+    },
+    {
+      "group": "Turbine",
+      "key": "SteamTurbine",
+      "label": "透平"
+    },
+    {
+      "group": "OperatedValve",
+      "key": "StraightwayValve",
+      "label": "阀门"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "Strainer",
+      "label": "管件"
+    },
+    {
+      "group": "CheckValve",
+      "key": "SwingCheckValve",
+      "label": "止回阀"
+    },
+    {
+      "group": "Vessel",
+      "key": "Tank",
+      "label": "容器"
+    },
+    {
+      "group": "HeatExchanger",
+      "key": "ThinFilmEvaporator",
+      "label": "换热器"
+    },
+    {
+      "group": "MobileTransportSystem",
+      "key": "TransportableContainer",
+      "label": "移动运输"
+    },
+    {
+      "group": "MobileTransportSystem",
+      "key": "Truck",
+      "label": "移动运输"
+    },
+    {
+      "group": "HeatExchanger",
+      "key": "TubularHeatExchanger",
+      "label": "换热器"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "TurbineFlowMeter",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "VariableAreaFlowMeter",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "PipeFitting",
+      "key": "VentLine",
+      "label": "管件"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "VenturiTube",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "Sieve",
+      "key": "VibratingSieve",
+      "label": "筛分设备"
+    },
+    {
+      "group": "InlineMeasuringElement",
+      "key": "VolumeFlowMeasuringElement",
+      "label": "在线测量元件"
+    },
+    {
+      "group": "CoolingTower",
+      "key": "WetCoolingTower",
+      "label": "冷却塔"
+    }
+  ],
+  "sections": [
+    {
+      "key": "actuator",
+      "label": "执行机构"
+    },
+    {
+      "key": "annotation",
+      "label": "标注"
+    },
+    {
+      "key": "equipment",
+      "label": "设备"
+    },
+    {
+      "key": "instrument",
+      "label": "仪表"
+    },
+    {
+      "key": "off_page",
+      "label": "跨页连接"
+    },
+    {
+      "key": "piping_component",
+      "label": "管道元件"
+    }
+  ],
+  "symbols": [
+    {
+      "dexpi_class": "Agitator",
+      "height": 15.0,
+      "key": "Agitator",
+      "kind": "equipment",
+      "label": "搅拌器",
+      "label_en": "Agitator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "M",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "AirCoolingSystem",
+      "height": 22.5,
+      "key": "AirCoolingSystem",
+      "kind": "equipment",
+      "label": "空冷器",
+      "label_en": "Air Cooling System",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "AirEjector",
+      "height": 15.0,
+      "key": "AirEjector",
+      "kind": "equipment",
+      "label": "空气喷射器",
+      "label_en": "Air Ejector",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "AlternatingCurrentGenerator",
+      "height": 10.0,
+      "key": "AlternatingCurrentGenerator",
+      "kind": "equipment",
+      "label": "交流发电机",
+      "label_en": "Alternating Current Generator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "AlternatingCurrentMotor",
+      "height": 10.0,
+      "key": "AlternatingCurrentMotor",
+      "kind": "equipment",
+      "label": "交流电动机",
+      "label_en": "Alternating Current Motor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "AngleBallValve",
+      "height": 7.5,
+      "key": "AngleBallValve",
+      "kind": "piping_component",
+      "label": "角式球阀",
+      "label_en": "Angle Ball Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "AngleGlobeValve",
+      "height": 7.5,
+      "key": "AngleGlobeValve",
+      "kind": "piping_component",
+      "label": "角式截止阀",
+      "label_en": "Angle Globe Valve",
+      "placeable": true,
+      "role": "control",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "AnglePlugValve",
+      "height": 7.5,
+      "key": "AnglePlugValve",
+      "kind": "piping_component",
+      "label": "角式旋塞阀",
+      "label_en": "Angle Plug Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "AngleValve",
+      "height": 7.5,
+      "key": "AngleValve",
+      "kind": "piping_component",
+      "label": "角阀",
+      "label_en": "Angle Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "AxialBlower",
+      "height": 15.0,
+      "key": "AxialBlower",
+      "kind": "equipment",
+      "label": "轴流鼓风机",
+      "label_en": "Axial Blower",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "AxialCompressor",
+      "height": 15.0,
+      "key": "AxialCompressor",
+      "kind": "equipment",
+      "label": "轴流压缩机",
+      "label_en": "Axial Compressor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "AxialFan",
+      "height": 15.0,
+      "key": "AxialFan",
+      "kind": "equipment",
+      "label": "轴流风机",
+      "label_en": "Axial Fan",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "BallValve",
+      "height": 5.0,
+      "key": "BallValve",
+      "kind": "piping_component",
+      "label": "球阀",
+      "label_en": "Ball Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "BatchWeigher",
+      "height": 22.5,
+      "key": "BatchWeigher",
+      "kind": "equipment",
+      "label": "间歇计量秤",
+      "label_en": "Batch Weigher",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "BlindFlange",
+      "height": 5.0,
+      "key": "BlindFlange",
+      "kind": "piping_component",
+      "label": "盲法兰",
+      "label_en": "Blind Flange",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 0.0
+    },
+    {
+      "dexpi_class": "Boiler",
+      "height": 25.0,
+      "key": "Boiler",
+      "kind": "equipment",
+      "label": "锅炉",
+      "label_en": "Boiler",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "F",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "BreatherValve",
+      "height": 7.5,
+      "key": "BreatherValve",
+      "kind": "piping_component",
+      "label": "呼吸阀",
+      "label_en": "Breather Valve",
+      "placeable": true,
+      "role": "relief",
+      "tag_letter": "X",
+      "width": 12.5
+    },
+    {
+      "dexpi_class": "Burner",
+      "height": 17.5,
+      "key": "Burner",
+      "kind": "equipment",
+      "label": "燃烧器",
+      "label_en": "Burner",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "ButterflyValve",
+      "height": 5.0,
+      "key": "ButterflyValve",
+      "kind": "piping_component",
+      "label": "蝶阀",
+      "label_en": "Butterfly Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "CentrifugalBlower",
+      "height": 15.0,
+      "key": "CentrifugalBlower",
+      "kind": "equipment",
+      "label": "离心鼓风机",
+      "label_en": "Centrifugal Blower",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "CentrifugalCompressor",
+      "height": 15.0,
+      "key": "CentrifugalCompressor",
+      "kind": "equipment",
+      "label": "离心压缩机",
+      "label_en": "Centrifugal Compressor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "CentrifugalPump",
+      "height": 15.0,
+      "key": "CentrifugalPump",
+      "kind": "equipment",
+      "label": "离心泵",
+      "label_en": "Centrifugal Pump",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "P",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "Chimney",
+      "height": 25.0,
+      "key": "Chimney",
+      "kind": "equipment",
+      "label": "烟囱",
+      "label_en": "Chimney",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "ClampedFlangeCoupling",
+      "height": 12.5,
+      "key": "ClampedFlangeCoupling",
+      "kind": "piping_component",
+      "label": "卡箍连接",
+      "label_en": "Clamped Flange Coupling",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "CombustionEngine",
+      "height": 18.0,
+      "key": "CombustionEngine",
+      "kind": "equipment",
+      "label": "内燃机",
+      "label_en": "Combustion Engine",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 18.0
+    },
+    {
+      "dexpi_class": "Compensator",
+      "height": 9.999999691841694,
+      "key": "Compensator",
+      "kind": "piping_component",
+      "label": "波纹补偿器",
+      "label_en": "Compensator",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "ConicalStrainer",
+      "height": 10.0,
+      "key": "ConicalStrainer",
+      "kind": "piping_component",
+      "label": "锥形过滤器（临时）",
+      "label_en": "Conical Strainer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "ContinuousWeigher",
+      "height": 22.5,
+      "key": "ContinuousWeigher",
+      "kind": "equipment",
+      "label": "连续计量秤",
+      "label_en": "Continuous Weigher",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "ControlledActuator",
+      "height": 18.0,
+      "key": "ControlledActuator",
+      "kind": "actuator",
+      "label": "执行机构",
+      "label_en": "Controlled Actuator",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 9.0
+    },
+    {
+      "dexpi_class": "ConvectionDryer",
+      "height": 30.0,
+      "key": "ConvectionDryer",
+      "kind": "equipment",
+      "label": "对流干燥器",
+      "label_en": "Convection Dryer",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "Conveyor",
+      "height": 10.0,
+      "key": "Conveyor",
+      "kind": "equipment",
+      "label": "输送机",
+      "label_en": "Conveyor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "Crusher",
+      "height": 15.0,
+      "key": "Crusher",
+      "kind": "equipment",
+      "label": "破碎机",
+      "label_en": "Crusher",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "DirectCurrentGenerator",
+      "height": 10.0,
+      "key": "DirectCurrentGenerator",
+      "kind": "equipment",
+      "label": "直流发电机",
+      "label_en": "Direct Current Generator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "DirectCurrentMotor",
+      "height": 10.0,
+      "key": "DirectCurrentMotor",
+      "kind": "equipment",
+      "label": "直流电动机",
+      "label_en": "Direct Current Motor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "DryCoolingTower",
+      "height": 25.0,
+      "key": "DryCoolingTower",
+      "kind": "equipment",
+      "label": "干式冷却塔",
+      "label_en": "Dry Cooling Tower",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "EjectorPump",
+      "height": 15.0,
+      "key": "EjectorPump",
+      "kind": "equipment",
+      "label": "喷射泵",
+      "label_en": "Ejector Pump",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "P",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "ElectricHeater",
+      "height": 20.0,
+      "key": "ElectricHeater",
+      "kind": "equipment",
+      "label": "电加热器",
+      "label_en": "Electric Heater",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "F",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "ElectricalSeparator",
+      "height": 22.5,
+      "key": "ElectricalSeparator",
+      "kind": "equipment",
+      "label": "电除尘器",
+      "label_en": "Electrical Separator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "ElectromagneticFlowMeter",
+      "height": 7.0,
+      "key": "ElectromagneticFlowMeter",
+      "kind": "piping_component",
+      "label": "电磁流量计",
+      "label_en": "Electromagnetic Flow Meter",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "Feeder",
+      "height": 10.0,
+      "key": "Feeder",
+      "kind": "equipment",
+      "label": "给料机",
+      "label_en": "Feeder",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "FilteringCentrifuge",
+      "height": 22.5,
+      "key": "FilteringCentrifuge",
+      "kind": "equipment",
+      "label": "过滤离心机",
+      "label_en": "Filtering Centrifuge",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "FlameArrestor",
+      "height": 10.0,
+      "key": "FlameArrestor",
+      "kind": "piping_component",
+      "label": "阻火器",
+      "label_en": "Flame Arrestor",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "Flange",
+      "height": 5.0,
+      "key": "Flange",
+      "kind": "piping_component",
+      "label": "法兰（单面）",
+      "label_en": "Flange",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 0.0
+    },
+    {
+      "dexpi_class": "FlangedConnection",
+      "height": 5.0,
+      "key": "FlangedConnection",
+      "kind": "piping_component",
+      "label": "法兰连接",
+      "label_en": "Flanged Connection",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 2.5
+    },
+    {
+      "dexpi_class": "Flare",
+      "height": 29.99999296504169,
+      "key": "Flare",
+      "kind": "equipment",
+      "label": "火炬",
+      "label_en": "Flare",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "FlowInPipeOffPageConnector",
+      "height": 10.0,
+      "key": "FlowInPipeOffPageConnector",
+      "kind": "off_page",
+      "label": "跨页进入",
+      "label_en": "Flow In Pipe Off Page Connector",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "FlowInSignalOffPageConnector",
+      "height": 7.0,
+      "key": "FlowInSignalOffPageConnector",
+      "kind": "off_page",
+      "label": "信号跨页进入",
+      "label_en": "Flow In Signal Off Page Connector",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 7.0
+    },
+    {
+      "dexpi_class": "FlowMeasuringElement",
+      "height": 10.0,
+      "key": "FlowMeasuringElement",
+      "kind": "piping_component",
+      "label": "孔板（流量测量元件）",
+      "label_en": "Flow Measuring Element",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "FlowNozzle",
+      "height": 5.0,
+      "key": "FlowNozzle",
+      "kind": "piping_component",
+      "label": "流量喷嘴",
+      "label_en": "Flow Nozzle",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "FlowOutPipeOffPageConnector",
+      "height": 10.0,
+      "key": "FlowOutPipeOffPageConnector",
+      "kind": "off_page",
+      "label": "跨页离开",
+      "label_en": "Flow Out Pipe Off Page Connector",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "FlowOutSignalOffPageConnector",
+      "height": 7.0,
+      "key": "FlowOutSignalOffPageConnector",
+      "kind": "off_page",
+      "label": "信号跨页离开",
+      "label_en": "Flow Out Signal Off Page Connector",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 7.0
+    },
+    {
+      "dexpi_class": "ForkliftTruck",
+      "height": 25.0,
+      "key": "ForkliftTruck",
+      "kind": "equipment",
+      "label": "叉车",
+      "label_en": "Forklift Truck",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 32.5
+    },
+    {
+      "dexpi_class": "Funnel",
+      "height": 15.0,
+      "key": "Funnel",
+      "kind": "piping_component",
+      "label": "漏斗（敞口排放）",
+      "label_en": "Funnel",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "Furnace",
+      "height": 20.0,
+      "key": "Furnace",
+      "kind": "equipment",
+      "label": "加热炉",
+      "label_en": "Furnace",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "F",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "GasFilter",
+      "height": 25.0,
+      "key": "GasFilter",
+      "kind": "equipment",
+      "label": "气体过滤器",
+      "label_en": "Gas Filter",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "GasTurbine",
+      "height": 15.0,
+      "key": "GasTurbine",
+      "kind": "equipment",
+      "label": "燃气透平",
+      "label_en": "Gas Turbine",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 12.5
+    },
+    {
+      "dexpi_class": "GateValve",
+      "height": 5.0,
+      "key": "GateValve",
+      "kind": "piping_component",
+      "label": "闸阀",
+      "label_en": "Gate Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "GlobeCheckValve",
+      "height": 6.25,
+      "key": "GlobeCheckValve",
+      "kind": "piping_component",
+      "label": "升降式止回阀",
+      "label_en": "Globe Check Valve",
+      "placeable": true,
+      "role": "check",
+      "tag_letter": "X",
+      "width": 11.25
+    },
+    {
+      "dexpi_class": "GlobeValve",
+      "height": 5.0,
+      "key": "GlobeValve",
+      "kind": "piping_component",
+      "label": "截止阀/调节阀",
+      "label_en": "Globe Valve",
+      "placeable": true,
+      "role": "control",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "GravitationalSeparator",
+      "height": 22.5,
+      "key": "GravitationalSeparator",
+      "kind": "equipment",
+      "label": "重力分离器",
+      "label_en": "Gravitational Separator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "Grinder",
+      "height": 15.0,
+      "key": "Grinder",
+      "kind": "equipment",
+      "label": "研磨机",
+      "label_en": "Grinder",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "HeatedSurfaceDryer",
+      "height": 30.0,
+      "key": "HeatedSurfaceDryer",
+      "kind": "equipment",
+      "label": "接触式干燥器",
+      "label_en": "Heated Surface Dryer",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "Hose",
+      "height": 5.0,
+      "key": "Hose",
+      "kind": "piping_component",
+      "label": "软管",
+      "label_en": "Hose",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "IlluminatedSightGlass",
+      "height": 10.0,
+      "key": "IlluminatedSightGlass",
+      "kind": "piping_component",
+      "label": "带灯视镜",
+      "label_en": "Illuminated Sight Glass",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "InLineMixer",
+      "height": 15.0,
+      "key": "InLineMixer",
+      "kind": "piping_component",
+      "label": "管道混合器",
+      "label_en": "In Line Mixer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "Kneader",
+      "height": 15.0,
+      "key": "Kneader",
+      "kind": "equipment",
+      "label": "捏合机",
+      "label_en": "Kneader",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "M",
+      "width": 27.5
+    },
+    {
+      "dexpi_class": "Lift",
+      "height": 25.0,
+      "key": "Lift",
+      "kind": "equipment",
+      "label": "提升机",
+      "label_en": "Lift",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "LineBlind",
+      "height": 5.0,
+      "key": "LineBlind",
+      "kind": "piping_component",
+      "label": "八字盲板",
+      "label_en": "Line Blind",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 11.0
+    },
+    {
+      "dexpi_class": "LiquidFilter",
+      "height": 25.0,
+      "key": "LiquidFilter",
+      "kind": "equipment",
+      "label": "液体过滤器",
+      "label_en": "Liquid Filter",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "LoadingUnloadingSystem",
+      "height": 17.5,
+      "key": "LoadingUnloadingSystem",
+      "kind": "equipment",
+      "label": "装卸设施",
+      "label_en": "Loading Unloading System",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "MassFlowMeasuringElement",
+      "height": 6.25,
+      "key": "MassFlowMeasuringElement",
+      "kind": "piping_component",
+      "label": "质量流量计（科氏力）",
+      "label_en": "Mass Flow Measuring Element",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "MechanicalSeparator",
+      "height": 20.0,
+      "key": "MechanicalSeparator",
+      "kind": "equipment",
+      "label": "机械分离器",
+      "label_en": "Mechanical Separator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "NeedleValve",
+      "height": 5.25,
+      "key": "NeedleValve",
+      "kind": "piping_component",
+      "label": "针型阀",
+      "label_en": "Needle Valve",
+      "placeable": true,
+      "role": "control",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "PackagingSystem",
+      "height": 20.0,
+      "key": "PackagingSystem",
+      "kind": "equipment",
+      "label": "包装设备",
+      "label_en": "Packaging System",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "Penetration",
+      "height": 10.0,
+      "key": "Penetration",
+      "kind": "piping_component",
+      "label": "穿墙/穿板件",
+      "label_en": "Penetration",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 4.0
+    },
+    {
+      "dexpi_class": "PipeCoupling",
+      "height": 10.0,
+      "key": "PipeCoupling",
+      "kind": "piping_component",
+      "label": "管接头",
+      "label_en": "Pipe Coupling",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "PipeFlangeSpacer",
+      "height": 10.0,
+      "key": "PipeFlangeSpacer",
+      "kind": "piping_component",
+      "label": "垫环（通）",
+      "label_en": "Pipe Flange Spacer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "PipeFlangeSpade",
+      "height": 10.0,
+      "key": "PipeFlangeSpade",
+      "kind": "piping_component",
+      "label": "插板/盲板",
+      "label_en": "Pipe Flange Spade",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "PipeReducer",
+      "height": 5.0,
+      "key": "PipeReducer",
+      "kind": "piping_component",
+      "label": "异径管",
+      "label_en": "Pipe Reducer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "PipeTee",
+      "height": 16.0,
+      "key": "PipeTee",
+      "kind": "piping_component",
+      "label": "三通/四通节点",
+      "label_en": "Pipe Tee",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 16.0
+    },
+    {
+      "dexpi_class": "PlateHeatExchanger",
+      "height": 10.0,
+      "key": "PlateHeatExchanger",
+      "kind": "equipment",
+      "label": "板式换热器",
+      "label_en": "Plate Heat Exchanger",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "PlugValve",
+      "height": 5.0,
+      "key": "PlugValve",
+      "kind": "piping_component",
+      "label": "旋塞阀",
+      "label_en": "Plug Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "PositiveDisplacementFlowMeter",
+      "height": 5.0,
+      "key": "PositiveDisplacementFlowMeter",
+      "kind": "piping_component",
+      "label": "容积式流量计",
+      "label_en": "Positive Displacement Flow Meter",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "PressureVessel",
+      "height": 20.0,
+      "key": "PressureVessel",
+      "kind": "equipment",
+      "label": "卧式容器/回流罐",
+      "label_en": "Pressure Vessel",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "V",
+      "width": 45.0
+    },
+    {
+      "dexpi_class": "ProcessColumn",
+      "height": 100.0,
+      "key": "ProcessColumn",
+      "kind": "equipment",
+      "label": "精馏塔（板式）",
+      "label_en": "Process Column",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "T",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "PropertyBreak",
+      "height": 22.5,
+      "key": "PropertyBreak",
+      "kind": "piping_component",
+      "label": "物性分界",
+      "label_en": "Property Break",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "RadialFan",
+      "height": 15.0,
+      "key": "RadialFan",
+      "kind": "equipment",
+      "label": "离心风机",
+      "label_en": "Radial Fan",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "RailWaggon",
+      "height": 20.000017864158284,
+      "key": "RailWaggon",
+      "kind": "equipment",
+      "label": "铁路槽车",
+      "label_en": "Rail Waggon",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "ReciprocatingCompressor",
+      "height": 15.0,
+      "key": "ReciprocatingCompressor",
+      "kind": "equipment",
+      "label": "往复压缩机",
+      "label_en": "Reciprocating Compressor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "ReciprocatingExtruder",
+      "height": 15.0,
+      "key": "ReciprocatingExtruder",
+      "kind": "equipment",
+      "label": "柱塞挤出机",
+      "label_en": "Reciprocating Extruder",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 27.5
+    },
+    {
+      "dexpi_class": "ReciprocatingPressureAgglomerator",
+      "height": 15.0,
+      "key": "ReciprocatingPressureAgglomerator",
+      "kind": "equipment",
+      "label": "冲压成型机",
+      "label_en": "Reciprocating Pressure Agglomerator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "ReciprocatingPump",
+      "height": 15.0,
+      "key": "ReciprocatingPump",
+      "kind": "equipment",
+      "label": "往复泵",
+      "label_en": "Reciprocating Pump",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "P",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "RestrictionOrifice",
+      "height": 10.0,
+      "key": "RestrictionOrifice",
+      "kind": "piping_component",
+      "label": "限流孔板",
+      "label_en": "Restriction Orifice",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "RevolvingSieve",
+      "height": 22.5,
+      "key": "RevolvingSieve",
+      "kind": "equipment",
+      "label": "回转筛",
+      "label_en": "Revolving Sieve",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "RotaryCompressor",
+      "height": 15.0,
+      "key": "RotaryCompressor",
+      "kind": "equipment",
+      "label": "回转压缩机",
+      "label_en": "Rotary Compressor",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "C",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "RotaryMixer",
+      "height": 15.0,
+      "key": "RotaryMixer",
+      "kind": "equipment",
+      "label": "回转混合机",
+      "label_en": "Rotary Mixer",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "M",
+      "width": 32.5
+    },
+    {
+      "dexpi_class": "RotaryPump",
+      "height": 15.0,
+      "key": "RotaryPump",
+      "kind": "equipment",
+      "label": "容积泵/螺杆泵",
+      "label_en": "Rotary Pump",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "P",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "RotatingExtruder",
+      "height": 15.0,
+      "key": "RotatingExtruder",
+      "kind": "equipment",
+      "label": "螺杆挤出机",
+      "label_en": "Rotating Extruder",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 27.5
+    },
+    {
+      "dexpi_class": "RotatingGrowthAgglomerator",
+      "height": 15.0,
+      "key": "RotatingGrowthAgglomerator",
+      "kind": "equipment",
+      "label": "圆盘造粒机",
+      "label_en": "Rotating Growth Agglomerator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "RotatingPressureAgglomerator",
+      "height": 15.0,
+      "key": "RotatingPressureAgglomerator",
+      "kind": "equipment",
+      "label": "对辊压球机",
+      "label_en": "Rotating Pressure Agglomerator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "RuptureDisc",
+      "height": 10.0,
+      "key": "RuptureDisc",
+      "kind": "piping_component",
+      "label": "爆破片",
+      "label_en": "Rupture Disc",
+      "placeable": true,
+      "role": "relief",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "ScrubbingSeparator",
+      "height": 22.5,
+      "key": "ScrubbingSeparator",
+      "kind": "equipment",
+      "label": "洗涤分离器",
+      "label_en": "Scrubbing Separator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "SedimentalCentrifuge",
+      "height": 22.5,
+      "key": "SedimentalCentrifuge",
+      "kind": "equipment",
+      "label": "沉降离心机",
+      "label_en": "Sedimental Centrifuge",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "S",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "Sensorwell",
+      "height": 5.0,
+      "key": "Sensorwell",
+      "kind": "piping_component",
+      "label": "温度计套管",
+      "label_en": "Sensorwell",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 2.5
+    },
+    {
+      "dexpi_class": "Ship",
+      "height": 15.0,
+      "key": "Ship",
+      "kind": "equipment",
+      "label": "船舶",
+      "label_en": "Ship",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 25.0
+    },
+    {
+      "dexpi_class": "SightGlass",
+      "height": 5.0,
+      "key": "SightGlass",
+      "kind": "piping_component",
+      "label": "视镜",
+      "label_en": "Sight Glass",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "Silencer",
+      "height": 10.0,
+      "key": "Silencer",
+      "kind": "piping_component",
+      "label": "消音器",
+      "label_en": "Silencer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "Silo",
+      "height": 22.5,
+      "key": "Silo",
+      "kind": "equipment",
+      "label": "料仓",
+      "label_en": "Silo",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "V",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "SpiralHeatExchanger",
+      "height": 20.0,
+      "key": "SpiralHeatExchanger",
+      "kind": "equipment",
+      "label": "螺旋板换热器",
+      "label_en": "Spiral Heat Exchanger",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "SprayCooler",
+      "height": 27.5,
+      "key": "SprayCooler",
+      "kind": "equipment",
+      "label": "喷淋冷却器",
+      "label_en": "Spray Cooler",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "SpringLoadedAngleGlobeSafetyValve",
+      "height": 17.5,
+      "key": "SpringLoadedAngleGlobeSafetyValve",
+      "kind": "piping_component",
+      "label": "角式弹簧安全阀",
+      "label_en": "Spring Loaded Angle Globe Safety Valve",
+      "placeable": true,
+      "role": "relief",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "SpringLoadedGlobeSafetyValve",
+      "height": 15.0,
+      "key": "SpringLoadedGlobeSafetyValve",
+      "kind": "piping_component",
+      "label": "弹簧式安全阀（直通）",
+      "label_en": "Spring Loaded Globe Safety Valve",
+      "placeable": true,
+      "role": "relief",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "StaticMixer",
+      "height": 15.0,
+      "key": "StaticMixer",
+      "kind": "equipment",
+      "label": "静态混合器",
+      "label_en": "Static Mixer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "M",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "StationarySieve",
+      "height": 22.5,
+      "key": "StationarySieve",
+      "kind": "equipment",
+      "label": "固定筛",
+      "label_en": "Stationary Sieve",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "SteamGenerator",
+      "height": 25.0,
+      "key": "SteamGenerator",
+      "kind": "equipment",
+      "label": "蒸汽发生器",
+      "label_en": "Steam Generator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "F",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": "SteamTrap",
+      "height": 10.0,
+      "key": "SteamTrap",
+      "kind": "piping_component",
+      "label": "疏水阀",
+      "label_en": "Steam Trap",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "SteamTurbine",
+      "height": 15.0,
+      "key": "SteamTurbine",
+      "kind": "equipment",
+      "label": "汽轮机",
+      "label_en": "Steam Turbine",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 12.5
+    },
+    {
+      "dexpi_class": "Tank",
+      "height": 30.0,
+      "key": "StorageTank",
+      "kind": "equipment",
+      "label": "储罐",
+      "label_en": "Tank",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "V",
+      "width": 20.000008550463725
+    },
+    {
+      "dexpi_class": "StraightwayValve",
+      "height": 5.0,
+      "key": "StraightwayValve",
+      "kind": "piping_component",
+      "label": "直通阀（通用）",
+      "label_en": "Straightway Valve",
+      "placeable": true,
+      "role": "isolatable",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "Strainer",
+      "height": 10.0,
+      "key": "Strainer",
+      "kind": "piping_component",
+      "label": "过滤器",
+      "label_en": "Strainer",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 5.0
+    },
+    {
+      "dexpi_class": "SwingCheckValve",
+      "height": 6.25,
+      "key": "SwingCheckValve",
+      "kind": "piping_component",
+      "label": "止回阀",
+      "label_en": "Swing Check Valve",
+      "placeable": true,
+      "role": "check",
+      "tag_letter": "X",
+      "width": 11.25
+    },
+    {
+      "dexpi_class": "Tank",
+      "height": 30.0,
+      "key": "Tank",
+      "kind": "equipment",
+      "label": "罐 Tank",
+      "label_en": "Tank",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "V",
+      "width": 20.000008550463725
+    },
+    {
+      "dexpi_class": "ThinFilmEvaporator",
+      "height": 25.0,
+      "key": "ThinFilmEvaporator",
+      "kind": "equipment",
+      "label": "薄膜蒸发器",
+      "label_en": "Thin Film Evaporator",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "TransportableContainer",
+      "height": 15.0,
+      "key": "TransportableContainer",
+      "kind": "equipment",
+      "label": "可移动容器",
+      "label_en": "Transportable Container",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "Truck",
+      "height": 5.0,
+      "key": "Truck",
+      "kind": "equipment",
+      "label": "汽车槽车",
+      "label_en": "Truck",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 30.0
+    },
+    {
+      "dexpi_class": "TubularHeatExchanger",
+      "height": 10.0,
+      "key": "TubularHeatExchanger",
+      "kind": "equipment",
+      "label": "管壳换热器",
+      "label_en": "Tubular Heat Exchanger",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 35.0
+    },
+    {
+      "dexpi_class": "TurbineFlowMeter",
+      "height": 5.0,
+      "key": "TurbineFlowMeter",
+      "kind": "piping_component",
+      "label": "涡轮流量计",
+      "label_en": "Turbine Flow Meter",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "VariableAreaFlowMeter",
+      "height": 10.0,
+      "key": "VariableAreaFlowMeter",
+      "kind": "piping_component",
+      "label": "转子流量计",
+      "label_en": "Variable Area Flow Meter",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 7.5
+    },
+    {
+      "dexpi_class": "VentLine",
+      "height": 15.0,
+      "key": "VentLine",
+      "kind": "piping_component",
+      "label": "放空管（通大气）",
+      "label_en": "Vent Line",
+      "placeable": true,
+      "role": "other",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "VenturiTube",
+      "height": 5.0,
+      "key": "VenturiTube",
+      "kind": "piping_component",
+      "label": "文丘里管",
+      "label_en": "Venturi Tube",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "VibratingSieve",
+      "height": 22.5,
+      "key": "VibratingSieve",
+      "kind": "equipment",
+      "label": "振动筛",
+      "label_en": "Vibrating Sieve",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "X",
+      "width": 15.0
+    },
+    {
+      "dexpi_class": "VolumeFlowMeasuringElement",
+      "height": 5.0,
+      "key": "VolumeFlowMeasuringElement",
+      "kind": "piping_component",
+      "label": "体积流量测量元件",
+      "label_en": "Volume Flow Measuring Element",
+      "placeable": true,
+      "role": "instrument",
+      "tag_letter": "X",
+      "width": 10.0
+    },
+    {
+      "dexpi_class": "WetCoolingTower",
+      "height": 25.0,
+      "key": "WetCoolingTower",
+      "kind": "equipment",
+      "label": "湿式冷却塔",
+      "label_en": "Wet Cooling Tower",
+      "placeable": true,
+      "role": "energy",
+      "tag_letter": "E",
+      "width": 20.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 5.0,
+      "key": "direction_of_flow_shape_for_primary_segment",
+      "kind": "annotation",
+      "label": "流向箭头（主管段）",
+      "label_en": "Direction Of Flow Shape For Primary Segment",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 2.5
+    },
+    {
+      "dexpi_class": null,
+      "height": 5.0,
+      "key": "direction_of_flow_shape_for_secondary_segment",
+      "kind": "annotation",
+      "label": "流向箭头（支管段）",
+      "label_en": "Direction Of Flow Shape For Secondary Segment",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 2.5
+    },
+    {
+      "dexpi_class": null,
+      "height": 10.0,
+      "key": "instrumentation_bubble_shape_central",
+      "kind": "annotation",
+      "label": "仪表泡（控制室）",
+      "label_en": "Instrumentation Bubble Shape Central",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 10.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 10.0,
+      "key": "instrumentation_bubble_shape_field",
+      "kind": "annotation",
+      "label": "仪表泡（现场）",
+      "label_en": "Instrumentation Bubble Shape Field",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 10.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 13.0,
+      "key": "instrumentation_interlock_shape",
+      "kind": "annotation",
+      "label": "联锁（菱形）",
+      "label_en": "Instrumentation Interlock Shape",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 13.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 15.0,
+      "key": "manhole",
+      "kind": "annotation",
+      "label": "人孔",
+      "label_en": "Manhole",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 13.5
+    },
+    {
+      "dexpi_class": null,
+      "height": 5.0,
+      "key": "nozzle",
+      "kind": "annotation",
+      "label": "管嘴",
+      "label_en": "Nozzle",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 5.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 5.0,
+      "key": "piping_insulated",
+      "kind": "annotation",
+      "label": "保温标记",
+      "label_en": "Piping Insulated",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 30.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 2.5,
+      "key": "slope",
+      "kind": "annotation",
+      "label": "坡度标记",
+      "label_en": "Slope",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 10.0
+    },
+    {
+      "dexpi_class": null,
+      "height": 10.0,
+      "key": "t_type_connection",
+      "kind": "annotation",
+      "label": "三通接点",
+      "label_en": "T Type Connection",
+      "placeable": false,
+      "role": "other",
+      "tag_letter": null,
+      "width": 20.0
+    }
+  ]
+}

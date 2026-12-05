@@ -151,6 +151,18 @@ export function PnidWorkspace({
     selected?.kind === "item"
       ? (envelope?.drawing.items.find((item) => item.id === selected.id) ?? null)
       : null;
+  const chosenBubble =
+    selected?.kind === "bubble"
+      ? (envelope?.drawing.bubbles.find((bubble) => bubble.id === selected.id) ?? null)
+      : null;
+  const chosenNote =
+    selected?.kind === "note"
+      ? (envelope?.drawing.notes.find((note) => note.id === selected.id) ?? null)
+      : null;
+  const chosenTrip =
+    selected?.kind === "trip"
+      ? (envelope?.drawing.trips.find((trip) => trip.id === selected.id) ?? null)
+      : null;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -471,8 +483,20 @@ export function PnidWorkspace({
         <div className="pnid-side">
           <PnidProperties
             item={chosen}
+            bubble={chosenBubble}
+            note={chosenNote}
+            trip={chosenTrip}
             onChangeTag={(item, tag) =>
               void send({ command: "update_item", item, tag })
+            }
+            onChangeBubbleTag={(bubble, tag) =>
+              void send({ command: "update_bubble", bubble, set: { tag } })
+            }
+            onChangeNoteText={(note, text) =>
+              void send({ command: "update_note", note, set: { text } })
+            }
+            onChangeTripText={(trip, text) =>
+              void send({ command: "update_trip", trip, text })
             }
           />
           <PnidIssues issues={envelope?.issues ?? []} />

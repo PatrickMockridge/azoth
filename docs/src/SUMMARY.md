@@ -531,6 +531,7 @@
   - [The process schema](./architecture/process-schema.md)
   - [The middleware](./architecture/middleware.md)
   - [DEXPI exchange](./architecture/dexpi.md)
+  - [The P&ID editor](./architecture/pnid.md)
   - [The r-gen bridge](./architecture/rgen.md)
   - [The q-os bridge](./architecture/qos.md)
   - [What a claim is worth](./architecture/claims.md)

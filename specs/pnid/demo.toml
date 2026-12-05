@@ -1,0 +1,671 @@
+schema_version = 1
+id = "PID-101"
+width = 420.0
+height = 297.0
+relations = []
+
+[title_block]
+owner = ""
+project = ""
+project_no = ""
+plant = ""
+title = "Demo P&ID"
+drawing_no = "PID-101"
+revision = "B"
+scale = "NTS"
+date = ""
+sheet = "1/1"
+designer = ""
+checker = ""
+reviewer = ""
+approver = ""
+revisions = []
+
+[[items]]
+id = "CentrifugalPump-1"
+dexpi_class = "CentrifugalPump"
+kind = "equipment"
+x = 70.0
+y = 170.0
+tag = "P-101"
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-00000000000a"
+persistent_context = "OpenPnID"
+
+[[items.ports]]
+name = "Nozzle-1"
+side = "east"
+dx = -7.5
+dy = 0.0
+nozzle_id = "Nozzle-1"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-2"
+side = "east"
+dx = 7.5
+dy = 0.0
+nozzle_id = "Nozzle-2"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-3"
+side = "east"
+dx = 0.0
+dy = -7.5
+nozzle_id = "Nozzle-3"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[items.attrs]
+Ident = "P-101"
+
+[items.chambers]
+
+[[items]]
+id = "StorageTank-1"
+dexpi_class = "Tank"
+kind = "equipment"
+x = 300.0
+y = 170.0
+tag = "T-101"
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-00000000000e"
+persistent_context = "OpenPnID"
+
+[[items.ports]]
+name = "Nozzle-4"
+side = "east"
+dx = -10.0
+dy = 7.5
+nozzle_id = "Nozzle-4"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-5"
+side = "east"
+dx = 10.0
+dy = -7.5
+nozzle_id = "Nozzle-5"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-6"
+side = "east"
+dx = -7.5
+dy = 15.0
+nozzle_id = "Nozzle-6"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-7"
+side = "east"
+dx = 7.5
+dy = 15.0
+nozzle_id = "Nozzle-7"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-8"
+side = "east"
+dx = 0.0
+dy = 15.0
+nozzle_id = "Nozzle-8"
+sub_tag = "M1"
+nozzle_class = "AccessNozzle"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-9"
+side = "east"
+dx = 0.0
+dy = -15.0
+nozzle_id = "Nozzle-9"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "Nozzle-10"
+side = "east"
+dx = 10.0
+dy = 10.0
+nozzle_id = "Nozzle-10"
+sub_tag = "N1"
+nozzle_class = "InstrumentNozzle"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[items.attrs]
+Ident = "T-101"
+
+[items.chambers]
+
+[[items]]
+id = "FlowInPipeOffPageConnector-1"
+dexpi_class = "FlowInPipeOffPageConnector"
+kind = "off_page"
+x = 35.0
+y = 170.0
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-000000000001"
+persistent_context = "OpenPnID"
+
+[[items.ports]]
+name = "FlowInPipeOffPageConnector-1-DefaultNode"
+side = "east"
+dx = 0.0
+dy = 0.0
+nozzle_id = "FlowInPipeOffPageConnector-1-DefaultNode"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "FlowInPipeOffPageConnector-1-P"
+side = "east"
+dx = 0.0
+dy = 0.0
+nozzle_id = "FlowInPipeOffPageConnector-1-P"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[items.attrs]
+
+[items.chambers]
+
+[[items]]
+id = "GateValve-1"
+dexpi_class = "GateValve"
+kind = "piping_component"
+x = 120.0
+y = 170.0
+tag = "XV-101"
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-000000000004"
+persistent_context = "OpenPnID"
+
+[[items.ports]]
+name = "GateValve-1-DefaultNode"
+side = "east"
+dx = 0.0
+dy = 0.0
+nozzle_id = "GateValve-1-DefaultNode"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "GateValve-1-in"
+side = "east"
+dx = -5.0
+dy = 0.0
+nozzle_id = "GateValve-1-in"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "GateValve-1-out"
+side = "east"
+dx = 5.0
+dy = 0.0
+nozzle_id = "GateValve-1-out"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[items.attrs]
+Ident = "XV-101"
+
+[items.chambers]
+
+[[items]]
+id = "GlobeValve-1"
+dexpi_class = "GlobeValve"
+kind = "piping_component"
+x = 180.0
+y = 170.0
+tag = "FV-101"
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-000000000006"
+persistent_context = "OpenPnID"
+
+[[items.ports]]
+name = "GlobeValve-1-DefaultNode"
+side = "east"
+dx = 0.0
+dy = 0.0
+nozzle_id = "GlobeValve-1-DefaultNode"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "GlobeValve-1-in"
+side = "east"
+dx = -5.0
+dy = 0.0
+nozzle_id = "GlobeValve-1-in"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "GlobeValve-1-out"
+side = "east"
+dx = 5.0
+dy = 0.0
+nozzle_id = "GlobeValve-1-out"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[items.attrs]
+Ident = "FV-101"
+
+[items.chambers]
+
+[[items]]
+id = "FlowOutPipeOffPageConnector-1"
+dexpi_class = "FlowOutPipeOffPageConnector"
+kind = "off_page"
+x = 370.0
+y = 170.0
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-000000000009"
+persistent_context = "OpenPnID"
+
+[[items.ports]]
+name = "FlowOutPipeOffPageConnector-1-DefaultNode"
+side = "east"
+dx = 0.0
+dy = 0.0
+nozzle_id = "FlowOutPipeOffPageConnector-1-DefaultNode"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[[items.ports]]
+name = "FlowOutPipeOffPageConnector-1-P"
+side = "east"
+dx = 0.0
+dy = 0.0
+nozzle_id = "FlowOutPipeOffPageConnector-1-P"
+
+[items.ports.attrs]
+
+[items.ports.node_attrs]
+
+[items.attrs]
+
+[items.chambers]
+
+[[items]]
+id = "ControlledActuator-1"
+dexpi_class = "ControlledActuator"
+kind = "actuator"
+x = 180.0
+y = 183.5
+tag = "FV-101-YC"
+ports = []
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-000000000016"
+persistent_context = "OpenPnID"
+
+[items.attrs]
+
+[items.chambers]
+
+[[items]]
+id = "FlowInSignalOffPageConnector-1"
+dexpi_class = "FlowInSignalOffPageConnector"
+kind = "off_page"
+x = 55.0
+y = 245.0
+ports = []
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-00000000001c"
+persistent_context = "OpenPnID"
+
+[items.attrs]
+SignalConnectorNumberAssignmentClass = "1"
+SignalOffPageConnectorNumberAssignmentClass = "1"
+
+[items.off_page]
+number = "1"
+ref_drawing = "PID-102"
+ref_connector = "2"
+
+[items.chambers]
+
+[[items]]
+id = "FlowOutSignalOffPageConnector-1"
+dexpi_class = "FlowOutSignalOffPageConnector"
+kind = "off_page"
+x = 350.0
+y = 245.0
+ports = []
+rotation = 0.0
+mirrored = false
+persistent_id = "00000000-0000-0000-0000-00000000001d"
+persistent_context = "OpenPnID"
+
+[items.attrs]
+SignalConnectorNumberAssignmentClass = "2"
+SignalOffPageConnectorNumberAssignmentClass = "2"
+
+[items.off_page]
+number = "2"
+ref_drawing = "PID-102"
+ref_connector = "1"
+
+[items.chambers]
+
+[[pipes]]
+id = "PNS-1"
+from_item = "FlowInPipeOffPageConnector-1"
+from_port = "FlowInPipeOffPageConnector-1-P"
+to_item = "CentrifugalPump-1"
+to_port = "Nozzle-1"
+line_number = "L-100"
+fluid_code = "P"
+dn = "DN50"
+piping_class = "A1A"
+route_points = [
+    [
+    35.0,
+    170.0,
+],
+    [
+    62.5,
+    170.0,
+],
+]
+line = "L-100"
+
+[pipes.attrs]
+
+[[pipes]]
+id = "PNS-2"
+from_item = "CentrifugalPump-1"
+from_port = "Nozzle-2"
+to_item = "GateValve-1"
+to_port = "GateValve-1-in"
+line_number = "L-101"
+fluid_code = "P"
+dn = "DN50"
+piping_class = "A1A"
+insulation = "H"
+route_points = [
+    [
+    77.5,
+    170.0,
+],
+    [
+    115.0,
+    170.0,
+],
+]
+line = "L-101"
+
+[pipes.attrs]
+slope = "1:100 → T-101"
+
+[[pipes]]
+id = "PNS-3"
+from_item = "GateValve-1"
+from_port = "GateValve-1-out"
+to_item = "GlobeValve-1"
+to_port = "GlobeValve-1-in"
+line_number = "L-101"
+fluid_code = "P"
+dn = "DN50"
+piping_class = "A1A"
+route_points = [
+    [
+    125.0,
+    170.0,
+],
+    [
+    175.0,
+    170.0,
+],
+]
+line = "L-101"
+
+[pipes.attrs]
+
+[[pipes]]
+id = "PNS-4"
+from_item = "GlobeValve-1"
+from_port = "GlobeValve-1-out"
+to_item = "StorageTank-1"
+to_port = "Nozzle-4"
+line_number = "L-101"
+fluid_code = "P"
+dn = "DN50"
+piping_class = "A1A"
+route_points = [
+    [
+    185.0,
+    170.0,
+],
+    [
+    290.0,
+    170.0,
+],
+    [
+    290.0,
+    177.5,
+],
+]
+line = "L-101"
+
+[pipes.attrs]
+
+[[pipes]]
+id = "PNS-5"
+from_item = "StorageTank-1"
+from_port = "Nozzle-5"
+to_item = "FlowOutPipeOffPageConnector-1"
+to_port = "FlowOutPipeOffPageConnector-1-P"
+line_number = "L-102"
+fluid_code = "P"
+dn = "DN50"
+piping_class = "A1A"
+route_points = [
+    [
+    310.0,
+    162.5,
+],
+    [
+    370.0,
+    162.5,
+],
+    [
+    370.0,
+    170.0,
+],
+]
+line = "L-102"
+
+[pipes.attrs]
+
+[lines]
+
+[[actuations]]
+actuator = "ControlledActuator-1"
+valve = "GlobeValve-1"
+
+[[bubbles]]
+id = "FT-101"
+tag = "FT-101"
+first = "F"
+succ = "T"
+x = 150.0
+y = 205.0
+attached_to = "PNS-2"
+signal_to = "GlobeValve-1"
+loop = "101"
+location = "Field"
+sensor_tag = "FT-101"
+actuator_tag = "FV-101"
+kind = "instrument"
+persistent_id = "00000000-0000-0000-0000-000000000017"
+persistent_context = "OpenPnID"
+
+[bubbles.attrs]
+
+[[bubbles]]
+id = "PT-101"
+tag = "PT-101"
+first = "P"
+succ = "T"
+x = 270.0
+y = 220.0
+attached_to = "StorageTank-1"
+signal_to = "GlobeValve-1"
+loop = "101"
+attached_port = "Nozzle-6"
+location = "Field"
+sensor_tag = "PT-101"
+actuator_tag = "FV-101"
+kind = "instrument"
+persistent_id = "00000000-0000-0000-0000-000000000019"
+persistent_context = "OpenPnID"
+
+[bubbles.attrs]
+
+[[bubbles]]
+id = "LT-101"
+tag = "LT-101"
+first = "L"
+succ = "T"
+x = 330.0
+y = 210.0
+attached_to = "StorageTank-1"
+loop = "101"
+attached_port = "Nozzle-10"
+location = "Field"
+sensor_tag = "LT-101"
+kind = "instrument"
+persistent_id = "00000000-0000-0000-0000-00000000001a"
+persistent_context = "OpenPnID"
+
+[bubbles.attrs]
+
+[[bubbles]]
+id = "IS-101"
+tag = "IS-101"
+first = "I"
+succ = "S"
+x = 220.0
+y = 245.0
+loop = "101"
+location = "Field"
+kind = "interlock"
+persistent_id = "00000000-0000-0000-0000-00000000001b"
+persistent_context = "OpenPnID"
+
+[bubbles.attrs]
+
+[[signals]]
+id = "SignalLineFunction-Signal-1"
+source = "FT-101"
+target = "IS-101"
+persistent_id = "00000000-0000-0000-0000-000000000018"
+persistent_context = "OpenPnID"
+
+[[signals]]
+id = "SignalLineFunction-Signal-2"
+source = "IS-101"
+target = "Trip-1"
+persistent_id = "00000000-0000-0000-0000-00000000001f"
+persistent_context = "OpenPnID"
+
+[[signals]]
+id = "SignalLineFunction-Signal-3"
+source = "FlowInSignalOffPageConnector-1"
+target = "IS-101"
+persistent_id = "00000000-0000-0000-0000-000000000020"
+persistent_context = "OpenPnID"
+
+[[signals]]
+id = "SignalLineFunction-Signal-4"
+source = "IS-101"
+target = "FlowOutSignalOffPageConnector-1"
+persistent_id = "00000000-0000-0000-0000-000000000021"
+persistent_context = "OpenPnID"
+
+[[trips]]
+id = "Trip-1"
+text = "停泵 P-101"
+x = 300.0
+y = 245.0
+persistent_id = "00000000-0000-0000-0000-00000000001e"
+persistent_context = "OpenPnID"
+
+[[notes]]
+id = "Label-Note-1"
+text = """
+设备附近严禁明火
+检修时执行盲板抽堵"""
+x = 40.0
+y = 100.0
+number = "1"
+size = 3.0
+about = [
+    "StorageTank-1",
+    "PNS-2",
+]
+persistent_id = "00000000-0000-0000-0000-000000000022"
+persistent_context = "OpenPnID"
+
+[doc_attrs]
+
+[meta_attrs]

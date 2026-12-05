@@ -61,6 +61,43 @@ CASES: tuple[tuple[str, list[str]], ...] = (
         "safety-envelope.json",
         ["safety", "--study", "specs/safety/demo.toml", "--calculate", "all"],
     ),
+    ("pnid-catalogue.json", ["pnid", "catalogue", "--json"]),
+    (
+        "pnid-envelope.json",
+        [
+            "pnid",
+            "edit",
+            "--command",
+            '{"command":"place","dexpi_class":"CentrifugalPump","x":100.0,"y":150.0,"tag":"P-101"}',
+            "--json",
+        ],
+    ),
+    (
+        "pnid-dexpi.xml",
+        [
+            "pnid",
+            "export",
+            "--input",
+            "specs/pnid/demo.toml",
+            "--format",
+            "dexpi",
+            "--out",
+            "-",
+        ],
+    ),
+    (
+        "pnid-dxf.dxf",
+        [
+            "pnid",
+            "export",
+            "--input",
+            "specs/pnid/demo.toml",
+            "--format",
+            "dxf",
+            "--out",
+            "-",
+        ],
+    ),
 )
 
 #: The exit codes a capture may answer with and still have written its document.

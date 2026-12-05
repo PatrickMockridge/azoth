@@ -1,0 +1,1882 @@
+{
+  "ok": true,
+  "document": "schema_version = 1\nid = \"PID-001\"\nwidth = 420.0\nheight = 297.0\npipes = []\nrelations = []\nactuations = []\nbubbles = []\nsignals = []\ntrips = []\nnotes = []\n\n[title_block]\nowner = \"\"\nproject = \"\"\nproject_no = \"\"\nplant = \"\"\ntitle = \"管道及仪表流程图\"\ndrawing_no = \"PID-001\"\nrevision = \"0\"\nscale = \"NTS\"\ndate = \"\"\nsheet = \"1/1\"\ndesigner = \"\"\nchecker = \"\"\nreviewer = \"\"\napprover = \"\"\nrevisions = []\n\n[[items]]\nid = \"CentrifugalPump-1\"\ndexpi_class = \"CentrifugalPump\"\nkind = \"equipment\"\nx = 100.0\ny = 150.0\ntag = \"P-101\"\nrotation = 0.0\nmirrored = false\n\n[[items.ports]]\nname = \"suction\"\nside = \"west\"\ndx = -7.5\ndy = 0.0\nnozzle_id = \"Nozzle-1\"\n\n[items.ports.attrs]\n\n[items.ports.node_attrs]\n\n[[items.ports]]\nname = \"discharge\"\nside = \"east\"\ndx = 7.5\ndy = 0.0\nnozzle_id = \"Nozzle-2\"\n\n[items.ports.attrs]\n\n[items.ports.node_attrs]\n\n[[items.ports]]\nname = \"drain\"\nside = \"south\"\ndx = 0.0\ndy = -7.5\nnozzle_id = \"Nozzle-3\"\n\n[items.ports.attrs]\n\n[items.ports.node_attrs]\n\n[items.attrs]\nCapacity = \"\"\nDesignP = \"\"\nDesignT = \"\"\nFluid = \"\"\nHead = \"\"\nIdent = \"P-101\"\nMaterial = \"\"\nPower = \"\"\nService = \"\"\nSpare = \"\"\nSpeed = \"\"\nType = \"\"\n\n[items.chambers]\n\n[lines]\n\n[doc_attrs]\n\n[meta_attrs]\n",
+  "drawing": {
+    "id": "PID-001",
+    "width": 420.0,
+    "height": 297.0,
+    "title_block": {
+      "owner": "",
+      "project": "",
+      "project_no": "",
+      "plant": "",
+      "title": "管道及仪表流程图",
+      "drawing_no": "PID-001",
+      "revision": "0",
+      "scale": "NTS",
+      "date": "",
+      "sheet": "1/1",
+      "designer": "",
+      "checker": "",
+      "reviewer": "",
+      "approver": "",
+      "revisions": []
+    },
+    "frame": [
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "x": 419.5,
+            "y": 0.5
+          },
+          {
+            "x": 419.5,
+            "y": 296.5
+          },
+          {
+            "x": 0.5,
+            "y": 296.5
+          },
+          {
+            "x": 0.5,
+            "y": 0.5
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 210.0,
+            "y": 0.0
+          },
+          {
+            "x": 210.0,
+            "y": 10.0
+          }
+        ],
+        "width": 0.5,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 210.0,
+            "y": 297.0
+          },
+          {
+            "x": 210.0,
+            "y": 287.0
+          }
+        ],
+        "width": 0.5,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 0.0,
+            "y": 148.5
+          },
+          {
+            "x": 20.0,
+            "y": 148.5
+          }
+        ],
+        "width": 0.5,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 420.0,
+            "y": 148.5
+          },
+          {
+            "x": 410.0,
+            "y": 148.5
+          }
+        ],
+        "width": 0.5,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 20.0,
+            "y": 10.0
+          },
+          {
+            "x": 410.0,
+            "y": 10.0
+          },
+          {
+            "x": 410.0,
+            "y": 287.0
+          },
+          {
+            "x": 20.0,
+            "y": 287.0
+          },
+          {
+            "x": 20.0,
+            "y": 10.0
+          }
+        ],
+        "width": 0.7,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 44.375,
+          "y": 11.6
+        },
+        "text": "1",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 44.375,
+          "y": 283.6
+        },
+        "text": "1",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 93.125,
+          "y": 11.6
+        },
+        "text": "2",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 93.125,
+          "y": 283.6
+        },
+        "text": "2",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 68.75,
+            "y": 10.0
+          },
+          {
+            "x": 68.75,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 68.75,
+            "y": 282.0
+          },
+          {
+            "x": 68.75,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 141.875,
+          "y": 11.6
+        },
+        "text": "3",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 141.875,
+          "y": 283.6
+        },
+        "text": "3",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 117.5,
+            "y": 10.0
+          },
+          {
+            "x": 117.5,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 117.5,
+            "y": 282.0
+          },
+          {
+            "x": 117.5,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 190.625,
+          "y": 11.6
+        },
+        "text": "4",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 190.625,
+          "y": 283.6
+        },
+        "text": "4",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 166.25,
+            "y": 10.0
+          },
+          {
+            "x": 166.25,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 166.25,
+            "y": 282.0
+          },
+          {
+            "x": 166.25,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 239.375,
+          "y": 11.6
+        },
+        "text": "5",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 239.375,
+          "y": 283.6
+        },
+        "text": "5",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 215.0,
+            "y": 10.0
+          },
+          {
+            "x": 215.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 215.0,
+            "y": 282.0
+          },
+          {
+            "x": 215.0,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 288.125,
+          "y": 11.6
+        },
+        "text": "6",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 288.125,
+          "y": 283.6
+        },
+        "text": "6",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 263.75,
+            "y": 10.0
+          },
+          {
+            "x": 263.75,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 263.75,
+            "y": 282.0
+          },
+          {
+            "x": 263.75,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 336.875,
+          "y": 11.6
+        },
+        "text": "7",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 336.875,
+          "y": 283.6
+        },
+        "text": "7",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 312.5,
+            "y": 10.0
+          },
+          {
+            "x": 312.5,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 312.5,
+            "y": 282.0
+          },
+          {
+            "x": 312.5,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 385.625,
+          "y": 11.6
+        },
+        "text": "8",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 385.625,
+          "y": 283.6
+        },
+        "text": "8",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 361.25,
+            "y": 10.0
+          },
+          {
+            "x": 361.25,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 361.25,
+            "y": 282.0
+          },
+          {
+            "x": 361.25,
+            "y": 287.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 22.5,
+          "y": 263.0166666666667
+        },
+        "text": "A",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 407.5,
+          "y": 263.0166666666667
+        },
+        "text": "A",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 22.5,
+          "y": 216.85
+        },
+        "text": "B",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 407.5,
+          "y": 216.85
+        },
+        "text": "B",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 20.0,
+            "y": 240.83333333333334
+          },
+          {
+            "x": 25.0,
+            "y": 240.83333333333334
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 405.0,
+            "y": 240.83333333333334
+          },
+          {
+            "x": 410.0,
+            "y": 240.83333333333334
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 22.5,
+          "y": 170.68333333333334
+        },
+        "text": "C",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 407.5,
+          "y": 170.68333333333334
+        },
+        "text": "C",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 20.0,
+            "y": 194.66666666666669
+          },
+          {
+            "x": 25.0,
+            "y": 194.66666666666669
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 405.0,
+            "y": 194.66666666666669
+          },
+          {
+            "x": 410.0,
+            "y": 194.66666666666669
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 22.5,
+          "y": 124.51666666666668
+        },
+        "text": "D",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 407.5,
+          "y": 124.51666666666668
+        },
+        "text": "D",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 20.0,
+            "y": 148.5
+          },
+          {
+            "x": 25.0,
+            "y": 148.5
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 405.0,
+            "y": 148.5
+          },
+          {
+            "x": 410.0,
+            "y": 148.5
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 22.5,
+          "y": 78.35
+        },
+        "text": "E",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 407.5,
+          "y": 78.35
+        },
+        "text": "E",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 20.0,
+            "y": 102.33333333333334
+          },
+          {
+            "x": 25.0,
+            "y": 102.33333333333334
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 405.0,
+            "y": 102.33333333333334
+          },
+          {
+            "x": 410.0,
+            "y": 102.33333333333334
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 22.5,
+          "y": 32.183333333333344
+        },
+        "text": "F",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 407.5,
+          "y": 32.183333333333344
+        },
+        "text": "F",
+        "height": 2.5,
+        "rotation": 0.0,
+        "anchor": "middle",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 20.0,
+            "y": 56.166666666666686
+          },
+          {
+            "x": 25.0,
+            "y": 56.166666666666686
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 405.0,
+            "y": 56.166666666666686
+          },
+          {
+            "x": 410.0,
+            "y": 56.166666666666686
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 25.0,
+            "y": 15.0
+          },
+          {
+            "x": 405.0,
+            "y": 15.0
+          },
+          {
+            "x": 405.0,
+            "y": 282.0
+          },
+          {
+            "x": 25.0,
+            "y": 282.0
+          },
+          {
+            "x": 25.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 225.0,
+            "y": 15.0
+          },
+          {
+            "x": 405.0,
+            "y": 15.0
+          },
+          {
+            "x": 405.0,
+            "y": 71.0
+          },
+          {
+            "x": 225.0,
+            "y": 71.0
+          },
+          {
+            "x": 225.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.5,
+        "fill": null
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 225.0,
+            "y": 15.0
+          },
+          {
+            "x": 270.0,
+            "y": 15.0
+          },
+          {
+            "x": 270.0,
+            "y": 24.0
+          },
+          {
+            "x": 225.0,
+            "y": 24.0
+          },
+          {
+            "x": 225.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 20.6
+        },
+        "text": "设计 Design",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 16.6
+        },
+        "text": "—",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 270.0,
+            "y": 15.0
+          },
+          {
+            "x": 315.0,
+            "y": 15.0
+          },
+          {
+            "x": 315.0,
+            "y": 24.0
+          },
+          {
+            "x": 270.0,
+            "y": 24.0
+          },
+          {
+            "x": 270.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 271.5,
+          "y": 20.6
+        },
+        "text": "校核 Check",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 271.5,
+          "y": 16.6
+        },
+        "text": "—",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 315.0,
+            "y": 15.0
+          },
+          {
+            "x": 360.0,
+            "y": 15.0
+          },
+          {
+            "x": 360.0,
+            "y": 24.0
+          },
+          {
+            "x": 315.0,
+            "y": 24.0
+          },
+          {
+            "x": 315.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 316.5,
+          "y": 20.6
+        },
+        "text": "审核 Review",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 316.5,
+          "y": 16.6
+        },
+        "text": "—",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 360.0,
+            "y": 15.0
+          },
+          {
+            "x": 405.0,
+            "y": 15.0
+          },
+          {
+            "x": 405.0,
+            "y": 24.0
+          },
+          {
+            "x": 360.0,
+            "y": 24.0
+          },
+          {
+            "x": 360.0,
+            "y": 15.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 361.5,
+          "y": 20.6
+        },
+        "text": "批准 Approve",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 361.5,
+          "y": 16.6
+        },
+        "text": "—",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 225.0,
+            "y": 24.0
+          },
+          {
+            "x": 270.0,
+            "y": 24.0
+          },
+          {
+            "x": 270.0,
+            "y": 33.0
+          },
+          {
+            "x": 225.0,
+            "y": 33.0
+          },
+          {
+            "x": 225.0,
+            "y": 24.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 29.6
+        },
+        "text": "版次 Rev",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 25.6
+        },
+        "text": "0",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 270.0,
+            "y": 24.0
+          },
+          {
+            "x": 315.0,
+            "y": 24.0
+          },
+          {
+            "x": 315.0,
+            "y": 33.0
+          },
+          {
+            "x": 270.0,
+            "y": 33.0
+          },
+          {
+            "x": 270.0,
+            "y": 24.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 271.5,
+          "y": 29.6
+        },
+        "text": "日期 Date",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 271.5,
+          "y": 25.6
+        },
+        "text": "—",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 315.0,
+            "y": 24.0
+          },
+          {
+            "x": 360.0,
+            "y": 24.0
+          },
+          {
+            "x": 360.0,
+            "y": 33.0
+          },
+          {
+            "x": 315.0,
+            "y": 33.0
+          },
+          {
+            "x": 315.0,
+            "y": 24.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 316.5,
+          "y": 29.6
+        },
+        "text": "比例 Scale",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 316.5,
+          "y": 25.6
+        },
+        "text": "NTS",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 360.0,
+            "y": 24.0
+          },
+          {
+            "x": 405.0,
+            "y": 24.0
+          },
+          {
+            "x": 405.0,
+            "y": 33.0
+          },
+          {
+            "x": 360.0,
+            "y": 33.0
+          },
+          {
+            "x": 360.0,
+            "y": 24.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 361.5,
+          "y": 29.6
+        },
+        "text": "张次 Sheet",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 361.5,
+          "y": 25.6
+        },
+        "text": "1/1",
+        "height": 2.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 225.0,
+            "y": 33.0
+          },
+          {
+            "x": 325.0,
+            "y": 33.0
+          },
+          {
+            "x": 325.0,
+            "y": 44.0
+          },
+          {
+            "x": 225.0,
+            "y": 44.0
+          },
+          {
+            "x": 225.0,
+            "y": 33.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 40.6
+        },
+        "text": "装置/单元 Plant",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 34.6
+        },
+        "text": "—",
+        "height": 2.8,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 325.0,
+            "y": 33.0
+          },
+          {
+            "x": 405.0,
+            "y": 33.0
+          },
+          {
+            "x": 405.0,
+            "y": 44.0
+          },
+          {
+            "x": 325.0,
+            "y": 44.0
+          },
+          {
+            "x": 325.0,
+            "y": 33.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 326.5,
+          "y": 40.6
+        },
+        "text": "图号 Drawing no.",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 326.5,
+          "y": 34.6
+        },
+        "text": "PID-001",
+        "height": 3.6,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": true
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 225.0,
+            "y": 44.0
+          },
+          {
+            "x": 405.0,
+            "y": 44.0
+          },
+          {
+            "x": 405.0,
+            "y": 55.0
+          },
+          {
+            "x": 225.0,
+            "y": 55.0
+          },
+          {
+            "x": 225.0,
+            "y": 44.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 51.6
+        },
+        "text": "图名 Title",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 45.6
+        },
+        "text": "管道及仪表流程图",
+        "height": 3.4,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": true
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 225.0,
+            "y": 55.0
+          },
+          {
+            "x": 305.0,
+            "y": 55.0
+          },
+          {
+            "x": 305.0,
+            "y": 71.0
+          },
+          {
+            "x": 225.0,
+            "y": 71.0
+          },
+          {
+            "x": 225.0,
+            "y": 55.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 67.6
+        },
+        "text": "项目 Project",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 226.5,
+          "y": 56.6
+        },
+        "text": "—",
+        "height": 3.0,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 305.0,
+            "y": 55.0
+          },
+          {
+            "x": 345.0,
+            "y": 55.0
+          },
+          {
+            "x": 345.0,
+            "y": 71.0
+          },
+          {
+            "x": 305.0,
+            "y": 71.0
+          },
+          {
+            "x": 305.0,
+            "y": 55.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 306.5,
+          "y": 67.6
+        },
+        "text": "项目号 Project no.",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 306.5,
+          "y": 56.6
+        },
+        "text": "—",
+        "height": 3.0,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          {
+            "x": 345.0,
+            "y": 55.0
+          },
+          {
+            "x": 405.0,
+            "y": 55.0
+          },
+          {
+            "x": 405.0,
+            "y": 71.0
+          },
+          {
+            "x": 345.0,
+            "y": 71.0
+          },
+          {
+            "x": 345.0,
+            "y": 55.0
+          }
+        ],
+        "width": 0.25,
+        "fill": null
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 346.5,
+          "y": 67.6
+        },
+        "text": "业主 Owner",
+        "height": 2.1,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": false
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 346.5,
+          "y": 56.6
+        },
+        "text": "—",
+        "height": 3.4,
+        "rotation": 0.0,
+        "anchor": "start",
+        "bold": true
+      },
+      {
+        "kind": "text",
+        "at": {
+          "x": 403.5,
+          "y": 56.6
+        },
+        "text": "DEXPI native   A3",
+        "height": 1.8,
+        "rotation": 0.0,
+        "anchor": "end",
+        "bold": false
+      }
+    ],
+    "items": [
+      {
+        "id": "CentrifugalPump-1",
+        "dexpi_class": "CentrifugalPump",
+        "kind": "equipment",
+        "tag": "P-101",
+        "attrs": {
+          "Capacity": "",
+          "DesignP": "",
+          "DesignT": "",
+          "Fluid": "",
+          "Head": "",
+          "Ident": "P-101",
+          "Material": "",
+          "Power": "",
+          "Service": "",
+          "Spare": "",
+          "Speed": "",
+          "Type": ""
+        },
+        "x": 100.0,
+        "y": 150.0,
+        "rotation": 0.0,
+        "mirrored": false,
+        "bbox": {
+          "min_x": 92.5,
+          "min_y": 142.5,
+          "max_x": 107.5,
+          "max_y": 157.5
+        },
+        "hit": {
+          "min_x": 92.5,
+          "min_y": 142.5,
+          "max_x": 107.5,
+          "max_y": 157.5
+        },
+        "ports": [
+          {
+            "name": "suction",
+            "side": "west",
+            "x": 92.5,
+            "y": 150.0,
+            "angle": 180.0,
+            "nozzle_id": "Nozzle-1",
+            "nozzle_class": null,
+            "sub_tag": null
+          },
+          {
+            "name": "discharge",
+            "side": "east",
+            "x": 107.5,
+            "y": 150.0,
+            "angle": 0.0,
+            "nozzle_id": "Nozzle-2",
+            "nozzle_class": null,
+            "sub_tag": null
+          },
+          {
+            "name": "drain",
+            "side": "south",
+            "x": 100.0,
+            "y": 142.5,
+            "angle": 270.0,
+            "nozzle_id": "Nozzle-3",
+            "nozzle_class": null,
+            "sub_tag": null
+          }
+        ],
+        "primitives": [
+          {
+            "kind": "circle",
+            "center": {
+              "x": 100.0,
+              "y": 150.0
+            },
+            "radius": 7.5,
+            "width": 0.3,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 92.5,
+                "y": 150.0
+              },
+              {
+                "x": 107.5,
+                "y": 150.0
+              }
+            ],
+            "width": 0.3,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 100.0,
+                "y": 142.5
+              },
+              {
+                "x": 107.5,
+                "y": 150.0
+              },
+              {
+                "x": 100.0,
+                "y": 157.5
+              }
+            ],
+            "width": 0.3,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 87.5,
+                "y": 147.5
+              },
+              {
+                "x": 87.5,
+                "y": 152.5
+              }
+            ],
+            "width": 0.4,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 87.5,
+                "y": 150.0
+              },
+              {
+                "x": 92.5,
+                "y": 150.0
+              }
+            ],
+            "width": 0.4,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 112.5,
+                "y": 152.5
+              },
+              {
+                "x": 112.5,
+                "y": 147.5
+              }
+            ],
+            "width": 0.4,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 112.5,
+                "y": 150.0
+              },
+              {
+                "x": 107.5,
+                "y": 150.0
+              }
+            ],
+            "width": 0.4,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 102.5,
+                "y": 137.5
+              },
+              {
+                "x": 97.5,
+                "y": 137.5
+              }
+            ],
+            "width": 0.4,
+            "fill": null
+          },
+          {
+            "kind": "polyline",
+            "points": [
+              {
+                "x": 100.0,
+                "y": 137.5
+              },
+              {
+                "x": 100.0,
+                "y": 142.5
+              }
+            ],
+            "width": 0.4,
+            "fill": null
+          }
+        ],
+        "off_page": null
+      }
+    ],
+    "pipes": [],
+    "labels": [
+      {
+        "at": {
+          "x": 100.0,
+          "y": 161.0
+        },
+        "text": "P-101",
+        "size": 3.4,
+        "anchor": "middle",
+        "owner": "CentrifugalPump-1",
+        "kind": "item"
+      }
+    ],
+    "marks": [],
+    "bubbles": [],
+    "valve_bubbles": [],
+    "signals": [],
+    "trips": [],
+    "notes": []
+  },
+  "issues": [
+    {
+      "kind": "open_port",
+      "item": "CentrifugalPump-1",
+      "port": "suction",
+      "detail": "P-101.suction is not connected"
+    },
+    {
+      "kind": "open_port",
+      "item": "CentrifugalPump-1",
+      "port": "discharge",
+      "detail": "P-101.discharge is not connected"
+    },
+    {
+      "kind": "open_port",
+      "item": "CentrifugalPump-1",
+      "port": "drain",
+      "detail": "P-101.drain is not connected"
+    },
+    {
+      "kind": "no_piping",
+      "detail": "there are no pipes yet"
+    }
+  ],
+  "history": {
+    "undo": 1,
+    "redo": 0
+  },
+  "counts": {
+    "items": 1,
+    "pipes": 0,
+    "open_ports": 3
+  },
+  "outcome": {
+    "placed": "CentrifugalPump-1",
+    "tag": "P-101"
+  }
+}
