@@ -220,6 +220,11 @@ def test_there_is_at_least_one_case() -> None:
     assert CASES, f"no validation cases found under {VALIDATION_DIR}"
 
 
+def test_captures_are_not_cases() -> None:
+    """A captures/ directory holds probe output, not a case."""
+    assert all("captures" not in path.parts for path in CASES)
+
+
 @pytest.mark.parametrize("path", CASES, ids=lambda p: p.stem)
 def test_case_is_well_formed(path: Path) -> None:
     """A case must carry what the runner needs, and name a real id.
