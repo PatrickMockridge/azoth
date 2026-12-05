@@ -205,6 +205,29 @@ cd validation/neqsim
   > captures/add_ion_scale_saturation_probe.tsv
 ```
 
+## Humid air and sulfur
+
+**`HumidAirProbe` records both saturation branches; `SulfurThermodynamicsProbe` records the
+allotrope equilibrium.** `HumidAir.saturationPressureWater` is the Wagner-Pruss series at
+and above 273.16 K and a two-term ice fit below it; the capture prints both sides of the
+branch, the critical point, the `Infinity` at 0 K and the `NaN` at 700 K, and the class's
+dew point at `w = 0`, a finite non-root (248.75 K) that the port refuses.
+`SulfurThermodynamics` minimises an ideal S2-S8 Gibbs mixture; the capture prints the
+species table, the 17 vapour-pressure anchors and the interpolation between them, the
+distribution at four states plus the 250 K and 6500 K clamps, and the two inversions of
+the table's own endpoints that the class refuses because its interpolated bar values round
+outside the closed range (`1.3332199999999981e-8` and `202.65000000000003` bar).
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar HumidAirProbe.java \
+  SulfurThermodynamicsProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar HumidAirProbe \
+  > captures/humid_air_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar SulfurThermodynamicsProbe \
+  > captures/sulfur_thermodynamics_probe.tsv
+```
+
 ## Transport and surface tension
 
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
