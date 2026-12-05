@@ -294,8 +294,8 @@ pub fn render_fittings() -> Result<String> {
         ));
     }
     out.push_str(
-        "\nThe coefficients above are NeqSim equivalent-length defaults, cited but not\n\
-         verified against a licensed copy of Crane TP-410. No row is a placeholder.\n\
+        "\nThe coefficients above are NeqSim equivalent-length defaults, cited but\n\
+         not verified against a licensed copy of Crane TP-410. No row is a placeholder.\n\
          See data/fittings/crane_k_factors.csv. Use them at your own risk; size\n\
          equipment only from a licensed source.\n\n",
     );
