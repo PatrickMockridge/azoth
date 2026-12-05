@@ -69,7 +69,7 @@ satisfy for the result to mean what it says.
 
 - **the liquid branch fires only for `PhaseType.LIQUID`**: an OIL or AQUEOUS phase takes the gas fallback `1.8e-5/P` with P in bara, and the capture records both branches.
 
-- `rho_nl` is the component's normal liquid density, which NeqSim stores in g/cm3; the input is kg/m3 and the kernel converts, so `M*1e6/rho` is its cm3/mol molar volume.
+- `rho_nl` is the component's normal liquid density, which the databank stores in g/cm3; the input is kg/m3 and the kernel converts, so `M*1e6/rho` is its cm3/mol molar volume.
 
 - the viscosity is the phase's own, an explicit input, because the class reads `phase.getViscosity()`.
 

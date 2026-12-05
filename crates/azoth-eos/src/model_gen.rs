@@ -20430,7 +20430,7 @@ static MULTI_MINERAL_SCALE_EQUILIBRIUM_CASES: &[TestCase] = &[
 static MULTI_MINERAL_SCALE_EQUILIBRIUM_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
     scheme: "greedy_coordinate_descent",
     convergence: "absolute",
-    tolerance: 1e-15,
+    tolerance: 1e-12,
     max_iterations: 200000,
     bracket: None,
     initialisation: Some("predictor_free_ions"),

@@ -21,6 +21,13 @@ __all__ = ["DIAGNOSTIC_FIELDS", "UNCOMPARED_FIELDS"]
 #: Result fields compared on the solver's declared absolute bound, not relatively.
 DIAGNOSTIC_FIELDS: Final[frozenset[str]] = frozenset(
     {
+        # `eos.electrolyte_phase_boundary_pressure`'s three closure certificates, and
+        # `eos.vh_flash_qfunc`'s two coupled-Newton residues.
+        "aqueous_charge_molality",
+        "max_ion_mole_fraction_outside_aqueous",
+        "max_phase_normalization_residual",
+        "residual_H",
+        "residual_V",
         "balance_error",
         "bottom_specification_residual",
         "charge_moles",

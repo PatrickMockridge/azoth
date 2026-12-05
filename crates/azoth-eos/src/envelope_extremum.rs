@@ -74,6 +74,14 @@ pub(crate) fn refine(
             ),
         ));
     }
+    // `check_composition` tests `sum - 1`, and a NaN total is false in that comparison, so a
+    // non-finite seed slips past it and fails later on a field that is not the caller's.
+    if z.iter().any(|&value| !value.is_finite()) {
+        return Err(AzothError::invalid_input(
+            "z",
+            "the feed is not a composition",
+        ));
+    }
     if !t_seed.value.is_finite() || t_seed.value <= 0.0 {
         return Err(AzothError::invalid_input(
             "T",

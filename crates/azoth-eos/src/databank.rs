@@ -4534,6 +4534,22 @@ pub fn pure_carbon_dioxide_density(t_kelvin: f64, p_pascal: f64) -> Result<f64> 
 /// # Errors
 /// As [`pure_carbon_dioxide_density`].
 pub fn pure_carbon_dioxide_state(t_kelvin: f64, p_pascal: f64) -> Result<(f64, f64, f64)> {
+    // The reduced parameters divide by `Tc` and `Pc`; refusing the state here names the
+    // caller's own field rather than the reduced quantity the division would report.
+    if !(t_kelvin.is_finite() && t_kelvin > 0.0) {
+        return Err(AzothError::out_of_range(
+            "T",
+            t_kelvin,
+            "an absolute temperature; zero and below are not states",
+        ));
+    }
+    if !(p_pascal.is_finite() && p_pascal > 0.0) {
+        return Err(AzothError::out_of_range(
+            "P",
+            p_pascal,
+            "an absolute pressure; zero and below are not states",
+        ));
+    }
     let (mixture, _) = mixture_of(&["CO2"], Cubic::Srk, None)?;
     let t = azoth_core::units::kelvins(t_kelvin);
     let p = azoth_core::units::pascals(p_pascal);

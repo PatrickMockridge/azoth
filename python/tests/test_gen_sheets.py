@@ -43,7 +43,7 @@ def test_the_catalogue_never_names_the_upstream_implementation() -> None:
     module: Any = tool()
     text = module.render_catalogue()
     assert "neqsim" not in text.lower()
-    assert text.count("CalcForm {") == 110
+    assert text.count("CalcForm {") == 128
 
 
 def test_every_calculation_says_what_it_is_for() -> None:
@@ -100,6 +100,6 @@ def test_every_available_calculation_has_a_dispatch_arm() -> None:
         for _, spec in module.documents()
         if not module.complex_inputs(spec) and not module.complex_outputs(spec)
     ]
-    assert len(available) == 106
+    assert len(available) == 124
     for calc_id in available:
         assert f'"{calc_id}" => calc_' in text, calc_id

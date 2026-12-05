@@ -23,8 +23,17 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 #: `T` is `temperature` on the heat-specified flashes and the shorter `t` on the three whose
 #: struct declares it that way (`pv_reflux_flash`, `pvf_flash`, `vu_flash_single_comp`), so a
 #: per-symbol rule would be wrong: this is the measured set of pairs, and the count beside it.
-SYMBOL_PAIRS = {("P", "pressure"), ("T", "t"), ("T", "temperature"), ("V", "v")}
-SYMBOL_FIELDS = 20
+#: `eos.vh_flash_qfunc` publishes the coupled Newton's two residues as `residual_V` and
+#: `residual_H`, its struct spelling them `residual_v` and `residual_h`.
+SYMBOL_PAIRS = {
+    ("P", "pressure"),
+    ("T", "t"),
+    ("T", "temperature"),
+    ("V", "v"),
+    ("residual_H", "residual_h"),
+    ("residual_V", "residual_v"),
+}
+SYMBOL_FIELDS = 24
 
 #: The flashes a `macro_rules!` writes rather than a literal `impl CalcResult`.
 MACRO_FLASHES = ("eos.th_flash", "eos.ts_flash", "eos.tu_flash")

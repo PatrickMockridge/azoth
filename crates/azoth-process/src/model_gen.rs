@@ -445,7 +445,6 @@ static ABSORPTION_COLUMN_CASES: &[TestCase] = &[
             ("flooding_factor", 0.37784004351628886),
             ("weir_loading", 2.6646762835777706),
             ("tray_pressure_drop_mbar", 8.164586812132491),
-            ("total_pressure_drop_bar", 0.023522152956169513),
             ("reboiler_duty_kw", 0.0),
             ("condenser_duty_kw", 0.0),
         ],

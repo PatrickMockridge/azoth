@@ -64,7 +64,7 @@ satisfy for the result to mean what it says.
 
 - **pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.
 
-- **the pressure is NeqSim's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.
+- **the pressure is the source's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.
 
 - the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.
 

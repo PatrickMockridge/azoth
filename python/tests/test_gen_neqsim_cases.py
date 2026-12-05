@@ -63,14 +63,19 @@ def test_a_stale_capture_is_reported(tmp_path: Path) -> None:
     """
     tool: Any = generator()
     original = tool.CAPTURES
-    # The value the first case records for `z_factor`, moved in the last digit.
-    moved = "0.105050962879376"
+    first = tool.CASES[0]
+    # The value the first case records for `z_factor`, read out of the capture and moved in
+    # its last digit. Reading it rather than hard-coding it means a regenerated capture does
+    # not leave this test moving a number the file no longer contains.
+    first_text = (original / first.capture).read_text(encoding="utf-8")
+    moved = tool.SHAPES[first.shape](first_text)[first.state]["Z"]
+    replacement = moved[:-1] + str((int(moved[-1]) + 1) % 10)
     try:
         tool.CAPTURES = tmp_path
         for case in tool.CASES:
             text = (original / case.capture).read_text(encoding="utf-8")
-            if case is tool.CASES[0]:
-                text = text.replace(moved, "0.105050962879377", 1)
+            if case is first:
+                text = text.replace(moved, replacement, 1)
             (tmp_path / case.capture).write_text(text, encoding="utf-8")
         rendered = tool.render()
     finally:
