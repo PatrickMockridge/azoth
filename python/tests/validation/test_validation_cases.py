@@ -41,7 +41,13 @@ MUST_BE_EXPLAINED = {"unverified", "source_needed"}
 
 
 def _case_paths() -> list[Path]:
-    return sorted(p for p in VALIDATION_DIR.rglob("*.json"))
+    """Every validation case under ``validation/``.
+
+    A ``captures/`` directory holds a probe's recorded output, not a case: the
+    OpenPnID P&ID captures are JSON and would otherwise be read as NeqSim cases,
+    which they are not.
+    """
+    return sorted(p for p in VALIDATION_DIR.rglob("*.json") if "captures" not in p.parts)
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -212,6 +218,11 @@ CASES = _case_paths()
 def test_there_is_at_least_one_case() -> None:
     """Guard against a refactor that silently stops running any of them."""
     assert CASES, f"no validation cases found under {VALIDATION_DIR}"
+
+
+def test_captures_are_not_cases() -> None:
+    """A captures/ directory holds probe output, not a case."""
+    assert all("captures" not in path.parts for path in CASES)
 
 
 @pytest.mark.parametrize("path", CASES, ids=lambda p: p.stem)

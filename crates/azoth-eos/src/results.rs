@@ -4442,6 +4442,111 @@ impl CalcResult for DewPressureResult {
     }
 }
 
+/// Result of `eos.cricondenbar_refinement`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CricondenbarRefinementResult {
+    /// The refined temperature at the pressure maximum.
+    pub temperature: ThermodynamicTemperature,
+    /// The refined pressure maximum.
+    pub pressure: Pressure,
+    /// The liquid composition at the refined state.
+    pub liquid_composition: Vec<f64>,
+    /// The vapour composition at the refined state.
+    pub vapour_composition: Vec<f64>,
+    /// K-values at the refined state.
+    pub k: Vec<f64>,
+    /// The vapour fraction the corrector settled on.
+    pub vapour_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CricondenbarRefinementResult {
+    const CALC_ID: &'static str = "eos.cricondenbar_refinement";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "pressure",
+        "liquid_composition",
+        "vapour_composition",
+        "k",
+        "vapour_fraction",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.cricondentherm_refinement`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CricondenthermRefinementResult {
+    /// The refined temperature maximum.
+    pub temperature: ThermodynamicTemperature,
+    /// The pressure at the temperature maximum.
+    pub pressure: Pressure,
+    /// The liquid composition at the refined state.
+    pub liquid_composition: Vec<f64>,
+    /// The vapour composition at the refined state.
+    pub vapour_composition: Vec<f64>,
+    /// K-values at the refined state.
+    pub k: Vec<f64>,
+    /// The vapour fraction the corrector settled on.
+    pub vapour_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CricondenthermRefinementResult {
+    const CALC_ID: &'static str = "eos.cricondentherm_refinement";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "pressure",
+        "liquid_composition",
+        "vapour_composition",
+        "k",
+        "vapour_fraction",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.hc_dew_pressure`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HcDewPressureResult {
+    /// The dew-point pressure, or the restored initial pressure when `supercritical`.
+    pub pressure: Pressure,
+    /// The oil composition; the feed's when `supercritical`.
+    pub liquid_composition: Vec<f64>,
+    /// The gas composition; the feed's when `supercritical`.
+    pub vapour_composition: Vec<f64>,
+    /// K-values at the returned state; the failed run's when `supercritical`.
+    pub k: Vec<f64>,
+    /// The class's own `setSuperCritical` flag.
+    pub supercritical: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HcDewPressureResult {
+    const CALC_ID: &'static str = "eos.hc_dew_pressure";
+    const FIELDS: &'static [&'static str] = &[
+        "pressure",
+        "liquid_composition",
+        "vapour_composition",
+        "k",
+        "supercritical",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Whether the guideline's Henry constant was evaluated inside the gas's fitted range.
 ///
 /// A returned number rather than a refusal: the equation is defined over the whole of

@@ -142,6 +142,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.co2_phase`](./co2_phase.md) | `newton_density_solve` | Span, R.; Wagner, W. (1996) |
 | [`eos.component_solubility_in_co2_ppm`](./component_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm` |
 | [`eos.coutinho_wax_fugacity`](./coutinho_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentCoutinhoWax` |
+| [`eos.cricondenbar_refinement`](./cricondenbar_refinement.md) | `envelope_extremum_slope_zero` | NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations |
+| [`eos.cricondentherm_refinement`](./cricondentherm_refinement.md) | `envelope_extremum_slope_zero` | NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations |
 | [`eos.critical_point`](./critical_point.md) | `heidemann_khalil_critical` | Heidemann, R. A.; Khalil, A. M. (1980) |
 | [`eos.csp_phase`](./csp_phase.md) | `reference_temperature_fixed_point` | NeqSim master `PhaseCSPsrkEos` |
 | [`eos.de_boer_asphaltene_screening`](./de_boer_asphaltene_screening.md) | `direct composition` | NeqSim `DeBoerAsphalteneScreening` |
@@ -176,6 +178,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.gerg2008_phase`](./gerg2008_phase.md) | `log_volume_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gt_surface_tension`](./gt_surface_tension.md) | `gt_full_density_newton` | NeqSim master `GTSurfaceTensionFullGT` |
 | [`eos.gt_surface_tension_simple`](./gt_surface_tension_simple.md) | `gt_simple_density_newton` | NeqSim master `GTSurfaceTensionSimple` |
+| [`eos.hc_dew_pressure`](./hc_dew_pressure.md) | `dew_pressure_fixed_point` | NeqSim `HCdewPointPressureFlash` over `DewPointPressureFlash` |
 | [`eos.helium_phase`](./helium_phase.md) | `newton_density_solve` | Vega (NIST IR 8474) helium equation of state |
 | [`eos.high_pressure_diffusivity`](./high_pressure_diffusivity.md) | `direct composition` | NeqSim master `HighPressureDiffusivity` |
 | [`eos.hybrid_eos_ge_flash`](./hybrid_eos_ge_flash.md) | `fixed_topology_fraction_newton` | NeqSim master `SystemEosGE`'s hybrid route |

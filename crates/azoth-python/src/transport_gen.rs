@@ -4787,6 +4787,142 @@ impl From<&azoth_eos::results::CpaWaterCaloricAlphaResult> for PyCpaWaterCaloric
         }
     }
 }
+/// Result of `eos.cricondenbar_refinement`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CricondenbarRefinementResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCricondenbarRefinementResult {
+    /// the refined temperature at the pressure maximum
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the refined pressure maximum
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the oil composition at the refined state
+    #[pyo3(get)]
+    pub liquid_composition: Vec<f64>,
+    /// the gas composition at the refined state
+    #[pyo3(get)]
+    pub vapour_composition: Vec<f64>,
+    /// the K-values at the refined state
+    #[pyo3(get)]
+    pub k: Vec<f64>,
+    /// the vapour fraction the class settled on after its end-of-range flip
+    #[pyo3(get)]
+    pub vapour_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCricondenbarRefinementResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CricondenbarRefinementResult(temperature={:?}, pressure={:?}, liquid_composition={:?}, vapour_composition={:?}, k={:?}, vapour_fraction={:?}, {} warning(s))",
+            self.temperature,
+            self.pressure,
+            self.liquid_composition,
+            self.vapour_composition,
+            self.k,
+            self.vapour_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CricondenbarRefinementResult> for PyCricondenbarRefinementResult {
+    fn from(r: &azoth_eos::results::CricondenbarRefinementResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            liquid_composition: r.liquid_composition.clone(),
+            vapour_composition: r.vapour_composition.clone(),
+            k: r.k.clone(),
+            vapour_fraction: r.vapour_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.cricondentherm_refinement`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CricondenthermRefinementResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCricondenthermRefinementResult {
+    /// the refined temperature maximum
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the pressure at the temperature maximum
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the oil composition at the refined state
+    #[pyo3(get)]
+    pub liquid_composition: Vec<f64>,
+    /// the gas composition at the refined state
+    #[pyo3(get)]
+    pub vapour_composition: Vec<f64>,
+    /// the K-values at the refined state
+    #[pyo3(get)]
+    pub k: Vec<f64>,
+    /// the vapour fraction the class settled on after its end-of-range flip
+    #[pyo3(get)]
+    pub vapour_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCricondenthermRefinementResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CricondenthermRefinementResult(temperature={:?}, pressure={:?}, liquid_composition={:?}, vapour_composition={:?}, k={:?}, vapour_fraction={:?}, {} warning(s))",
+            self.temperature,
+            self.pressure,
+            self.liquid_composition,
+            self.vapour_composition,
+            self.k,
+            self.vapour_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CricondenthermRefinementResult>
+    for PyCricondenthermRefinementResult
+{
+    fn from(r: &azoth_eos::results::CricondenthermRefinementResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            liquid_composition: r.liquid_composition.clone(),
+            vapour_composition: r.vapour_composition.clone(),
+            k: r.k.clone(),
+            vapour_fraction: r.vapour_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.critical_point`, transported.
 #[pyclass(
     frozen,
@@ -7741,6 +7877,65 @@ impl From<&azoth_eos::results::HaydukMinhasDiffusivityResult> for PyHaydukMinhas
                 magnitude_si: r.d.value,
                 unit: "m**2/s".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.hc_dew_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HcDewPressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHcDewPressureResult {
+    /// the dew-point pressure, or the restored initial pressure when `supercritical`
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the oil composition at the returned state; the feed's when `supercritical`
+    #[pyo3(get)]
+    pub liquid_composition: Vec<f64>,
+    /// the gas composition at the returned state; the feed's when `supercritical`
+    #[pyo3(get)]
+    pub vapour_composition: Vec<f64>,
+    /// K-values at the returned state; the failed run's when `supercritical`
+    #[pyo3(get)]
+    pub k: Vec<f64>,
+    /// the class's own `setSuperCritical` flag; when true the returned state is not a dew point
+    #[pyo3(get)]
+    pub supercritical: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHcDewPressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HcDewPressureResult(pressure={:?}, liquid_composition={:?}, vapour_composition={:?}, k={:?}, supercritical={:?}, {} warning(s))",
+            self.pressure,
+            self.liquid_composition,
+            self.vapour_composition,
+            self.k,
+            self.supercritical,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HcDewPressureResult> for PyHcDewPressureResult {
+    fn from(r: &azoth_eos::results::HcDewPressureResult) -> Self {
+        Self {
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            liquid_composition: r.liquid_composition.clone(),
+            vapour_composition: r.vapour_composition.clone(),
+            k: r.k.clone(),
+            supercritical: r.supercritical,
             warnings: transport(&r.warnings),
         }
     }

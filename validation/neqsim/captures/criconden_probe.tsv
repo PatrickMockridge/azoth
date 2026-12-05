@@ -1,53 +1,703 @@
 
-=== methane/n-butane 50/50 [pr]
-scanned cricondenbar   T=344.9906201451 K  P=109.8346439501 bar
-scanned cricondentherm T=384.1095674315 K  P=75.4336624482 bar
-  seed x=[0.49999999997797906, 0.5000000000220209]
-  seed y=[0.7202096144717989, 0.2797903855282011]
-refined cricondenbar   T=344.9906201451 K  P=109.8346439501 bar
-     x[methane]=0.5000000000  y[methane]=0.7202096145
-     x[n-butane]=0.5000000000  y[n-butane]=0.2797903855
-refined cricondentherm T=384.1095674315 K  P=75.4336624482 bar
-     x[methane]=0.5000000000  y[methane]=0.3007454039
-     x[n-butane]=0.5000000000  y[n-butane]=0.6992545961
+=== criconden.pr.binary
+criconden.pr.binary.seed.bar.T_K                                 344.99062014512316
+criconden.pr.binary.seed.bar.P_bara                              109.83464395009362
+criconden.pr.binary.seed.bar.x_len                               2.0000000000000000
+criconden.pr.binary.seed.bar.y_len                               2.0000000000000000
+criconden.pr.binary.seed.bar.x                                   [0.49999999997797906, 0.5000000000220209]
+criconden.pr.binary.seed.bar.y                                   [0.7202096144717989, 0.2797903855282011]
+criconden.pr.binary.tie.beta                                     1.0000000827403710e-10
+criconden.pr.binary.tie.gas.error                                7.5709554883140400e-21
+criconden.pr.binary.tie.gas.v0                                   16.708362515631684
+criconden.pr.binary.tie.gas.v1                                   10.937889868462463
+criconden.pr.binary.tie.gas.x0.methane                           0.72020961447179890
+criconden.pr.binary.tie.gas.x1.methane                           0.49999999997797906
+criconden.pr.binary.tie.gas.x0.n-butane                          0.27979038552820110
+criconden.pr.binary.tie.gas.x1.n-butane                          0.50000000002202090
+criconden.pr.binary.tie.beta                                     1.0000000827403710e-10
+criconden.pr.binary.tie.liquid.error                             7.5709723644677700e-21
+criconden.pr.binary.tie.liquid.v0                                16.708362515631688
+criconden.pr.binary.tie.liquid.v1                                10.937889868462461
+criconden.pr.binary.tie.liquid.x0.methane                        0.72020961447179890
+criconden.pr.binary.tie.liquid.x1.methane                        0.49999999997797906
+criconden.pr.binary.tie.liquid.x0.n-butane                       0.27979038552820110
+criconden.pr.binary.tie.liquid.x1.n-butane                       0.50000000002202090
+criconden.pr.binary.seed.therm.T_K                               384.10956743152815
+criconden.pr.binary.seed.therm.P_bara                            75.433662448161130
+criconden.pr.binary.seed.therm.x_len                             2.0000000000000000
+criconden.pr.binary.seed.therm.y_len                             2.0000000000000000
+criconden.pr.binary.seed.therm.x                                 [0.5000000000199255, 0.4999999999800745]
+criconden.pr.binary.seed.therm.y                                 [0.3007454038679528, 0.6992545961320473]
+criconden.pr.binary.refined.bar.T_K                              340.73662709973047
+criconden.pr.binary.refined.bar.P_bara                           109.96130859608972
+criconden.pr.binary.refined.bar.x                                [0.49999999997577926, 0.5000000000242207]
+criconden.pr.binary.refined.bar.y                                [0.7422071392971892, 0.2577928607028109]
+criconden.pr.binary.refined.bar.state.T_K                        340.73662709973047
+criconden.pr.binary.refined.bar.state.P_bara                     109.96130859608972
+criconden.pr.binary.refined.bar.state.phases                     2.0000000000000000
+criconden.pr.binary.refined.bar.state.system_beta                1.0000000827403710e-10
+criconden.pr.binary.refined.bar.state.phase0.type                GAS
+criconden.pr.binary.refined.bar.state.phase0.beta                1.0000000827403710e-10
+criconden.pr.binary.refined.bar.state.phase0.molar_volume        16.766075411540587
+criconden.pr.binary.refined.bar.state.phase0.x.methane           0.74220713929718920
+criconden.pr.binary.refined.bar.state.phase0.K.methane           1.4844142786670749
+criconden.pr.binary.refined.bar.state.phase0.x.n-butane          0.25779286070281090
+criconden.pr.binary.refined.bar.state.phase0.K.n-butane          0.51558572138092030
+criconden.pr.binary.refined.bar.state.phase1.type                OIL
+criconden.pr.binary.refined.bar.state.phase1.beta                0.99999999990000000
+criconden.pr.binary.refined.bar.state.phase1.molar_volume        10.568081168661156
+criconden.pr.binary.refined.bar.state.phase1.x.methane           0.49999999997577926
+criconden.pr.binary.refined.bar.state.phase1.K.methane           1.4844142786670749
+criconden.pr.binary.refined.bar.state.phase1.x.n-butane          0.50000000002422070
+criconden.pr.binary.refined.bar.state.phase1.K.n-butane          0.51558572138092030
+criconden.pr.binary.refined.therm.T_K                            384.13761262244380
+criconden.pr.binary.refined.therm.P_bara                         73.944899059385590
+criconden.pr.binary.refined.therm.x                              [0.5000000000209023, 0.4999999999790977]
+criconden.pr.binary.refined.therm.y                              [0.29097762605149546, 0.7090223739485045]
+criconden.pr.binary.refined.therm.state.T_K                      384.13761262244380
+criconden.pr.binary.refined.therm.state.P_bara                   73.944899059385590
+criconden.pr.binary.refined.therm.state.phases                   2.0000000000000000
+criconden.pr.binary.refined.therm.state.system_beta              0.99999999990000000
+criconden.pr.binary.refined.therm.state.phase0.type              GAS
+criconden.pr.binary.refined.therm.state.phase0.beta              0.99999999990000000
+criconden.pr.binary.refined.therm.state.phase0.molar_volume      26.112230168790145
+criconden.pr.binary.refined.therm.state.phase0.x.methane         0.50000000002090230
+criconden.pr.binary.refined.therm.state.phase0.K.methane         1.7183451759016480
+criconden.pr.binary.refined.therm.state.phase0.x.n-butane        0.49999999997909770
+criconden.pr.binary.refined.therm.state.phase0.K.n-butane        0.70519636382505860
+criconden.pr.binary.refined.therm.state.phase1.type              OIL
+criconden.pr.binary.refined.therm.state.phase1.beta              1.0000000827403710e-10
+criconden.pr.binary.refined.therm.state.phase1.molar_volume      14.369661800522358
+criconden.pr.binary.refined.therm.state.phase1.x.methane         0.29097762605149546
+criconden.pr.binary.refined.therm.state.phase1.K.methane         1.7183451759016480
+criconden.pr.binary.refined.therm.state.phase1.x.n-butane        0.70902237394850460
+criconden.pr.binary.refined.therm.state.phase1.K.n-butane        0.70519636382505860
 
-=== methane/n-butane/n-heptane 40/30/30 [pr]
-scanned cricondenbar   T=399.7736787211 K  P=112.7866155172 bar
-scanned cricondentherm T=475.6862502389 K  P=68.8936823645 bar
-  seed x=[0.39999999996482916, 0.3000000000122301, 0.30000000002294075]
-  seed y=[0.7517085062033244, 0.17769919705213463, 0.07059229674454091]
-refined cricondenbar   T=399.7736787211 K  P=112.7866155172 bar
-     x[methane]=0.4000000000  y[methane]=0.7517085062
-     x[n-butane]=0.3000000000  y[n-butane]=0.1776991971
-     x[n-heptane]=0.3000000000  y[n-heptane]=0.07059229674
-refined cricondentherm T=475.6862502389 K  P=68.8936823645 bar
-     x[methane]=0.4000000000  y[methane]=0.2303258649
-     x[n-butane]=0.3000000000  y[n-butane]=0.2997552561
-     x[n-heptane]=0.3000000000  y[n-heptane]=0.4699188790
+=== criconden.pr.ternary
+criconden.pr.ternary.seed.bar.T_K                                399.77367872106350
+criconden.pr.ternary.seed.bar.P_bara                             112.78661551719102
+criconden.pr.ternary.seed.bar.x_len                              3.0000000000000000
+criconden.pr.ternary.seed.bar.y_len                              3.0000000000000000
+criconden.pr.ternary.seed.bar.x                                  [0.39999999996482916, 0.3000000000122301, 0.30000000002294075]
+criconden.pr.ternary.seed.bar.y                                  [0.7517085062033244, 0.17769919705213463, 0.07059229674454091]
+criconden.pr.ternary.tie.beta                                    1.0000000827403710e-10
+criconden.pr.ternary.tie.gas.error                               2.9906826252576525e-27
+criconden.pr.ternary.tie.gas.v0                                  22.815167129741880
+criconden.pr.ternary.tie.gas.v1                                  13.155549019698750
+criconden.pr.ternary.tie.gas.x0.methane                          0.75170850620332440
+criconden.pr.ternary.tie.gas.x1.methane                          0.39999999996482916
+criconden.pr.ternary.tie.gas.x0.n-butane                         0.17769919705213466
+criconden.pr.ternary.tie.gas.x1.n-butane                         0.30000000001223010
+criconden.pr.ternary.tie.gas.x0.n-heptane                        0.070592296744540930
+criconden.pr.ternary.tie.gas.x1.n-heptane                        0.30000000002294075
+criconden.pr.ternary.tie.beta                                    1.0000000827403710e-10
+criconden.pr.ternary.tie.liquid.error                            2.9840759151764265e-27
+criconden.pr.ternary.tie.liquid.v0                               22.815167129741877
+criconden.pr.ternary.tie.liquid.v1                               13.155549019698750
+criconden.pr.ternary.tie.liquid.x0.methane                       0.75170850620332440
+criconden.pr.ternary.tie.liquid.x1.methane                       0.39999999996482916
+criconden.pr.ternary.tie.liquid.x0.n-butane                      0.17769919705213466
+criconden.pr.ternary.tie.liquid.x1.n-butane                      0.30000000001223010
+criconden.pr.ternary.tie.liquid.x0.n-heptane                     0.070592296744540930
+criconden.pr.ternary.tie.liquid.x1.n-heptane                     0.30000000002294075
+criconden.pr.ternary.seed.therm.T_K                              475.68625023891950
+criconden.pr.ternary.seed.therm.P_bara                           68.893682364515400
+criconden.pr.ternary.seed.therm.x_len                            3.0000000000000000
+criconden.pr.ternary.seed.therm.y_len                            3.0000000000000000
+criconden.pr.ternary.seed.therm.x                                [0.40000000001696745, 0.30000000000002447, 0.29999999998300814]
+criconden.pr.ternary.seed.therm.y                                [0.23032586490695087, 0.29975525612220355, 0.46991887897084555]
+criconden.pr.ternary.refined.bar.T_K                             397.50125639730220
+criconden.pr.ternary.refined.bar.P_bara                          112.80258043757237
+criconden.pr.ternary.refined.bar.x                               [0.39999999996406654, 0.30000000001264593, 0.3000000000232876]
+criconden.pr.ternary.refined.bar.y                               [0.7593348693102706, 0.17354072376761143, 0.06712440692211802]
+criconden.pr.ternary.refined.bar.state.T_K                       397.50125639730220
+criconden.pr.ternary.refined.bar.state.P_bara                    112.80258043757237
+criconden.pr.ternary.refined.bar.state.phases                    2.0000000000000000
+criconden.pr.ternary.refined.bar.state.system_beta               1.0000000827403710e-10
+criconden.pr.ternary.refined.bar.state.phase0.type               GAS
+criconden.pr.ternary.refined.bar.state.phase0.beta               1.0000000827403710e-10
+criconden.pr.ternary.refined.bar.state.phase0.molar_volume       22.771826705537220
+criconden.pr.ternary.refined.bar.state.phase0.x.methane          0.75933486931027060
+criconden.pr.ternary.refined.bar.state.phase0.K.methane          1.8983371734881687
+criconden.pr.ternary.refined.bar.state.phase0.x.n-butane         0.17354072376761143
+criconden.pr.ternary.refined.bar.state.phase0.K.n-butane         0.57846907921377280
+criconden.pr.ternary.refined.bar.state.phase0.x.n-heptane        0.067124406922118020
+criconden.pr.ternary.refined.bar.state.phase0.K.n-heptane        0.22374802306130356
+criconden.pr.ternary.refined.bar.state.phase1.type               OIL
+criconden.pr.ternary.refined.bar.state.phase1.beta               0.99999999990000000
+criconden.pr.ternary.refined.bar.state.phase1.molar_volume       13.013730533705226
+criconden.pr.ternary.refined.bar.state.phase1.x.methane          0.39999999996406654
+criconden.pr.ternary.refined.bar.state.phase1.K.methane          1.8983371734881687
+criconden.pr.ternary.refined.bar.state.phase1.x.n-butane         0.30000000001264593
+criconden.pr.ternary.refined.bar.state.phase1.K.n-butane         0.57846907921377280
+criconden.pr.ternary.refined.bar.state.phase1.x.n-heptane        0.30000000002328760
+criconden.pr.ternary.refined.bar.state.phase1.K.n-heptane        0.22374802306130356
+criconden.pr.ternary.refined.therm.T_K                           475.85747307357060
+criconden.pr.ternary.refined.therm.P_bara                        65.505325158283970
+criconden.pr.ternary.refined.therm.x                             [0.40000000001892533, 0.30000000000041904, 0.2999999999806556]
+criconden.pr.ternary.refined.therm.y                             [0.21074715483805298, 0.2958092422697059, 0.4934436028922412]
+criconden.pr.ternary.refined.therm.state.T_K                     475.85747307357060
+criconden.pr.ternary.refined.therm.state.P_bara                  65.505325158283970
+criconden.pr.ternary.refined.therm.state.phases                  2.0000000000000000
+criconden.pr.ternary.refined.therm.state.system_beta             0.99999999990000000
+criconden.pr.ternary.refined.therm.state.phase0.type             GAS
+criconden.pr.ternary.refined.therm.state.phase0.beta             0.99999999990000000
+criconden.pr.ternary.refined.therm.state.phase0.molar_volume     38.943228561267650
+criconden.pr.ternary.refined.therm.state.phase0.x.methane        0.40000000001892533
+criconden.pr.ternary.refined.therm.state.phase0.K.methane        1.8980090161824070
+criconden.pr.ternary.refined.therm.state.phase0.x.n-butane       0.30000000000041910
+criconden.pr.ternary.refined.therm.state.phase0.K.n-butane       1.0141670953125900
+criconden.pr.ternary.refined.therm.state.phase0.x.n-heptane      0.29999999998065570
+criconden.pr.ternary.refined.therm.state.phase0.K.n-heptane      0.60797221449648970
+criconden.pr.ternary.refined.therm.state.phase1.type             OIL
+criconden.pr.ternary.refined.therm.state.phase1.beta             1.0000000827403710e-10
+criconden.pr.ternary.refined.therm.state.phase1.molar_volume     21.816844711493925
+criconden.pr.ternary.refined.therm.state.phase1.x.methane        0.21074715483805298
+criconden.pr.ternary.refined.therm.state.phase1.K.methane        1.8980090161824070
+criconden.pr.ternary.refined.therm.state.phase1.x.n-butane       0.29580924226970584
+criconden.pr.ternary.refined.therm.state.phase1.K.n-butane       1.0141670953125900
+criconden.pr.ternary.refined.therm.state.phase1.x.n-heptane      0.49344360289224126
+criconden.pr.ternary.refined.therm.state.phase1.K.n-heptane      0.60797221449648970
 
-=== SRK condensate (CricondenBarThermFlashTest) [srk]
-scanned cricondenbar   T=276.5725253413 K  P=112.1652758909 bar
-scanned cricondentherm T=304.3794259556 K  P=67.5993909355 bar
-  seed x=[0.8000000000170036, 0.0999999999971343, 0.0499999999958457, 0.02999999999522219, 0.01999999999479426]
-  seed y=[0.6299642881589165, 0.1286571101674725, 0.09154302311465876, 0.07777814885658584, 0.07205742970236645]
-refined cricondenbar   T=276.5725253413 K  P=112.1652758909 bar
-     x[methane]=0.8000000000  y[methane]=0.6299642882
-     x[ethane]=0.1000000000  y[ethane]=0.1286571102
-     x[propane]=0.05000000000  y[propane]=0.09154302311
-     x[n-butane]=0.03000000000  y[n-butane]=0.07777814886
-     x[n-pentane]=0.01999999999  y[n-pentane]=0.07205742970
-refined cricondentherm T=304.3794259556 K  P=67.5993909355 bar
-     x[methane]=0.8000000001  y[methane]=0.2980131332
-     x[ethane]=0.1000000000  y[ethane]=0.1163082489
-     x[propane]=0.04999999999  y[propane]=0.1339297345
-     x[n-butane]=0.02999999998  y[n-butane]=0.1835046312
-     x[n-pentane]=0.01999999998  y[n-pentane]=0.2682442522
+=== criconden.srk.condensate
+criconden.srk.condensate.seed.bar.T_K                            276.57252534133744
+criconden.srk.condensate.seed.bar.P_bara                         112.16527589089397
+criconden.srk.condensate.seed.bar.x_len                          5.0000000000000000
+criconden.srk.condensate.seed.bar.y_len                          5.0000000000000000
+criconden.srk.condensate.seed.bar.x                              [0.8000000000170036, 0.0999999999971343, 0.0499999999958457, 0.02999999999522219, 0.01999999999479426]
+criconden.srk.condensate.seed.bar.y                              [0.6299642881589165, 0.1286571101674725, 0.09154302311465876, 0.07777814885658584, 0.07205742970236645]
+criconden.srk.condensate.tie.beta                                1.0000000827403710e-10
+criconden.srk.condensate.tie.gas.error                           5.8148282448857760e-22
+criconden.srk.condensate.tie.gas.v0                              8.6099073668431370
+criconden.srk.condensate.tie.gas.v1                              11.895756464357620
+criconden.srk.condensate.tie.gas.x0.methane                      0.62996428815891650
+criconden.srk.condensate.tie.gas.x1.methane                      0.80000000001700360
+criconden.srk.condensate.tie.gas.x0.ethane                       0.12865711016747250
+criconden.srk.condensate.tie.gas.x1.ethane                       0.099999999997134300
+criconden.srk.condensate.tie.gas.x0.propane                      0.091543023114658760
+criconden.srk.condensate.tie.gas.x1.propane                      0.049999999995845700
+criconden.srk.condensate.tie.gas.x0.n-butane                     0.077778148856585820
+criconden.srk.condensate.tie.gas.x1.n-butane                     0.029999999995222182
+criconden.srk.condensate.tie.gas.x0.n-pentane                    0.072057429702366450
+criconden.srk.condensate.tie.gas.x1.n-pentane                    0.019999999994794260
+criconden.srk.condensate.tie.beta                                1.0000000827403710e-10
+criconden.srk.condensate.tie.liquid.error                        5.8148282448857760e-22
+criconden.srk.condensate.tie.liquid.v0                           8.6099073668431370
+criconden.srk.condensate.tie.liquid.v1                           11.895756464357620
+criconden.srk.condensate.tie.liquid.x0.methane                   0.62996428815891650
+criconden.srk.condensate.tie.liquid.x1.methane                   0.80000000001700360
+criconden.srk.condensate.tie.liquid.x0.ethane                    0.12865711016747250
+criconden.srk.condensate.tie.liquid.x1.ethane                    0.099999999997134300
+criconden.srk.condensate.tie.liquid.x0.propane                   0.091543023114658760
+criconden.srk.condensate.tie.liquid.x1.propane                   0.049999999995845700
+criconden.srk.condensate.tie.liquid.x0.n-butane                  0.077778148856585820
+criconden.srk.condensate.tie.liquid.x1.n-butane                  0.029999999995222182
+criconden.srk.condensate.tie.liquid.x0.n-pentane                 0.072057429702366450
+criconden.srk.condensate.tie.liquid.x1.n-pentane                 0.019999999994794260
+criconden.srk.condensate.seed.therm.T_K                          304.37942595564914
+criconden.srk.condensate.seed.therm.P_bara                       67.599390935484590
+criconden.srk.condensate.seed.therm.x_len                        5.0000000000000000
+criconden.srk.condensate.seed.therm.y_len                        5.0000000000000000
+criconden.srk.condensate.seed.therm.x                            [0.8000000000501988, 0.09999999999836917, 0.04999999999160703, 0.02999999998464954, 0.019999999975175573]
+criconden.srk.condensate.seed.therm.y                            [0.2980131332088721, 0.11630824892786891, 0.13392973446898898, 0.18350463115936935, 0.2682442522349007]
+criconden.srk.condensate.refined.bar.T_K                         273.65371254125233
+criconden.srk.condensate.refined.bar.P_bara                      112.35186339536317
+criconden.srk.condensate.refined.bar.x                           [0.8000000000150577, 0.09999999999731805, 0.0499999999962659, 0.029999999995814715, 0.019999999995543503]
+criconden.srk.condensate.refined.bar.y                           [0.6494221872049237, 0.12681918569471812, 0.0873408674153209, 0.07185281199774103, 0.06456494768729623]
+criconden.srk.condensate.refined.bar.state.T_K                   273.65371254125233
+criconden.srk.condensate.refined.bar.state.P_bara                112.35186339536317
+criconden.srk.condensate.refined.bar.state.phases                2.0000000000000000
+criconden.srk.condensate.refined.bar.state.system_beta           0.99999999990000000
+criconden.srk.condensate.refined.bar.state.phase0.type           GAS
+criconden.srk.condensate.refined.bar.state.phase0.beta           0.99999999990000000
+criconden.srk.condensate.refined.bar.state.phase0.molar_volume   11.426380767715532
+criconden.srk.condensate.refined.bar.state.phase0.x.methane      0.80000000001505780
+criconden.srk.condensate.refined.bar.state.phase0.K.methane      1.2318642876340730
+criconden.srk.condensate.refined.bar.state.phase0.x.ethane       0.099999999997318100
+criconden.srk.condensate.refined.bar.state.phase0.K.ethane       0.78852422407148550
+criconden.srk.condensate.refined.bar.state.phase0.x.propane      0.049999999996265910
+criconden.srk.condensate.refined.bar.state.phase0.K.propane      0.57246969804525590
+criconden.srk.condensate.refined.bar.state.phase0.x.n-butane     0.029999999995814720
+criconden.srk.condensate.refined.bar.state.phase0.K.n-butane     0.41752019387569730
+criconden.srk.condensate.refined.bar.state.phase0.x.n-pentane    0.019999999995543506
+criconden.srk.condensate.refined.bar.state.phase0.K.n-pentane    0.30976560365859520
+criconden.srk.condensate.refined.bar.state.phase1.type           OIL
+criconden.srk.condensate.refined.bar.state.phase1.beta           1.0000000827403710e-10
+criconden.srk.condensate.refined.bar.state.phase1.molar_volume   8.5607945312363310
+criconden.srk.condensate.refined.bar.state.phase1.x.methane      0.64942218720492370
+criconden.srk.condensate.refined.bar.state.phase1.K.methane      1.2318642876340730
+criconden.srk.condensate.refined.bar.state.phase1.x.ethane       0.12681918569471817
+criconden.srk.condensate.refined.bar.state.phase1.K.ethane       0.78852422407148550
+criconden.srk.condensate.refined.bar.state.phase1.x.propane      0.087340867415320920
+criconden.srk.condensate.refined.bar.state.phase1.K.propane      0.57246969804525590
+criconden.srk.condensate.refined.bar.state.phase1.x.n-butane     0.071852811997741060
+criconden.srk.condensate.refined.bar.state.phase1.K.n-butane     0.41752019387569730
+criconden.srk.condensate.refined.bar.state.phase1.x.n-pentane    0.064564947687296250
+criconden.srk.condensate.refined.bar.state.phase1.K.n-pentane    0.30976560365859520
+criconden.srk.condensate.refined.therm.T_K                       304.48009986501400
+criconden.srk.condensate.refined.therm.P_bara                    63.606759797638730
+criconden.srk.condensate.refined.therm.x                         [0.8000000000520551, 0.0999999999986734, 0.04999999999158229, 0.02999999998409022, 0.01999999997359905]
+criconden.srk.condensate.refined.therm.y                         [0.2794495316734661, 0.11326610893003018, 0.134177081368328, 0.18909777222566915, 0.2840095058025066]
+criconden.srk.condensate.refined.therm.state.T_K                 304.48009986501400
+criconden.srk.condensate.refined.therm.state.P_bara              63.606759797638730
+criconden.srk.condensate.refined.therm.state.phases              2.0000000000000000
+criconden.srk.condensate.refined.therm.state.system_beta         0.99999999990000000
+criconden.srk.condensate.refined.therm.state.phase0.type         GAS
+criconden.srk.condensate.refined.therm.state.phase0.beta         0.99999999990000000
+criconden.srk.condensate.refined.therm.state.phase0.molar_volume 32.290447354238100
+criconden.srk.condensate.refined.therm.state.phase0.x.methane    0.80000000005205510
+criconden.srk.condensate.refined.therm.state.phase0.K.methane    2.8627709456464308
+criconden.srk.condensate.refined.therm.state.phase0.x.ethane     0.099999999998673400
+criconden.srk.condensate.refined.therm.state.phase0.K.ethane     0.88287662517041010
+criconden.srk.condensate.refined.therm.state.phase0.x.propane    0.049999999991582290
+criconden.srk.condensate.refined.therm.state.phase0.K.propane    0.37264188102404540
+criconden.srk.condensate.refined.therm.state.phase0.x.n-butane   0.029999999984090220
+criconden.srk.condensate.refined.therm.state.phase0.K.n-butane   0.15864808786951200
+criconden.srk.condensate.refined.therm.state.phase0.x.n-pentane  0.019999999973599046
+criconden.srk.condensate.refined.therm.state.phase0.K.n-pentane  0.070420178074735680
+criconden.srk.condensate.refined.therm.state.phase1.type         OIL
+criconden.srk.condensate.refined.therm.state.phase1.beta         1.0000000827403710e-10
+criconden.srk.condensate.refined.therm.state.phase1.molar_volume 10.037203982989878
+criconden.srk.condensate.refined.therm.state.phase1.x.methane    0.27944953167346603
+criconden.srk.condensate.refined.therm.state.phase1.K.methane    2.8627709456464308
+criconden.srk.condensate.refined.therm.state.phase1.x.ethane     0.11326610893003018
+criconden.srk.condensate.refined.therm.state.phase1.K.ethane     0.88287662517041010
+criconden.srk.condensate.refined.therm.state.phase1.x.propane    0.13417708136832800
+criconden.srk.condensate.refined.therm.state.phase1.K.propane    0.37264188102404540
+criconden.srk.condensate.refined.therm.state.phase1.x.n-butane   0.18909777222566918
+criconden.srk.condensate.refined.therm.state.phase1.K.n-butane   0.15864808786951200
+criconden.srk.condensate.refined.therm.state.phase1.x.n-pentane  0.28400950580250660
+criconden.srk.condensate.refined.therm.state.phase1.K.n-pentane  0.070420178074735680
 
-=== saturationops methane/n-butane 50/50 [pr]
-  -> RuntimeException: neqsim.util.exception.IsNaNException: PhasePrEos:molarVolumeAnalytical - Variable compressibility factor is NaN
+=== cricondenbar.pr.binary
+cricondenbar.pr.binary.P_bara                                    109.96130859603464
+cricondenbar.pr.binary.T_K                                       340.73662707228210
+cricondenbar.pr.binary.state.T_K                                 340.73662707228210
+cricondenbar.pr.binary.state.P_bara                              109.96130859603464
+cricondenbar.pr.binary.state.phases                              2.0000000000000000
+cricondenbar.pr.binary.state.system_beta                         1.0000000827403710e-10
+cricondenbar.pr.binary.state.phase0.type                         GAS
+cricondenbar.pr.binary.state.phase0.beta                         1.0000000827403710e-10
+cricondenbar.pr.binary.state.phase0.molar_volume                 16.766075411901480
+cricondenbar.pr.binary.state.phase0.x.methane                    0.74220713943361050
+cricondenbar.pr.binary.state.phase0.K.methane                    1.4844142789391460
+cricondenbar.pr.binary.state.phase0.x.n-butane                   0.25779286056638950
+cricondenbar.pr.binary.state.phase0.K.n-butane                   0.51558572110780950
+cricondenbar.pr.binary.state.phase1.type                         OIL
+cricondenbar.pr.binary.state.phase1.beta                         0.99999999990000000
+cricondenbar.pr.binary.state.phase1.molar_volume                 10.568081166410161
+cricondenbar.pr.binary.state.phase1.x.methane                    0.49999999997577926
+cricondenbar.pr.binary.state.phase1.K.methane                    1.4844142789391460
+cricondenbar.pr.binary.state.phase1.x.n-butane                   0.50000000002422070
+cricondenbar.pr.binary.state.phase1.K.n-butane                   0.51558572110780950
 
-=== saturationops condensate [pr]
-  P=46.0000000000 bar  T=712.1407546262 K
+=== cricondenbar.pr.ternary
+cricondenbar.pr.ternary.P_bara                                   112.80258043553745
+cricondenbar.pr.ternary.T_K                                      397.50125610862887
+cricondenbar.pr.ternary.state.T_K                                397.50125610862887
+cricondenbar.pr.ternary.state.P_bara                             112.80258043553745
+cricondenbar.pr.ternary.state.phases                             2.0000000000000000
+cricondenbar.pr.ternary.state.system_beta                        1.0000000827403710e-10
+cricondenbar.pr.ternary.state.phase0.type                        GAS
+cricondenbar.pr.ternary.state.phase0.beta                        1.0000000827403710e-10
+cricondenbar.pr.ternary.state.phase0.molar_volume                22.771826700396645
+cricondenbar.pr.ternary.state.phase0.x.methane                   0.75933487026289860
+cricondenbar.pr.ternary.state.phase0.K.methane                   1.8983371758277816
+cricondenbar.pr.ternary.state.phase0.x.n-butane                  0.17354072324402126
+cricondenbar.pr.ternary.state.phase0.K.n-butane                  0.57846907745568680
+cricondenbar.pr.ternary.state.phase0.x.n-heptane                 0.067124406493080240
+cricondenbar.pr.ternary.state.phase0.K.n-heptane                 0.22374802162623234
+cricondenbar.pr.ternary.state.phase1.type                        OIL
+cricondenbar.pr.ternary.state.phase1.beta                        0.99999999990000000
+cricondenbar.pr.ternary.state.phase1.molar_volume                13.013730516079912
+cricondenbar.pr.ternary.state.phase1.x.methane                   0.39999999996406654
+cricondenbar.pr.ternary.state.phase1.K.methane                   1.8983371758277816
+cricondenbar.pr.ternary.state.phase1.x.n-butane                  0.30000000001264593
+cricondenbar.pr.ternary.state.phase1.K.n-butane                  0.57846907745568680
+cricondenbar.pr.ternary.state.phase1.x.n-heptane                 0.30000000002328760
+cricondenbar.pr.ternary.state.phase1.K.n-heptane                 0.22374802162623234
 
-=== saturationops condensate [srk]
-  P=46.0000000000 bar  T=669.8538163462 K
+=== cricondenbar.srk.condensate
+cricondenbar.srk.condensate.P_bara                               112.35186339534600
+cricondenbar.srk.condensate.T_K                                  273.65371253601865
+cricondenbar.srk.condensate.state.T_K                            273.65371253601865
+cricondenbar.srk.condensate.state.P_bara                         112.35186339534600
+cricondenbar.srk.condensate.state.phases                         2.0000000000000000
+cricondenbar.srk.condensate.state.system_beta                    0.99999999990000000
+cricondenbar.srk.condensate.state.phase0.type                    GAS
+cricondenbar.srk.condensate.state.phase0.beta                    0.99999999990000000
+cricondenbar.srk.condensate.state.phase0.molar_volume            11.426380766920170
+cricondenbar.srk.condensate.state.phase0.x.methane               0.80000000001505780
+cricondenbar.srk.condensate.state.phase0.K.methane               1.2318642875694592
+cricondenbar.srk.condensate.state.phase0.x.ethane                0.099999999997318080
+cricondenbar.srk.condensate.state.phase0.K.ethane                0.78852422409337870
+cricondenbar.srk.condensate.state.phase0.x.propane               0.049999999996265910
+cricondenbar.srk.condensate.state.phase0.K.propane               0.57246969809450550
+cricondenbar.srk.condensate.state.phase0.x.n-butane              0.029999999995814720
+cricondenbar.srk.condensate.state.phase0.K.n-butane              0.41752019393567325
+cricondenbar.srk.condensate.state.phase0.x.n-pentane             0.019999999995543503
+cricondenbar.srk.condensate.state.phase0.K.n-pentane             0.30976560371999240
+cricondenbar.srk.condensate.state.phase1.type                    OIL
+cricondenbar.srk.condensate.state.phase1.beta                    1.0000000827403710e-10
+cricondenbar.srk.condensate.state.phase1.molar_volume            8.5607945311569000
+cricondenbar.srk.condensate.state.phase1.x.methane               0.64942218723904580
+cricondenbar.srk.condensate.state.phase1.K.methane               1.2318642875694592
+cricondenbar.srk.condensate.state.phase1.x.ethane                0.12681918569120842
+cricondenbar.srk.condensate.state.phase1.K.ethane                0.78852422409337870
+cricondenbar.srk.condensate.state.phase1.x.propane               0.087340867407814830
+cricondenbar.srk.condensate.state.phase1.K.propane               0.57246969809450550
+cricondenbar.srk.condensate.state.phase1.x.n-butane              0.071852811987425990
+cricondenbar.srk.condensate.state.phase1.K.n-butane              0.41752019393567325
+cricondenbar.srk.condensate.state.phase1.x.n-pentane             0.064564947674504920
+cricondenbar.srk.condensate.state.phase1.K.n-pentane             0.30976560371999240
+
+=== dewfirst.pr.binary_300K_1bar
+dewfirst.pr.binary_300K_1bar.P_bara                              1.0000000000000000
+dewfirst.pr.binary_300K_1bar.phase0.type                         GAS
+dewfirst.pr.binary_300K_1bar.phase0.Z                            0.98884433765163910
+dewfirst.pr.binary_300K_1bar.phase0.molar_volume                 2466.5126304612470
+dewfirst.pr.binary_300K_1bar.phase0.lnphi.methane                0.0012728438413648411
+dewfirst.pr.binary_300K_1bar.phase0.x.methane                    0.50000000000000000
+dewfirst.pr.binary_300K_1bar.phase0.lnphi.n-butane               -0.023515705215227445
+dewfirst.pr.binary_300K_1bar.phase0.x.n-butane                   0.50000000000000000
+dewfirst.pr.binary_300K_1bar.phase1.type                         OIL
+dewfirst.pr.binary_300K_1bar.phase1.Z                            0.98884433765163910
+dewfirst.pr.binary_300K_1bar.phase1.molar_volume                 2466.5126304612470
+dewfirst.pr.binary_300K_1bar.phase1.lnphi.methane                0.0012728438413648411
+dewfirst.pr.binary_300K_1bar.phase1.x.methane                    0.50000000000000000
+dewfirst.pr.binary_300K_1bar.phase1.lnphi.n-butane               -0.023515705215227445
+dewfirst.pr.binary_300K_1bar.phase1.x.n-butane                   0.50000000000000000
+dewfirst.pr.binary_300K_1bar.k.methane                           1.0000000000000000
+dewfirst.pr.binary_300K_1bar.k.n-butane                          1.0000000000000000
+
+=== dewfirst.pr.binary_300K_50bar
+dewfirst.pr.binary_300K_50bar.P_bara                             50.000000000000000
+dewfirst.pr.binary_300K_50bar.phase0.type                        GAS
+dewfirst.pr.binary_300K_50bar.phase0.Z                           0.18493161069617406
+dewfirst.pr.binary_300K_50bar.phase0.molar_volume                9.2256412093517640
+dewfirst.pr.binary_300K_50bar.phase0.lnphi.methane               0.88650157006471190
+dewfirst.pr.binary_300K_50bar.phase0.x.methane                   0.50000000000000000
+dewfirst.pr.binary_300K_50bar.phase0.lnphi.n-butane              -2.6371073442072390
+dewfirst.pr.binary_300K_50bar.phase0.x.n-butane                  0.50000000000000000
+dewfirst.pr.binary_300K_50bar.phase1.type                        OIL
+dewfirst.pr.binary_300K_50bar.phase1.Z                           0.18493161069617428
+dewfirst.pr.binary_300K_50bar.phase1.molar_volume                9.2256412093517750
+dewfirst.pr.binary_300K_50bar.phase1.lnphi.methane               0.88650157006471110
+dewfirst.pr.binary_300K_50bar.phase1.x.methane                   0.50000000000000000
+dewfirst.pr.binary_300K_50bar.phase1.lnphi.n-butane              -2.6371073442072372
+dewfirst.pr.binary_300K_50bar.phase1.x.n-butane                  0.50000000000000000
+dewfirst.pr.binary_300K_50bar.k.methane                          0.99999999999999920
+dewfirst.pr.binary_300K_50bar.k.n-butane                         1.0000000000000018
+
+=== hcdew.pr.binary_300K_1bar
+hcdew.pr.binary_300K_1bar.initial.T_K                            300.00000000000000
+hcdew.pr.binary_300K_1bar.initial.P_bara                         1.0000000000000000
+hcdew.pr.binary_300K_1bar.components                             2.0000000000000000
+hcdew.pr.binary_300K_1bar.first.supercritical                    0.0000000000000000
+hcdew.pr.binary_300K_1bar.first.P_bara                           5.4343055648659030
+hcdew.pr.binary_300K_1bar.first.T_K                              300.00000000000000
+hcdew.pr.binary_300K_1bar.first.P_bara                           5.4343055648659030
+hcdew.pr.binary_300K_1bar.first.phases                           2.0000000000000000
+hcdew.pr.binary_300K_1bar.first.system_beta                      0.99999999990000000
+hcdew.pr.binary_300K_1bar.first.phase0.type                      GAS
+hcdew.pr.binary_300K_1bar.first.phase0.beta                      0.99999999990000000
+hcdew.pr.binary_300K_1bar.first.phase0.molar_volume              430.34243352017480
+hcdew.pr.binary_300K_1bar.first.phase0.x.methane                 0.50000000000000000
+hcdew.pr.binary_300K_1bar.first.phase0.K.methane                 30.581321312893543
+hcdew.pr.binary_300K_1bar.first.phase0.x.n-butane                0.50000000000000000
+hcdew.pr.binary_300K_1bar.first.phase0.K.n-butane                0.50831080515628460
+hcdew.pr.binary_300K_1bar.first.phase1.type                      OIL
+hcdew.pr.binary_300K_1bar.first.phase1.beta                      1.0000000000000000e-10
+hcdew.pr.binary_300K_1bar.first.phase1.molar_volume              9.6396007362633490
+hcdew.pr.binary_300K_1bar.first.phase1.x.methane                 0.016349849468343263
+hcdew.pr.binary_300K_1bar.first.phase1.K.methane                 30.581321312893543
+hcdew.pr.binary_300K_1bar.first.phase1.x.n-butane                0.98365015053165670
+hcdew.pr.binary_300K_1bar.first.phase1.K.n-butane                0.50831080515628460
+hcdew.pr.binary_300K_1bar.hc.supercritical                       0.0000000000000000
+hcdew.pr.binary_300K_1bar.hc.P_bara                              5.4343055648659030
+hcdew.pr.binary_300K_1bar.hc.T_K                                 300.00000000000000
+hcdew.pr.binary_300K_1bar.hc.P_bara                              5.4343055648659030
+hcdew.pr.binary_300K_1bar.hc.phases                              2.0000000000000000
+hcdew.pr.binary_300K_1bar.hc.system_beta                         0.99999999990000000
+hcdew.pr.binary_300K_1bar.hc.phase0.type                         GAS
+hcdew.pr.binary_300K_1bar.hc.phase0.beta                         0.99999999990000000
+hcdew.pr.binary_300K_1bar.hc.phase0.molar_volume                 430.34243352017480
+hcdew.pr.binary_300K_1bar.hc.phase0.x.methane                    0.50000000000000000
+hcdew.pr.binary_300K_1bar.hc.phase0.K.methane                    30.581321312893543
+hcdew.pr.binary_300K_1bar.hc.phase0.x.n-butane                   0.50000000000000000
+hcdew.pr.binary_300K_1bar.hc.phase0.K.n-butane                   0.50831080515628460
+hcdew.pr.binary_300K_1bar.hc.phase1.type                         OIL
+hcdew.pr.binary_300K_1bar.hc.phase1.beta                         1.0000000000000000e-10
+hcdew.pr.binary_300K_1bar.hc.phase1.molar_volume                 9.6396007362633490
+hcdew.pr.binary_300K_1bar.hc.phase1.x.methane                    0.016349849468343263
+hcdew.pr.binary_300K_1bar.hc.phase1.K.methane                    30.581321312893543
+hcdew.pr.binary_300K_1bar.hc.phase1.x.n-butane                   0.98365015053165670
+hcdew.pr.binary_300K_1bar.hc.phase1.K.n-butane                   0.50831080515628460
+
+=== hcdew.pr.binary_300K_50bar
+hcdew.pr.binary_300K_50bar.initial.T_K                           300.00000000000000
+hcdew.pr.binary_300K_50bar.initial.P_bara                        50.000000000000000
+hcdew.pr.binary_300K_50bar.components                            2.0000000000000000
+hcdew.pr.binary_300K_50bar.first.supercritical                   1.0000000000000000
+hcdew.pr.binary_300K_50bar.first.P_bara                          50.599679595640520
+hcdew.pr.binary_300K_50bar.first.wilson_estimate_bara            5.1164623824024780
+hcdew.pr.binary_300K_50bar.first.T_K                             300.00000000000000
+hcdew.pr.binary_300K_50bar.first.P_bara                          50.599679595640520
+hcdew.pr.binary_300K_50bar.first.phases                          2.0000000000000000
+hcdew.pr.binary_300K_50bar.first.system_beta                     0.99999999990000000
+hcdew.pr.binary_300K_50bar.first.phase0.type                     GAS
+hcdew.pr.binary_300K_50bar.first.phase0.beta                     0.99999999990000000
+hcdew.pr.binary_300K_50bar.first.phase0.molar_volume             9.2097167944320700
+hcdew.pr.binary_300K_50bar.first.phase0.x.methane                0.50000000000000000
+hcdew.pr.binary_300K_50bar.first.phase0.K.methane                1.0000000790990606
+hcdew.pr.binary_300K_50bar.first.phase0.x.n-butane               0.50000000000000000
+hcdew.pr.binary_300K_50bar.first.phase0.K.n-butane               0.99999992090095310
+hcdew.pr.binary_300K_50bar.first.phase1.type                     OIL
+hcdew.pr.binary_300K_50bar.first.phase1.beta                     1.0000000000000000e-10
+hcdew.pr.binary_300K_50bar.first.phase1.molar_volume             9.2097164649527360
+hcdew.pr.binary_300K_50bar.first.phase1.x.methane                0.49999996045047280
+hcdew.pr.binary_300K_50bar.first.phase1.K.methane                1.0000000790990606
+hcdew.pr.binary_300K_50bar.first.phase1.x.n-butane               0.50000003954952650
+hcdew.pr.binary_300K_50bar.first.phase1.K.n-butane               0.99999992090095310
+hcdew.pr.binary_300K_50bar.hc.supercritical                      0.0000000000000000
+hcdew.pr.binary_300K_50bar.hc.P_bara                             5.4343055648302090
+hcdew.pr.binary_300K_50bar.hc.T_K                                300.00000000000000
+hcdew.pr.binary_300K_50bar.hc.P_bara                             5.4343055648302090
+hcdew.pr.binary_300K_50bar.hc.phases                             2.0000000000000000
+hcdew.pr.binary_300K_50bar.hc.system_beta                        0.99999999990000000
+hcdew.pr.binary_300K_50bar.hc.phase0.type                        GAS
+hcdew.pr.binary_300K_50bar.hc.phase0.beta                        0.99999999990000000
+hcdew.pr.binary_300K_50bar.hc.phase0.molar_volume                430.34243352319680
+hcdew.pr.binary_300K_50bar.hc.phase0.x.methane                   0.50000000000000000
+hcdew.pr.binary_300K_50bar.hc.phase0.K.methane                   30.581321314202288
+hcdew.pr.binary_300K_50bar.hc.phase0.x.n-butane                  0.50000000000000000
+hcdew.pr.binary_300K_50bar.hc.phase0.K.n-butane                  0.50831080517450530
+hcdew.pr.binary_300K_50bar.hc.phase1.type                        OIL
+hcdew.pr.binary_300K_50bar.hc.phase1.beta                        1.0000000000000000e-10
+hcdew.pr.binary_300K_50bar.hc.phase1.molar_volume                9.6396007362638230
+hcdew.pr.binary_300K_50bar.hc.phase1.x.methane                   0.016349849468231490
+hcdew.pr.binary_300K_50bar.hc.phase1.K.methane                   30.581321314202288
+hcdew.pr.binary_300K_50bar.hc.phase1.x.n-butane                  0.98365015053176850
+hcdew.pr.binary_300K_50bar.hc.phase1.K.n-butane                  0.50831080517450530
+
+=== hcdew.pr.binary_300K_100bar
+hcdew.pr.binary_300K_100bar.initial.T_K                          300.00000000000000
+hcdew.pr.binary_300K_100bar.initial.P_bara                       100.00000000000000
+hcdew.pr.binary_300K_100bar.components                           2.0000000000000000
+hcdew.pr.binary_300K_100bar.first.supercritical                  1.0000000000000000
+hcdew.pr.binary_300K_100bar.first.P_bara                         100.83688702113615
+hcdew.pr.binary_300K_100bar.first.wilson_estimate_bara           5.1164623824024770
+hcdew.pr.binary_300K_100bar.first.T_K                            300.00000000000000
+hcdew.pr.binary_300K_100bar.first.P_bara                         100.83688702113615
+hcdew.pr.binary_300K_100bar.first.phases                         2.0000000000000000
+hcdew.pr.binary_300K_100bar.first.system_beta                    0.99999999990000000
+hcdew.pr.binary_300K_100bar.first.phase0.type                    OIL
+hcdew.pr.binary_300K_100bar.first.phase0.beta                    0.99999999990000000
+hcdew.pr.binary_300K_100bar.first.phase0.molar_volume            8.3466629666045780
+hcdew.pr.binary_300K_100bar.first.phase0.x.methane               0.50000000000000000
+hcdew.pr.binary_300K_100bar.first.phase0.K.methane               1.0000000119583283
+hcdew.pr.binary_300K_100bar.first.phase0.x.n-butane              0.50000000000000000
+hcdew.pr.binary_300K_100bar.first.phase0.K.n-butane              0.99999998804167560
+hcdew.pr.binary_300K_100bar.first.phase1.type                    OIL
+hcdew.pr.binary_300K_100bar.first.phase1.beta                    1.0000000000000000e-10
+hcdew.pr.binary_300K_100bar.first.phase1.molar_volume            8.3466629569584100
+hcdew.pr.binary_300K_100bar.first.phase1.x.methane               0.49999999402083590
+hcdew.pr.binary_300K_100bar.first.phase1.K.methane               1.0000000119583283
+hcdew.pr.binary_300K_100bar.first.phase1.x.n-butane              0.50000000597916230
+hcdew.pr.binary_300K_100bar.first.phase1.K.n-butane              0.99999998804167560
+hcdew.pr.binary_300K_100bar.hc.supercritical                     0.0000000000000000
+hcdew.pr.binary_300K_100bar.hc.P_bara                            5.4343055648302090
+hcdew.pr.binary_300K_100bar.hc.T_K                               300.00000000000000
+hcdew.pr.binary_300K_100bar.hc.P_bara                            5.4343055648302090
+hcdew.pr.binary_300K_100bar.hc.phases                            2.0000000000000000
+hcdew.pr.binary_300K_100bar.hc.system_beta                       0.99999999990000000
+hcdew.pr.binary_300K_100bar.hc.phase0.type                       GAS
+hcdew.pr.binary_300K_100bar.hc.phase0.beta                       0.99999999990000000
+hcdew.pr.binary_300K_100bar.hc.phase0.molar_volume               430.34243352319680
+hcdew.pr.binary_300K_100bar.hc.phase0.x.methane                  0.50000000000000000
+hcdew.pr.binary_300K_100bar.hc.phase0.K.methane                  30.581321314202288
+hcdew.pr.binary_300K_100bar.hc.phase0.x.n-butane                 0.50000000000000000
+hcdew.pr.binary_300K_100bar.hc.phase0.K.n-butane                 0.50831080517450530
+hcdew.pr.binary_300K_100bar.hc.phase1.type                       OIL
+hcdew.pr.binary_300K_100bar.hc.phase1.beta                       1.0000000000000000e-10
+hcdew.pr.binary_300K_100bar.hc.phase1.molar_volume               9.6396007362638230
+hcdew.pr.binary_300K_100bar.hc.phase1.x.methane                  0.016349849468231490
+hcdew.pr.binary_300K_100bar.hc.phase1.K.methane                  30.581321314202288
+hcdew.pr.binary_300K_100bar.hc.phase1.x.n-butane                 0.98365015053176850
+hcdew.pr.binary_300K_100bar.hc.phase1.K.n-butane                 0.50831080517450530
+
+=== hcdew.pr.binary_300K_200bar
+hcdew.pr.binary_300K_200bar.initial.T_K                          300.00000000000000
+hcdew.pr.binary_300K_200bar.initial.P_bara                       200.00000000000000
+hcdew.pr.binary_300K_200bar.components                           2.0000000000000000
+hcdew.pr.binary_300K_200bar.first.supercritical                  1.0000000000000000
+hcdew.pr.binary_300K_200bar.first.P_bara                         201.11878054099510
+hcdew.pr.binary_300K_200bar.first.wilson_estimate_bara           5.1164623824024770
+hcdew.pr.binary_300K_200bar.first.T_K                            300.00000000000000
+hcdew.pr.binary_300K_200bar.first.P_bara                         201.11878054099510
+hcdew.pr.binary_300K_200bar.first.phases                         2.0000000000000000
+hcdew.pr.binary_300K_200bar.first.system_beta                    0.99999999990000000
+hcdew.pr.binary_300K_200bar.first.phase0.type                    OIL
+hcdew.pr.binary_300K_200bar.first.phase0.beta                    0.99999999990000000
+hcdew.pr.binary_300K_200bar.first.phase0.molar_volume            7.5742926990194410
+hcdew.pr.binary_300K_200bar.first.phase0.x.methane               0.50000000000000000
+hcdew.pr.binary_300K_200bar.first.phase0.K.methane               1.0000000048867460
+hcdew.pr.binary_300K_200bar.first.phase0.x.n-butane              0.50000000000000000
+hcdew.pr.binary_300K_200bar.first.phase0.K.n-butane              0.99999999511325080
+hcdew.pr.binary_300K_200bar.first.phase1.type                    OIL
+hcdew.pr.binary_300K_200bar.first.phase1.beta                    1.0000000000000000e-10
+hcdew.pr.binary_300K_200bar.first.phase1.molar_volume            7.5742927030242660
+hcdew.pr.binary_300K_200bar.first.phase1.x.methane               0.49999999755662705
+hcdew.pr.binary_300K_200bar.first.phase1.K.methane               1.0000000048867460
+hcdew.pr.binary_300K_200bar.first.phase1.x.n-butane              0.50000000244337460
+hcdew.pr.binary_300K_200bar.first.phase1.K.n-butane              0.99999999511325080
+hcdew.pr.binary_300K_200bar.hc.supercritical                     0.0000000000000000
+hcdew.pr.binary_300K_200bar.hc.P_bara                            5.4343055648302090
+hcdew.pr.binary_300K_200bar.hc.T_K                               300.00000000000000
+hcdew.pr.binary_300K_200bar.hc.P_bara                            5.4343055648302090
+hcdew.pr.binary_300K_200bar.hc.phases                            2.0000000000000000
+hcdew.pr.binary_300K_200bar.hc.system_beta                       0.99999999990000000
+hcdew.pr.binary_300K_200bar.hc.phase0.type                       GAS
+hcdew.pr.binary_300K_200bar.hc.phase0.beta                       0.99999999990000000
+hcdew.pr.binary_300K_200bar.hc.phase0.molar_volume               430.34243352319680
+hcdew.pr.binary_300K_200bar.hc.phase0.x.methane                  0.50000000000000000
+hcdew.pr.binary_300K_200bar.hc.phase0.K.methane                  30.581321314202288
+hcdew.pr.binary_300K_200bar.hc.phase0.x.n-butane                 0.50000000000000000
+hcdew.pr.binary_300K_200bar.hc.phase0.K.n-butane                 0.50831080517450530
+hcdew.pr.binary_300K_200bar.hc.phase1.type                       OIL
+hcdew.pr.binary_300K_200bar.hc.phase1.beta                       1.0000000000000000e-10
+hcdew.pr.binary_300K_200bar.hc.phase1.molar_volume               9.6396007362638230
+hcdew.pr.binary_300K_200bar.hc.phase1.x.methane                  0.016349849468231490
+hcdew.pr.binary_300K_200bar.hc.phase1.K.methane                  30.581321314202288
+hcdew.pr.binary_300K_200bar.hc.phase1.x.n-butane                 0.98365015053176850
+hcdew.pr.binary_300K_200bar.hc.phase1.K.n-butane                 0.50831080517450530
+
+=== hcdew.pr.binary_400K_1bar
+hcdew.pr.binary_400K_1bar.initial.T_K                            400.00000000000000
+hcdew.pr.binary_400K_1bar.initial.P_bara                         1.0000000000000000
+hcdew.pr.binary_400K_1bar.components                             2.0000000000000000
+hcdew.pr.binary_400K_1bar.first.supercritical                    1.0000000000000000
+hcdew.pr.binary_400K_1bar.first.P_bara                           1.0001457251736168
+hcdew.pr.binary_400K_1bar.first.wilson_estimate_bara             49.068650686322070
+hcdew.pr.binary_400K_1bar.first.T_K                              400.00000000000000
+hcdew.pr.binary_400K_1bar.first.P_bara                           1.0001457251736168
+hcdew.pr.binary_400K_1bar.first.phases                           2.0000000000000000
+hcdew.pr.binary_400K_1bar.first.system_beta                      0.99999999990000000
+hcdew.pr.binary_400K_1bar.first.phase0.type                      GAS
+hcdew.pr.binary_400K_1bar.first.phase0.beta                      0.99999999990000000
+hcdew.pr.binary_400K_1bar.first.phase0.molar_volume              3309.5658932854930
+hcdew.pr.binary_400K_1bar.first.phase0.x.methane                 0.50000000000000000
+hcdew.pr.binary_400K_1bar.first.phase0.K.methane                 1.0000000000003606
+hcdew.pr.binary_400K_1bar.first.phase0.x.n-butane                0.50000000000000000
+hcdew.pr.binary_400K_1bar.first.phase0.K.n-butane                0.99999999999963930
+hcdew.pr.binary_400K_1bar.first.phase1.type                      OIL
+hcdew.pr.binary_400K_1bar.first.phase1.beta                      1.0000000000000000e-10
+hcdew.pr.binary_400K_1bar.first.phase1.molar_volume              3309.5658932854876
+hcdew.pr.binary_400K_1bar.first.phase1.x.methane                 0.49999999999981970
+hcdew.pr.binary_400K_1bar.first.phase1.K.methane                 1.0000000000003606
+hcdew.pr.binary_400K_1bar.first.phase1.x.n-butane                0.50000000000018040
+hcdew.pr.binary_400K_1bar.first.phase1.K.n-butane                0.99999999999963930
+hcdew.pr.binary_400K_1bar.hc.supercritical                       1.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.P_bara                              1.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.T_K                                 400.00000000000000
+hcdew.pr.binary_400K_1bar.hc.P_bara                              1.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.phases                              2.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.system_beta                         1.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase0.type                         GAS
+hcdew.pr.binary_400K_1bar.hc.phase0.beta                         1.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase0.molar_volume                 3310.0504739888430
+hcdew.pr.binary_400K_1bar.hc.phase0.x.methane                    0.50000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase0.K.methane                    791.61864241805510
+hcdew.pr.binary_400K_1bar.hc.phase0.x.n-butane                   0.50000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase0.K.n-butane                   25.319028024007665
+hcdew.pr.binary_400K_1bar.hc.phase1.type                         OIL
+hcdew.pr.binary_400K_1bar.hc.phase1.beta                         1.0000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase1.molar_volume                 3310.0504739888430
+hcdew.pr.binary_400K_1bar.hc.phase1.x.methane                    0.50000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase1.K.methane                    791.61864241805510
+hcdew.pr.binary_400K_1bar.hc.phase1.x.n-butane                   0.50000000000000000
+hcdew.pr.binary_400K_1bar.hc.phase1.K.n-butane                   25.319028024007665
+
+=== hcdew.pr.propane_300K_1bar
+hcdew.pr.propane_300K_1bar.initial.T_K                           300.00000000000000
+hcdew.pr.propane_300K_1bar.initial.P_bara                        1.0000000000000000
+hcdew.pr.propane_300K_1bar.components                            1.0000000000000000
+hcdew.pr.propane_300K_1bar.first.supercritical                   0.0000000000000000
+hcdew.pr.propane_300K_1bar.first.P_bara                          9.9790558510962100
+hcdew.pr.propane_300K_1bar.first.T_K                             300.00000000000000
+hcdew.pr.propane_300K_1bar.first.P_bara                          9.9790558510962100
+hcdew.pr.propane_300K_1bar.first.phases                          2.0000000000000000
+hcdew.pr.propane_300K_1bar.first.system_beta                     0.99999999990000000
+hcdew.pr.propane_300K_1bar.first.phase0.type                     GAS
+hcdew.pr.propane_300K_1bar.first.phase0.beta                     0.99999999990000000
+hcdew.pr.propane_300K_1bar.first.phase0.molar_volume             203.73173623446000
+hcdew.pr.propane_300K_1bar.first.phase0.x.propane                1.0000000000000004
+hcdew.pr.propane_300K_1bar.first.phase0.K.propane                1.0000000000000004
+hcdew.pr.propane_300K_1bar.first.phase1.type                     OIL
+hcdew.pr.propane_300K_1bar.first.phase1.beta                     1.0000000000000000e-10
+hcdew.pr.propane_300K_1bar.first.phase1.molar_volume             8.6769484057025020
+hcdew.pr.propane_300K_1bar.first.phase1.x.propane                1.0000000000000000
+hcdew.pr.propane_300K_1bar.first.phase1.K.propane                1.0000000000000004
+hcdew.pr.propane_300K_1bar.hc.supercritical                      0.0000000000000000
+hcdew.pr.propane_300K_1bar.hc.P_bara                             9.9790558510962100
+hcdew.pr.propane_300K_1bar.hc.T_K                                300.00000000000000
+hcdew.pr.propane_300K_1bar.hc.P_bara                             9.9790558510962100
+hcdew.pr.propane_300K_1bar.hc.phases                             2.0000000000000000
+hcdew.pr.propane_300K_1bar.hc.system_beta                        0.99999999990000000
+hcdew.pr.propane_300K_1bar.hc.phase0.type                        GAS
+hcdew.pr.propane_300K_1bar.hc.phase0.beta                        0.99999999990000000
+hcdew.pr.propane_300K_1bar.hc.phase0.molar_volume                203.73173623446000
+hcdew.pr.propane_300K_1bar.hc.phase0.x.propane                   1.0000000000000004
+hcdew.pr.propane_300K_1bar.hc.phase0.K.propane                   1.0000000000000004
+hcdew.pr.propane_300K_1bar.hc.phase1.type                        OIL
+hcdew.pr.propane_300K_1bar.hc.phase1.beta                        1.0000000000000000e-10
+hcdew.pr.propane_300K_1bar.hc.phase1.molar_volume                8.6769484057025020
+hcdew.pr.propane_300K_1bar.hc.phase1.x.propane                   1.0000000000000000
+hcdew.pr.propane_300K_1bar.hc.phase1.K.propane                   1.0000000000000004
+
+=== hcdew.pr.propane_380K_1bar
+hcdew.pr.propane_380K_1bar.initial.T_K                           380.00000000000000
+hcdew.pr.propane_380K_1bar.initial.P_bara                        1.0000000000000000
+hcdew.pr.propane_380K_1bar.components                            1.0000000000000000
+hcdew.pr.propane_380K_1bar.first.error                           IllegalStateException
+hcdew.pr.propane_380K_1bar.first.message                         System is supercritical
+hcdew.pr.propane_380K_1bar.first.P_bara_left                     1.0000000000000000
+hcdew.pr.propane_380K_1bar.first.T_K_left                        380.00000000000000
+hcdew.pr.propane_380K_1bar.hc.error                              IllegalStateException
+hcdew.pr.propane_380K_1bar.hc.message                            No pure-component saturation pressure exists at or above the critical temperature
+hcdew.pr.propane_380K_1bar.hc.P_bara_left                        1.0000000000000000
+hcdew.pr.propane_380K_1bar.hc.T_K_left                           380.00000000000000
+
+=== criconden.pr.filtered
+criconden.pr.filtered.seed.T_K                                   344.99062014512316
+criconden.pr.filtered.seed.P_bara                                109.83464395009362
+criconden.pr.filtered.seed.x_len                                 3.0000000000000000
+criconden.pr.filtered.seed.y_len                                 3.0000000000000000
+criconden.pr.filtered.seed.x                                     [0.49999999997797906, 0.5000000000220209, 0.0]
+criconden.pr.filtered.seed.y                                     [0.7202096144717989, 0.2797903855282011, 0.0]
+criconden.pr.filtered.refined.T_K                                340.73662709972746
+criconden.pr.filtered.refined.P_bara                             109.96130859608874
+criconden.pr.filtered.refined.x                                  [0.49999999997577926, 0.5000000000242207, 0.0]
+criconden.pr.filtered.refined.y                                  [0.7422071392972129, 0.2577928607027871, 0.0]
+criconden.pr.filtered.refined.state.T_K                          340.73662709972746
+criconden.pr.filtered.refined.state.P_bara                       109.96130859608874
+criconden.pr.filtered.refined.state.phases                       2.0000000000000000
+criconden.pr.filtered.refined.state.system_beta                  1.0000000827403710e-10
+criconden.pr.filtered.refined.state.phase0.type                  GAS
+criconden.pr.filtered.refined.state.phase0.beta                  1.0000000827403710e-10
+criconden.pr.filtered.refined.state.phase0.molar_volume          16.766075411541080
+criconden.pr.filtered.refined.state.phase0.x.methane             0.74220713929721290
+criconden.pr.filtered.refined.state.phase0.K.methane             1.4844142786671222
+criconden.pr.filtered.refined.state.phase0.x.n-butane            0.25779286070278710
+criconden.pr.filtered.refined.state.phase0.K.n-butane            0.51558572138087270
+criconden.pr.filtered.refined.state.phase0.x.n-heptane           0.0000000000000000
+criconden.pr.filtered.refined.state.phase0.K.n-heptane           0.21980564104912312
+criconden.pr.filtered.refined.state.phase1.type                  OIL
+criconden.pr.filtered.refined.state.phase1.beta                  0.99999999990000000
+criconden.pr.filtered.refined.state.phase1.molar_volume          10.568081168660942
+criconden.pr.filtered.refined.state.phase1.x.methane             0.49999999997577926
+criconden.pr.filtered.refined.state.phase1.K.methane             1.4844142786671222
+criconden.pr.filtered.refined.state.phase1.x.n-butane            0.50000000002422070
+criconden.pr.filtered.refined.state.phase1.K.n-butane            0.51558572138087270
+criconden.pr.filtered.refined.state.phase1.x.n-heptane           0.0000000000000000
+criconden.pr.filtered.refined.state.phase1.K.n-heptane           0.21980564104912312

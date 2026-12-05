@@ -121,6 +121,8 @@ from azoth.core.result import (
     CostEstimationResultRow,
     CoutinhoWaxFugacityResult,
     CpaWaterCaloricAlphaResult,
+    CricondenbarRefinementResult,
+    CricondenthermRefinementResult,
     CriticalPointResult,
     CspPhaseResult,
     CubicComponentConstantsResult,
@@ -241,6 +243,7 @@ from azoth.core.result import (
     HazopPopulationRow,
     HazopTemplateDeviation,
     HazopTemplateResult,
+    HcDewPressureResult,
     HeaterInstrument,
     HeaterMechanicalType,
     HeaterResult,
@@ -799,6 +802,8 @@ __all__ = [
     "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
     "crane_k_factors",
+    "cricondenbar_refinement",
+    "cricondentherm_refinement",
     "critical_point",
     "csp_phase",
     "cubic_component_constants",
@@ -886,6 +891,7 @@ __all__ = [
     "hazardous_area",
     "hazop_consequence_population",
     "hazop_template",
+    "hc_dew_pressure",
     "heat_exchanger",
     "heat_of_vaporization",
     "heater",
@@ -2789,6 +2795,68 @@ def cpa_water_caloric_alpha(temperature: float, critical_temperature: float) -> 
     )
 
 
+def cricondenbar_refinement(mixture: Mixture, T: Q, P: Q, z: list[float], x: list[float], y: list[float], beta: float) -> CricondenbarRefinementResult:
+    """``eos.cricondenbar_refinement``, computed in Rust."""
+    spec = _models_gen.model("eos.cricondenbar_refinement")
+    result = _core.cricondenbar_refinement(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        list(x),
+        list(y),
+        beta,
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return CricondenbarRefinementResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        liquid_composition=tuple(result.liquid_composition),
+        vapour_composition=tuple(result.vapour_composition),
+        k=tuple(result.k),
+        vapour_fraction=result.vapour_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def cricondentherm_refinement(mixture: Mixture, T: Q, P: Q, z: list[float], x: list[float], y: list[float], beta: float) -> CricondenthermRefinementResult:
+    """``eos.cricondentherm_refinement``, computed in Rust."""
+    spec = _models_gen.model("eos.cricondentherm_refinement")
+    result = _core.cricondentherm_refinement(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        list(x),
+        list(y),
+        beta,
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return CricondenthermRefinementResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        liquid_composition=tuple(result.liquid_composition),
+        vapour_composition=tuple(result.vapour_composition),
+        k=tuple(result.k),
+        vapour_fraction=result.vapour_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def critical_point(mixture: Mixture, z: list[float]) -> CriticalPointResult:
     """``eos.critical_point``, computed in Rust."""
     result = _core.critical_point(
@@ -3787,6 +3855,33 @@ def hayduk_minhas_diffusivity(form: str, VA: Q, T: Q, eta: Q) -> HaydukMinhasDif
     )
     return HaydukMinhasDiffusivityResult(
         d=from_si(result.d.magnitude_si, result.d.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def hc_dew_pressure(mixture: Mixture, T: Q, z: list[float], initial_pressure: Q) -> HcDewPressureResult:
+    """``eos.hc_dew_pressure``, computed in Rust."""
+    spec = _models_gen.model("eos.hc_dew_pressure")
+    result = _core.hc_dew_pressure(
+        [c.Tc.to_base_units().magnitude for c in mixture.components],
+        [c.Pc.to_base_units().magnitude for c in mixture.components],
+        [c.omega for c in mixture.components],
+        [c.component_class for c in mixture.components],
+        mixture.flattened_kij(),
+        _association_spec(mixture),
+        input_to_si(spec, "T", T),
+        list(z),
+        input_to_si(spec, "initial_pressure", initial_pressure),
+        mixture.cubic.name,
+        mixture.alpha,
+        [list(c.alpha_params) for c in mixture.components],
+    )
+    return HcDewPressureResult(
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        liquid_composition=tuple(result.liquid_composition),
+        vapour_composition=tuple(result.vapour_composition),
+        k=tuple(result.k),
+        supercritical=result.supercritical,
         warnings=_warnings(result.warnings),
     )
 

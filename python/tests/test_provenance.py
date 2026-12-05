@@ -212,7 +212,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # states, and the seawater PH state; 463-466: the phase-envelope breadth - the
     # derivative bubble pressure and temperature, the derivative dew temperature, and the
     # beta-grid envelope; 467: the electrolyte phase boundary on pressure.
-    assert len(registered) == 505
+    # 506-508: the cricondenbar refinement, the cricondentherm refinement and the
+    # HC dew pressure.
+    assert len(registered) == 508
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

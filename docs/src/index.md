@@ -253,6 +253,8 @@ Five sections, and the difference between them is the point:
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state
 - [`eos.component_solubility_in_co2_ppm`](./eos/component_solubility_in_co2_ppm.md) — Water or acid solubility in a CO2 carrier
 - [`eos.coutinho_wax_fugacity`](./eos/coutinho_wax_fugacity.md) — The Coutinho predictive-UNIQUAC wax fugacity coefficients
+- [`eos.cricondenbar_refinement`](./eos/cricondenbar_refinement.md) — Cricondenbar refinement
+- [`eos.cricondentherm_refinement`](./eos/cricondentherm_refinement.md) — Cricondentherm refinement
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point
 - [`eos.csp_phase`](./eos/csp_phase.md) — CSP-SRK phase state against a methane BWRS reference
 - [`eos.de_boer_asphaltene_screening`](./eos/de_boer_asphaltene_screening.md) — The De Boer plot's screening of a crude
@@ -287,6 +289,7 @@ Five sections, and the difference between them is the point:
 - [`eos.gerg2008_phase`](./eos/gerg2008_phase.md) — GERG-2008 phase state
 - [`eos.gt_surface_tension`](./eos/gt_surface_tension.md) — Surface tension from the full gradient theory
 - [`eos.gt_surface_tension_simple`](./eos/gt_surface_tension_simple.md) — Surface tension from the simplified gradient theory
+- [`eos.hc_dew_pressure`](./eos/hc_dew_pressure.md) — HC dew-point pressure
 - [`eos.helium_phase`](./eos/helium_phase.md) — Helium reference phase state
 - [`eos.high_pressure_diffusivity`](./eos/high_pressure_diffusivity.md) — Liquid diffusivity with the Riazi-Whitson pressure correction
 - [`eos.hybrid_eos_ge_flash`](./eos/hybrid_eos_ge_flash.md) — Isothermal flash of a fixed gas-oil-brine topology

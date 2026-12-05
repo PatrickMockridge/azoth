@@ -1996,6 +1996,62 @@ class CpaWaterCaloricAlphaResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class CricondenbarRefinementResult(_HasWarnings):
+    """Result of ``eos.cricondenbar_refinement``."""
+
+    CALC_ID: ClassVar[str] = "eos.cricondenbar_refinement"
+
+    #: the refined temperature at the pressure maximum
+    temperature: Q
+
+    #: the refined pressure maximum
+    pressure: Q
+
+    #: the oil composition at the refined state
+    liquid_composition: tuple[float, ...]
+
+    #: the gas composition at the refined state
+    vapour_composition: tuple[float, ...]
+
+    #: the K-values at the refined state
+    k: tuple[float, ...]
+
+    #: the vapour fraction the class settled on after its end-of-range flip
+    vapour_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CricondenthermRefinementResult(_HasWarnings):
+    """Result of ``eos.cricondentherm_refinement``."""
+
+    CALC_ID: ClassVar[str] = "eos.cricondentherm_refinement"
+
+    #: the refined temperature maximum
+    temperature: Q
+
+    #: the pressure at the temperature maximum
+    pressure: Q
+
+    #: the oil composition at the refined state
+    liquid_composition: tuple[float, ...]
+
+    #: the gas composition at the refined state
+    vapour_composition: tuple[float, ...]
+
+    #: the K-values at the refined state
+    k: tuple[float, ...]
+
+    #: the vapour fraction the class settled on after its end-of-range flip
+    vapour_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class CriticalPointResult(_HasWarnings):
     """Result of ``eos.critical_point``."""
 
@@ -3170,6 +3226,31 @@ class HaydukMinhasDiffusivityResult(_HasWarnings):
 
     #: The binary diffusion coefficient at infinite dilution, the published equation's D.
     d: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HcDewPressureResult(_HasWarnings):
+    """Result of ``eos.hc_dew_pressure``."""
+
+    CALC_ID: ClassVar[str] = "eos.hc_dew_pressure"
+
+    #: the dew-point pressure, or the restored initial pressure when `supercritical`
+    pressure: Q
+
+    #: the oil composition at the returned state; the feed's when `supercritical`
+    liquid_composition: tuple[float, ...]
+
+    #: the gas composition at the returned state; the feed's when `supercritical`
+    vapour_composition: tuple[float, ...]
+
+    #: K-values at the returned state; the failed run's when `supercritical`
+    k: tuple[float, ...]
+
+    #: the class's own `setSuperCritical` flag; when true the returned state is not a dew point
+    supercritical: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]

@@ -97,6 +97,7 @@ def _point(
     last: tuple[int, float],
     *,
     want_jacobian: bool,
+    form: str = "exact",
 ) -> tuple[list[float], list[list[float]] | None]:
     """The residuals, and on request their analytic Jacobian.
 
@@ -137,16 +138,6 @@ def _point(
         return f, None
 
     factor = [beta * k[i] / (1.0 - beta + beta * k[i]) for i in range(n)]
-    dx = [
-        [x[i] * factor[m] * (x[m] - (1.0 if i == m else 0.0)) for m in range(n)] for i in range(n)
-    ]
-    dy = [
-        [
-            y[i] * ((1.0 - factor[i]) * (1.0 if i == m else 0.0) - y[m] * (1.0 - factor[m]))
-            for m in range(n)
-        ]
-        for i in range(n)
-    ]
 
     liquid_derivatives = phase_derivatives(
         reduced, mixture.effective_kij(reduced.t_kelvin), x, liquid.z, temperature=t, pressure=p
@@ -157,15 +148,47 @@ def _point(
 
     m_dim = n + 2
     jac = [[0.0] * m_dim for _ in range(m_dim)]
-    for i in range(n):
+    if form == "upstream_raw":
+        # ``SysNewtonRhapsonPhaseEnvelope.setJac``: the raw dX/dlnK only. The extremum
+        # corrector builds its tangent from this matrix, so it must not carry the
+        # normalisation cross-terms the exact form above adds.
+        raw_dx = [-x_raw[i] * factor[i] for i in range(n)]
+        raw_dy = [y_raw[i] * (1.0 - factor[i]) for i in range(n)]
+        for i in range(n):
+            for j in range(n):
+                jac[i][j] = (
+                    (1.0 if i == j else 0.0)
+                    + vapour_derivatives.d_ln_phi_dn[i][j] * raw_dy[j]
+                    - liquid_derivatives.d_ln_phi_dn[i][j] * raw_dx[j]
+                )
+            jac[i][n] = t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i])
+            jac[i][n + 1] = p * (
+                vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i]
+            )
+            jac[n][i] = raw_dy[i] - raw_dx[i]
+    else:
+        dx = [
+            [x[i] * factor[m] * (x[m] - (1.0 if i == m else 0.0)) for m in range(n)]
+            for i in range(n)
+        ]
+        dy = [
+            [
+                y[i] * ((1.0 - factor[i]) * (1.0 if i == m else 0.0) - y[m] * (1.0 - factor[m]))
+                for m in range(n)
+            ]
+            for i in range(n)
+        ]
+        for i in range(n):
+            for j in range(n):
+                d_vapour = sum(vapour_derivatives.d_ln_phi_dn[i][mm] * dy[mm][j] for mm in range(n))
+                d_liquid = sum(liquid_derivatives.d_ln_phi_dn[i][mm] * dx[mm][j] for mm in range(n))
+                jac[i][j] = (1.0 if i == j else 0.0) + d_vapour - d_liquid
+            jac[i][n] = t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i])
+            jac[i][n + 1] = p * (
+                vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i]
+            )
         for j in range(n):
-            d_vapour = sum(vapour_derivatives.d_ln_phi_dn[i][mm] * dy[mm][j] for mm in range(n))
-            d_liquid = sum(liquid_derivatives.d_ln_phi_dn[i][mm] * dx[mm][j] for mm in range(n))
-            jac[i][j] = (1.0 if i == j else 0.0) + d_vapour - d_liquid
-        jac[i][n] = t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i])
-        jac[i][n + 1] = p * (vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i])
-    for j in range(n):
-        jac[n][j] = y_raw[j] * (1.0 - factor[j]) + x_raw[j] * factor[j]
+            jac[n][j] = y_raw[j] * (1.0 - factor[j]) + x_raw[j] * factor[j]
     jac[n + 1][last[0]] = 1.0
     return f, jac
 

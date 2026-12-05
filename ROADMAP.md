@@ -205,9 +205,13 @@ process model needs.
   `PTPhaseEnvelopeMichelsen`), `HPTphaseEnvelope` is a fixed 10x10 TPflash grid with a
   Swing progress bar, and `CricondenBarTemp`/`CricondenBarTemp1`/`PloadingCurve` have no
   construction site. The direct criconden refinements and `HCdewPointPressureFlash` are
-  open ports: at the pin they leave their seed and answer the bracket.
-  `validation/neqsim/captures/criconden_probe.tsv` and `phase_envelope_breadth.tsv` are
-  the evidence.
+  ported. At `588eeac` NeqSim #5474 replaced the refinement's revert path with
+  `EnvelopeExtremum`, the bordered corrector `eos.cricondenbar_refinement` and
+  `eos.cricondentherm_refinement` port; the `HCdewPointPressureFlash` wrapper, its damped
+  fixed point and Wilson retry, is `eos.hc_dew_pressure`. `saturationops.CricondenbarFlash`
+  is the trace plus the cricondenbar refinement, not an id.
+  `validation/neqsim/Criconden.java` and its `captures/criconden_probe.tsv` are the
+  evidence; the probe also prints the seed-tie state and the dew flash's first iteration.
 - **Electrolyte phase boundary.** `ElectrolytePhaseBoundaryFlash` is
   `eos.electrolyte_phase_boundary_pressure`: a caller's pressure bracket bisected on
   `SystemPitzer`'s hybrid TPflash, with the target-present endpoint retained and the class's

@@ -482,24 +482,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier1.phase_envelopes_criconden.port"
-tier = 1
-title = "Criconden refinements and HC dew pressure"
-state = "port"
-loc = 521
-deps = 12
-capture = "validation/neqsim/PhaseEnvelopeBreadthProbe.java"
-new_solver = true
-size = "M"
-classes = [
-    "CricondenBarFlash",
-    "CricondenThermFlash",
-    "CricondenbarFlash",
-    "HCdewPointPressureFlash",
-    "EnvelopeExtremum",
-]
-
-[[package]]
 id = "tier1.reactive_curves.internal"
 tier = 1
 title = "Reactive loading curves (GUI demo)"
