@@ -177,3 +177,17 @@ cd validation/neqsim
 
 The captures are committed and CI reads them, so a new one is a capture file plus the
 numbers in the case beside it, never a live JVM in the build.
+
+## Releasing a version
+
+A version bump is one task from the manifests to the published artifact, and the
+follow-through is in `CLAUDE.md`'s "Version bumps". In short: update every copy
+`python tools/check_versions.py` enumerates, run `uv lock` and
+`python tools/gen_ui_fixtures.py`, pass both checks, merge, tag `v<version>`, push the
+tag, and watch `release.yml` through the full gate, the wheels, PyPI and the GitHub
+release. The task is done when `https://pypi.org/pypi/azoth-engine/json` and the GitHub
+release both name the version; a tree that names it, or a scoped PR that is green, is
+not the release. A PyPI version uploads once, so check the wheel metadata before tagging.
+The version is one plain string: the locks compare byte-for-byte, Cargo and npm reject
+`0.2.0b0`, and uv canonicalises `0.2.0-beta.0`, so a beta is the PyPI classifier, not a
+suffix.
