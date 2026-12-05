@@ -26,11 +26,6 @@ members = [
     "EnvelopeExtremum.refine",
     "EnvelopeExtremum.solve",
     "EnvelopeExtremum.slopeAt",
-    "SysNewtonRhapsonPhaseEnvelope.setu",
-    "SysNewtonRhapsonPhaseEnvelope.init",
-    "SysNewtonRhapsonPhaseEnvelope.useAsSpecEq",
-    "SysNewtonRhapsonPhaseEnvelope.setfvec",
-    "SysNewtonRhapsonPhaseEnvelope.setJac",
 ]
 commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 

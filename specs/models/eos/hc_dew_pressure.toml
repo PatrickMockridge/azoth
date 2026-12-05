@@ -22,10 +22,6 @@ edition = "The pinned class's `run()`: the damped fixed-point loop, the Wilson r
 class = "HCdewPointPressureFlash"
 members = [
     "HCdewPointPressureFlash.run",
-    "DewPointPressureFlash.run",
-    "BubblePointPressureFlash.run",
-    "WilsonSaturationEstimate.dewPressure",
-    "WilsonSaturationEstimate.phaseSum",
 ]
 commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 

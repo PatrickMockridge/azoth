@@ -865,7 +865,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cricondenbar_refinement': {
         "calc_id": 'eos.cricondenbar_refinement',
         "name": 'Cricondenbar refinement',
-        "spec": {'path': 'specs/models/eos/cricondenbar_refinement.toml', 'sha256': 'd5b4ededbce55945ddfceb57ba3c9a976a15b2fab663fc5bdf20b21784bcd485'},
+        "spec": {'path': 'specs/models/eos/cricondenbar_refinement.toml', 'sha256': 'b89b385516e3e21889068758b22af3fc555a8612d9a5cacff2ad624d80908d43'},
         "code": [{'path': 'python/src/azoth/eos/reference/cricondenbar_refinement.py', 'sha256': '8855f03c31005dfd628700457226e2b65ee478be8958b3cfa13e10643df7c2ca'}, {'path': 'crates/azoth-eos/src/cricondenbar_refinement.rs', 'sha256': '3397fed917b3f67787bc10cc60c801454c0650a5c914a11cec3f0c6bfdc29d41'}],
         "source": "NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations",
         "verification": 'partially_verified',
@@ -876,7 +876,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cricondentherm_refinement': {
         "calc_id": 'eos.cricondentherm_refinement',
         "name": 'Cricondentherm refinement',
-        "spec": {'path': 'specs/models/eos/cricondentherm_refinement.toml', 'sha256': '2a7ef4ef90c2ad3e782e6f89d889d39217b75e37e2a7b4f23da0a20f6f5260f5'},
+        "spec": {'path': 'specs/models/eos/cricondentherm_refinement.toml', 'sha256': 'f68ebab065be2039f6b0e9d30c444495ab0436ad2510bd2208e8db6859f3303f'},
         "code": [{'path': 'python/src/azoth/eos/reference/cricondentherm_refinement.py', 'sha256': '9c35a843cae41cd71dfb8f3fd5de6362916340e50338236edfad742bde95bae0'}, {'path': 'crates/azoth-eos/src/cricondentherm_refinement.rs', 'sha256': '2058d05c18b317b22da9127f023f9e15c63fae715197a10eded986ed8c8839ea'}],
         "source": "NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations",
         "verification": 'partially_verified',
@@ -1360,7 +1360,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hc_dew_pressure': {
         "calc_id": 'eos.hc_dew_pressure',
         "name": 'HC dew-point pressure',
-        "spec": {'path': 'specs/models/eos/hc_dew_pressure.toml', 'sha256': '9a2a863b43ee47d22134021d98abf87955104514370bbeb615adb8d317e82461'},
+        "spec": {'path': 'specs/models/eos/hc_dew_pressure.toml', 'sha256': '3359309142f4b94903d8bc458836f5c278931afdd153ed5212ddc844b259771e'},
         "code": [{'path': 'python/src/azoth/eos/reference/hc_dew_pressure.py', 'sha256': 'a653e003542b974873cb0c3f99909a9ac46b6d867525ff14642f742b137495df'}, {'path': 'crates/azoth-eos/src/hc_dew_pressure.rs', 'sha256': '1f4611023a7bcb63a4355a03f8ddd0a1c49d6aa269a0f8b3a0e12e23c9ff2041'}],
         "source": 'NeqSim `HCdewPointPressureFlash` over `DewPointPressureFlash`',
         "verification": 'partially_verified',
