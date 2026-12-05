@@ -2567,6 +2567,7 @@
     {
       "assumptions": [
         "**the liquid branch fires only for `PhaseType.LIQUID`**: an OIL or AQUEOUS phase takes the gas fallback `1.8e-5/P` with P in bara, and the capture records both branches.\n",
+        "`rho_nl` is the component's normal liquid density, which the databank stores in g/cm3; the input is kg/m3 and the kernel converts, so `M*1e6/rho` is its cm3/mol molar volume.\n",
         "the viscosity is the phase's own, an explicit input, because the class reads `phase.getViscosity()`.\n",
         "the correlation is not symmetric: exchanging the pair exchanges the two molar-volume exponents, and the capture records the two directions.\n"
       ],
@@ -2708,7 +2709,7 @@
       "provenance": {
         "python_sha256": "d4cb2b0e9b6268ade4117898d6a7beeb37413588f177434ca6038f071896f6ff",
         "rust_sha256": "5ccd29e2742cc563df4c74fc5791b9a4d6bfc0a9847d958ec916bb1393674716",
-        "spec_sha256": "6b63171fec6562f15f6f9b38d13495dcc261d8f970a08351e093b412198d6f6f",
+        "spec_sha256": "53e5e9e13c9f9ba913579a5ea2254325343ccb20185bbb26dac02ad25f4c45be",
         "tests_active": 3,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -5739,6 +5740,7 @@
     {
       "assumptions": [
         "**pure helium only**, as the class's own guard: a component that is not `helium` is refused rather than evaluated.\n",
+        "**the pressure is the source's bara**, and `P_crit = 0.22832` is labelled MPa but compared against that bara value; the unit mismatch is carried, not corrected.\n",
         "the input pressure is SI Pa; the kernel converts it to bara before the correlation, which is the unit the class reads.\n"
       ],
       "available": true,
@@ -5819,7 +5821,7 @@
       "provenance": {
         "python_sha256": "b4d720c5bbb72c7ee39c040319e22f396b77e905be955951abfec485e6458d3f",
         "rust_sha256": "ff5091a354cef9dc8e7b64ef756ad0bfca10e0780c1ddf187b12963fde75c0d3",
-        "spec_sha256": "1350298ea2882bff4236be0aefffe6aebcf1c8a4a5119064817ad8a85180312a",
+        "spec_sha256": "14d89244856c40f2fe231eb20d033023ea31e2384bce0f801bbc946c7dfe8d73",
         "tests_active": 2,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -7397,6 +7399,7 @@
       "assumptions": [
         "**pure hydrogen only**, as the class's own guard: a component that is not `hydrogen` is refused.\n",
         "**the density is the Leachman hydrogen density**, an explicit input because the Leachman EOS is not in this tree's eos crate.\n",
+        "**the pressure is the source's bara divided by ten**, so the corrections see MPa; the input is SI Pa and the kernel divides by 1e6.\n",
         "A, B and C are the class's sigmoid corrections on T and P; the base eta is `eos.muzny_viscosity`'s, with the same constants.\n"
       ],
       "available": true,
@@ -7488,7 +7491,7 @@
       "provenance": {
         "python_sha256": "086e3add91953d0e4bc4d7091ac7db1d06632a995bf1cbf55b200108ad0270ff",
         "rust_sha256": "e5fa2ab5dc5109ee82114c24f28f51de9b4588ddd21d53093598b2da3205125c",
-        "spec_sha256": "c90ed147f92d770846072dbe90ecb53256d441ce80615ab007443b9b5b83583e",
+        "spec_sha256": "a307e4add17e6bab279b8ccb47c6f13199d03cd6d3d9f88e8fcda1e0cdabedcf",
         "tests_active": 2,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -12540,6 +12543,7 @@
     },
     {
       "assumptions": [
+        "the value is in the source's own unit; the class states no dimension and this library does not invent one, so the result is dimensionless in the registry and the constant is the class's.\n",
         "`a(T)` is the SRK attraction with `m = 0.48 + 1.574 w - 0.176 w**2` and the component's critical constants; `b` is the SRK covolume.\n",
         "the name rules are the class's: water, MEG and TEG return fixed constants whatever their criticals, and CO2's supercritical clamp is `TR = 0.1` where every other component's is `0.6`.\n"
       ],
@@ -12661,7 +12665,7 @@
       "provenance": {
         "python_sha256": "0304fdbed8dcf8b1935ecdb453053be1359bc945c02d964c3181417a7d4bced4",
         "rust_sha256": "329de1918c603dd0f1bc8013401d2c24f01c68ef3e522c1a86eff6949a20fea3",
-        "spec_sha256": "6c7cba3d99e3d7e2ad31e3cd46b854f7e8f190cb5e00cc0901137b7699fbd026",
+        "spec_sha256": "409cbddb6c7bd833997e0c360624f6e3785111792aa99ee2ce040cc53aa3bb4e",
         "tests_active": 4,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -14024,6 +14028,7 @@
     {
       "assumptions": [
         "**the pair's parameters are inputs**, the Poling/BSL Lennard-Jones values the dispatch installs with `setUseDiffusionLJOverride(true)`, not the databank's general-purpose LJ columns.\n",
+        "**the pressure is the source's bara where the published form names atm**, so the same ~1% unit gap is carried, not corrected.\n",
         "the diameter is the pair's in metres and the kernel converts to angstrom; the molar mass is the pair's in kg/mol and the kernel converts to g/mol.\n"
       ],
       "available": true,
@@ -14138,7 +14143,7 @@
       "provenance": {
         "python_sha256": "0b429115e08cff8bd171d9d7592c84152f3ef70b6572db2fcc0e8b400ccf6813",
         "rust_sha256": "15baaa8d22eb732260eb24e47292750d4fc452ded23967b9fd2d151c7abc3fd6",
-        "spec_sha256": "6fab4affb5608d6609389b4cf8cb1e9fd905282543055c91205d498f2101993c",
+        "spec_sha256": "6bb5b0b911acc79ad629b5332b4c1e6e9087c743eabd753dcbb1634d139d27bd",
         "tests_active": 2,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -14436,7 +14441,8 @@
         "valves are fully open; a throttled or partly open valve has a much higher coefficient and should be sized by its flow coefficient instead",
         "fittings are separated by enough straight pipe that their losses do not interact",
         "the fitting and the pipe are the same nominal size",
-        "single-phase, incompressible flow"
+        "single-phase, incompressible flow",
+        "the coefficients are upstream equivalent-length defaults, not a verified transcription of Crane TP-410; every row is `unverified`, so use them at your own risk"
       ],
       "available": false,
       "equation": "K = f_t * sum(n_ld for each fitting)",
@@ -14511,7 +14517,7 @@
       "provenance": {
         "python_sha256": "da175ea1296c8b5c0d717fb737b5d609c1d0783d76f9f723d540cc09f2f6ce71",
         "rust_sha256": "a71941573b07c6be1543d531728cbfc11849a48e3a204465d090717b7eda5dc8",
-        "spec_sha256": "d5e14924f83c9e2c8ad62e9354d066913b66d8a959dadd389a7c24a704be0fcc",
+        "spec_sha256": "4a120ccf37b866decb9228ebdcdc5be7e2b15ed033fd4ed1679b0896072eb14f",
         "tests_active": 4,
         "tests_skipped": 0,
         "validation_cases": 0,
