@@ -4,9 +4,10 @@ kind = "procedure"
 assumptions = [
     "A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied.",
     "the feed's own cubic (Peng-Robinson or SRK); NeqSim's class accepts any system, and the port carries these two.",
-    "the class's route is reproduced: `P -= (funk-1)/deriv` with `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`, the `[0.5, 1.5]` stopping clamp, the five-iteration minimum and its supercritical flag.",
-    "the class's restart guards call `run()` recursively with no bound; the port counts 20 restarts and reports `SolverNotConverged` beyond, so a state that overflows the class is a refusal here.",
-    "`initial_pressure` is the pressure the class's own system holds when `run()` starts; a model has no system, so the caller states it.",
+    "the class's route is reproduced: `P -= (funk-1)/deriv` with `deriv = sum x K (dln phi_liq/dP - dln phi_vap/dP)`, the `[0.5, 1.5]` stopping clamp and the five-iteration minimum.",
+    "when the Newton fails, the class calls `runBaseFlash`, which runs `BubblePointPressureFlash` (PR #5474, closing #5468); this port runs the base model and takes its state.",
+    "the base class's supercritical flag is derived here from the tests it sets it by: an invalid pressure, a final residual above `1e-4`, or a collapsed K with more than one component. Its `compositionChange` arm is not modelled.",
+    "`initial_pressure` is the pressure the class's own system holds when `run()` starts; a model has no system, so the caller states it. The fallback's base flash is bracketed in this port and does not read it; the probe returns the same answer from a 1-bar and a 50-bar start.",
     "one component delegates to the base bubble flash's cubic saturation; `T >= Tc` is refused as the class throws.",
     "the class's SAFT pure fall-through and `solveChemEq` interleave are not modelled.",
 ]
@@ -15,7 +16,7 @@ references = [
 ]
 [source]
 standard = "NeqSim master `BubblePointPressureFlashDer`"
-edition = "`BubblePointPressureFlashDer.java` at 588eeac: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the recursive guards, unbounded upstream (equinor/neqsim#5468)."
+edition = "`BubblePointPressureFlashDer.java` at 588eeac: run()'s K loop, the `P -= (funk-1)/deriv` Newton with `logfugcoefdP`, the `[0.5, 1.5]` clamp and the `runBaseFlash` fallback added by PR #5474 (closing equinor/neqsim#5468)."
 
 [source.neqsim]
 class = "BubblePointPressureFlashDer"

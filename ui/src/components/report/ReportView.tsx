@@ -172,9 +172,9 @@ export function ReportView({ envelope, catalogue, units, onClose }: ReportViewPr
       </section>
 
       <p className="report-statement">
-        Screening values. Every number is a result object with its provenance; the appendix and the
-        run record carry the model, the verification status and the hashes for an independent
-        cross-check.
+        Beta software: use at your own risk. Every number is a result object with its provenance;
+        the appendix and the run record carry the model, the verification status and the hashes for
+        an independent cross-check.
       </p>
     </section>
   );

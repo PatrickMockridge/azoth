@@ -101,7 +101,7 @@ NOT_A_PLACEHOLDER_WARNING = """\
 #
 #  IF YOU RAN tools/gen_user_data.py TO MAKE THIS FILE: do not commit it. Values
 #  that came from a standard you licensed are redistributed by committing them.
-#  `git checkout -- data/` brings the shipped placeholders back."""
+#  `git checkout -- data/` brings the shipped defaults back."""
 
 #: How a number reaches the file, which is the one thing about it a reader cannot recover
 #: afterwards: `0.0000200` and `2e-05` are the same float and not the same statement about

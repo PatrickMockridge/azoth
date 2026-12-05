@@ -69,7 +69,6 @@ edits. Undo and redo cover the edits in the current book.
 
 The calculations with table-shaped inputs or outputs — fitting lists and the zone and shell-and-
 tube design records — have no sheet editor in this version. They remain available through the
-library and the command line. The calculation sheets are screening tools: the port is incomplete,
-and every shipped model is marked unverified or partially verified, so a sheet is not a design
-deliverable. [Reading a calculation page](./reading-a-calculation.md) explains the reference
-sections in full.
+library and the command line. azoth is in beta: the port is incomplete, every shipped model is
+marked unverified or partially verified, and a sheet is used at your own risk. [Reading a
+calculation page](./reading-a-calculation.md) explains the reference sections in full.

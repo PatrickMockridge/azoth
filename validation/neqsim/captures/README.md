@@ -14,7 +14,7 @@ cd validation/neqsim
 **Every capture is taken at the pin.** An earlier refresh took eight captures from `f0c7436c`
 plus the packing fix `834b5c4f`, the Kirkbride fix `1f7581f9`, the characterization fix
 `c93c8153` and the re-vendored `COMP.csv`/`REACTIONDATA.csv`; this pin carries all of them, so
-the sweep re-takes every capture at `b40bb113` with no per-capture override. The built-in
+the sweep re-takes every capture at `588eeac` with no per-capture override. The built-in
 packing rows are the reference after the fix: `Pall-Ring-50` is `120.0`, `0.96`, factor `66`,
 and the file's plastic ring is reachable as `Pall-Ring-50-plastic` (`111.1`, `0.919`, `180`).
 

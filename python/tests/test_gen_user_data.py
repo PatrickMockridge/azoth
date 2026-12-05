@@ -265,17 +265,17 @@ def test_the_template_can_be_generated_once_the_fluids_are_registered() -> None:
 def test_the_shipped_registry_has_no_verified_rows() -> None:
     """The generator must not have quietly upgraded the repository's own data.
 
-    The installed registry is the pin's 23 cited NeqSim defaults plus one dummy;
-    a `verified` row would mean a licensed standard was transcribed into the tree.
-    Nothing in this file writes to `data/` - every test works on rendered text -
-    but the failure this guards is the one the generator makes *possible*.
+    The installed registry is the pin's 23 cited NeqSim defaults; a `verified` row
+    would mean a licensed standard was transcribed into the tree. Nothing in this
+    file writes to `data/` - every test works on rendered text - but the failure
+    this guards is the one the generator makes *possible*.
     """
     rows = data_rows(FITTINGS_CSV)
     statuses = {row["verify_status"] for row in rows}
-    assert statuses == {"estimated_dummy", "unverified"}, (
+    assert statuses == {"unverified"}, (
         f"data/fittings/crane_k_factors.csv statuses changed ({statuses}). "
         f"If you generated licensed data into it, restore it with "
-        f"`git checkout -- data/` puts the shipped placeholders back."
+        f"`git checkout -- data/` puts the shipped defaults back."
     )
     assert sum(row["verify_status"] == "verified" for row in rows) == 0
 

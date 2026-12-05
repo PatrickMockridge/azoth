@@ -121,10 +121,10 @@ export function Help() {
 
       <h2>What this is not</h2>
       <p>
-        The port is incomplete and every shipped model is marked unverified or partially
-        verified. Treat the numbers as screening values, not as design deliverables;{" "}
+        azoth is in beta: the port is incomplete and every shipped model is marked unverified
+        or partially verified. Use the numbers at your own risk;{" "}
         <a
-          href={`${manualHome()}index.html#not-for-design-work-yet`}
+          href={`${manualHome()}index.html#use-at-your-own-risk`}
           target="_blank"
           rel="noreferrer"
         >

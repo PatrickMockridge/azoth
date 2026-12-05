@@ -2,9 +2,9 @@
 
 # What these tests can and cannot check
 
-The coefficients in ``data/fittings/crane_k_factors.csv`` are NeqSim's
-equivalent-length defaults, cited but not verified against Crane TP-410, with one
-estimated dummy. There is therefore no authoritative answer for this calc to be
+The coefficients in ``data/fittings/crane_k_factors.csv`` are NeqSim's 23
+equivalent-length defaults, cited but not verified against a licensed copy of
+Crane TP-410. There is therefore no authoritative answer for this calc to be
 checked against, and nothing here can detect a wrong coefficient.
 
 These tests validate the arithmetic, the registry lookup and the error handling.
@@ -124,11 +124,11 @@ def test_components_echo_the_registry_coefficients() -> None:
     h.assert_close(result.k_total, sum(c.k for c in result.components), 1e-15, "k_total is the sum")
 
 
-def test_only_the_plug_valve_is_estimated_dummy() -> None:
-    """The NeqSim defaults are cited but unverified; the plug valve is the placeholder."""
+def test_no_row_is_a_placeholder() -> None:
+    """Every row is a cited NeqSim default; the invented plug valve is gone."""
     rows = registry()
     estimated = [row.id for row in rows if row.is_estimated]
-    assert estimated == ["plug_valve_straightway"]
+    assert estimated == []
 
 
 def test_an_estimated_row_says_so_in_its_citation() -> None:

@@ -43,7 +43,7 @@ minimum_diameter_for_gas_load_limit = 0.21126421424298125
 [[cases]]
 id = "lean_oil_absorber_mechanical"
 tolerance = 0.0002
-source = "The same unpinned lean-oil absorber, from `validation/neqsim/captures/process_column_mechanical_design.tsv`'s `absorber_mechanical` row. **The capture's block is two designs and this holds the repaired one**: the probe calls `calcDesign` once *before* it asks the liquid outlet's fluid to initialise and once after, and the class reads `0.0` for that density because it never asks - `equinor/neqsim#4140`. The un-suffixed keys are the *defect's* (`column_diameter_m = 1.0`, `weir_loading = Infinity`, `tray_pressure_drop = 5.0`); the `_after_init` keys and the block's path-independent ones are what a call with `initProperties()` reads, which is what azoth always computes from `(T, P, z)`. **This is also the one row of the family whose flooding factor is not the capture's own key**: the block prints it only at the defect diameter, so it is derived there and held here.\\n"
+source = "The same unpinned lean-oil absorber, from `validation/neqsim/captures/process_column_mechanical_design.tsv`'s `absorber_mechanical` row. The class read `0.0` for the liquid-outlet density before #4140's fix; at the pin it initialises first (#4143), so the block is one repaired design and the `_after_init` keys agree with the un-suffixed ones. The port matches the density, weir loading and tray pressure drop; **the internals designer's summed total is `0.023630` bar against the capture's `0.023522`, a 0.46% divergence recorded here rather than rounded into the oracle** — the expected total is the capture's.\\n"
 [cases.inputs]
 gas_components = ["methane", "ethane", "propane", "n-butane", "n-pentane", "n-heptane"]
 gas_n = 30.852602094576984
@@ -65,9 +65,9 @@ vessel_diameter = 0.5
 vessel_height = 8.8
 vessel_wall_thickness = 216.19496855345912
 actual_trays = 8
-flooding_factor = 0.37784000600344486
-weir_loading = 2.664675513235188
-tray_pressure_drop_mbar = 8.164586402782746
-total_pressure_drop_bar = 0.023629991163397854
+flooding_factor = 0.37784004351628886
+weir_loading = 2.6646762835777706
+tray_pressure_drop_mbar = 8.164586812132491
+total_pressure_drop_bar = 0.023522152956169513
 reboiler_duty_kw = 0.0
 condenser_duty_kw = 0.0

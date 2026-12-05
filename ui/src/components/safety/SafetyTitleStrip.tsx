@@ -45,12 +45,12 @@ export function SafetyTitleStrip({
         <h1>azoth</h1>
         <a
           className="screening"
-          href={`${manualHome()}index.html#not-for-design-work-yet`}
+          href={`${manualHome()}index.html#use-at-your-own-risk`}
           target="_blank"
           rel="noreferrer"
-          title="the port is incomplete, so these are screening values and not design deliverables"
+          title="azoth is in beta: the port is incomplete and every result is unverified, so use it at your own risk"
         >
-          not for design work yet
+          use at your own risk
         </a>
         <MenuBar menus={menus} />
         {envelope === null ? null : (

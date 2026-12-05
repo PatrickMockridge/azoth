@@ -27,13 +27,12 @@ never read. Both are stated here rather than ported as knobs.
 assigned the tray estimate at the class's own line 376 and unconditionally overwritten by the
 designer's sum at 512, so this computes only the second.
 
-**The two tray-0 density reads are upstream defect #4140**, and this is where the port states the
-difference rather than reproducing it: the class takes ``getFluid().getDensity()`` without ever
-asking the fluid to initialise, so on an absorber's *liquid* outlet it reads ``0.0`` - and the weir
-loading dividing by it is ``Infinity`` while the tray pressure drop drops its liquid-head term.
-azoth always has a density for a ``(T, P, z)``, so this port publishes the number the capture
-holds after one ``initProperties()``. **The difference is the defect and not a correction of it** -
-the capture carries both sides on every row, and this is held to the repaired one.
+**The two tray-0 density reads were upstream defect #4140**, fixed upstream by #4143 and carried
+by the pin: the class now initialises the fluid before reading, so the capture's absorber row holds
+``645.1757007405688`` kg/m3 and a weir loading of ``2.6646762835777706``, not the
+``0.0``/``Infinity`` the pre-fix class read. The port matches those, and the tray pressure drop
+(``8.164586812132491``); **the internals designer's summed total is ``0.023630`` bar against the
+capture's ``0.023522``, a 0.46% divergence recorded with the case**.
 """
 
 from __future__ import annotations

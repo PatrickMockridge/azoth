@@ -46,17 +46,20 @@ import io
 import math
 import re
 import sys
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gen_user_data
 import manifest as manifest_module
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "databank" / "sources" / "neqsim"
 OUT_DIR = ROOT / "data" / "components"
 HEAT_EXCHANGER_DIR = ROOT / "data" / "heat_exchanger"
+FITTINGS_DIR = ROOT / "data" / "fittings"
 
 #: The tube-material table behind `ShellAndTubeDesignCalculator`'s grade lookup. Its
 #: `NACECompliant` column is carried as the file text, not a boolean: the class tests it
@@ -72,6 +75,78 @@ TUBE_MATERIALS_HEADER = (
     "nace_compliant",
 )
 CHARACTERIZATION_DIR = ROOT / "data" / "characterization"
+
+#: The equivalent-length defaults behind `hydraulics.crane_k_factors`, which are **Java
+#: rather than data** like the Fürst constants: the 23 values live in the
+#: `STANDARD_LD_VALUES` map and the class does no file I/O.
+#:
+#: Upstream's `designdata/Fittings.csv` is not vendored. Its valve catalogue is
+#: attributed to the Statoil Process Design Handbook and may not be redistributed;
+#: its four elbow rows agree with the Java map, so they are cited as corroboration
+#: rather than copied.
+FITTINGS_SOURCE = (
+    "neqsim/src/main/java/neqsim/process/equipment/pipeline/Fittings.java",
+    "Fittings.java",
+    "crane_k_factors.csv",
+)
+
+#: `STANDARD_LD_VALUES` key -> `(registry id, family, display name)`.
+#:
+#: The ids are the public strings callers pass and do not change. The names carry the
+#: R/D qualifier PR #4377 added - "standard elbow" alone does not say which radius the
+#: coefficient belongs to, and the 90-degree pair is 30 against 16 for exactly that
+#: reason. The elbow entries also name the `Fittings.csv` row that records the same
+#: value under the same radius, which is the corroboration the licence permits.
+FITTING_ROWS: dict[str, tuple[str, str, str, int | None]] = {
+    "elbow_90_standard": ("90_elbow", "bend", "90 degree standard elbow (R/D = 1)", 11),
+    "elbow_90_long_radius": (
+        "90_elbow_long_radius",
+        "bend",
+        "90 degree long-radius elbow (R/D = 1.5)",
+        9,
+    ),
+    "elbow_90_mitre": ("90_elbow_mitre", "bend", "90 degree mitre elbow", None),
+    "elbow_45_standard": ("45_elbow", "bend", "45 degree standard elbow (R/D = 1)", 12),
+    "elbow_45_long_radius": (
+        "45_elbow_long_radius",
+        "bend",
+        "45 degree long-radius elbow (R/D = 1.5)",
+        10,
+    ),
+    "tee_through": ("tee_through", "tee", "tee through flow", None),
+    "tee_branch": ("tee_branch", "tee", "tee branch flow", None),
+    "valve_gate_open": ("gate_valve_open", "valve", "gate valve fully open", None),
+    "valve_gate_3_4_open": (
+        "gate_valve_three_quarters_open",
+        "valve",
+        "gate valve three-quarters open",
+        None,
+    ),
+    "valve_gate_1_2_open": ("gate_valve_half_open", "valve", "gate valve half open", None),
+    "valve_gate_1_4_open": (
+        "gate_valve_quarter_open",
+        "valve",
+        "gate valve quarter open",
+        None,
+    ),
+    "valve_ball_open": ("ball_valve_open", "valve", "ball valve full bore", None),
+    "valve_butterfly_open": (
+        "butterfly_valve_open",
+        "valve",
+        "butterfly valve fully open",
+        None,
+    ),
+    "valve_check_swing": ("check_valve_swing", "valve", "swing check valve", None),
+    "valve_check_lift": ("check_valve_lift", "valve", "lift check valve", None),
+    "valve_globe_open": ("globe_valve_open", "valve", "globe valve fully open", None),
+    "reducer_sudden": ("reducer_sudden", "fitting", "sudden reducer", None),
+    "expander_sudden": ("expander_sudden", "fitting", "sudden expander", None),
+    "reducer_gradual": ("reducer_gradual", "fitting", "gradual reducer", None),
+    "expander_gradual": ("expander_gradual", "fitting", "gradual expander", None),
+    "entrance_sharp": ("entrance_sharp", "fitting", "sharp-edged entrance", None),
+    "entrance_rounded": ("entrance_rounded", "fitting", "rounded entrance", None),
+    "exit": ("exit", "fitting", "pipe exit", None),
+}
 
 #: The small tables carried verbatim, re-rendered like the component and interaction
 #: tables so their compiled headers match the manifest's `as` names: group-contribution
@@ -620,6 +695,77 @@ def build_tube_materials(source: Path) -> tuple[tuple[str, ...], list[dict[str, 
         for row in source_rows
     ]
     return TUBE_MATERIALS_HEADER, rows
+
+
+def build_fittings(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """`data/fittings/crane_k_factors.csv`, one row per `STANDARD_LD_VALUES` entry.
+
+    **Comments are stripped before the match.** The class keeps superseded entries as
+    commented-out `put` calls beside the live one; a parser that matched those would
+    compile a coefficient NeqSim stopped using, and the number would still look
+    plausible.
+
+    **A key with no mapping, or a mapping with no key, is an error.** The ids are the
+    registry's public strings and the map's keys are NeqSim's; a silent skip on either
+    side is a drift that no coefficient test can see.
+    """
+    text = source.read_text(encoding="utf-8")
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    text = re.sub(r"//[^\n]*", "", text)
+
+    values: dict[str, float] = {}
+    for match in re.finditer(r'STANDARD_LD_VALUES\.put\(\s*"([^"]+)"\s*,\s*([0-9.]+)\s*\)', text):
+        key, raw = match.groups()
+        if key in values:
+            raise ValueError(f"{source.name}: `{key}` is declared twice")
+        number = float(raw)
+        if not math.isfinite(number) or number <= 0.0:
+            raise ValueError(f"{source.name}: `{key}` is {raw!r}, which is not a positive ratio")
+        values[key] = number
+
+    missing = sorted(set(FITTING_ROWS) - set(values))
+    extra = sorted(set(values) - set(FITTING_ROWS))
+    if missing or extra:
+        raise ValueError(
+            f"{source.name}: STANDARD_LD_VALUES and FITTING_ROWS disagree "
+            f"(missing from source: {missing}; missing from mapping: {extra})"
+        )
+
+    rows: list[dict[str, str]] = []
+    for key, (fitting_id, family, name, csv_row) in FITTING_ROWS.items():
+        value = values[key]
+        citation = (
+            f"NeqSim master ({NEQSIM_COMMIT[:7]}) Fittings.STANDARD_LD_VALUES {key}; "
+            "equivalent-length default, not a verified Crane TP-410 transcription"
+        )
+        if csv_row is not None:
+            citation += f"; Fittings.csv row {csv_row} records the same value for the same radius"
+        rows.append(
+            {
+                "fitting_id": fitting_id,
+                "family": family,
+                "name": name,
+                "n_ld": str(int(value)) if value.is_integer() else repr(value),
+                "f_t_basis": "f_t",
+                "citation": citation,
+                "verify_status": "unverified",
+            }
+        )
+    return gen_user_data.FITTING_COLUMNS, rows
+
+
+def render_fittings(header: tuple[str, ...], rows: list[dict[str, str]]) -> str:
+    """The fittings file with the banner `tools/gen_user_data.py` gives a user's copy.
+
+    The banner is derived from the rows - the loud "every row is a placeholder" claim
+    must not survive one sourced coefficient - so it is generated rather than repeated
+    here, and `--check` compares the whole file including it.
+    """
+    statuses = dict(Counter(row["verify_status"] for row in rows))
+    preamble = gen_user_data.render_header(
+        "fittings registry", statuses=statuses, body=gen_user_data.FITTINGS_BODY
+    )
+    return preamble + render(header, rows)
 
 
 def build_kij(source: Path, known: set[str]) -> list[dict[str, str]]:
@@ -1225,6 +1371,9 @@ def main(argv: list[str] | None = None) -> int:
         furst = build_furst(SOURCES / FURST_CONSTANTS[1])
         # And the same again: two arrays of different lengths in a class that does no I/O.
         plus_fraction = build_plus_fraction(SOURCES / PLUS_FRACTION_SOURCE[1])
+        # And once more: the equivalent-length map is Java, and its keys are the ids this
+        # registry publishes. See `FITTINGS_SOURCE`.
+        fittings = build_fittings(SOURCES / FITTINGS_SOURCE[1])
     except ValueError as error:
         print(f"gen_databank: {error}", file=sys.stderr)
         return 1
@@ -1258,29 +1407,32 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     outputs = [
-        (OUT_DIR / "components.csv", COMPONENT_HEADER, components),
-        (OUT_DIR / "kij.csv", KIJ_HEADER, kij),
+        (OUT_DIR / "components.csv", COMPONENT_HEADER, components, render),
+        (OUT_DIR / "kij.csv", KIJ_HEADER, kij, render),
         *[
-            (OUT_DIR / compiled, *build_unifac(resources / source, file_id))
+            (OUT_DIR / compiled, *build_unifac(resources / source, file_id), render)
             for file_id, source, compiled in VENDORED_FILES
         ],
-        (OUT_DIR / PHREEQC_CATALOG[2], *phreeqc),
-        (OUT_DIR / FURST_CONSTANTS[2], *furst),
-        (CHARACTERIZATION_DIR / PLUS_FRACTION_SOURCE[2], *plus_fraction),
-        (STANDARDS_DIR / ISO6976_CONSTANTS[1], *iso6976),
-        (REACTORS_DIR / GIBBS_REACTOR[1], *reactor),
-        (REACTORS_DIR / GIBBS_COEFFS[1], *coeffs),
+        (OUT_DIR / PHREEQC_CATALOG[2], *phreeqc, render),
+        (OUT_DIR / FURST_CONSTANTS[2], *furst, render),
+        (CHARACTERIZATION_DIR / PLUS_FRACTION_SOURCE[2], *plus_fraction, render),
+        (STANDARDS_DIR / ISO6976_CONSTANTS[1], *iso6976, render),
+        (REACTORS_DIR / GIBBS_REACTOR[1], *reactor, render),
+        (REACTORS_DIR / GIBBS_COEFFS[1], *coeffs, render),
         (
             HEAT_EXCHANGER_DIR / TUBE_MATERIALS[1],
             *build_tube_materials(SOURCES / TUBE_MATERIALS[0]),
+            render,
         ),
+        (FITTINGS_DIR / FITTINGS_SOURCE[2], *fittings, render_fittings),
     ]
 
     if args.check:
         stale = [
             path
-            for path, header, rows in outputs
-            if (path.read_text(encoding="utf-8") if path.is_file() else "") != render(header, rows)
+            for path, header, rows, renderer in outputs
+            if (path.read_text(encoding="utf-8") if path.is_file() else "")
+            != renderer(header, rows)
         ]
         for path in stale:
             print(f"gen_databank: {path.relative_to(ROOT)} is out of date")
@@ -1289,16 +1441,17 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"gen_databank: {len(components)} component(s), {len(kij)} kij row(s), "
             f"{len(phreeqc[1])} PHREEQC Pitzer row(s), {len(furst[1])} Furst "
-            f"constant(s), {len(reactor[1])} Gibbs reactor species, "
+            f"constant(s), {len(fittings[1])} fitting coefficient row(s), "
+            f"{len(reactor[1])} Gibbs reactor species, "
             f"{len(coeffs[1])} coefficient row(s) and "
             f"{len(build_tube_materials(SOURCES / TUBE_MATERIALS[0])[1])} material "
             f"row(s) up to date"
         )
         return 0
 
-    for path, header, rows in outputs:
+    for path, header, rows, renderer in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render(header, rows), encoding="utf-8")
+        path.write_text(renderer(header, rows), encoding="utf-8")
 
     print(
         f"gen_databank: {len(components)} component(s) and {len(kij)} kij row(s) "

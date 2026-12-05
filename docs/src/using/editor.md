@@ -107,8 +107,9 @@ Provenance and the report's appendix, with the sentence that defines it. **Cavea
 sheet are the calculation's own warnings about a number it did return — a bound that could not be
 checked, a correlation at the edge of its range.
 
-The port is incomplete, and what is missing is recorded in the [road map](../agentic/roadmap.md)
-and at the front of this book. **These are screening values, not design deliverables.**
+azoth is in beta. The port is incomplete, and what is missing is recorded in the
+[road map](../agentic/roadmap.md) and at the front of this book. **Use the numbers at your own
+risk.**
 
 ## Saving and printing
 

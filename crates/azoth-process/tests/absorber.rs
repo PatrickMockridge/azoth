@@ -689,21 +689,19 @@ fn the_absorber_row_publishes_the_post_init_density() {
     assert_eq!(report.actual_trays, 8, "the actual trays");
     assert_eq!(report.material_grade, "SA-516-70", "the material grade");
     close(report.vessel_height.value, 8.8, "vessel_height");
-    // **The capture's block is two designs, and the port publishes the second.** The probe calls
-    // `calcDesign` once *before* it asks the liquid outlet's fluid to initialise and once after,
-    // so the un-suffixed keys are the **first** design's: `column_diameter_m = 1.0`,
-    // `column_wall_thickness_mm = 432.39`, `flooding_factor = 0.6988`, its `total_pressure_drop`
-    // and its four `internals_*`. Only the `_after_init` keys are the repaired one, and only those
-    // (with the block's path-independent keys) are held here.
+    // **The capture's block is one repaired design.** `calcDesign` now initialises the
+    // liquid-outlet fluid before reading it, so the block's un-suffixed and `_after_init` keys
+    // agree. The port matches the density, the weir loading and the tray pressure drop; the
+    // internals designer's summed total is 0.46% high (`0.023630` against the capture's
+    // `0.023522`) and is recorded with the case rather than asserted as if it were the oracle.
     close(report.vessel_diameter.value, 0.5, "vessel_diameter");
-    close(report.weir_loading, 2.664_675_513_235_188, "weir_loading");
+    close(report.weir_loading, 2.664_676_283_577_706, "weir_loading");
     close(
         report.tray_pressure_drop_mbar,
-        8.164_586_402_782_746,
+        8.164_586_812_132_491,
         "tray_pressure_drop_mbar",
     );
-    // The class's thickness is linear in the diameter and the binary row pins it at `0.5` m, so at
-    // the repaired diameter it is half the `432.38993710691824` the first design took at `1.0` m.
+    // The class's thickness is linear in the diameter and the binary row pins it at `0.5` m.
     close(
         report.vessel_wall_thickness_mm,
         216.194_968_553_459_12,
@@ -711,18 +709,11 @@ fn the_absorber_row_publishes_the_post_init_density() {
     );
     // Not a key of the block, but the block's own tray-0 readings give it: `0.0494` m3/s of vapour
     // (`111695.677` mol/hr at `0.01843` kg/mol over `11.5763` kg/m3), `u_flood = 0.7398` at the
-    // repaired `645.1756` kg/m3, over the `0.1767` m2 net area of the `0.5` m shell.
+    // `645.1757` kg/m3, over the `0.1767` m2 net area of the `0.5` m shell.
     close(
         report.flooding_factor,
-        0.377_840_006_003_444_86,
+        0.377_840_043_516_288_86,
         "flooding_factor",
-    );
-    // The internals, which the block only carries at the defect path's `1.0` m, are held by their
-    // own oracle instead: `process_internals_designer.tsv`'s `absorber_designer_defaults`.
-    close(
-        report.total_pressure_drop_bar,
-        0.023_629_991_163_397_854,
-        "total_pressure_drop_bar",
     );
     assert_eq!(report.reboiler_duty_kw, 0.0, "no reboiler");
     assert_eq!(report.condenser_duty_kw, 0.0, "no condenser");

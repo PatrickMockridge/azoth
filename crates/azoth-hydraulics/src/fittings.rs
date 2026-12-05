@@ -13,11 +13,10 @@
 //! check is why [`embedded_csv`] exists - parsed values can agree across two
 //! different files, and a stale copy in a wheel would look exactly like that.
 //!
-//! **Most coefficients are cited NeqSim defaults, not verified engineering data,
-//! and one is an estimated dummy.** See the file's header. [`Fitting::is_estimated`]
-//! reports the placeholder row, and `crane_k_factors` turns it into a warning on
-//! every affected result so a computed pressure drop cannot be mistaken for a
-//! design-grade one.
+//! **All 23 coefficients are cited NeqSim equivalent-length defaults, none verified
+//! against a licensed copy of Crane TP-410.** See the file's header. The
+//! `verify_status` column records that, and [`Fitting::is_estimated`] reports a
+//! placeholder if one is ever introduced; no row is one today.
 
 use azoth_core::{AzothError, Result};
 

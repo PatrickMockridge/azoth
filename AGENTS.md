@@ -157,13 +157,14 @@ machine that has none; it needs a JDK and network, and nothing else. Measured on
 ```bash
 git clone https://github.com/equinor/neqsim /tmp/neqsim-check/neqsim
 cd /tmp/neqsim-check/neqsim
-git checkout b40bb113                 # the commit the jar is named after
-./mvnw -q -DskipTests package           # → target/neqsim-3.29.0.jar
-cp target/neqsim-3.29.0.jar /path/to/azoth/validation/neqsim/neqsim-b40bb11.jar
+git fetch --depth 1 origin 588eeac33876026318887e4ef4a5697e0cfe9a80
+git checkout --detach 588eeac          # the commit the jar is named after
+./mvnw -q -DskipTests package           # → target/neqsim-3.30.0.jar
+cp target/neqsim-3.30.0.jar /path/to/azoth/validation/neqsim/neqsim-588eeac.jar
 ```
 
-**The name is the commit.** Every driver header says `-cp neqsim-b40bb11.jar`, which is
-`neqsim-3.29.0.jar` built at `b40bb113` and renamed for the commit it came from — so
+**The name is the commit.** Every driver header says `-cp neqsim-588eeac.jar`, which is
+`neqsim-3.30.0.jar` built at `588eeac` and renamed for the commit it came from — so
 the captures belong to that revision, and moving to a newer NeqSim is a rename that
 rewrites every driver header with it. The checkout lives in `/tmp` and is disposable:
 rebuilding it is this recipe.

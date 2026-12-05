@@ -55,5 +55,6 @@ and the provenance every result carries.
 
 ## Before you rely on a number
 
-The port is incomplete. Every shipped model is marked `unverified` or `partially_verified`, and
-the pages state what was not carried. **These are screening values, not design deliverables.**
+azoth is in beta. The port is incomplete, every shipped model is marked `unverified` or
+`partially_verified`, and the pages state what was not carried. **Use the results at your own
+risk.**

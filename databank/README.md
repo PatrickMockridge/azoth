@@ -43,11 +43,11 @@ NeqSim is Apache-2.0; the attribution is in [`NOTICE`](../NOTICE).
 
 Every resource file NeqSim ships is declared once, and every column of every one of
 them whose columns are enumerated — 38 files, 1,780 columns — is listed with what was
-done with it and a reason; the other five are vendored whole, three of them because
+done with it and a reason; the other six are vendored whole, four of them because
 they are not tabular at all. `tools/check_manifest.py` prints the tally:
 
 ```
-check_manifest: OK (43 vendored file(s), 1780 column(s), 1733 carried of which 1434 read, 0 not-vendored entr(ies))
+check_manifest: OK (44 vendored file(s), 1780 column(s), 1733 carried of which 1434 read, 0 not-vendored entr(ies))
   299  carried, nothing reads it yet
   1308  carried with no unit NeqSim states (neqsim-internal)
   276  not-ported
@@ -146,6 +146,23 @@ The alternative - fetching from GitHub in CI - would make every build depend on 
 network service the project does not control, to answer a question that only matters
 when someone deliberately decides to re-vendor. So it is a human step, and the
 staleness is visible in the file rather than hidden.
+
+## Known upstream data defects still carried
+
+A port does not correct its upstream silently. Three open NeqSim defects reach rows this
+databank ships, and the rows are carried verbatim; the issue is the record.
+
+- `COMP.csv`'s `DEA` row carries ethanol's critical constants beside DEA's identity
+  ([equinor/neqsim#4382](https://github.com/equinor/neqsim/issues/4382), open). A cubic
+  over DEA inherits them.
+- 43 components share one LIQVISC quadruple, and water's `Tc`/`Pc` contradict the
+  library's own IAPWS value ([equinor/neqsim#4091](https://github.com/equinor/neqsim/issues/4091),
+  open); the viscosity dispatch reads those rows.
+- The compiled Henry table's DEA identity rows remain placeholders after PR #4045
+  ([equinor/neqsim#4044](https://github.com/equinor/neqsim/issues/4044), open);
+  `eos.henry` reads the vendored table.
+
+Correcting a row here would be a divergence from the pin, so the data stay as vendored.
 
 ## Moving the pin
 

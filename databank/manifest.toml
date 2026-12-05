@@ -2727,6 +2727,47 @@ disposition = "dropped"
 unit = "neqsim-internal"
 reason = "unread-upstream: no member of `ShellAndTubeDesignCalculator` reads the description."
 
+#: The equivalent-length defaults behind `hydraulics.crane_k_factors`. **Java rather
+#: than data**, like the Fürst constants: the 23 coefficients are `STANDARD_LD_VALUES`
+#: entries and the class does no file I/O.
+#:
+#: **`designdata/Fittings.csv` is not vendored.** Its valve catalogue is attributed to
+#: the Statoil Process Design Handbook, which this project may not redistribute; its
+#: four elbow rows record the same values as the four `elbow_*` entries here, so they
+#: are cited as corroboration rather than copied. Upstream's fix for the 30-vs-16
+#: disagreement (#4377, closing #4376) kept the map's numbers and qualified every name
+#: by radius: the 90-degree standard elbow is R/D = 1 at 30, the long radius R/D = 1.5
+#: at 16, and the 45-degree pair is 16 against 10 for the same reason.
+#:
+#: The one row the old table carried that upstream never had, `plug_valve_straightway`,
+#: is gone: it was an azoth-only estimated dummy, and no source for it was available.
+[[upstreams.files]]
+id = "neqsim/src/main/java/neqsim/process/equipment/pipeline/Fittings.java"
+upstream_path = "src/main/java/neqsim/process/equipment/pipeline/Fittings.java"
+vendored_source = "databank/sources/neqsim/Fittings.java"
+compiled_to = "data/fittings/crane_k_factors.csv"
+source_rows = 23
+compiled_rows = 23
+generated = [
+  "fitting_id",
+  "family",
+  "name",
+  "n_ld",
+  "f_t_basis",
+  "citation",
+  "verify_status",
+]
+[[upstreams.files.rows]]
+selector = "`STANDARD_LD_VALUES`"
+count = 23
+reason = """\
+    used: `hydraulics.crane_k_factors` multiplies each fitting's `n_ld` by the caller's \
+    `f_t`. The registry id for each key is azoth's public string (`90_elbow`, \
+    `gate_valve_half_open`), and the display name carries the R/D qualifier upstream's \
+    #4377 fix added. Every row is `unverified`: NeqSim's own guide calls these \
+    equivalent-length defaults rather than a transcription of Crane TP-410, and the \
+    blanket Crane attribution was withdrawn in that fix."""
+
 [[upstreams.files]]
 id = "neqsim/PitzerParameters.csv"
 compiled_to = "data/components/PitzerParameters.csv"

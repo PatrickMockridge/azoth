@@ -2,16 +2,30 @@ model = "eos.bubble_pressure_der"
 [[cases]]
 id = "methane_butane_50_50_at_300_k_pr_from_50_bar"
 tolerance = 1e-04
-source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.pr.mix_50bar`: the class's Newton from a 50-bar start, where it converges unflagged. From a 1-bar start the same state returns a flagged 1e-6 bar and the dispatcher throws; the start is part of the class's route."
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.pr.mix_50bar`: the class's Newton from a 50-bar start, where it converges unflagged."
 [cases.inputs]
 components = ["methane", "n-butane"]
 T = 300.0
 x = [0.5, 0.5]
 initial_pressure = 5000000.0
 [cases.expected]
-pressure = 10085077.109833944
-incipient = [0.8890152025140553, 0.11098479750468983]
-k = [1.7780304050281106, 0.22196959500937966]
+pressure = 10085077.110003314
+incipient = [0.8890141771324591, 0.11098582286753968]
+k = [1.7780283542649182, 0.22197164573507935]
+supercritical = 0.0
+[[cases]]
+id = "methane_butane_50_50_at_300_k_pr_from_1_bar"
+tolerance = 1e-04
+source = "validation/neqsim/PhaseEnvelopeBreadthProbe.java's `bubbleP_der.pr.mix`: the same state from a 1-bar start. Before PR #5474 this returned a flagged 1e-6 bar; the fallback gives the same bubble pressure as the 50-bar start."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+x = [0.5, 0.5]
+initial_pressure = 100000.0
+[cases.expected]
+pressure = 10085077.110003334
+incipient = [0.8890141773974587, 0.11098582260254117]
+k = [1.7780283547949174, 0.22197164520508234]
 supercritical = 0.0
 [[cases]]
 id = "methane_butane_50_50_at_300_k_srk_from_50_bar"
@@ -24,9 +38,9 @@ T = 300.0
 x = [0.5, 0.5]
 initial_pressure = 5000000.0
 [cases.expected]
-pressure = 10162693.058759173
-incipient = [0.8954846689969534, 0.10451533104426208]
-k = [1.790969337993907, 0.20903066208852417]
+pressure = 10162693.059099713
+incipient = [0.8954832732411472, 0.10451672675885258]
+k = [1.7909665464822944, 0.20903345351770516]
 supercritical = 0.0
 [[cases]]
 id = "propane_at_300_k_pr"

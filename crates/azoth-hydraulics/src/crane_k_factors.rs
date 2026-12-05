@@ -7,10 +7,9 @@
 //! Spec: `specs/calcs/hydraulics/crane_k_factors.toml`.
 //!
 //! The method is standard; the coefficients come from
-//! `data/fittings/crane_k_factors.csv`. Twenty-three rows are NeqSim's
-//! equivalent-length defaults, cited but not independently confirmed; one
-//! azoth-only row is an estimated dummy. No row is a verified Crane TP-410
-//! transcription.
+//! `data/fittings/crane_k_factors.csv`. All 23 rows are NeqSim's equivalent-length
+//! defaults, cited but not independently confirmed, and each carries `unverified`
+//! in the registry. No row is a verified Crane TP-410 transcription.
 
 use crate::fittings::{self, Fitting};
 use crate::results::{KComponent, KFactorsResult};
