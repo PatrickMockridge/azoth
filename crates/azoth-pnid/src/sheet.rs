@@ -184,6 +184,7 @@ pub fn centring_marks(width: f64, height: f64) -> Vec<PlacedPrimitive> {
     ]
 }
 
+#[allow(clippy::too_many_arguments)]
 fn cell(
     out: &mut Vec<PlacedPrimitive>,
     cx: f64,

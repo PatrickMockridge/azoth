@@ -1342,6 +1342,7 @@ impl PnidDocument {
     ///
     /// # Errors
     /// A missing tag, a duplicated balloon, or a link to something absent.
+    #[allow(clippy::too_many_arguments)]
     pub fn add_bubble(
         &mut self,
         tag: &str,

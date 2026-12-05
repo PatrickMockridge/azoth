@@ -660,7 +660,7 @@ fn square_paths(p0: PointPair, d0: PointPair, p1: PointPair, d1: PointPair) -> V
         } else {
             (p0.1, p1.1)
         };
-        if d1.1 == d0.1 || !(lo < hi) {
+        if d1.1 == d0.1 || lo >= hi {
             return out;
         }
         let middle = snap_grid(lo, hi);
@@ -684,7 +684,7 @@ fn square_paths(p0: PointPair, d0: PointPair, p1: PointPair, d1: PointPair) -> V
         } else {
             (p0.0, p1.0)
         };
-        if d1.0 == d0.0 || !(lo < hi) {
+        if d1.0 == d0.0 || lo >= hi {
             return out;
         }
         let middle = snap_grid(lo, hi);

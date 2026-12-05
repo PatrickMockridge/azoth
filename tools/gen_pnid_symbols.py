@@ -146,9 +146,7 @@ def read_symbols() -> list[dict]:
     if len(paths) != EXPECTED["files"]:
         fail(f"expected {EXPECTED['files']} symbol files, found {len(paths)}")
     letters = tomllib.loads(TAG_FILE.read_text(encoding="utf-8")).get("letters") or {}
-    operated = set(
-        tomllib.loads(OPERATED_FILE.read_text(encoding="utf-8")).get("operated") or []
-    )
+    operated = set(tomllib.loads(OPERATED_FILE.read_text(encoding="utf-8")).get("operated") or [])
     sensing = set(
         tomllib.loads(SENSING_FILE.read_text(encoding="utf-8")).get("sensing_locations") or []
     )
@@ -248,9 +246,7 @@ def assert_counts(rows: list[dict]) -> None:
         if row["raw"].get("dexpi_class") and not row["tag_letter"]:
             fail(f"{row['path']}: no tag letter for {row['raw']['dexpi_class']}")
 
-    operated = set(
-        tomllib.loads(OPERATED_FILE.read_text(encoding="utf-8")).get("operated") or []
-    )
+    operated = set(tomllib.loads(OPERATED_FILE.read_text(encoding="utf-8")).get("operated") or [])
     sensing = set(
         tomllib.loads(SENSING_FILE.read_text(encoding="utf-8")).get("sensing_locations") or []
     )

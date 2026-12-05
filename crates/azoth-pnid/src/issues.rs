@@ -119,21 +119,20 @@ pub fn issues(document: &PnidDocument) -> Vec<Issue> {
         signalled.insert(signal.target.as_str());
     }
     for item in &document.items {
-        if item.dexpi_class == "FlowInSignalOffPageConnector"
-            || item.dexpi_class == "FlowOutSignalOffPageConnector"
+        if (item.dexpi_class == "FlowInSignalOffPageConnector"
+            || item.dexpi_class == "FlowOutSignalOffPageConnector")
+            && !signalled.contains(item.id.as_str())
         {
-            if !signalled.contains(item.id.as_str()) {
-                out.push(issue(
-                    "signal_connector_dangling",
-                    Some(item.id.clone()),
-                    None,
-                    None,
-                    format!(
-                        "{} carries no instrument signal",
-                        item.tag.as_deref().unwrap_or(item.id.as_str())
-                    ),
-                ));
-            }
+            out.push(issue(
+                "signal_connector_dangling",
+                Some(item.id.clone()),
+                None,
+                None,
+                format!(
+                    "{} carries no instrument signal",
+                    item.tag.as_deref().unwrap_or(item.id.as_str())
+                ),
+            ));
         }
     }
 

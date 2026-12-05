@@ -8,6 +8,8 @@ use std::path::Path;
 use azoth_pnid::proteus_import::import;
 use serde_json::Value;
 
+type OffPageKey = (String, Option<String>, Option<String>, Option<String>);
+
 fn capture() -> Value {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../validation/openpnid/captures/proteus/import.json");
@@ -172,21 +174,20 @@ fn the_imported_document_is_the_captured_one() {
             .collect::<Vec<_>>()
     );
 
-    let expected_off: Vec<(String, Option<String>, Option<String>, Option<String>)> =
-        expected["off_page"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|entry| {
-                (
-                    entry["item"].as_str().unwrap().to_string(),
-                    entry["number"].as_str().map(str::to_string),
-                    entry["ref_drawing"].as_str().map(str::to_string),
-                    entry["ref_connector"].as_str().map(str::to_string),
-                )
-            })
-            .collect();
-    let ours: Vec<(String, Option<String>, Option<String>, Option<String>)> = document
+    let expected_off: Vec<OffPageKey> = expected["off_page"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|entry| {
+            (
+                entry["item"].as_str().unwrap().to_string(),
+                entry["number"].as_str().map(str::to_string),
+                entry["ref_drawing"].as_str().map(str::to_string),
+                entry["ref_connector"].as_str().map(str::to_string),
+            )
+        })
+        .collect();
+    let ours: Vec<OffPageKey> = document
         .items
         .iter()
         .filter_map(|item| {

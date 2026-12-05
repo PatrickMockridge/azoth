@@ -325,8 +325,7 @@ pub fn records(view: &DrawingView) -> DxfDrawing {
         };
         let mut first = true;
         for primitive in &pipe.primitives {
-            let mut entity =
-                primitive_entity(primitive, layer).unwrap_or_else(|| DxfEntity::default());
+            let mut entity = primitive_entity(primitive, layer).unwrap_or_default();
             if first {
                 first = false;
                 entity.xdata = Some(vec![
@@ -456,10 +455,7 @@ pub fn records(view: &DrawingView) -> DxfDrawing {
                         ),
                         (1000, format!("ID={}", bubble.id)),
                         (1000, format!("Tag={}", bubble.tag)),
-                        (
-                            1000,
-                            format!("Function={}", format!("{}{}", bubble.first, bubble.succ)),
-                        ),
+                        (1000, format!("Function={}{}", bubble.first, bubble.succ)),
                         (1000, format!("Location={}", bubble.location)),
                     ]),
                 ));

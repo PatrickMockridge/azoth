@@ -8,6 +8,8 @@ use azoth_pnid::issues;
 use azoth_pnid::model::{ConnectOptions, PnidDocument};
 use serde_json::Value;
 
+type IssueKey = (String, Option<String>, Option<String>, Option<String>);
+
 fn capture() -> Value {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../validation/openpnid/captures/issues_all.json");
@@ -210,7 +212,7 @@ fn every_issue_kind_is_the_captured_one() {
             kinds.insert(issue.kind);
         }
         let rows = issues::issues(&document);
-        let ours: Vec<(String, Option<String>, Option<String>, Option<String>)> = rows
+        let ours: Vec<IssueKey> = rows
             .iter()
             .map(|issue| {
                 (
@@ -221,8 +223,7 @@ fn every_issue_kind_is_the_captured_one() {
                 )
             })
             .collect();
-        let expected: Vec<(String, Option<String>, Option<String>, Option<String>)> = expected
-            [name]
+        let expected: Vec<IssueKey> = expected[name]
             .as_array()
             .unwrap_or_else(|| panic!("no capture for {name}"))
             .iter()

@@ -267,7 +267,6 @@ impl RawElement {
         self.elements().find(|element| element.name == name)
     }
 
-    #[must_use]
     pub fn children_named<'a>(
         &'a self,
         name: &'a str,

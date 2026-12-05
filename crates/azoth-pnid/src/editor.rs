@@ -866,6 +866,7 @@ impl Editor {
         Ok(name)
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn wire(
         &mut self,
         bubble: &str,

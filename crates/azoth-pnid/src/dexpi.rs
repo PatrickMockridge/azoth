@@ -470,15 +470,16 @@ fn instruments(
         }
     };
     for bubble in &document.bubbles {
-        for other in [bubble.attached_to.as_deref(), bubble.signal_to.as_deref()] {
-            if let Some(item) = other {
-                if document.items.iter().any(|item_row| {
-                    item_row.id == item
-                        && (item_row.dexpi_class == "FlowInSignalOffPageConnector"
-                            || item_row.dexpi_class == "FlowOutSignalOffPageConnector")
-                }) {
-                    add_connector(&bubble.id, item);
-                }
+        for item in [bubble.attached_to.as_deref(), bubble.signal_to.as_deref()]
+            .into_iter()
+            .flatten()
+        {
+            if document.items.iter().any(|item_row| {
+                item_row.id == item
+                    && (item_row.dexpi_class == "FlowInSignalOffPageConnector"
+                        || item_row.dexpi_class == "FlowOutSignalOffPageConnector")
+            }) {
+                add_connector(&bubble.id, item);
             }
         }
     }
@@ -1290,7 +1291,7 @@ fn item_group(
         })
         .collect();
     let mut children = vec![
-        references("Represents", &[item_id.clone()]),
+        references("Represents", std::slice::from_ref(&item_id)),
         components(
             "Groups",
             vec![Object {
@@ -1550,7 +1551,7 @@ fn signal_group(
         name: None,
         ty: "Core/Diagram.RepresentationGroup".to_string(),
         children: vec![
-            references("Represents", &[key.clone()]),
+            references("Represents", std::slice::from_ref(key)),
             components(
                 "Groups",
                 vec![Object {

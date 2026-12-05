@@ -127,7 +127,7 @@ fn attributes(element: &RawElement) -> BTreeMap<String, String> {
             if TAG_ATTRIBUTES.contains(&name.as_str()) {
                 continue;
             }
-            if let Some(value) = value_of(&attribute).filter(|value| !value.is_empty()) {
+            if let Some(value) = value_of(attribute).filter(|value| !value.is_empty()) {
                 out.insert(name, value);
             }
         }
@@ -160,9 +160,7 @@ fn make_item(
         report.skip(format!("{class} has no symbol"));
         return None;
     };
-    let Some(id) = element.attribute("ID") else {
-        return None;
-    };
+    let id = element.attribute("ID")?;
     let Some((x, y)) = position(element) else {
         report.skip(format!("{id} has no position"));
         return None;
