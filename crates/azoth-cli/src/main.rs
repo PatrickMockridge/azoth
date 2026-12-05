@@ -17,10 +17,10 @@
 
 use azoth_cli::cli::{
     CheckArgs, Cli, Command, CrosscheckArgs, DexpiArgs, DexpiCommand, EditArgs, FormsArgs, McpArgs,
-    PipeArgs, RunArgs, SafetyArgs, ServeArgs, SheetsArgs,
+    PipeArgs, PnidArgs, PnidCommand, RunArgs, SafetyArgs, ServeArgs, SheetsArgs,
 };
 use azoth_cli::{
-    check, crosscheck, dexpi, edit, forms, mcp, pipe, report, run, safety, serve, sheets,
+    check, crosscheck, dexpi, edit, forms, mcp, pipe, pnid, report, run, safety, serve, sheets,
 };
 use clap::Parser;
 
@@ -42,6 +42,32 @@ fn main() -> std::process::ExitCode {
         Command::Safety(args) => run_safety(args),
         Command::Crosscheck(args) => run_crosscheck(args),
         Command::Dexpi(args) => run_dexpi(args),
+        Command::Pnid(args) => run_pnid(args),
+    }
+}
+
+fn run_pnid(args: PnidArgs) -> std::process::ExitCode {
+    let outcome = match args.command {
+        PnidCommand::Catalogue(catalogue) => pnid::catalogue_command(&catalogue),
+        PnidCommand::Check(input) => pnid::inspect(&input, false),
+        PnidCommand::Drawing(input) => pnid::inspect(&input, true),
+        PnidCommand::Edit(edit) => pnid::edit(&edit),
+        PnidCommand::Export(export) => pnid::export(&export),
+        PnidCommand::Import(import) => pnid::import(&import),
+    };
+    match outcome {
+        Ok(outcome) => {
+            print!("{}", outcome.text);
+            if outcome.ok {
+                std::process::ExitCode::SUCCESS
+            } else {
+                std::process::ExitCode::from(2)
+            }
+        }
+        Err(message) => {
+            eprintln!("azoth: {message}");
+            std::process::ExitCode::from(2)
+        }
     }
 }
 
@@ -86,11 +112,12 @@ fn run_crosscheck(args: CrosscheckArgs) -> std::process::ExitCode {
 }
 
 fn run_serve(args: ServeArgs) -> std::process::ExitCode {
-    match serve::serve(
+    match serve::serve_with_pnid(
         &args.flowsheet,
         &args.palette,
         args.calc_book.as_deref(),
         args.safety_study.as_deref(),
+        args.pnid.as_deref(),
         args.port,
         &args.allow_origins,
     ) {

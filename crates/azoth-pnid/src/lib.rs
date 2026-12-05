@@ -20,16 +20,22 @@
 
 pub mod command;
 pub mod dexpi;
+pub mod dxf;
 pub mod editor;
 pub mod error;
 pub mod flow;
+pub mod issues;
+pub mod layout;
+pub mod marks;
 pub mod model;
 pub mod projection;
+pub mod proteus_import;
 pub mod routing;
 pub mod sheet;
 pub mod symbol;
 mod symbols_gen;
 pub mod tags;
+pub mod wording;
 
 pub use command::Command;
 pub use editor::{Editor, Envelope, Issue};
@@ -41,3 +47,25 @@ pub use symbol::{
     arc_extremes, catalogue, get, group, place_point, placeable, rotate_point, section,
 };
 pub use symbols_gen::{GROUPS, SECTIONS, SYMBOLS};
+
+/// The symbol palette as the wire carries it: sections, groups and every
+/// symbol's name, extent and tag letter. Geometry stays in the projection.
+#[must_use]
+pub fn catalogue_json() -> serde_json::Value {
+    serde_json::json!({
+        "sections": SECTIONS,
+        "groups": GROUPS,
+        "symbols": catalogue().iter().map(|symbol| serde_json::json!({
+            "key": symbol.key,
+            "dexpi_class": symbol.dexpi_class,
+            "kind": symbol.kind.section(),
+            "label": symbol.label,
+            "label_en": symbol.label_en,
+            "role": symbol.role,
+            "width": symbol.width(),
+            "height": symbol.height(),
+            "tag_letter": symbol.tag_letter,
+            "placeable": symbol.is_placeable(),
+        })).collect::<Vec<_>>(),
+    })
+}

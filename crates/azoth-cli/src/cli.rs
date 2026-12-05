@@ -58,6 +58,86 @@ pub enum Command {
 
     /// Exchange a flowsheet as a DEXPI 2.0 Process model, and back.
     Dexpi(DexpiArgs),
+
+    /// Edit a native P&ID, and exchange it as DEXPI or DXF.
+    Pnid(PnidArgs),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidArgs {
+    #[command(subcommand)]
+    pub command: PnidCommand,
+}
+
+#[derive(Debug, Subcommand)]
+pub enum PnidCommand {
+    /// Print the symbol palette.
+    Catalogue(PnidCatalogueArgs),
+    /// Print the authoring checks.
+    Check(PnidInputArgs),
+    /// Print the projected drawing.
+    Drawing(PnidInputArgs),
+    /// Apply one command and print the envelope.
+    Edit(PnidEditArgs),
+    /// Write the sheet as DEXPI XML or DXF.
+    Export(PnidExportArgs),
+    /// Read a Proteus file into the native TOML.
+    Import(PnidImportArgs),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidCatalogueArgs {
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidInputArgs {
+    /// The native `.pnid.toml`. A blank A3 sheet when absent.
+    #[arg(long)]
+    pub input: Option<std::path::PathBuf>,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidEditArgs {
+    #[arg(long)]
+    pub input: Option<std::path::PathBuf>,
+    /// The command, as its JSON.
+    #[arg(long)]
+    pub command: String,
+    /// Write the edited document here; `-` is stdout.
+    #[arg(long)]
+    pub out: Option<String>,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidExportArgs {
+    #[arg(long)]
+    pub input: Option<std::path::PathBuf>,
+    /// `dexpi` or `dxf`.
+    #[arg(long, default_value = "dexpi")]
+    pub format: String,
+    /// The file to write; `-` is stdout.
+    #[arg(long)]
+    pub out: String,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidImportArgs {
+    /// The Proteus/DEXPI 1.x XML.
+    #[arg(long)]
+    pub input: std::path::PathBuf,
+    /// The native TOML to write; `-` is stdout.
+    #[arg(long)]
+    pub out: String,
+    #[arg(long)]
+    pub json: bool,
 }
 
 #[derive(Debug, clap::Args)]
@@ -226,6 +306,10 @@ pub struct ServeArgs {
     /// The safety study to serve at `/safety`. A blank study when absent.
     #[arg(long)]
     pub safety_study: Option<std::path::PathBuf>,
+
+    /// The P&ID to serve at `/pnid`. A blank A3 sheet when absent.
+    #[arg(long)]
+    pub pnid: Option<std::path::PathBuf>,
 
     /// The port to listen on, on 127.0.0.1. `0` asks the operating system for a free one, which is
     /// printed either way.

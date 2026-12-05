@@ -29,7 +29,7 @@ import pathlib
 import re
 import sys
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, is_dataclass
 
 PIN = "4dd152a4121948a25197cc0f0e1e157e7e2232b6"
 DEFAULT_ROOT = pathlib.Path("/tmp/openpnid-check")
@@ -42,10 +42,14 @@ VOLATILE = {"persistent_id"}
 
 def _canonical(value):
     """A JSON value with the volatile identities removed and keys ordered."""
+    if is_dataclass(value):
+        return _canonical(asdict(value))
     if isinstance(value, dict):
         return {key: _canonical(item) for key, item in sorted(value.items()) if key not in VOLATILE}
     if isinstance(value, (list, tuple)):
         return [_canonical(item) for item in value]
+    if isinstance(value, set):
+        return sorted(_canonical(item) for item in value)
     return value
 
 
@@ -86,23 +90,35 @@ def _import_openpnid(root: pathlib.Path):
         )
     sys.path.insert(0, str(root))
     import openpnid.catalog as catalog
+    import openpnid.dexpi_model as dexpi_model
     import openpnid.dexpi_xml_write as dexpi_xml_write
     import openpnid.flow as flow
+    import openpnid.importer as importer
+    import openpnid.isa as isa
+    import openpnid.layout as layout
     import openpnid.model as model
+    import openpnid.proteus as proteus
     import openpnid.routing as routing
     import openpnid.shapes as shapes
     import openpnid.sheet as sheet
     import openpnid.tags as tags
+    import openpnid.wording as wording
 
     return {
         "catalog": catalog,
         "dexpi": dexpi_xml_write,
+        "dexpi_model": dexpi_model,
         "flow": flow,
+        "importer": importer,
+        "isa": isa,
+        "layout": layout,
         "model": model,
+        "proteus": proteus,
         "routing": routing,
         "shapes": shapes,
         "sheet": sheet,
         "tags": tags,
+        "wording": wording,
     }
 
 
@@ -249,7 +265,9 @@ def _flow_capture(api, drawing) -> dict:
 
 def _blank(api) -> object:
     model = api["model"]
-    return model.Drawing(drawing_no="PID-101", width=420.0, height=297.0)
+    drawing = model.Drawing(drawing_no="PID-101", width=420.0, height=297.0)
+    drawing.title_block.date = "1970-01-01"
+    return drawing
 
 
 def sheet_blank(api):
@@ -381,6 +399,493 @@ SHEETS = {
     "route": sheet_route,
     "flow": sheet_flow,
 }
+
+
+def _pinned_title_block(api, drawing_no: str = "PID-101"):
+    """A title block whose date is fixed, so a capture does not churn daily."""
+    tb = api["sheet"].TitleBlock(
+        owner="Azoth",
+        project="OpenPnID port",
+        project_no="PRJ-101",
+        plant="Unit 100",
+        title="Demo P&ID",
+        drawing_no=drawing_no,
+        revision="B",
+        scale="1:100",
+        date="1970-01-01",
+        sheet="1/2",
+        designer="PM",
+        checker="QA",
+        reviewer="RV",
+        approver="AP",
+    )
+    tb.revisions = [
+        {"rev": "A", "date": "2026-01-01", "note": "Issued for design", "by": "PM"},
+        {"rev": "B", "date": "2026-02-01", "note": "Instrumentation added", "by": "PM"},
+    ]
+    return tb
+
+
+def _instrument_capture(api, name: str, drawing) -> dict:
+    """A drawing and every scene the renderers share, in one record."""
+    return {
+        "name": name,
+        "pin": PIN,
+        "document": drawing.to_dict(),
+        "items": [_item_capture(api, item) for item in drawing.items],
+        "pipes": [_pipe_capture(drawing, pipe) for pipe in drawing.pipes],
+        "bubbles": [asdict(bubble) for bubble in drawing.bubbles],
+        "signals": [asdict(signal) for signal in drawing.signals],
+        "trips": [asdict(trip) for trip in drawing.trips],
+        "notes": [{**asdict(note), "lines": note.lines()} for note in drawing.notes],
+        "actuations": [
+            {"actuator": actuator, "valve": valve} for actuator, valve in drawing.actuations
+        ],
+        "signal_links": [
+            {"source": source, "target": target, "id": link}
+            for source, target, link in drawing.signal_links()
+        ],
+        "off_page": [
+            {"item": item.id, **asdict(item.off_page)}
+            for item in drawing.items
+            if item.off_page is not None
+        ],
+        "scene": _scene_capture(api, drawing),
+    }
+
+
+def _scene_capture(api, drawing, lang: str = "zh") -> dict:
+    """Every placement the SVG, PDF and DXF renderers read from layout.py."""
+    layout = api["layout"]
+    spots = layout.label_spots(drawing)
+    lettered = layout.lettered_pipes(drawing)
+    jumps = layout.jump_points(drawing)
+    return {
+        "jumps": {pipe_id: [list(point) for point in points] for pipe_id, points in jumps.items()},
+        "unbridged": [[a, b, list(point)] for a, b, point in layout.unbridged_crossings(drawing)],
+        "label_spots": {item_id: asdict(spot) for item_id, spot in spots.items()},
+        "lettered": {pipe_id: asdict(spot) for pipe_id, spot in lettered.items()},
+        "pipe_marks": {
+            pipe_id: [asdict(mark) for mark in marks]
+            for pipe_id, marks in layout.pipe_marks(drawing).items()
+        },
+        "pipe_primitives": {
+            pipe.id: layout.pipe_primitives(
+                [list(point) for point in drawing.route(pipe)],
+                jumps.get(pipe.id, []),
+            )
+            for pipe in drawing.pipes
+        },
+        "valve_bubbles": [list(row) for row in layout.valve_bubbles(drawing)],
+        "signal_lines": [asdict(line) for line in layout.signal_lines(drawing)],
+        "function_boxes": {
+            bubble.id: list(layout.function_box(bubble)) for bubble in drawing.bubbles
+        },
+        "voting_boxes": {
+            bubble.id: (list(box) if (box := layout.voting_box(bubble, drawing)) else None)
+            for bubble in drawing.bubbles
+        },
+        "vote_stems": {
+            bubble.id: [list(point) for point in layout.vote_stem(bubble, box)]
+            for bubble in drawing.bubbles
+            if (box := layout.voting_box(bubble, drawing))
+        },
+        "trip_boxes": {trip.id: list(layout.trip_box(trip)) for trip in drawing.trips},
+        "note_rows": {
+            note.id: [[text, x, y] for text, x, y in layout.note_rows(note, lang)]
+            for note in drawing.notes
+        },
+        "note_boxes": {note.id: list(layout.note_box(note)) for note in drawing.notes},
+        "sheet": api["sheet"].primitives(drawing.width, drawing.height, drawing.title_block, lang),
+    }
+
+
+def _frame_capture(api) -> dict:
+    sheet = api["sheet"]
+    sizes = {}
+    for name, (width, height) in sheet.SIZES.items():
+        title = _pinned_title_block(api, "PID-001")
+        samples = [
+            [x, y, sheet.zone_of(x, y, width, height)]
+            for x, y in (
+                (0.0, 0.0),
+                (width, height),
+                (width / 2, height / 2),
+                (sheet.FILING_MARGIN, sheet.EDGE_MARGIN),
+                (width - sheet.EDGE_MARGIN, height - sheet.EDGE_MARGIN),
+            )
+        ]
+        sizes[name] = {
+            "width": width,
+            "height": height,
+            "primitives": sheet.primitives(width, height, title),
+            "zones": samples,
+        }
+    return {"pin": PIN, "sizes": sizes}
+
+
+def rich_sheet(api):
+    """A connected, instrumented sheet: sheet furniture, marks, signals, notes."""
+    drawing = _blank(api)
+    drawing.title_block = _pinned_title_block(api, drawing.drawing_no)
+    pipe_in = drawing.place("FlowInPipeOffPageConnector", 35.0, 170.0, tag="CP-101")
+    pump = drawing.place("CentrifugalPump", 70.0, 170.0, tag="P-101")
+    valve = drawing.place("GateValve", 120.0, 170.0, tag="XV-101")
+    fcv = drawing.place("GlobeValve", 180.0, 170.0, tag="FV-101")
+    tank = drawing.place("StorageTank", 300.0, 170.0, tag="T-101")
+    pipe_out = drawing.place("FlowOutPipeOffPageConnector", 370.0, 170.0, tag="CP-102")
+
+    drawing.connect(
+        pipe_in.id,
+        "out",
+        pump.id,
+        "suction",
+        line_number="L-100",
+        fluid_code="P",
+        dn="DN50",
+        piping_class="A1A",
+    )
+    first = drawing.connect(
+        pump.id,
+        "discharge",
+        valve.id,
+        "in",
+        line_number="L-101",
+        fluid_code="P",
+        dn="DN50",
+        piping_class="A1A",
+    )
+    drawing.connect(
+        valve.id,
+        "out",
+        fcv.id,
+        "in",
+        line_number="L-101",
+        fluid_code="P",
+        dn="DN50",
+        piping_class="A1A",
+    )
+    drawing.connect(
+        fcv.id,
+        "out",
+        tank.id,
+        "in",
+        line_number="L-101",
+        fluid_code="P",
+        dn="DN50",
+        piping_class="A1A",
+    )
+    drawing.connect(
+        tank.id,
+        "out",
+        pipe_out.id,
+        "in",
+        line_number="L-102",
+        fluid_code="P",
+        dn="DN50",
+        piping_class="A1A",
+    )
+    model = api["model"]
+    for number, fluid, dn in (
+        ("L-100", "P", "DN50"),
+        ("L-101", "P", "DN50"),
+        ("L-102", "P", "DN50"),
+    ):
+        drawing.lines[number] = model.LineSpec(
+            attrs={
+                "LineNumber": number,
+                "FluidCode": fluid,
+                "PipingClassCode": "A1A",
+                "NominalDiameterRepresentation": dn,
+            }
+        )
+    drawing.update_pipe(first.id, insulation="H", slope="1:100 → T-101")
+
+    drawing.update_nozzle(tank.id, "manhole", nozzle_class="AccessNozzle", sub_tag="M1")
+    nozzle = drawing.add_nozzle_at(tank.id, tank.x + 10.0, tank.y + 10.0, "InstrumentNozzle")
+
+    ft = drawing.add_bubble("FT-101", "F", "T", 150.0, 205.0, attached_to=first.id)
+    ft.tap = drawing.point_on(first, 150.0, 170.0)
+    pt = drawing.add_bubble(
+        "PT-101", "P", "T", 270.0, 220.0, attached_to=tank.id, attached_port="n2"
+    )
+    drawing.add_bubble(
+        "LT-101", "L", "T", 330.0, 210.0, attached_to=tank.id, attached_port=nozzle.name
+    )
+    interlock = drawing.add_bubble("IS-101", "I", "S", 220.0, 245.0, kind="interlock")
+    trip = drawing.add_trip("停泵 P-101", 300.0, 245.0)
+    incoming = drawing.place("FlowInSignalOffPageConnector", 55.0, 245.0, tag="SC-101")
+    outgoing = drawing.place("FlowOutSignalOffPageConnector", 350.0, 245.0, tag="SC-102")
+    incoming.off_page = model.OffPageRef(number="1", ref_drawing="PID-102", ref_connector="2")
+    outgoing.off_page = model.OffPageRef(number="2", ref_drawing="PID-102", ref_connector="1")
+
+    drawing.make_control_valve(fcv.id)
+    ft.signal_to = fcv.id
+    drawing.add_signal(pt.id, fcv.id)
+    drawing.add_signal(ft.id, interlock.id)
+    drawing.add_signal(interlock.id, trip.id)
+    drawing.add_signal(incoming.id, interlock.id)
+    drawing.add_signal(interlock.id, outgoing.id)
+
+    note = drawing.add_note(
+        "设备附近严禁明火\n检修时执行盲板抽堵", 40.0, 100.0, number="1", size=3.0
+    )
+    drawing.update_note(note, about=[tank.id, first.id])
+    return drawing
+
+
+def marks_sheet(api):
+    """Two crossing lines with a jump, flow arrows, insulation and slope."""
+    drawing = _blank(api)
+    drawing.title_block = _pinned_title_block(api, drawing.drawing_no)
+    left = drawing.place("CentrifugalPump", 60.0, 120.0, tag="P-201")
+    right = drawing.place("Tank", 300.0, 120.0, tag="T-201")
+    low = drawing.place("CentrifugalPump", 180.0, 40.0, tag="P-202")
+    high = drawing.place("Tank", 180.0, 250.0, tag="T-202")
+    horizontal = drawing.connect(
+        left.id,
+        "discharge",
+        right.id,
+        "in",
+        line_number="L-201",
+        fluid_code="P",
+        dn="DN80",
+        piping_class="A1A",
+    )
+    vertical = drawing.connect(
+        low.id,
+        "discharge",
+        high.id,
+        "in",
+        line_number="L-202",
+        fluid_code="CW",
+        dn="DN50",
+        piping_class="A1A",
+    )
+    horizontal.route_points = [(75.0, 120.0), (285.0, 120.0)]
+    vertical.route_points = [(180.0, 55.0), (180.0, 235.0)]
+    drawing.update_pipe(horizontal.id, insulation="H", slope="1:100 → T-201")
+    return drawing
+
+
+def issue_sheets(api) -> dict[str, object]:
+    """One drawing per authoring gap, so every issue kind has an oracle."""
+    model = api["model"]
+    rows: dict[str, object] = {}
+
+    drawing = _blank(api)
+    drawing.place("CentrifugalPump", 100.0, 150.0, tag="P-101")
+    rows["open_port"] = drawing
+
+    drawing = _blank(api)
+    drawing.place("ControlledActuator", 100.0, 150.0, tag="YC-101")
+    rows["actuator_unattached"] = drawing
+
+    drawing = _blank(api)
+    drawing.place("FlowInSignalOffPageConnector", 100.0, 150.0, tag="SC-101")
+    rows["signal_connector_dangling"] = drawing
+
+    drawing = _blank(api)
+    drawing.add_bubble("IS-101", "I", "S", 100.0, 150.0, kind="interlock")
+    rows["interlock_without_input"] = drawing
+
+    drawing = _blank(api)
+    trigger = drawing.add_bubble("FT-101", "F", "T", 80.0, 180.0)
+    interlock = drawing.add_bubble("IS-102", "I", "S", 100.0, 150.0, kind="interlock")
+    drawing.add_signal(trigger.id, interlock.id)
+    rows["interlock_without_output"] = drawing
+
+    drawing = _blank(api)
+    drawing.add_trip("停泵 P-101", 100.0, 150.0)
+    rows["trip_without_input"] = drawing
+
+    rows["installed_backwards"] = sheet_flow(api)
+    drawing = sheet_connect(api)
+    drawing.reverse(drawing.pipes[0].id)
+    rows["pipes_against_flow"] = drawing
+
+    drawing = _blank(api)
+    item = drawing.place("CentrifugalPump", 100.0, 150.0, tag="P-101")
+    item.x, item.y = -50.0, -50.0
+    rows["off_sheet"] = drawing
+
+    drawing = _blank(api)
+    a = drawing.place("Tank", 100.0, 100.0, tag="T-301")
+    b = drawing.place("Tank", 200.0, 200.0, tag="T-302")
+    c = drawing.place("Tank", 100.0, 200.0, tag="T-303")
+    d = drawing.place("Tank", 200.0, 100.0, tag="T-304")
+    first = drawing.connect(a.id, "in", b.id, "in", line_number="L-301")
+    second = drawing.connect(c.id, "in", d.id, "in", line_number="L-302")
+    first.route_points = [(100.0, 100.0), (200.0, 200.0)]
+    second.route_points = [(100.0, 200.0), (200.0, 100.0)]
+    rows["crossing_without_jump"] = drawing
+
+    drawing = _blank(api)
+    drawing.place("CentrifugalPump", 100.0, 150.0, tag="P-101")
+    rows["no_piping"] = drawing
+
+    # Keep a reference to the model so a future kind cannot slip in unseen.
+    assert model is not None
+    return rows
+
+
+def _lineage_capture(api) -> dict:
+    model = api["dexpi_model"].model()
+    rows = []
+    for key in sorted(api["shapes"].library()):
+        symbol = api["shapes"].library()[key]
+        cls = symbol.dexpi_class
+        qualified = model.qualified(cls) if cls else None
+        rows.append(
+            {
+                "key": key,
+                "dexpi_class": cls,
+                "qualified": qualified,
+                "operated": bool(qualified and model.is_a(qualified, "Plant/Piping.OperatedValve")),
+                "sensing_location": bool(
+                    qualified and model.is_a(qualified, "Plant/Instrumentation.SensingLocation")
+                ),
+            }
+        )
+    operated = sorted({r["dexpi_class"] for r in rows if r["operated"] and r["dexpi_class"]})
+    sensing = sorted({r["dexpi_class"] for r in rows if r["sensing_location"] and r["dexpi_class"]})
+    return {"pin": PIN, "symbols": rows, "operated": operated, "sensing_locations": sensing}
+
+
+def _write_toml_list(path: pathlib.Path, name: str, values: list[str]) -> None:
+    lines = [
+        "# Generated by validation/openpnid/probe_pnid.py from OpenPnID",
+        "# `dexpi_model.is_a()` at the pin; do not edit.",
+        "",
+        f"{name} = [",
+    ]
+    lines += [f"  {json.dumps(value)}," for value in values]
+    lines += ["]", ""]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def _entity_signature(entity) -> dict:
+    """A DXF entity with its handle and the clock removed."""
+    out = {"type": entity.dxftype(), "layer": entity.dxf.get("layer", "")}
+    kind = out["type"]
+    if kind == "INSERT":
+        out.update(
+            {
+                "name": entity.dxf.get("name", ""),
+                "insert": list(entity.dxf.get("insert", (0, 0, 0)))[:2],
+                "rotation": entity.dxf.get("rotation", 0.0),
+                "xscale": entity.dxf.get("xscale", 1.0),
+                "yscale": entity.dxf.get("yscale", 1.0),
+            }
+        )
+    elif kind == "LWPOLYLINE":
+        out.update(
+            {
+                "points": [list(point)[:2] for point in entity.get_points("xy")],
+                "closed": bool(entity.closed),
+                "lineweight": entity.dxf.get("lineweight", -1),
+            }
+        )
+    elif kind in ("CIRCLE", "ARC"):
+        out.update(
+            {
+                "center": list(entity.dxf.get("center", (0, 0, 0)))[:2],
+                "radius": entity.dxf.get("radius", 0.0),
+            }
+        )
+        if kind == "ARC":
+            out["start"] = entity.dxf.get("start_angle", 0.0)
+            out["end"] = entity.dxf.get("end_angle", 0.0)
+    elif kind == "TEXT":
+        out.update(
+            {
+                "text": entity.dxf.get("text", ""),
+                "insert": list(entity.dxf.get("insert", (0, 0, 0)))[:2],
+                "height": entity.dxf.get("height", 0.0),
+                "rotation": entity.dxf.get("rotation", 0.0),
+                "halign": entity.dxf.get("halign", 0),
+                "valign": entity.dxf.get("valign", 0),
+            }
+        )
+    elif kind == "LINE":
+        out.update(
+            {
+                "start": list(entity.dxf.get("start", (0, 0, 0)))[:2],
+                "end": list(entity.dxf.get("end", (0, 0, 0)))[:2],
+            }
+        )
+    elif kind == "HATCH":
+        out["solid_fill"] = bool(entity.dxf.get("solid_fill", False))
+        out["paths"] = len(entity.paths)
+    try:
+        xdata = entity.get_xdata("OPENPNID")
+    except Exception:
+        xdata = None
+    if xdata:
+        out["xdata"] = [[code, value] for code, value in xdata]
+    return out
+
+
+def _dxf_capture(_api, drawing, output: pathlib.Path) -> dict:
+    """Write the drawing with OpenPnID's ezdxf writer and record its entities."""
+    import ezdxf  # imported only where the DXF capture is asked for
+    import openpnid.dxf as dxf
+
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / "sheet_instruments.dxf"
+    dxf.write(drawing, path)
+    document = ezdxf.readfile(path)
+    layers = [
+        {
+            "name": layer.dxf.name,
+            "color": layer.dxf.color,
+            "linetype": layer.dxf.linetype,
+            "lineweight": layer.dxf.lineweight,
+        }
+        for layer in document.layers
+    ]
+    blocks = {}
+    for block in document.blocks:
+        if block.name.startswith("*"):
+            continue
+        blocks[block.name] = sorted(
+            (_entity_signature(entity) for entity in block),
+            key=lambda row: json.dumps(row, sort_keys=True, ensure_ascii=False),
+        )
+    entities = sorted(
+        (_entity_signature(entity) for entity in document.modelspace()),
+        key=lambda row: json.dumps(row, sort_keys=True, ensure_ascii=False),
+    )
+    header = {
+        name: document.header.get(name)
+        for name in ("$ACADVER", "$INSUNITS", "$MEASUREMENT", "$DWGCODEPAGE")
+    }
+    path.unlink()
+    return {
+        "pin": PIN,
+        "header": header,
+        "layers": sorted(layers, key=lambda row: row["name"]),
+        "blocks": blocks,
+        "entities": entities,
+    }
+
+
+def _proteus_capture(api, drawing, output: pathlib.Path) -> dict:
+    """The rich sheet through Proteus and back through OpenPnID's importer."""
+    from datetime import UTC, datetime
+
+    output.mkdir(parents=True, exist_ok=True)
+    xml = _stable_xml(api["proteus"].dumps(drawing, timestamp=datetime(1970, 1, 1, tzinfo=UTC)))
+    path = output / "sheet_instruments.xml"
+    path.write_text(xml, encoding="utf-8")
+    loaded, report = api["importer"].load(path)
+    return {
+        "pin": PIN,
+        "xml_sha256": hashlib.sha256(xml.encode()).hexdigest(),
+        "report": asdict(report),
+        "drawing": _instrument_capture(api, "proteus_import", loaded),
+    }
 
 
 def _command_capture(api) -> list[dict]:
@@ -561,6 +1066,173 @@ def _command_capture(api) -> list[dict]:
     return rows
 
 
+def _instrument_command_capture(api) -> list[dict]:
+    """Every new instrument command against the rich sheet's own state."""
+    rows: list[dict] = []
+
+    def run(name: str, base, change):
+        drawing = copy.deepcopy(base)
+        before = _instrument_capture(api, name, drawing)
+        outcome = change(drawing)
+        rows.append(
+            {
+                "name": name,
+                "before": before,
+                "after": _instrument_capture(api, name, drawing),
+                "outcome": outcome,
+            }
+        )
+
+    rich = rich_sheet(api)
+    base = sheet_place(api)
+
+    def add_bubble(drawing):
+        bubble = drawing.add_bubble(
+            "FT-201",
+            "F",
+            "T",
+            210.0,
+            180.0,
+            attached_to=drawing.items[0].id,
+        )
+        return {"bubble": bubble.id, "tag": bubble.tag, "loop": bubble.loop}
+
+    run("add_bubble", base, add_bubble)
+
+    def update_bubble(drawing):
+        bubble = drawing.bubbles[0]
+        drawing.update_bubble(
+            bubble.id,
+            voting="2oo3",
+            sil="SIL2",
+            location=api["model"].CENTRAL,
+            loop="201",
+            tag="FIT-201",
+        )
+        return {
+            "bubble": bubble.id,
+            "tag": bubble.tag,
+            "voting": bubble.voting,
+            "sil": bubble.sil,
+            "location": bubble.location,
+            "loop": bubble.loop,
+        }
+
+    run("update_bubble", rich, update_bubble)
+
+    def add_signal(drawing):
+        signal = drawing.add_signal(drawing.bubbles[0].id, drawing.trips[0].id)
+        return {"signal": signal.id if signal else None}
+
+    run("add_signal", rich, add_signal)
+
+    def add_trip(drawing):
+        trip = drawing.add_trip("停泵 P-102", 250.0, 260.0)
+        return {"trip": trip.id, "text": trip.text}
+
+    run("add_trip", rich, add_trip)
+
+    def update_trip(drawing):
+        trip = drawing.trips[0]
+        drawing.update_trip(trip.id, text="停泵 P-103", x=280.0, y=270.0)
+        return {"trip": trip.id, "text": trip.text, "x": trip.x, "y": trip.y}
+
+    run("update_trip", rich, update_trip)
+
+    def add_note(drawing):
+        note = drawing.add_note("排污至地漏", 60.0, 70.0, number="2", size=3.5)
+        return {"note": note.id, "text": note.text, "number": note.number, "size": note.size}
+
+    run("add_note", rich, add_note)
+
+    def update_note(drawing):
+        note = drawing.notes[0]
+        drawing.update_note(
+            note,
+            text="设备附近严禁明火\n检修时执行盲板抽堵\n并办理作业票",
+            number="3",
+            size=3.5,
+            x=45.0,
+            y=105.0,
+            about=[drawing.items[2].id],
+        )
+        return {
+            "note": note.id,
+            "text": note.text,
+            "number": note.number,
+            "size": note.size,
+            "about": note.about,
+        }
+
+    run("update_note", rich, update_note)
+
+    def actuate(drawing):
+        valve = drawing.place("GlobeValve", 180.0, 180.0, tag="FV-201")
+        actuator = drawing.make_control_valve(valve.id)
+        return {"valve": valve.id, "actuator": actuator.id, "actuation": [actuator.id, valve.id]}
+
+    run("actuate", base, actuate)
+
+    def add_nozzle_at(drawing):
+        item = drawing.items[0]
+        port = drawing.add_nozzle_at(item.id, item.x, item.y + 10.0, "InstrumentNozzle")
+        return {
+            "item": item.id,
+            "port": port.name,
+            "side": port.side,
+            "dx": port.dx,
+            "dy": port.dy,
+            "nozzle_class": port.nozzle_class,
+        }
+
+    run("add_nozzle_at", base, add_nozzle_at)
+
+    def batch_bubble(drawing):
+        bubble = drawing.bubbles[0]
+        drawing.apply_batch(
+            [
+                {
+                    "kind": "bubble",
+                    "id": bubble.id,
+                    "set": {"tag": "FIT-202", "loop": "202"},
+                }
+            ]
+        )
+        return {"bubble": bubble.id, "tag": bubble.tag, "loop": bubble.loop}
+
+    run("batch_bubble", rich, batch_bubble)
+
+    return rows
+
+
+def _issues_capture(api) -> dict:
+    scenarios = {}
+    kinds: set[str] = set()
+    for name, drawing in issue_sheets(api).items():
+        issues = drawing.issues()
+        scenarios[name] = issues
+        kinds |= {issue["kind"] for issue in issues}
+    return {"pin": PIN, "scenarios": scenarios, "kinds": sorted(kinds)}
+
+
+def _dexpi_instruments_capture(api, output: pathlib.Path) -> dict:
+    drawing = rich_sheet(api)
+    _, report = api["dexpi"].build(drawing)
+    xml = _stable_xml(api["dexpi"].dumps(drawing))
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "sheet_instruments.xml").write_text(xml, encoding="utf-8")
+    return {
+        "pin": PIN,
+        "sheet": "instruments",
+        "xml_sha256": hashlib.sha256(xml.encode()).hexdigest(),
+        "report": {
+            "written": report.written,
+            "dropped": sorted(report.dropped),
+            "stand_ins": sorted(report.stand_ins),
+        },
+    }
+
+
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
 
@@ -616,9 +1288,31 @@ def main() -> int:
     parser.add_argument("--sheets", action="store_true")
     parser.add_argument("--commands", action="store_true")
     parser.add_argument("--dexpi", action="store_true")
+    parser.add_argument("--frame", action="store_true")
+    parser.add_argument("--marks", action="store_true")
+    parser.add_argument("--instruments", action="store_true")
+    parser.add_argument("--issues", action="store_true")
+    parser.add_argument("--lineage", action="store_true")
+    parser.add_argument("--proteus", action="store_true")
+    parser.add_argument("--dxf", action="store_true")
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
-    if not any((args.symbols, args.sheets, args.commands, args.dexpi, args.all)):
+    if not any(
+        (
+            args.symbols,
+            args.sheets,
+            args.commands,
+            args.dexpi,
+            args.frame,
+            args.marks,
+            args.instruments,
+            args.issues,
+            args.lineage,
+            args.proteus,
+            args.dxf,
+            args.all,
+        )
+    ):
         args.all = True
     api = _import_openpnid(args.root)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -643,6 +1337,48 @@ def main() -> int:
         )
     if args.all or args.dexpi:
         _write_json(args.out / "dexpi_report.json", _dexpi_capture(api, args.out / "dexpi"))
+    if args.all or args.frame:
+        _write_json(args.out / "sheet_frame.json", _frame_capture(api))
+    if args.all or args.marks:
+        _write_json(
+            args.out / "sheet_marks.json",
+            _instrument_capture(api, "marks", marks_sheet(api)),
+        )
+    rich = rich_sheet(api) if args.all or args.instruments or args.proteus or args.dxf else None
+    if args.all or args.instruments:
+        _write_json(
+            args.out / "sheet_instruments.json",
+            _instrument_capture(api, "instruments", rich),
+        )
+        _write_json(
+            args.out / "commands_instruments.json",
+            {"pin": PIN, "commands": _instrument_command_capture(api)},
+        )
+        _write_json(
+            args.out / "dexpi_instruments_report.json",
+            _dexpi_instruments_capture(api, args.out / "dexpi"),
+        )
+    if args.all or args.issues:
+        _write_json(args.out / "issues_all.json", _issues_capture(api))
+    if args.all or args.lineage:
+        lineage = _lineage_capture(api)
+        _write_json(args.out / "lineage.json", lineage)
+        _write_toml_list(args.out / "operated_valves.toml", "operated", lineage["operated"])
+        _write_toml_list(
+            args.out / "sensing_locations.toml",
+            "sensing_locations",
+            lineage["sensing_locations"],
+        )
+    if args.all or args.proteus:
+        _write_json(
+            args.out / "proteus" / "import.json",
+            _proteus_capture(api, rich, args.out / "proteus"),
+        )
+    if args.all or args.dxf:
+        _write_json(
+            args.out / "dxf_signatures.json",
+            _dxf_capture(api, rich, args.out / "dxf"),
+        )
     print(f"captures written to {args.out}")
     return 0
 

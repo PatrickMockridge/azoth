@@ -11,6 +11,8 @@ use azoth_dexpi::model::{Child, ComponentChild, Document, Object};
 use azoth_pnid::dexpi::export;
 use azoth_pnid::model::{ConnectOptions, PnidDocument};
 
+mod support;
+
 fn connected() -> PnidDocument {
     let mut document = PnidDocument::blank();
     document.id = "PID-101".to_string();
@@ -99,8 +101,17 @@ fn the_export_has_the_captured_object_inventory() {
 }
 
 #[test]
-fn the_export_passes_the_embedded_dexpi_schema() {
-    let report = export(&connected()).expect("exports");
+fn the_rich_export_has_the_captured_instrument_inventory() {
+    let report = export(&support::rich()).expect("exports");
+    let ours = azoth_dexpi::reader::read(&report.xml).expect("reads its own export");
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../validation/openpnid/captures/dexpi/sheet_instruments.xml");
+    let capture = std::fs::read_to_string(&path).expect("the capture");
+    let theirs = azoth_dexpi::reader::read(&capture).expect("reads the capture");
+    assert_eq!(signatures(&ours.document), signatures(&theirs.document));
+}
+
+fn assert_schema(xml: &str) {
     let schema =
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../azoth-dexpi/schema/DEXPI_XML_Schema.xsd");
     let mut child = Command::new("xmllint")
@@ -117,7 +128,7 @@ fn the_export_passes_the_embedded_dexpi_schema() {
         .stdin
         .as_mut()
         .expect("stdin")
-        .write_all(report.xml.as_bytes())
+        .write_all(xml.as_bytes())
         .expect("writes");
     let output = child.wait_with_output().expect("waits");
     assert!(
@@ -125,4 +136,16 @@ fn the_export_passes_the_embedded_dexpi_schema() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
+}
+
+#[test]
+fn the_export_passes_the_embedded_dexpi_schema() {
+    let report = export(&connected()).expect("exports");
+    assert_schema(&report.xml);
+}
+
+#[test]
+fn the_rich_export_passes_the_embedded_dexpi_schema() {
+    let report = export(&support::rich()).expect("exports");
+    assert_schema(&report.xml);
 }

@@ -44,6 +44,34 @@ pub enum PnidError {
     NotInsertable { class: String },
     #[error("`{id}` has no direction that can be turned")]
     NotReversible { id: String },
+    #[error("the sheet has no balloon `{id}`")]
+    NoSuchBubble { id: String },
+    #[error("the sheet has no note `{id}`")]
+    NoSuchNote { id: String },
+    #[error("the sheet has no electrical action `{id}`")]
+    NoSuchTrip { id: String },
+    #[error("a balloon already has the tag `{id}`")]
+    DuplicateBubble { id: String },
+    #[error("an instrument needs a tag")]
+    InstrumentTagRequired,
+    #[error("an electrical action has to say what it stops")]
+    TripTextRequired,
+    #[error("a note cannot be empty")]
+    NoteTextRequired,
+    #[error("note text height must be between 1.5 and 20 mm")]
+    NoteSizeOutOfRange,
+    #[error("a signal starts at an instrument, interlock or incoming connector")]
+    SignalSourceUnsupported,
+    #[error("a signal ends at an instrument, interlock, action, valve or outgoing connector")]
+    SignalTargetUnsupported,
+    #[error("those two already have a signal line")]
+    DuplicateSignal,
+    #[error("`{id}` is not an operated valve, or already has an actuator")]
+    NotOperableValve { id: String },
+    #[error("`{id}` is not an off-page connector")]
+    NotAnOffPageConnector { id: String },
+    #[error("reading the Proteus file: {0}")]
+    ProteusImport(String),
     #[error("reading the command: {0}")]
     Json(#[from] serde_json::Error),
     #[error("writing the DEXPI file: {0}")]

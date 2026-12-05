@@ -13,6 +13,7 @@ use std::collections::BTreeMap;
 
 use serde::Deserialize;
 
+use crate::model::{BubbleUpdate, NoteUpdate};
 use crate::symbol::Side;
 
 /// One edit, tagged by `command` on the wire.
@@ -29,6 +30,8 @@ pub enum Command {
         rotation: Option<f64>,
         #[serde(default)]
         mirrored: Option<bool>,
+        #[serde(default)]
+        actuated: Option<bool>,
     },
     Move {
         item: String,
@@ -101,6 +104,8 @@ pub enum Command {
         item: Option<String>,
         #[serde(default)]
         tag: Option<String>,
+        #[serde(default)]
+        actuated: Option<bool>,
     },
     Branch {
         pipe: String,
@@ -146,6 +151,111 @@ pub enum Command {
         fields: BTreeMap<String, String>,
     },
     PullIn,
+    AddBubble {
+        tag: String,
+        #[serde(default)]
+        first: String,
+        #[serde(default)]
+        succ: String,
+        x: f64,
+        y: f64,
+        #[serde(default)]
+        attached_to: Option<String>,
+        #[serde(default)]
+        attached_port: Option<String>,
+        #[serde(default)]
+        modifier: Option<String>,
+        #[serde(default)]
+        signal_to: Option<String>,
+        #[serde(rename = "loop", default)]
+        loop_id: Option<String>,
+        #[serde(default)]
+        panel: Option<bool>,
+        #[serde(default)]
+        kind: Option<String>,
+    },
+    UpdateBubble {
+        bubble: String,
+        #[serde(default)]
+        set: BubbleUpdate,
+    },
+    AddSignal {
+        source: String,
+        target: String,
+    },
+    AddTrip {
+        #[serde(default)]
+        text: String,
+        x: f64,
+        y: f64,
+        #[serde(default)]
+        from: Option<String>,
+    },
+    UpdateTrip {
+        trip: String,
+        #[serde(default)]
+        text: Option<String>,
+        #[serde(default)]
+        x: Option<f64>,
+        #[serde(default)]
+        y: Option<f64>,
+    },
+    AddNote {
+        #[serde(default)]
+        text: String,
+        x: f64,
+        y: f64,
+        #[serde(default)]
+        number: Option<String>,
+        #[serde(default)]
+        size: Option<f64>,
+    },
+    UpdateNote {
+        note: String,
+        #[serde(default)]
+        set: NoteUpdate,
+    },
+    Actuate {
+        valve: String,
+        #[serde(default)]
+        actuator: Option<String>,
+    },
+    Wire {
+        bubble: String,
+        kind: String,
+        #[serde(default)]
+        pipe: Option<String>,
+        #[serde(default)]
+        item: Option<String>,
+        #[serde(default)]
+        port: Option<String>,
+        #[serde(default)]
+        x: Option<f64>,
+        #[serde(default)]
+        y: Option<f64>,
+        #[serde(default)]
+        target: Option<String>,
+    },
+    AddNozzleAt {
+        item: String,
+        x: f64,
+        y: f64,
+        #[serde(default)]
+        nozzle_class: Option<String>,
+    },
+    SetOffPage {
+        item: String,
+        #[serde(default)]
+        number: Option<String>,
+        #[serde(default)]
+        ref_drawing: Option<String>,
+        #[serde(default)]
+        ref_connector: Option<String>,
+        #[serde(default)]
+        ref_item: Option<String>,
+        #[serde(default)]
+        linked_persistent: Option<String>,
+    },
 }
 
 /// One row of a table edit, the shape `model.py::apply_batch` reads.

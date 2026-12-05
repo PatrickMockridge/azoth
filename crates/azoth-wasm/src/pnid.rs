@@ -8,7 +8,6 @@
 use wasm_bindgen::prelude::*;
 
 use azoth_pnid::editor::Editor;
-use azoth_pnid::{GROUPS, SECTIONS, catalogue};
 
 use crate::failed;
 
@@ -101,6 +100,29 @@ impl PnidEditor {
         let report = azoth_pnid::dexpi::export(self.editor.document()).map_err(failed)?;
         serde_json::to_string(&report).map_err(failed)
     }
+
+    /// The DXF text and its size, for Save As.
+    ///
+    /// # Errors
+    /// A drawing that cannot be serialised.
+    pub fn export_dxf(&self) -> Result<String, JsValue> {
+        let view = azoth_pnid::projection::project(self.editor.document());
+        let report = azoth_pnid::dxf::export(&view);
+        serde_json::to_string(&report).map_err(failed)
+    }
+}
+
+/// Read a Proteus file into a new editor.
+///
+/// # Errors
+/// XML this reader cannot read, or a document that cannot be written.
+#[wasm_bindgen]
+pub fn pnid_import_proteus(xml: &str) -> Result<PnidEditor, JsValue> {
+    let (document, _) = azoth_pnid::proteus_import::import(xml).map_err(failed)?;
+    let text = document.to_toml().map_err(failed)?;
+    Editor::open(&text)
+        .map(|editor| PnidEditor { editor })
+        .map_err(failed)
 }
 
 /// A blank A3 sheet, as the TOML a `PnidEditor` opens.
@@ -119,41 +141,5 @@ pub fn pnid_blank() -> Result<String, JsValue> {
 /// A catalogue that cannot be serialised.
 #[wasm_bindgen]
 pub fn pnid_catalogue_json() -> Result<String, JsValue> {
-    let symbols: Vec<serde_json::Value> = catalogue()
-        .iter()
-        .map(|symbol| {
-            serde_json::json!({
-                "key": symbol.key,
-                "dexpi_class": symbol.dexpi_class,
-                "kind": symbol.kind.section(),
-                "label": symbol.label,
-                "label_en": symbol.label_en,
-                "role": symbol.role,
-                "width": symbol.width(),
-                "height": symbol.height(),
-                "tag_letter": symbol.tag_letter,
-                "placeable": symbol.is_placeable(),
-            })
-        })
-        .collect();
-    let sections: Vec<serde_json::Value> = SECTIONS
-        .iter()
-        .map(|section| serde_json::json!({ "key": section.key, "label": section.label }))
-        .collect();
-    let groups: Vec<serde_json::Value> = GROUPS
-        .iter()
-        .map(|group| {
-            serde_json::json!({
-                "key": group.key,
-                "group": group.group,
-                "label": group.label,
-            })
-        })
-        .collect();
-    serde_json::to_string(&serde_json::json!({
-        "sections": sections,
-        "groups": groups,
-        "symbols": symbols,
-    }))
-    .map_err(failed)
+    serde_json::to_string(&azoth_pnid::catalogue_json()).map_err(failed)
 }

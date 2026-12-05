@@ -1,0 +1,12 @@
+{
+  "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+  "report": {
+    "dropped": [
+      "L-101.坡度后面的说明（→ T-101，DEXPI 2 的坡度只有数值）"
+    ],
+    "stand_ins": [],
+    "written": 269
+  },
+  "sheet": "instruments",
+  "xml_sha256": "530c45f17718db921df1c67c8c4477dcc29a5187803bae390ef33141421c3a17"
+}

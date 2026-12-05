@@ -65,6 +65,7 @@ use std::net::{TcpListener, TcpStream};
 use std::path::Path;
 
 use azoth_core::{AzothError, Result};
+use azoth_pnid::editor::Editor as PnidEditor;
 use azoth_safety::command::Command as SafetyCommand;
 use azoth_safety::workspace::{SafetyWorkspace, Target as SafetyTarget};
 use azoth_sheets::workspace::{Command as SheetCommand, SheetWorkspace};
@@ -90,6 +91,9 @@ const MCP_ROUTE: &str = "/mcp";
 
 /// The exchange route: a drawing in, or the open document as a DEXPI file out.
 const DEXPI_ROUTE: &str = "/dexpi";
+
+/// The P&ID route: the editor's own commands and envelope.
+const PNID_ROUTE: &str = "/pnid";
 
 /// The largest body accepted, in bytes.
 ///
@@ -120,6 +124,27 @@ pub fn serve(
     port: u16,
     allow_origins: &[String],
 ) -> Result<()> {
+    serve_with_pnid(
+        flowsheet,
+        palette_dir,
+        calc_book,
+        safety_study,
+        None,
+        port,
+        allow_origins,
+    )
+}
+
+/// The same server, with the P&ID door opened on a document.
+pub fn serve_with_pnid(
+    flowsheet: &Path,
+    palette_dir: &Path,
+    calc_book: Option<&Path>,
+    safety_study: Option<&Path>,
+    pnid: Option<&Path>,
+    port: u16,
+    allow_origins: &[String],
+) -> Result<()> {
     let mut session = Session::open(flowsheet, palette_dir, true)?;
     let book = match calc_book {
         Some(path) => std::fs::read_to_string(path).map_err(|error| {
@@ -135,6 +160,16 @@ pub fn serve(
         None => String::new(),
     };
     let mut safety = SafetyWorkspace::open(&study)?;
+    let mut pnid_editor = match pnid {
+        Some(path) => {
+            let text = std::fs::read_to_string(path).map_err(|error| {
+                AzothError::invalid_input("pnid", format!("{}: {error}", path.display()))
+            })?;
+            PnidEditor::open(&text)
+                .map_err(|error| AzothError::invalid_input("pnid", error.to_string()))?
+        }
+        None => PnidEditor::blank(),
+    };
 
     let listener = TcpListener::bind(("127.0.0.1", port))
         .map_err(|error| AzothError::invalid_input("port", format!("127.0.0.1:{port}: {error}")))?;
@@ -157,6 +192,7 @@ pub fn serve(
             &mut session,
             &mut sheets,
             &mut safety,
+            &mut pnid_editor,
             allow_origins,
         ) {
             // A connection that fails is a client's problem and not this process's: it is written
@@ -173,6 +209,7 @@ fn handle(
     session: &mut Session,
     sheets: &mut SheetWorkspace,
     safety: &mut SafetyWorkspace,
+    pnid: &mut PnidEditor,
     allow_origins: &[String],
 ) -> std::result::Result<(), String> {
     let mut reader = BufReader::new(stream.try_clone().map_err(|e| e.to_string())?);
@@ -247,13 +284,44 @@ fn handle(
         };
     }
 
+    if request.path == PNID_ROUTE {
+        if request.method != "POST" {
+            return write_json(
+                &mut writer,
+                405,
+                &json!({ "error": format!("{PNID_ROUTE} is a POST") }),
+                cors.as_deref(),
+            );
+        }
+        let body: Value = match serde_json::from_slice(&request.body) {
+            Ok(body) => body,
+            Err(error) => {
+                return write_json(
+                    &mut writer,
+                    400,
+                    &json!({ "error": format!("the request body is not JSON: {error}") }),
+                    cors.as_deref(),
+                );
+            }
+        };
+        return match pnid_dispatch(pnid, &body) {
+            Ok(answer) => write_json(&mut writer, 200, &answer, cors.as_deref()),
+            Err(sentence) => write_json(
+                &mut writer,
+                400,
+                &json!({ "error": sentence }),
+                cors.as_deref(),
+            ),
+        };
+    }
+
     if request.method != "POST"
         || (request.path != ROUTE && request.path != SHEETS_ROUTE && request.path != SAFETY_ROUTE)
     {
         return write_json(
             &mut writer,
             404,
-            &json!({ "error": format!("no route; every call is a POST to {ROUTE}, {SHEETS_ROUTE}, {SAFETY_ROUTE}, {DEXPI_ROUTE} or {MCP_ROUTE}") }),
+            &json!({ "error": format!("no route; every call is a POST to {ROUTE}, {SHEETS_ROUTE}, {SAFETY_ROUTE}, {DEXPI_ROUTE}, {PNID_ROUTE} or {MCP_ROUTE}") }),
             cors.as_deref(),
         );
     }
@@ -398,6 +466,81 @@ fn dispatch(session: &mut Session, body: &Value) -> std::result::Result<Value, S
 /// `{"command": {…}}` is an edit, `{"calculate": "sheet"|null}` runs one sheet or every stale
 /// sheet, and `{"command": null}` asks for the envelope as it stands. A book is a second
 /// document, so it is a second route rather than a key on the flowsheet's body.
+fn pnid_dispatch(pnid: &mut PnidEditor, body: &Value) -> std::result::Result<Value, String> {
+    let envelope = |pnid: &PnidEditor, outcome| {
+        pnid.envelope(outcome)
+            .map_err(|error| error.to_string())
+            .and_then(|envelope| serde_json::to_value(envelope).map_err(|error| error.to_string()))
+    };
+    if let Some(command) = body.get("command") {
+        if command.is_null() {
+            return envelope(pnid, None);
+        }
+        let command = serde_json::to_string(command).map_err(|error| error.to_string())?;
+        return pnid
+            .apply_json(&command)
+            .map_err(|error| error.to_string())
+            .and_then(|envelope| {
+                serde_json::to_value(envelope).map_err(|error| error.to_string())
+            });
+    }
+    if body.get("undo").and_then(Value::as_bool) == Some(true) {
+        return pnid
+            .undo()
+            .map_err(|error| error.to_string())
+            .and_then(|envelope| {
+                serde_json::to_value(envelope).map_err(|error| error.to_string())
+            });
+    }
+    if body.get("redo").and_then(Value::as_bool) == Some(true) {
+        return pnid
+            .redo()
+            .map_err(|error| error.to_string())
+            .and_then(|envelope| {
+                serde_json::to_value(envelope).map_err(|error| error.to_string())
+            });
+    }
+    if let Some(document) = body.get("document").and_then(Value::as_str) {
+        *pnid = PnidEditor::open(document).map_err(|error| error.to_string())?;
+        return envelope(pnid, None);
+    }
+    if body.get("blank").and_then(Value::as_bool) == Some(true) {
+        *pnid = PnidEditor::blank();
+        return envelope(pnid, None);
+    }
+    if body.get("catalogue").and_then(Value::as_bool) == Some(true) {
+        return Ok(azoth_pnid::catalogue_json());
+    }
+    if let Some(format) = body.get("export").and_then(Value::as_str) {
+        return match format {
+            "dexpi" => azoth_pnid::dexpi::export(pnid.document())
+                .map_err(|error| error.to_string())
+                .and_then(|report| serde_json::to_value(report).map_err(|error| error.to_string())),
+            "dxf" => {
+                let view = azoth_pnid::projection::project(pnid.document());
+                serde_json::to_value(azoth_pnid::dxf::export(&view))
+                    .map_err(|error| error.to_string())
+            }
+            other => Err(format!("unknown export format `{other}`")),
+        };
+    }
+    if let Some(xml) = body.get("import").and_then(Value::as_str) {
+        let (document, report) =
+            azoth_pnid::proteus_import::import(xml).map_err(|error| error.to_string())?;
+        *pnid = PnidEditor::open(&document.to_toml().map_err(|error| error.to_string())?)
+            .map_err(|error| error.to_string())?;
+        let mut answer = envelope(pnid, None)?;
+        if let Some(object) = answer.as_object_mut() {
+            object.insert(
+                "proteus".to_string(),
+                serde_json::to_value(report).map_err(|error| error.to_string())?,
+            );
+        }
+        return Ok(answer);
+    }
+    Err("the body is not a P&ID call".to_string())
+}
+
 fn sheet_dispatch(sheets: &mut SheetWorkspace, body: &Value) -> std::result::Result<Value, String> {
     let object = body
         .as_object()

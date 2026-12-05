@@ -1,0 +1,1072 @@
+{
+  "operated": [
+    "AngleBallValve",
+    "AngleGlobeValve",
+    "AnglePlugValve",
+    "AngleValve",
+    "BallValve",
+    "ButterflyValve",
+    "GateValve",
+    "GlobeValve",
+    "NeedleValve",
+    "PlugValve",
+    "StraightwayValve"
+  ],
+  "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+  "sensing_locations": [
+    "AngleBallValve",
+    "AngleGlobeValve",
+    "AnglePlugValve",
+    "AngleValve",
+    "BallValve",
+    "BlindFlange",
+    "BreatherValve",
+    "ButterflyValve",
+    "ClampedFlangeCoupling",
+    "Compensator",
+    "ConicalStrainer",
+    "ElectromagneticFlowMeter",
+    "FlameArrestor",
+    "Flange",
+    "FlangedConnection",
+    "FlowMeasuringElement",
+    "FlowNozzle",
+    "Funnel",
+    "GateValve",
+    "GlobeCheckValve",
+    "GlobeValve",
+    "Hose",
+    "IlluminatedSightGlass",
+    "InLineMixer",
+    "LineBlind",
+    "MassFlowMeasuringElement",
+    "NeedleValve",
+    "Penetration",
+    "PipeCoupling",
+    "PipeFlangeSpacer",
+    "PipeFlangeSpade",
+    "PipeReducer",
+    "PipeTee",
+    "PlugValve",
+    "PositiveDisplacementFlowMeter",
+    "RestrictionOrifice",
+    "RuptureDisc",
+    "Sensorwell",
+    "SightGlass",
+    "Silencer",
+    "SpringLoadedAngleGlobeSafetyValve",
+    "SpringLoadedGlobeSafetyValve",
+    "SteamTrap",
+    "StraightwayValve",
+    "Strainer",
+    "SwingCheckValve",
+    "TurbineFlowMeter",
+    "VariableAreaFlowMeter",
+    "VentLine",
+    "VenturiTube",
+    "VolumeFlowMeasuringElement"
+  ],
+  "symbols": [
+    {
+      "dexpi_class": "Agitator",
+      "key": "Agitator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Agitator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AirCoolingSystem",
+      "key": "AirCoolingSystem",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AirCoolingSystem",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AirEjector",
+      "key": "AirEjector",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AirEjector",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AlternatingCurrentGenerator",
+      "key": "AlternatingCurrentGenerator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AlternatingCurrentGenerator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AlternatingCurrentMotor",
+      "key": "AlternatingCurrentMotor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AlternatingCurrentMotor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AngleBallValve",
+      "key": "AngleBallValve",
+      "operated": true,
+      "qualified": "Plant/Piping.AngleBallValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "AngleGlobeValve",
+      "key": "AngleGlobeValve",
+      "operated": true,
+      "qualified": "Plant/Piping.AngleGlobeValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "AnglePlugValve",
+      "key": "AnglePlugValve",
+      "operated": true,
+      "qualified": "Plant/Piping.AnglePlugValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "AngleValve",
+      "key": "AngleValve",
+      "operated": true,
+      "qualified": "Plant/Piping.AngleValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "AxialBlower",
+      "key": "AxialBlower",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AxialBlower",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AxialCompressor",
+      "key": "AxialCompressor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AxialCompressor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "AxialFan",
+      "key": "AxialFan",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.AxialFan",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "BallValve",
+      "key": "BallValve",
+      "operated": true,
+      "qualified": "Plant/Piping.BallValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "BatchWeigher",
+      "key": "BatchWeigher",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.BatchWeigher",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "BlindFlange",
+      "key": "BlindFlange",
+      "operated": false,
+      "qualified": "Plant/Piping.BlindFlange",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Boiler",
+      "key": "Boiler",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Boiler",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "BreatherValve",
+      "key": "BreatherValve",
+      "operated": false,
+      "qualified": "Plant/Piping.BreatherValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Burner",
+      "key": "Burner",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Burner",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ButterflyValve",
+      "key": "ButterflyValve",
+      "operated": true,
+      "qualified": "Plant/Piping.ButterflyValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "CentrifugalBlower",
+      "key": "CentrifugalBlower",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.CentrifugalBlower",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "CentrifugalCompressor",
+      "key": "CentrifugalCompressor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.CentrifugalCompressor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "CentrifugalPump",
+      "key": "CentrifugalPump",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.CentrifugalPump",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Chimney",
+      "key": "Chimney",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Chimney",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ClampedFlangeCoupling",
+      "key": "ClampedFlangeCoupling",
+      "operated": false,
+      "qualified": "Plant/Piping.ClampedFlangeCoupling",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "CombustionEngine",
+      "key": "CombustionEngine",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.CombustionEngine",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Compensator",
+      "key": "Compensator",
+      "operated": false,
+      "qualified": "Plant/Piping.Compensator",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "ConicalStrainer",
+      "key": "ConicalStrainer",
+      "operated": false,
+      "qualified": "Plant/Piping.ConicalStrainer",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "ContinuousWeigher",
+      "key": "ContinuousWeigher",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ContinuousWeigher",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ControlledActuator",
+      "key": "ControlledActuator",
+      "operated": false,
+      "qualified": "Plant/Instrumentation.ControlledActuator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ConvectionDryer",
+      "key": "ConvectionDryer",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ConvectionDryer",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Conveyor",
+      "key": "Conveyor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Conveyor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Crusher",
+      "key": "Crusher",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Crusher",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "DirectCurrentGenerator",
+      "key": "DirectCurrentGenerator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.DirectCurrentGenerator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "DirectCurrentMotor",
+      "key": "DirectCurrentMotor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.DirectCurrentMotor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "DryCoolingTower",
+      "key": "DryCoolingTower",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.DryCoolingTower",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "EjectorPump",
+      "key": "EjectorPump",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.EjectorPump",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ElectricHeater",
+      "key": "ElectricHeater",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ElectricHeater",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ElectricalSeparator",
+      "key": "ElectricalSeparator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ElectricalSeparator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ElectromagneticFlowMeter",
+      "key": "ElectromagneticFlowMeter",
+      "operated": false,
+      "qualified": "Plant/Piping.ElectromagneticFlowMeter",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Feeder",
+      "key": "Feeder",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Feeder",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "FilteringCentrifuge",
+      "key": "FilteringCentrifuge",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.FilteringCentrifuge",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "FlameArrestor",
+      "key": "FlameArrestor",
+      "operated": false,
+      "qualified": "Plant/Piping.FlameArrestor",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Flange",
+      "key": "Flange",
+      "operated": false,
+      "qualified": "Plant/Piping.Flange",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "FlangedConnection",
+      "key": "FlangedConnection",
+      "operated": false,
+      "qualified": "Plant/Piping.FlangedConnection",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Flare",
+      "key": "Flare",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Flare",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "FlowInPipeOffPageConnector",
+      "key": "FlowInPipeOffPageConnector",
+      "operated": false,
+      "qualified": "Plant/Piping.FlowInPipeOffPageConnector",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "FlowInSignalOffPageConnector",
+      "key": "FlowInSignalOffPageConnector",
+      "operated": false,
+      "qualified": "Plant/Instrumentation.FlowInSignalOffPageConnector",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "FlowMeasuringElement",
+      "key": "FlowMeasuringElement",
+      "operated": false,
+      "qualified": "Plant/Piping.FlowMeasuringElement",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "FlowNozzle",
+      "key": "FlowNozzle",
+      "operated": false,
+      "qualified": "Plant/Piping.FlowNozzle",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "FlowOutPipeOffPageConnector",
+      "key": "FlowOutPipeOffPageConnector",
+      "operated": false,
+      "qualified": "Plant/Piping.FlowOutPipeOffPageConnector",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "FlowOutSignalOffPageConnector",
+      "key": "FlowOutSignalOffPageConnector",
+      "operated": false,
+      "qualified": "Plant/Instrumentation.FlowOutSignalOffPageConnector",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ForkliftTruck",
+      "key": "ForkliftTruck",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ForkliftTruck",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Funnel",
+      "key": "Funnel",
+      "operated": false,
+      "qualified": "Plant/Piping.Funnel",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Furnace",
+      "key": "Furnace",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Furnace",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "GasFilter",
+      "key": "GasFilter",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.GasFilter",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "GasTurbine",
+      "key": "GasTurbine",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.GasTurbine",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "GateValve",
+      "key": "GateValve",
+      "operated": true,
+      "qualified": "Plant/Piping.GateValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "GlobeCheckValve",
+      "key": "GlobeCheckValve",
+      "operated": false,
+      "qualified": "Plant/Piping.GlobeCheckValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "GlobeValve",
+      "key": "GlobeValve",
+      "operated": true,
+      "qualified": "Plant/Piping.GlobeValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "GravitationalSeparator",
+      "key": "GravitationalSeparator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.GravitationalSeparator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Grinder",
+      "key": "Grinder",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Grinder",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "HeatedSurfaceDryer",
+      "key": "HeatedSurfaceDryer",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.HeatedSurfaceDryer",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Hose",
+      "key": "Hose",
+      "operated": false,
+      "qualified": "Plant/Piping.Hose",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "IlluminatedSightGlass",
+      "key": "IlluminatedSightGlass",
+      "operated": false,
+      "qualified": "Plant/Piping.IlluminatedSightGlass",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "InLineMixer",
+      "key": "InLineMixer",
+      "operated": false,
+      "qualified": "Plant/Piping.InLineMixer",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Kneader",
+      "key": "Kneader",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Kneader",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Lift",
+      "key": "Lift",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Lift",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "LineBlind",
+      "key": "LineBlind",
+      "operated": false,
+      "qualified": "Plant/Piping.LineBlind",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "LiquidFilter",
+      "key": "LiquidFilter",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.LiquidFilter",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "LoadingUnloadingSystem",
+      "key": "LoadingUnloadingSystem",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.LoadingUnloadingSystem",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "MassFlowMeasuringElement",
+      "key": "MassFlowMeasuringElement",
+      "operated": false,
+      "qualified": "Plant/Piping.MassFlowMeasuringElement",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "MechanicalSeparator",
+      "key": "MechanicalSeparator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.MechanicalSeparator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "NeedleValve",
+      "key": "NeedleValve",
+      "operated": true,
+      "qualified": "Plant/Piping.NeedleValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PackagingSystem",
+      "key": "PackagingSystem",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.PackagingSystem",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Penetration",
+      "key": "Penetration",
+      "operated": false,
+      "qualified": "Plant/Piping.Penetration",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PipeCoupling",
+      "key": "PipeCoupling",
+      "operated": false,
+      "qualified": "Plant/Piping.PipeCoupling",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PipeFlangeSpacer",
+      "key": "PipeFlangeSpacer",
+      "operated": false,
+      "qualified": "Plant/Piping.PipeFlangeSpacer",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PipeFlangeSpade",
+      "key": "PipeFlangeSpade",
+      "operated": false,
+      "qualified": "Plant/Piping.PipeFlangeSpade",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PipeReducer",
+      "key": "PipeReducer",
+      "operated": false,
+      "qualified": "Plant/Piping.PipeReducer",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PipeTee",
+      "key": "PipeTee",
+      "operated": false,
+      "qualified": "Plant/Piping.PipeTee",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PlateHeatExchanger",
+      "key": "PlateHeatExchanger",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.PlateHeatExchanger",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "PlugValve",
+      "key": "PlugValve",
+      "operated": true,
+      "qualified": "Plant/Piping.PlugValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PositiveDisplacementFlowMeter",
+      "key": "PositiveDisplacementFlowMeter",
+      "operated": false,
+      "qualified": "Plant/Piping.PositiveDisplacementFlowMeter",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "PressureVessel",
+      "key": "PressureVessel",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.PressureVessel",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ProcessColumn",
+      "key": "ProcessColumn",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ProcessColumn",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "PropertyBreak",
+      "key": "PropertyBreak",
+      "operated": false,
+      "qualified": "Plant/Piping.PropertyBreak",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RadialFan",
+      "key": "RadialFan",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RadialFan",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RailWaggon",
+      "key": "RailWaggon",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RailWaggon",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ReciprocatingCompressor",
+      "key": "ReciprocatingCompressor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ReciprocatingCompressor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ReciprocatingExtruder",
+      "key": "ReciprocatingExtruder",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ReciprocatingExtruder",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ReciprocatingPressureAgglomerator",
+      "key": "ReciprocatingPressureAgglomerator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ReciprocatingPressureAgglomerator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ReciprocatingPump",
+      "key": "ReciprocatingPump",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ReciprocatingPump",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RestrictionOrifice",
+      "key": "RestrictionOrifice",
+      "operated": false,
+      "qualified": "Plant/Piping.RestrictionOrifice",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "RevolvingSieve",
+      "key": "RevolvingSieve",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RevolvingSieve",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RotaryCompressor",
+      "key": "RotaryCompressor",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RotaryCompressor",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RotaryMixer",
+      "key": "RotaryMixer",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RotaryMixer",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RotaryPump",
+      "key": "RotaryPump",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RotaryPump",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RotatingExtruder",
+      "key": "RotatingExtruder",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RotatingExtruder",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RotatingGrowthAgglomerator",
+      "key": "RotatingGrowthAgglomerator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RotatingGrowthAgglomerator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RotatingPressureAgglomerator",
+      "key": "RotatingPressureAgglomerator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.RotatingPressureAgglomerator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "RuptureDisc",
+      "key": "RuptureDisc",
+      "operated": false,
+      "qualified": "Plant/Piping.RuptureDisc",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "ScrubbingSeparator",
+      "key": "ScrubbingSeparator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ScrubbingSeparator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SedimentalCentrifuge",
+      "key": "SedimentalCentrifuge",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.SedimentalCentrifuge",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Sensorwell",
+      "key": "Sensorwell",
+      "operated": false,
+      "qualified": "Plant/Piping.Sensorwell",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Ship",
+      "key": "Ship",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Ship",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SightGlass",
+      "key": "SightGlass",
+      "operated": false,
+      "qualified": "Plant/Piping.SightGlass",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Silencer",
+      "key": "Silencer",
+      "operated": false,
+      "qualified": "Plant/Piping.Silencer",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Silo",
+      "key": "Silo",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Silo",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SpiralHeatExchanger",
+      "key": "SpiralHeatExchanger",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.SpiralHeatExchanger",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SprayCooler",
+      "key": "SprayCooler",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.SprayCooler",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SpringLoadedAngleGlobeSafetyValve",
+      "key": "SpringLoadedAngleGlobeSafetyValve",
+      "operated": false,
+      "qualified": "Plant/Piping.SpringLoadedAngleGlobeSafetyValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "SpringLoadedGlobeSafetyValve",
+      "key": "SpringLoadedGlobeSafetyValve",
+      "operated": false,
+      "qualified": "Plant/Piping.SpringLoadedGlobeSafetyValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "StaticMixer",
+      "key": "StaticMixer",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.StaticMixer",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "StationarySieve",
+      "key": "StationarySieve",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.StationarySieve",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SteamGenerator",
+      "key": "SteamGenerator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.SteamGenerator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "SteamTrap",
+      "key": "SteamTrap",
+      "operated": false,
+      "qualified": "Plant/Piping.SteamTrap",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "SteamTurbine",
+      "key": "SteamTurbine",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.SteamTurbine",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Tank",
+      "key": "StorageTank",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Tank",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "StraightwayValve",
+      "key": "StraightwayValve",
+      "operated": true,
+      "qualified": "Plant/Piping.StraightwayValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Strainer",
+      "key": "Strainer",
+      "operated": false,
+      "qualified": "Plant/Piping.Strainer",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "SwingCheckValve",
+      "key": "SwingCheckValve",
+      "operated": false,
+      "qualified": "Plant/Piping.SwingCheckValve",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "Tank",
+      "key": "Tank",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Tank",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "ThinFilmEvaporator",
+      "key": "ThinFilmEvaporator",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.ThinFilmEvaporator",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "TransportableContainer",
+      "key": "TransportableContainer",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.TransportableContainer",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "Truck",
+      "key": "Truck",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.Truck",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "TubularHeatExchanger",
+      "key": "TubularHeatExchanger",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.TubularHeatExchanger",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "TurbineFlowMeter",
+      "key": "TurbineFlowMeter",
+      "operated": false,
+      "qualified": "Plant/Piping.TurbineFlowMeter",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "VariableAreaFlowMeter",
+      "key": "VariableAreaFlowMeter",
+      "operated": false,
+      "qualified": "Plant/Piping.VariableAreaFlowMeter",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "VentLine",
+      "key": "VentLine",
+      "operated": false,
+      "qualified": "Plant/Piping.VentLine",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "VenturiTube",
+      "key": "VenturiTube",
+      "operated": false,
+      "qualified": "Plant/Piping.VenturiTube",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "VibratingSieve",
+      "key": "VibratingSieve",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.VibratingSieve",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": "VolumeFlowMeasuringElement",
+      "key": "VolumeFlowMeasuringElement",
+      "operated": false,
+      "qualified": "Plant/Piping.VolumeFlowMeasuringElement",
+      "sensing_location": true
+    },
+    {
+      "dexpi_class": "WetCoolingTower",
+      "key": "WetCoolingTower",
+      "operated": false,
+      "qualified": "Plant/ProcessEquipment.WetCoolingTower",
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "direction_of_flow_shape_for_primary_segment",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "direction_of_flow_shape_for_secondary_segment",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "instrumentation_bubble_shape_central",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "instrumentation_bubble_shape_field",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "instrumentation_interlock_shape",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "manhole",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "nozzle",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "piping_insulated",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "slope",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    },
+    {
+      "dexpi_class": null,
+      "key": "t_type_connection",
+      "operated": false,
+      "qualified": null,
+      "sensing_location": false
+    }
+  ]
+}

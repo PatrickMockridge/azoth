@@ -14,6 +14,7 @@ import init, {
   SheetEditor,
   palette_json,
   pnid_blank,
+  pnid_import_proteus,
   pnid_catalogue_json,
 } from "../wasm/pkg/azoth_wasm.js";
 import {
@@ -23,6 +24,7 @@ import {
   parseEnvelope,
   parsePnidCatalogue,
   parsePnidDexpiExport,
+  parsePnidDxfExport,
   parsePnidEnvelope,
   parseSafetyEnvelope,
   parseSheetEnvelope,
@@ -202,6 +204,10 @@ class WasmPnidSession implements PnidSession {
   async exportDexpi() {
     return parsePnidDexpiExport(this.#editor.export_dexpi());
   }
+
+  async exportDxf() {
+    return parsePnidDxfExport(this.#editor.export_dxf());
+  }
 }
 
 class WasmPnidDoor implements PnidDoor {
@@ -213,6 +219,14 @@ class WasmPnidDoor implements PnidDoor {
 
   async open(document: string): Promise<PnidOpened> {
     const editor = new PnidEditor(document);
+    return {
+      session: new WasmPnidSession(editor),
+      envelope: parsePnidEnvelope(editor.envelope()),
+    };
+  }
+
+  async importProteus(xml: string): Promise<PnidOpened> {
+    const editor = pnid_import_proteus(xml);
     return {
       session: new WasmPnidSession(editor),
       envelope: parsePnidEnvelope(editor.envelope()),
@@ -250,6 +264,7 @@ export function lazyPnidDoor(): PnidDoor {
     kind: "openable",
     blank: async () => (await module()).blank(),
     open: async (document) => (await module()).open(document),
+    importProteus: async (xml) => (await module()).importProteus(xml),
     catalogue: async () => (await module()).catalogue(),
   };
 }

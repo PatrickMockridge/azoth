@@ -103,15 +103,23 @@ import type {
   UnitProvenance,
 } from "./types";
 import type {
+  PnidBubble,
   PnidCatalogue,
   PnidDexpiExport,
   PnidDrawing,
+  PnidDxfExport,
   PnidEnvelope,
+  PnidMark,
+  PnidNote,
+  PnidOffPage,
   PnidOutcome,
   PnidPoint,
   PnidPort,
   PnidPrimitive,
   PnidRect,
+  PnidSignal,
+  PnidTrip,
+  PnidValveBubble,
 } from "./types";
 
 /** What crossed was not the shape the declaration says, and this says which path was wrong. */
@@ -1220,6 +1228,7 @@ export const parseDexpiExport = (json: string): DexpiExport =>
 
 const PNID_SIDES = ["west", "east", "north", "south"] as const;
 const PNID_FILLS = ["white", "stroke"] as const;
+const PNID_ANCHORS = ["start", "middle", "end"] as const;
 
 function pnidPoint(value: unknown, path: string): PnidPoint {
   const raw = obj(value, path);
@@ -1275,6 +1284,8 @@ function pnidPrimitive(value: unknown, path: string): PnidPrimitive {
         text: str(raw.text, `${path}.text`),
         height: num(raw.height, `${path}.height`),
         rotation: num(raw.rotation, `${path}.rotation`),
+        anchor: oneOf(raw.anchor, `${path}.anchor`, PNID_ANCHORS),
+        bold: bool(raw.bold, `${path}.bold`),
       };
     default:
       return fail(`${path}.kind`, "a p&id primitive kind", kind);
@@ -1295,6 +1306,17 @@ function pnidPort(value: unknown, path: string): PnidPort {
   };
 }
 
+function pnidOffPage(value: unknown, path: string): PnidOffPage {
+  const raw = obj(value, path);
+  return {
+    number: nullable(raw.number, `${path}.number`, str),
+    ref_drawing: nullable(raw.ref_drawing, `${path}.ref_drawing`, str),
+    ref_connector: nullable(raw.ref_connector, `${path}.ref_connector`, str),
+    ref_item: nullable(raw.ref_item, `${path}.ref_item`, str),
+    linked_persistent: nullable(raw.linked_persistent, `${path}.linked_persistent`, str),
+  };
+}
+
 function pnidItem(value: unknown, path: string) {
   const raw = obj(value, path);
   return {
@@ -1311,6 +1333,7 @@ function pnidItem(value: unknown, path: string) {
     hit: pnidRect(raw.hit, `${path}.hit`),
     ports: list(raw.ports, `${path}.ports`, pnidPort),
     primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+    off_page: nullable(raw.off_page, `${path}.off_page`, pnidOffPage),
   };
 }
 
@@ -1325,7 +1348,102 @@ function pnidPipe(value: unknown, path: string) {
     line_number: nullable(raw.line_number, `${path}.line_number`, str),
     fluid_code: nullable(raw.fluid_code, `${path}.fluid_code`, str),
     route: list(raw.route, `${path}.route`, pnidPoint),
+    jumps: list(raw.jumps, `${path}.jumps`, pnidPoint),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
     pinned: bool(raw.pinned, `${path}.pinned`),
+  };
+}
+
+function pnidMark(value: unknown, path: string): PnidMark {
+  const raw = obj(value, path);
+  return {
+    kind: str(raw.kind, `${path}.kind`),
+    symbol: str(raw.symbol, `${path}.symbol`),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    angle: num(raw.angle, `${path}.angle`),
+    primary: bool(raw.primary, `${path}.primary`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidBubble(value: unknown, path: string): PnidBubble {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    tag: str(raw.tag, `${path}.tag`),
+    first: str(raw.first, `${path}.first`),
+    succ: str(raw.succ, `${path}.succ`),
+    kind: str(raw.kind, `${path}.kind`),
+    location: str(raw.location, `${path}.location`),
+    voting: nullable(raw.voting, `${path}.voting`, str),
+    sil: nullable(raw.sil, `${path}.sil`, str),
+    attached_to: nullable(raw.attached_to, `${path}.attached_to`, str),
+    attached_port: nullable(raw.attached_port, `${path}.attached_port`, str),
+    signal_to: nullable(raw.signal_to, `${path}.signal_to`, str),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    bounds: pnidRect(raw.bounds, `${path}.bounds`),
+    vote_box: nullable(raw.vote_box, `${path}.vote_box`, pnidRect),
+    vote_stem: nullable(raw.vote_stem, `${path}.vote_stem`, (stem, at) => {
+      const pair = list(stem, at, (point, pointAt) => pnidPoint(point, pointAt));
+      if (pair.length !== 2) {
+        return fail(at, "two points", pair.length);
+      }
+      return [pair[0], pair[1]] as [PnidPoint, PnidPoint];
+    }),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidValveBubble(value: unknown, path: string): PnidValveBubble {
+  const raw = obj(value, path);
+  return {
+    valve: str(raw.valve, `${path}.valve`),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    letters: str(raw.letters, `${path}.letters`),
+    number: str(raw.number, `${path}.number`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidSignal(value: unknown, path: string): PnidSignal {
+  const raw = obj(value, path);
+  return {
+    kind: str(raw.kind, `${path}.kind`),
+    bubble: str(raw.bubble, `${path}.bubble`),
+    other: str(raw.other, `${path}.other`),
+    points: list(raw.points, `${path}.points`, pnidPoint),
+    link: nullable(raw.link, `${path}.link`, str),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidTrip(value: unknown, path: string): PnidTrip {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    text: str(raw.text, `${path}.text`),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    bounds: pnidRect(raw.bounds, `${path}.bounds`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
+  };
+}
+
+function pnidNote(value: unknown, path: string): PnidNote {
+  const raw = obj(value, path);
+  return {
+    id: str(raw.id, `${path}.id`),
+    text: str(raw.text, `${path}.text`),
+    number: nullable(raw.number, `${path}.number`, str),
+    size: num(raw.size, `${path}.size`),
+    about: list(raw.about, `${path}.about`, str),
+    x: num(raw.x, `${path}.x`),
+    y: num(raw.y, `${path}.y`),
+    bounds: pnidRect(raw.bounds, `${path}.bounds`),
+    primitives: list(raw.primitives, `${path}.primitives`, pnidPrimitive),
   };
 }
 
@@ -1345,8 +1463,17 @@ function pnidDrawing(value: unknown, path: string): PnidDrawing {
         at: pnidPoint(label.at, `${at}.at`),
         text: str(label.text, `${at}.text`),
         size: num(label.size, `${at}.size`),
+        anchor: oneOf(label.anchor, `${at}.anchor`, PNID_ANCHORS),
+        owner: str(label.owner, `${at}.owner`),
+        kind: str(label.kind, `${at}.kind`),
       };
     }),
+    marks: list(raw.marks, `${path}.marks`, pnidMark),
+    bubbles: list(raw.bubbles, `${path}.bubbles`, pnidBubble),
+    valve_bubbles: list(raw.valve_bubbles, `${path}.valve_bubbles`, pnidValveBubble),
+    signals: list(raw.signals, `${path}.signals`, pnidSignal),
+    trips: list(raw.trips, `${path}.trips`, pnidTrip),
+    notes: list(raw.notes, `${path}.notes`, pnidNote),
   };
 }
 
@@ -1393,6 +1520,7 @@ function decodePnidEnvelope(value: unknown): PnidEnvelope {
         kind: str(issue.kind, `${at}.kind`),
         item: nullable(issue.item, `${at}.item`, str),
         port: nullable(issue.port, `${at}.port`, str),
+        other: nullable(issue.other, `${at}.other`, str),
         detail: str(issue.detail, `${at}.detail`),
       };
     }),
@@ -1455,6 +1583,16 @@ export const parsePnidDrawing = (json: string): PnidDrawing =>
   parse(json, (value) => pnidDrawing(value, "the p&id drawing"));
 export const parsePnidCatalogue = (json: string): PnidCatalogue =>
   parse(json, decodePnidCatalogue);
+export const parsePnidDxfExport = (json: string): PnidDxfExport =>
+  parse(json, (value) => {
+    const raw = obj(value, "the dxf export");
+    return {
+      dxf: str(raw.dxf, "dxf"),
+      entities: num(raw.entities, "entities"),
+      blocks: num(raw.blocks, "blocks"),
+    };
+  });
+
 export const parsePnidDexpiExport = (json: string): PnidDexpiExport =>
   parse(json, (value) => {
     const path = "the p&id dexpi export";

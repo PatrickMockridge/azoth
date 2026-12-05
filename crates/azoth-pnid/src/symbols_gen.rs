@@ -738,6 +738,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: false,
         label_above: true,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AirCoolingSystem",
@@ -832,6 +834,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AirEjector",
@@ -904,6 +908,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AlternatingCurrentGenerator",
@@ -964,6 +970,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AlternatingCurrentMotor",
@@ -1024,6 +1032,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AngleBallValve",
@@ -1085,6 +1095,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "AngleGlobeValve",
@@ -1146,6 +1158,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "AnglePlugValve",
@@ -1209,6 +1223,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "AngleValve",
@@ -1262,6 +1278,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "AxialBlower",
@@ -1358,6 +1376,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AxialCompressor",
@@ -1418,6 +1438,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "AxialFan",
@@ -1514,6 +1536,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "BallValve",
@@ -1572,6 +1596,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "BatchWeigher",
@@ -1639,6 +1665,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "BlindFlange",
@@ -1668,6 +1696,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Boiler",
@@ -1730,6 +1760,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "BreatherValve",
@@ -1779,6 +1811,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Burner",
@@ -1835,6 +1869,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ButterflyValve",
@@ -1892,6 +1928,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "CentrifugalBlower",
@@ -1988,6 +2026,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "CentrifugalCompressor",
@@ -2047,6 +2087,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "CentrifugalPump",
@@ -2108,6 +2150,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Chimney",
@@ -2144,6 +2188,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ClampedFlangeCoupling",
@@ -2199,6 +2245,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "CombustionEngine",
@@ -2250,6 +2298,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Compensator",
@@ -2299,6 +2349,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "ConicalStrainer",
@@ -2365,6 +2417,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "ContinuousWeigher",
@@ -2432,6 +2486,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ControlledActuator",
@@ -2463,6 +2519,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: false,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ConvectionDryer",
@@ -2523,6 +2581,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Conveyor",
@@ -2579,6 +2639,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Crusher",
@@ -2635,6 +2697,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "DirectCurrentGenerator",
@@ -2677,6 +2741,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "DirectCurrentMotor",
@@ -2719,6 +2785,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "DryCoolingTower",
@@ -2770,6 +2838,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "EjectorPump",
@@ -2840,6 +2910,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ElectricHeater",
@@ -2995,6 +3067,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ElectricalSeparator",
@@ -3069,6 +3143,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ElectromagneticFlowMeter",
@@ -3127,6 +3203,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Feeder",
@@ -3183,6 +3261,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "FilteringCentrifuge",
@@ -3276,6 +3356,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "FlameArrestor",
@@ -3342,6 +3424,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Flange",
@@ -3380,6 +3464,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "FlangedConnection",
@@ -3425,6 +3511,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Flare",
@@ -3481,6 +3569,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "FlowInPipeOffPageConnector",
@@ -3519,6 +3609,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "FlowInSignalOffPageConnector",
@@ -3555,6 +3647,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: false,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "FlowMeasuringElement",
@@ -3605,6 +3699,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "FlowNozzle",
@@ -3650,6 +3746,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "FlowOutPipeOffPageConnector",
@@ -3688,6 +3786,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "FlowOutSignalOffPageConnector",
@@ -3724,6 +3824,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: false,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ForkliftTruck",
@@ -3788,6 +3890,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Funnel",
@@ -3833,6 +3937,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Furnace",
@@ -3909,6 +4015,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "GasFilter",
@@ -3985,6 +4093,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "GasTurbine",
@@ -4043,6 +4153,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "GateValve",
@@ -4101,6 +4213,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "GlobeCheckValve",
@@ -4159,6 +4273,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "GlobeValve",
@@ -4211,6 +4327,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "GravitationalSeparator",
@@ -4275,6 +4393,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Grinder",
@@ -4331,6 +4451,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "HeatedSurfaceDryer",
@@ -4384,6 +4506,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Hose",
@@ -4461,6 +4585,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "IlluminatedSightGlass",
@@ -4529,6 +4655,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "InLineMixer",
@@ -4580,6 +4708,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Kneader",
@@ -4638,6 +4768,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Lift",
@@ -4706,6 +4838,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "LineBlind",
@@ -4766,6 +4900,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "LiquidFilter",
@@ -4827,6 +4963,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "LoadingUnloadingSystem",
@@ -4890,6 +5028,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "MassFlowMeasuringElement",
@@ -4942,6 +5082,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "MechanicalSeparator",
@@ -5006,6 +5148,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "NeedleValve",
@@ -5064,6 +5208,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PackagingSystem",
@@ -5125,6 +5271,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Penetration",
@@ -5242,6 +5390,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PipeCoupling",
@@ -5287,6 +5437,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PipeFlangeSpacer",
@@ -5354,6 +5506,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PipeFlangeSpade",
@@ -5416,6 +5570,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PipeReducer",
@@ -5454,6 +5610,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PipeTee",
@@ -5502,6 +5660,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         geometry: &[],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PlateHeatExchanger",
@@ -5587,6 +5747,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "PlugValve",
@@ -5651,6 +5813,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PositiveDisplacementFlowMeter",
@@ -5709,6 +5873,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "PressureVessel",
@@ -5784,6 +5950,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ProcessColumn",
@@ -6016,6 +6184,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "PropertyBreak",
@@ -6088,6 +6258,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RadialFan",
@@ -6184,6 +6356,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RailWaggon",
@@ -6246,6 +6420,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ReciprocatingCompressor",
@@ -6310,6 +6486,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ReciprocatingExtruder",
@@ -6370,6 +6548,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ReciprocatingPressureAgglomerator",
@@ -6441,6 +6621,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ReciprocatingPump",
@@ -6505,6 +6687,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RestrictionOrifice",
@@ -6561,6 +6745,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "RevolvingSieve",
@@ -6666,6 +6852,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RotaryCompressor",
@@ -6739,6 +6927,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RotaryMixer",
@@ -6800,6 +6990,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RotaryPump",
@@ -6849,6 +7041,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RotatingExtruder",
@@ -6916,6 +7110,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RotatingGrowthAgglomerator",
@@ -6983,6 +7179,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RotatingPressureAgglomerator",
@@ -7056,6 +7254,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "RuptureDisc",
@@ -7119,6 +7319,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "ScrubbingSeparator",
@@ -7204,6 +7406,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SedimentalCentrifuge",
@@ -7267,6 +7471,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Sensorwell",
@@ -7305,6 +7511,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Ship",
@@ -7361,6 +7569,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SightGlass",
@@ -7413,6 +7623,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Silencer",
@@ -7474,6 +7686,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Silo",
@@ -7518,6 +7732,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SpiralHeatExchanger",
@@ -7608,6 +7824,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SprayCooler",
@@ -7695,6 +7913,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SpringLoadedAngleGlobeSafetyValve",
@@ -7774,6 +7994,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "SpringLoadedGlobeSafetyValve",
@@ -7858,6 +8080,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "StaticMixer",
@@ -7909,6 +8133,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "StationarySieve",
@@ -7985,6 +8211,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SteamGenerator",
@@ -8059,6 +8287,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "SteamTrap",
@@ -8120,6 +8350,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "SteamTurbine",
@@ -8178,6 +8410,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "StorageTank",
@@ -8267,6 +8501,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "StraightwayValve",
@@ -8318,6 +8554,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: true,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Strainer",
@@ -8384,6 +8622,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "SwingCheckValve",
@@ -8437,6 +8677,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "Tank",
@@ -8498,6 +8740,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "ThinFilmEvaporator",
@@ -8596,6 +8840,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "TransportableContainer",
@@ -8672,6 +8918,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "Truck",
@@ -8715,6 +8963,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "TubularHeatExchanger",
@@ -8828,6 +9078,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "TurbineFlowMeter",
@@ -8890,6 +9142,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "VariableAreaFlowMeter",
@@ -8942,6 +9196,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "VentLine",
@@ -8978,6 +9234,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "VenturiTube",
@@ -9023,6 +9281,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "VibratingSieve",
@@ -9124,6 +9384,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "VolumeFlowMeasuringElement",
@@ -9176,6 +9438,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: true,
     },
     SymbolSpec {
         key: "WetCoolingTower",
@@ -9227,6 +9491,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "direction_of_flow_shape_for_primary_segment",
@@ -9250,6 +9516,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "direction_of_flow_shape_for_secondary_segment",
@@ -9273,6 +9541,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "instrumentation_bubble_shape_central",
@@ -9304,6 +9574,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "instrumentation_bubble_shape_field",
@@ -9328,6 +9600,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "instrumentation_interlock_shape",
@@ -9351,6 +9625,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "manhole",
@@ -9386,6 +9662,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "nozzle",
@@ -9416,6 +9694,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "piping_insulated",
@@ -9481,6 +9761,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "slope",
@@ -9504,6 +9786,8 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         }],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
     SymbolSpec {
         key: "t_type_connection",
@@ -9534,5 +9818,7 @@ pub static SYMBOLS: &[SymbolSpec] = &[
         ],
         piped: true,
         label_above: false,
+        operated: false,
+        sensing_location: false,
     },
 ];

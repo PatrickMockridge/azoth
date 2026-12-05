@@ -41,6 +41,7 @@ export function PnidWorkspace({
   const [pending, setPending] = useState<string | null>(null);
   const [fault, setFault] = useState<string | null>(null);
   const opening = useRef<HTMLInputElement>(null);
+  const importing = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (door === null) {
@@ -105,6 +106,22 @@ export function PnidWorkspace({
     }
   };
 
+  const importProteus = async (xml: string) => {
+    if (door === null) {
+      return;
+    }
+    setFault(null);
+    try {
+      const opened = await door.importProteus(xml);
+      setSession(opened.session);
+      setEnvelope(opened.envelope);
+      setSelected(null);
+      setPending(null);
+    } catch (error) {
+      setFault(String(error));
+    }
+  };
+
   const newSheet = async () => {
     if (door === null) {
       return;
@@ -134,6 +151,18 @@ export function PnidWorkspace({
     selected?.kind === "item"
       ? (envelope?.drawing.items.find((item) => item.id === selected.id) ?? null)
       : null;
+  const chosenBubble =
+    selected?.kind === "bubble"
+      ? (envelope?.drawing.bubbles.find((bubble) => bubble.id === selected.id) ?? null)
+      : null;
+  const chosenNote =
+    selected?.kind === "note"
+      ? (envelope?.drawing.notes.find((note) => note.id === selected.id) ?? null)
+      : null;
+  const chosenTrip =
+    selected?.kind === "trip"
+      ? (envelope?.drawing.trips.find((trip) => trip.id === selected.id) ?? null)
+      : null;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -156,7 +185,7 @@ export function PnidWorkspace({
           void undo();
         }
       } else if (event.key === "Delete" || event.key === "Backspace") {
-        if (selected?.kind === "item") {
+        if (selected !== null) {
           event.preventDefault();
           void send({ command: "delete", id: selected.id });
           setSelected(null);
@@ -241,6 +270,44 @@ export function PnidWorkspace({
       hint: "write the Plant and Diagram packages",
     },
     {
+      id: "pnid-export-dxf",
+      label: "Export DXF…",
+      menu: "case",
+      run: () => {
+        if (session === null) {
+          return;
+        }
+        void session.exportDxf().then(
+          (report) => {
+            void saveText(
+              `${envelope?.drawing.id ?? "drawing"}.dxf`,
+              report.dxf,
+              "application/dxf",
+            );
+          },
+          (error: unknown) => setFault(String(error)),
+        );
+      },
+      enabled: session !== null,
+      hint: "write the CAD exchange",
+    },
+    {
+      id: "pnid-import-proteus",
+      label: "Import Proteus…",
+      menu: "case",
+      run: () => importing.current?.click(),
+      enabled: door !== null,
+      hint: "read a DEXPI 1.x P&ID",
+    },
+    {
+      id: "pnid-print",
+      label: "Print / PDF…",
+      menu: "case",
+      run: () => window.print(),
+      enabled: envelope !== null,
+      hint: "print the sheet at its ISO size",
+    },
+    {
       id: "pnid-inspect",
       label: "Inspect a DEXPI drawing…",
       menu: "case",
@@ -271,12 +338,12 @@ export function PnidWorkspace({
       label: "Delete",
       menu: "edit",
       run: () => {
-        if (selected?.kind === "item") {
+        if (selected !== null) {
           void send({ command: "delete", id: selected.id });
           setSelected(null);
         }
       },
-      enabled: selected?.kind === "item",
+      enabled: selected !== null,
       shortcut: "Del",
     },
     {
@@ -363,6 +430,19 @@ export function PnidWorkspace({
             event.target.value = "";
           }}
         />
+        <input
+          ref={importing}
+          type="file"
+          accept=".xml,application/xml,text/xml"
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file !== undefined) {
+              void file.text().then(importProteus);
+            }
+            event.target.value = "";
+          }}
+        />
       </header>
       {fault === null ? null : (
         <p className="pnid-fault" role="alert">
@@ -403,8 +483,20 @@ export function PnidWorkspace({
         <div className="pnid-side">
           <PnidProperties
             item={chosen}
+            bubble={chosenBubble}
+            note={chosenNote}
+            trip={chosenTrip}
             onChangeTag={(item, tag) =>
               void send({ command: "update_item", item, tag })
+            }
+            onChangeBubbleTag={(bubble, tag) =>
+              void send({ command: "update_bubble", bubble, set: { tag } })
+            }
+            onChangeNoteText={(note, text) =>
+              void send({ command: "update_note", note, set: { text } })
+            }
+            onChangeTripText={(trip, text) =>
+              void send({ command: "update_trip", trip, text })
             }
           />
           <PnidIssues issues={envelope?.issues ?? []} />

@@ -1,0 +1,237 @@
+{
+  "kinds": [
+    "actuator_unattached",
+    "crossing_without_jump",
+    "installed_backwards",
+    "interlock_without_input",
+    "interlock_without_output",
+    "no_piping",
+    "off_sheet",
+    "open_port",
+    "pipes_against_flow",
+    "signal_connector_dangling",
+    "trip_without_input"
+  ],
+  "pin": "4dd152a4121948a25197cc0f0e1e157e7e2232b6",
+  "scenarios": {
+    "actuator_unattached": [
+      {
+        "detail": "YC-101 执行机构未关联阀门",
+        "item": "ControlledActuator-1",
+        "kind": "actuator_unattached"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "crossing_without_jump": [
+      {
+        "detail": "T-301.out 未接管",
+        "item": "Tank-1",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "T-302.out 未接管",
+        "item": "Tank-2",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "T-303.out 未接管",
+        "item": "Tank-3",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "T-304.out 未接管",
+        "item": "Tank-4",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "管线 L-301 和 L-302 在 (150, 150) 交叉，两条线在那里都贴着拐弯，画不出跨越的小半圆，看上去像接通了——把其中一条挪开几毫米",
+        "item": "PipingNetworkSystem-1",
+        "kind": "crossing_without_jump",
+        "other": "PipingNetworkSystem-2"
+      }
+    ],
+    "installed_backwards": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "T-101.out 未接管",
+        "item": "Tank-1",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "CV-101 装反了（L-301）：按管线两头的设备和跨页符，流体是从它的出口进来的——选中它点“调向”",
+        "item": "SwingCheckValve-1",
+        "kind": "installed_backwards"
+      }
+    ],
+    "interlock_without_input": [
+      {
+        "detail": "联锁 IS-101 没有输入：把触发它的仪表、按钮或外来信号连到它上面",
+        "item": "IS-101",
+        "kind": "interlock_without_input"
+      },
+      {
+        "detail": "联锁 IS-101 没有输出：把它要关的阀、要停的设备连上",
+        "item": "IS-101",
+        "kind": "interlock_without_output"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "interlock_without_output": [
+      {
+        "detail": "联锁 IS-102 没有输出：把它要关的阀、要停的设备连上",
+        "item": "IS-102",
+        "kind": "interlock_without_output"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "no_piping": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.discharge 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "discharge"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "off_sheet": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.discharge 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "discharge"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "1 个对象在图纸外面（P-101），图上看不见、点不着——点“挪回图框”",
+        "item": "CentrifugalPump-1",
+        "kind": "off_sheet"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "open_port": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.discharge 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "discharge"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "pipes_against_flow": [
+      {
+        "detail": "P-101.suction 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "suction"
+      },
+      {
+        "detail": "P-101.drain 未接管",
+        "item": "CentrifugalPump-1",
+        "kind": "open_port",
+        "port": "drain"
+      },
+      {
+        "detail": "T-101.out 未接管",
+        "item": "Tank-1",
+        "kind": "open_port",
+        "port": "out"
+      },
+      {
+        "detail": "1 段管线画的方向和流向相反（L-101），箭头朝回流——点“理顺流向”一次改过来",
+        "item": "PipingNetworkSystem-1",
+        "kind": "pipes_against_flow"
+      }
+    ],
+    "signal_connector_dangling": [
+      {
+        "detail": "SC-101 信号跨页连接器没有仪表指向它。DEXPI 里它属于仪表功能，导出时写不进文件——点一个仪表泡，把驱动或测点接到它上面",
+        "item": "FlowInSignalOffPageConnector-1",
+        "kind": "signal_connector_dangling"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ],
+    "trip_without_input": [
+      {
+        "detail": "电气动作“停泵 P-101”没有联锁驱动它",
+        "item": "Trip-1",
+        "kind": "trip_without_input"
+      },
+      {
+        "detail": "还没有管段，不是智能图",
+        "kind": "no_piping"
+      }
+    ]
+  }
+}

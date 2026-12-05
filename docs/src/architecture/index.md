@@ -147,6 +147,8 @@ dumping ground.
   the checker holds a flowsheet to — the calculus made concrete for a unit operation.
 - [The middleware](./middleware.md) is what sits between that schema and its front-ends,
   and the list of what is still not built.
+- [The P&ID editor](./pnid.md) is the Rust port of OpenPnID: the document, the sheet, the
+  instrument semantics and the DEXPI, Proteus and DXF doors.
 - [The calculus of thermodynamic dimensionality](../calculus/index.md) is the formal
   layer: the types, the vocabulary, and what a keycard is as a capability.
 

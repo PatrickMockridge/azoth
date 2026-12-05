@@ -984,7 +984,18 @@ export type PnidPrimitive =
       end: number;
       width: number;
     }
-  | { kind: "text"; at: PnidPoint; text: string; height: number; rotation: number };
+  | {
+      kind: "text";
+      at: PnidPoint;
+      text: string;
+      height: number;
+      rotation: number;
+      anchor: PnidTextAnchor;
+      bold: boolean;
+    };
+
+/** Which end of a text baseline the insertion point is. */
+export type PnidTextAnchor = "start" | "middle" | "end";
 
 export type PnidSide = "west" | "east" | "north" | "south";
 
@@ -998,6 +1009,15 @@ export interface PnidPort {
   nozzle_id: string;
   nozzle_class: string | null;
   sub_tag: string | null;
+}
+
+/** Where a line goes when it leaves the sheet. */
+export interface PnidOffPage {
+  number: string | null;
+  ref_drawing: string | null;
+  ref_connector: string | null;
+  ref_item: string | null;
+  linked_persistent: string | null;
 }
 
 /** One placed item, resolved for drawing and hit-testing. */
@@ -1015,9 +1035,10 @@ export interface PnidItem {
   hit: PnidRect;
   ports: PnidPort[];
   primitives: PnidPrimitive[];
+  off_page: PnidOffPage | null;
 }
 
-/** One pipe's routed centre line. */
+/** One pipe's routed centre line and the primitives that draw it. */
 export interface PnidPipe {
   id: string;
   from_item: string;
@@ -1027,6 +1048,8 @@ export interface PnidPipe {
   line_number: string | null;
   fluid_code: string | null;
   route: PnidPoint[];
+  jumps: PnidPoint[];
+  primitives: PnidPrimitive[];
   pinned: boolean;
 }
 
@@ -1035,6 +1058,84 @@ export interface PnidLabel {
   at: PnidPoint;
   text: string;
   size: number;
+  anchor: PnidTextAnchor;
+  owner: string;
+  kind: string;
+}
+
+/** One ISA balloon, placed and drawn. */
+export interface PnidBubble {
+  id: string;
+  tag: string;
+  first: string;
+  succ: string;
+  kind: string;
+  location: string;
+  voting: string | null;
+  sil: string | null;
+  attached_to: string | null;
+  attached_port: string | null;
+  signal_to: string | null;
+  x: number;
+  y: number;
+  bounds: PnidRect;
+  vote_box: PnidRect | null;
+  vote_stem: [PnidPoint, PnidPoint] | null;
+  primitives: PnidPrimitive[];
+}
+
+/** The bubble a control valve carries. */
+export interface PnidValveBubble {
+  valve: string;
+  x: number;
+  y: number;
+  letters: string;
+  number: string;
+  primitives: PnidPrimitive[];
+}
+
+/** One instrument line. */
+export interface PnidSignal {
+  kind: string;
+  bubble: string;
+  other: string;
+  points: PnidPoint[];
+  link: string | null;
+  primitives: PnidPrimitive[];
+}
+
+/** One electrical action. */
+export interface PnidTrip {
+  id: string;
+  text: string;
+  x: number;
+  y: number;
+  bounds: PnidRect;
+  primitives: PnidPrimitive[];
+}
+
+/** One note and where it prints. */
+export interface PnidNote {
+  id: string;
+  text: string;
+  number: string | null;
+  size: number;
+  about: string[];
+  x: number;
+  y: number;
+  bounds: PnidRect;
+  primitives: PnidPrimitive[];
+}
+
+/** A flow arrow, insulation band or slope mark on a pipe. */
+export interface PnidMark {
+  kind: string;
+  symbol: string;
+  x: number;
+  y: number;
+  angle: number;
+  primary: boolean;
+  primitives: PnidPrimitive[];
 }
 
 /** The whole sheet as the canvas reads it. */
@@ -1047,6 +1148,12 @@ export interface PnidDrawing {
   items: PnidItem[];
   pipes: PnidPipe[];
   labels: PnidLabel[];
+  marks: PnidMark[];
+  bubbles: PnidBubble[];
+  valve_bubbles: PnidValveBubble[];
+  signals: PnidSignal[];
+  trips: PnidTrip[];
+  notes: PnidNote[];
 }
 
 /** One connectivity finding. */
@@ -1054,6 +1161,7 @@ export interface PnidIssue {
   kind: string;
   item: string | null;
   port: string | null;
+  other: string | null;
   detail: string;
 }
 
@@ -1129,4 +1237,11 @@ export interface PnidDexpiExport {
   written: number;
   dropped: string[];
   stand_ins: string[];
+}
+
+/** The DXF text and its size. */
+export interface PnidDxfExport {
+  dxf: string;
+  entities: number;
+  blocks: number;
 }

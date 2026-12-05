@@ -24,11 +24,18 @@ import {
   decodeSafetyEnvelope,
   decodeSheetEnvelope,
   fieldOf,
+  parsePnidCatalogue,
+  parsePnidDexpiExport,
+  parsePnidDxfExport,
+  parsePnidEnvelope,
 } from "./decode";
 import type {
   ExchangeDoor,
   HostedDoor,
   Opened,
+  PnidDoor,
+  PnidOpened,
+  PnidSession,
   SafetyOpened,
   SafetySession,
   SafetyTarget,
@@ -36,6 +43,7 @@ import type {
   SheetOpened,
   SheetSession,
 } from "./session";
+import type { PnidCommand } from "./pnidCommands";
 import type { SafetyCommand } from "./safetyCommands";
 import type { SheetCommand } from "./sheetCommands";
 import type {
@@ -196,6 +204,82 @@ export class HttpSafetyDoor {
       await post(this.#base, "/safety", { command: null }),
     );
     return { session: new HttpSafetySession(this.#base), envelope };
+  }
+}
+
+class HttpPnidSession implements PnidSession {
+  readonly #base: string;
+
+  constructor(base: string) {
+    this.#base = base;
+  }
+
+  async apply(command: PnidCommand) {
+    return parsePnidEnvelope(
+      JSON.stringify(await post(this.#base, "/pnid", { command })),
+    );
+  }
+
+  async undo() {
+    return parsePnidEnvelope(
+      JSON.stringify(await post(this.#base, "/pnid", { undo: true })),
+    );
+  }
+
+  async redo() {
+    return parsePnidEnvelope(
+      JSON.stringify(await post(this.#base, "/pnid", { redo: true })),
+    );
+  }
+
+  async exportDexpi() {
+    return parsePnidDexpiExport(
+      JSON.stringify(await post(this.#base, "/pnid", { export: "dexpi" })),
+    );
+  }
+
+  async exportDxf() {
+    return parsePnidDxfExport(
+      JSON.stringify(await post(this.#base, "/pnid", { export: "dxf" })),
+    );
+  }
+}
+
+/** The P&ID half of the served door: the same calls, on the server's document. */
+export class HttpPnidDoor implements PnidDoor {
+  readonly kind = "hosted" as const;
+
+  readonly #base: string;
+
+  constructor(base: string) {
+    this.#base = base;
+  }
+
+  async blank(): Promise<PnidOpened> {
+    const envelope = parsePnidEnvelope(
+      JSON.stringify(await post(this.#base, "/pnid", { blank: true })),
+    );
+    return { session: new HttpPnidSession(this.#base), envelope };
+  }
+
+  async open(document: string): Promise<PnidOpened> {
+    const envelope = parsePnidEnvelope(
+      JSON.stringify(await post(this.#base, "/pnid", { document })),
+    );
+    return { session: new HttpPnidSession(this.#base), envelope };
+  }
+
+  async importProteus(xml: string): Promise<PnidOpened> {
+    const envelope = parsePnidEnvelope(
+      JSON.stringify(await post(this.#base, "/pnid", { import: xml })),
+    );
+    return { session: new HttpPnidSession(this.#base), envelope };
+  }
+
+  async catalogue() {
+    return parsePnidCatalogue(
+      JSON.stringify(await post(this.#base, "/pnid", { catalogue: true })),
+    );
   }
 }
 

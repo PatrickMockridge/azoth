@@ -598,6 +598,22 @@ SPEC_TREES: tuple[tuple[str, Claim], ...] = (
         ),
     ),
     (
+        "specs/pnid/",
+        Claim(
+            crates=("azoth-pnid",),
+            jobs=("ui",),
+            commands=(
+                Command(
+                    "the fixtures the shipped P&ID produces",
+                    SCRIPT,
+                    "python tools/gen_ui_fixtures.py --check",
+                ),
+            ),
+            files=(f"{TESTS}/test_gen_ui_fixtures.py",),
+            generated=True,
+        ),
+    ),
+    (
         "specs/vocabulary/",
         Claim(
             files=(
@@ -882,9 +898,9 @@ def crate_claim(crate: str) -> Claim:
         return Claim(jobs=("ui",))
     if crate == "azoth-pnid":
         # The P&ID editor is the UI's fourth document. Its Rust tests cover the
-        # model and the symbol table; the `ui` job joins this claim when
-        # `azoth-wasm` depends on the crate and the Drawing window edits it.
-        return Claim()
+        # model and the symbol table; the UI job covers the wire and the screen,
+        # and the pyDEXPI test reads the exported fixture.
+        return Claim(files=(f"{TESTS}/test_pnid_export.py",), jobs=("ui",))
     if crate == "azoth-test-support":
         # A dev-dependency: `reaches` puts every crate that uses it in the Rust set, and their
         # namespaces are theirs to claim.
@@ -1155,6 +1171,11 @@ def claims(path: str) -> Claim:
         # Nothing in the suite reads a prompt or a policy page. Claimed, placed nowhere, and it
         # says so rather than emitting a `true` no job runs.
         return Claim(config=True)
+
+    if path.startswith("ui/test/fixtures/pnid-"):
+        # The pyDEXPI test reads the exported DEXPI fixture; a recapture is what
+        # can invalidate it.
+        return Claim(files=(f"{TESTS}/test_pnid_export.py",), jobs=("ui",))
 
     for prefix, claim in ROOT_CLAIMS.items():
         if path == prefix or path.startswith(prefix):

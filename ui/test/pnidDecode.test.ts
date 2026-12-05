@@ -36,6 +36,7 @@ const envelope = {
         mirrored: false,
         bbox: { min_x: 92.5, min_y: 142.5, max_x: 107.5, max_y: 157.5 },
         hit: { min_x: 92.5, min_y: 142.5, max_x: 107.5, max_y: 157.5 },
+        off_page: null,
         ports: [
           {
             name: "discharge",
@@ -62,6 +63,8 @@ const envelope = {
             text: "M",
             height: 7,
             rotation: 0,
+            anchor: "middle",
+            bold: false,
           },
         ],
       },
@@ -79,10 +82,37 @@ const envelope = {
           { x: 107.5, y: 150 },
           { x: 230, y: 150 },
         ],
+        jumps: [],
+        primitives: [
+          {
+            kind: "polyline",
+            points: [
+              { x: 107.5, y: 150 },
+              { x: 230, y: 150 },
+            ],
+            width: 0.5,
+            fill: null,
+          },
+        ],
         pinned: false,
       },
     ],
-    labels: [],
+    labels: [
+      {
+        at: { x: 100, y: 160 },
+        text: "P-101",
+        size: 3.4,
+        anchor: "middle",
+        owner: "CentrifugalPump-1",
+        kind: "item",
+      },
+    ],
+    marks: [],
+    bubbles: [],
+    valve_bubbles: [],
+    signals: [],
+    trips: [],
+    notes: [],
   },
   issues: [
     { kind: "open_port", item: "CentrifugalPump-1", port: "drain", detail: "open" },

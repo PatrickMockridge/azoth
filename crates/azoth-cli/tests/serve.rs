@@ -179,6 +179,13 @@ impl Server {
         assert_eq!(status, 200, "the safety call is served: {answer}");
         answer
     }
+
+    fn pnid(&self, body: Value) -> Value {
+        let text = body.to_string();
+        let (status, answer) = self.request_to("/pnid", "POST", Some(&text), None);
+        assert_eq!(status, 200, "the P&ID call is served: {answer}");
+        answer
+    }
 }
 
 impl Drop for Server {
@@ -186,6 +193,28 @@ impl Drop for Server {
         let _ = self.child.kill();
         let _ = self.child.wait();
     }
+}
+
+#[test]
+fn the_pnid_route_edits_its_own_document() {
+    let server = Server::start(&[]);
+    let blank = server.pnid(json!({ "command": null }));
+    assert_eq!(blank["counts"]["items"], 0);
+    let edited = server.pnid(json!({
+        "command": {
+            "command": "place",
+            "dexpi_class": "CentrifugalPump",
+            "x": 100.0,
+            "y": 150.0,
+            "tag": "P-101"
+        }
+    }));
+    assert_eq!(edited["counts"]["items"], 1);
+    assert_eq!(edited["drawing"]["items"][0]["tag"], "P-101");
+    let catalogue = server.pnid(json!({ "catalogue": true }));
+    assert_eq!(catalogue["symbols"].as_array().unwrap().len(), 143);
+    let dxf = server.pnid(json!({ "export": "dxf" }));
+    assert!(dxf["dxf"].as_str().unwrap().contains("AC1015"));
 }
 
 #[test]

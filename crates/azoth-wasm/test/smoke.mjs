@@ -172,6 +172,16 @@ check(
   "and names the EngineeringModel",
   exported.xml.includes("Core/EngineeringModel"),
 );
+const firstDxf = JSON.parse(pnid.export_dxf());
+check("the DXF export wrote entities", firstDxf.entities > 0, `${firstDxf.entities}`);
+check("and names the format", firstDxf.dxf.includes("AC1015"));
+check("and is deterministic", pnid.export_dxf() === JSON.stringify(firstDxf));
+const proteus = readFileSync(
+  "validation/openpnid/captures/proteus/sheet_instruments.xml",
+  "utf8",
+);
+const imported = azoth.pnid_import_proteus(proteus);
+check("the Proteus import opens", JSON.parse(imported.envelope()).counts.items === 9);
 
 if (failures.length > 0) {
   console.error(`wasm smoke: ${failures.length} failure(s)`);
