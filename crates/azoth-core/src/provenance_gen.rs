@@ -3140,7 +3140,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         spec_path: "specs/models/eos/pt_phase_envelope.toml",
         spec_sha256: "5c7faab808631a10f6ca8d7ee9779e5bf7213316119d852eee5ccd6208baa83d",
         python_path: "python/src/azoth/eos/reference/pt_phase_envelope.py",
-        python_sha256: "6c19b866e1aae15040621d9ee768a26c65f6832f618af4f5eb318122cb1f1e4b",
+        python_sha256: "0b244d81d2fb637e6edbd66d43d3d53e3d9c92e652693f35461fb360065119db",
         rust_path: "crates/azoth-eos/src/pt_phase_envelope.rs",
         rust_sha256: "c7072c3fdfba0bcf33c18e6637bb36fe9019caa117735f51aab7b028e3605234",
         source: "Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point",

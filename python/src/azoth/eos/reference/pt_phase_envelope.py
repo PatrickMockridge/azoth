@@ -152,20 +152,20 @@ def _point(
         # ``SysNewtonRhapsonPhaseEnvelope.setJac``: the raw dX/dlnK only. The extremum
         # corrector builds its tangent from this matrix, so it must not carry the
         # normalisation cross-terms the exact form above adds.
-        dx = [-x_raw[i] * factor[i] for i in range(n)]
-        dy = [y_raw[i] * (1.0 - factor[i]) for i in range(n)]
+        raw_dx = [-x_raw[i] * factor[i] for i in range(n)]
+        raw_dy = [y_raw[i] * (1.0 - factor[i]) for i in range(n)]
         for i in range(n):
             for j in range(n):
                 jac[i][j] = (
                     (1.0 if i == j else 0.0)
-                    + vapour_derivatives.d_ln_phi_dn[i][j] * dy[j]
-                    - liquid_derivatives.d_ln_phi_dn[i][j] * dx[j]
+                    + vapour_derivatives.d_ln_phi_dn[i][j] * raw_dy[j]
+                    - liquid_derivatives.d_ln_phi_dn[i][j] * raw_dx[j]
                 )
             jac[i][n] = t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i])
             jac[i][n + 1] = p * (
                 vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i]
             )
-            jac[n][i] = dy[i] - dx[i]
+            jac[n][i] = raw_dy[i] - raw_dx[i]
     else:
         dx = [
             [x[i] * factor[m] * (x[m] - (1.0 if i == m else 0.0)) for m in range(n)]
