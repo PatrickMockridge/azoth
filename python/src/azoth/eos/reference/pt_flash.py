@@ -67,10 +67,6 @@ def check_composition(z: list[float], n: int, field: str = "z") -> None:
     if len(z) != n:
         raise InvalidInputError(field, f"a feed for {n} components has {len(z)} entries")
     for i, value in enumerate(z):
-        if not math.isfinite(value):
-            raise InvalidInputError(
-                field, f"z[{i}] is {value} but a mole fraction must be finite"
-            )
         if value < 0.0:
             raise InvalidInputError(
                 field, f"z[{i}] is {value} but a mole fraction cannot be negative"

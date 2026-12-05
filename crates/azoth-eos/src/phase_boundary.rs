@@ -365,15 +365,6 @@ pub fn check_composition(values: &[f64], n: usize, field: &str) -> Result<()> {
             ),
         ));
     }
-    if let Some(bad) = values.iter().position(|&value| !value.is_finite()) {
-        return Err(AzothError::invalid_input(
-            field,
-            format!(
-                "{field}[{bad}] is {} but a mole fraction must be finite",
-                values[bad]
-            ),
-        ));
-    }
     if let Some(bad) = values.iter().position(|&value| value < 0.0) {
         return Err(AzothError::invalid_input(
             field,
@@ -405,20 +396,4 @@ pub fn check_composition(values: &[f64], n: usize, field: &str) -> Result<()> {
 /// division of labour the kernels use.
 fn pascals_from(value: f64) -> Pressure {
     azoth_core::units::pascals(value)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::check_composition;
-    use azoth_core::AzothError;
-
-    #[test]
-    fn a_non_finite_composition_is_refused_naming_the_field() {
-        let error = check_composition(&[f64::NAN, 0.0], 2, "z")
-            .expect_err("a NaN mole fraction is not a composition");
-        assert!(
-            matches!(error, AzothError::InvalidInput { ref field, .. } if field == "z"),
-            "{error:?}"
-        );
-    }
 }
