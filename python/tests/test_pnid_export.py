@@ -20,6 +20,8 @@ FIXTURE = Path(__file__).resolve().parents[2] / "ui" / "test" / "fixtures" / "pn
 def test_the_export_loads_in_pydexpi() -> None:
     assert FIXTURE.exists(), f"{FIXTURE} is missing; run tools/gen_ui_fixtures.py"
     model = load_xml_file(FIXTURE)
-    assert model.conceptualModel.notes, "the note survives the load"
+    conceptual = model.conceptualModel
+    assert conceptual is not None
+    assert conceptual.notes, "the note survives the load"
     issues = list(validate(model))
     assert not issues, [issue.short_description for issue in issues]
