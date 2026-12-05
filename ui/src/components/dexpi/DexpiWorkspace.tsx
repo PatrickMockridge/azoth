@@ -251,12 +251,13 @@ export function DexpiWorkspace({
         </div>
       </header>
 
-      <div className="dexpi-note">
-        Read-only. This is not a CAD editor: hand the XML to CAD for symbols and revisions, and
-        edit the simulation in the Flowsheet workspace.
+      <div className="dexpi-notices">
+        <div className="dexpi-note">
+          Read-only. This is not a CAD editor: hand the XML to CAD for symbols and revisions, and
+          edit the simulation in the Flowsheet workspace.
+        </div>
+        {fault === null ? null : <p className="dexpi-fault">{fault}</p>}
       </div>
-
-      {fault === null ? null : <p className="dexpi-fault">{fault}</p>}
 
       <div className="dexpi-body">
         <div className="dexpi-figure" ref={canvas}>

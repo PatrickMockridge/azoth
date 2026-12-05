@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 /**
- * The P&ID window against a fake door: the blank sheet opens, the palette is
- * the catalogue, and the status line reads the envelope's counts.
+ * The P&ID window against a fake door: the blank sheet opens, the header's
+ * grouped selector is the catalogue, and the status line reads the envelope's
+ * counts.
  */
 
-import { render, screen, waitFor } from "@testing-library/react";
-import { fireEvent } from "@testing-library/dom";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PnidWorkspace } from "../src/components/drawing/PnidWorkspace";
 import type { PnidDoor, PnidSession } from "../src/wire/session";
@@ -27,6 +27,30 @@ const catalogue: PnidCatalogue = {
       height: 15,
       tag_letter: "P",
       placeable: true,
+    },
+    {
+      key: "Agitator",
+      dexpi_class: "Agitator",
+      kind: "equipment",
+      label: "搅拌器",
+      label_en: "Agitator",
+      role: "agitation",
+      width: 15,
+      height: 15,
+      tag_letter: "A",
+      placeable: true,
+    },
+    {
+      key: "SparePump",
+      dexpi_class: "CentrifugalPump",
+      kind: "equipment",
+      label: "备用泵",
+      label_en: "Spare Pump",
+      role: "energy",
+      width: 15,
+      height: 15,
+      tag_letter: "P",
+      placeable: false,
     },
   ],
 };
@@ -77,10 +101,12 @@ function fakeDoor(): PnidDoor {
   };
 }
 
+afterEach(cleanup);
+
 describe("the P&ID window", () => {
-  it("opens a blank sheet and draws the palette from the catalogue", async () => {
+  it("opens a blank sheet and arms a symbol from the grouped selector", async () => {
     const door = fakeDoor();
-    render(
+    const { container } = render(
       <PnidWorkspace
         door={door}
         hidden={false}
@@ -89,11 +115,65 @@ describe("the P&ID window", () => {
       />,
     );
     expect(await screen.findByText(/0 items · 0 pipes/)).toBeTruthy();
-    const symbol = await screen.findByRole("button", { name: /Centrifugal Pump/ });
-    fireEvent.click(symbol);
-    expect(symbol.className).toBe("pending");
+
+    const select = (await screen.findByRole("combobox", {
+      name: "Place symbol",
+    })) as HTMLSelectElement;
+
+    const groups = container.querySelectorAll("optgroup");
+    expect(groups).toHaveLength(1);
+    expect(groups[0]?.getAttribute("label")).toBe("设备");
+
+    // Sorted by the Latin name; the non-placeable entry is not offered.
+    const options = [...container.querySelectorAll("option")].slice(1);
+    expect(options.map((option) => option.textContent)).toEqual([
+      "Agitator",
+      "Centrifugal Pump",
+    ]);
+    expect(container.querySelector('option[value="SparePump"]')).toBeNull();
+
+    fireEvent.change(select, { target: { value: "CentrifugalPump" } });
+    expect(select.value).toBe("CentrifugalPump");
+    expect(screen.getByRole("status").textContent).toMatch(/Placing Centrifugal Pump/);
+
+    fireEvent.change(select, { target: { value: "Agitator" } });
+    expect(select.value).toBe("Agitator");
+    expect(screen.getByRole("status").textContent).toMatch(/Placing Agitator/);
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(select.value).toBe("");
+    expect(screen.queryByRole("status")).toBeNull();
+
     expect(door.blank).toHaveBeenCalledTimes(1);
     expect(door.catalogue).toHaveBeenCalledTimes(1);
+  });
+
+  it("collapses and restores the properties and checks panel", async () => {
+    const { container } = render(
+      <PnidWorkspace
+        door={fakeDoor()}
+        hidden={false}
+        onInspect={() => {}}
+        onInterface={() => {}}
+      />,
+    );
+    await screen.findByText(/0 items · 0 pipes/);
+
+    const toggle = screen.getByRole("button", { name: "Inspector" });
+    const side = container.querySelector<HTMLElement>("#pnid-side");
+    const body = container.querySelector<HTMLElement>(".pnid-body");
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(side?.hidden).toBe(false);
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(side?.hidden).toBe(true);
+    expect(body?.className).toContain("side-collapsed");
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(side?.hidden).toBe(false);
   });
 
   it("says so when the door is the served one with no P&ID session", async () => {
