@@ -179,6 +179,8 @@ it("shows the Drawing workspace instead of the flowsheet", async () => {
   const drawing = container.querySelector<HTMLElement>(".app.pnid-workspace");
   expect(drawing?.hidden).toBe(false);
   expect(flowsheet.hidden).toBe(true);
+  // The symbol palette is the header's grouped selector now, not a side column.
+  expect(drawing?.querySelector(".pnid-palette")).toBeNull();
 });
 
 it("reaches every interface through the Case menu in every shell", async () => {

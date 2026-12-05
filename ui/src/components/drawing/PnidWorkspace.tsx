@@ -20,8 +20,8 @@ import type { PnidCatalogue, PnidEnvelope } from "../../wire/types";
 import { MenuBar } from "../MenuBar";
 import { PnidCanvas, type PnidSelection } from "./PnidCanvas";
 import { PnidIssues } from "./PnidIssues";
-import { PnidPalette } from "./PnidPalette";
 import { PnidProperties } from "./PnidProperties";
+import { PnidSymbolSelect } from "./PnidSymbolSelect";
 
 export function PnidWorkspace({
   door,
@@ -39,6 +39,7 @@ export function PnidWorkspace({
   const [catalogue, setCatalogue] = useState<PnidCatalogue | null>(null);
   const [selected, setSelected] = useState<PnidSelection | null>(null);
   const [pending, setPending] = useState<string | null>(null);
+  const [sideCollapsed, setSideCollapsed] = useState(false);
   const [fault, setFault] = useState<string | null>(null);
   const opening = useRef<HTMLInputElement>(null);
   const importing = useRef<HTMLInputElement>(null);
@@ -131,6 +132,7 @@ export function PnidWorkspace({
       setSession(opened.session);
       setEnvelope(opened.envelope);
       setSelected(null);
+      setPending(null);
     } catch (error) {
       setFault(String(error));
     }
@@ -163,11 +165,19 @@ export function PnidWorkspace({
     selected?.kind === "trip"
       ? (envelope?.drawing.trips.find((trip) => trip.id === selected.id) ?? null)
       : null;
+  const issues = envelope?.issues ?? [];
+  const pendingLabel =
+    pending === null
+      ? null
+      : (catalogue?.symbols.find((symbol) => symbol.key === pending)?.label_en ?? pending);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (hidden) {
         return;
+      }
+      if (event.key === "Escape" && pending !== null) {
+        setPending(null);
       }
       const target = event.target;
       if (
@@ -413,7 +423,29 @@ export function PnidWorkspace({
     <div className="app pnid-workspace" hidden={hidden}>
       <header className="pnid-header">
         <MenuBar menus={menus} />
+        {catalogue === null ? (
+          <span className="pnid-placing">Loading symbols…</span>
+        ) : (
+          <PnidSymbolSelect catalogue={catalogue} pending={pending} onPick={setPending} />
+        )}
+        {pendingLabel === null ? null : (
+          <span className="pnid-placing" role="status" aria-live="polite">
+            Placing {pendingLabel} — click the sheet, Esc cancels
+          </span>
+        )}
+        <span className="pnid-header-spacer" />
         <span className="pnid-mode">P&ID editor</span>
+        <button
+          type="button"
+          className="pnid-panel-toggle"
+          aria-expanded={!sideCollapsed}
+          aria-controls="pnid-side"
+          title="show or hide the properties and checks panel"
+          onClick={() => setSideCollapsed((current) => !current)}
+        >
+          Inspector
+          {issues.length === 0 ? null : <span className="pnid-badge">{issues.length}</span>}
+        </button>
         <button type="button" className="pnid-inspect" onClick={onInspect}>
           Inspect DEXPI
         </button>
@@ -449,16 +481,7 @@ export function PnidWorkspace({
           {fault}
         </p>
       )}
-      <div className="pnid-body">
-        {catalogue === null ? (
-          <p className="pnid-hint">Loading the symbol palette…</p>
-        ) : (
-          <PnidPalette
-            catalogue={catalogue}
-            pending={pending}
-            onPick={(key) => setPending((current) => (current === key ? null : key))}
-          />
-        )}
+      <div className={`pnid-body${sideCollapsed ? " side-collapsed" : ""}`}>
         {envelope === null ? (
           <p className="pnid-hint">The P&ID editor needs the browser module.</p>
         ) : (
@@ -480,7 +503,7 @@ export function PnidWorkspace({
             }
           />
         )}
-        <div className="pnid-side">
+        <div className="pnid-side" id="pnid-side" hidden={sideCollapsed}>
           <PnidProperties
             item={chosen}
             bubble={chosenBubble}
@@ -499,7 +522,7 @@ export function PnidWorkspace({
               void send({ command: "update_trip", trip, text })
             }
           />
-          <PnidIssues issues={envelope?.issues ?? []} />
+          <PnidIssues issues={issues} />
         </div>
       </div>
       <footer className="pnid-status">

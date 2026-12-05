@@ -81,6 +81,10 @@ describe("the Drawing workspace", () => {
     expect(screen.getAllByText("Drawing only").length).toBeGreaterThan(0);
     expect(container.querySelector("svg.dexpi-svg")).not.toBeNull();
     expect(screen.getByText(/This drawing would become/)).toBeTruthy();
+    // **Four grid rows, four children**: the note and the fault share one notice box.
+    const workspace = container.querySelector(".app.dexpi-workspace");
+    expect(workspace?.children).toHaveLength(4);
+    expect(workspace?.querySelector(".dexpi-notices .dexpi-note")).not.toBeNull();
   });
 
   it("hands the scaffold to the editor", async () => {
