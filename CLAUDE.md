@@ -131,3 +131,31 @@ This box has 47 GiB RAM and 2 GiB swap, with no OOM guard (`systemd-oomd` inacti
   prints nothing or the file differs from `HEAD`, stop and restore it
   (`rm .claude/hooks/guard_bash.py && git checkout -- .claude/hooks/guard_bash.py`).
 
+## Version bumps
+
+A version bump is one task from the manifests to the published artifact. It is not done at
+the commit, and a tree that already names the new version still owes the tag and the
+release. When a bump is requested:
+
+1. Bump every copy `python tools/check_versions.py` enumerates - `Cargo.toml` and the
+   `azoth-*` rows of `Cargo.lock`, `pyproject.toml`, `python/src/azoth/__init__.py`, both
+   `ui/package*.json` fields, the two DSH manifests, `lean/lakefile.toml`, and
+   `azoth-engine` in `uv.lock` - then run `uv lock` and `python tools/gen_ui_fixtures.py`
+   (the fixtures record the version); `check_versions.py` and `gen_ui_fixtures.py --check`
+   must pass.
+2. Commit, push and merge the change (or land it on `main`).
+3. Tag the merged commit `v<version>` and push the tag. The tag is the release trigger;
+   a PyPI version can be uploaded only once, so build the wheel locally and check its
+   metadata before tagging.
+4. Watch `release.yml` to completion and verify the version at
+   `https://pypi.org/pypi/azoth-engine/json` and in the GitHub release. The task is done
+   when both name it. If a job fails, fix and rerun from the failed stage; do not report
+   "bumped" from the tree.
+
+The release gate is `ci.yml` in `mode: full`, so a scoped green PR is not enough: the
+tag's gate must pass before a version is uploadable. **The version is one plain string.**
+`check_versions.py` compares byte-for-byte; Cargo and npm reject the Python spelling
+`0.2.0b0`, and uv canonicalises a SemVer `0.2.0-beta.0` to `0.2.0b0`, so a pre-release
+suffix cannot pass both locks. A beta is the PyPI classifier
+(`Development Status :: 4 - Beta`), not a version suffix.
+

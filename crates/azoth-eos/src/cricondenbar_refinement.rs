@@ -5,11 +5,12 @@
 //! `CricondenBarFlash.run` calls `EnvelopeExtremum.refine(..., true)`; the arithmetic
 //! is the shared corrector in [`crate::envelope_extremum`].
 
-use azoth_core::Result;
 use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins, pascals};
+use azoth_core::{Result, apply_checks};
 
 use crate::envelope_extremum::refine;
 use crate::mixture::Mixture;
+use crate::model_gen;
 use crate::results::CricondenbarRefinementResult;
 
 /// Refine a traced cricondenbar.
@@ -30,6 +31,19 @@ pub fn cricondenbar_refinement(
     y: &[f64],
     beta: f64,
 ) -> Result<CricondenbarRefinementResult> {
+    let spec = &model_gen::CRICONDENBAR_REFINEMENT_SPEC;
+    let mut warnings = Vec::new();
+    apply_checks(
+        spec.input_checks(),
+        |quantity| match quantity {
+            "T" => Some(t.value),
+            "P" => Some(p.value),
+            "beta" => Some(beta),
+            _ => None,
+        },
+        &mut warnings,
+    )?;
+
     let refined = refine(mixture, t, p, z, x, y, beta, true)?;
     Ok(CricondenbarRefinementResult {
         temperature: kelvins(refined.temperature),
@@ -38,6 +52,6 @@ pub fn cricondenbar_refinement(
         vapour_composition: refined.vapour,
         k: refined.k,
         vapour_fraction: refined.beta,
-        warnings: Vec::new(),
+        warnings,
     })
 }
