@@ -25,10 +25,11 @@ pub fn cricondentherm_refinement(
     y: &[f64],
     beta: f64,
 ) -> Result<CricondenthermRefinementResult> {
-    let spec = &model_gen::CRICONDENTHERM_REFINEMENT_SPEC;
+    // The same spec input checks the cricondenbar wrapper applies, so a non-positive seed
+    // is the out-of-range refusal the Python mirror reports.
     let mut warnings = Vec::new();
     apply_checks(
-        spec.input_checks(),
+        model_gen::CRICONDENTHERM_REFINEMENT_SPEC.input_checks(),
         |quantity| match quantity {
             "T" => Some(t.value),
             "P" => Some(p.value),
@@ -37,7 +38,6 @@ pub fn cricondentherm_refinement(
         },
         &mut warnings,
     )?;
-
     let refined = refine(mixture, t, p, z, x, y, beta, false)?;
     Ok(CricondenthermRefinementResult {
         temperature: kelvins(refined.temperature),

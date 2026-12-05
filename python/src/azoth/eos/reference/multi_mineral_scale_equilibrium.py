@@ -148,7 +148,7 @@ def multi_mineral_scale_equilibrium(
     if relaxation is not None:
         values["relaxation"] = relaxation
     if convergence_threshold is not None:
-        threshold_mol_l = values["convergence_threshold"] * 1000.0
+        threshold_mol_l = values["convergence_threshold"] / 1000.0
     else:
         threshold_mol_l = 1.0e-15
     apply_checks(checks.on_input, values.get, warnings)

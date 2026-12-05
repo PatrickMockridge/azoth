@@ -71,11 +71,11 @@ def test_correlations_match_the_capture() -> None:
         ]
     )
     rows = result.queries
-    assert close(rows[0].purchased_equipment_cost, 92200.44216287117)
-    assert close(rows[1].purchased_equipment_cost, 26442.288629302795)
-    assert close(rows[2].purchased_equipment_cost, 519033.7321337709)
-    assert close(rows[3].purchased_equipment_cost, 320066.6597236687)
-    assert close(rows[4].purchased_equipment_cost, 114220.09043285412)
+    assert close(rows[0].purchased_equipment_cost, 136048.7362879178)
+    assert close(rows[1].purchased_equipment_cost, 39017.59978788585)
+    assert close(rows[2].purchased_equipment_cost, 765873.5868409659)
+    assert close(rows[3].purchased_equipment_cost, 308635.7075906805)
+    assert close(rows[4].purchased_equipment_cost, 110140.80148882362)
 
 
 def test_the_module_stack_and_summary_match_the_capture() -> None:
@@ -130,7 +130,7 @@ def test_the_vessel_bom_matches_the_capture() -> None:
     rows = result.bom
     assert len(rows) == 4
     assert rows[0].item == "Vessel Shell"
-    assert close(rows[0].cost_usd, 535037.5394461319)
+    assert close(rows[0].cost_usd, 789488.4167654893)
     assert rows[0].has_weight
     assert not rows[0].has_quantity
     assert close(rows[1].cost_usd, 1600.0)

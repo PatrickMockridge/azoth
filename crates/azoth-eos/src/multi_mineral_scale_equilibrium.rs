@@ -97,7 +97,7 @@ pub fn multi_mineral_scale_equilibrium(
 ) -> Result<MultiMineralScaleEquilibriumResult> {
     let spec = &model_gen::MULTI_MINERAL_SCALE_EQUILIBRIUM_SPEC;
     let mut warnings = Vec::new();
-    let threshold_mol_l = convergence_threshold.map_or(1.0e-15, |value| value.value * 1000.0);
+    let threshold_mol_l = convergence_threshold.map_or(1.0e-15, |value| value.value / 1000.0);
     apply_checks(
         spec.input_checks(),
         |quantity| match quantity {

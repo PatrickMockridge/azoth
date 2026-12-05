@@ -69,7 +69,7 @@ satisfy for the result to mean what it says.
 
 - **the density is the Leachman hydrogen density**, an explicit input because the Leachman EOS is not in this tree's eos crate.
 
-- **the pressure is NeqSim's bara divided by ten**, so the corrections see MPa; the input is SI Pa and the kernel divides by 1e6.
+- **the pressure is the source's bara divided by ten**, so the corrections see MPa; the input is SI Pa and the kernel divides by 1e6.
 
 - A, B and C are the class's sigmoid corrections on T and P; the base eta is `eos.muzny_viscosity`'s, with the same constants.
 

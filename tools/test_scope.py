@@ -197,6 +197,11 @@ CLOSE_OUT: tuple[Command, ...] = (
         "python tools/check_port_item.py",
     ),
     Command("the skill catalog", SCRIPT, "python tools/validate_skills.py"),
+    Command(
+        "the OpenPnID symbol manifest and its NOTICE",
+        SCRIPT,
+        "python tools/check_pnid_manifest.py",
+    ),
     Command("the guard theorems' ownership", SCRIPT, "python tools/check_guards.py"),
     Command("the pages against the Lean tree", SCRIPT, "python tools/audit_lean_claims.py --check"),
     # `.venv/bin/` is rewritten to this box's venv by `render`, so the command reads as CI

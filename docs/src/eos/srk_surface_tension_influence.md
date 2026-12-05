@@ -67,7 +67,7 @@ These are **not** checked at runtime. They are what the caller has to
 satisfy for the result to mean what it says.
 
 
-- the value is in NeqSim's own unit; the class states no dimension and this library does not invent one, so the result is dimensionless in the registry and the constant is the class's.
+- the value is in the source's own unit; the class states no dimension and this library does not invent one, so the result is dimensionless in the registry and the constant is the class's.
 
 - `a(T)` is the SRK attraction with `m = 0.48 + 1.574 w - 0.176 w**2` and the component's critical constants; `b` is the SRK covolume.
 

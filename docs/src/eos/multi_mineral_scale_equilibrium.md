@@ -20,7 +20,7 @@ not an equation, and both implementations read it from here.
 |---|---|
 | Scheme | `greedy_coordinate_descent` |
 | Convergence | `absolute` |
-| Tolerance | `1e-15` |
+| Tolerance | `1e-12` |
 | Max iterations | `200000` |
 | Initialisation | `predictor_free_ions` |
 

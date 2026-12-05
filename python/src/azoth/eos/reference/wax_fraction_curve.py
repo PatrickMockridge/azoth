@@ -91,6 +91,12 @@ def wax_fraction_curve(
             "z",
             f"a feed for {len(mixture.components)} components has {len(z)} entries",
         )
+    if (
+        any(not math.isfinite(value) for value in z)
+        or any(value < 0.0 for value in z)
+        or abs(sum(z) - 1.0) > 1.0e-09
+    ):
+        raise InvalidInputError("z", "the feed is not a composition")
     step = max(step_si, MIN_STEP)
     if (
         not (math.isfinite(start_si) and start_si > 0.0)

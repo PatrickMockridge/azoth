@@ -235,6 +235,28 @@ pub fn ge_flash(
         .parse()
         .map_err(|reason: String| AzothError::invalid_input("cubic", reason))?;
     let model = LiquidModel::parse(liquid_model)?;
+    // The Van Laar carrier indexes `z` by the named component before the shared loop runs,
+    // so an invalid seed must be refused here rather than recorded as a panic.
+    let mut warnings = Vec::new();
+    apply_checks(
+        model_gen::GE_FLASH_SPEC.input_checks(),
+        |quantity| match quantity {
+            "T" => Some(T.value),
+            "P" => Some(P.value),
+            _ => None,
+        },
+        &mut warnings,
+    )?;
+    if z.len() != names.len() {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!(
+                "a feed for {} components has {} entries",
+                names.len(),
+                z.len()
+            ),
+        ));
+    }
     match model {
         LiquidModel::Nrtl => {
             let (mixture, _) = crate::databank::mixture_of(names, cubic, None)?;

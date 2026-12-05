@@ -24,7 +24,7 @@ def test_version_reports_the_registry_and_backend(capsys: pytest.CaptureFixture[
     code, document = _run(capsys, "version")
     assert code == 0
     assert document["kind"] == "version"
-    assert document["calcs"] == 110
+    assert document["calcs"] == 128
     assert document["models"] == len(MODELS)
     assert document["backend"] in ("python", "rust")
 
@@ -37,13 +37,14 @@ def test_catalogue_filters_and_pages(capsys: pytest.CaptureFixture[str]) -> None
 
 
 def test_catalogue_finds_an_output_name(capsys: pytest.CaptureFixture[str]) -> None:
-    code, document = _run(capsys, "catalogue", "--query", "cricondenbar")
+    code, document = _run(capsys, "catalogue", "--query", "cricondenbar_pressure")
     assert code == 0
-    assert document["total"] == 1
+    # More than one entry may publish the output; the search has to find the name at all.
+    assert document["total"] >= 1
     item = document["items"][0]
     assert item["id"] == "eos.pt_phase_envelope"
     assert "cricondenbar_pressure" in item["outputs"]
-    assert item["matched"] == ["cricondenbar"]
+    assert item["matched"] == ["cricondenbar_pressure"]
 
 
 def test_catalogue_ranks_a_multi_term_query(capsys: pytest.CaptureFixture[str]) -> None:

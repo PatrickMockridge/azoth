@@ -31,10 +31,12 @@ pub fn cricondenbar_refinement(
     y: &[f64],
     beta: f64,
 ) -> Result<CricondenbarRefinementResult> {
-    let spec = &model_gen::CRICONDENBAR_REFINEMENT_SPEC;
+    // The spec's own input checks, in the class's order: an unusable seed is an
+    // out-of-range input here, as it is in the Python mirror, rather than the
+    // invalid-input refusal the corrector's internal guard reports.
     let mut warnings = Vec::new();
     apply_checks(
-        spec.input_checks(),
+        model_gen::CRICONDENBAR_REFINEMENT_SPEC.input_checks(),
         |quantity| match quantity {
             "T" => Some(t.value),
             "P" => Some(p.value),
@@ -43,7 +45,6 @@ pub fn cricondenbar_refinement(
         },
         &mut warnings,
     )?;
-
     let refined = refine(mixture, t, p, z, x, y, beta, true)?;
     Ok(CricondenbarRefinementResult {
         temperature: kelvins(refined.temperature),
