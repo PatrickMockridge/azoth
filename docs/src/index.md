@@ -674,6 +674,8 @@ scaled by the *same* `f`. Feeding the fitting calculation with anything other
 than the friction factor actually used for the pipe would make the two
 contributions inconsistent with each other.
 
+<a id="not-for-design-work-yet"></a>
+
 ## Use at your own risk
 
 azoth is in beta. The fitting coefficients in `data/fittings/crane_k_factors.csv`
