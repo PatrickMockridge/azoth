@@ -263,6 +263,7 @@ def test_the_exchanger_tank_and_filter_match_the_capture() -> None:
                 "mechanical_design_present": True,
                 "max_design_pressure": quantity(110.00000000000001, "bar"),
                 "weight_total": quantity(694.724064656654, "kg"),
+                "area": quantity(1.7241379310344827, "m**2"),
             },
             {
                 "equipment": "tank",

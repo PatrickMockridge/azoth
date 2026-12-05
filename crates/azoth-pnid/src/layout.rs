@@ -1054,7 +1054,9 @@ fn link_lines(
                 .cloned()
                 .unwrap_or_default();
             let step = (vote.2 - vote.0) / (ins.len() as f64 + 1.0);
-            let index = ins.iter().position(|id| *id == signal.id).unwrap_or(0);
+            let Some(index) = ins.iter().position(|id| *id == signal.id) else {
+                continue;
+            };
             vec![(
                 (
                     vote.0 + step * (index as f64 + 1.0),

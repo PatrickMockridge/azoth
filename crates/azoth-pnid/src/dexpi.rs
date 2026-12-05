@@ -973,13 +973,7 @@ fn segment(
         &pipe.from_port,
     );
     let source_node = node_id(port_ids, &pipe.from_item, &pipe.from_port);
-    let target_item = endpoint_item(
-        document,
-        item_ids,
-        nozzle_ids,
-        &pipe.to_item,
-        &pipe.to_port,
-    );
+    let target_item = endpoint_item(document, item_ids, nozzle_ids, &pipe.to_item, &pipe.to_port);
     let target_node = node_id(port_ids, &pipe.to_item, &pipe.to_port);
     let connection = Object {
         id: Some(connection_id),
@@ -1144,13 +1138,7 @@ fn diagram(
         .iter()
         .map(|item| {
             item_group(
-                document,
-                ids,
-                item,
-                item_ids,
-                port_ids,
-                plant_ids,
-                &shape_ids,
+                document, ids, item, item_ids, port_ids, plant_ids, &shape_ids,
             )
         })
         .chain(
