@@ -1,0 +1,111 @@
+id = "eos.hc_dew_pressure"
+name = "HC dew-point pressure"
+kind = "procedure"
+assumptions = [
+    "A component's `Tc`, `Pc`, `omega` and every `kij` come from the databank (`data/components/`, from NeqSim's `COMP.csv` and `INTER.csv`) with the keycard's overrides applied.",
+    "the equation of state is the caller's `Mixture`; the captured states use Peng-Robinson with attractive term 1.",
+    "**the loop is the class's damped fixed point**, `P <- P + damping (P/x_total - P)`, with damping 1.0 when the state is cubic and both the total and the composition change are within 0.1, and 0.1 otherwise. It is not `eos.dew_pressure`'s Newton on `ln P`.",
+    "**a supercritical first run retries once** from `WilsonSaturationEstimate.dewPressure`; a still-supercritical retry restores the initial pressure and leaves both phases at the feed with the Wilson K at that pressure.",
+    "one component below its critical temperature is the base bubble flash's cubic saturation; one component at or above it is refused with the class's message.",
+    "the ion and chemical-system branches are not reachable from this tree's `Mixture`; a cubic mixture carries neither.",
+    "no energy balance. The dew point is a phase-equilibrium state.",
+]
+references = [
+    "Wilson, G. M. (1969). \"A Modified Redlich-Kwong Equation of State, Application to General Physical Data Calculations.\" Paper 15C, AIChE 65th National Meeting.",
+    "NeqSim `thermodynamicoperations/flashops/saturationops/HCdewPointPressureFlash.java` and `DewPointPressureFlash.java` are the source; `WilsonSaturationEstimate.dewPressure` is the retry's estimate.",
+]
+[source]
+standard = "NeqSim `HCdewPointPressureFlash` over `DewPointPressureFlash`"
+edition = "The pinned class's `run()`: the damped fixed-point loop, the Wilson retry and the restore, with the five supercritical conditions in `DewPointPressureFlash.run`."
+
+[source.neqsim]
+class = "HCdewPointPressureFlash"
+members = [
+    "HCdewPointPressureFlash.run",
+    "DewPointPressureFlash.run",
+    "BubblePointPressureFlash.run",
+    "WilsonSaturationEstimate.dewPressure",
+    "WilsonSaturationEstimate.phaseSum",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "dew_pressure_fixed_point"
+initialisation = "wilson"
+convergence = "absolute"
+tolerance = 1e-10
+max_iterations = 5000
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank (`data/components/`, from NeqSim's COMP.csv and INTER.csv) with the keycard's overrides applied"
+[inputs.T]
+unit = "K"
+description = "absolute temperature. The dew-point pressure is sought at this temperature."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, which the class treats as the vapour composition. Checked rather than renormalised."
+[inputs.initial_pressure]
+unit = "Pa"
+description = "the pressure the class's system holds when its `run()` starts; the loop begins here and restores it on a still-supercritical retry."
+[outputs]
+[outputs.pressure]
+unit = "Pa"
+description = "the dew-point pressure, or the restored initial pressure when `supercritical`"
+[outputs.liquid_composition]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the oil composition at the returned state; the feed's when `supercritical`"
+[outputs.vapour_composition]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the gas composition at the returned state; the feed's when `supercritical`"
+[outputs.k]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "K-values at the returned state; the failed run's when `supercritical`"
+[outputs.supercritical]
+type = "boolean"
+description = "the class's own `setSuperCritical` flag; when true the returned state is not a dew point"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "initial_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the loop starts from a pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HCdewPointPressureFlash"
+
+[provenance.algorithm.scheme]
+source = "NeqSim DewPointPressureFlash.run"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim Component.init(0) (the Wilson K at the run's pressure)"
+
+[provenance.algorithm.convergence]
+source = "NeqSim DewPointPressureFlash.run"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim DewPointPressureFlash.run (|x_total - 1|)"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim DewPointPressureFlash.run"
+
+[implementations]
+python = "azoth.eos.hc_dew_pressure"
+rust = "azoth_eos::hc_dew_pressure"

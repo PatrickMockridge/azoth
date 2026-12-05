@@ -2163,6 +2163,112 @@ pub fn cpa_water_caloric_alpha(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Cricondenbar refinement.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, T, P, z, x, y, beta, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, T, P, z, x, y, beta, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn cricondenbar_refinement(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    x: Vec<f64>,
+    y: Vec<f64>,
+    beta: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyCricondenbarRefinementResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::cricondenbar_refinement::cricondenbar_refinement(
+        &mixture,
+        kelvins(T),
+        pascals(P),
+        &z,
+        &x,
+        &y,
+        beta,
+    )
+    .map(|r| crate::transport_gen::PyCricondenbarRefinementResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Cricondentherm refinement.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, T, P, z, x, y, beta, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, T, P, z, x, y, beta, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn cricondentherm_refinement(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    x: Vec<f64>,
+    y: Vec<f64>,
+    beta: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyCricondenthermRefinementResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::cricondentherm_refinement::cricondentherm_refinement(
+        &mixture,
+        kelvins(T),
+        pascals(P),
+        &z,
+        &x,
+        &y,
+        beta,
+    )
+    .map(|r| crate::transport_gen::PyCricondenthermRefinementResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Mixture critical point.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3207,6 +3313,48 @@ pub fn hayduk_minhas_diffusivity(
     )
     .map(|r| crate::transport_gen::PyHaydukMinhasDiffusivityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// HC dew-point pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (Tc, Pc, omega, classes, kij, association, T, z, initial_pressure, eos = "pr", alpha = "pr", alpha_params = None))]
+#[pyo3(
+    text_signature = "(Tc, Pc, omega, classes, kij, association, T, z, initial_pressure, eos = \"pr\", alpha = \"pr\", alpha_params = None)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn hc_dew_pressure(
+    py: Python<'_>,
+    Tc: Vec<f64>,
+    Pc: Vec<f64>,
+    omega: Vec<f64>,
+    classes: Vec<String>,
+    kij: Vec<f64>,
+    association: PyRef<'_, PyAssociationSpec>,
+    T: f64,
+    z: Vec<f64>,
+    initial_pressure: f64,
+    eos: &str,
+    alpha: &str,
+    alpha_params: Option<Vec<Vec<f64>>>,
+) -> PyResult<crate::transport_gen::PyHcDewPressureResult> {
+    let mixture = build_mixture(
+        py,
+        &Tc,
+        &Pc,
+        &omega,
+        &classes,
+        kij,
+        &association,
+        eos,
+        alpha,
+        alpha_params.as_deref(),
+    )?;
+    azoth_eos::hc_dew_pressure::hc_dew_pressure(&mixture, kelvins(T), &z, pascals(initial_pressure))
+        .map(|r| crate::transport_gen::PyHcDewPressureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Heat of vaporisation from NeqSim's correlation.

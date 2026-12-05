@@ -120,6 +120,8 @@ from azoth.core.result import (
     CostaldMolarVolumeResult,
     CoutinhoWaxFugacityResult,
     CpaWaterCaloricAlphaResult,
+    CricondenbarRefinementResult,
+    CricondenthermRefinementResult,
     CriticalPointResult,
     CspPhaseResult,
     CubicComponentConstantsResult,
@@ -164,6 +166,7 @@ from azoth.core.result import (
     GtSurfaceTensionSimpleResult,
     HaydukMinhasDiffusivityResult,
     HeatOfVaporizationResult,
+    HcDewPressureResult,
     HeliumPhaseResult,
     HighPressureDiffusivityResult,
     HybridEosGeFlashResult,
@@ -429,6 +432,8 @@ __all__ = [
     "costald_molar_volume",
     "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
+    "cricondenbar_refinement",
+    "cricondentherm_refinement",
     "critical_point",
     "csp_phase",
     "cubic_component_constants",
@@ -463,6 +468,7 @@ __all__ = [
     "gerg_water_alpha",
     "hayduk_minhas_diffusivity",
     "heat_of_vaporization",
+    "hc_dew_pressure",
     "helium_phase",
     "high_pressure_diffusivity",
     "hybrid_eos_ge_flash",
@@ -644,6 +650,7 @@ _CORRESPONDING_STATES_DIFFUSIVITY = "eos.corresponding_states_diffusivity"
 _HIGH_PRESSURE_DIFFUSIVITY = "eos.high_pressure_diffusivity"
 _WILKE_LEE_DIFFUSIVITY = "eos.wilke_lee_diffusivity"
 _CO2_PHASE = "eos.co2_phase"
+_HC_DEW_PRESSURE = "eos.hc_dew_pressure"
 _HELIUM_PHASE = "eos.helium_phase"
 _HYDRATE_FORMATION_TEMPERATURE = "eos.hydrate_formation_temperature"
 _HYDRATE_EQUILIBRIUM_LINE = "eos.hydrate_equilibrium_line"
@@ -744,6 +751,8 @@ _HYDROGEN_CONDUCTIVITY = "eos.hydrogen_conductivity"
 _WATER_CONDUCTIVITY = "eos.water_conductivity"
 _CHUNG_VISCOSITY = "eos.chung_viscosity"
 _COSTALD_MOLAR_VOLUME = "eos.costald_molar_volume"
+_CRICONDENBAR_REFINEMENT = "eos.cricondenbar_refinement"
+_CRICONDENTHERM_REFINEMENT = "eos.cricondentherm_refinement"
 _CRITICAL_POINT = "eos.critical_point"
 _DEW_PRESSURE = "eos.dew_pressure"
 _DEW_TEMPERATURE = "eos.dew_temperature"
@@ -3211,6 +3220,32 @@ def dew_pressure(mixture: Mixture, T: Q, y: list[float]) -> DewPressureResult:
     See :func:`azoth.eos.reference.dew_pressure`.
     """
     return resolve(_DEW_PRESSURE)(mixture=mixture, T=T, y=y)  # type: ignore[no-any-return]
+
+
+def hc_dew_pressure(
+    mixture: Mixture,
+    T: Q,
+    z: list[float],
+    initial_pressure: Q,
+) -> HcDewPressureResult:
+    """The HC dew pressure, with the class's Wilson retry when the first run is supercritical.
+
+    ``initial_pressure`` is the pressure the class's system holds when its ``run()``
+    starts; a model has no system, so the caller states it.
+
+    Raises:
+        InvalidInputError: if ``z`` is not a composition.
+        OutOfRangeError: for a pure component at or above its critical temperature, and
+            for a non-positive ``T`` or ``initial_pressure``.
+
+    See :func:`azoth.eos.reference.hc_dew_pressure`.
+    """
+    return resolve(_HC_DEW_PRESSURE)(  # type: ignore[no-any-return]
+        mixture=mixture,
+        T=T,
+        z=z,
+        initial_pressure=initial_pressure,
+    )
 
 
 def dew_temperature(mixture: Mixture, P: Q, y: list[float]) -> DewTemperatureResult:
@@ -5763,6 +5798,69 @@ def pt_phase_envelope(mixture: Mixture, P: Q, z: list[float]) -> PtPhaseEnvelope
     See :func:`azoth.eos.reference.pt_phase_envelope`.
     """
     return resolve(_PT_PHASE_ENVELOPE)(mixture=mixture, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def cricondenbar_refinement(
+    mixture: Mixture,
+    T: Q,
+    P: Q,
+    z: list[float],
+    x: list[float],
+    y: list[float],
+    beta: float,
+) -> CricondenbarRefinementResult:
+    """Refine a traced cricondenbar from its scanned seed.
+
+    ``T``, ``P``, ``x`` and ``y`` are ``eos.pt_phase_envelope``'s
+    ``cricondenbar_temperature``, ``cricondenbar_pressure`` and the phase compositions
+    beside them.
+
+    Raises:
+        InvalidInputError: if the seed is not a two-phase state with distinct phases.
+        SolverNotConvergedError: if the bordered corrector or the slope search fails.
+
+    See :func:`azoth.eos.reference.cricondenbar_refinement`.
+    """
+    return resolve(_CRICONDENBAR_REFINEMENT)(  # type: ignore[no-any-return]
+        mixture=mixture,
+        T=T,
+        P=P,
+        z=z,
+        x=x,
+        y=y,
+        beta=beta,
+    )
+
+
+def cricondentherm_refinement(
+    mixture: Mixture,
+    T: Q,
+    P: Q,
+    z: list[float],
+    x: list[float],
+    y: list[float],
+    beta: float,
+) -> CricondenthermRefinementResult:
+    """Refine a traced cricondentherm from its scanned seed.
+
+    The seed is ``eos.pt_phase_envelope``'s ``cricondentherm_temperature``,
+    ``cricondentherm_pressure`` and the compositions beside them.
+
+    Raises:
+        InvalidInputError: if the seed is not a two-phase state with distinct phases.
+        SolverNotConvergedError: if the bordered corrector or the slope search fails.
+
+    See :func:`azoth.eos.reference.cricondentherm_refinement`.
+    """
+    return resolve(_CRICONDENTHERM_REFINEMENT)(  # type: ignore[no-any-return]
+        mixture=mixture,
+        T=T,
+        P=P,
+        z=z,
+        x=x,
+        y=y,
+        beta=beta,
+    )
 
 
 def pt_phase_envelope_grid(

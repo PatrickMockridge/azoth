@@ -3593,6 +3593,26 @@ class CpaWaterCaloricAlphaResult:
     warnings: list[Warning]
 
 @final
+class CricondenbarRefinementResult:
+    temperature: Qty
+    pressure: Qty
+    liquid_composition: list[float]
+    vapour_composition: list[float]
+    k: list[float]
+    vapour_fraction: float
+    warnings: list[Warning]
+
+@final
+class CricondenthermRefinementResult:
+    temperature: Qty
+    pressure: Qty
+    liquid_composition: list[float]
+    vapour_composition: list[float]
+    k: list[float]
+    vapour_fraction: float
+    warnings: list[Warning]
+
+@final
 class CriticalPointResult:
     tc: Qty
     pc: Qty
@@ -4012,6 +4032,15 @@ class GtSurfaceTensionSimpleResult:
 @final
 class HaydukMinhasDiffusivityResult:
     d: Qty
+    warnings: list[Warning]
+
+@final
+class HcDewPressureResult:
+    pressure: Qty
+    liquid_composition: list[float]
+    vapour_composition: list[float]
+    k: list[float]
+    supercritical: bool
     warnings: list[Warning]
 
 @final
@@ -9235,6 +9264,40 @@ def cpa_water_caloric_alpha(
     temperature: float,
     critical_temperature: float,
 ) -> CpaWaterCaloricAlphaResult: ...
+def cricondenbar_refinement(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    T: float,
+    P: float,
+    z: list[float],
+    x: list[float],
+    y: list[float],
+    beta: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> CricondenbarRefinementResult: ...
+def cricondentherm_refinement(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    T: float,
+    P: float,
+    z: list[float],
+    x: list[float],
+    y: list[float],
+    beta: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> CricondenthermRefinementResult: ...
 def critical_point(
     Tc: list[float],
     Pc: list[float],
@@ -9667,6 +9730,20 @@ def hayduk_minhas_diffusivity(
     T: float,
     eta: float,
 ) -> HaydukMinhasDiffusivityResult: ...
+def hc_dew_pressure(
+    Tc: list[float],
+    Pc: list[float],
+    omega: list[float],
+    classes: list[str],
+    kij: list[float],
+    association: AssociationSpec,
+    T: float,
+    z: list[float],
+    initial_pressure: float,
+    eos: str = "pr",
+    alpha: str = "pr",
+    alpha_params: list[list[float]] | None = None,
+) -> HcDewPressureResult: ...
 def heat_of_vaporization(
     c0: float,
     c1: float,

@@ -73,7 +73,7 @@ const HISTORY_LEN: usize = 4;
 
 /// Solve `A x = b` by Gaussian elimination with partial pivoting, in place.
 #[allow(clippy::needless_range_loop)] // the elimination is row-wise; indices read clearly
-fn solve_linear(a: &mut [Vec<f64>], b: &mut [f64]) -> Option<Vec<f64>> {
+pub(crate) fn solve_linear(a: &mut [Vec<f64>], b: &mut [f64]) -> Option<Vec<f64>> {
     let n = b.len();
     for col in 0..n {
         let mut pivot = col;
@@ -107,7 +107,7 @@ fn solve_linear(a: &mut [Vec<f64>], b: &mut [f64]) -> Option<Vec<f64>> {
 }
 
 /// A copy of a vector scaled to sum to one.
-fn normalised(values: &[f64]) -> Vec<f64> {
+pub(crate) fn normalised(values: &[f64]) -> Vec<f64> {
     let mut out = values.to_vec();
     normalise(&mut out);
     out
@@ -119,7 +119,7 @@ fn normalised(values: &[f64]) -> Vec<f64> {
 /// when the material balance already holds - which is what the residual's last-but-one row
 /// tests. That is deliberate: the row *is* their difference, the Rachford-Rice residual, and it
 /// is identically zero if they are normalised. Callers that want a composition normalise.
-fn compositions(z: &[f64], k: &[f64], beta: f64) -> (Vec<f64>, Vec<f64>) {
+pub(crate) fn compositions(z: &[f64], k: &[f64], beta: f64) -> (Vec<f64>, Vec<f64>) {
     let n = z.len();
     let mut x = vec![0.0; n];
     let mut y = vec![0.0; n];
@@ -137,19 +137,34 @@ fn compositions(z: &[f64], k: &[f64], beta: f64) -> (Vec<f64>, Vec<f64>) {
 /// row `sum_i (ln K_i)^2 = 0`, until the critical point stopped being refined out of the trace;
 /// see the module note for why that refinement is not a computation.
 #[derive(Debug, Clone, Copy)]
-enum LastRow {
+pub(crate) enum LastRow {
     /// A state variable pinned to a value: row `u[index] - value`.
     Pinned { index: usize, value: f64 },
+}
+
+/// Which Jacobian the equilibrium rows are assembled from.
+///
+/// The trace's [`JacobianForm::Exact`] differentiates the normalised compositions
+/// the phase states are evaluated at, including the simplex cross-terms. NeqSim's
+/// `SysNewtonRhapsonPhaseEnvelope.setJac` contracts `getdfugdx` with the *raw*
+/// `dX/dlnK` only. `EnvelopeExtremum` builds its continuation tangent from that
+/// matrix, so the extremum corrector asks for [`JacobianForm::UpstreamRaw`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum JacobianForm {
+    /// The trace's exact form, with the normalisation cross-terms.
+    Exact,
+    /// `SysNewtonRhapsonPhaseEnvelope.setJac`'s raw form.
+    UpstreamRaw,
 }
 
 /// The residuals, and on request their analytic Jacobian.
 ///
 /// `u` is `[ln K_i; ln T; ln P]`; `last` is the system's final row.
-struct Point {
+pub(crate) struct Point {
     /// The `N+2` residuals.
-    f: Vec<f64>,
+    pub(crate) f: Vec<f64>,
     /// The `N+2` by `N+2` Jacobian, when it was asked for.
-    jac: Option<Vec<Vec<f64>>>,
+    pub(crate) jac: Option<Vec<Vec<f64>>>,
 }
 
 /// The residuals at a state, and their analytic Jacobian.
@@ -170,19 +185,42 @@ struct Point {
 ///
 /// Both sum to zero over `i`, which is the normalisation surviving the derivative: a row of the
 /// Jacobian cannot move mass off the simplex. **Upstream's `setJac` omits this term**, contracting
-/// `dfugdx` with the derivative of the *raw* vector. Ours has to be the exact one, because the
-/// central difference it replaced differentiates the residual as written and the two must agree.
+/// `dfugdx` with the derivative of the *raw* vector. The trace uses the exact one, because the
+/// central difference it replaced differentiates the residual as written and the two must agree;
+/// `EnvelopeExtremum` builds its tangent from the upstream raw matrix, so the extremum corrector
+/// asks for [`JacobianForm::UpstreamRaw`].
 ///
-/// The material-balance row is the exception and uses the **raw** derivatives, because that row
-/// differentiates the raw sums - using the simplex form there makes it identically zero and the
-/// Rachford-Rice content of the system disappears.
-fn point(
+/// The material-balance row is the exception and uses the **raw** derivatives in both forms,
+/// because that row differentiates the raw sums - using the simplex form there makes it
+/// identically zero and the Rachford-Rice content of the system disappears.
+pub(crate) fn point(
     mixture: &Mixture,
     u: &[f64],
     beta: f64,
     z: &[f64],
     last: LastRow,
     want_jacobian: bool,
+) -> Result<Point> {
+    point_with(
+        mixture,
+        u,
+        beta,
+        z,
+        last,
+        want_jacobian,
+        JacobianForm::Exact,
+    )
+}
+
+/// [`point`], with the Jacobian assembled in the requested form.
+pub(crate) fn point_with(
+    mixture: &Mixture,
+    u: &[f64],
+    beta: f64,
+    z: &[f64],
+    last: LastRow,
+    want_jacobian: bool,
+    form: JacobianForm,
 ) -> Result<Point> {
     let n = z.len();
     let k: Vec<f64> = u[..n].iter().map(|&lnk| lnk.exp()).collect();
@@ -217,42 +255,64 @@ fn point(
     let factor = |i: usize| beta * k[i] / (1.0 - beta + beta * k[i]);
     let m = n + 2;
     let mut jac = vec![vec![0.0; m]; m];
-    let mut dx = vec![vec![0.0; n]; n];
-    let mut dy = vec![vec![0.0; n]; n];
-    for i in 0..n {
-        for mm in 0..n {
-            let diagonal = if i == mm { 1.0 } else { 0.0 };
-            dx[i][mm] = x[i] * factor(mm) * (x[mm] - diagonal);
-            dy[i][mm] = y[i] * ((1.0 - factor(i)) * diagonal - y[mm] * (1.0 - factor(mm)));
-        }
-    }
-
     let liquid_derivatives = mixture.phase_derivatives(&reduced, &x, liquid.z)?;
     let vapour_derivatives = mixture.phase_derivatives(&reduced, &y, vapour.z)?;
 
-    for (i, row) in jac.iter_mut().enumerate().take(n) {
-        for (j, value) in row.iter_mut().enumerate().take(n) {
-            let diagonal = if i == j { 1.0 } else { 0.0 };
-            let d_vapour: f64 = (0..n)
-                .map(|mm| vapour_derivatives.d_ln_phi_dn[i][mm] * dy[mm][j])
-                .sum();
-            let d_liquid: f64 = (0..n)
-                .map(|mm| liquid_derivatives.d_ln_phi_dn[i][mm] * dx[mm][j])
-                .sum();
-            *value = diagonal + d_vapour - d_liquid;
+    match form {
+        JacobianForm::Exact => {
+            let mut dx = vec![vec![0.0; n]; n];
+            let mut dy = vec![vec![0.0; n]; n];
+            for i in 0..n {
+                for mm in 0..n {
+                    let diagonal = if i == mm { 1.0 } else { 0.0 };
+                    dx[i][mm] = x[i] * factor(mm) * (x[mm] - diagonal);
+                    dy[i][mm] = y[i] * ((1.0 - factor(i)) * diagonal - y[mm] * (1.0 - factor(mm)));
+                }
+            }
+            for (i, row) in jac.iter_mut().enumerate().take(n) {
+                for (j, value) in row.iter_mut().enumerate().take(n) {
+                    let diagonal = if i == j { 1.0 } else { 0.0 };
+                    let d_vapour: f64 = (0..n)
+                        .map(|mm| vapour_derivatives.d_ln_phi_dn[i][mm] * dy[mm][j])
+                        .sum();
+                    let d_liquid: f64 = (0..n)
+                        .map(|mm| liquid_derivatives.d_ln_phi_dn[i][mm] * dx[mm][j])
+                        .sum();
+                    *value = diagonal + d_vapour - d_liquid;
+                }
+                // The chain rule for the `ln T` and `ln P` unknowns: a derivative in `T` is `T`
+                // times a derivative in `ln T`.
+                row[n] =
+                    t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i]);
+                row[n + 1] =
+                    p * (vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i]);
+            }
+            // The material-balance row, in the raw derivatives: `X_i = z_i/D_i` and
+            // `Y_i = K_i X_i`, both functions of `K_i` alone.
+            for j in 0..n {
+                jac[n][j] = y_raw[j] * (1.0 - factor(j)) + x_raw[j] * factor(j);
+            }
         }
-        // The chain rule for the `ln T` and `ln P` unknowns: a derivative in `T` is `T` times a
-        // derivative in `ln T`.
-        row[n] = t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i]);
-        row[n + 1] = p * (vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i]);
-    }
-    // The material-balance row, in the raw derivatives: `X_i = z_i/D_i` and `Y_i = K_i X_i`, both
-    // functions of `K_i` alone.
-    for j in 0..n {
-        jac[n][j] = y_raw[j] * (1.0 - factor(j)) + x_raw[j] * factor(j);
+        JacobianForm::UpstreamRaw => {
+            // `SysNewtonRhapsonPhaseEnvelope.setJac`: only the diagonal raw derivatives.
+            let dx: Vec<f64> = (0..n).map(|i| -x_raw[i] * factor(i)).collect();
+            let dy: Vec<f64> = (0..n).map(|i| y_raw[i] * (1.0 - factor(i))).collect();
+            for i in 0..n {
+                for j in 0..n {
+                    let diagonal = if i == j { 1.0 } else { 0.0 };
+                    jac[i][j] = diagonal + vapour_derivatives.d_ln_phi_dn[i][j] * dy[j]
+                        - liquid_derivatives.d_ln_phi_dn[i][j] * dx[j];
+                }
+                jac[i][n] =
+                    t * (vapour_derivatives.d_ln_phi_dt[i] - liquid_derivatives.d_ln_phi_dt[i]);
+                jac[i][n + 1] =
+                    p * (vapour_derivatives.d_ln_phi_dp[i] - liquid_derivatives.d_ln_phi_dp[i]);
+                jac[n][i] = dy[i] - dx[i];
+                jac[n + 1][i] = 0.0;
+            }
+        }
     }
     // The specification row: the pinned variable, and nothing else.
-    let LastRow::Pinned { index, .. } = last;
     jac[n + 1][index] = 1.0;
 
     Ok(Point { f, jac: Some(jac) })

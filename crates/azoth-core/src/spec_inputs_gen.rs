@@ -78,6 +78,8 @@
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/models/eos/coutinho_wax_fugacity.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
+//!   - specs/models/eos/cricondenbar_refinement.toml
+//!   - specs/models/eos/cricondentherm_refinement.toml
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
 //!   - specs/calcs/eos/cubic_component_constants.toml
@@ -121,6 +123,7 @@
 //!   - specs/models/eos/gt_surface_tension.toml
 //!   - specs/models/eos/gt_surface_tension_simple.toml
 //!   - specs/calcs/eos/hayduk_minhas_diffusivity.toml
+//!   - specs/models/eos/hc_dew_pressure.toml
 //!   - specs/calcs/eos/heat_of_vaporization.toml
 //!   - specs/models/eos/helium_phase.toml
 //!   - specs/models/eos/high_pressure_diffusivity.toml
@@ -1540,6 +1543,26 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "critical_temperature",
         "thermodynamic_temperature",
     ),
+    (
+        "eos.cricondenbar_refinement",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.cricondenbar_refinement", "P", "pressure"),
+    ("eos.cricondenbar_refinement", "z", "dimensionless"),
+    ("eos.cricondenbar_refinement", "x", "dimensionless"),
+    ("eos.cricondenbar_refinement", "y", "dimensionless"),
+    ("eos.cricondenbar_refinement", "beta", "dimensionless"),
+    (
+        "eos.cricondentherm_refinement",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.cricondentherm_refinement", "P", "pressure"),
+    ("eos.cricondentherm_refinement", "z", "dimensionless"),
+    ("eos.cricondentherm_refinement", "x", "dimensionless"),
+    ("eos.cricondentherm_refinement", "y", "dimensionless"),
+    ("eos.cricondentherm_refinement", "beta", "dimensionless"),
     ("eos.critical_point", "z", "dimensionless"),
     ("eos.csp_phase", "T", "thermodynamic_temperature"),
     ("eos.csp_phase", "P", "pressure"),
@@ -2068,6 +2091,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.hayduk_minhas_diffusivity", "eta", "dynamic_viscosity"),
+    ("eos.hc_dew_pressure", "T", "thermodynamic_temperature"),
+    ("eos.hc_dew_pressure", "z", "dimensionless"),
+    ("eos.hc_dew_pressure", "initial_pressure", "pressure"),
     ("eos.heat_of_vaporization", "c0", "dimensionless"),
     ("eos.heat_of_vaporization", "c1", "dimensionless"),
     ("eos.heat_of_vaporization", "c2", "dimensionless"),

@@ -51,12 +51,13 @@ makes the next `TPflash` a multiflash rather than the two-phase seed the probe s
 
 **`Criconden` is the criconden refinement and HC dew probe.** It prints, at full precision
 and with a stable key, the scanned cricondenbar and cricondentherm with their phase
-compositions, the refined `CricondenBarFlash` / `CricondenThermFlash` state (temperature,
-pressure, both compositions, K, phase types, beta and molar volumes), the
-`saturationops.CricondenbarFlash` entry, and each HC dew case's first-run supercritical flag,
-Wilson estimate, final flag and phase state - including the pure-propane refusal. The probe
-declares NeqSim's `flashops.saturationops` package for `WilsonSaturationEstimate`, so it is
-compiled with `-d .` and run under its package name.
+compositions, the seed-tie state `EnvelopeExtremum.seedFugacityError` compares, the refined
+`CricondenBarFlash` / `CricondenThermFlash` state (temperature, pressure, both compositions,
+K, phase types, beta and molar volumes), the `saturationops.CricondenbarFlash` entry, the
+dew flash's first iteration at the initial pressure, and each HC dew case's first-run
+supercritical flag, Wilson estimate, final flag and phase state - including the pure-propane
+refusal. The probe declares NeqSim's `flashops.saturationops` package for
+`WilsonSaturationEstimate`, so it is compiled with `-d .` and run under its package name.
 
 ```bash
 ../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d . Criconden.java

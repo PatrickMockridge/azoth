@@ -30,6 +30,8 @@
 //!   - specs/models/eos/co2_phase.toml
 //!   - specs/models/eos/component_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/coutinho_wax_fugacity.toml
+//!   - specs/models/eos/cricondenbar_refinement.toml
+//!   - specs/models/eos/cricondentherm_refinement.toml
 //!   - specs/models/eos/critical_point.toml
 //!   - specs/models/eos/csp_phase.toml
 //!   - specs/models/eos/de_boer_asphaltene_screening.toml
@@ -64,6 +66,7 @@
 //!   - specs/models/eos/gerg2008_phase.toml
 //!   - specs/models/eos/gt_surface_tension.toml
 //!   - specs/models/eos/gt_surface_tension_simple.toml
+//!   - specs/models/eos/hc_dew_pressure.toml
 //!   - specs/models/eos/helium_phase.toml
 //!   - specs/models/eos/high_pressure_diffusivity.toml
 //!   - specs/models/eos/hybrid_eos_ge_flash.toml
@@ -8043,6 +8046,530 @@ pub static COUTINHO_WAX_FUGACITY_SPEC: ModelSpec = ModelSpec {
     cases: COUTINHO_WAX_FUGACITY_CASES,
 };
 
+static CRICONDENBAR_REFINEMENT_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "beta",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a vapour fraction is a fraction",
+        },
+    },
+];
+
+static CRICONDENBAR_REFINEMENT_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[
+            ("T", 344.99062014512316),
+            ("P", 10983464.395009361),
+            ("beta", 0.9999999999),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[
+            ("z", &[0.5, 0.5]),
+            ("x", &[0.49999999997797906, 0.5000000000220209]),
+            ("y", &[0.7202096144717989, 0.2797903855282011]),
+        ],
+        matrices: &[],
+        expected: &[
+            ("temperature", 340.73662709973047),
+            ("pressure", 10996130.859608972),
+            ("vapour_fraction", 1.000000082740371e-10),
+        ],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[0.49999999997577926, 0.5000000000242207],
+            ),
+            (
+                "vapour_composition",
+                &[0.7422071392971892, 0.2577928607028109],
+            ),
+            ("k", &[1.4844142786670749, 0.5155857213809203]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_nheptane_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[
+            ("T", 399.7736787210635),
+            ("P", 11278661.551719101),
+            ("beta", 0.9999999999),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane", "n-heptane"])],
+        strings: &[],
+        vectors: &[
+            ("z", &[0.4, 0.3, 0.3]),
+            (
+                "x",
+                &[0.39999999996482916, 0.3000000000122301, 0.30000000002294075],
+            ),
+            (
+                "y",
+                &[0.7517085062033244, 0.17769919705213463, 0.07059229674454091],
+            ),
+        ],
+        matrices: &[],
+        expected: &[
+            ("temperature", 397.5012563973022),
+            ("pressure", 11280258.043757237),
+            ("vapour_fraction", 1.000000082740371e-10),
+        ],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[0.39999999996406654, 0.30000000001264593, 0.3000000000232876],
+            ),
+            (
+                "vapour_composition",
+                &[0.7593348693102706, 0.17354072376761143, 0.06712440692211802],
+            ),
+            (
+                "k",
+                &[1.8983371734881687, 0.5784690792137728, 0.22374802306130356],
+            ),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "srk_condensate",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[
+            ("T", 276.57252534133744),
+            ("P", 11216527.589089397),
+            ("beta", 0.9999999999),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &["methane", "ethane", "propane", "n-butane", "n-pentane"],
+        )],
+        strings: &[("eos", "srk")],
+        vectors: &[
+            ("z", &[0.8, 0.1, 0.05, 0.03, 0.02]),
+            (
+                "x",
+                &[
+                    0.8000000000170036,
+                    0.0999999999971343,
+                    0.0499999999958457,
+                    0.02999999999522219,
+                    0.01999999999479426,
+                ],
+            ),
+            (
+                "y",
+                &[
+                    0.6299642881589165,
+                    0.1286571101674725,
+                    0.09154302311465876,
+                    0.07777814885658584,
+                    0.07205742970236645,
+                ],
+            ),
+        ],
+        matrices: &[],
+        expected: &[
+            ("temperature", 273.65371254125233),
+            ("pressure", 11235186.339536317),
+            ("vapour_fraction", 0.9999999999),
+        ],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[
+                    0.6494221872049237,
+                    0.12681918569471812,
+                    0.0873408674153209,
+                    0.07185281199774103,
+                    0.06456494768729623,
+                ],
+            ),
+            (
+                "vapour_composition",
+                &[
+                    0.8000000000150577,
+                    0.09999999999731805,
+                    0.0499999999962659,
+                    0.029999999995814715,
+                    0.019999999995543503,
+                ],
+            ),
+            (
+                "k",
+                &[
+                    1.231864287634073,
+                    0.7885242240714855,
+                    0.5724696980452559,
+                    0.4175201938756973,
+                    0.3097656036585952,
+                ],
+            ),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static CRICONDENBAR_REFINEMENT_INNER: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bordered_newton",
+    convergence: "absolute",
+    tolerance: 1e-10,
+    max_iterations: 20,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+static CRICONDENBAR_REFINEMENT_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "envelope_extremum_slope_zero",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 20,
+    bracket: None,
+    initialisation: Some("caller_seed"),
+    initial_temperature: None,
+    inner: Some(&CRICONDENBAR_REFINEMENT_INNER),
+    fallback: None,
+};
+
+/// Registry entry for `eos.cricondenbar_refinement`.
+pub static CRICONDENBAR_REFINEMENT_SPEC: ModelSpec = ModelSpec {
+    id: "eos.cricondenbar_refinement",
+    kind: "procedure",
+    algorithm: Some(&CRICONDENBAR_REFINEMENT_ALGORITHM),
+    checks: CRICONDENBAR_REFINEMENT_CHECKS,
+    cases: CRICONDENBAR_REFINEMENT_CASES,
+};
+
+static CRICONDENTHERM_REFINEMENT_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "beta",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a vapour fraction is a fraction",
+        },
+    },
+];
+
+static CRICONDENTHERM_REFINEMENT_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[
+            ("T", 384.10956743152815),
+            ("P", 7543366.244816113),
+            ("beta", 0.9999999999),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[
+            ("z", &[0.5, 0.5]),
+            ("x", &[0.5000000000199255, 0.4999999999800745]),
+            ("y", &[0.3007454038679528, 0.6992545961320473]),
+        ],
+        matrices: &[],
+        expected: &[
+            ("temperature", 384.1376126224438),
+            ("pressure", 7394489.905938559),
+            ("vapour_fraction", 0.9999999999),
+        ],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[0.29097762605149546, 0.7090223739485045],
+            ),
+            (
+                "vapour_composition",
+                &[0.5000000000209023, 0.4999999999790977],
+            ),
+            ("k", &[1.718345175901648, 0.7051963638250586]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_nheptane_pr",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[
+            ("T", 475.6862502389195),
+            ("P", 6889368.23645154),
+            ("beta", 0.9999999999),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane", "n-heptane"])],
+        strings: &[],
+        vectors: &[
+            ("z", &[0.4, 0.3, 0.3]),
+            (
+                "x",
+                &[
+                    0.40000000001696745,
+                    0.30000000000002447,
+                    0.29999999998300814,
+                ],
+            ),
+            (
+                "y",
+                &[
+                    0.23032586490695087,
+                    0.29975525612220355,
+                    0.46991887897084555,
+                ],
+            ),
+        ],
+        matrices: &[],
+        expected: &[
+            ("temperature", 475.8574730735706),
+            ("pressure", 6550532.515828397),
+            ("vapour_fraction", 0.9999999999),
+        ],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[0.21074715483805298, 0.2958092422697059, 0.4934436028922412],
+            ),
+            (
+                "vapour_composition",
+                &[0.40000000001892533, 0.30000000000041904, 0.2999999999806556],
+            ),
+            (
+                "k",
+                &[1.898009016182407, 1.01416709531259, 0.6079722144964897],
+            ),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "srk_condensate",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[
+            ("T", 304.37942595564914),
+            ("P", 6759939.093548459),
+            ("beta", 0.9999999999),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &["methane", "ethane", "propane", "n-butane", "n-pentane"],
+        )],
+        strings: &[("eos", "srk")],
+        vectors: &[
+            ("z", &[0.8, 0.1, 0.05, 0.03, 0.02]),
+            (
+                "x",
+                &[
+                    0.8000000000501988,
+                    0.09999999999836917,
+                    0.04999999999160703,
+                    0.02999999998464954,
+                    0.019999999975175573,
+                ],
+            ),
+            (
+                "y",
+                &[
+                    0.2980131332088721,
+                    0.11630824892786891,
+                    0.13392973446898898,
+                    0.18350463115936935,
+                    0.2682442522349007,
+                ],
+            ),
+        ],
+        matrices: &[],
+        expected: &[
+            ("temperature", 304.480099865014),
+            ("pressure", 6360675.979763873),
+            ("vapour_fraction", 0.9999999999),
+        ],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[
+                    0.2794495316734661,
+                    0.11326610893003018,
+                    0.134177081368328,
+                    0.18909777222566915,
+                    0.2840095058025066,
+                ],
+            ),
+            (
+                "vapour_composition",
+                &[
+                    0.8000000000520551,
+                    0.0999999999986734,
+                    0.04999999999158229,
+                    0.02999999998409022,
+                    0.01999999997359905,
+                ],
+            ),
+            (
+                "k",
+                &[
+                    2.8627709456464308,
+                    0.8828766251704101,
+                    0.3726418810240454,
+                    0.158648087869512,
+                    0.07042017807473568,
+                ],
+            ),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static CRICONDENTHERM_REFINEMENT_INNER: ModelAlgorithm = ModelAlgorithm {
+    scheme: "bordered_newton",
+    convergence: "absolute",
+    tolerance: 1e-10,
+    max_iterations: 20,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+static CRICONDENTHERM_REFINEMENT_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "envelope_extremum_slope_zero",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 20,
+    bracket: None,
+    initialisation: Some("caller_seed"),
+    initial_temperature: None,
+    inner: Some(&CRICONDENTHERM_REFINEMENT_INNER),
+    fallback: None,
+};
+
+/// Registry entry for `eos.cricondentherm_refinement`.
+pub static CRICONDENTHERM_REFINEMENT_SPEC: ModelSpec = ModelSpec {
+    id: "eos.cricondentherm_refinement",
+    kind: "procedure",
+    algorithm: Some(&CRICONDENTHERM_REFINEMENT_ALGORITHM),
+    checks: CRICONDENTHERM_REFINEMENT_CHECKS,
+    cases: CRICONDENTHERM_REFINEMENT_CASES,
+};
+
 static CRITICAL_POINT_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: false,
@@ -14419,6 +14946,161 @@ pub static GT_SURFACE_TENSION_SIMPLE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&GT_SURFACE_TENSION_SIMPLE_ALGORITHM),
     checks: GT_SURFACE_TENSION_SIMPLE_CHECKS,
     cases: GT_SURFACE_TENSION_SIMPLE_CASES,
+};
+
+static HC_DEW_PRESSURE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "initial_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the loop starts from a pressure; zero and below are not states",
+        },
+    },
+];
+
+static HC_DEW_PRESSURE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_butane_pr_300k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("initial_pressure", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("z", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("pressure", 543430.5564865903), ("supercritical", 0.0)],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[0.016349849468343263, 0.9836501505316567],
+            ),
+            ("vapour_composition", &[0.5, 0.5]),
+            ("k", &[30.581321312893543, 0.5083108051562846]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_pr_300k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("initial_pressure", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("z", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("pressure", 543430.5564830209), ("supercritical", 0.0)],
+        expected_vectors: &[
+            (
+                "liquid_composition",
+                &[0.01634984946823149, 0.9836501505317685],
+            ),
+            ("vapour_composition", &[0.5, 0.5]),
+            ("k", &[30.581321314202288, 0.5083108051745053]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_pr_400k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 400.0), ("initial_pressure", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[],
+        vectors: &[("z", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("pressure", 100000.0), ("supercritical", 1.0)],
+        expected_vectors: &[
+            ("liquid_composition", &[0.5, 0.5]),
+            ("vapour_composition", &[0.5, 0.5]),
+            ("k", &[791.6186424180551, 25.319028024007665]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "propane_pr_300k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("initial_pressure", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["propane"])],
+        strings: &[],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[("pressure", 997905.585109621), ("supercritical", 0.0)],
+        expected_vectors: &[
+            ("liquid_composition", &[1.0]),
+            ("vapour_composition", &[1.0]),
+            ("k", &[1.0]),
+        ],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static HC_DEW_PRESSURE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "dew_pressure_fixed_point",
+    convergence: "absolute",
+    tolerance: 1e-10,
+    max_iterations: 5000,
+    bracket: None,
+    initialisation: Some("wilson"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.hc_dew_pressure`.
+pub static HC_DEW_PRESSURE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.hc_dew_pressure",
+    kind: "procedure",
+    algorithm: Some(&HC_DEW_PRESSURE_ALGORITHM),
+    checks: HC_DEW_PRESSURE_CHECKS,
+    cases: HC_DEW_PRESSURE_CASES,
 };
 
 static HELIUM_PHASE_CHECKS: &[SpecCheck] = &[
@@ -42925,6 +43607,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &CO2_PHASE_SPEC,
     &COMPONENT_SOLUBILITY_IN_CO2_PPM_SPEC,
     &COUTINHO_WAX_FUGACITY_SPEC,
+    &CRICONDENBAR_REFINEMENT_SPEC,
+    &CRICONDENTHERM_REFINEMENT_SPEC,
     &CRITICAL_POINT_SPEC,
     &CSP_PHASE_SPEC,
     &DE_BOER_ASPHALTENE_SCREENING_SPEC,
@@ -42959,6 +43643,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &GERG2008_PHASE_SPEC,
     &GT_SURFACE_TENSION_SPEC,
     &GT_SURFACE_TENSION_SIMPLE_SPEC,
+    &HC_DEW_PRESSURE_SPEC,
     &HELIUM_PHASE_SPEC,
     &HIGH_PRESSURE_DIFFUSIVITY_SPEC,
     &HYBRID_EOS_GE_FLASH_SPEC,

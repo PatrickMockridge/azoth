@@ -96,6 +96,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCostaldMolarVolumeResult>()?;
     m.add_class::<crate::transport_gen::PyCoutinhoWaxFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyCpaWaterCaloricAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyCricondenbarRefinementResult>()?;
+    m.add_class::<crate::transport_gen::PyCricondenthermRefinementResult>()?;
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
     m.add_class::<crate::transport_gen::PyCspPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyCubicComponentConstantsResult>()?;
@@ -139,6 +141,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionSimpleResult>()?;
     m.add_class::<crate::transport_gen::PyHaydukMinhasDiffusivityResult>()?;
+    m.add_class::<crate::transport_gen::PyHcDewPressureResult>()?;
     m.add_class::<crate::transport_gen::PyHeatOfVaporizationResult>()?;
     m.add_class::<crate::transport_gen::PyHeliumPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyHighPressureDiffusivityResult>()?;
@@ -896,6 +899,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::cpa_water_caloric_alpha,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::cricondenbar_refinement,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::cricondentherm_refinement,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::critical_point, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::csp_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -1017,6 +1028,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::hayduk_minhas_diffusivity,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::hc_dew_pressure, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::heat_of_vaporization,
         m

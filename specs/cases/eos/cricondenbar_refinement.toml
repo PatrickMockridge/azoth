@@ -1,0 +1,93 @@
+model = "eos.cricondenbar_refinement"
+[[cases]]
+id = "methane_butane_pr"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `criconden.pr.binary`: the traced seed and the refined state at the pinned 588eeac. The scan is 344.99062014512316 K / 109.83464395009362 bara; the refinement is 340.73662709973047 K / 109.96130859608972 bara."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 344.99062014512316
+P = 10983464.395009362
+z = [0.5, 0.5]
+x = [0.49999999997797906, 0.5000000000220209]
+y = [0.7202096144717989, 0.2797903855282011]
+beta = 0.9999999999
+[cases.expected]
+temperature = 340.73662709973047
+pressure = 10996130.859608972
+liquid_composition = [0.49999999997577926, 0.5000000000242207]
+vapour_composition = [0.7422071392971892, 0.2577928607028109]
+k = [1.4844142786670749, 0.5155857213809203]
+vapour_fraction = 1.000000082740371e-10
+[[cases]]
+id = "methane_butane_nheptane_pr"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `criconden.pr.ternary`: the traced seed and the refined state at the pinned 588eeac."
+[cases.inputs]
+components = ["methane", "n-butane", "n-heptane"]
+T = 399.7736787210635
+P = 11278661.551719102
+z = [0.4, 0.3, 0.3]
+x = [0.39999999996482916, 0.3000000000122301, 0.30000000002294075]
+y = [0.7517085062033244, 0.17769919705213463, 0.07059229674454091]
+beta = 0.9999999999
+[cases.expected]
+temperature = 397.5012563973022
+pressure = 11280258.043757237
+liquid_composition = [0.39999999996406654, 0.30000000001264593, 0.3000000000232876]
+vapour_composition = [
+    0.7593348693102706,
+    0.17354072376761143,
+    0.06712440692211802,
+]
+k = [1.8983371734881687, 0.5784690792137728, 0.22374802306130356]
+vapour_fraction = 1.000000082740371e-10
+[[cases]]
+id = "srk_condensate"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `criconden.srk.condensate`: the traced seed and the refined state at the pinned 588eeac."
+[cases.inputs]
+eos = "srk"
+components = ["methane", "ethane", "propane", "n-butane", "n-pentane"]
+T = 276.57252534133744
+P = 11216527.589089397
+z = [0.8, 0.1, 0.05, 0.03, 0.02]
+x = [
+    0.8000000000170036,
+    0.0999999999971343,
+    0.0499999999958457,
+    0.02999999999522219,
+    0.01999999999479426,
+]
+y = [
+    0.6299642881589165,
+    0.1286571101674725,
+    0.09154302311465876,
+    0.07777814885658584,
+    0.07205742970236645,
+]
+beta = 0.9999999999
+[cases.expected]
+temperature = 273.65371254125233
+pressure = 11235186.339536317
+liquid_composition = [
+    0.6494221872049237,
+    0.12681918569471812,
+    0.0873408674153209,
+    0.07185281199774103,
+    0.06456494768729623,
+]
+vapour_composition = [
+    0.8000000000150577,
+    0.09999999999731805,
+    0.0499999999962659,
+    0.029999999995814715,
+    0.019999999995543503,
+]
+k = [
+    1.231864287634073,
+    0.7885242240714855,
+    0.5724696980452559,
+    0.4175201938756973,
+    0.3097656036585952,
+]
+vapour_fraction = 0.9999999999

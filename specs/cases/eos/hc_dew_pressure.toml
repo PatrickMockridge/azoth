@@ -1,0 +1,61 @@
+model = "eos.hc_dew_pressure"
+[[cases]]
+id = "methane_butane_pr_300k_1bar"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `hcdew.pr.binary_300K_1bar`: the class's first run converges directly, so the HC state is that run's."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+z = [0.5, 0.5]
+initial_pressure = 100000.0
+[cases.expected]
+pressure = 543430.5564865903
+liquid_composition = [0.016349849468343263, 0.9836501505316567]
+vapour_composition = [0.5, 0.5]
+k = [30.581321312893543, 0.5083108051562846]
+supercritical = 0.0
+[[cases]]
+id = "methane_butane_pr_300k_50bar"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `hcdew.pr.binary_300K_50bar`: the first run is supercritical, the Wilson estimate is 5.116462382402478 bara, and the retry converges at 5.434305564830209 bara."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 300.0
+z = [0.5, 0.5]
+initial_pressure = 5000000.0
+[cases.expected]
+pressure = 543430.5564830209
+liquid_composition = [0.01634984946823149, 0.9836501505317685]
+vapour_composition = [0.5, 0.5]
+k = [30.581321314202288, 0.5083108051745053]
+supercritical = 0.0
+[[cases]]
+id = "methane_butane_pr_400k_1bar"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `hcdew.pr.binary_400K_1bar`: both runs are supercritical, so the class restores the initial pressure and leaves the feed composition and the failed run's K."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 400.0
+z = [0.5, 0.5]
+initial_pressure = 100000.0
+[cases.expected]
+pressure = 100000.0
+liquid_composition = [0.5, 0.5]
+vapour_composition = [0.5, 0.5]
+k = [791.6186424180551, 25.319028024007665]
+supercritical = 1.0
+[[cases]]
+id = "propane_pr_300k_1bar"
+tolerance = 1e-08
+source = "validation/neqsim/captures/criconden_probe.tsv, section `hcdew.pr.propane_300K_1bar`: the pure-component branch is the base bubble saturation at 9.97905585109621 bara."
+[cases.inputs]
+components = ["propane"]
+T = 300.0
+z = [1.0]
+initial_pressure = 100000.0
+[cases.expected]
+pressure = 997905.585109621
+liquid_composition = [1.0]
+vapour_composition = [1.0]
+k = [1.0]
+supercritical = 0.0

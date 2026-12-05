@@ -26,6 +26,7 @@ package neqsim.thermodynamicoperations.flashops.saturationops;
 import java.util.Arrays;
 import java.util.Locale;
 import neqsim.thermo.phase.PhaseInterface;
+import neqsim.thermo.phase.PhaseType;
 import neqsim.thermo.system.SystemInterface;
 import neqsim.thermo.system.SystemPrEos;
 import neqsim.thermo.system.SystemSrkEos;
@@ -78,6 +79,93 @@ public final class Criconden {
     }
   }
 
+  /// `EnvelopeExtremum.seedFugacityError`'s tie: both root assignments at the seed, with
+  /// the molar volumes and compositions the class compares.
+  static void seedTie(
+      String tag, String eos, String[] names, double[] z, double[] point, double[] x, double[] y) {
+    SystemInterface trial = fluid(eos, point[0], point[1], names, z);
+    trial.init(0);
+    int n = trial.getPhase(0).getNumberOfComponents();
+    double beta = 1.0 - 1e-10;
+    double xDistance = 0.0;
+    double yDistance = 0.0;
+    for (int i = 0; i < n; i++) {
+      double k = y[i] / x[i];
+      trial.getPhase(0).getComponent(i).setK(k);
+      trial.getPhase(1).getComponent(i).setK(k);
+      xDistance += Math.abs(x[i] - z[i]);
+      yDistance += Math.abs(y[i] - z[i]);
+    }
+    if (Math.min(beta, 1.0 - beta) < 1e-8) {
+      beta = yDistance < xDistance ? Math.max(beta, 1.0 - beta) : Math.min(beta, 1.0 - beta);
+    }
+    trial.setBeta(beta);
+    trial.calc_x_y();
+    for (boolean gasFirst : new boolean[] {true, false}) {
+      SystemInterface state = trial.clone();
+      state.setPhaseType(0, gasFirst ? PhaseType.GAS : PhaseType.OIL);
+      state.setPhaseType(1, gasFirst ? PhaseType.OIL : PhaseType.GAS);
+      state.init(1);
+      double error = 0.0;
+      for (int i = 0; i < n; i++) {
+        if (z[i] > 0.0) {
+          double residual = Math.log(state.getPhase(0).getComponent(i).getK())
+              + state.getPhase(0).getComponent(i).getLogFugacityCoefficient()
+              - state.getPhase(1).getComponent(i).getLogFugacityCoefficient();
+          error += residual * residual;
+        }
+      }
+      String side = gasFirst ? "gas" : "liquid";
+      kv(tag + ".tie.beta", beta);
+      kv(tag + ".tie." + side + ".error", error);
+      kv(tag + ".tie." + side + ".v0", state.getPhase(0).getMolarVolume());
+      kv(tag + ".tie." + side + ".v1", state.getPhase(1).getMolarVolume());
+      for (int i = 0; i < n; i++) {
+        String name = state.getPhase(0).getComponent(i).getName();
+        kv(tag + ".tie." + side + ".x0." + name, state.getPhase(0).getComponent(i).getx());
+        kv(tag + ".tie." + side + ".x1." + name, state.getPhase(1).getComponent(i).getx());
+      }
+    }
+  }
+
+  /// The `DewPointPressureFlash` loop's first state: phase 0 is the feed (vapour) and
+  /// phase 1 the same composition split by K = 1, which is what `init(0)` leaves.
+  static void dewFirst(String tag, String eos, double tK, double pBar, String[] names, double[] z) {
+    section(tag);
+    SystemInterface state = fluid(eos, tK, pBar, names, z);
+    try {
+      state.init(0);
+      state.setBeta(0, 1.0 - 1e-10);
+      state.setBeta(1, 1e-10);
+      state.setNumberOfPhases(2);
+      for (int i = 0; i < names.length; i++) {
+        state.getPhase(0).getComponent(i).setx(z[i]);
+        state.getPhase(1).getComponent(i).setx(z[i]);
+      }
+      state.getPhase(1).normalize();
+      state.init(1);
+      kv(tag + ".P_bara", state.getPressure());
+      for (int p = 0; p < 2; p++) {
+        txt(tag + ".phase" + p + ".type", state.getPhase(p).getType().toString());
+        kv(tag + ".phase" + p + ".Z", state.getPhase(p).getZ());
+        kv(tag + ".phase" + p + ".molar_volume", state.getPhase(p).getMolarVolume());
+        for (int i = 0; i < names.length; i++) {
+          kv(tag + ".phase" + p + ".lnphi." + names[i],
+              state.getPhase(p).getComponent(i).getLogFugacityCoefficient());
+          kv(tag + ".phase" + p + ".x." + names[i], state.getPhase(p).getComponent(i).getx());
+        }
+      }
+      for (int i = 0; i < names.length; i++) {
+        kv(tag + ".k." + names[i],
+            Math.exp(state.getPhase(1).getComponent(i).getLogFugacityCoefficient()
+                - state.getPhase(0).getComponent(i).getLogFugacityCoefficient()));
+      }
+    } catch (Throwable ex) {
+      txt(tag + ".error", ex.getClass().getSimpleName());
+      txt(tag + ".message", String.valueOf(ex.getMessage()));
+    }
+  }
+
   static void refine(String tag, String eos, String[] names, double[] z) {
     section(tag);
     SystemInterface system;
@@ -114,6 +202,7 @@ public final class Criconden {
     kv(tag + ".seed.bar.y_len", barY.length);
     txt(tag + ".seed.bar.x", Arrays.toString(barX));
     txt(tag + ".seed.bar.y", Arrays.toString(barY));
+    seedTie(tag, eos, names, z, bar, barX, barY);
     kv(tag + ".seed.therm.T_K", therm[0]);
     kv(tag + ".seed.therm.P_bara", therm[1]);
     kv(tag + ".seed.therm.x_len", thermX.length);
@@ -288,6 +377,8 @@ public final class Criconden {
     cricondenBar("cricondenbar.pr.ternary", "pr", ternary, fourThreeThree);
     cricondenBar("cricondenbar.srk.condensate", "srk", condensate, condensateMoles);
 
+    dewFirst("dewfirst.pr.binary_300K_1bar", "pr", 300.0, 1.0, binary, half);
+    dewFirst("dewfirst.pr.binary_300K_50bar", "pr", 300.0, 50.0, binary, half);
     hcDew("hcdew.pr.binary_300K_1bar", "pr", 300.0, 1.0, binary, half);
     hcDew("hcdew.pr.binary_300K_50bar", "pr", 300.0, 50.0, binary, half);
     hcDew("hcdew.pr.binary_300K_100bar", "pr", 300.0, 100.0, binary, half);
