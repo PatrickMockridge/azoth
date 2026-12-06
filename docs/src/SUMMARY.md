@@ -569,4 +569,6 @@
   - [The skills roadmap](./agentic/roadmap.md)
   - [Orchestration](./agentic/orchestration.md)
   - [DeepSeek Harness](./agentic/harness.md)
+  - [Choosing a calculation](./agentic/choosing-a-calculation.md)
+  - [Calculation index](./agentic/calculation-index.md)
 - [Solvers](./theory/solvers.md)

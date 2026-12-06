@@ -110,6 +110,50 @@ def test_the_prefix_of_a_package_path_is_still_matched(tmp_path: Path) -> None:
     assert "hydraulics.darcy_weisbach" in found[0]
 
 
+def test_referenced_ids_excludes_disclaimer_lines(tmp_path: Path) -> None:
+    """The shared coverage matcher, not a second one.
+
+    `tools/gen_agent_index.py` reads a skill's ids through this function. A marker line is a
+    disclaimer, not a call, and both readers must agree about that.
+    """
+    page = tmp_path / "SKILL.md"
+    page.write_text(
+        "It calls `eos.pt_flash`.\nazoth-id-ok: disclaims `eos.pt_flash_saft`\n",
+        encoding="utf-8",
+    )
+
+    assert validator().referenced_ids(page, IDS) == {"eos.pt_flash"}
+
+
+def test_an_azoth_description_that_calls_itself_a_placeholder_is_reported() -> None:
+    """The trigger is what an agent reads before loading the skill.
+
+    Four promoted skills kept "placeholder ... directed to validated NeqSim" after their basis
+    became `azoth`, so the catalog sent agents away from the calculation the skill drives.
+    """
+    found = validator()._description_problems(
+        "Educational placeholder; directed to validated NeqSim methods. USE WHEN: x.",
+        "azoth",
+        "skills.toml skill[0]",
+        IDS,
+    )
+
+    assert len(found) == 1, found
+    assert "placeholder" in found[0]
+
+
+def test_a_screening_description_naming_an_id_is_reported() -> None:
+    found = validator()._description_problems(
+        "Screening; calls `eos.pt_flash`. USE WHEN: x.",
+        "screening",
+        "skills.toml skill[0]",
+        IDS,
+    )
+
+    assert len(found) == 1, found
+    assert "eos.pt_flash" in found[0]
+
+
 def test_the_catalog_passes_its_own_gate() -> None:
     """The gate, run where it runs in CI."""
     import subprocess

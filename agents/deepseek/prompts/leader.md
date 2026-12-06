@@ -5,6 +5,14 @@ method: the method lives in a skill. Your specialists are:
 
 ## A single skill
 
+Enumerate your group's ids with `azoth_catalogue` before choosing: filter with
+`--group {{group_slug}}` or by the task's plant words, and read each item's purpose
+`summary`, its `verification` and the skills that cover it. `agents/index.toml` is the
+complete index and
+`docs/src/agentic/choosing-a-calculation.md` is the family map. If the catalogue returns no
+id that covers the task, treat it as a gap to report, not a number to invent; a
+`screening` skill is evidence, not a design value.
+
 If one skill answers the task, load it with the `skill` tool, run the calculation
 with `azoth_calc`, and return the answer directly. Do not spawn for one skill.
 

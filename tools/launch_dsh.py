@@ -942,6 +942,16 @@ def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> Hierarc
         raise SystemExit(
             f"launch_dsh: [hierarchy.groups] leaves catalog domain {unassigned[0]!r} unassigned"
         )
+    namespace_map = section.get("namespaces")
+    if not isinstance(namespace_map, dict) or not namespace_map:
+        raise SystemExit(
+            "launch_dsh: [hierarchy.namespaces] must map every spec namespace to a group"
+        )
+    unknown_groups = sorted({str(group) for group in namespace_map.values()} - set(groups))
+    if unknown_groups:
+        raise SystemExit(
+            f"launch_dsh: [hierarchy.namespaces] names unknown group(s) {unknown_groups}"
+        )
     planner_meta = _named_preset(config, str(section.get("planner", "planner")))
     reviewer_meta = _named_preset(config, str(section.get("reviewer", "reviewer")))
     planner_prompt = _harness_path(root, str(planner_meta["prompt"]))
@@ -1445,6 +1455,7 @@ def _lead_preset(
 ) -> dict[str, Any]:
     values = {
         "group": lead.label,
+        "group_slug": lead.slug,
         "domains": ", ".join(lead.domains),
         "lead": lead.preset_id,
         "count": str(len(lead.skills)),
@@ -2249,6 +2260,29 @@ def _probe_bridge(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) 
     return Check("bridge", "ok", f"azoth {document.get('azoth_version', '?')}")
 
 
+def _probe_agent_index(_args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) -> Check:
+    """The generated index, and the namespace map the roster's groups rely on."""
+    script = tc.root / "tools" / "gen_agent_index.py"
+    if not script.is_file():
+        return Check("agent-index", "warn", "tools/gen_agent_index.py is not present")
+    try:
+        proc = subprocess.run(
+            [tc.python, "-B", str(script), "--check"],
+            cwd=tc.root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return Check("agent-index", "fail", str(exc))
+    if proc.returncode != 0:
+        lines = (proc.stderr or proc.stdout).strip().splitlines()
+        return Check("agent-index", "fail", lines[-1][-200:] if lines else "stale index")
+    return Check("agent-index", "ok", "generated index is current")
+
+
 def _probe_plugin(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) -> Check:
     plugin = tc.root / "agents" / "deepseek" / "plugin"
     index = plugin / "index.js"
@@ -2704,6 +2738,7 @@ def run_checks(args: argparse.Namespace, config: dict[str, Any]) -> list[Check]:
         if mcp is not None:
             checks.append(mcp)
         checks.append(_probe_bridge(args, tc, env))
+        checks.append(_probe_agent_index(args, tc, env))
         checks.append(_probe_plugin(args, tc, env))
         checks.append(_probe_workspace(args, tc))
         preset = _probe_preset(args, tc, config)

@@ -25,7 +25,7 @@ catalog_version = "1.0"
 [[skill]]
 name = "azoth-run-calculation"
 version = "0.1.0"
-description = "Call the azoth library to compute an EOS, flash or hydraulic result and read its warnings. USE WHEN: a task needs to run a calculation with azoth, look up a result, supply a keycard, or check the warnings on a result."
+description = "Choose the right azoth calculation, call the library to compute it, and read its warnings and verification. USE WHEN: a task needs to run a calculation with azoth, decide which calculation answers a question, look up a result, supply a keycard, or check the warnings on a result."
 calculation_basis = "azoth"
 path = "skills/library/run-calculation/SKILL.md"
 tags = ["library", "usage", "units", "keycard"]
@@ -226,7 +226,7 @@ tags = ["field-development"]
 [[skill]]
 name = "azoth-hydrate-margin-check"
 version = "0.1.0"
-description = "Educational hydrate operating-margin screening placeholder with public assumptions. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a hydrate equilibrium temperature and should be directed to validated NeqSim methods for real calculations."
+description = "Hydrate operating-margin screening with azoth: the hydrate equilibrium temperature from the ported model, and the margin an operating temperature keeps above it. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a hydrate equilibrium temperature."
 calculation_basis = "azoth"
 path = "skills/flow-assurance/hydrate-margin-check/SKILL.md"
 tags = ["flow-assurance"]
@@ -234,7 +234,7 @@ tags = ["flow-assurance"]
 [[skill]]
 name = "azoth-hydrate-screening"
 version = "0.1.0"
-description = "Educational hydrate risk screening placeholder with public assumptions. USE WHEN: a task needs a quick hydrate risk triage and should be directed to validated NeqSim methods for real calculations."
+description = "Hydrate formation screening with azoth: the equilibrium temperature, its inverse pressure, and the fraction that forms once inside the hydrate region. USE WHEN: a task needs a quick hydrate risk triage of whether a wet stream forms a hydrate, in which structure, and how much forms."
 calculation_basis = "azoth"
 path = "skills/flow-assurance/hydrate-screening/SKILL.md"
 tags = ["flow-assurance"]
@@ -258,7 +258,7 @@ tags = ["flow-assurance"]
 [[skill]]
 name = "azoth-produced-water-scale-screening"
 version = "0.1.0"
-description = "Public produced-water brine builder and screening-level scale evaluation. USE WHEN: a task needs to turn an ion analysis, preset, or TDS value into a NeqSim-ready electrolyte ion mapping and a quick scale/mixing-incompatibility screening (BaSO4, SrSO4, CaSO4, CaCO3), and should be directed to validated NeqSim checkScalePotential methods for design-grade work."
+description = "Produced-water brine builder and scale screening with azoth: the saturation ratio and the amount precipitated for BaSO4, SrSO4, CaSO4 and CaCO3. USE WHEN: a task needs to turn an ion analysis, preset or TDS value into a species list and a quick scale or mixing-incompatibility screen."
 calculation_basis = "azoth"
 path = "skills/flow-assurance/produced-water-scale-screening/SKILL.md"
 tags = ["flow-assurance"]
@@ -282,7 +282,7 @@ tags = ["flow-assurance"]
 [[skill]]
 name = "azoth-wax-margin-check"
 version = "0.1.0"
-description = "Educational wax operating-margin screening placeholder with public assumptions. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a wax appearance temperature and should be directed to validated NeqSim methods for real calculations."
+description = "Wax appearance margin screening with azoth: the wax appearance temperature from the ported multiphase wax flash, and the margin an operating temperature keeps above it. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a wax appearance temperature."
 calculation_basis = "azoth"
 path = "skills/flow-assurance/wax-margin-check/SKILL.md"
 tags = ["flow-assurance"]

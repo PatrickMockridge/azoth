@@ -193,6 +193,15 @@ jobs:
       # against the required sections. Needs no `azoth` import, so it runs before the
       # library is built.
       - run: python tools/validate_skills.py
+      # The agent index: every spec id joined to its summary, verification, group and
+      # covering skill. Stdlib-only, like `validate_skills`, because it reads the specs and
+      # `tools/provenance.py` rather than importing `azoth`. It lives here rather than in
+      # `docs-drift` because `test_scope` treats `skills/` and `agents/` as quiet trees: a
+      # pure skill edit moves the index and would otherwise skip the drift job.
+      - run: python tools/gen_agent_index.py --check
+      # The coverage report is informational: it lists ids with no covering skill, model
+      # summaries still on the name fallback, and promotion drift. It never fails.
+      - run: python tools/gen_agent_index.py --coverage
       # The shipped data files against the vendored copies of NeqSim's tables. Needs
       # no NeqSim checkout, because the sources are committed - which is what lets
       # this run here rather than only on a machine that has one.
@@ -673,6 +682,7 @@ jobs:
           .venv/bin/python tools/gen_docs.py
           .venv/bin/python tools/gen_registry.py
           .venv/bin/python tools/gen_models.py
+          .venv/bin/python tools/gen_agent_index.py
           .venv/bin/python tools/gen_python_record_outputs.py
           .venv/bin/python tools/gen_stub.py
           .venv/bin/python tools/gen_model_inputs.py
@@ -695,6 +705,7 @@ jobs:
             echo "::error::Generated files are out of date. Run:"
             echo "::error::  python tools/gen_vocabulary.py && python tools/gen_docs.py"
             echo "::error::  python tools/gen_registry.py && python tools/gen_models.py"
+            echo "::error::  python tools/gen_agent_index.py"
             echo "::error::  python tools/gen_stub.py && python tools/gen_model_inputs.py"
             echo "::error::  python tools/gen_python_registry.py"
             echo "::error::  python tools/gen_python_transport.py"

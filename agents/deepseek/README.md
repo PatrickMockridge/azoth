@@ -11,7 +11,10 @@ manifest, modes and teams, providers, the browser entry, the checks and the chan
 checklist — is the [DeepSeek Harness chapter](../../docs/src/agentic/harness.md). This page
 is the setup and orientation view; where they differ, the chapter wins. The task-oriented
 manual is [Running the DeepSeek Harness](../../docs/src/using/deepseek-harness.md). The
-machine-readable half is [`plugins.toml`](plugins.toml).
+machine-readable half is [`plugins.toml`](plugins.toml). The complete calculation index is
+[`agents/index.toml`](../index.toml), and the situation map is
+[Choosing a calculation](../../docs/src/agentic/choosing-a-calculation.md); the roster and
+the index are generated from the same tree, so a lead sees the same groups the index names.
 
 ## Run it
 
@@ -82,13 +85,17 @@ be changed in the composer's model menu.
 ## The tool surfaces
 
 - **`azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc`** — the
-  plugin in [`plugin/`](plugin/index.js). `azoth_help` defines FEED, model, catalogue, keycard,
-  dossier, hard gap and soft gap; `azoth_intake` checks a dossier before a calculation; the
-  others call `python -m azoth.harness`, which runs the library's calculations and models
-  by id. Inputs are numbers in the unit `azoth_spec` declares, or `{value, unit}`;
-  a dossier replaces `inputs` and adds a sibling `intake` block. The result is the
-  library's `to_dict()` with warnings and the provenance block, rendered with what its
-  verification means.
+  plugin in [`plugin/`](plugin/index.js). `azoth_help` defines FEED, model, catalogue,
+  namespace, group, keycard, verification, dossier, hard gap and soft gap, and gives the
+  selection procedure; `azoth_catalogue` searches by plant word, `namespace` or `group` and
+  returns each item's purpose summary, verification status, owning group and covering
+  skills; `azoth_spec` returns the same fields with the units, range and assumptions;
+  `azoth_intake` checks a dossier before a calculation; the others call
+  `python -m azoth.harness`, which runs the library's calculations and models by id.
+  Inputs are numbers in the unit `azoth_spec` declares, or `{value, unit}`; a dossier
+  replaces `inputs` and adds a sibling `intake` block. The result is the library's
+  `to_dict()` with warnings and the provenance block, rendered with what its verification
+  means.
 - **`azoth_plan`** — the planning guard in [`plugin/guard.js`](plugin/guard.js). It records
   a decision tree: `open` requires at least two candidate paths, each with a cost, an
   estimate, a fallback and assumptions; `choose` fixes the path; `add` attaches a

@@ -96,6 +96,30 @@ coefficients under `data/fittings/crane_k_factors.csv` are cited NeqSim defaults
 verified against a licensed copy of Crane TP-410 — a pressure drop from them can be
 wrong by a factor of two and look reasonable. See "Use at your own risk" in `README.md`.
 
+## Choosing a calculation
+
+Use the catalogue, not memory:
+
+1. Restate the question as the quantities it needs and the decision it supports.
+2. Find candidates by plant word, namespace or group — `azoth_catalogue --query ...`,
+   `--namespace ...`, `--group ...` — and read each item's `summary`.
+3. Read `azoth_spec` before running: inputs, units, valid range, assumptions and
+   verification.
+4. Prefer a `verified` or `partially_verified` azoth id over a `screening` placeholder. If
+   no id exists, say so and name the backing tranche; do not invent a number.
+5. Run, then read `r.warnings`, `r.is_clean` and the provenance block before using the
+   number.
+
+The complete index is `agents/index.toml`, generated from the specs, the skill catalog and
+the DSH roster. The readable map is `docs/src/agentic/calculation-index.md`, and the
+situation table is `docs/src/agentic/choosing-a-calculation.md`.
+
+Verification is the first half of the decision: `verified` may be a design value inside its
+range, `partially_verified` and `unverified` are screening, and `source_needed` is not a
+design value. A skill's `calculation_basis` is the other half: `azoth` and `hybrid` drive
+the library, `screening` is an educational placeholder, and `advisory`/`data-retrieval`
+carry no azoth number.
+
 ## Related Azoth functionality
 
 The ids below are namespaced by domain and are what a caller reaches for; each has a
@@ -110,6 +134,8 @@ The CLI `azoth pipe` composes several hydraulics calcs for one command.
 
 ## References
 
+- `agents/index.toml` — every id, its purpose, verification, group and covering skill.
+- `docs/src/agentic/choosing-a-calculation.md` — the selection procedure and the family map.
 - `README.md` — quick start and the implemented list.
 - `docs/src/architecture/specification.md` — the normative statement.
 - `keycard.example.toml` — the keycard template.

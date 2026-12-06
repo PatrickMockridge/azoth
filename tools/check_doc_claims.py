@@ -33,8 +33,8 @@ exist. The prefix rule is what keeps the pages' NeqSim vocabulary - `PhaseGEUniq
 `thermo/util/leachman/`, `src/main` - out of it without an allowlist that would rot.
 
 **The specs are swept by the same rule**, and by a second one over the two names a
-spec cites most: a spec id and a capture file. A spec's `assumptions`, `description`
-and `notes` fields are prose in a data file and name repo paths, neighbor ids and
+spec cites most: a spec id and a capture file. A spec's `summary`, `assumptions`,
+`description` and `notes` fields are prose in a data file and name repo paths, neighbor ids and
 captures exactly as a page does, so the path sweep reads them too. What it does not
 reach is a spec's claim about *what the tree carries* - that is a fact about the
 code, and it is held by `tools/check_unported.py`: a refused value is a
@@ -136,8 +136,8 @@ def page_files() -> list[Path]:
 def spec_files() -> list[Path]:
     """Every spec, which carries inline code the same way a page does.
 
-    A spec's `assumptions`, `description` and `notes` fields are prose in a data file, and
-    they name repo paths, spec ids and capture files exactly as a page does. Nothing read
+    A spec's `summary`, `assumptions`, `description` and `notes` fields are prose in a data
+    file, and they name repo paths, spec ids and capture files exactly as a page does. Nothing read
     them, so a spec citing a file that does not exist - or an id the registry never
     declared - was a statement with no reader. The two sweeps below give it one.
     """

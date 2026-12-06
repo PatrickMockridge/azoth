@@ -986,6 +986,7 @@ CALCS: Final[tuple[dict[str, Any], ...]] = (
         out.append("    {\n")
         out.append(f'        "id": {spec["id"]!r},\n')
         out.append(f'        "name": {spec["name"]!r},\n')
+        out.append(f'        "summary": {spec["summary"]!r},\n')
         out.append(f'        "equation": {spec["equation"]!r},\n')
         out.append(f'        "source": {spec["source"]!r},\n')
         out.append(f'        "inputs": { {k: dict(v) for k, v in spec["inputs"].items()}!r},\n')

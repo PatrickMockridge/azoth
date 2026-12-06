@@ -1,6 +1,6 @@
 # Hydrate screening
 
-Educational hydrate formation screening placeholder with public assumptions. USE WHEN: a task needs a quick, public screen of whether a wet stream forms a hydrate, in which structure, at what temperature or pressure, and how much of it forms once inside the region, and should be directed to validated NeqSim methods for real calculations.
+Hydrate formation screening with azoth: the equilibrium temperature, its inverse pressure, and the fraction that forms once inside the hydrate region. USE WHEN: a task needs a quick hydrate risk triage of whether a wet stream forms a hydrate, in which structure, and how much forms.
 
 This is an `azoth` skill. All three questions are ported: the equilibrium temperature
 (`eos.hydrate_formation_temperature`), its inverse (`eos.hydrate_formation_pressure`) and the

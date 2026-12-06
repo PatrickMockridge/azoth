@@ -63,6 +63,64 @@ def test_catalogue_searches_an_input_name(capsys: pytest.CaptureFixture[str]) ->
     assert item["matched"] == ["gas_flow"]
 
 
+def test_catalogue_items_carry_purpose_and_verification(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code, document = _run(capsys, "catalogue", "--query", "darcy", "--limit", "1")
+    assert code == 0
+    item = document["items"][0]
+    assert item["id"] == "hydraulics.darcy_weisbach"
+    assert item["summary"].startswith("Pressure drop for steady flow")
+    assert item["summary_source"] == "spec"
+    assert item["verification"] in ("verified", "partially_verified", "unverified", "source_needed")
+    assert item["group"] == "core"
+    assert item["lead"] == "azoth-lead-core"
+    assert item["skills"]
+
+
+def test_catalogue_finds_a_summary_word(capsys: pytest.CaptureFixture[str]) -> None:
+    """A purpose line is searchable; before the index it was not in the item at all."""
+    code, document = _run(capsys, "catalogue", "--query", "known")
+    assert code == 0
+    assert "hydraulics.darcy_weisbach" in [item["id"] for item in document["items"]]
+
+
+def test_catalogue_filters_by_namespace(capsys: pytest.CaptureFixture[str]) -> None:
+    code, document = _run(capsys, "catalogue", "--namespace", "hydraulics", "--limit", "500")
+    assert code == 0
+    assert document["total"] > 0
+    assert {item["namespace"] for item in document["items"]} == {"hydraulics"}
+
+
+def test_catalogue_filters_by_group(capsys: pytest.CaptureFixture[str]) -> None:
+    code, document = _run(capsys, "catalogue", "--group", "process", "--limit", "500")
+    assert code == 0
+    assert document["total"] > 0
+    assert {item["group"] for item in document["items"]} == {"process"}
+
+
+def test_catalogue_refuses_an_unknown_group(capsys: pytest.CaptureFixture[str]) -> None:
+    code, document = _run(capsys, "catalogue", "--group", "nonsense")
+    assert code == 3
+    assert document["kind"] == "error"
+    assert document["error"]["field"] == "group"
+
+
+def test_spec_carries_purpose_and_verification(capsys: pytest.CaptureFixture[str]) -> None:
+    code, document = _run(capsys, "spec", "hydraulics.darcy_weisbach")
+    assert code == 0
+    declaration = document["spec"]
+    assert declaration["summary"].startswith("Pressure drop for steady flow")
+    assert declaration["verification"] in (
+        "verified",
+        "partially_verified",
+        "unverified",
+        "source_needed",
+    )
+    assert declaration["group"] == "core"
+    assert declaration["skills"]
+
+
 def test_a_calc_runs_and_carries_provenance(capsys: pytest.CaptureFixture[str]) -> None:
     code, document = _run(
         capsys,

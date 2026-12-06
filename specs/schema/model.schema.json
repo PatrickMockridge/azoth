@@ -21,6 +21,11 @@
       "description": "Dotted identifier, e.g. eos.pure_saturation. Same rule as a calc id: it must match the module and function names in both implementations."
     },
     "name": { "$ref": "calc.schema.json#/properties/name" },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the model is for and the engineering decision it supports, in one or two sentences. Optional; the agent index falls back to `name` when absent."
+    },
     "source": { "$ref": "calc.schema.json#/properties/source" },
     "provenance": { "$ref": "calc.schema.json#/$defs/provenance" },
     "kind": {

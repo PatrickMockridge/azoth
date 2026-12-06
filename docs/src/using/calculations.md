@@ -9,7 +9,10 @@ loaded when you switch between the interfaces.
 
 The picker on the left lists every calculation the library registers, grouped by namespace
 (hydraulics, heat transfer, equations of state, characterization and reactions), with a short
-**Common** list at the top and a search box. Each entry carries a one-line statement of what the
+**Common** list at the top and a search box. The written companion — the same index with
+each calculation's purpose, verification and the skill that covers it — is
+[Choosing a calculation](../agentic/choosing-a-calculation.md); the agent's
+[calculation index](../agentic/calculation-index.md) lists every id. Each entry carries a one-line statement of what the
 calculation is for, so the list can be read rather than guessed at. A calculation whose inputs or
 outputs are tables is listed but cannot be added yet; its row says so rather than disappearing.
 

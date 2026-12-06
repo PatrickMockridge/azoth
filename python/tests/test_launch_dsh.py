@@ -152,6 +152,12 @@ def _root(tmp_path: Path) -> Path:
                 "lead_order_start = 100",
                 "specialist_order_start = 1000",
                 "",
+                "[hierarchy.namespaces]",
+                'eos = "core"',
+                'hydraulics = "core"',
+                'process = "core"',
+                'pvt = "core"',
+                "",
                 "[hierarchy.groups.core]",
                 'label = "core"',
                 'domains = ["library", "eos", "hydraulics"]',
@@ -452,6 +458,19 @@ def _store_credentials(home: Path, *refs: str) -> None:
         "version: 1\nrecords: {}\nrefs:\n" + "".join(f"  {ref}: {{}}\n" for ref in refs),
         encoding="utf-8",
     )
+
+
+def test_a_namespace_mapped_to_an_unknown_group_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    path = root / "agents" / "deepseek" / "harness.toml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace('pvt = "core"', 'pvt = "nonsense"'),
+        encoding="utf-8",
+    )
+    args, config = _args(root, "--web", "--permission-mode", "read-only")
+
+    with pytest.raises(SystemExit, match="unknown group"):
+        launch_dsh._hierarchy_plan(args, config)
 
 
 def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> None:

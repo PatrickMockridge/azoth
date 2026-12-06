@@ -88,6 +88,8 @@ export function buildInvocation(tool, args, cfg) {
     argv = [...base, 'catalogue']
     if (args.query) argv.push('--query', String(args.query))
     if (args.kind) argv.push('--kind', String(args.kind))
+    if (args.namespace) argv.push('--namespace', String(args.namespace))
+    if (args.group) argv.push('--group', String(args.group))
     if (args.limit !== undefined) argv.push('--limit', String(args.limit))
     if (args.offset !== undefined) argv.push('--offset', String(args.offset))
   } else if (tool === 'version') {

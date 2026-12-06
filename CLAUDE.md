@@ -3,7 +3,7 @@
 azoth is a chemical-engineering calculation library (thermodynamics, hydraulics,
 heat transfer) with an agentic layer on top.
 
-- **Skills** (92) live in `skills/`, each a `SKILL.md`. To load them into Claude Code,
+- **Skills** live in `skills/`, each a `SKILL.md`. To load them into Claude Code,
   run `python tools/export_skills.py --target claude` (writes `.claude/skills/`).
 - **Orchestration** is in `agents/README.md`. Four compositions run: the default
   planning hierarchy (`agents/hierarchy/README.md`), a HAZOP team of four roles
@@ -23,6 +23,21 @@ heat transfer) with an agentic layer on top.
   both. `--persona software` uses DSH's coding preset instead.
   `pip install '.[agent]'` supplies the SDK's bundled runtime when `dsh` is not on PATH;
   the skills themselves need no runtime.
+
+## Finding a calculation
+
+- **The index**: `agents/index.toml` lists every id with its purpose, verification status,
+  DSH group and covering skills; `docs/src/agentic/calculation-index.md` is the readable
+  version, and `docs/src/agentic/choosing-a-calculation.md` maps broad situations to
+  families. Choose from these, never from memory.
+- **The runtime path**: `python -m azoth.harness catalogue --query "relief valve"`,
+  `--namespace process`, or `--group core`; then `spec <id>` for units, range and
+  assumptions; then `run <id> --inputs-json '{...}'`.
+- **The ladder**: prefer a `verified`/`partially_verified` azoth id over a `screening`
+  placeholder; if no id exists, report the gap instead of inventing a number. Read the
+  warnings and provenance before using a result.
+- `python tools/gen_agent_index.py --check` keeps the index current; the generator is
+  stdlib-only and runs in `spec-validate`.
 
 ## Writing code
 

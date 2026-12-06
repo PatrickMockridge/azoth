@@ -1,0 +1,240 @@
+# The selection map: a plant situation to the calculations that answer it.
+#
+# This is the one hand-authored table in the agent index. `agents/index.toml` is the
+# complete generated catalog; this file is the curated entry points, so an agent that
+# knows the plant question but not the id has a short list to read rather than 519 rows.
+#
+# `tools/gen_agent_index.py` validates every `primary` id against the spec trees, every
+# `namespaces` entry against the spec namespaces, and every `skills` entry against
+# `skills.toml`. An id that moves or a skill that is renamed fails the check rather than
+# leaving a dead route. `primary` is a starting list, not the whole family: the generated
+# index has every id.
+#
+# A family whose skill is `screening` may set `primary = []`. It renders as "no azoth id
+# yet" and names the skill, rather than naming a calculation that does not exist.
+
+schema = "azoth.selection/1"
+
+[[family]]
+situation = "composition, component names and fluid setup"
+query = "components composition fluid"
+namespaces = ["eos", "characterization"]
+primary = [
+  "eos.pt_flash",
+  "characterization.assay_mass_fractions",
+  "characterization.whitson_gamma_split",
+]
+skills = ["azoth-batch-composition", "azoth-pseudocomponent-split-characterization"]
+
+[[family]]
+situation = "equation-of-state properties and phase boundary"
+query = "z factor density enthalpy bubble dew envelope"
+namespaces = ["eos"]
+primary = [
+  "eos.pr_z_factor",
+  "eos.pr_departure",
+  "eos.bubble_pressure",
+  "eos.dew_pressure",
+  "eos.pt_phase_envelope",
+]
+skills = ["azoth-eos-cubic", "azoth-eos-phase-boundary", "azoth-eos-enthalpy"]
+
+[[family]]
+situation = "flash, phase split and stability"
+query = "flash vapour fraction phase split stability"
+namespaces = ["eos"]
+primary = [
+  "eos.pt_flash",
+  "eos.tp_multiflash",
+  "eos.ge_nrtl_flash",
+  "eos.ph_flash",
+]
+skills = ["azoth-eos-flash"]
+
+[[family]]
+situation = "pipe flow, friction and pressure drop"
+query = "pressure drop velocity friction pipe"
+namespaces = ["hydraulics", "thermal", "process", "eos"]
+primary = [
+  "hydraulics.darcy_weisbach",
+  "hydraulics.reynolds_number",
+  "hydraulics.friction_factor_colebrook",
+  "thermal.two_phase_pressure_drop",
+  "process.pipe",
+]
+skills = [
+  "azoth-hydraulics-pipe-flow",
+  "azoth-pressure-drop-screening",
+  "azoth-line-velocity-check",
+]
+
+[[family]]
+situation = "pump or liquid transfer duty"
+query = "pump head npsh power"
+namespaces = ["hydraulics", "process"]
+primary = ["hydraulics.pump_power", "process.pump", "process.pump_deadhead"]
+skills = ["azoth-hydraulics-equipment", "azoth-pump-hydraulics-screening"]
+
+[[family]]
+situation = "compression, surge and recycle"
+query = "compressor surge head power reciprocating"
+namespaces = ["process"]
+primary = [
+  "process.compressor",
+  "process.turbo_expander_compressor",
+  "process.map_turbo_expander_compressor",
+  "process.anti_surge_recycle",
+]
+skills = [
+  "azoth-compressor-power-screening",
+  "azoth-compressor-operating-window-check",
+  "azoth-compressor-antisurge-recycle",
+  "azoth-reciprocating-compressor-screening",
+]
+
+[[family]]
+situation = "separator and gas scrubber capacity"
+query = "separator scrubber capacity carryover"
+namespaces = ["process"]
+primary = [
+  "process.separator",
+  "process.three_phase_separator",
+  "process.separator_capacity_assessment",
+  "process.separator_performance",
+  "process.gas_scrubber",
+]
+skills = ["azoth-separator-modelling", "azoth-gas-scrubber-sizing-screening"]
+
+[[family]]
+situation = "heat exchanger, heater, cooler and heat transfer"
+query = "heat exchanger heater cooler lmtd duty conduction"
+namespaces = ["process", "thermal"]
+primary = [
+  "process.heat_exchanger",
+  "process.heater",
+  "process.cooler",
+  "thermal.shell_and_tube_rating",
+  "thermal.zone_rating",
+  "thermal.conduction_plane_wall",
+]
+skills = ["azoth-thermal-conduction", "azoth-fired-heater-duty-screening"]
+
+[[family]]
+situation = "relief, PSV sizing and depressurisation"
+query = "relief psv blowdown depressurization"
+namespaces = ["process"]
+primary = [
+  "process.psv_sizing",
+  "process.psv_fire_sizing",
+  "process.depressurization",
+  "process.blowdown_pressure_profile",
+  "process.relief_disposal_network",
+]
+skills = [
+  "azoth-relief-load-screening",
+  "azoth-psv-orifice-screening",
+  "azoth-depressurization-screening",
+]
+
+[[family]]
+situation = "fire, dispersion and consequence"
+query = "fire jet pool dispersion radiation flare consequence"
+namespaces = ["process"]
+primary = [
+  "process.jet_fire",
+  "process.pool_fire",
+  "process.gas_dispersion",
+  "process.gaussian_plume",
+  "process.vce",
+  "process.flare",
+]
+skills = [
+  "azoth-jet-fire-radiation-screening",
+  "azoth-gas-dispersion-distance-screening",
+  "azoth-flare-radiation-screening",
+  "azoth-firewater-deluge-design",
+]
+
+[[family]]
+situation = "dehydration and water dew point"
+query = "dehydration water dew point teg absorber stripper"
+namespaces = ["process", "eos", "hydraulics"]
+primary = [
+  "process.absorption_column",
+  "process.stripping_column",
+  "eos.bukacek_water_dew_point",
+  "hydraulics.tray_hydraulics",
+]
+skills = ["azoth-teg-dehydration-modeling", "azoth-water-dewpoint-dehydration-screening"]
+
+[[family]]
+situation = "flow assurance: hydrate, wax and scale"
+query = "hydrate wax scale flow assurance"
+namespaces = ["eos"]
+primary = [
+  "eos.hydrate_formation_temperature",
+  "eos.hydrate_formation_pressure",
+  "eos.wax_solid_fugacity",
+  "eos.scale_prediction",
+  "eos.flowline_scale_profile",
+]
+skills = [
+  "azoth-hydrate-margin-check",
+  "azoth-hydrate-screening",
+  "azoth-wax-margin-check",
+  "azoth-produced-water-scale-screening",
+]
+
+[[family]]
+situation = "PVT laboratory, black-oil and regression"
+query = "pvt cvd differential liberation separator test regression"
+namespaces = ["pvt"]
+primary = [
+  "pvt.constant_volume_depletion",
+  "pvt.differential_liberation",
+  "pvt.separator_test",
+  "pvt.regression",
+  "pvt.black_oil_correlations",
+]
+skills = [
+  "azoth-pvt-regression-characterization-factor",
+  "azoth-e300-fluid-io",
+  "azoth-benchmark-reference-data",
+]
+
+[[family]]
+situation = "process-safety studies"
+query = "hazop lopa fmea bow tie risk safety instrumented function"
+namespaces = ["process"]
+primary = [
+  "process.bow_tie",
+  "process.risk_matrix",
+  "process.safety_instrumented_function",
+  "process.lopa",
+  "process.fmea_worksheet",
+  "process.hazop_template",
+]
+skills = ["azoth-safety-function-coverage-screening"]
+
+[[family]]
+situation = "mechanical design and integrity"
+query = "wall thickness vacuum collapse vessel tank piping flexibility"
+namespaces = ["process"]
+primary = [
+  "process.vacuum_collapse",
+  "process.vessel_filling",
+  "process.tank",
+  "process.pipe_fire_rupture",
+]
+skills = [
+  "azoth-vacuum-collapse-screening",
+  "azoth-pipe-wall-thickness-screening",
+  "azoth-piping-flexibility-screening",
+]
+
+[[family]]
+situation = "gas quality and standards"
+query = "iso 6976 calorific value gas quality standard"
+namespaces = ["standards"]
+primary = ["standards.iso6976"]
+skills = []

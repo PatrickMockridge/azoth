@@ -1,6 +1,6 @@
 # Produced water scale screening
 
-Public produced-water brine builder and screening-level scale evaluation. USE WHEN: a task needs to turn an ion analysis, preset, or TDS value into a NeqSim-ready electrolyte ion mapping and a quick scale/mixing-incompatibility screening (BaSO4, SrSO4, CaSO4, CaCO3), and should be directed to validated NeqSim checkScalePotential methods for design-grade work.
+Produced-water brine builder and scale screening with azoth: the saturation ratio and the amount precipitated for BaSO4, SrSO4, CaSO4 and CaCO3. USE WHEN: a task needs to turn an ion analysis, preset or TDS value into a species list and a quick scale or mixing-incompatibility screen.
 
 This is an `azoth` skill. The saturation ratio and the amount precipitated are ported
 (`eos.scale_saturation_ratio`, `eos.salt_precipitation`) and the activity coefficients come

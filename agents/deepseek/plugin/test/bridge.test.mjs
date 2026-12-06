@@ -107,6 +107,12 @@ test('catalogue and spec use flags, not stdin', () => {
   const listing = buildInvocation('catalogue', { query: 'darcy', limit: 5 }, CONFIG)
   assert.deepEqual(listing.args.slice(-4), ['--query', 'darcy', '--limit', '5'])
   assert.equal(listing.stdin, undefined)
+  const filtered = buildInvocation(
+    'catalogue',
+    { namespace: 'eos', group: 'core' },
+    CONFIG,
+  )
+  assert.deepEqual(filtered.args.slice(-4), ['--namespace', 'eos', '--group', 'core'])
   const one = buildInvocation('spec', { id: 'eos.pt_flash', full: true }, CONFIG)
   assert.deepEqual(one.args.slice(-2), ['eos.pt_flash', '--full'])
 })

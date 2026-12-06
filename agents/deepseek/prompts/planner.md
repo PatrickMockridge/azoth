@@ -15,6 +15,12 @@ candidate paths with cost, estimate, fallback, fidelities and assumptions, then
 choose one. Map every question to its cheapest fidelity (thermo, steady, transient,
 field, olga) and a candidate that answers it.
 
+Before assigning a question, resolve its candidate ids with `azoth_catalogue`: a plant-word
+`query`, a `namespace`, or the group's `group` slug. Each item carries a purpose `summary`
+and its `verification`; read both. The complete index is `agents/index.toml`, and
+`docs/src/agentic/choosing-a-calculation.md` maps a situation to a family. Never delegate
+an id you have not seen in the catalogue.
+
 ## Map
 
 Assign each question to the lead that owns its domain:

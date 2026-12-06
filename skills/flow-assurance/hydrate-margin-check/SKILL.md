@@ -1,6 +1,6 @@
 # Hydrate margin check
 
-Educational hydrate operating-margin screening placeholder with public assumptions. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a hydrate equilibrium temperature and should be directed to validated NeqSim methods for real calculations.
+Hydrate operating-margin screening with azoth: the hydrate equilibrium temperature from the ported model, and the margin an operating temperature keeps above it. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a hydrate equilibrium temperature.
 
 This is an `azoth` skill. It computes the hydrate equilibrium temperature with the ported
 `eos.hydrate_formation_temperature` and takes the margin from it; what it does not compute is
