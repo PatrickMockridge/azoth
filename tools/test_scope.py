@@ -197,6 +197,13 @@ CLOSE_OUT: tuple[Command, ...] = (
         "python tools/check_port_item.py",
     ),
     Command("the skill catalog", SCRIPT, "python tools/validate_skills.py"),
+    # The `--check` half is a generator, read from the workflow by `generator_sweep`; the
+    # coverage report is not, and it is the command that prints the index's gaps.
+    Command(
+        "the agent index's coverage report",
+        SCRIPT,
+        "python tools/gen_agent_index.py --coverage",
+    ),
     Command(
         "the OpenPnID symbol manifest and its NOTICE",
         SCRIPT,
@@ -2120,6 +2127,10 @@ def script_jobs(command: str) -> set[str]:
         # The one generator that *runs* the CLI rather than reading the specs, so it belongs in
         # the job that has a cargo build - which is why `ci.yml` keeps it beside `rust-test`.
         return {"rust-test"}
+    if "tools/gen_agent_index.py --coverage" in command:
+        # The report is not a generator: it prints the index's gaps and exits 0, and
+        # `spec-validate` runs it beside the check rather than the drift job.
+        return {"spec-validate"}
     if "tools/gen_" in command:
         # The `--check` sweeps and the drift job check the same thing from opposite ends.
         return {"docs-drift"}
