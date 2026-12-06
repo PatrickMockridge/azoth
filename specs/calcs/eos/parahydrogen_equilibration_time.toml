@@ -1,0 +1,124 @@
+id = "eos.parahydrogen_equilibration_time"
+name = "Para/ortho equilibration time"
+summary = "A first-order time constant for para/ortho conversion on one of three catalyst families at a stated temperature, by the class's screening correlation."
+equation = "time = clamp(t_ref * exp(kappa*(1/T - 1/77)), 1, 1e12) seconds, where each catalyst carries (t_ref, kappa)"
+latex = '''\tau = t_{\mathrm{ref}}\exp\left[\kappa\left(\frac{1}{T} - \frac{1}{77\ \mathrm{K}}\right)\right]'''
+assumptions = [
+    "**the time is a first-order screening constant**, not a bed design: the class does not model catalyst loading, flow or kinetics beyond this correlation.\n",
+    "**the catalyst families and their two constants are the class's table**, not a fit made here.\n",
+    "**a catalyst is named; there is no no-catalyst row**, because the class's `NONE` family answers an infinite time and this tree does not publish non-finite numbers.\n",
+]
+notes = [
+    "**the class's fourth `ConversionCatalyst` family, `NONE`, is refused rather than published**: it has an infinite reference time, and the tree publishes no non-finite number. The refusal is named here and tested, and the capture records the class's own `Infinity`.\n",
+    "**the answer is clamped to `[1, 1e12]` seconds** by the class; at 77 K each catalyst answers its reference time exactly, since the exponent is zero.\n",
+    "**the catalyst is an enum, not a numeric column**, so this id has no batch form; the exclusion is asserted in `python/tests/test_batch.py`.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/ParaOrthoH2Correction.estimateEquilibrationTimeSeconds` and its `ConversionCatalyst` table are the port sources.",
+]
+[source]
+standard = "`ParaOrthoH2Correction.estimateEquilibrationTimeSeconds`: a first-order catalyst screening correlation for para/ortho conversion"
+edition = "Four catalyst families with a reference time at 77 K and an activation temperature."
+
+[source.neqsim]
+class = "ParaOrthoH2Correction"
+members = ["ParaOrthoH2Correction.estimateEquilibrationTimeSeconds", "ParaOrthoH2Correction.ConversionCatalyst"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.T]
+unit = "K"
+description = "Hydrogen temperature; positive and finite.\n"
+[inputs.catalyst]
+type = "enum"
+values = ["activated_charcoal", "hydrous_ferric_oxide", "paramagnetic_oxide"]
+description = "The catalyst family: activated charcoal, hydrous ferric oxide or a paramagnetic oxide. The class's no-catalyst family is not supported, because its answer is infinite.\n"
+[outputs.time]
+unit = "s"
+description = "First-order conversion time constant, clamped to `[1, 1e12]` s.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n"
+[worked_example]
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, equilibration_time.catalyst_HYDROUS_FERRIC_OXIDE_T_20.000000000000000"
+derivation = "Hydrous ferric oxide at 20 K carries `t_ref = 600 s` and `kappa = 140 K`:\n\n  1/T - 1/77 = 0.05 - 0.012987012987012988 = 0.03701298701298701\n  exponent   = 140 * 0.03701298701298701 = 5.181818181818182\n  time       = 600 * exp(5.181818181818182) = 106803.69871103273 s\n\nThe answer is inside the class's `[1, 1e12]` clamp.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 20.0
+catalyst = "hydrous_ferric_oxide"
+[worked_example.expected]
+time = 106803.69871103273
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ParaOrthoH2Correction.estimateEquilibrationTimeSeconds"
+
+[[provenance.constants]]
+name = "REFERENCE_CONVERSION_TEMPERATURE"
+value = 77.0
+source = "NeqSim ParaOrthoH2Correction.REFERENCE_CONVERSION_TEMPERATURE_K"
+[[provenance.constants]]
+name = "ACTIVATED_CHARCOAL_TIME"
+value = 1800.0
+source = "NeqSim ParaOrthoH2Correction.ConversionCatalyst.ACTIVATED_CHARCOAL.referenceTimeSeconds"
+[[provenance.constants]]
+name = "ACTIVATED_CHARCOAL_ACTIVATION"
+value = 180.0
+source = "NeqSim ParaOrthoH2Correction.ConversionCatalyst.ACTIVATED_CHARCOAL.activationTemperatureK"
+[[provenance.constants]]
+name = "HYDROUS_FERRIC_OXIDE_TIME"
+value = 600.0
+source = "NeqSim ParaOrthoH2Correction.ConversionCatalyst.HYDROUS_FERRIC_OXIDE.referenceTimeSeconds"
+[[provenance.constants]]
+name = "HYDROUS_FERRIC_OXIDE_ACTIVATION"
+value = 140.0
+source = "NeqSim ParaOrthoH2Correction.ConversionCatalyst.HYDROUS_FERRIC_OXIDE.activationTemperatureK"
+[[provenance.constants]]
+name = "PARAMAGNETIC_OXIDE_TIME"
+value = 300.0
+source = "NeqSim ParaOrthoH2Correction.ConversionCatalyst.PARAMAGNETIC_OXIDE.referenceTimeSeconds"
+[[provenance.constants]]
+name = "PARAMAGNETIC_OXIDE_ACTIVATION"
+value = 120.0
+source = "NeqSim ParaOrthoH2Correction.ConversionCatalyst.PARAMAGNETIC_OXIDE.activationTemperatureK"
+[[provenance.constants]]
+name = "MIN_CONVERSION_TIME"
+value = 1.0
+source = "NeqSim ParaOrthoH2Correction.estimateEquilibrationTimeSeconds's Math.max(1.0, ...)"
+[[provenance.constants]]
+name = "MAX_CONVERSION_TIME"
+value = 1000000000000.0
+source = "NeqSim ParaOrthoH2Correction.estimateEquilibrationTimeSeconds's Math.min(1.0e12, ...)"
+
+[implementations]
+python = "azoth.eos.parahydrogen_equilibration_time"
+rust = "azoth_eos::parahydrogen_equilibration_time"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "charcoal_at_its_reference_temperature"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, equilibration_time.catalyst_ACTIVATED_CHARCOAL_T_77.000000000000000: the 1800 s reference time."
+tolerance = 1e-12
+[tests.inputs]
+T = 77.0
+catalyst = "activated_charcoal"
+[tests.expected]
+time = 1800.0
+[[tests]]
+id = "paramagnetic_oxide_at_three_hundred_kelvin"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, equilibration_time.catalyst_PARAMAGNETIC_OXIDE_T_300.00000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 300.0
+catalyst = "paramagnetic_oxide"
+[tests.expected]
+time = 94.19253349828647

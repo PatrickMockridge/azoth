@@ -1885,6 +1885,71 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.hydride_desorption_gibbs_energy"
+name = "Hydride desorption Gibbs energy"
+kind = "calc"
+namespace = "eos"
+summary = "The Gibbs energy of hydrogen desorption from a solid hydride at a stated temperature and hydrogen fugacity, from the reaction's enthalpy and entropy."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`HydrideStorageScreening.desorptionGibbsEnergyJPerMolH2`: the Gibbs energy of a desorption reaction at unit solid activity"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.hydride_equilibrium_fugacity"
+name = "Hydride equilibrium hydrogen fugacity"
+kind = "calc"
+namespace = "eos"
+summary = "The hydrogen fugacity at which a solid hydride's desorption reaction is at equilibrium at a stated temperature, from the reaction's enthalpy and entropy."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`HydrideStorageScreening.equilibriumFugacityBar`: the equilibrium condition of a desorption reaction at unit solid activity"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.hydride_equilibrium_temperature"
+name = "Hydride equilibrium temperature"
+kind = "calc"
+namespace = "eos"
+summary = "The temperature at which a solid hydride's desorption reaction is at equilibrium at a stated hydrogen fugacity, from the reaction's enthalpy and entropy."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`HydrideStorageScreening.equilibriumTemperatureK`: the equilibrium condition of a desorption reaction at unit solid activity"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.hydride_gravimetric_capacity"
+name = "Hydride gravimetric hydrogen capacity"
+kind = "calc"
+namespace = "eos"
+summary = "The hydrogen mass fraction of a fully hydrogenated solid hydride, from the host's molar mass and the formula unit's hydrogen count."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`HydrideStorageScreening.gravimetricCapacityPercent`: formula-unit stoichiometry and the hydrogen atom molar mass"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.hydride_volumetric_capacity"
+name = "Hydride volumetric hydrogen capacity"
+kind = "calc"
+namespace = "eos"
+summary = "The ideal crystallographic hydrogen mass density of a solid hydride, from the formula unit's hydrogen count, the cell's formula-unit count and its volume."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`HydrideStorageScreening.volumetricHydrogenDensityGPerL`: formula-unit stoichiometry and the crystallographic cell volume"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.hydrogen_conductivity"
 name = "Normal-hydrogen thermal conductivity from the reference polynomial"
 kind = "calc"
@@ -2361,6 +2426,110 @@ summary = "Surface tension from the parachor (Macleod-Sugden) relation. Use it f
 summary_source = "spec"
 verification = "partially_verified"
 source_standard = "NeqSim master `ParachorSurfaceTension`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_conductivity_factor"
+name = "Para/ortho thermal-conductivity correction factor"
+kind = "calc"
+namespace = "eos"
+summary = "A bounded multiplier for normal-hydrogen thermal conductivity at a stated temperature and para fraction, by the class's conservative screening correlation."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getThermalConductivityCorrectionFactor`: a bounded screening correlation for cryogenic hydrogen conductivity"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_conversion_heat"
+name = "Para-hydrogen conversion heat between two compositions"
+kind = "calc"
+namespace = "eos"
+summary = "The heat released when hydrogen converts between two para fractions at a stated temperature, from the rigid-rotor rotational energy of each spin-isomer family."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getConversionHeatJPerKg`: the rigid-rotor rotational-energy difference between two spin-isomer compositions"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_cp_correction"
+name = "Para/ortho rotational heat-capacity correction"
+kind = "calc"
+namespace = "eos"
+summary = "The extra rotational heat capacity of spin-equilibrated hydrogen over frozen normal hydrogen at a stated temperature."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getCpCorrectionJPerKgK`: the additional rotational heat capacity from spin-isomer equilibration"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_equilibration_time"
+name = "Para/ortho equilibration time"
+kind = "calc"
+namespace = "eos"
+summary = "A first-order time constant for para/ortho conversion on one of three catalyst families at a stated temperature, by the class's screening correlation."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.estimateEquilibrationTimeSeconds`: a first-order catalyst screening correlation for para/ortho conversion"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_equilibrium_fraction"
+name = "Equilibrium para-hydrogen fraction"
+kind = "calc"
+namespace = "eos"
+summary = "The equilibrium para-hydrogen fraction of molecular hydrogen at a stated temperature, from the rigid-rotor partition functions of the para and ortho spin isomers."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getEquilibriumParaFraction`: the rigid-rotor partition function with nuclear spin weights"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_equilibrium_rotational_cp"
+name = "Equilibrium rotational heat capacity of hydrogen"
+kind = "calc"
+namespace = "eos"
+summary = "The rotational heat capacity of spin-equilibrated hydrogen at a stated temperature, by a finite difference of the rigid-rotor rotational energy."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getEquilibriumRotationalCpJPerKgK`: the temperature derivative of the rigid-rotor rotational energy at spin equilibrium"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_frozen_rotational_cp"
+name = "Frozen normal-hydrogen rotational heat capacity"
+kind = "calc"
+namespace = "eos"
+summary = "The rotational heat capacity of normal hydrogen with its spin composition frozen at 0.25 para, by a finite difference of the rigid-rotor rotational energy."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getFrozenNormalRotationalCpJPerKgK`: the temperature derivative of the rigid-rotor rotational energy at a frozen normal composition"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.parahydrogen_normal_conversion_heat"
+name = "Normal-to-equilibrium para-hydrogen conversion heat"
+kind = "calc"
+namespace = "eos"
+summary = "The heat released when normal hydrogen, at its 0.25 para fraction, converts to the equilibrium para fraction at a stated temperature."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`ParaOrthoH2Correction.getNormalToEquilibriumHeatJPerKg`: the rigid-rotor rotational-energy difference between two spin-isomer compositions"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

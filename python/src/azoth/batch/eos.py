@@ -56,6 +56,11 @@ __all__ = [
     "HumidAirRelativeHumidityBatch",
     "HumidAirSaturatedHeatCapacityBatch",
     "HumidAirSaturationPressureBatch",
+    "HydrideDesorptionGibbsEnergyBatch",
+    "HydrideEquilibriumFugacityBatch",
+    "HydrideEquilibriumTemperatureBatch",
+    "HydrideGravimetricCapacityBatch",
+    "HydrideVolumetricCapacityBatch",
     "HydrogenConductivityBatch",
     "IapwsSaturationPressureBatch",
     "IdealGasCpBatch",
@@ -69,6 +74,13 @@ __all__ = [
     "MollerupAlphaBatch",
     "NitricSulfuricAcidVaporPressureBatch",
     "ParachorSurfaceTensionBatch",
+    "ParahydrogenConductivityFactorBatch",
+    "ParahydrogenConversionHeatBatch",
+    "ParahydrogenCpCorrectionBatch",
+    "ParahydrogenEquilibriumFractionBatch",
+    "ParahydrogenEquilibriumRotationalCpBatch",
+    "ParahydrogenFrozenRotationalCpBatch",
+    "ParahydrogenNormalConversionHeatBatch",
     "Pr78KappaBatch",
     "PrAlphaAbBatch",
     "PrDaneshAlphaBatch",
@@ -132,6 +144,11 @@ __all__ = [
     "humid_air_relative_humidity",
     "humid_air_saturated_heat_capacity",
     "humid_air_saturation_pressure",
+    "hydride_desorption_gibbs_energy",
+    "hydride_equilibrium_fugacity",
+    "hydride_equilibrium_temperature",
+    "hydride_gravimetric_capacity",
+    "hydride_volumetric_capacity",
     "hydrogen_conductivity",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
@@ -145,6 +162,13 @@ __all__ = [
     "mollerup_alpha",
     "nitric_sulfuric_acid_vapor_pressure",
     "parachor_surface_tension",
+    "parahydrogen_conductivity_factor",
+    "parahydrogen_conversion_heat",
+    "parahydrogen_cp_correction",
+    "parahydrogen_equilibrium_fraction",
+    "parahydrogen_equilibrium_rotational_cp",
+    "parahydrogen_frozen_rotational_cp",
+    "parahydrogen_normal_conversion_heat",
     "pr78_kappa",
     "pr_alpha_ab",
     "pr_danesh_alpha",
@@ -211,6 +235,13 @@ _CO2_NITRIC_ACID_KIJ_FROM_DENSITY = "eos.co2_nitric_acid_kij_from_density"
 _CO2_SRK_DENSITY = "eos.co2_srk_density"
 _CO2_SULFURIC_ACID_KIJ = "eos.co2_sulfuric_acid_kij"
 _PARACHOR_SURFACE_TENSION = "eos.parachor_surface_tension"
+_PARAHYDROGEN_CONDUCTIVITY_FACTOR = "eos.parahydrogen_conductivity_factor"
+_PARAHYDROGEN_CONVERSION_HEAT = "eos.parahydrogen_conversion_heat"
+_PARAHYDROGEN_CP_CORRECTION = "eos.parahydrogen_cp_correction"
+_PARAHYDROGEN_EQUILIBRIUM_FRACTION = "eos.parahydrogen_equilibrium_fraction"
+_PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP = "eos.parahydrogen_equilibrium_rotational_cp"
+_PARAHYDROGEN_FROZEN_ROTATIONAL_CP = "eos.parahydrogen_frozen_rotational_cp"
+_PARAHYDROGEN_NORMAL_CONVERSION_HEAT = "eos.parahydrogen_normal_conversion_heat"
 _FIROZABADI_RAMLEY_INTERFACE_TENSION = "eos.firozabadi_ramley_interface_tension"
 _CHUNG_VISCOSITY = "eos.chung_viscosity"
 _COSTALD_MOLAR_VOLUME = "eos.costald_molar_volume"
@@ -260,6 +291,11 @@ _HUMID_AIR_RELATIVE_HUMIDITY = "eos.humid_air_relative_humidity"
 _HUMID_AIR_DEW_POINT = "eos.humid_air_dew_point"
 _HUMID_AIR_ENTHALPY = "eos.humid_air_enthalpy"
 _HUMID_AIR_SATURATED_HEAT_CAPACITY = "eos.humid_air_saturated_heat_capacity"
+_HYDRIDE_DESORPTION_GIBBS_ENERGY = "eos.hydride_desorption_gibbs_energy"
+_HYDRIDE_EQUILIBRIUM_FUGACITY = "eos.hydride_equilibrium_fugacity"
+_HYDRIDE_EQUILIBRIUM_TEMPERATURE = "eos.hydride_equilibrium_temperature"
+_HYDRIDE_GRAVIMETRIC_CAPACITY = "eos.hydride_gravimetric_capacity"
+_HYDRIDE_VOLUMETRIC_CAPACITY = "eos.hydride_volumetric_capacity"
 _SULFUR_ALLOTROPE_DISTRIBUTION = "eos.sulfur_allotrope_distribution"
 _SULFUR_VAPOR_PRESSURE = "eos.sulfur_vapor_pressure"
 _SULFUR_DEW_POINT = "eos.sulfur_dew_point"
@@ -3635,5 +3671,438 @@ def sulfur_s8_heat_capacity(*, T: Sequence[float]) -> SulfurS8HeatCapacityBatch:
         _SULFUR_S8_HEAT_CAPACITY,
         {"T": sequence(T, "T")},
         _build_sulfur_s8_heat_capacity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HydrideGravimetricCapacityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.hydride_gravimetric_capacity`."""
+
+    #: The hydrogen mass fraction per element. Dimensionless.
+    hydrogen_mass_fraction: array[float]
+
+
+def _build_hydride_gravimetric_capacity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HydrideGravimetricCapacityBatch:
+    return HydrideGravimetricCapacityBatch(
+        warnings=warnings,
+        units=units,
+        hydrogen_mass_fraction=columns["hydrogen_mass_fraction"],  # type: ignore[arg-type]
+    )
+
+
+def hydride_gravimetric_capacity(
+    *,
+    host_molar_mass: Sequence[float],
+    hydrogen_atoms_per_formula: Sequence[float],
+) -> HydrideGravimetricCapacityBatch:
+    """The hydrogen mass fraction of a solid hydride, over arrays."""
+    result: HydrideGravimetricCapacityBatch = run(
+        _HYDRIDE_GRAVIMETRIC_CAPACITY,
+        {
+            "host_molar_mass": sequence(host_molar_mass, "host_molar_mass"),
+            "hydrogen_atoms_per_formula": sequence(
+                hydrogen_atoms_per_formula, "hydrogen_atoms_per_formula"
+            ),
+        },
+        _build_hydride_gravimetric_capacity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HydrideVolumetricCapacityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.hydride_volumetric_capacity`."""
+
+    #: The hydrogen mass density per element, in kg/m**3.
+    hydrogen_density: array[float]
+
+
+def _build_hydride_volumetric_capacity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HydrideVolumetricCapacityBatch:
+    return HydrideVolumetricCapacityBatch(
+        warnings=warnings,
+        units=units,
+        hydrogen_density=columns["hydrogen_density"],  # type: ignore[arg-type]
+    )
+
+
+def hydride_volumetric_capacity(
+    *,
+    hydrogen_atoms_per_formula: Sequence[float],
+    formula_units_per_cell: Sequence[float],
+    cell_volume: Sequence[float],
+) -> HydrideVolumetricCapacityBatch:
+    """The ideal volumetric hydrogen capacity of a solid hydride, over arrays."""
+    result: HydrideVolumetricCapacityBatch = run(
+        _HYDRIDE_VOLUMETRIC_CAPACITY,
+        {
+            "hydrogen_atoms_per_formula": sequence(
+                hydrogen_atoms_per_formula, "hydrogen_atoms_per_formula"
+            ),
+            "formula_units_per_cell": sequence(formula_units_per_cell, "formula_units_per_cell"),
+            "cell_volume": sequence(cell_volume, "cell_volume"),
+        },
+        _build_hydride_volumetric_capacity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HydrideDesorptionGibbsEnergyBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.hydride_desorption_gibbs_energy`."""
+
+    #: The desorption Gibbs energy per element, in J/mol.
+    gibbs_energy: array[float]
+
+
+def _build_hydride_desorption_gibbs_energy(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HydrideDesorptionGibbsEnergyBatch:
+    return HydrideDesorptionGibbsEnergyBatch(
+        warnings=warnings,
+        units=units,
+        gibbs_energy=columns["gibbs_energy"],  # type: ignore[arg-type]
+    )
+
+
+def hydride_desorption_gibbs_energy(
+    *,
+    T: Sequence[float],
+    hydrogen_fugacity: Sequence[float],
+    desorption_enthalpy: Sequence[float],
+    desorption_entropy: Sequence[float],
+) -> HydrideDesorptionGibbsEnergyBatch:
+    """The desorption Gibbs energy, over arrays."""
+    result: HydrideDesorptionGibbsEnergyBatch = run(
+        _HYDRIDE_DESORPTION_GIBBS_ENERGY,
+        {
+            "T": sequence(T, "T"),
+            "hydrogen_fugacity": sequence(hydrogen_fugacity, "hydrogen_fugacity"),
+            "desorption_enthalpy": sequence(desorption_enthalpy, "desorption_enthalpy"),
+            "desorption_entropy": sequence(desorption_entropy, "desorption_entropy"),
+        },
+        _build_hydride_desorption_gibbs_energy,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HydrideEquilibriumFugacityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.hydride_equilibrium_fugacity`."""
+
+    #: The equilibrium hydrogen fugacity per element, in bar.
+    fugacity: array[float]
+
+
+def _build_hydride_equilibrium_fugacity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HydrideEquilibriumFugacityBatch:
+    return HydrideEquilibriumFugacityBatch(
+        warnings=warnings,
+        units=units,
+        fugacity=columns["fugacity"],  # type: ignore[arg-type]
+    )
+
+
+def hydride_equilibrium_fugacity(
+    *,
+    T: Sequence[float],
+    desorption_enthalpy: Sequence[float],
+    desorption_entropy: Sequence[float],
+) -> HydrideEquilibriumFugacityBatch:
+    """The equilibrium hydrogen fugacity, over arrays."""
+    result: HydrideEquilibriumFugacityBatch = run(
+        _HYDRIDE_EQUILIBRIUM_FUGACITY,
+        {
+            "T": sequence(T, "T"),
+            "desorption_enthalpy": sequence(desorption_enthalpy, "desorption_enthalpy"),
+            "desorption_entropy": sequence(desorption_entropy, "desorption_entropy"),
+        },
+        _build_hydride_equilibrium_fugacity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HydrideEquilibriumTemperatureBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.hydride_equilibrium_temperature`."""
+
+    #: The equilibrium temperature per element, in K.
+    t: array[float]
+
+
+def _build_hydride_equilibrium_temperature(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HydrideEquilibriumTemperatureBatch:
+    return HydrideEquilibriumTemperatureBatch(
+        warnings=warnings,
+        units=units,
+        t=columns["t"],  # type: ignore[arg-type]
+    )
+
+
+def hydride_equilibrium_temperature(
+    *,
+    hydrogen_fugacity: Sequence[float],
+    desorption_enthalpy: Sequence[float],
+    desorption_entropy: Sequence[float],
+) -> HydrideEquilibriumTemperatureBatch:
+    """The equilibrium temperature, over arrays."""
+    result: HydrideEquilibriumTemperatureBatch = run(
+        _HYDRIDE_EQUILIBRIUM_TEMPERATURE,
+        {
+            "hydrogen_fugacity": sequence(hydrogen_fugacity, "hydrogen_fugacity"),
+            "desorption_enthalpy": sequence(desorption_enthalpy, "desorption_enthalpy"),
+            "desorption_entropy": sequence(desorption_entropy, "desorption_entropy"),
+        },
+        _build_hydride_equilibrium_temperature,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenEquilibriumFractionBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_equilibrium_fraction`."""
+
+    #: The equilibrium para fraction per element. Dimensionless.
+    para_fraction: array[float]
+
+
+def _build_parahydrogen_equilibrium_fraction(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenEquilibriumFractionBatch:
+    return ParahydrogenEquilibriumFractionBatch(
+        warnings=warnings,
+        units=units,
+        para_fraction=columns["para_fraction"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_equilibrium_fraction(
+    *, T: Sequence[float]
+) -> ParahydrogenEquilibriumFractionBatch:
+    """The equilibrium para-hydrogen fraction, over arrays."""
+    result: ParahydrogenEquilibriumFractionBatch = run(
+        _PARAHYDROGEN_EQUILIBRIUM_FRACTION,
+        {"T": sequence(T, "T")},
+        _build_parahydrogen_equilibrium_fraction,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenNormalConversionHeatBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_normal_conversion_heat`."""
+
+    #: The conversion heat per element, in J/kg.
+    heat: array[float]
+
+
+def _build_parahydrogen_normal_conversion_heat(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenNormalConversionHeatBatch:
+    return ParahydrogenNormalConversionHeatBatch(
+        warnings=warnings,
+        units=units,
+        heat=columns["heat"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_normal_conversion_heat(
+    *, T: Sequence[float]
+) -> ParahydrogenNormalConversionHeatBatch:
+    """The normal-to-equilibrium conversion heat, over arrays."""
+    result: ParahydrogenNormalConversionHeatBatch = run(
+        _PARAHYDROGEN_NORMAL_CONVERSION_HEAT,
+        {"T": sequence(T, "T")},
+        _build_parahydrogen_normal_conversion_heat,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenConversionHeatBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_conversion_heat`."""
+
+    #: The conversion heat per element, in J/kg.
+    heat: array[float]
+
+
+def _build_parahydrogen_conversion_heat(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenConversionHeatBatch:
+    return ParahydrogenConversionHeatBatch(
+        warnings=warnings,
+        units=units,
+        heat=columns["heat"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_conversion_heat(
+    *,
+    initial_para_fraction: Sequence[float],
+    final_para_fraction: Sequence[float],
+    T: Sequence[float],
+) -> ParahydrogenConversionHeatBatch:
+    """The heat between two para fractions, over arrays."""
+    result: ParahydrogenConversionHeatBatch = run(
+        _PARAHYDROGEN_CONVERSION_HEAT,
+        {
+            "initial_para_fraction": sequence(initial_para_fraction, "initial_para_fraction"),
+            "final_para_fraction": sequence(final_para_fraction, "final_para_fraction"),
+            "T": sequence(T, "T"),
+        },
+        _build_parahydrogen_conversion_heat,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenEquilibriumRotationalCpBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_equilibrium_rotational_cp`."""
+
+    #: The equilibrium rotational heat capacity per element, in J/(kg*K).
+    heat_capacity: array[float]
+
+
+def _build_parahydrogen_equilibrium_rotational_cp(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenEquilibriumRotationalCpBatch:
+    return ParahydrogenEquilibriumRotationalCpBatch(
+        warnings=warnings,
+        units=units,
+        heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_equilibrium_rotational_cp(
+    *, T: Sequence[float]
+) -> ParahydrogenEquilibriumRotationalCpBatch:
+    """The equilibrium rotational heat capacity, over arrays."""
+    result: ParahydrogenEquilibriumRotationalCpBatch = run(
+        _PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP,
+        {"T": sequence(T, "T")},
+        _build_parahydrogen_equilibrium_rotational_cp,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenFrozenRotationalCpBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_frozen_rotational_cp`."""
+
+    #: The frozen normal rotational heat capacity per element, in J/(kg*K).
+    heat_capacity: array[float]
+
+
+def _build_parahydrogen_frozen_rotational_cp(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenFrozenRotationalCpBatch:
+    return ParahydrogenFrozenRotationalCpBatch(
+        warnings=warnings,
+        units=units,
+        heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_frozen_rotational_cp(*, T: Sequence[float]) -> ParahydrogenFrozenRotationalCpBatch:
+    """The frozen normal rotational heat capacity, over arrays."""
+    result: ParahydrogenFrozenRotationalCpBatch = run(
+        _PARAHYDROGEN_FROZEN_ROTATIONAL_CP,
+        {"T": sequence(T, "T")},
+        _build_parahydrogen_frozen_rotational_cp,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenCpCorrectionBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_cp_correction`."""
+
+    #: The equilibrium-minus-frozen heat capacity per element, in J/(kg*K).
+    heat_capacity: array[float]
+
+
+def _build_parahydrogen_cp_correction(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenCpCorrectionBatch:
+    return ParahydrogenCpCorrectionBatch(
+        warnings=warnings,
+        units=units,
+        heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_cp_correction(*, T: Sequence[float]) -> ParahydrogenCpCorrectionBatch:
+    """The para/ortho heat-capacity correction, over arrays."""
+    result: ParahydrogenCpCorrectionBatch = run(
+        _PARAHYDROGEN_CP_CORRECTION,
+        {"T": sequence(T, "T")},
+        _build_parahydrogen_cp_correction,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class ParahydrogenConductivityFactorBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.parahydrogen_conductivity_factor`."""
+
+    #: The conductivity multiplier per element. Dimensionless.
+    factor: array[float]
+
+
+def _build_parahydrogen_conductivity_factor(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> ParahydrogenConductivityFactorBatch:
+    return ParahydrogenConductivityFactorBatch(
+        warnings=warnings,
+        units=units,
+        factor=columns["factor"],  # type: ignore[arg-type]
+    )
+
+
+def parahydrogen_conductivity_factor(
+    *, T: Sequence[float], para_fraction: Sequence[float] | None = None
+) -> ParahydrogenConductivityFactorBatch:
+    """The bounded conductivity correction, over arrays.
+
+    ``para_fraction`` is optional; a sweep that does not carry the column uses the
+    equilibrium fraction at each ``T``.
+    """
+    inputs: dict[str, object] = {"T": sequence(T, "T")}
+    if para_fraction is not None:
+        inputs["para_fraction"] = sequence(para_fraction, "para_fraction")
+    result: ParahydrogenConductivityFactorBatch = run(
+        _PARAHYDROGEN_CONDUCTIVITY_FACTOR,
+        inputs,
+        _build_parahydrogen_conductivity_factor,
     )
     return result

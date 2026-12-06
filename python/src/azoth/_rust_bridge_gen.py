@@ -273,6 +273,11 @@ from azoth.core.result import (
     HydrateRiskMapResult,
     HydrateRiskPoint,
     HydrateStructure,
+    HydrideDesorptionGibbsEnergyResult,
+    HydrideEquilibriumFugacityResult,
+    HydrideEquilibriumTemperatureResult,
+    HydrideGravimetricCapacityResult,
+    HydrideVolumetricCapacityResult,
     HydrogenConductivityResult,
     IapwsHenryLawResult,
     IapwsSaturationPressureResult,
@@ -369,6 +374,14 @@ from azoth.core.result import (
     PackingSizingResult,
     ParachorMixtureSurfaceTensionResult,
     ParachorSurfaceTensionResult,
+    ParahydrogenConductivityFactorResult,
+    ParahydrogenConversionHeatResult,
+    ParahydrogenCpCorrectionResult,
+    ParahydrogenEquilibrationTimeResult,
+    ParahydrogenEquilibriumFractionResult,
+    ParahydrogenEquilibriumRotationalCpResult,
+    ParahydrogenFrozenRotationalCpResult,
+    ParahydrogenNormalConversionHeatResult,
     ParahydrogenSolidPhaseResult,
     PcsaftRahmatPhaseResult,
     PedersenPlusSplitResult,
@@ -924,6 +937,11 @@ __all__ = [
     "hydrate_inhibitor_concentration",
     "hydrate_inhibitor_wt",
     "hydrate_risk_map",
+    "hydride_desorption_gibbs_energy",
+    "hydride_equilibrium_fugacity",
+    "hydride_equilibrium_temperature",
+    "hydride_gravimetric_capacity",
+    "hydride_volumetric_capacity",
     "hydrogen_conductivity",
     "iapws_henry_law",
     "iapws_saturation_pressure",
@@ -993,6 +1011,14 @@ __all__ = [
     "packing_sizing",
     "parachor_mixture_surface_tension",
     "parachor_surface_tension",
+    "parahydrogen_conductivity_factor",
+    "parahydrogen_conversion_heat",
+    "parahydrogen_cp_correction",
+    "parahydrogen_equilibration_time",
+    "parahydrogen_equilibrium_fraction",
+    "parahydrogen_equilibrium_rotational_cp",
+    "parahydrogen_frozen_rotational_cp",
+    "parahydrogen_normal_conversion_heat",
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
     "pedersen_plus_split",
@@ -4212,6 +4238,76 @@ def hydrate_risk_map(components: list[str], z: list[float], distances: Sequence[
     )
 
 
+def hydride_desorption_gibbs_energy(T: Q, hydrogen_fugacity: Q, desorption_enthalpy: Q, desorption_entropy: Q) -> HydrideDesorptionGibbsEnergyResult:
+    """``eos.hydride_desorption_gibbs_energy``, computed in Rust."""
+    spec = _spec_for("eos.hydride_desorption_gibbs_energy")
+    result = _core.hydride_desorption_gibbs_energy(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "hydrogen_fugacity", hydrogen_fugacity),
+        input_to_si(spec, "desorption_enthalpy", desorption_enthalpy),
+        input_to_si(spec, "desorption_entropy", desorption_entropy),
+    )
+    return HydrideDesorptionGibbsEnergyResult(
+        gibbs_energy=from_si(result.gibbs_energy.magnitude_si, result.gibbs_energy.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def hydride_equilibrium_fugacity(T: Q, desorption_enthalpy: Q, desorption_entropy: Q) -> HydrideEquilibriumFugacityResult:
+    """``eos.hydride_equilibrium_fugacity``, computed in Rust."""
+    spec = _spec_for("eos.hydride_equilibrium_fugacity")
+    result = _core.hydride_equilibrium_fugacity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "desorption_enthalpy", desorption_enthalpy),
+        input_to_si(spec, "desorption_entropy", desorption_entropy),
+    )
+    return HydrideEquilibriumFugacityResult(
+        fugacity=from_si(result.fugacity.magnitude_si, result.fugacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def hydride_equilibrium_temperature(hydrogen_fugacity: Q, desorption_enthalpy: Q, desorption_entropy: Q) -> HydrideEquilibriumTemperatureResult:
+    """``eos.hydride_equilibrium_temperature``, computed in Rust."""
+    spec = _spec_for("eos.hydride_equilibrium_temperature")
+    result = _core.hydride_equilibrium_temperature(
+        input_to_si(spec, "hydrogen_fugacity", hydrogen_fugacity),
+        input_to_si(spec, "desorption_enthalpy", desorption_enthalpy),
+        input_to_si(spec, "desorption_entropy", desorption_entropy),
+    )
+    return HydrideEquilibriumTemperatureResult(
+        t=from_si(result.t.magnitude_si, result.t.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def hydride_gravimetric_capacity(host_molar_mass: Q, hydrogen_atoms_per_formula: float) -> HydrideGravimetricCapacityResult:
+    """``eos.hydride_gravimetric_capacity``, computed in Rust."""
+    spec = _spec_for("eos.hydride_gravimetric_capacity")
+    result = _core.hydride_gravimetric_capacity(
+        input_to_si(spec, "host_molar_mass", host_molar_mass),
+        hydrogen_atoms_per_formula,
+    )
+    return HydrideGravimetricCapacityResult(
+        hydrogen_mass_fraction=result.hydrogen_mass_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def hydride_volumetric_capacity(hydrogen_atoms_per_formula: float, formula_units_per_cell: float, cell_volume: Q) -> HydrideVolumetricCapacityResult:
+    """``eos.hydride_volumetric_capacity``, computed in Rust."""
+    spec = _spec_for("eos.hydride_volumetric_capacity")
+    result = _core.hydride_volumetric_capacity(
+        hydrogen_atoms_per_formula,
+        formula_units_per_cell,
+        input_to_si(spec, "cell_volume", cell_volume),
+    )
+    return HydrideVolumetricCapacityResult(
+        hydrogen_density=from_si(result.hydrogen_density.magnitude_si, result.hydrogen_density.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def hydrogen_conductivity(T: Q, density: Q) -> HydrogenConductivityResult:
     """``eos.hydrogen_conductivity``, computed in Rust."""
     spec = _spec_for("eos.hydrogen_conductivity")
@@ -4913,6 +5009,106 @@ def parachor_surface_tension(parachor: float, rho_l: Q, rho_v: Q, M: Q) -> Parac
     )
     return ParachorSurfaceTensionResult(
         sigma=from_si(result.sigma.magnitude_si, result.sigma.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_conductivity_factor(T: Q, para_fraction: float | None=None) -> ParahydrogenConductivityFactorResult:
+    """``eos.parahydrogen_conductivity_factor``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_conductivity_factor")
+    result = _core.parahydrogen_conductivity_factor(
+        input_to_si(spec, "T", T),
+        None if para_fraction is None else para_fraction,
+    )
+    return ParahydrogenConductivityFactorResult(
+        factor=result.factor,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_conversion_heat(initial_para_fraction: float, final_para_fraction: float, T: Q) -> ParahydrogenConversionHeatResult:
+    """``eos.parahydrogen_conversion_heat``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_conversion_heat")
+    result = _core.parahydrogen_conversion_heat(
+        initial_para_fraction,
+        final_para_fraction,
+        input_to_si(spec, "T", T),
+    )
+    return ParahydrogenConversionHeatResult(
+        heat=from_si(result.heat.magnitude_si, result.heat.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_cp_correction(T: Q) -> ParahydrogenCpCorrectionResult:
+    """``eos.parahydrogen_cp_correction``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_cp_correction")
+    result = _core.parahydrogen_cp_correction(
+        input_to_si(spec, "T", T),
+    )
+    return ParahydrogenCpCorrectionResult(
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_equilibration_time(T: Q, catalyst: str) -> ParahydrogenEquilibrationTimeResult:
+    """``eos.parahydrogen_equilibration_time``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_equilibration_time")
+    result = _core.parahydrogen_equilibration_time(
+        input_to_si(spec, "T", T),
+        catalyst,
+    )
+    return ParahydrogenEquilibrationTimeResult(
+        time=from_si(result.time.magnitude_si, result.time.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_equilibrium_fraction(T: Q) -> ParahydrogenEquilibriumFractionResult:
+    """``eos.parahydrogen_equilibrium_fraction``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_equilibrium_fraction")
+    result = _core.parahydrogen_equilibrium_fraction(
+        input_to_si(spec, "T", T),
+    )
+    return ParahydrogenEquilibriumFractionResult(
+        para_fraction=result.para_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_equilibrium_rotational_cp(T: Q) -> ParahydrogenEquilibriumRotationalCpResult:
+    """``eos.parahydrogen_equilibrium_rotational_cp``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_equilibrium_rotational_cp")
+    result = _core.parahydrogen_equilibrium_rotational_cp(
+        input_to_si(spec, "T", T),
+    )
+    return ParahydrogenEquilibriumRotationalCpResult(
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_frozen_rotational_cp(T: Q) -> ParahydrogenFrozenRotationalCpResult:
+    """``eos.parahydrogen_frozen_rotational_cp``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_frozen_rotational_cp")
+    result = _core.parahydrogen_frozen_rotational_cp(
+        input_to_si(spec, "T", T),
+    )
+    return ParahydrogenFrozenRotationalCpResult(
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def parahydrogen_normal_conversion_heat(T: Q) -> ParahydrogenNormalConversionHeatResult:
+    """``eos.parahydrogen_normal_conversion_heat``, computed in Rust."""
+    spec = _spec_for("eos.parahydrogen_normal_conversion_heat")
+    result = _core.parahydrogen_normal_conversion_heat(
+        input_to_si(spec, "T", T),
+    )
+    return ParahydrogenNormalConversionHeatResult(
+        heat=from_si(result.heat.magnitude_si, result.heat.unit),
         warnings=_warnings(result.warnings),
     )
 

@@ -4168,6 +4168,31 @@ class HydrateRiskMapResult:
     warnings: list[Warning]
 
 @final
+class HydrideDesorptionGibbsEnergyResult:
+    gibbs_energy: Qty
+    warnings: list[Warning]
+
+@final
+class HydrideEquilibriumFugacityResult:
+    fugacity: Qty
+    warnings: list[Warning]
+
+@final
+class HydrideEquilibriumTemperatureResult:
+    t: Qty
+    warnings: list[Warning]
+
+@final
+class HydrideGravimetricCapacityResult:
+    hydrogen_mass_fraction: float
+    warnings: list[Warning]
+
+@final
+class HydrideVolumetricCapacityResult:
+    hydrogen_density: Qty
+    warnings: list[Warning]
+
+@final
 class HydrogenConductivityResult:
     k: Qty
     warnings: list[Warning]
@@ -4424,6 +4449,46 @@ class ParachorMixtureSurfaceTensionResult:
 @final
 class ParachorSurfaceTensionResult:
     sigma: Qty
+    warnings: list[Warning]
+
+@final
+class ParahydrogenConductivityFactorResult:
+    factor: float
+    warnings: list[Warning]
+
+@final
+class ParahydrogenConversionHeatResult:
+    heat: Qty
+    warnings: list[Warning]
+
+@final
+class ParahydrogenCpCorrectionResult:
+    heat_capacity: Qty
+    warnings: list[Warning]
+
+@final
+class ParahydrogenEquilibrationTimeResult:
+    time: Qty
+    warnings: list[Warning]
+
+@final
+class ParahydrogenEquilibriumFractionResult:
+    para_fraction: float
+    warnings: list[Warning]
+
+@final
+class ParahydrogenEquilibriumRotationalCpResult:
+    heat_capacity: Qty
+    warnings: list[Warning]
+
+@final
+class ParahydrogenFrozenRotationalCpResult:
+    heat_capacity: Qty
+    warnings: list[Warning]
+
+@final
+class ParahydrogenNormalConversionHeatResult:
+    heat: Qty
     warnings: list[Warning]
 
 @final
@@ -9907,6 +9972,31 @@ def hydrate_risk_map(
     high_risk_subcooling: float | None = None,
     medium_risk_subcooling: float | None = None,
 ) -> HydrateRiskMapResult: ...
+def hydride_desorption_gibbs_energy(
+    T: float,
+    hydrogen_fugacity: float,
+    desorption_enthalpy: float,
+    desorption_entropy: float,
+) -> HydrideDesorptionGibbsEnergyResult: ...
+def hydride_equilibrium_fugacity(
+    T: float,
+    desorption_enthalpy: float,
+    desorption_entropy: float,
+) -> HydrideEquilibriumFugacityResult: ...
+def hydride_equilibrium_temperature(
+    hydrogen_fugacity: float,
+    desorption_enthalpy: float,
+    desorption_entropy: float,
+) -> HydrideEquilibriumTemperatureResult: ...
+def hydride_gravimetric_capacity(
+    host_molar_mass: float,
+    hydrogen_atoms_per_formula: float,
+) -> HydrideGravimetricCapacityResult: ...
+def hydride_volumetric_capacity(
+    hydrogen_atoms_per_formula: float,
+    formula_units_per_cell: float,
+    cell_volume: float,
+) -> HydrideVolumetricCapacityResult: ...
 def hydrogen_conductivity(T: float, density: float) -> HydrogenConductivityResult: ...
 def hydrogen_phase(
     T: float,
@@ -10201,6 +10291,26 @@ def parachor_surface_tension(
     rho_v: float,
     M: float,
 ) -> ParachorSurfaceTensionResult: ...
+def parahydrogen_conductivity_factor(
+    T: float,
+    para_fraction: float | None = None,
+) -> ParahydrogenConductivityFactorResult: ...
+def parahydrogen_conversion_heat(
+    initial_para_fraction: float,
+    final_para_fraction: float,
+    T: float,
+) -> ParahydrogenConversionHeatResult: ...
+def parahydrogen_cp_correction(T: float) -> ParahydrogenCpCorrectionResult: ...
+def parahydrogen_equilibration_time(
+    T: float,
+    catalyst: str,
+) -> ParahydrogenEquilibrationTimeResult: ...
+def parahydrogen_equilibrium_fraction(T: float) -> ParahydrogenEquilibriumFractionResult: ...
+def parahydrogen_equilibrium_rotational_cp(
+    T: float,
+) -> ParahydrogenEquilibriumRotationalCpResult: ...
+def parahydrogen_frozen_rotational_cp(T: float) -> ParahydrogenFrozenRotationalCpResult: ...
+def parahydrogen_normal_conversion_heat(T: float) -> ParahydrogenNormalConversionHeatResult: ...
 def parahydrogen_solid_phase(T: float, P: float) -> ParahydrogenSolidPhaseResult: ...
 def pcsaft_rahmat_phase(
     components: list[str],

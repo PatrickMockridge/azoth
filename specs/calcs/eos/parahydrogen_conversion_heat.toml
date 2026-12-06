@@ -1,0 +1,129 @@
+id = "eos.parahydrogen_conversion_heat"
+name = "Para-hydrogen conversion heat between two compositions"
+summary = "The heat released when hydrogen converts between two para fractions at a stated temperature, from the rigid-rotor rotational energy of each spin-isomer family."
+equation = "E(p,T) = p*E_para(T) + (1-p)*E_ortho(T), with E_family = sum(w_j*R*85.3*j*(j+1))/q_family; heat = (E(initial,T) - E(final,T))/2.01588e-3"
+latex = '''Q = \frac{E(p_{\mathrm{initial}},T) - E(p_{\mathrm{final}},T)}{M_{\mathrm{H_2}}}'''
+assumptions = [
+    "**the conversion is at fixed temperature** and the released heat is the rotational-energy difference; no sensible heat or latent heat is included.\n",
+    "**both fractions are the caller's**, so this carries a conversion between any two compositions, not only normal to equilibrium.\n",
+    "**a positive answer means the final state has lower rotational energy**, the class's sign convention.\n",
+]
+notes = [
+    "**the source returns J/kg and divides by the hydrogen molar mass**, 2.01588e-3 kg/mol.\n",
+    "**equal fractions answer exactly zero**; the class computes the same difference and does not special-case it, and the capture records the zero.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/ParaOrthoH2Correction.getConversionHeatJPerKg` is the port source.",
+]
+[source]
+standard = "`ParaOrthoH2Correction.getConversionHeatJPerKg`: the rigid-rotor rotational-energy difference between two spin-isomer compositions"
+edition = "Any two para fractions at one temperature, per kilogram of H2."
+
+[source.neqsim]
+class = "ParaOrthoH2Correction"
+members = ["ParaOrthoH2Correction.getConversionHeatJPerKg"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.initial_para_fraction]
+unit = "dimensionless"
+description = "Initial para fraction in `[0, 1]`.\n"
+[inputs.final_para_fraction]
+unit = "dimensionless"
+description = "Final para fraction in `[0, 1]`.\n"
+[inputs.T]
+unit = "K"
+description = "Hydrogen temperature; positive and finite.\n"
+[outputs.heat]
+unit = "J/kg"
+description = "Heat released per kilogram of hydrogen; positive when the final state has lower rotational energy.\n"
+[[valid_range]]
+quantity = "initial_para_fraction"
+min = 0
+max = 1
+severity = "error"
+rationale = "A para fraction outside `[0, 1]` is not a composition; the class refuses a non-finite fraction or one outside the range.\n"
+[[valid_range]]
+quantity = "final_para_fraction"
+min = 0
+max = 1
+severity = "error"
+rationale = "A para fraction outside `[0, 1]` is not a composition; the class refuses a non-finite fraction or one outside the range.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n"
+[worked_example]
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, conversion_heat.initial_0.0000000000000000_final_1.0000000000000000_T_77.000000000000000"
+derivation = "A complete ortho-to-para conversion at 77 K: initial 0 and final 1. The partition sums at 77 K give E_para = 27.443957006719295 J/mol and E_ortho = 1418.7029832995438 J/mol:\n\n  E(0) = 1418.7029832995438 J/mol\n  E(1) = 27.443957006719295 J/mol\n  heat = (1418.7029832995438 - 27.443957006719295)/2.01588e-3 = 690149.7243351908 J/kg\n"
+tolerance = 1e-12
+[worked_example.inputs]
+initial_para_fraction = 0.0
+final_para_fraction = 1.0
+T = 77.0
+[worked_example.expected]
+heat = 690149.724335191
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ParaOrthoH2Correction.getConversionHeatJPerKg"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.314462618
+source = "NeqSim ParaOrthoH2Correction.GAS_CONSTANT"
+[[provenance.constants]]
+name = "ROTATIONAL_TEMPERATURE"
+value = 85.3
+source = "NeqSim ParaOrthoH2Correction.ROTATIONAL_TEMPERATURE_K"
+[[provenance.constants]]
+name = "ORTHO_SPIN_WEIGHT"
+value = 3.0
+source = "NeqSim ParaOrthoH2Correction.getEquilibriumParaFraction's 3.0 ortho weighting"
+[[provenance.constants]]
+name = "MAX_ROTATIONAL_QUANTUM_NUMBER"
+value = 80
+source = "NeqSim ParaOrthoH2Correction.MAX_ROTATIONAL_QUANTUM_NUMBER"
+[[provenance.constants]]
+name = "MOLAR_MASS_H2"
+value = 0.00201588
+source = "NeqSim ParaOrthoH2Correction.MOLAR_MASS_H2_KG_PER_MOL"
+
+[implementations]
+python = "azoth.eos.parahydrogen_conversion_heat"
+rust = "azoth_eos::parahydrogen_conversion_heat"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "normal_to_ninety_percent_para"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, conversion_heat.initial_0.25000000000000000_final_0.90000000000000000_T_77.000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+initial_para_fraction = 0.25
+final_para_fraction = 0.9
+T = 77.0
+[tests.expected]
+heat = 448597.3208178741
+[[tests]]
+id = "equal_fractions_answer_zero"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, conversion_heat.initial_0.50000000000000000_final_0.50000000000000000_T_77.000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+initial_para_fraction = 0.5
+final_para_fraction = 0.5
+T = 77.0
+[tests.expected]
+heat = 0.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
