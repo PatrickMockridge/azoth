@@ -269,6 +269,28 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar AmineProbe > captures/amine_probe.tsv
 ```
 
+## Adsorption isotherms and parameters
+
+**`AdsorptionProbe` records the four `solidadsorption` isotherms that produce a number.**
+It reads its `(component, solid)` pairs from the vendored `AdsorptionParameters.csv`, so
+the capture's keys and the compiled table cannot drift, and prints every row's loaded
+parameters through the class getters (`getQmax`, `getKLangmuir`, `getKFreundlich`,
+`getNFreundlich`, `getKSips`, `getNSips`, `getBETConstant`, `getSaturationPressure`), then
+the surface excess over 22 pairs covering all 14 solids and the nine components at 298.15
+and 323.15 K and 0.01, 1 and 10 bar. The BET section prints `getSaturationPressure` for
+each component, the `x = 0, 0.5, 1, 1.5` branch (`x >= 1` answers `qm * 2147483647`, the
+class's `Integer.MAX_VALUE`), and one `setMaxLayers(3)` finite-layer case. A `("CO2",
+"NOPE")` pair pins the class's default parameters, and the zero-temperature rows pin the
+`NaN`/`Infinity` the port's range refuses. A negative pressure cannot be probed: the
+`SystemSrkEos` constructor refuses it before an isotherm is built.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar AdsorptionProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar AdsorptionProbe \
+  > captures/adsorption_probe.tsv
+```
+
 ## Transport and surface tension
 
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
