@@ -75,6 +75,47 @@ TUBE_MATERIALS_HEADER = (
     "nace_compliant",
 )
 CHARACTERIZATION_DIR = ROOT / "data" / "characterization"
+ADSORPTION_DIR = ROOT / "data" / "adsorption"
+
+#: The adsorption parameter table behind the four isotherm calculations. The vendored
+#: copy is NeqSim's `src/main/resources/data/AdsorptionParameters.csv`; the classes read
+#: the same rows from the H2 database built from it. **Every row is complete**, which is
+#: the measurement that makes the isotherms' DRA fallback (a missing specific column)
+#: unreachable, so the builder refuses an empty cell rather than shipping it.
+ADSORPTION = ("AdsorptionParameters.csv", "adsorption_parameters.csv")
+ADSORPTION_HEADER = (
+    "name",
+    "solid",
+    "eps",
+    "z0",
+    "beta",
+    "qmax",
+    "k_langmuir",
+    "c_bet",
+    "tempref",
+    "dh_ads",
+    "k_freundlich",
+    "n_freundlich",
+    "k_sips",
+    "n_sips",
+)
+#: Upstream column -> compiled column, the same mapping the manifest states.
+ADSORPTION_COLUMNS = (
+    ("Name", "name"),
+    ("Solid", "solid"),
+    ("eps", "eps"),
+    ("z0", "z0"),
+    ("beta", "beta"),
+    ("qmax", "qmax"),
+    ("K_langmuir", "k_langmuir"),
+    ("C_BET", "c_bet"),
+    ("TempRef", "tempref"),
+    ("dH_ads", "dh_ads"),
+    ("K_freundlich", "k_freundlich"),
+    ("n_freundlich", "n_freundlich"),
+    ("K_sips", "k_sips"),
+    ("n_sips", "n_sips"),
+)
 
 #: The equivalent-length defaults behind `hydraulics.crane_k_factors`, which are **Java
 #: rather than data** like the Fürst constants: the 23 values live in the
@@ -695,6 +736,41 @@ def build_tube_materials(source: Path) -> tuple[tuple[str, ...], list[dict[str, 
         for row in source_rows
     ]
     return TUBE_MATERIALS_HEADER, rows
+
+
+def build_adsorption(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """`data/adsorption/adsorption_parameters.csv`, one row per (component, solid).
+
+    The four isotherm classes query `adsorptionparameters` by exact name and solid;
+    the compiled table is that query's rows under the manifest's `as` names. A cell the
+    classes would parse without complaint is still refused when empty, because emptiness
+    is what sends them to the DRA fallback and this table is the reason it cannot happen.
+    """
+    with source.open(newline="", encoding="utf-8") as handle:
+        source_rows = list(csv.DictReader(handle))
+    rows: list[dict[str, str]] = []
+    for row in source_rows:
+        compiled = {
+            as_name: (row[upstream] or "").strip() for upstream, as_name in ADSORPTION_COLUMNS
+        }
+        empty = sorted(name for name, value in compiled.items() if not value)
+        if empty:
+            raise ValueError(
+                f"{source.name}: row {row.get('Name')!r}/{row.get('Solid')!r} has no "
+                f"{empty}; the isotherm fallbacks assume a complete table"
+            )
+        for name, value in compiled.items():
+            if name in ("name", "solid"):
+                continue
+            try:
+                float(value)
+            except ValueError as error:
+                raise ValueError(
+                    f"{source.name}: row {row.get('Name')!r}/{row.get('Solid')!r} has "
+                    f"{name} = {value!r}, which is not a number"
+                ) from error
+        rows.append(compiled)
+    return ADSORPTION_HEADER, rows
 
 
 def build_fittings(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
@@ -1374,6 +1450,9 @@ def main(argv: list[str] | None = None) -> int:
         # And once more: the equivalent-length map is Java, and its keys are the ids this
         # registry publishes. See `FITTINGS_SOURCE`.
         fittings = build_fittings(SOURCES / FITTINGS_SOURCE[1])
+        # The isotherm parameter rows, whose completeness the four classes' fallbacks
+        # assume; an empty cell is refused here rather than sent to the DRA estimate.
+        adsorption = build_adsorption(SOURCES / ADSORPTION[0])
     except ValueError as error:
         print(f"gen_databank: {error}", file=sys.stderr)
         return 1
@@ -1425,6 +1504,7 @@ def main(argv: list[str] | None = None) -> int:
             render,
         ),
         (FITTINGS_DIR / FITTINGS_SOURCE[2], *fittings, render_fittings),
+        (ADSORPTION_DIR / ADSORPTION[1], *adsorption, render),
     ]
 
     if args.check:
@@ -1443,9 +1523,9 @@ def main(argv: list[str] | None = None) -> int:
             f"{len(phreeqc[1])} PHREEQC Pitzer row(s), {len(furst[1])} Furst "
             f"constant(s), {len(fittings[1])} fitting coefficient row(s), "
             f"{len(reactor[1])} Gibbs reactor species, "
-            f"{len(coeffs[1])} coefficient row(s) and "
+            f"{len(coeffs[1])} coefficient row(s), "
             f"{len(build_tube_materials(SOURCES / TUBE_MATERIALS[0])[1])} material "
-            f"row(s) up to date"
+            f"row(s) and {len(adsorption[1])} adsorption row(s) up to date"
         )
         return 0
 

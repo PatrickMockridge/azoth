@@ -63,6 +63,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyAsphalteneSolidOnsetResult>()?;
     m.add_class::<crate::transport_gen::PyBariteCelestiteSolidSolutionResult>()?;
     m.add_class::<crate::transport_gen::PyBeggsBrillSegmentResult>()?;
+    m.add_class::<crate::transport_gen::PyBetAdsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyBnsCharacterizationResult>()?;
     m.add_class::<crate::transport_gen::PyBnsLbcViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyBnsPhaseResult>()?;
@@ -125,6 +126,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyFirozabadiRamleyInterfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyFlowlineScaleProfileResult>()?;
     m.add_class::<crate::transport_gen::PyFreezingPointResult>()?;
+    m.add_class::<crate::transport_gen::PyFreundlichAdsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyFrictionTheoryConductivityResult>()?;
     m.add_class::<crate::transport_gen::PyFrictionTheoryViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyFullerSchettlerGiddingsDiffusivityResult>()?;
@@ -180,6 +182,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyKentEisenbergPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyKtaModViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyKtaViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyLangmuirAdsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyLbcViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLetsouStielViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
@@ -285,6 +288,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySiddiqiLucasDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PySilicaDissolutionConstantResult>()?;
     m.add_class::<crate::transport_gen::PySilicaScaleSaturationResult>()?;
+    m.add_class::<crate::transport_gen::PySipsAdsorptionResult>()?;
     m.add_class::<crate::transport_gen::PySolidFugacityResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026AqueousKijResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026NonAqueousKijResult>()?;
@@ -826,6 +830,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::beggs_brill_segment,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::bet_adsorption, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::bns_characterization,
         m
@@ -1024,6 +1029,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::freezing_point, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::freundlich_adsorption,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::friction_theory_conductivity,
         m
     )?)?;
@@ -1171,6 +1180,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::kta_mod_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::kta_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::langmuir_adsorption,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::lbc_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::letsou_stiel_viscosity,
@@ -1447,6 +1460,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::silica_scale_saturation,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::sips_adsorption, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::solid_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::soreide_whitson_2026_aqueous_kij,

@@ -2858,6 +2858,73 @@ impl From<&azoth_eos::results::BeggsBrillSegmentResult> for PyBeggsBrillSegmentR
         }
     }
 }
+/// Result of `eos.bet_adsorption`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BetAdsorptionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBetAdsorptionResult {
+    /// The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent.
+    #[pyo3(get)]
+    pub surface_excess: PyQty,
+    /// The class's `getNumberOfLayers` = `q/qm`, zero when `qm < 1e-20`.
+    #[pyo3(get)]
+    pub number_of_layers: f64,
+    /// The table row's `qmax`, the monolayer capacity, or the class's default when the pair is absent.
+    #[pyo3(get)]
+    pub q_monolayer: PyQty,
+    /// The table row's `C_BET`, or the class's default 100.
+    #[pyo3(get)]
+    pub c_bet: f64,
+    /// The class's `getRelativePressure` = `P/Psat`.
+    #[pyo3(get)]
+    pub relative_pressure: f64,
+    /// Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    #[pyo3(get)]
+    pub parameters_found: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyBetAdsorptionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "BetAdsorptionResult(surface_excess={:?}, number_of_layers={:?}, q_monolayer={:?}, c_bet={:?}, relative_pressure={:?}, parameters_found={:?}, {} warning(s))",
+            self.surface_excess,
+            self.number_of_layers,
+            self.q_monolayer,
+            self.c_bet,
+            self.relative_pressure,
+            self.parameters_found,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BetAdsorptionResult> for PyBetAdsorptionResult {
+    fn from(r: &azoth_eos::results::BetAdsorptionResult) -> Self {
+        Self {
+            surface_excess: PyQty {
+                magnitude_si: r.surface_excess.value,
+                unit: "mol/kg".to_string(),
+            },
+            number_of_layers: r.number_of_layers,
+            q_monolayer: PyQty {
+                magnitude_si: r.q_monolayer.value,
+                unit: "mol/kg".to_string(),
+            },
+            c_bet: r.c_bet,
+            relative_pressure: r.relative_pressure,
+            parameters_found: r.parameters_found,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.bns_characterization`, transported.
 #[pyclass(
     frozen,
@@ -6784,6 +6851,71 @@ impl From<&azoth_eos::results::FreezingPointResult> for PyFreezingPointResult {
         }
     }
 }
+/// Result of `eos.freundlich_adsorption`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "FreundlichAdsorptionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyFreundlichAdsorptionResult {
+    /// The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.
+    #[pyo3(get)]
+    pub surface_excess: PyQty,
+    /// The table row's `n_freundlich`, or the class's default 2.0 when the pair is absent.
+    #[pyo3(get)]
+    pub n_freundlich: f64,
+    /// The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.
+    #[pyo3(get)]
+    pub heat_of_adsorption: PyQty,
+    /// The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.
+    #[pyo3(get)]
+    pub reference_temperature: PyQty,
+    /// Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    #[pyo3(get)]
+    pub parameters_found: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyFreundlichAdsorptionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "FreundlichAdsorptionResult(surface_excess={:?}, n_freundlich={:?}, heat_of_adsorption={:?}, reference_temperature={:?}, parameters_found={:?}, {} warning(s))",
+            self.surface_excess,
+            self.n_freundlich,
+            self.heat_of_adsorption,
+            self.reference_temperature,
+            self.parameters_found,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::FreundlichAdsorptionResult> for PyFreundlichAdsorptionResult {
+    fn from(r: &azoth_eos::results::FreundlichAdsorptionResult) -> Self {
+        Self {
+            surface_excess: PyQty {
+                magnitude_si: r.surface_excess.value,
+                unit: "mol/kg".to_string(),
+            },
+            n_freundlich: r.n_freundlich,
+            heat_of_adsorption: PyQty {
+                magnitude_si: r.heat_of_adsorption.value,
+                unit: "J/mol".to_string(),
+            },
+            reference_temperature: PyQty {
+                magnitude_si: r.reference_temperature.value,
+                unit: "K".to_string(),
+            },
+            parameters_found: r.parameters_found,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.friction_theory_conductivity`, transported.
 #[pyclass(
     frozen,
@@ -9780,6 +9912,79 @@ impl From<&azoth_eos::results::KtaViscosityResult> for PyKtaViscosityResult {
                 magnitude_si: r.mu.value,
                 unit: "Pa*s".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.langmuir_adsorption`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LangmuirAdsorptionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLangmuirAdsorptionResult {
+    /// The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent.
+    #[pyo3(get)]
+    pub surface_excess: PyQty,
+    /// The fractional surface coverage, the class's `getCoverage` = `q/qmax`, zero when `qmax < 1e-20`.
+    #[pyo3(get)]
+    pub coverage: f64,
+    /// The table row's `qmax`, or the class's default when the pair is absent.
+    #[pyo3(get)]
+    pub q_max: PyQty,
+    /// The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.
+    #[pyo3(get)]
+    pub heat_of_adsorption: PyQty,
+    /// The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.
+    #[pyo3(get)]
+    pub reference_temperature: PyQty,
+    /// Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    #[pyo3(get)]
+    pub parameters_found: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLangmuirAdsorptionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LangmuirAdsorptionResult(surface_excess={:?}, coverage={:?}, q_max={:?}, heat_of_adsorption={:?}, reference_temperature={:?}, parameters_found={:?}, {} warning(s))",
+            self.surface_excess,
+            self.coverage,
+            self.q_max,
+            self.heat_of_adsorption,
+            self.reference_temperature,
+            self.parameters_found,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::LangmuirAdsorptionResult> for PyLangmuirAdsorptionResult {
+    fn from(r: &azoth_eos::results::LangmuirAdsorptionResult) -> Self {
+        Self {
+            surface_excess: PyQty {
+                magnitude_si: r.surface_excess.value,
+                unit: "mol/kg".to_string(),
+            },
+            coverage: r.coverage,
+            q_max: PyQty {
+                magnitude_si: r.q_max.value,
+                unit: "mol/kg".to_string(),
+            },
+            heat_of_adsorption: PyQty {
+                magnitude_si: r.heat_of_adsorption.value,
+                unit: "J/mol".to_string(),
+            },
+            reference_temperature: PyQty {
+                magnitude_si: r.reference_temperature.value,
+                unit: "K".to_string(),
+            },
+            parameters_found: r.parameters_found,
             warnings: transport(&r.warnings),
         }
     }
@@ -16029,6 +16234,84 @@ impl From<&azoth_eos::results::SilicaScaleSaturationResult> for PySilicaScaleSat
     fn from(r: &azoth_eos::results::SilicaScaleSaturationResult) -> Self {
         Self {
             saturation_index: r.saturation_index,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.sips_adsorption`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SipsAdsorptionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySipsAdsorptionResult {
+    /// The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.
+    #[pyo3(get)]
+    pub surface_excess: PyQty,
+    /// The fractional surface coverage, the class's `getCoverage` = `q/qmax`, zero when `qmax < 1e-20`.
+    #[pyo3(get)]
+    pub coverage: f64,
+    /// The table row's `qmax`, or the class's default when the pair is absent.
+    #[pyo3(get)]
+    pub q_max: PyQty,
+    /// The table row's `n_sips`, or the class's default 1.2 when the pair is absent.
+    #[pyo3(get)]
+    pub n_sips: f64,
+    /// The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.
+    #[pyo3(get)]
+    pub heat_of_adsorption: PyQty,
+    /// The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.
+    #[pyo3(get)]
+    pub reference_temperature: PyQty,
+    /// Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    #[pyo3(get)]
+    pub parameters_found: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySipsAdsorptionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SipsAdsorptionResult(surface_excess={:?}, coverage={:?}, q_max={:?}, n_sips={:?}, heat_of_adsorption={:?}, reference_temperature={:?}, parameters_found={:?}, {} warning(s))",
+            self.surface_excess,
+            self.coverage,
+            self.q_max,
+            self.n_sips,
+            self.heat_of_adsorption,
+            self.reference_temperature,
+            self.parameters_found,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SipsAdsorptionResult> for PySipsAdsorptionResult {
+    fn from(r: &azoth_eos::results::SipsAdsorptionResult) -> Self {
+        Self {
+            surface_excess: PyQty {
+                magnitude_si: r.surface_excess.value,
+                unit: "mol/kg".to_string(),
+            },
+            coverage: r.coverage,
+            q_max: PyQty {
+                magnitude_si: r.q_max.value,
+                unit: "mol/kg".to_string(),
+            },
+            n_sips: r.n_sips,
+            heat_of_adsorption: PyQty {
+                magnitude_si: r.heat_of_adsorption.value,
+                unit: "J/mol".to_string(),
+            },
+            reference_temperature: PyQty {
+                magnitude_si: r.reference_temperature.value,
+                unit: "K".to_string(),
+            },
+            parameters_found: r.parameters_found,
             warnings: transport(&r.warnings),
         }
     }

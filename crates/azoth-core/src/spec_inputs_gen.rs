@@ -45,6 +45,7 @@
 //!   - specs/models/eos/asphaltene_solid_onset.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
+//!   - specs/calcs/eos/bet_adsorption.toml
 //!   - specs/models/eos/bns_characterization.toml
 //!   - specs/models/eos/bns_lbc_viscosity.toml
 //!   - specs/models/eos/bns_phase.toml
@@ -107,6 +108,7 @@
 //!   - specs/calcs/eos/firozabadi_ramley_interface_tension.toml
 //!   - specs/models/eos/flowline_scale_profile.toml
 //!   - specs/models/eos/freezing_point.toml
+//!   - specs/calcs/eos/freundlich_adsorption.toml
 //!   - specs/models/eos/friction_theory_conductivity.toml
 //!   - specs/models/eos/friction_theory_viscosity.toml
 //!   - specs/calcs/eos/fuller_schettler_giddings_diffusivity.toml
@@ -162,6 +164,7 @@
 //!   - specs/models/eos/kent_eisenberg_phase.toml
 //!   - specs/calcs/eos/kta_mod_viscosity.toml
 //!   - specs/calcs/eos/kta_viscosity.toml
+//!   - specs/calcs/eos/langmuir_adsorption.toml
 //!   - specs/models/eos/lbc_viscosity.toml
 //!   - specs/calcs/eos/letsou_stiel_viscosity.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
@@ -267,6 +270,7 @@
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
 //!   - specs/models/eos/silica_dissolution_constant.toml
 //!   - specs/models/eos/silica_scale_saturation.toml
+//!   - specs/calcs/eos/sips_adsorption.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml
@@ -1264,6 +1268,11 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.beggs_brill_segment", "length", "length"),
     ("eos.beggs_brill_segment", "elevation", "length"),
     ("eos.beggs_brill_segment", "roughness", "length"),
+    ("eos.bet_adsorption", "partial_pressure", "pressure"),
+    ("eos.bet_adsorption", "T", "thermodynamic_temperature"),
+    ("eos.bet_adsorption", "saturation_pressure", "pressure"),
+    ("eos.bet_adsorption", "max_layers", "dimensionless"),
+    ("eos.bet_adsorption", "molar_mass", "molar_mass"),
     ("eos.bns_characterization", "sg", "dimensionless"),
     ("eos.bns_characterization", "y_co2", "dimensionless"),
     ("eos.bns_characterization", "y_h2s", "dimensionless"),
@@ -1959,6 +1968,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.flowline_scale_profile", "segments", "dimensionless"),
     ("eos.freezing_point", "z", "dimensionless"),
     ("eos.freezing_point", "P", "pressure"),
+    ("eos.freundlich_adsorption", "partial_pressure", "pressure"),
+    (
+        "eos.freundlich_adsorption",
+        "T",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.friction_theory_conductivity",
         "cv0",
@@ -2434,6 +2449,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.kta_mod_viscosity", "T", "thermodynamic_temperature"),
     ("eos.kta_mod_viscosity", "P", "pressure"),
     ("eos.kta_viscosity", "T", "thermodynamic_temperature"),
+    ("eos.langmuir_adsorption", "partial_pressure", "pressure"),
+    ("eos.langmuir_adsorption", "T", "thermodynamic_temperature"),
     ("eos.lbc_viscosity", "T", "thermodynamic_temperature"),
     ("eos.lbc_viscosity", "P", "pressure"),
     ("eos.lbc_viscosity", "density", "mass_density"),
@@ -3495,6 +3512,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "log10_dissolution_constant",
         "dimensionless",
     ),
+    ("eos.sips_adsorption", "partial_pressure", "pressure"),
+    ("eos.sips_adsorption", "T", "thermodynamic_temperature"),
     ("eos.solid_fugacity", "heat_of_fusion", "molar_energy"),
     (
         "eos.solid_fugacity",
