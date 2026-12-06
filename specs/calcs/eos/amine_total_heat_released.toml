@@ -1,0 +1,317 @@
+id = "eos.amine_total_heat_released"
+name = "Total CO2 heat released in an aqueous amine solution"
+summary = "The integral heat released when CO2 is absorbed into an aqueous amine solution up to a stated loading, by a 50-step midpoint sum of the class's differential heat."
+equation = "total = sum over i = 0..49 of |heat((i+0.5)*dAlpha)|*dAlpha, with dAlpha = loading/50 and heat the class's differential CO2 heat, in kJ per mol amine"
+latex = '''Q = \sum_{i=0}^{49}\left|q\left(\left(i+\tfrac12\right)\Delta\alpha\right)\right|\Delta\alpha,\qquad \Delta\alpha = \frac{\alpha}{50}'''
+assumptions = [
+    "**the integral is the class's midpoint sum, not an analytic integration**: 50 equal intervals of the loading, each evaluated at its midpoint, so the answer is exact for the piecewise-linear differential heat and its kinks are not crossed except at an interval boundary.\n",
+    "**the differential heat is `eos.amine_co2_heat_of_absorption`**, including its strict kinks and the aMDEA blend, so the total carries the same correlations.\n",
+    "**the answer is positive and per mole of amine**, while the differential heat is negative and per mole of CO2; this is the class's `sum |heat| dAlpha`.\n",
+]
+notes = [
+    "**the class has no guards**; loading zero answers zero (every interval is zero-wide). The port requires finite inputs and a positive absolute temperature, and warns on a mass fraction outside `[0, 1]` and a loading outside `[0, 1]` where the class does not.\n",
+    "**the class restores its own loading after the loop** because the sum overwrites it per interval; the port takes the loading as an argument and never mutates it.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/amines/AmineHeatOfAbsorption.calcTotalHeatReleased` is the port source.",
+    "The per-amine differential-heat correlations are those of `eos.amine_co2_heat_of_absorption` (Kim-Svendsen, Carson et al., Arcis et al.).",
+]
+[source]
+standard = "`AmineHeatOfAbsorption.calcTotalHeatReleased`: a 50-step midpoint integral of the class's differential CO2 heat"
+edition = "Fifty equal loading intervals evaluated at their midpoints, summed absolutely and multiplied by the interval width."
+
+[source.neqsim]
+class = "AmineHeatOfAbsorption"
+members = ["AmineHeatOfAbsorption.calcTotalHeatReleased", "AmineHeatOfAbsorption.AmineType"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.amine_type]
+type = "enum"
+values = ["mea", "dea", "mdea", "amdea"]
+description = "The amine: MEA, DEA, MDEA or the activated-MDEA (MDEA + piperazine) blend.\n"
+[inputs.amine_mass_fraction]
+unit = "dimensionless"
+description = "Amine mass fraction of the aqueous solution; the class documents 0-1 and does not guard it.\n"
+[inputs.co2_loading]
+unit = "dimensionless"
+description = "Final CO2 loading in mol CO2 per mol amine; the integral runs from zero to it.\n"
+[inputs.T]
+unit = "K"
+description = "Solution temperature; positive and finite.\n"
+[outputs.total_heat]
+unit = "J/mol"
+description = "Total heat released up to the stated loading, kJ per mol amine in the class and published here as J/mol; positive.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "An absolute temperature; zero and below are not states. The class does not guard it.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 373.15
+min_inclusive = true
+max_inclusive = true
+severity = "warning"
+rationale = "The correlations' engineering window, 0-100 C; the class does not bound it.\n"
+[[valid_range]]
+quantity = "amine_mass_fraction"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "The class documents 0-1 and neither refuses nor clamps; outside it the concentration correction extrapolates.\n"
+[[valid_range]]
+quantity = "co2_loading"
+min = 0.0
+severity = "warning"
+rationale = "A negative loading is not a state; the class computes with it anyway.\n"
+[[valid_range]]
+quantity = "co2_loading"
+max = 1.0
+severity = "warning"
+rationale = "The enum's practical maxima are 0.5 (MEA), 0.5 (DEA), 1.0 (MDEA) and 0.8 (aMDEA); the class does not bound the loading.\n"
+[worked_example]
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.MEA_w_0.30000000000000000_T_313.15_l_0.40000000000000000"
+derivation = "MEA, 30 wt%, 313.15 K, loading 0.4. The differential heat is `-84 + 20*alpha` on this whole span, so its absolute value is linear and the midpoint sum is exact:\n\n  integral = int_0^0.4 (84 - 20*alpha) dAlpha = 84*0.4 - 10*0.16 = 33.6 - 1.6 = 32.0 kJ/mol amine\n\nwhich is the capture's 32.0, published as 32000 J/mol.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+co2_loading = 0.4
+T = 313.15
+[worked_example.expected]
+total_heat = 32000.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AmineHeatOfAbsorption.calcTotalHeatReleased"
+
+[[provenance.constants]]
+name = "INTEGRATION_STEPS"
+value = 50
+source = "NeqSim AmineHeatOfAbsorption.calcTotalHeatReleased's `nSteps`"
+[[provenance.constants]]
+name = "INTEGRATION_MIDPOINT"
+value = 0.5
+source = "NeqSim AmineHeatOfAbsorption.calcTotalHeatReleased's `(i + 0.5)`"
+[[provenance.constants]]
+name = "KILOJOULES_PER_MOLE"
+value = 1000.0
+source = "The kJ/mol to J/mol boundary conversion"
+[[provenance.constants]]
+name = "MEA_LOW_KINK"
+value = 0.4
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's `alpha < 0.4`"
+[[provenance.constants]]
+name = "MEA_LOW_BASE"
+value = -84.0
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's low-loading intercept"
+[[provenance.constants]]
+name = "MEA_LOW_SLOPE"
+value = 20.0
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's low-loading slope"
+[[provenance.constants]]
+name = "MEA_HIGH_BASE"
+value = -76.0
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's high-loading intercept"
+[[provenance.constants]]
+name = "MEA_HIGH_SLOPE"
+value = 42.0
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's high-loading slope"
+[[provenance.constants]]
+name = "MEA_HIGH_SHIFT"
+value = 0.4
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's `(alpha - 0.4)`"
+[[provenance.constants]]
+name = "MEA_TEMPERATURE_REFERENCE"
+value = 313.15
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's `(T - 313.15)`"
+[[provenance.constants]]
+name = "MEA_TEMPERATURE_SLOPE"
+value = 0.06
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's `0.06 *`"
+[[provenance.constants]]
+name = "MEA_CONCENTRATION_REFERENCE"
+value = 0.3
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's `(c - 0.30)`"
+[[provenance.constants]]
+name = "MEA_CONCENTRATION_SLOPE"
+value = 0.3
+source = "NeqSim AmineHeatOfAbsorption.calcMEAHeatOfAbsorption's `1.0 + 0.3 *`"
+[[provenance.constants]]
+name = "DEA_LOW_KINK"
+value = 0.35
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's `alpha < 0.35`"
+[[provenance.constants]]
+name = "DEA_LOW_BASE"
+value = -72.0
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's low-loading intercept"
+[[provenance.constants]]
+name = "DEA_LOW_SLOPE"
+value = 15.0
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's low-loading slope"
+[[provenance.constants]]
+name = "DEA_HIGH_BASE"
+value = -66.8
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's high-loading intercept"
+[[provenance.constants]]
+name = "DEA_HIGH_SLOPE"
+value = 35.0
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's high-loading slope"
+[[provenance.constants]]
+name = "DEA_HIGH_SHIFT"
+value = 0.35
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's `(alpha - 0.35)`"
+[[provenance.constants]]
+name = "DEA_TEMPERATURE_REFERENCE"
+value = 298.15
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's `(T - 298.15)`"
+[[provenance.constants]]
+name = "DEA_TEMPERATURE_SLOPE"
+value = 0.05
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's `0.05 *`"
+[[provenance.constants]]
+name = "DEA_CONCENTRATION_REFERENCE"
+value = 0.3
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's `(c - 0.30)`"
+[[provenance.constants]]
+name = "DEA_CONCENTRATION_SLOPE"
+value = 0.25
+source = "NeqSim AmineHeatOfAbsorption.calcDEAHeatOfAbsorption's `1.0 + 0.25 *`"
+[[provenance.constants]]
+name = "MDEA_BASE"
+value = -55.0
+source = "NeqSim AmineHeatOfAbsorption.calcMDEAHeatOfAbsorption's intercept"
+[[provenance.constants]]
+name = "MDEA_LOADING_SLOPE"
+value = 20.0
+source = "NeqSim AmineHeatOfAbsorption.calcMDEAHeatOfAbsorption's `20.0 * alpha`"
+[[provenance.constants]]
+name = "MDEA_TEMPERATURE_REFERENCE"
+value = 298.15
+source = "NeqSim AmineHeatOfAbsorption.calcMDEAHeatOfAbsorption's `(T - 298.15)`"
+[[provenance.constants]]
+name = "MDEA_TEMPERATURE_SLOPE"
+value = 0.04
+source = "NeqSim AmineHeatOfAbsorption.calcMDEAHeatOfAbsorption's `0.04 *`"
+[[provenance.constants]]
+name = "MDEA_CONCENTRATION_REFERENCE"
+value = 0.5
+source = "NeqSim AmineHeatOfAbsorption.calcMDEAHeatOfAbsorption's `(c - 0.50)`"
+[[provenance.constants]]
+name = "MDEA_CONCENTRATION_SLOPE"
+value = 0.2
+source = "NeqSim AmineHeatOfAbsorption.calcMDEAHeatOfAbsorption's `1.0 + 0.2 *`"
+[[provenance.constants]]
+name = "AMDEA_PIPERAZINE_FRACTION"
+value = 0.1
+source = "NeqSim AmineHeatOfAbsorption.calcAMDEAHeatOfAbsorption's `pzFraction`"
+[[provenance.constants]]
+name = "PIPERAZINE_BASE"
+value = -70.0
+source = "NeqSim AmineHeatOfAbsorption.calcAMDEAHeatOfAbsorption's `heatPZ` intercept"
+[[provenance.constants]]
+name = "PIPERAZINE_LOADING_SLOPE"
+value = 15.0
+source = "NeqSim AmineHeatOfAbsorption.calcAMDEAHeatOfAbsorption's `15.0 * co2Loading`"
+[[provenance.constants]]
+name = "PIPERAZINE_TEMPERATURE_REFERENCE"
+value = 298.15
+source = "NeqSim AmineHeatOfAbsorption.calcAMDEAHeatOfAbsorption's `(temperature - 298.15)`"
+[[provenance.constants]]
+name = "PIPERAZINE_TEMPERATURE_SLOPE"
+value = 0.05
+source = "NeqSim AmineHeatOfAbsorption.calcAMDEAHeatOfAbsorption's `0.05 *`"
+
+[implementations]
+python = "azoth.eos.amine_total_heat_released"
+rust = "azoth_eos::amine_total_heat_released"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "mea_at_ten_percent_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.MEA_w_0.30000000000000000_T_313.15_l_0.10000000000000000: the integral is exact on the linear low-loading line."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+co2_loading = 0.1
+T = 313.15
+[tests.expected]
+total_heat = 8300.0
+[[tests]]
+id = "mea_through_the_kink"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.MEA_w_0.50000000000000000_T_313.15_l_0.80000000000000000: beyond the 0.4 kink and at 50 wt%."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.5
+co2_loading = 0.8
+T = 313.15
+[tests.expected]
+total_heat = 62582.4
+[[tests]]
+id = "mdea_at_forty_percent_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.MDEA_w_0.30000000000000000_T_313.15_l_0.40000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.3
+co2_loading = 0.4
+T = 313.15
+[tests.expected]
+total_heat = 19343.999999999996
+[[tests]]
+id = "mdea_at_half_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.MDEA_w_0.50000000000000000_T_313.15_l_0.50000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.5
+T = 313.15
+[tests.expected]
+total_heat = 24700.0
+[[tests]]
+id = "amdea_at_eighty_percent_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.AMDEA_w_0.50000000000000000_T_313.15_l_0.80000000000000000: the blend through the integral."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "amdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.8
+T = 313.15
+[tests.expected]
+total_heat = 38468.0
+[[tests]]
+id = "zero_loading_answers_zero"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, total_heat.MEA_w_0.30000000000000000_T_313.15_l_0.0000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+co2_loading = 0.0
+T = 313.15
+[tests.expected]
+total_heat = 0.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -1940,6 +1940,86 @@ impl From<&azoth_eos::results::AcidSolubilityInCo2PpmResult> for PyAcidSolubilit
         }
     }
 }
+/// Result of `eos.amine_co2_heat_of_absorption`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineCo2HeatOfAbsorptionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineCo2HeatOfAbsorptionResult {
+    /// Differential heat of CO2 absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.
+    #[pyo3(get)]
+    pub heat: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineCo2HeatOfAbsorptionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineCo2HeatOfAbsorptionResult(heat={:?}, {} warning(s))",
+            self.heat,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineCo2HeatOfAbsorptionResult>
+    for PyAmineCo2HeatOfAbsorptionResult
+{
+    fn from(r: &azoth_eos::results::AmineCo2HeatOfAbsorptionResult) -> Self {
+        Self {
+            heat: PyQty {
+                magnitude_si: r.heat.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.amine_co2_partial_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineCo2PartialPressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineCo2PartialPressureResult {
+    /// Equilibrium CO2 partial pressure over the loaded solution.
+    #[pyo3(get)]
+    pub partial_pressure: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineCo2PartialPressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineCo2PartialPressureResult(partial_pressure={:?}, {} warning(s))",
+            self.partial_pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineCo2PartialPressureResult> for PyAmineCo2PartialPressureResult {
+    fn from(r: &azoth_eos::results::AmineCo2PartialPressureResult) -> Self {
+        Self {
+            partial_pressure: PyQty {
+                magnitude_si: r.partial_pressure.value,
+                unit: "bar".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.amine_diffusivity`, transported.
 #[pyclass(
     frozen,
@@ -1999,6 +2079,125 @@ impl From<&azoth_eos::results::AmineDiffusivityResult> for PyAmineDiffusivityRes
                         .collect()
                 })
                 .collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.amine_h2s_heat_of_absorption`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineH2sHeatOfAbsorptionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineH2sHeatOfAbsorptionResult {
+    /// Heat of H2S absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.
+    #[pyo3(get)]
+    pub heat: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineH2sHeatOfAbsorptionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineH2sHeatOfAbsorptionResult(heat={:?}, {} warning(s))",
+            self.heat,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineH2sHeatOfAbsorptionResult>
+    for PyAmineH2sHeatOfAbsorptionResult
+{
+    fn from(r: &azoth_eos::results::AmineH2sHeatOfAbsorptionResult) -> Self {
+        Self {
+            heat: PyQty {
+                magnitude_si: r.heat.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.amine_molarity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineMolarityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineMolarityResult {
+    /// Amine molarity, the class's mol/L times 1000.
+    #[pyo3(get)]
+    pub molarity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineMolarityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineMolarityResult(molarity={:?}, {} warning(s))",
+            self.molarity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineMolarityResult> for PyAmineMolarityResult {
+    fn from(r: &azoth_eos::results::AmineMolarityResult) -> Self {
+        Self {
+            molarity: PyQty {
+                magnitude_si: r.molarity.value,
+                unit: "mol/m**3".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.amine_total_heat_released`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineTotalHeatReleasedResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineTotalHeatReleasedResult {
+    /// Total heat released up to the stated loading, kJ per mol amine in the class and published here as J/mol; positive.
+    #[pyo3(get)]
+    pub total_heat: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineTotalHeatReleasedResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineTotalHeatReleasedResult(total_heat={:?}, {} warning(s))",
+            self.total_heat,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineTotalHeatReleasedResult> for PyAmineTotalHeatReleasedResult {
+    fn from(r: &azoth_eos::results::AmineTotalHeatReleasedResult) -> Self {
+        Self {
+            total_heat: PyQty {
+                magnitude_si: r.total_heat.value,
+                unit: "J/mol".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }

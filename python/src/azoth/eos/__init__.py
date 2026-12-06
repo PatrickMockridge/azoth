@@ -71,7 +71,12 @@ from azoth import keycard
 from azoth._dispatch import resolve
 from azoth.core.result import (
     AcidSolubilityInCo2PpmResult,
+    AmineCo2HeatOfAbsorptionResult,
+    AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
+    AmineH2sHeatOfAbsorptionResult,
+    AmineMolarityResult,
+    AmineTotalHeatReleasedResult,
     AmineViscosityResult,
     AmmoniaPhaseResult,
     AntoineVaporPressureResult,
@@ -412,7 +417,12 @@ __all__ = [
     "IdealGasModel",
     "Mixture",
     "acid_solubility_in_co2_ppm",
+    "amine_co2_heat_of_absorption",
+    "amine_co2_partial_pressure",
     "amine_diffusivity",
+    "amine_h2s_heat_of_absorption",
+    "amine_molarity",
+    "amine_total_heat_released",
     "amine_viscosity",
     "ammonia_phase",
     "antoine_vapor_pressure",
@@ -694,6 +704,11 @@ _BWRS_PHASE = "eos.bwrs_phase"
 _AMMONIA_PHASE = "eos.ammonia_phase"
 _AMINE_VISCOSITY = "eos.amine_viscosity"
 _AMINE_DIFFUSIVITY = "eos.amine_diffusivity"
+_AMINE_MOLARITY = "eos.amine_molarity"
+_AMINE_CO2_PARTIAL_PRESSURE = "eos.amine_co2_partial_pressure"
+_AMINE_CO2_HEAT_OF_ABSORPTION = "eos.amine_co2_heat_of_absorption"
+_AMINE_H2S_HEAT_OF_ABSORPTION = "eos.amine_h2s_heat_of_absorption"
+_AMINE_TOTAL_HEAT_RELEASED = "eos.amine_total_heat_released"
 _CORRESPONDING_STATES_DIFFUSIVITY = "eos.corresponding_states_diffusivity"
 _HIGH_PRESSURE_DIFFUSIVITY = "eos.high_pressure_diffusivity"
 _WILKE_LEE_DIFFUSIVITY = "eos.wilke_lee_diffusivity"
@@ -5290,6 +5305,95 @@ def amine_diffusivity(
         mdea_index=mdea_index,
         mdea_ion_index=mdea_ion_index,
         co2_index=co2_index,
+    )
+
+
+def amine_molarity(amine_mass_fraction: float, amine_molar_mass: Q) -> AmineMolarityResult:
+    """The amine molarity of an aqueous solution, by the class's density estimate.
+
+    Raises:
+        OutOfRangeError: on a non-positive molar mass.
+        InvalidInputError: on a non-finite fraction or molar mass.
+
+    See :func:`azoth.eos.reference.amine_molarity`.
+    """
+    return resolve(_AMINE_MOLARITY)(  # type: ignore[no-any-return]
+        amine_mass_fraction=amine_mass_fraction,
+        amine_molar_mass=amine_molar_mass,
+    )
+
+
+def amine_co2_partial_pressure(
+    amine_type: str, T: Q, molarity: Q, co2_loading: float
+) -> AmineCo2PartialPressureResult:
+    """The equilibrium CO2 partial pressure over a loaded amine solution.
+
+    Raises:
+        InvalidInputError: on an unknown amine, a non-finite input, or a speciation that
+            leaves the finite range.
+        OutOfRangeError: on a non-positive temperature or molarity, or a negative
+            loading.
+
+    See :func:`azoth.eos.reference.amine_co2_partial_pressure`.
+    """
+    return resolve(_AMINE_CO2_PARTIAL_PRESSURE)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        T=T,
+        molarity=molarity,
+        co2_loading=co2_loading,
+    )
+
+
+def amine_co2_heat_of_absorption(
+    amine_type: str, amine_mass_fraction: float, co2_loading: float, T: Q
+) -> AmineCo2HeatOfAbsorptionResult:
+    """The differential heat released per mole of CO2 absorbed, at the stated state.
+
+    Raises:
+        InvalidInputError: on an unknown amine, a non-finite input, or a non-finite heat.
+        OutOfRangeError: on a non-positive absolute temperature.
+
+    See :func:`azoth.eos.reference.amine_co2_heat_of_absorption`.
+    """
+    return resolve(_AMINE_CO2_HEAT_OF_ABSORPTION)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        amine_mass_fraction=amine_mass_fraction,
+        co2_loading=co2_loading,
+        T=T,
+    )
+
+
+def amine_h2s_heat_of_absorption(T: Q) -> AmineH2sHeatOfAbsorptionResult:
+    """The heat released per mole of H2S absorbed, at the stated temperature.
+
+    Raises:
+        InvalidInputError: on a non-finite temperature or a non-finite heat.
+        OutOfRangeError: on a non-positive absolute temperature.
+
+    See :func:`azoth.eos.reference.amine_h2s_heat_of_absorption`.
+    """
+    return resolve(_AMINE_H2S_HEAT_OF_ABSORPTION)(  # type: ignore[no-any-return]
+        T=T,
+    )
+
+
+def amine_total_heat_released(
+    amine_type: str, amine_mass_fraction: float, co2_loading: float, T: Q
+) -> AmineTotalHeatReleasedResult:
+    """The total heat released up to the stated loading, positive, per mole of amine.
+
+    Raises:
+        InvalidInputError: on an unknown amine, a non-finite input, or a non-finite
+            total.
+        OutOfRangeError: on a non-positive absolute temperature.
+
+    See :func:`azoth.eos.reference.amine_total_heat_released`.
+    """
+    return resolve(_AMINE_TOTAL_HEAT_RELEASED)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        amine_mass_fraction=amine_mass_fraction,
+        co2_loading=co2_loading,
+        T=T,
     )
 
 

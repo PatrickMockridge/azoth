@@ -43,7 +43,13 @@ pub fn algorithm_of(spec: &ModelSpec) -> Result<&'static ModelAlgorithm> {
 }
 
 pub mod alpha_term;
+mod amine_absorption;
+pub mod amine_co2_heat_of_absorption;
+pub mod amine_co2_partial_pressure;
 pub mod amine_diffusivity;
+pub mod amine_h2s_heat_of_absorption;
+pub mod amine_molarity;
+pub mod amine_total_heat_released;
 pub mod amine_viscosity;
 pub mod ammonia;
 pub mod ammonia_phase;
@@ -424,7 +430,12 @@ pub mod won_wax_fugacity;
 
 pub use acid_solubility_in_co2_ppm::acid_solubility_in_co2_ppm;
 pub use alpha_term::Alpha;
+pub use amine_co2_heat_of_absorption::amine_co2_heat_of_absorption;
+pub use amine_co2_partial_pressure::amine_co2_partial_pressure;
 pub use amine_diffusivity::amine_diffusivity;
+pub use amine_h2s_heat_of_absorption::amine_h2s_heat_of_absorption;
+pub use amine_molarity::amine_molarity;
+pub use amine_total_heat_released::amine_total_heat_released;
 pub use amine_viscosity::amine_viscosity;
 pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
@@ -625,7 +636,9 @@ pub use refractive_index_from_density::refractive_index_from_density;
 pub use refractive_index_onset_from_sara::refractive_index_onset_from_sara;
 pub use refractive_index_stability::refractive_index_stability;
 pub use results::{
-    AcidSolubilityInCo2PpmResult, AmineDiffusivityResult, AmineViscosityResult, AmmoniaPhaseResult,
+    AcidSolubilityInCo2PpmResult, AmineCo2HeatOfAbsorptionResult, AmineCo2PartialPressureResult,
+    AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult,
+    AmineTotalHeatReleasedResult, AmineViscosityResult, AmmoniaPhaseResult,
     AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneSolidCalibrationResult,
     AsphalteneSolidModelResult, AsphalteneSolidOnsetResult, BeggsBrillSegmentResult,
     BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult, BrineMassFractionResult,

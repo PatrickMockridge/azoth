@@ -1,0 +1,119 @@
+id = "eos.amine_h2s_heat_of_absorption"
+name = "Heat of H2S absorption in an aqueous amine solution"
+summary = "The heat released per mole of H2S absorbed into an aqueous amine solution at a stated temperature, by the class's base heat with its Kirchhoff temperature correction."
+equation = "heat = -29.0 + (-40.0)*(T - 298.15)/1000 kJ/mol H2S"
+latex = '''q = -29.0 + \frac{-40.0\,\left(T - 298.15\right)}{1000}\ \mathrm{kJ/mol\ H_2S}'''
+assumptions = [
+    "**the H2S reaction heat is the same for every amine**: the class treats it as the ionisation of H2S, `H2S + amine -> amineH+ + HS-`, with a -29 kJ/mol base heat at 298.15 K from Kohl and Nielsen.\n",
+    "**the temperature correction is the Kirchhoff approximation with a constant heat-capacity change** of -40 J/(mol*K); there is no concentration or loading dependence in the class.\n",
+    "**the answer is per mole of H2S**, not per mole of amine and not a total; the total CO2 heat is `eos.amine_total_heat_released`.\n",
+]
+notes = [
+    "**the class has no guards**: it computes for any temperature. The port requires a finite, positive absolute temperature and publishes the class's kJ/mol as J/mol with the exothermic sign preserved.\n",
+]
+references = [
+    "Kohl, A. L.; Nielsen, R. B. (1997). Gas Purification, 5th ed. Gulf Professional Publishing: the base heat of H2S absorption.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/amines/AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S` is the port source.",
+]
+[source]
+standard = "`AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S`: the Kohl-Nielsen base heat with a Kirchhoff temperature correction"
+edition = "One temperature-independent reaction heat for every amine, -29 kJ/mol at 298.15 K and -40 J/(mol*K) of heat-capacity change."
+
+[source.neqsim]
+class = "AmineHeatOfAbsorption"
+members = ["AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.T]
+unit = "K"
+description = "Solution temperature; positive and finite.\n"
+[outputs.heat]
+unit = "J/mol"
+description = "Heat of H2S absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "An absolute temperature; zero and below are not states. The class does not guard it.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 373.15
+min_inclusive = true
+max_inclusive = true
+severity = "warning"
+rationale = "The correlation's engineering window, 0-100 C; the class does not bound it.\n"
+[worked_example]
+source = "validation/neqsim/captures/amine_probe.tsv, h2s_heat.T_313.15000000000000"
+derivation = "T = 313.15 K:\n\n  heat = -29.0 + (-40.0)*(313.15 - 298.15)/1000\n       = -29.0 + (-40.0)*15.0/1000 = -29.0 - 0.6 = -29.6 kJ/mol = -29600 J/mol\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 313.15
+[worked_example.expected]
+heat = -29600.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S"
+
+[[provenance.constants]]
+name = "H2S_BASE_HEAT"
+value = -29.0
+source = "NeqSim AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S's `baseHeat`, Kohl-Nielsen (1997)"
+[[provenance.constants]]
+name = "H2S_HEAT_CAPACITY_CHANGE"
+value = -40.0
+source = "NeqSim AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S's `deltaCp`"
+[[provenance.constants]]
+name = "H2S_REFERENCE_TEMPERATURE"
+value = 298.15
+source = "NeqSim AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S's `(T - 298.15)`"
+[[provenance.constants]]
+name = "KILOJOULES_PER_MOLE"
+value = 1000.0
+source = "The kJ/mol to J/mol boundary conversion"
+
+[implementations]
+python = "azoth.eos.amine_h2s_heat_of_absorption"
+rust = "azoth_eos::amine_h2s_heat_of_absorption"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "at_reference_temperature"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, h2s_heat.T_298.15000000000000: the base heat with no correction."
+tolerance = 1e-12
+[tests.inputs]
+T = 298.15
+[tests.expected]
+heat = -29000.0
+[[tests]]
+id = "at_zero_celsius"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, h2s_heat.T_273.15000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 273.15
+[tests.expected]
+heat = -28000.0
+[[tests]]
+id = "at_one_hundred_celsius"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, h2s_heat.T_373.15000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 373.15
+[tests.expected]
+heat = -32000.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

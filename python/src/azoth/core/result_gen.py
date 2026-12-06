@@ -915,6 +915,32 @@ class AcidSolubilityInCo2PpmResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AmineCo2HeatOfAbsorptionResult(_HasWarnings):
+    """Result of ``eos.amine_co2_heat_of_absorption``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_co2_heat_of_absorption"
+
+    #: Differential heat of CO2 absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.
+    heat: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineCo2PartialPressureResult(_HasWarnings):
+    """Result of ``eos.amine_co2_partial_pressure``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_co2_partial_pressure"
+
+    #: Equilibrium CO2 partial pressure over the loaded solution.
+    partial_pressure: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmineDiffusivityResult(_HasWarnings):
     """Result of ``eos.amine_diffusivity``."""
 
@@ -928,6 +954,45 @@ class AmineDiffusivityResult(_HasWarnings):
 
     #: the matrix the class builds: MDEA on an MDEA row, CO2 on every other.
     d_binary: tuple[tuple[Q, ...], ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineH2sHeatOfAbsorptionResult(_HasWarnings):
+    """Result of ``eos.amine_h2s_heat_of_absorption``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_h2s_heat_of_absorption"
+
+    #: Heat of H2S absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.
+    heat: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineMolarityResult(_HasWarnings):
+    """Result of ``eos.amine_molarity``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_molarity"
+
+    #: Amine molarity, the class's mol/L times 1000.
+    molarity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineTotalHeatReleasedResult(_HasWarnings):
+    """Result of ``eos.amine_total_heat_released``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_total_heat_released"
+
+    #: Total heat released up to the stated loading, kJ per mol amine in the class and published here as J/mol; positive.
+    total_heat: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

@@ -636,8 +636,13 @@ Port on demand, as a caller needs them:
 - **Sulfur.** Carried by five ids over `SulfurThermodynamics`:
   `eos.sulfur_allotrope_distribution`, `eos.sulfur_vapor_pressure`, `eos.sulfur_dew_point`,
   `eos.sulfur_s8_heat_capacity` and `eos.sulfur_species_data`.
-- **Amines.** `thermo/util/amines/` (`AmineSystem`, `AmineKentEisenberg`), and the
-  amine viscosity and diffusivity methods.
+- **Amines.** Carried by five ids: `AmineKentEisenberg` as `eos.amine_molarity` and
+  `eos.amine_co2_partial_pressure`, and `AmineHeatOfAbsorption` as
+  `eos.amine_co2_heat_of_absorption`, `eos.amine_h2s_heat_of_absorption` and
+  `eos.amine_total_heat_released`. `AmineSystem` is the system builder and
+  electrolyte-CPA flash whose equilibrium and heat accessors delegate to those two
+  classes; the amine viscosity and diffusivity methods are already
+  `eos.amine_viscosity` and `eos.amine_diffusivity`.
 - **Reactive and equilibrium, the rest.** `thermodynamicoperations/chemicalequilibrium/ChemicalEquilibrium`
   - **a name collision**: two classes are called `ChemicalEquilibrium`, and this one is a 100-line
   operation that loops `solveChemEq` over a system's phases until the composition stops moving,

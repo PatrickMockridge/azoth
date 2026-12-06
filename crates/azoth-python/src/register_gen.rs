@@ -47,7 +47,12 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyWaxCharacteriseResult>()?;
     m.add_class::<crate::transport_gen::PyWhitsonGammaSplitResult>()?;
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineCo2HeatOfAbsorptionResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineCo2PartialPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineH2sHeatOfAbsorptionResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineMolarityResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineTotalHeatReleasedResult>()?;
     m.add_class::<crate::transport_gen::PyAmineViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyAmmoniaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyAntoineVaporPressureResult>()?;
@@ -775,7 +780,24 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::acid_solubility_in_co2_ppm,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_co2_heat_of_absorption,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_co2_partial_pressure,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_diffusivity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_h2s_heat_of_absorption,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_molarity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_total_heat_released,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ammonia_phase, m)?)?;
     m.add_function(wrap_pyfunction!(

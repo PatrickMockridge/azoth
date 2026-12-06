@@ -25,7 +25,7 @@
 
 use azoth_core::Warning;
 use azoth_core::units::{
-    bars, cubic_meters, cubic_meters_per_mole, cubic_meters_per_second, joules_per_mole,
+    cubic_meters, cubic_meters_per_mole, cubic_meters_per_second, joules_per_mole,
     joules_per_mole_kelvin, kelvin_intervals, kelvins, kilograms_per_cubic_meter,
     kilograms_per_mole, kilograms_per_second, kilograms_per_square_meter_second, meters,
     meters_per_second, moles_per_cubic_meter, newtons_per_meter, pascal_seconds, pascals, seconds,
@@ -2632,7 +2632,7 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
                     py,
                     eos::hydride_desorption_gibbs_energy(
                         kelvins(t[i]),
-                        bars(fugacity[i]),
+                        pascals(fugacity[i]),
                         joules_per_mole(enthalpy[i]),
                         joules_per_mole_kelvin(entropy[i]),
                     ),
@@ -2676,7 +2676,7 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
                 let r = element(
                     py,
                     eos::hydride_equilibrium_temperature(
-                        bars(fugacity[i]),
+                        pascals(fugacity[i]),
                         joules_per_mole(enthalpy[i]),
                         joules_per_mole_kelvin(entropy[i]),
                     ),
@@ -2796,6 +2796,37 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
                 factor.push(r.factor);
             }
             push_values(&mut columns, "factor", "dimensionless", factor);
+        }
+
+        "eos.amine_molarity" => {
+            let (mass_fraction, molar_mass) = (
+                take(&inputs, "amine_mass_fraction")?,
+                take(&inputs, "amine_molar_mass")?,
+            );
+            let mut molarity = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::amine_molarity(mass_fraction[i], kilograms_per_mole(molar_mass[i])),
+                    &mut warnings,
+                )?;
+                molarity.push(r.molarity.value);
+            }
+            push_values(&mut columns, "molarity", "mol/m**3", molarity);
+        }
+
+        "eos.amine_h2s_heat_of_absorption" => {
+            let t = take(&inputs, "T")?;
+            let mut heat = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::amine_h2s_heat_of_absorption(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat.push(r.heat.value);
+            }
+            push_values(&mut columns, "heat", "J/mol", heat);
         }
 
         other => {

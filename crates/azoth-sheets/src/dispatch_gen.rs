@@ -34,156 +34,161 @@ use crate::workspace::CalcOutcome;
 pub fn run(id: &str, inputs: &Value) -> Outcome {
     match id {
         "characterization.tbp_cut_properties" => calc_0(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.antoine_vapor_pressure" => calc_1(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.beggs_brill_segment" => calc_2(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.brine_mass_fraction" => calc_3(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.brine_salinity_correction" => calc_4(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.bukacek_water_dew_point" => calc_5(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.bukacek_water_in_gas" => calc_6(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.chapman_enskog_diffusivity" => calc_7(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.chueh_prausnitz_bip" => calc_8(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.chung_conductivity" => calc_9(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.chung_viscosity" => calc_10(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_conductivity" => calc_11(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_nitric_acid_kij" => calc_12(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_nitric_acid_kij_from_density" => calc_13(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_srk_density" => calc_14(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_sulfuric_acid_kij" => calc_15(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_viscosity" => calc_16(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.co2_water_diffusivity" => calc_17(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.cooling_water_transport" => calc_18(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.corresponding_states_diffusivity" => calc_19(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.costald_molar_volume" => calc_20(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.cpa_water_caloric_alpha" => calc_21(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.cubic_component_constants" => calc_22(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.de_waard_milliams_corrosion" => calc_23(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.electrolyte_scale_calculator" => calc_24(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.emulsion_viscosity" => calc_25(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.erosion_prediction" => calc_26(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.firozabadi_ramley_interface_tension" => calc_27(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.fuller_schettler_giddings_diffusivity" => calc_28(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.gerg_water_alpha" => calc_29(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hayduk_minhas_diffusivity" => calc_30(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.heat_of_vaporization" => calc_31(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.humid_air_dew_point" => calc_32(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.humid_air_enthalpy" => calc_33(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.humid_air_humidity_ratio" => calc_34(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.humid_air_relative_humidity" => calc_35(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.humid_air_saturated_heat_capacity" => calc_36(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.humid_air_saturation_pressure" => calc_37(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hydride_desorption_gibbs_energy" => calc_38(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hydride_equilibrium_fugacity" => calc_39(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hydride_equilibrium_temperature" => calc_40(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hydride_gravimetric_capacity" => calc_41(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hydride_volumetric_capacity" => calc_42(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.hydrogen_conductivity" => calc_43(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.iapws_henry_law" => calc_44(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.iapws_saturation_pressure" => calc_45(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.ideal_gas_cp" => calc_46(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.katz_firoozabadi_bip" => calc_47(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.kta_mod_viscosity" => calc_48(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.kta_viscosity" => calc_49(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.letsou_stiel_viscosity" => calc_50(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.liquid_heat_capacity" => calc_51(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.liquid_viscosity_pure" => calc_52(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.matcop5_prumr_alpha" => calc_53(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.matcop_alpha" => calc_54(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.matcop_pr_alpha" => calc_55(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.matcop_prumr_alpha" => calc_56(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.matcop_prumr_new_alpha" => calc_57(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.mercury_hydrocarbon_bip" => calc_58(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.methane_viscosity" => calc_59(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.mollerup_alpha" => calc_60(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.muzny_mod_viscosity" => calc_61(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.muzny_viscosity" => calc_62(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.nitric_sulfuric_acid_vapor_pressure" => calc_63(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parachor_surface_tension" => calc_64(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_conductivity_factor" => calc_65(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_conversion_heat" => calc_66(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_cp_correction" => calc_67(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_equilibration_time" => calc_68(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_equilibrium_fraction" => calc_69(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_equilibrium_rotational_cp" => calc_70(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_frozen_rotational_cp" => calc_71(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.parahydrogen_normal_conversion_heat" => calc_72(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pitzer_scale_activity" => calc_73(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr78_kappa" => calc_74(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_alpha_ab" => calc_75(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_danesh_alpha" => calc_76(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_delft1998_alpha" => calc_77(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_departure" => calc_78(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_gassem2001_alpha" => calc_79(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_kappa" => calc_80(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_lee_kesler_alpha" => calc_81(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_mass_density" => calc_82(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_molar_volume" => calc_83(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_peneloux_shift" => calc_84(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.pr_z_factor" => calc_85(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.rachford_rice_binary" => calc_86(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.rackett_molar_volume" => calc_87(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.rk_alpha_ab" => calc_88(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.rk_departure" => calc_89(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.scale_inhibitor_performance" => calc_90(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.scale_kinetics" => calc_91(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.scale_mass" => calc_92(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.scale_prediction" => calc_93(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.scale_saturation_ratio" => calc_94(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.schwartzentruber_alpha" => calc_95(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.seawater_properties" => calc_96(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.siddiqi_lucas_diffusivity" => calc_97(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.solid_fugacity" => calc_98(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.soreide_whitson_2026_aqueous_kij" => calc_99(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.soreide_whitson_2026_non_aqueous_kij" => calc_100(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.soreide_whitson_alpha" => calc_101(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.srk_alpha_ab" => calc_102(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.srk_departure" => calc_103(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.srk_kappa" => calc_104(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.srk_peneloux_shift" => calc_105(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.srk_surface_tension_influence" => calc_106(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.srk_z_factor" => calc_107(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.sulfur_allotrope_distribution" => calc_108(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.sulfur_dew_point" => calc_109(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.sulfur_s8_heat_capacity" => calc_110(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.sulfur_species_data" => calc_111(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.sulfur_vapor_pressure" => calc_112(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.tbp_fraction_properties" => calc_113(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.twu_kappa" => calc_114(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.twucoon_alpha" => calc_115(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.twucoon_param_alpha" => calc_116(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.twucoon_statoil_alpha" => calc_117(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.tyn_calus_diffusivity" => calc_118(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.umrpr_alpha" => calc_119(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.vdw1f_mix_binary" => calc_120(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.water_conductivity" => calc_121(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.wax_solid_fugacity" => calc_122(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.wilke_chang_diffusivity" => calc_123(inputs).unwrap_or_else(|outcome| outcome),
-        "eos.wilke_lee_diffusivity" => calc_124(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.choked_flow_area" => calc_125(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.control_valve_cv" => calc_126(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.amine_co2_heat_of_absorption" => calc_1(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.amine_co2_partial_pressure" => calc_2(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.amine_h2s_heat_of_absorption" => calc_3(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.amine_molarity" => calc_4(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.amine_total_heat_released" => calc_5(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.antoine_vapor_pressure" => calc_6(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.beggs_brill_segment" => calc_7(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.brine_mass_fraction" => calc_8(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.brine_salinity_correction" => calc_9(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.bukacek_water_dew_point" => calc_10(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.bukacek_water_in_gas" => calc_11(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.chapman_enskog_diffusivity" => calc_12(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.chueh_prausnitz_bip" => calc_13(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.chung_conductivity" => calc_14(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.chung_viscosity" => calc_15(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_conductivity" => calc_16(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_nitric_acid_kij" => calc_17(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_nitric_acid_kij_from_density" => calc_18(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_srk_density" => calc_19(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_sulfuric_acid_kij" => calc_20(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_viscosity" => calc_21(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.co2_water_diffusivity" => calc_22(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.cooling_water_transport" => calc_23(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.corresponding_states_diffusivity" => calc_24(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.costald_molar_volume" => calc_25(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.cpa_water_caloric_alpha" => calc_26(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.cubic_component_constants" => calc_27(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.de_waard_milliams_corrosion" => calc_28(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.electrolyte_scale_calculator" => calc_29(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.emulsion_viscosity" => calc_30(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.erosion_prediction" => calc_31(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.firozabadi_ramley_interface_tension" => calc_32(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.fuller_schettler_giddings_diffusivity" => calc_33(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.gerg_water_alpha" => calc_34(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hayduk_minhas_diffusivity" => calc_35(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.heat_of_vaporization" => calc_36(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.humid_air_dew_point" => calc_37(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.humid_air_enthalpy" => calc_38(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.humid_air_humidity_ratio" => calc_39(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.humid_air_relative_humidity" => calc_40(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.humid_air_saturated_heat_capacity" => calc_41(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.humid_air_saturation_pressure" => calc_42(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hydride_desorption_gibbs_energy" => calc_43(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hydride_equilibrium_fugacity" => calc_44(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hydride_equilibrium_temperature" => calc_45(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hydride_gravimetric_capacity" => calc_46(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hydride_volumetric_capacity" => calc_47(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.hydrogen_conductivity" => calc_48(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.iapws_henry_law" => calc_49(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.iapws_saturation_pressure" => calc_50(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.ideal_gas_cp" => calc_51(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.katz_firoozabadi_bip" => calc_52(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.kta_mod_viscosity" => calc_53(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.kta_viscosity" => calc_54(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.letsou_stiel_viscosity" => calc_55(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.liquid_heat_capacity" => calc_56(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.liquid_viscosity_pure" => calc_57(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.matcop5_prumr_alpha" => calc_58(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.matcop_alpha" => calc_59(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.matcop_pr_alpha" => calc_60(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.matcop_prumr_alpha" => calc_61(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.matcop_prumr_new_alpha" => calc_62(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.mercury_hydrocarbon_bip" => calc_63(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.methane_viscosity" => calc_64(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.mollerup_alpha" => calc_65(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.muzny_mod_viscosity" => calc_66(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.muzny_viscosity" => calc_67(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.nitric_sulfuric_acid_vapor_pressure" => calc_68(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parachor_surface_tension" => calc_69(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_conductivity_factor" => calc_70(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_conversion_heat" => calc_71(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_cp_correction" => calc_72(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_equilibration_time" => calc_73(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_equilibrium_fraction" => calc_74(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_equilibrium_rotational_cp" => calc_75(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_frozen_rotational_cp" => calc_76(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.parahydrogen_normal_conversion_heat" => calc_77(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pitzer_scale_activity" => calc_78(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr78_kappa" => calc_79(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_alpha_ab" => calc_80(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_danesh_alpha" => calc_81(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_delft1998_alpha" => calc_82(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_departure" => calc_83(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_gassem2001_alpha" => calc_84(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_kappa" => calc_85(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_lee_kesler_alpha" => calc_86(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_mass_density" => calc_87(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_molar_volume" => calc_88(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_peneloux_shift" => calc_89(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.pr_z_factor" => calc_90(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.rachford_rice_binary" => calc_91(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.rackett_molar_volume" => calc_92(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.rk_alpha_ab" => calc_93(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.rk_departure" => calc_94(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.scale_inhibitor_performance" => calc_95(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.scale_kinetics" => calc_96(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.scale_mass" => calc_97(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.scale_prediction" => calc_98(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.scale_saturation_ratio" => calc_99(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.schwartzentruber_alpha" => calc_100(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.seawater_properties" => calc_101(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.siddiqi_lucas_diffusivity" => calc_102(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.solid_fugacity" => calc_103(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.soreide_whitson_2026_aqueous_kij" => calc_104(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.soreide_whitson_2026_non_aqueous_kij" => calc_105(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.soreide_whitson_alpha" => calc_106(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.srk_alpha_ab" => calc_107(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.srk_departure" => calc_108(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.srk_kappa" => calc_109(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.srk_peneloux_shift" => calc_110(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.srk_surface_tension_influence" => calc_111(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.srk_z_factor" => calc_112(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.sulfur_allotrope_distribution" => calc_113(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.sulfur_dew_point" => calc_114(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.sulfur_s8_heat_capacity" => calc_115(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.sulfur_species_data" => calc_116(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.sulfur_vapor_pressure" => calc_117(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.tbp_fraction_properties" => calc_118(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.twu_kappa" => calc_119(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.twucoon_alpha" => calc_120(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.twucoon_param_alpha" => calc_121(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.twucoon_statoil_alpha" => calc_122(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.tyn_calus_diffusivity" => calc_123(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.umrpr_alpha" => calc_124(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.vdw1f_mix_binary" => calc_125(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.water_conductivity" => calc_126(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.wax_solid_fugacity" => calc_127(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.wilke_chang_diffusivity" => calc_128(inputs).unwrap_or_else(|outcome| outcome),
+        "eos.wilke_lee_diffusivity" => calc_129(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.choked_flow_area" => calc_130(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.control_valve_cv" => calc_131(inputs).unwrap_or_else(|outcome| outcome),
         "hydraulics.crane_k_factors" => Outcome::Error { message: "this calculation takes a table of rows as input, which the sheet editor does not yet provide".to_string(), field: None },
-        "hydraulics.darcy_weisbach" => calc_128(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.friction_factor_colebrook" => calc_129(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.friction_factor_haaland" => calc_130(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.friction_factor_swamee_jain" => calc_131(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.orifice_flow" => calc_132(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.packing_hydraulics" => calc_133(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.packing_sizing" => calc_134(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.pump_power" => calc_135(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.reynolds_number" => calc_136(inputs).unwrap_or_else(|outcome| outcome),
-        "hydraulics.tray_hydraulics" => calc_137(inputs).unwrap_or_else(|outcome| outcome),
-        "reactions.equilibrium_constant" => calc_138(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.boiling_heat_transfer" => calc_139(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.conduction_plane_wall" => calc_140(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.fouling_model" => calc_141(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.darcy_weisbach" => calc_133(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.friction_factor_colebrook" => calc_134(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.friction_factor_haaland" => calc_135(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.friction_factor_swamee_jain" => calc_136(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.orifice_flow" => calc_137(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.packing_hydraulics" => calc_138(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.packing_sizing" => calc_139(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.pump_power" => calc_140(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.reynolds_number" => calc_141(inputs).unwrap_or_else(|outcome| outcome),
+        "hydraulics.tray_hydraulics" => calc_142(inputs).unwrap_or_else(|outcome| outcome),
+        "reactions.equilibrium_constant" => calc_143(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.boiling_heat_transfer" => calc_144(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.conduction_plane_wall" => calc_145(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.fouling_model" => calc_146(inputs).unwrap_or_else(|outcome| outcome),
         "thermal.incremental_zone_analysis" => Outcome::Error { message: "this calculation takes a table of rows as input, which the sheet editor does not yet provide".to_string(), field: None },
-        "thermal.lmtd_correction_factor" => calc_143(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.shah_condensation" => calc_144(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.lmtd_correction_factor" => calc_148(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.shah_condensation" => calc_149(inputs).unwrap_or_else(|outcome| outcome),
         "thermal.shell_and_tube_design" => Outcome::Error { message: "this calculation takes a table of rows as input, which the sheet editor does not yet provide".to_string(), field: None },
-        "thermal.shell_and_tube_rating" => calc_146(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.shell_and_tube_vibration" => calc_147(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.tema_standard" => calc_148(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.tube_insert_model" => calc_149(inputs).unwrap_or_else(|outcome| outcome),
-        "thermal.two_phase_pressure_drop" => calc_150(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.shell_and_tube_rating" => calc_151(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.shell_and_tube_vibration" => calc_152(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.tema_standard" => calc_153(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.tube_insert_model" => calc_154(inputs).unwrap_or_else(|outcome| outcome),
+        "thermal.two_phase_pressure_drop" => calc_155(inputs).unwrap_or_else(|outcome| outcome),
         "thermal.zone_rating" => Outcome::Error { message: "this calculation takes a table of rows as input, which the sheet editor does not yet provide".to_string(), field: None },
         _ => Outcome::Error {
             message: format!("`{id}` is not a calculation in this build"),
@@ -232,6 +237,121 @@ fn calc_0(inputs: &Value) -> Result<Outcome, Outcome> {
 }
 
 fn calc_1(inputs: &Value) -> Result<Outcome, Outcome> {
+    Ok(
+        match azoth_eos::amine_co2_heat_of_absorption::amine_co2_heat_of_absorption(
+            text(inputs, "amine_type")?,
+            number(inputs, "amine_mass_fraction")?,
+            number(inputs, "co2_loading")?,
+            kelvins(number(inputs, "T")?),
+        ) {
+            Ok(r) => {
+                let mut outputs = BTreeMap::new();
+                outputs.insert(
+                    "heat".to_string(),
+                    json!({"magnitude_si": r.heat.value, "unit": "J/mol"}),
+                );
+                Outcome::Ok(CalcOutcome {
+                    outputs,
+                    warnings: warnings(r.warnings()),
+                })
+            }
+            Err(error) => refused(error),
+        },
+    )
+}
+
+fn calc_2(inputs: &Value) -> Result<Outcome, Outcome> {
+    Ok(
+        match azoth_eos::amine_co2_partial_pressure::amine_co2_partial_pressure(
+            text(inputs, "amine_type")?,
+            kelvins(number(inputs, "T")?),
+            moles_per_cubic_meter(number(inputs, "molarity")?),
+            number(inputs, "co2_loading")?,
+        ) {
+            Ok(r) => {
+                let mut outputs = BTreeMap::new();
+                outputs.insert(
+                    "partial_pressure".to_string(),
+                    json!({"magnitude_si": r.partial_pressure.value, "unit": "bar"}),
+                );
+                Outcome::Ok(CalcOutcome {
+                    outputs,
+                    warnings: warnings(r.warnings()),
+                })
+            }
+            Err(error) => refused(error),
+        },
+    )
+}
+
+fn calc_3(inputs: &Value) -> Result<Outcome, Outcome> {
+    Ok(
+        match azoth_eos::amine_h2s_heat_of_absorption::amine_h2s_heat_of_absorption(kelvins(
+            number(inputs, "T")?,
+        )) {
+            Ok(r) => {
+                let mut outputs = BTreeMap::new();
+                outputs.insert(
+                    "heat".to_string(),
+                    json!({"magnitude_si": r.heat.value, "unit": "J/mol"}),
+                );
+                Outcome::Ok(CalcOutcome {
+                    outputs,
+                    warnings: warnings(r.warnings()),
+                })
+            }
+            Err(error) => refused(error),
+        },
+    )
+}
+
+fn calc_4(inputs: &Value) -> Result<Outcome, Outcome> {
+    Ok(
+        match azoth_eos::amine_molarity::amine_molarity(
+            number(inputs, "amine_mass_fraction")?,
+            kilograms_per_mole(number(inputs, "amine_molar_mass")?),
+        ) {
+            Ok(r) => {
+                let mut outputs = BTreeMap::new();
+                outputs.insert(
+                    "molarity".to_string(),
+                    json!({"magnitude_si": r.molarity.value, "unit": "mol/m**3"}),
+                );
+                Outcome::Ok(CalcOutcome {
+                    outputs,
+                    warnings: warnings(r.warnings()),
+                })
+            }
+            Err(error) => refused(error),
+        },
+    )
+}
+
+fn calc_5(inputs: &Value) -> Result<Outcome, Outcome> {
+    Ok(
+        match azoth_eos::amine_total_heat_released::amine_total_heat_released(
+            text(inputs, "amine_type")?,
+            number(inputs, "amine_mass_fraction")?,
+            number(inputs, "co2_loading")?,
+            kelvins(number(inputs, "T")?),
+        ) {
+            Ok(r) => {
+                let mut outputs = BTreeMap::new();
+                outputs.insert(
+                    "total_heat".to_string(),
+                    json!({"magnitude_si": r.total_heat.value, "unit": "J/mol"}),
+                );
+                Outcome::Ok(CalcOutcome {
+                    outputs,
+                    warnings: warnings(r.warnings()),
+                })
+            }
+            Err(error) => refused(error),
+        },
+    )
+}
+
+fn calc_6(inputs: &Value) -> Result<Outcome, Outcome> {
     let form_parsed: azoth_eos::antoine_vapor_pressure::AntoineForm =
         match text(inputs, "form")?.parse() {
             Ok(parsed) => parsed,
@@ -270,7 +390,7 @@ fn calc_1(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_2(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_7(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::beggs_brill_segment::beggs_brill_segment(
             cubic_meters_per_second(number(inputs, "gas_flow")?),
@@ -338,7 +458,7 @@ fn calc_2(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_3(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_8(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::brine_mass_fraction::brine_mass_fraction(
             number(inputs, "concentration")?,
@@ -358,7 +478,7 @@ fn calc_3(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_4(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_9(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::brine_salinity_correction::brine_salinity_correction(
             kelvins(number(inputs, "T")?),
@@ -379,7 +499,7 @@ fn calc_4(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_5(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_10(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::bukacek_water_dew_point::bukacek_water_dew_point(
             number(inputs, "water_mole_fraction")?,
@@ -401,7 +521,7 @@ fn calc_5(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_6(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_11(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::bukacek_water_in_gas::bukacek_water_in_gas(
             number(inputs, "temperature")?,
@@ -423,7 +543,7 @@ fn calc_6(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_7(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_12(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::chapman_enskog_diffusivity::chapman_enskog_diffusivity(
             kilograms_per_mole(number(inputs, "MA")?),
@@ -449,7 +569,7 @@ fn calc_7(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_8(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_13(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::chueh_prausnitz_bip::chueh_prausnitz_bip(
             cubic_meters_per_mole(number(inputs, "Vc1")?),
@@ -469,7 +589,7 @@ fn calc_8(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_9(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_14(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::chung_conductivity::chung_conductivity(
             joules_per_mole_kelvin(number(inputs, "Cv0")?),
@@ -497,7 +617,7 @@ fn calc_9(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_10(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_15(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::chung_viscosity::chung_viscosity(
             number(inputs, "omega")?,
@@ -525,7 +645,7 @@ fn calc_10(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_11(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_16(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::co2_conductivity::co2_conductivity(
             text(inputs, "component")?,
@@ -548,7 +668,7 @@ fn calc_11(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_12(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_17(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::van_laar_co2::co2_nitric_acid_kij(
             kelvins(number(inputs, "T")?),
@@ -571,7 +691,7 @@ fn calc_12(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_13(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_18(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::van_laar_co2::co2_nitric_acid_kij_from_density(kilograms_per_cubic_meter(
             number(inputs, "density_kg_per_m3")?,
@@ -593,7 +713,7 @@ fn calc_13(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_14(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_19(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::van_laar_co2::co2_srk_density(
             kelvins(number(inputs, "T")?),
@@ -620,7 +740,7 @@ fn calc_14(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_15(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_20(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::van_laar_co2::co2_sulfuric_acid_kij(kelvins(number(inputs, "T")?)) {
             Ok(r) => {
@@ -636,7 +756,7 @@ fn calc_15(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_16(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_21(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::co2_viscosity::co2_viscosity(
             text(inputs, "component")?,
@@ -660,7 +780,7 @@ fn calc_16(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_17(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_22(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::co2_water_diffusivity::co2_water_diffusivity(kelvins(number(inputs, "T")?))
         {
@@ -680,7 +800,7 @@ fn calc_17(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_18(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_23(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::cooling_water_transport::cooling_water_transport(
             kelvins(number(inputs, "T")?),
@@ -711,7 +831,7 @@ fn calc_18(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_19(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_24(inputs: &Value) -> Result<Outcome, Outcome> {
     let phase_type_parsed: azoth_eos::lbc_viscosity::ViscosityPhase =
         match text(inputs, "phase_type")?.parse() {
             Ok(parsed) => parsed,
@@ -749,7 +869,7 @@ fn calc_19(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_20(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_25(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::costald_molar_volume::costald_molar_volume(
             number(inputs, "omega")?,
@@ -775,7 +895,7 @@ fn calc_20(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_21(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_26(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::cpa_water_caloric_alpha::cpa_water_caloric_alpha(
             number(inputs, "temperature")?,
@@ -794,7 +914,7 @@ fn calc_21(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_22(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_27(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::cubic_component_constants::cubic_component_constants(
             kelvins(number(inputs, "tc")?),
@@ -821,7 +941,7 @@ fn calc_22(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_23(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_28(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::de_waard_milliams_corrosion::de_waard_milliams_corrosion(
             kelvins(number(inputs, "temperature")?),
@@ -908,7 +1028,7 @@ fn calc_23(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_24(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_29(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::electrolyte_scale_calculator::electrolyte_scale_calculator(
             kilograms_per_cubic_meter(number(inputs, "calcium")?),
@@ -960,7 +1080,7 @@ fn calc_24(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_25(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_30(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::emulsion_viscosity::emulsion_viscosity(
             pascal_seconds(number(inputs, "oil_viscosity")?),
@@ -1001,7 +1121,7 @@ fn calc_25(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_26(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_31(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::erosion_prediction::erosion_prediction(
             kilograms_per_cubic_meter(number(inputs, "mixture_density")?),
@@ -1054,7 +1174,7 @@ fn calc_26(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_27(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_32(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::firozabadi_ramley_interface_tension::firozabadi_ramley_interface_tension(
             kelvins(number(inputs, "T")?),
@@ -1078,7 +1198,7 @@ fn calc_27(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_28(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_33(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(match azoth_eos::fuller_schettler_giddings_diffusivity::fuller_schettler_giddings_diffusivity(kilograms_per_mole(number(inputs, "MA")?), kilograms_per_mole(number(inputs, "MB")?), cubic_meters_per_mole(number(inputs, "VA")?), cubic_meters_per_mole(number(inputs, "VB")?), kelvins(number(inputs, "T")?), pascals(number(inputs, "P")?)) {
         Ok(r) => {
             let mut outputs = BTreeMap::new();
@@ -1092,7 +1212,7 @@ fn calc_28(inputs: &Value) -> Result<Outcome, Outcome> {
     })
 }
 
-fn calc_29(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_34(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::gerg_water_alpha::gerg_water_alpha(
             number(inputs, "temperature")?,
@@ -1111,7 +1231,7 @@ fn calc_29(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_30(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_35(inputs: &Value) -> Result<Outcome, Outcome> {
     let form_parsed: azoth_eos::hayduk_minhas_diffusivity::HaydukMinhasForm =
         match text(inputs, "form")?.parse() {
             Ok(parsed) => parsed,
@@ -1145,7 +1265,7 @@ fn calc_30(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_31(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_36(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::heat_of_vaporization::heat_of_vaporization(
             number(inputs, "c0")?,
@@ -1171,7 +1291,7 @@ fn calc_31(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_32(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_37(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::humid_air_dew_point::humid_air_dew_point(
             number(inputs, "humidity_ratio")?,
@@ -1193,7 +1313,7 @@ fn calc_32(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_33(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_38(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::humid_air_enthalpy::humid_air_enthalpy(
             kelvins(number(inputs, "T")?),
@@ -1215,7 +1335,7 @@ fn calc_33(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_34(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_39(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::humid_air_humidity_ratio::humid_air_humidity_ratio(
             kelvins(number(inputs, "T")?),
@@ -1235,7 +1355,7 @@ fn calc_34(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_35(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_40(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::humid_air_relative_humidity::humid_air_relative_humidity(
             kelvins(number(inputs, "T")?),
@@ -1255,7 +1375,7 @@ fn calc_35(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_36(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_41(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::humid_air_saturated_heat_capacity::humid_air_saturated_heat_capacity(
             kelvins(number(inputs, "T")?),
@@ -1276,7 +1396,7 @@ fn calc_36(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_37(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_42(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::humid_air_saturation_pressure::humid_air_saturation_pressure(kelvins(
             number(inputs, "T")?,
@@ -1297,7 +1417,7 @@ fn calc_37(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_38(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_43(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::hydride_desorption_gibbs_energy::hydride_desorption_gibbs_energy(
             kelvins(number(inputs, "T")?),
@@ -1321,7 +1441,7 @@ fn calc_38(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_39(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_44(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::hydride_equilibrium_fugacity::hydride_equilibrium_fugacity(
             kelvins(number(inputs, "T")?),
@@ -1344,7 +1464,7 @@ fn calc_39(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_40(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_45(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::hydride_equilibrium_temperature::hydride_equilibrium_temperature(
             pascals(number(inputs, "hydrogen_fugacity")?),
@@ -1367,7 +1487,7 @@ fn calc_40(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_41(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_46(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::hydride_gravimetric_capacity::hydride_gravimetric_capacity(
             kilograms_per_mole(number(inputs, "host_molar_mass")?),
@@ -1389,7 +1509,7 @@ fn calc_41(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_42(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_47(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::hydride_volumetric_capacity::hydride_volumetric_capacity(
             number(inputs, "hydrogen_atoms_per_formula")?,
@@ -1412,7 +1532,7 @@ fn calc_42(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_43(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_48(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::hydrogen_conductivity::hydrogen_conductivity(
             kelvins(number(inputs, "T")?),
@@ -1434,7 +1554,7 @@ fn calc_43(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_44(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_49(inputs: &Value) -> Result<Outcome, Outcome> {
     let gas_parsed: azoth_eos::iapws_henry_law::Gas = match text(inputs, "gas")?.parse() {
         Ok(parsed) => parsed,
         Err(error) => {
@@ -1470,7 +1590,7 @@ fn calc_44(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_45(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_50(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::iapws_saturation_pressure::iapws_saturation_pressure(kelvins(number(
             inputs, "T",
@@ -1491,7 +1611,7 @@ fn calc_45(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_46(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_51(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::ideal_gas_cp::ideal_gas_cp(
             number(inputs, "cp_a")?,
@@ -1517,7 +1637,7 @@ fn calc_46(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_47(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_52(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::katz_firoozabadi_bip::katz_firoozabadi_bip(
             kilograms_per_mole(number(inputs, "molar_mass")?),
@@ -1537,7 +1657,7 @@ fn calc_47(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_48(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_53(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::kta_mod_viscosity::kta_mod_viscosity(
             text(inputs, "component")?,
@@ -1560,7 +1680,7 @@ fn calc_48(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_49(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_54(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::kta_viscosity::kta_viscosity(
             text(inputs, "component")?,
@@ -1582,7 +1702,7 @@ fn calc_49(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_50(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_55(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::letsou_stiel_viscosity::letsou_stiel_viscosity(
             kilograms_per_mole(number(inputs, "molar_mass")?),
@@ -1608,7 +1728,7 @@ fn calc_50(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_51(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_56(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::liquid_heat_capacity::liquid_heat_capacity(
             number(inputs, "c0")?,
@@ -1634,7 +1754,7 @@ fn calc_51(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_52(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_57(inputs: &Value) -> Result<Outcome, Outcome> {
     let form_parsed: azoth_eos::liquid_viscosity_pure::LiquidViscosityLadder =
         match text(inputs, "form")?.parse() {
             Ok(parsed) => parsed,
@@ -1675,7 +1795,7 @@ fn calc_52(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_53(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_58(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::matcop5_prumr_alpha::matcop5_prumr_alpha(
             number(inputs, "omega")?,
@@ -1699,7 +1819,7 @@ fn calc_53(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_54(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_59(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::matcop_alpha::matcop_alpha(
             number(inputs, "mc1")?,
@@ -1720,7 +1840,7 @@ fn calc_54(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_55(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_60(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::matcop_pr_alpha::matcop_pr_alpha(
             number(inputs, "omega")?,
@@ -1742,7 +1862,7 @@ fn calc_55(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_56(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_61(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::matcop_prumr_alpha::matcop_prumr_alpha(
             number(inputs, "omega")?,
@@ -1764,7 +1884,7 @@ fn calc_56(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_57(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_62(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::matcop_prumr_new_alpha::matcop_prumr_new_alpha(
             number(inputs, "omega")?,
@@ -1788,7 +1908,7 @@ fn calc_57(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_58(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_63(inputs: &Value) -> Result<Outcome, Outcome> {
     let hydrocarbon_type_parsed: azoth_eos::mercury_hydrocarbon_bip::HydrocarbonType =
         match text(inputs, "hydrocarbon_type")?.parse() {
             Ok(parsed) => parsed,
@@ -1830,7 +1950,7 @@ fn calc_58(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_59(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_64(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::methane_viscosity::methane_viscosity(
             text(inputs, "component")?,
@@ -1858,7 +1978,7 @@ fn calc_59(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_60(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_65(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::mollerup_alpha::mollerup_alpha(
             number(inputs, "p1")?,
@@ -1879,7 +1999,7 @@ fn calc_60(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_61(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_66(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::muzny_mod_viscosity::muzny_mod_viscosity(
             text(inputs, "component")?,
@@ -1903,7 +2023,7 @@ fn calc_61(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_62(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_67(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::muzny_viscosity::muzny_viscosity(
             text(inputs, "component")?,
@@ -1926,7 +2046,7 @@ fn calc_62(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_63(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_68(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::nitric_sulfuric_acid_vapor_pressure::nitric_sulfuric_acid_vapor_pressure(
             kelvins(number(inputs, "T")?),
@@ -1955,7 +2075,7 @@ fn calc_63(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_64(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_69(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parachor_surface_tension::parachor_surface_tension(
             number(inputs, "parachor")?,
@@ -1979,7 +2099,7 @@ fn calc_64(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_65(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_70(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_conductivity_factor::parahydrogen_conductivity_factor(
             kelvins(number(inputs, "T")?),
@@ -1998,7 +2118,7 @@ fn calc_65(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_66(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_71(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_conversion_heat::parahydrogen_conversion_heat(
             number(inputs, "initial_para_fraction")?,
@@ -2021,7 +2141,7 @@ fn calc_66(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_67(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_72(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_cp_correction::parahydrogen_cp_correction(kelvins(number(
             inputs, "T",
@@ -2042,7 +2162,7 @@ fn calc_67(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_68(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_73(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_equilibration_time::parahydrogen_equilibration_time(
             kelvins(number(inputs, "T")?),
@@ -2064,7 +2184,7 @@ fn calc_68(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_69(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_74(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_equilibrium_fraction::parahydrogen_equilibrium_fraction(
             kelvins(number(inputs, "T")?),
@@ -2082,7 +2202,7 @@ fn calc_69(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_70(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_75(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(match azoth_eos::parahydrogen_equilibrium_rotational_cp::parahydrogen_equilibrium_rotational_cp(kelvins(number(inputs, "T")?)) {
         Ok(r) => {
             let mut outputs = BTreeMap::new();
@@ -2096,7 +2216,7 @@ fn calc_70(inputs: &Value) -> Result<Outcome, Outcome> {
     })
 }
 
-fn calc_71(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_76(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_frozen_rotational_cp::parahydrogen_frozen_rotational_cp(
             kelvins(number(inputs, "T")?),
@@ -2117,7 +2237,7 @@ fn calc_71(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_72(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_77(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::parahydrogen_normal_conversion_heat::parahydrogen_normal_conversion_heat(
             kelvins(number(inputs, "T")?),
@@ -2138,7 +2258,7 @@ fn calc_72(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_73(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_78(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pitzer_scale_activity::pitzer_scale_activity(
             kelvins(number(inputs, "temperature")?),
@@ -2183,7 +2303,7 @@ fn calc_73(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_74(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_79(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr78_kappa::pr78_kappa(number(inputs, "omega")?) {
             Ok(r) => {
@@ -2199,7 +2319,7 @@ fn calc_74(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_75(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_80(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_alpha_ab::pr_alpha_ab(
             number(inputs, "kappa")?,
@@ -2221,7 +2341,7 @@ fn calc_75(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_76(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_81(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_danesh_alpha::pr_danesh_alpha(
             number(inputs, "omega")?,
@@ -2240,7 +2360,7 @@ fn calc_76(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_77(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_82(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_delft1998_alpha::pr_delft1998_alpha(
             number(inputs, "omega")?,
@@ -2259,7 +2379,7 @@ fn calc_77(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_78(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_83(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_departure::pr_departure(
             number(inputs, "a_reduced")?,
@@ -2284,7 +2404,7 @@ fn calc_78(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_79(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_84(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_gassem2001_alpha::pr_gassem2001_alpha(
             number(inputs, "omega")?,
@@ -2303,7 +2423,7 @@ fn calc_79(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_80(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_85(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_kappa::pr_kappa(number(inputs, "omega")?) {
             Ok(r) => {
@@ -2319,7 +2439,7 @@ fn calc_80(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_81(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_86(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_lee_kesler_alpha::pr_lee_kesler_alpha(
             number(inputs, "omega")?,
@@ -2338,7 +2458,7 @@ fn calc_81(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_82(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_87(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_mass_density::pr_mass_density(
             kilograms_per_mole(number(inputs, "M")?),
@@ -2360,7 +2480,7 @@ fn calc_82(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_83(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_88(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_molar_volume::pr_molar_volume(
             number(inputs, "z")?,
@@ -2383,7 +2503,7 @@ fn calc_83(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_84(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_89(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_peneloux_shift::pr_peneloux_shift(
             number(inputs, "omega")?,
@@ -2407,7 +2527,7 @@ fn calc_84(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_85(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_90(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::pr_z_factor::pr_z_factor(
             number(inputs, "a_reduced")?,
@@ -2434,7 +2554,7 @@ fn calc_85(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_86(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_91(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::rachford_rice_binary::rachford_rice_binary(
             number(inputs, "z1")?,
@@ -2454,7 +2574,7 @@ fn calc_86(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_87(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_92(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::rackett_molar_volume::rackett_molar_volume(
             number(inputs, "omega")?,
@@ -2478,7 +2598,7 @@ fn calc_87(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_88(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_93(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::rk_alpha_ab::rk_alpha_ab(number(inputs, "Tr")?, number(inputs, "Pr")?) {
             Ok(r) => {
@@ -2496,7 +2616,7 @@ fn calc_88(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_89(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_94(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::rk_departure::rk_departure(
             number(inputs, "a_reduced")?,
@@ -2519,7 +2639,7 @@ fn calc_89(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_90(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_95(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::scale_inhibitor_performance::scale_inhibitor_performance(
             text(inputs, "scale_type")?,
@@ -2565,7 +2685,7 @@ fn calc_90(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_91(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_96(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::scale_kinetics::scale_kinetics(
             number(inputs, "saturation_index")?,
@@ -2610,7 +2730,7 @@ fn calc_91(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_92(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_97(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::scale_mass::scale_mass(
             text(inputs, "mineral")?,
@@ -2643,7 +2763,7 @@ fn calc_92(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_93(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_98(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::scale_prediction::scale_prediction(
             kilograms_per_cubic_meter(number(inputs, "calcium")?),
@@ -2756,7 +2876,7 @@ fn calc_93(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_94(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_99(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::scale_saturation_ratio::scale_saturation_ratio(
             text(inputs, "salt")?,
@@ -2791,7 +2911,7 @@ fn calc_94(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_95(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_100(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::schwartzentruber_alpha::schwartzentruber_alpha(
             number(inputs, "omega")?,
@@ -2813,7 +2933,7 @@ fn calc_95(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_96(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_101(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::seawater_properties::seawater_properties(
             kelvins(number(inputs, "T")?),
@@ -2852,7 +2972,7 @@ fn calc_96(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_97(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_102(inputs: &Value) -> Result<Outcome, Outcome> {
     let form_parsed: azoth_eos::siddiqi_lucas_diffusivity::SiddiqiLucasForm =
         match text(inputs, "form")?.parse() {
             Ok(parsed) => parsed,
@@ -2887,7 +3007,7 @@ fn calc_97(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_98(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_103(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::solid_fugacity::solid_fugacity(
             number(inputs, "heat_of_fusion")?,
@@ -2917,7 +3037,7 @@ fn calc_98(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_99(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_104(inputs: &Value) -> Result<Outcome, Outcome> {
     let gas_parsed: azoth_eos::soreide_whitson_2026_aqueous_kij::Gas =
         match text(inputs, "gas")?.parse() {
             Ok(parsed) => parsed,
@@ -2955,7 +3075,7 @@ fn calc_99(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_100(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_105(inputs: &Value) -> Result<Outcome, Outcome> {
     let gas_parsed: azoth_eos::soreide_whitson_2026_non_aqueous_kij::Gas =
         match text(inputs, "gas")?.parse() {
             Ok(parsed) => parsed,
@@ -2983,7 +3103,7 @@ fn calc_100(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_101(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_106(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::soreide_whitson_alpha::soreide_whitson_alpha(
             number(inputs, "salinity")?,
@@ -3002,7 +3122,7 @@ fn calc_101(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_102(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_107(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::srk_alpha_ab::srk_alpha_ab(
             number(inputs, "kappa")?,
@@ -3024,7 +3144,7 @@ fn calc_102(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_103(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_108(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::srk_departure::srk_departure(
             number(inputs, "a_reduced")?,
@@ -3049,7 +3169,7 @@ fn calc_103(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_104(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_109(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::srk_kappa::srk_kappa(number(inputs, "omega")?) {
             Ok(r) => {
@@ -3065,7 +3185,7 @@ fn calc_104(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_105(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_110(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::srk_peneloux_shift::srk_peneloux_shift(
             number(inputs, "omega")?,
@@ -3089,7 +3209,7 @@ fn calc_105(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_106(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_111(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::srk_surface_tension_influence::srk_surface_tension_influence(
             kelvins(number(inputs, "tc")?),
@@ -3114,7 +3234,7 @@ fn calc_106(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_107(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_112(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::srk_z_factor::srk_z_factor(
             number(inputs, "a_reduced")?,
@@ -3141,7 +3261,7 @@ fn calc_107(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_108(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_113(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::sulfur_allotrope_distribution::sulfur_allotrope_distribution(
             kelvins(number(inputs, "T")?),
@@ -3167,7 +3287,7 @@ fn calc_108(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_109(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_114(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::sulfur_dew_point::sulfur_dew_point(pascals(number(
             inputs,
@@ -3189,7 +3309,7 @@ fn calc_109(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_110(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_115(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::sulfur_s8_heat_capacity::sulfur_s8_heat_capacity(kelvins(number(
             inputs, "T",
@@ -3210,7 +3330,7 @@ fn calc_110(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_111(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_116(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::sulfur_species_data::sulfur_species_data(text(inputs, "allotrope")?) {
             Ok(r) => {
@@ -3237,7 +3357,7 @@ fn calc_111(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_112(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_117(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::sulfur_vapor_pressure::sulfur_vapor_pressure(kelvins(number(inputs, "T")?))
         {
@@ -3257,7 +3377,7 @@ fn calc_112(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_113(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_118(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::tbp_fraction_properties::tbp_fraction_properties(
             number(inputs, "molar_mass")?,
@@ -3292,7 +3412,7 @@ fn calc_113(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_114(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_119(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::twu_kappa::twu_kappa(number(inputs, "omega")?) {
             Ok(r) => {
@@ -3308,7 +3428,7 @@ fn calc_114(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_115(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_120(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::twucoon_alpha::twucoon_alpha(
             number(inputs, "omega")?,
@@ -3327,7 +3447,7 @@ fn calc_115(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_116(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_121(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::twucoon_param_alpha::twucoon_param_alpha(
             number(inputs, "a")?,
@@ -3348,7 +3468,7 @@ fn calc_116(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_117(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_122(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::twucoon_statoil_alpha::twucoon_statoil_alpha(
             number(inputs, "a")?,
@@ -3369,7 +3489,7 @@ fn calc_117(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_118(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_123(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::tyn_calus_diffusivity::tyn_calus_diffusivity(
             cubic_meters_per_mole(number(inputs, "VA")?),
@@ -3393,7 +3513,7 @@ fn calc_118(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_119(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_124(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::umrpr_alpha::umrpr_alpha(number(inputs, "omega")?, number(inputs, "Tr")?) {
             Ok(r) => {
@@ -3409,7 +3529,7 @@ fn calc_119(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_120(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_125(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::vdw1f_mix_binary::vdw1f_mix_binary(
             number(inputs, "z1")?,
@@ -3433,7 +3553,7 @@ fn calc_120(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_121(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_126(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::water_conductivity::water_conductivity(
             kelvins(number(inputs, "T")?),
@@ -3455,7 +3575,7 @@ fn calc_121(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_122(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_127(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::wax_solid_fugacity::wax_solid_fugacity(
             number(inputs, "molar_mass")?,
@@ -3484,7 +3604,7 @@ fn calc_122(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_123(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_128(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::wilke_chang_diffusivity::wilke_chang_diffusivity(
             number(inputs, "phi")?,
@@ -3509,7 +3629,7 @@ fn calc_123(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_124(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_129(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::wilke_lee_diffusivity::wilke_lee_diffusivity(
             number(inputs, "lj_energy")?,
@@ -3534,7 +3654,7 @@ fn calc_124(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_125(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_130(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::choked_flow_area::choked_flow_area(
             kilograms_per_second(number(inputs, "m_dot")?),
@@ -3558,7 +3678,7 @@ fn calc_125(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_126(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_131(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::control_valve_cv::control_valve_cv(
             number(inputs, "Cv")?,
@@ -3581,7 +3701,7 @@ fn calc_126(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_128(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_133(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::darcy_weisbach::darcy_weisbach(
             number(inputs, "f")?,
@@ -3614,7 +3734,7 @@ fn calc_128(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_129(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_134(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::friction_factor_colebrook::friction_factor_colebrook(
             number(inputs, "re")?,
@@ -3636,7 +3756,7 @@ fn calc_129(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_130(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_135(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::friction_factor_haaland::friction_factor_haaland(
             number(inputs, "re")?,
@@ -3655,7 +3775,7 @@ fn calc_130(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_131(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_136(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::friction_factor_swamee_jain::friction_factor_swamee_jain(
             number(inputs, "re")?,
@@ -3674,7 +3794,7 @@ fn calc_131(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_132(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_137(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::orifice_flow::orifice_flow(
             meters(number(inputs, "d")?),
@@ -3698,7 +3818,7 @@ fn calc_132(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_133(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_138(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::packing_hydraulics::packing_hydraulics(
             text(inputs, "packing")?,
@@ -3792,7 +3912,7 @@ fn calc_133(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_134(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_139(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::packing_sizing::packing_sizing(
             text(inputs, "packing")?,
@@ -3844,7 +3964,7 @@ fn calc_134(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_135(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_140(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::pump_power::pump_power(
             kilograms_per_cubic_meter(number(inputs, "rho")?),
@@ -3868,7 +3988,7 @@ fn calc_135(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_136(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_141(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::reynolds_number::reynolds_number(
             kilograms_per_cubic_meter(number(inputs, "rho")?),
@@ -3890,7 +4010,7 @@ fn calc_136(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_137(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_142(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_hydraulics::tray_hydraulics::tray_hydraulics(
             azoth_hydraulics::tray_hydraulics::TrayHydraulicsState {
@@ -3996,7 +4116,7 @@ fn calc_137(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_138(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_143(inputs: &Value) -> Result<Outcome, Outcome> {
     let source_parsed: azoth_reactions::databank::ReactionDataSource =
         match text(inputs, "source")?.parse() {
             Ok(parsed) => parsed,
@@ -4036,7 +4156,7 @@ fn calc_138(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_139(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_144(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::boiling_heat_transfer::boiling_heat_transfer(
             kilograms_per_square_meter_second(number(inputs, "mass_flux")?),
@@ -4095,7 +4215,7 @@ fn calc_139(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_140(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_145(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::conduction_plane_wall::conduction_plane_wall(
             watts_per_meter_kelvin(number(inputs, "k")?),
@@ -4119,7 +4239,7 @@ fn calc_140(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_141(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_146(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::fouling_model::fouling_model(
             text(inputs, "model")?,
@@ -4187,7 +4307,7 @@ fn calc_141(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_143(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_148(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::lmtd_correction_factor::lmtd_correction_factor(
             kelvins(number(inputs, "hot_inlet_temperature")?),
@@ -4217,7 +4337,7 @@ fn calc_143(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_144(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_149(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::shah_condensation::shah_condensation(
             number(inputs, "mass_flux")?,
@@ -4266,7 +4386,7 @@ fn calc_144(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_146(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_151(inputs: &Value) -> Result<Outcome, Outcome> {
     let shell_side_method_parsed: azoth_thermal::shell_and_tube_rating::ShellSideMethod =
         match text(inputs, "shell_side_method")?.parse() {
             Ok(parsed) => parsed,
@@ -4369,7 +4489,7 @@ fn calc_146(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_147(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_152(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::shell_and_tube_vibration::shell_and_tube_vibration(
             meters(number(inputs, "tube_outside_diameter")?),
@@ -4430,7 +4550,7 @@ fn calc_147(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_148(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_153(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::tema_standard::tema_standard(
             text(inputs, "front_head")?,
@@ -4529,7 +4649,7 @@ fn calc_148(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_149(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_154(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::tube_insert_model::tube_insert_model(
             text(inputs, "insert")?,
@@ -4575,7 +4695,7 @@ fn calc_149(inputs: &Value) -> Result<Outcome, Outcome> {
     )
 }
 
-fn calc_150(inputs: &Value) -> Result<Outcome, Outcome> {
+fn calc_155(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_thermal::two_phase_pressure_drop::two_phase_pressure_drop(
             kilograms_per_square_meter_second(number(inputs, "mass_flux")?),

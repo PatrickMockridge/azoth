@@ -29,7 +29,12 @@
 //!   - specs/models/characterization/wax_characterise.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
+//!   - specs/calcs/eos/amine_co2_heat_of_absorption.toml
+//!   - specs/calcs/eos/amine_co2_partial_pressure.toml
 //!   - specs/models/eos/amine_diffusivity.toml
+//!   - specs/calcs/eos/amine_h2s_heat_of_absorption.toml
+//!   - specs/calcs/eos/amine_molarity.toml
+//!   - specs/calcs/eos/amine_total_heat_released.toml
 //!   - specs/models/eos/amine_viscosity.toml
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
@@ -996,6 +1001,36 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.acid_solubility_in_co2_ppm", "P", "pressure"),
+    (
+        "eos.amine_co2_heat_of_absorption",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.amine_co2_heat_of_absorption",
+        "co2_loading",
+        "dimensionless",
+    ),
+    (
+        "eos.amine_co2_heat_of_absorption",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.amine_co2_partial_pressure",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.amine_co2_partial_pressure",
+        "molarity",
+        "amount_concentration",
+    ),
+    (
+        "eos.amine_co2_partial_pressure",
+        "co2_loading",
+        "dimensionless",
+    ),
     ("eos.amine_diffusivity", "T", "thermodynamic_temperature"),
     ("eos.amine_diffusivity", "density", "mass_density"),
     ("eos.amine_diffusivity", "molar_mass", "molar_mass"),
@@ -1004,6 +1039,28 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.amine_diffusivity", "mdea_index", "dimensionless"),
     ("eos.amine_diffusivity", "mdea_ion_index", "dimensionless"),
     ("eos.amine_diffusivity", "co2_index", "dimensionless"),
+    (
+        "eos.amine_h2s_heat_of_absorption",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.amine_molarity", "amine_mass_fraction", "dimensionless"),
+    ("eos.amine_molarity", "amine_molar_mass", "molar_mass"),
+    (
+        "eos.amine_total_heat_released",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.amine_total_heat_released",
+        "co2_loading",
+        "dimensionless",
+    ),
+    (
+        "eos.amine_total_heat_released",
+        "T",
+        "thermodynamic_temperature",
+    ),
     ("eos.amine_viscosity", "T", "thermodynamic_temperature"),
     ("eos.amine_viscosity", "x", "dimensionless"),
     ("eos.ammonia_phase", "T", "thermodynamic_temperature"),

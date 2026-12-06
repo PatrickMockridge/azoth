@@ -317,6 +317,12 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         # `catalyst` names one of the three finite catalyst rows, a categorical input
         # with no float-array column: a batch would run one catalyst's time N times.
         "eos.parahydrogen_equilibration_time",
+        # `amine_type` selects the amine family and the arithmetic - the kinks, the
+        # carbamate branch, the aMDEA blend - changes with it, so a batch column has
+        # nothing to vary and one family would run N times.
+        "eos.amine_co2_partial_pressure",
+        "eos.amine_co2_heat_of_absorption",
+        "eos.amine_total_heat_released",
     }, sorted(excluded)
 
 

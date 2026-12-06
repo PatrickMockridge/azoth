@@ -121,6 +121,11 @@ Five sections, and the difference between them is the point:
 
 **Equations of state** - [`eos/index.md`](./eos/index.md):
 
+- [`eos.amine_co2_heat_of_absorption`](./eos/amine_co2_heat_of_absorption.md)
+- [`eos.amine_co2_partial_pressure`](./eos/amine_co2_partial_pressure.md)
+- [`eos.amine_h2s_heat_of_absorption`](./eos/amine_h2s_heat_of_absorption.md)
+- [`eos.amine_molarity`](./eos/amine_molarity.md)
+- [`eos.amine_total_heat_released`](./eos/amine_total_heat_released.md)
 - [`eos.antoine_vapor_pressure`](./eos/antoine_vapor_pressure.md)
 - [`eos.beggs_brill_segment`](./eos/beggs_brill_segment.md)
 - [`eos.brine_mass_fraction`](./eos/brine_mass_fraction.md)

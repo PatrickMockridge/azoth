@@ -1,0 +1,116 @@
+id = "eos.amine_molarity"
+name = "Amine solution molarity"
+summary = "The amine molarity of an aqueous amine solution from the amine mass fraction and the amine's molar mass, by the class's linear solution-density estimate."
+equation = "rho = 1000 + 80*w kg/m**3 (the class's g/L); molarity = w*rho/M in mol/m**3"
+latex = '''c = \frac{w\,\rho}{M},\qquad \rho = \left(1000 + 80\,w\right)\ \mathrm{kg/m^3}'''
+assumptions = [
+    "**the density is the class's linear estimate**, not a measured solution density: `rho = 1000 + 80*w` g/L reproduces typical alkanolamine densities to the model's screening accuracy and nothing more.\n",
+    "**`w` is the amine mass fraction of the aqueous solution** and `M` is the amine's own molar mass; the estimate has no other solute.\n",
+    "**the answer is the class's mol/L, published in mol/m³**: the class's g/L and kg/m³ are the same number and the g/mol to kg/mol ratio cancels the litre to cubic-metre ratio, so the SI expression is the class's own arithmetic.\n",
+]
+notes = [
+    "**the class has no guard**: it computes for any mass fraction and any nonzero molar mass. The port requires finite inputs and a positive molar mass, and a fraction outside `[0, 1]` is a warning, because the class neither refuses nor clamps it.\n",
+    "the class uses this molarity to enter `AmineKentEisenberg.partialPressureCO2Bara`, which is `eos.amine_co2_partial_pressure`; the two ids compose the chain from mass fraction to equilibrium partial pressure.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/amines/AmineKentEisenberg.amineMolarity` is the port source.",
+]
+[source]
+standard = "`AmineKentEisenberg.amineMolarity`: the class's linear aqueous-solution density estimate"
+edition = "A molarity for the class's apparent-equilibrium CO2 model, not a measured density."
+
+[source.neqsim]
+class = "AmineKentEisenberg"
+members = ["AmineKentEisenberg.amineMolarity"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.amine_mass_fraction]
+unit = "dimensionless"
+description = "Amine mass fraction of the aqueous solution; the class documents 0-1 and does not guard it.\n"
+[inputs.amine_molar_mass]
+unit = "kg/mol"
+description = "The amine's molar mass; positive and finite.\n"
+[outputs.molarity]
+unit = "mol/m**3"
+description = "Amine molarity, the class's mol/L times 1000.\n"
+[[valid_range]]
+quantity = "amine_mass_fraction"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "The class documents 0-1 and neither refuses nor clamps; outside it the density estimate extrapolates.\n"
+[[valid_range]]
+quantity = "amine_molar_mass"
+min = 0.0
+min_inclusive = false
+severity = "error"
+rationale = "The class divides by it; a nonpositive molar mass is not a state and zero answers an infinite molarity.\n"
+[worked_example]
+source = "validation/neqsim/captures/amine_probe.tsv, molarity.w_0.50000000000000000_M_119.16000000000000"
+derivation = "A 50 wt% MDEA solution, M = 119.16 g/mol = 0.11916 kg/mol:\n\n  rho = 1000 + 80*0.5 = 1040 kg/m3\n  c   = 0.5*1040/0.11916 = 4363.880496811011 mol/m3\n\nwhich is the capture's 4.36388049681101 mol/L times 1000.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+amine_mass_fraction = 0.5
+amine_molar_mass = 0.11916
+[worked_example.expected]
+molarity = 4363.880496811011
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AmineKentEisenberg.amineMolarity"
+
+[[provenance.constants]]
+name = "DENSITY_BASE"
+value = 1000.0
+source = "NeqSim AmineKentEisenberg.amineMolarity's `1000.0` g/L base"
+[[provenance.constants]]
+name = "DENSITY_SLOPE"
+value = 80.0
+source = "NeqSim AmineKentEisenberg.amineMolarity's `80.0` g/L per unit mass fraction"
+
+[implementations]
+python = "azoth.eos.amine_molarity"
+rust = "azoth_eos::amine_molarity"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "thirty_weight_percent_mea"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, molarity.w_0.30000000000000000_M_61.080000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_mass_fraction = 0.3
+amine_molar_mass = 0.06108
+[tests.expected]
+molarity = 5029.469548133595
+[[tests]]
+id = "thirty_weight_percent_mdea"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, molarity.w_0.30000000000000000_M_119.16000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_mass_fraction = 0.3
+amine_molar_mass = 0.11916
+[tests.expected]
+molarity = 2578.0463242698892
+[[tests]]
+id = "ninety_weight_percent_mdea"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, molarity.w_0.90000000000000000_M_119.16000000000000: near the density estimate's top."
+tolerance = 1e-12
+[tests.inputs]
+amine_mass_fraction = 0.9
+amine_molar_mass = 0.11916
+[tests.expected]
+molarity = 8096.676737160122
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
