@@ -1,0 +1,124 @@
+id = "eos.hydride_equilibrium_temperature"
+name = "Hydride equilibrium temperature"
+summary = "The temperature at which a solid hydride's desorption reaction is at equilibrium at a stated hydrogen fugacity, from the reaction's enthalpy and entropy."
+equation = "T = desorption_enthalpy / (desorption_entropy - R*ln(hydrogen_fugacity / 1 bar)), with R = 8.314462618 J/(mol*K)"
+latex = '''T_{\mathrm{eq}} = \frac{\Delta H}{\Delta S - R\ln\left(f_{\mathrm{H_2}}/1\ \mathrm{bar}\right)}'''
+assumptions = [
+    "**the solid activities are one** and the standard state is 1 bar, as the class states.\n",
+    "**the enthalpy and entropy describe the same reaction, per mole of H2**, and both are positive.\n",
+    "**the answer is the temperature of equilibrium at the fugacity supplied**, not a temperature at the same pressure unless the gas is ideal and the mole fraction is one.\n",
+]
+notes = [
+    "**the class refuses a non-positive denominator**, the state in which no positive equilibrium temperature exists at that fugacity; the derived range carries that guard and the capture records the refusal.\n",
+    "**the fugacity stays in bar**, the class's own unit and its standard state, so the denominator is the source's `S - R ln(f / 1 bar)` exactly.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/HydrideStorageScreening.equilibriumTemperatureK` is the port source.",
+]
+[source]
+standard = "`HydrideStorageScreening.equilibriumTemperatureK`: the equilibrium condition of a desorption reaction at unit solid activity"
+edition = "1 bara standard fugacity and enthalpy and entropy per mole of H2."
+
+[source.neqsim]
+class = "HydrideStorageScreening"
+members = ["HydrideStorageScreening.equilibriumTemperatureK"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.hydrogen_fugacity]
+unit = "bar"
+description = "Hydrogen fugacity; positive and finite.\n"
+[inputs.desorption_enthalpy]
+unit = "J/mol"
+description = "Desorption reaction enthalpy per mole of H2; positive and finite.\n"
+[inputs.desorption_entropy]
+unit = "J/(mol*K)"
+description = "Desorption reaction entropy per mole of H2; positive and finite.\n"
+[outputs.t]
+unit = "K"
+description = "Equilibrium temperature at the stated fugacity; positive.\n"
+[[valid_range]]
+quantity = "hydrogen_fugacity"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A fugacity at or below zero has no logarithm; the class refuses it as not finite and positive.\n"
+[[valid_range]]
+quantity = "desorption_enthalpy"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.\n"
+[[valid_range]]
+quantity = "desorption_entropy"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.\n"
+[[valid_range]]
+quantity = "fugacity_denominator"
+computed_from = ["hydrogen_fugacity", "desorption_enthalpy", "desorption_entropy"]
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class refuses a denominator at or below zero, the state in which no positive equilibrium temperature exists at this fugacity.\n"
+[worked_example]
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, equilibrium_temperature.f_10.000000000000000_H_59821.389999999990_S_130.70000000000000"
+derivation = "The class test's system, S = 130.7 J/(mol*K) and H = 457.7*130.7 = 59821.38999999999 J/mol, at 10 bar:\n\n  R*ln(10 bar / 1 bar) = 8.314462618 * 2.302585092994046 = 19.14475768046306\n  denominator          = 130.7 - 19.14475768046306 = 111.55524231953694\n  T                    = 59821.38999999999 / 111.55524231953694 = 536.249025649988 K\n\nAt 1 bar the denominator is 130.7 and the answer is 457.7 K, which is the class test's own claim.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+hydrogen_fugacity = 10.0
+desorption_enthalpy = 59821.38999999999
+desorption_entropy = 130.7
+[worked_example.expected]
+t = 536.249025649988
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HydrideStorageScreening.equilibriumTemperatureK"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.314462618
+source = "NeqSim HydrideStorageScreening.GAS_CONSTANT_J_PER_MOL_K"
+[[provenance.constants]]
+name = "STANDARD_FUGACITY"
+value = 1.0
+source = "NeqSim HydrideStorageScreening.STANDARD_FUGACITY_BAR"
+
+[implementations]
+python = "azoth.eos.hydride_equilibrium_temperature"
+rust = "azoth_eos::hydride_equilibrium_temperature"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "at_one_bar"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, equilibrium_temperature.f_1.0000000000000000_H_59821.389999999990_S_130.70000000000000: the class test's 457.7 K."
+tolerance = 1e-12
+[tests.inputs]
+hydrogen_fugacity = 1.0
+desorption_enthalpy = 59821.38999999999
+desorption_entropy = 130.7
+[tests.expected]
+t = 457.7
+[[tests]]
+id = "at_one_hundred_bar"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, equilibrium_temperature.f_100.00000000000000_H_59821.389999999990_S_130.70000000000000"
+tolerance = 1e-12
+[tests.inputs]
+hydrogen_fugacity = 100.0
+desorption_enthalpy = 59821.38999999999
+desorption_entropy = 130.7
+[tests.expected]
+t = 647.3441864702194
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

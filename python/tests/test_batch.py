@@ -314,6 +314,9 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         # `allotrope` names which of the seven S2-S8 rows is read, a categorical input
         # with no float-array column: a batch would return one row N times.
         "eos.sulfur_species_data",
+        # `catalyst` names one of the three finite catalyst rows, a categorical input
+        # with no float-array column: a batch would run one catalyst's time N times.
+        "eos.parahydrogen_equilibration_time",
     }, sorted(excluded)
 
 

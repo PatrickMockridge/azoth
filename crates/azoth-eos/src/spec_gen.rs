@@ -39,6 +39,11 @@
 //!   - specs/calcs/eos/humid_air_relative_humidity.toml
 //!   - specs/calcs/eos/humid_air_saturated_heat_capacity.toml
 //!   - specs/calcs/eos/humid_air_saturation_pressure.toml
+//!   - specs/calcs/eos/hydride_desorption_gibbs_energy.toml
+//!   - specs/calcs/eos/hydride_equilibrium_fugacity.toml
+//!   - specs/calcs/eos/hydride_equilibrium_temperature.toml
+//!   - specs/calcs/eos/hydride_gravimetric_capacity.toml
+//!   - specs/calcs/eos/hydride_volumetric_capacity.toml
 //!   - specs/calcs/eos/hydrogen_conductivity.toml
 //!   - specs/calcs/eos/iapws_henry_law.toml
 //!   - specs/calcs/eos/iapws_saturation_pressure.toml
@@ -61,6 +66,14 @@
 //!   - specs/calcs/eos/muzny_viscosity.toml
 //!   - specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml
 //!   - specs/calcs/eos/parachor_surface_tension.toml
+//!   - specs/calcs/eos/parahydrogen_conductivity_factor.toml
+//!   - specs/calcs/eos/parahydrogen_conversion_heat.toml
+//!   - specs/calcs/eos/parahydrogen_cp_correction.toml
+//!   - specs/calcs/eos/parahydrogen_equilibration_time.toml
+//!   - specs/calcs/eos/parahydrogen_equilibrium_fraction.toml
+//!   - specs/calcs/eos/parahydrogen_equilibrium_rotational_cp.toml
+//!   - specs/calcs/eos/parahydrogen_frozen_rotational_cp.toml
+//!   - specs/calcs/eos/parahydrogen_normal_conversion_heat.toml
 //!   - specs/calcs/eos/pitzer_scale_activity.toml
 //!   - specs/calcs/eos/pr78_kappa.toml
 //!   - specs/calcs/eos/pr_alpha_ab.toml
@@ -8057,6 +8070,801 @@ pub static HUMID_AIR_SATURATION_PRESSURE_SPEC: CalcSpec = CalcSpec {
     tests: HUMID_AIR_SATURATION_PRESSURE_TESTS,
 };
 
+/// Registry entry for `eos.hydride_desorption_gibbs_energy`.
+static HYDRIDE_DESORPTION_GIBBS_ENERGY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and positive.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "hydrogen_fugacity",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A fugacity at or below zero has no logarithm; the class refuses it as not finite and positive.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "desorption_enthalpy",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "desorption_entropy",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.",
+        },
+    },
+];
+
+static HYDRIDE_DESORPTION_GIBBS_ENERGY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "above_the_equilibrium_temperature",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 500.0),
+            ("hydrogen_fugacity", 1.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("gibbs_energy", -5528.610000000001)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "a_second_system_at_one_bar",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 500.0),
+            ("hydrogen_fugacity", 1.0),
+            ("desorption_enthalpy", 75000.0),
+            ("desorption_entropy", 135.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("gibbs_energy", 7500.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.hydride_desorption_gibbs_energy`.
+///
+/// Public and addressable directly, so a calc can hold `&HYDRIDE_DESORPTION_GIBBS_ENERGY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HYDRIDE_DESORPTION_GIBBS_ENERGY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.hydride_desorption_gibbs_energy",
+    checks: HYDRIDE_DESORPTION_GIBBS_ENERGY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 300.0),
+            ("hydrogen_fugacity", 1.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("gibbs_energy", 20611.389999999992)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HYDRIDE_DESORPTION_GIBBS_ENERGY_TESTS,
+};
+
+/// Registry entry for `eos.hydride_equilibrium_fugacity`.
+static HYDRIDE_EQUILIBRIUM_FUGACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and positive.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "desorption_enthalpy",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "desorption_entropy",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "ln_fugacity",
+            min: Some(-745.1332191019412),
+            min_inclusive: false,
+            max: Some(709.782712893384),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class computes `1 bar * exp(...)` and refuses a result that is not finite and positive: below the lower bound the exponential rounds to zero and above the upper bound it overflows.",
+        },
+    },
+];
+
+static HYDRIDE_EQUILIBRIUM_FUGACITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 300.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("fugacity", 0.0002578150595587068)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_five_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 500.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("fugacity", 3.7805817112258207)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.hydride_equilibrium_fugacity`.
+///
+/// Public and addressable directly, so a calc can hold `&HYDRIDE_EQUILIBRIUM_FUGACITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HYDRIDE_EQUILIBRIUM_FUGACITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.hydride_equilibrium_fugacity",
+    checks: HYDRIDE_EQUILIBRIUM_FUGACITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("T", 400.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("fugacity", 0.10356541478318128)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HYDRIDE_EQUILIBRIUM_FUGACITY_TESTS,
+};
+
+/// Registry entry for `eos.hydride_equilibrium_temperature`.
+static HYDRIDE_EQUILIBRIUM_TEMPERATURE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "hydrogen_fugacity",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A fugacity at or below zero has no logarithm; the class refuses it as not finite and positive.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "desorption_enthalpy",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "desorption_entropy",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "fugacity_denominator",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The class refuses a denominator at or below zero, the state in which no positive equilibrium temperature exists at this fugacity.",
+        },
+    },
+];
+
+static HYDRIDE_EQUILIBRIUM_TEMPERATURE_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "at_one_bar",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("hydrogen_fugacity", 1.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("t", 457.7)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_one_hundred_bar",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("hydrogen_fugacity", 100.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("t", 647.3441864702194)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.hydride_equilibrium_temperature`.
+///
+/// Public and addressable directly, so a calc can hold `&HYDRIDE_EQUILIBRIUM_TEMPERATURE_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HYDRIDE_EQUILIBRIUM_TEMPERATURE_SPEC: CalcSpec = CalcSpec {
+    id: "eos.hydride_equilibrium_temperature",
+    checks: HYDRIDE_EQUILIBRIUM_TEMPERATURE_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("hydrogen_fugacity", 10.0),
+            ("desorption_enthalpy", 59821.38999999999),
+            ("desorption_entropy", 130.7),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("t", 536.249025649988)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HYDRIDE_EQUILIBRIUM_TEMPERATURE_TESTS,
+};
+
+/// Registry entry for `eos.hydride_gravimetric_capacity`.
+static HYDRIDE_GRAVIMETRIC_CAPACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "host_molar_mass",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A host molar mass at or below zero is not a substance; the class refuses it as not finite and positive.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "hydrogen_atoms_per_formula",
+            min: Some(1.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A formula unit carries at least one hydrogen atom; the class's `int` guard refuses zero and negative counts.",
+        },
+    },
+];
+
+static HYDRIDE_GRAVIMETRIC_CAPACITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "magnesium_hydride",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("host_molar_mass", 0.024305),
+            ("hydrogen_atoms_per_formula", 2.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hydrogen_mass_fraction", 0.0765886246964387)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "lanthanum_nickel_hydride",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("host_molar_mass", 0.43224),
+            ("hydrogen_atoms_per_formula", 6.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hydrogen_mass_fraction", 0.013798335723088152)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.hydride_gravimetric_capacity`.
+///
+/// Public and addressable directly, so a calc can hold `&HYDRIDE_GRAVIMETRIC_CAPACITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HYDRIDE_GRAVIMETRIC_CAPACITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.hydride_gravimetric_capacity",
+    checks: HYDRIDE_GRAVIMETRIC_CAPACITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("host_molar_mass", 0.01775),
+            ("hydrogen_atoms_per_formula", 3.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hydrogen_mass_fraction", 0.14555917014781106)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HYDRIDE_GRAVIMETRIC_CAPACITY_TESTS,
+};
+
+/// Registry entry for `eos.hydride_volumetric_capacity`.
+static HYDRIDE_VOLUMETRIC_CAPACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "hydrogen_atoms_per_formula",
+            min: Some(1.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A formula unit carries at least one hydrogen atom; the class's `int` guard refuses zero and negative counts.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "formula_units_per_cell",
+            min: Some(1.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A cell carries at least one formula unit; the class's `int` guard refuses zero and negative counts.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "cell_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A cell volume at or below zero is not a cell; the class refuses it as not finite and positive.",
+        },
+    },
+];
+
+static HYDRIDE_VOLUMETRIC_CAPACITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "two_formula_units_per_cell",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("hydrogen_atoms_per_formula", 3.0),
+            ("formula_units_per_cell", 2.0),
+            ("cell_volume", 2.945e-29),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hydrogen_density", 340.9963492089386)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "magnesium_hydride_cell",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("hydrogen_atoms_per_formula", 2.0),
+            ("formula_units_per_cell", 2.0),
+            ("cell_volume", 6.14e-29),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hydrogen_density", 109.03737767864543)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.hydride_volumetric_capacity`.
+///
+/// Public and addressable directly, so a calc can hold `&HYDRIDE_VOLUMETRIC_CAPACITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HYDRIDE_VOLUMETRIC_CAPACITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.hydride_volumetric_capacity",
+    checks: HYDRIDE_VOLUMETRIC_CAPACITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("hydrogen_atoms_per_formula", 3.0),
+            ("formula_units_per_cell", 1.0),
+            ("cell_volume", 2.945e-29),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hydrogen_density", 170.4981746044693)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HYDRIDE_VOLUMETRIC_CAPACITY_TESTS,
+};
+
 /// Registry entry for `eos.hydrogen_conductivity`.
 static HYDROGEN_CONDUCTIVITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -10623,6 +11431,922 @@ pub static PARACHOR_SURFACE_TENSION_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: PARACHOR_SURFACE_TENSION_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_conductivity_factor`.
+static PARAHYDROGEN_CONDUCTIVITY_FACTOR_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_CONDUCTIVITY_FACTOR_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "half_para_at_seventy_seven_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 77.0), ("para_fraction", 0.5)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("factor", 0.9761154992831733)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "pure_para_at_twenty_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0), ("para_fraction", 1.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("factor", 0.9205354280739427)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "normal_composition_at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0), ("para_fraction", 0.25)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("factor", 1.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_conductivity_factor`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_CONDUCTIVITY_FACTOR_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_CONDUCTIVITY_FACTOR_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_conductivity_factor",
+    checks: PARAHYDROGEN_CONDUCTIVITY_FACTOR_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("factor", 0.9207233821576409)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_CONDUCTIVITY_FACTOR_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_conversion_heat`.
+static PARAHYDROGEN_CONVERSION_HEAT_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "initial_para_fraction",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A para fraction outside `[0, 1]` is not a composition; the class refuses a non-finite fraction or one outside the range.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "final_para_fraction",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A para fraction outside `[0, 1]` is not a composition; the class refuses a non-finite fraction or one outside the range.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+        },
+    },
+];
+
+static PARAHYDROGEN_CONVERSION_HEAT_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "normal_to_ninety_percent_para",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("initial_para_fraction", 0.25),
+            ("final_para_fraction", 0.9),
+            ("T", 77.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat", 448597.3208178741)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "equal_fractions_answer_zero",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("initial_para_fraction", 0.5),
+            ("final_para_fraction", 0.5),
+            ("T", 77.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat", 0.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_conversion_heat`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_CONVERSION_HEAT_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_CONVERSION_HEAT_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_conversion_heat",
+    checks: PARAHYDROGEN_CONVERSION_HEAT_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("initial_para_fraction", 0.0),
+            ("final_para_fraction", 1.0),
+            ("T", 77.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat", 690149.724335191)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_CONVERSION_HEAT_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_cp_correction`.
+static PARAHYDROGEN_CP_CORRECTION_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_CP_CORRECTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "cryogenic_correction_at_forty_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 40.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 7482.612459948552)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_ten_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 10.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 0.42123068411727244)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_cp_correction`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_CP_CORRECTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_CP_CORRECTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_cp_correction",
+    checks: PARAHYDROGEN_CP_CORRECTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 1.0824588512004993)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_CP_CORRECTION_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_equilibration_time`.
+static PARAHYDROGEN_EQUILIBRATION_TIME_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_EQUILIBRATION_TIME_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "charcoal_at_its_reference_temperature",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 77.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("catalyst", "activated_charcoal")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("time", 1800.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "paramagnetic_oxide_at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("catalyst", "paramagnetic_oxide")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("time", 94.19253349828647)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_equilibration_time`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_EQUILIBRATION_TIME_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_EQUILIBRATION_TIME_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_equilibration_time",
+    checks: PARAHYDROGEN_EQUILIBRATION_TIME_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("catalyst", "hydrous_ferric_oxide")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("time", 106803.69871103273)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_EQUILIBRATION_TIME_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_equilibrium_fraction`.
+static PARAHYDROGEN_EQUILIBRIUM_FRACTION_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_EQUILIBRIUM_FRACTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "liquid_hydrogen_at_twenty_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("para_fraction", 0.998226057734196)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "room_temperature_at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("para_fraction", 0.2506512775226229)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_equilibrium_fraction`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_EQUILIBRIUM_FRACTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_EQUILIBRIUM_FRACTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_equilibrium_fraction",
+    checks: PARAHYDROGEN_EQUILIBRIUM_FRACTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 77.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("para_fraction", 0.5061981741040963)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_EQUILIBRIUM_FRACTION_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_equilibrium_rotational_cp`.
+static PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "at_twenty_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 531.4183274216069)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 3956.0867634007495)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_equilibrium_rotational_cp`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_equilibrium_rotational_cp",
+    checks: PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 77.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 5468.698192759653)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_frozen_rotational_cp`.
+static PARAHYDROGEN_FROZEN_ROTATIONAL_CP_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_FROZEN_ROTATIONAL_CP_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "at_twenty_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 2.5987109759569354e-05)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 3955.004304549549)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_frozen_rotational_cp`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_FROZEN_ROTATIONAL_CP_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_FROZEN_ROTATIONAL_CP_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_frozen_rotational_cp",
+    checks: PARAHYDROGEN_FROZEN_ROTATIONAL_CP_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 77.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 305.58261898906653)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_FROZEN_ROTATIONAL_CP_TESTS,
+};
+
+/// Registry entry for `eos.parahydrogen_normal_conversion_heat`.
+static PARAHYDROGEN_NORMAL_CONVERSION_HEAT_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.",
+    },
+}];
+
+static PARAHYDROGEN_NORMAL_CONVERSION_HEAT_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "at_liquid_nitrogen_temperature",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 77.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat", 176815.09923312126)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "warm_gas_at_three_hundred_kelvin",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat", 22.799063746206773)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.parahydrogen_normal_conversion_heat`.
+///
+/// Public and addressable directly, so a calc can hold `&PARAHYDROGEN_NORMAL_CONVERSION_HEAT_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static PARAHYDROGEN_NORMAL_CONVERSION_HEAT_SPEC: CalcSpec = CalcSpec {
+    id: "eos.parahydrogen_normal_conversion_heat",
+    checks: PARAHYDROGEN_NORMAL_CONVERSION_HEAT_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat", 526479.3778365335)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: PARAHYDROGEN_NORMAL_CONVERSION_HEAT_TESTS,
 };
 
 /// Registry entry for `eos.pitzer_scale_activity`.
@@ -18273,6 +19997,11 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &HUMID_AIR_RELATIVE_HUMIDITY_SPEC,
     &HUMID_AIR_SATURATED_HEAT_CAPACITY_SPEC,
     &HUMID_AIR_SATURATION_PRESSURE_SPEC,
+    &HYDRIDE_DESORPTION_GIBBS_ENERGY_SPEC,
+    &HYDRIDE_EQUILIBRIUM_FUGACITY_SPEC,
+    &HYDRIDE_EQUILIBRIUM_TEMPERATURE_SPEC,
+    &HYDRIDE_GRAVIMETRIC_CAPACITY_SPEC,
+    &HYDRIDE_VOLUMETRIC_CAPACITY_SPEC,
     &HYDROGEN_CONDUCTIVITY_SPEC,
     &IAPWS_HENRY_LAW_SPEC,
     &IAPWS_SATURATION_PRESSURE_SPEC,
@@ -18295,6 +20024,14 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &MUZNY_VISCOSITY_SPEC,
     &NITRIC_SULFURIC_ACID_VAPOR_PRESSURE_SPEC,
     &PARACHOR_SURFACE_TENSION_SPEC,
+    &PARAHYDROGEN_CONDUCTIVITY_FACTOR_SPEC,
+    &PARAHYDROGEN_CONVERSION_HEAT_SPEC,
+    &PARAHYDROGEN_CP_CORRECTION_SPEC,
+    &PARAHYDROGEN_EQUILIBRATION_TIME_SPEC,
+    &PARAHYDROGEN_EQUILIBRIUM_FRACTION_SPEC,
+    &PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP_SPEC,
+    &PARAHYDROGEN_FROZEN_ROTATIONAL_CP_SPEC,
+    &PARAHYDROGEN_NORMAL_CONVERSION_HEAT_SPEC,
     &PITZER_SCALE_ACTIVITY_SPEC,
     &PR78_KAPPA_SPEC,
     &PR_ALPHA_AB_SPEC,

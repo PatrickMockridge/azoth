@@ -159,6 +159,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyHydrateInhibitorConcentrationResult>()?;
     m.add_class::<crate::transport_gen::PyHydrateInhibitorWtResult>()?;
     m.add_class::<crate::transport_gen::PyHydrateRiskMapResult>()?;
+    m.add_class::<crate::transport_gen::PyHydrideDesorptionGibbsEnergyResult>()?;
+    m.add_class::<crate::transport_gen::PyHydrideEquilibriumFugacityResult>()?;
+    m.add_class::<crate::transport_gen::PyHydrideEquilibriumTemperatureResult>()?;
+    m.add_class::<crate::transport_gen::PyHydrideGravimetricCapacityResult>()?;
+    m.add_class::<crate::transport_gen::PyHydrideVolumetricCapacityResult>()?;
     m.add_class::<crate::transport_gen::PyHydrogenConductivityResult>()?;
     m.add_class::<crate::transport_gen::PyHydrogenPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyIapwsHenryLawResult>()?;
@@ -196,6 +201,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyNrtlActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyParachorMixtureSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyParachorSurfaceTensionResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenConductivityFactorResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenConversionHeatResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenCpCorrectionResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenEquilibrationTimeResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenEquilibriumFractionResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenEquilibriumRotationalCpResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenFrozenRotationalCpResult>()?;
+    m.add_class::<crate::transport_gen::PyParahydrogenNormalConversionHeatResult>()?;
     m.add_class::<crate::transport_gen::PyParahydrogenSolidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPcsaftRahmatPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPfctMod86ViscosityResult>()?;
@@ -1091,6 +1104,26 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::eos::hydrate_inhibitor_wt, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::hydrate_risk_map, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::hydride_desorption_gibbs_energy,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::hydride_equilibrium_fugacity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::hydride_equilibrium_temperature,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::hydride_gravimetric_capacity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::hydride_volumetric_capacity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::hydrogen_conductivity,
         m
     )?)?;
@@ -1191,6 +1224,38 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::parachor_surface_tension,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_conductivity_factor,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_conversion_heat,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_cp_correction,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_equilibration_time,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_equilibrium_fraction,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_equilibrium_rotational_cp,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_frozen_rotational_cp,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::parahydrogen_normal_conversion_heat,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

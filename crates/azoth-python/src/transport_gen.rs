@@ -8838,6 +8838,208 @@ impl From<&azoth_eos::results::HydrateRiskMapResult> for PyHydrateRiskMapResult 
         }
     }
 }
+/// Result of `eos.hydride_desorption_gibbs_energy`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HydrideDesorptionGibbsEnergyResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHydrideDesorptionGibbsEnergyResult {
+    /// Desorption Gibbs energy per mole of H2; negative favours desorption. Zero at the equilibrium state.
+    #[pyo3(get)]
+    pub gibbs_energy: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHydrideDesorptionGibbsEnergyResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HydrideDesorptionGibbsEnergyResult(gibbs_energy={:?}, {} warning(s))",
+            self.gibbs_energy,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HydrideDesorptionGibbsEnergyResult>
+    for PyHydrideDesorptionGibbsEnergyResult
+{
+    fn from(r: &azoth_eos::results::HydrideDesorptionGibbsEnergyResult) -> Self {
+        Self {
+            gibbs_energy: PyQty {
+                magnitude_si: r.gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.hydride_equilibrium_fugacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HydrideEquilibriumFugacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHydrideEquilibriumFugacityResult {
+    /// Hydrogen fugacity at which the reaction is at equilibrium; positive and finite.
+    #[pyo3(get)]
+    pub fugacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHydrideEquilibriumFugacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HydrideEquilibriumFugacityResult(fugacity={:?}, {} warning(s))",
+            self.fugacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HydrideEquilibriumFugacityResult>
+    for PyHydrideEquilibriumFugacityResult
+{
+    fn from(r: &azoth_eos::results::HydrideEquilibriumFugacityResult) -> Self {
+        Self {
+            fugacity: PyQty {
+                magnitude_si: r.fugacity.value,
+                unit: "bar".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.hydride_equilibrium_temperature`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HydrideEquilibriumTemperatureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHydrideEquilibriumTemperatureResult {
+    /// Equilibrium temperature at the stated fugacity; positive.
+    #[pyo3(get)]
+    pub t: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHydrideEquilibriumTemperatureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HydrideEquilibriumTemperatureResult(t={:?}, {} warning(s))",
+            self.t,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HydrideEquilibriumTemperatureResult>
+    for PyHydrideEquilibriumTemperatureResult
+{
+    fn from(r: &azoth_eos::results::HydrideEquilibriumTemperatureResult) -> Self {
+        Self {
+            t: PyQty {
+                magnitude_si: r.t.value,
+                unit: "K".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.hydride_gravimetric_capacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HydrideGravimetricCapacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHydrideGravimetricCapacityResult {
+    /// Hydrogen mass over fully hydrogenated solid mass; 0.14555917014781103 for the class test's row, which is its 14.56 percent.
+    #[pyo3(get)]
+    pub hydrogen_mass_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHydrideGravimetricCapacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HydrideGravimetricCapacityResult(hydrogen_mass_fraction={:?}, {} warning(s))",
+            self.hydrogen_mass_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HydrideGravimetricCapacityResult>
+    for PyHydrideGravimetricCapacityResult
+{
+    fn from(r: &azoth_eos::results::HydrideGravimetricCapacityResult) -> Self {
+        Self {
+            hydrogen_mass_fraction: r.hydrogen_mass_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.hydride_volumetric_capacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HydrideVolumetricCapacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHydrideVolumetricCapacityResult {
+    /// Hydrogen mass per unit cell volume; 170.4981746044693 for the class test's row, which is its 170.6 g/L.
+    #[pyo3(get)]
+    pub hydrogen_density: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHydrideVolumetricCapacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HydrideVolumetricCapacityResult(hydrogen_density={:?}, {} warning(s))",
+            self.hydrogen_density,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HydrideVolumetricCapacityResult>
+    for PyHydrideVolumetricCapacityResult
+{
+    fn from(r: &azoth_eos::results::HydrideVolumetricCapacityResult) -> Self {
+        Self {
+            hydrogen_density: PyQty {
+                magnitude_si: r.hydrogen_density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.hydrogen_conductivity`, transported.
 #[pyclass(
     frozen,
@@ -10714,6 +10916,328 @@ impl From<&azoth_eos::results::ParachorSurfaceTensionResult> for PyParachorSurfa
             sigma: PyQty {
                 magnitude_si: r.sigma.value,
                 unit: "N/m".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_conductivity_factor`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenConductivityFactorResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenConductivityFactorResult {
+    /// Multiplier for normal-hydrogen thermal conductivity; 0.9207233821576409 at 20 K and 0.9761154992831733 at 77 K with a 0.5 para fraction.
+    #[pyo3(get)]
+    pub factor: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenConductivityFactorResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenConductivityFactorResult(factor={:?}, {} warning(s))",
+            self.factor,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenConductivityFactorResult>
+    for PyParahydrogenConductivityFactorResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenConductivityFactorResult) -> Self {
+        Self {
+            factor: r.factor,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_conversion_heat`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenConversionHeatResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenConversionHeatResult {
+    /// Heat released per kilogram of hydrogen; positive when the final state has lower rotational energy.
+    #[pyo3(get)]
+    pub heat: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenConversionHeatResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenConversionHeatResult(heat={:?}, {} warning(s))",
+            self.heat,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenConversionHeatResult>
+    for PyParahydrogenConversionHeatResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenConversionHeatResult) -> Self {
+        Self {
+            heat: PyQty {
+                magnitude_si: r.heat.value,
+                unit: "J/kg".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_cp_correction`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenCpCorrectionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenCpCorrectionResult {
+    /// Equilibrium minus frozen-normal rotational heat capacity; 1.0824588512004993 J/(kg*K) at 300 K and 7482.612459948552 J/(kg*K) at 40 K.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenCpCorrectionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenCpCorrectionResult(heat_capacity={:?}, {} warning(s))",
+            self.heat_capacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenCpCorrectionResult>
+    for PyParahydrogenCpCorrectionResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenCpCorrectionResult) -> Self {
+        Self {
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(kg*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_equilibration_time`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenEquilibrationTimeResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenEquilibrationTimeResult {
+    /// First-order conversion time constant, clamped to `[1, 1e12]` s.
+    #[pyo3(get)]
+    pub time: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenEquilibrationTimeResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenEquilibrationTimeResult(time={:?}, {} warning(s))",
+            self.time,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenEquilibrationTimeResult>
+    for PyParahydrogenEquilibrationTimeResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenEquilibrationTimeResult) -> Self {
+        Self {
+            time: PyQty {
+                magnitude_si: r.time.value,
+                unit: "s".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_equilibrium_fraction`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenEquilibriumFractionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenEquilibriumFractionResult {
+    /// Equilibrium para-hydrogen fraction in `[0, 1]`; 0.5061981741040963 at 77 K and 0.2506512775226229 at 300 K.
+    #[pyo3(get)]
+    pub para_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenEquilibriumFractionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenEquilibriumFractionResult(para_fraction={:?}, {} warning(s))",
+            self.para_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenEquilibriumFractionResult>
+    for PyParahydrogenEquilibriumFractionResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenEquilibriumFractionResult) -> Self {
+        Self {
+            para_fraction: r.para_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_equilibrium_rotational_cp`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenEquilibriumRotationalCpResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenEquilibriumRotationalCpResult {
+    /// Rotational heat capacity at spin equilibrium; 5468.698192759653 J/(kg*K) at 77 K and 3956.0867634007495 J/(kg*K) at 300 K.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenEquilibriumRotationalCpResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenEquilibriumRotationalCpResult(heat_capacity={:?}, {} warning(s))",
+            self.heat_capacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenEquilibriumRotationalCpResult>
+    for PyParahydrogenEquilibriumRotationalCpResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenEquilibriumRotationalCpResult) -> Self {
+        Self {
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(kg*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_frozen_rotational_cp`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenFrozenRotationalCpResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenFrozenRotationalCpResult {
+    /// Rotational heat capacity at the frozen normal composition; 305.58261898906653 J/(kg*K) at 77 K and 3955.004304549549 J/(kg*K) at 300 K.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenFrozenRotationalCpResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenFrozenRotationalCpResult(heat_capacity={:?}, {} warning(s))",
+            self.heat_capacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenFrozenRotationalCpResult>
+    for PyParahydrogenFrozenRotationalCpResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenFrozenRotationalCpResult) -> Self {
+        Self {
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(kg*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.parahydrogen_normal_conversion_heat`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ParahydrogenNormalConversionHeatResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyParahydrogenNormalConversionHeatResult {
+    /// Heat released per kilogram of hydrogen; positive when the conversion releases heat. 526479.3778365335 J/kg at 20 K and 22.799063746206773 J/kg at 300 K.
+    #[pyo3(get)]
+    pub heat: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyParahydrogenNormalConversionHeatResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ParahydrogenNormalConversionHeatResult(heat={:?}, {} warning(s))",
+            self.heat,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ParahydrogenNormalConversionHeatResult>
+    for PyParahydrogenNormalConversionHeatResult
+{
+    fn from(r: &azoth_eos::results::ParahydrogenNormalConversionHeatResult) -> Self {
+        Self {
+            heat: PyQty {
+                magnitude_si: r.heat.value,
+                unit: "J/kg".to_string(),
             },
             warnings: transport(&r.warnings),
         }

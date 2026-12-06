@@ -141,6 +141,11 @@
 //!   - specs/models/eos/hydrate_inhibitor_concentration.toml
 //!   - specs/models/eos/hydrate_inhibitor_wt.toml
 //!   - specs/models/eos/hydrate_risk_map.toml
+//!   - specs/calcs/eos/hydride_desorption_gibbs_energy.toml
+//!   - specs/calcs/eos/hydride_equilibrium_fugacity.toml
+//!   - specs/calcs/eos/hydride_equilibrium_temperature.toml
+//!   - specs/calcs/eos/hydride_gravimetric_capacity.toml
+//!   - specs/calcs/eos/hydride_volumetric_capacity.toml
 //!   - specs/calcs/eos/hydrogen_conductivity.toml
 //!   - specs/models/eos/hydrogen_phase.toml
 //!   - specs/calcs/eos/iapws_henry_law.toml
@@ -178,6 +183,14 @@
 //!   - specs/models/eos/nrtl_activity_coefficients.toml
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
 //!   - specs/calcs/eos/parachor_surface_tension.toml
+//!   - specs/calcs/eos/parahydrogen_conductivity_factor.toml
+//!   - specs/calcs/eos/parahydrogen_conversion_heat.toml
+//!   - specs/calcs/eos/parahydrogen_cp_correction.toml
+//!   - specs/calcs/eos/parahydrogen_equilibration_time.toml
+//!   - specs/calcs/eos/parahydrogen_equilibrium_fraction.toml
+//!   - specs/calcs/eos/parahydrogen_equilibrium_rotational_cp.toml
+//!   - specs/calcs/eos/parahydrogen_frozen_rotational_cp.toml
+//!   - specs/calcs/eos/parahydrogen_normal_conversion_heat.toml
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
 //!   - specs/models/eos/pcsaft_rahmat_phase.toml
 //!   - specs/models/eos/pfct_mod86_viscosity.toml
@@ -2224,6 +2237,77 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     (
+        "eos.hydride_desorption_gibbs_energy",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.hydride_desorption_gibbs_energy",
+        "hydrogen_fugacity",
+        "pressure",
+    ),
+    (
+        "eos.hydride_desorption_gibbs_energy",
+        "desorption_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.hydride_desorption_gibbs_energy",
+        "desorption_entropy",
+        "molar_heat_capacity",
+    ),
+    (
+        "eos.hydride_equilibrium_fugacity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.hydride_equilibrium_fugacity",
+        "desorption_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.hydride_equilibrium_fugacity",
+        "desorption_entropy",
+        "molar_heat_capacity",
+    ),
+    (
+        "eos.hydride_equilibrium_temperature",
+        "hydrogen_fugacity",
+        "pressure",
+    ),
+    (
+        "eos.hydride_equilibrium_temperature",
+        "desorption_enthalpy",
+        "molar_energy",
+    ),
+    (
+        "eos.hydride_equilibrium_temperature",
+        "desorption_entropy",
+        "molar_heat_capacity",
+    ),
+    (
+        "eos.hydride_gravimetric_capacity",
+        "host_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.hydride_gravimetric_capacity",
+        "hydrogen_atoms_per_formula",
+        "dimensionless",
+    ),
+    (
+        "eos.hydride_volumetric_capacity",
+        "hydrogen_atoms_per_formula",
+        "dimensionless",
+    ),
+    (
+        "eos.hydride_volumetric_capacity",
+        "formula_units_per_cell",
+        "dimensionless",
+    ),
+    ("eos.hydride_volumetric_capacity", "cell_volume", "volume"),
+    (
         "eos.hydrogen_conductivity",
         "T",
         "thermodynamic_temperature",
@@ -2714,6 +2798,61 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.parachor_surface_tension", "rho_l", "mass_density"),
     ("eos.parachor_surface_tension", "rho_v", "mass_density"),
     ("eos.parachor_surface_tension", "M", "molar_mass"),
+    (
+        "eos.parahydrogen_conductivity_factor",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_conductivity_factor",
+        "para_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.parahydrogen_conversion_heat",
+        "initial_para_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.parahydrogen_conversion_heat",
+        "final_para_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.parahydrogen_conversion_heat",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_cp_correction",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_equilibration_time",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_equilibrium_fraction",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_equilibrium_rotational_cp",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_frozen_rotational_cp",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.parahydrogen_normal_conversion_heat",
+        "T",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.parahydrogen_solid_phase",
         "T",

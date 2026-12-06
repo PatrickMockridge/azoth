@@ -1,0 +1,102 @@
+id = "eos.parahydrogen_equilibrium_fraction"
+name = "Equilibrium para-hydrogen fraction"
+summary = "The equilibrium para-hydrogen fraction of molecular hydrogen at a stated temperature, from the rigid-rotor partition functions of the para and ortho spin isomers."
+equation = "q_para = sum over even j <= 80 of (2*j+1)*exp(-85.3*j*(j+1)/T); q_ortho = the same sum over odd j; para_fraction = q_para/(q_para + 3*q_ortho)"
+latex = '''p_{\mathrm{eq}}(T) = \frac{q_{\mathrm{para}}}{q_{\mathrm{para}} + 3\,q_{\mathrm{ortho}}}, \qquad q = \sum_j (2j+1)\exp\left(-\frac{\Theta_{\mathrm{rot}} j(j+1)}{T}\right)'''
+assumptions = [
+    "**the rigid rotor is the model**: rotational levels only, with the 85.3 K rotational temperature of molecular hydrogen and no vibrational or translational contribution.\n",
+    "**the nuclear spin weights are three to one**, ortho over para, as the class states; a different weighting is a different gas.\n",
+    "**the sum stops at J = 80**, the class's cap; the omitted terms are below `1e-15` of the sum at every temperature the class admits.\n",
+]
+notes = [
+    "**the ortho fraction is one minus this answer**, and is not a separate calculation.\n",
+    "**the normal composition is 0.25**, the room-temperature value the class declares as `NORMAL_PARA_FRACTION`; this id answers the equilibrium composition, not the frozen normal one.\n",
+    "**the class truncates the level sum at J = 80** and computes both families from the same loop; the kernel shares one helper with the other seven para/ortho ids.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/ParaOrthoH2Correction.getEquilibriumParaFraction` is the port source.",
+]
+[source]
+standard = "`ParaOrthoH2Correction.getEquilibriumParaFraction`: the rigid-rotor partition function with nuclear spin weights"
+edition = "The even-J para and odd-J ortho hydrogen spin isomers, three to one."
+
+[source.neqsim]
+class = "ParaOrthoH2Correction"
+members = ["ParaOrthoH2Correction.getEquilibriumParaFraction"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.T]
+unit = "K"
+description = "Hydrogen temperature; positive and finite.\n"
+[outputs.para_fraction]
+unit = "dimensionless"
+description = "Equilibrium para-hydrogen fraction in `[0, 1]`; 0.5061981741040963 at 77 K and 0.2506512775226229 at 300 K.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n"
+[worked_example]
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, para_fraction.T_77.000000000000000"
+derivation = "At 77 K the two sums are:\n\n  q_para  = 1.006491153666895\n  q_ortho = 0.32728102342422455\n  para_fraction = 1.006491153666895 / (1.006491153666895 + 3*0.32728102342422455)\n                = 1.006491153666895 / 1.9883342239395685 = 0.5061981741040963\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 77.0
+[worked_example.expected]
+para_fraction = 0.5061981741040963
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ParaOrthoH2Correction.getEquilibriumParaFraction"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.314462618
+source = "NeqSim ParaOrthoH2Correction.GAS_CONSTANT"
+[[provenance.constants]]
+name = "ROTATIONAL_TEMPERATURE"
+value = 85.3
+source = "NeqSim ParaOrthoH2Correction.ROTATIONAL_TEMPERATURE_K"
+[[provenance.constants]]
+name = "ORTHO_SPIN_WEIGHT"
+value = 3.0
+source = "NeqSim ParaOrthoH2Correction.getEquilibriumParaFraction's 3.0 ortho weighting"
+[[provenance.constants]]
+name = "MAX_ROTATIONAL_QUANTUM_NUMBER"
+value = 80
+source = "NeqSim ParaOrthoH2Correction.MAX_ROTATIONAL_QUANTUM_NUMBER"
+
+[implementations]
+python = "azoth.eos.parahydrogen_equilibrium_fraction"
+rust = "azoth_eos::parahydrogen_equilibrium_fraction"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "liquid_hydrogen_at_twenty_kelvin"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, para_fraction.T_20.000000000000000: above 0.995."
+tolerance = 1e-12
+[tests.inputs]
+T = 20.0
+[tests.expected]
+para_fraction = 0.998226057734196
+[[tests]]
+id = "room_temperature_at_three_hundred_kelvin"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, para_fraction.T_300.00000000000000: just above the normal 0.25."
+tolerance = 1e-12
+[tests.inputs]
+T = 300.0
+[tests.expected]
+para_fraction = 0.2506512775226229
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

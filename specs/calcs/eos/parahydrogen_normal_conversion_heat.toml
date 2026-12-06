@@ -1,0 +1,109 @@
+id = "eos.parahydrogen_normal_conversion_heat"
+name = "Normal-to-equilibrium para-hydrogen conversion heat"
+summary = "The heat released when normal hydrogen, at its 0.25 para fraction, converts to the equilibrium para fraction at a stated temperature."
+equation = "E(p,T) = p*E_para(T) + (1-p)*E_ortho(T), with E_family = sum(w_j*R*85.3*j*(j+1))/q_family; heat = (E(0.25,T) - E(p_eq(T),T))/2.01588e-3"
+latex = '''Q = \frac{E(0.25,T) - E(p_{\mathrm{eq}},T)}{M_{\mathrm{H_2}}}'''
+assumptions = [
+    "**normal hydrogen is 0.25 para**, the room-temperature composition the class declares.\n",
+    "**the conversion is at fixed temperature** and the released heat is the rotational-energy difference; no sensible heat or latent heat is included.\n",
+    "**the equilibrium composition is the class's rigid-rotor answer**, not a measured ortho-para mixture.\n",
+]
+notes = [
+    "**the source returns J/kg and divides by the hydrogen molar mass**, 2.01588e-3 kg/mol; the sign is positive when the final state has lower rotational energy.\n",
+    "**the temperature derivative of this answer is not the Cp correction**: this is a composition change at fixed T, and `eos.parahydrogen_cp_correction` is the heat capacity at equilibrium minus the frozen-normal one.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/ParaOrthoH2Correction.getNormalToEquilibriumHeatJPerKg` is the port source.",
+]
+[source]
+standard = "`ParaOrthoH2Correction.getNormalToEquilibriumHeatJPerKg`: the rigid-rotor rotational-energy difference between two spin-isomer compositions"
+edition = "Normal hydrogen at 0.25 para and the equilibrium composition, per kilogram of H2."
+
+[source.neqsim]
+class = "ParaOrthoH2Correction"
+members = ["ParaOrthoH2Correction.getNormalToEquilibriumHeatJPerKg", "ParaOrthoH2Correction.getConversionHeatJPerKg"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.T]
+unit = "K"
+description = "Hydrogen temperature; positive and finite.\n"
+[outputs.heat]
+unit = "J/kg"
+description = "Heat released per kilogram of hydrogen; positive when the conversion releases heat. 526479.3778365335 J/kg at 20 K and 22.799063746206773 J/kg at 300 K.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n"
+[worked_example]
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, normal_to_equilibrium_heat.T_20.000000000000000"
+derivation = "At 20 K the partition sums give E_para = 1.637980318210828e-07 J/mol and E_ortho = 1418.4473226308 J/mol, and the equilibrium para fraction is 0.998226057734196:\n\n  E(0.25)   = 0.25*1.637980318210828e-07 + 0.75*1418.4473226308 = 1063.8354920140496 J/mol\n  E(p_eq)   = 0.998226057734196*1.637980318210828e-07 + 0.001773942265804*1418.4473226308\n            = 2.5162438209387097 J/mol\n  heat      = (1063.8354920140496 - 2.5162438209387097)/2.01588e-3 = 526479.3778365335 J/kg\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 20.0
+[worked_example.expected]
+heat = 526479.3778365335
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ParaOrthoH2Correction.getNormalToEquilibriumHeatJPerKg"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.314462618
+source = "NeqSim ParaOrthoH2Correction.GAS_CONSTANT"
+[[provenance.constants]]
+name = "ROTATIONAL_TEMPERATURE"
+value = 85.3
+source = "NeqSim ParaOrthoH2Correction.ROTATIONAL_TEMPERATURE_K"
+[[provenance.constants]]
+name = "NORMAL_PARA_FRACTION"
+value = 0.25
+source = "NeqSim ParaOrthoH2Correction.NORMAL_PARA_FRACTION"
+[[provenance.constants]]
+name = "ORTHO_SPIN_WEIGHT"
+value = 3.0
+source = "NeqSim ParaOrthoH2Correction.getEquilibriumParaFraction's 3.0 ortho weighting"
+[[provenance.constants]]
+name = "MAX_ROTATIONAL_QUANTUM_NUMBER"
+value = 80
+source = "NeqSim ParaOrthoH2Correction.MAX_ROTATIONAL_QUANTUM_NUMBER"
+[[provenance.constants]]
+name = "MOLAR_MASS_H2"
+value = 0.00201588
+source = "NeqSim ParaOrthoH2Correction.MOLAR_MASS_H2_KG_PER_MOL"
+
+[implementations]
+python = "azoth.eos.parahydrogen_normal_conversion_heat"
+rust = "azoth_eos::parahydrogen_normal_conversion_heat"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "at_liquid_nitrogen_temperature"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, normal_to_equilibrium_heat.T_77.000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 77.0
+[tests.expected]
+heat = 176815.09923312126
+[[tests]]
+id = "warm_gas_at_three_hundred_kelvin"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, normal_to_equilibrium_heat.T_300.00000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 300.0
+[tests.expected]
+heat = 22.799063746206773
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
