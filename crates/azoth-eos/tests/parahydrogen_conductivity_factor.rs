@@ -59,3 +59,18 @@ fn every_case_in_the_spec() {
         "expected several active cases, ran {executed}"
     );
 }
+
+#[test]
+fn the_absent_fraction_is_the_equilibrium_one() {
+    let absent = parahydrogen_conductivity_factor(kelvins(77.0), None)
+        .expect("77 K is inside the temperature range");
+    let equilibrium = parahydrogen_conductivity_factor(kelvins(77.0), Some(0.5061981741040963))
+        .expect("the equilibrium fraction is inside [0, 1]");
+    assert!(
+        (absent.factor - equilibrium.factor).abs() < 1e-15,
+        "the one-argument answer is the two-argument one at the equilibrium fraction: \
+         {} against {}",
+        absent.factor,
+        equilibrium.factor
+    );
+}
