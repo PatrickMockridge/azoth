@@ -252,6 +252,23 @@ cd validation/neqsim
   > captures/para_ortho_h2_probe.tsv
 ```
 
+## Amine screening and CO2 equilibrium
+
+**`AmineProbe` records the two `thermo/util/amines` utility classes that produce numbers.**
+It prints `AmineKentEisenberg.amineMolarity` over the class test's mass fractions and
+molar masses (the class's own mol/L; the spec publishes mol/m3), the Kent-Eisenberg CO2
+partial pressure for MEA, DEA and MDEA over loadings and temperatures, the three
+`AmineHeatOfAbsorption` calculations - the differential CO2 heat at every amine type and
+at both piecewise kinks (`0.35` for DEA, `0.4` for MEA), the H2S heat, and the 50-step
+total heat per mole of amine - and the class's refused and non-finite states beside
+them.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar AmineProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar AmineProbe > captures/amine_probe.tsv
+```
+
 ## Transport and surface tension
 
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
