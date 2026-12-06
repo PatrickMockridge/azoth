@@ -4781,7 +4781,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pump': {
         "calc_id": 'process.pump',
         "name": 'Pump',
-        "spec": {'path': 'specs/models/process/pump.toml', 'sha256': '1c7950a736f0e953bb0c2bb3ccaebe6f42c053e3c590e6f8cd731e9e76079ffe'},
+        "spec": {'path': 'specs/models/process/pump.toml', 'sha256': '3a0ba34bb1a077b65d3dd1e4680d73fb401ad3977effeebdf21b56481799e0ca'},
         "code": [{'path': 'python/src/azoth/process/reference/pump.py', 'sha256': '1db61a8f8cea134858b0fdacb254beea2d303005415473afbd35f524e325fcb8'}, {'path': 'crates/azoth-process/src/models/pump.rs', 'sha256': '0a98fe791dc98d2004e0921a1b29effbb8a8f585d9a1b011e4dc1ce4fb09d857'}],
         "source": 'NeqSim process/equipment/pump/Pump.java and process/equipment/pump/PumpChart.java',
         "verification": 'partially_verified',
