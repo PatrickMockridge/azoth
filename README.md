@@ -80,7 +80,7 @@ them different.
   assumption that azoth is the one that is wrong. "A divergence is a finding, never a
   failure" reads the other way round, and that reading cost a session: a probe that
   subtracted the wrong quantity reported a NeqSim defect that was azoth's own.
-- **An agentic layer.** Ninety skills under `skills/` teach an agent to call the library,
+- **An agentic layer.** Ninety-two skills under `skills/` teach an agent to call the library,
   and two four-role teams — HAZOP and intake — chain them. `python tools/launch_dsh.py` starts DeepSeek
   Harness with an engineering persona, a welcome card, the skills, a calculation plugin
   for every registered id, and the default demo flowsheet. A calculation run can also be
@@ -103,7 +103,10 @@ python tools/launch_dsh.py web --permission-mode read-only --provider openai --m
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 ```
 
-The default experience mounts the planning hierarchy: a planner root, seven group leads,
+The task-oriented manual is [Running the DeepSeek Harness](https://patrickmockridge.github.io/azoth/manual/using/deepseek-harness.html),
+and the normative contract is [the DeepSeek Harness chapter](docs/src/agentic/harness.md).
+
+The default experience mounts the planning hierarchy: a planner root, the group leads,
 one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 92
 skills and the demo flowsheet. It also registers the solo `azoth-engineer` and the paired
 `azoth-engineer-checker` presets, and the new-session agent-preset chip selects the mode per
@@ -112,13 +115,13 @@ A report, data table or notebook also passes through three deliverable experts b
 issued — `azoth-report-editor`, `azoth-data-scientist` and `azoth-data-visualiser` — spawned
 by the planner after assembly and by the paired checker before it signs; they return
 numbered findings and the drafting agent applies them.
-`--max-agents` sets the live pool (64 by default); `--no-team` chooses the solo engineer as
+`--max-agents` sets the live subagent pool; `--no-team` chooses the solo engineer as
 the web default; `--persona software` leaves DSH's coding preset in place.
 
 | Surface | Names | What it exposes |
 |---|---|---|
 | calculation plugin | `azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc` | the glossary, an intake review of the supplied evidence, then every registered id through `python -m azoth.harness`; a result carries warnings and provenance, and a dossier adds a sibling intake block |
-| flowsheet MCP | `mcp__azoth__*` | the 20 `azoth mcp --flowsheet F` edit commands, and the `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue` resources |
+| flowsheet MCP | `mcp__azoth__*` | the `azoth mcp --flowsheet F` edit commands, and the `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue` resources |
 | skills, hierarchy, pair and teams | the planner hierarchy, `/azoth-hazop`, `/intake` and `/engineer-pair` | the catalog skills: the planner routes each question to a group lead, and a lead to one skill specialist, over the Agent Teams board; the paired engineer presets; a study selects its four roles as the default in the same web roster |
 
 The HAZOP and intake studies are web-profile experiences; the headless one-shot composes
@@ -127,8 +130,8 @@ profiles; headless selects the planner at `agent/created`, and a headless hierar
 session cannot be resumed. The engineer pair is selected per session in the web app and
 runs solo headless. Intake checks the supplied evidence before a calculation: hard gaps
 refuse the target and soft gaps are flagged with the data requests that would close them.
-The five provider routes — DeepSeek, OpenAI, Anthropic,
-Kimi and MiniMax — are mounted for Settings → Models and the model selector. A route with
+The provider routes declared in `harness.toml` are mounted for Settings → Models and the
+model selector. A route with
 no API key advertises no models: on a web start with no key Settings → Models is the place
 to connect one, and the composer stays frozen. Once a key resolves, that provider's default
 model is selected automatically and the composer opens. `--provider` is the headless route

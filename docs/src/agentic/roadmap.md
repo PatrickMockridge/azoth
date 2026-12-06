@@ -35,9 +35,9 @@ which is a tranche where a tranche covers the physics and a named family where n
   no such flowsheet ships, and the unit operations it would stand on are `unverified`.
 
 **A skill is promoted when the library computes its arithmetic, not when a tranche
-closes.** Reading the two as the same is what left 39 skills labelled P11 after P11 and
-P12 had both closed — a `screening` skill *had* to name a tranche, so a noise screen and
-a PSV orifice calculation named the nearest one.
+closes.** Reading the two as the same is what left a block of skills labelled P11 after P11
+and P12 had both closed — a `screening` skill *had* to name a tranche, so a noise screen
+and a PSV orifice calculation named the nearest one.
 
 Three physics families that once blocked a set of skills have landed:
 

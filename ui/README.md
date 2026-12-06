@@ -64,11 +64,13 @@ The drawing's own **Case** menu is the way back to the other interfaces.
 ## The Safety interface
 
 The fourth interface, chosen from the **Case** menu, is a safety study: an overview of the
-study's bow-ties and scenarios, a bow-tie canvas with an inspector, a **Catalogue** of all 96
-safety calculations across 23 families, and a scenario deck for each of the ten families that
-has one — fire, dispersion, equipment safety, firewater, relief, process safety systems, risk,
+study's bow-ties and scenarios, a bow-tie canvas with an inspector, a **Catalogue** of the
+safety calculations across their families, and a scenario deck for each family that has
+one — fire, dispersion, equipment safety, firewater, relief, process safety systems, risk,
 safety assessment, vibration and depressurization. The tabs, the deck copy and the catalogue
 are drawn from the library's `safety_families` projection rather than a list in the front end.
+The manual's [safety studies](https://patrickmockridge.github.io/azoth/manual/using/safety.html)
+page is the full description.
 The document is TOML and rides every envelope; the door is `SafetyDoor` in
 `src/wire/session.ts`; the module implements it (`SafetyEditor`) and `azoth serve` offers the
 same calls at `POST /safety`.

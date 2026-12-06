@@ -13,7 +13,8 @@
 # Probes: dexpi.mappings, dexpi.faithful, dexpi.lossy, dexpi.refused,
 # dexpi.plant.total, dexpi.plant.writable, dexpi.plant.readable,
 # specs.calcs, specs.models, specs.ids, specs.unported_rows,
-# safety.calculations, safety.families, unit_ops.declared,
+# safety.calculations, safety.families, safety.scalar_models, safety.non_native,
+# safety.decks, safety.families_without_decks, notebooks.count, unit_ops.declared,
 # unit_ops.kernels, unit_ops.dispatch, unit_ops.refusals, vocabulary.units,
 # lean.axioms_gated, lean.axioms_dim, lean.gate_printed, lean.guards_gated, lean.modules,
 # pairs.eos_files,
@@ -47,6 +48,34 @@ measure = { unported_rows = "specs.unported_rows" }
 page = "docs/src/using/safety.md"
 text = "The **Catalogue** lists all {calculations} calculations across {families} families"
 measure = { calculations = "safety.calculations", families = "safety.families" }
+
+# The two shapes the study offers: a scenario deck for the families that carry a form, and a
+# catalogue entry for every calculation including those a scenario cannot yet drive. The deck
+# families are not the catalogue families, so the page's "ten families" is measured as decks.
+[[claim]]
+page = "docs/src/using/safety.md"
+text = "The {decks} decks — fire, dispersion"
+measure = { decks = "safety.decks" }
+
+[[claim]]
+page = "docs/src/using/safety.md"
+text = "run the {scalar_models} scalar scenario models and the bow-tie"
+measure = { scalar_models = "safety.scalar_models" }
+
+[[claim]]
+page = "docs/src/using/safety.md"
+text = "The other {non_native} calculations are listed in their family's deck"
+measure = { non_native = "safety.non_native" }
+
+[[claim]]
+page = "docs/src/using/safety.md"
+text = "so the {without_decks} families without a deck"
+measure = { without_decks = "safety.families_without_decks" }
+
+[[claim]]
+page = "docs/src/using/index.md"
+text = "a scenario runs one of the {scalar_models} scalar safety models in {decks} families"
+measure = { scalar_models = "safety.scalar_models", decks = "safety.decks" }
 
 # --- what a result says about itself ------------------------------------------
 #
@@ -188,6 +217,21 @@ measure = { azoth_basis = "skills.azoth" }
 page = "docs/src/agentic/roadmap.md"
 text = "The remaining {placeholders} are placeholders — {screening} `screening`, {advisory} `advisory` and {data_retrieval} `data-retrieval`"
 measure = { placeholders = "skills.placeholders", screening = "skills.screening", advisory = "skills.advisory", data_retrieval = "skills.data_retrieval" }
+
+[[claim]]
+page = "README.md"
+text = "**An agentic layer.** {skills} skills under `skills/` teach an agent to call the library"
+measure = { skills = "skills.total" }
+
+[[claim]]
+page = "README.md"
+text = "with the `AGENTS.md` instructions, the {skills} skills and the demo flowsheet"
+measure = { skills = "skills.total" }
+
+[[claim]]
+page = "docs/src/using/python.md"
+text = "This page is the route for both, and the {count} worked notebooks under"
+measure = { count = "notebooks.count" }
 
 # The harness contract's catalogue example. The total is the same registry the library
 # pages measure, so the example cannot drift from the catalogue it illustrates.

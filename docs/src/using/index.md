@@ -32,6 +32,14 @@ Choose **Drawing** from the **Case** menu to open the read-only DEXPI viewer. It
 P&ID or PFD, lists each object's coverage, and can hand the file's scaffold to the process
 simulation. The same menu is the way back. Start with [drawings](./dexpi.md).
 
+## The agentic app
+
+The DeepSeek Harness app is the other front door: a browser session where an engineering
+question is planned, calculated and checked by an agent roster. [Running the DeepSeek
+Harness](./deepseek-harness.md) covers starting it, connecting a model, the session modes
+and the studies. Its results come through the same calculation plugin and carry the same
+provenance as the library's.
+
 ## Reading the reference
 
 Every calculation has a page in this book, generated from the same specification the code is

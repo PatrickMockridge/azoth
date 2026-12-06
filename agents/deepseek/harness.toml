@@ -12,6 +12,11 @@ dsh_version = "0.2.2-rc.5"
 tested_node = "22.19"
 max_tasks = 256
 
+[manual]
+# The published, task-oriented manual. The launcher injects this into the browser entry as
+# `__AZOTH_MANUAL_URL__`; it is a deployment fact, not a bundled asset.
+url = "https://patrickmockridge.github.io/azoth/manual/using/deepseek-harness.html"
+
 [plugin]
 timeout_ms = 120000
 max_output_bytes = 4194304

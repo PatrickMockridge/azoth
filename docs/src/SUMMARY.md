@@ -8,6 +8,7 @@
   - [Reading a calculation page](./using/reading-a-calculation.md)
   - [Python scripting and Jupyter](./using/python.md)
   - [Exchanging a DEXPI drawing](./using/dexpi.md)
+  - [Running the DeepSeek Harness](./using/deepseek-harness.md)
 - [Inherent safety](./safety.md)
 <!-- BEGIN GENERATED: calcs -->
 - [Petroleum fraction characterisation](./characterization/index.md)

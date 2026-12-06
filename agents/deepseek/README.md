@@ -9,8 +9,9 @@ this directory holds the azoth side of it.
 The normative contract — terminology, the one-app invariants, ownership, the plugin
 manifest, modes and teams, providers, the browser entry, the checks and the change
 checklist — is the [DeepSeek Harness chapter](../../docs/src/agentic/harness.md). This page
-is the setup and orientation view; where they differ, the chapter wins. The machine-readable
-half is [`plugins.toml`](plugins.toml).
+is the setup and orientation view; where they differ, the chapter wins. The task-oriented
+manual is [Running the DeepSeek Harness](../../docs/src/using/deepseek-harness.md). The
+machine-readable half is [`plugins.toml`](plugins.toml).
 
 ## Run it
 
@@ -81,7 +82,7 @@ be changed in the composer's model menu.
 ## The tool surfaces
 
 - **`azoth_help`, `azoth_catalogue`, `azoth_spec`, `azoth_intake`, `azoth_calc`** — the
-  plugin in [`plugin/`](plugin/). `azoth_help` defines FEED, model, catalogue, keycard,
+  plugin in [`plugin/`](plugin/index.js). `azoth_help` defines FEED, model, catalogue, keycard,
   dossier, hard gap and soft gap; `azoth_intake` checks a dossier before a calculation; the
   others call `python -m azoth.harness`, which runs the library's calculations and models
   by id. Inputs are numbers in the unit `azoth_spec` declares, or `{value, unit}`;
@@ -115,7 +116,7 @@ be changed in the composer's model menu.
   `status` returns the record. The thresholds and the warning-category map are `[plan]` in
   [`harness.toml`](harness.toml).
 - **`mcp__azoth__*`** — the existing `azoth mcp --flowsheet F` server, mounted through
-  `@deepseek-ai/dsh-mcp-client`. It exposes the 20 flowsheet edit commands and the
+  `@deepseek-ai/dsh-mcp-client`. It exposes the flowsheet edit commands and the
   `azoth://document`, `azoth://diagnostics`, `azoth://report` and `azoth://catalogue`
   resources. The server holds the document in memory and never writes it.
 
@@ -150,13 +151,13 @@ chapter](../../docs/src/agentic/harness.md) states the full contract.
 `tools/export_skills.py` writes the catalog skills plus the two harness-only procedures to
 `.dsh/skills/` and `$DSH_HOME/skills`. `--skills hazop` or `--skills intake` exports the
 curated subset in [`harness.toml`](harness.toml) instead; the roster requires `full`.
-[`skills/azoth-hazop.md`](skills/azoth-hazop.md) and
-[`skills/azoth-intake.md`](skills/azoth-intake.md) are harness-only procedures, not catalog
+[`agents/deepseek/skills/azoth-hazop.md`](skills/azoth-hazop.md) and
+[`agents/deepseek/skills/azoth-intake.md`](skills/azoth-intake.md) are harness-only procedures, not catalog
 skills: they are what `/azoth-hazop` and `/intake` load.
 
-The web launch composes one roster: the planning hierarchy (`azoth-planner`, seven
-`azoth-lead-*` presets, one preset per catalog skill, `azoth-reviewer`), the three
-deliverable experts, the three engineer presets, and the HAZOP and intake quartets. The
+The web launch composes one roster: the planning hierarchy (`azoth-planner`, the
+`azoth-lead-*` presets, one preset per catalog skill, `azoth-reviewer`), the
+deliverable experts, the engineer presets, and the HAZOP and intake quartets. The
 planner sees the full catalog and routes each question to a lead; a lead sees its domains'
 skills and either answers a one-skill task itself or spawns one specialist per skill. A
 specialist sees only its own skill and mounts no delegation tool, so the tree is two levels
@@ -228,6 +229,8 @@ AGPL-3.0-or-later. No DeepSeek Harness source is vendored, and no third-party AG
 plugin is used. The hosted DeepSeek API has its own terms; a local open-weight deployment
 has the model's.
 
-The plugin and overlay target the `0.2` line (`0.2.2-rc.5` on Node 22; `0.2.3-alpha.2`
-needs Node 24.22.3+). The version is declared in [`harness.toml`](harness.toml); the API is
-a preview, so `--check` reports what is installed rather than assuming it.
+The plugin and overlay target the `0.2` line. The pinned release and its Node floor are
+declared once in [`harness.toml`](harness.toml), and [the harness
+chapter](../../docs/src/agentic/harness.md#versioning-branching-and-the-change-checklist)
+states the compatibility line. The API is a preview, so `--check` reports what is installed
+rather than assuming it.

@@ -47,6 +47,7 @@ ROOT_PAGES = (
     "validation/README.md",
     "databank/README.md",
     "agents/README.md",
+    "agents/deepseek/README.md",
 )
 
 #: Markdown inline links and images: `[text](target)` and `![alt](target)`.

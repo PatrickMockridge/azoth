@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -1597,6 +1598,13 @@ def _presets(
     return rows
 
 
+def _manual_url(config: dict[str, Any]) -> str:
+    manual = config.get("manual")
+    if not isinstance(manual, dict):
+        return ""
+    return str(manual.get("url", "")).strip()
+
+
 def _browser_providers(config: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for key, meta in (config.get("providers") or {}).items():
@@ -1650,7 +1658,10 @@ def build_overlay(
             {
                 "id": "azoth-ui",
                 "name": str(ui),
-                "config": {"providers": _browser_providers(config)},
+                "config": {
+                    "providers": _browser_providers(config),
+                    "manualUrl": _manual_url(config),
+                },
             }
         )
     if args.flowsheet and tc.azoth is not None:
@@ -2359,6 +2370,48 @@ def _probe_ui(args: argparse.Namespace, tc: Toolchain) -> Check | None:
     return Check("ui", "ok", f"{document.get('name', 'azoth-dsh-ui')} ({client.name})")
 
 
+def _manual_page(root: Path, config: dict[str, Any]) -> Path | None:
+    """The docs source page the published manual URL names, when the mapping is valid."""
+    url = _manual_url(config)
+    book = root / "docs" / "book.toml"
+    if not url or not book.is_file():
+        return None
+    try:
+        document = tomllib.loads(book.read_text(encoding="utf-8"))
+        site = str(document["output"]["html"]["site-url"]).rstrip("/") + "/"
+    except (KeyError, TypeError, tomllib.TOMLDecodeError):
+        return None
+    path = urlparse(url).path
+    if not path.startswith(site) or not path.endswith(".html"):
+        return None
+    relative = path[len(site) :].removesuffix(".html")
+    return root / "docs" / "src" / f"{relative}.md"
+
+
+def _probe_docs(tc: Toolchain, config: dict[str, Any]) -> Check:
+    """The manual link points at a source page that is in the book, and the pin agrees."""
+    url = _manual_url(config)
+    if not url:
+        return Check("docs", "fail", "harness.toml has no [manual].url")
+    page = _manual_page(tc.root, config)
+    if page is None or not page.is_file():
+        return Check("docs", "fail", f"{url} does not map to a page under docs/src")
+    relative = page.relative_to(tc.root / "docs" / "src").as_posix()
+    summary = tc.root / "docs" / "src" / "SUMMARY.md"
+    if not summary.is_file() or f"(./{relative})" not in summary.read_text(encoding="utf-8"):
+        return Check("docs", "fail", f"{page} is not listed in SUMMARY.md")
+    harness = tc.root / "docs" / "src" / "agentic" / "harness.md"
+    pinned = (
+        re.search(r"The pinned release is `([^`]+)`", harness.read_text(encoding="utf-8"))
+        if harness.is_file()
+        else None
+    )
+    tested = str((config.get("harness") or {}).get("tested_dsh", ""))
+    if pinned is None or pinned.group(1) != tested:
+        return Check("docs", "fail", "harness.md's pinned release does not match harness.toml")
+    return Check("docs", "ok", f"{url} -> {page.relative_to(tc.root)}")
+
+
 def _contract_families(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, set[str]]:
     """The preset ids each generated family should emit, from the declared sources."""
     plan = _hierarchy_plan(args, config)
@@ -2542,6 +2595,8 @@ def _probe_contract(args: argparse.Namespace, tc: Toolchain, config: dict[str, A
             browser_problems.append("client.js claims the DSH preset chip slot")
         if source.count("__ModuleLoader__.load") != 1:
             browser_problems.append("client.js is not one browser entry")
+        if "patrickmockridge.github.io" in source:
+            browser_problems.append("client.js hard-codes the manual URL")
     else:
         browser_problems.append(f"{client} is missing")
     harness = config.get("harness") or {}
@@ -2657,6 +2712,7 @@ def run_checks(args: argparse.Namespace, config: dict[str, Any]) -> list[Check]:
         ui = _probe_ui(args, tc)
         if ui is not None:
             checks.append(ui)
+        checks.append(_probe_docs(tc, config))
         checks.append(_probe_contract(args, tc, config))
         checks.append(_probe_provider(args, config))
         checks.append(_probe_providers(config, tc.dsh_home))

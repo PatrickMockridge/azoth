@@ -43,7 +43,11 @@ plane = "browser"
 owner = "launcher"
 modes = ["web"]
 condition = "engineer persona, web mode (studies included), entry file exists"
-tests = ["agents/deepseek/ui/test/client.test.mjs", "python/tests/test_launch_dsh.py"]
+tests = [
+  "agents/deepseek/ui/test/index.test.mjs",
+  "agents/deepseek/ui/test/client.test.mjs",
+  "python/tests/test_launch_dsh.py",
+]
 
 [[row]]
 kind = "fixed"

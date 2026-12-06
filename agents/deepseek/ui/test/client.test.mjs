@@ -111,6 +111,7 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
     console,
     URL,
     __AZOTH_PROVIDERS__: config.providers,
+    __AZOTH_MANUAL_URL__: config.manualUrl,
   }
   vm.runInNewContext(SOURCE, sandbox)
   assert.equal(module.id, 'azoth-dsh-ui')
@@ -231,6 +232,16 @@ function buttons(node, found = []) {
   return found
 }
 
+function links(node, found = []) {
+  if (Array.isArray(node)) {
+    node.forEach((child) => links(child, found))
+  } else if (node && typeof node === 'object') {
+    if (node.type === 'a') found.push(node)
+    links(node.children, found)
+  }
+  return found
+}
+
 function invoke(node) {
   const props = { ...node.props }
   if (node.children.length === 1) props.children = node.children[0]
@@ -284,6 +295,40 @@ test('the UI does not claim the DSH preset chip or a second module entry', () =>
   assert.doesNotMatch(SOURCE, /data-row-key/)
   assert.doesNotMatch(SOURCE, /New Session/)
   assert.doesNotMatch(SOURCE, /api\.(openai|deepseek)\.com/)
+  assert.doesNotMatch(SOURCE, /patrickmockridge\.github\.io/)
+})
+
+const MANUAL = 'https://patrickmockridge.github.io/azoth/manual/using/deepseek-harness.html'
+
+test('the hero and studio link the launcher manual when one is supplied', () => {
+  const loaded = load({}, { providers: PROVIDERS, manualUrl: MANUAL })
+  const hero = loaded.entry('conversation.hero.frame', 'azoth-welcome').component
+  const heroTree = render(
+    hero({ hero: true, children: React.createElement('div', null, 'conversation') }),
+  )
+  const heroLink = links(heroTree).find((node) => node.props.href === MANUAL)
+  assert.ok(heroLink)
+  assert.equal(heroLink.props.target, '_blank')
+  assert.equal(heroLink.props.rel, 'noreferrer')
+  assert.match(text(heroLink), /Open the manual/)
+
+  const studioTree = render(
+    loaded.internals.AzothStudioView({
+      roster: ROSTER,
+      current: 'azoth-planner',
+      blank: true,
+      busy: false,
+      onChoose: () => {},
+      manualUrl: MANUAL,
+    }),
+  )
+  assert.ok(links(studioTree).some((node) => node.props.href === MANUAL))
+})
+
+test('no manual URL renders no manual link', () => {
+  const hero = load().entry('conversation.hero.frame', 'azoth-welcome').component
+  const tree = render(hero({ hero: true, children: 'conversation' }))
+  assert.equal(links(tree).length, 0)
 })
 
 test('the hero card is neutral and names FEED, screening and Settings → Models', () => {
