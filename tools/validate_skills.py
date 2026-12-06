@@ -124,6 +124,23 @@ def _id_pattern(ids: list[str]) -> re.Pattern[str]:
     return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(item) for item in ids) + r")(?![\w.])")
 
 
+def referenced_ids(path: Path, ids: list[str]) -> set[str]:
+    """Ids a `SKILL.md` names on lines that are not disclaimers.
+
+    The same longest-first, prefix-safe matcher `_basis_problems` uses. A line carrying
+    `azoth-id-ok:` is excluded because the id there is a disclaimer, not a call. Shared with
+    `tools/gen_agent_index.py`, so the catalog's coverage and this validator cannot disagree
+    about what "this skill names this id" means.
+    """
+    pattern = _id_pattern(ids)
+    return {
+        match
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if ID_MARKER not in line
+        for match in pattern.findall(line)
+    }
+
+
 def _basis_problems(
     entry: dict[str, object], resolved: Path, where: str, ids: list[str]
 ) -> list[str]:
@@ -141,13 +158,7 @@ def _basis_problems(
         # neither claim is contradicted by naming an id either way.
         return []
 
-    pattern = _id_pattern(ids)
-    named = {
-        match
-        for line in resolved.read_text(encoding="utf-8").splitlines()
-        if ID_MARKER not in line
-        for match in pattern.findall(line)
-    }
+    named = referenced_ids(resolved, ids)
     if named and entry.get("id_references_ok"):
         # A screening skill naming an azoth id *in order to disclaim it* is the honest case,
         # and no syntactic rule separates "azoth's `process.compressor` is an isentropic step
@@ -167,6 +178,43 @@ def _basis_problems(
             f"line `{ID_MARKER} <reason>` if it only refers to one"
         ]
     return []
+
+
+#: Phrases that contradict an `azoth` basis. The trigger is what an agent reads first, so an
+#: `azoth` skill that calls itself a placeholder sends the agent away from the calculation it
+#: drives. Four promoted skills did exactly this: their bodies said "This is an `azoth` skill"
+#: while the catalog description still said "placeholder ... directed to validated NeqSim".
+NOT_AZOTH = (
+    "placeholder",
+    "not ported",
+    "not yet ported",
+    "directed to validated neqsim",
+)
+
+
+def _description_problems(description: str, basis: str, where: str, ids: list[str]) -> list[str]:
+    """The trigger and the declared basis must agree about whether the skill computes.
+
+    `_basis_problems` reads the body; this reads the one line an agent uses to decide whether
+    to load the skill at all.
+    """
+    lowered = description.lower()
+    found: list[str] = []
+    if basis == "azoth":
+        contradicted = [phrase for phrase in NOT_AZOTH if phrase in lowered]
+        if contradicted:
+            found.append(
+                f"{where}: basis is `azoth` and the description says {contradicted} - the "
+                f"trigger sends an agent away from the calculation the skill drives"
+            )
+    elif basis in ("screening", "advisory"):
+        named = sorted(_id_pattern(ids).findall(description))
+        if named:
+            found.append(
+                f"{where}: basis is `{basis}`, which produces no azoth number, and the "
+                f"description names {named}"
+            )
+    return found
 
 
 def problems(entries: list[dict[str, object]]) -> list[str]:
@@ -199,6 +247,8 @@ def problems(entries: list[dict[str, object]]) -> list[str]:
         basis = entry.get("calculation_basis")
         if basis not in BASIS:
             found.append(f"{where}: calculation_basis {basis!r} is not one of {BASIS}")
+        else:
+            found.extend(_description_problems(description, basis, where, ids))
 
         tranche = entry.get("tranche")
         if tranche is not None and tranche not in TRANCHES:

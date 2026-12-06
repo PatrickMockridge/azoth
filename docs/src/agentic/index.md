@@ -12,6 +12,12 @@ The layer is native to the repository rather than an external project. Skills li
 [`tools/validate_skills.py`](../../../tools/validate_skills.py) holds every skill to the
 shape.
 
+The join from a skill to the calculations it covers is generated too:
+[`agents/index.toml`](../../../agents/index.toml) lists every id with its purpose,
+verification status, group and covering skills, and
+[Choosing a calculation](./choosing-a-calculation.md) maps broad situations to families.
+[The calculation index](./calculation-index.md) is the readable form of the join.
+
 **Four compositions run.** The default is a planning hierarchy: a planner root maps
 each question to one of the group leads, a lead answers a one-skill task itself or
 spawns one specialist per catalog skill, and a reviewer checks the assembly; its

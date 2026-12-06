@@ -64,6 +64,23 @@ considered, and reviews after a checkpoint. A command that runs an interpreter o
 azoth is external compute: it needs a permit and your approval, or `--allow-external-compute`
 at launch. A scope departure is put to you as a dispensation rather than applied silently.
 
+## Choose a calculation
+
+Ask in plant terms and let the catalogue choose; do not type an id from memory. The five
+steps are the same on every surface:
+
+1. Restate the question as the quantities it needs and the decision it supports.
+2. Find candidates with `azoth_catalogue` — a plant-word `query`, a `namespace`, or a
+   `group` — and read each item's purpose `summary`.
+3. Read `azoth_spec` for the inputs, units, valid range and assumptions.
+4. Prefer a `verified` or `partially_verified` azoth id over a `screening` placeholder; if
+   no id exists, say so rather than inventing a number.
+5. Run, then read the warnings and the provenance block before using the result.
+
+The complete index is [`agents/index.toml`](../../../agents/index.toml); the readable
+version is [the calculation index](../agentic/calculation-index.md), and the situation map
+is [Choosing a calculation](../agentic/choosing-a-calculation.md).
+
 ## The demo flowsheet and studies
 
 The default case is the demo flowsheet. The flowsheet tools read the document, its

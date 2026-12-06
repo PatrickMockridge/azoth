@@ -6513,7 +6513,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         calc_id: "process.pump",
         name: "Pump",
         spec_path: "specs/models/process/pump.toml",
-        spec_sha256: "1c7950a736f0e953bb0c2bb3ccaebe6f42c053e3c590e6f8cd731e9e76079ffe",
+        spec_sha256: "3a0ba34bb1a077b65d3dd1e4680d73fb401ad3977effeebdf21b56481799e0ca",
         python_path: "python/src/azoth/process/reference/pump.py",
         python_sha256: "1db61a8f8cea134858b0fdacb254beea2d303005415473afbd35f524e325fcb8",
         rust_path: "crates/azoth-process/src/models/pump.rs",

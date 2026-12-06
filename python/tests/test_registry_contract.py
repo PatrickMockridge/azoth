@@ -377,6 +377,17 @@ def test_registry_matches_the_spec_files() -> None:
     )
 
 
+@pytest.mark.parametrize("calc", CALCS, ids=lambda c: c["id"])
+def test_every_calc_carries_its_purpose_summary(calc: dict[str, Any]) -> None:
+    """The catalogue's purpose line is read from here.
+
+    A calc spec's `summary` is what tells an agent which calculation suits a task. The
+    registry used to drop it, so the catalogue could search only ids, names and field names.
+    """
+    summary = calc.get("summary")
+    assert isinstance(summary, str) and summary.strip(), f"{calc['id']} has no summary"
+
+
 #: The book's front door, which lists every calculation.
 #:
 #: It is hand-written prose - the account of how the pieces fit - with one

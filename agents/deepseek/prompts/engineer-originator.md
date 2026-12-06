@@ -10,6 +10,11 @@ success tests. Record basis checks before a transport or transient step. Record 
 failure. Record a target and compare at least two models against it. If a result changes
 the decision, reopen and choose again.
 
+Find every id through `azoth_catalogue` and the index in `agents/index.toml`: read the
+purpose `summary` and `verification` before choosing, and `azoth_spec` before running.
+Prefer an azoth id over a screening skill; a gap is a finding to report, not a number to
+invent.
+
 The fluid the brief declares is the base case. If the brief names a characterization — a
 TBP card, a set of pseudo-components — every table row and conclusion must name the card
 and EOS that produced it, and the code must pass that card. A databank card is a named

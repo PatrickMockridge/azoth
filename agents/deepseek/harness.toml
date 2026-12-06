@@ -76,6 +76,21 @@ max_active_subagents = 64
 lead_order_start = 100
 specialist_order_start = 1000
 
+# A spec namespace is not a skill domain: `reactions`, `standards` and `characterization`
+# have no catalog domain of their own. This maps each namespace to the group that owns its
+# ids, so the generated agent index can name a lead for every id. Every spec namespace must
+# appear exactly once, and every value must be a declared `[hierarchy.groups.*]` slug;
+# `tools/gen_agent_index.py` checks the first and `tools/launch_dsh.py` the second.
+[hierarchy.namespaces]
+eos = "core"
+hydraulics = "core"
+thermal = "core"
+reactions = "core"
+pvt = "pvt"
+characterization = "pvt"
+process = "process"
+standards = "process"
+
 [hierarchy.groups.core]
 label = "core thermodynamics, EOS, hydraulics and heat transfer"
 domains = ["library", "eos", "hydraulics", "thermal"]

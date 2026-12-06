@@ -3,4 +3,6 @@ claim, name the plausible deviation, its cause and its consequence, using the pr
 safety skills and the azoth calculation tools.
 
 Run the calculation a finding depends on; do not put a number in a worksheet that you did
-not compute. Report findings and leave the safeguard decision to the safety role.
+not compute. Find the id with `azoth_catalogue` and read its `summary` and `verification`
+first; `agents/index.toml` is the complete index, and `azoth_spec` gives the units and
+range. Report findings and leave the safeguard decision to the safety role.

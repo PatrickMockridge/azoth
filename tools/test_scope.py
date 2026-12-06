@@ -197,6 +197,13 @@ CLOSE_OUT: tuple[Command, ...] = (
         "python tools/check_port_item.py",
     ),
     Command("the skill catalog", SCRIPT, "python tools/validate_skills.py"),
+    # The `--check` half is a generator, read from the workflow by `generator_sweep`; the
+    # coverage report is not, and it is the command that prints the index's gaps.
+    Command(
+        "the agent index's coverage report",
+        SCRIPT,
+        "python tools/gen_agent_index.py --coverage",
+    ),
     Command(
         "the OpenPnID symbol manifest and its NOTICE",
         SCRIPT,
@@ -432,6 +439,7 @@ CHECKS_BUDGET_MINUTES = 5
 #: every edit - spends 2m40s of a 5-minute budget before a test runs.
 SPEC_GENERATORS = frozenset(
     {
+        "gen_agent_index",
         "gen_dexpi_mapping",
         "gen_dispatch",
         "gen_docs",
@@ -468,6 +476,18 @@ DATA_GENERATORS = frozenset(
 CAPTURE_GENERATORS = frozenset({"gen_neqsim_cases"})
 
 #: A tree that cannot make any generated file stale.
+#: Generated agent surfaces that are not `.py`/`.rs`, so `generated_file` cannot see them.
+#: A change to any one runs the agent-index check; the index's hand-authored input runs it
+#: too, because the generated outputs must be regenerated when the map moves.
+GENERATED_AGENT_PATHS = frozenset(
+    {
+        "agents/index.toml",
+        "agents/selection.toml",
+        "docs/src/agentic/calculation-index.md",
+        "docs/src/agentic/choosing-a-calculation.md",
+    }
+)
+
 QUIET_TREES = (
     "docs/",
     f"{TESTS}/",
@@ -725,8 +745,13 @@ ROOT_CLAIMS: dict[str, Claim] = {
                 SCRIPT,
                 "python tools/validate_skills.py",
             ),
+            Command(
+                "the agent index is regenerated when a skill's trigger or basis moves",
+                SCRIPT,
+                "python tools/gen_agent_index.py --check",
+            ),
         ),
-        files=(f"{TESTS}/test_validate_skills.py",),
+        files=(f"{TESTS}/test_validate_skills.py", f"{TESTS}/test_gen_agent_index.py"),
     ),
     "keycard.example.toml": Claim(
         files=(
@@ -751,8 +776,14 @@ ROOT_CLAIMS: dict[str, Claim] = {
                 SCRIPT,
                 "python tools/validate_skills.py",
             ),
+            Command(
+                "a skill body's ids are the agent index's coverage",
+                SCRIPT,
+                "python tools/gen_agent_index.py --check",
+            ),
             Command("the skills' own smoke checks", PYTEST, "skills"),
         ),
+        files=(f"{TESTS}/test_gen_agent_index.py",),
     ),
     "tools/gated.sh": Claim(inert="the memory wrapper the hook requires; no test reads it"),
     "notebooks/": Claim(
@@ -777,8 +808,35 @@ ROOT_CLAIMS: dict[str, Claim] = {
     # The DeepSeek Harness overlay and role prompts are read by the launcher, so a change
     # to them reaches the launcher's test rather than being prompt-layer prose.
     "agents/deepseek/": Claim(
+        commands=(
+            Command(
+                "the hierarchy's namespace map and the agent index agree",
+                SCRIPT,
+                "python tools/gen_agent_index.py --check",
+            ),
+        ),
         files=(f"{TESTS}/test_launch_dsh.py", f"{TESTS}/test_engineer_pair.py"),
         jobs=("dsh-plugin",),
+    ),
+    "agents/index.toml": Claim(
+        commands=(
+            Command(
+                "the agent index covers every id and is current",
+                SCRIPT,
+                "python tools/gen_agent_index.py --check",
+            ),
+        ),
+        files=(f"{TESTS}/test_gen_agent_index.py",),
+    ),
+    "agents/selection.toml": Claim(
+        commands=(
+            Command(
+                "the selection table resolves and the index is current",
+                SCRIPT,
+                "python tools/gen_agent_index.py --check",
+            ),
+        ),
+        files=(f"{TESTS}/test_gen_agent_index.py",),
     ),
     "agents/intake/": Claim(files=(f"{TESTS}/intake",)),
     "agents/engineer/": Claim(files=(f"{TESTS}/test_engineer_pair.py",)),
@@ -1316,6 +1374,9 @@ def triggered_generators(paths: list[str]) -> frozenset[str] | None:
                 matched = True
                 break
         if matched:
+            continue
+        if path in GENERATED_AGENT_PATHS:
+            names.add("gen_agent_index")
             continue
         if path.startswith(QUIET_TREES) or path in QUIET_TREES:
             continue
@@ -2066,6 +2127,10 @@ def script_jobs(command: str) -> set[str]:
         # The one generator that *runs* the CLI rather than reading the specs, so it belongs in
         # the job that has a cargo build - which is why `ci.yml` keeps it beside `rust-test`.
         return {"rust-test"}
+    if "tools/gen_agent_index.py --coverage" in command:
+        # The report is not a generator: it prints the index's gaps and exits 0, and
+        # `spec-validate` runs it beside the check rather than the drift job.
+        return {"spec-validate"}
     if "tools/gen_" in command:
         # The `--check` sweeps and the drift job check the same thing from opposite ends.
         return {"docs-drift"}

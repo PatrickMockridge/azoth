@@ -1,6 +1,6 @@
 # Wax margin check
 
-Educational wax appearance margin screening with public assumptions. USE WHEN: a task needs a quick check of the temperature at which wax first appears in an oil and the margin an operating temperature keeps above it, and should be directed to validated NeqSim methods for real calculations.
+Wax appearance margin screening with azoth: the wax appearance temperature from the ported multiphase wax flash, and the margin an operating temperature keeps above it. USE WHEN: a task needs a quick check of whether an operating point keeps a safe temperature margin above a wax appearance temperature.
 
 This is an `azoth` skill. The wax amount is ported (`eos.tp_multiflash_wax`) and the appearance
 temperature is found from it; what it does not model is the deposit — how much of the wax that

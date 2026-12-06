@@ -22,6 +22,15 @@ const HELP = {
     FEED: 'Front-End Engineering Design; not a browser front end.',
     model: 'a thermodynamic, property or equipment model; not an AI model.',
     catalogue: "azoth's list of calculations and models; use azoth_catalogue.",
+    namespace:
+      'the spec tree an id belongs to: eos, hydraulics, thermal, reactions, process, pvt, ' +
+      'characterization or standards.',
+    group: 'the DSH lead that owns an id: core, pvt, process, safety, flow, field or data.',
+    verification:
+      'how far a result is checked: verified, partially_verified, unverified or source_needed.',
+    index:
+      'the complete joined index of every id, its purpose and covering skill is ' +
+      'agents/index.toml; the readable form is docs/src/agentic/calculation-index.md.',
     keycard: 'an optional data-entitlement card; omit it unless the user has one.',
     screening:
       'a value for study; not a design deliverable unless its verification says verified.',
@@ -33,11 +42,30 @@ const HELP = {
       'a user-granted, recorded departure from the requested method or scope; not a waiver of a failed result.',
   },
   order: [
-    'azoth_catalogue finds a calculation from plant words or an id.',
-    'azoth_spec reads its inputs, units, valid range, assumptions and source.',
+    'azoth_catalogue finds a calculation from plant words, an id, a namespace or a group.',
+    'Read the item summary and verification before choosing: a purpose line beats an id guess.',
+    'azoth_spec reads its inputs, units, valid range, assumptions, verification and skills.',
     'azoth_intake reviews the supplied evidence before a calculation runs.',
     'azoth_calc runs it and returns warnings, provenance and any intake block.',
   ],
+  choose: {
+    procedure:
+      'Restate the question, find candidates by plant word or group, read the summary and ' +
+      'verification, read azoth_spec, then run. Prefer an azoth id over a screening skill; ' +
+      'if no id exists, say so instead of inventing a number.',
+    // Query words, not ids: the id set moves, and `azoth_catalogue` is the authority.
+    families: {
+      pump: 'pump, head, npsh, power',
+      compressor: 'compressor, surge, recycle',
+      separator: 'separator, scrubber, capacity',
+      'heat transfer': 'heat exchanger, heater, cooler, lmtd, duty',
+      'pressure drop': 'pressure drop, velocity, friction, pipe',
+      'flash and phase': 'flash, vapour fraction, bubble, dew, envelope',
+      relief: 'relief, psv, blowdown, depressurization',
+      fire: 'fire, jet, dispersion, radiation, flare',
+      'flow assurance': 'hydrate, wax, scale',
+    },
+  },
   examples: [
     'Size a pump for 100 m³/h of water at 8 bar discharge.',
     'What is the pressure drop in 100 m of 0.1 m pipe at 1.5 m/s?',
@@ -247,10 +275,10 @@ export function apply(ctx, config = {}) {
     tool({
       name: 'azoth_catalogue',
       description:
-        'Find azoth calculations and fluid-property models from plant words or an id: ' +
-        'pump power, pipe pressure drop, PSV sizing, separator capacity, hydrate. Returns ' +
-        'ids and their input and output names. Call azoth_spec on a candidate before ' +
-        'azoth_calc.',
+        'Find azoth calculations and models from plant words, an id fragment, a namespace ' +
+        'or a group: pump, PSV, hydrate, process, core. Each item carries a purpose ' +
+        'summary, a verification status, its owning group and the skills that cover it. ' +
+        'Read the summary and verification, then call azoth_spec before azoth_calc.',
       parameters: {
         type: 'object',
         properties: {
@@ -259,6 +287,14 @@ export function apply(ctx, config = {}) {
             description: 'plant words or an id fragment, e.g. pump, PSV, hydrate',
           },
           kind: { type: 'string', enum: ['calc', 'model'] },
+          namespace: {
+            type: 'string',
+            description: 'eos, hydraulics, thermal, reactions, process, pvt, characterization or standards',
+          },
+          group: {
+            type: 'string',
+            description: 'core, pvt, process, safety, flow, field or data',
+          },
           limit: { type: 'number', description: 'page size, 1..500' },
           offset: { type: 'number', description: 'page offset' },
         },
@@ -273,8 +309,9 @@ export function apply(ctx, config = {}) {
     tool({
       name: 'azoth_spec',
       description:
-        "Read one calculation's engineering declaration: each input with its unit and " +
-        'valid range, the outputs, assumptions, source and verification. Call this before ' +
+        "Read one calculation's engineering declaration: its purpose summary and " +
+        'verification status, each input with its unit and valid range, the outputs, ' +
+        'assumptions, source, owning group and covering skills. Call this before ' +
         'azoth_calc so the inputs are in the units it asks for.',
       parameters: {
         type: 'object',

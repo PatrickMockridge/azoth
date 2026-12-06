@@ -27,7 +27,12 @@ test('apply registers the five azoth tools', () => {
   assert.equal(calc.output.schema.type, 'object')
   assert.equal(typeof calc.output.render, 'function')
   assert.ok(calc.timeoutMs > 0)
-  assert.match(tools.get('azoth_catalogue').description, /plant words/)
+  const catalogue = tools.get('azoth_catalogue')
+  assert.match(catalogue.description, /plant words/)
+  assert.deepEqual(
+    Object.keys(catalogue.parameters.properties).sort(),
+    ['group', 'kind', 'limit', 'namespace', 'offset', 'query'],
+  )
 })
 
 test('the help tool defines the ambiguous engineering terms', () => {
@@ -41,6 +46,12 @@ test('the help tool defines the ambiguous engineering terms', () => {
     const text = help.output.render({}, value).map((block) => block.text).join('\n')
     assert.match(text, /FEED: Front-End Engineering Design/)
     assert.match(text, /azoth_catalogue finds a calculation/)
+    assert.match(value.terms.namespace, /spec tree/)
+    assert.match(value.terms.group, /DSH lead/)
+    assert.match(value.terms.verification, /partially_verified/)
+    assert.match(value.terms.index, /agents\/index\.toml/)
+    assert.match(value.choose.procedure, /summary and/)
+    assert.ok(value.choose.families.pump)
   })
 })
 

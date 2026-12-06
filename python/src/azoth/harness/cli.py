@@ -116,6 +116,8 @@ def parser() -> argparse.ArgumentParser:
     listing = commands.add_parser("catalogue", parents=[parent])
     listing.add_argument("--query")
     listing.add_argument("--kind", choices=("calc", "model"))
+    listing.add_argument("--namespace")
+    listing.add_argument("--group")
     listing.add_argument("--limit", type=int, default=100)
     listing.add_argument("--offset", type=int, default=0)
 
@@ -149,7 +151,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "catalogue":
             document = catalogue(
-                query=args.query, kind=args.kind, limit=args.limit, offset=args.offset
+                query=args.query,
+                kind=args.kind,
+                namespace=args.namespace,
+                group=args.group,
+                limit=args.limit,
+                offset=args.offset,
             )
         elif args.command == "spec":
             document = spec(args.id, full=args.full)

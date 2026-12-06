@@ -81,7 +81,8 @@ them different.
   failure" reads the other way round, and that reading cost a session: a probe that
   subtracted the wrong quantity reported a NeqSim defect that was azoth's own.
 - **An agentic layer.** Ninety-two skills under `skills/` teach an agent to call the library,
-  and two four-role teams — HAZOP and intake — chain them. `python tools/launch_dsh.py` starts DeepSeek
+  and the HAZOP and intake teams chain them; a planning hierarchy and a paired engineer
+  compose the rest. `python tools/launch_dsh.py` starts DeepSeek
   Harness with an engineering persona, a welcome card, the skills, a calculation plugin
   for every registered id, and the default demo flowsheet. A calculation run can also be
   emitted as an r-gen claim bundle — the spec, result, both implementations' agreement and
@@ -280,6 +281,10 @@ spec files as the code.
 ## Entry points
 
 - **Use the library** — [the book front door](docs/src/index.md).
+- **Find a calculation** — [`agents/index.toml`](agents/index.toml) is the complete index of
+  every id with its purpose, verification status, group and covering skills;
+  [Choosing a calculation](docs/src/agentic/choosing-a-calculation.md) maps a plant situation
+  to a family.
 - **Run the agentic layer** — `python tools/launch_dsh.py --check`, then
   [the DeepSeek Harness chapter](docs/src/agentic/harness.md); [`agents/README.md`](agents/README.md)
   and [`agents/deepseek/README.md`](agents/deepseek/README.md) hold the setup and both teams.

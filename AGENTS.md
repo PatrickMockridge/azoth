@@ -2,7 +2,7 @@
 
 azoth is a chemical-engineering calculation library with an agentic layer on top.
 
-- **Skills** (92) live in [`skills/`](skills/README.md): self-contained specialisms,
+- **Skills** live in [`skills/`](skills/README.md): self-contained specialisms,
   each a `SKILL.md`. To load them into a tool, run `python tools/export_skills.py
   --target <dsh|claude|opencode>`; the default, `all`, writes all three.
 - **Orchestration** is in [`agents/README.md`](agents/README.md). Four compositions run:
@@ -37,6 +37,33 @@ selected automatically. `--provider` is the headless route and default,
 [DeepSeek Harness chapter](docs/src/agentic/harness.md) is the interface reference — modes,
 flags, the tools the model is handed, the bridge's JSON envelopes and the check report —
 and [`agents/deepseek/README.md`](agents/deepseek/README.md) has the setup and caveats.
+
+## Finding a calculation
+
+Every registered calculation and model is indexed with its purpose, verification status,
+owning DSH group and covering skills:
+
+- [`agents/index.toml`](agents/index.toml) — the complete generated index.
+- [`docs/src/agentic/calculation-index.md`](docs/src/agentic/calculation-index.md) — the
+  readable version, grouped by namespace.
+- [`docs/src/agentic/choosing-a-calculation.md`](docs/src/agentic/choosing-a-calculation.md)
+  — the selection procedure and the broad situation-to-family map.
+
+The runtime path is the bridge:
+
+```bash
+python -m azoth.harness catalogue --query "relief valve"
+python -m azoth.harness catalogue --namespace process
+python -m azoth.harness catalogue --group core
+python -m azoth.harness spec process.psv_sizing
+python -m azoth.harness run process.psv_sizing --inputs-json '{...}'
+```
+
+Choose in five steps: restate the question as the quantities it needs; find candidates by
+plant word, namespace or group and read each `summary`; read `spec` for units, range and
+assumptions; prefer a `verified`/`partially_verified` azoth id over a `screening`
+placeholder, and say so when no id exists; then run and read the warnings and provenance.
+Never choose an id from memory. `tools/gen_agent_index.py --check` keeps the index current.
 
 ## The port law
 

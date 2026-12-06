@@ -6,8 +6,8 @@ The orchestration layer: skills combined into agents, and agents composed into t
 
 - A **skill** is a self-contained specialism an agent loads when a task matches. Each
   is one `SKILL.md` — the same convention Claude Code and OpenCode use — plus runnable
-  examples and tests. There are 92 under [`skills/`](../skills/README.md); machine
-  metadata lives in `skills.toml`, validated by `tools/validate_skills.py`.
+  examples and tests. They live under [`skills/`](../skills/README.md); machine metadata
+  lives in `skills.toml`, validated by `tools/validate_skills.py`.
 - An **agent** is an orchestrator that chains skills and carries no engineering method
   of its own; the method lives in a skill.
 - A **team** is a composition of role-processes over message channels. The formal
@@ -39,6 +39,13 @@ spawn them; they return numbered findings and the drafting agent applies them. T
 The skills are plain `SKILL.md` files, so Claude Code or OpenCode can load them
 directly — point the tool at `skills/`, or copy the ones you want. No export is needed
 for that path.
+
+The join from a skill to the calculations it covers is generated:
+[`agents/index.toml`](index.toml) lists every id with its purpose, verification status,
+owning group and covering skills, and
+[`docs/src/agentic/choosing-a-calculation.md`](../docs/src/agentic/choosing-a-calculation.md)
+maps broad situations to families. `python tools/gen_agent_index.py --check` keeps both
+current.
 
 ## Set up the team runtime (DeepSeek Harness)
 
