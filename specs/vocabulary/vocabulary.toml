@@ -94,6 +94,9 @@ exponents = [3, 0, 0, 0, 0, -1, 0]
 id = "energy"
 exponents = [2, 1, -2, 0, 0, 0, 0]
 [[dimensions]]
+id = "specific_energy"
+exponents = [2, 0, -2, 0, 0, 0, 0]
+[[dimensions]]
 id = "molar_energy"
 exponents = [2, 1, -2, 0, 0, -1, 0]
 [[dimensions]]
@@ -307,6 +310,12 @@ dimension = "energy"
 pint = "joule"
 uom = "energy::joule"
 rust_ctor = "joules"
+[[units]]
+id = "J/kg"
+dimension = "specific_energy"
+pint = "joule/kilogram"
+uom = "available_energy::joule_per_kilogram"
+rust_ctor = "joules_per_kilogram"
 [[units]]
 id = "J/mol"
 dimension = "molar_energy"

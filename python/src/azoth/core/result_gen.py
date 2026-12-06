@@ -3317,6 +3317,84 @@ class HighPressureDiffusivityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class HumidAirDewPointResult(_HasWarnings):
+    """Result of ``eos.humid_air_dew_point``."""
+
+    CALC_ID: ClassVar[str] = "eos.humid_air_dew_point"
+
+    #: The temperature at which the water partial pressure equals the saturation pressure; 287.1934 K at 0.01 kg/kg and 101325 Pa.
+    dew_point: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HumidAirEnthalpyResult(_HasWarnings):
+    """Result of ``eos.humid_air_enthalpy``."""
+
+    CALC_ID: ClassVar[str] = "eos.humid_air_enthalpy"
+
+    #: The specific enthalpy on a dry-air basis; 50625 J/kg at 298.15 K and 0.01 kg/kg.
+    enthalpy: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HumidAirHumidityRatioResult(_HasWarnings):
+    """Result of ``eos.humid_air_humidity_ratio``."""
+
+    CALC_ID: ClassVar[str] = "eos.humid_air_humidity_ratio"
+
+    #: The humidity ratio, kg of water per kg of dry air. At 303.15 K, 101325 Pa and 0.5 it is 0.013313.
+    humidity_ratio: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HumidAirRelativeHumidityResult(_HasWarnings):
+    """Result of ``eos.humid_air_relative_humidity``."""
+
+    CALC_ID: ClassVar[str] = "eos.humid_air_relative_humidity"
+
+    #: The relative humidity as a fraction; 0.4995 at 303.15 K, 101325 Pa and 0.0133 kg/kg.
+    relative_humidity: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HumidAirSaturatedHeatCapacityResult(_HasWarnings):
+    """Result of ``eos.humid_air_saturated_heat_capacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.humid_air_saturated_heat_capacity"
+
+    #: The saturated humid-air specific heat capacity; 4195.96 J/(kg*K) at 298.15 K.
+    heat_capacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HumidAirSaturationPressureResult(_HasWarnings):
+    """Result of ``eos.humid_air_saturation_pressure``."""
+
+    CALC_ID: ClassVar[str] = "eos.humid_air_saturation_pressure"
+
+    #: The saturation pressure of water at `T`: 611.657 Pa at the triple point and 22.064 MPa at the critical point.
+    p_sat: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class HybridEosGeFlashResult(_HasWarnings):
     """Result of ``eos.hybrid_eos_ge_flash``."""
 
@@ -6519,6 +6597,98 @@ class StreamScaleAnalyzerResult(_HasWarnings):
 
     #: whether the total precipitated mass is positive.
     has_scaling: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SulfurAllotropeDistributionResult(_HasWarnings):
+    """Result of ``eos.sulfur_allotrope_distribution``."""
+
+    CALC_ID: ClassVar[str] = "eos.sulfur_allotrope_distribution"
+
+    #: The equilibrium mole fraction of S2.
+    s2_fraction: float
+
+    #: The equilibrium mole fraction of S3.
+    s3_fraction: float
+
+    #: The equilibrium mole fraction of S4.
+    s4_fraction: float
+
+    #: The equilibrium mole fraction of S5.
+    s5_fraction: float
+
+    #: The equilibrium mole fraction of S6.
+    s6_fraction: float
+
+    #: The equilibrium mole fraction of S7.
+    s7_fraction: float
+
+    #: The equilibrium mole fraction of S8; 0.931 at 450 K and one bar.
+    s8_fraction: float
+
+    #: The mean number of sulfur atoms per vapour molecule; 7.899 at 450 K and one bar.
+    mean_sulfur_atoms: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SulfurDewPointResult(_HasWarnings):
+    """Result of ``eos.sulfur_dew_point``."""
+
+    CALC_ID: ClassVar[str] = "eos.sulfur_dew_point"
+
+    #: The sulfur dew-point temperature; 672.341 K at 0.5 bar.
+    dew_point: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SulfurS8HeatCapacityResult(_HasWarnings):
+    """Result of ``eos.sulfur_s8_heat_capacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.sulfur_s8_heat_capacity"
+
+    #: The S8 ideal-gas heat capacity; 179.843 J/(mol*K) at 1000 K.
+    heat_capacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SulfurSpeciesDataResult(_HasWarnings):
+    """Result of ``eos.sulfur_species_data``."""
+
+    CALC_ID: ClassVar[str] = "eos.sulfur_species_data"
+
+    #: The standard formation enthalpy at 298.15 K relative to orthorhombic sulfur; 100420 J/mol for S8.
+    enthalpy_298: Q
+
+    #: The absolute ideal-gas entropy at 298.15 K and one bar; 430.31 J/(mol*K) for S8.
+    entropy_298: Q
+
+    #: The table's constant reference heat capacity; 155.0 J/(mol*K) for S8.
+    reference_heat_capacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SulfurVaporPressureResult(_HasWarnings):
+    """Result of ``eos.sulfur_vapor_pressure``."""
+
+    CALC_ID: ClassVar[str] = "eos.sulfur_vapor_pressure"
+
+    #: The equilibrium sulfur vapour pressure; 101325 Pa at 717.76 K.
+    vapour_pressure: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

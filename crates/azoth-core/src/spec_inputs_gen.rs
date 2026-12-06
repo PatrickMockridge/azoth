@@ -127,6 +127,12 @@
 //!   - specs/calcs/eos/heat_of_vaporization.toml
 //!   - specs/models/eos/helium_phase.toml
 //!   - specs/models/eos/high_pressure_diffusivity.toml
+//!   - specs/calcs/eos/humid_air_dew_point.toml
+//!   - specs/calcs/eos/humid_air_enthalpy.toml
+//!   - specs/calcs/eos/humid_air_humidity_ratio.toml
+//!   - specs/calcs/eos/humid_air_relative_humidity.toml
+//!   - specs/calcs/eos/humid_air_saturated_heat_capacity.toml
+//!   - specs/calcs/eos/humid_air_saturation_pressure.toml
 //!   - specs/models/eos/hybrid_eos_ge_flash.toml
 //!   - specs/models/eos/hydrate_equilibrium_line.toml
 //!   - specs/models/eos/hydrate_formation_pressure.toml
@@ -266,6 +272,11 @@
 //!   - specs/calcs/eos/srk_z_factor.toml
 //!   - specs/models/eos/stability_test.toml
 //!   - specs/models/eos/stream_scale_analyzer.toml
+//!   - specs/calcs/eos/sulfur_allotrope_distribution.toml
+//!   - specs/calcs/eos/sulfur_dew_point.toml
+//!   - specs/calcs/eos/sulfur_s8_heat_capacity.toml
+//!   - specs/calcs/eos/sulfur_species_data.toml
+//!   - specs/calcs/eos/sulfur_vapor_pressure.toml
 //!   - specs/models/eos/surf_cooldown.toml
 //!   - specs/calcs/eos/tbp_fraction_properties.toml
 //!   - specs/models/eos/th_flash.toml
@@ -2130,6 +2141,42 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "molar_volume",
     ),
     ("eos.high_pressure_diffusivity", "molar_mass", "molar_mass"),
+    ("eos.humid_air_dew_point", "humidity_ratio", "dimensionless"),
+    ("eos.humid_air_dew_point", "P", "pressure"),
+    ("eos.humid_air_enthalpy", "T", "thermodynamic_temperature"),
+    ("eos.humid_air_enthalpy", "humidity_ratio", "dimensionless"),
+    (
+        "eos.humid_air_humidity_ratio",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.humid_air_humidity_ratio", "P", "pressure"),
+    (
+        "eos.humid_air_humidity_ratio",
+        "relative_humidity",
+        "dimensionless",
+    ),
+    (
+        "eos.humid_air_relative_humidity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.humid_air_relative_humidity", "P", "pressure"),
+    (
+        "eos.humid_air_relative_humidity",
+        "humidity_ratio",
+        "dimensionless",
+    ),
+    (
+        "eos.humid_air_saturated_heat_capacity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.humid_air_saturation_pressure",
+        "T",
+        "thermodynamic_temperature",
+    ),
     ("eos.hybrid_eos_ge_flash", "T", "thermodynamic_temperature"),
     ("eos.hybrid_eos_ge_flash", "P", "pressure"),
     ("eos.hybrid_eos_ge_flash", "moles", "amount"),
@@ -3393,6 +3440,31 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "eos.stream_scale_analyzer",
         "pitzer_ionic_strength_molal",
         "molality",
+    ),
+    (
+        "eos.sulfur_allotrope_distribution",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.sulfur_allotrope_distribution",
+        "sulfur_partial_pressure",
+        "pressure",
+    ),
+    (
+        "eos.sulfur_dew_point",
+        "sulfur_partial_pressure",
+        "pressure",
+    ),
+    (
+        "eos.sulfur_s8_heat_capacity",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.sulfur_vapor_pressure",
+        "T",
+        "thermodynamic_temperature",
     ),
     ("eos.surf_cooldown", "z", "dimensionless"),
     ("eos.surf_cooldown", "operating_pressure", "pressure"),

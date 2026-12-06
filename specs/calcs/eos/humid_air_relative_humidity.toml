@@ -1,0 +1,121 @@
+id = "eos.humid_air_relative_humidity"
+name = "Relative humidity from humidity ratio"
+summary = "The relative humidity of moist air from its temperature, total pressure and humidity ratio, on the ASHRAE psychrometric basis with the enhancement factor neglected."
+equation = "p_ws = saturation_pressure_water(T); p_w = w * P / (EPSILON + w); relative_humidity = p_w / p_ws, with EPSILON = 0.621945"
+latex = '''\varphi = \frac{1}{p_{ws}} \frac{wP}{\varepsilon + w}, \qquad \varepsilon = 0.621945'''
+assumptions = [
+    "**the saturation pressure is `eos.humid_air_saturation_pressure`'s**, the same helper the humidity-ratio calc uses; its non-finite states are this calc's refusals on `T`.\n",
+    "**the enhancement factor is neglected**, as the class neglects it.\n",
+    "**a zero humidity ratio answers zero**, the dry limit, which is the class's own arithmetic.\n",
+]
+notes = [
+    "the output is a fraction, not a percentage. A state at 303.15 K, 101325 Pa and 0.0133 kg/kg answers 0.4995.\n",
+    "`EPSILON` is the ratio of the molar masses of water and dry air, 0.621945.\n",
+]
+references = [
+    "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics.",
+    "Wagner, W.; Pruss, A. (2002). \"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.\" Journal of Physical and Chemical Reference Data 31(2), 387-535.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/humidair/HumidAir.relativeHumidity` is the port source.",
+]
+[source]
+standard = "ASHRAE Fundamentals (2017), psychrometrics"
+edition = "The relative humidity from humidity ratio, with the enhancement factor neglected."
+
+[source.neqsim]
+class = "HumidAir"
+members = ["HumidAir.relativeHumidity"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature, inside `(0, 647.096]` K.\n"
+[inputs.P]
+unit = "Pa"
+description = "Total pressure of the moist air, above zero.\n"
+[inputs.humidity_ratio]
+unit = "dimensionless"
+description = "The humidity ratio, kg of water per kg of dry air, zero or above.\n"
+[outputs]
+[outputs.relative_humidity]
+unit = "dimensionless"
+description = "The relative humidity as a fraction; 0.4995 at 303.15 K, 101325 Pa and 0.0133 kg/kg.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+severity = "error"
+rationale = "Zero and below are not a thermodynamic temperature; the saturation pressure is not real there.\n"
+[[valid_range]]
+quantity = "T"
+max = 647.096
+max_inclusive = true
+severity = "error"
+rationale = "The saturation pressure's liquid branch is not real above the critical temperature.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+severity = "error"
+rationale = "The total pressure is a multiplier; a non-positive pressure is not a state.\n"
+[[valid_range]]
+quantity = "humidity_ratio"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "A negative humidity ratio is not a state; zero is the dry limit and is answered.\n"
+[worked_example]
+source = "validation/neqsim/captures/humid_air_probe.tsv, relative_humidity.T_303.15_P_101325_w_0.0133"
+derivation = "T = 303.15 K, P = 101325 Pa, w = 0.0133 kg/kg:\n\n  p_ws = 4246.919927152124 Pa\n  p_w = 0.0133 * 101325 / (0.621945 + 0.0133) = 2121.421656211383 Pa\n  relative_humidity = 2121.421656211383 / 4246.919927152124 = 0.4995200504366359\n\nwhich is the capture's row at the same state.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 303.15
+P = 101325.0
+humidity_ratio = 0.0133
+[worked_example.expected]
+relative_humidity = 0.4995200504366359
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HumidAir.relativeHumidity"
+
+[[provenance.constants]]
+name = "EPSILON"
+value = 0.621945
+source = "NeqSim HumidAir.EPSILON"
+
+[implementations]
+python = "azoth.eos.humid_air_relative_humidity"
+rust = "azoth_eos::humid_air_relative_humidity"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "a_humid_room_state_at_298_k"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, relative_humidity.T_298.15_P_101325_w_0.010\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 298.15
+P = 101325.0
+humidity_ratio = 0.01
+[tests.expected]
+relative_humidity = 0.5058271247318978
+[[tests]]
+id = "dry_air_answers_zero"
+type = "reference"
+status = "active"
+source = "the zero limit of the same relation: a zero humidity ratio makes the water partial pressure zero.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 298.15
+P = 101325.0
+humidity_ratio = 0.0
+[tests.expected]
+relative_humidity = 0.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -145,6 +145,12 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyHeatOfVaporizationResult>()?;
     m.add_class::<crate::transport_gen::PyHeliumPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyHighPressureDiffusivityResult>()?;
+    m.add_class::<crate::transport_gen::PyHumidAirDewPointResult>()?;
+    m.add_class::<crate::transport_gen::PyHumidAirEnthalpyResult>()?;
+    m.add_class::<crate::transport_gen::PyHumidAirHumidityRatioResult>()?;
+    m.add_class::<crate::transport_gen::PyHumidAirRelativeHumidityResult>()?;
+    m.add_class::<crate::transport_gen::PyHumidAirSaturatedHeatCapacityResult>()?;
+    m.add_class::<crate::transport_gen::PyHumidAirSaturationPressureResult>()?;
     m.add_class::<crate::transport_gen::PyHybridEosGeFlashResult>()?;
     m.add_class::<crate::transport_gen::PyHydrateEquilibriumLineResult>()?;
     m.add_class::<crate::transport_gen::PyHydrateFormationPressureResult>()?;
@@ -284,6 +290,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySrkZFactorResult>()?;
     m.add_class::<crate::transport_gen::PyStabilityTestResult>()?;
     m.add_class::<crate::transport_gen::PyStreamScaleAnalyzerResult>()?;
+    m.add_class::<crate::transport_gen::PySulfurAllotropeDistributionResult>()?;
+    m.add_class::<crate::transport_gen::PySulfurDewPointResult>()?;
+    m.add_class::<crate::transport_gen::PySulfurS8HeatCapacityResult>()?;
+    m.add_class::<crate::transport_gen::PySulfurSpeciesDataResult>()?;
+    m.add_class::<crate::transport_gen::PySulfurVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PySurfCooldownResult>()?;
     m.add_class::<crate::transport_gen::PyTbpFractionPropertiesResult>()?;
     m.add_class::<crate::transport_gen::PyThFlashResult>()?;
@@ -1039,6 +1050,30 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::humid_air_dew_point,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::humid_air_enthalpy,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::humid_air_humidity_ratio,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::humid_air_relative_humidity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::humid_air_saturated_heat_capacity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::humid_air_saturation_pressure,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::hybrid_eos_ge_flash,
         m
     )?)?;
@@ -1379,6 +1414,23 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::stability_test, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::stream_scale_analyzer,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::sulfur_allotrope_distribution,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::sulfur_dew_point, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::sulfur_s8_heat_capacity,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::sulfur_species_data,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::sulfur_vapor_pressure,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::surf_cooldown, m)?)?;

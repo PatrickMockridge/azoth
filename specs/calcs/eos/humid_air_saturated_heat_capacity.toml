@@ -1,0 +1,93 @@
+id = "eos.humid_air_saturated_heat_capacity"
+name = "Saturated humid-air specific heat capacity"
+summary = "The specific heat capacity of saturated moist air at one atmosphere from its temperature, on the CoolProp/EES polynomial the humid-air class carries."
+equation = "cp = 1000 * (2.14627073e3 - 3.28917768e1*T + 1.89471075e-1*T**2 - 4.86290986e-4*T**3 + 4.69540143e-7*T**4)"
+latex = '''c_{p,\mathrm{sat}} = 10^3\left(2146.27073 - 32.8917768\,T + 0.189471075\,T^2 - 4.86290986\times10^{-4}T^3 + 4.69540143\times10^{-7}T^4\right)'''
+assumptions = [
+    "**the fit is stated for 250-300 K**; outside that band the class extrapolates and this calc returns the class's finite answer with a warning, not a refusal.\n",
+    "**the polynomial is the class's own, with its full coefficient set**; the `1000` converts its kJ/(kg*K) to J/(kg*K).\n",
+    "**a temperature at or below zero kelvin is refused**: it is not a state, and the polynomial there is an extrapolation with no meaning.\n",
+]
+notes = [
+    "the `cairSat` name is the class's; this calc names the output `heat_capacity` and states the unit. At 298.15 K it answers 4195.96 J/(kg*K), which is the class's 4.17 kJ/(kg*K) within the upstream test's 0.05.\n",
+    "the variable is absolute temperature in kelvin, not Celsius: the coefficients are fitted against `T` in kelvin.\n",
+]
+references = [
+    "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics.",
+    "CoolProp, `HumidAirProp.cpp`, the EES-derived saturated heat-capacity fit.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/humidair/HumidAir.cairSat` is the port source.",
+]
+[source]
+standard = "CoolProp HumidAirProp.cpp (Bell et al., 2014), the EES saturated heat-capacity fit"
+edition = "The saturated humid-air specific heat capacity polynomial, in the class's kJ/(kg*K) converted to J/(kg*K)."
+
+[source.neqsim]
+class = "HumidAir"
+members = ["HumidAir.cairSat"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature; the fit is stated for 250-300 K and extrapolated outside.\n"
+[outputs]
+[outputs.heat_capacity]
+unit = "J/(kg*K)"
+description = "The saturated humid-air specific heat capacity; 4195.96 J/(kg*K) at 298.15 K.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+severity = "error"
+rationale = "Zero and below are not a thermodynamic temperature; the polynomial there is an extrapolation with no physical meaning.\n"
+[[valid_range]]
+quantity = "T"
+min = 250.0
+max = 300.0
+severity = "warning"
+rationale = "The fit's stated window. Outside it the class extrapolates, and this calc returns the finite answer with a warning rather than refusing.\n"
+[worked_example]
+source = "validation/neqsim/captures/humid_air_probe.tsv, cair_sat.T_298.15"
+derivation = "T = 298.15 K, with the class's left-to-right product order:\n\n  T*T = 88893.42249999999,  T*T*T = 26503573.918374993,  T*T*T*T = 7902040563.763503\n  2146.27073 - 32.8917768*298.15 + 0.189471075*88893.42249999999\n    - 4.86290986e-4*26503573.918374993 + 4.69540143e-7*7902040563.763503\n  = 4.19596159503817 kJ/(kg*K) = 4195.96159503817 J/(kg*K)\n\nwhich is the capture's row at the same temperature and the upstream test's 4.17 within 0.05.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 298.15
+[worked_example.expected]
+heat_capacity = 4195.96159503817
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HumidAir.cairSat"
+
+[implementations]
+python = "azoth.eos.humid_air_saturated_heat_capacity"
+rust = "azoth_eos::humid_air_saturated_heat_capacity"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_cold_end_of_the_fit_window"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, cair_sat.T_250.0: the bottom of the fit's stated window.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 250.0
+[tests.expected]
+heat_capacity = 1113.2448437483617
+[[tests]]
+id = "the_hot_end_of_the_fit_window"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, cair_sat.T_300.0: the top of the fit's stated window.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 300.0
+[tests.expected]
+heat_capacity = 4552.976299998136
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

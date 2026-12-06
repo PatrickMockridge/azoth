@@ -1,0 +1,106 @@
+id = "eos.humid_air_enthalpy"
+name = "Humid-air specific enthalpy"
+summary = "The specific enthalpy of moist air on a dry-air basis from its temperature and humidity ratio, on the ASHRAE psychrometric correlation."
+equation = "t = T - 273.15; h = 1000 * (1.006*t + w*(2501.0 + 1.86*t))"
+latex = '''h = 10^3\left[1.006\,t + w\left(2501.0 + 1.86\,t\right)\right], \qquad t = T - 273.15'''
+assumptions = [
+    "**the ASHRAE correlation is used as stated and is extrapolated outside the usual comfort envelope**, as the class does; it is a psychrometric fit, not an EOS enthalpy.\n",
+    "**the basis is one kilogram of dry air**, not of mixture; the humidity ratio's denominator is the dry air.\n",
+    "**a negative humidity ratio and a non-finite input are refused.** The correlation itself is linear in both variables.\n",
+]
+notes = [
+    "the class answers kJ per kg of dry air; this calc states J per kg at the boundary and converts once. The coefficients 1.006, 2501.0 and 1.86 are kJ/(kg*K) and kJ/kg, and the `1000` is the unit conversion.\n",
+    "273.15 K at a zero humidity ratio is the correlation's own zero of the sensible term.\n",
+]
+references = [
+    "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics. The dry-air and water-vapour sensible and latent terms.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/humidair/HumidAir.enthalpy` is the port source.",
+]
+[source]
+standard = "ASHRAE Fundamentals (2017), psychrometrics"
+edition = "The humid-air specific enthalpy on a dry-air basis, in the class's kJ/kg converted to J/kg."
+
+[source.neqsim]
+class = "HumidAir"
+members = ["HumidAir.enthalpy"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature, finite.\n"
+[inputs.humidity_ratio]
+unit = "dimensionless"
+description = "The humidity ratio, kg of water per kg of dry air, zero or above.\n"
+[outputs]
+[outputs.enthalpy]
+unit = "J/kg"
+description = "The specific enthalpy on a dry-air basis; 50625 J/kg at 298.15 K and 0.01 kg/kg.\n"
+[[valid_range]]
+quantity = "humidity_ratio"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "A negative humidity ratio is not a state; zero is dry air and is answered.\n"
+[worked_example]
+source = "validation/neqsim/captures/humid_air_probe.tsv, enthalpy.T_298.15_w_0.010"
+derivation = "T = 298.15 K, w = 0.01 kg/kg:\n\n  t = 298.15 - 273.15 = 25 K\n  h = 1000 * (1.006*25 + 0.01*(2501.0 + 1.86*25))\n    = 1000 * (25.15 + 0.01*2547.5)\n    = 1000 * 50.625 = 50625 J/kg\n\nwhich is the capture's row at the same state: the class answers 50.625 kJ/kg.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 298.15
+humidity_ratio = 0.01
+[worked_example.expected]
+enthalpy = 50625.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HumidAir.enthalpy"
+
+[[provenance.constants]]
+name = "DRY_AIR_HEAT_CAPACITY"
+value = 1.006
+source = "NeqSim HumidAir.enthalpy, the 1.006 kJ/(kg*K) coefficient"
+[[provenance.constants]]
+name = "LATENT_HEAT"
+value = 2501.0
+source = "NeqSim HumidAir.enthalpy, the 2501.0 kJ/kg coefficient"
+[[provenance.constants]]
+name = "WATER_VAPOUR_HEAT_CAPACITY"
+value = 1.86
+source = "NeqSim HumidAir.enthalpy, the 1.86 kJ/(kg*K) coefficient"
+
+[implementations]
+python = "azoth.eos.humid_air_enthalpy"
+rust = "azoth_eos::humid_air_enthalpy"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "a_humid_state_at_30_degrees_c"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, enthalpy.T_303.15_w_0.0133\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 303.15
+humidity_ratio = 0.0133
+[tests.expected]
+enthalpy = 64185.44
+[[tests]]
+id = "the_correlation_zero"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, enthalpy.T_273.15_w_0.0: both terms vanish at the correlation's reference temperature.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 273.15
+humidity_ratio = 0.0
+[tests.expected]
+enthalpy = 0.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -33,6 +33,12 @@
 //!   - specs/calcs/eos/gerg_water_alpha.toml
 //!   - specs/calcs/eos/hayduk_minhas_diffusivity.toml
 //!   - specs/calcs/eos/heat_of_vaporization.toml
+//!   - specs/calcs/eos/humid_air_dew_point.toml
+//!   - specs/calcs/eos/humid_air_enthalpy.toml
+//!   - specs/calcs/eos/humid_air_humidity_ratio.toml
+//!   - specs/calcs/eos/humid_air_relative_humidity.toml
+//!   - specs/calcs/eos/humid_air_saturated_heat_capacity.toml
+//!   - specs/calcs/eos/humid_air_saturation_pressure.toml
 //!   - specs/calcs/eos/hydrogen_conductivity.toml
 //!   - specs/calcs/eos/iapws_henry_law.toml
 //!   - specs/calcs/eos/iapws_saturation_pressure.toml
@@ -90,6 +96,11 @@
 //!   - specs/calcs/eos/srk_peneloux_shift.toml
 //!   - specs/calcs/eos/srk_surface_tension_influence.toml
 //!   - specs/calcs/eos/srk_z_factor.toml
+//!   - specs/calcs/eos/sulfur_allotrope_distribution.toml
+//!   - specs/calcs/eos/sulfur_dew_point.toml
+//!   - specs/calcs/eos/sulfur_s8_heat_capacity.toml
+//!   - specs/calcs/eos/sulfur_species_data.toml
+//!   - specs/calcs/eos/sulfur_vapor_pressure.toml
 //!   - specs/calcs/eos/tbp_fraction_properties.toml
 //!   - specs/calcs/eos/twu_kappa.toml
 //!   - specs/calcs/eos/twucoon_alpha.toml
@@ -7192,6 +7203,858 @@ pub static HEAT_OF_VAPORIZATION_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: HEAT_OF_VAPORIZATION_TESTS,
+};
+
+/// Registry entry for `eos.humid_air_dew_point`.
+static HUMID_AIR_DEW_POINT_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "humidity_ratio",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A zero or negative ratio makes the water partial pressure zero or negative, and the iteration's relative test divides by it.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The total pressure multiplies the ratio; a non-positive pressure is not a state.",
+        },
+    },
+];
+
+static HUMID_AIR_DEW_POINT_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "a_drier_state_at_room_temperature",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("humidity_ratio", 0.005), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("dew_point", 277.0548434683862)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_ice_branch_dew_point",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("humidity_ratio", 0.0001), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("dew_point", 232.8038920590123)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.humid_air_dew_point`.
+///
+/// Public and addressable directly, so a calc can hold `&HUMID_AIR_DEW_POINT_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HUMID_AIR_DEW_POINT_SPEC: CalcSpec = CalcSpec {
+    id: "eos.humid_air_dew_point",
+    checks: HUMID_AIR_DEW_POINT_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("humidity_ratio", 0.01), ("P", 101325.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("dew_point", 287.19340545690727)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HUMID_AIR_DEW_POINT_TESTS,
+};
+
+/// Registry entry for `eos.humid_air_enthalpy`.
+static HUMID_AIR_ENTHALPY_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "humidity_ratio",
+        min: Some(0.0),
+        min_inclusive: true,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "A negative humidity ratio is not a state; zero is dry air and is answered.",
+    },
+}];
+
+static HUMID_AIR_ENTHALPY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "a_humid_state_at_30_degrees_c",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 303.15), ("humidity_ratio", 0.0133)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("enthalpy", 64185.44)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_correlation_zero",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 273.15), ("humidity_ratio", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("enthalpy", 0.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.humid_air_enthalpy`.
+///
+/// Public and addressable directly, so a calc can hold `&HUMID_AIR_ENTHALPY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HUMID_AIR_ENTHALPY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.humid_air_enthalpy",
+    checks: HUMID_AIR_ENTHALPY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15), ("humidity_ratio", 0.01)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("enthalpy", 50625.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HUMID_AIR_ENTHALPY_TESTS,
+};
+
+/// Registry entry for `eos.humid_air_humidity_ratio`.
+static HUMID_AIR_HUMIDITY_RATIO_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Zero and below are not a thermodynamic temperature; the saturation pressure is not real there.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: None,
+            min_inclusive: true,
+            max: Some(647.096),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The saturation pressure's liquid branch is not real above the critical temperature.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The total pressure is a denominator; zero is the infinite-pressure limit and the derived check refuses a pressure at or below the water partial pressure.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "relative_humidity",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A negative relative humidity is not a state; it would make the water partial pressure negative.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "relative_humidity",
+            min: None,
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Above one the air is supersaturated. The formula answers it exactly, so it is a warning and not a refusal.",
+        },
+    },
+];
+
+static HUMID_AIR_HUMIDITY_RATIO_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "saturated_air_at_room_temperature",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("relative_humidity", 1.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("humidity_ratio", 0.02008509973950032)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_ice_branch_contributes_a_drier_limit",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 273.15), ("P", 101325.0), ("relative_humidity", 0.8)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("humidity_ratio", 0.0030146560507946234)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "dry_air_has_a_zero_ratio",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("relative_humidity", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("humidity_ratio", 0.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.humid_air_humidity_ratio`.
+///
+/// Public and addressable directly, so a calc can hold `&HUMID_AIR_HUMIDITY_RATIO_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HUMID_AIR_HUMIDITY_RATIO_SPEC: CalcSpec = CalcSpec {
+    id: "eos.humid_air_humidity_ratio",
+    checks: HUMID_AIR_HUMIDITY_RATIO_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 303.15), ("P", 101325.0), ("relative_humidity", 0.5)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("humidity_ratio", 0.013313052464320614)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HUMID_AIR_HUMIDITY_RATIO_TESTS,
+};
+
+/// Registry entry for `eos.humid_air_relative_humidity`.
+static HUMID_AIR_RELATIVE_HUMIDITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Zero and below are not a thermodynamic temperature; the saturation pressure is not real there.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: None,
+            min_inclusive: true,
+            max: Some(647.096),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The saturation pressure's liquid branch is not real above the critical temperature.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The total pressure is a multiplier; a non-positive pressure is not a state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "humidity_ratio",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A negative humidity ratio is not a state; zero is the dry limit and is answered.",
+        },
+    },
+];
+
+static HUMID_AIR_RELATIVE_HUMIDITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "a_humid_room_state_at_298_k",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("humidity_ratio", 0.01)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("relative_humidity", 0.5058271247318978)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "dry_air_answers_zero",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15), ("P", 101325.0), ("humidity_ratio", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("relative_humidity", 0.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.humid_air_relative_humidity`.
+///
+/// Public and addressable directly, so a calc can hold `&HUMID_AIR_RELATIVE_HUMIDITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HUMID_AIR_RELATIVE_HUMIDITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.humid_air_relative_humidity",
+    checks: HUMID_AIR_RELATIVE_HUMIDITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 303.15), ("P", 101325.0), ("humidity_ratio", 0.0133)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("relative_humidity", 0.4995200504366359)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HUMID_AIR_RELATIVE_HUMIDITY_TESTS,
+};
+
+/// Registry entry for `eos.humid_air_saturated_heat_capacity`.
+static HUMID_AIR_SATURATED_HEAT_CAPACITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Zero and below are not a thermodynamic temperature; the polynomial there is an extrapolation with no physical meaning.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(250.0),
+            min_inclusive: true,
+            max: Some(300.0),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Warning,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The fit's stated window. Outside it the class extrapolates, and this calc returns the finite answer with a warning rather than refusing.",
+        },
+    },
+];
+
+static HUMID_AIR_SATURATED_HEAT_CAPACITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_cold_end_of_the_fit_window",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 250.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 1113.2448437483617)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_hot_end_of_the_fit_window",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 4552.976299998136)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.humid_air_saturated_heat_capacity`.
+///
+/// Public and addressable directly, so a calc can hold `&HUMID_AIR_SATURATED_HEAT_CAPACITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HUMID_AIR_SATURATED_HEAT_CAPACITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.humid_air_saturated_heat_capacity",
+    checks: HUMID_AIR_SATURATED_HEAT_CAPACITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 4195.96159503817)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HUMID_AIR_SATURATED_HEAT_CAPACITY_TESTS,
+};
+
+/// Registry entry for `eos.humid_air_saturation_pressure`.
+static HUMID_AIR_SATURATION_PRESSURE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Zero and below are not a thermodynamic temperature for this correlation; the ice branch answers infinity at zero and is not real below it.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: None,
+            min_inclusive: true,
+            max: Some(647.096),
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Above the critical temperature the liquid series is the fractional power of a negative, which is not a real pressure. The critical point itself is kept.",
+        },
+    },
+];
+
+static HUMID_AIR_SATURATION_PRESSURE_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_ice_branch_just_below_the_triple_point",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 273.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("p_sat", 610.959486323103)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_critical_point",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 647.096)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("p_sat", 22064000.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_room_temperature_liquid_branch",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("p_sat", 3169.8244863139726)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.humid_air_saturation_pressure`.
+///
+/// Public and addressable directly, so a calc can hold `&HUMID_AIR_SATURATION_PRESSURE_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static HUMID_AIR_SATURATION_PRESSURE_SPEC: CalcSpec = CalcSpec {
+    id: "eos.humid_air_saturation_pressure",
+    checks: HUMID_AIR_SATURATION_PRESSURE_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 373.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("p_sat", 101417.99381792783)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: HUMID_AIR_SATURATION_PRESSURE_TESTS,
 };
 
 /// Registry entry for `eos.hydrogen_conductivity`.
@@ -15396,6 +16259,596 @@ pub static SRK_Z_FACTOR_SPEC: CalcSpec = CalcSpec {
     tests: SRK_Z_FACTOR_TESTS,
 };
 
+/// Registry entry for `eos.sulfur_allotrope_distribution`.
+static SULFUR_ALLOTROPE_DISTRIBUTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "sulfur_partial_pressure",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state.",
+        },
+    },
+];
+
+static SULFUR_ALLOTROPE_DISTRIBUTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_hot_vapour_is_mostly_s2",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 1200.0), ("sulfur_partial_pressure", 100000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("s2_fraction", 0.9445909854726698),
+            ("s3_fraction", 0.05289423575916342),
+            ("s4_fraction", 0.0024081232351299076),
+            ("s5_fraction", 6.377693372938378e-05),
+            ("s6_fraction", 3.450086840786932e-05),
+            ("s7_fraction", 7.035618953387571e-06),
+            ("s8_fraction", 1.3421119461119724e-06),
+            ("mean_sulfur_atoms", 2.058083047270687),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_pressure_moves_the_mean_at_800_k",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 800.0), ("sulfur_partial_pressure", 1000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("s2_fraction", 0.9391346761074674),
+            ("s3_fraction", 0.04972173493001059),
+            ("s4_fraction", 0.005199427992478268),
+            ("s5_fraction", 0.0018994933539264742),
+            ("s6_fraction", 0.0030501955628406984),
+            ("s7_fraction", 0.000706669123783578),
+            ("s8_fraction", 0.00028780292949291057),
+            ("mean_sulfur_atoms", 2.083280016423985),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_cold_limit_is_s8",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 250.0), ("sulfur_partial_pressure", 100000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("s8_fraction", 0.9996274643439769),
+            ("mean_sulfur_atoms", 7.999476343836935),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.sulfur_allotrope_distribution`.
+///
+/// Public and addressable directly, so a calc can hold `&SULFUR_ALLOTROPE_DISTRIBUTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SULFUR_ALLOTROPE_DISTRIBUTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.sulfur_allotrope_distribution",
+    checks: SULFUR_ALLOTROPE_DISTRIBUTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 450.0), ("sulfur_partial_pressure", 100000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("s2_fraction", 1.7603000919537095e-06),
+            ("s3_fraction", 3.733868588177889e-07),
+            ("s4_fraction", 6.797856887750648e-07),
+            ("s5_fraction", 0.00039251119070018287),
+            ("s6_fraction", 0.03104185373404957),
+            ("s7_fraction", 0.037335195740444076),
+            ("s8_fraction", 0.9312276258621666),
+            ("mean_sulfur_atoms", 7.899388415341755),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SULFUR_ALLOTROPE_DISTRIBUTION_TESTS,
+};
+
+/// Registry entry for `eos.sulfur_dew_point`.
+static SULFUR_DEW_POINT_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "sulfur_partial_pressure",
+        min: Some(0.00133322),
+        min_inclusive: true,
+        max: Some(20265000.0),
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "The table's own end anchors in pascals. The class refuses outside its bar range and performs no extrapolation.",
+    },
+}];
+
+static SULFUR_DEW_POINT_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_inverse_of_a_forward_state",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("sulfur_partial_pressure", 21.974401877989838)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("dew_point", 423.1500000000001)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_inverse_of_the_boiling_point",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("sulfur_partial_pressure", 101325.00000000001)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("dew_point", 717.76)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.sulfur_dew_point`.
+///
+/// Public and addressable directly, so a calc can hold `&SULFUR_DEW_POINT_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SULFUR_DEW_POINT_SPEC: CalcSpec = CalcSpec {
+    id: "eos.sulfur_dew_point",
+    checks: SULFUR_DEW_POINT_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("sulfur_partial_pressure", 50000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("dew_point", 672.3409861698719)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SULFUR_DEW_POINT_TESTS,
+};
+
+/// Registry entry for `eos.sulfur_s8_heat_capacity`.
+static SULFUR_S8_HEAT_CAPACITY_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(298.0),
+        min_inclusive: true,
+        max: Some(6000.0),
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "The Shomate fit's stated ends. The class throws outside them and performs no extrapolation.",
+    },
+}];
+
+static SULFUR_S8_HEAT_CAPACITY_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_cold_end_of_the_fit",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 298.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 155.63288658170768)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_hot_end_of_the_fit",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 6000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 182.98499213888888)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.sulfur_s8_heat_capacity`.
+///
+/// Public and addressable directly, so a calc can hold `&SULFUR_S8_HEAT_CAPACITY_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SULFUR_S8_HEAT_CAPACITY_SPEC: CalcSpec = CalcSpec {
+    id: "eos.sulfur_s8_heat_capacity",
+    checks: SULFUR_S8_HEAT_CAPACITY_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 1000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("heat_capacity", 179.84279700000005)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SULFUR_S8_HEAT_CAPACITY_TESTS,
+};
+
+/// Registry entry for `eos.sulfur_species_data`.
+static SULFUR_SPECIES_DATA_CHECKS: &[SpecCheck] = &[];
+
+static SULFUR_SPECIES_DATA_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_diatomic_row",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[("allotrope", "s2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("enthalpy_298", 128600.0),
+            ("entropy_298", 228.165),
+            ("reference_heat_capacity", 32.1),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_middle_row",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[("allotrope", "s5")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("enthalpy_298", 109400.0),
+            ("entropy_298", 308.6),
+            ("reference_heat_capacity", 89.5),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.sulfur_species_data`.
+///
+/// Public and addressable directly, so a calc can hold `&SULFUR_SPECIES_DATA_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SULFUR_SPECIES_DATA_SPEC: CalcSpec = CalcSpec {
+    id: "eos.sulfur_species_data",
+    checks: SULFUR_SPECIES_DATA_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[("allotrope", "s8")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("enthalpy_298", 100420.0),
+            ("entropy_298", 430.31),
+            ("reference_heat_capacity", 155.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SULFUR_SPECIES_DATA_TESTS,
+};
+
+/// Registry entry for `eos.sulfur_vapor_pressure`.
+static SULFUR_VAPOR_PRESSURE_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "T",
+        min: Some(312.15),
+        min_inclusive: true,
+        max: Some(1308.15),
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "The table's own ends. The class throws outside them and performs no extrapolation.",
+    },
+}];
+
+static SULFUR_VAPOR_PRESSURE_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "an_interpolated_state_below_the_boiling_point",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 423.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("vapour_pressure", 21.974401877989838)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_interpolated_state_above_the_boiling_point",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 1000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("vapour_pressure", 2141256.479713035)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_hot_end_anchor",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 1308.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("vapour_pressure", 20265000.000000004)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.sulfur_vapor_pressure`.
+///
+/// Public and addressable directly, so a calc can hold `&SULFUR_VAPOR_PRESSURE_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SULFUR_VAPOR_PRESSURE_SPEC: CalcSpec = CalcSpec {
+    id: "eos.sulfur_vapor_pressure",
+    checks: SULFUR_VAPOR_PRESSURE_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("T", 717.76)],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("vapour_pressure", 101325.00000000001)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SULFUR_VAPOR_PRESSURE_TESTS,
+};
+
 /// Registry entry for `eos.tbp_fraction_properties`.
 static TBP_FRACTION_PROPERTIES_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -16814,6 +18267,12 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &GERG_WATER_ALPHA_SPEC,
     &HAYDUK_MINHAS_DIFFUSIVITY_SPEC,
     &HEAT_OF_VAPORIZATION_SPEC,
+    &HUMID_AIR_DEW_POINT_SPEC,
+    &HUMID_AIR_ENTHALPY_SPEC,
+    &HUMID_AIR_HUMIDITY_RATIO_SPEC,
+    &HUMID_AIR_RELATIVE_HUMIDITY_SPEC,
+    &HUMID_AIR_SATURATED_HEAT_CAPACITY_SPEC,
+    &HUMID_AIR_SATURATION_PRESSURE_SPEC,
     &HYDROGEN_CONDUCTIVITY_SPEC,
     &IAPWS_HENRY_LAW_SPEC,
     &IAPWS_SATURATION_PRESSURE_SPEC,
@@ -16871,6 +18330,11 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &SRK_PENELOUX_SHIFT_SPEC,
     &SRK_SURFACE_TENSION_INFLUENCE_SPEC,
     &SRK_Z_FACTOR_SPEC,
+    &SULFUR_ALLOTROPE_DISTRIBUTION_SPEC,
+    &SULFUR_DEW_POINT_SPEC,
+    &SULFUR_S8_HEAT_CAPACITY_SPEC,
+    &SULFUR_SPECIES_DATA_SPEC,
+    &SULFUR_VAPOR_PRESSURE_SPEC,
     &TBP_FRACTION_PROPERTIES_SPEC,
     &TWU_KAPPA_SPEC,
     &TWUCOON_ALPHA_SPEC,

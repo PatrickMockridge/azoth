@@ -1040,20 +1040,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier4.humid_air.port"
-tier = 4
-title = "Humid air"
-state = "port"
-loc = 145
-deps = 1
-capture = "validation/neqsim/HumidAirProbe.java"
-new_solver = false
-size = "S"
-classes = [
-    "HumidAir",
-]
-
-[[package]]
 id = "tier4.mercury.port"
 tier = 4
 title = "Mercury"
@@ -1154,20 +1140,6 @@ classes = [
     "PhaseSolidComplex",
     "SolidHelmholtzState",
     "SystemSolidHelmholtzEos",
-]
-
-[[package]]
-id = "tier4.sulfur.port"
-tier = 4
-title = "Sulfur"
-state = "port"
-loc = 327
-deps = 0
-capture = "validation/neqsim/SulfurThermodynamicsProbe.java"
-new_solver = false
-size = "S"
-classes = [
-    "SulfurThermodynamics",
 ]
 
 [[package]]

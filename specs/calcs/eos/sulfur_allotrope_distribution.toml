@@ -1,0 +1,160 @@
+id = "eos.sulfur_allotrope_distribution"
+name = "Sulfur vapour allotrope distribution"
+summary = "The equilibrium mole fractions of the S2-S8 sulfur vapour allotropes and the mean number of sulfur atoms per molecule, from temperature and elemental-sulfur partial pressure by ideal-gas Gibbs minimisation."
+equation = "mu solves sum_s exp((n_s*mu - G_s(T))/(R*T)) = p_S/p0 by a 200-step bisection over [-1e6, 1e6] J/mol atom; x_s = exp((n_s*mu - G_s(T))/(R*T)) / sum_s(...); mean_sulfur_atoms = sum_s n_s*x_s"
+latex = '''\sum_{s=2}^{8} \exp\!\left(\frac{n_s\mu - G_s(T)}{RT}\right) = \frac{p_S}{p^\circ}, \qquad x_s = \frac{\exp\!\left((n_s\mu - G_s(T))/RT\right)}{\sum_{s'} \exp\!\left((n_{s'}\mu - G_{s'}(T))/RT\right)}'''
+assumptions = [
+    "**sulfur vapour is an ideal reacting mixture of S2-S8 with one sulfur-atom balance**, and the supplied pressure is the elemental-sulfur partial pressure, not the process pressure.\n",
+    "**the reference data are NIST-JANAF**: constant reference `Cp` for S2-S7, and the Shomate `Cp` for S8 integrated from 298.15 K with the temperature clamped to 298-6000 K as the class clamps it.\n",
+    "**the iteration is the class's own 200-step bisection** on the atomic chemical potential over `[-1e6, 1e6]` J/mol atom, with a stable log-sum-exp scaling.\n",
+]
+notes = [
+    "**the seven fractions are seven scalar outputs, not a record**: a per-element structure has no batch column shape, so `s2_fraction` through `s8_fraction` are columns and the mean is the eighth.\n",
+    "**the S8 clamp is reproduced, not repaired.** Above 6000 K the Shomate integrals freeze at 6000 K while the other species continue; the capture records the 6500 K state so the clamp is visible.\n",
+    "the seven species rows carry formation enthalpy relative to orthorhombic sulfur, absolute entropy at one bar, and a constant reference heat capacity; `S8`'s reference `Cp` is 155.0 J/(mol*K), not its Shomate value.\n",
+]
+references = [
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "Meyer, B. (1976). \"Elemental Sulfur.\" Chemical Reviews 76(3), 367-388.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/sulfur/SulfurThermodynamics.calculateAllotropeMoleFractions` and `.calculateMeanSulfurAtomsPerMolecule` are the port sources.",
+]
+[source]
+standard = "NIST-JANAF Thermochemical Tables (1998)"
+edition = "Ideal-gas Gibbs minimisation of the S2-S8 allotropes subject to one sulfur-atom balance, with the class's S8 clamp and bisection."
+
+[source.neqsim]
+class = "SulfurThermodynamics"
+members = [
+    "SulfurThermodynamics.calculateAllotropeMoleFractions",
+    "SulfurThermodynamics.calculateMeanSulfurAtomsPerMolecule",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature, above zero.\n"
+[inputs.sulfur_partial_pressure]
+unit = "Pa"
+description = "The elemental-sulfur partial pressure, above zero. The class takes bar; this calc takes Pa and converts at the boundary.\n"
+[outputs]
+[outputs.s2_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S2.\n"
+[outputs.s3_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S3.\n"
+[outputs.s4_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S4.\n"
+[outputs.s5_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S5.\n"
+[outputs.s6_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S6.\n"
+[outputs.s7_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S7.\n"
+[outputs.s8_fraction]
+unit = "dimensionless"
+description = "The equilibrium mole fraction of S8; 0.931 at 450 K and one bar.\n"
+[outputs.mean_sulfur_atoms]
+unit = "dimensionless"
+description = "The mean number of sulfur atoms per vapour molecule; 7.899 at 450 K and one bar.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+severity = "error"
+rationale = "Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state.\n"
+[[valid_range]]
+quantity = "sulfur_partial_pressure"
+min = 0
+severity = "error"
+rationale = "The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state.\n"
+[worked_example]
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, distribution.T_450_pbar_1"
+derivation = "T = 450 K, p_S = 1 bar = 100000 Pa. The bisection drives the log-sum-exp to ln(1) = 0:\n\n  x_S2 = 1.7603000919537095e-06, x_S3 = 3.7338685881778890e-07, x_S4 = 6.7978568877506480e-07\n  x_S5 = 0.00039251119070018287, x_S6 = 0.031041853734049570, x_S7 = 0.037335195740444076\n  x_S8 = 0.93122762586216660\n  mean_sulfur_atoms = sum n_s*x_s = 7.8993884153417550\n\nThe seven fractions sum to one, and S8 dominates at this cold state.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 450.0
+sulfur_partial_pressure = 100000.0
+[worked_example.expected]
+s2_fraction = 1.7603000919537095e-06
+s3_fraction = 3.733868588177889e-07
+s4_fraction = 6.797856887750648e-07
+s5_fraction = 0.00039251119070018287
+s6_fraction = 0.03104185373404957
+s7_fraction = 0.037335195740444076
+s8_fraction = 0.9312276258621666
+mean_sulfur_atoms = 7.899388415341755
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SulfurThermodynamics.calculateAllotropeMoleFractions"
+
+[[provenance.constants]]
+name = "MAX_ITERATIONS"
+value = 200
+source = "NeqSim SulfurThermodynamics.calculateAllotropeMoleFractions, `iteration < 200`"
+[[provenance.constants]]
+name = "CHEMICAL_POTENTIAL_BOUND"
+value = 1000000.0
+source = "NeqSim SulfurThermodynamics.calculateAllotropeMoleFractions, the +/-1e6 J/mol atom bracket"
+
+[implementations]
+python = "azoth.eos.sulfur_allotrope_distribution"
+rust = "azoth_eos::sulfur_allotrope_distribution"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_hot_vapour_is_mostly_s2"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, distribution.T_1200_pbar_1: S2 is above 0.8, as the upstream test states.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 1200.0
+sulfur_partial_pressure = 100000.0
+[tests.expected]
+s2_fraction = 0.9445909854726698
+s3_fraction = 0.05289423575916342
+s4_fraction = 0.0024081232351299076
+s5_fraction = 6.377693372938378e-05
+s6_fraction = 3.450086840786932e-05
+s7_fraction = 7.035618953387571e-06
+s8_fraction = 1.3421119461119724e-06
+mean_sulfur_atoms = 2.058083047270687
+[[tests]]
+id = "the_pressure_moves_the_mean_at_800_k"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, distribution.T_800_pbar_0.01: the low-pressure end of the upstream test's rise.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 800.0
+sulfur_partial_pressure = 1000.0
+[tests.expected]
+s2_fraction = 0.9391346761074674
+s3_fraction = 0.04972173493001059
+s4_fraction = 0.005199427992478268
+s5_fraction = 0.0018994933539264742
+s6_fraction = 0.0030501955628406984
+s7_fraction = 0.000706669123783578
+s8_fraction = 0.00028780292949291057
+mean_sulfur_atoms = 2.083280016423985
+[[tests]]
+id = "the_cold_limit_is_s8"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, distribution.T_250_pbar_1: S8 is 0.9996 and the mean is 8.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 250.0
+sulfur_partial_pressure = 100000.0
+[tests.expected]
+s8_fraction = 0.9996274643439769
+mean_sulfur_atoms = 7.999476343836935

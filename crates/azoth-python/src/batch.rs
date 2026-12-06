@@ -2374,6 +2374,198 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
             push_values(&mut columns, "d", "m**2/s", d);
         }
 
+        "eos.humid_air_saturation_pressure" => {
+            let t = take(&inputs, "T")?;
+            let mut p_sat = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::humid_air_saturation_pressure(kelvins(value)),
+                    &mut warnings,
+                )?;
+                p_sat.push(r.p_sat.value);
+            }
+            push_values(&mut columns, "p_sat", "Pa", p_sat);
+        }
+
+        "eos.humid_air_humidity_ratio" => {
+            let (t, pressure, relative_humidity) = (
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+                take(&inputs, "relative_humidity")?,
+            );
+            let mut humidity_ratio = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::humid_air_humidity_ratio(
+                        kelvins(t[i]),
+                        pascals(pressure[i]),
+                        relative_humidity[i],
+                    ),
+                    &mut warnings,
+                )?;
+                humidity_ratio.push(r.humidity_ratio);
+            }
+            push_values(
+                &mut columns,
+                "humidity_ratio",
+                "dimensionless",
+                humidity_ratio,
+            );
+        }
+
+        "eos.humid_air_relative_humidity" => {
+            let (t, pressure, humidity_ratio) = (
+                take(&inputs, "T")?,
+                take(&inputs, "P")?,
+                take(&inputs, "humidity_ratio")?,
+            );
+            let mut relative_humidity = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::humid_air_relative_humidity(
+                        kelvins(t[i]),
+                        pascals(pressure[i]),
+                        humidity_ratio[i],
+                    ),
+                    &mut warnings,
+                )?;
+                relative_humidity.push(r.relative_humidity);
+            }
+            push_values(
+                &mut columns,
+                "relative_humidity",
+                "dimensionless",
+                relative_humidity,
+            );
+        }
+
+        "eos.humid_air_dew_point" => {
+            let (humidity_ratio, pressure) =
+                (take(&inputs, "humidity_ratio")?, take(&inputs, "P")?);
+            let mut dew_point = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::humid_air_dew_point(humidity_ratio[i], pascals(pressure[i])),
+                    &mut warnings,
+                )?;
+                dew_point.push(r.dew_point.value);
+            }
+            push_values(&mut columns, "dew_point", "K", dew_point);
+        }
+
+        "eos.humid_air_enthalpy" => {
+            let (t, humidity_ratio) = (take(&inputs, "T")?, take(&inputs, "humidity_ratio")?);
+            let mut enthalpy = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::humid_air_enthalpy(kelvins(t[i]), humidity_ratio[i]),
+                    &mut warnings,
+                )?;
+                enthalpy.push(r.enthalpy.value);
+            }
+            push_values(&mut columns, "enthalpy", "J/kg", enthalpy);
+        }
+
+        "eos.humid_air_saturated_heat_capacity" => {
+            let t = take(&inputs, "T")?;
+            let mut heat_capacity = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::humid_air_saturated_heat_capacity(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat_capacity.push(r.heat_capacity.value);
+            }
+            push_values(&mut columns, "heat_capacity", "J/(kg*K)", heat_capacity);
+        }
+
+        "eos.sulfur_allotrope_distribution" => {
+            let (t, pressure) = (
+                take(&inputs, "T")?,
+                take(&inputs, "sulfur_partial_pressure")?,
+            );
+            let mut s2_fraction = Vec::with_capacity(n);
+            let mut s3_fraction = Vec::with_capacity(n);
+            let mut s4_fraction = Vec::with_capacity(n);
+            let mut s5_fraction = Vec::with_capacity(n);
+            let mut s6_fraction = Vec::with_capacity(n);
+            let mut s7_fraction = Vec::with_capacity(n);
+            let mut s8_fraction = Vec::with_capacity(n);
+            let mut mean_sulfur_atoms = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::sulfur_allotrope_distribution(kelvins(t[i]), pascals(pressure[i])),
+                    &mut warnings,
+                )?;
+                s2_fraction.push(r.s2_fraction);
+                s3_fraction.push(r.s3_fraction);
+                s4_fraction.push(r.s4_fraction);
+                s5_fraction.push(r.s5_fraction);
+                s6_fraction.push(r.s6_fraction);
+                s7_fraction.push(r.s7_fraction);
+                s8_fraction.push(r.s8_fraction);
+                mean_sulfur_atoms.push(r.mean_sulfur_atoms);
+            }
+            push_values(&mut columns, "s2_fraction", "dimensionless", s2_fraction);
+            push_values(&mut columns, "s3_fraction", "dimensionless", s3_fraction);
+            push_values(&mut columns, "s4_fraction", "dimensionless", s4_fraction);
+            push_values(&mut columns, "s5_fraction", "dimensionless", s5_fraction);
+            push_values(&mut columns, "s6_fraction", "dimensionless", s6_fraction);
+            push_values(&mut columns, "s7_fraction", "dimensionless", s7_fraction);
+            push_values(&mut columns, "s8_fraction", "dimensionless", s8_fraction);
+            push_values(
+                &mut columns,
+                "mean_sulfur_atoms",
+                "dimensionless",
+                mean_sulfur_atoms,
+            );
+        }
+
+        "eos.sulfur_vapor_pressure" => {
+            let t = take(&inputs, "T")?;
+            let mut vapour_pressure = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::sulfur_vapor_pressure(kelvins(value)),
+                    &mut warnings,
+                )?;
+                vapour_pressure.push(r.vapour_pressure.value);
+            }
+            push_values(&mut columns, "vapour_pressure", "Pa", vapour_pressure);
+        }
+
+        "eos.sulfur_dew_point" => {
+            let pressure = take(&inputs, "sulfur_partial_pressure")?;
+            let mut dew_point = Vec::with_capacity(n);
+            for &value in pressure.iter().take(n) {
+                let r = element(py, eos::sulfur_dew_point(pascals(value)), &mut warnings)?;
+                dew_point.push(r.dew_point.value);
+            }
+            push_values(&mut columns, "dew_point", "K", dew_point);
+        }
+
+        "eos.sulfur_s8_heat_capacity" => {
+            let t = take(&inputs, "T")?;
+            let mut heat_capacity = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::sulfur_s8_heat_capacity(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat_capacity.push(r.heat_capacity.value);
+            }
+            push_values(&mut columns, "heat_capacity", "J/(mol*K)", heat_capacity);
+        }
+
         other => {
             return Err(pyo3::exceptions::PyNotImplementedError::new_err(format!(
                 "no batch arm for `{other}`"
