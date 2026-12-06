@@ -228,6 +228,30 @@ cd validation/neqsim
   > captures/sulfur_thermodynamics_probe.tsv
 ```
 
+## Hydrogen screening and para/ortho corrections
+
+**`HydrideStorageScreeningProbe` records the hydride capacity pair and the two inverses;
+`ParaOrthoH2CorrectionProbe` records the spin-isomer thermodynamics.** The first prints the
+gravimetric percent (the class's own unit; the spec publishes the fraction) and the
+volumetric g/L (numerically kg/m3) of MgH2, LaNi5, NaAlH4 and the class test's Li+B row,
+the desorption Gibbs energy, equilibrium fugacity and equilibrium temperature over three
+(enthalpy, entropy) systems, and the overflow, underflow and no-root edges the class
+refuses. The second prints the para/ortho partition sums' answer from 10 K to 1000 K, the
+conversion heat between compositions, the equilibrium and frozen rotational Cp and their
+difference, the bounded thermal-conductivity factor at one and two arguments, and the
+equilibration time for all four catalyst rows, with `NONE` printing `Infinity` and the
+class's own refused states recorded beside them.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar HydrideStorageScreeningProbe.java \
+  ParaOrthoH2CorrectionProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar HydrideStorageScreeningProbe \
+  > captures/hydride_screening_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar ParaOrthoH2CorrectionProbe \
+  > captures/para_ortho_h2_probe.tsv
+```
+
 ## Transport and surface tension
 
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no
