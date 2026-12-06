@@ -322,7 +322,11 @@ test('the hero and studio link the launcher manual when one is supplied', () => 
       manualUrl: MANUAL,
     }),
   )
-  assert.ok(links(studioTree).some((node) => node.props.href === MANUAL))
+  const studioLink = links(studioTree).find((node) => node.props.href === MANUAL)
+  assert.ok(studioLink)
+  assert.equal(studioLink.props.target, '_blank')
+  assert.equal(studioLink.props.rel, 'noreferrer')
+  assert.match(text(studioLink), /Open the manual/)
 })
 
 test('no manual URL renders no manual link', () => {
