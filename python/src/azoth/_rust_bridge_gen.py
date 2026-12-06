@@ -256,6 +256,12 @@ from azoth.core.result import (
     HemReleaseResult,
     HemReleaseStation,
     HighPressureDiffusivityResult,
+    HumidAirDewPointResult,
+    HumidAirEnthalpyResult,
+    HumidAirHumidityRatioResult,
+    HumidAirRelativeHumidityResult,
+    HumidAirSaturatedHeatCapacityResult,
+    HumidAirSaturationPressureResult,
     HybridEosGeFlashResult,
     HydrateEquilibriumLineResult,
     HydrateFormationPressureResult,
@@ -575,6 +581,11 @@ from azoth.core.result import (
     Sts0131GateResult,
     Sts0131PressureCategory,
     SubFraction,
+    SulfurAllotropeDistributionResult,
+    SulfurDewPointResult,
+    SulfurS8HeatCapacityResult,
+    SulfurSpeciesDataResult,
+    SulfurVaporPressureResult,
     SupplyVerdict,
     SurfCooldownResult,
     SwameeJainResult,
@@ -899,6 +910,12 @@ __all__ = [
     "helium_phase",
     "hem_release",
     "high_pressure_diffusivity",
+    "humid_air_dew_point",
+    "humid_air_enthalpy",
+    "humid_air_humidity_ratio",
+    "humid_air_relative_humidity",
+    "humid_air_saturated_heat_capacity",
+    "humid_air_saturation_pressure",
     "hybrid_eos_ge_flash",
     "hydrate_equilibrium_line",
     "hydrate_formation_pressure",
@@ -1138,6 +1155,11 @@ __all__ = [
     "stream_scale_analyzer",
     "stripping_column",
     "sts0131_gate",
+    "sulfur_allotrope_distribution",
+    "sulfur_dew_point",
+    "sulfur_s8_heat_capacity",
+    "sulfur_species_data",
+    "sulfur_vapor_pressure",
     "surf_cooldown",
     "swelling_test",
     "tank",
@@ -3938,6 +3960,84 @@ def high_pressure_diffusivity(base_binary: Sequence[Sequence[Q]], T: Q, P: Q, de
     return HighPressureDiffusivityResult(
         d_binary=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.d_binary),
         pressure_correction_factor=result.pressure_correction_factor,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def humid_air_dew_point(humidity_ratio: float, P: Q) -> HumidAirDewPointResult:
+    """``eos.humid_air_dew_point``, computed in Rust."""
+    spec = _spec_for("eos.humid_air_dew_point")
+    result = _core.humid_air_dew_point(
+        humidity_ratio,
+        input_to_si(spec, "P", P),
+    )
+    return HumidAirDewPointResult(
+        dew_point=from_si(result.dew_point.magnitude_si, result.dew_point.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def humid_air_enthalpy(T: Q, humidity_ratio: float) -> HumidAirEnthalpyResult:
+    """``eos.humid_air_enthalpy``, computed in Rust."""
+    spec = _spec_for("eos.humid_air_enthalpy")
+    result = _core.humid_air_enthalpy(
+        input_to_si(spec, "T", T),
+        humidity_ratio,
+    )
+    return HumidAirEnthalpyResult(
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def humid_air_humidity_ratio(T: Q, P: Q, relative_humidity: float) -> HumidAirHumidityRatioResult:
+    """``eos.humid_air_humidity_ratio``, computed in Rust."""
+    spec = _spec_for("eos.humid_air_humidity_ratio")
+    result = _core.humid_air_humidity_ratio(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        relative_humidity,
+    )
+    return HumidAirHumidityRatioResult(
+        humidity_ratio=result.humidity_ratio,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def humid_air_relative_humidity(T: Q, P: Q, humidity_ratio: float) -> HumidAirRelativeHumidityResult:
+    """``eos.humid_air_relative_humidity``, computed in Rust."""
+    spec = _spec_for("eos.humid_air_relative_humidity")
+    result = _core.humid_air_relative_humidity(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        humidity_ratio,
+    )
+    return HumidAirRelativeHumidityResult(
+        relative_humidity=result.relative_humidity,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def humid_air_saturated_heat_capacity(T: Q) -> HumidAirSaturatedHeatCapacityResult:
+    """``eos.humid_air_saturated_heat_capacity``, computed in Rust."""
+    spec = _spec_for("eos.humid_air_saturated_heat_capacity")
+    result = _core.humid_air_saturated_heat_capacity(
+        input_to_si(spec, "T", T),
+    )
+    return HumidAirSaturatedHeatCapacityResult(
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def humid_air_saturation_pressure(T: Q) -> HumidAirSaturationPressureResult:
+    """``eos.humid_air_saturation_pressure``, computed in Rust."""
+    spec = _spec_for("eos.humid_air_saturation_pressure")
+    result = _core.humid_air_saturation_pressure(
+        input_to_si(spec, "T", T),
+    )
+    return HumidAirSaturationPressureResult(
+        p_sat=from_si(result.p_sat.magnitude_si, result.p_sat.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -6772,6 +6872,75 @@ def stream_scale_analyzer(calcium: Q, barium: Q, strontium: Q, iron: Q, magnesiu
         total_scale_rate=from_si(result.total_scale_rate.magnitude_si, result.total_scale_rate.unit),
         dominant_scale=result.dominant_scale,
         has_scaling=result.has_scaling,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def sulfur_allotrope_distribution(T: Q, sulfur_partial_pressure: Q) -> SulfurAllotropeDistributionResult:
+    """``eos.sulfur_allotrope_distribution``, computed in Rust."""
+    spec = _spec_for("eos.sulfur_allotrope_distribution")
+    result = _core.sulfur_allotrope_distribution(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "sulfur_partial_pressure", sulfur_partial_pressure),
+    )
+    return SulfurAllotropeDistributionResult(
+        s2_fraction=result.s2_fraction,
+        s3_fraction=result.s3_fraction,
+        s4_fraction=result.s4_fraction,
+        s5_fraction=result.s5_fraction,
+        s6_fraction=result.s6_fraction,
+        s7_fraction=result.s7_fraction,
+        s8_fraction=result.s8_fraction,
+        mean_sulfur_atoms=result.mean_sulfur_atoms,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def sulfur_dew_point(sulfur_partial_pressure: Q) -> SulfurDewPointResult:
+    """``eos.sulfur_dew_point``, computed in Rust."""
+    spec = _spec_for("eos.sulfur_dew_point")
+    result = _core.sulfur_dew_point(
+        input_to_si(spec, "sulfur_partial_pressure", sulfur_partial_pressure),
+    )
+    return SulfurDewPointResult(
+        dew_point=from_si(result.dew_point.magnitude_si, result.dew_point.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def sulfur_s8_heat_capacity(T: Q) -> SulfurS8HeatCapacityResult:
+    """``eos.sulfur_s8_heat_capacity``, computed in Rust."""
+    spec = _spec_for("eos.sulfur_s8_heat_capacity")
+    result = _core.sulfur_s8_heat_capacity(
+        input_to_si(spec, "T", T),
+    )
+    return SulfurS8HeatCapacityResult(
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def sulfur_species_data(allotrope: str) -> SulfurSpeciesDataResult:
+    """``eos.sulfur_species_data``, computed in Rust."""
+    result = _core.sulfur_species_data(
+        allotrope,
+    )
+    return SulfurSpeciesDataResult(
+        enthalpy_298=from_si(result.enthalpy_298.magnitude_si, result.enthalpy_298.unit),
+        entropy_298=from_si(result.entropy_298.magnitude_si, result.entropy_298.unit),
+        reference_heat_capacity=from_si(result.reference_heat_capacity.magnitude_si, result.reference_heat_capacity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def sulfur_vapor_pressure(T: Q) -> SulfurVaporPressureResult:
+    """``eos.sulfur_vapor_pressure``, computed in Rust."""
+    spec = _spec_for("eos.sulfur_vapor_pressure")
+    result = _core.sulfur_vapor_pressure(
+        input_to_si(spec, "T", T),
+    )
+    return SulfurVaporPressureResult(
+        vapour_pressure=from_si(result.vapour_pressure.magnitude_si, result.vapour_pressure.unit),
         warnings=_warnings(result.warnings),
     )
 

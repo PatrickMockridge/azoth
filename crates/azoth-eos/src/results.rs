@@ -6,10 +6,10 @@
 //! `crates/azoth-core/src/result.rs` for why the duplication is deliberate.
 
 use azoth_core::units::{
-    DiffusionCoefficient, DynamicViscosity, HeatTransfer, Length, Mass, MassDensity, MassRate,
-    Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity, MolarMass, MolarVolume, Pressure,
-    SpecificHeatCapacity, SurfaceTension, TemperatureInterval, ThermalConductivity,
-    ThermodynamicTemperature, Time, Velocity,
+    AvailableEnergy, DiffusionCoefficient, DynamicViscosity, HeatTransfer, Length, Mass,
+    MassDensity, MassRate, Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity, MolarMass,
+    MolarVolume, Pressure, SpecificHeatCapacity, SurfaceTension, TemperatureInterval,
+    ThermalConductivity, ThermodynamicTemperature, Time, Velocity,
 };
 use azoth_core::{CalcResult, Warning};
 
@@ -9185,6 +9185,237 @@ impl CalcResult for RefractiveIndexStabilityResult {
         "stability",
         "stability_description",
         "critical_dilution_ratio",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.humid_air_saturation_pressure`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HumidAirSaturationPressureResult {
+    /// The saturation pressure of water at `T`. Pa.
+    pub p_sat: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HumidAirSaturationPressureResult {
+    const CALC_ID: &'static str = "eos.humid_air_saturation_pressure";
+    const FIELDS: &'static [&'static str] = &["p_sat", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.humid_air_humidity_ratio`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HumidAirHumidityRatioResult {
+    /// The humidity ratio, kg of water per kg of dry air. Dimensionless.
+    pub humidity_ratio: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HumidAirHumidityRatioResult {
+    const CALC_ID: &'static str = "eos.humid_air_humidity_ratio";
+    const FIELDS: &'static [&'static str] = &["humidity_ratio", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.humid_air_relative_humidity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HumidAirRelativeHumidityResult {
+    /// The relative humidity as a fraction. Dimensionless.
+    pub relative_humidity: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HumidAirRelativeHumidityResult {
+    const CALC_ID: &'static str = "eos.humid_air_relative_humidity";
+    const FIELDS: &'static [&'static str] = &["relative_humidity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.humid_air_dew_point`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HumidAirDewPointResult {
+    /// The water dew-point temperature. K.
+    pub dew_point: ThermodynamicTemperature,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HumidAirDewPointResult {
+    const CALC_ID: &'static str = "eos.humid_air_dew_point";
+    const FIELDS: &'static [&'static str] = &["dew_point", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.humid_air_enthalpy`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HumidAirEnthalpyResult {
+    /// The specific enthalpy on a dry-air basis. J/kg.
+    pub enthalpy: AvailableEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HumidAirEnthalpyResult {
+    const CALC_ID: &'static str = "eos.humid_air_enthalpy";
+    const FIELDS: &'static [&'static str] = &["enthalpy", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.humid_air_saturated_heat_capacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HumidAirSaturatedHeatCapacityResult {
+    /// The saturated humid-air specific heat capacity. J/(kg*K).
+    pub heat_capacity: SpecificHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HumidAirSaturatedHeatCapacityResult {
+    const CALC_ID: &'static str = "eos.humid_air_saturated_heat_capacity";
+    const FIELDS: &'static [&'static str] = &["heat_capacity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.sulfur_allotrope_distribution`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SulfurAllotropeDistributionResult {
+    /// The equilibrium mole fraction of S2. Dimensionless.
+    pub s2_fraction: f64,
+    /// The equilibrium mole fraction of S3. Dimensionless.
+    pub s3_fraction: f64,
+    /// The equilibrium mole fraction of S4. Dimensionless.
+    pub s4_fraction: f64,
+    /// The equilibrium mole fraction of S5. Dimensionless.
+    pub s5_fraction: f64,
+    /// The equilibrium mole fraction of S6. Dimensionless.
+    pub s6_fraction: f64,
+    /// The equilibrium mole fraction of S7. Dimensionless.
+    pub s7_fraction: f64,
+    /// The equilibrium mole fraction of S8. Dimensionless.
+    pub s8_fraction: f64,
+    /// The mean number of sulfur atoms per vapour molecule. Dimensionless.
+    pub mean_sulfur_atoms: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SulfurAllotropeDistributionResult {
+    const CALC_ID: &'static str = "eos.sulfur_allotrope_distribution";
+    const FIELDS: &'static [&'static str] = &[
+        "s2_fraction",
+        "s3_fraction",
+        "s4_fraction",
+        "s5_fraction",
+        "s6_fraction",
+        "s7_fraction",
+        "s8_fraction",
+        "mean_sulfur_atoms",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.sulfur_vapor_pressure`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SulfurVaporPressureResult {
+    /// The equilibrium sulfur vapour pressure. Pa.
+    pub vapour_pressure: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SulfurVaporPressureResult {
+    const CALC_ID: &'static str = "eos.sulfur_vapor_pressure";
+    const FIELDS: &'static [&'static str] = &["vapour_pressure", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.sulfur_dew_point`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SulfurDewPointResult {
+    /// The sulfur dew-point temperature. K.
+    pub dew_point: ThermodynamicTemperature,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SulfurDewPointResult {
+    const CALC_ID: &'static str = "eos.sulfur_dew_point";
+    const FIELDS: &'static [&'static str] = &["dew_point", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.sulfur_s8_heat_capacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SulfurS8HeatCapacityResult {
+    /// The S8 ideal-gas heat capacity on an S8 molecule basis. J/(mol*K).
+    pub heat_capacity: MolarHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SulfurS8HeatCapacityResult {
+    const CALC_ID: &'static str = "eos.sulfur_s8_heat_capacity";
+    const FIELDS: &'static [&'static str] = &["heat_capacity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.sulfur_species_data`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SulfurSpeciesDataResult {
+    /// The standard formation enthalpy at 298.15 K. J/mol.
+    pub enthalpy_298: MolarEnergy,
+    /// The absolute ideal-gas entropy at 298.15 K and one bar. J/(mol*K).
+    pub entropy_298: MolarHeatCapacity,
+    /// The table's constant reference heat capacity. J/(mol*K).
+    pub reference_heat_capacity: MolarHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SulfurSpeciesDataResult {
+    const CALC_ID: &'static str = "eos.sulfur_species_data";
+    const FIELDS: &'static [&'static str] = &[
+        "enthalpy_298",
+        "entropy_298",
+        "reference_heat_capacity",
         "warnings",
     ];
 

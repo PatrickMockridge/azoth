@@ -3428,6 +3428,116 @@ pub fn high_pressure_diffusivity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Humid-air water dew point.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (humidity_ratio, P))]
+#[pyo3(text_signature = "(humidity_ratio, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn humid_air_dew_point(
+    py: Python<'_>,
+    humidity_ratio: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyHumidAirDewPointResult> {
+    azoth_eos::humid_air_dew_point::humid_air_dew_point(humidity_ratio, pascals(P))
+        .map(|r| crate::transport_gen::PyHumidAirDewPointResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Humid-air specific enthalpy.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, humidity_ratio))]
+#[pyo3(text_signature = "(T, humidity_ratio)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn humid_air_enthalpy(
+    py: Python<'_>,
+    T: f64,
+    humidity_ratio: f64,
+) -> PyResult<crate::transport_gen::PyHumidAirEnthalpyResult> {
+    azoth_eos::humid_air_enthalpy::humid_air_enthalpy(kelvins(T), humidity_ratio)
+        .map(|r| crate::transport_gen::PyHumidAirEnthalpyResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Humidity ratio from relative humidity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, relative_humidity))]
+#[pyo3(text_signature = "(T, P, relative_humidity)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn humid_air_humidity_ratio(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    relative_humidity: f64,
+) -> PyResult<crate::transport_gen::PyHumidAirHumidityRatioResult> {
+    azoth_eos::humid_air_humidity_ratio::humid_air_humidity_ratio(
+        kelvins(T),
+        pascals(P),
+        relative_humidity,
+    )
+    .map(|r| crate::transport_gen::PyHumidAirHumidityRatioResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Relative humidity from humidity ratio.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, humidity_ratio))]
+#[pyo3(text_signature = "(T, P, humidity_ratio)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn humid_air_relative_humidity(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    humidity_ratio: f64,
+) -> PyResult<crate::transport_gen::PyHumidAirRelativeHumidityResult> {
+    azoth_eos::humid_air_relative_humidity::humid_air_relative_humidity(
+        kelvins(T),
+        pascals(P),
+        humidity_ratio,
+    )
+    .map(|r| crate::transport_gen::PyHumidAirRelativeHumidityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Saturated humid-air specific heat capacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn humid_air_saturated_heat_capacity(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyHumidAirSaturatedHeatCapacityResult> {
+    azoth_eos::humid_air_saturated_heat_capacity::humid_air_saturated_heat_capacity(kelvins(T))
+        .map(|r| crate::transport_gen::PyHumidAirSaturatedHeatCapacityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Water saturation pressure on the humid-air path.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn humid_air_saturation_pressure(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyHumidAirSaturationPressureResult> {
+    azoth_eos::humid_air_saturation_pressure::humid_air_saturation_pressure(kelvins(T))
+        .map(|r| crate::transport_gen::PyHumidAirSaturationPressureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Isothermal flash of a fixed gas-oil-brine topology.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -6913,6 +7023,88 @@ pub fn stream_scale_analyzer(
     )
     .map(|r| crate::transport_gen::PyStreamScaleAnalyzerResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// Sulfur vapour allotrope distribution.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, sulfur_partial_pressure))]
+#[pyo3(text_signature = "(T, sulfur_partial_pressure)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn sulfur_allotrope_distribution(
+    py: Python<'_>,
+    T: f64,
+    sulfur_partial_pressure: f64,
+) -> PyResult<crate::transport_gen::PySulfurAllotropeDistributionResult> {
+    azoth_eos::sulfur_allotrope_distribution::sulfur_allotrope_distribution(
+        kelvins(T),
+        pascals(sulfur_partial_pressure),
+    )
+    .map(|r| crate::transport_gen::PySulfurAllotropeDistributionResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Sulfur dew point.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (sulfur_partial_pressure))]
+#[pyo3(text_signature = "(sulfur_partial_pressure)")]
+pub fn sulfur_dew_point(
+    py: Python<'_>,
+    sulfur_partial_pressure: f64,
+) -> PyResult<crate::transport_gen::PySulfurDewPointResult> {
+    azoth_eos::sulfur_dew_point::sulfur_dew_point(pascals(sulfur_partial_pressure))
+        .map(|r| crate::transport_gen::PySulfurDewPointResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// S8 ideal-gas heat capacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn sulfur_s8_heat_capacity(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PySulfurS8HeatCapacityResult> {
+    azoth_eos::sulfur_s8_heat_capacity::sulfur_s8_heat_capacity(kelvins(T))
+        .map(|r| crate::transport_gen::PySulfurS8HeatCapacityResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Sulfur allotrope reference data.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (allotrope))]
+#[pyo3(text_signature = "(allotrope)")]
+pub fn sulfur_species_data(
+    py: Python<'_>,
+    allotrope: &str,
+) -> PyResult<crate::transport_gen::PySulfurSpeciesDataResult> {
+    azoth_eos::sulfur_species_data::sulfur_species_data(allotrope)
+        .map(|r| crate::transport_gen::PySulfurSpeciesDataResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Sulfur vapour pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn sulfur_vapor_pressure(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PySulfurVaporPressureResult> {
+    azoth_eos::sulfur_vapor_pressure::sulfur_vapor_pressure(kelvins(T))
+        .map(|r| crate::transport_gen::PySulfurVaporPressureResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Surface flowline cooldown and no-touch time.

@@ -161,6 +161,13 @@ pub mod heat_of_vaporization;
 pub mod helium_phase;
 pub mod henry;
 pub mod high_pressure_diffusivity;
+pub mod humid_air_dew_point;
+pub mod humid_air_enthalpy;
+pub mod humid_air_humidity_ratio;
+pub mod humid_air_relative_humidity;
+pub mod humid_air_saturated_heat_capacity;
+mod humid_air_saturation;
+pub mod humid_air_saturation_pressure;
 pub mod hv_ge;
 pub mod hybrid_eos_ge_flash;
 pub mod hydrate;
@@ -301,6 +308,12 @@ pub mod spec_gen;
 pub mod srk_alpha_ab;
 pub mod srk_cpa_phase;
 pub mod srk_departure;
+pub mod sulfur_allotrope_distribution;
+mod sulfur_data;
+pub mod sulfur_dew_point;
+pub mod sulfur_s8_heat_capacity;
+pub mod sulfur_species_data;
+pub mod sulfur_vapor_pressure;
 pub mod tbp_fraction_properties;
 pub mod transient_pipe;
 pub mod water_conductivity;
@@ -490,6 +503,12 @@ pub use hc_dew_pressure::hc_dew_pressure;
 pub use heat_of_vaporization::heat_of_vaporization;
 pub use helium_phase::helium_phase;
 pub use high_pressure_diffusivity::high_pressure_diffusivity;
+pub use humid_air_dew_point::humid_air_dew_point;
+pub use humid_air_enthalpy::humid_air_enthalpy;
+pub use humid_air_humidity_ratio::humid_air_humidity_ratio;
+pub use humid_air_relative_humidity::humid_air_relative_humidity;
+pub use humid_air_saturated_heat_capacity::humid_air_saturated_heat_capacity;
+pub use humid_air_saturation_pressure::humid_air_saturation_pressure;
 pub use hybrid_eos_ge_flash::hybrid_eos_ge_flash;
 pub use hydrate::hydrate_mixture_of;
 pub use hydrate_equilibrium_line::hydrate_equilibrium_line;
@@ -607,7 +626,9 @@ pub use results::{
     GeVanLaarAcidPhaseResult, GeWilsonPhaseResult, GenrtlModifiedActivityCoefficientsResult,
     GenrtlModifiedPhaseResult, Gerg2008PhaseResult, GergWaterAlphaResult, GtSurfaceTensionResult,
     GtSurfaceTensionSimpleResult, HaydukMinhasDiffusivityResult, HeatOfVaporizationResult,
-    HeliumPhaseResult, HenryStatus, HighPressureDiffusivityResult, HybridEosGeFlashResult,
+    HeliumPhaseResult, HenryStatus, HighPressureDiffusivityResult, HumidAirDewPointResult,
+    HumidAirEnthalpyResult, HumidAirHumidityRatioResult, HumidAirRelativeHumidityResult,
+    HumidAirSaturatedHeatCapacityResult, HumidAirSaturationPressureResult, HybridEosGeFlashResult,
     HydrateFormationTemperatureResult, HydrateFractionResult, HydrateRiskLevel,
     HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrogenConductivityResult,
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
@@ -645,11 +666,13 @@ pub use results::{
     SrkPenelouxPhaseResult, SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
     SrkSurfaceTensionInfluenceResult, SrkTwuCoonPhaseResult, SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult, SrkVolcorPhaseResult, SrkZFactorResult, StabilityTestResult,
-    StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow, SurfCooldownResult,
-    ThFlashResult, ThermalConductivityResult, TransientPipeResult, TsFlashResult, TstPhaseResult,
-    TuFlashResult, TwuKappaResult, TwucoonAlphaResult, TwucoonParamAlphaResult,
-    TwucoonStatoilAlphaResult, TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult,
-    UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
+    StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow,
+    SulfurAllotropeDistributionResult, SulfurDewPointResult, SulfurS8HeatCapacityResult,
+    SulfurSpeciesDataResult, SulfurVaporPressureResult, SurfCooldownResult, ThFlashResult,
+    ThermalConductivityResult, TransientPipeResult, TsFlashResult, TstPhaseResult, TuFlashResult,
+    TwuKappaResult, TwucoonAlphaResult, TwucoonParamAlphaResult, TwucoonStatoilAlphaResult,
+    TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult, UmrprAlphaResult,
+    UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
     ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
     VhFlashQfuncResult, VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult,
@@ -692,6 +715,11 @@ pub use srk_twucoon_statoil_phase::srk_twucoon_statoil_phase;
 pub use srk_volcor_phase::srk_volcor_phase;
 pub use srk_z_factor::srk_z_factor;
 pub use stability_test::stability_test;
+pub use sulfur_allotrope_distribution::sulfur_allotrope_distribution;
+pub use sulfur_dew_point::sulfur_dew_point;
+pub use sulfur_s8_heat_capacity::sulfur_s8_heat_capacity;
+pub use sulfur_species_data::sulfur_species_data;
+pub use sulfur_vapor_pressure::sulfur_vapor_pressure;
 pub use tbp_fraction_properties::tbp_fraction_properties;
 pub use th_flash::th_flash;
 pub use thermal_conductivity::thermal_conductivity;

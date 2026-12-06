@@ -8115,6 +8115,240 @@ impl From<&azoth_eos::results::HighPressureDiffusivityResult> for PyHighPressure
         }
     }
 }
+/// Result of `eos.humid_air_dew_point`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HumidAirDewPointResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHumidAirDewPointResult {
+    /// The temperature at which the water partial pressure equals the saturation pressure; 287.1934 K at 0.01 kg/kg and 101325 Pa.
+    #[pyo3(get)]
+    pub dew_point: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHumidAirDewPointResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HumidAirDewPointResult(dew_point={:?}, {} warning(s))",
+            self.dew_point,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HumidAirDewPointResult> for PyHumidAirDewPointResult {
+    fn from(r: &azoth_eos::results::HumidAirDewPointResult) -> Self {
+        Self {
+            dew_point: PyQty {
+                magnitude_si: r.dew_point.value,
+                unit: "K".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.humid_air_enthalpy`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HumidAirEnthalpyResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHumidAirEnthalpyResult {
+    /// The specific enthalpy on a dry-air basis; 50625 J/kg at 298.15 K and 0.01 kg/kg.
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHumidAirEnthalpyResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HumidAirEnthalpyResult(enthalpy={:?}, {} warning(s))",
+            self.enthalpy,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HumidAirEnthalpyResult> for PyHumidAirEnthalpyResult {
+    fn from(r: &azoth_eos::results::HumidAirEnthalpyResult) -> Self {
+        Self {
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/kg".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.humid_air_humidity_ratio`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HumidAirHumidityRatioResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHumidAirHumidityRatioResult {
+    /// The humidity ratio, kg of water per kg of dry air. At 303.15 K, 101325 Pa and 0.5 it is 0.013313.
+    #[pyo3(get)]
+    pub humidity_ratio: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHumidAirHumidityRatioResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HumidAirHumidityRatioResult(humidity_ratio={:?}, {} warning(s))",
+            self.humidity_ratio,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HumidAirHumidityRatioResult> for PyHumidAirHumidityRatioResult {
+    fn from(r: &azoth_eos::results::HumidAirHumidityRatioResult) -> Self {
+        Self {
+            humidity_ratio: r.humidity_ratio,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.humid_air_relative_humidity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HumidAirRelativeHumidityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHumidAirRelativeHumidityResult {
+    /// The relative humidity as a fraction; 0.4995 at 303.15 K, 101325 Pa and 0.0133 kg/kg.
+    #[pyo3(get)]
+    pub relative_humidity: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHumidAirRelativeHumidityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HumidAirRelativeHumidityResult(relative_humidity={:?}, {} warning(s))",
+            self.relative_humidity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HumidAirRelativeHumidityResult>
+    for PyHumidAirRelativeHumidityResult
+{
+    fn from(r: &azoth_eos::results::HumidAirRelativeHumidityResult) -> Self {
+        Self {
+            relative_humidity: r.relative_humidity,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.humid_air_saturated_heat_capacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HumidAirSaturatedHeatCapacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHumidAirSaturatedHeatCapacityResult {
+    /// The saturated humid-air specific heat capacity; 4195.96 J/(kg*K) at 298.15 K.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHumidAirSaturatedHeatCapacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HumidAirSaturatedHeatCapacityResult(heat_capacity={:?}, {} warning(s))",
+            self.heat_capacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HumidAirSaturatedHeatCapacityResult>
+    for PyHumidAirSaturatedHeatCapacityResult
+{
+    fn from(r: &azoth_eos::results::HumidAirSaturatedHeatCapacityResult) -> Self {
+        Self {
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(kg*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.humid_air_saturation_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "HumidAirSaturationPressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyHumidAirSaturationPressureResult {
+    /// The saturation pressure of water at `T`: 611.657 Pa at the triple point and 22.064 MPa at the critical point.
+    #[pyo3(get)]
+    pub p_sat: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyHumidAirSaturationPressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "HumidAirSaturationPressureResult(p_sat={:?}, {} warning(s))",
+            self.p_sat,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::HumidAirSaturationPressureResult>
+    for PyHumidAirSaturationPressureResult
+{
+    fn from(r: &azoth_eos::results::HumidAirSaturationPressureResult) -> Self {
+        Self {
+            p_sat: PyQty {
+                magnitude_si: r.p_sat.value,
+                unit: "Pa".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.hybrid_eos_ge_flash`, transported.
 #[pyclass(
     frozen,
@@ -16309,6 +16543,251 @@ impl From<&azoth_eos::results::StreamScaleAnalyzerResult> for PyStreamScaleAnaly
             },
             dominant_scale: r.dominant_scale.clone(),
             has_scaling: r.has_scaling,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.sulfur_allotrope_distribution`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SulfurAllotropeDistributionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySulfurAllotropeDistributionResult {
+    /// The equilibrium mole fraction of S2.
+    #[pyo3(get)]
+    pub s2_fraction: f64,
+    /// The equilibrium mole fraction of S3.
+    #[pyo3(get)]
+    pub s3_fraction: f64,
+    /// The equilibrium mole fraction of S4.
+    #[pyo3(get)]
+    pub s4_fraction: f64,
+    /// The equilibrium mole fraction of S5.
+    #[pyo3(get)]
+    pub s5_fraction: f64,
+    /// The equilibrium mole fraction of S6.
+    #[pyo3(get)]
+    pub s6_fraction: f64,
+    /// The equilibrium mole fraction of S7.
+    #[pyo3(get)]
+    pub s7_fraction: f64,
+    /// The equilibrium mole fraction of S8; 0.931 at 450 K and one bar.
+    #[pyo3(get)]
+    pub s8_fraction: f64,
+    /// The mean number of sulfur atoms per vapour molecule; 7.899 at 450 K and one bar.
+    #[pyo3(get)]
+    pub mean_sulfur_atoms: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySulfurAllotropeDistributionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SulfurAllotropeDistributionResult(s2_fraction={:?}, s3_fraction={:?}, s4_fraction={:?}, s5_fraction={:?}, s6_fraction={:?}, s7_fraction={:?}, s8_fraction={:?}, mean_sulfur_atoms={:?}, {} warning(s))",
+            self.s2_fraction,
+            self.s3_fraction,
+            self.s4_fraction,
+            self.s5_fraction,
+            self.s6_fraction,
+            self.s7_fraction,
+            self.s8_fraction,
+            self.mean_sulfur_atoms,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SulfurAllotropeDistributionResult>
+    for PySulfurAllotropeDistributionResult
+{
+    fn from(r: &azoth_eos::results::SulfurAllotropeDistributionResult) -> Self {
+        Self {
+            s2_fraction: r.s2_fraction,
+            s3_fraction: r.s3_fraction,
+            s4_fraction: r.s4_fraction,
+            s5_fraction: r.s5_fraction,
+            s6_fraction: r.s6_fraction,
+            s7_fraction: r.s7_fraction,
+            s8_fraction: r.s8_fraction,
+            mean_sulfur_atoms: r.mean_sulfur_atoms,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.sulfur_dew_point`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SulfurDewPointResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySulfurDewPointResult {
+    /// The sulfur dew-point temperature; 672.341 K at 0.5 bar.
+    #[pyo3(get)]
+    pub dew_point: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySulfurDewPointResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SulfurDewPointResult(dew_point={:?}, {} warning(s))",
+            self.dew_point,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SulfurDewPointResult> for PySulfurDewPointResult {
+    fn from(r: &azoth_eos::results::SulfurDewPointResult) -> Self {
+        Self {
+            dew_point: PyQty {
+                magnitude_si: r.dew_point.value,
+                unit: "K".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.sulfur_s8_heat_capacity`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SulfurS8HeatCapacityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySulfurS8HeatCapacityResult {
+    /// The S8 ideal-gas heat capacity; 179.843 J/(mol*K) at 1000 K.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySulfurS8HeatCapacityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SulfurS8HeatCapacityResult(heat_capacity={:?}, {} warning(s))",
+            self.heat_capacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SulfurS8HeatCapacityResult> for PySulfurS8HeatCapacityResult {
+    fn from(r: &azoth_eos::results::SulfurS8HeatCapacityResult) -> Self {
+        Self {
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.sulfur_species_data`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SulfurSpeciesDataResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySulfurSpeciesDataResult {
+    /// The standard formation enthalpy at 298.15 K relative to orthorhombic sulfur; 100420 J/mol for S8.
+    #[pyo3(get)]
+    pub enthalpy_298: PyQty,
+    /// The absolute ideal-gas entropy at 298.15 K and one bar; 430.31 J/(mol*K) for S8.
+    #[pyo3(get)]
+    pub entropy_298: PyQty,
+    /// The table's constant reference heat capacity; 155.0 J/(mol*K) for S8.
+    #[pyo3(get)]
+    pub reference_heat_capacity: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySulfurSpeciesDataResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SulfurSpeciesDataResult(enthalpy_298={:?}, entropy_298={:?}, reference_heat_capacity={:?}, {} warning(s))",
+            self.enthalpy_298,
+            self.entropy_298,
+            self.reference_heat_capacity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SulfurSpeciesDataResult> for PySulfurSpeciesDataResult {
+    fn from(r: &azoth_eos::results::SulfurSpeciesDataResult) -> Self {
+        Self {
+            enthalpy_298: PyQty {
+                magnitude_si: r.enthalpy_298.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy_298: PyQty {
+                magnitude_si: r.entropy_298.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            reference_heat_capacity: PyQty {
+                magnitude_si: r.reference_heat_capacity.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.sulfur_vapor_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SulfurVaporPressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySulfurVaporPressureResult {
+    /// The equilibrium sulfur vapour pressure; 101325 Pa at 717.76 K.
+    #[pyo3(get)]
+    pub vapour_pressure: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySulfurVaporPressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SulfurVaporPressureResult(vapour_pressure={:?}, {} warning(s))",
+            self.vapour_pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SulfurVaporPressureResult> for PySulfurVaporPressureResult {
+    fn from(r: &azoth_eos::results::SulfurVaporPressureResult) -> Self {
+        Self {
+            vapour_pressure: PyQty {
+                magnitude_si: r.vapour_pressure.value,
+                unit: "Pa".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }

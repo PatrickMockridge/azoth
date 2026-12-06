@@ -5219,6 +5219,588 @@
     },
     {
       "assumptions": [
+        "**the iteration is the class's own Newton**, with a 0.01 K centred finite-difference derivative, a `|f/p_w| < 1e-6` relative test before each update, and a 50-step ceiling. The captures pin it.\n",
+        "**the saturation pressure is `eos.humid_air_saturation_pressure`'s**, so both branches are in play: a dew point below 273.16 K is on the ice fit.\n",
+        "**a capped iteration is refused as non-convergence rather than published.** The class returns its last iterate untested; the ice fit's two-term turn makes that state not necessarily a root.\n"
+      ],
+      "available": true,
+      "equation": "p_w = w * P / (EPSILON + w); T_0 = 273.15 K; f_k = p_sat(T_k) - p_w; stop when |f_k/p_w| < 1e-6; otherwise dP = (p_sat(T_k + 0.01) - p_sat(T_k - 0.01))/0.02, T_(k+1) = T_k - f_k/dP, at most 50 steps",
+      "id": "eos.humid_air_dew_point",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The humidity ratio, kg of water per kg of dry air, above zero.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "humidity_ratio",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A zero or negative ratio makes the water partial pressure zero or negative, and the iteration's relative test divides by it.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Total pressure of the moist air, above zero.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The total pressure multiplies the ratio; a non-positive pressure is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Humid-air water dew point",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The temperature at which the water partial pressure equals the saturation pressure; 287.1934 K at 0.01 kg/kg and 101325 Pa.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "dew_point",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "c52315c1cbaccb4ea3a5cbb00380c85ac4426b08c473aae33df0f3018c8758c8",
+        "rust_sha256": "d442637c65dac2df155815bb69d38d5dafbdff49f53077741c8e12631a86adb1",
+        "spec_sha256": "117fbe36b7caca96dc9967e1252c8f8f1a6acf531aaf9bbe95f381972b4f9f00",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics. The dew-point relation and the humidity ratio it inverts.",
+        "Wagner, W.; Pruss, A. (2002). \"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.\" Journal of Physical and Chemical Reference Data 31(2), 387-535."
+      ],
+      "refusal": null,
+      "summary": "The water dew-point temperature of moist air from its humidity ratio and total pressure, by Newton iteration on the saturation-pressure curve.",
+      "worked_example": {
+        "P": 101325.0,
+        "humidity_ratio": 0.01
+      }
+    },
+    {
+      "assumptions": [
+        "**the ASHRAE correlation is used as stated and is extrapolated outside the usual comfort envelope**, as the class does; it is a psychrometric fit, not an EOS enthalpy.\n",
+        "**the basis is one kilogram of dry air**, not of mixture; the humidity ratio's denominator is the dry air.\n",
+        "**a negative humidity ratio and a non-finite input are refused.** The correlation itself is linear in both variables.\n"
+      ],
+      "available": true,
+      "equation": "t = T - 273.15; h = 1000 * (1.006*t + w*(2501.0 + 1.86*t))",
+      "id": "eos.humid_air_enthalpy",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature, finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The humidity ratio, kg of water per kg of dry air, zero or above.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "humidity_ratio",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A negative humidity ratio is not a state; zero is dry air and is answered.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Humid-air specific enthalpy",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The specific enthalpy on a dry-air basis; 50625 J/kg at 298.15 K and 0.01 kg/kg.\n",
+          "dimension": "specific_energy",
+          "kind": "quantity",
+          "name": "enthalpy",
+          "optional": false,
+          "unit": "J/kg",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "12d2be7fa10b637bb82cc39128ed46666a912e91c289fae171fc0c93b470337d",
+        "rust_sha256": "1903b0deb90e60748473830709564964d482599d769ca6eb4f93f4f1c29e9e6a",
+        "spec_sha256": "dd9df38c752a3dbc7de369e22be9e2a0f09979cd84f3af7fe4ad4bf766bca9b0",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics. The dry-air and water-vapour sensible and latent terms."
+      ],
+      "refusal": null,
+      "summary": "The specific enthalpy of moist air on a dry-air basis from its temperature and humidity ratio, on the ASHRAE psychrometric correlation.",
+      "worked_example": {
+        "T": 298.15,
+        "humidity_ratio": 0.01
+      }
+    },
+    {
+      "assumptions": [
+        "**the saturation pressure is `eos.humid_air_saturation_pressure`'s**, liquid branch above 273.16 K and ice fit below; its non-finite states are this calc's refusals on `T`.\n",
+        "**the enhancement factor is neglected**, as the class neglects it; the ratio is the plain ASHRAE form.\n",
+        "**a supersaturated relative humidity above one is answered, not refused**, because the formula is finite and exact there; the state is carried as a warning.\n"
+      ],
+      "available": true,
+      "equation": "p_ws = saturation_pressure_water(T); p_w = relative_humidity * p_ws; w = EPSILON * p_w / (P - p_w), with EPSILON = 0.621945",
+      "id": "eos.humid_air_humidity_ratio",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature, inside `(0, 647.096]` K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "Zero and below are not a thermodynamic temperature; the saturation pressure is not real there.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 647.096,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "The saturation pressure's liquid branch is not real above the critical temperature.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Total pressure of the moist air, above the water partial pressure and above zero.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The total pressure is a denominator; zero is the infinite-pressure limit and the derived check refuses a pressure at or below the water partial pressure.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Relative humidity as a fraction. Above one is supersaturated and warns.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "relative_humidity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A negative relative humidity is not a state; it would make the water partial pressure negative.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "Above one the air is supersaturated. The formula answers it exactly, so it is a warning and not a refusal.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Humidity ratio from relative humidity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The humidity ratio, kg of water per kg of dry air. At 303.15 K, 101325 Pa and 0.5 it is 0.013313.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "humidity_ratio",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "50b29bb2d24258fe680e1f6fa64aa65fa8ce879f7fe8e1c86f1db8684927895f",
+        "rust_sha256": "bb058fd8e2129fe162929c24a1ff2c717683f4efd38b8585f6105326219bee23",
+        "spec_sha256": "691b3d4411b29a32dfe7d41cfeb665e2b6e61414be2f947792cbff5f58dddd53",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics. The humidity ratio and relative humidity relations.",
+        "Wagner, W.; Pruss, A. (2002). \"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.\" Journal of Physical and Chemical Reference Data 31(2), 387-535."
+      ],
+      "refusal": null,
+      "summary": "The humidity ratio of moist air from its temperature, total pressure and relative humidity, on the ASHRAE psychrometric basis with the enhancement factor neglected.",
+      "worked_example": {
+        "P": 101325.0,
+        "T": 303.15,
+        "relative_humidity": 0.5
+      }
+    },
+    {
+      "assumptions": [
+        "**the saturation pressure is `eos.humid_air_saturation_pressure`'s**, the same helper the humidity-ratio calc uses; its non-finite states are this calc's refusals on `T`.\n",
+        "**the enhancement factor is neglected**, as the class neglects it.\n",
+        "**a zero humidity ratio answers zero**, the dry limit, which is the class's own arithmetic.\n"
+      ],
+      "available": true,
+      "equation": "p_ws = saturation_pressure_water(T); p_w = w * P / (EPSILON + w); relative_humidity = p_w / p_ws, with EPSILON = 0.621945",
+      "id": "eos.humid_air_relative_humidity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature, inside `(0, 647.096]` K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "Zero and below are not a thermodynamic temperature; the saturation pressure is not real there.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 647.096,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "The saturation pressure's liquid branch is not real above the critical temperature.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Total pressure of the moist air, above zero.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The total pressure is a multiplier; a non-positive pressure is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The humidity ratio, kg of water per kg of dry air, zero or above.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "humidity_ratio",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A negative humidity ratio is not a state; zero is the dry limit and is answered.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Relative humidity from humidity ratio",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The relative humidity as a fraction; 0.4995 at 303.15 K, 101325 Pa and 0.0133 kg/kg.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "relative_humidity",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "f6287290c9aee9d1b9886b955e68464116822d32384e1805468d7dafaf6a08d8",
+        "rust_sha256": "c78282a9b00bbda546614e9946709879b81cc3db5e5bdc60ed1ee44d6502e0f0",
+        "spec_sha256": "e5fda0425fc1f9c512102dcccddf9b2be112ee0a299f4becd8b2b2a7f7948ded",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics.",
+        "Wagner, W.; Pruss, A. (2002). \"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.\" Journal of Physical and Chemical Reference Data 31(2), 387-535."
+      ],
+      "refusal": null,
+      "summary": "The relative humidity of moist air from its temperature, total pressure and humidity ratio, on the ASHRAE psychrometric basis with the enhancement factor neglected.",
+      "worked_example": {
+        "P": 101325.0,
+        "T": 303.15,
+        "humidity_ratio": 0.0133
+      }
+    },
+    {
+      "assumptions": [
+        "**the fit is stated for 250-300 K**; outside that band the class extrapolates and this calc returns the class's finite answer with a warning, not a refusal.\n",
+        "**the polynomial is the class's own, with its full coefficient set**; the `1000` converts its kJ/(kg*K) to J/(kg*K).\n",
+        "**a temperature at or below zero kelvin is refused**: it is not a state, and the polynomial there is an extrapolation with no meaning.\n"
+      ],
+      "available": true,
+      "equation": "cp = 1000 * (2.14627073e3 - 3.28917768e1*T + 1.89471075e-1*T**2 - 4.86290986e-4*T**3 + 4.69540143e-7*T**4)",
+      "id": "eos.humid_air_saturated_heat_capacity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature; the fit is stated for 250-300 K and extrapolated outside.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "Zero and below are not a thermodynamic temperature; the polynomial there is an extrapolation with no physical meaning.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 300.0,
+              "max_inclusive": true,
+              "min": 250.0,
+              "min_inclusive": true,
+              "rationale": "The fit's stated window. Outside it the class extrapolates, and this calc returns the finite answer with a warning rather than refusing.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Saturated humid-air specific heat capacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The saturated humid-air specific heat capacity; 4195.96 J/(kg*K) at 298.15 K.\n",
+          "dimension": "specific_heat_capacity",
+          "kind": "quantity",
+          "name": "heat_capacity",
+          "optional": false,
+          "unit": "J/(kg*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "6cc6452789e52c6452d439438c8cc91dd0633cf9057ec01db9bb86c81965df75",
+        "rust_sha256": "ba2307c4a830e99d5b529e63bc56658988e1f6ba51c11f8bdd6959b92f452131",
+        "spec_sha256": "e787ac114f26cb05bac6bc1dce911c0021da1cddd4a31b266fa633f0705315e6",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics.",
+        "CoolProp, `HumidAirProp.cpp`, the EES-derived saturated heat-capacity fit."
+      ],
+      "refusal": null,
+      "summary": "The specific heat capacity of saturated moist air at one atmosphere from its temperature, on the CoolProp/EES polynomial the humid-air class carries.",
+      "worked_example": {
+        "T": 298.15
+      }
+    },
+    {
+      "assumptions": [
+        "**the liquid branch is the Wagner-Pruss series** with `Tc = 647.096 K` and `Pc = 22.064 MPa`; at exactly the critical temperature it answers `Pc` and that state is kept.\n",
+        "**the ice branch is a two-term sublimation fit** below 273.16 K. It turns at a minimum near 201.5 K and overflows below about 19.5 K, where this calc refuses on `T` rather than returning an infinity.\n",
+        "**above the critical temperature the series is not real**: the fractional power of a negative makes it `NaN`, and the range refuses the state on `T`.\n"
+      ],
+      "available": true,
+      "equation": "T >= 273.16 K: theta = 1 - T/Tc, ln(p/pc) = (Tc/T)*(a1*theta + a2*theta**1.5 + a3*theta**3 + a4*theta**3.5 + a5*theta**4 + a6*theta**7.5); T < 273.16 K: theta = T/273.16, p = exp(-13.928169*(1 - theta**-1.5) - 34.7078238*(1 - theta**1.5) + ln(611.657)), with Tc = 647.096 K, pc = 22.064 MPa and a1..a6 = [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502]",
+      "id": "eos.humid_air_saturation_pressure",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature, inside `(0, 647.096]` K; the branch turns at 273.16 K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "Zero and below are not a thermodynamic temperature for this correlation; the ice branch answers infinity at zero and is not real below it.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 647.096,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "Above the critical temperature the liquid series is the fractional power of a negative, which is not a real pressure. The critical point itself is kept.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Water saturation pressure on the humid-air path",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The saturation pressure of water at `T`: 611.657 Pa at the triple point and 22.064 MPa at the critical point.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "p_sat",
+          "optional": false,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "12d6ef8af935a70992cda874550439faa83ee33a7542ca7708037b86d2586e13",
+        "rust_sha256": "8473299917372cafb94d3eb1cac6527cc6819f66c2f0ca79be2b8033e121cd38",
+        "spec_sha256": "a112a74d5c9a4858ebfa688686f86cf63989c2ddf7b3cd4cdcf68cf89c7b05d9",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Wagner, W.; Pruss, A. (2002). \"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.\" Journal of Physical and Chemical Reference Data 31(2), 387-535. The saturation-pressure series and the ice-sublimation fit.",
+        "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics. The relations this pressure feeds."
+      ],
+      "refusal": null,
+      "summary": "The saturation vapour pressure of water used by the humid-air psychrometric relations: the Wagner-Pruss liquid series above the triple point and an ice-sublimation fit below it.",
+      "worked_example": {
+        "T": 373.15
+      }
+    },
+    {
+      "assumptions": [
         "**no component guard**: the class is auto-installed only for a pure hydrogen phase, and the id is the normal-hydrogen correlation.\n",
         "the density is the phase's own mass density, entering the linear correction over the critical density 31.26 kg/m3.\n",
         "the result is floored at 1e-10 W/(m*K), the class's own floor.\n"
@@ -12819,6 +13401,432 @@
       "worked_example": {
         "a_reduced": 0.19315231739218255,
         "b_reduced": 0.02707510936404929
+      }
+    },
+    {
+      "assumptions": [
+        "**sulfur vapour is an ideal reacting mixture of S2-S8 with one sulfur-atom balance**, and the supplied pressure is the elemental-sulfur partial pressure, not the process pressure.\n",
+        "**the reference data are NIST-JANAF**: constant reference `Cp` for S2-S7, and the Shomate `Cp` for S8 integrated from 298.15 K with the temperature clamped to 298-6000 K as the class clamps it.\n",
+        "**the iteration is the class's own 200-step bisection** on the atomic chemical potential over `[-1e6, 1e6]` J/mol atom, with a stable log-sum-exp scaling.\n"
+      ],
+      "available": true,
+      "equation": "mu solves sum_s exp((n_s*mu - G_s(T))/(R*T)) = p_S/p0 by a 200-step bisection over [-1e6, 1e6] J/mol atom; x_s = exp((n_s*mu - G_s(T))/(R*T)) / sum_s(...); mean_sulfur_atoms = sum_s n_s*x_s",
+      "id": "eos.sulfur_allotrope_distribution",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature, above zero.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The elemental-sulfur partial pressure, above zero. The class takes bar; this calc takes Pa and converts at the boundary.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "sulfur_partial_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Sulfur vapour allotrope distribution",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The equilibrium mole fraction of S2.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s2_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The equilibrium mole fraction of S3.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s3_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The equilibrium mole fraction of S4.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s4_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The equilibrium mole fraction of S5.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s5_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The equilibrium mole fraction of S6.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s6_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The equilibrium mole fraction of S7.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s7_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The equilibrium mole fraction of S8; 0.931 at 450 K and one bar.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "s8_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The mean number of sulfur atoms per vapour molecule; 7.899 at 450 K and one bar.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "mean_sulfur_atoms",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "686b2fa0ec9c15ee23e5d00cb7ec6ca75e040c7fcc867aea649b544a793606a0",
+        "rust_sha256": "4f3926148bec4fc7bcb0ffcc44885d7b59783a28bb41c0e2c7cd7be6b4e0da0a",
+        "spec_sha256": "1dddb809a05938b835303189af34d7aa67bec9202efd425d486f15b7f1c81f2e",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+        "Meyer, B. (1976). \"Elemental Sulfur.\" Chemical Reviews 76(3), 367-388."
+      ],
+      "refusal": null,
+      "summary": "The equilibrium mole fractions of the S2-S8 sulfur vapour allotropes and the mean number of sulfur atoms per molecule, from temperature and elemental-sulfur partial pressure by ideal-gas Gibbs minimisation.",
+      "worked_example": {
+        "T": 450.0,
+        "sulfur_partial_pressure": 100000.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the inversion is the class's own bisection**, 100 midpoint steps between the table's ends; the answer is the midpoint of the final bracket, not a root polished beyond it.\n",
+        "**the partial pressure is refused outside the table's own ends**, `[1.33322e-3, 2.0265e7]` Pa, as the class refuses outside its bar range.\n",
+        "**the table is `eos.sulfur_vapor_pressure`'s**, the same seventeen anchors; this calc adds no fit of its own.\n"
+      ],
+      "available": true,
+      "equation": "bisect [312.15, 1308.15] K for 100 steps: trial = (lower + upper)/2; if vapour_pressure(trial) > p_S then upper = trial else lower = trial; return (lower + upper)/2",
+      "id": "eos.sulfur_dew_point",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The elemental-sulfur partial pressure, inside the table's end anchors.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "sulfur_partial_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 20265000.0,
+              "max_inclusive": true,
+              "min": 0.00133322,
+              "min_inclusive": true,
+              "rationale": "The table's own end anchors in pascals. The class refuses outside its bar range and performs no extrapolation.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "name": "Sulfur dew point",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The sulfur dew-point temperature; 672.341 K at 0.5 bar.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "dew_point",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "465f184b752d45cfc58401aca917667ed6f4c144d0f0ce676d42013b83794c75",
+        "rust_sha256": "514b4fa17f1f8e63c4be3167bc2d9efa4a4176a7b244eb5235fe2912f49479e8",
+        "spec_sha256": "9c118a56711b60e43aa9fc7e58fabdd728f2231f4da69067abaf7fabc431beea",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Meyer, B. (1976). \"Elemental Sulfur.\" Chemical Reviews 76(3), 367-388."
+      ],
+      "refusal": null,
+      "summary": "The dew-point temperature of elemental sulfur vapour from its partial pressure, by the class's 100-step bisection of the Meyer vapour-pressure table.",
+      "worked_example": {
+        "sulfur_partial_pressure": 50000.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the fit is stated for 298-6000 K** on the Shomate reduced temperature `t = T/1000`; the class throws outside and this calc refuses on `T`.\n",
+        "**the basis is one S8 molecule**, not one sulfur atom; the upstream table's reference value for S8 is the separate reference heat capacity, 155.0 J/(mol*K).\n"
+      ],
+      "available": true,
+      "equation": "t = T/1000; cp = 180.6697 + 1.918988*t - 0.520130*t**2 + 0.044394*t**3 - 2.270155/t**2, on 298-6000 K",
+      "id": "eos.sulfur_s8_heat_capacity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature inside the Shomate fit's 298-6000 K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 6000.0,
+              "max_inclusive": true,
+              "min": 298.0,
+              "min_inclusive": true,
+              "rationale": "The Shomate fit's stated ends. The class throws outside them and performs no extrapolation.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "S8 ideal-gas heat capacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The S8 ideal-gas heat capacity; 179.843 J/(mol*K) at 1000 K.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "heat_capacity",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "08baf24e69325d8bb416b7299859fcdbf8222e87d56244f0492aa9c2f23a17d9",
+        "rust_sha256": "a7a5426a62241d5ad11f2844f9a7019834e130f35182b0ed8ff3e4016eba468a",
+        "spec_sha256": "e4d0d70532a5eae7d278c0ea9502a6b1242c64135d90a3e501999b226bccba9d",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9. The S8 Shomate coefficients."
+      ],
+      "refusal": null,
+      "summary": "The NIST Shomate ideal-gas heat capacity of the S8 sulfur allotrope from temperature.",
+      "worked_example": {
+        "T": 1000.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the seven-row table is the calculation**, not a databank lookup: these are NIST-JANAF values one calc reads, and they are not a component column.\n",
+        "**the allotrope is the class's 2-8 atom set**, so an atom count outside it cannot be asked for; the enum is the supported set and an unknown name is refused.\n",
+        "**the reference heat capacity is the table's constant value**, not the temperature-dependent Shomate value that `eos.sulfur_s8_heat_capacity` computes for S8.\n"
+      ],
+      "available": true,
+      "equation": "for the selected allotrope s: enthalpy_298 = deltaHf_298(s), entropy_298 = S_298(s), reference_heat_capacity = Cp_ref(s), each read from the seven-row table",
+      "id": "eos.sulfur_species_data",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the sulfur allotrope, two to eight atoms, named `s2` through `s8`.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "allotrope",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8"
+          ]
+        }
+      ],
+      "name": "Sulfur allotrope reference data",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The standard formation enthalpy at 298.15 K relative to orthorhombic sulfur; 100420 J/mol for S8.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "enthalpy_298",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The absolute ideal-gas entropy at 298.15 K and one bar; 430.31 J/(mol*K) for S8.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "entropy_298",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "The table's constant reference heat capacity; 155.0 J/(mol*K) for S8.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "reference_heat_capacity",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "8bd3c14ffc084b368b49810086c2c4b32c0234480e22db6c1569d54ebeb22cc1",
+        "rust_sha256": "e56a0dbf3f75b94a9ffdf43897b4604c65ee3e47fa1c38db3dbbef5e356a028f",
+        "spec_sha256": "f3d22fc0febbfa95b90014478896446996db7fe2e976f78277a8eba0e3af592d",
+        "tests_active": 3,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9."
+      ],
+      "refusal": null,
+      "summary": "The NIST-JANAF formation enthalpy, absolute entropy and reference heat capacity of one S2-S8 sulfur vapour allotrope.",
+      "worked_example": {
+        "allotrope": "s8"
+      }
+    },
+    {
+      "assumptions": [
+        "**the table is the class's own seventeen anchors** over 312.15-1308.15 K, from Meyer (1976); outside that range the class throws and this calc refuses on `T`.\n",
+        "**the interpolation is linear in `ln P` against `1/T`**, locally consistent with Clausius-Clapeyron. No extrapolation is performed beyond the table.\n",
+        "**the output is converted from bar to pascals at the boundary**; the equation and the anchors are in bar.\n"
+      ],
+      "available": true,
+      "equation": "between anchors i and i+1, f = (1/T - 1/T_i)/(1/T_(i+1) - 1/T_i); ln(P) = ln(P_i) + f*(ln(P_(i+1)) - ln(P_i))",
+      "id": "eos.sulfur_vapor_pressure",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Absolute temperature, inside the table's 312.15-1308.15 K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1308.15,
+              "max_inclusive": true,
+              "min": 312.15,
+              "min_inclusive": true,
+              "rationale": "The table's own ends. The class throws outside them and performs no extrapolation.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Sulfur vapour pressure",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The equilibrium sulfur vapour pressure; 101325 Pa at 717.76 K.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "vapour_pressure",
+          "optional": false,
+          "unit": "Pa",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "9dbf191d8d893300dcb137b47151f8ce4a86d2933b557b165ff0ffe255b18b60",
+        "rust_sha256": "bd8c4907e35e14bd0a10aa178ab3c975130e30d0c7e8bf63c7593d992e84b553",
+        "spec_sha256": "f4c267b21f10e1b6253bd36bcb6f1e20b1467f86950a7631fd05eefd0ceb0bee",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Meyer, B. (1976). \"Elemental Sulfur.\" Chemical Reviews 76(3), 367-388. The reviewed vapour-pressure table, based on Jensen, Baker and Rau."
+      ],
+      "refusal": null,
+      "summary": "The equilibrium vapour pressure of elemental sulfur from temperature, interpolating the reviewed Meyer (1976) vapour-pressure table linearly in ln(P) against 1/T.",
+      "worked_example": {
+        "T": 717.76
       }
     },
     {
@@ -49963,6 +50971,11 @@
     },
     "J/(mol*K**5)": {
       "dimension": "molar_heat_capacity_coefficient_5",
+      "factor": 1.0,
+      "offset": 0.0
+    },
+    "J/kg": {
+      "dimension": "specific_energy",
       "factor": 1.0,
       "offset": 0.0
     },

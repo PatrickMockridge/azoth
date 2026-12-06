@@ -76,12 +76,12 @@ describe("the catalogue", () => {
   });
 
   it("carries the standalone calculations, with the table-shaped four refused", () => {
-    // **The registry's 128, and the 124 a sheet can draw.** The four with table-shaped inputs or
+    // **The registry's 139, and the 135 a sheet can draw.** The four with table-shaped inputs or
     // outputs are listed and refused rather than omitted, so a picker can say why they are not
     // available instead of pretending they do not exist.
     const calcs = catalogue.calcs ?? [];
-    expect(calcs).toHaveLength(128);
-    expect(calcs.filter((entry) => entry.available)).toHaveLength(124);
+    expect(calcs).toHaveLength(139);
+    expect(calcs.filter((entry) => entry.available)).toHaveLength(135);
     expect(
       calcs.filter((entry) => !entry.available).map((entry) => entry.id),
     ).toEqual([
@@ -325,13 +325,13 @@ describe("the catalogue", () => {
     // `si_factor` runs the conversion a calculation runs, and `test_units_cross_library.py` holds
     // every one of them to `pint`. A unit the catalogue omits would be one a display could not
     // convert, so the count is asserted rather than a sample.
-    // **Eighty-four, and two of them a spec may not declare.** Eighty-two are the
+    // **Eighty-five, and two of them a spec may not declare.** Eighty-three are the
     // vocabulary's units; a degree Celsius and a degree Fahrenheit are *display* units, kept in
     // their own table so that `unit.schema.json` - the enum a spec's `unit:` is checked against -
     // does not offer them, and merged into this map because a display looks a unit up by name and
     // does not care which table it came from.
     const units = catalogue.units ?? {};
-    expect(Object.keys(units)).toHaveLength(84);
+    expect(Object.keys(units)).toHaveLength(85);
     expect(units["Pa"]).toEqual({ dimension: "pressure", factor: 1, offset: 0 });
     expect(units["psi"]?.dimension).toBe("pressure");
     expect(units["psi"]?.factor).toBeCloseTo(6894.757293168361, 6);

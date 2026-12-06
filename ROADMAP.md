@@ -621,7 +621,13 @@ Port on demand, as a caller needs them:
   `src/main` and no reference outside its own file, and `SystemArgonSolidHelmholtzEos`, whose
   only sites are two tests and an inventory file — so the argon solid this library carries as
   `eos.argon_solid_phase` is a phase state with no system that builds it.
-- **Sulfur.** `thermo/util/sulfur/SulfurThermodynamics`.
+- **Humid air.** Carried by six ids over `HumidAir`: `eos.humid_air_saturation_pressure`,
+  `eos.humid_air_humidity_ratio`, `eos.humid_air_relative_humidity`,
+  `eos.humid_air_dew_point`, `eos.humid_air_enthalpy` and
+  `eos.humid_air_saturated_heat_capacity`.
+- **Sulfur.** Carried by five ids over `SulfurThermodynamics`:
+  `eos.sulfur_allotrope_distribution`, `eos.sulfur_vapor_pressure`, `eos.sulfur_dew_point`,
+  `eos.sulfur_s8_heat_capacity` and `eos.sulfur_species_data`.
 - **Amines.** `thermo/util/amines/` (`AmineSystem`, `AmineKentEisenberg`), and the
   amine viscosity and diffusivity methods.
 - **Reactive and equilibrium, the rest.** `thermodynamicoperations/chemicalequilibrium/ChemicalEquilibrium`

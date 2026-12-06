@@ -1,0 +1,112 @@
+id = "eos.humid_air_saturation_pressure"
+name = "Water saturation pressure on the humid-air path"
+summary = "The saturation vapour pressure of water used by the humid-air psychrometric relations: the Wagner-Pruss liquid series above the triple point and an ice-sublimation fit below it."
+equation = "T >= 273.16 K: theta = 1 - T/Tc, ln(p/pc) = (Tc/T)*(a1*theta + a2*theta**1.5 + a3*theta**3 + a4*theta**3.5 + a5*theta**4 + a6*theta**7.5); T < 273.16 K: theta = T/273.16, p = exp(-13.928169*(1 - theta**-1.5) - 34.7078238*(1 - theta**1.5) + ln(611.657)), with Tc = 647.096 K, pc = 22.064 MPa and a1..a6 = [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502]"
+latex = '''\ln\frac{p_\sigma}{p_c} = \frac{T_c}{T}\sum_{k=1}^{6} a_k \vartheta^{b_k}, \qquad \vartheta = 1 - \frac{T}{T_c}'''
+assumptions = [
+    "**the liquid branch is the Wagner-Pruss series** with `Tc = 647.096 K` and `Pc = 22.064 MPa`; at exactly the critical temperature it answers `Pc` and that state is kept.\n",
+    "**the ice branch is a two-term sublimation fit** below 273.16 K. It turns at a minimum near 201.5 K and overflows below about 19.5 K, where this calc refuses on `T` rather than returning an infinity.\n",
+    "**above the critical temperature the series is not real**: the fractional power of a negative makes it `NaN`, and the range refuses the state on `T`.\n",
+]
+notes = [
+    "`eos.iapws_saturation_pressure` is IF97 Region 4, a different equation. This calc is the series the humid-air relations call; its liquid branch is the same series `eos.iapws_henry_law` embeds internally, and the kernel shares a private helper with those callers.\n",
+    "the returned pressure is pascals, at the boundary and in the class. The ice- and liquid-branch constants are the class's own and are stated here rather than hidden in the kernel.\n",
+]
+references = [
+    "Wagner, W.; Pruss, A. (2002). \"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use.\" Journal of Physical and Chemical Reference Data 31(2), 387-535. The saturation-pressure series and the ice-sublimation fit.",
+    "ASHRAE (2017). \"ASHRAE Handbook - Fundamentals.\" Chapter 1, psychrometrics. The relations this pressure feeds.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/humidair/HumidAir.saturationPressureWater` is the port source.",
+]
+[source]
+standard = "IAPWS-95 saturation pressure (Wagner and Pruss, 2002)"
+edition = "The liquid series above the triple point and the ice-sublimation fit below it, on the humid-air path."
+
+[source.neqsim]
+class = "HumidAir"
+members = ["HumidAir.saturationPressureWater"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature, inside `(0, 647.096]` K; the branch turns at 273.16 K.\n"
+[outputs]
+[outputs.p_sat]
+unit = "Pa"
+description = "The saturation pressure of water at `T`: 611.657 Pa at the triple point and 22.064 MPa at the critical point.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+severity = "error"
+rationale = "Zero and below are not a thermodynamic temperature for this correlation; the ice branch answers infinity at zero and is not real below it.\n"
+[[valid_range]]
+quantity = "T"
+max = 647.096
+max_inclusive = true
+severity = "error"
+rationale = "Above the critical temperature the liquid series is the fractional power of a negative, which is not a real pressure. The critical point itself is kept.\n"
+[worked_example]
+source = "validation/neqsim/captures/humid_air_probe.tsv, saturation.T_373.15"
+derivation = "T = 373.15 K. The branch is the liquid series and `theta` is the only place the temperature enters:\n\n  theta = 1 - 373.15/647.096 = 0.423311759...\n  ln(p/pc) = (647.096/373.15) * (a1*theta + a2*theta**1.5 + a3*theta**3 + a4*theta**3.5 + a5*theta**4 + a6*theta**7.5)\n           = 1.734155... * (-0.083767...)\n  p = 22064000 * exp(ln(p/pc)) = 101417.99381792783 Pa\n\nwhich is the capture's row at the same temperature.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 373.15
+[worked_example.expected]
+p_sat = 101417.99381792783
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HumidAir.saturationPressureWater"
+
+[[provenance.constants]]
+name = "CRITICAL_TEMPERATURE"
+value = 647.096
+source = "NeqSim WaterReferenceConstants.CRITICAL_TEMPERATURE_K"
+[[provenance.constants]]
+name = "CRITICAL_PRESSURE"
+value = 22064000.0
+source = "NeqSim WaterReferenceConstants.CRITICAL_PRESSURE_PA"
+
+[implementations]
+python = "azoth.eos.humid_air_saturation_pressure"
+rust = "azoth_eos::humid_air_saturation_pressure"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_ice_branch_just_below_the_triple_point"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, saturation.T_273.15: the ice fit at one hundredth of a kelvin below the branch point.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 273.15
+[tests.expected]
+p_sat = 610.959486323103
+[[tests]]
+id = "the_critical_point"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, saturation.T_647.096: the branch answers Pc itself and the state is kept.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 647.096
+[tests.expected]
+p_sat = 22064000.0
+[[tests]]
+id = "the_room_temperature_liquid_branch"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/humid_air_probe.tsv, saturation.T_298.15: well inside the liquid branch.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 298.15
+[tests.expected]
+p_sat = 3169.8244863139726
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

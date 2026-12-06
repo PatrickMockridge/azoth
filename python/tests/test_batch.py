@@ -311,6 +311,9 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         # `component_role` names which of the class's name branches applies: the same
         # categorical reason, and the arithmetic differs by branch.
         "eos.srk_surface_tension_influence",
+        # `allotrope` names which of the seven S2-S8 rows is read, a categorical input
+        # with no float-array column: a batch would return one row N times.
+        "eos.sulfur_species_data",
     }, sorted(excluded)
 
 

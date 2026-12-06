@@ -39,9 +39,9 @@ check("30 with a model", withModel === 30, `${withModel}`);
 check("30 runnable", runnable === 30, `${runnable}`);
 const withTools = JSON.parse(azoth.palette_json(true));
 check("20 tools", withTools.tools.length === 20, `${withTools.tools.length}`);
-check("128 calculations", catalogue.calcs.length === 128, `${catalogue.calcs.length}`);
+check("139 calculations", catalogue.calcs.length === 139, `${catalogue.calcs.length}`);
 const available = catalogue.calcs.filter((entry) => entry.available).length;
-check("124 a sheet can draw", available === 124, `${available}`);
+check("135 a sheet can draw", available === 135, `${available}`);
 check("96 safety calculations", catalogue.safety.length === 96, `${catalogue.safety.length}`);
 const nativeSafety = catalogue.safety.filter((entry) => entry.native).length;
 check("32 native safety ids", nativeSafety === 32, `${nativeSafety}`);
@@ -189,5 +189,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(
-  "wasm smoke: OK (31 palette entries, 20 tools, 128 calculations, 96 safety ids, 32 native, 6 nodes, 43 values)",
+  "wasm smoke: OK (31 palette entries, 20 tools, 139 calculations, 96 safety ids, 32 native, 6 nodes, 43 values)",
 );

@@ -1,0 +1,93 @@
+id = "eos.sulfur_species_data"
+name = "Sulfur allotrope reference data"
+summary = "The NIST-JANAF formation enthalpy, absolute entropy and reference heat capacity of one S2-S8 sulfur vapour allotrope."
+equation = "for the selected allotrope s: enthalpy_298 = deltaHf_298(s), entropy_298 = S_298(s), reference_heat_capacity = Cp_ref(s), each read from the seven-row table"
+latex = '''\left(\Delta_f H^\circ_{298},\ S^\circ_{298},\ C_{p,\mathrm{ref}}\right)_s \quad\text{from the NIST-JANAF } S_2\text{-}S_8 \text{ rows}'''
+assumptions = [
+    "**the seven-row table is the calculation**, not a databank lookup: these are NIST-JANAF values one calc reads, and they are not a component column.\n",
+    "**the allotrope is the class's 2-8 atom set**, so an atom count outside it cannot be asked for; the enum is the supported set and an unknown name is refused.\n",
+    "**the reference heat capacity is the table's constant value**, not the temperature-dependent Shomate value that `eos.sulfur_s8_heat_capacity` computes for S8.\n",
+]
+notes = [
+    "**the enthalpy is relative to orthorhombic sulfur** and the entropy is the absolute ideal-gas entropy at one bar, as the upstream tables state them.\n",
+    "for S8 the reference heat capacity is 155.0 J/(mol*K) while the Shomate fit at 298 K answers 155.633 J/(mol*K); the two are different quantities and both are carried.\n",
+]
+references = [
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/sulfur/SulfurThermodynamics.getSpeciesData` and `SpeciesData`'s three getters are the port sources.",
+]
+[source]
+standard = "NIST-JANAF Thermochemical Tables (1998)"
+edition = "The seven S2-S8 reference rows, returned one allotrope at a time."
+
+[source.neqsim]
+class = "SulfurThermodynamics"
+members = [
+    "SulfurThermodynamics.getSpeciesData",
+    "SulfurThermodynamics.SpeciesData.getEnthalpyJPerMolAt298K",
+    "SulfurThermodynamics.SpeciesData.getEntropyJPerMolKAt298K",
+    "SulfurThermodynamics.SpeciesData.getHeatCapacityJPerMolK",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.allotrope]
+type = "enum"
+values = ["s2", "s3", "s4", "s5", "s6", "s7", "s8"]
+description = "the sulfur allotrope, two to eight atoms, named `s2` through `s8`.\n"
+[outputs]
+[outputs.enthalpy_298]
+unit = "J/mol"
+description = "The standard formation enthalpy at 298.15 K relative to orthorhombic sulfur; 100420 J/mol for S8.\n"
+[outputs.entropy_298]
+unit = "J/(mol*K)"
+description = "The absolute ideal-gas entropy at 298.15 K and one bar; 430.31 J/(mol*K) for S8.\n"
+[outputs.reference_heat_capacity]
+unit = "J/(mol*K)"
+description = "The table's constant reference heat capacity; 155.0 J/(mol*K) for S8.\n"
+[worked_example]
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, species.S8"
+derivation = "the S8 row of the seven-row table:\n\n  deltaHf_298 = 100420.0 J/mol\n  S_298       = 430.31 J/(mol*K)\n  Cp_ref      = 155.0 J/(mol*K)\n\nwhich is the capture's species.S8 row.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+allotrope = "s8"
+[worked_example.expected]
+enthalpy_298 = 100420.0
+entropy_298 = 430.31
+reference_heat_capacity = 155.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SulfurThermodynamics.SpeciesData"
+
+[implementations]
+python = "azoth.eos.sulfur_species_data"
+rust = "azoth_eos::sulfur_species_data"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_diatomic_row"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, species.S2\n"
+tolerance = 1e-12
+[tests.inputs]
+allotrope = "s2"
+[tests.expected]
+enthalpy_298 = 128600.0
+entropy_298 = 228.165
+reference_heat_capacity = 32.1
+[[tests]]
+id = "the_middle_row"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, species.S5: a row between the two ends.\n"
+tolerance = 1e-12
+[tests.inputs]
+allotrope = "s5"
+[tests.expected]
+enthalpy_298 = 109400.0
+entropy_298 = 308.6
+reference_heat_capacity = 89.5

@@ -50,6 +50,12 @@ __all__ = [
     "FullerSchettlerGiddingsDiffusivityBatch",
     "GergWaterAlphaBatch",
     "HeatOfVaporizationBatch",
+    "HumidAirDewPointBatch",
+    "HumidAirEnthalpyBatch",
+    "HumidAirHumidityRatioBatch",
+    "HumidAirRelativeHumidityBatch",
+    "HumidAirSaturatedHeatCapacityBatch",
+    "HumidAirSaturationPressureBatch",
     "HydrogenConductivityBatch",
     "IapwsSaturationPressureBatch",
     "IdealGasCpBatch",
@@ -88,6 +94,10 @@ __all__ = [
     "SrkKappaBatch",
     "SrkPenelouxShiftBatch",
     "SrkZFactorBatch",
+    "SulfurAllotropeDistributionBatch",
+    "SulfurDewPointBatch",
+    "SulfurS8HeatCapacityBatch",
+    "SulfurVaporPressureBatch",
     "TbpFractionPropertiesBatch",
     "TwuKappaBatch",
     "TwucoonAlphaBatch",
@@ -116,6 +126,12 @@ __all__ = [
     "fuller_schettler_giddings_diffusivity",
     "gerg_water_alpha",
     "heat_of_vaporization",
+    "humid_air_dew_point",
+    "humid_air_enthalpy",
+    "humid_air_humidity_ratio",
+    "humid_air_relative_humidity",
+    "humid_air_saturated_heat_capacity",
+    "humid_air_saturation_pressure",
     "hydrogen_conductivity",
     "iapws_saturation_pressure",
     "ideal_gas_cp",
@@ -152,6 +168,10 @@ __all__ = [
     "srk_kappa",
     "srk_peneloux_shift",
     "srk_z_factor",
+    "sulfur_allotrope_distribution",
+    "sulfur_dew_point",
+    "sulfur_s8_heat_capacity",
+    "sulfur_vapor_pressure",
     "tbp_fraction_properties",
     "twu_kappa",
     "twucoon_alpha",
@@ -234,6 +254,16 @@ _WILKE_CHANG_DIFFUSIVITY = "eos.wilke_chang_diffusivity"
 _CHAPMAN_ENSKOG_DIFFUSIVITY = "eos.chapman_enskog_diffusivity"
 _FULLER_SCHETTLER_GIDDINGS_DIFFUSIVITY = "eos.fuller_schettler_giddings_diffusivity"
 _IAPWS_SATURATION_PRESSURE = "eos.iapws_saturation_pressure"
+_HUMID_AIR_SATURATION_PRESSURE = "eos.humid_air_saturation_pressure"
+_HUMID_AIR_HUMIDITY_RATIO = "eos.humid_air_humidity_ratio"
+_HUMID_AIR_RELATIVE_HUMIDITY = "eos.humid_air_relative_humidity"
+_HUMID_AIR_DEW_POINT = "eos.humid_air_dew_point"
+_HUMID_AIR_ENTHALPY = "eos.humid_air_enthalpy"
+_HUMID_AIR_SATURATED_HEAT_CAPACITY = "eos.humid_air_saturated_heat_capacity"
+_SULFUR_ALLOTROPE_DISTRIBUTION = "eos.sulfur_allotrope_distribution"
+_SULFUR_VAPOR_PRESSURE = "eos.sulfur_vapor_pressure"
+_SULFUR_DEW_POINT = "eos.sulfur_dew_point"
+_SULFUR_S8_HEAT_CAPACITY = "eos.sulfur_s8_heat_capacity"
 
 
 @dataclass(frozen=True, slots=True, eq=False, repr=False)
@@ -3250,5 +3280,360 @@ def wilke_lee_diffusivity(
             "P": sequence(P, "P"),
         },
         _build_wilke_lee_diffusivity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HumidAirSaturationPressureBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.humid_air_saturation_pressure`."""
+
+    #: The saturation pressure of water per element, in Pa.
+    p_sat: array[float]
+
+
+def _build_humid_air_saturation_pressure(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HumidAirSaturationPressureBatch:
+    return HumidAirSaturationPressureBatch(
+        warnings=warnings,
+        units=units,
+        p_sat=columns["p_sat"],  # type: ignore[arg-type]
+    )
+
+
+def humid_air_saturation_pressure(*, T: Sequence[float]) -> HumidAirSaturationPressureBatch:
+    """The water saturation pressure on the humid-air path, over an array of temperatures."""
+    result: HumidAirSaturationPressureBatch = run(
+        _HUMID_AIR_SATURATION_PRESSURE,
+        {"T": sequence(T, "T")},
+        _build_humid_air_saturation_pressure,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HumidAirHumidityRatioBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.humid_air_humidity_ratio`."""
+
+    #: The humidity ratio per element, kg of water per kg of dry air.
+    humidity_ratio: array[float]
+
+
+def _build_humid_air_humidity_ratio(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HumidAirHumidityRatioBatch:
+    return HumidAirHumidityRatioBatch(
+        warnings=warnings,
+        units=units,
+        humidity_ratio=columns["humidity_ratio"],  # type: ignore[arg-type]
+    )
+
+
+def humid_air_humidity_ratio(
+    *,
+    T: Sequence[float],
+    P: Sequence[float],
+    relative_humidity: Sequence[float],
+) -> HumidAirHumidityRatioBatch:
+    """The humidity ratio of moist air, over arrays."""
+    result: HumidAirHumidityRatioBatch = run(
+        _HUMID_AIR_HUMIDITY_RATIO,
+        {
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+            "relative_humidity": sequence(relative_humidity, "relative_humidity"),
+        },
+        _build_humid_air_humidity_ratio,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HumidAirRelativeHumidityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.humid_air_relative_humidity`."""
+
+    #: The relative humidity as a fraction, per element.
+    relative_humidity: array[float]
+
+
+def _build_humid_air_relative_humidity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HumidAirRelativeHumidityBatch:
+    return HumidAirRelativeHumidityBatch(
+        warnings=warnings,
+        units=units,
+        relative_humidity=columns["relative_humidity"],  # type: ignore[arg-type]
+    )
+
+
+def humid_air_relative_humidity(
+    *,
+    T: Sequence[float],
+    P: Sequence[float],
+    humidity_ratio: Sequence[float],
+) -> HumidAirRelativeHumidityBatch:
+    """The relative humidity of moist air, over arrays."""
+    result: HumidAirRelativeHumidityBatch = run(
+        _HUMID_AIR_RELATIVE_HUMIDITY,
+        {
+            "T": sequence(T, "T"),
+            "P": sequence(P, "P"),
+            "humidity_ratio": sequence(humidity_ratio, "humidity_ratio"),
+        },
+        _build_humid_air_relative_humidity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HumidAirDewPointBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.humid_air_dew_point`."""
+
+    #: The water dew-point temperature per element, in K.
+    dew_point: array[float]
+
+
+def _build_humid_air_dew_point(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HumidAirDewPointBatch:
+    return HumidAirDewPointBatch(
+        warnings=warnings,
+        units=units,
+        dew_point=columns["dew_point"],  # type: ignore[arg-type]
+    )
+
+
+def humid_air_dew_point(
+    *,
+    humidity_ratio: Sequence[float],
+    P: Sequence[float],
+) -> HumidAirDewPointBatch:
+    """The water dew point of moist air, over arrays."""
+    result: HumidAirDewPointBatch = run(
+        _HUMID_AIR_DEW_POINT,
+        {
+            "humidity_ratio": sequence(humidity_ratio, "humidity_ratio"),
+            "P": sequence(P, "P"),
+        },
+        _build_humid_air_dew_point,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HumidAirEnthalpyBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.humid_air_enthalpy`."""
+
+    #: The specific enthalpy per element, on a dry-air basis, in J/kg.
+    enthalpy: array[float]
+
+
+def _build_humid_air_enthalpy(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HumidAirEnthalpyBatch:
+    return HumidAirEnthalpyBatch(
+        warnings=warnings,
+        units=units,
+        enthalpy=columns["enthalpy"],  # type: ignore[arg-type]
+    )
+
+
+def humid_air_enthalpy(
+    *,
+    T: Sequence[float],
+    humidity_ratio: Sequence[float],
+) -> HumidAirEnthalpyBatch:
+    """The humid-air specific enthalpy, over arrays."""
+    result: HumidAirEnthalpyBatch = run(
+        _HUMID_AIR_ENTHALPY,
+        {
+            "T": sequence(T, "T"),
+            "humidity_ratio": sequence(humidity_ratio, "humidity_ratio"),
+        },
+        _build_humid_air_enthalpy,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class HumidAirSaturatedHeatCapacityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.humid_air_saturated_heat_capacity`."""
+
+    #: The saturated humid-air specific heat capacity per element, in J/(kg*K).
+    heat_capacity: array[float]
+
+
+def _build_humid_air_saturated_heat_capacity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> HumidAirSaturatedHeatCapacityBatch:
+    return HumidAirSaturatedHeatCapacityBatch(
+        warnings=warnings,
+        units=units,
+        heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
+    )
+
+
+def humid_air_saturated_heat_capacity(*, T: Sequence[float]) -> HumidAirSaturatedHeatCapacityBatch:
+    """The saturated humid-air specific heat capacity, over an array of temperatures."""
+    result: HumidAirSaturatedHeatCapacityBatch = run(
+        _HUMID_AIR_SATURATED_HEAT_CAPACITY,
+        {"T": sequence(T, "T")},
+        _build_humid_air_saturated_heat_capacity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class SulfurAllotropeDistributionBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.sulfur_allotrope_distribution`."""
+
+    #: The S2-S8 equilibrium mole fractions and the mean atom count, per element.
+    s2_fraction: array[float]
+    s3_fraction: array[float]
+    s4_fraction: array[float]
+    s5_fraction: array[float]
+    s6_fraction: array[float]
+    s7_fraction: array[float]
+    s8_fraction: array[float]
+    mean_sulfur_atoms: array[float]
+
+
+def _build_sulfur_allotrope_distribution(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> SulfurAllotropeDistributionBatch:
+    return SulfurAllotropeDistributionBatch(
+        warnings=warnings,
+        units=units,
+        s2_fraction=columns["s2_fraction"],  # type: ignore[arg-type]
+        s3_fraction=columns["s3_fraction"],  # type: ignore[arg-type]
+        s4_fraction=columns["s4_fraction"],  # type: ignore[arg-type]
+        s5_fraction=columns["s5_fraction"],  # type: ignore[arg-type]
+        s6_fraction=columns["s6_fraction"],  # type: ignore[arg-type]
+        s7_fraction=columns["s7_fraction"],  # type: ignore[arg-type]
+        s8_fraction=columns["s8_fraction"],  # type: ignore[arg-type]
+        mean_sulfur_atoms=columns["mean_sulfur_atoms"],  # type: ignore[arg-type]
+    )
+
+
+def sulfur_allotrope_distribution(
+    *,
+    T: Sequence[float],
+    sulfur_partial_pressure: Sequence[float],
+) -> SulfurAllotropeDistributionBatch:
+    """The S2-S8 equilibrium distribution, over arrays."""
+    result: SulfurAllotropeDistributionBatch = run(
+        _SULFUR_ALLOTROPE_DISTRIBUTION,
+        {
+            "T": sequence(T, "T"),
+            "sulfur_partial_pressure": sequence(sulfur_partial_pressure, "sulfur_partial_pressure"),
+        },
+        _build_sulfur_allotrope_distribution,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class SulfurVaporPressureBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.sulfur_vapor_pressure`."""
+
+    #: The equilibrium sulfur vapour pressure per element, in Pa.
+    vapour_pressure: array[float]
+
+
+def _build_sulfur_vapor_pressure(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> SulfurVaporPressureBatch:
+    return SulfurVaporPressureBatch(
+        warnings=warnings,
+        units=units,
+        vapour_pressure=columns["vapour_pressure"],  # type: ignore[arg-type]
+    )
+
+
+def sulfur_vapor_pressure(*, T: Sequence[float]) -> SulfurVaporPressureBatch:
+    """The sulfur vapour pressure, over an array of temperatures."""
+    result: SulfurVaporPressureBatch = run(
+        _SULFUR_VAPOR_PRESSURE,
+        {"T": sequence(T, "T")},
+        _build_sulfur_vapor_pressure,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class SulfurDewPointBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.sulfur_dew_point`."""
+
+    #: The sulfur dew-point temperature per element, in K.
+    dew_point: array[float]
+
+
+def _build_sulfur_dew_point(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> SulfurDewPointBatch:
+    return SulfurDewPointBatch(
+        warnings=warnings,
+        units=units,
+        dew_point=columns["dew_point"],  # type: ignore[arg-type]
+    )
+
+
+def sulfur_dew_point(*, sulfur_partial_pressure: Sequence[float]) -> SulfurDewPointBatch:
+    """The sulfur dew point, over an array of partial pressures."""
+    result: SulfurDewPointBatch = run(
+        _SULFUR_DEW_POINT,
+        {
+            "sulfur_partial_pressure": sequence(sulfur_partial_pressure, "sulfur_partial_pressure"),
+        },
+        _build_sulfur_dew_point,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class SulfurS8HeatCapacityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.sulfur_s8_heat_capacity`."""
+
+    #: The S8 ideal-gas heat capacity per element, in J/(mol*K).
+    heat_capacity: array[float]
+
+
+def _build_sulfur_s8_heat_capacity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> SulfurS8HeatCapacityBatch:
+    return SulfurS8HeatCapacityBatch(
+        warnings=warnings,
+        units=units,
+        heat_capacity=columns["heat_capacity"],  # type: ignore[arg-type]
+    )
+
+
+def sulfur_s8_heat_capacity(*, T: Sequence[float]) -> SulfurS8HeatCapacityBatch:
+    """The S8 ideal-gas heat capacity, over an array of temperatures."""
+    result: SulfurS8HeatCapacityBatch = run(
+        _SULFUR_S8_HEAT_CAPACITY,
+        {"T": sequence(T, "T")},
+        _build_sulfur_s8_heat_capacity,
     )
     return result

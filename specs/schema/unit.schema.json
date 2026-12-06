@@ -36,6 +36,7 @@
     "kg/mol",
     "m**3/mol",
     "J",
+    "J/kg",
     "J/mol",
     "Pa*m**6/mol**2",
     "J/(mol*K)",

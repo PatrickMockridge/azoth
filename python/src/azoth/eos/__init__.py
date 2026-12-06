@@ -169,6 +169,12 @@ from azoth.core.result import (
     HeatOfVaporizationResult,
     HeliumPhaseResult,
     HighPressureDiffusivityResult,
+    HumidAirDewPointResult,
+    HumidAirEnthalpyResult,
+    HumidAirHumidityRatioResult,
+    HumidAirRelativeHumidityResult,
+    HumidAirSaturatedHeatCapacityResult,
+    HumidAirSaturationPressureResult,
     HybridEosGeFlashResult,
     HydrateEquilibriumLineResult,
     HydrateFormationPressureResult,
@@ -308,6 +314,11 @@ from azoth.core.result import (
     SrkZFactorResult,
     StabilityTestResult,
     StreamScaleAnalyzerResult,
+    SulfurAllotropeDistributionResult,
+    SulfurDewPointResult,
+    SulfurS8HeatCapacityResult,
+    SulfurSpeciesDataResult,
+    SulfurVaporPressureResult,
     SurfCooldownResult,
     TbpFractionPropertiesResult,
     ThermalConductivityResult,
@@ -471,6 +482,12 @@ __all__ = [
     "heat_of_vaporization",
     "helium_phase",
     "high_pressure_diffusivity",
+    "humid_air_dew_point",
+    "humid_air_enthalpy",
+    "humid_air_humidity_ratio",
+    "humid_air_relative_humidity",
+    "humid_air_saturated_heat_capacity",
+    "humid_air_saturation_pressure",
     "hybrid_eos_ge_flash",
     "hydrate_equilibrium_line",
     "hydrate_formation_pressure",
@@ -575,6 +592,11 @@ __all__ = [
     "srk_volcor_phase",
     "srk_z_factor",
     "stability_test",
+    "sulfur_allotrope_distribution",
+    "sulfur_dew_point",
+    "sulfur_s8_heat_capacity",
+    "sulfur_species_data",
+    "sulfur_vapor_pressure",
     "th_flash",
     "tp_flash_saft",
     "tp_multiflash",
@@ -663,6 +685,12 @@ _FULLER_SCHETTLER_GIDDINGS_DIFFUSIVITY = "eos.fuller_schettler_giddings_diffusiv
 _HYDROGEN_PHASE = "eos.hydrogen_phase"
 _IAPWS_HENRY_LAW = "eos.iapws_henry_law"
 _IAPWS_SATURATION_PRESSURE = "eos.iapws_saturation_pressure"
+_HUMID_AIR_SATURATION_PRESSURE = "eos.humid_air_saturation_pressure"
+_HUMID_AIR_HUMIDITY_RATIO = "eos.humid_air_humidity_ratio"
+_HUMID_AIR_RELATIVE_HUMIDITY = "eos.humid_air_relative_humidity"
+_HUMID_AIR_DEW_POINT = "eos.humid_air_dew_point"
+_HUMID_AIR_ENTHALPY = "eos.humid_air_enthalpy"
+_HUMID_AIR_SATURATED_HEAT_CAPACITY = "eos.humid_air_saturated_heat_capacity"
 _HYBRID_EOS_GE_FLASH = "eos.hybrid_eos_ge_flash"
 _WATER_DEW_POINT_LINE = "eos.water_dew_point_line"
 _WATER_DEW_POINT_MULTIPHASE = "eos.water_dew_point_multiphase"
@@ -788,6 +816,11 @@ _PT_PHASE_ENVELOPE = "eos.pt_phase_envelope"
 _PT_PHASE_ENVELOPE_GRID = "eos.pt_phase_envelope_grid"
 _MULTIFLASH_STABILITY_TEST = "eos.multiflash_stability_test"
 _STABILITY_TEST = "eos.stability_test"
+_SULFUR_ALLOTROPE_DISTRIBUTION = "eos.sulfur_allotrope_distribution"
+_SULFUR_VAPOR_PRESSURE = "eos.sulfur_vapor_pressure"
+_SULFUR_DEW_POINT = "eos.sulfur_dew_point"
+_SULFUR_S8_HEAT_CAPACITY = "eos.sulfur_s8_heat_capacity"
+_SULFUR_SPECIES_DATA = "eos.sulfur_species_data"
 _TP_MULTIFLASH = "eos.tp_multiflash"
 _PURE_SATURATION = "eos.pure_saturation"
 _PR_ALPHA_AB = "eos.pr_alpha_ab"
@@ -8056,3 +8089,151 @@ def asphaltene_solid_onset(
         kij_exponent=kij_exponent,
         solid_enthalpy=solid_enthalpy,
     )
+
+
+def humid_air_saturation_pressure(T: Q) -> HumidAirSaturationPressureResult:
+    """The water saturation pressure on the humid-air path.
+
+    The Wagner-Pruss liquid series above the triple point and the ice-sublimation fit
+    below it. A different equation from :func:`iapws_saturation_pressure`.
+
+    Raises:
+        OutOfRangeError: if ``T`` is outside ``(0, 647.096]`` K or the branch is not a
+            finite positive pressure.
+
+    See :func:`azoth.eos.reference.humid_air_saturation_pressure`.
+    """
+    return resolve(_HUMID_AIR_SATURATION_PRESSURE)(T=T)  # type: ignore[no-any-return]
+
+
+def humid_air_humidity_ratio(T: Q, P: Q, relative_humidity: float) -> HumidAirHumidityRatioResult:
+    """The humidity ratio of moist air, kg of water per kg of dry air.
+
+    Raises:
+        OutOfRangeError: outside the saturation curve's domain, on a non-positive
+            pressure, or on a total pressure at or below the water partial pressure.
+
+    See :func:`azoth.eos.reference.humid_air_humidity_ratio`.
+    """
+    return resolve(_HUMID_AIR_HUMIDITY_RATIO)(  # type: ignore[no-any-return]
+        T=T, P=P, relative_humidity=relative_humidity
+    )
+
+
+def humid_air_relative_humidity(
+    T: Q, P: Q, humidity_ratio: float
+) -> HumidAirRelativeHumidityResult:
+    """The relative humidity of moist air as a fraction.
+
+    Raises:
+        OutOfRangeError: outside the saturation curve's domain, on a non-positive
+            pressure, or on a negative humidity ratio.
+
+    See :func:`azoth.eos.reference.humid_air_relative_humidity`.
+    """
+    return resolve(_HUMID_AIR_RELATIVE_HUMIDITY)(  # type: ignore[no-any-return]
+        T=T, P=P, humidity_ratio=humidity_ratio
+    )
+
+
+def humid_air_dew_point(humidity_ratio: float, P: Q) -> HumidAirDewPointResult:
+    """The water dew point of moist air, by Newton iteration on the saturation curve.
+
+    Raises:
+        OutOfRangeError: on a non-positive ratio or pressure, or on a state the
+            iteration cannot answer.
+        SolverNotConvergedError: when the 50-step ceiling is reached.
+
+    See :func:`azoth.eos.reference.humid_air_dew_point`.
+    """
+    return resolve(_HUMID_AIR_DEW_POINT)(  # type: ignore[no-any-return]
+        humidity_ratio=humidity_ratio, P=P
+    )
+
+
+def humid_air_enthalpy(T: Q, humidity_ratio: float) -> HumidAirEnthalpyResult:
+    """The humid-air specific enthalpy on a dry-air basis, J/kg.
+
+    Raises:
+        OutOfRangeError: on a non-finite temperature or a negative humidity ratio.
+
+    See :func:`azoth.eos.reference.humid_air_enthalpy`.
+    """
+    return resolve(_HUMID_AIR_ENTHALPY)(  # type: ignore[no-any-return]
+        T=T, humidity_ratio=humidity_ratio
+    )
+
+
+def humid_air_saturated_heat_capacity(T: Q) -> HumidAirSaturatedHeatCapacityResult:
+    """The saturated humid-air specific heat capacity, J/(kg*K).
+
+    The fit's stated window is 250-300 K; outside it the finite answer is returned
+    with a warning.
+
+    Raises:
+        OutOfRangeError: on a temperature at or below zero kelvin.
+
+    See :func:`azoth.eos.reference.humid_air_saturated_heat_capacity`.
+    """
+    return resolve(_HUMID_AIR_SATURATED_HEAT_CAPACITY)(T=T)  # type: ignore[no-any-return]
+
+
+def sulfur_allotrope_distribution(
+    T: Q, sulfur_partial_pressure: Q
+) -> SulfurAllotropeDistributionResult:
+    """The S2-S8 equilibrium mole fractions and the mean sulfur atoms per molecule.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature or partial pressure.
+
+    See :func:`azoth.eos.reference.sulfur_allotrope_distribution`.
+    """
+    return resolve(_SULFUR_ALLOTROPE_DISTRIBUTION)(  # type: ignore[no-any-return]
+        T=T, sulfur_partial_pressure=sulfur_partial_pressure
+    )
+
+
+def sulfur_vapor_pressure(T: Q) -> SulfurVaporPressureResult:
+    """The sulfur vapour pressure, interpolating the Meyer table, Pa.
+
+    Raises:
+        OutOfRangeError: outside the table's 312.15-1308.15 K.
+
+    See :func:`azoth.eos.reference.sulfur_vapor_pressure`.
+    """
+    return resolve(_SULFUR_VAPOR_PRESSURE)(T=T)  # type: ignore[no-any-return]
+
+
+def sulfur_dew_point(sulfur_partial_pressure: Q) -> SulfurDewPointResult:
+    """The sulfur dew point, by bisection of the vapour-pressure table, K.
+
+    Raises:
+        OutOfRangeError: on a partial pressure outside the table's ends.
+
+    See :func:`azoth.eos.reference.sulfur_dew_point`.
+    """
+    return resolve(_SULFUR_DEW_POINT)(  # type: ignore[no-any-return]
+        sulfur_partial_pressure=sulfur_partial_pressure
+    )
+
+
+def sulfur_s8_heat_capacity(T: Q) -> SulfurS8HeatCapacityResult:
+    """The S8 ideal-gas heat capacity on an S8 molecule basis, J/(mol*K).
+
+    Raises:
+        OutOfRangeError: outside the Shomate fit's 298-6000 K.
+
+    See :func:`azoth.eos.reference.sulfur_s8_heat_capacity`.
+    """
+    return resolve(_SULFUR_S8_HEAT_CAPACITY)(T=T)  # type: ignore[no-any-return]
+
+
+def sulfur_species_data(allotrope: str) -> SulfurSpeciesDataResult:
+    """The reference data of one S2-S8 sulfur allotrope.
+
+    Raises:
+        InvalidInputError: on a name other than ``s2`` through ``s8``.
+
+    See :func:`azoth.eos.reference.sulfur_species_data`.
+    """
+    return resolve(_SULFUR_SPECIES_DATA)(allotrope=allotrope)  # type: ignore[no-any-return]

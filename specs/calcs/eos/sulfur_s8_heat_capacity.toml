@@ -1,0 +1,88 @@
+id = "eos.sulfur_s8_heat_capacity"
+name = "S8 ideal-gas heat capacity"
+summary = "The NIST Shomate ideal-gas heat capacity of the S8 sulfur allotrope from temperature."
+equation = "t = T/1000; cp = 180.6697 + 1.918988*t - 0.520130*t**2 + 0.044394*t**3 - 2.270155/t**2, on 298-6000 K"
+latex = '''c_p^{S_8} = 180.6697 + 1.918988\,t - 0.520130\,t^2 + 0.044394\,t^3 - \frac{2.270155}{t^2}, \qquad t = T/1000'''
+assumptions = [
+    "**the fit is stated for 298-6000 K** on the Shomate reduced temperature `t = T/1000`; the class throws outside and this calc refuses on `T`.\n",
+    "**the basis is one S8 molecule**, not one sulfur atom; the upstream table's reference value for S8 is the separate reference heat capacity, 155.0 J/(mol*K).\n",
+]
+notes = [
+    "the same polynomial is integrated inside `eos.sulfur_allotrope_distribution` for the S8 Gibbs energy; this calc exposes the point value. The `-2.270155/t**2` term is the Shomate form's inverse-square term, not a typo.\n",
+    "at 298 K the Shomate value is 155.633 J/(mol*K), a little above the 155.0 reference value the species table carries, because the two are different quantities.\n",
+]
+references = [
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9. The S8 Shomate coefficients.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/sulfur/SulfurThermodynamics.calculateS8IdealGasHeatCapacityJPerMolK` is the port source.",
+]
+[source]
+standard = "NIST-JANAF Thermochemical Tables (1998), S8 Shomate fit"
+edition = "The S8 ideal-gas heat-capacity polynomial on 298-6000 K."
+
+[source.neqsim]
+class = "SulfurThermodynamics"
+members = ["SulfurThermodynamics.calculateS8IdealGasHeatCapacityJPerMolK"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.T]
+unit = "K"
+description = "Absolute temperature inside the Shomate fit's 298-6000 K.\n"
+[outputs]
+[outputs.heat_capacity]
+unit = "J/(mol*K)"
+description = "The S8 ideal-gas heat capacity; 179.843 J/(mol*K) at 1000 K.\n"
+[[valid_range]]
+quantity = "T"
+min = 298.0
+max = 6000.0
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "The Shomate fit's stated ends. The class throws outside them and performs no extrapolation.\n"
+[worked_example]
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, s8_cp.T_1000.0"
+derivation = "T = 1000 K, so t = 1:\n\n  cp = 180.6697 + 1.918988*1 - 0.520130*1 + 0.044394*1 - 2.270155/1\n     = 180.6697 + 1.918988 - 0.520130 + 0.044394 - 2.270155\n     = 179.84279700000005 J/(mol*K)\n\nwhich is the capture's row at the same temperature.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 1000.0
+[worked_example.expected]
+heat_capacity = 179.84279700000005
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SulfurThermodynamics.calculateS8IdealGasHeatCapacityJPerMolK"
+
+[implementations]
+python = "azoth.eos.sulfur_s8_heat_capacity"
+rust = "azoth_eos::sulfur_s8_heat_capacity"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_cold_end_of_the_fit"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, s8_cp.T_298.0: the bottom of the fit's range.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 298.0
+[tests.expected]
+heat_capacity = 155.63288658170768
+[[tests]]
+id = "the_hot_end_of_the_fit"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, s8_cp.T_6000.0: the top of the fit's range.\n"
+tolerance = 1e-12
+[tests.inputs]
+T = 6000.0
+[tests.expected]
+heat_capacity = 182.98499213888888
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

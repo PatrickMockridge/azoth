@@ -4066,6 +4066,36 @@ class HighPressureDiffusivityResult:
     warnings: list[Warning]
 
 @final
+class HumidAirDewPointResult:
+    dew_point: Qty
+    warnings: list[Warning]
+
+@final
+class HumidAirEnthalpyResult:
+    enthalpy: Qty
+    warnings: list[Warning]
+
+@final
+class HumidAirHumidityRatioResult:
+    humidity_ratio: float
+    warnings: list[Warning]
+
+@final
+class HumidAirRelativeHumidityResult:
+    relative_humidity: float
+    warnings: list[Warning]
+
+@final
+class HumidAirSaturatedHeatCapacityResult:
+    heat_capacity: Qty
+    warnings: list[Warning]
+
+@final
+class HumidAirSaturationPressureResult:
+    p_sat: Qty
+    warnings: list[Warning]
+
+@final
 class HybridEosGeFlashResult:
     phase_fractions: list[float]
     x: list[list[float]]
@@ -5225,6 +5255,40 @@ class StreamScaleAnalyzerResult:
     total_scale_rate: Qty
     dominant_scale: str
     has_scaling: bool
+    warnings: list[Warning]
+
+@final
+class SulfurAllotropeDistributionResult:
+    s2_fraction: float
+    s3_fraction: float
+    s4_fraction: float
+    s5_fraction: float
+    s6_fraction: float
+    s7_fraction: float
+    s8_fraction: float
+    mean_sulfur_atoms: float
+    warnings: list[Warning]
+
+@final
+class SulfurDewPointResult:
+    dew_point: Qty
+    warnings: list[Warning]
+
+@final
+class SulfurS8HeatCapacityResult:
+    heat_capacity: Qty
+    warnings: list[Warning]
+
+@final
+class SulfurSpeciesDataResult:
+    enthalpy_298: Qty
+    entropy_298: Qty
+    reference_heat_capacity: Qty
+    warnings: list[Warning]
+
+@final
+class SulfurVaporPressureResult:
+    vapour_pressure: Qty
     warnings: list[Warning]
 
 @final
@@ -9763,6 +9827,20 @@ def high_pressure_diffusivity(
     critical_volume: list[float],
     molar_mass: list[float],
 ) -> HighPressureDiffusivityResult: ...
+def humid_air_dew_point(humidity_ratio: float, P: float) -> HumidAirDewPointResult: ...
+def humid_air_enthalpy(T: float, humidity_ratio: float) -> HumidAirEnthalpyResult: ...
+def humid_air_humidity_ratio(
+    T: float,
+    P: float,
+    relative_humidity: float,
+) -> HumidAirHumidityRatioResult: ...
+def humid_air_relative_humidity(
+    T: float,
+    P: float,
+    humidity_ratio: float,
+) -> HumidAirRelativeHumidityResult: ...
+def humid_air_saturated_heat_capacity(T: float) -> HumidAirSaturatedHeatCapacityResult: ...
+def humid_air_saturation_pressure(T: float) -> HumidAirSaturationPressureResult: ...
 def hybrid_eos_ge_flash(
     components: list[str],
     cubic: str,
@@ -10834,6 +10912,14 @@ def stream_scale_analyzer(
     bdot_b: float | None = None,
     pitzer_ionic_strength_molal: float | None = None,
 ) -> StreamScaleAnalyzerResult: ...
+def sulfur_allotrope_distribution(
+    T: float,
+    sulfur_partial_pressure: float,
+) -> SulfurAllotropeDistributionResult: ...
+def sulfur_dew_point(sulfur_partial_pressure: float) -> SulfurDewPointResult: ...
+def sulfur_s8_heat_capacity(T: float) -> SulfurS8HeatCapacityResult: ...
+def sulfur_species_data(allotrope: str) -> SulfurSpeciesDataResult: ...
+def sulfur_vapor_pressure(T: float) -> SulfurVaporPressureResult: ...
 def surf_cooldown(
     components: list[str],
     z: list[float],

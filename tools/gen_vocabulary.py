@@ -112,6 +112,8 @@ UOM_TYPES: dict[tuple[int, ...], str | None] = {
     (0, 1, 0, 0, 0, -1, 0): "MolarMass",
     (3, 0, 0, 0, 0, -1, 0): "MolarVolume",
     (2, 1, -2, 0, 0, -1, 0): "MolarEnergy",
+    # Specific energy, `J/kg`: uom's `AvailableEnergy`, whose base unit is `J/kg`.
+    (2, 0, -2, 0, 0, 0, 0): "AvailableEnergy",
     # The equation of state's attraction parameter: uom carries a pressure and a
     # molar volume but no quantity for their product with a length to the sixth,
     # so this is the third dimension azoth names itself.
@@ -197,6 +199,7 @@ LEAN_DIMENSIONS: dict[str, str] = {
     "kg/mol": "Dimension.Mass / Dimension.AmountOfSubstance",
     "m**3/mol": "Dimension.Volume / Dimension.AmountOfSubstance",
     "J": "Dimension.Energy",
+    "J/kg": "Dimension.Energy / Dimension.Mass",
     "J/mol": "Dimension.Energy / Dimension.AmountOfSubstance",
     "Pa*m**6/mol**2": "Dimension.Pressure * Dimension.Length ^ 6 / Dimension.AmountOfSubstance ^ 2",
     "J/(mol*K)": "Dimension.Energy / (Dimension.AmountOfSubstance * Dimension.Temperature)",

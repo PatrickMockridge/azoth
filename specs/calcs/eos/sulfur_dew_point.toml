@@ -1,0 +1,94 @@
+id = "eos.sulfur_dew_point"
+name = "Sulfur dew point"
+summary = "The dew-point temperature of elemental sulfur vapour from its partial pressure, by the class's 100-step bisection of the Meyer vapour-pressure table."
+equation = "bisect [312.15, 1308.15] K for 100 steps: trial = (lower + upper)/2; if vapour_pressure(trial) > p_S then upper = trial else lower = trial; return (lower + upper)/2"
+latex = '''T_{k+1} = \tfrac{1}{2}\left(T_{\mathrm{lo}} + T_{\mathrm{hi}}\right), \qquad T_{\mathrm{lo}}, T_{\mathrm{hi}} \text{ updated from } P_\sigma(T) \gtrless p_S'''
+assumptions = [
+    "**the inversion is the class's own bisection**, 100 midpoint steps between the table's ends; the answer is the midpoint of the final bracket, not a root polished beyond it.\n",
+    "**the partial pressure is refused outside the table's own ends**, `[1.33322e-3, 2.0265e7]` Pa, as the class refuses outside its bar range.\n",
+    "**the table is `eos.sulfur_vapor_pressure`'s**, the same seventeen anchors; this calc adds no fit of its own.\n",
+]
+notes = [
+    "**the endpoint anchors round outside the inverse's closed range.** The top anchor interpolates to 202.65000000000003 bar, just above the maximum, so the class refuses an inversion of its own top endpoint; this calc's Pa range refuses it the same way.\n",
+    "the input is in pascals and the table in bar; the conversion is once at the boundary.\n",
+]
+references = [
+    "Meyer, B. (1976). \"Elemental Sulfur.\" Chemical Reviews 76(3), 367-388.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/sulfur/SulfurThermodynamics.calculateDewPointTemperatureK` is the port source.",
+]
+[source]
+standard = "Meyer (1976) reviewed sulfur vapour-pressure table"
+edition = "The 100-step bisection inversion of the seventeen-anchor table, in the class's bar converted to pascals."
+
+[source.neqsim]
+class = "SulfurThermodynamics"
+members = ["SulfurThermodynamics.calculateDewPointTemperatureK"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.sulfur_partial_pressure]
+unit = "Pa"
+description = "The elemental-sulfur partial pressure, inside the table's end anchors.\n"
+[outputs]
+[outputs.dew_point]
+unit = "K"
+description = "The sulfur dew-point temperature; 672.341 K at 0.5 bar.\n"
+[[valid_range]]
+quantity = "sulfur_partial_pressure"
+min = 1.33322e-3
+max = 2.0265e7
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "The table's own end anchors in pascals. The class refuses outside its bar range and performs no extrapolation.\n"
+[worked_example]
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, dew_point.pbar_0.5"
+derivation = "p_S = 0.5 bar = 50000 Pa. The bisection starts at [312.15, 1308.15] K and halves the bracket 100 times:\n\n  the first midpoints are 810.15, 561.15, 435.15, 498.15, 531.15, 547.65, ... K,\n  each selected by comparing vapour_pressure(mid) with 0.5 bar,\n  and the 100th midpoint is 672.34098616987190 K\n\nwhich is the capture's row. The upstream test recovers 423.15 K from a 423.15 K forward state within 1e-6 K.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+sulfur_partial_pressure = 50000.0
+[worked_example.expected]
+dew_point = 672.3409861698719
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SulfurThermodynamics.calculateDewPointTemperatureK"
+
+[[provenance.constants]]
+name = "MAX_ITERATIONS"
+value = 100
+source = "NeqSim SulfurThermodynamics.calculateDewPointTemperatureK, `iteration < 100`"
+
+[implementations]
+python = "azoth.eos.sulfur_dew_point"
+rust = "azoth_eos::sulfur_dew_point"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_inverse_of_a_forward_state"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, dew_point.inverse_T_423.15: the forward pressure at 423.15 K inverted.\n"
+tolerance = 1e-12
+[tests.inputs]
+sulfur_partial_pressure = 21.974401877989838
+[tests.expected]
+dew_point = 423.1500000000001
+[[tests]]
+id = "the_inverse_of_the_boiling_point"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/sulfur_thermodynamics_probe.tsv, dew_point.inverse_T_717.76\n"
+tolerance = 1e-12
+[tests.inputs]
+sulfur_partial_pressure = 101325.00000000001
+[tests.expected]
+dew_point = 717.76
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"
