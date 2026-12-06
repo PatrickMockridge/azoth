@@ -1,0 +1,116 @@
+id = "eos.parahydrogen_frozen_rotational_cp"
+name = "Frozen normal-hydrogen rotational heat capacity"
+summary = "The rotational heat capacity of normal hydrogen with its spin composition frozen at 0.25 para, by a finite difference of the rigid-rotor rotational energy."
+equation = "E_frozen(T) = 0.25*E_para(T) + 0.75*E_ortho(T); delta = max(0.01, 1e-4*T); cp = [E_frozen(T+delta) - E_frozen(T-delta)]/(2*delta)/2.01588e-3 for T > delta, else [E_frozen(T+delta) - E_frozen(T)]/delta/2.01588e-3"
+latex = '''c_{p,\mathrm{rot}}^{\mathrm{frozen}} = \frac{1}{M_{\mathrm{H_2}}}\left.\frac{\mathrm{d}E}{\mathrm{d}T}\right|_{p=0.25}'''
+assumptions = [
+    "**the composition is frozen at 0.25 para**, the room-temperature normal composition; the para fraction does not follow the temperature.\n",
+    "**the rigid-rotor energy is the only contribution**; translation and vibration are not included, and this is not the total Cp of hydrogen.\n",
+]
+notes = [
+    "**the difference is the class's own numerical derivative**: `delta = max(0.01 K, 1e-4 T)`, central where `T - delta > 0`, and one-sided forward below that.\n",
+    "**at room temperature this is nearly the same as the equilibrium heat capacity**, because the equilibrium fraction is close to 0.25; the difference is `eos.parahydrogen_cp_correction`.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/ParaOrthoH2Correction.getFrozenNormalRotationalCpJPerKgK` is the port source.",
+]
+[source]
+standard = "`ParaOrthoH2Correction.getFrozenNormalRotationalCpJPerKgK`: the temperature derivative of the rigid-rotor rotational energy at a frozen normal composition"
+edition = "A central finite difference with the class's 0.01 K floor, per kilogram of H2."
+
+[source.neqsim]
+class = "ParaOrthoH2Correction"
+members = ["ParaOrthoH2Correction.getFrozenNormalRotationalCpJPerKgK"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.T]
+unit = "K"
+description = "Hydrogen temperature; positive and finite.\n"
+[outputs.heat_capacity]
+unit = "J/(kg*K)"
+description = "Rotational heat capacity at the frozen normal composition; 305.58261898906653 J/(kg*K) at 77 K and 3955.004304549549 J/(kg*K) at 300 K.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n"
+[worked_example]
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, frozen_rotational_cp.T_77.000000000000000"
+derivation = "At 77 K the class's step is `max(0.01, 0.0077) = 0.01 K`, and the frozen-composition energy at the two sides is:\n\n  E_frozen(77.01) = 1070.8943888106146 J/mol\n  E_frozen(76.99) = 1070.8820684528152 J/mol\n  cp = (1070.8943888106146 - 1070.8820684528152)/(2*0.01)/2.01588e-3\n     = 0.0123203577994/0.02/2.01588e-3 = 305.58261898906653 J/(kg*K)\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 77.0
+[worked_example.expected]
+heat_capacity = 305.58261898906653
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ParaOrthoH2Correction.getFrozenNormalRotationalCpJPerKgK"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.314462618
+source = "NeqSim ParaOrthoH2Correction.GAS_CONSTANT"
+[[provenance.constants]]
+name = "ROTATIONAL_TEMPERATURE"
+value = 85.3
+source = "NeqSim ParaOrthoH2Correction.ROTATIONAL_TEMPERATURE_K"
+[[provenance.constants]]
+name = "NORMAL_PARA_FRACTION"
+value = 0.25
+source = "NeqSim ParaOrthoH2Correction.NORMAL_PARA_FRACTION"
+[[provenance.constants]]
+name = "ORTHO_SPIN_WEIGHT"
+value = 3.0
+source = "NeqSim ParaOrthoH2Correction.getEquilibriumParaFraction's 3.0 ortho weighting"
+[[provenance.constants]]
+name = "MAX_ROTATIONAL_QUANTUM_NUMBER"
+value = 80
+source = "NeqSim ParaOrthoH2Correction.MAX_ROTATIONAL_QUANTUM_NUMBER"
+[[provenance.constants]]
+name = "MOLAR_MASS_H2"
+value = 0.00201588
+source = "NeqSim ParaOrthoH2Correction.MOLAR_MASS_H2_KG_PER_MOL"
+[[provenance.constants]]
+name = "CP_STEP_FLOOR"
+value = 0.01
+source = "NeqSim ParaOrthoH2Correction.numericalCp's delta = Math.max(0.01, temperatureK * 1.0e-4)"
+[[provenance.constants]]
+name = "CP_STEP_RELATIVE"
+value = 0.0001
+source = "NeqSim ParaOrthoH2Correction.numericalCp's temperatureK * 1.0e-4"
+
+[implementations]
+python = "azoth.eos.parahydrogen_frozen_rotational_cp"
+rust = "azoth_eos::parahydrogen_frozen_rotational_cp"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "at_twenty_kelvin"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, frozen_rotational_cp.T_20.000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 20.0
+[tests.expected]
+heat_capacity = 2.5987109759569354e-05
+[[tests]]
+id = "at_three_hundred_kelvin"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/para_ortho_h2_probe.tsv, frozen_rotational_cp.T_300.00000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 300.0
+[tests.expected]
+heat_capacity = 3955.004304549549
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

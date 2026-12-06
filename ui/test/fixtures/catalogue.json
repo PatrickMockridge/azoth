@@ -5801,6 +5801,563 @@
     },
     {
       "assumptions": [
+        "**the solid activities are one**: the reaction writes the solid's activity as unity and carries no solid chemical potential.\n",
+        "**the enthalpy and entropy describe the same reaction, per mole of hydrogen released**; per-atom or per-formula-unit values are a different calculation.\n",
+        "**the fugacity is the actual hydrogen fugacity**, for example a gas phase's fugacity coefficient times the hydrogen mole fraction and absolute pressure; the class does not compute it.\n"
+      ],
+      "available": true,
+      "equation": "gibbs_energy = desorption_enthalpy - T*desorption_entropy + R*T*ln(hydrogen_fugacity / 1 bar), with R = 8.314462618 J/(mol*K)",
+      "id": "eos.hydride_desorption_gibbs_energy",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Temperature of the desorption reaction.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Hydrogen fugacity; positive and finite.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "hydrogen_fugacity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A fugacity at or below zero has no logarithm; the class refuses it as not finite and positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Desorption reaction enthalpy per mole of H2; positive and finite.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "desorption_enthalpy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Desorption reaction entropy per mole of H2; positive and finite.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "desorption_entropy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "J/(mol*K)",
+          "values": []
+        }
+      ],
+      "name": "Hydride desorption Gibbs energy",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Desorption Gibbs energy per mole of H2; negative favours desorption. Zero at the equilibrium state.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "gibbs_energy",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "c66cf4d1767ff8e533472256df615144d8ce5ab436a7a8c575dbd7105d10a387",
+        "rust_sha256": "d6a73918aa3d63ebc52f343b079932aa150a97d7b146263c0a5fc4cf182244a8",
+        "spec_sha256": "365def71ee3e19757a297911c480c917899b08f9c440f17b4ea2df2368b9a883",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The Gibbs energy of hydrogen desorption from a solid hydride at a stated temperature and hydrogen fugacity, from the reaction's enthalpy and entropy.",
+      "worked_example": {
+        "T": 300.0,
+        "desorption_enthalpy": 59821.38999999999,
+        "desorption_entropy": 130.7,
+        "hydrogen_fugacity": 1.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the solid activities are one** and the standard state is 1 bar, as the class states.\n",
+        "**the enthalpy and entropy describe the same reaction, per mole of H2**, and both are positive.\n",
+        "**the answer is a fugacity, not a partial pressure**: the caller compares it with the gas phase's own fugacity, which the class does not compute.\n"
+      ],
+      "available": true,
+      "equation": "fugacity = 1 bar * exp((desorption_entropy - desorption_enthalpy/T) / R), with R = 8.314462618 J/(mol*K)",
+      "id": "eos.hydride_equilibrium_fugacity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Temperature of the desorption reaction.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Desorption reaction enthalpy per mole of H2; positive and finite.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "desorption_enthalpy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Desorption reaction entropy per mole of H2; positive and finite.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "desorption_entropy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "J/(mol*K)",
+          "values": []
+        }
+      ],
+      "name": "Hydride equilibrium hydrogen fugacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Hydrogen fugacity at which the reaction is at equilibrium; positive and finite.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity",
+          "optional": false,
+          "unit": "bar",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "4cbc1a4f6ad00308d5bc8a0fd1c0d285573c4a0591ab45caa0a21c4c0458b09e",
+        "rust_sha256": "23a7fe930d567587b54e857e2410b2d435db1414d03adf9f1ca78071dec43fda",
+        "spec_sha256": "47eb2f31695c3bfa36ed3402cd4b26ef8400a31bd34ba8951971d910f5b2c206",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The hydrogen fugacity at which a solid hydride's desorption reaction is at equilibrium at a stated temperature, from the reaction's enthalpy and entropy.",
+      "worked_example": {
+        "T": 400.0,
+        "desorption_enthalpy": 59821.38999999999,
+        "desorption_entropy": 130.7
+      }
+    },
+    {
+      "assumptions": [
+        "**the solid activities are one** and the standard state is 1 bar, as the class states.\n",
+        "**the enthalpy and entropy describe the same reaction, per mole of H2**, and both are positive.\n",
+        "**the answer is the temperature of equilibrium at the fugacity supplied**, not a temperature at the same pressure unless the gas is ideal and the mole fraction is one.\n"
+      ],
+      "available": true,
+      "equation": "T = desorption_enthalpy / (desorption_entropy - R*ln(hydrogen_fugacity / 1 bar)), with R = 8.314462618 J/(mol*K)",
+      "id": "eos.hydride_equilibrium_temperature",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen fugacity; positive and finite.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "hydrogen_fugacity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A fugacity at or below zero has no logarithm; the class refuses it as not finite and positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Desorption reaction enthalpy per mole of H2; positive and finite.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "desorption_enthalpy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Desorption reaction entropy per mole of H2; positive and finite.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "desorption_entropy",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "J/(mol*K)",
+          "values": []
+        }
+      ],
+      "name": "Hydride equilibrium temperature",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Equilibrium temperature at the stated fugacity; positive.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "t",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "94bec53b0cbb4ec8a6ad28e89896fdec97769aa3dca370a622e3ecb95eeafc3c",
+        "rust_sha256": "2d68164b3696ba8f24f0b70609bcfde4b9eff025dc1da3b00a8b8371593fb128",
+        "spec_sha256": "2f1dec89ed3ed19f8afd9bf81e54621f56e988dd9a4989e8372ef63bd5c1c3c0",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The temperature at which a solid hydride's desorption reaction is at equilibrium at a stated hydrogen fugacity, from the reaction's enthalpy and entropy.",
+      "worked_example": {
+        "desorption_enthalpy": 59821.38999999999,
+        "desorption_entropy": 130.7,
+        "hydrogen_fugacity": 10.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the formula unit is the caller's**: `host_molar_mass` is the hydrogen-free host's molar mass per formula unit and `hydrogen_atoms_per_formula` the hydrogen atoms in it, so a different stoichiometric convention is a different answer.\n",
+        "**the solid is fully hydrogenated and loses no other species**: the class models the capacity only, not competing decomposition products or the reversible working capacity.\n"
+      ],
+      "available": true,
+      "equation": "hydrogen_mass_fraction = n_H * M_H / (host_molar_mass + n_H * M_H), with M_H = 1.00794e-3 kg/mol",
+      "id": "eos.hydride_gravimetric_capacity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Molar mass of the hydrogen-free host per formula unit; 0.01775 kg/mol (17.75 g/mol) for the class test's Li+B row.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "host_molar_mass",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A host molar mass at or below zero is not a substance; the class refuses it as not finite and positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Hydrogen atoms in one formula unit, a positive integer; 3 for the class test's Li+B row.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "hydrogen_atoms_per_formula",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 1.0,
+              "min_inclusive": true,
+              "rationale": "A formula unit carries at least one hydrogen atom; the class's `int` guard refuses zero and negative counts.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Hydride gravimetric hydrogen capacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Hydrogen mass over fully hydrogenated solid mass; 0.14555917014781103 for the class test's row, which is its 14.56 percent.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "hydrogen_mass_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "e765e9d31b128140719049c54f55c6349f8442aa9c48cd7e0f5af8e87ca0fea2",
+        "rust_sha256": "444db8c37a466a09ea564c7dc73a84345920adfd8b4c4a68591b3d641c886df1",
+        "spec_sha256": "e30035335138ac59b105292d17f27b200c62d677e2fdb49f8105657c09862826",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Geldasa, F. G.; Dejene, B. K. (2026). \"Hydrogen storage properties of lithium borohydride.\" Journal of Molecular Modeling. DOI 10.1007/s00894-026-06861-x. The class's own published-capacity check, its Li+B row."
+      ],
+      "refusal": null,
+      "summary": "The hydrogen mass fraction of a fully hydrogenated solid hydride, from the host's molar mass and the formula unit's hydrogen count.",
+      "worked_example": {
+        "host_molar_mass": 0.01775,
+        "hydrogen_atoms_per_formula": 3.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the cell is the caller's**: `formula_units_per_cell` and `cell_volume` are the crystallographic cell's, and the density excludes porosity and vessel mass.\n",
+        "**the cell volume is SI cubic metres**: the class takes cubic angstroms, and 1 A**3 = 1e-30 m**3; a cell volume supplied in the source's unit must be converted first.\n"
+      ],
+      "available": true,
+      "equation": "hydrogen_density = n_H * Z * M_H / N_A / (cell_volume / 1e-30), with M_H = 1.00794e-3 kg/mol and N_A = 6.02214076e23",
+      "id": "eos.hydride_volumetric_capacity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen atoms in one formula unit, a positive integer; 3 for the class test's Li+B row.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "hydrogen_atoms_per_formula",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 1.0,
+              "min_inclusive": true,
+              "rationale": "A formula unit carries at least one hydrogen atom; the class's `int` guard refuses zero and negative counts.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Formula units in the crystallographic cell, a positive integer; 1 for the class test's row.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "formula_units_per_cell",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 1.0,
+              "min_inclusive": true,
+              "rationale": "A cell carries at least one formula unit; the class's `int` guard refuses zero and negative counts.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Cell volume; 29.45 A**3 = 2.945e-29 m**3 for the class test's row.\n",
+          "dimension": "volume",
+          "kind": "quantity",
+          "name": "cell_volume",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A cell volume at or below zero is not a cell; the class refuses it as not finite and positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "m**3",
+          "values": []
+        }
+      ],
+      "name": "Hydride volumetric hydrogen capacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Hydrogen mass per unit cell volume; 170.4981746044693 for the class test's row, which is its 170.6 g/L.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "hydrogen_density",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "adf3128cd46cf85a9f558bb51f861a0530ccb32c201e46eca72b3a31050bbc63",
+        "rust_sha256": "e3f100fdf283a30da6a8bcad5cb988505e0a376e60cb7d40667547e2c6697315",
+        "spec_sha256": "56288e4213c33a9857a80dbce83d26bc13853d4f8e4b7ef68e45242a536a68ce",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Geldasa, F. G.; Dejene, B. K. (2026). \"Hydrogen storage properties of lithium borohydride.\" Journal of Molecular Modeling. DOI 10.1007/s00894-026-06861-x. The class's own published-capacity check, its 29.45 A**3 cell."
+      ],
+      "refusal": null,
+      "summary": "The ideal crystallographic hydrogen mass density of a solid hydride, from the formula unit's hydrogen count, the cell's formula-unit count and its volume.",
+      "worked_example": {
+        "cell_volume": 2.945e-29,
+        "formula_units_per_cell": 1.0,
+        "hydrogen_atoms_per_formula": 3.0
+      }
+    },
+    {
+      "assumptions": [
         "**no component guard**: the class is auto-installed only for a pure hydrogen phase, and the id is the normal-hydrogen correlation.\n",
         "the density is the phase's own mass density, entering the linear correction over the critical density 31.26 kg/m3.\n",
         "the result is floored at 1e-10 W/(m*K), the class's own floor.\n"
@@ -8410,6 +8967,582 @@
         "parachor": 77.3,
         "rho_l": 422.0,
         "rho_v": 1.82
+      }
+    },
+    {
+      "assumptions": [
+        "**the correlation is deliberately conservative and is a screening factor**, not a property model; it approaches one above cryogenic temperatures.\n",
+        "**the para fraction is the composition the conductivity is corrected for**, supplied by the caller or taken as the equilibrium fraction at T.\n",
+        "**the band `[0.90, 1.04]` is carried but unreachable on the declared domain**: `p` in `[0, 1]` and `cw` in `[0, 1]` keep the factor between 0.92 and 1.027, so neither clamp fires.\n"
+      ],
+      "available": true,
+      "equation": "cw = 1/(1 + exp((T - 120)/20)); enrichment = (p - 0.25)/0.75; factor = max(0.90, min(1.04, 1 - 0.08*cw*enrichment)), with p the supplied para fraction or the equilibrium one when absent",
+      "id": "eos.parahydrogen_conductivity_factor",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Para fraction in `[0, 1]`; absent uses the equilibrium fraction at `T`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "para_fraction",
+          "range": [],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Para/ortho thermal-conductivity correction factor",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Multiplier for normal-hydrogen thermal conductivity; 0.9207233821576409 at 20 K and 0.9761154992831733 at 77 K with a 0.5 para fraction.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "factor",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "b8985dd5e4058a3971973d1f721ee21dcf29ef4f0f6161022afe95b28cdd6f7e",
+        "rust_sha256": "8560a8679b7fcb589b9c604ff5d147a71cb0f97b146671285262e4fabac40e41",
+        "spec_sha256": "13ee6982ee1bdf98b6a74c21f3857f386be6aa13dfbc212d4ded27946957622e",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "A bounded multiplier for normal-hydrogen thermal conductivity at a stated temperature and para fraction, by the class's conservative screening correlation.",
+      "worked_example": {
+        "T": 20.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the conversion is at fixed temperature** and the released heat is the rotational-energy difference; no sensible heat or latent heat is included.\n",
+        "**both fractions are the caller's**, so this carries a conversion between any two compositions, not only normal to equilibrium.\n",
+        "**a positive answer means the final state has lower rotational energy**, the class's sign convention.\n"
+      ],
+      "available": true,
+      "equation": "E(p,T) = p*E_para(T) + (1-p)*E_ortho(T), with E_family = sum(w_j*R*85.3*j*(j+1))/q_family; heat = (E(initial,T) - E(final,T))/2.01588e-3",
+      "id": "eos.parahydrogen_conversion_heat",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Initial para fraction in `[0, 1]`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "initial_para_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A para fraction outside `[0, 1]` is not a composition; the class refuses a non-finite fraction or one outside the range.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Final para fraction in `[0, 1]`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "final_para_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A para fraction outside `[0, 1]` is not a composition; the class refuses a non-finite fraction or one outside the range.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Para-hydrogen conversion heat between two compositions",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Heat released per kilogram of hydrogen; positive when the final state has lower rotational energy.\n",
+          "dimension": "specific_energy",
+          "kind": "quantity",
+          "name": "heat",
+          "optional": false,
+          "unit": "J/kg",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "2cf8b6459fc562ee4b511b76f01f0a738501aecf8567323f6108f1721e875852",
+        "rust_sha256": "f4a5c1fa0c92ed92fed61a0db4063cc5479b5e522e39a9703b711f63b8018bb8",
+        "spec_sha256": "b1d68efd1c194b1d536e169abfd6748bb572569f607a7e071c7df208178695b4",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The heat released when hydrogen converts between two para fractions at a stated temperature, from the rigid-rotor rotational energy of each spin-isomer family.",
+      "worked_example": {
+        "T": 77.0,
+        "final_para_fraction": 1.0,
+        "initial_para_fraction": 0.0
+      }
+    },
+    {
+      "assumptions": [
+        "**both heat capacities use the class's own finite difference**, the same 0.01 K floor and central/forward branch, so the difference is the composition effect alone.\n",
+        "**the rigid rotor is the only contribution**; translation and vibration are not included.\n"
+      ],
+      "available": true,
+      "equation": "cp_correction = cp_equilibrium(T) - cp_frozen(T), each a central finite difference of the rigid-rotor rotational energy with delta = max(0.01, 1e-4*T)",
+      "id": "eos.parahydrogen_cp_correction",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Para/ortho rotational heat-capacity correction",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Equilibrium minus frozen-normal rotational heat capacity; 1.0824588512004993 J/(kg*K) at 300 K and 7482.612459948552 J/(kg*K) at 40 K.\n",
+          "dimension": "specific_heat_capacity",
+          "kind": "quantity",
+          "name": "heat_capacity",
+          "optional": false,
+          "unit": "J/(kg*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "f23be96dee2740b427edac411ed9f2faa78d849f937cb5cf4b032e6ec5ad7c25",
+        "rust_sha256": "11cfe18f986af6d77c08daeabc174d55bd64f92c21f8a1a98b1b8802e57ee06c",
+        "spec_sha256": "23d07834d02f496589f193e0bc0529ac0ffa6173b985215e37d1ef8c51ae1255",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The extra rotational heat capacity of spin-equilibrated hydrogen over frozen normal hydrogen at a stated temperature.",
+      "worked_example": {
+        "T": 300.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the time is a first-order screening constant**, not a bed design: the class does not model catalyst loading, flow or kinetics beyond this correlation.\n",
+        "**the catalyst families and their two constants are the class's table**, not a fit made here.\n",
+        "**a catalyst is named; there is no no-catalyst row**, because the class's `NONE` family answers an infinite time and this tree does not publish non-finite numbers.\n"
+      ],
+      "available": true,
+      "equation": "time = clamp(t_ref * exp(kappa*(1/T - 1/77)), 1, 1e12) seconds, where each catalyst carries (t_ref, kappa)",
+      "id": "eos.parahydrogen_equilibration_time",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The catalyst family: activated charcoal, hydrous ferric oxide or a paramagnetic oxide. The class's no-catalyst family is not supported, because its answer is infinite.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "catalyst",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "activated_charcoal",
+            "hydrous_ferric_oxide",
+            "paramagnetic_oxide"
+          ]
+        }
+      ],
+      "name": "Para/ortho equilibration time",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "First-order conversion time constant, clamped to `[1, 1e12]` s.\n",
+          "dimension": "time",
+          "kind": "quantity",
+          "name": "time",
+          "optional": false,
+          "unit": "s",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "98366cdd8469013c053fc3cda6f1c2cb9a304a3385b65717ed54300fa66146ef",
+        "rust_sha256": "ead8d79ff5738ff19eae284ba00125182a7a000f8f8368e9612235fd67f886a3",
+        "spec_sha256": "cf86f8c5308a3b75ec11f429eed72deee6dec09b32d15acd99bc767ebfa19bbe",
+        "tests_active": 3,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "A first-order time constant for para/ortho conversion on one of three catalyst families at a stated temperature, by the class's screening correlation.",
+      "worked_example": {
+        "T": 20.0,
+        "catalyst": "hydrous_ferric_oxide"
+      }
+    },
+    {
+      "assumptions": [
+        "**the rigid rotor is the model**: rotational levels only, with the 85.3 K rotational temperature of molecular hydrogen and no vibrational or translational contribution.\n",
+        "**the nuclear spin weights are three to one**, ortho over para, as the class states; a different weighting is a different gas.\n",
+        "**the sum stops at J = 80**, the class's cap; the omitted terms are below `1e-15` of the sum at every temperature the class admits.\n"
+      ],
+      "available": true,
+      "equation": "q_para = sum over even j <= 80 of (2*j+1)*exp(-85.3*j*(j+1)/T); q_ortho = the same sum over odd j; para_fraction = q_para/(q_para + 3*q_ortho)",
+      "id": "eos.parahydrogen_equilibrium_fraction",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Equilibrium para-hydrogen fraction",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Equilibrium para-hydrogen fraction in `[0, 1]`; 0.5061981741040963 at 77 K and 0.2506512775226229 at 300 K.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "para_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "c13be4a4cfd6279a1a2383ba64297b127133c83ff2a17aa92138246b805f3994",
+        "rust_sha256": "1f2943d193eb8aaeca992166f99c5331b364bcd17151ef5e98ac6b89cad49f25",
+        "spec_sha256": "9a0dd4932f29ba64467dd4ad7704f5902f757863427a436d706a3dbfcaca68e3",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The equilibrium para-hydrogen fraction of molecular hydrogen at a stated temperature, from the rigid-rotor partition functions of the para and ortho spin isomers.",
+      "worked_example": {
+        "T": 77.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the composition stays at equilibrium at every temperature**, so the derivative includes the changing para fraction.\n",
+        "**the rigid-rotor energy is the only contribution**; translation and vibration are not included, and this is not the total Cp of hydrogen.\n"
+      ],
+      "available": true,
+      "equation": "E_eq(T) = p_eq(T)*E_para(T) + (1-p_eq(T))*E_ortho(T); delta = max(0.01, 1e-4*T); cp = [E_eq(T+delta) - E_eq(T-delta)]/(2*delta)/2.01588e-3 for T > delta, else [E_eq(T+delta) - E_eq(T)]/delta/2.01588e-3",
+      "id": "eos.parahydrogen_equilibrium_rotational_cp",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Equilibrium rotational heat capacity of hydrogen",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Rotational heat capacity at spin equilibrium; 5468.698192759653 J/(kg*K) at 77 K and 3956.0867634007495 J/(kg*K) at 300 K.\n",
+          "dimension": "specific_heat_capacity",
+          "kind": "quantity",
+          "name": "heat_capacity",
+          "optional": false,
+          "unit": "J/(kg*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "23c1f5ae10c20266bdc0a684f6a33f4f64cc11901e720656c798c4197061ea06",
+        "rust_sha256": "21e6a7a5bb6ef5f922bbe08c1602094a6691cb69532110c4ae74119fa1802a47",
+        "spec_sha256": "893e2cace7d98d27e01042a924a18097a457df2e72f187c54cf9cedfeab7da4f",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The rotational heat capacity of spin-equilibrated hydrogen at a stated temperature, by a finite difference of the rigid-rotor rotational energy.",
+      "worked_example": {
+        "T": 77.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the composition is frozen at 0.25 para**, the room-temperature normal composition; the para fraction does not follow the temperature.\n",
+        "**the rigid-rotor energy is the only contribution**; translation and vibration are not included, and this is not the total Cp of hydrogen.\n"
+      ],
+      "available": true,
+      "equation": "E_frozen(T) = 0.25*E_para(T) + 0.75*E_ortho(T); delta = max(0.01, 1e-4*T); cp = [E_frozen(T+delta) - E_frozen(T-delta)]/(2*delta)/2.01588e-3 for T > delta, else [E_frozen(T+delta) - E_frozen(T)]/delta/2.01588e-3",
+      "id": "eos.parahydrogen_frozen_rotational_cp",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Frozen normal-hydrogen rotational heat capacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Rotational heat capacity at the frozen normal composition; 305.58261898906653 J/(kg*K) at 77 K and 3955.004304549549 J/(kg*K) at 300 K.\n",
+          "dimension": "specific_heat_capacity",
+          "kind": "quantity",
+          "name": "heat_capacity",
+          "optional": false,
+          "unit": "J/(kg*K)",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "63db787d7efbcd3d51498437cddb73ba270c7f514537c684bc23915f794f9a77",
+        "rust_sha256": "d3959edc3a50e37dc1643f31c2d9a843e899ebc70f7a6c5916a8c4c2e29aa68e",
+        "spec_sha256": "2dc64bc4183af38c09d6129dcabdf2779efa4fe366517021c8b4177fb6deae32",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The rotational heat capacity of normal hydrogen with its spin composition frozen at 0.25 para, by a finite difference of the rigid-rotor rotational energy.",
+      "worked_example": {
+        "T": 77.0
+      }
+    },
+    {
+      "assumptions": [
+        "**normal hydrogen is 0.25 para**, the room-temperature composition the class declares.\n",
+        "**the conversion is at fixed temperature** and the released heat is the rotational-energy difference; no sensible heat or latent heat is included.\n",
+        "**the equilibrium composition is the class's rigid-rotor answer**, not a measured ortho-para mixture.\n"
+      ],
+      "available": true,
+      "equation": "E(p,T) = p*E_para(T) + (1-p)*E_ortho(T), with E_family = sum(w_j*R*85.3*j*(j+1))/q_family; heat = (E(0.25,T) - E(p_eq(T),T))/2.01588e-3",
+      "id": "eos.parahydrogen_normal_conversion_heat",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Hydrogen temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "A temperature at or below zero is not a state; the class refuses it as not finite and greater than zero.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Normal-to-equilibrium para-hydrogen conversion heat",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Heat released per kilogram of hydrogen; positive when the conversion releases heat. 526479.3778365335 J/kg at 20 K and 22.799063746206773 J/kg at 300 K.\n",
+          "dimension": "specific_energy",
+          "kind": "quantity",
+          "name": "heat",
+          "optional": false,
+          "unit": "J/kg",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "5d3189307a0dd598b8dc561423b87a21a43bac15c8768ffda274625b9481150e",
+        "rust_sha256": "7639b1c51a0a23cbd2e9335f303c1853b7931c392b48fb9087a07c3e8ccefaeb",
+        "spec_sha256": "0a2df131f56c32a32b2c54c4eaf7de09daec7b75f9e3d0f9960ce212754cb0e8",
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The heat released when normal hydrogen, at its 0.25 para fraction, converts to the equilibrium para fraction at a stated temperature.",
+      "worked_example": {
+        "T": 20.0
       }
     },
     {

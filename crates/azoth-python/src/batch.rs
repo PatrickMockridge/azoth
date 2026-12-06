@@ -25,10 +25,11 @@
 
 use azoth_core::Warning;
 use azoth_core::units::{
-    cubic_meters_per_mole, cubic_meters_per_second, joules_per_mole_kelvin, kelvin_intervals,
-    kelvins, kilograms_per_cubic_meter, kilograms_per_mole, kilograms_per_second,
-    kilograms_per_square_meter_second, meters, meters_per_second, moles_per_cubic_meter,
-    newtons_per_meter, pascal_seconds, pascals, seconds, square_meters, watts_per_meter_kelvin,
+    bars, cubic_meters, cubic_meters_per_mole, cubic_meters_per_second, joules_per_mole,
+    joules_per_mole_kelvin, kelvin_intervals, kelvins, kilograms_per_cubic_meter,
+    kilograms_per_mole, kilograms_per_second, kilograms_per_square_meter_second, meters,
+    meters_per_second, moles_per_cubic_meter, newtons_per_meter, pascal_seconds, pascals, seconds,
+    square_meters, watts_per_meter_kelvin,
 };
 use azoth_eos as eos;
 use azoth_hydraulics as hyd;
@@ -2564,6 +2565,237 @@ pub fn batch_run(py: Python<'_>, calc_id: &str, inputs: Inputs) -> PyResult<PyBa
                 heat_capacity.push(r.heat_capacity.value);
             }
             push_values(&mut columns, "heat_capacity", "J/(mol*K)", heat_capacity);
+        }
+
+        "eos.hydride_gravimetric_capacity" => {
+            let (host_molar_mass, hydrogen_atoms_per_formula) = (
+                take(&inputs, "host_molar_mass")?,
+                take(&inputs, "hydrogen_atoms_per_formula")?,
+            );
+            let mut hydrogen_mass_fraction = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::hydride_gravimetric_capacity(
+                        kilograms_per_mole(host_molar_mass[i]),
+                        hydrogen_atoms_per_formula[i],
+                    ),
+                    &mut warnings,
+                )?;
+                hydrogen_mass_fraction.push(r.hydrogen_mass_fraction);
+            }
+            push_values(
+                &mut columns,
+                "hydrogen_mass_fraction",
+                "dimensionless",
+                hydrogen_mass_fraction,
+            );
+        }
+
+        "eos.hydride_volumetric_capacity" => {
+            let (atoms, units, cell_volume) = (
+                take(&inputs, "hydrogen_atoms_per_formula")?,
+                take(&inputs, "formula_units_per_cell")?,
+                take(&inputs, "cell_volume")?,
+            );
+            let mut hydrogen_density = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::hydride_volumetric_capacity(
+                        atoms[i],
+                        units[i],
+                        cubic_meters(cell_volume[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                hydrogen_density.push(r.hydrogen_density.value);
+            }
+            push_values(
+                &mut columns,
+                "hydrogen_density",
+                "kg/m**3",
+                hydrogen_density,
+            );
+        }
+
+        "eos.hydride_desorption_gibbs_energy" => {
+            let (t, fugacity, enthalpy, entropy) = (
+                take(&inputs, "T")?,
+                take(&inputs, "hydrogen_fugacity")?,
+                take(&inputs, "desorption_enthalpy")?,
+                take(&inputs, "desorption_entropy")?,
+            );
+            let mut gibbs_energy = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::hydride_desorption_gibbs_energy(
+                        kelvins(t[i]),
+                        bars(fugacity[i]),
+                        joules_per_mole(enthalpy[i]),
+                        joules_per_mole_kelvin(entropy[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                gibbs_energy.push(r.gibbs_energy.value);
+            }
+            push_values(&mut columns, "gibbs_energy", "J/mol", gibbs_energy);
+        }
+
+        "eos.hydride_equilibrium_fugacity" => {
+            let (t, enthalpy, entropy) = (
+                take(&inputs, "T")?,
+                take(&inputs, "desorption_enthalpy")?,
+                take(&inputs, "desorption_entropy")?,
+            );
+            let mut fugacity = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::hydride_equilibrium_fugacity(
+                        kelvins(t[i]),
+                        joules_per_mole(enthalpy[i]),
+                        joules_per_mole_kelvin(entropy[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                fugacity.push(r.fugacity.value);
+            }
+            push_values(&mut columns, "fugacity", "bar", fugacity);
+        }
+
+        "eos.hydride_equilibrium_temperature" => {
+            let (fugacity, enthalpy, entropy) = (
+                take(&inputs, "hydrogen_fugacity")?,
+                take(&inputs, "desorption_enthalpy")?,
+                take(&inputs, "desorption_entropy")?,
+            );
+            let mut temperature = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::hydride_equilibrium_temperature(
+                        bars(fugacity[i]),
+                        joules_per_mole(enthalpy[i]),
+                        joules_per_mole_kelvin(entropy[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                temperature.push(r.t.value);
+            }
+            push_values(&mut columns, "t", "K", temperature);
+        }
+
+        "eos.parahydrogen_equilibrium_fraction" => {
+            let t = take(&inputs, "T")?;
+            let mut para_fraction = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::parahydrogen_equilibrium_fraction(kelvins(value)),
+                    &mut warnings,
+                )?;
+                para_fraction.push(r.para_fraction);
+            }
+            push_values(
+                &mut columns,
+                "para_fraction",
+                "dimensionless",
+                para_fraction,
+            );
+        }
+
+        "eos.parahydrogen_normal_conversion_heat" => {
+            let t = take(&inputs, "T")?;
+            let mut heat = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::parahydrogen_normal_conversion_heat(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat.push(r.heat.value);
+            }
+            push_values(&mut columns, "heat", "J/kg", heat);
+        }
+
+        "eos.parahydrogen_conversion_heat" => {
+            let (initial, final_fraction, t) = (
+                take(&inputs, "initial_para_fraction")?,
+                take(&inputs, "final_para_fraction")?,
+                take(&inputs, "T")?,
+            );
+            let mut heat = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::parahydrogen_conversion_heat(initial[i], final_fraction[i], kelvins(t[i])),
+                    &mut warnings,
+                )?;
+                heat.push(r.heat.value);
+            }
+            push_values(&mut columns, "heat", "J/kg", heat);
+        }
+
+        "eos.parahydrogen_equilibrium_rotational_cp" => {
+            let t = take(&inputs, "T")?;
+            let mut heat_capacity = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::parahydrogen_equilibrium_rotational_cp(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat_capacity.push(r.heat_capacity.value);
+            }
+            push_values(&mut columns, "heat_capacity", "J/(kg*K)", heat_capacity);
+        }
+
+        "eos.parahydrogen_frozen_rotational_cp" => {
+            let t = take(&inputs, "T")?;
+            let mut heat_capacity = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::parahydrogen_frozen_rotational_cp(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat_capacity.push(r.heat_capacity.value);
+            }
+            push_values(&mut columns, "heat_capacity", "J/(kg*K)", heat_capacity);
+        }
+
+        "eos.parahydrogen_cp_correction" => {
+            let t = take(&inputs, "T")?;
+            let mut heat_capacity = Vec::with_capacity(n);
+            for &value in t.iter().take(n) {
+                let r = element(
+                    py,
+                    eos::parahydrogen_cp_correction(kelvins(value)),
+                    &mut warnings,
+                )?;
+                heat_capacity.push(r.heat_capacity.value);
+            }
+            push_values(&mut columns, "heat_capacity", "J/(kg*K)", heat_capacity);
+        }
+
+        "eos.parahydrogen_conductivity_factor" => {
+            let t = take(&inputs, "T")?;
+            let para_fraction = take_optional(&inputs, "para_fraction");
+            let mut factor = Vec::with_capacity(n);
+            for i in 0..n {
+                let r = element(
+                    py,
+                    eos::parahydrogen_conductivity_factor(
+                        kelvins(t[i]),
+                        para_fraction.as_ref().map(|values| values[i]),
+                    ),
+                    &mut warnings,
+                )?;
+                factor.push(r.factor);
+            }
+            push_values(&mut columns, "factor", "dimensionless", factor);
         }
 
         other => {

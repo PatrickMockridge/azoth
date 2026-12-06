@@ -178,8 +178,15 @@ pub mod hydrate_fraction;
 pub mod hydrate_inhibitor_concentration;
 pub mod hydrate_inhibitor_wt;
 pub mod hydrate_risk_map;
+pub mod hydride_desorption_gibbs_energy;
+pub mod hydride_equilibrium_fugacity;
+pub mod hydride_equilibrium_temperature;
+pub mod hydride_gravimetric_capacity;
+mod hydride_screening;
+pub mod hydride_volumetric_capacity;
 pub mod hydrogen_conductivity;
 pub mod hydrogen_phase;
+mod hydrogen_rotational;
 pub mod iapws_henry_law;
 pub mod iapws_if97;
 pub mod iapws_saturation_pressure;
@@ -222,6 +229,14 @@ pub mod nitric_sulfuric_acid_vapor_pressure;
 pub mod nrtl_activity_coefficients;
 pub mod parachor_mixture_surface_tension;
 pub mod parachor_surface_tension;
+pub mod parahydrogen_conductivity_factor;
+pub mod parahydrogen_conversion_heat;
+pub mod parahydrogen_cp_correction;
+pub mod parahydrogen_equilibration_time;
+pub mod parahydrogen_equilibrium_fraction;
+pub mod parahydrogen_equilibrium_rotational_cp;
+pub mod parahydrogen_frozen_rotational_cp;
+pub mod parahydrogen_normal_conversion_heat;
 pub mod parahydrogen_solid;
 pub mod parahydrogen_solid_phase;
 pub mod pcsaft;
@@ -517,6 +532,11 @@ pub use hydrate_formation_temperature::hydrate_formation_temperature;
 pub use hydrate_fraction::hydrate_fraction;
 pub use hydrate_inhibitor_concentration::hydrate_inhibitor_concentration;
 pub use hydrate_inhibitor_wt::hydrate_inhibitor_wt;
+pub use hydride_desorption_gibbs_energy::hydride_desorption_gibbs_energy;
+pub use hydride_equilibrium_fugacity::hydride_equilibrium_fugacity;
+pub use hydride_equilibrium_temperature::hydride_equilibrium_temperature;
+pub use hydride_gravimetric_capacity::hydride_gravimetric_capacity;
+pub use hydride_volumetric_capacity::hydride_volumetric_capacity;
 pub use hydrogen_conductivity::hydrogen_conductivity;
 pub use hydrogen_phase::hydrogen_phase;
 pub use iapws_henry_law::{Gas, gas_by_name, gas_from_name, iapws_henry_law};
@@ -555,6 +575,14 @@ pub use nitric_sulfuric_acid_vapor_pressure::nitric_sulfuric_acid_vapor_pressure
 pub use nrtl_activity_coefficients::nrtl_activity_coefficients;
 pub use parachor_mixture_surface_tension::parachor_mixture_surface_tension;
 pub use parachor_surface_tension::parachor_surface_tension;
+pub use parahydrogen_conductivity_factor::parahydrogen_conductivity_factor;
+pub use parahydrogen_conversion_heat::parahydrogen_conversion_heat;
+pub use parahydrogen_cp_correction::parahydrogen_cp_correction;
+pub use parahydrogen_equilibration_time::parahydrogen_equilibration_time;
+pub use parahydrogen_equilibrium_fraction::parahydrogen_equilibrium_fraction;
+pub use parahydrogen_equilibrium_rotational_cp::parahydrogen_equilibrium_rotational_cp;
+pub use parahydrogen_frozen_rotational_cp::parahydrogen_frozen_rotational_cp;
+pub use parahydrogen_normal_conversion_heat::parahydrogen_normal_conversion_heat;
 pub use parahydrogen_solid_phase::parahydrogen_solid_phase;
 pub use pcsaft_rahmat_phase::pcsaft_rahmat_phase;
 pub use pfct_mod86_viscosity::pfct_mod86_viscosity;
@@ -630,7 +658,9 @@ pub use results::{
     HumidAirEnthalpyResult, HumidAirHumidityRatioResult, HumidAirRelativeHumidityResult,
     HumidAirSaturatedHeatCapacityResult, HumidAirSaturationPressureResult, HybridEosGeFlashResult,
     HydrateFormationTemperatureResult, HydrateFractionResult, HydrateRiskLevel,
-    HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrogenConductivityResult,
+    HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrideDesorptionGibbsEnergyResult,
+    HydrideEquilibriumFugacityResult, HydrideEquilibriumTemperatureResult,
+    HydrideGravimetricCapacityResult, HydrideVolumetricCapacityResult, HydrogenConductivityResult,
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
     InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult, KtaModViscosityResult, KtaViscosityResult, LbcViscosityResult,
@@ -642,6 +672,10 @@ pub use results::{
     NaphthenateFitParameterRow, NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult,
     NaphthenateRisk, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
+    ParahydrogenConductivityFactorResult, ParahydrogenConversionHeatResult,
+    ParahydrogenCpCorrectionResult, ParahydrogenEquilibrationTimeResult,
+    ParahydrogenEquilibriumFractionResult, ParahydrogenEquilibriumRotationalCpResult,
+    ParahydrogenFrozenRotationalCpResult, ParahydrogenNormalConversionHeatResult,
     ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
     PhaseTransportResult, PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset,
     PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult,

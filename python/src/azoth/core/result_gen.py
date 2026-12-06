@@ -3595,6 +3595,71 @@ class HydrateRiskMapResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class HydrideDesorptionGibbsEnergyResult(_HasWarnings):
+    """Result of ``eos.hydride_desorption_gibbs_energy``."""
+
+    CALC_ID: ClassVar[str] = "eos.hydride_desorption_gibbs_energy"
+
+    #: Desorption Gibbs energy per mole of H2; negative favours desorption. Zero at the equilibrium state.
+    gibbs_energy: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HydrideEquilibriumFugacityResult(_HasWarnings):
+    """Result of ``eos.hydride_equilibrium_fugacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.hydride_equilibrium_fugacity"
+
+    #: Hydrogen fugacity at which the reaction is at equilibrium; positive and finite.
+    fugacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HydrideEquilibriumTemperatureResult(_HasWarnings):
+    """Result of ``eos.hydride_equilibrium_temperature``."""
+
+    CALC_ID: ClassVar[str] = "eos.hydride_equilibrium_temperature"
+
+    #: Equilibrium temperature at the stated fugacity; positive.
+    t: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HydrideGravimetricCapacityResult(_HasWarnings):
+    """Result of ``eos.hydride_gravimetric_capacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.hydride_gravimetric_capacity"
+
+    #: Hydrogen mass over fully hydrogenated solid mass; 0.14555917014781103 for the class test's row, which is its 14.56 percent.
+    hydrogen_mass_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class HydrideVolumetricCapacityResult(_HasWarnings):
+    """Result of ``eos.hydride_volumetric_capacity``."""
+
+    CALC_ID: ClassVar[str] = "eos.hydride_volumetric_capacity"
+
+    #: Hydrogen mass per unit cell volume; 170.4981746044693 for the class test's row, which is its 170.6 g/L.
+    hydrogen_density: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class HydrogenConductivityResult(_HasWarnings):
     """Result of ``eos.hydrogen_conductivity``."""
 
@@ -4292,6 +4357,110 @@ class ParachorSurfaceTensionResult(_HasWarnings):
 
     #: The surface tension.
     sigma: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenConductivityFactorResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_conductivity_factor``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_conductivity_factor"
+
+    #: Multiplier for normal-hydrogen thermal conductivity; 0.9207233821576409 at 20 K and 0.9761154992831733 at 77 K with a 0.5 para fraction.
+    factor: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenConversionHeatResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_conversion_heat``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_conversion_heat"
+
+    #: Heat released per kilogram of hydrogen; positive when the final state has lower rotational energy.
+    heat: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenCpCorrectionResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_cp_correction``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_cp_correction"
+
+    #: Equilibrium minus frozen-normal rotational heat capacity; 1.0824588512004993 J/(kg*K) at 300 K and 7482.612459948552 J/(kg*K) at 40 K.
+    heat_capacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenEquilibrationTimeResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_equilibration_time``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_equilibration_time"
+
+    #: First-order conversion time constant, clamped to `[1, 1e12]` s.
+    time: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenEquilibriumFractionResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_equilibrium_fraction``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_equilibrium_fraction"
+
+    #: Equilibrium para-hydrogen fraction in `[0, 1]`; 0.5061981741040963 at 77 K and 0.2506512775226229 at 300 K.
+    para_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenEquilibriumRotationalCpResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_equilibrium_rotational_cp``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_equilibrium_rotational_cp"
+
+    #: Rotational heat capacity at spin equilibrium; 5468.698192759653 J/(kg*K) at 77 K and 3956.0867634007495 J/(kg*K) at 300 K.
+    heat_capacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenFrozenRotationalCpResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_frozen_rotational_cp``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_frozen_rotational_cp"
+
+    #: Rotational heat capacity at the frozen normal composition; 305.58261898906653 J/(kg*K) at 77 K and 3955.004304549549 J/(kg*K) at 300 K.
+    heat_capacity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ParahydrogenNormalConversionHeatResult(_HasWarnings):
+    """Result of ``eos.parahydrogen_normal_conversion_heat``."""
+
+    CALC_ID: ClassVar[str] = "eos.parahydrogen_normal_conversion_heat"
+
+    #: Heat released per kilogram of hydrogen; positive when the conversion releases heat. 526479.3778365335 J/kg at 20 K and 22.799063746206773 J/kg at 300 K.
+    heat: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

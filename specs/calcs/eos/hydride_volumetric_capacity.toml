@@ -1,0 +1,116 @@
+id = "eos.hydride_volumetric_capacity"
+name = "Hydride volumetric hydrogen capacity"
+summary = "The ideal crystallographic hydrogen mass density of a solid hydride, from the formula unit's hydrogen count, the cell's formula-unit count and its volume."
+equation = "hydrogen_density = n_H * Z * M_H / N_A / (cell_volume / 1e-30), with M_H = 1.00794e-3 kg/mol and N_A = 6.02214076e23"
+latex = '''\rho_{\mathrm{H}} = \frac{n_{\mathrm{H}} Z M_{\mathrm{H}}}{N_{\mathrm{A}} V_{\mathrm{cell}}}'''
+assumptions = [
+    "**the cell is the caller's**: `formula_units_per_cell` and `cell_volume` are the crystallographic cell's, and the density excludes porosity and vessel mass.\n",
+    "**the cell volume is SI cubic metres**: the class takes cubic angstroms, and 1 A**3 = 1e-30 m**3; a cell volume supplied in the source's unit must be converted first.\n",
+]
+notes = [
+    "**the source answers g/L and this publishes kg/m**3**: 1 g/L = 1 kg/m**3 exactly, so the number is unchanged; only its declared unit moves.\n",
+    "**the two count inputs are `int` in the class**: here they are dimensionless quantities, and a non-integral value is refused rather than truncated.\n",
+    "`M_H` is the class's `HYDROGEN_ATOM_MOLAR_MASS_G_PER_MOL = 1.00794` g/mol, converted to kg/mol; the cubic-angstrom conversion is the class's `cellVolumeAngstrom3 * 1.0e-27` litres factor restated in SI.\n",
+]
+references = [
+    "Geldasa, F. G.; Dejene, B. K. (2026). \"Hydrogen storage properties of lithium borohydride.\" Journal of Molecular Modeling. DOI 10.1007/s00894-026-06861-x. The class's own published-capacity check, its 29.45 A**3 cell.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/HydrideStorageScreening.volumetricHydrogenDensityGPerL` is the port source.",
+]
+[source]
+standard = "`HydrideStorageScreening.volumetricHydrogenDensityGPerL`: formula-unit stoichiometry and the crystallographic cell volume"
+edition = "The ideal volumetric capacity of a fully hydrogenated solid hydride."
+
+[source.neqsim]
+class = "HydrideStorageScreening"
+members = ["HydrideStorageScreening.volumetricHydrogenDensityGPerL"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.hydrogen_atoms_per_formula]
+unit = "dimensionless"
+description = "Hydrogen atoms in one formula unit, a positive integer; 3 for the class test's Li+B row.\n"
+[inputs.formula_units_per_cell]
+unit = "dimensionless"
+description = "Formula units in the crystallographic cell, a positive integer; 1 for the class test's row.\n"
+[inputs.cell_volume]
+unit = "m**3"
+description = "Cell volume; 29.45 A**3 = 2.945e-29 m**3 for the class test's row.\n"
+[outputs.hydrogen_density]
+unit = "kg/m**3"
+description = "Hydrogen mass per unit cell volume; 170.4981746044693 for the class test's row, which is its 170.6 g/L.\n"
+[[valid_range]]
+quantity = "hydrogen_atoms_per_formula"
+min = 1
+severity = "error"
+rationale = "A formula unit carries at least one hydrogen atom; the class's `int` guard refuses zero and negative counts.\n"
+[[valid_range]]
+quantity = "formula_units_per_cell"
+min = 1
+severity = "error"
+rationale = "A cell carries at least one formula unit; the class's `int` guard refuses zero and negative counts.\n"
+[[valid_range]]
+quantity = "cell_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A cell volume at or below zero is not a cell; the class refuses it as not finite and positive.\n"
+[worked_example]
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, volumetric.atoms_3_units_1_V_29.450000000000000"
+derivation = "The class test's Li+B row: 3 hydrogen atoms, one formula unit per cell, and a 29.45 A**3 cell.\n\n  cell_volume = 29.45 * 1e-30 = 2.945e-29 m**3\n  hydrogen_mass_per_cell = 3 * 1 * 1.00794e-3 / 6.02214076e23 = 5.021...e-27 kg\n  density = 5.021...e-27 / 2.945e-29 = 170.4981746044693 kg/m**3\n\nThe capture prints the class's own g/L, 170.49817460446930, which is the same number.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+hydrogen_atoms_per_formula = 3.0
+formula_units_per_cell = 1.0
+cell_volume = 2.945e-29
+[worked_example.expected]
+hydrogen_density = 170.4981746044693
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HydrideStorageScreening.volumetricHydrogenDensityGPerL"
+
+[[provenance.constants]]
+name = "HYDROGEN_ATOM_MOLAR_MASS"
+value = 0.00100794
+source = "NeqSim HydrideStorageScreening.HYDROGEN_ATOM_MOLAR_MASS_G_PER_MOL, 1.00794 g/mol, converted to kg/mol"
+[[provenance.constants]]
+name = "AVOGADRO"
+value = 6.02214076e23
+source = "NeqSim HydrideStorageScreening.AVOGADRO"
+
+[implementations]
+python = "azoth.eos.hydride_volumetric_capacity"
+rust = "azoth_eos::hydride_volumetric_capacity"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "two_formula_units_per_cell"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, volumetric.atoms_3_units_2_V_29.450000000000000: 340.99634920893860 g/L."
+tolerance = 1e-12
+[tests.inputs]
+hydrogen_atoms_per_formula = 3.0
+formula_units_per_cell = 2.0
+cell_volume = 2.945e-29
+[tests.expected]
+hydrogen_density = 340.9963492089386
+[[tests]]
+id = "magnesium_hydride_cell"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, volumetric.atoms_2_units_2_V_61.400000000000000: 109.03737767864543 g/L."
+tolerance = 1e-12
+[tests.inputs]
+hydrogen_atoms_per_formula = 2.0
+formula_units_per_cell = 2.0
+cell_volume = 6.14e-29
+[tests.expected]
+hydrogen_density = 109.03737767864543
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

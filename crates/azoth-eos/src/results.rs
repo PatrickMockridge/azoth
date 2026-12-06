@@ -9423,3 +9423,237 @@ impl CalcResult for SulfurSpeciesDataResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.hydride_gravimetric_capacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HydrideGravimetricCapacityResult {
+    /// Hydrogen mass over fully hydrogenated solid mass. Dimensionless.
+    pub hydrogen_mass_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HydrideGravimetricCapacityResult {
+    const CALC_ID: &'static str = "eos.hydride_gravimetric_capacity";
+    const FIELDS: &'static [&'static str] = &["hydrogen_mass_fraction", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.hydride_volumetric_capacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HydrideVolumetricCapacityResult {
+    /// Hydrogen mass per cell volume. kg/m**3.
+    pub hydrogen_density: MassDensity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HydrideVolumetricCapacityResult {
+    const CALC_ID: &'static str = "eos.hydride_volumetric_capacity";
+    const FIELDS: &'static [&'static str] = &["hydrogen_density", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.hydride_desorption_gibbs_energy`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HydrideDesorptionGibbsEnergyResult {
+    /// The desorption Gibbs energy per mole of H2. J/mol.
+    pub gibbs_energy: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HydrideDesorptionGibbsEnergyResult {
+    const CALC_ID: &'static str = "eos.hydride_desorption_gibbs_energy";
+    const FIELDS: &'static [&'static str] = &["gibbs_energy", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.hydride_equilibrium_fugacity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HydrideEquilibriumFugacityResult {
+    /// The equilibrium hydrogen fugacity. bar.
+    pub fugacity: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HydrideEquilibriumFugacityResult {
+    const CALC_ID: &'static str = "eos.hydride_equilibrium_fugacity";
+    const FIELDS: &'static [&'static str] = &["fugacity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.hydride_equilibrium_temperature`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HydrideEquilibriumTemperatureResult {
+    /// The equilibrium temperature at the stated fugacity. K.
+    pub t: ThermodynamicTemperature,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for HydrideEquilibriumTemperatureResult {
+    const CALC_ID: &'static str = "eos.hydride_equilibrium_temperature";
+    const FIELDS: &'static [&'static str] = &["t", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_equilibrium_fraction`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenEquilibriumFractionResult {
+    /// The equilibrium para-hydrogen fraction. Dimensionless.
+    pub para_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenEquilibriumFractionResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_equilibrium_fraction";
+    const FIELDS: &'static [&'static str] = &["para_fraction", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_normal_conversion_heat`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenNormalConversionHeatResult {
+    /// The heat released per kilogram of hydrogen. J/kg.
+    pub heat: AvailableEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenNormalConversionHeatResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_normal_conversion_heat";
+    const FIELDS: &'static [&'static str] = &["heat", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_conversion_heat`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenConversionHeatResult {
+    /// The heat released per kilogram of hydrogen. J/kg.
+    pub heat: AvailableEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenConversionHeatResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_conversion_heat";
+    const FIELDS: &'static [&'static str] = &["heat", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_equilibrium_rotational_cp`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenEquilibriumRotationalCpResult {
+    /// The equilibrium rotational heat capacity. J/(kg*K).
+    pub heat_capacity: SpecificHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenEquilibriumRotationalCpResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_equilibrium_rotational_cp";
+    const FIELDS: &'static [&'static str] = &["heat_capacity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_frozen_rotational_cp`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenFrozenRotationalCpResult {
+    /// The frozen normal rotational heat capacity. J/(kg*K).
+    pub heat_capacity: SpecificHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenFrozenRotationalCpResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_frozen_rotational_cp";
+    const FIELDS: &'static [&'static str] = &["heat_capacity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_cp_correction`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenCpCorrectionResult {
+    /// The equilibrium minus frozen-normal rotational heat capacity. J/(kg*K).
+    pub heat_capacity: SpecificHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenCpCorrectionResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_cp_correction";
+    const FIELDS: &'static [&'static str] = &["heat_capacity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_conductivity_factor`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenConductivityFactorResult {
+    /// The multiplier for normal-hydrogen thermal conductivity. Dimensionless.
+    pub factor: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenConductivityFactorResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_conductivity_factor";
+    const FIELDS: &'static [&'static str] = &["factor", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.parahydrogen_equilibration_time`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParahydrogenEquilibrationTimeResult {
+    /// The first-order conversion time constant. s.
+    pub time: Time,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ParahydrogenEquilibrationTimeResult {
+    const CALC_ID: &'static str = "eos.parahydrogen_equilibration_time";
+    const FIELDS: &'static [&'static str] = &["time", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

@@ -1,0 +1,101 @@
+id = "eos.hydride_gravimetric_capacity"
+name = "Hydride gravimetric hydrogen capacity"
+summary = "The hydrogen mass fraction of a fully hydrogenated solid hydride, from the host's molar mass and the formula unit's hydrogen count."
+equation = "hydrogen_mass_fraction = n_H * M_H / (host_molar_mass + n_H * M_H), with M_H = 1.00794e-3 kg/mol"
+latex = '''w_{\mathrm{H}} = \frac{n_{\mathrm{H}} M_{\mathrm{H}}}{M_{\mathrm{host}} + n_{\mathrm{H}} M_{\mathrm{H}}}'''
+assumptions = [
+    "**the formula unit is the caller's**: `host_molar_mass` is the hydrogen-free host's molar mass per formula unit and `hydrogen_atoms_per_formula` the hydrogen atoms in it, so a different stoichiometric convention is a different answer.\n",
+    "**the solid is fully hydrogenated and loses no other species**: the class models the capacity only, not competing decomposition products or the reversible working capacity.\n",
+]
+notes = [
+    "**the source answers percent and this publishes the mass fraction**: `gravimetricCapacityPercent` multiplies by 100, so the percent is this value times 100. The tree has no percent unit; a percent is a display of the fraction.\n",
+    "**the hydrogen count is an `int` in the class**: here it is a dimensionless quantity, and a non-integral value is refused rather than truncated.\n",
+    "`M_H` is the class's `HYDROGEN_ATOM_MOLAR_MASS_G_PER_MOL = 1.00794` g/mol, converted to kg/mol at the boundary.\n",
+]
+references = [
+    "Geldasa, F. G.; Dejene, B. K. (2026). \"Hydrogen storage properties of lithium borohydride.\" Journal of Molecular Modeling. DOI 10.1007/s00894-026-06861-x. The class's own published-capacity check, its Li+B row.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/HydrideStorageScreening.gravimetricCapacityPercent` is the port source.",
+]
+[source]
+standard = "`HydrideStorageScreening.gravimetricCapacityPercent`: formula-unit stoichiometry and the hydrogen atom molar mass"
+edition = "The gravimetric capacity of a fully hydrogenated solid hydride."
+
+[source.neqsim]
+class = "HydrideStorageScreening"
+members = ["HydrideStorageScreening.gravimetricCapacityPercent"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.host_molar_mass]
+unit = "kg/mol"
+description = "Molar mass of the hydrogen-free host per formula unit; 0.01775 kg/mol (17.75 g/mol) for the class test's Li+B row.\n"
+[inputs.hydrogen_atoms_per_formula]
+unit = "dimensionless"
+description = "Hydrogen atoms in one formula unit, a positive integer; 3 for the class test's Li+B row.\n"
+[outputs.hydrogen_mass_fraction]
+unit = "dimensionless"
+description = "Hydrogen mass over fully hydrogenated solid mass; 0.14555917014781103 for the class test's row, which is its 14.56 percent.\n"
+[[valid_range]]
+quantity = "host_molar_mass"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A host molar mass at or below zero is not a substance; the class refuses it as not finite and positive.\n"
+[[valid_range]]
+quantity = "hydrogen_atoms_per_formula"
+min = 1
+severity = "error"
+rationale = "A formula unit carries at least one hydrogen atom; the class's `int` guard refuses zero and negative counts.\n"
+[worked_example]
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, gravimetric.host_17.750000000000000_atoms_3"
+derivation = "The class test's Li+B row: host molar mass 17.75 g/mol = 0.01775 kg/mol and 3 hydrogen atoms.\n\n  hydrogen_mass = 3 * 1.00794e-3 = 3.02382e-3 kg/mol\n  denominator   = 0.01775 + 3.02382e-3 = 0.02077382 kg/mol\n  fraction      = 3.02382e-3 / 0.02077382 = 0.14555917014781106\n\nThe capture prints the class's own percent, 14.555917014781103.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+host_molar_mass = 0.01775
+hydrogen_atoms_per_formula = 3.0
+[worked_example.expected]
+hydrogen_mass_fraction = 0.14555917014781106
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HydrideStorageScreening.gravimetricCapacityPercent"
+
+[[provenance.constants]]
+name = "HYDROGEN_ATOM_MOLAR_MASS"
+value = 0.00100794
+source = "NeqSim HydrideStorageScreening.HYDROGEN_ATOM_MOLAR_MASS_G_PER_MOL, 1.00794 g/mol, converted to kg/mol"
+
+[implementations]
+python = "azoth.eos.hydride_gravimetric_capacity"
+rust = "azoth_eos::hydride_gravimetric_capacity"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "magnesium_hydride"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, gravimetric.host_24.305000000000000_atoms_2: 7.6588624696438730 percent."
+tolerance = 1e-12
+[tests.inputs]
+host_molar_mass = 0.024305
+hydrogen_atoms_per_formula = 2.0
+[tests.expected]
+hydrogen_mass_fraction = 0.0765886246964387
+[[tests]]
+id = "lanthanum_nickel_hydride"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, gravimetric.host_432.24000000000000_atoms_6: 1.3798335723088153 percent."
+tolerance = 1e-12
+[tests.inputs]
+host_molar_mass = 0.43224
+hydrogen_atoms_per_formula = 6.0
+[tests.expected]
+hydrogen_mass_fraction = 0.013798335723088152
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

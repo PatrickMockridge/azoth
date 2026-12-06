@@ -183,6 +183,11 @@ from azoth.core.result import (
     HydrateInhibitorConcentrationResult,
     HydrateInhibitorWtResult,
     HydrateRiskMapResult,
+    HydrideDesorptionGibbsEnergyResult,
+    HydrideEquilibriumFugacityResult,
+    HydrideEquilibriumTemperatureResult,
+    HydrideGravimetricCapacityResult,
+    HydrideVolumetricCapacityResult,
     HydrogenConductivityResult,
     HydrogenPhaseResult,
     IapwsHenryLawResult,
@@ -220,6 +225,14 @@ from azoth.core.result import (
     NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult,
     ParachorSurfaceTensionResult,
+    ParahydrogenConductivityFactorResult,
+    ParahydrogenConversionHeatResult,
+    ParahydrogenCpCorrectionResult,
+    ParahydrogenEquilibrationTimeResult,
+    ParahydrogenEquilibriumFractionResult,
+    ParahydrogenEquilibriumRotationalCpResult,
+    ParahydrogenFrozenRotationalCpResult,
+    ParahydrogenNormalConversionHeatResult,
     ParahydrogenSolidPhaseResult,
     PcsaftRahmatPhaseResult,
     PfctMod86ViscosityResult,
@@ -495,6 +508,11 @@ __all__ = [
     "hydrate_fraction",
     "hydrate_inhibitor_concentration",
     "hydrate_inhibitor_wt",
+    "hydride_desorption_gibbs_energy",
+    "hydride_equilibrium_fugacity",
+    "hydride_equilibrium_temperature",
+    "hydride_gravimetric_capacity",
+    "hydride_volumetric_capacity",
     "hydrogen_conductivity",
     "hydrogen_phase",
     "iapws_henry_law",
@@ -521,6 +539,14 @@ __all__ = [
     "nitric_sulfuric_acid_vapor_pressure",
     "nrtl_activity_coefficients",
     "parachor_mixture_surface_tension",
+    "parahydrogen_conductivity_factor",
+    "parahydrogen_conversion_heat",
+    "parahydrogen_cp_correction",
+    "parahydrogen_equilibration_time",
+    "parahydrogen_equilibrium_fraction",
+    "parahydrogen_equilibrium_rotational_cp",
+    "parahydrogen_frozen_rotational_cp",
+    "parahydrogen_normal_conversion_heat",
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
     "pfct_mod86_viscosity",
@@ -691,12 +717,25 @@ _HUMID_AIR_RELATIVE_HUMIDITY = "eos.humid_air_relative_humidity"
 _HUMID_AIR_DEW_POINT = "eos.humid_air_dew_point"
 _HUMID_AIR_ENTHALPY = "eos.humid_air_enthalpy"
 _HUMID_AIR_SATURATED_HEAT_CAPACITY = "eos.humid_air_saturated_heat_capacity"
+_HYDRIDE_DESORPTION_GIBBS_ENERGY = "eos.hydride_desorption_gibbs_energy"
+_HYDRIDE_EQUILIBRIUM_FUGACITY = "eos.hydride_equilibrium_fugacity"
+_HYDRIDE_EQUILIBRIUM_TEMPERATURE = "eos.hydride_equilibrium_temperature"
+_HYDRIDE_GRAVIMETRIC_CAPACITY = "eos.hydride_gravimetric_capacity"
+_HYDRIDE_VOLUMETRIC_CAPACITY = "eos.hydride_volumetric_capacity"
 _HYBRID_EOS_GE_FLASH = "eos.hybrid_eos_ge_flash"
 _WATER_DEW_POINT_LINE = "eos.water_dew_point_line"
 _WATER_DEW_POINT_MULTIPHASE = "eos.water_dew_point_multiphase"
 _WATER_DEW_POINT_TEMPERATURE = "eos.water_dew_point_temperature"
 _WATER_PHASE = "eos.water_phase"
 _ARGON_SOLID_PHASE = "eos.argon_solid_phase"
+_PARAHYDROGEN_CONDUCTIVITY_FACTOR = "eos.parahydrogen_conductivity_factor"
+_PARAHYDROGEN_CONVERSION_HEAT = "eos.parahydrogen_conversion_heat"
+_PARAHYDROGEN_CP_CORRECTION = "eos.parahydrogen_cp_correction"
+_PARAHYDROGEN_EQUILIBRATION_TIME = "eos.parahydrogen_equilibration_time"
+_PARAHYDROGEN_EQUILIBRIUM_FRACTION = "eos.parahydrogen_equilibrium_fraction"
+_PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP = "eos.parahydrogen_equilibrium_rotational_cp"
+_PARAHYDROGEN_FROZEN_ROTATIONAL_CP = "eos.parahydrogen_frozen_rotational_cp"
+_PARAHYDROGEN_NORMAL_CONVERSION_HEAT = "eos.parahydrogen_normal_conversion_heat"
 _PARAHYDROGEN_SOLID_PHASE = "eos.parahydrogen_solid_phase"
 _EOS_CG_PHASE = "eos.eos_cg_phase"
 _SRK_CPA_PHASE = "eos.srk_cpa_phase"
@@ -8237,3 +8276,213 @@ def sulfur_species_data(allotrope: str) -> SulfurSpeciesDataResult:
     See :func:`azoth.eos.reference.sulfur_species_data`.
     """
     return resolve(_SULFUR_SPECIES_DATA)(allotrope=allotrope)  # type: ignore[no-any-return]
+
+
+def hydride_gravimetric_capacity(
+    host_molar_mass: Q, hydrogen_atoms_per_formula: float
+) -> HydrideGravimetricCapacityResult:
+    """The hydrogen mass fraction of a fully hydrogenated solid hydride.
+
+    Raises:
+        OutOfRangeError: on a non-positive host molar mass or hydrogen count.
+        InvalidInputError: on a non-integral hydrogen count.
+
+    See :func:`azoth.eos.reference.hydride_gravimetric_capacity`.
+    """
+    return resolve(_HYDRIDE_GRAVIMETRIC_CAPACITY)(  # type: ignore[no-any-return]
+        host_molar_mass=host_molar_mass,
+        hydrogen_atoms_per_formula=hydrogen_atoms_per_formula,
+    )
+
+
+def hydride_volumetric_capacity(
+    hydrogen_atoms_per_formula: float,
+    formula_units_per_cell: float,
+    cell_volume: Q,
+) -> HydrideVolumetricCapacityResult:
+    """The ideal volumetric hydrogen capacity of a solid hydride.
+
+    Raises:
+        OutOfRangeError: on a non-positive count or cell volume.
+        InvalidInputError: on a non-integral count.
+
+    See :func:`azoth.eos.reference.hydride_volumetric_capacity`.
+    """
+    return resolve(_HYDRIDE_VOLUMETRIC_CAPACITY)(  # type: ignore[no-any-return]
+        hydrogen_atoms_per_formula=hydrogen_atoms_per_formula,
+        formula_units_per_cell=formula_units_per_cell,
+        cell_volume=cell_volume,
+    )
+
+
+def hydride_desorption_gibbs_energy(
+    T: Q,
+    hydrogen_fugacity: Q,
+    desorption_enthalpy: Q,
+    desorption_entropy: Q,
+) -> HydrideDesorptionGibbsEnergyResult:
+    """The Gibbs energy of hydrogen desorption at a stated temperature and fugacity.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature, fugacity, enthalpy or entropy.
+
+    See :func:`azoth.eos.reference.hydride_desorption_gibbs_energy`.
+    """
+    return resolve(_HYDRIDE_DESORPTION_GIBBS_ENERGY)(  # type: ignore[no-any-return]
+        T=T,
+        hydrogen_fugacity=hydrogen_fugacity,
+        desorption_enthalpy=desorption_enthalpy,
+        desorption_entropy=desorption_entropy,
+    )
+
+
+def hydride_equilibrium_fugacity(
+    T: Q, desorption_enthalpy: Q, desorption_entropy: Q
+) -> HydrideEquilibriumFugacityResult:
+    """The hydrogen fugacity at which the desorption reaction is at equilibrium.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature, enthalpy or entropy, or where
+            the exponential leaves the finite positive range.
+
+    See :func:`azoth.eos.reference.hydride_equilibrium_fugacity`.
+    """
+    return resolve(_HYDRIDE_EQUILIBRIUM_FUGACITY)(  # type: ignore[no-any-return]
+        T=T,
+        desorption_enthalpy=desorption_enthalpy,
+        desorption_entropy=desorption_entropy,
+    )
+
+
+def hydride_equilibrium_temperature(
+    hydrogen_fugacity: Q, desorption_enthalpy: Q, desorption_entropy: Q
+) -> HydrideEquilibriumTemperatureResult:
+    """The temperature at which the desorption reaction is at equilibrium.
+
+    Raises:
+        OutOfRangeError: on a non-positive fugacity, enthalpy or entropy, or where the
+            denominator is not positive.
+
+    See :func:`azoth.eos.reference.hydride_equilibrium_temperature`.
+    """
+    return resolve(_HYDRIDE_EQUILIBRIUM_TEMPERATURE)(  # type: ignore[no-any-return]
+        hydrogen_fugacity=hydrogen_fugacity,
+        desorption_enthalpy=desorption_enthalpy,
+        desorption_entropy=desorption_entropy,
+    )
+
+
+def parahydrogen_equilibrium_fraction(T: Q) -> ParahydrogenEquilibriumFractionResult:
+    """The equilibrium para fraction of molecular hydrogen at ``T``.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature.
+
+    See :func:`azoth.eos.reference.parahydrogen_equilibrium_fraction`.
+    """
+    return resolve(_PARAHYDROGEN_EQUILIBRIUM_FRACTION)(T=T)  # type: ignore[no-any-return]
+
+
+def parahydrogen_normal_conversion_heat(
+    T: Q,
+) -> ParahydrogenNormalConversionHeatResult:
+    """The heat released when normal hydrogen converts to the equilibrium composition.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature.
+
+    See :func:`azoth.eos.reference.parahydrogen_normal_conversion_heat`.
+    """
+    return resolve(_PARAHYDROGEN_NORMAL_CONVERSION_HEAT)(  # type: ignore[no-any-return]
+        T=T
+    )
+
+
+def parahydrogen_conversion_heat(
+    initial_para_fraction: float, final_para_fraction: float, T: Q
+) -> ParahydrogenConversionHeatResult:
+    """The heat released when hydrogen converts between two para fractions at ``T``.
+
+    Raises:
+        OutOfRangeError: on a fraction outside ``[0, 1]`` or a non-positive temperature.
+
+    See :func:`azoth.eos.reference.parahydrogen_conversion_heat`.
+    """
+    return resolve(_PARAHYDROGEN_CONVERSION_HEAT)(  # type: ignore[no-any-return]
+        initial_para_fraction=initial_para_fraction,
+        final_para_fraction=final_para_fraction,
+        T=T,
+    )
+
+
+def parahydrogen_equilibrium_rotational_cp(
+    T: Q,
+) -> ParahydrogenEquilibriumRotationalCpResult:
+    """The rotational heat capacity of spin-equilibrated hydrogen at ``T``.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature.
+
+    See :func:`azoth.eos.reference.parahydrogen_equilibrium_rotational_cp`.
+    """
+    return resolve(_PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP)(  # type: ignore[no-any-return]
+        T=T
+    )
+
+
+def parahydrogen_frozen_rotational_cp(
+    T: Q,
+) -> ParahydrogenFrozenRotationalCpResult:
+    """The rotational heat capacity of normal hydrogen at the frozen 0.25 composition.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature.
+
+    See :func:`azoth.eos.reference.parahydrogen_frozen_rotational_cp`.
+    """
+    return resolve(_PARAHYDROGEN_FROZEN_ROTATIONAL_CP)(  # type: ignore[no-any-return]
+        T=T
+    )
+
+
+def parahydrogen_cp_correction(T: Q) -> ParahydrogenCpCorrectionResult:
+    """The extra rotational heat capacity from spin-isomer equilibration at ``T``.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature.
+
+    See :func:`azoth.eos.reference.parahydrogen_cp_correction`.
+    """
+    return resolve(_PARAHYDROGEN_CP_CORRECTION)(T=T)  # type: ignore[no-any-return]
+
+
+def parahydrogen_conductivity_factor(
+    T: Q, para_fraction: float | None = None
+) -> ParahydrogenConductivityFactorResult:
+    """The multiplier for normal-hydrogen thermal conductivity.
+
+    ``para_fraction`` is optional; absent uses the equilibrium fraction at ``T``.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature, or on a supplied para fraction
+            that is not finite and in ``[0, 1]``.
+
+    See :func:`azoth.eos.reference.parahydrogen_conductivity_factor`.
+    """
+    return resolve(_PARAHYDROGEN_CONDUCTIVITY_FACTOR)(  # type: ignore[no-any-return]
+        T=T, para_fraction=para_fraction
+    )
+
+
+def parahydrogen_equilibration_time(T: Q, catalyst: str) -> ParahydrogenEquilibrationTimeResult:
+    """The first-order para/ortho equilibration time on one catalyst family.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature.
+        InvalidInputError: on an unknown catalyst name, or the no-catalyst family.
+
+    See :func:`azoth.eos.reference.parahydrogen_equilibration_time`.
+    """
+    return resolve(_PARAHYDROGEN_EQUILIBRATION_TIME)(  # type: ignore[no-any-return]
+        T=T, catalyst=catalyst
+    )

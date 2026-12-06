@@ -3604,6 +3604,113 @@ pub fn hydrate_risk_map(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Hydride desorption Gibbs energy.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, hydrogen_fugacity, desorption_enthalpy, desorption_entropy))]
+#[pyo3(text_signature = "(T, hydrogen_fugacity, desorption_enthalpy, desorption_entropy)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn hydride_desorption_gibbs_energy(
+    py: Python<'_>,
+    T: f64,
+    hydrogen_fugacity: f64,
+    desorption_enthalpy: f64,
+    desorption_entropy: f64,
+) -> PyResult<crate::transport_gen::PyHydrideDesorptionGibbsEnergyResult> {
+    azoth_eos::hydride_desorption_gibbs_energy::hydride_desorption_gibbs_energy(
+        kelvins(T),
+        pascals(hydrogen_fugacity),
+        joules_per_mole(desorption_enthalpy),
+        joules_per_mole_kelvin(desorption_entropy),
+    )
+    .map(|r| crate::transport_gen::PyHydrideDesorptionGibbsEnergyResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Hydride equilibrium hydrogen fugacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, desorption_enthalpy, desorption_entropy))]
+#[pyo3(text_signature = "(T, desorption_enthalpy, desorption_entropy)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn hydride_equilibrium_fugacity(
+    py: Python<'_>,
+    T: f64,
+    desorption_enthalpy: f64,
+    desorption_entropy: f64,
+) -> PyResult<crate::transport_gen::PyHydrideEquilibriumFugacityResult> {
+    azoth_eos::hydride_equilibrium_fugacity::hydride_equilibrium_fugacity(
+        kelvins(T),
+        joules_per_mole(desorption_enthalpy),
+        joules_per_mole_kelvin(desorption_entropy),
+    )
+    .map(|r| crate::transport_gen::PyHydrideEquilibriumFugacityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Hydride equilibrium temperature.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (hydrogen_fugacity, desorption_enthalpy, desorption_entropy))]
+#[pyo3(text_signature = "(hydrogen_fugacity, desorption_enthalpy, desorption_entropy)")]
+pub fn hydride_equilibrium_temperature(
+    py: Python<'_>,
+    hydrogen_fugacity: f64,
+    desorption_enthalpy: f64,
+    desorption_entropy: f64,
+) -> PyResult<crate::transport_gen::PyHydrideEquilibriumTemperatureResult> {
+    azoth_eos::hydride_equilibrium_temperature::hydride_equilibrium_temperature(
+        pascals(hydrogen_fugacity),
+        joules_per_mole(desorption_enthalpy),
+        joules_per_mole_kelvin(desorption_entropy),
+    )
+    .map(|r| crate::transport_gen::PyHydrideEquilibriumTemperatureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Hydride gravimetric hydrogen capacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (host_molar_mass, hydrogen_atoms_per_formula))]
+#[pyo3(text_signature = "(host_molar_mass, hydrogen_atoms_per_formula)")]
+pub fn hydride_gravimetric_capacity(
+    py: Python<'_>,
+    host_molar_mass: f64,
+    hydrogen_atoms_per_formula: f64,
+) -> PyResult<crate::transport_gen::PyHydrideGravimetricCapacityResult> {
+    azoth_eos::hydride_gravimetric_capacity::hydride_gravimetric_capacity(
+        kilograms_per_mole(host_molar_mass),
+        hydrogen_atoms_per_formula,
+    )
+    .map(|r| crate::transport_gen::PyHydrideGravimetricCapacityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Hydride volumetric hydrogen capacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (hydrogen_atoms_per_formula, formula_units_per_cell, cell_volume))]
+#[pyo3(text_signature = "(hydrogen_atoms_per_formula, formula_units_per_cell, cell_volume)")]
+pub fn hydride_volumetric_capacity(
+    py: Python<'_>,
+    hydrogen_atoms_per_formula: f64,
+    formula_units_per_cell: f64,
+    cell_volume: f64,
+) -> PyResult<crate::transport_gen::PyHydrideVolumetricCapacityResult> {
+    azoth_eos::hydride_volumetric_capacity::hydride_volumetric_capacity(
+        hydrogen_atoms_per_formula,
+        formula_units_per_cell,
+        cubic_meters(cell_volume),
+    )
+    .map(|r| crate::transport_gen::PyHydrideVolumetricCapacityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Normal-hydrogen thermal conductivity from the reference polynomial.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -4516,6 +4623,150 @@ pub fn parachor_surface_tension(
     )
     .map(|r| crate::transport_gen::PyParachorSurfaceTensionResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// Para/ortho thermal-conductivity correction factor.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, para_fraction))]
+#[pyo3(text_signature = "(T, para_fraction)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_conductivity_factor(
+    py: Python<'_>,
+    T: f64,
+    para_fraction: Option<f64>,
+) -> PyResult<crate::transport_gen::PyParahydrogenConductivityFactorResult> {
+    azoth_eos::parahydrogen_conductivity_factor::parahydrogen_conductivity_factor(
+        kelvins(T),
+        para_fraction,
+    )
+    .map(|r| crate::transport_gen::PyParahydrogenConductivityFactorResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Para-hydrogen conversion heat between two compositions.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (initial_para_fraction, final_para_fraction, T))]
+#[pyo3(text_signature = "(initial_para_fraction, final_para_fraction, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_conversion_heat(
+    py: Python<'_>,
+    initial_para_fraction: f64,
+    final_para_fraction: f64,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyParahydrogenConversionHeatResult> {
+    azoth_eos::parahydrogen_conversion_heat::parahydrogen_conversion_heat(
+        initial_para_fraction,
+        final_para_fraction,
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyParahydrogenConversionHeatResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Para/ortho rotational heat-capacity correction.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_cp_correction(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyParahydrogenCpCorrectionResult> {
+    azoth_eos::parahydrogen_cp_correction::parahydrogen_cp_correction(kelvins(T))
+        .map(|r| crate::transport_gen::PyParahydrogenCpCorrectionResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Para/ortho equilibration time.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, catalyst))]
+#[pyo3(text_signature = "(T, catalyst)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_equilibration_time(
+    py: Python<'_>,
+    T: f64,
+    catalyst: &str,
+) -> PyResult<crate::transport_gen::PyParahydrogenEquilibrationTimeResult> {
+    azoth_eos::parahydrogen_equilibration_time::parahydrogen_equilibration_time(
+        kelvins(T),
+        catalyst,
+    )
+    .map(|r| crate::transport_gen::PyParahydrogenEquilibrationTimeResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Equilibrium para-hydrogen fraction.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_equilibrium_fraction(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyParahydrogenEquilibriumFractionResult> {
+    azoth_eos::parahydrogen_equilibrium_fraction::parahydrogen_equilibrium_fraction(kelvins(T))
+        .map(|r| crate::transport_gen::PyParahydrogenEquilibriumFractionResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Equilibrium rotational heat capacity of hydrogen.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_equilibrium_rotational_cp(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyParahydrogenEquilibriumRotationalCpResult> {
+    azoth_eos::parahydrogen_equilibrium_rotational_cp::parahydrogen_equilibrium_rotational_cp(
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyParahydrogenEquilibriumRotationalCpResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Frozen normal-hydrogen rotational heat capacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_frozen_rotational_cp(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyParahydrogenFrozenRotationalCpResult> {
+    azoth_eos::parahydrogen_frozen_rotational_cp::parahydrogen_frozen_rotational_cp(kelvins(T))
+        .map(|r| crate::transport_gen::PyParahydrogenFrozenRotationalCpResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Normal-to-equilibrium para-hydrogen conversion heat.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn parahydrogen_normal_conversion_heat(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyParahydrogenNormalConversionHeatResult> {
+    azoth_eos::parahydrogen_normal_conversion_heat::parahydrogen_normal_conversion_heat(kelvins(T))
+        .map(|r| crate::transport_gen::PyParahydrogenNormalConversionHeatResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Solid para-hydrogen reference phase state.

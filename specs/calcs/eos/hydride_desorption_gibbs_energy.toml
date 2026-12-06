@@ -1,0 +1,130 @@
+id = "eos.hydride_desorption_gibbs_energy"
+name = "Hydride desorption Gibbs energy"
+summary = "The Gibbs energy of hydrogen desorption from a solid hydride at a stated temperature and hydrogen fugacity, from the reaction's enthalpy and entropy."
+equation = "gibbs_energy = desorption_enthalpy - T*desorption_entropy + R*T*ln(hydrogen_fugacity / 1 bar), with R = 8.314462618 J/(mol*K)"
+latex = '''\Delta G = \Delta H - T\Delta S + RT\ln\frac{f_{\mathrm{H_2}}}{1\ \mathrm{bar}}'''
+assumptions = [
+    "**the solid activities are one**: the reaction writes the solid's activity as unity and carries no solid chemical potential.\n",
+    "**the enthalpy and entropy describe the same reaction, per mole of hydrogen released**; per-atom or per-formula-unit values are a different calculation.\n",
+    "**the fugacity is the actual hydrogen fugacity**, for example a gas phase's fugacity coefficient times the hydrogen mole fraction and absolute pressure; the class does not compute it.\n",
+]
+notes = [
+    "**a negative result favours desorption** relative to the assumed solid products; the sign is the class's.\n",
+    "**the source rejects a non-positive enthalpy or entropy**, so an entropy of zero is refused even where the algebra would take it; the valid ranges carry that guard.\n",
+    "**the standard state is 1 bar** and the fugacity input is in bar, the class's own unit, so the logarithm is the source's `ln(f / 1 bar)` exactly.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/hydrogen/HydrideStorageScreening.desorptionGibbsEnergyJPerMolH2` is the port source.",
+]
+[source]
+standard = "`HydrideStorageScreening.desorptionGibbsEnergyJPerMolH2`: the Gibbs energy of a desorption reaction at unit solid activity"
+edition = "Unit solid activities, 1 bara standard fugacity, and enthalpy and entropy per mole of H2."
+
+[source.neqsim]
+class = "HydrideStorageScreening"
+members = ["HydrideStorageScreening.desorptionGibbsEnergyJPerMolH2"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.T]
+unit = "K"
+description = "Temperature of the desorption reaction.\n"
+[inputs.hydrogen_fugacity]
+unit = "bar"
+description = "Hydrogen fugacity; positive and finite.\n"
+[inputs.desorption_enthalpy]
+unit = "J/mol"
+description = "Desorption reaction enthalpy per mole of H2; positive and finite.\n"
+[inputs.desorption_entropy]
+unit = "J/(mol*K)"
+description = "Desorption reaction entropy per mole of H2; positive and finite.\n"
+[outputs.gibbs_energy]
+unit = "J/mol"
+description = "Desorption Gibbs energy per mole of H2; negative favours desorption. Zero at the equilibrium state.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A temperature at or below zero is not a state; the class refuses it as not finite and positive.\n"
+[[valid_range]]
+quantity = "hydrogen_fugacity"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "A fugacity at or below zero has no logarithm; the class refuses it as not finite and positive.\n"
+[[valid_range]]
+quantity = "desorption_enthalpy"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class requires a positive desorption enthalpy; a zero or negative value is outside its stated reaction convention.\n"
+[[valid_range]]
+quantity = "desorption_entropy"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class requires a positive desorption entropy; a zero or negative value is outside its stated reaction convention.\n"
+[worked_example]
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, gibbs.T_300.00000000000000_f_1_H_59821.389999999990_S_130.70000000000000"
+derivation = "The class test's system, S = 130.7 J/(mol*K) and H = 457.7*130.7 = 59821.38999999999 J/mol, at 300 K and 1 bar:\n\n  ln(1 bar / 1 bar) = 0\n  gibbs_energy = 59821.38999999999 - 300*130.7 + 0 = 59821.38999999999 - 39210 = 20611.389999999992 J/mol\n\nThe positive answer means desorption is not favoured at this state.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+T = 300.0
+hydrogen_fugacity = 1.0
+desorption_enthalpy = 59821.38999999999
+desorption_entropy = 130.7
+[worked_example.expected]
+gibbs_energy = 20611.389999999992
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim HydrideStorageScreening.desorptionGibbsEnergyJPerMolH2"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.314462618
+source = "NeqSim HydrideStorageScreening.GAS_CONSTANT_J_PER_MOL_K"
+[[provenance.constants]]
+name = "STANDARD_FUGACITY"
+value = 1.0
+source = "NeqSim HydrideStorageScreening.STANDARD_FUGACITY_BAR"
+
+[implementations]
+python = "azoth.eos.hydride_desorption_gibbs_energy"
+rust = "azoth_eos::hydride_desorption_gibbs_energy"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "above_the_equilibrium_temperature"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, gibbs.T_500.00000000000000_f_1_H_59821.389999999990_S_130.70000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 500.0
+hydrogen_fugacity = 1.0
+desorption_enthalpy = 59821.38999999999
+desorption_entropy = 130.7
+[tests.expected]
+gibbs_energy = -5528.610000000001
+[[tests]]
+id = "a_second_system_at_one_bar"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/hydride_screening_probe.tsv, gibbs.T_500.00000000000000_f_1_H_75000.000000000000_S_135.00000000000000"
+tolerance = 1e-12
+[tests.inputs]
+T = 500.0
+hydrogen_fugacity = 1.0
+desorption_enthalpy = 75000.0
+desorption_entropy = 135.0
+[tests.expected]
+gibbs_energy = 7500.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

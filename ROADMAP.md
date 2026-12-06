@@ -575,12 +575,20 @@ The specialist physics.
   `thermo/util/leachman/` as `eos.hydrogen_phase`, the Leachman equation of state for the two
   spin isomers with both the dilute and the dense root selectable;
   `thermo/util/solid/ParaHydrogenSolidHelmholtzEquation` as `eos.parahydrogen_solid_phase`;
-  and `thermo/util/solid/ArgonSolidHelmholtzEquation` as `eos.argon_solid_phase`.
-  **Not ported**: `ComponentGERG2008Eos`, `ComponentGERG2004`, `PhaseGERG2008Eos`,
-  `SystemGERG2008Eos`, `PHflashGERG2008`, `PSFlashGERG2008` and `thermo/util/gerg/`;
-  `ComponentLeachmanEos`, `PHflashLeachman` and `PSFlashLeachman`, which are the flashes the
-  Leachman *component* is used through rather than the equation; and
-  `thermo/util/hydrogen/ParaOrthoH2Correction`.
+  `thermo/util/solid/ArgonSolidHelmholtzEquation` as `eos.argon_solid_phase`;
+  `thermo/util/hydrogen/HydrideStorageScreening` as `eos.hydride_gravimetric_capacity`,
+  `eos.hydride_volumetric_capacity`, `eos.hydride_desorption_gibbs_energy`,
+  `eos.hydride_equilibrium_fugacity` and `eos.hydride_equilibrium_temperature`; and
+  `thermo/util/hydrogen/ParaOrthoH2Correction` as `eos.parahydrogen_equilibrium_fraction`,
+  `eos.parahydrogen_normal_conversion_heat`, `eos.parahydrogen_conversion_heat`,
+  `eos.parahydrogen_equilibrium_rotational_cp`, `eos.parahydrogen_frozen_rotational_cp`,
+  `eos.parahydrogen_cp_correction`, `eos.parahydrogen_conductivity_factor` and
+  `eos.parahydrogen_equilibration_time`.
+  **Not ported**: `ComponentGERG2008Eos`, `ComponentGERG2004`, `PhaseGERG2008Eos` and
+  `thermo/util/gerg/`; `ComponentLeachmanEos`, which is the component the Leachman equation is
+  used through rather than the equation; and the five system and PH/PS flash wrappers -
+  `SystemGERG2008Eos`, `PHflashGERG2008`, `PSFlashGERG2008`, `PHflashLeachman` and
+  `PSFlashLeachman` - which are plumbing around the ported phase equations.
 
 ### Tier 4 — the long tail
 
