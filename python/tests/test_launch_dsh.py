@@ -9,10 +9,12 @@ manifest, and a check that does not touch the tree. The real boot is `launch_dsh
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
 from typing import Any, cast
+from urllib.parse import urlparse
 
 import pytest
 
@@ -1588,6 +1590,7 @@ def test_the_ui_row_carries_the_provider_table() -> None:
         item for row in rows for item in row.get("insert", []) if item.get("id") == "azoth-ui"
     )
     assert ui["config"]["providers"] == launch_dsh._browser_providers(config)
+    assert ui["config"]["manualUrl"] == config["manual"]["url"]
     assert [item["id"] for item in ui["config"]["providers"]] == [
         "deepseek-official",
         "openai",
@@ -1595,6 +1598,33 @@ def test_the_ui_row_carries_the_provider_table() -> None:
         "moonshotai",
         "minimax",
     ]
+
+
+def test_the_manual_url_maps_to_a_docs_source_page_in_the_summary() -> None:
+    config = _real_config()
+    book = tomllib.loads((ROOT / "docs" / "book.toml").read_text(encoding="utf-8"))
+    site = book["output"]["html"]["site-url"].rstrip("/") + "/"
+    path = urlparse(config["manual"]["url"]).path
+    assert path.startswith(site)
+    relative = path[len(site) :]
+    assert relative.endswith(".html")
+    page = ROOT / "docs" / "src" / (relative.removesuffix(".html") + ".md")
+    assert page.is_file()
+    summary = (ROOT / "docs" / "src" / "SUMMARY.md").read_text(encoding="utf-8")
+    assert f"(./{relative.removesuffix('.html')}.md)" in summary
+
+
+def test_the_docs_probe_accepts_the_configured_manual_url() -> None:
+    check = launch_dsh._probe_docs(_toolchain(ROOT), _real_config())
+    assert check.status == "ok", check.detail
+
+
+def test_the_pinned_release_in_the_harness_page_matches_harness_toml() -> None:
+    config = _real_config()
+    page = (ROOT / "docs" / "src" / "agentic" / "harness.md").read_text(encoding="utf-8")
+    match = re.search(r"The pinned release is `([^`]+)`", page)
+    assert match is not None
+    assert match.group(1) == config["harness"]["tested_dsh"]
 
 
 def test_the_ui_manifest_condition_covers_studies() -> None:

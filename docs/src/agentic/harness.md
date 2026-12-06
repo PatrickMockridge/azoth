@@ -10,7 +10,8 @@ host plugins, the browser entry, the presets, the skills, the providers, the gua
 MCP server, the tests and the development surface. A numbered clause is normative;
 ordinary prose in a README is orientation. The precedence order is: this page, then
 `agents/deepseek/README.md`, then code comments. `--check` reports current conformance;
-a `contract` warning names a deviation this contract closes.
+a `contract` warning names a deviation this contract closes. The task-oriented manual is
+[Running the DeepSeek Harness](../using/deepseek-harness.md).
 
 ## Terminology
 
@@ -595,10 +596,11 @@ finding, not a design deliverable. The provenance block says which.
 
 ## Versioning, branching and the change checklist
 
-The pinned release is `0.2.2-rc.5`, tested on Node 22; the `0.2.3` alpha needs Node 24.22.3
-or later. The pin lives in `harness.toml`; the SDK range in `pyproject.toml` and the UI's
-`engines.dsh` MUST agree with it. An upgrade changes the pin in one place, runs `--check`
-and the browser tests, updates this page's compatibility line, and only then lands.
+The pinned release is `0.2.2-rc.5`, tested on Node 22; the `0.2.3` line needs Node 24.22.3
+or later. The pin lives in `harness.toml`; the SDK range in `pyproject.toml` and the DSH UI
+plugin's `engines.dsh` (`agents/deepseek/ui/package.json`) MUST contain it. An upgrade
+changes the pin in one place, runs `--check` and the browser tests, updates this page's
+compatibility line, and only then lands.
 
 `origin/main` is the integration line. DSH work lands through short-lived branches; a
 long-lived DSH branch is not a home for the app. A PR touching the integration MUST update

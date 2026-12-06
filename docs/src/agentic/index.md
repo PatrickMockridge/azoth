@@ -13,7 +13,7 @@ The layer is native to the repository rather than an external project. Skills li
 shape.
 
 **Four compositions run.** The default is a planning hierarchy: a planner root maps
-each question to one of seven group leads, a lead answers a one-skill task itself or
+each question to one of the group leads, a lead answers a one-skill task itself or
 spawns one specialist per catalog skill, and a reviewer checks the assembly; its
 definition is [`agents/hierarchy/README.md`](../../../agents/hierarchy/README.md). HAZOP
 is a team of four roles (chair, process, safety, scribe) chained through
@@ -46,7 +46,7 @@ selects the engineer solo or paired per session, and the choice locks after the 
 `--check` is the read-only probe; `--max-agents` sets the live pool, `--no-team` chooses
 the solo engineer as the web default, `--study hazop` and `--study intake` (web profile)
 select the study's four roles as the default in the same roster, and `--persona software`
-uses DSH's coding preset. DeepSeek, OpenAI, Anthropic, Kimi and MiniMax routes are mounted
+uses DSH's coding preset. The provider routes declared in `harness.toml` are mounted
 for Settings → Models and the selector; a route with no key advertises no models, and no
 configured default. A web start with no key points at Settings → Models, and the composer
 stays frozen. Once a key resolves, that provider's default model is selected
@@ -56,6 +56,7 @@ with none, and headless requires that provider's key.
 invariants, ownership and the plugin manifest, modes and teams, providers, the browser
 entry, the tools the model is handed, the bridge's JSON envelopes and the check report —
 and [`agents/deepseek/README.md`](../../../agents/deepseek/README.md) is the setup page.
+[Running the DeepSeek Harness](../using/deepseek-harness.md) is the task-oriented manual.
 
 ## Worked output
 

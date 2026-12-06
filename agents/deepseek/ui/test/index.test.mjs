@@ -19,7 +19,44 @@ test('the host half injects the launcher provider table', () => {
   ])
 })
 
-test('the host half injects nothing without a provider table', () => {
+test('the host half injects the manual URL beside the provider table', () => {
+  const handlers = {}
+  const manualUrl = 'https://example.test/manual.html'
+  apply(
+    {
+      on(name, handler) {
+        handlers[name] = handler
+      },
+    },
+    { providers: [{ id: 'openai' }], manualUrl },
+  )
+  const table = []
+  handlers['webserver/index-inject'](table)
+  assert.deepEqual(table, [
+    { kind: 'global', name: '__AZOTH_PROVIDERS__', value: [{ id: 'openai' }] },
+    { kind: 'global', name: '__AZOTH_MANUAL_URL__', value: manualUrl },
+  ])
+})
+
+test('the host half injects the manual URL without a provider table', () => {
+  const handlers = {}
+  const manualUrl = 'https://example.test/manual.html'
+  apply(
+    {
+      on(name, handler) {
+        handlers[name] = handler
+      },
+    },
+    { manualUrl },
+  )
+  const table = []
+  handlers['webserver/index-inject'](table)
+  assert.deepEqual(table, [
+    { kind: 'global', name: '__AZOTH_MANUAL_URL__', value: manualUrl },
+  ])
+})
+
+test('the host half injects nothing when neither is configured', () => {
   const handlers = {}
   apply(
     {

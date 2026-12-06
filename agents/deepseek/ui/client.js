@@ -144,6 +144,13 @@ const STYLES = `
   font-size: 13px;
   line-height: 1.5;
 }
+.azoth-manual {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  text-decoration: underline;
+}
 .azoth-starters {
   max-width: 720px;
 }
@@ -683,7 +690,16 @@ function AzothSignInView({
   )
 }
 
-function AzothHero({ hero, children }) {
+function ManualLink({ url }) {
+  if (!url) return undefined
+  return React.createElement(
+    'a',
+    { className: 'azoth-manual', href: url, target: '_blank', rel: 'noreferrer' },
+    'Open the manual',
+  )
+}
+
+function AzothHero({ hero, children, manualUrl }) {
   if (!hero) return children
   return React.createElement(
     'div',
@@ -695,6 +711,7 @@ function AzothHero({ hero, children }) {
       React.createElement('p', { className: 'azoth-hero-body' }, CARD.body),
       React.createElement('p', { className: 'azoth-muted' }, CARD.note),
       React.createElement('p', { className: 'azoth-muted' }, CARD.setup),
+      React.createElement(ManualLink, { url: manualUrl }),
     ),
     children,
   )
@@ -746,6 +763,7 @@ function AzothStudioView({
   error,
   onChoose,
   defaultRow,
+  manualUrl,
 }) {
   const rows = rootModeRows(roster)
   const others = otherModeRows(roster)
@@ -842,6 +860,7 @@ function AzothStudioView({
     error === undefined
       ? undefined
       : React.createElement('p', { className: 'azoth-error', role: 'alert' }, error),
+    React.createElement(ManualLink, { url: manualUrl }),
   )
 }
 
@@ -868,6 +887,8 @@ window.__ModuleLoader__.load({
         const providerConfig = Array.isArray(globalThis.__AZOTH_PROVIDERS__)
           ? globalThis.__AZOTH_PROVIDERS__
           : []
+        const manualUrl =
+          typeof globalThis.__AZOTH_MANUAL_URL__ === 'string' ? globalThis.__AZOTH_MANUAL_URL__ : ''
 
         function useStore(store) {
           return React.useSyncExternalStore(
@@ -982,6 +1003,7 @@ window.__ModuleLoader__.load({
             error,
             onChoose,
             defaultRow: blank && roster.status === 'ready' ? fallback : undefined,
+            manualUrl,
           })
         }
         StudioDock.displayName = 'AzothStudio'
@@ -1076,7 +1098,7 @@ window.__ModuleLoader__.load({
           return React.createElement(
             'div',
             { style: { display: 'contents' } },
-            React.createElement(AzothHero, props),
+            React.createElement(AzothHero, { ...props, manualUrl }),
             React.createElement(ProviderSetup),
           )
         }

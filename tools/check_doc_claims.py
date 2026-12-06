@@ -183,9 +183,14 @@ def specs_ids() -> int:
     return positive(len(calcs) + len(models), "ids")
 
 
+def _safety_text() -> str:
+    """The generated safety catalogue, read by every probe below."""
+    return (ROOT / "crates" / "azoth-safety" / "src" / "forms_gen.rs").read_text(encoding="utf-8")
+
+
 def _generated_safety() -> tuple[int, int]:
     """The safety calculations and families `gen_safety.py` emits."""
-    text = (ROOT / "crates" / "azoth-safety" / "src" / "forms_gen.rs").read_text(encoding="utf-8")
+    text = _safety_text()
     calculations = len(re.findall(r"^    SafetyCalculation \{", text, re.M))
     families = len(re.findall(r"^    SafetyFamily \{", text, re.M))
     return positive(calculations, "safety calculations"), positive(families, "safety families")
@@ -199,6 +204,46 @@ def safety_calculations() -> int:
 def safety_families() -> int:
     """The safety families the workspace's catalogue carries."""
     return _generated_safety()[1]
+
+
+def safety_scalar_models() -> int:
+    """The calculations a scenario can draw, which is the set carrying a form."""
+    return positive(
+        len(re.findall(r"^        form: Some\(", _safety_text(), re.M)),
+        "scalar safety models",
+    )
+
+
+def safety_non_native() -> int:
+    """The calculations a scenario cannot yet provide inputs for."""
+    text = _safety_text()
+    calculations = len(re.findall(r"^    SafetyCalculation \{", text, re.M))
+    native = len(re.findall(r"^        native: true,$", text, re.M))
+    return positive(calculations - native, "non-native safety calculations")
+
+
+def safety_decks() -> int:
+    """The families that carry a scenario deck."""
+    return positive(
+        len(re.findall(r"^        deck: Some\(", _safety_text(), re.M)),
+        "safety decks",
+    )
+
+
+def safety_families_without_decks() -> int:
+    """The families reachable only from the catalogue."""
+    text = _safety_text()
+    families = len(re.findall(r"^    SafetyFamily \{", text, re.M))
+    decks = len(re.findall(r"^        deck: Some\(", text, re.M))
+    return positive(families - decks, "families without a deck")
+
+
+def notebooks_count() -> int:
+    """The worked notebooks under `notebooks/`."""
+    directory = ROOT / "notebooks"
+    if not directory.is_dir():
+        raise ProbeError("notebooks does not exist")
+    return positive(len(sorted(directory.glob("*.ipynb"))), "worked notebooks")
 
 
 def _palette_ids() -> set[str]:
@@ -671,6 +716,11 @@ MEASURES = {
     "specs.unported_rows": specs_unported_rows,
     "safety.calculations": safety_calculations,
     "safety.families": safety_families,
+    "safety.scalar_models": safety_scalar_models,
+    "safety.non_native": safety_non_native,
+    "safety.decks": safety_decks,
+    "safety.families_without_decks": safety_families_without_decks,
+    "notebooks.count": notebooks_count,
     "unit_ops.declared": unit_ops_declared,
     "unit_ops.kernels": unit_ops_kernels,
     "unit_ops.dispatch": unit_ops_dispatch,
