@@ -429,6 +429,32 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.amine_co2_heat_of_absorption"
+name = "Differential CO2 heat of absorption in an aqueous amine solution"
+kind = "calc"
+namespace = "eos"
+summary = "The differential heat released per mole of CO2 absorbed into an aqueous amine solution at a stated loading, amine concentration and temperature, by the class's screening correlations."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`AmineHeatOfAbsorption.calcHeatOfAbsorptionCO2`: the class's piecewise Kim-Svendsen, Carson and Arcis screening correlations"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.amine_co2_partial_pressure"
+name = "Kent-Eisenberg CO2 partial pressure over a loaded amine solution"
+kind = "calc"
+namespace = "eos"
+summary = "The equilibrium CO2 partial pressure over an aqueous amine solution, from the class's apparent-equilibrium (Kent-Eisenberg) speciation and Henry's law."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`AmineKentEisenberg.partialPressureCO2Bara`: the Kent-Eisenberg (1976) apparent-equilibrium speciation with Edwards et al. (1978) constants and Versteeg-van Swaaij (1988) Henry's law"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.amine_diffusivity"
 name = "Aqueous amine effective diffusivities"
 kind = "model"
@@ -437,6 +463,45 @@ summary = "Aqueous amine effective diffusivities"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim master `AmineDiffusivity`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.amine_h2s_heat_of_absorption"
+name = "Heat of H2S absorption in an aqueous amine solution"
+kind = "calc"
+namespace = "eos"
+summary = "The heat released per mole of H2S absorbed into an aqueous amine solution at a stated temperature, by the class's base heat with its Kirchhoff temperature correction."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S`: the Kohl-Nielsen base heat with a Kirchhoff temperature correction"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.amine_molarity"
+name = "Amine solution molarity"
+kind = "calc"
+namespace = "eos"
+summary = "The amine molarity of an aqueous amine solution from the amine mass fraction and the amine's molar mass, by the class's linear solution-density estimate."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`AmineKentEisenberg.amineMolarity`: the class's linear aqueous-solution density estimate"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.amine_total_heat_released"
+name = "Total CO2 heat released in an aqueous amine solution"
+kind = "calc"
+namespace = "eos"
+summary = "The integral heat released when CO2 is absorbed into an aqueous amine solution up to a stated loading, by a 50-step midpoint sum of the class's differential heat."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "`AmineHeatOfAbsorption.calcTotalHeatReleased`: a 50-step midpoint integral of the class's differential CO2 heat"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

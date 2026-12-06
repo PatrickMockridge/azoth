@@ -23,7 +23,12 @@ from azoth.core.result import (
     ActivityCoefficientRow,
     AlarpAuditResult,
     AlarpEvaluationResult,
+    AmineCo2HeatOfAbsorptionResult,
+    AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
+    AmineH2sHeatOfAbsorptionResult,
+    AmineMolarityResult,
+    AmineTotalHeatReleasedResult,
     AmineViscosityResult,
     AmmoniaPhaseResult,
     AntiSurgeRecycleResult,
@@ -744,7 +749,12 @@ __all__ = [
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
     "alarp_audit",
+    "amine_co2_heat_of_absorption",
+    "amine_co2_partial_pressure",
     "amine_diffusivity",
+    "amine_h2s_heat_of_absorption",
+    "amine_molarity",
+    "amine_total_heat_released",
     "amine_viscosity",
     "ammonia_phase",
     "anti_surge_recycle",
@@ -1824,6 +1834,36 @@ def acid_solubility_in_co2_ppm(acid: str, acid_weight_percent: float, water_weig
     )
 
 
+def amine_co2_heat_of_absorption(amine_type: str, amine_mass_fraction: float, co2_loading: float, T: Q) -> AmineCo2HeatOfAbsorptionResult:
+    """``eos.amine_co2_heat_of_absorption``, computed in Rust."""
+    spec = _spec_for("eos.amine_co2_heat_of_absorption")
+    result = _core.amine_co2_heat_of_absorption(
+        amine_type,
+        amine_mass_fraction,
+        co2_loading,
+        input_to_si(spec, "T", T),
+    )
+    return AmineCo2HeatOfAbsorptionResult(
+        heat=from_si(result.heat.magnitude_si, result.heat.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_co2_partial_pressure(amine_type: str, T: Q, molarity: Q, co2_loading: float) -> AmineCo2PartialPressureResult:
+    """``eos.amine_co2_partial_pressure``, computed in Rust."""
+    spec = _spec_for("eos.amine_co2_partial_pressure")
+    result = _core.amine_co2_partial_pressure(
+        amine_type,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "molarity", molarity),
+        co2_loading,
+    )
+    return AmineCo2PartialPressureResult(
+        partial_pressure=from_si(result.partial_pressure.magnitude_si, result.partial_pressure.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def amine_diffusivity(T: Q, density: Q, molar_mass: Q, x: Sequence[float], viscosity: Q, mdea_index: int, mdea_ion_index: int, co2_index: int) -> AmineDiffusivityResult:
     """``eos.amine_diffusivity``, computed in Rust."""
     spec = _models_gen.model("eos.amine_diffusivity")
@@ -1841,6 +1881,46 @@ def amine_diffusivity(T: Q, density: Q, molar_mass: Q, x: Sequence[float], visco
         d_co2=from_si(result.d_co2.magnitude_si, result.d_co2.unit),
         d_mdea=from_si(result.d_mdea.magnitude_si, result.d_mdea.unit),
         d_binary=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.d_binary),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_h2s_heat_of_absorption(T: Q) -> AmineH2sHeatOfAbsorptionResult:
+    """``eos.amine_h2s_heat_of_absorption``, computed in Rust."""
+    spec = _spec_for("eos.amine_h2s_heat_of_absorption")
+    result = _core.amine_h2s_heat_of_absorption(
+        input_to_si(spec, "T", T),
+    )
+    return AmineH2sHeatOfAbsorptionResult(
+        heat=from_si(result.heat.magnitude_si, result.heat.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_molarity(amine_mass_fraction: float, amine_molar_mass: Q) -> AmineMolarityResult:
+    """``eos.amine_molarity``, computed in Rust."""
+    spec = _spec_for("eos.amine_molarity")
+    result = _core.amine_molarity(
+        amine_mass_fraction,
+        input_to_si(spec, "amine_molar_mass", amine_molar_mass),
+    )
+    return AmineMolarityResult(
+        molarity=from_si(result.molarity.magnitude_si, result.molarity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_total_heat_released(amine_type: str, amine_mass_fraction: float, co2_loading: float, T: Q) -> AmineTotalHeatReleasedResult:
+    """``eos.amine_total_heat_released``, computed in Rust."""
+    spec = _spec_for("eos.amine_total_heat_released")
+    result = _core.amine_total_heat_released(
+        amine_type,
+        amine_mass_fraction,
+        co2_loading,
+        input_to_si(spec, "T", T),
+    )
+    return AmineTotalHeatReleasedResult(
+        total_heat=from_si(result.total_heat.magnitude_si, result.total_heat.unit),
         warnings=_warnings(result.warnings),
     )
 

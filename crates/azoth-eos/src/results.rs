@@ -9657,3 +9657,93 @@ impl CalcResult for ParahydrogenEquilibrationTimeResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.amine_molarity`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineMolarityResult {
+    /// The amine molarity, the class's mol/L times 1000. mol/m3.
+    pub molarity: MolarConcentration,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineMolarityResult {
+    const CALC_ID: &'static str = "eos.amine_molarity";
+    const FIELDS: &'static [&'static str] = &["molarity", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_co2_partial_pressure`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineCo2PartialPressureResult {
+    /// The equilibrium CO2 partial pressure. bar.
+    pub partial_pressure: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineCo2PartialPressureResult {
+    const CALC_ID: &'static str = "eos.amine_co2_partial_pressure";
+    const FIELDS: &'static [&'static str] = &["partial_pressure", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_co2_heat_of_absorption`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineCo2HeatOfAbsorptionResult {
+    /// The differential heat of CO2 absorption. J/mol; negative because exothermic.
+    pub heat: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineCo2HeatOfAbsorptionResult {
+    const CALC_ID: &'static str = "eos.amine_co2_heat_of_absorption";
+    const FIELDS: &'static [&'static str] = &["heat", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_h2s_heat_of_absorption`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineH2sHeatOfAbsorptionResult {
+    /// The heat of H2S absorption. J/mol; negative because exothermic.
+    pub heat: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineH2sHeatOfAbsorptionResult {
+    const CALC_ID: &'static str = "eos.amine_h2s_heat_of_absorption";
+    const FIELDS: &'static [&'static str] = &["heat", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_total_heat_released`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineTotalHeatReleasedResult {
+    /// The total heat released up to the stated loading. J/mol amine; positive.
+    pub total_heat: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineTotalHeatReleasedResult {
+    const CALC_ID: &'static str = "eos.amine_total_heat_released";
+    const FIELDS: &'static [&'static str] = &["total_heat", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

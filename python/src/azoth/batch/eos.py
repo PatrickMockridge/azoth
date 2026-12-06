@@ -243,6 +243,8 @@ _PARAHYDROGEN_EQUILIBRIUM_ROTATIONAL_CP = "eos.parahydrogen_equilibrium_rotation
 _PARAHYDROGEN_FROZEN_ROTATIONAL_CP = "eos.parahydrogen_frozen_rotational_cp"
 _PARAHYDROGEN_NORMAL_CONVERSION_HEAT = "eos.parahydrogen_normal_conversion_heat"
 _FIROZABADI_RAMLEY_INTERFACE_TENSION = "eos.firozabadi_ramley_interface_tension"
+_AMINE_MOLARITY = "eos.amine_molarity"
+_AMINE_H2S_HEAT_OF_ABSORPTION = "eos.amine_h2s_heat_of_absorption"
 _CHUNG_VISCOSITY = "eos.chung_viscosity"
 _COSTALD_MOLAR_VOLUME = "eos.costald_molar_volume"
 _RACHFORD_RICE_BINARY = "eos.rachford_rice_binary"
@@ -4104,5 +4106,70 @@ def parahydrogen_conductivity_factor(
         _PARAHYDROGEN_CONDUCTIVITY_FACTOR,
         inputs,
         _build_parahydrogen_conductivity_factor,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class AmineMolarityBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.amine_molarity`."""
+
+    #: The amine molarity per element, in mol/m**3.
+    molarity: array[float]
+
+
+def _build_amine_molarity(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> AmineMolarityBatch:
+    return AmineMolarityBatch(
+        warnings=warnings,
+        units=units,
+        molarity=columns["molarity"],  # type: ignore[arg-type]
+    )
+
+
+def amine_molarity(
+    *, amine_mass_fraction: Sequence[float], amine_molar_mass: Sequence[float]
+) -> AmineMolarityBatch:
+    """The amine molarity of an aqueous solution, over arrays."""
+    result: AmineMolarityBatch = run(
+        _AMINE_MOLARITY,
+        {
+            "amine_mass_fraction": sequence(amine_mass_fraction, "amine_mass_fraction"),
+            "amine_molar_mass": sequence(amine_molar_mass, "amine_molar_mass"),
+        },
+        _build_amine_molarity,
+    )
+    return result
+
+
+@dataclass(frozen=True, slots=True, eq=False, repr=False)
+class AmineH2sHeatOfAbsorptionBatch(BatchResult):
+    """Result of a batch :func:`azoth.eos.amine_h2s_heat_of_absorption`."""
+
+    #: The H2S heat of absorption per element, in J/mol.
+    heat: array[float]
+
+
+def _build_amine_h2s_heat_of_absorption(
+    columns: dict[str, object],
+    units: dict[str, str],
+    warnings: tuple[tuple[Warning, ...], ...],
+) -> AmineH2sHeatOfAbsorptionBatch:
+    return AmineH2sHeatOfAbsorptionBatch(
+        warnings=warnings,
+        units=units,
+        heat=columns["heat"],  # type: ignore[arg-type]
+    )
+
+
+def amine_h2s_heat_of_absorption(*, T: Sequence[float]) -> AmineH2sHeatOfAbsorptionBatch:
+    """The H2S heat of absorption, over arrays."""
+    result: AmineH2sHeatOfAbsorptionBatch = run(
+        _AMINE_H2S_HEAT_OF_ABSORPTION,
+        {"T": sequence(T, "T")},
+        _build_amine_h2s_heat_of_absorption,
     )
     return result

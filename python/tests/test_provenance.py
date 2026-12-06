@@ -215,8 +215,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # 506-508: the cricondenbar refinement, the cricondentherm refinement and the
     # HC dew pressure. 509-514: the six humid-air psychrometric calculations; 515-519:
     # the five sulfur-thermochemistry calculations. 520-524: the five hydride-screening
-    # calculations; 525-532: the eight para/ortho hydrogen calculations.
-    assert len(registered) == 532
+    # calculations; 525-532: the eight para/ortho hydrogen calculations. 533-537: the
+    # five amine screening and equilibrium calculations.
+    assert len(registered) == 537
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

@@ -3200,10 +3200,35 @@ class AcidSolubilityInCo2PpmResult:
     warnings: list[Warning]
 
 @final
+class AmineCo2HeatOfAbsorptionResult:
+    heat: Qty
+    warnings: list[Warning]
+
+@final
+class AmineCo2PartialPressureResult:
+    partial_pressure: Qty
+    warnings: list[Warning]
+
+@final
 class AmineDiffusivityResult:
     d_co2: Qty
     d_mdea: Qty
     d_binary: list[list[Qty]]
+    warnings: list[Warning]
+
+@final
+class AmineH2sHeatOfAbsorptionResult:
+    heat: Qty
+    warnings: list[Warning]
+
+@final
+class AmineMolarityResult:
+    molarity: Qty
+    warnings: list[Warning]
+
+@final
+class AmineTotalHeatReleasedResult:
+    total_heat: Qty
     warnings: list[Warning]
 
 @final
@@ -9000,6 +9025,18 @@ def acid_solubility_in_co2_ppm(
     T: float,
     P: float,
 ) -> AcidSolubilityInCo2PpmResult: ...
+def amine_co2_heat_of_absorption(
+    amine_type: str,
+    amine_mass_fraction: float,
+    co2_loading: float,
+    T: float,
+) -> AmineCo2HeatOfAbsorptionResult: ...
+def amine_co2_partial_pressure(
+    amine_type: str,
+    T: float,
+    molarity: float,
+    co2_loading: float,
+) -> AmineCo2PartialPressureResult: ...
 def amine_diffusivity(
     T: float,
     density: float,
@@ -9010,6 +9047,14 @@ def amine_diffusivity(
     mdea_ion_index: float,
     co2_index: float,
 ) -> AmineDiffusivityResult: ...
+def amine_h2s_heat_of_absorption(T: float) -> AmineH2sHeatOfAbsorptionResult: ...
+def amine_molarity(amine_mass_fraction: float, amine_molar_mass: float) -> AmineMolarityResult: ...
+def amine_total_heat_released(
+    amine_type: str,
+    amine_mass_fraction: float,
+    co2_loading: float,
+    T: float,
+) -> AmineTotalHeatReleasedResult: ...
 def amine_viscosity(
     Tc: list[float],
     Pc: list[float],

@@ -185,6 +185,628 @@
     },
     {
       "assumptions": [
+        "**the four correlations are screening fits**, not a thermodynamic integration: Kim and Svendsen (2007) for MEA, Carson et al. (2000) for DEA and MDEA, Arcis et al. (2007) for MDEA, and the class's piperazine blend for aMDEA, each with the class's own temperature and concentration corrections.\n",
+        "**the piecewise kink is strict**: MEA switches at `alpha < 0.4` and DEA at `alpha < 0.35`, so exactly at the kink the upper line runs. At the MEA kink the two lines meet at -76 kJ/mol; at the DEA kink they do not, and the step is 0.05 kJ/mol.\n",
+        "**aMDEA is a blend**: `0.9` of the MDEA answer plus `0.1` of a piperazine carbamate line `-70 + 15*alpha + 0.05*(T - 298.15)`. The MDEA leg carries the MDEA concentration correction; the piperazine leg carries none.\n"
+      ],
+      "available": true,
+      "equation": "W/kg-mol basis: base heat = a + b*alpha (piecewise at the amine's kink), then base*(1 + s*(w - w_ref)) + t_slope*(T - T_ref), in kJ/mol CO2",
+      "id": "eos.amine_co2_heat_of_absorption",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The amine: MEA, DEA, MDEA or the activated-MDEA (MDEA + piperazine) blend.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "amine_type",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "mea",
+            "dea",
+            "mdea",
+            "amdea"
+          ]
+        },
+        {
+          "default": null,
+          "description": "Amine mass fraction of the aqueous solution; the class documents 0-1 and does not guard it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "amine_mass_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The class documents 0-1 and neither refuses nor clamps; outside it the concentration correction extrapolates.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "CO2 loading in mol CO2 per mol amine at which the differential heat is evaluated.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "co2_loading",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A negative loading is not a state; the class computes with it anyway.\n",
+              "severity": "warning"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "The enum's practical maxima are 0.5 (MEA), 0.5 (DEA), 1.0 (MDEA) and 0.8 (aMDEA); the class does not bound the loading.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Solution temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero and below are not states. The class does not guard it.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 373.15,
+              "max_inclusive": true,
+              "min": 273.15,
+              "min_inclusive": true,
+              "rationale": "The correlations' engineering window, 0-100 C; the class does not bound it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Differential CO2 heat of absorption in an aqueous amine solution",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Differential heat of CO2 absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "heat",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "a005191ee10e0af63db503d59b6aa5331777f2aa8d876f4a8c9a299710082623",
+        "rust_sha256": "7ed2895845f36ec29af0fba59391261ec28f41ad1eefc746a392644bbc1626ca",
+        "spec_sha256": "318170acabd78b95120e56de5723dcd59a34450aacc4e8b517962f4a259ec79e",
+        "tests_active": 9,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Kim, I.; Svendsen, H. F. (2007). \"Heat of Absorption of Carbon Dioxide (CO2) in Monoethanolamine (MEA) and 2-(Aminoethyl)ethanolamine (AEEA) Solutions.\" Ind. Eng. Chem. Res. 46, 5803-5809.",
+        "Carson, J. K.; Marsh, K. N.; Mather, A. E. (2000). \"Enthalpy of solution of carbon dioxide in (water + MEA or DEA or MDEA) and (water + MEA + MDEA) at T = 298.15 K.\" J. Chem. Thermodyn. 32, 1285-1296.",
+        "Arcis, H.; Rodier, L.; Coxam, J. Y. (2007). \"Enthalpy of solution of CO2 in aqueous solutions of MDEA at T = 322.5 K and pressures up to 5 MPa.\" J. Chem. Thermodyn. 39, 878-887."
+      ],
+      "refusal": null,
+      "summary": "The differential heat released per mole of CO2 absorbed into an aqueous amine solution at a stated loading, amine concentration and temperature, by the class's screening correlations.",
+      "worked_example": {
+        "T": 313.15,
+        "amine_mass_fraction": 0.3,
+        "amine_type": "mea",
+        "co2_loading": 0.3
+      }
+    },
+    {
+      "assumptions": [
+        "**the activity coefficients are one**: the model is the class's apparent-equilibrium speciation, with its carbonate, water and amine constants fitted to reproduce the Jou/Mather/Otto and Lee/Otto/Mather VLE bands to about a factor of two in the engineering loading window.\n",
+        "**MDEA is tertiary and forms no carbamate**; MEA and DEA are primary/secondary and carry a carbamate equilibrium solved by a nested carbon balance.\n",
+        "**the class's own `AmineType` is three values**, MEA, DEA and MDEA. `AmineSystem` maps an activated-MDEA system onto MDEA for this call; that mapping belongs to the system class and is not part of this member.\n"
+      ],
+      "available": true,
+      "equation": "p = henry(T)*c_free/100 bar, with c_free from the class's charge and carbon balances, solved by a fixed 200-iteration geometric bisection on h in [1e-14, 1]",
+      "id": "eos.amine_co2_partial_pressure",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The amine's family: monoethanolamine (primary, carbamate), diethanolamine (secondary, carbamate) or methyldiethanolamine (tertiary, no carbamate).\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "amine_type",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "mea",
+            "dea",
+            "mdea"
+          ]
+        },
+        {
+          "default": null,
+          "description": "Solution temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class throws on a temperature at or below zero; it is not a state.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 373.15,
+              "max_inclusive": true,
+              "min": 273.15,
+              "min_inclusive": true,
+              "rationale": "The model's engineering window, 0-100 C, where the class's regression anchors (Jou/Mather/Otto at 40 C and 100 C) sit; the class does not bound it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Total amine concentration; positive and finite. The class takes mol/L and this id divides by 1000.\n",
+          "dimension": "amount_concentration",
+          "kind": "quantity",
+          "name": "molarity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class throws on a non-positive amine molarity.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "mol/m**3",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "CO2 loading in mol CO2 per mol amine; non-negative. Zero answers zero, as the class answers it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "co2_loading",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The class throws on a negative loading.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "One mole of CO2 per mole of amine is the speciation's stoichiometric ceiling; the class does not bound the loading.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Kent-Eisenberg CO2 partial pressure over a loaded amine solution",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Equilibrium CO2 partial pressure over the loaded solution.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "partial_pressure",
+          "optional": false,
+          "unit": "bar",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "287b5d87b7a0f2399508adf340e0a570b58dd2cbed6ad8cda2f07eae89683676",
+        "rust_sha256": "1488be2f23ad2ac491c5dc7950c1982cca96716303829da984d73bee501dcd93",
+        "spec_sha256": "e081d4fa7de0d1ee8b99093d6409872e51a7119735d5c9c9031a470f90c24a01",
+        "tests_active": 9,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Kent, R. L.; Eisenberg, B. (1976). \"Better data for amine treating.\" Hydrocarbon Processing 55(2), 87-90.",
+        "Edwards, T. J.; Maurer, G.; Newman, J.; Prausnitz, J. M. (1978). \"Vapor-liquid equilibria in multicomponent aqueous solutions of volatile weak electrolytes.\" AIChE Journal 24(6), 966-976.",
+        "Versteeg, G. F.; van Swaaij, W. P. M. (1988). \"Solubility and diffusivity of acid gases (CO2, N2O) in aqueous alkanolamine solutions.\" J. Chem. Eng. Data 33(1), 29-34."
+      ],
+      "refusal": null,
+      "summary": "The equilibrium CO2 partial pressure over an aqueous amine solution, from the class's apparent-equilibrium (Kent-Eisenberg) speciation and Henry's law.",
+      "worked_example": {
+        "T": 313.15,
+        "amine_type": "mdea",
+        "co2_loading": 0.4,
+        "molarity": 4280.0
+      }
+    },
+    {
+      "assumptions": [
+        "**the H2S reaction heat is the same for every amine**: the class treats it as the ionisation of H2S, `H2S + amine -> amineH+ + HS-`, with a -29 kJ/mol base heat at 298.15 K from Kohl and Nielsen.\n",
+        "**the temperature correction is the Kirchhoff approximation with a constant heat-capacity change** of -40 J/(mol*K); there is no concentration or loading dependence in the class.\n",
+        "**the answer is per mole of H2S**, not per mole of amine and not a total; the total CO2 heat is `eos.amine_total_heat_released`.\n"
+      ],
+      "available": true,
+      "equation": "heat = -29.0 + (-40.0)*(T - 298.15)/1000 kJ/mol H2S",
+      "id": "eos.amine_h2s_heat_of_absorption",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Solution temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero and below are not states. The class does not guard it.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 373.15,
+              "max_inclusive": true,
+              "min": 273.15,
+              "min_inclusive": true,
+              "rationale": "The correlation's engineering window, 0-100 C; the class does not bound it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Heat of H2S absorption in an aqueous amine solution",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Heat of H2S absorption, kJ/mol in the class and published here as J/mol; negative because absorption is exothermic.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "heat",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "f7118ec80995f0c3b8f251bc75fd144787d0f54838cb8ce113e5a4ac98e04dd6",
+        "rust_sha256": "a404bd401404d9567c68d1aa0eb362e22c0d59954ea7f05d3e68cca86f31600b",
+        "spec_sha256": "a253623cbf57f132d68312311c756b3ae0d30743cfc7e8403d8ff384810f53cd",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Kohl, A. L.; Nielsen, R. B. (1997). Gas Purification, 5th ed. Gulf Professional Publishing: the base heat of H2S absorption."
+      ],
+      "refusal": null,
+      "summary": "The heat released per mole of H2S absorbed into an aqueous amine solution at a stated temperature, by the class's base heat with its Kirchhoff temperature correction.",
+      "worked_example": {
+        "T": 313.15
+      }
+    },
+    {
+      "assumptions": [
+        "**the density is the class's linear estimate**, not a measured solution density: `rho = 1000 + 80*w` g/L reproduces typical alkanolamine densities to the model's screening accuracy and nothing more.\n",
+        "**`w` is the amine mass fraction of the aqueous solution** and `M` is the amine's own molar mass; the estimate has no other solute.\n",
+        "**the answer is the class's mol/L, published in mol/m³**: the class's g/L and kg/m³ are the same number and the g/mol to kg/mol ratio cancels the litre to cubic-metre ratio, so the SI expression is the class's own arithmetic.\n"
+      ],
+      "available": true,
+      "equation": "rho = 1000 + 80*w kg/m**3 (the class's g/L); molarity = w*rho/M in mol/m**3",
+      "id": "eos.amine_molarity",
+      "inputs": [
+        {
+          "default": null,
+          "description": "Amine mass fraction of the aqueous solution; the class documents 0-1 and does not guard it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "amine_mass_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The class documents 0-1 and neither refuses nor clamps; outside it the density estimate extrapolates.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The amine's molar mass; positive and finite.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "amine_molar_mass",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The class divides by it; a nonpositive molar mass is not a state and zero answers an infinite molarity.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "kg/mol",
+          "values": []
+        }
+      ],
+      "name": "Amine solution molarity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Amine molarity, the class's mol/L times 1000.\n",
+          "dimension": "amount_concentration",
+          "kind": "quantity",
+          "name": "molarity",
+          "optional": false,
+          "unit": "mol/m**3",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "68c337c9b9228a03e9b94b4fbf99e634ddaa4931287b3af7258df569eed57492",
+        "rust_sha256": "5431a0416dbb6f84c9d5a968cbc1e7e45b2907ff7f5b84fa6c781d7db89a1c8b",
+        "spec_sha256": "cc23f70ac4cf940d7ae71e573ed69aeb84fc936195bbddce1a72c322de46f7f1",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [],
+      "refusal": null,
+      "summary": "The amine molarity of an aqueous amine solution from the amine mass fraction and the amine's molar mass, by the class's linear solution-density estimate.",
+      "worked_example": {
+        "amine_mass_fraction": 0.5,
+        "amine_molar_mass": 0.11916
+      }
+    },
+    {
+      "assumptions": [
+        "**the integral is the class's midpoint sum, not an analytic integration**: 50 equal intervals of the loading, each evaluated at its midpoint, so the answer is exact for the piecewise-linear differential heat and its kinks are not crossed except at an interval boundary.\n",
+        "**the differential heat is `eos.amine_co2_heat_of_absorption`**, including its strict kinks and the aMDEA blend, so the total carries the same correlations.\n",
+        "**the answer is positive and per mole of amine**, while the differential heat is negative and per mole of CO2; this is the class's `sum |heat| dAlpha`.\n"
+      ],
+      "available": true,
+      "equation": "total = sum over i = 0..49 of |heat((i+0.5)*dAlpha)|*dAlpha, with dAlpha = loading/50 and heat the class's differential CO2 heat, in kJ per mol amine",
+      "id": "eos.amine_total_heat_released",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The amine: MEA, DEA, MDEA or the activated-MDEA (MDEA + piperazine) blend.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "amine_type",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "mea",
+            "dea",
+            "mdea",
+            "amdea"
+          ]
+        },
+        {
+          "default": null,
+          "description": "Amine mass fraction of the aqueous solution; the class documents 0-1 and does not guard it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "amine_mass_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "The class documents 0-1 and neither refuses nor clamps; outside it the concentration correction extrapolates.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Final CO2 loading in mol CO2 per mol amine; the integral runs from zero to it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "co2_loading",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A negative loading is not a state; the class computes with it anyway.\n",
+              "severity": "warning"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": null,
+              "min_inclusive": true,
+              "rationale": "The enum's practical maxima are 0.5 (MEA), 0.5 (DEA), 1.0 (MDEA) and 0.8 (aMDEA); the class does not bound the loading.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Solution temperature; positive and finite.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero and below are not states. The class does not guard it.\n",
+              "severity": "error"
+            },
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 373.15,
+              "max_inclusive": true,
+              "min": 273.15,
+              "min_inclusive": true,
+              "rationale": "The correlations' engineering window, 0-100 C; the class does not bound it.\n",
+              "severity": "warning"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        }
+      ],
+      "name": "Total CO2 heat released in an aqueous amine solution",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "Total heat released up to the stated loading, kJ per mol amine in the class and published here as J/mol; positive.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "total_heat",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "931452fdd5aa62f4cfeea63d30618222b0378aef3fdb400151f722c0420917d1",
+        "rust_sha256": "ed79bbe8b74aaf9a92e42f75aa702a0baf350d66e7ed3d4dd86e183814b92159",
+        "spec_sha256": "e38fcc4db2eb84f99392cb24f985eb6a2d0e54c8170677f3c56368d7dfc274b4",
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "The per-amine differential-heat correlations are those of `eos.amine_co2_heat_of_absorption` (Kim-Svendsen, Carson et al., Arcis et al.)."
+      ],
+      "refusal": null,
+      "summary": "The integral heat released when CO2 is absorbed into an aqueous amine solution up to a stated loading, by a 50-step midpoint sum of the class's differential heat.",
+      "worked_example": {
+        "T": 313.15,
+        "amine_mass_fraction": 0.3,
+        "amine_type": "mea",
+        "co2_loading": 0.4
+      }
+    },
+    {
+      "assumptions": [
         "The evaluated pressure must be finite, positive and at or below `Pc`. An extrapolation past the critical pressure is refused rather than clipped."
       ],
       "available": true,

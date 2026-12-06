@@ -1,0 +1,313 @@
+id = "eos.amine_co2_partial_pressure"
+name = "Kent-Eisenberg CO2 partial pressure over a loaded amine solution"
+summary = "The equilibrium CO2 partial pressure over an aqueous amine solution, from the class's apparent-equilibrium (Kent-Eisenberg) speciation and Henry's law."
+equation = "p = henry(T)*c_free/100 bar, with c_free from the class's charge and carbon balances, solved by a fixed 200-iteration geometric bisection on h in [1e-14, 1]"
+latex = '''p_{CO_2} = \frac{H_{CO_2}(T)\,[CO_2]_{free}}{100},\qquad k_1=\exp\left(-\frac{12092.1}{T}-36.7816\ln T+235.482\right)'''
+assumptions = [
+    "**the activity coefficients are one**: the model is the class's apparent-equilibrium speciation, with its carbonate, water and amine constants fitted to reproduce the Jou/Mather/Otto and Lee/Otto/Mather VLE bands to about a factor of two in the engineering loading window.\n",
+    "**MDEA is tertiary and forms no carbamate**; MEA and DEA are primary/secondary and carry a carbamate equilibrium solved by a nested carbon balance.\n",
+    "**the class's own `AmineType` is three values**, MEA, DEA and MDEA. `AmineSystem` maps an activated-MDEA system onto MDEA for this call; that mapping belongs to the system class and is not part of this member.\n",
+]
+notes = [
+    "**the solver is the class's transcription, not a root finder**: 200 outer geometric-bisection iterations on `[1e-14, 1]`, and for the carbamate amines up to 200 inner carbon-balance iterations with its 1e-12 stop test. Both mirrors run the same operations.\n",
+    "**the class's constants are mol/L and kPa*L/mol based**; this id takes the molarity in mol/m³ and divides by 1000, and publishes the class's `pkPa / 100` in bar, its own unit and standard state.\n",
+    "**the class's guards are the ranges**: non-positive `T` or `molarity`, and a negative loading, throw. The class answers NaN for a NaN temperature or an infinite loading; the port refuses any non-finite input. Loading zero answers zero.\n",
+]
+references = [
+    "Kent, R. L.; Eisenberg, B. (1976). \"Better data for amine treating.\" Hydrocarbon Processing 55(2), 87-90.",
+    "Edwards, T. J.; Maurer, G.; Newman, J.; Prausnitz, J. M. (1978). \"Vapor-liquid equilibria in multicomponent aqueous solutions of volatile weak electrolytes.\" AIChE Journal 24(6), 966-976.",
+    "Versteeg, G. F.; van Swaaij, W. P. M. (1988). \"Solubility and diffusivity of acid gases (CO2, N2O) in aqueous alkanolamine solutions.\" J. Chem. Eng. Data 33(1), 29-34.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/amines/AmineKentEisenberg.partialPressureCO2Bara` is the port source.",
+]
+[source]
+standard = "`AmineKentEisenberg.partialPressureCO2Bara`: the Kent-Eisenberg (1976) apparent-equilibrium speciation with Edwards et al. (1978) constants and Versteeg-van Swaaij (1988) Henry's law"
+edition = "Charge, carbon and amine balances plus Henry's law; 200-iteration geometric bisection on the hydrogen-ion concentration."
+
+[source.neqsim]
+class = "AmineKentEisenberg"
+members = ["AmineKentEisenberg.partialPressureCO2Bara", "AmineKentEisenberg.AmineType"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.amine_type]
+type = "enum"
+values = ["mea", "dea", "mdea"]
+description = "The amine's family: monoethanolamine (primary, carbamate), diethanolamine (secondary, carbamate) or methyldiethanolamine (tertiary, no carbamate).\n"
+[inputs.T]
+unit = "K"
+description = "Solution temperature; positive and finite.\n"
+[inputs.molarity]
+unit = "mol/m**3"
+description = "Total amine concentration; positive and finite. The class takes mol/L and this id divides by 1000.\n"
+[inputs.co2_loading]
+unit = "dimensionless"
+description = "CO2 loading in mol CO2 per mol amine; non-negative. Zero answers zero, as the class answers it.\n"
+[outputs.partial_pressure]
+unit = "bar"
+description = "Equilibrium CO2 partial pressure over the loaded solution.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class throws on a temperature at or below zero; it is not a state.\n"
+[[valid_range]]
+quantity = "T"
+min = 273.15
+max = 373.15
+min_inclusive = true
+max_inclusive = true
+severity = "warning"
+rationale = "The model's engineering window, 0-100 C, where the class's regression anchors (Jou/Mather/Otto at 40 C and 100 C) sit; the class does not bound it.\n"
+[[valid_range]]
+quantity = "molarity"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "The class throws on a non-positive amine molarity.\n"
+[[valid_range]]
+quantity = "co2_loading"
+min = 0.0
+severity = "error"
+rationale = "The class throws on a negative loading.\n"
+[[valid_range]]
+quantity = "co2_loading"
+max = 1.0
+severity = "warning"
+rationale = "One mole of CO2 per mole of amine is the speciation's stoichiometric ceiling; the class does not bound the loading.\n"
+[worked_example]
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MDEA_m_4.2800000000000000_T_313.15000000000000_l_0.40000000000000000"
+derivation = "50 wt% MDEA, 4.28 mol/L, at 313.15 K and loading 0.4:\n\n  carbonTotal = 0.4*4.28 = 1.712 mol/L\n  k1 = 5.020470184387013e-07, k2 = 6.009626776879504e-11,\n  kw = 2.888447567071767e-14, kam = 2.409042661442037e-09\n  the 200-iteration bisection leaves h = 1.6907078922007754e-09\n  denom = 1 + k1/h + k1*k2/h^2;  freeCO2 = 1.712/denom = 0.0055494367883922495 mol/L\n  henry = 2.82e6*exp(-2044/313.15) = 4125.836505966777 kPa*L/mol\n  p = 4125.836505966777*0.0055494367883922495/100 = 0.2289606888910377 bar\n"
+tolerance = 1e-12
+[worked_example.inputs]
+amine_type = "mdea"
+T = 313.15
+molarity = 4280.0
+co2_loading = 0.4
+[worked_example.expected]
+partial_pressure = 0.2289606888910377
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim AmineKentEisenberg.partialPressureCO2Bara"
+
+[[provenance.constants]]
+name = "KPA_PER_BAR"
+value = 100.0
+source = "NeqSim AmineKentEisenberg.partialPressureCO2Bara's `pkPa / 100.0`"
+[[provenance.constants]]
+name = "LITRES_PER_CUBIC_METRE"
+value = 1000.0
+source = "The class's mol/L basis against this id's mol/m3 input"
+[[provenance.constants]]
+name = "CO2_HYDRATION_A"
+value = 12092.1
+source = "NeqSim AmineKentEisenberg.kCO2, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "CO2_HYDRATION_B"
+value = 36.7816
+source = "NeqSim AmineKentEisenberg.kCO2, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "CO2_HYDRATION_C"
+value = 235.482
+source = "NeqSim AmineKentEisenberg.kCO2, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "BICARBONATE_A"
+value = 12431.7
+source = "NeqSim AmineKentEisenberg.kHCO3, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "BICARBONATE_B"
+value = 35.4819
+source = "NeqSim AmineKentEisenberg.kHCO3, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "BICARBONATE_C"
+value = 220.067
+source = "NeqSim AmineKentEisenberg.kHCO3, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "WATER_ION_PRODUCT_A"
+value = 13445.9
+source = "NeqSim AmineKentEisenberg.kWater, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "WATER_ION_PRODUCT_B"
+value = 22.4773
+source = "NeqSim AmineKentEisenberg.kWater, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "WATER_ION_PRODUCT_C"
+value = 140.932
+source = "NeqSim AmineKentEisenberg.kWater, Edwards et al. (1978)"
+[[provenance.constants]]
+name = "HENRY_PREEXPONENTIAL"
+value = 2820000.0
+source = "NeqSim AmineKentEisenberg.henryCO2, Versteeg-van Swaaij (1988)"
+[[provenance.constants]]
+name = "HENRY_TEMPERATURE"
+value = 2044.0
+source = "NeqSim AmineKentEisenberg.henryCO2, Versteeg-van Swaaij (1988)"
+[[provenance.constants]]
+name = "MEA_DISSOCIATION_OFFSET"
+value = -3.1
+source = "NeqSim AmineKentEisenberg.kAmine(MEA)"
+[[provenance.constants]]
+name = "MEA_DISSOCIATION_TEMPERATURE"
+value = 5630.0
+source = "NeqSim AmineKentEisenberg.kAmine(MEA)"
+[[provenance.constants]]
+name = "DEA_DISSOCIATION_OFFSET"
+value = -3.66
+source = "NeqSim AmineKentEisenberg.kAmine(DEA)"
+[[provenance.constants]]
+name = "DEA_DISSOCIATION_TEMPERATURE"
+value = 5000.0
+source = "NeqSim AmineKentEisenberg.kAmine(DEA)"
+[[provenance.constants]]
+name = "MDEA_DISSOCIATION_OFFSET"
+value = -6.4
+source = "NeqSim AmineKentEisenberg.kAmine(MDEA)"
+[[provenance.constants]]
+name = "MDEA_DISSOCIATION_TEMPERATURE"
+value = 4210.0
+source = "NeqSim AmineKentEisenberg.kAmine(MDEA)"
+[[provenance.constants]]
+name = "MEA_CARBAMATE_OFFSET"
+value = 3.9
+source = "NeqSim AmineKentEisenberg.kCarbamate(MEA)"
+[[provenance.constants]]
+name = "MEA_CARBAMATE_TEMPERATURE"
+value = 1800.0
+source = "NeqSim AmineKentEisenberg.kCarbamate(MEA)"
+[[provenance.constants]]
+name = "DEA_CARBAMATE_OFFSET"
+value = 4.8
+source = "NeqSim AmineKentEisenberg.kCarbamate(DEA)"
+[[provenance.constants]]
+name = "DEA_CARBAMATE_TEMPERATURE"
+value = 1800.0
+source = "NeqSim AmineKentEisenberg.kCarbamate(DEA)"
+[[provenance.constants]]
+name = "MAX_BISECTION"
+value = 200
+source = "NeqSim AmineKentEisenberg.MAX_BISECTION"
+[[provenance.constants]]
+name = "MAX_INNER"
+value = 200
+source = "NeqSim AmineKentEisenberg.MAX_INNER"
+[[provenance.constants]]
+name = "BISECTION_LOWER"
+value = 1.0e-14
+source = "NeqSim AmineKentEisenberg.solveTertiary/solveCarbamate's `lo`"
+[[provenance.constants]]
+name = "BISECTION_UPPER"
+value = 1.0
+source = "NeqSim AmineKentEisenberg.solveTertiary/solveCarbamate's `hi`"
+[[provenance.constants]]
+name = "INNER_RELATIVE_TOLERANCE"
+value = 1.0e-12
+source = "NeqSim AmineKentEisenberg.freeCO2AtH's stop test"
+[[provenance.constants]]
+name = "CARBON_FLOOR"
+value = 1.0e-30
+source = "NeqSim AmineKentEisenberg.freeCO2AtH's `Math.max(carbon, 1.0e-30)`"
+
+[implementations]
+python = "azoth.eos.amine_co2_partial_pressure"
+rust = "azoth_eos::amine_co2_partial_pressure"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "mdea_at_forty_celsius_and_ten_percent_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MDEA_m_4.2800000000000000_T_313.15000000000000_l_0.10000000000000000: the upstream test's 0.0093 bar anchor."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mdea"
+T = 313.15
+molarity = 4280.0
+co2_loading = 0.1
+[tests.expected]
+partial_pressure = 0.009331670492443
+[[tests]]
+id = "mea_at_half_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MEA_m_5.0000000000000000_T_313.15000000000000_l_0.50000000000000000: the upstream test's 0.05-0.3 bar band."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mea"
+T = 313.15
+molarity = 5000.0
+co2_loading = 0.5
+[tests.expected]
+partial_pressure = 0.14261683938417843
+[[tests]]
+id = "mea_at_one_fifth_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MEA_m_5.0000000000000000_T_313.15000000000000_l_0.20000000000000000: MEA binds CO2 tighter than MDEA at equal loading."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mea"
+T = 313.15
+molarity = 5000.0
+co2_loading = 0.2
+[tests.expected]
+partial_pressure = 0.0009284865116543749
+[[tests]]
+id = "dea_at_forty_percent_loading"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.DEA_m_4.7000000000000000_T_313.15000000000000_l_0.40000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "dea"
+T = 313.15
+molarity = 4700.0
+co2_loading = 0.4
+[tests.expected]
+partial_pressure = 0.14101527409523704
+[[tests]]
+id = "mdea_at_one_hundred_celsius"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MDEA_m_4.2800000000000000_T_373.15000000000000_l_0.40000000000000000: the stripping end."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mdea"
+T = 373.15
+molarity = 4280.0
+co2_loading = 0.4
+[tests.expected]
+partial_pressure = 6.544651435644981
+[[tests]]
+id = "mea_at_one_hundred_celsius"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MEA_m_5.0000000000000000_T_373.15000000000000_l_0.40000000000000000"
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mea"
+T = 373.15
+molarity = 5000.0
+co2_loading = 0.4
+[tests.expected]
+partial_pressure = 2.1634569521798594
+[[tests]]
+id = "zero_loading_answers_zero"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/amine_probe.tsv, partial_pressure.MDEA_m_4.2800000000000000_T_313.15000000000000_l_0.0000000000000000: the class's own branch."
+tolerance = 1e-12
+[tests.inputs]
+amine_type = "mdea"
+T = 313.15
+molarity = 4280.0
+co2_loading = 0.0
+[tests.expected]
+partial_pressure = 0.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

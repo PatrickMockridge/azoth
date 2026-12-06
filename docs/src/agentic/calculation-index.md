@@ -43,7 +43,12 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | id | Purpose | Verification | Covering skill |
 |---|---|---|---|
 | [`eos.acid_solubility_in_co2_ppm`](../eos/acid_solubility_in_co2_ppm.md) | Acid solubility in a CO2 carrier | `partially_verified` | — |
+| [`eos.amine_co2_heat_of_absorption`](../eos/amine_co2_heat_of_absorption.md) | The differential heat released per mole of CO2 absorbed into an aqueous amine solution at a stated loading, amine concentration and temperature, by the class's screening correlations. | `partially_verified` | — |
+| [`eos.amine_co2_partial_pressure`](../eos/amine_co2_partial_pressure.md) | The equilibrium CO2 partial pressure over an aqueous amine solution, from the class's apparent-equilibrium (Kent-Eisenberg) speciation and Henry's law. | `partially_verified` | — |
 | [`eos.amine_diffusivity`](../eos/amine_diffusivity.md) | Aqueous amine effective diffusivities | `partially_verified` | — |
+| [`eos.amine_h2s_heat_of_absorption`](../eos/amine_h2s_heat_of_absorption.md) | The heat released per mole of H2S absorbed into an aqueous amine solution at a stated temperature, by the class's base heat with its Kirchhoff temperature correction. | `partially_verified` | — |
+| [`eos.amine_molarity`](../eos/amine_molarity.md) | The amine molarity of an aqueous amine solution from the amine mass fraction and the amine's molar mass, by the class's linear solution-density estimate. | `partially_verified` | — |
+| [`eos.amine_total_heat_released`](../eos/amine_total_heat_released.md) | The integral heat released when CO2 is absorbed into an aqueous amine solution up to a stated loading, by a 50-step midpoint sum of the class's differential heat. | `partially_verified` | — |
 | [`eos.amine_viscosity`](../eos/amine_viscosity.md) | Aqueous amine viscosity from the Weiland and Teng correlations | `partially_verified` | — |
 | [`eos.ammonia_phase`](../eos/ammonia_phase.md) | Ammonia reference phase state | `partially_verified` | — |
 | [`eos.antoine_vapor_pressure`](../eos/antoine_vapor_pressure.md) | Saturation pressure of a pure component from an Antoine-type correlation. Use it for boiling, flash and relief screening when a fitted vapour-pressure curve is available. | `verified` | — |

@@ -821,6 +821,54 @@ pub fn acid_solubility_in_co2_ppm(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Differential CO2 heat of absorption in an aqueous amine solution.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_type, amine_mass_fraction, co2_loading, T))]
+#[pyo3(text_signature = "(amine_type, amine_mass_fraction, co2_loading, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_co2_heat_of_absorption(
+    py: Python<'_>,
+    amine_type: &str,
+    amine_mass_fraction: f64,
+    co2_loading: f64,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyAmineCo2HeatOfAbsorptionResult> {
+    azoth_eos::amine_co2_heat_of_absorption::amine_co2_heat_of_absorption(
+        amine_type,
+        amine_mass_fraction,
+        co2_loading,
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyAmineCo2HeatOfAbsorptionResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Kent-Eisenberg CO2 partial pressure over a loaded amine solution.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_type, T, molarity, co2_loading))]
+#[pyo3(text_signature = "(amine_type, T, molarity, co2_loading)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_co2_partial_pressure(
+    py: Python<'_>,
+    amine_type: &str,
+    T: f64,
+    molarity: f64,
+    co2_loading: f64,
+) -> PyResult<crate::transport_gen::PyAmineCo2PartialPressureResult> {
+    azoth_eos::amine_co2_partial_pressure::amine_co2_partial_pressure(
+        amine_type,
+        kelvins(T),
+        moles_per_cubic_meter(molarity),
+        co2_loading,
+    )
+    .map(|r| crate::transport_gen::PyAmineCo2PartialPressureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Aqueous amine effective diffusivities.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -853,6 +901,65 @@ pub fn amine_diffusivity(
         co2_index,
     )
     .map(|r| crate::transport_gen::PyAmineDiffusivityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Heat of H2S absorption in an aqueous amine solution.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T))]
+#[pyo3(text_signature = "(T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_h2s_heat_of_absorption(
+    py: Python<'_>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyAmineH2sHeatOfAbsorptionResult> {
+    azoth_eos::amine_h2s_heat_of_absorption::amine_h2s_heat_of_absorption(kelvins(T))
+        .map(|r| crate::transport_gen::PyAmineH2sHeatOfAbsorptionResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Amine solution molarity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_mass_fraction, amine_molar_mass))]
+#[pyo3(text_signature = "(amine_mass_fraction, amine_molar_mass)")]
+pub fn amine_molarity(
+    py: Python<'_>,
+    amine_mass_fraction: f64,
+    amine_molar_mass: f64,
+) -> PyResult<crate::transport_gen::PyAmineMolarityResult> {
+    azoth_eos::amine_molarity::amine_molarity(
+        amine_mass_fraction,
+        kilograms_per_mole(amine_molar_mass),
+    )
+    .map(|r| crate::transport_gen::PyAmineMolarityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Total CO2 heat released in an aqueous amine solution.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_type, amine_mass_fraction, co2_loading, T))]
+#[pyo3(text_signature = "(amine_type, amine_mass_fraction, co2_loading, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_total_heat_released(
+    py: Python<'_>,
+    amine_type: &str,
+    amine_mass_fraction: f64,
+    co2_loading: f64,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyAmineTotalHeatReleasedResult> {
+    azoth_eos::amine_total_heat_released::amine_total_heat_released(
+        amine_type,
+        amine_mass_fraction,
+        co2_loading,
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyAmineTotalHeatReleasedResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

@@ -987,18 +987,17 @@ classes = [
 ]
 
 [[package]]
-id = "tier4.amines.port"
+id = "tier4.amines.system.internal"
 tier = 4
-title = "Amines"
-state = "port"
-loc = 1332
-deps = 5
+title = "Amines — system wrapper"
+state = "internal"
+loc = 561
+deps = 7
 capture = ""
 new_solver = false
 size = "M"
+blocked_by = "amine system builder and electrolyte-CPA flash; its equilibrium and heat accessors delegate to the ported AmineKentEisenberg and AmineHeatOfAbsorption calculations, and its rigorous path is the electrolyte-CPA EOS this tree carries"
 classes = [
-    "AmineHeatOfAbsorption",
-    "AmineKentEisenberg",
     "AmineSystem",
 ]
 
