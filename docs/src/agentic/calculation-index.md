@@ -458,7 +458,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.psv_fire_sizing`](../process/psv_fire_sizing.md) | PSV fire sizing | `partially_verified` | `azoth-depressurization-screening`, `azoth-psv-orifice-screening`, `azoth-relief-load-screening` |
 | [`process.psv_sizing`](../process/psv_sizing.md) | PSV sizing | `partially_verified` | `azoth-acoustic-induced-vibration-screening`, `azoth-depressurization-screening`, `azoth-psv-orifice-screening`, `azoth-relief-load-screening` |
 | [`process.psv_valve`](../process/psv_valve.md) | PSV latch and relief flow | `partially_verified` | `azoth-depressurization-screening` |
-| [`process.pump`](../process/pump.md) | Pump | `partially_verified` | — |
+| [`process.pump`](../process/pump.md) | Liquid pump duty and first-pass mechanical design: the isentropic or curve-driven head, outlet state, power, NPSH available and required, a cavitation flag, and the API 610 design sizing behind `mechanical_design`. Use it for pump hydraulics, an NPSH screen or a preliminary pump selection. | `partially_verified` | — |
 | [`process.pump_deadhead`](../process/pump_deadhead.md) | Pump deadhead and minimum-flow temperature rise | `partially_verified` | — |
 | [`process.ranz_marshall_release`](../process/ranz_marshall_release.md) | Ranz-Marshall component-transfer orifice release | `partially_verified` | — |
 | [`process.rate_based_packed_column`](../process/rate_based_packed_column.md) | Rate-based packed column | `partially_verified` | — |

@@ -1,6 +1,7 @@
 id = "process.pump"
 name = "Pump"
 kind = "direct"
+summary = "Liquid pump duty and first-pass mechanical design: the isentropic or curve-driven head, outlet state, power, NPSH available and required, a cavitation flag, and the API 610 design sizing behind `mechanical_design`. Use it for pump hydraulics, an NPSH screen or a preliminary pump selection."
 assumptions = [
     "**an inlet carries four of the record's five fields and an outlet all five.** `h` is a state function of `(T, P, z)` - the same flash decides it - so accepting one would let a case hand over a state that does not exist, while an outlet reports the `h` it reached because a machine changes it.",
     "**this is `unit_ops.pump`'s arithmetic, and the performance curve is a second branch beside it.** The isentropic kernel is `azoth_process::kernels::pump` and the reduced curve `azoth_process::pump_chart`; what is here is the declared input list and the result type.",
