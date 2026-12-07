@@ -133,6 +133,7 @@ pub(crate) fn salt_state(
 /// `ln IAP = stoc1 ln(g1 m1) + stoc2 ln(g2 m2) + 3 ln(g3 m3) + 2 ln(g4 m4)`, where `m3` is
 /// water's molality and `m4` the hydrogen ion's. The 3 and 2 are the class's own; the two
 /// stoichiometries are the row's.
+#[allow(clippy::too_many_arguments)]
 fn hydromagnesite_ratio(
     z: &[f64],
     record: &SaltRecord,
@@ -148,7 +149,7 @@ fn hydromagnesite_ratio(
     let Some(oh) = oh else {
         return 0.0;
     };
-    if !(solvent > 0.0) || !(ksp > 0.0) || !ksp.is_finite() {
+    if !solvent.is_finite() || solvent <= 0.0 || !ksp.is_finite() || ksp <= 0.0 {
         return 0.0;
     }
     let m1 = z[first] / solvent;
