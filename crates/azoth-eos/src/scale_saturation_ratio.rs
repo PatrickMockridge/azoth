@@ -31,10 +31,10 @@ const R_CM3_BAR: f64 = 83.1446;
 const REFERENCE_PRESSURE_BAR: f64 = 1.01325;
 
 /// Below this molality the ion activity product is taken as zero.
-const MIN_MOLALITY: f64 = 1.0e-30;
+pub(crate) const MIN_MOLALITY: f64 = 1.0e-30;
 
 /// The clamp on `ln SR`, NeqSim's own: `exp(69)` is about `1e30`.
-const LN_SR_CLAMP: f64 = 69.0;
+pub(crate) const LN_SR_CLAMP: f64 = 69.0;
 
 /// One salt's saturation ratio in an aqueous phase.
 ///

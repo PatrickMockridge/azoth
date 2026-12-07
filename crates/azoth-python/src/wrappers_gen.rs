@@ -821,6 +821,35 @@ pub fn acid_solubility_in_co2_ppm(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Ion dosing to scale saturation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, salt, ion, T, P))]
+#[pyo3(text_signature = "(components, z, salt, ion, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn add_ion_to_scale_saturation(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    salt: &str,
+    ion: &str,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyAddIonToScaleSaturationResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    azoth_eos::add_ion_to_scale_saturation::add_ion_to_scale_saturation(
+        &components_refs,
+        &z,
+        salt,
+        ion,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyAddIonToScaleSaturationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Differential CO2 heat of absorption in an aqueous amine solution.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

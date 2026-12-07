@@ -7226,6 +7226,46 @@ impl From<&azoth_eos::results::ScaleControlRow> for PyScaleControlRow {
     }
 }
 
+/// the applicable `compsalt` rows at the dosed composition, in file order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ScaleSaltRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyScaleSaltRow {
+    /// the row's ion pair, as `compsalt` spells the two ions.
+    #[pyo3(get)]
+    pub ions: String,
+    /// the row's `IAP/Ksp`.
+    #[pyo3(get)]
+    pub saturation_ratio: f64,
+    /// the row's `Ksp` at the dosed state.
+    #[pyo3(get)]
+    pub solubility_product: f64,
+}
+
+#[pymethods]
+impl PyScaleSaltRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "ScaleSaltRow(ions={}, saturation_ratio={}, solubility_product={})",
+            self.ions, self.saturation_ratio, self.solubility_product
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ScaleSaltRow> for PyScaleSaltRow {
+    fn from(row: &azoth_eos::results::ScaleSaltRow) -> Self {
+        Self {
+            ions: row.ions.clone(),
+            saturation_ratio: row.saturation_ratio,
+            solubility_product: row.solubility_product,
+        }
+    }
+}
+
 /// The treated minus baseline index, over the baseline's minerals.
 #[pyclass(
     frozen,

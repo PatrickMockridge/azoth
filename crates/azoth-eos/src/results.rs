@@ -7491,6 +7491,60 @@ impl CalcResult for MultiMineralScaleEquilibriumResult {
     }
 }
 
+/// One `compsalt` row of `eos.add_ion_to_scale_saturation`'s table.
+///
+/// **A `record_list` output's row, so its fields are the spec's own `fields` block.** The
+/// spelling is the transport's: a `String` for the ion pair and bare numbers for the two
+/// dimensionless quantities.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ScaleSaltRow {
+    /// The row's ion pair, as `compsalt` spells the two ions.
+    pub ions: String,
+    /// The row's `IAP/Ksp`.
+    pub saturation_ratio: f64,
+    /// The row's `Ksp` at the dosed state.
+    pub solubility_product: f64,
+}
+
+/// Result of `eos.add_ion_to_scale_saturation`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AddIonToScaleSaturationResult {
+    /// The aqueous phase's mole fractions after the dose.
+    pub dosed_z: Vec<f64>,
+    /// The signed moles of the ion added per mole of feed, before renormalisation.
+    pub dose: f64,
+    /// The target's `IAP/Ksp` before any dose.
+    pub initial_saturation_ratio: f64,
+    /// The target's `IAP/Ksp` at the dosed composition.
+    pub achieved_saturation_ratio: f64,
+    /// Whether the achieved ratio is within `1e-6` of one.
+    pub converged: bool,
+    /// Dose trials taken.
+    pub iterations: u32,
+    /// The applicable `compsalt` rows at the dosed composition, in file order.
+    pub salts: Vec<ScaleSaltRow>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AddIonToScaleSaturationResult {
+    const CALC_ID: &'static str = "eos.add_ion_to_scale_saturation";
+    const FIELDS: &'static [&'static str] = &[
+        "dosed_z",
+        "dose",
+        "initial_saturation_ratio",
+        "achieved_saturation_ratio",
+        "converged",
+        "iterations",
+        "salts",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// One point of `eos.flowline_scale_profile`'s grid.
 ///
 /// **A `record_list` output's row, so its fields are the spec's own `fields` block.** The five

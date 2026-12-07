@@ -48,6 +48,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "characterization.wax_characterise" => azoth_characterization::results::WaxCharacteriseResult::FIELDS.to_vec(),
         "characterization.whitson_gamma_split" => azoth_characterization::results::WhitsonGammaSplitResult::FIELDS.to_vec(),
         "eos.acid_solubility_in_co2_ppm" => azoth_eos::results::AcidSolubilityInCo2PpmResult::FIELDS.to_vec(),
+        "eos.add_ion_to_scale_saturation" => azoth_eos::results::AddIonToScaleSaturationResult::FIELDS.to_vec(),
         "eos.amine_co2_heat_of_absorption" => azoth_eos::results::AmineCo2HeatOfAbsorptionResult::FIELDS.to_vec(),
         "eos.amine_co2_partial_pressure" => azoth_eos::results::AmineCo2PartialPressureResult::FIELDS.to_vec(),
         "eos.amine_diffusivity" => azoth_eos::results::AmineDiffusivityResult::FIELDS.to_vec(),

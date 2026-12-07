@@ -25,10 +25,9 @@ from azoth.core.errors import InvalidInputError, OutOfRangeError, SolverNotConve
 from azoth.core.numerics import divide
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import SaltPrecipitationResult
-from azoth.core.units import Q, from_si, input_to_si
+from azoth.core.units import Q, input_to_si
 from azoth.core.warnings import Warning
-from azoth.eos.reference.pitzer_phase import pitzer_phase
-from azoth.eos.reference.scale_saturation_ratio import scale_saturation_ratio
+from azoth.eos.reference import _salt_equilibrium
 
 MODEL_ID = "eos.salt_precipitation"
 
@@ -94,16 +93,6 @@ def salt_precipitation(
         )
 
     first, second, water = index(record.cation), index(record.anion), index("water")
-    hydrogen: float | None = None
-    for position, candidate in enumerate(components):
-        if candidate.strip().lower() == "h3o+":
-            water_mass = databank.entry("water").molar_mass
-            if water_mass is None:
-                raise InvalidInputError(
-                    "components", "water carries no molar mass in the component databank"
-                )
-            hydrogen = float(z[position] / (z[water] * float(water_mass.to("kg/mol").magnitude)))
-            break
 
     algorithm = spec["algorithm"]
     tolerance = float(algorithm["tolerance"])
@@ -116,19 +105,7 @@ def salt_precipitation(
         x = [divide(value, total) for value in moles]
         # **The coefficients are the brine's own**, re-solved at the composition the extent
         # leaves: `eos.pitzer_phase` over the same names and the same state.
-        coefficients = pitzer_phase(components, T, P, x)
-        return scale_saturation_ratio(
-            salt,
-            x[first],
-            x[second],
-            x[water],
-            coefficients.gamma[first],
-            coefficients.gamma[second],
-            x[water] * coefficients.gamma[water],
-            T,
-            P,
-            h3o_molality=None if hydrogen is None else from_si(hydrogen, "mol/kg"),
-        ).saturation_ratio
+        return _salt_equilibrium.salt_state(components, x, record, T, P)[0]
 
     initial = ratio(0.0)
     if initial <= 1.0:

@@ -429,6 +429,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.add_ion_to_scale_saturation"
+name = "Ion dosing to scale saturation"
+kind = "model"
+namespace = "eos"
+summary = "Dose one ion into a brine until a named scale salt reaches saturation, and report every applicable salt's ratio."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AddIonToScaleSaturation` over the COMPSALT correlations"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.amine_co2_heat_of_absorption"
 name = "Differential CO2 heat of absorption in an aqueous amine solution"
 kind = "calc"

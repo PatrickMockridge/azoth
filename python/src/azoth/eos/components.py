@@ -1397,6 +1397,10 @@ class SaltRecord:
     name: str
     cation: str
     anion: str
+    #: The cation as the table spells it, for a report that prints the table's names.
+    cation_name: str
+    #: The anion as the table spells it.
+    anion_name: str
     cation_stoichiometry: float
     anion_stoichiometry: float
     #: The five solubility-product coefficients. **Their form is not established here** -
@@ -1470,6 +1474,8 @@ def salts() -> tuple[SaltRecord, ...]:
                 name=name,
                 cation=row["ion1"].strip().lower(),
                 anion=row["ion2"].strip().lower(),
+                cation_name=row["ion1"].strip(),
+                anion_name=row["ion2"].strip(),
                 cation_stoichiometry=_column(row, "stoc1"),
                 anion_stoichiometry=_column(row, "stoc2"),
                 ksp=(

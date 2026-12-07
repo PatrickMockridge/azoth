@@ -261,6 +261,7 @@ Five sections, and the difference between them is the point:
 *Models* — whose specs fix a procedure rather than an equation:
 
 - [`eos.acid_solubility_in_co2_ppm`](./eos/acid_solubility_in_co2_ppm.md) — Acid solubility in a CO2 carrier
+- [`eos.add_ion_to_scale_saturation`](./eos/add_ion_to_scale_saturation.md) — Ion dosing to scale saturation
 - [`eos.amine_diffusivity`](./eos/amine_diffusivity.md) — Aqueous amine effective diffusivities
 - [`eos.amine_viscosity`](./eos/amine_viscosity.md) — Aqueous amine viscosity from the Weiland and Teng correlations
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
