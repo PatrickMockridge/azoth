@@ -179,12 +179,19 @@ refusals; `SystemSeawaterProbe` prints the nine-state independent-implementation
 default fluid, a `setSalinity(20)` re-init and the invalid states; `CalciumSulfateProbe`
 prints every getter of the COMPSALT gypsum/anhydrite qualification, whose atmospheric answer
 is `REJECTED` on its own evidence envelope; and `AddIonScaleSaturationProbe` prints the
-`COMPSALT` column names and the table `AddIonToScaleSaturation` returns.
+`COMPSALT` column names, the electrolyte-CPA no-MEG table and MEG refusal, and the
+`SystemPitzer` matrix the port is written against.
 
-**The AddIon capture is the measurement behind a refusal.** The class reads `Ksp-water` ..
-`Ksp-water5`; the H2 table's columns are `KSPWATER` .. `KSPWATER5`, the `SQLException` is
-swallowed by the outer `catch`, and both the no-MEG and MEG rows come back with a
-header-only table and the Fe++ moles unchanged. The port does not repair that.
+**The AddIon capture's Pitzer rows are the oracle.** The class reads
+`getActivityCoefficient` off the phase it is pointed at, so the phase model decides the
+numbers; the port's model is `eos.pitzer_phase`, so the oracle is the `SystemPitzer` halite
+brine at 25, 60 and 90 C and at 400 bara, a dilute brine that doses up, a chloride dose, an
+unknown salt, an absent ion and an absent target, and a MEG brine. At `588eeac` the
+`Ksp-water` columns are found and the electrolyte-CPA no-MEG table is populated - the MEG
+state is refused by the reactive balance guard, and the Pitzer MEG topology by its
+neutral-parameter coverage. The hydromagnesite topology is refused by the Pitzer dataset
+(missing `Mg++|Na+` theta and psi), so the class's special branch is carried from its source
+and is not captured.
 
 ```bash
 cd validation/neqsim
