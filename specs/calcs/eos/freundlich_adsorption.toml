@@ -1,0 +1,191 @@
+id = "eos.freundlich_adsorption"
+name = "Freundlich adsorption isotherm"
+summary = "Surface excess of one gas component on a solid by the Freundlich isotherm, with the table's van't Hoff temperature correction."
+equation = "Kc = K * exp(-dH/R * (1/T - 1/Tref)); q = Kc * P**(1/n) when P > 0 and n > 0, else 0"
+latex = '''K_c = K\exp\!\left(-\frac{\Delta H}{R}\left(\frac{1}{T}-\frac{1}{T_{\mathrm{ref}}}\right)\right),\qquad q=K_c P^{1/n}\quad (P>0,\ n>0),\qquad q=0\ \text{otherwise}'''
+assumptions = [
+    "**the parameters are the vendored `AdsorptionParameters` table's row for the component and the solid**, looked up exactly as the class's SQL query does.\n",
+    "**the partial pressure is the class's `getPartialPressure`**, the phase's component mole fraction times its pressure in bar, and the table's constants are per bar.\n",
+    "**the class answers zero, not a refusal, for `P = 0` or `n <= 0`**: that guard is part of the calculation and is reproduced.\n",
+    "**one calculation is one component**: the class computes one value per phase component, and the adsorbed-phase mole fractions are its sum and division over them.\n",
+]
+notes = [
+    "**an absent pair answers the class's `setDefaultParameters` values**, `K = 2.0`, `n = 2.0`, `Tref = 298.15 K`, `dH = -20000 J/mol`, and reports `parameters_found = false`.\n",
+    "**the class's DRA fallback is unreachable**: it estimates from `eps` and `z0` only when a specific column is missing, and the vendored table has no empty cell, so it is not implemented here.\n",
+    "the class has no saturated capacity and no coverage getter; `q_max` is not a Freundlich parameter and is not published.\n",
+]
+references = [
+    "Freundlich, H. (1906). \"Über die Adsorption in Lösungen.\" Zeitschrift für Physikalische Chemie 57, 385-470.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/.../solidadsorption/FreundlichAdsorption` and the `AdsorptionParameters.csv` resource are the port sources.",
+]
+[source]
+standard = "Freundlich, H. (1906)"
+edition = "The empirical isotherm, evaluated with the class's table parameters and van't Hoff temperature correction."
+
+[source.neqsim]
+class = "FreundlichAdsorption"
+members = [
+    "FreundlichAdsorption.calcAdsorption",
+    "FreundlichAdsorption.loadParameters",
+    "FreundlichAdsorption.getKFreundlich",
+    "FreundlichAdsorption.getNFreundlich",
+    "FreundlichAdsorption.getHeatOfAdsorption",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.component]
+type = "string"
+description = "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n"
+[inputs.partial_pressure]
+unit = "bar"
+description = "The component's partial pressure, the class's `getPartialPressure`; the table's `K_freundlich` is per bar^(1/n).\n"
+[inputs.T]
+unit = "K"
+description = "Absolute temperature at which the corrected constant is evaluated; the table's `TempRef` is the reference.\n"
+[inputs.solid]
+type = "string"
+optional = true
+description = "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n"
+[outputs.surface_excess]
+unit = "mol/kg"
+description = "The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.\n"
+[outputs.n_freundlich]
+unit = "dimensionless"
+description = "The table row's `n_freundlich`, or the class's default 2.0 when the pair is absent.\n"
+[outputs.heat_of_adsorption]
+unit = "J/mol"
+description = "The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.\n"
+[outputs.reference_temperature]
+unit = "K"
+description = "The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.\n"
+[outputs.parameters_found]
+type = "boolean"
+description = "Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.\n"
+[[valid_range]]
+quantity = "partial_pressure"
+min = 0.0
+severity = "error"
+rationale = "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.\n"
+[[valid_range]]
+quantity = "T"
+min = 0.0
+min_inclusive = false
+severity = "error"
+rationale = "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers Infinity.\n"
+[worked_example]
+source = "validation/neqsim/captures/adsorption_probe.tsv, q.CO2.AC.T_298.15000000000000.P_1.0000000000000000.freundlich"
+derivation = "The table's CO2/AC row: K = 5.2 mol/kg/bar^(1/n), n = 1.65, TempRef = 298.15 K, dH = -24000 J/mol. At T = TempRef and P = 1 bar:\n\n  kCorr = 5.2 * exp(-(-24000)/8.3144621 * (1/298.15 - 1/298.15)) = 5.2\n  q     = 5.2 * 1**(1/1.65) = 5.2 mol/kg\n\nwhich is the capture's `.freundlich` row.\n"
+tolerance = 1e-12
+[worked_example.inputs]
+component = "CO2"
+solid = "AC"
+partial_pressure = 1.0
+T = 298.15
+[worked_example.expected]
+surface_excess = 5.2
+n_freundlich = 1.65
+heat_of_adsorption = -24000.0
+reference_temperature = 298.15
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim FreundlichAdsorption.calcAdsorption"
+
+[[provenance.constants]]
+name = "GAS_CONSTANT"
+value = 8.3144621
+source = "NeqSim ThermodynamicConstantsInterface.R, the value FreundlichAdsorption.calcAdsorption's exponent reads"
+[[provenance.constants]]
+name = "DEFAULT_K"
+value = 2.0
+source = "NeqSim FreundlichAdsorption.setDefaultParameters' `kFreundlich[comp] = 2.0`"
+[[provenance.constants]]
+name = "DEFAULT_N"
+value = 2.0
+source = "NeqSim FreundlichAdsorption.setDefaultParameters' `nFreundlich[comp] = 2.0`"
+[[provenance.constants]]
+name = "DEFAULT_TEMPERATURE_REFERENCE"
+value = 298.15
+source = "NeqSim FreundlichAdsorption.setDefaultParameters' `tempRef[comp] = 298.15` K"
+[[provenance.constants]]
+name = "DEFAULT_HEAT_OF_ADSORPTION"
+value = -20000.0
+source = "NeqSim FreundlichAdsorption.setDefaultParameters' `heatOfAdsorption[comp] = -20000.0` J/mol"
+
+[implementations]
+python = "azoth.eos.freundlich_adsorption"
+rust = "azoth_eos::freundlich_adsorption"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_temperature_correction_and_the_exponent"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/adsorption_probe.tsv, q.CO2.Zeolite_13X.T_323.15000000000000.P_1.0000000000000000.freundlich: 25 K above the reference temperature, with n = 1.25.\n"
+tolerance = 1e-12
+[tests.inputs]
+component = "CO2"
+solid = "Zeolite 13X"
+partial_pressure = 1.0
+T = 323.15
+[tests.expected]
+surface_excess = 2.2109718764109427
+n_freundlich = 1.25
+heat_of_adsorption = -36000.0
+reference_temperature = 298.15
+[[tests]]
+id = "ten_bar_water"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/adsorption_probe.tsv, q.water.Zeolite_13X.T_298.15000000000000.P_10.000000000000000.freundlich: the pressure enters through `P**(1/n)`.\n"
+tolerance = 1e-12
+[tests.inputs]
+component = "water"
+solid = "Zeolite 13X"
+partial_pressure = 10.0
+T = 298.15
+[tests.expected]
+surface_excess = 113.55831631055618
+n_freundlich = 1.1
+heat_of_adsorption = -45000.0
+reference_temperature = 298.15
+[[tests]]
+id = "the_zero_pressure_end"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/adsorption_probe.tsv, q.CO2.Zeolite_13X.T_298.15000000000000.P_0.0000000000000000.freundlich: `P > 0` is the class's guard, and zero falls to the else branch.\n"
+tolerance = 1e-12
+[tests.inputs]
+component = "CO2"
+solid = "Zeolite 13X"
+partial_pressure = 0.0
+T = 298.15
+[tests.expected]
+surface_excess = 0.0
+n_freundlich = 1.25
+heat_of_adsorption = -36000.0
+reference_temperature = 298.15
+[[tests]]
+id = "an_absent_pair_uses_the_class_defaults"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/adsorption_probe.tsv, q.CO2.NOPE.T_298.15000000000000.P_1.0000000000000000.freundlich: no row, so K = 2.0 and n = 2.0 answer and the flag is false.\n"
+tolerance = 1e-12
+[tests.inputs]
+component = "CO2"
+solid = "NOPE"
+partial_pressure = 1.0
+T = 298.15
+[tests.expected]
+surface_excess = 2.0
+n_freundlich = 2.0
+heat_of_adsorption = -20000.0
+reference_temperature = 298.15
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -643,6 +643,17 @@ Port on demand, as a caller needs them:
   electrolyte-CPA flash whose equilibrium and heat accessors delegate to those two
   classes; the amine viscosity and diffusivity methods are already
   `eos.amine_viscosity` and `eos.amine_diffusivity`.
+- **Adsorption.** Carried by four ids over the vendored `AdsorptionParameters` table:
+  `LangmuirAdsorption` as `eos.langmuir_adsorption`, `FreundlichAdsorption` as
+  `eos.freundlich_adsorption`, `SipsAdsorption` as `eos.sips_adsorption` and
+  `BETAdsorption` as `eos.bet_adsorption`. The table is compiled to
+  `data/adsorption/adsorption_parameters.csv`; its `eps`, `z0` and `beta` columns are
+  carried for the two phase-coupled classes, which are the row's internal remainder:
+  `CapillaryCondensationModel` reads the phase's surface tension, density and saturation
+  pressure through the internal `FluidPropertyEstimator`, and `PotentialTheoryAdsorption`
+  integrates 500 layers over a cloned system's fugacity coefficients. `BETAdsorption`'s
+  saturation pressure comes from that estimator, so `eos.bet_adsorption` takes it as an
+  input.
 - **Reactive and equilibrium, the rest.** `thermodynamicoperations/chemicalequilibrium/ChemicalEquilibrium`
   - **a name collision**: two classes are called `ChemicalEquilibrium`, and this one is a 100-line
   operation that loops `solveChemEq` over a system's phases until the composition stops moving,

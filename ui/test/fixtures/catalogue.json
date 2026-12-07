@@ -1426,6 +1426,223 @@
     },
     {
       "assumptions": [
+        "**the parameters are the vendored `AdsorptionParameters` table's row for the component and the solid**, looked up exactly as the class's SQL query does.\n",
+        "**the partial pressure and the saturation pressure are separate inputs**, because the class's saturation pressure comes from its internal `FluidPropertyEstimator` (Antoine, then Lee-Kesler); the isotherm takes that datum at the boundary.\n",
+        "**the class has no van't Hoff correction**: it reads only `qmax` and `C_BET` from the row, and the saturation pressure carries the temperature dependence.\n",
+        "**one calculation is one component**: the class computes one value per phase component, and the adsorbed-phase mole fractions are its sum and division over them.\n"
+      ],
+      "available": true,
+      "equation": "x = P/Psat; q = qm*C*x/((1-x)*(1-x+C*x)); x >= 1 answers qm*max_layers; x <= 0 answers 0",
+      "id": "eos.bet_adsorption",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The component's partial pressure, the class's `getPartialPressure`.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "partial_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Absolute temperature; the class reads the table's `qmax` and `C_BET`, and the temperature dependence lives in the saturation pressure.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero makes the saturation-pressure path meaningless and the class answers NaN.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The component's saturation pressure, the class's `getSaturationPressure` after `calculateSaturationPressures`; the estimator behind it is an internal class, so the datum is an input.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "saturation_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The relative pressure divides by it; zero is not a saturation state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "solid",
+          "range": [],
+          "required": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The maximum adsorbed layer count, the class's `setMaxLayers(int)`; absent is `Integer.MAX_VALUE`, its default. A non-integral value is refused, as the field is an int.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "max_layers",
+          "range": [],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The component's molar mass, read only by the class's absent-row default path; a non-positive value is refused.\n",
+          "dimension": "molar_mass",
+          "kind": "quantity",
+          "name": "molar_mass",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "The default-path monolayer capacity divides by it; a component's molar mass is positive.\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "kg/mol",
+          "values": []
+        }
+      ],
+      "name": "BET adsorption isotherm",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "surface_excess",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The class's `getNumberOfLayers` = `q/qm`, zero when `qm < 1e-20`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "number_of_layers",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The table row's `qmax`, the monolayer capacity, or the class's default when the pair is absent.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "q_monolayer",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The table row's `C_BET`, or the class's default 100.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "c_bet",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The class's `getRelativePressure` = `P/Psat`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "relative_pressure",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "parameters_found",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "8cf078f41617f98808632176b9f5d0a313edaed8fa2573bda87748b070d11de0",
+        "rust_sha256": "3421eec5561609cdbacde56815922c09bfa41603ac25f30b471b518e1abcd825",
+        "spec_sha256": "09217f7234c5b3801272f88556b2f5f101492553558cdbfe9e54385a639a8185",
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Brunauer, S.; Emmett, P. H.; Teller, E. (1938). \"Adsorption of gases in multimolecular layers.\" Journal of the American Chemical Society 60(2), 309-319."
+      ],
+      "refusal": null,
+      "summary": "Surface excess of one gas component on a solid by the BET multilayer isotherm at a caller-supplied saturation pressure.",
+      "worked_example": {
+        "T": 298.15,
+        "component": "CO2",
+        "partial_pressure": 1.0,
+        "saturation_pressure": 65.84275132619263,
+        "solid": "Zeolite 13X"
+      }
+    },
+    {
+      "assumptions": [
         "**the concentration is per cubic metre of solution**, not per cubic metre of water, and the answer is the NaCl mass fraction the Batzle-Wang density is written in. The class takes mg/L; this takes kg/m3 and converts with `1e-3` to g/cm3.\n",
         "**the inversion is the class's fixed point**: the first guess uses the fresh-water density and the iteration replaces the density with the brine one, up to 50 steps or `1e-12` in the fraction. The correlation is evaluated at the state's temperature and pressure.\n",
         "**a result above 0.35 is refused**, as the class's `validate` refuses it; a negative concentration is refused as an input.\n",
@@ -5375,6 +5592,156 @@
     },
     {
       "assumptions": [
+        "**the parameters are the vendored `AdsorptionParameters` table's row for the component and the solid**, looked up exactly as the class's SQL query does.\n",
+        "**the partial pressure is the class's `getPartialPressure`**, the phase's component mole fraction times its pressure in bar, and the table's constants are per bar.\n",
+        "**the class answers zero, not a refusal, for `P = 0` or `n <= 0`**: that guard is part of the calculation and is reproduced.\n",
+        "**one calculation is one component**: the class computes one value per phase component, and the adsorbed-phase mole fractions are its sum and division over them.\n"
+      ],
+      "available": true,
+      "equation": "Kc = K * exp(-dH/R * (1/T - 1/Tref)); q = Kc * P**(1/n) when P > 0 and n > 0, else 0",
+      "id": "eos.freundlich_adsorption",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The component's partial pressure, the class's `getPartialPressure`; the table's `K_freundlich` is per bar^(1/n).\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "partial_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Absolute temperature at which the corrected constant is evaluated; the table's `TempRef` is the reference.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers Infinity.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "solid",
+          "range": [],
+          "required": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "name": "Freundlich adsorption isotherm",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "surface_excess",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The table row's `n_freundlich`, or the class's default 2.0 when the pair is absent.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "n_freundlich",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "heat_of_adsorption",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "reference_temperature",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "parameters_found",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "2ee1f9f5148e465aeb122990c90bc78318d356708b2ebee05662fb0c216b41c7",
+        "rust_sha256": "a0d67d833726dde5dae63d273bfda67bbacf6da09372146d14a0959cd1c7736a",
+        "spec_sha256": "a03d68df4aa11cfee9b01b3270485270fe9f110c25c33ff3a3e6954d376c7c82",
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Freundlich, H. (1906). \"Über die Adsorption in Lösungen.\" Zeitschrift für Physikalische Chemie 57, 385-470."
+      ],
+      "refusal": null,
+      "summary": "Surface excess of one gas component on a solid by the Freundlich isotherm, with the table's van't Hoff temperature correction.",
+      "worked_example": {
+        "T": 298.15,
+        "component": "CO2",
+        "partial_pressure": 1.0,
+        "solid": "AC"
+      }
+    },
+    {
+      "assumptions": [
         "the temperature is the gas phase's own; outside `[200, 2000]` K the calculation warns rather than refuses.\n",
         "the correlation is for a binary pair in the gas phase; a mixture's diffusivity is one entry of its matrix.\n"
       ],
@@ -7670,6 +8037,165 @@
       "worked_example": {
         "T": 300.0,
         "component": "helium"
+      }
+    },
+    {
+      "assumptions": [
+        "**the parameters are the vendored `AdsorptionParameters` table's row for the component and the solid**, looked up exactly as the class's SQL query does; the table is the calculation's input, not a component column.\n",
+        "**the partial pressure is the class's `getPartialPressure`**, the phase's component mole fraction times its pressure in bar; the table's constants are per bar, so bar is the unit.\n",
+        "**the temperature correction is the van't Hoff form with the table's `TempRef`**, and the table's `dH_ads` is exothermic (negative).\n",
+        "**one calculation is one component**: the class computes one value per phase component, and the adsorbed-phase mole fractions and selectivity are its sum and division over them.\n"
+      ],
+      "available": true,
+      "equation": "Kc = K * exp(-dH/R * (1/T - 1/Tref)); theta = Kc*P/(1 + Kc*P); q = qmax*theta",
+      "id": "eos.langmuir_adsorption",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The component's partial pressure, the class's `getPartialPressure`; the table's `K_langmuir` is per bar.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "partial_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Absolute temperature at which the corrected constant is evaluated; the table's `TempRef` is the reference.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers NaN.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "solid",
+          "range": [],
+          "required": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "name": "Langmuir adsorption isotherm",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "surface_excess",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The fractional surface coverage, the class's `getCoverage` = `q/qmax`, zero when `qmax < 1e-20`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "coverage",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The table row's `qmax`, or the class's default when the pair is absent.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "q_max",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "heat_of_adsorption",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "reference_temperature",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "parameters_found",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "92e621ec879e765aec0e18a7f6d925fc57988ca1543b59cb36cc5adb27b1be71",
+        "rust_sha256": "791e63e460c82451ed5d9e35cf498d6294b30f4a73fab99cf1f9d5c8e8a2b0a8",
+        "spec_sha256": "5a4053777c04f1036b2211668893b7d9c7bf33747ac2a1dc4dd64f30ddea0efd",
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Langmuir, I. (1918). \"The adsorption of gases on plane surfaces of glass, mica and platinum.\" Journal of the American Chemical Society 40(9), 1361-1403."
+      ],
+      "refusal": null,
+      "summary": "Surface excess of one gas component on a solid by the Langmuir isotherm, with the table's van't Hoff temperature correction.",
+      "worked_example": {
+        "T": 298.15,
+        "component": "CO2",
+        "partial_pressure": 1.0,
+        "solid": "Zeolite 13X"
       }
     },
     {
@@ -13955,6 +14481,174 @@
         "VB": 0.00008816478555304741,
         "eta": 0.0009163064908813372,
         "form": "organic"
+      }
+    },
+    {
+      "assumptions": [
+        "**the parameters are the vendored `AdsorptionParameters` table's row for the component and the solid**, looked up exactly as the class's SQL query does.\n",
+        "**the partial pressure is the class's `getPartialPressure`**, the phase's component mole fraction times its pressure in bar, and the table's constants are per bar.\n",
+        "**the class answers zero, not a refusal, for `P = 0` or `n <= 0`**: that guard is part of the calculation and is reproduced.\n",
+        "**one calculation is one component**: the class computes one value per phase component, and the adsorbed-phase mole fractions and selectivity are its sum and division over them.\n"
+      ],
+      "available": true,
+      "equation": "Kc = K * exp(-dH/R * (1/T - 1/Tref)); kpn = (Kc*P)**(1/n) when P > 0 and n > 0; q = qmax*kpn/(1 + kpn)",
+      "id": "eos.sips_adsorption",
+      "inputs": [
+        {
+          "default": null,
+          "description": "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "component",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The component's partial pressure, the class's `getPartialPressure`; the table's `K_sips` is per bar.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "partial_pressure",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "Absolute temperature at which the corrected constant is evaluated; the table's `TempRef` is the reference.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers NaN.\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "solid",
+          "range": [],
+          "required": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "name": "Sips adsorption isotherm",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "surface_excess",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The fractional surface coverage, the class's `getCoverage` = `q/qmax`, zero when `qmax < 1e-20`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "coverage",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The table row's `qmax`, or the class's default when the pair is absent.\n",
+          "dimension": "molality",
+          "kind": "quantity",
+          "name": "q_max",
+          "optional": false,
+          "unit": "mol/kg",
+          "values": []
+        },
+        {
+          "description": "The table row's `n_sips`, or the class's default 1.2 when the pair is absent.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "n_sips",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "heat_of_adsorption",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "reference_temperature",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "parameters_found",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "9cdc705720df436a219cafc79d0061eac3b31919d6c4590f4f43b9f2982e6404",
+        "rust_sha256": "b1e1fe88fa5166740fae1eed464bdb4fe4c0a5229ed9e51412468ac1a29f304d",
+        "spec_sha256": "c339b728ba2ef749fc9f2955ada8e06714fdc46956c4e47552f84691da9b5855",
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Sips, R. (1948). \"On the structure of a catalyst surface.\" The Journal of Chemical Physics 16(5), 490-495."
+      ],
+      "refusal": null,
+      "summary": "Surface excess of one gas component on a solid by the Sips isotherm, with the table's van't Hoff temperature correction.",
+      "worked_example": {
+        "T": 298.15,
+        "component": "CO2",
+        "partial_pressure": 1.0,
+        "solid": "Zeolite 13X"
       }
     },
     {

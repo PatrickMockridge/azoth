@@ -3323,6 +3323,16 @@ class BeggsBrillSegmentResult:
     warnings: list[Warning]
 
 @final
+class BetAdsorptionResult:
+    surface_excess: Qty
+    number_of_layers: float
+    q_monolayer: Qty
+    c_bet: float
+    relative_pressure: float
+    parameters_found: bool
+    warnings: list[Warning]
+
+@final
 class BnsCharacterizationResult:
     component_count: int
     x: list[float]
@@ -3882,6 +3892,15 @@ class FreezingPointResult:
     warnings: list[Warning]
 
 @final
+class FreundlichAdsorptionResult:
+    surface_excess: Qty
+    n_freundlich: float
+    heat_of_adsorption: Qty
+    reference_temperature: Qty
+    parameters_found: bool
+    warnings: list[Warning]
+
+@final
 class FrictionTheoryConductivityResult:
     conductivity: Qty
     pure_component_conductivity: list[Qty]
@@ -4291,6 +4310,16 @@ class KtaModViscosityResult:
 @final
 class KtaViscosityResult:
     mu: Qty
+    warnings: list[Warning]
+
+@final
+class LangmuirAdsorptionResult:
+    surface_excess: Qty
+    coverage: float
+    q_max: Qty
+    heat_of_adsorption: Qty
+    reference_temperature: Qty
+    parameters_found: bool
     warnings: list[Warning]
 
 @final
@@ -5171,6 +5200,17 @@ class SilicaDissolutionConstantResult:
 @final
 class SilicaScaleSaturationResult:
     saturation_index: float
+    warnings: list[Warning]
+
+@final
+class SipsAdsorptionResult:
+    surface_excess: Qty
+    coverage: float
+    q_max: Qty
+    n_sips: float
+    heat_of_adsorption: Qty
+    reference_temperature: Qty
+    parameters_found: bool
     warnings: list[Warning]
 
 @final
@@ -9166,6 +9206,15 @@ def beggs_brill_segment(
     elevation: float,
     roughness: float,
 ) -> BeggsBrillSegmentResult: ...
+def bet_adsorption(
+    component: str,
+    partial_pressure: float,
+    T: float,
+    saturation_pressure: float,
+    solid: str | None = None,
+    max_layers: float | None = None,
+    molar_mass: float | None = None,
+) -> BetAdsorptionResult: ...
 def bns_characterization(
     sg: float,
     y_co2: float,
@@ -9674,6 +9723,12 @@ def freezing_point(
     solid: str,
     P: float,
 ) -> FreezingPointResult: ...
+def freundlich_adsorption(
+    component: str,
+    partial_pressure: float,
+    T: float,
+    solid: str | None = None,
+) -> FreundlichAdsorptionResult: ...
 def friction_theory_conductivity(
     cv0: list[float],
     tc: list[float],
@@ -10089,6 +10144,12 @@ def kent_eisenberg_phase(
 ) -> KentEisenbergPhaseResult: ...
 def kta_mod_viscosity(component: str, T: float, P: float) -> KtaModViscosityResult: ...
 def kta_viscosity(component: str, T: float) -> KtaViscosityResult: ...
+def langmuir_adsorption(
+    component: str,
+    partial_pressure: float,
+    T: float,
+    solid: str | None = None,
+) -> LangmuirAdsorptionResult: ...
 def lbc_viscosity(
     Tc: list[float],
     Pc: list[float],
@@ -10917,6 +10978,12 @@ def silica_scale_saturation(
     log10_water_activity: float,
     log10_dissolution_constant: float,
 ) -> SilicaScaleSaturationResult: ...
+def sips_adsorption(
+    component: str,
+    partial_pressure: float,
+    T: float,
+    solid: str | None = None,
+) -> SipsAdsorptionResult: ...
 def solid_fugacity(
     heat_of_fusion: float,
     triple_point_temperature: float,

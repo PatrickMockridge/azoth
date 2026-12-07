@@ -9747,3 +9747,147 @@ impl CalcResult for AmineTotalHeatReleasedResult {
         &self.warnings
     }
 }
+
+/// Result of `eos.langmuir_adsorption`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LangmuirAdsorptionResult {
+    /// The amount adsorbed. mol/kg adsorbent.
+    pub surface_excess: Molality,
+    /// The fractional surface coverage, `q/qmax`.
+    pub coverage: f64,
+    /// The saturation capacity the row carries. mol/kg.
+    pub q_max: Molality,
+    /// The heat of adsorption. J/mol; negative for exothermic adsorption.
+    pub heat_of_adsorption: MolarEnergy,
+    /// The temperature the parameters are referred to. K.
+    pub reference_temperature: ThermodynamicTemperature,
+    /// Whether the `(component, solid)` pair is a table row.
+    pub parameters_found: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for LangmuirAdsorptionResult {
+    const CALC_ID: &'static str = "eos.langmuir_adsorption";
+    const FIELDS: &'static [&'static str] = &[
+        "surface_excess",
+        "coverage",
+        "q_max",
+        "heat_of_adsorption",
+        "reference_temperature",
+        "parameters_found",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.freundlich_adsorption`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FreundlichAdsorptionResult {
+    /// The amount adsorbed. mol/kg adsorbent.
+    pub surface_excess: Molality,
+    /// The table's Freundlich exponent.
+    pub n_freundlich: f64,
+    /// The heat of adsorption. J/mol; negative for exothermic adsorption.
+    pub heat_of_adsorption: MolarEnergy,
+    /// The temperature the parameters are referred to. K.
+    pub reference_temperature: ThermodynamicTemperature,
+    /// Whether the `(component, solid)` pair is a table row.
+    pub parameters_found: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for FreundlichAdsorptionResult {
+    const CALC_ID: &'static str = "eos.freundlich_adsorption";
+    const FIELDS: &'static [&'static str] = &[
+        "surface_excess",
+        "n_freundlich",
+        "heat_of_adsorption",
+        "reference_temperature",
+        "parameters_found",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.sips_adsorption`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SipsAdsorptionResult {
+    /// The amount adsorbed. mol/kg adsorbent.
+    pub surface_excess: Molality,
+    /// The fractional surface coverage, `q/qmax`.
+    pub coverage: f64,
+    /// The saturation capacity the row carries. mol/kg.
+    pub q_max: Molality,
+    /// The table's Sips exponent.
+    pub n_sips: f64,
+    /// The heat of adsorption. J/mol; negative for exothermic adsorption.
+    pub heat_of_adsorption: MolarEnergy,
+    /// The temperature the parameters are referred to. K.
+    pub reference_temperature: ThermodynamicTemperature,
+    /// Whether the `(component, solid)` pair is a table row.
+    pub parameters_found: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SipsAdsorptionResult {
+    const CALC_ID: &'static str = "eos.sips_adsorption";
+    const FIELDS: &'static [&'static str] = &[
+        "surface_excess",
+        "coverage",
+        "q_max",
+        "n_sips",
+        "heat_of_adsorption",
+        "reference_temperature",
+        "parameters_found",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.bet_adsorption`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BetAdsorptionResult {
+    /// The amount adsorbed. mol/kg adsorbent.
+    pub surface_excess: Molality,
+    /// The number of adsorbed layers, `q/qm`.
+    pub number_of_layers: f64,
+    /// The monolayer capacity. mol/kg.
+    pub q_monolayer: Molality,
+    /// The BET constant.
+    pub c_bet: f64,
+    /// The relative pressure, `P/Psat`.
+    pub relative_pressure: f64,
+    /// Whether the `(component, solid)` pair is a table row.
+    pub parameters_found: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for BetAdsorptionResult {
+    const CALC_ID: &'static str = "eos.bet_adsorption";
+    const FIELDS: &'static [&'static str] = &[
+        "surface_excess",
+        "number_of_layers",
+        "q_monolayer",
+        "c_bet",
+        "relative_pressure",
+        "parameters_found",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

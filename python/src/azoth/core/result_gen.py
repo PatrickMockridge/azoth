@@ -1252,6 +1252,34 @@ class BeggsBrillSegmentResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class BetAdsorptionResult(_HasWarnings):
+    """Result of ``eos.bet_adsorption``."""
+
+    CALC_ID: ClassVar[str] = "eos.bet_adsorption"
+
+    #: The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent.
+    surface_excess: Q
+
+    #: The class's `getNumberOfLayers` = `q/qm`, zero when `qm < 1e-20`.
+    number_of_layers: float
+
+    #: The table row's `qmax`, the monolayer capacity, or the class's default when the pair is absent.
+    q_monolayer: Q
+
+    #: The table row's `C_BET`, or the class's default 100.
+    c_bet: float
+
+    #: The class's `getRelativePressure` = `P/Psat`.
+    relative_pressure: float
+
+    #: Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    parameters_found: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class BnsCharacterizationResult(_HasWarnings):
     """Result of ``eos.bns_characterization``."""
 
@@ -2805,6 +2833,31 @@ class FreezingPointResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class FreundlichAdsorptionResult(_HasWarnings):
+    """Result of ``eos.freundlich_adsorption``."""
+
+    CALC_ID: ClassVar[str] = "eos.freundlich_adsorption"
+
+    #: The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.
+    surface_excess: Q
+
+    #: The table row's `n_freundlich`, or the class's default 2.0 when the pair is absent.
+    n_freundlich: float
+
+    #: The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.
+    heat_of_adsorption: Q
+
+    #: The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.
+    reference_temperature: Q
+
+    #: Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    parameters_found: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class FrictionTheoryConductivityResult(_HasWarnings):
     """Result of ``eos.friction_theory_conductivity``."""
 
@@ -3925,6 +3978,34 @@ class KtaViscosityResult(_HasWarnings):
 
     #: the helium dynamic viscosity.
     mu: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LangmuirAdsorptionResult(_HasWarnings):
+    """Result of ``eos.langmuir_adsorption``."""
+
+    CALC_ID: ClassVar[str] = "eos.langmuir_adsorption"
+
+    #: The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent.
+    surface_excess: Q
+
+    #: The fractional surface coverage, the class's `getCoverage` = `q/qmax`, zero when `qmax < 1e-20`.
+    coverage: float
+
+    #: The table row's `qmax`, or the class's default when the pair is absent.
+    q_max: Q
+
+    #: The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.
+    heat_of_adsorption: Q
+
+    #: The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.
+    reference_temperature: Q
+
+    #: Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    parameters_found: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -6355,6 +6436,37 @@ class SilicaScaleSaturationResult(_HasWarnings):
 
     #: the decimal-log saturation index; `-inf` when silica is absent.
     saturation_index: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SipsAdsorptionResult(_HasWarnings):
+    """Result of ``eos.sips_adsorption``."""
+
+    CALC_ID: ClassVar[str] = "eos.sips_adsorption"
+
+    #: The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.
+    surface_excess: Q
+
+    #: The fractional surface coverage, the class's `getCoverage` = `q/qmax`, zero when `qmax < 1e-20`.
+    coverage: float
+
+    #: The table row's `qmax`, or the class's default when the pair is absent.
+    q_max: Q
+
+    #: The table row's `n_sips`, or the class's default 1.2 when the pair is absent.
+    n_sips: float
+
+    #: The table row's `dH_ads`, or the class's default; negative for exothermic adsorption.
+    heat_of_adsorption: Q
+
+    #: The temperature the row's parameters are referred to, the table's `TempRef`, or the default 298.15 K.
+    reference_temperature: Q
+
+    #: Whether the `(component, solid)` pair is a row of the table. False is the class's default-parameter path.
+    parameters_found: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]

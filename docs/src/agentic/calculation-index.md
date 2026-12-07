@@ -59,6 +59,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.asphaltene_solid_onset`](../eos/asphaltene_solid_onset.md) | Upper and lower asphaltene onset pressures | `partially_verified` | — |
 | [`eos.barite_celestite_solid_solution`](../eos/barite_celestite_solid_solution.md) | Barite-celestite solid-solution composition and saturation | `partially_verified` | — |
 | [`eos.beggs_brill_segment`](../eos/beggs_brill_segment.md) | Liquid holdup and pressure gradient for one pipe segment from the Beggs-and-Brill correlation. Use it for multiphase line pressure-drop screening. | `partially_verified` | — |
+| [`eos.bet_adsorption`](../eos/bet_adsorption.md) | Surface excess of one gas component on a solid by the BET multilayer isotherm at a caller-supplied saturation pressure. | `partially_verified` | — |
 | [`eos.bns_characterization`](../eos/bns_characterization.md) | BNS fluid characterisation | `partially_verified` | — |
 | [`eos.bns_lbc_viscosity`](../eos/bns_lbc_viscosity.md) | BNS gas viscosity from the fitted LBC parameters | `partially_verified` | — |
 | [`eos.bns_phase`](../eos/bns_phase.md) | BNS phase state | `partially_verified` | — |
@@ -121,6 +122,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.firozabadi_ramley_interface_tension`](../eos/firozabadi_ramley_interface_tension.md) | Gas-liquid interface tension from the Firoozabadi-Ramey correlation. Use it for multiphase-flow and separator screening when interfacial tension is not measured. | `partially_verified` | — |
 | [`eos.flowline_scale_profile`](../eos/flowline_scale_profile.md) | Mineral-scale saturation indices along a flowline's temperature and pressure profile | `partially_verified` | — |
 | [`eos.freezing_point`](../eos/freezing_point.md) | Freezing-point temperature | `partially_verified` | — |
+| [`eos.freundlich_adsorption`](../eos/freundlich_adsorption.md) | Surface excess of one gas component on a solid by the Freundlich isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |
 | [`eos.friction_theory_conductivity`](../eos/friction_theory_conductivity.md) | Thermal conductivity from the friction-theory residual | `partially_verified` | — |
 | [`eos.friction_theory_viscosity`](../eos/friction_theory_viscosity.md) | Viscosity from the friction theory of Quinones-Cisneros and Firoozabadi | `partially_verified` | — |
 | [`eos.fuller_schettler_giddings_diffusivity`](../eos/fuller_schettler_giddings_diffusivity.md) | Gas binary diffusivity from the Fuller-Schettler-Giddings correlation. Use it for gas mixing and mass-transfer estimates when diffusion volumes are known. | `partially_verified` | — |
@@ -176,6 +178,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.kent_eisenberg_phase`](../eos/kent_eisenberg_phase.md) | Fugacity coefficients of a Kent-Eisenberg phase | `partially_verified` | — |
 | [`eos.kta_mod_viscosity`](../eos/kta_mod_viscosity.md) | Helium viscosity from the KTA modified correlation, with its pressure term. Use it for pure helium transport screening; the class refuses every other component. | `partially_verified` | — |
 | [`eos.kta_viscosity`](../eos/kta_viscosity.md) | Helium viscosity from the KTA correlation. Use it for pure helium transport screening; the class refuses every other component. | `partially_verified` | — |
+| [`eos.langmuir_adsorption`](../eos/langmuir_adsorption.md) | Surface excess of one gas component on a solid by the Langmuir isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |
 | [`eos.lbc_viscosity`](../eos/lbc_viscosity.md) | Liquid viscosity from the Lohrenz-Bray-Clark correlation | `partially_verified` | — |
 | [`eos.letsou_stiel_viscosity`](../eos/letsou_stiel_viscosity.md) | Saturated-liquid viscosity of a pure component from the Letsou-Stiel correlation. Use it inside its reduced-temperature band; outside it the class refuses. | `partially_verified` | — |
 | [`eos.lgt_surface_tension`](../eos/lgt_surface_tension.md) | Surface tension from the linear-gradient theory | `partially_verified` | — |
@@ -281,6 +284,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.siddiqi_lucas_diffusivity`](../eos/siddiqi_lucas_diffusivity.md) | Liquid binary diffusivity from the Siddiqi-Lucas correlation. Use it for liquid-phase mass-transfer screening with an aqueous or organic solvent. | `partially_verified` | — |
 | [`eos.silica_dissolution_constant`](../eos/silica_dissolution_constant.md) | Silica dissolution constant at one atmosphere | `partially_verified` | — |
 | [`eos.silica_scale_saturation`](../eos/silica_scale_saturation.md) | Silica scale saturation index | `partially_verified` | — |
+| [`eos.sips_adsorption`](../eos/sips_adsorption.md) | Surface excess of one gas component on a solid by the Sips isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |
 | [`eos.solid_fugacity`](../eos/solid_fugacity.md) | Pure solid fugacity coefficient from fusion properties. Use it for wax and solid-formation screening. | `partially_verified` | — |
 | [`eos.soreide_whitson_2026_aqueous_kij`](../eos/soreide_whitson_2026_aqueous_kij.md) | Soreide-Whitson 2026 aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's kij and its two temperature derivatives. | `partially_verified` | — |
 | [`eos.soreide_whitson_2026_non_aqueous_kij`](../eos/soreide_whitson_2026_non_aqueous_kij.md) | Soreide-Whitson 2026 non-aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's published constant BIP. | `partially_verified` | — |

@@ -9,6 +9,7 @@
 //!   - specs/calcs/eos/amine_total_heat_released.toml
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
+//!   - specs/calcs/eos/bet_adsorption.toml
 //!   - specs/calcs/eos/brine_mass_fraction.toml
 //!   - specs/calcs/eos/brine_salinity_correction.toml
 //!   - specs/calcs/eos/bukacek_water_dew_point.toml
@@ -34,6 +35,7 @@
 //!   - specs/calcs/eos/emulsion_viscosity.toml
 //!   - specs/calcs/eos/erosion_prediction.toml
 //!   - specs/calcs/eos/firozabadi_ramley_interface_tension.toml
+//!   - specs/calcs/eos/freundlich_adsorption.toml
 //!   - specs/calcs/eos/fuller_schettler_giddings_diffusivity.toml
 //!   - specs/calcs/eos/gerg_water_alpha.toml
 //!   - specs/calcs/eos/hayduk_minhas_diffusivity.toml
@@ -56,6 +58,7 @@
 //!   - specs/calcs/eos/katz_firoozabadi_bip.toml
 //!   - specs/calcs/eos/kta_mod_viscosity.toml
 //!   - specs/calcs/eos/kta_viscosity.toml
+//!   - specs/calcs/eos/langmuir_adsorption.toml
 //!   - specs/calcs/eos/letsou_stiel_viscosity.toml
 //!   - specs/calcs/eos/liquid_heat_capacity.toml
 //!   - specs/calcs/eos/liquid_viscosity_pure.toml
@@ -104,6 +107,7 @@
 //!   - specs/calcs/eos/schwartzentruber_alpha.toml
 //!   - specs/calcs/eos/seawater_properties.toml
 //!   - specs/calcs/eos/siddiqi_lucas_diffusivity.toml
+//!   - specs/calcs/eos/sips_adsorption.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml
@@ -1940,6 +1944,252 @@ pub static BEGGS_BRILL_SEGMENT_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: BEGGS_BRILL_SEGMENT_TESTS,
+};
+
+/// Registry entry for `eos.bet_adsorption`.
+static BET_ADSORPTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "partial_pressure",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "An absolute temperature; zero makes the saturation-pressure path meaningless and the class answers NaN.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "saturation_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The relative pressure divides by it; zero is not a saturation state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "molar_mass",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "The default-path monolayer capacity divides by it; a component's molar mass is positive.",
+        },
+    },
+];
+
+static BET_ADSORPTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "a_finite_layer_count",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("partial_pressure", 0.015893764349941653),
+            ("T", 298.15),
+            ("saturation_pressure", 0.031787528699883306),
+            ("max_layers", 3.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "water"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 24.301596351197265),
+            ("number_of_layers", 1.5678449258836946),
+            ("q_monolayer", 15.5),
+            ("c_bet", 500.0),
+            ("relative_pressure", 0.5),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "at_saturation_the_class_answers_its_sentinel",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("partial_pressure", 1.0),
+            ("T", 298.15),
+            ("saturation_pressure", 0.031787528699883306),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "water"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 33285996528.5),
+            ("number_of_layers", 2147483647.0),
+            ("q_monolayer", 15.5),
+            ("c_bet", 500.0),
+            ("relative_pressure", 31.458878399806874),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_zero_pressure_end",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("partial_pressure", 0.0),
+            ("T", 298.15),
+            ("saturation_pressure", 65.84275132619263),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 0.0),
+            ("number_of_layers", 0.0),
+            ("q_monolayer", 7.2),
+            ("c_bet", 250.0),
+            ("relative_pressure", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_absent_pair_uses_the_class_defaults",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("partial_pressure", 1.0),
+            ("T", 298.15),
+            ("saturation_pressure", 65.84275132619263),
+            ("molar_mass", 0.04401),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "NOPE")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 86.39931484338157),
+            ("number_of_layers", 0.6159942830936702),
+            ("q_monolayer", 140.25992970172322),
+            ("c_bet", 100.0),
+            ("relative_pressure", 0.015187700693822529),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.bet_adsorption`.
+///
+/// Public and addressable directly, so a calc can hold `&BET_ADSORPTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static BET_ADSORPTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.bet_adsorption",
+    checks: BET_ADSORPTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("partial_pressure", 1.0),
+            ("T", 298.15),
+            ("saturation_pressure", 65.84275132619263),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 5.805309018472343),
+            ("number_of_layers", 0.8062929192322699),
+            ("q_monolayer", 7.2),
+            ("c_bet", 250.0),
+            ("relative_pressure", 0.015187700693822529),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: BET_ADSORPTION_TESTS,
 };
 
 /// Registry entry for `eos.brine_mass_fraction`.
@@ -7699,6 +7949,195 @@ pub static FIROZABADI_RAMLEY_INTERFACE_TENSION_SPEC: CalcSpec = CalcSpec {
     tests: FIROZABADI_RAMLEY_INTERFACE_TENSION_TESTS,
 };
 
+/// Registry entry for `eos.freundlich_adsorption`.
+static FREUNDLICH_ADSORPTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "partial_pressure",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers Infinity.",
+        },
+    },
+];
+
+static FREUNDLICH_ADSORPTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_temperature_correction_and_the_exponent",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 323.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 2.2109718764109427),
+            ("n_freundlich", 1.25),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ten_bar_water",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 10.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "water"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 113.55831631055618),
+            ("n_freundlich", 1.1),
+            ("heat_of_adsorption", -45000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_zero_pressure_end",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 0.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 0.0),
+            ("n_freundlich", 1.25),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_absent_pair_uses_the_class_defaults",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "NOPE")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 2.0),
+            ("n_freundlich", 2.0),
+            ("heat_of_adsorption", -20000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.freundlich_adsorption`.
+///
+/// Public and addressable directly, so a calc can hold `&FREUNDLICH_ADSORPTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static FREUNDLICH_ADSORPTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.freundlich_adsorption",
+    checks: FREUNDLICH_ADSORPTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "AC")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 5.2),
+            ("n_freundlich", 1.65),
+            ("heat_of_adsorption", -24000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: FREUNDLICH_ADSORPTION_TESTS,
+};
+
 /// Registry entry for `eos.fuller_schettler_giddings_diffusivity`.
 static FULLER_SCHETTLER_GIDDINGS_DIFFUSIVITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -10880,6 +11319,175 @@ pub static KTA_VISCOSITY_SPEC: CalcSpec = CalcSpec {
         expected_records: &[],
     },
     tests: KTA_VISCOSITY_TESTS,
+};
+
+/// Registry entry for `eos.langmuir_adsorption`.
+static LANGMUIR_ADSORPTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "partial_pressure",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers NaN.",
+        },
+    },
+];
+
+static LANGMUIR_ADSORPTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_temperature_correction",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 323.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 4.705049635220451),
+            ("coverage", 0.6534791160028405),
+            ("q_max", 7.2),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_zero_pressure_end",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 0.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 0.0),
+            ("coverage", 0.0),
+            ("q_max", 7.2),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_absent_pair_uses_the_class_defaults",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "NOPE")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 0.4545454545454546),
+            ("coverage", 0.09090909090909091),
+            ("q_max", 5.0),
+            ("heat_of_adsorption", -20000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.langmuir_adsorption`.
+///
+/// Public and addressable directly, so a calc can hold `&LANGMUIR_ADSORPTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static LANGMUIR_ADSORPTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.langmuir_adsorption",
+    checks: LANGMUIR_ADSORPTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 6.141176470588235),
+            ("coverage", 0.8529411764705881),
+            ("q_max", 7.2),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: LANGMUIR_ADSORPTION_TESTS,
 };
 
 /// Registry entry for `eos.letsou_stiel_viscosity`.
@@ -17731,6 +18339,205 @@ pub static SIDDIQI_LUCAS_DIFFUSIVITY_SPEC: CalcSpec = CalcSpec {
     tests: SIDDIQI_LUCAS_DIFFUSIVITY_TESTS,
 };
 
+/// Registry entry for `eos.sips_adsorption`.
+static SIPS_ADSORPTION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "partial_pressure",
+            min: Some(0.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "A partial pressure; the class's phase pressure is positive, and a negative one is not a state.",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "An absolute temperature; zero makes the van't Hoff exponent infinite and the class answers NaN.",
+        },
+    },
+];
+
+static SIPS_ADSORPTION_TESTS: &[TestCase] = &[
+    TestCase {
+        id: "the_temperature_correction",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 323.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 4.244898590849524),
+            ("coverage", 0.5895692487291005),
+            ("q_max", 7.2),
+            ("n_sips", 1.45),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "ten_bar_water",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 10.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "water"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 15.08603837085049),
+            ("coverage", 0.9732927981193865),
+            ("q_max", 15.5),
+            ("n_sips", 1.5),
+            ("heat_of_adsorption", -45000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_zero_pressure_end",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 0.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 0.0),
+            ("coverage", 0.0),
+            ("q_max", 7.2),
+            ("n_sips", 1.45),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_absent_pair_uses_the_class_defaults",
+        kind: "reference",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "NOPE")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 0.6399655388833939),
+            ("coverage", 0.12799310777667877),
+            ("q_max", 5.0),
+            ("n_sips", 1.2),
+            ("heat_of_adsorption", -20000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_units",
+        kind: "property",
+        property: Some("unit_round_trip"),
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registered spec for `eos.sips_adsorption`.
+///
+/// Public and addressable directly, so a calc can hold `&SIPS_ADSORPTION_SPEC` with no
+/// lookup and no failure path. A calc whose spec is missing is a build-time
+/// invariant, not a runtime condition, and this shape makes it unrepresentable
+/// rather than something to handle.
+pub static SIPS_ADSORPTION_SPEC: CalcSpec = CalcSpec {
+    id: "eos.sips_adsorption",
+    checks: SIPS_ADSORPTION_CHECKS,
+    solver: None,
+    worked_example: TestCase {
+        id: "worked_example",
+        kind: "worked_example",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[("partial_pressure", 1.0), ("T", 298.15)],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2"), ("solid", "Zeolite 13X")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("surface_excess", 5.451332425602427),
+            ("coverage", 0.7571295035558926),
+            ("q_max", 7.2),
+            ("n_sips", 1.45),
+            ("heat_of_adsorption", -36000.0),
+            ("reference_temperature", 298.15),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    tests: SIPS_ADSORPTION_TESTS,
+};
+
 /// Registry entry for `eos.solid_fugacity`.
 static SOLID_FUGACITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
@@ -21101,6 +21908,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &AMINE_TOTAL_HEAT_RELEASED_SPEC,
     &ANTOINE_VAPOR_PRESSURE_SPEC,
     &BEGGS_BRILL_SEGMENT_SPEC,
+    &BET_ADSORPTION_SPEC,
     &BRINE_MASS_FRACTION_SPEC,
     &BRINE_SALINITY_CORRECTION_SPEC,
     &BUKACEK_WATER_DEW_POINT_SPEC,
@@ -21126,6 +21934,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &EMULSION_VISCOSITY_SPEC,
     &EROSION_PREDICTION_SPEC,
     &FIROZABADI_RAMLEY_INTERFACE_TENSION_SPEC,
+    &FREUNDLICH_ADSORPTION_SPEC,
     &FULLER_SCHETTLER_GIDDINGS_DIFFUSIVITY_SPEC,
     &GERG_WATER_ALPHA_SPEC,
     &HAYDUK_MINHAS_DIFFUSIVITY_SPEC,
@@ -21148,6 +21957,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &KATZ_FIROOZABADI_BIP_SPEC,
     &KTA_MOD_VISCOSITY_SPEC,
     &KTA_VISCOSITY_SPEC,
+    &LANGMUIR_ADSORPTION_SPEC,
     &LETSOU_STIEL_VISCOSITY_SPEC,
     &LIQUID_HEAT_CAPACITY_SPEC,
     &LIQUID_VISCOSITY_PURE_SPEC,
@@ -21196,6 +22006,7 @@ static ALL_SPECS: &[&CalcSpec] = &[
     &SCHWARTZENTRUBER_ALPHA_SPEC,
     &SEAWATER_PROPERTIES_SPEC,
     &SIDDIQI_LUCAS_DIFFUSIVITY_SPEC,
+    &SIPS_ADSORPTION_SPEC,
     &SOLID_FUGACITY_SPEC,
     &SOREIDE_WHITSON_2026_AQUEOUS_KIJ_SPEC,
     &SOREIDE_WHITSON_2026_NON_AQUEOUS_KIJ_SPEC,

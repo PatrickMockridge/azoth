@@ -87,6 +87,7 @@ from azoth.core.result import (
     AsphalteneSolidOnsetResult,
     BariteCelestiteSolidSolutionResult,
     BeggsBrillSegmentResult,
+    BetAdsorptionResult,
     BnsCharacterizationResult,
     BnsLbcViscosityResult,
     BnsPhaseResult,
@@ -149,6 +150,7 @@ from azoth.core.result import (
     FirozabadiRamleyInterfaceTensionResult,
     FlowlineScaleProfileResult,
     FreezingPointResult,
+    FreundlichAdsorptionResult,
     FrictionTheoryConductivityResult,
     FrictionTheoryViscosityResult,
     FullerSchettlerGiddingsDiffusivityResult,
@@ -204,6 +206,7 @@ from azoth.core.result import (
     KentEisenbergPhaseResult,
     KtaModViscosityResult,
     KtaViscosityResult,
+    LangmuirAdsorptionResult,
     LbcViscosityResult,
     LetsouStielViscosityResult,
     LgtSurfaceTensionResult,
@@ -309,6 +312,7 @@ from azoth.core.result import (
     SiddiqiLucasDiffusivityResult,
     SilicaDissolutionConstantResult,
     SilicaScaleSaturationResult,
+    SipsAdsorptionResult,
     SolidFugacityResult,
     SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult,
@@ -431,6 +435,7 @@ __all__ = [
     "asphaltene_solid_model",
     "asphaltene_solid_onset",
     "available_components",
+    "bet_adsorption",
     "bns_characterization",
     "bns_lbc_viscosity",
     "bns_phase",
@@ -482,6 +487,7 @@ __all__ = [
     "electrolyte_phase_boundary_pressure",
     "eos_cg_phase",
     "equilibrium_sound_speed",
+    "freundlich_adsorption",
     "from_model",
     "from_names",
     "fuller_schettler_giddings_diffusivity",
@@ -532,6 +538,7 @@ __all__ = [
     "kent_eisenberg_phase",
     "kta_mod_viscosity",
     "kta_viscosity",
+    "langmuir_adsorption",
     "lbc_viscosity",
     "letsou_stiel_viscosity",
     "liquid_conductivity_polynom",
@@ -609,6 +616,7 @@ __all__ = [
     "siddiqi_lucas_diffusivity",
     "silica_dissolution_constant",
     "silica_scale_saturation",
+    "sips_adsorption",
     "solid_fugacity",
     "soreide_whitson_phase",
     "sound_speed",
@@ -709,6 +717,10 @@ _AMINE_CO2_PARTIAL_PRESSURE = "eos.amine_co2_partial_pressure"
 _AMINE_CO2_HEAT_OF_ABSORPTION = "eos.amine_co2_heat_of_absorption"
 _AMINE_H2S_HEAT_OF_ABSORPTION = "eos.amine_h2s_heat_of_absorption"
 _AMINE_TOTAL_HEAT_RELEASED = "eos.amine_total_heat_released"
+_LANGMUIR_ADSORPTION = "eos.langmuir_adsorption"
+_FREUNDLICH_ADSORPTION = "eos.freundlich_adsorption"
+_SIPS_ADSORPTION = "eos.sips_adsorption"
+_BET_ADSORPTION = "eos.bet_adsorption"
 _CORRESPONDING_STATES_DIFFUSIVITY = "eos.corresponding_states_diffusivity"
 _HIGH_PRESSURE_DIFFUSIVITY = "eos.high_pressure_diffusivity"
 _WILKE_LEE_DIFFUSIVITY = "eos.wilke_lee_diffusivity"
@@ -8589,4 +8601,109 @@ def parahydrogen_equilibration_time(T: Q, catalyst: str) -> ParahydrogenEquilibr
     """
     return resolve(_PARAHYDROGEN_EQUILIBRATION_TIME)(  # type: ignore[no-any-return]
         T=T, catalyst=catalyst
+    )
+
+
+def langmuir_adsorption(
+    component: str, partial_pressure: Q, T: Q, solid: str | None = None
+) -> LangmuirAdsorptionResult:
+    """One component's Langmuir surface excess on a solid.
+
+    The parameters are the vendored adsorption table's row for ``component`` and
+    ``solid``; a pair the table does not carry answers the class's default values and
+    reports ``parameters_found = False``.
+
+    Raises:
+        OutOfRangeError: on a negative partial pressure or a non-positive temperature.
+        InvalidInputError: on a non-finite result.
+
+    See :func:`azoth.eos.reference.langmuir_adsorption`.
+    """
+    return resolve(_LANGMUIR_ADSORPTION)(  # type: ignore[no-any-return]
+        component=component,
+        solid=solid,
+        partial_pressure=partial_pressure,
+        T=T,
+    )
+
+
+def freundlich_adsorption(
+    component: str, partial_pressure: Q, T: Q, solid: str | None = None
+) -> FreundlichAdsorptionResult:
+    """One component's Freundlich surface excess on a solid.
+
+    The parameters are the vendored adsorption table's row for ``component`` and
+    ``solid``; a pair the table does not carry answers the class's default values and
+    reports ``parameters_found = False``.
+
+    Raises:
+        OutOfRangeError: on a negative partial pressure or a non-positive temperature.
+        InvalidInputError: on a non-finite result.
+
+    See :func:`azoth.eos.reference.freundlich_adsorption`.
+    """
+    return resolve(_FREUNDLICH_ADSORPTION)(  # type: ignore[no-any-return]
+        component=component,
+        solid=solid,
+        partial_pressure=partial_pressure,
+        T=T,
+    )
+
+
+def sips_adsorption(
+    component: str, partial_pressure: Q, T: Q, solid: str | None = None
+) -> SipsAdsorptionResult:
+    """One component's Sips surface excess on a solid.
+
+    The parameters are the vendored adsorption table's row for ``component`` and
+    ``solid``; a pair the table does not carry answers the class's default values and
+    reports ``parameters_found = False``.
+
+    Raises:
+        OutOfRangeError: on a negative partial pressure or a non-positive temperature.
+        InvalidInputError: on a non-finite result.
+
+    See :func:`azoth.eos.reference.sips_adsorption`.
+    """
+    return resolve(_SIPS_ADSORPTION)(  # type: ignore[no-any-return]
+        component=component,
+        solid=solid,
+        partial_pressure=partial_pressure,
+        T=T,
+    )
+
+
+def bet_adsorption(
+    component: str,
+    partial_pressure: Q,
+    T: Q,
+    saturation_pressure: Q,
+    max_layers: float | None = None,
+    molar_mass: Q | None = None,
+    solid: str | None = None,
+) -> BetAdsorptionResult:
+    """One component's BET surface excess on a solid.
+
+    The saturation pressure is an input because the class's estimator is internal. At
+    and above saturation the class answers its ``Integer.MAX_VALUE`` sentinel of
+    ``q_monolayer * 2147483647``; a finite ``max_layers`` takes the finite-layer form.
+    A pair the table does not carry answers the class's default monolayer capacity,
+    which reads ``molar_mass``.
+
+    Raises:
+        OutOfRangeError: on a negative partial pressure, a non-positive temperature or
+            saturation pressure, or a non-positive molar mass.
+        InvalidInputError: on a non-integral layer count, a missing molar mass on the
+            default path, or a non-finite result.
+
+    See :func:`azoth.eos.reference.bet_adsorption`.
+    """
+    return resolve(_BET_ADSORPTION)(  # type: ignore[no-any-return]
+        component=component,
+        solid=solid,
+        partial_pressure=partial_pressure,
+        T=T,
+        saturation_pressure=saturation_pressure,
+        max_layers=max_layers,
+        molar_mass=molar_mass,
     )

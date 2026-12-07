@@ -637,6 +637,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.bet_adsorption"
+name = "BET adsorption isotherm"
+kind = "calc"
+namespace = "eos"
+summary = "Surface excess of one gas component on a solid by the BET multilayer isotherm at a caller-supplied saturation pressure."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Brunauer, S.; Emmett, P. H.; Teller, E. (1938)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.bns_characterization"
 name = "BNS fluid characterisation"
 kind = "model"
@@ -1443,6 +1456,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.freundlich_adsorption"
+name = "Freundlich adsorption isotherm"
+kind = "calc"
+namespace = "eos"
+summary = "Surface excess of one gas component on a solid by the Freundlich isotherm, with the table's van't Hoff temperature correction."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Freundlich, H. (1906)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.friction_theory_conductivity"
 name = "Thermal conductivity from the friction-theory residual"
 kind = "model"
@@ -2153,6 +2179,19 @@ summary = "Helium viscosity from the KTA correlation. Use it for pure helium tra
 summary_source = "spec"
 verification = "partially_verified"
 source_standard = "NeqSim master `KTAViscosityMethod`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.langmuir_adsorption"
+name = "Langmuir adsorption isotherm"
+kind = "calc"
+namespace = "eos"
+summary = "Surface excess of one gas component on a solid by the Langmuir isotherm, with the table's van't Hoff temperature correction."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Langmuir, I. (1918)"
 group = "core"
 lead = "azoth-lead-core"
 skills = []
@@ -3518,6 +3557,19 @@ summary = "Silica scale saturation index"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim master `SilicaScaleSaturation.saturationIndex`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.sips_adsorption"
+name = "Sips adsorption isotherm"
+kind = "calc"
+namespace = "eos"
+summary = "Surface excess of one gas component on a solid by the Sips isotherm, with the table's van't Hoff temperature correction."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Sips, R. (1948)"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

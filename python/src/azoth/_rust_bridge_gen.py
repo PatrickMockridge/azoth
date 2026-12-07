@@ -47,6 +47,7 @@ from azoth.core.result import (
     BasketTestRegressionResult,
     BeggsBrillRegime,
     BeggsBrillSegmentResult,
+    BetAdsorptionResult,
     BlackOilCorrelationsResult,
     BlackOilResultRow,
     BleveResult,
@@ -210,6 +211,7 @@ from azoth.core.result import (
     FmeaWorksheetResult,
     FoulingModelResult,
     FreezingPointResult,
+    FreundlichAdsorptionResult,
     FrictionTheoryConductivityResult,
     FrictionTheoryViscosityResult,
     FullerSchettlerGiddingsDiffusivityResult,
@@ -306,6 +308,7 @@ from azoth.core.result import (
     KineticsResult,
     KtaModViscosityResult,
     KtaViscosityResult,
+    LangmuirAdsorptionResult,
     LbcViscosityResult,
     LeakBlowdownDiagnostic,
     LeakBlowdownPoint,
@@ -567,6 +570,7 @@ from azoth.core.result import (
     SilicaScaleSaturationResult,
     SilIssue,
     SilVerificationResult,
+    SipsAdsorptionResult,
     SolidFugacityResult,
     SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult,
@@ -771,6 +775,7 @@ __all__ = [
     "barrier_register_validation",
     "basket_test_regression",
     "beggs_brill_segment",
+    "bet_adsorption",
     "black_oil_correlations",
     "bleve",
     "blocked_outlet_overpressure",
@@ -890,6 +895,7 @@ __all__ = [
     "fmea_worksheet",
     "fouling_model",
     "freezing_point",
+    "freundlich_adsorption",
     "friction_factor_colebrook",
     "friction_factor_haaland",
     "friction_factor_swamee_jain",
@@ -970,6 +976,7 @@ __all__ = [
     "kinetics",
     "kta_mod_viscosity",
     "kta_viscosity",
+    "langmuir_adsorption",
     "lbc_viscosity",
     "leak_blowdown",
     "legacy_screening_release",
@@ -1164,6 +1171,7 @@ __all__ = [
     "sil_verification",
     "silica_dissolution_constant",
     "silica_scale_saturation",
+    "sips_adsorption",
     "solid_fugacity",
     "soreide_whitson_2026_aqueous_kij",
     "soreide_whitson_2026_non_aqueous_kij",
@@ -2168,6 +2176,29 @@ def beggs_brill_segment(gas_flow: Q, liquid_flow: Q, gas_density: Q, liquid_dens
         hydrostatic_drop=from_si(result.hydrostatic_drop.magnitude_si, result.hydrostatic_drop.unit),
         friction_drop=from_si(result.friction_drop.magnitude_si, result.friction_drop.unit),
         total_drop=from_si(result.total_drop.magnitude_si, result.total_drop.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def bet_adsorption(component: str, partial_pressure: Q, T: Q, saturation_pressure: Q, max_layers: float | None=None, molar_mass: Q | None=None, solid: str | None=None) -> BetAdsorptionResult:
+    """``eos.bet_adsorption``, computed in Rust."""
+    spec = _spec_for("eos.bet_adsorption")
+    result = _core.bet_adsorption(
+        component,
+        input_to_si(spec, "partial_pressure", partial_pressure),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "saturation_pressure", saturation_pressure),
+        solid,
+        None if max_layers is None else max_layers,
+        None if molar_mass is None else input_to_si(spec, "molar_mass", molar_mass),
+    )
+    return BetAdsorptionResult(
+        surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),
+        number_of_layers=result.number_of_layers,
+        q_monolayer=from_si(result.q_monolayer.magnitude_si, result.q_monolayer.unit),
+        c_bet=result.c_bet,
+        relative_pressure=result.relative_pressure,
+        parameters_found=result.parameters_found,
         warnings=_warnings(result.warnings),
     )
 
@@ -3525,6 +3556,25 @@ def freezing_point(components: list[str], z: list[float], solid: str, P: Q) -> F
     )
 
 
+def freundlich_adsorption(component: str, partial_pressure: Q, T: Q, solid: str | None=None) -> FreundlichAdsorptionResult:
+    """``eos.freundlich_adsorption``, computed in Rust."""
+    spec = _spec_for("eos.freundlich_adsorption")
+    result = _core.freundlich_adsorption(
+        component,
+        input_to_si(spec, "partial_pressure", partial_pressure),
+        input_to_si(spec, "T", T),
+        solid,
+    )
+    return FreundlichAdsorptionResult(
+        surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),
+        n_freundlich=result.n_freundlich,
+        heat_of_adsorption=from_si(result.heat_of_adsorption.magnitude_si, result.heat_of_adsorption.unit),
+        reference_temperature=from_si(result.reference_temperature.magnitude_si, result.reference_temperature.unit),
+        parameters_found=result.parameters_found,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def friction_theory_conductivity(cv0: Sequence[Q], tc: Sequence[Q], critical_volume: Sequence[Q], omega: Sequence[float], dipole: Sequence[float], molar_mass: Sequence[Q], x: Sequence[float], T: Q, viscosity: Q) -> FrictionTheoryConductivityResult:
     """``eos.friction_theory_conductivity``, computed in Rust."""
     spec = _models_gen.model("eos.friction_theory_conductivity")
@@ -4545,6 +4595,26 @@ def kta_viscosity(component: str, T: Q) -> KtaViscosityResult:
     )
     return KtaViscosityResult(
         mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def langmuir_adsorption(component: str, partial_pressure: Q, T: Q, solid: str | None=None) -> LangmuirAdsorptionResult:
+    """``eos.langmuir_adsorption``, computed in Rust."""
+    spec = _spec_for("eos.langmuir_adsorption")
+    result = _core.langmuir_adsorption(
+        component,
+        input_to_si(spec, "partial_pressure", partial_pressure),
+        input_to_si(spec, "T", T),
+        solid,
+    )
+    return LangmuirAdsorptionResult(
+        surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),
+        coverage=result.coverage,
+        q_max=from_si(result.q_max.magnitude_si, result.q_max.unit),
+        heat_of_adsorption=from_si(result.heat_of_adsorption.magnitude_si, result.heat_of_adsorption.unit),
+        reference_temperature=from_si(result.reference_temperature.magnitude_si, result.reference_temperature.unit),
+        parameters_found=result.parameters_found,
         warnings=_warnings(result.warnings),
     )
 
@@ -6719,6 +6789,27 @@ def silica_scale_saturation(log10_silicic_acid_activity: float, log10_water_acti
     )
     return SilicaScaleSaturationResult(
         saturation_index=result.saturation_index,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def sips_adsorption(component: str, partial_pressure: Q, T: Q, solid: str | None=None) -> SipsAdsorptionResult:
+    """``eos.sips_adsorption``, computed in Rust."""
+    spec = _spec_for("eos.sips_adsorption")
+    result = _core.sips_adsorption(
+        component,
+        input_to_si(spec, "partial_pressure", partial_pressure),
+        input_to_si(spec, "T", T),
+        solid,
+    )
+    return SipsAdsorptionResult(
+        surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),
+        coverage=result.coverage,
+        q_max=from_si(result.q_max.magnitude_si, result.q_max.unit),
+        n_sips=result.n_sips,
+        heat_of_adsorption=from_si(result.heat_of_adsorption.magnitude_si, result.heat_of_adsorption.unit),
+        reference_temperature=from_si(result.reference_temperature.magnitude_si, result.reference_temperature.unit),
+        parameters_found=result.parameters_found,
         warnings=_warnings(result.warnings),
     )
 

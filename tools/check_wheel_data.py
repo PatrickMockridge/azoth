@@ -86,6 +86,7 @@ REQUIRED_IN_WHEEL: tuple[str, ...] = (
     "azoth/__init__.py",
     "azoth/_core",
     "data/components/",
+    "data/adsorption/",
     "data/packing/",
     "data/reactions/",
     "data/reactors/",

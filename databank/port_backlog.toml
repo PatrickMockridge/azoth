@@ -968,22 +968,19 @@ classes = [
 ]
 
 [[package]]
-id = "tier4.adsorption.port"
+id = "tier4.adsorption.phase_coupled.internal"
 tier = 4
-title = "Adsorption"
-state = "port"
-loc = 2329
-deps = 7
+title = "Adsorption — phase-coupled models"
+state = "internal"
+loc = 1096
+deps = 6
 capture = ""
 new_solver = false
 size = "M"
+blocked_by = "capillary condensation reads the phase's surface tension, density and saturation pressure through the internal FluidPropertyEstimator and a SystemInterface; the potential theory integrates 500 layers over a cloned system, re-initialising its fugacity coefficients each step"
 classes = [
-    "BETAdsorption",
     "CapillaryCondensationModel",
-    "FreundlichAdsorption",
-    "LangmuirAdsorption",
     "PotentialTheoryAdsorption",
-    "SipsAdsorption",
 ]
 
 [[package]]
