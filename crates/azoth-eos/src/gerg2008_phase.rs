@@ -74,8 +74,9 @@ pub fn gerg2008_phase(
     }
 
     let p_kpa = p.value / 1000.0;
-    let density = gerg2008::solve_density(t.value, p_kpa, &x);
-    let props = gerg2008::properties(t.value, density, &x);
+    let tables = gerg2008::base_tables();
+    let density = gerg2008::solve_density(t.value, p_kpa, &x, tables);
+    let props = gerg2008::properties(t.value, density, &x, tables);
 
     Ok(Gerg2008PhaseResult {
         z_factor: props.z,

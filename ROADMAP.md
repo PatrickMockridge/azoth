@@ -586,9 +586,12 @@ The specialist physics.
   `eos.parahydrogen_equilibrium_rotational_cp`, `eos.parahydrogen_frozen_rotational_cp`,
   `eos.parahydrogen_cp_correction`, `eos.parahydrogen_conductivity_factor` and
   `eos.parahydrogen_equilibration_time`.
-  **Not ported**: `ComponentGERG2008Eos`, `ComponentGERG2004`, `PhaseGERG2008Eos` and
-  `thermo/util/gerg/`; `ComponentLeachmanEos`, which is the component the Leachman equation is
-  used through rather than the equation; and the five system and PH/PS flash wrappers -
+  **`GERG2008H2` is `eos.gerg2008_h2_phase`**, the Beckmüller et al. (2022) hydrogen
+  extension of the equation over the same kernel, with its post-`SetupGERG` table set.
+  **Not ported**: `ComponentGERG2008Eos`, `ComponentGERG2004`, `PhaseGERG2008Eos` and the
+  rest of `thermo/util/gerg/` (including `GERG2008NH3`); `ComponentLeachmanEos`, which is
+  the component the Leachman equation is used through rather than the equation; and the five
+  system and PH/PS flash wrappers -
   `SystemGERG2008Eos`, `PHflashGERG2008`, `PSFlashGERG2008`, `PHflashLeachman` and
   `PSFlashLeachman` - which are plumbing around the ported phase equations.
 

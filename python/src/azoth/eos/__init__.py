@@ -162,6 +162,7 @@ from azoth.core.result import (
     GenrtlModifiedActivityCoefficientsResult,
     GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
+    Gerg2008H2PhaseResult,
     Gerg2008PhaseResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
@@ -509,6 +510,7 @@ __all__ = [
     "ge_wilson_phase",
     "genrtl_modified_activity_coefficients",
     "genrtl_modified_phase",
+    "gerg2008_h2_phase",
     "gerg2008_phase",
     "gerg_water_alpha",
     "hayduk_minhas_diffusivity",
@@ -833,6 +835,7 @@ _GENRTL_MODIFIED_ACTIVITY_COEFFICIENTS = "eos.genrtl_modified_activity_coefficie
 _GENRTL_MODIFIED_PHASE = "eos.genrtl_modified_phase"
 _GE_UNIFAC_PSRK_PHASE = "eos.ge_unifac_psrk_phase"
 _GE_UNIFAC_UMRPRU_PHASE = "eos.ge_unifac_umrpru_phase"
+_GERG2008_H2_PHASE = "eos.gerg2008_h2_phase"
 _GERG2008_PHASE = "eos.gerg2008_phase"
 _CDFT_SURFACE_TENSION = "eos.cdft_surface_tension"
 _GT_SURFACE_TENSION = "eos.gt_surface_tension"
@@ -5777,6 +5780,23 @@ def gerg2008_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg200
     See :func:`azoth.eos.reference.gerg2008_phase`.
     """
     return resolve(_GERG2008_PHASE)(components=components, T=T, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def gerg2008_h2_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg2008H2PhaseResult:
+    """The GERG-2008-H2 phase state at a temperature, pressure and composition.
+
+    The GERG-2008 equation with the Beckmüller et al. (2022) hydrogen extension: the
+    improved hydrogen pair reducing parameters and the N2-H2 and CO2-H2 departure models
+    over the same Helmholtz arithmetic. ``components`` names the GERG-2008 components and
+    ``z`` their mole fractions.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: if a component name is not a GERG-2008 component.
+
+    See :func:`azoth.eos.reference.gerg2008_h2_phase`.
+    """
+    return resolve(_GERG2008_H2_PHASE)(components=components, T=T, P=P, z=z)  # type: ignore[no-any-return]
 
 
 def cdft_surface_tension(

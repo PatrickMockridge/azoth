@@ -1,0 +1,97 @@
+model = "eos.gerg2008_h2_phase"
+[[cases]]
+id = "pure_hydrogen"
+tolerance = 1e-08
+[cases.inputs]
+components = ["hydrogen"]
+T = 300.0
+P = 10000000.0
+z = [1.0]
+[cases.expected]
+z_factor = 1.0597979640963677
+u = -2495.719994397444
+h = 147.7781550434321
+s = -38.17536332159214
+cv = 20.701551946930927
+cp = 29.334938483496657
+g = 11600.387151521072
+[[cases]]
+id = "ch4_n2_h2"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "nitrogen", "hydrogen"]
+T = 300.0
+P = 10000000.0
+z = [0.8, 0.05, 0.15]
+[cases.expected]
+z_factor = 0.9225906572652394
+u = -3306.154217704458
+h = -1004.897961516429
+s = -35.67280481001197
+cv = 27.061181188346172
+cp = 42.05047970493382
+g = 9696.943481487164
+[[cases]]
+id = "methane_hydrogen"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "hydrogen"]
+T = 300.0
+P = 5000000.0
+z = [0.9, 0.1]
+[cases.expected]
+z_factor = 0.9401547759294157
+u = -2924.3567924062627
+h = -579.2896243668418
+s = -31.124244827709276
+cv = 27.389688677767776
+cp = 39.40970654725225
+g = 8757.98382394594
+[[cases]]
+id = "nitrogen_hydrogen"
+tolerance = 1e-08
+[cases.inputs]
+components = ["nitrogen", "hydrogen"]
+T = 300.0
+P = 10000000.0
+z = [0.5, 0.5]
+[cases.expected]
+z_factor = 1.0462942482972641
+u = -2668.802280055929
+h = -58.98701068733367
+s = -32.97175757775237
+cv = 20.92561381451519
+cp = 30.703071308225866
+g = 9832.540262638378
+[[cases]]
+id = "co2_hydrogen"
+tolerance = 1e-08
+[cases.inputs]
+components = ["CO2", "hydrogen"]
+T = 350.0
+P = 5000000.0
+z = [0.7, 0.3]
+[cases.expected]
+z_factor = 0.9422246901895243
+u = -1635.1052343629838
+h = 1106.830047138332
+s = -23.272476890000505
+cv = 28.787383416809096
+cp = 40.86187685665207
+g = 9252.196958638508
+[[cases]]
+id = "hydrogen_blend"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "CO2", "hydrogen"]
+T = 288.15
+P = 7000000.0
+z = [0.7, 0.05, 0.05, 0.03, 0.02, 0.15]
+[cases.expected]
+z_factor = 0.88251011464535
+u = -3647.727085431637
+h = -1533.3960208605079
+s = -31.02877244529836
+cv = 29.781181121069597
+cp = 45.78884713354364
+g = 7407.544759252214

@@ -4067,6 +4067,17 @@ class GenrtlModifiedPhaseResult:
     warnings: list[Warning]
 
 @final
+class Gerg2008H2PhaseResult:
+    z_factor: float
+    u: Qty
+    h: Qty
+    s: Qty
+    cv: Qty
+    cp: Qty
+    g: Qty
+    warnings: list[Warning]
+
+@final
 class Gerg2008PhaseResult:
     z_factor: float
     u: Qty
@@ -10014,6 +10025,12 @@ def genrtl_modified_phase(
     P: float,
     x: list[float],
 ) -> GenrtlModifiedPhaseResult: ...
+def gerg2008_h2_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+) -> Gerg2008H2PhaseResult: ...
 def gerg2008_phase(
     components: list[str],
     T: float,

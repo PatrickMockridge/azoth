@@ -14,6 +14,8 @@
 // against the source; an iterator rewrite would obscure that correspondence.
 #![allow(clippy::needless_range_loop)]
 
+use std::sync::OnceLock;
+
 use crate::gerg2008_data as data;
 
 /// The gas constant of the equation, J/(mol.K).
@@ -50,6 +52,66 @@ pub const COMPONENT_NAMES: [&str; NCOMP + 1] = [
 
 const EPSILON: f64 = 1e-15;
 
+/// The composition-dependent coefficient tables: the binary reducing parameters and the
+/// pairwise departure tables.
+///
+/// The pure-fluid tables and the ideal-gas data are shared and stay in [`crate::gerg2008_data`].
+/// NeqSim's `GERG2008H2` overrides the parent's `SetupGERG()` coefficient arrays in place, so
+/// a second `GERG2008` subclass is a second value of this type.
+#[derive(Clone)]
+pub struct Tables {
+    /// The binary reducing volume parameter, squared.
+    pub bvij: Box<[[f64; 23]; 23]>,
+    /// The binary reducing volume parameter.
+    pub gvij: Box<[[f64; 23]; 23]>,
+    /// The binary reducing temperature parameter, squared.
+    pub btij: Box<[[f64; 23]; 23]>,
+    /// The binary reducing temperature parameter.
+    pub gtij: Box<[[f64; 23]; 23]>,
+    /// The departure-function factor for a pair.
+    pub fij: Box<[[f64; 23]; 23]>,
+    /// The departure model of a pair, `-1` for none.
+    pub mnumb: Box<[[i32; 23]; 23]>,
+    /// The number of polynomial terms in each departure model.
+    pub kpolij: Box<[i32; 15]>,
+    /// The number of exponential terms in each departure model.
+    pub kexpij: Box<[i32; 15]>,
+    /// The departure-function amplitudes.
+    pub nijk: Box<[[f64; 13]; 15]>,
+    /// The departure-function density exponents.
+    pub dijk: Box<[[i32; 13]; 15]>,
+    /// The departure-function temperature exponents.
+    pub tijk: Box<[[f64; 13]; 15]>,
+    /// The departure-function delta-Gaussian widths.
+    pub cijk: Box<[[f64; 13]; 15]>,
+    /// The departure-function delta centres.
+    pub eijk: Box<[[f64; 13]; 15]>,
+    /// The departure-function tau offsets.
+    pub gijk: Box<[[f64; 13]; 15]>,
+}
+
+/// The base GERG-2008 table set, as NeqSim's `GERG2008.SetupGERG()` leaves it.
+#[must_use]
+pub fn base_tables() -> &'static Tables {
+    static BASE: OnceLock<Tables> = OnceLock::new();
+    BASE.get_or_init(|| Tables {
+        bvij: Box::new(data::BVIJ),
+        gvij: Box::new(data::GVIJ),
+        btij: Box::new(data::BTIJ),
+        gtij: Box::new(data::GTIJ),
+        fij: Box::new(data::FIJ),
+        mnumb: Box::new(data::MNUMB),
+        kpolij: Box::new(data::KPOLIJ),
+        kexpij: Box::new(data::KEXPIJ),
+        nijk: Box::new(data::NIJK),
+        dijk: Box::new(data::DIJK),
+        tijk: Box::new(data::TIJK),
+        cijk: Box::new(data::CIJK),
+        eijk: Box::new(data::EIJK),
+        gijk: Box::new(data::GIJK),
+    })
+}
+
 /// The component index for a name, or `None` if the name is not a GERG-2008 component.
 #[must_use]
 pub fn component_index(name: &str) -> Option<usize> {
@@ -83,7 +145,7 @@ pub struct Properties {
 ///
 /// `x` is 1-indexed, length `NCOMP + 1`, summing to one.
 #[must_use]
-pub fn reducing_parameters(x: &[f64]) -> (f64, f64) {
+pub fn reducing_parameters(x: &[f64], tables: &Tables) -> (f64, f64) {
     let mut tr = 0.0;
     let mut vr = 0.0;
     for i in 1..=NCOMP {
@@ -92,8 +154,8 @@ pub fn reducing_parameters(x: &[f64]) -> (f64, f64) {
             for j in i..=NCOMP {
                 if x[j] > EPSILON {
                     let xij = f * (x[i] * x[j]) * (x[i] + x[j]);
-                    vr += xij * data::GVIJ[i][j] / (data::BVIJ[i][j] * x[i] + x[j]);
-                    tr += xij * data::GTIJ[i][j] / (data::BTIJ[i][j] * x[i] + x[j]);
+                    vr += xij * tables.gvij[i][j] / (tables.bvij[i][j] * x[i] + x[j]);
+                    tr += xij * tables.gtij[i][j] / (tables.btij[i][j] * x[i] + x[j]);
                     f = 2.0;
                 }
             }
@@ -172,9 +234,9 @@ fn t_terms(lntau: f64, x: &[f64], taup: &mut [[f64; 25]; NCOMP + 1]) {
 /// `itau` computes the tau derivatives (`ar[1][..]`, `ar[2][0]`) and the third delta
 /// derivative; the pressure-only call sets it false.
 #[must_use]
-pub fn alphar(itau: bool, t: f64, d: f64, x: &[f64]) -> [[f64; 4]; 4] {
+pub fn alphar(itau: bool, t: f64, d: f64, x: &[f64], tables: &Tables) -> [[f64; 4]; 4] {
     let mut ar = [[0.0; 4]; 4];
-    let (tr, dr) = reducing_parameters(x);
+    let (tr, dr) = reducing_parameters(x, tables);
     let del = d / dr;
     let tau = tr / t;
     let lntau = tau.ln();
@@ -246,52 +308,52 @@ pub fn alphar(itau: bool, t: f64, d: f64, x: &[f64]) -> [[f64; 4]; 4] {
             if x[j] <= EPSILON {
                 continue;
             }
-            let mn = data::MNUMB[i][j];
+            let mn = tables.mnumb[i][j];
             if mn < 0 {
                 continue;
             }
             let mn = mn as usize;
-            let xijf = x[i] * x[j] * data::FIJ[i][j];
-            for k in 1..=data::KPOLIJ[mn] as usize {
-                taupijk[mn][k] = data::NIJK[mn][k] * (data::TIJK[mn][k] * lntau).exp();
-                let ndt = xijf * delp[data::DIJK[mn][k] as usize] * taupijk[mn][k];
-                let ndtd = ndt * data::DIJK[mn][k] as f64;
+            let xijf = x[i] * x[j] * tables.fij[i][j];
+            for k in 1..=tables.kpolij[mn] as usize {
+                taupijk[mn][k] = tables.nijk[mn][k] * (tables.tijk[mn][k] * lntau).exp();
+                let ndt = xijf * delp[tables.dijk[mn][k] as usize] * taupijk[mn][k];
+                let ndtd = ndt * tables.dijk[mn][k] as f64;
                 ar[0][1] += ndtd;
-                ar[0][2] += ndtd * (data::DIJK[mn][k] - 1) as f64;
+                ar[0][2] += ndtd * (tables.dijk[mn][k] - 1) as f64;
                 if itau {
-                    let ndtt = ndt * data::TIJK[mn][k];
+                    let ndtt = ndt * tables.tijk[mn][k];
                     ar[0][0] += ndt;
                     ar[1][0] += ndtt;
-                    ar[2][0] += ndtt * (data::TIJK[mn][k] - 1.0);
-                    ar[1][1] += ndtt * data::DIJK[mn][k] as f64;
-                    ar[1][2] += ndtt * data::DIJK[mn][k] as f64 * (data::DIJK[mn][k] - 1) as f64;
+                    ar[2][0] += ndtt * (tables.tijk[mn][k] - 1.0);
+                    ar[1][1] += ndtt * tables.dijk[mn][k] as f64;
+                    ar[1][2] += ndtt * tables.dijk[mn][k] as f64 * (tables.dijk[mn][k] - 1) as f64;
                     ar[0][3] +=
-                        ndtd * (data::DIJK[mn][k] - 1) as f64 * (data::DIJK[mn][k] - 2) as f64;
+                        ndtd * (tables.dijk[mn][k] - 1) as f64 * (tables.dijk[mn][k] - 2) as f64;
                 }
             }
             for k in
-                (1 + data::KPOLIJ[mn]) as usize..=(data::KPOLIJ[mn] + data::KEXPIJ[mn]) as usize
+                (1 + tables.kpolij[mn]) as usize..=(tables.kpolij[mn] + tables.kexpij[mn]) as usize
             {
-                let cij0 = data::CIJK[mn][k] * delp[2];
-                let eij0 = data::EIJK[mn][k] * del;
+                let cij0 = tables.cijk[mn][k] * delp[2];
+                let eij0 = tables.eijk[mn][k] * del;
                 let ndt = xijf
-                    * data::NIJK[mn][k]
-                    * delp[data::DIJK[mn][k] as usize]
-                    * (cij0 + eij0 + data::GIJK[mn][k] + data::TIJK[mn][k] * lntau).exp();
-                let ex = data::DIJK[mn][k] as f64 + 2.0 * cij0 + eij0;
-                let ex2 = ex * ex - data::DIJK[mn][k] as f64 + 2.0 * cij0;
+                    * tables.nijk[mn][k]
+                    * delp[tables.dijk[mn][k] as usize]
+                    * (cij0 + eij0 + tables.gijk[mn][k] + tables.tijk[mn][k] * lntau).exp();
+                let ex = tables.dijk[mn][k] as f64 + 2.0 * cij0 + eij0;
+                let ex2 = ex * ex - tables.dijk[mn][k] as f64 + 2.0 * cij0;
                 ar[0][1] += ndt * ex;
                 ar[0][2] += ndt * ex2;
                 if itau {
-                    let ndtt = ndt * data::TIJK[mn][k];
+                    let ndtt = ndt * tables.tijk[mn][k];
                     ar[0][0] += ndt;
                     ar[1][0] += ndtt;
-                    ar[2][0] += ndtt * (data::TIJK[mn][k] - 1.0);
+                    ar[2][0] += ndtt * (tables.tijk[mn][k] - 1.0);
                     ar[1][1] += ndtt * ex;
                     ar[1][2] += ndtt * ex2;
                     ar[0][3] += ndt
-                        * (ex * (ex2 - 2.0 * (data::DIJK[mn][k] as f64 - 2.0 * cij0))
-                            + 2.0 * data::DIJK[mn][k] as f64);
+                        * (ex * (ex2 - 2.0 * (tables.dijk[mn][k] as f64 - 2.0 * cij0))
+                            + 2.0 * tables.dijk[mn][k] as f64);
                 }
             }
         }
@@ -301,8 +363,8 @@ pub fn alphar(itau: bool, t: f64, d: f64, x: &[f64]) -> [[f64; 4]; 4] {
 }
 
 /// The pressure (kPa) and its density derivative `dPdDsave` at `(T, D, x)`.
-fn pressure(t: f64, d: f64, x: &[f64]) -> (f64, f64) {
-    let ar = alphar(false, t, d, x);
+fn pressure(t: f64, d: f64, x: &[f64], tables: &Tables) -> (f64, f64) {
+    let ar = alphar(false, t, d, x, tables);
     let z = 1.0 + ar[0][1];
     let p = d * R * t * z;
     let dpdd = R * t * (1.0 + 2.0 * ar[0][1] + ar[0][2]);
@@ -321,10 +383,10 @@ pub fn molar_mass(x: &[f64]) -> f64 {
 
 /// The full property set at a temperature (K), density (mol/L) and composition.
 #[must_use]
-pub fn properties(t: f64, d: f64, x: &[f64]) -> Properties {
+pub fn properties(t: f64, d: f64, x: &[f64], tables: &Tables) -> Properties {
     let mm = molar_mass(x);
     let a0 = alpha0(t, d, x);
-    let ar = alphar(true, t, d, x);
+    let ar = alphar(true, t, d, x, tables);
 
     let rt = R * t;
     let z = 1.0 + ar[0][1];
@@ -366,7 +428,7 @@ pub fn properties(t: f64, d: f64, x: &[f64]) -> Properties {
 /// Solve `P(D) = pressure_kpa` for the molar density (mol/L) by Newton iteration in
 /// `log(1/D)`, with the GERG-2008 restart strategy.
 #[must_use]
-pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64]) -> f64 {
+pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64], tables: &Tables) -> f64 {
     let (tcx, dcx) = pseudo_critical_point(x);
     let mut d = pressure_kpa / R / t;
     let plog = pressure_kpa.ln();
@@ -390,7 +452,7 @@ pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64]) -> f64 {
             vlog = -d.ln();
         }
         d = (-vlog).exp();
-        let (p2, dpdd) = pressure(t, d, x);
+        let (p2, dpdd) = pressure(t, d, x, tables);
         if dpdd < EPSILON || p2 < EPSILON {
             let mut vinc = if d > dcx { -0.1 } else { 0.1 };
             if it > 5 {
