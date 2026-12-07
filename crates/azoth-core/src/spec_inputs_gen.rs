@@ -29,6 +29,7 @@
 //!   - specs/models/characterization/wax_characterise.toml
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
+//!   - specs/models/eos/add_ion_to_scale_saturation.toml
 //!   - specs/calcs/eos/amine_co2_heat_of_absorption.toml
 //!   - specs/calcs/eos/amine_co2_partial_pressure.toml
 //!   - specs/models/eos/amine_diffusivity.toml
@@ -1008,6 +1009,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.acid_solubility_in_co2_ppm", "P", "pressure"),
+    ("eos.add_ion_to_scale_saturation", "z", "dimensionless"),
+    (
+        "eos.add_ion_to_scale_saturation",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.add_ion_to_scale_saturation", "P", "pressure"),
     (
         "eos.amine_co2_heat_of_absorption",
         "amine_mass_fraction",

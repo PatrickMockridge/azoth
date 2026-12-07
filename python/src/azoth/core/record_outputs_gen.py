@@ -2683,6 +2683,20 @@ class ScaleControlRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class ScaleSaltRow:
+    """the applicable `compsalt` rows at the dosed composition, in file order."""
+
+    #: the row's ion pair, as `compsalt` spells the two ions.
+    ions: str
+
+    #: the row's `IAP/Ksp`.
+    saturation_ratio: float
+
+    #: the row's `Ksp` at the dosed state.
+    solubility_product: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ScenarioChangeRow:
     """The treated minus baseline index, over the baseline's minerals."""
 

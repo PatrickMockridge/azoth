@@ -177,6 +177,7 @@
   - [Liquid binary diffusivity from the Wilke-Chang correlation](./eos/wilke_chang_diffusivity.md)
   - [Gas binary diffusivity from the Wilke-Lee correlation](./eos/wilke_lee_diffusivity.md)
   - [Acid solubility in a CO2 carrier](./eos/acid_solubility_in_co2_ppm.md)
+  - [Ion dosing to scale saturation](./eos/add_ion_to_scale_saturation.md)
   - [Aqueous amine effective diffusivities](./eos/amine_diffusivity.md)
   - [Aqueous amine viscosity from the Weiland and Teng correlations](./eos/amine_viscosity.md)
   - [Ammonia reference phase state](./eos/ammonia_phase.md)

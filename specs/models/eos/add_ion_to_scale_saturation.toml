@@ -1,0 +1,160 @@
+id = "eos.add_ion_to_scale_saturation"
+name = "Ion dosing to scale saturation"
+kind = "procedure"
+summary = "Dose one ion into a brine until a named scale salt reaches saturation, and report every applicable salt's ratio."
+assumptions = [
+    "**The brine is the aqueous phase.** The operation reads its ions and activity coefficients off the phase it is pointed at and re-flashes after the dose; this model takes that phase's own composition and does not split a multiphase feed.",
+    "**The activity coefficients are the Pitzer phase's**, re-solved at every trial composition and at the dosed one: `eos.pitzer_phase` over the same names and state.",
+    "**The molality uses the databank's water molar mass**, 0.018015 kg/mol, the value the Pitzer phase and `eos.scale_saturation_ratio` already read.",
+    "**The table is the applicable rows** in `compsalt` order, without the class's header row and trailing blanks; each row is the ion pair, the ratio and the solubility product at the dosed state.",
+    "**MEG is refused.** The class swaps `0.9999 n(MEG)` for water before its ratios, and the Pitzer dataset has no neutral parameters for a MEG-bearing brine, so the state the swap exists to reach is not a state this model can compute.",
+    "A table row whose ratio is not finite is refused with the salt named rather than written as `NaN`, which is the class's own `Double.toString` of it.",
+    "**`converged` and `iterations` are diagnostics.** The class logs a warning when the achieved ratio misses `1e-6`; the port returns the state with the flag rather than refusing, and counts the trials itself.",
+    "The dose is the signed moles of the ion added per mole of the aqueous phase, before the composition is renormalised; the class exposes it only as a private local.",
+    "The hydromagnesite row uses the class's four-term ion activity product; the shipped Pitzer dataset does not cover its topology, so that branch is source-carried and unexercised.",
+]
+references = [
+    "Oddo, J. E.; Tomson, M. B. (1982). \"Simplified calculation of CaCO3 saturation at high temperatures and pressures in brine solutions.\" Journal of Petroleum Technology 34(7), 1583-1590. DOI 10.2118/10352-PA.",
+    "Plummer, L. N.; Busenberg, E. (1982). \"The solubilities of calcite, aragonite and vaterite in CO2-H2O solutions between 0 and 90 C.\" Geochimica et Cosmochimica Acta 46(6), 1011-1040. DOI 10.1016/0016-7037(82)90056-4.",
+    "Greenberg, J.; Tomson, M. (1992). \"Precipitation and dissolution kinetics and equilibria of aqueous ferrous carbonate vs temperature.\" Applied Geochemistry 7(2), 185-190. DOI 10.1016/0883-2927(92)90035-3.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AddIonToScaleSaturation`, `ScaleSaltEquilibrium` and `ThermodynamicOperations.addIonToScaleSaturation` are the port source.",
+    "`validation/neqsim/captures/add_ion_scale_saturation_probe.tsv` - the SystemPitzer matrix: halite at 25, 60 and 90 C and at 400 bara, a dilute and a chloride dose, the unknown and absent cases, and the MEG and hydromagnesite refusals.",
+]
+[source]
+standard = "NeqSim master `AddIonToScaleSaturation` over the COMPSALT correlations"
+edition = "`run` and `adjustIonDose`, with the per-salt arithmetic of `ScaleSaltEquilibrium` that `eos.scale_saturation_ratio` already carries; the gammas are the Pitzer phase's and the table omits the class's header and padding."
+
+[source.neqsim]
+class = "AddIonToScaleSaturation"
+members = ["AddIonToScaleSaturation.run", "AddIonToScaleSaturation.adjustIonDose"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "signed_ion_dose_bracket"
+initialisation = "available_ion_or_water_seed"
+convergence = "absolute"
+tolerance = 1e-06
+max_iterations = 36
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the brine's substances, by name, including its ions and water.\n"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the aqueous phase's mole fractions, checked rather than renormalised.\n"
+[inputs.salt]
+type = "string"
+description = "the target salt's `compsalt` name, matched as the table spells it; a name the table does not carry is refused.\n"
+[inputs.ion]
+type = "string"
+description = "the ion the dose adds or removes; it must be one of `components`.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure.\n"
+[outputs]
+[outputs.dosed_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the aqueous phase's mole fractions after the dose.\n"
+[outputs.dose]
+unit = "dimensionless"
+description = "the signed moles of the ion added per mole of feed, before renormalisation; negative where the ion was removed.\n"
+[outputs.initial_saturation_ratio]
+unit = "dimensionless"
+description = "the target's `IAP/Ksp` before any dose.\n"
+[outputs.achieved_saturation_ratio]
+unit = "dimensionless"
+description = "the target's `IAP/Ksp` at the dosed composition.\n"
+[outputs.converged]
+type = "boolean"
+description = "whether the achieved ratio is within `1e-6` of one.\n"
+[outputs.iterations]
+unit = "dimensionless"
+description = "dose trials taken.\n"
+[outputs.salts]
+type = "record_list"
+description = "the applicable `compsalt` rows at the dosed composition, in file order.\n"
+[outputs.salts.fields.ions]
+type = "string"
+description = "the row's ion pair, as `compsalt` spells the two ions.\n"
+[outputs.salts.fields.saturation_ratio]
+unit = "dimensionless"
+description = "the row's `IAP/Ksp`.\n"
+[outputs.salts.fields.solubility_product]
+unit = "dimensionless"
+description = "the row's `Ksp` at the dosed state.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; the Ksp correlation takes its logarithm"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AddIonToScaleSaturation"
+[provenance.outputs.overrides.dosed_z]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose, the phase's mole fractions after the dose"
+[provenance.outputs.overrides.dose]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's `bestDose`, divided by the phase's moles (the port's per-mole basis)"
+[provenance.outputs.overrides.initial_saturation_ratio]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's `initial`"
+[provenance.outputs.overrides.achieved_saturation_ratio]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's `achieved`"
+[provenance.outputs.overrides.converged]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's saturation test (`SATURATION_TOLERANCE`)"
+[provenance.outputs.overrides.iterations]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's trial loop (the port's own count)"
+[provenance.outputs.overrides.salts]
+source = "NeqSim AddIonToScaleSaturation.run's `compsalt` walk"
+[provenance.algorithm.scheme]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose"
+[provenance.algorithm.initialisation]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose"
+[provenance.algorithm.convergence]
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose"
+[provenance.algorithm.tolerance]
+source = "NeqSim AddIonToScaleSaturation.SATURATION_TOLERANCE"
+[provenance.algorithm.max_iterations]
+source = "NeqSim AddIonToScaleSaturation.MAX_DOSE_TRIALS"
+[[provenance.constants]]
+name = "SATURATION_TOLERANCE"
+value = 1e-06
+source = "NeqSim AddIonToScaleSaturation.SATURATION_TOLERANCE"
+[[provenance.constants]]
+name = "MAX_DOSE_TRIALS"
+value = 36.0
+source = "NeqSim AddIonToScaleSaturation.MAX_DOSE_TRIALS"
+[[provenance.constants]]
+name = "INITIAL_DOSE_FLOOR"
+value = 1e-06
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's `1e-6 * waterKg`"
+[[provenance.constants]]
+name = "DOSE_EXPANSION"
+value = 4.0
+source = "NeqSim AddIonToScaleSaturation.adjustIonDose's `amount *= 4.0`"
+[[provenance.constants]]
+name = "LN_SR_CLAMP"
+value = 69.0
+source = "NeqSim ScaleSaltEquilibrium.LN_SR_CLAMP"
+[[provenance.constants]]
+name = "MIN_MOLALITY"
+value = 1e-30
+source = "NeqSim ScaleSaltEquilibrium.MIN_MOLALITY"
+[implementations]
+python = "azoth.eos.add_ion_to_scale_saturation"
+rust = "azoth_eos::add_ion_to_scale_saturation"

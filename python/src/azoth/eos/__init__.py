@@ -71,6 +71,7 @@ from azoth import keycard
 from azoth._dispatch import resolve
 from azoth.core.result import (
     AcidSolubilityInCo2PpmResult,
+    AddIonToScaleSaturationResult,
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
@@ -424,6 +425,7 @@ __all__ = [
     "IdealGasModel",
     "Mixture",
     "acid_solubility_in_co2_ppm",
+    "add_ion_to_scale_saturation",
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
@@ -4603,6 +4605,32 @@ def scale_saturation_ratio(
         T=T,
         P=P,
         h3o_molality=h3o_molality,
+    )
+
+
+def add_ion_to_scale_saturation(
+    components: list[str], z: list[float], salt: str, ion: str, T: Q, P: Q
+) -> AddIonToScaleSaturationResult:
+    """The ion one brine needs to reach a mineral's saturation, and every salt's ratio after.
+
+    NeqSim's ``AddIonToScaleSaturation.adjustIonDose``: a signed dose of one ion, bracketed
+    on the starting side of saturation and bisected to ``|SR - 1| <= 1e-6``; then the
+    ``compsalt`` walk that reports every applicable salt at the dosed state. **The
+    coefficients are the brine's own**, from :func:`pitzer_phase` over the same composition.
+
+    ``components`` names the substances, ``salt`` the ``compsalt`` row and ``ion`` the
+    species dosed. The table omits the class's header and padding; a row whose ratio is not
+    finite is refused.
+
+    Raises:
+        InvalidInputError: if the salt is not in the table, the target's ions are not in the
+            brine, the dose ion is not a component, or a table row has no finite ratio.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.add_ion_to_scale_saturation`.
+    """
+    return resolve("eos.add_ion_to_scale_saturation")(  # type: ignore[no-any-return]
+        components=components, z=z, salt=salt, ion=ion, T=T, P=P
     )
 
 

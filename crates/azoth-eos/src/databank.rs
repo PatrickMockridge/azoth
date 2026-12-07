@@ -2867,6 +2867,10 @@ pub struct SaltRecord {
     pub cation: String,
     /// The anion, likewise.
     pub anion: String,
+    /// The cation as the table spells it, for a report that prints the table's names.
+    pub cation_name: String,
+    /// The anion as the table spells it.
+    pub anion_name: String,
     /// How many cations one formula unit dissociates into.
     pub cation_stoichiometry: f64,
     /// How many anions.
@@ -2912,6 +2916,8 @@ pub fn salts() -> &'static [SaltRecord] {
                 name,
                 cation: field("ion1").to_lowercase(),
                 anion: field("ion2").to_lowercase(),
+                cation_name: field("ion1"),
+                anion_name: field("ion2"),
                 cation_stoichiometry: number("stoc1"),
                 anion_stoichiometry: number("stoc2"),
                 ksp: [

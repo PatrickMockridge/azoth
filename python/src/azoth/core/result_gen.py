@@ -121,6 +121,7 @@ from azoth.core.record_outputs_gen import (
     SafeChartMissingDevice,
     ScaleControlRiskRow,
     ScaleControlRow,
+    ScaleSaltRow,
     ScenarioChangeRow,
     ScenarioIndexRow,
     SelfHeatingTimePoint,
@@ -911,6 +912,37 @@ class AcidSolubilityInCo2PpmResult(_HasWarnings):
 
     #: the trace-CO2 carrier's fugacity coefficient for the acid
     carrier_fugacity_coefficient: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AddIonToScaleSaturationResult(_HasWarnings):
+    """Result of ``eos.add_ion_to_scale_saturation``."""
+
+    CALC_ID: ClassVar[str] = "eos.add_ion_to_scale_saturation"
+
+    #: the aqueous phase's mole fractions after the dose.
+    dosed_z: tuple[float, ...]
+
+    #: the signed moles of the ion added per mole of feed, before renormalisation; negative where the ion was removed.
+    dose: float
+
+    #: the target's `IAP/Ksp` before any dose.
+    initial_saturation_ratio: float
+
+    #: the target's `IAP/Ksp` at the dosed composition.
+    achieved_saturation_ratio: float
+
+    #: whether the achieved ratio is within `1e-6` of one.
+    converged: bool
+
+    #: dose trials taken.
+    iterations: int
+
+    #: the applicable `compsalt` rows at the dosed composition, in file order.
+    salts: tuple[ScaleSaltRow, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

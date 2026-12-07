@@ -628,20 +628,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier2.salts_and_scale.port"
-tier = 2
-title = "Salts and scale"
-state = "port"
-loc = 205
-deps = 8
-capture = ""
-new_solver = false
-size = "S"
-classes = [
-    "AddIonToScaleSaturation",
-]
-
-[[package]]
 id = "tier2.upstream_support_types.internal"
 tier = 2
 title = "Upstream support types"

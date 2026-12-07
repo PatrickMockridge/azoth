@@ -40,14 +40,14 @@ use crate::record_outputs_gen::{
     PyRegisterFinding, PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
     PyRemediationOptionRow, PyReviewAssessment, PyReviewCoverage, PyReviewVerdict,
     PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem, PySafeChartMissingDevice,
-    PyScaleControlRiskRow, PyScaleControlRow, PyScenarioChangeRow, PyScenarioIndexRow,
-    PySelfHeatingTimePoint, PySeparatorStageResult, PySettleOutCompartmentResult, PySilIssue,
-    PySterileRadius, PyStreamScaleMineralRow, PySts0131FindingResult, PySubFraction,
-    PySwellingPoint, PyTopsidesBreakdownLine, PyTopsidesCapitalLine, PyTopsidesFlag,
-    PyTopsidesMtoRow, PyTopsidesProjectLine, PyTopsidesProjectSummaryLine, PyTopsidesSummaryLine,
-    PyTopsidesWeightLine, PyTr3001Finding, PyTrappedInventorySegmentResult, PyTypeCostLine,
-    PyVesselFillingPoint, PyVesselRuptureStep, PyWaterMixingResult, PyWaterResultRow,
-    PyWaxCurvePoint, PyWaxFraction, PyZoneRatingRow,
+    PyScaleControlRiskRow, PyScaleControlRow, PyScaleSaltRow, PyScenarioChangeRow,
+    PyScenarioIndexRow, PySelfHeatingTimePoint, PySeparatorStageResult,
+    PySettleOutCompartmentResult, PySilIssue, PySterileRadius, PyStreamScaleMineralRow,
+    PySts0131FindingResult, PySubFraction, PySwellingPoint, PyTopsidesBreakdownLine,
+    PyTopsidesCapitalLine, PyTopsidesFlag, PyTopsidesMtoRow, PyTopsidesProjectLine,
+    PyTopsidesProjectSummaryLine, PyTopsidesSummaryLine, PyTopsidesWeightLine, PyTr3001Finding,
+    PyTrappedInventorySegmentResult, PyTypeCostLine, PyVesselFillingPoint, PyVesselRuptureStep,
+    PyWaterMixingResult, PyWaterResultRow, PyWaxCurvePoint, PyWaxFraction, PyZoneRatingRow,
 };
 use crate::results::{PyQty, PyWarning, transport};
 use pyo3::prelude::*;
@@ -1936,6 +1936,72 @@ impl From<&azoth_eos::results::AcidSolubilityInCo2PpmResult> for PyAcidSolubilit
                 unit: "Pa".to_string(),
             },
             carrier_fugacity_coefficient: r.carrier_fugacity_coefficient,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.add_ion_to_scale_saturation`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AddIonToScaleSaturationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAddIonToScaleSaturationResult {
+    /// the aqueous phase's mole fractions after the dose.
+    #[pyo3(get)]
+    pub dosed_z: Vec<f64>,
+    /// the signed moles of the ion added per mole of feed, before renormalisation; negative where the ion was removed.
+    #[pyo3(get)]
+    pub dose: f64,
+    /// the target's `IAP/Ksp` before any dose.
+    #[pyo3(get)]
+    pub initial_saturation_ratio: f64,
+    /// the target's `IAP/Ksp` at the dosed composition.
+    #[pyo3(get)]
+    pub achieved_saturation_ratio: f64,
+    /// whether the achieved ratio is within `1e-6` of one.
+    #[pyo3(get)]
+    pub converged: bool,
+    /// dose trials taken.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the applicable `compsalt` rows at the dosed composition, in file order.
+    #[pyo3(get)]
+    pub salts: Vec<PyScaleSaltRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAddIonToScaleSaturationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AddIonToScaleSaturationResult(dosed_z={:?}, dose={:?}, initial_saturation_ratio={:?}, achieved_saturation_ratio={:?}, converged={:?}, iterations={:?}, salts={:?}, {} warning(s))",
+            self.dosed_z,
+            self.dose,
+            self.initial_saturation_ratio,
+            self.achieved_saturation_ratio,
+            self.converged,
+            self.iterations,
+            self.salts,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AddIonToScaleSaturationResult> for PyAddIonToScaleSaturationResult {
+    fn from(r: &azoth_eos::results::AddIonToScaleSaturationResult) -> Self {
+        Self {
+            dosed_z: r.dosed_z.clone(),
+            dose: r.dose,
+            initial_saturation_ratio: r.initial_saturation_ratio,
+            achieved_saturation_ratio: r.achieved_saturation_ratio,
+            converged: r.converged,
+            iterations: r.iterations,
+            salts: r.salts.iter().map(PyScaleSaltRow::from).collect(),
             warnings: transport(&r.warnings),
         }
     }

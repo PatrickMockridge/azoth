@@ -33,9 +33,8 @@ use azoth_core::{AzothError, Result, apply_checks};
 
 use crate::databank;
 use crate::model_gen;
-use crate::pitzer_phase::pitzer_phase;
 use crate::results::SaltPrecipitationResult;
-use crate::scale_saturation_ratio;
+use crate::salt_equilibrium;
 
 /// The bisection's stopping rule on `|log10 SR|`, NeqSim's own.
 const LOG10_TOLERANCE: f64 = 1.0e-8;
@@ -112,45 +111,16 @@ pub fn salt_precipitation(
         index("water")?,
     );
 
-    let molar_mass_water = databank::entry("water", None)?.molar_mass.ok_or_else(|| {
-        AzothError::invalid_input(
-            "components",
-            "water carries no molar mass, and a molality is per kilogram of it".to_string(),
-        )
-    })?;
-
-    // The hydrogen ion, where the brine has one: `FeS`'s product is multiplied by its
-    // molality and every other salt ignores it. Absent is the state NeqSim *skips* that salt
-    // in, and the calc refuses it - so a brine without `H3O+` gets the refusal here too.
-    let hydrogen = components
-        .iter()
-        .position(|candidate| candidate.trim().to_lowercase() == "h3o+")
-        .map(|position| z[position] / (z[water] * molar_mass_water));
-
-    // The ratio at one extent, which is the whole of the solve.
+    // The ratio at one extent, which is the whole of the solve. The coefficients are the
+    // brine's own, re-solved at the composition the extent leaves.
     let ratio = |extent: f64| -> Result<f64> {
         let mut moles = z.to_vec();
         moles[first] -= extent * record.cation_stoichiometry;
         moles[second] -= extent * record.anion_stoichiometry;
         let total: f64 = moles.iter().sum();
-        let fraction = |position: usize| moles[position] / total;
-        // **The coefficients are the brine's own**, re-solved at the composition the extent
-        // leaves: `eos.pitzer_phase` over the same names and the same state.
-        let x: Vec<f64> = (0..n).map(fraction).collect();
-        let pitzer = pitzer_phase(components, T.value, P.value, &x)?;
-        let result = scale_saturation_ratio(
-            salt,
-            fraction(first),
-            fraction(second),
-            fraction(water),
-            pitzer.gamma[first],
-            pitzer.gamma[second],
-            fraction(water) * pitzer.gamma[water],
-            hydrogen,
-            T,
-            P,
-        )?;
-        Ok(result.saturation_ratio)
+        let x: Vec<f64> = (0..n).map(|position| moles[position] / total).collect();
+        let (ratio, _) = salt_equilibrium::salt_state(components, &x, record, T, P)?;
+        Ok(ratio)
     };
 
     let initial = ratio(0.0)?;

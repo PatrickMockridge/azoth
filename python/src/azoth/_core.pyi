@@ -1579,6 +1579,14 @@ class WaxFraction:
     heat_of_fusion: Qty | None
 
 @final
+class ScaleSaltRow:
+    """the applicable `compsalt` rows at the dosed composition, in file order."""
+
+    ions: str
+    saturation_ratio: float
+    solubility_product: float
+
+@final
 class BrineMixingPointRow:
     """One row per mixing fraction, from all brine A to all brine B."""
 
@@ -3197,6 +3205,17 @@ class AcidSolubilityInCo2PpmResult:
     ppm: float
     liquid_fugacity: Qty
     carrier_fugacity_coefficient: float
+    warnings: list[Warning]
+
+@final
+class AddIonToScaleSaturationResult:
+    dosed_z: list[float]
+    dose: float
+    initial_saturation_ratio: float
+    achieved_saturation_ratio: float
+    converged: bool
+    iterations: int
+    salts: list[ScaleSaltRow]
     warnings: list[Warning]
 
 @final
@@ -9124,6 +9143,14 @@ def acid_solubility_in_co2_ppm(
     T: float,
     P: float,
 ) -> AcidSolubilityInCo2PpmResult: ...
+def add_ion_to_scale_saturation(
+    components: list[str],
+    z: list[float],
+    salt: str,
+    ion: str,
+    T: float,
+    P: float,
+) -> AddIonToScaleSaturationResult: ...
 def amine_co2_heat_of_absorption(
     amine_type: str,
     amine_mass_fraction: float,

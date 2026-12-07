@@ -21,6 +21,7 @@ from azoth.core.result import (
     AcousticInducedVibrationResult,
     ActiveFireProtectionScreeningResult,
     ActivityCoefficientRow,
+    AddIonToScaleSaturationResult,
     AlarpAuditResult,
     AlarpEvaluationResult,
     AmineCo2HeatOfAbsorptionResult,
@@ -540,6 +541,7 @@ from azoth.core.result import (
     ScaleMassResult,
     ScalePredictionResult,
     ScaleRemediationAdvisorResult,
+    ScaleSaltRow,
     ScaleSaturationRatioResult,
     ScenarioChangeRow,
     ScenarioIndexRow,
@@ -757,6 +759,7 @@ __all__ = [
     "acid_solubility_in_co2_ppm",
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
+    "add_ion_to_scale_saturation",
     "alarp_audit",
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
@@ -1846,6 +1849,29 @@ def acid_solubility_in_co2_ppm(acid: str, acid_weight_percent: float, water_weig
         ppm=result.ppm,
         liquid_fugacity=from_si(result.liquid_fugacity.magnitude_si, result.liquid_fugacity.unit),
         carrier_fugacity_coefficient=result.carrier_fugacity_coefficient,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def add_ion_to_scale_saturation(components: list[str], z: list[float], salt: str, ion: str, T: Q, P: Q) -> AddIonToScaleSaturationResult:
+    """``eos.add_ion_to_scale_saturation``, computed in Rust."""
+    spec = _models_gen.model("eos.add_ion_to_scale_saturation")
+    result = _core.add_ion_to_scale_saturation(
+        list(components),
+        list(z),
+        salt,
+        ion,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return AddIonToScaleSaturationResult(
+        dosed_z=tuple(result.dosed_z),
+        dose=result.dose,
+        initial_saturation_ratio=result.initial_saturation_ratio,
+        achieved_saturation_ratio=result.achieved_saturation_ratio,
+        converged=result.converged,
+        iterations=result.iterations,
+        salts=tuple(ScaleSaltRow(ions=c.ions, saturation_ratio=c.saturation_ratio, solubility_product=c.solubility_product) for c in result.salts),
         warnings=_warnings(result.warnings),
     )
 

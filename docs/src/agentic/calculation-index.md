@@ -43,6 +43,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | id | Purpose | Verification | Covering skill |
 |---|---|---|---|
 | [`eos.acid_solubility_in_co2_ppm`](../eos/acid_solubility_in_co2_ppm.md) | Acid solubility in a CO2 carrier | `partially_verified` | — |
+| [`eos.add_ion_to_scale_saturation`](../eos/add_ion_to_scale_saturation.md) | Dose one ion into a brine until a named scale salt reaches saturation, and report every applicable salt's ratio. | `partially_verified` | — |
 | [`eos.amine_co2_heat_of_absorption`](../eos/amine_co2_heat_of_absorption.md) | The differential heat released per mole of CO2 absorbed into an aqueous amine solution at a stated loading, amine concentration and temperature, by the class's screening correlations. | `partially_verified` | — |
 | [`eos.amine_co2_partial_pressure`](../eos/amine_co2_partial_pressure.md) | The equilibrium CO2 partial pressure over an aqueous amine solution, from the class's apparent-equilibrium (Kent-Eisenberg) speciation and Henry's law. | `partially_verified` | — |
 | [`eos.amine_diffusivity`](../eos/amine_diffusivity.md) | Aqueous amine effective diffusivities | `partially_verified` | — |

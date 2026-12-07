@@ -415,16 +415,18 @@ reaches equilibrium through.
   the CR-1 table rather than Elliott. The four brine operations that run on it are the
   acid-gas bullet's, above.
 - **Salts and scale.** Ported, each with the id that carries it: `CheckScalePotential`
-  (`eos.scale_saturation_ratio`, one salt's `IAP/Ksp` against its solubility product) and
+  (`eos.scale_saturation_ratio`, one salt's `IAP/Ksp` against its solubility product),
   `MultiSaltPrecipitation` over `CalcSaltSatauration` (`eos.salt_precipitation`, one mineral's
-  extent, which is the per-mineral half of the complementarity loop). The
+  extent, which is the per-mineral half of the complementarity loop), and
+  `AddIonToScaleSaturation` (`eos.add_ion_to_scale_saturation`, the signed ion dose that
+  reaches a named salt's saturation and the `compsalt` table after it, over the aqueous
+  phase's own composition and its Pitzer coefficients; a MEG-bearing brine is refused
+  because the dataset carries no neutral parameters for it). The
   `pvtsimulation/flowassurance/` scale set is the other route and is ported too, its seven ids
   named in Tier 1's flow-assurance bullet: the water-analysis screen, its Pitzer coefficients,
   the solid solution, the mass estimate, the coupled equilibrium and the two composers.
   **`CalciumSulfatePhaseBoundaryQualification` is `eos.calcium_sulfate_phase_boundary_qualification`**,
-  the class's fail-closed evidence view. **`AddIonToScaleSaturation` reads the Ksp-water columns
-  it names at the pin**, and the no-MEG table is populated; the MEG state is refused by the
-  reactive electrolyte-CPA balance guard.
+  the class's fail-closed evidence view.
   **All eleven `process/chemistry/scale/` classes are ported**, each with the id that carries it:
   `ElectrolyteScaleCalculator` (`eos.electrolyte_scale_calculator`),
   `BrineMixingScaleEvaluator` (`eos.brine_mixing_scale_evaluator`),

@@ -42,6 +42,7 @@ pub fn algorithm_of(spec: &ModelSpec) -> Result<&'static ModelAlgorithm> {
     })
 }
 
+pub mod add_ion_to_scale_saturation;
 pub mod adsorption_parameters;
 pub mod alpha_term;
 mod amine_absorption;
@@ -306,6 +307,7 @@ pub mod rk_alpha_ab;
 pub mod rk_departure;
 pub mod saft_vr_mie;
 pub mod saft_vr_mie_phase;
+mod salt_equilibrium;
 pub mod salt_precipitation;
 pub mod saturate_with_water;
 pub mod saturation_temperature;
@@ -438,6 +440,7 @@ pub mod wilson_wax_fugacity;
 pub mod won_wax_fugacity;
 
 pub use acid_solubility_in_co2_ppm::acid_solubility_in_co2_ppm;
+pub use add_ion_to_scale_saturation::add_ion_to_scale_saturation;
 pub use alpha_term::Alpha;
 pub use amine_co2_heat_of_absorption::amine_co2_heat_of_absorption;
 pub use amine_co2_partial_pressure::amine_co2_partial_pressure;

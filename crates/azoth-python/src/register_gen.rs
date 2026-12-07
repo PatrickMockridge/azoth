@@ -47,6 +47,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyWaxCharacteriseResult>()?;
     m.add_class::<crate::transport_gen::PyWhitsonGammaSplitResult>()?;
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
+    m.add_class::<crate::transport_gen::PyAddIonToScaleSaturationResult>()?;
     m.add_class::<crate::transport_gen::PyAmineCo2HeatOfAbsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyAmineCo2PartialPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
@@ -662,6 +663,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PySafeChartMissingDevice>()?;
     m.add_class::<crate::record_outputs_gen::PyScaleControlRiskRow>()?;
     m.add_class::<crate::record_outputs_gen::PyScaleControlRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyScaleSaltRow>()?;
     m.add_class::<crate::record_outputs_gen::PyScenarioChangeRow>()?;
     m.add_class::<crate::record_outputs_gen::PyScenarioIndexRow>()?;
     m.add_class::<crate::record_outputs_gen::PySelfHeatingTimePoint>()?;
@@ -785,6 +787,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::acid_solubility_in_co2_ppm,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::add_ion_to_scale_saturation,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
