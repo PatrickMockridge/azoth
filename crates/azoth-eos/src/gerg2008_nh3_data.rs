@@ -8,6 +8,10 @@
 //! from `validation/neqsim/captures/gerg2008_nh3_probe.tsv`; the raw assignments are not
 //! re-derived.
 
+// The coefficients carry the capture's `%.17g` spelling; its trailing digits are the same
+// double, not extra precision.
+#![allow(clippy::excessive_precision)]
+
 use std::sync::OnceLock;
 
 use crate::gerg2008::{Tables, base_tables};
