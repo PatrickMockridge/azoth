@@ -259,6 +259,26 @@ cd validation/neqsim
   > captures/para_ortho_h2_probe.tsv
 ```
 
+## GERG-2008-H2
+
+**`Gerg2008H2Probe` records the hydrogen extension of GERG-2008 beside the base model.**
+It prints, for both `GERG2008` and `GERG2008H2` after `SetupGERG()`, the density,
+compressibility, internal energy, enthalpy, entropy, heat capacities, speed of sound,
+Gibbs energy, Joule-Thomson coefficient and isentropic exponent at six states — pure
+hydrogen, the class tests' CH4/N2/H2, CH4/H2, N2/H2 and CO2/H2 binaries, and a 15 %
+hydrogen natural-gas blend — and dumps the post-setup coefficient tables by reflection:
+the fourteen `[i][15]` hydrogen pair entries of `bvij`/`gvij`/`btij`/`gtij`, the `fij`
+and `mNumb` entries, and departure models 7 (CH4-H2), 8 (N2-H2) and 9 (CO2-H2). The
+tables are the transformed notation the parent's `SetupGERG()` produces, not the raw
+assignments in `setupImprovedHydrogenParameters()`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar Gerg2008H2Probe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Gerg2008H2Probe \
+  > captures/gerg2008_h2_probe.tsv
+```
+
 ## Amine screening and CO2 equilibrium
 
 **`AmineProbe` records the two `thermo/util/amines` utility classes that produce numbers.**
