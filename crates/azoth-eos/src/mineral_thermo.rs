@@ -1171,7 +1171,7 @@ pub fn ln_equilibrium_gas_fugacity(
             continue;
         }
         let (_, fugacity) = other_fugacities.iter().find(|(name, _)| *name == s.name)?;
-        if !(*fugacity > 0.0) {
+        if !fugacity.is_finite() || *fugacity <= 0.0 {
             return None;
         }
         value -= component.coefficient * fugacity.ln();
