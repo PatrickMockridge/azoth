@@ -353,6 +353,32 @@ class Phase(StrEnum):
     TRIVIAL = "trivial"
 
 
+class SpeciesPhase(StrEnum):
+    """The reference phase of a standard-state species.
+
+    A separate type from :class:`Phase`: this is the phase a thermochemical row is
+    tabulated for, not the outcome of a flash.
+    """
+
+    #: Pure crystalline solid.
+    SOLID = "solid"
+    #: Pure liquid.
+    LIQUID = "liquid"
+    #: Ideal gas at the standard pressure.
+    IDEAL_GAS = "ideal_gas"
+
+
+class SpeciesPressureModel(StrEnum):
+    """The model a standard-state species' pressure integral uses."""
+
+    #: No pressure term.
+    IDEAL_GAS = "ideal_gas"
+    #: Constant molar volume.
+    CONSTANT_VOLUME = "constant_volume"
+    #: Liquid water from the IF97 Region 1 Gibbs function.
+    IAPWS_IF97_LIQUID_WATER = "iapws_if97_liquid_water"
+
+
 class _HasWarnings:
     """Shared warning accessors, mirroring ``CalcResult`` on the Rust side.
 

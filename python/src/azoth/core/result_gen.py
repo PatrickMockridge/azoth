@@ -185,6 +185,8 @@ from azoth.core.result_base import (
     SelfHeatingGeometry,
     SelfHeatingVerdict,
     SettleOutVerdict,
+    SpeciesPhase,
+    SpeciesPressureModel,
     StabilityVerdict,
     Sts0131PressureCategory,
     SupplyVerdict,
@@ -4197,6 +4199,119 @@ class MethaneViscosityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MineralH2sBufferResult(_HasWarnings):
+    """Result of ``eos.mineral_h2s_buffer``."""
+
+    CALC_ID: ClassVar[str] = "eos.mineral_h2s_buffer"
+
+    #: ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.
+    ln_k: float
+
+    #: log10 K.
+    log10_k: float
+
+    #: The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.
+    log10_k_uncertainty: float
+
+    #: The standard Gibbs energy of reaction at 1 bar.
+    standard_gibbs_energy: Q
+
+    #: The standard enthalpy of reaction at 1 bar.
+    standard_enthalpy: Q
+
+    #: The standard entropy of reaction at 1 bar.
+    standard_entropy: Q
+
+    #: -sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.
+    condensed_pressure_correction: float
+
+    #: ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.
+    ln_fugacity_quotient: float
+
+    #: ln of the target H2S fugacity divided by 1 bar.
+    ln_fugacity: float
+
+    #: The H2S fugacity the buffer fixes.
+    fugacity: Q
+
+    #: The standard enthalpy of reaction per mole of H2S.
+    enthalpy_per_mole_h2s: Q
+
+    #: The sum of the gas stoichiometric coefficients.
+    gas_mole_change: float
+
+    #: Whether every species is inside its heat-capacity data range.
+    within_data_range: bool
+
+    #: Whether the reaction's water uses the metastable 1-bar liquid reference.
+    metastable_liquid_reference: bool
+
+    #: Whether every species quantifies its formation-enthalpy and entropy uncertainties.
+    uncertainty_complete: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MineralMercuryBufferResult(_HasWarnings):
+    """Result of ``eos.mineral_mercury_buffer``."""
+
+    CALC_ID: ClassVar[str] = "eos.mineral_mercury_buffer"
+
+    #: ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.
+    ln_k: float
+
+    #: log10 K.
+    log10_k: float
+
+    #: The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.
+    log10_k_uncertainty: float
+
+    #: The standard Gibbs energy of reaction at 1 bar.
+    standard_gibbs_energy: Q
+
+    #: The standard enthalpy of reaction at 1 bar.
+    standard_enthalpy: Q
+
+    #: The standard entropy of reaction at 1 bar.
+    standard_entropy: Q
+
+    #: -sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.
+    condensed_pressure_correction: float
+
+    #: ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.
+    ln_fugacity_quotient: float
+
+    #: ln of the target mercury fugacity divided by 1 bar.
+    ln_fugacity: float
+
+    #: The mercury fugacity the buffer allows.
+    fugacity: Q
+
+    #: The standard enthalpy of reaction per mole of mercury.
+    enthalpy_per_mole_mercury: Q
+
+    #: exp(ln K) of the liquid-mercury reaction, the vapour pressure without the condensed pressure correction.
+    mercury_vapour_pressure: Q
+
+    #: The sum of the gas stoichiometric coefficients.
+    gas_mole_change: float
+
+    #: Whether every species is inside its heat-capacity data range.
+    within_data_range: bool
+
+    #: Whether the reaction's water uses the metastable 1-bar liquid reference.
+    metastable_liquid_reference: bool
+
+    #: Whether every species quantifies its formation-enthalpy and entropy uncertainties.
+    uncertainty_complete: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MolarEnthalpyEntropyResult(_HasWarnings):
     """Result of ``eos.molar_enthalpy_entropy``."""
 
@@ -6918,6 +7033,64 @@ class StabilityTestResult(_HasWarnings):
 
     #: The smallest `T / Tc_i` over the components; a minimum above 0.9 means no component is well below its critical temperature.
     min_t_over_tc: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class StandardStateSpeciesResult(_HasWarnings):
+    """Result of ``eos.standard_state_species``."""
+
+    CALC_ID: ClassVar[str] = "eos.standard_state_species"
+
+    #: The standard heat capacity at the caller's temperature; outside the tabulated range the boundary value is held.
+    heat_capacity: Q
+
+    #: H(T) - H(298.15); linear in T outside the tabulated range.
+    enthalpy_change: Q
+
+    #: The standard entropy; logarithmic outside the tabulated range.
+    entropy: Q
+
+    #: dHf298 + [H(T)-H298] - T S(T), the Benson-Helgeson apparent standard Gibbs energy.
+    apparent_gibbs_energy: Q
+
+    #: The integral of the molar volume from 1 bar to P: zero for an ideal gas, V(P-1) for a constant-volume phase, the IF97 Gibbs difference for liquid water.
+    pressure_integral: Q
+
+    #: The standard enthalpy of formation at 298.15 K.
+    formation_enthalpy_298: Q
+
+    #: The standard entropy at 298.15 K, computed from the Shomate polynomial where the factory stores none.
+    entropy_298: Q
+
+    #: The enthalpy-of-formation uncertainty; absent when the row does not quantify it.
+    formation_enthalpy_uncertainty: Q | None
+
+    #: The entropy uncertainty; absent when the row does not quantify it.
+    entropy_uncertainty: Q | None
+
+    #: The lowest temperature covered by the heat-capacity data.
+    minimum_temperature: Q
+
+    #: The highest temperature covered by the heat-capacity data.
+    maximum_temperature: Q
+
+    #: Whether the temperature is inside the tabulated range, with the class's 0.5 K slack.
+    within_data_range: bool
+
+    #: Whether the 1-bar liquid-water reference is metastable at the temperature, i.e. above `tsat(1 bar)`.
+    metastable_liquid_reference: bool
+
+    #: The species' reference phase.
+    reference_phase: SpeciesPhase
+
+    #: The model the pressure integral uses.
+    pressure_model: SpeciesPressureModel
+
+    #: The row's literature citation, verbatim.
+    source: str
 
     #: Caveats.
     warnings: tuple[Warning, ...]

@@ -291,6 +291,32 @@ cd validation/neqsim
   > captures/adsorption_probe.tsv
 ```
 
+## Mineral thermochemistry and buffers
+
+**`MineralProbe` records the standard-state species table and both buffer catalogues.**
+No fluid is built: the two reservoir estimators are the package's only fluid-coupled
+members and are not probed. The catalogue section prints each of the six H2S and seven
+mercury reactions with its species, coefficients, phases, gas list and element maps; the
+species section prints all 15 factories' data (phase, pressure model, temperature range,
+`dHf298`, the constructor-computed `S298`, the two uncertainties and the citation) and a
+state grid over `Cp`, `H(T)-H298`, `S(T)`, the apparent Gibbs energy, the pressure
+integral and the two flags, including the troilite transition temperatures, the pyrite
+and water ±0.5 K edges, and the water metastable threshold at `tsat(1 bar)`. The
+reaction section prints the equilibrium constant, its uncertainty, `ΔG°`, `ΔH°`, `ΔS°`,
+the condensed pressure correction and the fugacity quotient at unit activities; the
+buffer section prints the target fugacity for each key at a base state, the conditional
+gas sets, the activity cases and `mercuryVapourPressure`. The class's answers at `T = 0`
+(`-Infinity`/`NaN`) and `P = 0` (a negative constant-volume integral) are pinned as the
+states the port's ranges close, and the eight `REFUSED` rows pin the missing/zero/
+negative fugacity and the non-positive, gas and out-of-reaction activity messages.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar MineralProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar MineralProbe \
+  > captures/mineral_probe.tsv
+```
+
 ## Transport and surface tension
 
 **`SurfaceTensionProbe` records model 0 and the two calculators it installs.** With no

@@ -24,7 +24,7 @@ from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import SeawaterPropertiesResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
-from azoth.eos.reference.water_phase import MOLAR_MASS, R, _gamma1
+from azoth.eos.reference.water_phase import MOLAR_MASS, liquid_gibbs_derivative
 
 CALC_ID = "eos.seawater_properties"
 
@@ -127,29 +127,6 @@ def _saline_gibbs_derivative(
     return total
 
 
-def _if97_liquid_gibbs_derivative(
-    pressure_mpa: float, temperature: float, temperature_order: int, pressure_order: int
-) -> float:
-    """The IF97 Region 1 Gibbs derivative, J/kg per K and per Pa."""
-    pi = pressure_mpa / 16.53
-    tau = 1386.0 / temperature
-    g = _gamma1(pi, tau)
-    if (temperature_order, pressure_order) == (0, 0):
-        return R * temperature * g["g"] * 1000.0
-    if (temperature_order, pressure_order) == (1, 0):
-        return R * (g["g"] - tau * g["gt"]) * 1000.0
-    if (temperature_order, pressure_order) == (2, 0):
-        return R * tau * tau / temperature * g["gtt"] * 1000.0
-    if (temperature_order, pressure_order) == (0, 1):
-        return R * temperature / 16530.0 * g["gp"]
-    if (temperature_order, pressure_order) == (1, 1):
-        return R / 16530.0 * (g["gp"] - tau * g["gpt"])
-    if (temperature_order, pressure_order) == (0, 2):
-        return R * temperature / (16.53 * 16.53 * 1.0e9) * g["gpp"]
-    # claim-ok: test_python_and_rust_agree
-    raise AssertionError("the calc reads only derivative orders up to two")
-
-
 def _gibbs_derivative(
     temperature: float,
     pressure_bara: float,
@@ -159,7 +136,7 @@ def _gibbs_derivative(
 ) -> float:
     return _saline_gibbs_derivative(
         temperature, pressure_bara, salinity_g_per_kg, temperature_order, pressure_order
-    ) + _if97_liquid_gibbs_derivative(
+    ) + liquid_gibbs_derivative(
         pressure_bara / 10.0, temperature, temperature_order, pressure_order
     )
 

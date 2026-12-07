@@ -4445,6 +4445,94 @@ pub fn methane_viscosity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Mineral H2S buffer fugacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (buffer, T, P, fugacity_methane, fugacity_co2, activity_water, activity_siderite, activity_pyrite, activity_troilite, activity_magnetite, activity_calcite, activity_anhydrite))]
+#[pyo3(
+    text_signature = "(buffer, T, P, fugacity_methane, fugacity_co2, activity_water, activity_siderite, activity_pyrite, activity_troilite, activity_magnetite, activity_calcite, activity_anhydrite)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn mineral_h2s_buffer(
+    py: Python<'_>,
+    buffer: &str,
+    T: f64,
+    P: f64,
+    fugacity_methane: Option<f64>,
+    fugacity_co2: Option<f64>,
+    activity_water: Option<f64>,
+    activity_siderite: Option<f64>,
+    activity_pyrite: Option<f64>,
+    activity_troilite: Option<f64>,
+    activity_magnetite: Option<f64>,
+    activity_calcite: Option<f64>,
+    activity_anhydrite: Option<f64>,
+) -> PyResult<crate::transport_gen::PyMineralH2sBufferResult> {
+    azoth_eos::mineral_h2s_buffer::mineral_h2s_buffer(
+        buffer,
+        kelvins(T),
+        pascals(P),
+        fugacity_methane.map(pascals),
+        fugacity_co2.map(pascals),
+        activity_water,
+        activity_siderite,
+        activity_pyrite,
+        activity_troilite,
+        activity_magnetite,
+        activity_calcite,
+        activity_anhydrite,
+    )
+    .map(|r| crate::transport_gen::PyMineralH2sBufferResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Mineral mercury buffer fugacity.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (buffer, T, P, fugacity_methane, fugacity_co2, fugacity_h2s, fugacity_hydrogen, activity_water, activity_siderite, activity_pyrite, activity_cinnabar, activity_metacinnabar, activity_liquid_mercury))]
+#[pyo3(
+    text_signature = "(buffer, T, P, fugacity_methane, fugacity_co2, fugacity_h2s, fugacity_hydrogen, activity_water, activity_siderite, activity_pyrite, activity_cinnabar, activity_metacinnabar, activity_liquid_mercury)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn mineral_mercury_buffer(
+    py: Python<'_>,
+    buffer: &str,
+    T: f64,
+    P: f64,
+    fugacity_methane: Option<f64>,
+    fugacity_co2: Option<f64>,
+    fugacity_h2s: Option<f64>,
+    fugacity_hydrogen: Option<f64>,
+    activity_water: Option<f64>,
+    activity_siderite: Option<f64>,
+    activity_pyrite: Option<f64>,
+    activity_cinnabar: Option<f64>,
+    activity_metacinnabar: Option<f64>,
+    activity_liquid_mercury: Option<f64>,
+) -> PyResult<crate::transport_gen::PyMineralMercuryBufferResult> {
+    azoth_eos::mineral_mercury_buffer::mineral_mercury_buffer(
+        buffer,
+        kelvins(T),
+        pascals(P),
+        fugacity_methane.map(pascals),
+        fugacity_co2.map(pascals),
+        fugacity_h2s.map(pascals),
+        fugacity_hydrogen.map(pascals),
+        activity_water,
+        activity_siderite,
+        activity_pyrite,
+        activity_cinnabar,
+        activity_metacinnabar,
+        activity_liquid_mercury,
+    )
+    .map(|r| crate::transport_gen::PyMineralMercuryBufferResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Molar enthalpy and entropy of a mixture.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -7427,6 +7515,24 @@ pub fn stability_test(
     )?;
     azoth_eos::stability_test::stability_test(&mixture, kelvins(T), pascals(P), &z)
         .map(|r| crate::transport_gen::PyStabilityTestResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Standard-state species thermochemistry.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (species, T, P))]
+#[pyo3(text_signature = "(species, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn standard_state_species(
+    py: Python<'_>,
+    species: &str,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyStandardStateSpeciesResult> {
+    azoth_eos::standard_state_species::standard_state_species(species, kelvins(T), pascals(P))
+        .map(|r| crate::transport_gen::PyStandardStateSpeciesResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 

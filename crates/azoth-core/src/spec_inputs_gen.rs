@@ -179,6 +179,8 @@
 //!   - specs/calcs/eos/matcop_prumr_new_alpha.toml
 //!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
 //!   - specs/calcs/eos/methane_viscosity.toml
+//!   - specs/calcs/eos/mineral_h2s_buffer.toml
+//!   - specs/calcs/eos/mineral_mercury_buffer.toml
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/calcs/eos/mollerup_alpha.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
@@ -293,6 +295,7 @@
 //!   - specs/models/eos/srk_volcor_phase.toml
 //!   - specs/calcs/eos/srk_z_factor.toml
 //!   - specs/models/eos/stability_test.toml
+//!   - specs/calcs/eos/standard_state_species.toml
 //!   - specs/models/eos/stream_scale_analyzer.toml
 //!   - specs/calcs/eos/sulfur_allotrope_distribution.toml
 //!   - specs/calcs/eos/sulfur_dew_point.toml
@@ -2589,6 +2592,81 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.methane_viscosity", "pc", "pressure"),
     ("eos.methane_viscosity", "molar_mass", "molar_mass"),
     ("eos.methane_viscosity", "critical_volume", "molar_volume"),
+    ("eos.mineral_h2s_buffer", "T", "thermodynamic_temperature"),
+    ("eos.mineral_h2s_buffer", "P", "pressure"),
+    ("eos.mineral_h2s_buffer", "fugacity_methane", "pressure"),
+    ("eos.mineral_h2s_buffer", "fugacity_co2", "pressure"),
+    ("eos.mineral_h2s_buffer", "activity_water", "dimensionless"),
+    (
+        "eos.mineral_h2s_buffer",
+        "activity_siderite",
+        "dimensionless",
+    ),
+    ("eos.mineral_h2s_buffer", "activity_pyrite", "dimensionless"),
+    (
+        "eos.mineral_h2s_buffer",
+        "activity_troilite",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_h2s_buffer",
+        "activity_magnetite",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_h2s_buffer",
+        "activity_calcite",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_h2s_buffer",
+        "activity_anhydrite",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.mineral_mercury_buffer", "P", "pressure"),
+    ("eos.mineral_mercury_buffer", "fugacity_methane", "pressure"),
+    ("eos.mineral_mercury_buffer", "fugacity_co2", "pressure"),
+    ("eos.mineral_mercury_buffer", "fugacity_h2s", "pressure"),
+    (
+        "eos.mineral_mercury_buffer",
+        "fugacity_hydrogen",
+        "pressure",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "activity_water",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "activity_siderite",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "activity_pyrite",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "activity_cinnabar",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "activity_metacinnabar",
+        "dimensionless",
+    ),
+    (
+        "eos.mineral_mercury_buffer",
+        "activity_liquid_mercury",
+        "dimensionless",
+    ),
     (
         "eos.molar_enthalpy_entropy",
         "T",
@@ -3623,6 +3701,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.stability_test", "T", "thermodynamic_temperature"),
     ("eos.stability_test", "P", "pressure"),
     ("eos.stability_test", "z", "dimensionless"),
+    (
+        "eos.standard_state_species",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.standard_state_species", "P", "pressure"),
     ("eos.stream_scale_analyzer", "calcium", "mass_density"),
     ("eos.stream_scale_analyzer", "barium", "mass_density"),
     ("eos.stream_scale_analyzer", "strontium", "mass_density"),

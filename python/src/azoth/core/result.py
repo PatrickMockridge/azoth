@@ -58,6 +58,8 @@ from azoth.core.result_base import RuptureStatus as RuptureStatus
 from azoth.core.result_base import SelfHeatingGeometry as SelfHeatingGeometry
 from azoth.core.result_base import SelfHeatingVerdict as SelfHeatingVerdict
 from azoth.core.result_base import SettleOutVerdict as SettleOutVerdict
+from azoth.core.result_base import SpeciesPhase as SpeciesPhase
+from azoth.core.result_base import SpeciesPressureModel as SpeciesPressureModel
 from azoth.core.result_base import StabilityVerdict as StabilityVerdict
 from azoth.core.result_base import Sts0131CheckType as Sts0131CheckType
 from azoth.core.result_base import Sts0131PressureCategory as Sts0131PressureCategory

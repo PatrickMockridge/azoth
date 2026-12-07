@@ -76,12 +76,12 @@ describe("the catalogue", () => {
   });
 
   it("carries the standalone calculations, with the table-shaped four refused", () => {
-    // **The registry's 161, and the 157 a sheet can draw.** The four with table-shaped inputs or
+    // **The registry's 164, and the 160 a sheet can draw.** The four with table-shaped inputs or
     // outputs are listed and refused rather than omitted, so a picker can say why they are not
     // available instead of pretending they do not exist.
     const calcs = catalogue.calcs ?? [];
-    expect(calcs).toHaveLength(161);
-    expect(calcs.filter((entry) => entry.available)).toHaveLength(157);
+    expect(calcs).toHaveLength(164);
+    expect(calcs.filter((entry) => entry.available)).toHaveLength(160);
     expect(
       calcs.filter((entry) => !entry.available).map((entry) => entry.id),
     ).toEqual([

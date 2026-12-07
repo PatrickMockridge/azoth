@@ -221,6 +221,8 @@ from azoth.core.result import (
     MatcopPrumrNewAlphaResult,
     MercuryHydrocarbonBipResult,
     MethaneViscosityResult,
+    MineralH2sBufferResult,
+    MineralMercuryBufferResult,
     MolarEnthalpyEntropyResult,
     MollerupAlphaResult,
     MultiflashStabilityTestResult,
@@ -335,6 +337,7 @@ from azoth.core.result import (
     SrkVolcorPhaseResult,
     SrkZFactorResult,
     StabilityTestResult,
+    StandardStateSpeciesResult,
     StreamScaleAnalyzerResult,
     SulfurAllotropeDistributionResult,
     SulfurDewPointResult,
@@ -546,6 +549,8 @@ __all__ = [
     "liquid_viscosity_pure",
     "mason_saxena_conductivity",
     "methane_viscosity",
+    "mineral_h2s_buffer",
+    "mineral_mercury_buffer",
     "mixture",
     "molar_enthalpy_entropy",
     "multiflash_stability_test",
@@ -636,6 +641,7 @@ __all__ = [
     "srk_volcor_phase",
     "srk_z_factor",
     "stability_test",
+    "standard_state_species",
     "sulfur_allotrope_distribution",
     "sulfur_dew_point",
     "sulfur_s8_heat_capacity",
@@ -721,6 +727,9 @@ _LANGMUIR_ADSORPTION = "eos.langmuir_adsorption"
 _FREUNDLICH_ADSORPTION = "eos.freundlich_adsorption"
 _SIPS_ADSORPTION = "eos.sips_adsorption"
 _BET_ADSORPTION = "eos.bet_adsorption"
+_MINERAL_H2S_BUFFER = "eos.mineral_h2s_buffer"
+_MINERAL_MERCURY_BUFFER = "eos.mineral_mercury_buffer"
+_STANDARD_STATE_SPECIES = "eos.standard_state_species"
 _CORRESPONDING_STATES_DIFFUSIVITY = "eos.corresponding_states_diffusivity"
 _HIGH_PRESSURE_DIFFUSIVITY = "eos.high_pressure_diffusivity"
 _WILKE_LEE_DIFFUSIVITY = "eos.wilke_lee_diffusivity"
@@ -8706,4 +8715,112 @@ def bet_adsorption(
         saturation_pressure=saturation_pressure,
         max_layers=max_layers,
         molar_mass=molar_mass,
+    )
+
+
+def standard_state_species(species: str, T: Q, P: Q) -> StandardStateSpeciesResult:
+    """The standard-state thermochemistry of one species at a temperature and pressure.
+
+    The fifteen rows are the class's factories; an unknown name is refused. Outside a
+    row's tabulated temperature range the boundary heat capacity is held and
+    ``within_data_range`` reports it.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature or pressure.
+        InvalidInputError: on an unknown species or a non-finite result.
+
+    See :func:`azoth.eos.reference.standard_state_species`.
+    """
+    return resolve(_STANDARD_STATE_SPECIES)(  # type: ignore[no-any-return]
+        species=species,
+        T=T,
+        P=P,
+    )
+
+
+def mineral_h2s_buffer(
+    buffer: str,
+    T: Q,
+    P: Q,
+    fugacity_methane: Q | None = None,
+    fugacity_co2: Q | None = None,
+    activity_water: float | None = None,
+    activity_siderite: float | None = None,
+    activity_pyrite: float | None = None,
+    activity_troilite: float | None = None,
+    activity_magnetite: float | None = None,
+    activity_calcite: float | None = None,
+    activity_anhydrite: float | None = None,
+) -> MineralH2sBufferResult:
+    """The H2S fugacity a catalogued mineral assemblage fixes.
+
+    ``buffer`` selects one of the six catalogue keys. The reaction's other gases'
+    fugacities are required in bar; a condensed species' activity is absent-as-one.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature, pressure or activity.
+        InvalidInputError: on an unknown buffer key, a missing or non-positive required
+            fugacity, an activity for a species outside the buffer, or a non-finite
+            result.
+
+    See :func:`azoth.eos.reference.mineral_h2s_buffer`.
+    """
+    return resolve(_MINERAL_H2S_BUFFER)(  # type: ignore[no-any-return]
+        buffer=buffer,
+        T=T,
+        P=P,
+        fugacity_methane=fugacity_methane,
+        fugacity_co2=fugacity_co2,
+        activity_water=activity_water,
+        activity_siderite=activity_siderite,
+        activity_pyrite=activity_pyrite,
+        activity_troilite=activity_troilite,
+        activity_magnetite=activity_magnetite,
+        activity_calcite=activity_calcite,
+        activity_anhydrite=activity_anhydrite,
+    )
+
+
+def mineral_mercury_buffer(
+    buffer: str,
+    T: Q,
+    P: Q,
+    fugacity_methane: Q | None = None,
+    fugacity_co2: Q | None = None,
+    fugacity_h2s: Q | None = None,
+    fugacity_hydrogen: Q | None = None,
+    activity_water: float | None = None,
+    activity_siderite: float | None = None,
+    activity_pyrite: float | None = None,
+    activity_cinnabar: float | None = None,
+    activity_metacinnabar: float | None = None,
+    activity_liquid_mercury: float | None = None,
+) -> MineralMercuryBufferResult:
+    """The elemental-mercury fugacity a catalogued mineral assemblage allows.
+
+    ``buffer`` selects one of the seven catalogue keys. The reaction's other gases'
+    fugacities are required in bar; a condensed species' activity is absent-as-one.
+
+    Raises:
+        OutOfRangeError: on a non-positive temperature, pressure or activity.
+        InvalidInputError: on an unknown buffer key, a missing or non-positive required
+            fugacity, an activity for a species outside the buffer, or a non-finite
+            result.
+
+    See :func:`azoth.eos.reference.mineral_mercury_buffer`.
+    """
+    return resolve(_MINERAL_MERCURY_BUFFER)(  # type: ignore[no-any-return]
+        buffer=buffer,
+        T=T,
+        P=P,
+        fugacity_methane=fugacity_methane,
+        fugacity_co2=fugacity_co2,
+        fugacity_h2s=fugacity_h2s,
+        fugacity_hydrogen=fugacity_hydrogen,
+        activity_water=activity_water,
+        activity_siderite=activity_siderite,
+        activity_pyrite=activity_pyrite,
+        activity_cinnabar=activity_cinnabar,
+        activity_metacinnabar=activity_metacinnabar,
+        activity_liquid_mercury=activity_liquid_mercury,
     )

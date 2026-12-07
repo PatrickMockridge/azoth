@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -4394,6 +4394,45 @@ class MethaneViscosityResult:
     warnings: list[Warning]
 
 @final
+class MineralH2sBufferResult:
+    ln_k: float
+    log10_k: float
+    log10_k_uncertainty: float
+    standard_gibbs_energy: Qty
+    standard_enthalpy: Qty
+    standard_entropy: Qty
+    condensed_pressure_correction: float
+    ln_fugacity_quotient: float
+    ln_fugacity: float
+    fugacity: Qty
+    enthalpy_per_mole_h2s: Qty
+    gas_mole_change: float
+    within_data_range: bool
+    metastable_liquid_reference: bool
+    uncertainty_complete: bool
+    warnings: list[Warning]
+
+@final
+class MineralMercuryBufferResult:
+    ln_k: float
+    log10_k: float
+    log10_k_uncertainty: float
+    standard_gibbs_energy: Qty
+    standard_enthalpy: Qty
+    standard_entropy: Qty
+    condensed_pressure_correction: float
+    ln_fugacity_quotient: float
+    ln_fugacity: float
+    fugacity: Qty
+    enthalpy_per_mole_mercury: Qty
+    mercury_vapour_pressure: Qty
+    gas_mole_change: float
+    within_data_range: bool
+    metastable_liquid_reference: bool
+    uncertainty_complete: bool
+    warnings: list[Warning]
+
+@final
 class MolarEnthalpyEntropyResult:
     h: Qty
     s: Qty
@@ -5376,6 +5415,26 @@ class StabilityTestResult:
     w: list[list[float]]
     iterations: list[int]
     min_t_over_tc: float
+    warnings: list[Warning]
+
+@final
+class StandardStateSpeciesResult:
+    heat_capacity: Qty
+    enthalpy_change: Qty
+    entropy: Qty
+    apparent_gibbs_energy: Qty
+    pressure_integral: Qty
+    formation_enthalpy_298: Qty
+    entropy_298: Qty
+    formation_enthalpy_uncertainty: Qty | None
+    entropy_uncertainty: Qty | None
+    minimum_temperature: Qty
+    maximum_temperature: Qty
+    within_data_range: bool
+    metastable_liquid_reference: bool
+    reference_phase: SpeciesPhase
+    pressure_model: SpeciesPressureModel
+    source: str
     warnings: list[Warning]
 
 @final
@@ -10273,6 +10332,35 @@ def methane_viscosity(
     molar_mass: float,
     critical_volume: float,
 ) -> MethaneViscosityResult: ...
+def mineral_h2s_buffer(
+    buffer: str,
+    T: float,
+    P: float,
+    fugacity_methane: float | None = None,
+    fugacity_co2: float | None = None,
+    activity_water: float | None = None,
+    activity_siderite: float | None = None,
+    activity_pyrite: float | None = None,
+    activity_troilite: float | None = None,
+    activity_magnetite: float | None = None,
+    activity_calcite: float | None = None,
+    activity_anhydrite: float | None = None,
+) -> MineralH2sBufferResult: ...
+def mineral_mercury_buffer(
+    buffer: str,
+    T: float,
+    P: float,
+    fugacity_methane: float | None = None,
+    fugacity_co2: float | None = None,
+    fugacity_h2s: float | None = None,
+    fugacity_hydrogen: float | None = None,
+    activity_water: float | None = None,
+    activity_siderite: float | None = None,
+    activity_pyrite: float | None = None,
+    activity_cinnabar: float | None = None,
+    activity_metacinnabar: float | None = None,
+    activity_liquid_mercury: float | None = None,
+) -> MineralMercuryBufferResult: ...
 def molar_enthalpy_entropy(
     Tc: list[float],
     Pc: list[float],
@@ -11112,6 +11200,7 @@ def stability_test(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> StabilityTestResult: ...
+def standard_state_species(species: str, T: float, P: float) -> StandardStateSpeciesResult: ...
 def stream_scale_analyzer(
     calcium: float,
     barium: float,

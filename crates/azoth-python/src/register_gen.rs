@@ -197,6 +197,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMatcopPrumrNewAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryHydrocarbonBipResult>()?;
     m.add_class::<crate::transport_gen::PyMethaneViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyMineralH2sBufferResult>()?;
+    m.add_class::<crate::transport_gen::PyMineralMercuryBufferResult>()?;
     m.add_class::<crate::transport_gen::PyMolarEnthalpyEntropyResult>()?;
     m.add_class::<crate::transport_gen::PyMollerupAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMultiMineralScaleEquilibriumResult>()?;
@@ -311,6 +313,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySrkVolcorPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkZFactorResult>()?;
     m.add_class::<crate::transport_gen::PyStabilityTestResult>()?;
+    m.add_class::<crate::transport_gen::PyStandardStateSpeciesResult>()?;
     m.add_class::<crate::transport_gen::PyStreamScaleAnalyzerResult>()?;
     m.add_class::<crate::transport_gen::PySulfurAllotropeDistributionResult>()?;
     m.add_class::<crate::transport_gen::PySulfurDewPointResult>()?;
@@ -1226,6 +1229,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::methane_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::mineral_h2s_buffer,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::mineral_mercury_buffer,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::molar_enthalpy_entropy,
         m
     )?)?;
@@ -1513,6 +1524,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_volcor_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_z_factor, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::stability_test, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::standard_state_species,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::stream_scale_analyzer,
         m

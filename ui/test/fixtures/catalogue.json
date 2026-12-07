@@ -9585,6 +9585,861 @@
     },
     {
       "assumptions": [
+        "**one catalogue reaction is one calculation**: the buffer key selects the reaction and its species and coefficients, and the target is the H2S the buffer fixes.\n",
+        "**fugacities are the caller's state**: the other gases' fugacities are inputs in bar, and the target's follows from the equilibrium quotient.\n",
+        "**activities default to 1**: a condensed species' activity is an input, and values above one are accepted.\n",
+        "**the standard state is 1 bar and the ideal-gas quotient is f/p0**, so the fugacity inputs and the output are bar.\n"
+      ],
+      "available": true,
+      "equation": "dG = sum nu_i G_i(T);  ln K = -dG/(R T);  log10 K = ln K/ln 10\n\nsigma_log10K = sqrt(sum [(nu dHf)^2 + (nu T dS)^2])/(R T ln 10)\n\nC = -sum nu_j I_j(T,P)/(R T);  ln Q = ln K + C - sum_cond nu_j ln a_j\n\nln f_target = (ln Q - sum_other_gas nu_i ln f_i)/nu_target",
+      "id": "eos.mineral_h2s_buffer",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the catalogue key; an unknown key is refused.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "buffer",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "pyrite-pyrrhotite",
+            "pyrite-siderite",
+            "pyrite-magnetite",
+            "pyrrhotite-magnetite",
+            "pyrrhotite-siderite",
+            "anhydrite-TSR"
+          ]
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; ln K divides by it\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure used for the condensed-phase correction.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; at P = 0 the constant-volume integral is a negative offset from 1 bar\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the methane fugacity; required by the reactions that carry methane.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity_methane",
+          "range": [],
+          "required": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the carbon-dioxide fugacity; required by the reactions that carry CO2.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity_co2",
+          "range": [],
+          "required": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the water activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_water",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the siderite (Fe-carbonate) activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_siderite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pyrite activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_pyrite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the troilite activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_troilite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the magnetite activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_magnetite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the calcite activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_calcite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the anhydrite activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_anhydrite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Mineral H2S buffer fugacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ln_k",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "log10 K.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "log10_k",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "log10_k_uncertainty",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The standard Gibbs energy of reaction at 1 bar.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "standard_gibbs_energy",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard enthalpy of reaction at 1 bar.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "standard_enthalpy",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard entropy of reaction at 1 bar.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "standard_entropy",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "-sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "condensed_pressure_correction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ln_fugacity_quotient",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "ln of the target H2S fugacity divided by 1 bar.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ln_fugacity",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The H2S fugacity the buffer fixes.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity",
+          "optional": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "description": "The standard enthalpy of reaction per mole of H2S.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "enthalpy_per_mole_h2s",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The sum of the gas stoichiometric coefficients.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "gas_mole_change",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "Whether every species is inside its heat-capacity data range.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "within_data_range",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "Whether the reaction's water uses the metastable 1-bar liquid reference.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "metastable_liquid_reference",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "Whether every species quantifies its formation-enthalpy and entropy uncertainties.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "uncertainty_complete",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "6d51c585dcfe68c28ed90086c1303b28752a8c112a99c4df03d35eabc14f64b2",
+        "rust_sha256": "162df9101782bd3cbfd71df64eacb6406887fadbd78640537819295bb8c89278",
+        "spec_sha256": "19bd0eb5a7efb441881d589d2d7a0b7a319ae960e3de749a49f2a9740e1a517a",
+        "tests_active": 9,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+        "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+        "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+        "Benson, H.; Helgeson, H. C. (1968). \"Chemical and thermodynamic properties of the system H2O-CO2.\" Journal of Chemical Physics 49, 3861. The apparent-Gibbs convention."
+      ],
+      "refusal": null,
+      "summary": "The H2S fugacity a mineral assemblage fixes in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the condensed-phase pressure correction.",
+      "worked_example": {
+        "P": 100.0,
+        "T": 400.0,
+        "activity_siderite": 0.38,
+        "activity_water": 0.95,
+        "buffer": "pyrite-siderite",
+        "fugacity_co2": 1.0,
+        "fugacity_methane": 10.0
+      }
+    },
+    {
+      "assumptions": [
+        "**one catalogue reaction is one calculation**: the buffer key selects the reaction and its species and coefficients, and the target is elemental mercury.\n",
+        "**fugacities are the caller's state**: the other gases' fugacities are inputs in bar, and the target's follows from the equilibrium quotient.\n",
+        "**activities default to 1**: a condensed species' activity is an input, and values above one are accepted.\n",
+        "**the sulfide limit is an upper limit**: the calculation gives the fugacity at which the assemblage is in equilibrium, not the mercury the source rock supplies.\n"
+      ],
+      "available": true,
+      "equation": "dG = sum nu_i G_i(T);  ln K = -dG/(R T)\n\nsigma_log10K = sqrt(sum [(nu dHf)^2 + (nu T dS)^2])/(R T ln 10)\n\nC = -sum nu_j I_j(T,P)/(R T);  ln Q = ln K + C - sum_cond nu_j ln a_j\n\nln f_Hg = (ln Q - sum_other_gas nu_i ln f_i)/nu_Hg\n\np_sat_Hg = exp(ln K_liquid)",
+      "id": "eos.mineral_mercury_buffer",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the catalogue key; an unknown key is refused.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "buffer",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "liquid-mercury",
+            "cinnabar-hydrogen",
+            "cinnabar-methane",
+            "cinnabar-pyrite-siderite",
+            "metacinnabar-hydrogen",
+            "metacinnabar-methane",
+            "metacinnabar-pyrite-siderite"
+          ]
+        },
+        {
+          "default": null,
+          "description": "absolute temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; ln K divides by it\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure used for the condensed-phase correction.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; at P = 0 the constant-volume integral is a negative offset from 1 bar\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the methane fugacity; required by the reactions that carry methane.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity_methane",
+          "range": [],
+          "required": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the carbon-dioxide fugacity; required by the reactions that carry CO2.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity_co2",
+          "range": [],
+          "required": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the hydrogen-sulfide fugacity; required by the reactions that carry H2S.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity_h2s",
+          "range": [],
+          "required": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the hydrogen fugacity; required by the hydrogen-reduction reactions.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity_hydrogen",
+          "range": [],
+          "required": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the water activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_water",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the siderite (Fe-carbonate) activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_siderite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the pyrite activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_pyrite",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the cinnabar activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_cinnabar",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the metacinnabar activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_metacinnabar",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "the liquid-mercury activity; absent is 1.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "activity_liquid_mercury",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an activity is positive; the class refuses zero and negative values\n",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "name": "Mineral mercury buffer fugacity",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ln_k",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "log10 K.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "log10_k",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "log10_k_uncertainty",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The standard Gibbs energy of reaction at 1 bar.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "standard_gibbs_energy",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard enthalpy of reaction at 1 bar.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "standard_enthalpy",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard entropy of reaction at 1 bar.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "standard_entropy",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "-sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "condensed_pressure_correction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ln_fugacity_quotient",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "ln of the target mercury fugacity divided by 1 bar.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ln_fugacity",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "The mercury fugacity the buffer allows.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "fugacity",
+          "optional": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "description": "The standard enthalpy of reaction per mole of mercury.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "enthalpy_per_mole_mercury",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "exp(ln K) of the liquid-mercury reaction, the vapour pressure without the condensed pressure correction.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "mercury_vapour_pressure",
+          "optional": false,
+          "unit": "bar",
+          "values": []
+        },
+        {
+          "description": "The sum of the gas stoichiometric coefficients.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "gas_mole_change",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "Whether every species is inside its heat-capacity data range.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "within_data_range",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "Whether the reaction's water uses the metastable 1-bar liquid reference.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "metastable_liquid_reference",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "Whether every species quantifies its formation-enthalpy and entropy uncertainties.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "uncertainty_complete",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "703553486a965d350fbf84390a14e6add6f76e09c81899ddb4826c675a38d46d",
+        "rust_sha256": "ea0471f27990bd5bf68e149887b7ef3b97c9ef8bbf2574f122654abff97d2cca",
+        "spec_sha256": "1c3bf77e266525e591a3c07683613488cb89cfc33aef6df25be3662a73fbc688",
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+        "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+        "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+        "Mills, K. C. (1974). \"Thermodynamic Data for Inorganic Sulphides, Selenides and Tellurides.\" Butterworths. The cinnabar heat capacity."
+      ],
+      "refusal": null,
+      "summary": "The elemental-mercury fugacity a mineral assemblage allows in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the mercury vapour pressure.",
+      "worked_example": {
+        "P": 1.0,
+        "T": 298.15,
+        "buffer": "liquid-mercury"
+      }
+    },
+    {
+      "assumptions": [
         "the alpha is cubic-agnostic; the `a` and `b` it scales are the cubic's own.\n"
       ],
       "available": true,
@@ -14346,8 +15201,8 @@
         }
       ],
       "provenance": {
-        "python_sha256": "fc5036dee897c6bd2901712eaf05d0834ad69c8bde97b96f11f13bd753f3802d",
-        "rust_sha256": "bf3ddd4d1df8e0f5fd60e7a38687efac467f7a5b961d297847f2530e0c00cc9c",
+        "python_sha256": "8c085a6870be362772857097e6398d9c15f9793d84b7eb93fde85d1aa998d770",
+        "rust_sha256": "4afcd027da92812f7ce5e4c4239923c0f58c23c6e5b5db1165b1905396b6ad8f",
         "spec_sha256": "e604db1d937eb5ac85cbb600f34081d09fff84d2607189c3cb8c2ad9c594000d",
         "tests_active": 5,
         "tests_skipped": 0,
@@ -15850,6 +16705,271 @@
       "worked_example": {
         "a_reduced": 0.19315231739218255,
         "b_reduced": 0.02707510936404929
+      }
+    },
+    {
+      "assumptions": [
+        "**the standard state is 1 bar.** Ideal gases carry no pressure term; condensed phases carry the molar-volume integral from 1 bar to P; liquid water uses the IF97 Region 1 Gibbs function.\n",
+        "**the heat-capacity data is a set of segments.** Outside the tabulated range the boundary heat capacity is held, the enthalpy continues linearly and the entropy logarithmically, and `within_data_range` reports the extrapolation.\n",
+        "**the apparent Gibbs energy is the Benson-Helgeson form**, `dHf298 + [H(T)-H298] - T S(T)`, whose element contributions cancel in an atom-balanced reaction.\n",
+        "**the row is the factory's data**: NIST-JANAF Shomate segments, or the Robie and Hemingway polynomial with the stored formation enthalpy and entropy at 298.15 K.\n"
+      ],
+      "available": true,
+      "equation": "Shomate: Cp = A + B t + C t^2 + D t^3 + E/t^2, t = T/1000\n\nH(T)-H298 = 1000 [A t + B t^2/2 + C t^3/3 + D t^4/4 - E/t + F - H]\n\nS = A ln t + B t + C t^2/2 + D t^3/3 - E/(2 t^2) + G\n\nRobie-Hemingway: Cp = A1 + A2 T + A3/T^2 + A4/T^0.5 + A5 T^2, with H and S the analytic integrals anchored at 298.15 K\n\nG = dHf298 + [H(T)-H298] - T S(T)\n\nI(T,P) = 0 (ideal gas), V(P-1 bar) (constant volume), or M_w [g_IF97(P) - g_IF97(1 bar)] (liquid water)",
+      "id": "eos.standard_state_species",
+      "inputs": [
+        {
+          "default": null,
+          "description": "the species row, named as the class's `getName()` returns it.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "species",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "troilite",
+            "siderite",
+            "water",
+            "CO2",
+            "H2S",
+            "pyrite",
+            "magnetite",
+            "calcite",
+            "anhydrite",
+            "methane",
+            "hydrogen",
+            "mercury",
+            "liquid mercury",
+            "cinnabar",
+            "metacinnabar"
+          ]
+        },
+        {
+          "default": null,
+          "description": "absolute temperature; the heat-capacity forms divide by it.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "T",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute temperature; the heat-capacity forms divide by it\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "default": null,
+          "description": "absolute pressure; the condensed-phase integral runs from 1 bar to it.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "P",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "an absolute pressure; at P = 0 the constant-volume integral is a negative offset from 1 bar\n",
+              "severity": "error"
+            }
+          ],
+          "required": true,
+          "unit": "bar",
+          "values": []
+        }
+      ],
+      "name": "Standard-state species thermochemistry",
+      "namespace": "eos",
+      "outputs": [
+        {
+          "description": "The standard heat capacity at the caller's temperature; outside the tabulated range the boundary value is held.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "heat_capacity",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "H(T) - H(298.15); linear in T outside the tabulated range.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "enthalpy_change",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard entropy; logarithmic outside the tabulated range.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "entropy",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "dHf298 + [H(T)-H298] - T S(T), the Benson-Helgeson apparent standard Gibbs energy.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "apparent_gibbs_energy",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The integral of the molar volume from 1 bar to P: zero for an ideal gas, V(P-1) for a constant-volume phase, the IF97 Gibbs difference for liquid water.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "pressure_integral",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard enthalpy of formation at 298.15 K.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "formation_enthalpy_298",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The standard entropy at 298.15 K, computed from the Shomate polynomial where the factory stores none.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "entropy_298",
+          "optional": false,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "The enthalpy-of-formation uncertainty; absent when the row does not quantify it.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "formation_enthalpy_uncertainty",
+          "optional": true,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "The entropy uncertainty; absent when the row does not quantify it.\n",
+          "dimension": "molar_heat_capacity",
+          "kind": "quantity",
+          "name": "entropy_uncertainty",
+          "optional": true,
+          "unit": "J/(mol*K)",
+          "values": []
+        },
+        {
+          "description": "The lowest temperature covered by the heat-capacity data.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "minimum_temperature",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "The highest temperature covered by the heat-capacity data.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "maximum_temperature",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "Whether the temperature is inside the tabulated range, with the class's 0.5 K slack.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "within_data_range",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "Whether the 1-bar liquid-water reference is metastable at the temperature, i.e. above `tsat(1 bar)`.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "metastable_liquid_reference",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "The species' reference phase.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "reference_phase",
+          "optional": false,
+          "unit": null,
+          "values": [
+            "solid",
+            "liquid",
+            "ideal_gas"
+          ]
+        },
+        {
+          "description": "The model the pressure integral uses.\n",
+          "dimension": null,
+          "kind": "enum",
+          "name": "pressure_model",
+          "optional": false,
+          "unit": null,
+          "values": [
+            "ideal_gas",
+            "constant_volume",
+            "iapws_if97_liquid_water"
+          ]
+        },
+        {
+          "description": "The row's literature citation, verbatim.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "source",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "provenance": {
+        "python_sha256": "5c1ee3dbca792c2b3988272f8c56078554c0aa881bab7de8d3057ce298e5860a",
+        "rust_sha256": "91abdfacb15d7c81833476630282467a53fe68c0d02e0c7d1cbed092d4c57502",
+        "spec_sha256": "fbddad7d6e26b8452f7e47ca1d2473e3a65bf17c88d5fd8d11642bde63529364",
+        "tests_active": 10,
+        "tests_skipped": 0,
+        "validation_cases": 0,
+        "verification": "partially_verified"
+      },
+      "references": [
+        "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+        "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+        "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+        "Mills, K. C. (1974). \"Thermodynamic Data for Inorganic Sulphides, Selenides and Tellurides.\" Butterworths. The cinnabar heat capacity.",
+        "Benson, H.; Helgeson, H. C. (1968). \"Chemical and thermodynamic properties of the system H2O-CO2.\" Journal of Chemical Physics 49, 3861. The apparent-Gibbs convention."
+      ],
+      "refusal": null,
+      "summary": "The standard heat capacity, enthalpy change, entropy, apparent Gibbs energy and pressure integral of one pure species in a heterogeneous reaction.",
+      "worked_example": {
+        "P": 1.0,
+        "T": 298.15,
+        "species": "troilite"
       }
     },
     {

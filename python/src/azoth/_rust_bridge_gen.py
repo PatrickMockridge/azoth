@@ -341,6 +341,8 @@ from azoth.core.result import (
     MercuryHydrocarbonBipResult,
     MethaneViscosityResult,
     MineralEquilibriumRow,
+    MineralH2sBufferResult,
+    MineralMercuryBufferResult,
     MinimalCutSet,
     MixerResult,
     MmpPoint,
@@ -577,6 +579,8 @@ from azoth.core.result import (
     SoreideWhitsonAlphaResult,
     SoreideWhitsonPhaseResult,
     SoundSpeedResult,
+    SpeciesPhase,
+    SpeciesPressureModel,
     SplitterResult,
     SrkAlphaAbResult,
     SrkCpaPhaseResult,
@@ -594,6 +598,7 @@ from azoth.core.result import (
     SrkVolcorPhaseResult,
     SrkZFactorResult,
     StabilityTestResult,
+    StandardStateSpeciesResult,
     SterileRadius,
     StirredTankReactorResult,
     StreamScaleAnalyzerResult,
@@ -1001,6 +1006,8 @@ __all__ = [
     "mdmt",
     "mercury_hydrocarbon_bip",
     "methane_viscosity",
+    "mineral_h2s_buffer",
+    "mineral_mercury_buffer",
     "mixer",
     "mmp",
     "molar_enthalpy_entropy",
@@ -1195,6 +1202,7 @@ __all__ = [
     "srk_volcor_phase",
     "srk_z_factor",
     "stability_test",
+    "standard_state_species",
     "stirred_tank_reactor",
     "stream_scale_analyzer",
     "stripping_column",
@@ -4869,6 +4877,82 @@ def methane_viscosity(component: str, T: Q, P: Q, density: Q, tc: Q, pc: Q, mola
     )
 
 
+def mineral_h2s_buffer(buffer: str, T: Q, P: Q, fugacity_methane: Q | None=None, fugacity_co2: Q | None=None, activity_water: float | None=None, activity_siderite: float | None=None, activity_pyrite: float | None=None, activity_troilite: float | None=None, activity_magnetite: float | None=None, activity_calcite: float | None=None, activity_anhydrite: float | None=None) -> MineralH2sBufferResult:
+    """``eos.mineral_h2s_buffer``, computed in Rust."""
+    spec = _spec_for("eos.mineral_h2s_buffer")
+    result = _core.mineral_h2s_buffer(
+        buffer,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        None if fugacity_methane is None else input_to_si(spec, "fugacity_methane", fugacity_methane),
+        None if fugacity_co2 is None else input_to_si(spec, "fugacity_co2", fugacity_co2),
+        None if activity_water is None else activity_water,
+        None if activity_siderite is None else activity_siderite,
+        None if activity_pyrite is None else activity_pyrite,
+        None if activity_troilite is None else activity_troilite,
+        None if activity_magnetite is None else activity_magnetite,
+        None if activity_calcite is None else activity_calcite,
+        None if activity_anhydrite is None else activity_anhydrite,
+    )
+    return MineralH2sBufferResult(
+        ln_k=result.ln_k,
+        log10_k=result.log10_k,
+        log10_k_uncertainty=result.log10_k_uncertainty,
+        standard_gibbs_energy=from_si(result.standard_gibbs_energy.magnitude_si, result.standard_gibbs_energy.unit),
+        standard_enthalpy=from_si(result.standard_enthalpy.magnitude_si, result.standard_enthalpy.unit),
+        standard_entropy=from_si(result.standard_entropy.magnitude_si, result.standard_entropy.unit),
+        condensed_pressure_correction=result.condensed_pressure_correction,
+        ln_fugacity_quotient=result.ln_fugacity_quotient,
+        ln_fugacity=result.ln_fugacity,
+        fugacity=from_si(result.fugacity.magnitude_si, result.fugacity.unit),
+        enthalpy_per_mole_h2s=from_si(result.enthalpy_per_mole_h2s.magnitude_si, result.enthalpy_per_mole_h2s.unit),
+        gas_mole_change=result.gas_mole_change,
+        within_data_range=result.within_data_range,
+        metastable_liquid_reference=result.metastable_liquid_reference,
+        uncertainty_complete=result.uncertainty_complete,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def mineral_mercury_buffer(buffer: str, T: Q, P: Q, fugacity_methane: Q | None=None, fugacity_co2: Q | None=None, fugacity_h2s: Q | None=None, fugacity_hydrogen: Q | None=None, activity_water: float | None=None, activity_siderite: float | None=None, activity_pyrite: float | None=None, activity_cinnabar: float | None=None, activity_metacinnabar: float | None=None, activity_liquid_mercury: float | None=None) -> MineralMercuryBufferResult:
+    """``eos.mineral_mercury_buffer``, computed in Rust."""
+    spec = _spec_for("eos.mineral_mercury_buffer")
+    result = _core.mineral_mercury_buffer(
+        buffer,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        None if fugacity_methane is None else input_to_si(spec, "fugacity_methane", fugacity_methane),
+        None if fugacity_co2 is None else input_to_si(spec, "fugacity_co2", fugacity_co2),
+        None if fugacity_h2s is None else input_to_si(spec, "fugacity_h2s", fugacity_h2s),
+        None if fugacity_hydrogen is None else input_to_si(spec, "fugacity_hydrogen", fugacity_hydrogen),
+        None if activity_water is None else activity_water,
+        None if activity_siderite is None else activity_siderite,
+        None if activity_pyrite is None else activity_pyrite,
+        None if activity_cinnabar is None else activity_cinnabar,
+        None if activity_metacinnabar is None else activity_metacinnabar,
+        None if activity_liquid_mercury is None else activity_liquid_mercury,
+    )
+    return MineralMercuryBufferResult(
+        ln_k=result.ln_k,
+        log10_k=result.log10_k,
+        log10_k_uncertainty=result.log10_k_uncertainty,
+        standard_gibbs_energy=from_si(result.standard_gibbs_energy.magnitude_si, result.standard_gibbs_energy.unit),
+        standard_enthalpy=from_si(result.standard_enthalpy.magnitude_si, result.standard_enthalpy.unit),
+        standard_entropy=from_si(result.standard_entropy.magnitude_si, result.standard_entropy.unit),
+        condensed_pressure_correction=result.condensed_pressure_correction,
+        ln_fugacity_quotient=result.ln_fugacity_quotient,
+        ln_fugacity=result.ln_fugacity,
+        fugacity=from_si(result.fugacity.magnitude_si, result.fugacity.unit),
+        enthalpy_per_mole_mercury=from_si(result.enthalpy_per_mole_mercury.magnitude_si, result.enthalpy_per_mole_mercury.unit),
+        mercury_vapour_pressure=from_si(result.mercury_vapour_pressure.magnitude_si, result.mercury_vapour_pressure.unit),
+        gas_mole_change=result.gas_mole_change,
+        within_data_range=result.within_data_range,
+        metastable_liquid_reference=result.metastable_liquid_reference,
+        uncertainty_complete=result.uncertainty_complete,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def molar_enthalpy_entropy(mixture: Mixture, ideal_gas: IdealGasModel, T: Q, P: Q, z: list[float], compressibility: float) -> MolarEnthalpyEntropyResult:
     """``eos.molar_enthalpy_entropy``, computed in Rust."""
     spec = _models_gen.model("eos.molar_enthalpy_entropy")
@@ -7204,6 +7288,35 @@ def stability_test(mixture: Mixture, T: Q, P: Q, z: list[float]) -> StabilityTes
         w=tuple(tuple(row) for row in result.w),
         iterations=tuple(result.iterations),
         min_t_over_tc=result.min_t_over_tc,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def standard_state_species(species: str, T: Q, P: Q) -> StandardStateSpeciesResult:
+    """``eos.standard_state_species``, computed in Rust."""
+    spec = _spec_for("eos.standard_state_species")
+    result = _core.standard_state_species(
+        species,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return StandardStateSpeciesResult(
+        heat_capacity=from_si(result.heat_capacity.magnitude_si, result.heat_capacity.unit),
+        enthalpy_change=from_si(result.enthalpy_change.magnitude_si, result.enthalpy_change.unit),
+        entropy=from_si(result.entropy.magnitude_si, result.entropy.unit),
+        apparent_gibbs_energy=from_si(result.apparent_gibbs_energy.magnitude_si, result.apparent_gibbs_energy.unit),
+        pressure_integral=from_si(result.pressure_integral.magnitude_si, result.pressure_integral.unit),
+        formation_enthalpy_298=from_si(result.formation_enthalpy_298.magnitude_si, result.formation_enthalpy_298.unit),
+        entropy_298=from_si(result.entropy_298.magnitude_si, result.entropy_298.unit),
+        formation_enthalpy_uncertainty=None if result.formation_enthalpy_uncertainty is None else from_si(result.formation_enthalpy_uncertainty.magnitude_si, result.formation_enthalpy_uncertainty.unit),
+        entropy_uncertainty=None if result.entropy_uncertainty is None else from_si(result.entropy_uncertainty.magnitude_si, result.entropy_uncertainty.unit),
+        minimum_temperature=from_si(result.minimum_temperature.magnitude_si, result.minimum_temperature.unit),
+        maximum_temperature=from_si(result.maximum_temperature.magnitude_si, result.maximum_temperature.unit),
+        within_data_range=result.within_data_range,
+        metastable_liquid_reference=result.metastable_liquid_reference,
+        reference_phase=SpeciesPhase(result.reference_phase),
+        pressure_model=SpeciesPressureModel(result.pressure_model),
+        source=result.source,
         warnings=_warnings(result.warnings),
     )
 

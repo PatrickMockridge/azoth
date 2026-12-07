@@ -10524,6 +10524,256 @@ impl From<&azoth_eos::results::MethaneViscosityResult> for PyMethaneViscosityRes
         }
     }
 }
+/// Result of `eos.mineral_h2s_buffer`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MineralH2sBufferResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMineralH2sBufferResult {
+    /// ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.
+    #[pyo3(get)]
+    pub ln_k: f64,
+    /// log10 K.
+    #[pyo3(get)]
+    pub log10_k: f64,
+    /// The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.
+    #[pyo3(get)]
+    pub log10_k_uncertainty: f64,
+    /// The standard Gibbs energy of reaction at 1 bar.
+    #[pyo3(get)]
+    pub standard_gibbs_energy: PyQty,
+    /// The standard enthalpy of reaction at 1 bar.
+    #[pyo3(get)]
+    pub standard_enthalpy: PyQty,
+    /// The standard entropy of reaction at 1 bar.
+    #[pyo3(get)]
+    pub standard_entropy: PyQty,
+    /// -sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.
+    #[pyo3(get)]
+    pub condensed_pressure_correction: f64,
+    /// ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.
+    #[pyo3(get)]
+    pub ln_fugacity_quotient: f64,
+    /// ln of the target H2S fugacity divided by 1 bar.
+    #[pyo3(get)]
+    pub ln_fugacity: f64,
+    /// The H2S fugacity the buffer fixes.
+    #[pyo3(get)]
+    pub fugacity: PyQty,
+    /// The standard enthalpy of reaction per mole of H2S.
+    #[pyo3(get)]
+    pub enthalpy_per_mole_h2s: PyQty,
+    /// The sum of the gas stoichiometric coefficients.
+    #[pyo3(get)]
+    pub gas_mole_change: f64,
+    /// Whether every species is inside its heat-capacity data range.
+    #[pyo3(get)]
+    pub within_data_range: bool,
+    /// Whether the reaction's water uses the metastable 1-bar liquid reference.
+    #[pyo3(get)]
+    pub metastable_liquid_reference: bool,
+    /// Whether every species quantifies its formation-enthalpy and entropy uncertainties.
+    #[pyo3(get)]
+    pub uncertainty_complete: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMineralH2sBufferResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MineralH2sBufferResult(ln_k={:?}, log10_k={:?}, log10_k_uncertainty={:?}, standard_gibbs_energy={:?}, standard_enthalpy={:?}, standard_entropy={:?}, condensed_pressure_correction={:?}, ln_fugacity_quotient={:?}, ln_fugacity={:?}, fugacity={:?}, enthalpy_per_mole_h2s={:?}, gas_mole_change={:?}, within_data_range={:?}, metastable_liquid_reference={:?}, uncertainty_complete={:?}, {} warning(s))",
+            self.ln_k,
+            self.log10_k,
+            self.log10_k_uncertainty,
+            self.standard_gibbs_energy,
+            self.standard_enthalpy,
+            self.standard_entropy,
+            self.condensed_pressure_correction,
+            self.ln_fugacity_quotient,
+            self.ln_fugacity,
+            self.fugacity,
+            self.enthalpy_per_mole_h2s,
+            self.gas_mole_change,
+            self.within_data_range,
+            self.metastable_liquid_reference,
+            self.uncertainty_complete,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MineralH2sBufferResult> for PyMineralH2sBufferResult {
+    fn from(r: &azoth_eos::results::MineralH2sBufferResult) -> Self {
+        Self {
+            ln_k: r.ln_k,
+            log10_k: r.log10_k,
+            log10_k_uncertainty: r.log10_k_uncertainty,
+            standard_gibbs_energy: PyQty {
+                magnitude_si: r.standard_gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            standard_enthalpy: PyQty {
+                magnitude_si: r.standard_enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            standard_entropy: PyQty {
+                magnitude_si: r.standard_entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            condensed_pressure_correction: r.condensed_pressure_correction,
+            ln_fugacity_quotient: r.ln_fugacity_quotient,
+            ln_fugacity: r.ln_fugacity,
+            fugacity: PyQty {
+                magnitude_si: r.fugacity.value,
+                unit: "bar".to_string(),
+            },
+            enthalpy_per_mole_h2s: PyQty {
+                magnitude_si: r.enthalpy_per_mole_h2s.value,
+                unit: "J/mol".to_string(),
+            },
+            gas_mole_change: r.gas_mole_change,
+            within_data_range: r.within_data_range,
+            metastable_liquid_reference: r.metastable_liquid_reference,
+            uncertainty_complete: r.uncertainty_complete,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.mineral_mercury_buffer`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MineralMercuryBufferResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMineralMercuryBufferResult {
+    /// ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.
+    #[pyo3(get)]
+    pub ln_k: f64,
+    /// log10 K.
+    #[pyo3(get)]
+    pub log10_k: f64,
+    /// The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.
+    #[pyo3(get)]
+    pub log10_k_uncertainty: f64,
+    /// The standard Gibbs energy of reaction at 1 bar.
+    #[pyo3(get)]
+    pub standard_gibbs_energy: PyQty,
+    /// The standard enthalpy of reaction at 1 bar.
+    #[pyo3(get)]
+    pub standard_enthalpy: PyQty,
+    /// The standard entropy of reaction at 1 bar.
+    #[pyo3(get)]
+    pub standard_entropy: PyQty,
+    /// -sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.
+    #[pyo3(get)]
+    pub condensed_pressure_correction: f64,
+    /// ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.
+    #[pyo3(get)]
+    pub ln_fugacity_quotient: f64,
+    /// ln of the target mercury fugacity divided by 1 bar.
+    #[pyo3(get)]
+    pub ln_fugacity: f64,
+    /// The mercury fugacity the buffer allows.
+    #[pyo3(get)]
+    pub fugacity: PyQty,
+    /// The standard enthalpy of reaction per mole of mercury.
+    #[pyo3(get)]
+    pub enthalpy_per_mole_mercury: PyQty,
+    /// exp(ln K) of the liquid-mercury reaction, the vapour pressure without the condensed pressure correction.
+    #[pyo3(get)]
+    pub mercury_vapour_pressure: PyQty,
+    /// The sum of the gas stoichiometric coefficients.
+    #[pyo3(get)]
+    pub gas_mole_change: f64,
+    /// Whether every species is inside its heat-capacity data range.
+    #[pyo3(get)]
+    pub within_data_range: bool,
+    /// Whether the reaction's water uses the metastable 1-bar liquid reference.
+    #[pyo3(get)]
+    pub metastable_liquid_reference: bool,
+    /// Whether every species quantifies its formation-enthalpy and entropy uncertainties.
+    #[pyo3(get)]
+    pub uncertainty_complete: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMineralMercuryBufferResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MineralMercuryBufferResult(ln_k={:?}, log10_k={:?}, log10_k_uncertainty={:?}, standard_gibbs_energy={:?}, standard_enthalpy={:?}, standard_entropy={:?}, condensed_pressure_correction={:?}, ln_fugacity_quotient={:?}, ln_fugacity={:?}, fugacity={:?}, enthalpy_per_mole_mercury={:?}, mercury_vapour_pressure={:?}, gas_mole_change={:?}, within_data_range={:?}, metastable_liquid_reference={:?}, uncertainty_complete={:?}, {} warning(s))",
+            self.ln_k,
+            self.log10_k,
+            self.log10_k_uncertainty,
+            self.standard_gibbs_energy,
+            self.standard_enthalpy,
+            self.standard_entropy,
+            self.condensed_pressure_correction,
+            self.ln_fugacity_quotient,
+            self.ln_fugacity,
+            self.fugacity,
+            self.enthalpy_per_mole_mercury,
+            self.mercury_vapour_pressure,
+            self.gas_mole_change,
+            self.within_data_range,
+            self.metastable_liquid_reference,
+            self.uncertainty_complete,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MineralMercuryBufferResult> for PyMineralMercuryBufferResult {
+    fn from(r: &azoth_eos::results::MineralMercuryBufferResult) -> Self {
+        Self {
+            ln_k: r.ln_k,
+            log10_k: r.log10_k,
+            log10_k_uncertainty: r.log10_k_uncertainty,
+            standard_gibbs_energy: PyQty {
+                magnitude_si: r.standard_gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            standard_enthalpy: PyQty {
+                magnitude_si: r.standard_enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            standard_entropy: PyQty {
+                magnitude_si: r.standard_entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            condensed_pressure_correction: r.condensed_pressure_correction,
+            ln_fugacity_quotient: r.ln_fugacity_quotient,
+            ln_fugacity: r.ln_fugacity,
+            fugacity: PyQty {
+                magnitude_si: r.fugacity.value,
+                unit: "bar".to_string(),
+            },
+            enthalpy_per_mole_mercury: PyQty {
+                magnitude_si: r.enthalpy_per_mole_mercury.value,
+                unit: "J/mol".to_string(),
+            },
+            mercury_vapour_pressure: PyQty {
+                magnitude_si: r.mercury_vapour_pressure.value,
+                unit: "bar".to_string(),
+            },
+            gas_mole_change: r.gas_mole_change,
+            within_data_range: r.within_data_range,
+            metastable_liquid_reference: r.metastable_liquid_reference,
+            uncertainty_complete: r.uncertainty_complete,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.molar_enthalpy_entropy`, transported.
 #[pyclass(
     frozen,
@@ -17483,6 +17733,150 @@ impl From<&azoth_eos::results::StabilityTestResult> for PyStabilityTestResult {
             w: r.w.clone(),
             iterations: r.iterations.clone(),
             min_t_over_tc: r.min_t_over_tc,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.standard_state_species`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "StandardStateSpeciesResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyStandardStateSpeciesResult {
+    /// The standard heat capacity at the caller's temperature; outside the tabulated range the boundary value is held.
+    #[pyo3(get)]
+    pub heat_capacity: PyQty,
+    /// H(T) - H(298.15); linear in T outside the tabulated range.
+    #[pyo3(get)]
+    pub enthalpy_change: PyQty,
+    /// The standard entropy; logarithmic outside the tabulated range.
+    #[pyo3(get)]
+    pub entropy: PyQty,
+    /// dHf298 + [H(T)-H298] - T S(T), the Benson-Helgeson apparent standard Gibbs energy.
+    #[pyo3(get)]
+    pub apparent_gibbs_energy: PyQty,
+    /// The integral of the molar volume from 1 bar to P: zero for an ideal gas, V(P-1) for a constant-volume phase, the IF97 Gibbs difference for liquid water.
+    #[pyo3(get)]
+    pub pressure_integral: PyQty,
+    /// The standard enthalpy of formation at 298.15 K.
+    #[pyo3(get)]
+    pub formation_enthalpy_298: PyQty,
+    /// The standard entropy at 298.15 K, computed from the Shomate polynomial where the factory stores none.
+    #[pyo3(get)]
+    pub entropy_298: PyQty,
+    /// The enthalpy-of-formation uncertainty; absent when the row does not quantify it.
+    #[pyo3(get)]
+    pub formation_enthalpy_uncertainty: Option<PyQty>,
+    /// The entropy uncertainty; absent when the row does not quantify it.
+    #[pyo3(get)]
+    pub entropy_uncertainty: Option<PyQty>,
+    /// The lowest temperature covered by the heat-capacity data.
+    #[pyo3(get)]
+    pub minimum_temperature: PyQty,
+    /// The highest temperature covered by the heat-capacity data.
+    #[pyo3(get)]
+    pub maximum_temperature: PyQty,
+    /// Whether the temperature is inside the tabulated range, with the class's 0.5 K slack.
+    #[pyo3(get)]
+    pub within_data_range: bool,
+    /// Whether the 1-bar liquid-water reference is metastable at the temperature, i.e. above `tsat(1 bar)`.
+    #[pyo3(get)]
+    pub metastable_liquid_reference: bool,
+    /// The species' reference phase.
+    #[pyo3(get)]
+    pub reference_phase: String,
+    /// The model the pressure integral uses.
+    #[pyo3(get)]
+    pub pressure_model: String,
+    /// The row's literature citation, verbatim.
+    #[pyo3(get)]
+    pub source: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyStandardStateSpeciesResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "StandardStateSpeciesResult(heat_capacity={:?}, enthalpy_change={:?}, entropy={:?}, apparent_gibbs_energy={:?}, pressure_integral={:?}, formation_enthalpy_298={:?}, entropy_298={:?}, formation_enthalpy_uncertainty={:?}, entropy_uncertainty={:?}, minimum_temperature={:?}, maximum_temperature={:?}, within_data_range={:?}, metastable_liquid_reference={:?}, reference_phase={:?}, pressure_model={:?}, source={:?}, {} warning(s))",
+            self.heat_capacity,
+            self.enthalpy_change,
+            self.entropy,
+            self.apparent_gibbs_energy,
+            self.pressure_integral,
+            self.formation_enthalpy_298,
+            self.entropy_298,
+            self.formation_enthalpy_uncertainty,
+            self.entropy_uncertainty,
+            self.minimum_temperature,
+            self.maximum_temperature,
+            self.within_data_range,
+            self.metastable_liquid_reference,
+            self.reference_phase,
+            self.pressure_model,
+            self.source,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::StandardStateSpeciesResult> for PyStandardStateSpeciesResult {
+    fn from(r: &azoth_eos::results::StandardStateSpeciesResult) -> Self {
+        Self {
+            heat_capacity: PyQty {
+                magnitude_si: r.heat_capacity.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            enthalpy_change: PyQty {
+                magnitude_si: r.enthalpy_change.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy: PyQty {
+                magnitude_si: r.entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            apparent_gibbs_energy: PyQty {
+                magnitude_si: r.apparent_gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            pressure_integral: PyQty {
+                magnitude_si: r.pressure_integral.value,
+                unit: "J/mol".to_string(),
+            },
+            formation_enthalpy_298: PyQty {
+                magnitude_si: r.formation_enthalpy_298.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy_298: PyQty {
+                magnitude_si: r.entropy_298.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            formation_enthalpy_uncertainty: r.formation_enthalpy_uncertainty.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/mol".to_string(),
+            }),
+            entropy_uncertainty: r.entropy_uncertainty.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/(mol*K)".to_string(),
+            }),
+            minimum_temperature: PyQty {
+                magnitude_si: r.minimum_temperature.value,
+                unit: "K".to_string(),
+            },
+            maximum_temperature: PyQty {
+                magnitude_si: r.maximum_temperature.value,
+                unit: "K".to_string(),
+            },
+            within_data_range: r.within_data_range,
+            metastable_liquid_reference: r.metastable_liquid_reference,
+            reference_phase: r.reference_phase.as_str().to_string(),
+            pressure_model: r.pressure_model.as_str().to_string(),
+            source: r.source.clone(),
             warnings: transport(&r.warnings),
         }
     }
