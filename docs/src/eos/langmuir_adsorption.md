@@ -41,9 +41,9 @@ Implementation detail: where this port departs from its source, which branches a
 | Name | Unit | Description |
 |---|---|---|
 | `component` | - | The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ... |
-| `solid` | - | *Optional.* The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default. |
 | `partial_pressure` | bar | The component's partial pressure, the class's `getPartialPressure`; the table's `K_langmuir` is per bar. |
 | `T` | K | Absolute temperature at which the corrected constant is evaluated; the table's `TempRef` is the reference. |
+| `solid` | - | *Optional.* The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default. |
 
 
 ## Outputs

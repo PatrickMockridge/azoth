@@ -2185,10 +2185,10 @@ def bet_adsorption(component: str, partial_pressure: Q, T: Q, saturation_pressur
     spec = _spec_for("eos.bet_adsorption")
     result = _core.bet_adsorption(
         component,
-        solid,
         input_to_si(spec, "partial_pressure", partial_pressure),
         input_to_si(spec, "T", T),
         input_to_si(spec, "saturation_pressure", saturation_pressure),
+        solid,
         None if max_layers is None else max_layers,
         None if molar_mass is None else input_to_si(spec, "molar_mass", molar_mass),
     )
@@ -3561,9 +3561,9 @@ def freundlich_adsorption(component: str, partial_pressure: Q, T: Q, solid: str 
     spec = _spec_for("eos.freundlich_adsorption")
     result = _core.freundlich_adsorption(
         component,
-        solid,
         input_to_si(spec, "partial_pressure", partial_pressure),
         input_to_si(spec, "T", T),
+        solid,
     )
     return FreundlichAdsorptionResult(
         surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),
@@ -4604,9 +4604,9 @@ def langmuir_adsorption(component: str, partial_pressure: Q, T: Q, solid: str | 
     spec = _spec_for("eos.langmuir_adsorption")
     result = _core.langmuir_adsorption(
         component,
-        solid,
         input_to_si(spec, "partial_pressure", partial_pressure),
         input_to_si(spec, "T", T),
+        solid,
     )
     return LangmuirAdsorptionResult(
         surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),
@@ -6798,9 +6798,9 @@ def sips_adsorption(component: str, partial_pressure: Q, T: Q, solid: str | None
     spec = _spec_for("eos.sips_adsorption")
     result = _core.sips_adsorption(
         component,
-        solid,
         input_to_si(spec, "partial_pressure", partial_pressure),
         input_to_si(spec, "T", T),
+        solid,
     )
     return SipsAdsorptionResult(
         surface_excess=from_si(result.surface_excess.magnitude_si, result.surface_excess.unit),

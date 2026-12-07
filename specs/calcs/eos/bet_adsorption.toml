@@ -42,10 +42,6 @@ commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 [inputs.component]
 type = "string"
 description = "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n"
-[inputs.solid]
-type = "string"
-optional = true
-description = "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n"
 [inputs.partial_pressure]
 unit = "bar"
 description = "The component's partial pressure, the class's `getPartialPressure`.\n"
@@ -55,6 +51,10 @@ description = "Absolute temperature; the class reads the table's `qmax` and `C_B
 [inputs.saturation_pressure]
 unit = "bar"
 description = "The component's saturation pressure, the class's `getSaturationPressure` after `calculateSaturationPressures`; the estimator behind it is an internal class, so the datum is an input.\n"
+[inputs.solid]
+type = "string"
+optional = true
+description = "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n"
 [inputs.max_layers]
 unit = "dimensionless"
 optional = true

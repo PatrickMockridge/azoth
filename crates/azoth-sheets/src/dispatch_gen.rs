@@ -466,10 +466,10 @@ fn calc_8(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::bet_adsorption::bet_adsorption(
             text(inputs, "component")?,
-            optional_text(inputs, "solid")?,
             pascals(number(inputs, "partial_pressure")?),
             kelvins(number(inputs, "T")?),
             pascals(number(inputs, "saturation_pressure")?),
+            optional_text(inputs, "solid")?,
             optional_number(inputs, "max_layers")?,
             optional_number(inputs, "molar_mass")?.map(kilograms_per_mole),
         ) {
@@ -1241,9 +1241,9 @@ fn calc_34(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::freundlich_adsorption::freundlich_adsorption(
             text(inputs, "component")?,
-            optional_text(inputs, "solid")?,
             pascals(number(inputs, "partial_pressure")?),
             kelvins(number(inputs, "T")?),
+            optional_text(inputs, "solid")?,
         ) {
             Ok(r) => {
                 let mut outputs = BTreeMap::new();
@@ -1779,9 +1779,9 @@ fn calc_57(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::langmuir_adsorption::langmuir_adsorption(
             text(inputs, "component")?,
-            optional_text(inputs, "solid")?,
             pascals(number(inputs, "partial_pressure")?),
             kelvins(number(inputs, "T")?),
+            optional_text(inputs, "solid")?,
         ) {
             Ok(r) => {
                 let mut outputs = BTreeMap::new();
@@ -3122,9 +3122,9 @@ fn calc_106(inputs: &Value) -> Result<Outcome, Outcome> {
     Ok(
         match azoth_eos::sips_adsorption::sips_adsorption(
             text(inputs, "component")?,
-            optional_text(inputs, "solid")?,
             pascals(number(inputs, "partial_pressure")?),
             kelvins(number(inputs, "T")?),
+            optional_text(inputs, "solid")?,
         ) {
             Ok(r) => {
                 let mut outputs = BTreeMap::new();

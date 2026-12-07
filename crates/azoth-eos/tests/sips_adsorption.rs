@@ -11,9 +11,9 @@ const CALC_ID: &str = "eos.sips_adsorption";
 fn call(case: &azoth_core::spec::TestCase) -> azoth_eos::SipsAdsorptionResult {
     sips_adsorption(
         common::input_str(case, "component"),
-        case.string("solid"),
         bars(common::input(case, "partial_pressure")),
         kelvins(common::input(case, "T")),
+        case.string("solid"),
     )
     .unwrap_or_else(|e| panic!("test `{}` should compute but failed: {e}", case.id))
 }
@@ -83,21 +83,21 @@ fn every_case_in_the_spec() {
 
 #[test]
 fn a_negative_partial_pressure_is_refused() {
-    let error = sips_adsorption("CO2", Some("Zeolite 13X"), bars(-1.0), kelvins(298.15))
+    let error = sips_adsorption("CO2", bars(-1.0), kelvins(298.15), Some("Zeolite 13X"))
         .expect_err("a negative partial pressure is not a state");
     assert!(matches!(error, AzothError::OutOfRange { .. }), "{error:?}");
 }
 
 #[test]
 fn a_zero_temperature_is_refused() {
-    let error = sips_adsorption("CO2", Some("Zeolite 13X"), bars(1.0), kelvins(0.0))
+    let error = sips_adsorption("CO2", bars(1.0), kelvins(0.0), Some("Zeolite 13X"))
         .expect_err("zero kelvin makes the van't Hoff exponent infinite");
     assert!(matches!(error, AzothError::OutOfRange { .. }), "{error:?}");
 }
 
 #[test]
 fn an_absent_pair_answers_the_class_defaults() {
-    let result = sips_adsorption("CO2", Some("NOPE"), bars(1.0), kelvins(298.15))
+    let result = sips_adsorption("CO2", bars(1.0), kelvins(298.15), Some("NOPE"))
         .expect("the class's default path is a value, not a refusal");
     assert!(!result.parameters_found);
     assert!((result.q_max.value - 5.0).abs() < 1e-12);
@@ -106,7 +106,7 @@ fn an_absent_pair_answers_the_class_defaults() {
 
 #[test]
 fn a_table_row_reports_itself_found() {
-    let result = sips_adsorption("CO2", Some("Zeolite 13X"), bars(1.0), kelvins(298.15))
+    let result = sips_adsorption("CO2", bars(1.0), kelvins(298.15), Some("Zeolite 13X"))
         .expect("a table row computes");
     assert!(result.parameters_found);
     assert!((result.n_sips - 1.45).abs() < 1e-12);

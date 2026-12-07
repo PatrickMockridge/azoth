@@ -502,8 +502,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bet_adsorption': {
         "calc_id": 'eos.bet_adsorption',
         "name": 'BET adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/bet_adsorption.toml', 'sha256': 'c21cdbee50e4f85162bb5e16dc7d3d7a2688f9a784bc8f68ee62d668c7497c9d'},
-        "code": [{'path': 'python/src/azoth/eos/reference/bet_adsorption.py', 'sha256': '8cf078f41617f98808632176b9f5d0a313edaed8fa2573bda87748b070d11de0'}, {'path': 'crates/azoth-eos/src/bet_adsorption.rs', 'sha256': 'f2d190b0853831219575b5f5008a0d21a549eb1557cdc18ceb24765fb01f9f1b'}],
+        "spec": {'path': 'specs/calcs/eos/bet_adsorption.toml', 'sha256': '09217f7234c5b3801272f88556b2f5f101492553558cdbfe9e54385a639a8185'},
+        "code": [{'path': 'python/src/azoth/eos/reference/bet_adsorption.py', 'sha256': '8cf078f41617f98808632176b9f5d0a313edaed8fa2573bda87748b070d11de0'}, {'path': 'crates/azoth-eos/src/bet_adsorption.rs', 'sha256': '3421eec5561609cdbacde56815922c09bfa41603ac25f30b471b518e1abcd825'}],
         "source": 'Brunauer, S.; Emmett, P. H.; Teller, E. (1938)',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -1195,8 +1195,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.freundlich_adsorption': {
         "calc_id": 'eos.freundlich_adsorption',
         "name": 'Freundlich adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/freundlich_adsorption.toml', 'sha256': '4d80ca07330a14a15868b50dc6ed49acd1e41f66d6cc5194ba1c328025f6bb63'},
-        "code": [{'path': 'python/src/azoth/eos/reference/freundlich_adsorption.py', 'sha256': '2ee1f9f5148e465aeb122990c90bc78318d356708b2ebee05662fb0c216b41c7'}, {'path': 'crates/azoth-eos/src/freundlich_adsorption.rs', 'sha256': 'c1146511a84e5d02119f9ce3bc33400b6a08d7d046c23b9515eff8a208318795'}],
+        "spec": {'path': 'specs/calcs/eos/freundlich_adsorption.toml', 'sha256': 'a03d68df4aa11cfee9b01b3270485270fe9f110c25c33ff3a3e6954d376c7c82'},
+        "code": [{'path': 'python/src/azoth/eos/reference/freundlich_adsorption.py', 'sha256': '2ee1f9f5148e465aeb122990c90bc78318d356708b2ebee05662fb0c216b41c7'}, {'path': 'crates/azoth-eos/src/freundlich_adsorption.rs', 'sha256': 'a0d67d833726dde5dae63d273bfda67bbacf6da09372146d14a0959cd1c7736a'}],
         "source": 'Freundlich, H. (1906)',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -1811,8 +1811,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.langmuir_adsorption': {
         "calc_id": 'eos.langmuir_adsorption',
         "name": 'Langmuir adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/langmuir_adsorption.toml', 'sha256': 'b533d3315544920d347eb93c014f4b5467bed28d95717894f6e70e9409418a1d'},
-        "code": [{'path': 'python/src/azoth/eos/reference/langmuir_adsorption.py', 'sha256': '92e621ec879e765aec0e18a7f6d925fc57988ca1543b59cb36cc5adb27b1be71'}, {'path': 'crates/azoth-eos/src/langmuir_adsorption.rs', 'sha256': '446d7d5f1cbb76a056d900770f0e4a01d0dc4fba13d0f70182f5a7c7725be47a'}],
+        "spec": {'path': 'specs/calcs/eos/langmuir_adsorption.toml', 'sha256': '5a4053777c04f1036b2211668893b7d9c7bf33747ac2a1dc4dd64f30ddea0efd'},
+        "code": [{'path': 'python/src/azoth/eos/reference/langmuir_adsorption.py', 'sha256': '92e621ec879e765aec0e18a7f6d925fc57988ca1543b59cb36cc5adb27b1be71'}, {'path': 'crates/azoth-eos/src/langmuir_adsorption.rs', 'sha256': '791e63e460c82451ed5d9e35cf498d6294b30f4a73fab99cf1f9d5c8e8a2b0a8'}],
         "source": 'Langmuir, I. (1918)',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -2977,8 +2977,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sips_adsorption': {
         "calc_id": 'eos.sips_adsorption',
         "name": 'Sips adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/sips_adsorption.toml', 'sha256': 'ac12ba8798f3e30f85a86f416bd94f51455ee603b92bf650dcfc14351bbf27b1'},
-        "code": [{'path': 'python/src/azoth/eos/reference/sips_adsorption.py', 'sha256': '9cdc705720df436a219cafc79d0061eac3b31919d6c4590f4f43b9f2982e6404'}, {'path': 'crates/azoth-eos/src/sips_adsorption.rs', 'sha256': '1a6b0acefed3b06ff6429719409cd49308ce0a2256b3c17a0488ced26b125a7d'}],
+        "spec": {'path': 'specs/calcs/eos/sips_adsorption.toml', 'sha256': 'c339b728ba2ef749fc9f2955ada8e06714fdc46956c4e47552f84691da9b5855'},
+        "code": [{'path': 'python/src/azoth/eos/reference/sips_adsorption.py', 'sha256': '9cdc705720df436a219cafc79d0061eac3b31919d6c4590f4f43b9f2982e6404'}, {'path': 'crates/azoth-eos/src/sips_adsorption.rs', 'sha256': 'b1e1fe88fa5166740fae1eed464bdb4fe4c0a5229ed9e51412468ac1a29f304d'}],
         "source": 'Sips, R. (1948)',
         "verification": 'partially_verified',
         "validation_cases": 0,

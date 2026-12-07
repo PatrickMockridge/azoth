@@ -1258,28 +1258,28 @@ pub fn beggs_brill_segment(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (component, solid, partial_pressure, T, saturation_pressure, max_layers, molar_mass))]
+#[pyo3(signature = (component, partial_pressure, T, saturation_pressure, solid, max_layers, molar_mass))]
 #[pyo3(
-    text_signature = "(component, solid, partial_pressure, T, saturation_pressure, max_layers, molar_mass)"
+    text_signature = "(component, partial_pressure, T, saturation_pressure, solid, max_layers, molar_mass)"
 )]
 #[allow(non_snake_case)] // symbols from the published equation
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn bet_adsorption(
     py: Python<'_>,
     component: &str,
-    solid: Option<&str>,
     partial_pressure: f64,
     T: f64,
     saturation_pressure: f64,
+    solid: Option<&str>,
     max_layers: Option<f64>,
     molar_mass: Option<f64>,
 ) -> PyResult<crate::transport_gen::PyBetAdsorptionResult> {
     azoth_eos::bet_adsorption::bet_adsorption(
         component,
-        solid,
         pascals(partial_pressure),
         kelvins(T),
         pascals(saturation_pressure),
+        solid,
         max_layers,
         molar_mass.map(kilograms_per_mole),
     )
@@ -3101,21 +3101,21 @@ pub fn freezing_point(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (component, solid, partial_pressure, T))]
-#[pyo3(text_signature = "(component, solid, partial_pressure, T)")]
+#[pyo3(signature = (component, partial_pressure, T, solid))]
+#[pyo3(text_signature = "(component, partial_pressure, T, solid)")]
 #[allow(non_snake_case)] // symbols from the published equation
 pub fn freundlich_adsorption(
     py: Python<'_>,
     component: &str,
-    solid: Option<&str>,
     partial_pressure: f64,
     T: f64,
+    solid: Option<&str>,
 ) -> PyResult<crate::transport_gen::PyFreundlichAdsorptionResult> {
     azoth_eos::freundlich_adsorption::freundlich_adsorption(
         component,
-        solid,
         pascals(partial_pressure),
         kelvins(T),
+        solid,
     )
     .map(|r| crate::transport_gen::PyFreundlichAdsorptionResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
@@ -4054,21 +4054,21 @@ pub fn kta_viscosity(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (component, solid, partial_pressure, T))]
-#[pyo3(text_signature = "(component, solid, partial_pressure, T)")]
+#[pyo3(signature = (component, partial_pressure, T, solid))]
+#[pyo3(text_signature = "(component, partial_pressure, T, solid)")]
 #[allow(non_snake_case)] // symbols from the published equation
 pub fn langmuir_adsorption(
     py: Python<'_>,
     component: &str,
-    solid: Option<&str>,
     partial_pressure: f64,
     T: f64,
+    solid: Option<&str>,
 ) -> PyResult<crate::transport_gen::PyLangmuirAdsorptionResult> {
     azoth_eos::langmuir_adsorption::langmuir_adsorption(
         component,
-        solid,
         pascals(partial_pressure),
         kelvins(T),
+        solid,
     )
     .map(|r| crate::transport_gen::PyLangmuirAdsorptionResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
@@ -6920,21 +6920,21 @@ pub fn silica_scale_saturation(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (component, solid, partial_pressure, T))]
-#[pyo3(text_signature = "(component, solid, partial_pressure, T)")]
+#[pyo3(signature = (component, partial_pressure, T, solid))]
+#[pyo3(text_signature = "(component, partial_pressure, T, solid)")]
 #[allow(non_snake_case)] // symbols from the published equation
 pub fn sips_adsorption(
     py: Python<'_>,
     component: &str,
-    solid: Option<&str>,
     partial_pressure: f64,
     T: f64,
+    solid: Option<&str>,
 ) -> PyResult<crate::transport_gen::PySipsAdsorptionResult> {
     azoth_eos::sips_adsorption::sips_adsorption(
         component,
-        solid,
         pascals(partial_pressure),
         kelvins(T),
+        solid,
     )
     .map(|r| crate::transport_gen::PySipsAdsorptionResult::from(&r))
     .map_err(|e| to_pyerr(py, e))

@@ -28,9 +28,9 @@ const DEFAULT_HEAT_OF_ADSORPTION: f64 = -20000.0;
 /// * [`AzothError::InvalidInput`] on a non-finite result.
 pub fn langmuir_adsorption(
     component: &str,
-    solid: Option<&str>,
     partial_pressure: Pressure,
     t: ThermodynamicTemperature,
+    solid: Option<&str>,
 ) -> Result<LangmuirAdsorptionResult> {
     let solid = solid.unwrap_or("AC");
     let spec = &spec_gen::LANGMUIR_ADSORPTION_SPEC;

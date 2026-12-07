@@ -11,10 +11,10 @@ const CALC_ID: &str = "eos.bet_adsorption";
 fn call(case: &azoth_core::spec::TestCase) -> azoth_eos::BetAdsorptionResult {
     bet_adsorption(
         common::input_str(case, "component"),
-        case.string("solid"),
         bars(common::input(case, "partial_pressure")),
         kelvins(common::input(case, "T")),
         bars(common::input(case, "saturation_pressure")),
+        case.string("solid"),
         case.input("max_layers"),
         case.input("molar_mass").map(kilograms_per_mole),
     )
@@ -89,10 +89,10 @@ fn every_case_in_the_spec() {
 fn a_zero_saturation_pressure_is_refused() {
     let error = bet_adsorption(
         "CO2",
-        Some("Zeolite 13X"),
         bars(1.0),
         kelvins(298.15),
         bars(0.0),
+        Some("Zeolite 13X"),
         None,
         None,
     )
@@ -104,10 +104,10 @@ fn a_zero_saturation_pressure_is_refused() {
 fn a_zero_temperature_is_refused() {
     let error = bet_adsorption(
         "CO2",
-        Some("Zeolite 13X"),
         bars(1.0),
         kelvins(0.0),
         bars(65.84275132619263),
+        Some("Zeolite 13X"),
         None,
         None,
     )
@@ -119,10 +119,10 @@ fn a_zero_temperature_is_refused() {
 fn a_non_integral_layer_count_is_refused() {
     let error = bet_adsorption(
         "CO2",
-        Some("Zeolite 13X"),
         bars(1.0),
         kelvins(298.15),
         bars(65.84275132619263),
+        Some("Zeolite 13X"),
         Some(2.5),
         None,
     )
@@ -137,10 +137,10 @@ fn a_non_integral_layer_count_is_refused() {
 fn the_default_path_needs_a_molar_mass() {
     let error = bet_adsorption(
         "CO2",
-        Some("NOPE"),
         bars(1.0),
         kelvins(298.15),
         bars(65.84275132619263),
+        Some("NOPE"),
         None,
         None,
     )
@@ -155,10 +155,10 @@ fn the_default_path_needs_a_molar_mass() {
 fn a_table_row_reports_itself_found() {
     let result = bet_adsorption(
         "CO2",
-        Some("Zeolite 13X"),
         bars(1.0),
         kelvins(298.15),
         bars(65.84275132619263),
+        Some("Zeolite 13X"),
         None,
         None,
     )

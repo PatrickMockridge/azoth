@@ -45,10 +45,10 @@ Implementation detail: where this port departs from its source, which branches a
 | Name | Unit | Description |
 |---|---|---|
 | `component` | - | The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ... |
-| `solid` | - | *Optional.* The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default. |
 | `partial_pressure` | bar | The component's partial pressure, the class's `getPartialPressure`. |
 | `T` | K | Absolute temperature; the class reads the table's `qmax` and `C_BET`, and the temperature dependence lives in the saturation pressure. |
 | `saturation_pressure` | bar | The component's saturation pressure, the class's `getSaturationPressure` after `calculateSaturationPressures`; the estimator behind it is an internal class, so the datum is an input. |
+| `solid` | - | *Optional.* The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default. |
 | `max_layers` | dimensionless | *Optional.* The maximum adsorbed layer count, the class's `setMaxLayers(int)`; absent is `Integer.MAX_VALUE`, its default. A non-integral value is refused, as the field is an int. |
 | `molar_mass` | kg/mol | *Optional.* The component's molar mass, read only by the class's absent-row default path; a non-positive value is refused. |
 

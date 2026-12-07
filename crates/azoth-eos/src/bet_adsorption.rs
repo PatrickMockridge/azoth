@@ -27,10 +27,10 @@ const MONOLAYER_FACTOR: f64 = 0.162;
 ///   the default path, or a non-finite result.
 pub fn bet_adsorption(
     component: &str,
-    solid: Option<&str>,
     partial_pressure: Pressure,
     t: ThermodynamicTemperature,
     saturation_pressure: Pressure,
+    solid: Option<&str>,
     max_layers: Option<f64>,
     molar_mass: Option<MolarMass>,
 ) -> Result<BetAdsorptionResult> {

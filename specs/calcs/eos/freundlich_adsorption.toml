@@ -36,16 +36,16 @@ commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 [inputs.component]
 type = "string"
 description = "The phase component's name as the table spells it, matched exactly against `Name`: `CO2`, `water`, `methane`, ...\n"
-[inputs.solid]
-type = "string"
-optional = true
-description = "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n"
 [inputs.partial_pressure]
 unit = "bar"
 description = "The component's partial pressure, the class's `getPartialPressure`; the table's `K_freundlich` is per bar^(1/n).\n"
 [inputs.T]
 unit = "K"
 description = "Absolute temperature at which the corrected constant is evaluated; the table's `TempRef` is the reference.\n"
+[inputs.solid]
+type = "string"
+optional = true
+description = "The adsorbent name as the table spells it, matched exactly against `Solid`: `AC`, `Zeolite 13X`, ... Absent is `AC`, the class's field default.\n"
 [outputs.surface_excess]
 unit = "mol/kg"
 description = "The amount adsorbed, the class's `getSurfaceExcess`, mol/kg adsorbent; zero at `P = 0`.\n"
