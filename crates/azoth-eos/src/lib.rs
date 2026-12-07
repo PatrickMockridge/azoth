@@ -160,6 +160,8 @@ pub mod genrtl_modified_activity_coefficients;
 pub mod genrtl_modified_phase;
 pub mod gerg2008;
 mod gerg2008_data;
+mod gerg2008_h2_data;
+pub mod gerg2008_h2_phase;
 pub mod gerg2008_phase;
 pub mod gerg_water_alpha;
 pub mod gt_surface_tension;
@@ -535,6 +537,7 @@ pub use genrtl_modified_activity_coefficients::{
 };
 pub use genrtl_modified_phase::genrtl_modified_phase;
 pub use gerg_water_alpha::gerg_water_alpha;
+pub use gerg2008_h2_phase::gerg2008_h2_phase;
 pub use gerg2008_phase::gerg2008_phase;
 pub use gt_surface_tension::gt_surface_tension;
 pub use gt_surface_tension_simple::gt_surface_tension_simple;

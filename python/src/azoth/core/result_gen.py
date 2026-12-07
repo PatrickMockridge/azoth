@@ -3301,6 +3301,37 @@ class GenrtlModifiedPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Gerg2008H2PhaseResult(_HasWarnings):
+    """Result of ``eos.gerg2008_h2_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.gerg2008_h2_phase"
+
+    #: the compressibility factor `Z = P v/(R T)`
+    z_factor: float
+
+    #: the internal energy
+    u: Q
+
+    #: the enthalpy
+    h: Q
+
+    #: the entropy
+    s: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the Gibbs energy, `h - T s`
+    g: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class Gerg2008PhaseResult(_HasWarnings):
     """Result of ``eos.gerg2008_phase``."""
 

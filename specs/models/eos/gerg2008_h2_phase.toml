@@ -1,0 +1,108 @@
+id = "eos.gerg2008_h2_phase"
+name = "GERG-2008-H2 phase state"
+kind = "procedure"
+assumptions = [
+    "the equation is the GERG-2008 wide-range Helmholtz model of Kunz and Wagner with the hydrogen extension of Beckmüller et al., as NeqSim's `thermo.util.gerg.GERG2008H2` carries it: the parent setup, then the improved hydrogen pair reducing parameters and the N2-H2 and CO2-H2 departure models.",
+    "the coefficient tables are the class's post-`SetupGERG()` state: the paper-notation assignments of `setupImprovedHydrogenParameters()` are already transformed by `recalculateBinaryParameters()`.",
+    "the density solve and the property arithmetic are the base model's; `GERG2008H2` overrides `SetupGERG()` only, and model 7 (CH4-H2) is reassigned with the values the base already carries.",
+    "the component names are the GERG-2008 set (`methane`, `nitrogen`, `CO2`, ..., `argon`), mapped to the model's fixed 21-component order rather than resolved against the general databank.",
+    "the coefficients are vendored from `validation/neqsim/captures/gerg2008_h2_probe.tsv`, read from the class after `SetupGERG()`.",
+]
+references = [
+    "Beckmüller, R.; Thol, M.; Sampson, I.; Lemmon, E. W.; Span, R. (2022). \"Extension of the equation of state for natural gases GERG-2008 with improved hydrogen parameters.\" Fluid Phase Equilibria 557, 113411.",
+    "Kunz, O.; Wagner, W. (2012). \"The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004.\" Journal of Chemical & Engineering Data 57(11), 3032-3091.",
+    "NeqSim master, `thermo/util/gerg/GERG2008H2.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+]
+[source]
+standard = "Beckmüller et al. (2022)"
+edition = "The 21-component GERG-2008 Helmholtz mixture with the extension's hydrogen pair reducing parameters and its departure models: model 7 (CH4-H2) as the base carries it, and models 8 (N2-H2) and 9 (CO2-H2) new."
+
+[source.neqsim]
+class = "GERG2008H2"
+members = [
+    "GERG2008H2.SetupGERG",
+    "GERG2008H2.setupImprovedHydrogenParameters",
+    "GERG2008H2.recalculateBinaryParameters",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "log_volume_newton"
+initialisation = "ideal_gas"
+convergence = "absolute"
+tolerance = 1e-7
+max_iterations = 50
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the GERG-2008 component names, mapped to the model's fixed 21-component order"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, one per component, summing to one"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `Z = P v/(R T)`"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim GERG2008H2"
+
+[provenance.algorithm.convergence]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.scheme]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim GERG2008"
+
+[implementations]
+python = "azoth.eos.gerg2008_h2_phase"
+rust = "azoth_eos::gerg2008_h2_phase"

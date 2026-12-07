@@ -101,7 +101,7 @@ fn properties_reproduce_neqsim() {
     ];
     for (t, d, pairs, p, z, u, h, s, cv, cp, g) in cases {
         let x = composition(pairs);
-        let props = gerg2008::properties(t, d, &x);
+        let props = gerg2008::properties(t, d, &x, gerg2008::base_tables());
         assert_close(props.z, z, 1e-12);
         assert_close(props.u, u, 1e-12);
         assert_close(props.h, h, 1e-12);
@@ -128,7 +128,11 @@ fn density_solve_reproduces_neqsim() {
     ] {
         let x = composition(pairs);
         let d_oracle = p / (R * t) / z;
-        assert_close(gerg2008::solve_density(t, p, &x), d_oracle, 1e-6);
+        assert_close(
+            gerg2008::solve_density(t, p, &x, gerg2008::base_tables()),
+            d_oracle,
+            1e-6,
+        );
     }
 }
 
@@ -138,8 +142,8 @@ fn properties_satisfy_the_thermodynamic_identities() {
     let x = composition(&[(1, 0.8), (4, 0.1), (3, 0.05), (2, 0.05)]);
     let t = 250.0;
     let p = 5000.0;
-    let d = gerg2008::solve_density(t, p, &x);
-    let props = gerg2008::properties(t, d, &x);
+    let d = gerg2008::solve_density(t, p, &x, gerg2008::base_tables());
+    let props = gerg2008::properties(t, d, &x, gerg2008::base_tables());
     assert_close(props.g, props.h - t * props.s, 1e-9);
     assert_close(props.h, props.u + p / d, 1e-9);
 }
