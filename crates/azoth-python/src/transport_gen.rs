@@ -8125,6 +8125,90 @@ impl From<&azoth_eos::results::Gerg2008H2PhaseResult> for PyGerg2008H2PhaseResul
         }
     }
 }
+/// Result of `eos.gerg2008_nh3_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Gerg2008Nh3PhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGerg2008Nh3PhaseResult {
+    /// the compressibility factor `Z = P v/(R T)`
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the internal energy
+    #[pyo3(get)]
+    pub u: PyQty,
+    /// the enthalpy
+    #[pyo3(get)]
+    pub h: PyQty,
+    /// the entropy
+    #[pyo3(get)]
+    pub s: PyQty,
+    /// the isochoric heat capacity
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the isobaric heat capacity
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the Gibbs energy, `h - T s`
+    #[pyo3(get)]
+    pub g: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGerg2008Nh3PhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Gerg2008Nh3PhaseResult(z_factor={:?}, u={:?}, h={:?}, s={:?}, cv={:?}, cp={:?}, g={:?}, {} warning(s))",
+            self.z_factor,
+            self.u,
+            self.h,
+            self.s,
+            self.cv,
+            self.cp,
+            self.g,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::Gerg2008Nh3PhaseResult> for PyGerg2008Nh3PhaseResult {
+    fn from(r: &azoth_eos::results::Gerg2008Nh3PhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            u: PyQty {
+                magnitude_si: r.u.value,
+                unit: "J/mol".to_string(),
+            },
+            h: PyQty {
+                magnitude_si: r.h.value,
+                unit: "J/mol".to_string(),
+            },
+            s: PyQty {
+                magnitude_si: r.s.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            g: PyQty {
+                magnitude_si: r.g.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.gerg2008_phase`, transported.
 #[pyclass(
     frozen,

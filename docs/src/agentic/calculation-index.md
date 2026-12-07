@@ -141,6 +141,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.genrtl_modified_activity_coefficients`](../eos/genrtl_modified_activity_coefficients.md) | The modified NRTL activity coefficients of a GE-to-EOS mixing rule | `partially_verified` | — |
 | [`eos.genrtl_modified_phase`](../eos/genrtl_modified_phase.md) | Fugacity coefficients of a modified-NRTL activity-coefficient liquid | `partially_verified` | — |
 | [`eos.gerg2008_h2_phase`](../eos/gerg2008_h2_phase.md) | GERG-2008-H2 phase state | `partially_verified` | — |
+| [`eos.gerg2008_nh3_phase`](../eos/gerg2008_nh3_phase.md) | GERG-2008-NH3 phase state | `partially_verified` | — |
 | [`eos.gerg2008_phase`](../eos/gerg2008_phase.md) | GERG-2008 phase state | `partially_verified` | — |
 | [`eos.gerg_water_alpha`](../eos/gerg_water_alpha.md) | The GERG water attraction-temperature function, with its solid and liquid coefficient sets. Use it when a cubic EOS carries the GERG water alpha. | `partially_verified` | — |
 | [`eos.gt_surface_tension`](../eos/gt_surface_tension.md) | Surface tension from the full gradient theory | `partially_verified` | — |

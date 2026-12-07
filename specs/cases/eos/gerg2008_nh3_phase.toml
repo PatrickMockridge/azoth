@@ -1,0 +1,193 @@
+model = "eos.gerg2008_nh3_phase"
+[[cases]]
+id = "pure_nh3_300k_0_1mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["ammonia"]
+T = 300.0
+P = 100000.0
+z = [1.0]
+[cases.expected]
+z_factor = 0.9898632426411
+u = -57786.44683050743
+h = -55317.38976607684
+s = -15.612786452101657
+cv = 25.70024186042262
+cp = 34.53205170135808
+g = -50633.55383044634
+[[cases]]
+id = "pure_nh3_400k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["ammonia"]
+T = 400.0
+P = 5000000.0
+z = [1.0]
+[cases.expected]
+z_factor = 0.8037250933976805
+u = -56989.36843830966
+h = -54316.348524408706
+s = -42.86180501181875
+cv = 33.225289111491115
+cp = 56.34703031543659
+g = -37171.6265196812
+[[cases]]
+id = "pure_nh3_430k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["ammonia"]
+T = 430.0
+P = 5000000.0
+z = [1.0]
+[cases.expected]
+z_factor = 0.8565578724568071
+u = -55835.15143023407
+h = -52772.766058057736
+s = -39.13702674780826
+cv = 30.38004431247745
+cp = 47.7728973747964
+g = -35943.84455650019
+[[cases]]
+id = "pure_nh3_500k_10mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["ammonia"]
+T = 500.0
+P = 10000000.0
+z = [1.0]
+[cases.expected]
+z_factor = 0.8400982790716887
+u = -54575.71392727972
+h = -51083.22711798485
+s = -40.380410070216236
+cv = 30.677134402919517
+cp = 50.003636946083546
+g = -30893.02208287673
+[[cases]]
+id = "ch4_nh3_300k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "ammonia"]
+T = 300.0
+P = 5000000.0
+z = [0.95, 0.05]
+[cases.expected]
+z_factor = 0.9071279089290805
+u = -5839.1565555187535
+h = -3576.4696757559364
+s = -33.47435793439475
+cv = 28.335458282096813
+cp = 41.854657103744835
+g = 6465.83770456249
+[[cases]]
+id = "n2_nh3_300k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["nitrogen", "ammonia"]
+T = 300.0
+P = 5000000.0
+z = [0.5, 0.5]
+[cases.expected]
+z_factor = 0.7755650223381534
+u = -31470.347465109306
+h = -29535.82336638632
+s = -39.09123678753185
+cv = 28.73610202029092
+cp = 53.29543541998445
+g = -17808.452330126765
+[[cases]]
+id = "o2_co_nh3_300k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["oxygen", "CO", "ammonia"]
+T = 300.0
+P = 5000000.0
+z = [0.3, 0.3, 0.4]
+[cases.expected]
+z_factor = 0.831066793356559
+u = -25580.585610533555
+h = -23507.621135485686
+s = -32.945799336123336
+cv = 25.80245323507631
+cp = 44.215505029615315
+g = -13623.881334648686
+[[cases]]
+id = "h2_nh3_350k_2mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["hydrogen", "ammonia"]
+T = 350.0
+P = 2000000.0
+z = [0.7, 0.3]
+[cases.expected]
+z_factor = 1.000170175250554
+u = -17982.07261732768
+h = -15071.512196253143
+s = -19.745727686758155
+cv = 22.108478590813206
+cp = 30.80235878378928
+g = -8160.507505887791
+[[cases]]
+id = "ar_nh3_300k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["argon", "ammonia"]
+T = 300.0
+P = 5000000.0
+z = [0.5, 0.5]
+[cases.expected]
+z_factor = 0.8862169605728936
+u = -31072.14013913362
+h = -28861.612307751093
+s = -38.05452174244547
+cv = 24.259417489830913
+cp = 41.798750633544714
+g = -17445.25578501745
+[[cases]]
+id = "ng_h2_nh3_300k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "nitrogen", "CO2", "ethane", "hydrogen", "ammonia"]
+T = 300.0
+P = 5000000.0
+z = [0.55, 0.1, 0.05, 0.1, 0.1, 0.1]
+[cases.expected]
+z_factor = 0.8944597751620985
+u = -8653.445752681166
+h = -6422.357525967696
+s = -24.469743646407082
+cv = 28.858563942769962
+cp = 43.13453210437853
+g = 918.5655679544296
+[[cases]]
+id = "pure_methane_300k_10mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane"]
+T = 300.0
+P = 10000000.0
+z = [1.0]
+[cases.expected]
+z_factor = 0.8555580185820759
+u = -3672.4033135205955
+h = -1538.3493565577503
+s = -41.98143914619794
+cv = 29.013921775306006
+cp = 48.200405707250866
+g = 11056.082387301632
+[[cases]]
+id = "aga8_400k_5mpa"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "nitrogen", "CO2", "ethane", "propane"]
+T = 400.0
+P = 5000000.0
+z = [0.85, 0.06, 0.03, 0.04, 0.02]
+[cases.expected]
+z_factor = 0.9764039875703974
+u = 255.49658595305917
+h = 3502.8100320900267
+s = -16.79542722689965
+cv = 34.09082558512105
+cp = 44.59699400729929
+g = 10220.980922849887

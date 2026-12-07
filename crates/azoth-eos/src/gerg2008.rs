@@ -17,15 +17,19 @@
 use std::sync::OnceLock;
 
 use crate::gerg2008_data as data;
+use crate::gerg2008_nh3_data::{GaoRules, Nh3Departure};
 
 /// The gas constant of the equation, J/(mol.K).
 pub const R: f64 = data::R;
 
-/// The number of components.
+/// The base model's component count, NeqSim's `GERG2008.NcGERG`.
 pub const NCOMP: usize = data::NCOMP;
 
+/// The largest component set any model carries: the base 21 plus ammonia.
+pub const MAX_COMPONENTS: usize = 22;
+
 /// The component names, indexed as NeqSim's GERG-2008 does (index 0 is unused).
-pub const COMPONENT_NAMES: [&str; NCOMP + 1] = [
+pub const COMPONENT_NAMES: [&str; MAX_COMPONENTS + 1] = [
     "",
     "methane",
     "nitrogen",
@@ -48,18 +52,44 @@ pub const COMPONENT_NAMES: [&str; NCOMP + 1] = [
     "H2S",
     "helium",
     "argon",
+    "ammonia",
 ];
 
 const EPSILON: f64 = 1e-15;
 
-/// The composition-dependent coefficient tables: the binary reducing parameters and the
-/// pairwise departure tables.
+/// The coefficient tables a `SetupGERG()` fills: the pure-fluid and ideal-gas data, the
+/// binary reducing parameters and the pairwise departure tables, plus the blocks a
+/// component-set extension adds.
 ///
-/// The pure-fluid tables and the ideal-gas data are shared and stay in [`crate::gerg2008_data`].
-/// NeqSim's `GERG2008H2` overrides the parent's `SetupGERG()` coefficient arrays in place, so
-/// a second `GERG2008` subclass is a second value of this type.
+/// NeqSim's subclasses assign their coefficient arrays in place, so a subclass is a second
+/// value of this type: the base set is the parent's 21 components, the hydrogen set changes
+/// only pair tables, and the ammonia set adds a 22nd component and its own term families.
 #[derive(Clone)]
 pub struct Tables {
+    /// The number of components the set carries.
+    pub ncomp: usize,
+    /// The molar masses, g/mol.
+    pub mm: Box<[f64; 23]>,
+    /// The critical densities, mol/L.
+    pub dc: Box<[f64; 23]>,
+    /// The critical temperatures, K.
+    pub tc: Box<[f64; 23]>,
+    /// The number of polynomial pure-fluid terms per component.
+    pub kpol: Box<[i32; 23]>,
+    /// The number of exponential pure-fluid terms per component.
+    pub kexp: Box<[i32; 23]>,
+    /// The pure-fluid exponential density exponents.
+    pub coik: Box<[[i32; 25]; 23]>,
+    /// The pure-fluid density exponents.
+    pub doik: Box<[[i32; 25]; 23]>,
+    /// The pure-fluid temperature exponents.
+    pub toik: Box<[[f64; 25]; 23]>,
+    /// The pure-fluid amplitudes.
+    pub noik: Box<[[f64; 25]; 23]>,
+    /// The ideal-gas amplitudes.
+    pub n0i: Box<[[f64; 8]; 23]>,
+    /// The ideal-gas characteristic temperatures.
+    pub th0i: Box<[[f64; 8]; 23]>,
     /// The binary reducing volume parameter, squared.
     pub bvij: Box<[[f64; 23]; 23]>,
     /// The binary reducing volume parameter.
@@ -88,6 +118,10 @@ pub struct Tables {
     pub eijk: Box<[[f64; 13]; 15]>,
     /// The departure-function tau offsets.
     pub gijk: Box<[[f64; 13]; 15]>,
+    /// The ammonia reference-equation block, present only on the 22-component set.
+    pub gao: Option<Box<GaoRules>>,
+    /// The ammonia departure block, present only on the 22-component set.
+    pub nh3_dep: Option<Box<Nh3Departure>>,
 }
 
 /// The base GERG-2008 table set, as NeqSim's `GERG2008.SetupGERG()` leaves it.
@@ -95,6 +129,18 @@ pub struct Tables {
 pub fn base_tables() -> &'static Tables {
     static BASE: OnceLock<Tables> = OnceLock::new();
     BASE.get_or_init(|| Tables {
+        ncomp: data::NCOMP,
+        mm: Box::new(data::MM),
+        dc: Box::new(data::DC),
+        tc: Box::new(data::TC),
+        kpol: Box::new(data::KPOL),
+        kexp: Box::new(data::KEXP),
+        coik: Box::new(data::COIK),
+        doik: Box::new(data::DOIK),
+        toik: Box::new(data::TOIK),
+        noik: Box::new(data::NOIK),
+        n0i: Box::new(data::N0I),
+        th0i: Box::new(data::TH0I),
         bvij: Box::new(data::BVIJ),
         gvij: Box::new(data::GVIJ),
         btij: Box::new(data::BTIJ),
@@ -109,6 +155,8 @@ pub fn base_tables() -> &'static Tables {
         cijk: Box::new(data::CIJK),
         eijk: Box::new(data::EIJK),
         gijk: Box::new(data::GIJK),
+        gao: None,
+        nh3_dep: None,
     })
 }
 
@@ -143,15 +191,15 @@ pub struct Properties {
 
 /// The reducing temperature and density `(Tr, Dr)` of a composition.
 ///
-/// `x` is 1-indexed, length `NCOMP + 1`, summing to one.
+/// `x` is 1-indexed, length `MAX_COMPONENTS + 1`, summing to one.
 #[must_use]
 pub fn reducing_parameters(x: &[f64], tables: &Tables) -> (f64, f64) {
     let mut tr = 0.0;
     let mut vr = 0.0;
-    for i in 1..=NCOMP {
+    for i in 1..=tables.ncomp {
         if x[i] > EPSILON {
             let mut f = 1.0;
-            for j in i..=NCOMP {
+            for j in i..=tables.ncomp {
                 if x[j] > EPSILON {
                     let xij = f * (x[i] * x[j]) * (x[i] + x[j]);
                     vr += xij * tables.gvij[i][j] / (tables.bvij[i][j] * x[i] + x[j]);
@@ -168,41 +216,41 @@ pub fn reducing_parameters(x: &[f64], tables: &Tables) -> (f64, f64) {
 /// The ideal-gas Helmholtz energy and its first two `tau` derivatives, as `a0 = [alpha0,
 /// tau*d(alpha0)/dtau, tau^2*d^2(alpha0)/dtau^2]`.
 #[must_use]
-pub fn alpha0(t: f64, d: f64, x: &[f64]) -> [f64; 3] {
+pub fn alpha0(t: f64, d: f64, x: &[f64], tables: &Tables) -> [f64; 3] {
     let log_d = if d > EPSILON { d.ln() } else { EPSILON.ln() };
     let log_t = t.ln();
     let mut a0 = [0.0; 3];
-    for i in 1..=NCOMP {
+    for i in 1..=tables.ncomp {
         if x[i] > EPSILON {
             let log_xd = log_d + x[i].ln();
             let mut sum_hyp0 = 0.0;
             let mut sum_hyp1 = 0.0;
             let mut sum_hyp2 = 0.0;
             for j in 4..=7 {
-                if data::TH0I[i][j] > EPSILON {
-                    let th0t = data::TH0I[i][j] / t;
+                if tables.th0i[i][j] > EPSILON {
+                    let th0t = tables.th0i[i][j] / t;
                     let ep = th0t.exp();
                     let em = 1.0 / ep;
                     let hsn = (ep - em) / 2.0;
                     let hcn = (ep + em) / 2.0;
                     if j == 4 || j == 6 {
                         let log_hyp = hsn.abs().ln();
-                        sum_hyp0 += data::N0I[i][j] * log_hyp;
-                        sum_hyp1 += data::N0I[i][j] * th0t * hcn / hsn;
-                        sum_hyp2 += data::N0I[i][j] * (th0t / hsn) * (th0t / hsn);
+                        sum_hyp0 += tables.n0i[i][j] * log_hyp;
+                        sum_hyp1 += tables.n0i[i][j] * th0t * hcn / hsn;
+                        sum_hyp2 += tables.n0i[i][j] * (th0t / hsn) * (th0t / hsn);
                     } else {
                         let log_hyp = hcn.abs().ln();
-                        sum_hyp0 -= data::N0I[i][j] * log_hyp;
-                        sum_hyp1 -= data::N0I[i][j] * th0t * hsn / hcn;
-                        sum_hyp2 += data::N0I[i][j] * (th0t / hcn) * (th0t / hcn);
+                        sum_hyp0 -= tables.n0i[i][j] * log_hyp;
+                        sum_hyp1 -= tables.n0i[i][j] * th0t * hsn / hcn;
+                        sum_hyp2 += tables.n0i[i][j] * (th0t / hcn) * (th0t / hcn);
                     }
                 }
             }
             a0[0] += x[i]
-                * (log_xd + data::N0I[i][1] + data::N0I[i][2] / t - data::N0I[i][3] * log_t
+                * (log_xd + tables.n0i[i][1] + tables.n0i[i][2] / t - tables.n0i[i][3] * log_t
                     + sum_hyp0);
-            a0[1] += x[i] * (data::N0I[i][3] + data::N0I[i][2] / t + sum_hyp1);
-            a0[2] += -x[i] * (data::N0I[i][3] + sum_hyp2);
+            a0[1] += x[i] * (tables.n0i[i][3] + tables.n0i[i][2] / t + sum_hyp1);
+            a0[2] += -x[i] * (tables.n0i[i][3] + sum_hyp2);
         }
     }
     a0
@@ -210,19 +258,19 @@ pub fn alpha0(t: f64, d: f64, x: &[f64]) -> [f64; 3] {
 
 /// The tau-dependent coefficient parts, `taup[i][k] = noik * tau^toik`, with the GERG-2008
 /// short-form sharing of the propane exponents.
-fn t_terms(lntau: f64, x: &[f64], taup: &mut [[f64; 25]; NCOMP + 1]) {
+fn t_terms(lntau: f64, x: &[f64], tables: &Tables, taup: &mut [[f64; 25]; MAX_COMPONENTS + 1]) {
     let mut taup0 = [0.0; 13];
-    for k in 1..=(data::KPOL[5] + data::KEXP[5]) as usize {
-        taup0[k] = (data::TOIK[5][k] * lntau).exp();
+    for k in 1..=(tables.kpol[5] + tables.kexp[5]) as usize {
+        taup0[k] = (tables.toik[5][k] * lntau).exp();
     }
-    for i in 1..=NCOMP {
+    for i in 1..=tables.ncomp {
         if x[i] > EPSILON {
             let short = i > 4 && i != 15 && i != 18 && i != 20;
-            for k in 1..=(data::KPOL[i] + data::KEXP[i]) as usize {
+            for k in 1..=(tables.kpol[i] + tables.kexp[i]) as usize {
                 if short {
-                    taup[i][k] = data::NOIK[i][k] * taup0[k];
+                    taup[i][k] = tables.noik[i][k] * taup0[k];
                 } else {
-                    taup[i][k] = data::NOIK[i][k] * (data::TOIK[i][k] * lntau).exp();
+                    taup[i][k] = tables.noik[i][k] * (tables.toik[i][k] * lntau).exp();
                 }
             }
         }
@@ -250,61 +298,61 @@ pub fn alphar(itau: bool, t: f64, d: f64, x: &[f64], tables: &Tables) -> [[f64; 
         expd[i] = (-delp[i]).exp();
     }
 
-    let mut taup = [[0.0; 25]; NCOMP + 1];
-    t_terms(lntau, x, &mut taup);
+    let mut taup = [[0.0; 25]; MAX_COMPONENTS + 1];
+    t_terms(lntau, x, tables, &mut taup);
 
     // Pure-fluid contributions.
-    for i in 1..=NCOMP {
+    for i in 1..=tables.ncomp {
         if x[i] <= EPSILON {
             continue;
         }
-        for k in 1..=data::KPOL[i] as usize {
-            let ndt = x[i] * delp[data::DOIK[i][k] as usize] * taup[i][k];
-            let ndtd = ndt * data::DOIK[i][k] as f64;
+        for k in 1..=tables.kpol[i] as usize {
+            let ndt = x[i] * delp[tables.doik[i][k] as usize] * taup[i][k];
+            let ndtd = ndt * tables.doik[i][k] as f64;
             ar[0][1] += ndtd;
-            ar[0][2] += ndtd * (data::DOIK[i][k] - 1) as f64;
+            ar[0][2] += ndtd * (tables.doik[i][k] - 1) as f64;
             if itau {
-                let ndtt = ndt * data::TOIK[i][k];
+                let ndtt = ndt * tables.toik[i][k];
                 ar[0][0] += ndt;
                 ar[1][0] += ndtt;
-                ar[2][0] += ndtt * (data::TOIK[i][k] - 1.0);
-                ar[1][1] += ndtt * data::DOIK[i][k] as f64;
-                ar[1][2] += ndtt * data::DOIK[i][k] as f64 * (data::DOIK[i][k] - 1) as f64;
-                ar[0][3] += ndtd * (data::DOIK[i][k] - 1) as f64 * (data::DOIK[i][k] - 2) as f64;
+                ar[2][0] += ndtt * (tables.toik[i][k] - 1.0);
+                ar[1][1] += ndtt * tables.doik[i][k] as f64;
+                ar[1][2] += ndtt * tables.doik[i][k] as f64 * (tables.doik[i][k] - 1) as f64;
+                ar[0][3] += ndtd * (tables.doik[i][k] - 1) as f64 * (tables.doik[i][k] - 2) as f64;
             }
         }
-        for k in (1 + data::KPOL[i]) as usize..=(data::KPOL[i] + data::KEXP[i]) as usize {
+        for k in (1 + tables.kpol[i]) as usize..=(tables.kpol[i] + tables.kexp[i]) as usize {
             let ndt = x[i]
-                * delp[data::DOIK[i][k] as usize]
+                * delp[tables.doik[i][k] as usize]
                 * taup[i][k]
-                * expd[data::COIK[i][k] as usize];
-            let ex = data::COIK[i][k] as f64 * delp[data::COIK[i][k] as usize];
-            let ex2 = data::DOIK[i][k] as f64 - ex;
+                * expd[tables.coik[i][k] as usize];
+            let ex = tables.coik[i][k] as f64 * delp[tables.coik[i][k] as usize];
+            let ex2 = tables.doik[i][k] as f64 - ex;
             let ex3 = ex2 * (ex2 - 1.0);
             ar[0][1] += ndt * ex2;
-            ar[0][2] += ndt * (ex3 - data::COIK[i][k] as f64 * ex);
+            ar[0][2] += ndt * (ex3 - tables.coik[i][k] as f64 * ex);
             if itau {
-                let ndtt = ndt * data::TOIK[i][k];
+                let ndtt = ndt * tables.toik[i][k];
                 ar[0][0] += ndt;
                 ar[1][0] += ndtt;
-                ar[2][0] += ndtt * (data::TOIK[i][k] - 1.0);
+                ar[2][0] += ndtt * (tables.toik[i][k] - 1.0);
                 ar[1][1] += ndtt * ex2;
-                ar[1][2] += ndtt * (ex3 - data::COIK[i][k] as f64 * ex);
+                ar[1][2] += ndtt * (ex3 - tables.coik[i][k] as f64 * ex);
                 ar[0][3] += ndt
                     * (ex3 * (ex2 - 2.0)
-                        - ex * (3.0 * ex2 - 3.0 + data::COIK[i][k] as f64)
-                            * data::COIK[i][k] as f64);
+                        - ex * (3.0 * ex2 - 3.0 + tables.coik[i][k] as f64)
+                            * tables.coik[i][k] as f64);
             }
         }
     }
 
     // Mixture departure contributions.
     let mut taupijk = [[0.0; 13]; 15];
-    for i in 1..NCOMP {
+    for i in 1..tables.ncomp {
         if x[i] <= EPSILON {
             continue;
         }
-        for j in (i + 1)..=NCOMP {
+        for j in (i + 1)..=tables.ncomp {
             if x[j] <= EPSILON {
                 continue;
             }
@@ -359,6 +407,13 @@ pub fn alphar(itau: bool, t: f64, d: f64, x: &[f64], tables: &Tables) -> [[f64; 
         }
     }
 
+    if let Some(gao) = tables.gao.as_deref() {
+        crate::gerg2008_nh3::gao_terms(&mut ar, del, tau, x[gao.index], itau, gao);
+    }
+    if let Some(dep) = tables.nh3_dep.as_deref() {
+        crate::gerg2008_nh3::nh3_departure(&mut ar, del, tau, x, itau, dep);
+    }
+
     ar
 }
 
@@ -373,10 +428,10 @@ fn pressure(t: f64, d: f64, x: &[f64], tables: &Tables) -> (f64, f64) {
 
 /// The molar mass of a composition, g/mol.
 #[must_use]
-pub fn molar_mass(x: &[f64]) -> f64 {
+pub fn molar_mass(x: &[f64], tables: &Tables) -> f64 {
     let mut mm = 0.0;
-    for i in 1..=NCOMP {
-        mm += x[i] * data::MM[i];
+    for i in 1..=tables.ncomp {
+        mm += x[i] * tables.mm[i];
     }
     mm
 }
@@ -384,8 +439,8 @@ pub fn molar_mass(x: &[f64]) -> f64 {
 /// The full property set at a temperature (K), density (mol/L) and composition.
 #[must_use]
 pub fn properties(t: f64, d: f64, x: &[f64], tables: &Tables) -> Properties {
-    let mm = molar_mass(x);
-    let a0 = alpha0(t, d, x);
+    let mm = molar_mass(x, tables);
+    let a0 = alpha0(t, d, x, tables);
     let ar = alphar(true, t, d, x, tables);
 
     let rt = R * t;
@@ -429,7 +484,7 @@ pub fn properties(t: f64, d: f64, x: &[f64], tables: &Tables) -> Properties {
 /// `log(1/D)`, with the GERG-2008 restart strategy.
 #[must_use]
 pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64], tables: &Tables) -> f64 {
-    let (tcx, dcx) = pseudo_critical_point(x);
+    let (tcx, dcx) = pseudo_critical_point(x, tables);
     let mut d = pressure_kpa / R / t;
     let plog = pressure_kpa.ln();
     let mut vlog = -d.ln();
@@ -480,12 +535,12 @@ pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64], tables: &Tables) -> f
 }
 
 /// The pseudo-critical temperature and density, mole-fraction averages.
-fn pseudo_critical_point(x: &[f64]) -> (f64, f64) {
+fn pseudo_critical_point(x: &[f64], tables: &Tables) -> (f64, f64) {
     let mut tcx = 0.0;
     let mut vcx = 0.0;
-    for i in 1..=NCOMP {
-        tcx += x[i] * data::TC[i];
-        vcx += x[i] / data::DC[i];
+    for i in 1..=tables.ncomp {
+        tcx += x[i] * tables.tc[i];
+        vcx += x[i] / tables.dc[i];
     }
     let dcx = if vcx > EPSILON { 1.0 / vcx } else { 0.0 };
     (tcx, dcx)

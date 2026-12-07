@@ -213,6 +213,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.genrtl_modified_activity_coefficients`](./genrtl_modified_activity_coefficients.md) | `direct composition` | NeqSim master `ComponentGENRTLmodifiedHV.getGamma` and `ComponentGENRTLmodifiedWS.getGamma` |
 | [`eos.genrtl_modified_phase`](./genrtl_modified_phase.md) | `direct composition` | NeqSim master `PhaseGENRTLmodifiedHV` and `PhaseGENRTLmodifiedWS` |
 | [`eos.gerg2008_h2_phase`](./gerg2008_h2_phase.md) | `log_volume_newton` | Beckmüller et al. (2022) |
+| [`eos.gerg2008_nh3_phase`](./gerg2008_nh3_phase.md) | `log_volume_newton` | Neumann et al. (2020) |
 | [`eos.gerg2008_phase`](./gerg2008_phase.md) | `log_volume_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gt_surface_tension`](./gt_surface_tension.md) | `gt_full_density_newton` | NeqSim master `GTSurfaceTensionFullGT` |
 | [`eos.gt_surface_tension_simple`](./gt_surface_tension_simple.md) | `gt_simple_density_newton` | NeqSim master `GTSurfaceTensionSimple` |

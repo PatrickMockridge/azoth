@@ -1703,6 +1703,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.gerg2008_nh3_phase"
+name = "GERG-2008-NH3 phase state"
+kind = "model"
+namespace = "eos"
+summary = "GERG-2008-NH3 phase state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Neumann et al. (2020)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.gerg2008_phase"
 name = "GERG-2008 phase state"
 kind = "model"

@@ -240,6 +240,7 @@
   - [The modified NRTL activity coefficients of a GE-to-EOS mixing rule](./eos/genrtl_modified_activity_coefficients.md)
   - [Fugacity coefficients of a modified-NRTL activity-coefficient liquid](./eos/genrtl_modified_phase.md)
   - [GERG-2008-H2 phase state](./eos/gerg2008_h2_phase.md)
+  - [GERG-2008-NH3 phase state](./eos/gerg2008_nh3_phase.md)
   - [GERG-2008 phase state](./eos/gerg2008_phase.md)
   - [Surface tension from the full gradient theory](./eos/gt_surface_tension.md)
   - [Surface tension from the simplified gradient theory](./eos/gt_surface_tension_simple.md)

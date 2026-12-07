@@ -1,0 +1,116 @@
+id = "eos.gerg2008_nh3_phase"
+name = "GERG-2008-NH3 phase state"
+kind = "procedure"
+assumptions = [
+    "the equation is the GERG-2008 wide-range Helmholtz model of Kunz and Wagner with the ammonia extension of Neumann et al., as NeqSim's `thermo.util.gerg.GERG2008NH3` carries it: the parent setup at 21 components, then ammonia as the 22nd.",
+    "the ammonia pure residual is the full Gao et al. 20-term reference equation, its binary reducing parameters are the class's six fitted pairs and Lorentz-Berthelot defaults, and the Ar+NH3 and H2+NH3 pairs carry the GBS departure functions.",
+    "the coefficient tables are the class's post-`SetupGERG()` state: the ideal-gas entry and the binary reducing parameters after `applyIdealGasTransformation` and `recalculateAmmoniaParameters`, and the departure terms in the corrigendum's `n, d, t, eta, epsilon, beta, gamma` column order.",
+    "the density solve and the property arithmetic are the base model's; `GERG2008NH3` overrides `SetupGERG()` and `AlpharGERG(...)`.",
+    "the component names are the GERG-2008 set plus `ammonia`, mapped to the model's fixed 22-component order rather than resolved against the general databank.",
+    "the coefficients are vendored from `validation/neqsim/captures/gerg2008_nh3_probe.tsv`, read from the class after `SetupGERG()`.",
+]
+references = [
+    "Neumann, T.; Thol, M.; Bell, I. H.; Lemmon, E. W.; Span, R. (2020). \"A new extension of the GERG-2008 equation of state with ammonia.\" Fluid Phase Equilibria 511, 112496; corrigendum Fluid Phase Equilibria 521, 112749 (2020).",
+    "Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020). \"Thermodynamic Properties of Ammonia.\" Journal of Physical and Chemical Reference Data.",
+    "Kunz, O.; Wagner, W. (2012). \"The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004.\" Journal of Chemical & Engineering Data 57(11), 3032-3091.",
+    "NeqSim master, `thermo/util/gerg/GERG2008NH3.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+]
+[source]
+standard = "Neumann et al. (2020)"
+edition = "The 22-component GERG-2008 Helmholtz mixture: the base's 21 components plus ammonia, whose pure residual is the Gao et al. 20-term reference equation and whose pairs with argon and hydrogen carry the GBS departure functions."
+
+[source.neqsim]
+class = "GERG2008NH3"
+members = [
+    "GERG2008NH3.SetupGERG",
+    "GERG2008NH3.setupPureAmmoniaParameters",
+    "GERG2008NH3.applyIdealGasTransformation",
+    "GERG2008NH3.setupBinaryReducingParameters",
+    "GERG2008NH3.setupNH3DepartureFunctions",
+    "GERG2008NH3.recalculateAmmoniaParameters",
+    "GERG2008NH3.AlpharGERG",
+    "GERG2008NH3.evaluateGaoPureNH3",
+    "GERG2008NH3.evaluateNH3Departure",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "log_volume_newton"
+initialisation = "ideal_gas"
+convergence = "absolute"
+tolerance = 1e-7
+max_iterations = 50
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the GERG-2008 component names plus `ammonia`, mapped to the model's fixed 22-component order"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, one per component, summing to one"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `Z = P v/(R T)`"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim GERG2008NH3"
+
+[provenance.algorithm.convergence]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.scheme]
+source = "NeqSim GERG2008"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim GERG2008"
+
+[implementations]
+python = "azoth.eos.gerg2008_nh3_phase"
+rust = "azoth_eos::gerg2008_nh3_phase"

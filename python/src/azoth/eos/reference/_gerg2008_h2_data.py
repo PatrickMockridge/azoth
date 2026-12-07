@@ -29,6 +29,18 @@ def h2() -> Tables:
     global _H2
     if _H2 is None:
         tables = Tables(
+            NCOMP=BASE.NCOMP,
+            MM=list(BASE.MM),
+            DC=list(BASE.DC),
+            TC=list(BASE.TC),
+            KPOL=list(BASE.KPOL),
+            KEXP=list(BASE.KEXP),
+            COIK=_copy_int(BASE.COIK),
+            DOIK=_copy_int(BASE.DOIK),
+            TOIK=_copy_float(BASE.TOIK),
+            NOIK=_copy_float(BASE.NOIK),
+            N0I=_copy_float(BASE.N0I),
+            TH0I=_copy_float(BASE.TH0I),
             BVIJ=_copy_float(BASE.BVIJ),
             GVIJ=_copy_float(BASE.GVIJ),
             BTIJ=_copy_float(BASE.BTIJ),
@@ -43,6 +55,8 @@ def h2() -> Tables:
             CIJK=_copy_float(BASE.CIJK),
             EIJK=_copy_float(BASE.EIJK),
             GIJK=_copy_float(BASE.GIJK),
+            GAO=None,
+            NH3_DEP=None,
         )
 
         # The fourteen hydrogen pairs, after ``recalculateBinaryParameters``.

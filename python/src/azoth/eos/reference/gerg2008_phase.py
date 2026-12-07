@@ -47,12 +47,17 @@ def gerg2008_phase(T: Q, P: Q, components: list[str], z: list[float]) -> Gerg200
         raise InvalidInputError(
             "z", f"{len(components)} components but {len(z)} fractions; the two must match"
         )
+    tables = kernel.BASE
     try:
-        x = kernel.composition(components, z)
+        x = kernel.composition(components, z, tables.NCOMP)
     except KeyError as error:
-        raise InvalidInputError(
-            "components", f"unknown GERG-2008 component {error.args[0]!r}"
-        ) from error
+        name = error.args[0]
+        detail = (
+            f"{name!r} is not a component of this GERG-2008 set"
+            if kernel.is_component(name)
+            else f"unknown GERG-2008 component {name!r}"
+        )
+        raise InvalidInputError("components", detail) from error
     total = sum(x[1:])
     if abs(total - 1.0) > 1.0e-9:
         raise InvalidInputError(
@@ -60,8 +65,8 @@ def gerg2008_phase(T: Q, P: Q, components: list[str], z: list[float]) -> Gerg200
             f"the composition sums to {total}, not to one; renormalising here would hide "
             f"a caller's error",
         )
-    molar_density = kernel.solve_density(t_si, p_si / 1000.0, x, kernel.BASE)
-    props = kernel.properties(t_si, molar_density, x, kernel.BASE)
+    molar_density = kernel.solve_density(t_si, p_si / 1000.0, x, tables)
+    props = kernel.properties(t_si, molar_density, x, tables)
 
     return Gerg2008PhaseResult(
         z_factor=props["z"],
