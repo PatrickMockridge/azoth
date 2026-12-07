@@ -2379,6 +2379,32 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.mineral_h2s_buffer"
+name = "Mineral H2S buffer fugacity"
+kind = "calc"
+namespace = "eos"
+summary = "The H2S fugacity a mineral assemblage fixes in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the condensed-phase pressure correction."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Robie, R. A.; Hemingway, B. S. (1995)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.mineral_mercury_buffer"
+name = "Mineral mercury buffer fugacity"
+kind = "calc"
+namespace = "eos"
+summary = "The elemental-mercury fugacity a mineral assemblage allows in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the mercury vapour pressure."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Robie, R. A.; Hemingway, B. S. (1995)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.molar_enthalpy_entropy"
 name = "Molar enthalpy and entropy of a mixture"
 kind = "model"
@@ -3859,6 +3885,19 @@ source_standard = "Michelsen, M. L. (1982), \"The isothermal flash problem. Part
 group = "core"
 lead = "azoth-lead-core"
 skills = ["azoth-eos-flash"]
+
+[[id]]
+id = "eos.standard_state_species"
+name = "Standard-state species thermochemistry"
+kind = "calc"
+namespace = "eos"
+summary = "The standard heat capacity, enthalpy change, entropy, apparent Gibbs energy and pressure integral of one pure species in a heterogeneous reaction."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Chase, M. W. (1998)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
 
 [[id]]
 id = "eos.stream_scale_analyzer"

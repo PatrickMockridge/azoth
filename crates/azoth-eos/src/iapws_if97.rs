@@ -275,6 +275,32 @@ pub fn saturation_temperature(p: f64) -> f64 {
     (s - (s * s - 4.0 * (-0.238_555_575_678_49 + 650.175_348_447_98 * d)).sqrt()) / 2.0
 }
 
+/// The IF97 Region 1 Gibbs derivative, the same expression as NeqSim's
+/// `Iapws_if97.liquidGibbsDerivative`, J/kg with pressure derivatives per Pa.
+///
+/// The mineral thermochemistry reads the `(0, 0)` value as the pressure integral's
+/// water reference; the `(1, 0)` and `(2, 0)` orders are `SeawaterProperties`'.
+pub(crate) fn liquid_gibbs_derivative(
+    pressure_mpa: f64,
+    temperature: f64,
+    temperature_order: u32,
+    pressure_order: u32,
+) -> f64 {
+    let pi = pressure_mpa / 16.53;
+    let tau = 1386.0 / temperature;
+    let g = gamma1(pi, tau);
+    match (temperature_order, pressure_order) {
+        (0, 0) => R * temperature * g.gamma * 1000.0,
+        (1, 0) => R * (g.gamma - tau * g.gamma_tau) * 1000.0,
+        (2, 0) => R * tau * tau / temperature * g.gamma_tautau * 1000.0,
+        (0, 1) => R * temperature / 16530.0 * g.gamma_pi,
+        (1, 1) => R / 16530.0 * (g.gamma_pi - tau * g.gamma_pitau),
+        (0, 2) => R * temperature / (16.53 * 16.53 * 1.0e9) * g.gamma_pipi,
+        // claim-ok: every_case_in_the_spec
+        _ => unreachable!("the calc reads only derivative orders up to two"),
+    }
+}
+
 /// The specific thermodynamic properties of one steam state, in IF97's native units.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SteamProperties {

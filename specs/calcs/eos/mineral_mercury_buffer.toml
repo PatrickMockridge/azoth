@@ -1,0 +1,356 @@
+id = "eos.mineral_mercury_buffer"
+name = "Mineral mercury buffer fugacity"
+summary = "The elemental-mercury fugacity a mineral assemblage allows in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the mercury vapour pressure."
+equation = "dG = sum nu_i G_i(T);  ln K = -dG/(R T)\n\nsigma_log10K = sqrt(sum [(nu dHf)^2 + (nu T dS)^2])/(R T ln 10)\n\nC = -sum nu_j I_j(T,P)/(R T);  ln Q = ln K + C - sum_cond nu_j ln a_j\n\nln f_Hg = (ln Q - sum_other_gas nu_i ln f_i)/nu_Hg\n\np_sat_Hg = exp(ln K_liquid)"
+latex = '''\ln f_{\mathrm{Hg}} = \frac{\ln Q - \sum_{i \ne \mathrm{Hg}} \nu_i \ln f_i}{\nu_{\mathrm{Hg}}},\qquad p_{\mathrm{sat,Hg}} = K_{\mathrm{Hg(l)=Hg(g)}}'''
+assumptions = [
+    "**one catalogue reaction is one calculation**: the buffer key selects the reaction and its species and coefficients, and the target is elemental mercury.\n",
+    "**fugacities are the caller's state**: the other gases' fugacities are inputs in bar, and the target's follows from the equilibrium quotient.\n",
+    "**activities default to 1**: a condensed species' activity is an input, and values above one are accepted.\n",
+    "**the sulfide limit is an upper limit**: the calculation gives the fugacity at which the assemblage is in equilibrium, not the mercury the source rock supplies.\n",
+]
+notes = [
+    "**the seven keys are `MineralMercuryBuffers.all()`**, including both polymorphs of HgS; an activity supplied for the polymorph the reaction does not carry is refused.\n",
+    "**a gas input the selected reaction does not carry is ignored**, as the class's map lookup ignores it; a required gas's absent or non-positive fugacity is refused.\n",
+    "**`mercury_vapour_pressure` is the liquid-mercury reaction's `exp(ln K)`**, without the condensed pressure correction; the `fugacity` output of that key carries the Poynting correction, so the two differ above 1 bar.\n",
+    "**`uncertainty_complete` is true only for the liquid-mercury reaction**, whose species all quantify their formation-enthalpy and entropy uncertainties.\n",
+    "**a temperature above a species' data range is not refused**: the heat capacity is held and `within_data_range` reports it.\n",
+    "**the two reservoir estimators are not this calculation**: they clone a fluid and solve the gas by `TPflash`, and are carried on a blocked package row.\n",
+]
+references = [
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+    "Mills, K. C. (1974). \"Thermodynamic Data for Inorganic Sulphides, Selenides and Tellurides.\" Butterworths. The cinnabar heat capacity.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/MineralMercuryBuffers.java` and `SolidGasReactionEquilibrium.java` are the port sources.",
+]
+[source]
+standard = "Robie, R. A.; Hemingway, B. S. (1995)"
+edition = "The cinnabar, metacinnabar and siderite rows; the NIST-JANAF and CODATA rows the reactions also read."
+
+[source.neqsim]
+class = "MineralMercuryBuffers"
+members = [
+    "MineralMercuryBuffers.all",
+    "MineralMercuryBuffers.liquidMercury",
+    "MineralMercuryBuffers.cinnabarHydrogen",
+    "MineralMercuryBuffers.metacinnabarHydrogen",
+    "MineralMercuryBuffers.cinnabarMethane",
+    "MineralMercuryBuffers.metacinnabarMethane",
+    "MineralMercuryBuffers.cinnabarPyriteSiderite",
+    "MineralMercuryBuffers.metacinnabarPyriteSiderite",
+    "MineralMercuryBuffers.enthalpyPerMoleMercury",
+    "MineralMercuryBuffers.mercuryVapourPressure",
+    "SolidGasReactionEquilibrium.getLnK",
+    "SolidGasReactionEquilibrium.getLog10K",
+    "SolidGasReactionEquilibrium.getLog10KUncertainty",
+    "SolidGasReactionEquilibrium.getStandardGibbsEnergyOfReaction",
+    "SolidGasReactionEquilibrium.getStandardEnthalpyOfReaction",
+    "SolidGasReactionEquilibrium.getStandardEntropyOfReaction",
+    "SolidGasReactionEquilibrium.getCondensedPressureCorrection",
+    "SolidGasReactionEquilibrium.getLnEquilibriumGasFugacityQuotient",
+    "SolidGasReactionEquilibrium.getLnEquilibriumGasFugacity",
+    "SolidGasReactionEquilibrium.getGasMoleChange",
+    "SolidGasReactionEquilibrium.isWithinDataRange",
+    "SolidGasReactionEquilibrium.getSpeciesWithoutUncertainty",
+    "SolidGasReactionEquilibrium.setActivity",
+    "StandardStateSpecies.getApparentGibbsEnergy",
+    "StandardStateSpecies.getEnthalpyChange",
+    "StandardStateSpecies.getEntropy",
+    "StandardStateSpecies.getPressureIntegral",
+    "StandardStateSpecies.getFormationEnthalpy298",
+    "StandardStateSpecies.getFormationEnthalpyUncertainty",
+    "StandardStateSpecies.getEntropyUncertainty",
+    "StandardStateSpecies.isWithinDataRange",
+    "StandardStateSpecies.usesMetastableLiquidReference",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.buffer]
+type = "enum"
+values = ["liquid-mercury", "cinnabar-hydrogen", "cinnabar-methane", "cinnabar-pyrite-siderite", "metacinnabar-hydrogen", "metacinnabar-methane", "metacinnabar-pyrite-siderite"]
+description = "the catalogue key; an unknown key is refused.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.P]
+unit = "bar"
+description = "absolute pressure used for the condensed-phase correction.\n"
+[inputs.fugacity_methane]
+unit = "bar"
+optional = true
+description = "the methane fugacity; required by the reactions that carry methane.\n"
+[inputs.fugacity_co2]
+unit = "bar"
+optional = true
+description = "the carbon-dioxide fugacity; required by the reactions that carry CO2.\n"
+[inputs.fugacity_h2s]
+unit = "bar"
+optional = true
+description = "the hydrogen-sulfide fugacity; required by the reactions that carry H2S.\n"
+[inputs.fugacity_hydrogen]
+unit = "bar"
+optional = true
+description = "the hydrogen fugacity; required by the hydrogen-reduction reactions.\n"
+[inputs.activity_water]
+unit = "dimensionless"
+optional = true
+description = "the water activity; absent is 1.\n"
+[inputs.activity_siderite]
+unit = "dimensionless"
+optional = true
+description = "the siderite (Fe-carbonate) activity; absent is 1.\n"
+[inputs.activity_pyrite]
+unit = "dimensionless"
+optional = true
+description = "the pyrite activity; absent is 1.\n"
+[inputs.activity_cinnabar]
+unit = "dimensionless"
+optional = true
+description = "the cinnabar activity; absent is 1.\n"
+[inputs.activity_metacinnabar]
+unit = "dimensionless"
+optional = true
+description = "the metacinnabar activity; absent is 1.\n"
+[inputs.activity_liquid_mercury]
+unit = "dimensionless"
+optional = true
+description = "the liquid-mercury activity; absent is 1.\n"
+[outputs]
+[outputs.ln_k]
+unit = "dimensionless"
+description = "ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.\n"
+[outputs.log10_k]
+unit = "dimensionless"
+description = "log10 K.\n"
+[outputs.log10_k_uncertainty]
+unit = "dimensionless"
+description = "The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.\n"
+[outputs.standard_gibbs_energy]
+unit = "J/mol"
+description = "The standard Gibbs energy of reaction at 1 bar.\n"
+[outputs.standard_enthalpy]
+unit = "J/mol"
+description = "The standard enthalpy of reaction at 1 bar.\n"
+[outputs.standard_entropy]
+unit = "J/(mol*K)"
+description = "The standard entropy of reaction at 1 bar.\n"
+[outputs.condensed_pressure_correction]
+unit = "dimensionless"
+description = "-sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.\n"
+[outputs.ln_fugacity_quotient]
+unit = "dimensionless"
+description = "ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.\n"
+[outputs.ln_fugacity]
+unit = "dimensionless"
+description = "ln of the target mercury fugacity divided by 1 bar.\n"
+[outputs.fugacity]
+unit = "bar"
+description = "The mercury fugacity the buffer allows.\n"
+[outputs.enthalpy_per_mole_mercury]
+unit = "J/mol"
+description = "The standard enthalpy of reaction per mole of mercury.\n"
+[outputs.mercury_vapour_pressure]
+unit = "bar"
+description = "exp(ln K) of the liquid-mercury reaction, the vapour pressure without the condensed pressure correction.\n"
+[outputs.gas_mole_change]
+unit = "dimensionless"
+description = "The sum of the gas stoichiometric coefficients.\n"
+[outputs.within_data_range]
+type = "boolean"
+description = "Whether every species is inside its heat-capacity data range.\n"
+[outputs.metastable_liquid_reference]
+type = "boolean"
+description = "Whether the reaction's water uses the metastable 1-bar liquid reference.\n"
+[outputs.uncertainty_complete]
+type = "boolean"
+description = "Whether every species quantifies its formation-enthalpy and entropy uncertainties.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; ln K divides by it\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; at P = 0 the constant-volume integral is a negative offset from 1 bar\n"
+[[valid_range]]
+quantity = "activity_water"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_siderite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_pyrite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_cinnabar"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_metacinnabar"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_liquid_mercury"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[worked_example]
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.state.liquid-mercury.T298.1500000.P1.000000000 and hg.vapour_pressure.T298.1500000"
+derivation = "liquid mercury at 298.15 K and 1 bar, the reaction Hg(l) = Hg(g):\n\n  dG = G_Hg(g) - G_Hg(l) = 31841.98135 J/mol\n  ln K = -31841.98135/(8.3144621 * 298.15) = -12.844911369635197\n  C = -sum nu I/(R T) = 0 at 1 bar\n  ln f_Hg = ln K = -12.844911369635197\n  f_Hg = 2.639525558527733e-6 bar, which is `mercuryVapourPressure(298.15)`\n  dH/nu(Hg) = 61380.0 J/mol\n\nThe capture's rows are `lnf=-12.844911369635197 f=2.639525558527733e-06` and `vapour_pressure=2.639525558527733e-06`."
+tolerance = 1e-12
+[worked_example.inputs]
+buffer = "liquid-mercury"
+T = 298.15
+P = 1.0
+[worked_example.expected]
+ln_k = -12.844911369635197
+log10_k = -5.5784741283689065
+log10_k_uncertainty = 0.009405545696450008
+standard_gibbs_energy = 31841.98135
+standard_enthalpy = 61380.0
+standard_entropy = 99.071
+condensed_pressure_correction = 0.0
+ln_fugacity_quotient = -12.844911369635197
+ln_fugacity = -12.844911369635197
+fugacity = 2.639525558527733e-06
+enthalpy_per_mole_mercury = 61380.0
+mercury_vapour_pressure = 2.639525558527733e-06
+gas_mole_change = 1.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MineralMercuryBuffers and SolidGasReactionEquilibrium"
+
+[implementations]
+python = "azoth.eos.mineral_mercury_buffer"
+rust = "azoth_eos::mineral_mercury_buffer"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_cinnabar_methane_buffer"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.buffer.cinnabar-methane.base: methane 10, CO2 1, H2S 0.1 bar and water activity 0.95.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "cinnabar-methane"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+fugacity_h2s = 0.1
+activity_water = 0.95
+[tests.expected]
+ln_fugacity = -12.326120033100455
+fugacity = 4.4343920435421946e-06
+enthalpy_per_mole_mercury = 155265.5344500865
+gas_mole_change = 8.0
+[[tests]]
+id = "the_metacinnabar_methane_buffer"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.buffer.metacinnabar-methane.base: the metastable polymorph answers a higher fugacity at the same state.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "metacinnabar-methane"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+fugacity_h2s = 0.1
+activity_water = 0.95
+[tests.expected]
+ln_fugacity = -11.683467214946411
+fugacity = 8.432078849846067e-06
+enthalpy_per_mole_mercury = 147665.5344500865
+[[tests]]
+id = "the_cinnabar_hydrogen_buffer"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.buffer.cinnabar-hydrogen.base: no water and no CO2 in the reaction.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "cinnabar-hydrogen"
+T = 400.0
+P = 100.0
+fugacity_h2s = 0.1
+fugacity_hydrogen = 1.0
+[tests.expected]
+ln_fugacity = -6.184676744227113
+fugacity = 0.002060767600000842
+enthalpy_per_mole_mercury = 92872.1036780878
+gas_mole_change = 1.0
+[[tests]]
+id = "the_pyrite_siderite_assemblage_needs_no_h2s"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.conditional.cinnabar-pyrite-siderite.methane_co2: methane and CO2 only, because the H2S is fixed by the pyrite-siderite buffer.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "cinnabar-pyrite-siderite"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+activity_water = 0.95
+activity_siderite = 0.38
+[tests.expected]
+ln_fugacity = -6.1885171426737084
+fugacity = 0.002052868608656342
+enthalpy_per_mole_mercury = 99748.12072298263
+gas_mole_change = 12.0
+[[tests]]
+id = "the_liquid_mercury_activity"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.activity.liquid-mercury.activity_0.90: an amalgam activity below one lowers the fugacity.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "liquid-mercury"
+T = 400.0
+P = 100.0
+activity_liquid_mercury = 0.90
+[tests.expected]
+ln_fugacity = -6.634213211630695
+fugacity = 0.0013146126603216565
+[[tests]]
+id = "the_poynting_correction_at_100_bar"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, hg.buffer.liquid-mercury.base and hg.vapour_pressure.T400.0000000: the liquid-mercury fugacity carries the correction, the vapour pressure does not.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "liquid-mercury"
+T = 400.0
+P = 100.0
+[tests.expected]
+ln_fugacity = -6.528852695972869
+fugacity = 0.0014606807336907288
+mercury_vapour_pressure = 0.0013976430494744942
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

@@ -1,0 +1,372 @@
+id = "eos.mineral_h2s_buffer"
+name = "Mineral H2S buffer fugacity"
+summary = "The H2S fugacity a mineral assemblage fixes in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the condensed-phase pressure correction."
+equation = "dG = sum nu_i G_i(T);  ln K = -dG/(R T);  log10 K = ln K/ln 10\n\nsigma_log10K = sqrt(sum [(nu dHf)^2 + (nu T dS)^2])/(R T ln 10)\n\nC = -sum nu_j I_j(T,P)/(R T);  ln Q = ln K + C - sum_cond nu_j ln a_j\n\nln f_target = (ln Q - sum_other_gas nu_i ln f_i)/nu_target"
+latex = '''\ln K = -\frac{\Delta G(T)}{RT},\qquad \ln Q = \ln K - \frac{\sum_j \nu_j I_j(T,P)}{RT} - \sum_{\mathrm{cond}} \nu_j \ln a_j,\qquad \ln f_{\mathrm{H_2S}} = \frac{\ln Q - \sum_{i \ne \mathrm{H_2S}} \nu_i \ln f_i}{\nu_{\mathrm{H_2S}}}'''
+assumptions = [
+    "**one catalogue reaction is one calculation**: the buffer key selects the reaction and its species and coefficients, and the target is the H2S the buffer fixes.\n",
+    "**fugacities are the caller's state**: the other gases' fugacities are inputs in bar, and the target's follows from the equilibrium quotient.\n",
+    "**activities default to 1**: a condensed species' activity is an input, and values above one are accepted.\n",
+    "**the standard state is 1 bar and the ideal-gas quotient is f/p0**, so the fugacity inputs and the output are bar.\n",
+]
+notes = [
+    "**the six keys are `MineralH2SBuffers.all()`**; `sideriteMagnetite()` is outside the catalogue (no H2S in it) and is not a key.\n",
+    "**a gas input the selected reaction does not carry is ignored**, as the class's map lookup ignores it; a required gas's absent or non-positive fugacity is refused.\n",
+    "**an activity for a species outside the selected reaction is refused**, as `setActivity` throws; a gas activity is refused too.\n",
+    "**the pressure correction is the condensed molar-volume integral**: constant volume for the solids, IF97 Region 1 for water, zero for gases.\n",
+    "**a temperature above a species' data range is not refused**: the heat capacity is held and `within_data_range` reports it.\n",
+    "**the two reservoir estimators are not this calculation**: they clone a fluid and solve the gas by `TPflash`, and are carried on a blocked package row.\n",
+]
+references = [
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+    "Benson, H.; Helgeson, H. C. (1968). \"Chemical and thermodynamic properties of the system H2O-CO2.\" Journal of Chemical Physics 49, 3861. The apparent-Gibbs convention.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/MineralH2SBuffers.java` and `SolidGasReactionEquilibrium.java` are the port sources.",
+]
+[source]
+standard = "Robie, R. A.; Hemingway, B. S. (1995)"
+edition = "The mineral rows; the NIST-JANAF and CODATA rows the reactions also read."
+
+[source.neqsim]
+class = "MineralH2SBuffers"
+members = [
+    "MineralH2SBuffers.all",
+    "MineralH2SBuffers.pyritePyrrhotite",
+    "MineralH2SBuffers.pyriteSiderite",
+    "MineralH2SBuffers.pyriteMagnetite",
+    "MineralH2SBuffers.pyrrhotiteMagnetite",
+    "MineralH2SBuffers.pyrrhotiteSiderite",
+    "MineralH2SBuffers.anhydriteSulfateReduction",
+    "MineralH2SBuffers.enthalpyPerMoleH2S",
+    "SolidGasReactionEquilibrium.getLnK",
+    "SolidGasReactionEquilibrium.getLog10K",
+    "SolidGasReactionEquilibrium.getLog10KUncertainty",
+    "SolidGasReactionEquilibrium.getStandardGibbsEnergyOfReaction",
+    "SolidGasReactionEquilibrium.getStandardEnthalpyOfReaction",
+    "SolidGasReactionEquilibrium.getStandardEntropyOfReaction",
+    "SolidGasReactionEquilibrium.getCondensedPressureCorrection",
+    "SolidGasReactionEquilibrium.getLnEquilibriumGasFugacityQuotient",
+    "SolidGasReactionEquilibrium.getLnEquilibriumGasFugacity",
+    "SolidGasReactionEquilibrium.getGasMoleChange",
+    "SolidGasReactionEquilibrium.isWithinDataRange",
+    "SolidGasReactionEquilibrium.getSpeciesWithoutUncertainty",
+    "SolidGasReactionEquilibrium.setActivity",
+    "StandardStateSpecies.getApparentGibbsEnergy",
+    "StandardStateSpecies.getEnthalpyChange",
+    "StandardStateSpecies.getEntropy",
+    "StandardStateSpecies.getPressureIntegral",
+    "StandardStateSpecies.getFormationEnthalpy298",
+    "StandardStateSpecies.getFormationEnthalpyUncertainty",
+    "StandardStateSpecies.getEntropyUncertainty",
+    "StandardStateSpecies.isWithinDataRange",
+    "StandardStateSpecies.usesMetastableLiquidReference",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.buffer]
+type = "enum"
+values = ["pyrite-pyrrhotite", "pyrite-siderite", "pyrite-magnetite", "pyrrhotite-magnetite", "pyrrhotite-siderite", "anhydrite-TSR"]
+description = "the catalogue key; an unknown key is refused.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature.\n"
+[inputs.P]
+unit = "bar"
+description = "absolute pressure used for the condensed-phase correction.\n"
+[inputs.fugacity_methane]
+unit = "bar"
+optional = true
+description = "the methane fugacity; required by the reactions that carry methane.\n"
+[inputs.fugacity_co2]
+unit = "bar"
+optional = true
+description = "the carbon-dioxide fugacity; required by the reactions that carry CO2.\n"
+[inputs.activity_water]
+unit = "dimensionless"
+optional = true
+description = "the water activity; absent is 1.\n"
+[inputs.activity_siderite]
+unit = "dimensionless"
+optional = true
+description = "the siderite (Fe-carbonate) activity; absent is 1.\n"
+[inputs.activity_pyrite]
+unit = "dimensionless"
+optional = true
+description = "the pyrite activity; absent is 1.\n"
+[inputs.activity_troilite]
+unit = "dimensionless"
+optional = true
+description = "the troilite activity; absent is 1.\n"
+[inputs.activity_magnetite]
+unit = "dimensionless"
+optional = true
+description = "the magnetite activity; absent is 1.\n"
+[inputs.activity_calcite]
+unit = "dimensionless"
+optional = true
+description = "the calcite activity; absent is 1.\n"
+[inputs.activity_anhydrite]
+unit = "dimensionless"
+optional = true
+description = "the anhydrite activity; absent is 1.\n"
+[outputs]
+[outputs.ln_k]
+unit = "dimensionless"
+description = "ln K(T) at 1 bar, the standard equilibrium constant of the selected reaction.\n"
+[outputs.log10_k]
+unit = "dimensionless"
+description = "log10 K.\n"
+[outputs.log10_k_uncertainty]
+unit = "dimensionless"
+description = "The standard uncertainty of log10 K from the quantified formation-enthalpy and entropy uncertainties; a lower bound when `uncertainty_complete` is false.\n"
+[outputs.standard_gibbs_energy]
+unit = "J/mol"
+description = "The standard Gibbs energy of reaction at 1 bar.\n"
+[outputs.standard_enthalpy]
+unit = "J/mol"
+description = "The standard enthalpy of reaction at 1 bar.\n"
+[outputs.standard_entropy]
+unit = "J/(mol*K)"
+description = "The standard entropy of reaction at 1 bar.\n"
+[outputs.condensed_pressure_correction]
+unit = "dimensionless"
+description = "-sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K.\n"
+[outputs.ln_fugacity_quotient]
+unit = "dimensionless"
+description = "ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.\n"
+[outputs.ln_fugacity]
+unit = "dimensionless"
+description = "ln of the target H2S fugacity divided by 1 bar.\n"
+[outputs.fugacity]
+unit = "bar"
+description = "The H2S fugacity the buffer fixes.\n"
+[outputs.enthalpy_per_mole_h2s]
+unit = "J/mol"
+description = "The standard enthalpy of reaction per mole of H2S.\n"
+[outputs.gas_mole_change]
+unit = "dimensionless"
+description = "The sum of the gas stoichiometric coefficients.\n"
+[outputs.within_data_range]
+type = "boolean"
+description = "Whether every species is inside its heat-capacity data range.\n"
+[outputs.metastable_liquid_reference]
+type = "boolean"
+description = "Whether the reaction's water uses the metastable 1-bar liquid reference.\n"
+[outputs.uncertainty_complete]
+type = "boolean"
+description = "Whether every species quantifies its formation-enthalpy and entropy uncertainties.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; ln K divides by it\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; at P = 0 the constant-volume integral is a negative offset from 1 bar\n"
+[[valid_range]]
+quantity = "activity_water"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_siderite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_pyrite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_troilite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_magnetite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_calcite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[[valid_range]]
+quantity = "activity_anhydrite"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an activity is positive; the class refuses zero and negative values\n"
+[worked_example]
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.buffer.pyrite-siderite.base and h2s.state.pyrite-siderite.T400.0000000.P100.0000000"
+derivation = "pyrite-siderite at 400 K and 100 bar, methane 10 bar, CO2 1 bar, water activity 0.95, siderite activity 0.38:\n\n  dG = -sum nu G_i = 244991.3405537809 J/mol\n  ln K = -244991.3405537809/(8.3144621 * 400) = -73.66421832441237\n  C = -sum nu I/(R T) = 0.27755302533052406\n  ln Q = ln K + C - [-6 ln 0.95 + 4 ln 0.38] = -69.82408896036033\n  ln f_H2S = (ln Q - (-1) ln 10 - (-3) ln 1)/8 = -8.440187983420786\n  f_H2S = 2.1600954025229364e-4 bar\n  dH/nu(H2S) = 444139.3098168307/8 = 55517.413727103834 J/mol\n\nThe capture's rows are `lnf=-8.440187983420786 f=2.1600954025229364e-4 enthalpy_per_mol=55517.413727103834`."
+tolerance = 1e-12
+[worked_example.inputs]
+buffer = "pyrite-siderite"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+activity_water = 0.95
+activity_siderite = 0.38
+[worked_example.expected]
+ln_k = -73.66421832441237
+log10_k = -31.991963532008697
+log10_k_uncertainty = 3.0073142930271217
+standard_gibbs_energy = 244991.3405537809
+standard_enthalpy = 444139.3098168307
+standard_entropy = 497.8699231576261
+condensed_pressure_correction = 0.27755302533052406
+ln_fugacity = -8.440187983420786
+fugacity = 2.1600954025229364e-4
+enthalpy_per_mole_h2s = 55517.413727103834
+gas_mole_change = 4.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MineralH2SBuffers and SolidGasReactionEquilibrium"
+
+[implementations]
+python = "azoth.eos.mineral_h2s_buffer"
+rust = "azoth_eos::mineral_h2s_buffer"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_pyrite_pyrrhotite_buffer"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.buffer.pyrite-pyrrhotite.base: the first catalogue key at the base state, with water activity 0.95.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "pyrite-pyrrhotite"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+activity_water = 0.95
+[tests.expected]
+ln_fugacity = -11.03765700729535
+fugacity = 1.608445939188006e-05
+enthalpy_per_mole_h2s = 112148.36911152591
+gas_mole_change = 4.0
+[[tests]]
+id = "the_pyrrhotite_siderite_buffer"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.buffer.pyrrhotite-siderite.base: the five-species reaction, whose enthalpy per mole H2S is small.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "pyrrhotite-siderite"
+T = 400.0
+P = 100.0
+fugacity_co2 = 1.0
+activity_water = 0.95
+activity_siderite = 0.38
+[tests.expected]
+ln_fugacity = -5.842718959546211
+fugacity = 0.002900944342808521
+enthalpy_per_mole_h2s = -1113.541657318201
+gas_mole_change = 0.0
+[[tests]]
+id = "the_anhydrite_thermochemical_sulfate_reduction"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.buffer.anhydrite-TSR.base: methane and H2S only; water is a product.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "anhydrite-TSR"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+activity_water = 0.95
+[tests.expected]
+ln_fugacity = 12.796220771918804
+fugacity = 360851.1306957957
+enthalpy_per_mole_h2s = 1060.6520806241897
+gas_mole_change = 0.0
+[[tests]]
+id = "the_temperature_slope"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.state.pyrite-siderite.T500.0000000.P100.0000000: 100 K above the worked example, at unit activities.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "pyrite-siderite"
+T = 500.0
+P = 100.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+[tests.expected]
+ln_k = -47.63102419392435
+log10_k = -20.685890974821625
+log10_k_uncertainty = 2.406014731815933
+standard_gibbs_energy = 198013.17272228352
+standard_enthalpy = 419495.7308153211
+standard_entropy = 442.9651161860736
+condensed_pressure_correction = 0.25700068909461316
+ln_fugacity_quotient = -47.37402350482974
+[[tests]]
+id = "the_pressure_correction_at_500_bar"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.state.pyrite-siderite.T400.0000000.P500.0000000: the condensed integral from 1 to 500 bar.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "pyrite-siderite"
+T = 400.0
+P = 500.0
+fugacity_methane = 10.0
+fugacity_co2 = 1.0
+[tests.expected]
+condensed_pressure_correction = 1.3815416595954784
+ln_fugacity_quotient = -72.28267666481689
+[[tests]]
+id = "the_conditional_gas_set"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.conditional.anhydrite-TSR.methane: the reaction needs no CO2, so none is supplied.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "anhydrite-TSR"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+activity_water = 0.95
+[tests.expected]
+ln_fugacity = 12.796220771918804
+[[tests]]
+id = "the_water_activity_on_a_product"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, h2s.activity.anhydrite-TSR.water_0.90: water is a product, so lowering its activity raises the H2S fugacity.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "anhydrite-TSR"
+T = 400.0
+P = 100.0
+fugacity_methane = 10.0
+activity_water = 0.90
+[tests.expected]
+ln_fugacity = 12.850287993189081
+fugacity = 380898.4157344514
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

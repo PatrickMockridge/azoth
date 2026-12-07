@@ -330,6 +330,29 @@ def _saturation_temperature(p: float) -> float:
     return (s - math.sqrt(s * s - 4.0 * (-0.23855557567849 + 650.17534844798 * d))) / 2.0
 
 
+def liquid_gibbs_derivative(
+    pressure_mpa: float, temperature: float, temperature_order: int, pressure_order: int
+) -> float:
+    """The IF97 Region 1 Gibbs derivative, J/kg per K and per Pa."""
+    pi = pressure_mpa / 16.53
+    tau = 1386.0 / temperature
+    g = _gamma1(pi, tau)
+    if (temperature_order, pressure_order) == (0, 0):
+        return R * temperature * g["g"] * 1000.0
+    if (temperature_order, pressure_order) == (1, 0):
+        return R * (g["g"] - tau * g["gt"]) * 1000.0
+    if (temperature_order, pressure_order) == (2, 0):
+        return R * tau * tau / temperature * g["gtt"] * 1000.0
+    if (temperature_order, pressure_order) == (0, 1):
+        return R * temperature / 16530.0 * g["gp"]
+    if (temperature_order, pressure_order) == (1, 1):
+        return R / 16530.0 * (g["gp"] - tau * g["gpt"])
+    if (temperature_order, pressure_order) == (0, 2):
+        return R * temperature / (16.53 * 16.53 * 1.0e9) * g["gpp"]
+    # claim-ok: test_python_and_rust_agree
+    raise AssertionError("the calc reads only derivative orders up to two")
+
+
 def _properties(p_mpa: float, t: float) -> dict[str, float]:
     if t <= _saturation_temperature(p_mpa):
         pi = p_mpa / 16.53

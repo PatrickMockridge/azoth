@@ -268,6 +268,12 @@ def test_the_excluded_set_is_exactly_the_unbatchable_calcs() -> None:
         "eos.freundlich_adsorption",
         "eos.sips_adsorption",
         "eos.bet_adsorption",
+        # The mineral calcs take `species` or `buffer` as exact keys into the species table
+        # and the two catalogues; the arithmetic changes with the key rather than scaling,
+        # so a batch would compute one row N times.
+        "eos.standard_state_species",
+        "eos.mineral_h2s_buffer",
+        "eos.mineral_mercury_buffer",
         # The rating carries three categorical inputs - `triangular_pitch`, the shell-side
         # method and the sealing flag - and each selects a branch rather than scaling one,
         # so there is no float-array column to vary any of them down.

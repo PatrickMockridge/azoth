@@ -13,6 +13,8 @@ use azoth_core::units::{
 };
 use azoth_core::{CalcResult, Warning};
 
+use crate::mineral_thermo::{SpeciesPhase, SpeciesPressureModel};
+
 /// Result of `eos.pr_kappa`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PrKappaResult {
@@ -9884,6 +9886,201 @@ impl CalcResult for BetAdsorptionResult {
         "c_bet",
         "relative_pressure",
         "parameters_found",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.standard_state_species`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StandardStateSpeciesResult {
+    /// The standard heat capacity. J/(mol*K).
+    pub heat_capacity: MolarHeatCapacity,
+    /// `H(T) - H(298.15)`. J/mol.
+    pub enthalpy_change: MolarEnergy,
+    /// The standard entropy. J/(mol*K).
+    pub entropy: MolarHeatCapacity,
+    /// The Benson-Helgeson apparent standard Gibbs energy. J/mol.
+    pub apparent_gibbs_energy: MolarEnergy,
+    /// The integral of the molar volume from 1 bar. J/mol.
+    pub pressure_integral: MolarEnergy,
+    /// The standard enthalpy of formation at 298.15 K. J/mol.
+    pub formation_enthalpy_298: MolarEnergy,
+    /// The standard entropy at 298.15 K. J/(mol*K).
+    pub entropy_298: MolarHeatCapacity,
+    /// The enthalpy-of-formation uncertainty. J/mol; absent if unquantified.
+    pub formation_enthalpy_uncertainty: Option<MolarEnergy>,
+    /// The entropy uncertainty. J/(mol*K); absent if unquantified.
+    pub entropy_uncertainty: Option<MolarHeatCapacity>,
+    /// The lowest temperature covered by the heat-capacity data. K.
+    pub minimum_temperature: ThermodynamicTemperature,
+    /// The highest temperature covered by the heat-capacity data. K.
+    pub maximum_temperature: ThermodynamicTemperature,
+    /// Whether the temperature is inside the tabulated range.
+    pub within_data_range: bool,
+    /// Whether the 1-bar liquid-water reference is metastable.
+    pub metastable_liquid_reference: bool,
+    /// The species' reference phase.
+    pub reference_phase: SpeciesPhase,
+    /// The model the pressure integral uses.
+    pub pressure_model: SpeciesPressureModel,
+    /// The row's literature citation.
+    pub source: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for StandardStateSpeciesResult {
+    const CALC_ID: &'static str = "eos.standard_state_species";
+    const FIELDS: &'static [&'static str] = &[
+        "heat_capacity",
+        "enthalpy_change",
+        "entropy",
+        "apparent_gibbs_energy",
+        "pressure_integral",
+        "formation_enthalpy_298",
+        "entropy_298",
+        "formation_enthalpy_uncertainty",
+        "entropy_uncertainty",
+        "minimum_temperature",
+        "maximum_temperature",
+        "within_data_range",
+        "metastable_liquid_reference",
+        "reference_phase",
+        "pressure_model",
+        "source",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.mineral_h2s_buffer`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MineralH2sBufferResult {
+    /// `ln K` at 1 bar.
+    pub ln_k: f64,
+    /// `log10 K`.
+    pub log10_k: f64,
+    /// The standard uncertainty of `log10 K`.
+    pub log10_k_uncertainty: f64,
+    /// The standard Gibbs energy of reaction. J/mol.
+    pub standard_gibbs_energy: MolarEnergy,
+    /// The standard enthalpy of reaction. J/mol.
+    pub standard_enthalpy: MolarEnergy,
+    /// The standard entropy of reaction. J/(mol*K).
+    pub standard_entropy: MolarHeatCapacity,
+    /// The condensed-phase pressure correction to `ln K`.
+    pub condensed_pressure_correction: f64,
+    /// `ln` of the equilibrium gas fugacity quotient.
+    pub ln_fugacity_quotient: f64,
+    /// `ln` of the target H2S fugacity divided by 1 bar.
+    pub ln_fugacity: f64,
+    /// The H2S fugacity the buffer fixes. bar.
+    pub fugacity: Pressure,
+    /// The standard enthalpy of reaction per mole of H2S. J/mol.
+    pub enthalpy_per_mole_h2s: MolarEnergy,
+    /// The sum of the gas stoichiometric coefficients.
+    pub gas_mole_change: f64,
+    /// Whether every species is inside its heat-capacity data range.
+    pub within_data_range: bool,
+    /// Whether the reaction's water uses the metastable reference.
+    pub metastable_liquid_reference: bool,
+    /// Whether every species quantifies its uncertainties.
+    pub uncertainty_complete: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for MineralH2sBufferResult {
+    const CALC_ID: &'static str = "eos.mineral_h2s_buffer";
+    const FIELDS: &'static [&'static str] = &[
+        "ln_k",
+        "log10_k",
+        "log10_k_uncertainty",
+        "standard_gibbs_energy",
+        "standard_enthalpy",
+        "standard_entropy",
+        "condensed_pressure_correction",
+        "ln_fugacity_quotient",
+        "ln_fugacity",
+        "fugacity",
+        "enthalpy_per_mole_h2s",
+        "gas_mole_change",
+        "within_data_range",
+        "metastable_liquid_reference",
+        "uncertainty_complete",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.mineral_mercury_buffer`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MineralMercuryBufferResult {
+    /// `ln K` at 1 bar.
+    pub ln_k: f64,
+    /// `log10 K`.
+    pub log10_k: f64,
+    /// The standard uncertainty of `log10 K`.
+    pub log10_k_uncertainty: f64,
+    /// The standard Gibbs energy of reaction. J/mol.
+    pub standard_gibbs_energy: MolarEnergy,
+    /// The standard enthalpy of reaction. J/mol.
+    pub standard_enthalpy: MolarEnergy,
+    /// The standard entropy of reaction. J/(mol*K).
+    pub standard_entropy: MolarHeatCapacity,
+    /// The condensed-phase pressure correction to `ln K`.
+    pub condensed_pressure_correction: f64,
+    /// `ln` of the equilibrium gas fugacity quotient.
+    pub ln_fugacity_quotient: f64,
+    /// `ln` of the target mercury fugacity divided by 1 bar.
+    pub ln_fugacity: f64,
+    /// The mercury fugacity the buffer allows. bar.
+    pub fugacity: Pressure,
+    /// The standard enthalpy of reaction per mole of mercury. J/mol.
+    pub enthalpy_per_mole_mercury: MolarEnergy,
+    /// The mercury vapour pressure without the pressure correction. bar.
+    pub mercury_vapour_pressure: Pressure,
+    /// The sum of the gas stoichiometric coefficients.
+    pub gas_mole_change: f64,
+    /// Whether every species is inside its heat-capacity data range.
+    pub within_data_range: bool,
+    /// Whether the reaction's water uses the metastable reference.
+    pub metastable_liquid_reference: bool,
+    /// Whether every species quantifies its uncertainties.
+    pub uncertainty_complete: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for MineralMercuryBufferResult {
+    const CALC_ID: &'static str = "eos.mineral_mercury_buffer";
+    const FIELDS: &'static [&'static str] = &[
+        "ln_k",
+        "log10_k",
+        "log10_k_uncertainty",
+        "standard_gibbs_energy",
+        "standard_enthalpy",
+        "standard_entropy",
+        "condensed_pressure_correction",
+        "ln_fugacity_quotient",
+        "ln_fugacity",
+        "fugacity",
+        "enthalpy_per_mole_mercury",
+        "mercury_vapour_pressure",
+        "gas_mole_change",
+        "within_data_range",
+        "metastable_liquid_reference",
+        "uncertainty_complete",
         "warnings",
     ];
 

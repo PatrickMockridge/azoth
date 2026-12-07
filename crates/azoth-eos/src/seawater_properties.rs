@@ -128,30 +128,6 @@ fn saline_gibbs_derivative(
     sum
 }
 
-/// The IF97 Region 1 Gibbs derivative, the same expression as NeqSim's
-/// `Iapws_if97.liquidGibbsDerivative`, J/kg with pressure derivatives per Pa.
-fn if97_liquid_gibbs_derivative(
-    pressure_mpa: f64,
-    temperature: f64,
-    temperature_order: u32,
-    pressure_order: u32,
-) -> f64 {
-    let pi = pressure_mpa / 16.53;
-    let tau = 1386.0 / temperature;
-    let g = iapws_if97::gamma1(pi, tau);
-    let r = iapws_if97::R;
-    match (temperature_order, pressure_order) {
-        (0, 0) => r * temperature * g.gamma * 1000.0,
-        (1, 0) => r * (g.gamma - tau * g.gamma_tau) * 1000.0,
-        (2, 0) => r * tau * tau / temperature * g.gamma_tautau * 1000.0,
-        (0, 1) => r * temperature / 16530.0 * g.gamma_pi,
-        (1, 1) => r / 16530.0 * (g.gamma_pi - tau * g.gamma_pitau),
-        (0, 2) => r * temperature / (16.53 * 16.53 * 1.0e9) * g.gamma_pipi,
-        // claim-ok: every_case_in_the_spec
-        _ => unreachable!("the calc reads only derivative orders up to two"),
-    }
-}
-
 /// The total Gibbs derivative, saline plus the IF97 water reference.
 pub(crate) fn gibbs_derivative(
     temperature: f64,
@@ -166,7 +142,7 @@ pub(crate) fn gibbs_derivative(
         salinity_g_per_kg,
         temperature_order,
         pressure_order,
-    ) + if97_liquid_gibbs_derivative(
+    ) + iapws_if97::liquid_gibbs_derivative(
         pressure_bara / 10.0,
         temperature,
         temperature_order,

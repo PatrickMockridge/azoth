@@ -217,8 +217,8 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # the five sulfur-thermochemistry calculations. 520-524: the five hydride-screening
     # calculations; 525-532: the eight para/ortho hydrogen calculations. 533-537: the
     # five amine screening and equilibrium calculations; 538-541: the four adsorption
-    # isotherms.
-    assert len(registered) == 541
+    # isotherms. 542-544: the three mineral thermochemistry calculations.
+    assert len(registered) == 544
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

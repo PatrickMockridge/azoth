@@ -1,0 +1,304 @@
+id = "eos.standard_state_species"
+name = "Standard-state species thermochemistry"
+summary = "The standard heat capacity, enthalpy change, entropy, apparent Gibbs energy and pressure integral of one pure species in a heterogeneous reaction."
+equation = "Shomate: Cp = A + B t + C t^2 + D t^3 + E/t^2, t = T/1000\n\nH(T)-H298 = 1000 [A t + B t^2/2 + C t^3/3 + D t^4/4 - E/t + F - H]\n\nS = A ln t + B t + C t^2/2 + D t^3/3 - E/(2 t^2) + G\n\nRobie-Hemingway: Cp = A1 + A2 T + A3/T^2 + A4/T^0.5 + A5 T^2, with H and S the analytic integrals anchored at 298.15 K\n\nG = dHf298 + [H(T)-H298] - T S(T)\n\nI(T,P) = 0 (ideal gas), V(P-1 bar) (constant volume), or M_w [g_IF97(P) - g_IF97(1 bar)] (liquid water)"
+latex = '''C_p = A + B t + C t^2 + D t^3 + \frac{E}{t^2},\quad t = \frac{T}{1000};\qquad H - H_{298} = 1000\left(At + \frac{Bt^2}{2} + \frac{Ct^3}{3} + \frac{Dt^4}{4} - \frac{E}{t} + F - H\right)'''
+assumptions = [
+    "**the standard state is 1 bar.** Ideal gases carry no pressure term; condensed phases carry the molar-volume integral from 1 bar to P; liquid water uses the IF97 Region 1 Gibbs function.\n",
+    "**the heat-capacity data is a set of segments.** Outside the tabulated range the boundary heat capacity is held, the enthalpy continues linearly and the entropy logarithmically, and `within_data_range` reports the extrapolation.\n",
+    "**the apparent Gibbs energy is the Benson-Helgeson form**, `dHf298 + [H(T)-H298] - T S(T)`, whose element contributions cancel in an atom-balanced reaction.\n",
+    "**the row is the factory's data**: NIST-JANAF Shomate segments, or the Robie and Hemingway polynomial with the stored formation enthalpy and entropy at 298.15 K.\n",
+]
+notes = [
+    "**the fifteen rows are the `StandardStateSpecies` factories at the pin**; the coefficient rows and citations are carried verbatim, and the table module names each factory.\n",
+    "**`S(298.15)` is computed for the Shomate rows**: the factory passes `NaN` and the constructor stores the polynomial value, so `entropy_298` is finite for every species.\n",
+    "**the water integral is the class's IF97 reference**: `0.018015268 [g(P) - g(1 bar)]` with `g` the Region 1 Gibbs function in J/kg, evaluated at Region 1 above the 1-bar boiling point; `metastable_liquid_reference` reports it.\n",
+    "**the 0.5 K slack in `within_data_range` is the class's**, and it is looser than the clamp: just below 298.15 K the flag can be true while the value is the 298.15 K clamp.\n",
+    "**an unknown species is refused**: the class has no default row.\n",
+]
+references = [
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+    "Mills, K. C. (1974). \"Thermodynamic Data for Inorganic Sulphides, Selenides and Tellurides.\" Butterworths. The cinnabar heat capacity.",
+    "Benson, H.; Helgeson, H. C. (1968). \"Chemical and thermodynamic properties of the system H2O-CO2.\" Journal of Chemical Physics 49, 3861. The apparent-Gibbs convention.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/StandardStateSpecies.java` is the port source.",
+]
+[source]
+standard = "Chase, M. W. (1998)"
+edition = "The NIST-JANAF rows; the Robie and Hemingway (1995) and CODATA (1989) rows the factories also carry."
+
+[source.neqsim]
+class = "StandardStateSpecies"
+members = [
+    "StandardStateSpecies.troilite",
+    "StandardStateSpecies.siderite",
+    "StandardStateSpecies.liquidWater",
+    "StandardStateSpecies.carbonDioxideGas",
+    "StandardStateSpecies.hydrogenSulfideGas",
+    "StandardStateSpecies.pyrite",
+    "StandardStateSpecies.magnetite",
+    "StandardStateSpecies.calcite",
+    "StandardStateSpecies.anhydrite",
+    "StandardStateSpecies.methaneGas",
+    "StandardStateSpecies.hydrogenGas",
+    "StandardStateSpecies.mercuryGas",
+    "StandardStateSpecies.liquidMercury",
+    "StandardStateSpecies.cinnabar",
+    "StandardStateSpecies.metacinnabar",
+    "StandardStateSpecies.getHeatCapacity",
+    "StandardStateSpecies.getEnthalpyChange",
+    "StandardStateSpecies.getEntropy",
+    "StandardStateSpecies.getApparentGibbsEnergy",
+    "StandardStateSpecies.getPressureIntegral",
+    "StandardStateSpecies.getFormationEnthalpy298",
+    "StandardStateSpecies.getEntropy298",
+    "StandardStateSpecies.getFormationEnthalpyUncertainty",
+    "StandardStateSpecies.getEntropyUncertainty",
+    "StandardStateSpecies.getMinimumTemperature",
+    "StandardStateSpecies.getMaximumTemperature",
+    "StandardStateSpecies.isWithinDataRange",
+    "StandardStateSpecies.usesMetastableLiquidReference",
+    "StandardStateSpecies.getPhase",
+    "StandardStateSpecies.getPressureModel",
+    "StandardStateSpecies.getSource",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs.species]
+type = "enum"
+values = ["troilite", "siderite", "water", "CO2", "H2S", "pyrite", "magnetite", "calcite", "anhydrite", "methane", "hydrogen", "mercury", "liquid mercury", "cinnabar", "metacinnabar"]
+description = "the species row, named as the class's `getName()` returns it.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature; the heat-capacity forms divide by it.\n"
+[inputs.P]
+unit = "bar"
+description = "absolute pressure; the condensed-phase integral runs from 1 bar to it.\n"
+[outputs]
+[outputs.heat_capacity]
+unit = "J/(mol*K)"
+description = "The standard heat capacity at the caller's temperature; outside the tabulated range the boundary value is held.\n"
+[outputs.enthalpy_change]
+unit = "J/mol"
+description = "H(T) - H(298.15); linear in T outside the tabulated range.\n"
+[outputs.entropy]
+unit = "J/(mol*K)"
+description = "The standard entropy; logarithmic outside the tabulated range.\n"
+[outputs.apparent_gibbs_energy]
+unit = "J/mol"
+description = "dHf298 + [H(T)-H298] - T S(T), the Benson-Helgeson apparent standard Gibbs energy.\n"
+[outputs.pressure_integral]
+unit = "J/mol"
+description = "The integral of the molar volume from 1 bar to P: zero for an ideal gas, V(P-1) for a constant-volume phase, the IF97 Gibbs difference for liquid water.\n"
+[outputs.formation_enthalpy_298]
+unit = "J/mol"
+description = "The standard enthalpy of formation at 298.15 K.\n"
+[outputs.entropy_298]
+unit = "J/(mol*K)"
+description = "The standard entropy at 298.15 K, computed from the Shomate polynomial where the factory stores none.\n"
+[outputs.formation_enthalpy_uncertainty]
+unit = "J/mol"
+optional = true
+description = "The enthalpy-of-formation uncertainty; absent when the row does not quantify it.\n"
+[outputs.entropy_uncertainty]
+unit = "J/(mol*K)"
+optional = true
+description = "The entropy uncertainty; absent when the row does not quantify it.\n"
+[outputs.minimum_temperature]
+unit = "K"
+description = "The lowest temperature covered by the heat-capacity data.\n"
+[outputs.maximum_temperature]
+unit = "K"
+description = "The highest temperature covered by the heat-capacity data.\n"
+[outputs.within_data_range]
+type = "boolean"
+description = "Whether the temperature is inside the tabulated range, with the class's 0.5 K slack.\n"
+[outputs.metastable_liquid_reference]
+type = "boolean"
+description = "Whether the 1-bar liquid-water reference is metastable at the temperature, i.e. above `tsat(1 bar)`.\n"
+[outputs.reference_phase]
+type = "enum"
+values = ["solid", "liquid", "ideal_gas"]
+description = "The species' reference phase.\n"
+[outputs.pressure_model]
+type = "enum"
+values = ["ideal_gas", "constant_volume", "iapws_if97_liquid_water"]
+description = "The model the pressure integral uses.\n"
+[outputs.source]
+type = "string"
+description = "The row's literature citation, verbatim.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; the heat-capacity forms divide by it\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; at P = 0 the constant-volume integral is a negative offset from 1 bar\n"
+[worked_example]
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.troilite.T298.1500000.P1 and ss.troilite.data"
+derivation = "troilite at 298.15 K and 1 bar. The first Shomate row is A..H = 9240.570, -55016.80, 121502.0, -93187.10, -99.35930, -1634.010, 22510.20, -101.6710, with t = 0.29815:\n\n  Cp = 9240.570 - 55016.80 t + 121502.0 t^2 - 93187.10 t^3 - 99.35930/t^2 = 50.51339048988552\n  H(298.15) - H298 = 0 by construction\n  S = A ln t + B t + C t^2/2 + D t^3/3 - E/(2 t^2) + G = 60.35430145841747\n  G_app = -101671.0 - 298.15 (60.35430145841747) = -119665.63497982717\n  I = 0 at P = 1 bar\n\nThe capture's row is `cp=50.51339048988552 dh=0 s=60.35430145841747 g=-119665.63497982717 pi=0 within=true meta=false`."
+tolerance = 1e-12
+[worked_example.inputs]
+species = "troilite"
+T = 298.15
+P = 1.0
+[worked_example.expected]
+heat_capacity = 50.51339048988552
+enthalpy_change = 0.0
+entropy = 60.35430145841747
+apparent_gibbs_energy = -119665.63497982717
+pressure_integral = 0.0
+formation_enthalpy_298 = -101671.0
+entropy_298 = 60.35430145841747
+minimum_temperature = 298.0
+maximum_temperature = 1463.0
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim StandardStateSpecies"
+[provenance.outputs.overrides.reference_phase]
+source = "NeqSim StandardStateSpecies.getPhase"
+[provenance.outputs.overrides.pressure_model]
+source = "NeqSim StandardStateSpecies.getPressureModel"
+[provenance.outputs.overrides.source]
+source = "NeqSim StandardStateSpecies.getSource"
+
+[implementations]
+python = "azoth.eos.standard_state_species"
+rust = "azoth_eos::standard_state_species"
+[[tests]]
+id = "worked_example"
+type = "worked_example"
+status = "active"
+[[tests]]
+id = "the_robie_hemingway_row"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.siderite.T500.0000000.P1: the siderite polynomial 75 K above its anchor, inside its 298-600 K fit.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "siderite"
+T = 500.0
+P = 1.0
+[tests.expected]
+heat_capacity = 102.56076986691298
+enthalpy_change = 18899.47986353804
+entropy = 143.4250584924574
+apparent_gibbs_energy = -808713.0493826907
+pressure_integral = 0.0
+formation_enthalpy_298 = -755900.0
+entropy_298 = 95.47
+[[tests]]
+id = "the_shomate_gas_row"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.CO2.T500.0000000.P1: the single-segment CO2 gas row.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "CO2"
+T = 500.0
+P = 1.0
+[tests.expected]
+heat_capacity = 44.614983875
+enthalpy_change = 8308.527706833956
+entropy = 234.9027748676965
+apparent_gibbs_energy = -502665.25972701435
+pressure_integral = 0.0
+formation_enthalpy_298 = -393522.4
+[[tests]]
+id = "the_first_transition_temperature"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.troilite.boundary.T411.0000000.P1: the segment comparison is `<=`, so 411 K selects the first segment.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "troilite"
+T = 411.0
+P = 1.0
+[tests.expected]
+heat_capacity = 95.04764567154882
+enthalpy_change = 7608.280596429722
+entropy = 81.59811514597823
+apparent_gibbs_energy = -127599.54472856733
+[[tests]]
+id = "just_above_the_first_transition"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.troilite.boundary.T411.0001000.P1: 0.0001 K above the transition, so the second segment answers.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "troilite"
+T = 411.0001
+P = 1.0
+[tests.expected]
+heat_capacity = 72.35811525549708
+enthalpy_change = 9281.32367877768
+entropy = 85.61033775137224
+apparent_gibbs_energy = -127575.53369807008
+[[tests]]
+id = "the_half_kelvin_range_edge"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.pyrite.edge.T297.7000000.P1: inside the 0.5 K slack of pyrite's 298.15 K floor, the value is the 298.15 K clamp.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "pyrite"
+T = 297.7
+P = 1.0
+[tests.expected]
+heat_capacity = 62.17086819463769
+enthalpy_change = -27.976890687586256
+entropy = 52.80609416461667
+apparent_gibbs_energy = -187248.35112349398
+[[tests]]
+id = "the_water_pressure_integral"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.water.meta.T400.0000000.P1 and ss.water.T400.P100: the IF97 Region 1 difference at 100 bar, with the value set at P = 1 bar.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "water"
+T = 400.0
+P = 100.0
+[tests.expected]
+heat_capacity = 76.74482750000007
+enthalpy_change = 7710.056345621695
+entropy = 92.18943033730255
+apparent_gibbs_energy = -314996.11578929937
+pressure_integral = 189.75094065673213
+[[tests]]
+id = "the_constant_volume_integral"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.magnetite.T298.15.P500.0000000.pi: V(500-1) bar for the 44.52e-6 m3/mol molar volume.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "magnetite"
+T = 298.15
+P = 500.0
+[tests.expected]
+pressure_integral = 2221.548
+[[tests]]
+id = "the_ideal_gas_has_no_pressure_term"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/mineral_probe.tsv, ss.mercury.T298.15.P100.0000000.pi: an ideal gas answers zero at any pressure.\n"
+tolerance = 1e-12
+[tests.inputs]
+species = "mercury"
+T = 298.15
+P = 100.0
+[tests.expected]
+pressure_integral = 0.0
+[[tests]]
+id = "round_trip_units"
+type = "property"
+property = "unit_round_trip"
+status = "active"

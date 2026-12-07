@@ -222,6 +222,9 @@ pub mod matcop_prumr_alpha;
 pub mod matcop_prumr_new_alpha;
 pub mod mercury_hydrocarbon_bip;
 pub mod methane_viscosity;
+pub mod mineral_h2s_buffer;
+pub mod mineral_mercury_buffer;
+pub mod mineral_thermo;
 pub mod mixing_rule;
 pub mod mixture;
 pub mod model_gen;
@@ -334,6 +337,7 @@ pub mod spec_gen;
 pub mod srk_alpha_ab;
 pub mod srk_cpa_phase;
 pub mod srk_departure;
+pub mod standard_state_species;
 pub mod sulfur_allotrope_distribution;
 mod sulfur_data;
 pub mod sulfur_dew_point;
@@ -581,6 +585,9 @@ pub use matcop_prumr_new_alpha::matcop_prumr_new_alpha;
 pub use matcop5_prumr_alpha::matcop5_prumr_alpha;
 pub use mercury_hydrocarbon_bip::{CubicSet, HydrocarbonType, mercury_hydrocarbon_bip};
 pub use methane_viscosity::methane_viscosity;
+pub use mineral_h2s_buffer::mineral_h2s_buffer;
+pub use mineral_mercury_buffer::mineral_mercury_buffer;
+pub use mineral_thermo::{SpeciesPhase, SpeciesPressureModel};
 pub use mixing_rule::{MixingRule, SoreideWhitsonRole};
 pub use mixture::{Component, Mixture, PhaseState, ReducedParameters, RootSide};
 pub use molar_enthalpy_entropy::{IdealGasModel, molar_enthalpy_entropy};
@@ -691,10 +698,10 @@ pub use results::{
     LiquidConductivityPolynomResult, LiquidHeatCapacityResult, LiquidViscosityPureResult,
     MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult,
     MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult,
-    MethaneViscosityResult, MolarEnthalpyEntropyResult, MollerupAlphaResult,
-    MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
-    NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
-    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    MethaneViscosityResult, MineralH2sBufferResult, MineralMercuryBufferResult,
+    MolarEnthalpyEntropyResult, MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
+    NaphthenateFitParameterRow, NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult,
+    NaphthenateRisk, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenConductivityFactorResult, ParahydrogenConversionHeatResult,
     ParahydrogenCpCorrectionResult, ParahydrogenEquilibrationTimeResult,
@@ -724,7 +731,7 @@ pub use results::{
     SrkPenelouxPhaseResult, SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
     SrkSurfaceTensionInfluenceResult, SrkTwuCoonPhaseResult, SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult, SrkVolcorPhaseResult, SrkZFactorResult, StabilityTestResult,
-    StabilityVerdict, StreamScaleAnalyzerResult, StreamScaleMineralRow,
+    StabilityVerdict, StandardStateSpeciesResult, StreamScaleAnalyzerResult, StreamScaleMineralRow,
     SulfurAllotropeDistributionResult, SulfurDewPointResult, SulfurS8HeatCapacityResult,
     SulfurSpeciesDataResult, SulfurVaporPressureResult, SurfCooldownResult, ThFlashResult,
     ThermalConductivityResult, TransientPipeResult, TsFlashResult, TstPhaseResult, TuFlashResult,
@@ -774,6 +781,7 @@ pub use srk_twucoon_statoil_phase::srk_twucoon_statoil_phase;
 pub use srk_volcor_phase::srk_volcor_phase;
 pub use srk_z_factor::srk_z_factor;
 pub use stability_test::stability_test;
+pub use standard_state_species::standard_state_species;
 pub use sulfur_allotrope_distribution::sulfur_allotrope_distribution;
 pub use sulfur_dew_point::sulfur_dew_point;
 pub use sulfur_s8_heat_capacity::sulfur_s8_heat_capacity;
