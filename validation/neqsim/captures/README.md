@@ -303,6 +303,32 @@ cd validation/neqsim
   > captures/gerg2008_nh3_probe.tsv
 ```
 
+## GERG-2008 phase surface
+
+**`Gerg2008EosPhaseProbe` records the phase surface over the ported GERG-2008 kernels.**
+For each state it initialises `PhaseGERG2008Eos` twice — as `GAS` and as `LIQUID` — and
+prints the density root (`mol/L` and `kg/m³`), the `PropertiesGERG` 15-vector (pressure, Z,
+`dP/dD`, `d²P/dD²`, `d²P/dTD`, `dP/dT`, `u`, `h`, `s`, `cv`, `cp`, `w`, `g`, `JT`, `kappa`),
+the bar-scaled molar volume, the pressure and residual derivatives, the per-component
+`ln φ`, residual chemical potential and `dFdN`, and the component's neutralized cubic
+members. It also calls `phaseDensity(0)`/`phaseDensity(2)` and
+`ReferenceEosLiquidDensitySolver.solve` directly on the three upstream test mixtures
+(CH4/C₂H₆, a rich natural gas, CO₂/H₂) over the temperature and pressure grid, with and
+without the slope supplier and with `legacyRefinement`, which is where the hidden liquid
+root at 230 K/1800 kPa separates (≈1.18 against ≈13.66 mol/L). The probe is in package
+`neqsim.thermo.util.gerg` because `phaseDensity`, `DensityGERG` and the `dPdDsave` slope
+supplier are package-private. `REFUSED` rows record the non-positive temperature and
+pressure guards.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d /tmp/azoth-probes \
+  Gerg2008EosPhaseProbe.java
+../../tools/gated.sh java -cp /tmp/azoth-probes:neqsim-588eeac.jar \
+  neqsim.thermo.util.gerg.Gerg2008EosPhaseProbe \
+  > captures/gerg2008_eos_phase_probe.tsv
+```
+
 ## Amine screening and CO2 equilibrium
 
 **`AmineProbe` records the two `thermo/util/amines` utility classes that produce numbers.**

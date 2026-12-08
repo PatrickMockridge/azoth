@@ -126,6 +126,7 @@
 //!   - specs/models/eos/ge_wilson_phase.toml
 //!   - specs/models/eos/genrtl_modified_activity_coefficients.toml
 //!   - specs/models/eos/genrtl_modified_phase.toml
+//!   - specs/models/eos/gerg2008_eos_phase.toml
 //!   - specs/models/eos/gerg2008_h2_phase.toml
 //!   - specs/models/eos/gerg2008_nh3_phase.toml
 //!   - specs/models/eos/gerg2008_phase.toml
@@ -2150,6 +2151,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.genrtl_modified_phase", "P", "pressure"),
     ("eos.genrtl_modified_phase", "x", "dimensionless"),
+    ("eos.gerg2008_eos_phase", "T", "thermodynamic_temperature"),
+    ("eos.gerg2008_eos_phase", "P", "pressure"),
+    ("eos.gerg2008_eos_phase", "z", "dimensionless"),
     ("eos.gerg2008_h2_phase", "T", "thermodynamic_temperature"),
     ("eos.gerg2008_h2_phase", "P", "pressure"),
     ("eos.gerg2008_h2_phase", "z", "dimensionless"),

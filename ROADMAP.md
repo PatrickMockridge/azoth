@@ -591,7 +591,11 @@ The specialist physics.
   **`GERG2008NH3` is `eos.gerg2008_nh3_phase`**, the Neumann et al. (2020) ammonia
   extension: ammonia as a 22nd component, the Gao reference equation for its pure residual
   and the GBS departure functions for the argon and hydrogen pairs.
-  **Not ported**: `ComponentGERG2008Eos`, `ComponentGERG2004`, `PhaseGERG2008Eos` and the
+  **The GERG-2008 phase surface is `eos.gerg2008_eos_phase`**, NeqSim's
+  `PhaseGERG2008Eos`: the liquid and vapour density roots through
+  `ReferenceEosLiquidDensitySolver`, the three parameter sets through `NeqSimGERG2008`, and
+  the per-component fugacity coefficients of `ComponentGERG2008Eos`.
+  **Not ported**: `ComponentGERG2004`, `PhaseGERG2004Eos` and the
   rest of `thermo/util/gerg/`; `ComponentLeachmanEos`, which is
   the component the Leachman equation is used through rather than the equation; and the five
   system and PH/PS flash wrappers -

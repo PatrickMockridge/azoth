@@ -162,6 +162,7 @@ from azoth.core.result import (
     GenrtlModifiedActivityCoefficientsResult,
     GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
+    Gerg2008EosPhaseResult,
     Gerg2008H2PhaseResult,
     Gerg2008Nh3PhaseResult,
     Gerg2008PhaseResult,
@@ -511,6 +512,7 @@ __all__ = [
     "ge_wilson_phase",
     "genrtl_modified_activity_coefficients",
     "genrtl_modified_phase",
+    "gerg2008_eos_phase",
     "gerg2008_h2_phase",
     "gerg2008_nh3_phase",
     "gerg2008_phase",
@@ -838,6 +840,7 @@ _GENRTL_MODIFIED_PHASE = "eos.genrtl_modified_phase"
 _GE_UNIFAC_PSRK_PHASE = "eos.ge_unifac_psrk_phase"
 _GE_UNIFAC_UMRPRU_PHASE = "eos.ge_unifac_umrpru_phase"
 _GERG2008_H2_PHASE = "eos.gerg2008_h2_phase"
+_GERG2008_EOS_PHASE = "eos.gerg2008_eos_phase"
 _GERG2008_NH3_PHASE = "eos.gerg2008_nh3_phase"
 _GERG2008_PHASE = "eos.gerg2008_phase"
 _CDFT_SURFACE_TENSION = "eos.cdft_surface_tension"
@@ -5817,6 +5820,39 @@ def gerg2008_nh3_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Ger
     See :func:`azoth.eos.reference.gerg2008_nh3_phase`.
     """
     return resolve(_GERG2008_NH3_PHASE)(components=components, T=T, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def gerg2008_eos_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    z: list[float],
+    gerg_model: str,
+    compressed_phase: str,
+) -> Gerg2008EosPhaseResult:
+    """The GERG-2008 phase state at the requested density root.
+
+    The equation-level ids answer the gas root only. This is NeqSim's
+    ``PhaseGERG2008Eos`` surface: ``compressed_phase`` selects the liquid or vapour root
+    (the liquid one through the reference-EOS liquid-density solver), ``gerg_model``
+    selects the standard, hydrogen-enhanced or ammonia-extended parameter set, and the
+    result carries the per-component fugacity coefficients.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: if a name, a fraction or an enum input is not usable.
+        SolverNotConvergedError: if the liquid root has no stable pressure-closed density.
+
+    See :func:`azoth.eos.reference.gerg2008_eos_phase`.
+    """
+    return resolve(_GERG2008_EOS_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        z=z,
+        gerg_model=gerg_model,
+        compressed_phase=compressed_phase,
+    )
 
 
 def cdft_surface_tension(

@@ -8041,6 +8041,116 @@ impl From<&azoth_eos::results::GenrtlModifiedPhaseResult> for PyGenrtlModifiedPh
         }
     }
 }
+/// Result of `eos.gerg2008_eos_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Gerg2008EosPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGerg2008EosPhaseResult {
+    /// the compressibility factor `Z = P v/(R T)` at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the phase's molar volume, `1e-3/D` for the density `D` in mol/L
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the fugacity coefficients, as logarithms, from the constant-volume composition derivative of the residual Helmholtz energy
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the internal energy
+    #[pyo3(get)]
+    pub u: PyQty,
+    /// the enthalpy
+    #[pyo3(get)]
+    pub h: PyQty,
+    /// the entropy
+    #[pyo3(get)]
+    pub s: PyQty,
+    /// the isochoric heat capacity
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the isobaric heat capacity
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the Gibbs energy, `h - T s`
+    #[pyo3(get)]
+    pub g: PyQty,
+    /// the speed of sound
+    #[pyo3(get)]
+    pub w: PyQty,
+    /// the isentropic exponent `w^2 M/(R T 1000 Z)`
+    #[pyo3(get)]
+    pub kappa: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGerg2008EosPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Gerg2008EosPhaseResult(z_factor={:?}, molar_volume={:?}, ln_phi={:?}, u={:?}, h={:?}, s={:?}, cv={:?}, cp={:?}, g={:?}, w={:?}, kappa={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_volume,
+            self.ln_phi,
+            self.u,
+            self.h,
+            self.s,
+            self.cv,
+            self.cp,
+            self.g,
+            self.w,
+            self.kappa,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::Gerg2008EosPhaseResult> for PyGerg2008EosPhaseResult {
+    fn from(r: &azoth_eos::results::Gerg2008EosPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            ln_phi: r.ln_phi.clone(),
+            u: PyQty {
+                magnitude_si: r.u.value,
+                unit: "J/mol".to_string(),
+            },
+            h: PyQty {
+                magnitude_si: r.h.value,
+                unit: "J/mol".to_string(),
+            },
+            s: PyQty {
+                magnitude_si: r.s.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            g: PyQty {
+                magnitude_si: r.g.value,
+                unit: "J/mol".to_string(),
+            },
+            w: PyQty {
+                magnitude_si: r.w.value,
+                unit: "m/s".to_string(),
+            },
+            kappa: r.kappa,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.gerg2008_h2_phase`, transported.
 #[pyclass(
     frozen,

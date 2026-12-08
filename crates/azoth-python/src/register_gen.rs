@@ -144,6 +144,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGeWilsonPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGenrtlModifiedActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyGenrtlModifiedPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGerg2008EosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008H2PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008Nh3PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008PhaseResult>()?;
@@ -1084,6 +1085,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::genrtl_modified_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::gerg2008_eos_phase,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_h2_phase, m)?)?;
