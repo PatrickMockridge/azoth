@@ -147,7 +147,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGerg2008EosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008H2PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008Nh3PhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGerg2008PhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008PhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGerg2008PsFlashResult>()?;
     m.add_class::<crate::transport_gen::PyGergWaterAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionSimpleResult>()?;
@@ -189,6 +191,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyLangmuirAdsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyLbcViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLeachmanEosPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyLeachmanPhFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyLeachmanPsFlashResult>()?;
     m.add_class::<crate::transport_gen::PyLetsouStielViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyLiquidConductivityPolynomResult>()?;
@@ -1097,7 +1101,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::gerg2008_nh3_phase,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_ph_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_ps_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg_water_alpha, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::gt_surface_tension, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::gt_surface_tension_simple, m)?)?;
@@ -1211,6 +1217,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::leachman_eos_phase,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::leachman_ph_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::leachman_ps_flash, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::letsou_stiel_viscosity,
         m

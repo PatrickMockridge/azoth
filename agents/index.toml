@@ -1729,11 +1729,37 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.gerg2008_ph_flash"
+name = "GERG-2008 single-phase pressure-enthalpy flash"
+kind = "model"
+namespace = "eos"
+summary = "GERG-2008 single-phase pressure-enthalpy flash"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Kunz, O.; Wagner, W. (2012)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.gerg2008_phase"
 name = "GERG-2008 phase state"
 kind = "model"
 namespace = "eos"
 summary = "GERG-2008 phase state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Kunz, O.; Wagner, W. (2012)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.gerg2008_ps_flash"
+name = "GERG-2008 single-phase pressure-entropy flash"
+kind = "model"
+namespace = "eos"
+summary = "GERG-2008 single-phase pressure-entropy flash"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "Kunz, O.; Wagner, W. (2012)"
@@ -2267,6 +2293,32 @@ name = "Leachman hydrogen phase state with the analytic fugacity coefficient"
 kind = "model"
 namespace = "eos"
 summary = "Leachman hydrogen phase state with the analytic fugacity coefficient"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.leachman_ph_flash"
+name = "Leachman single-phase pressure-enthalpy flash"
+kind = "model"
+namespace = "eos"
+summary = "Leachman single-phase pressure-enthalpy flash"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.leachman_ps_flash"
+name = "Leachman single-phase pressure-entropy flash"
+kind = "model"
+namespace = "eos"
+summary = "Leachman single-phase pressure-entropy flash"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)"

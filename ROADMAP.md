@@ -599,11 +599,17 @@ The specialist physics.
   `PhaseLeachmanEos` over `NeqSimLeachman`'s two density roots and
   `ComponentLeachmanEos`'s analytic fugacity coefficient, with `SystemLeachmanEos`'s
   single-component configuration.
-  **Not ported**: `ComponentGERG2004`, `PhaseGERG2004Eos` and the
-  rest of `thermo/util/gerg/`; and the five
-  system and PH/PS flash wrappers -
-  `SystemGERG2008Eos`, `PHflashGERG2008`, `PSFlashGERG2008`, `PHflashLeachman` and
-  `PSFlashLeachman` - which are plumbing around the ported phase equations.
+  **The single-phase PH and PS flashes are `eos.gerg2008_ph_flash`,
+  `eos.gerg2008_ps_flash`, `eos.leachman_ph_flash` and `eos.leachman_ps_flash`**:
+  NeqSim's `PHflashGERG2008`, `PSFlashGERG2008`, `PHflashLeachman` and
+  `PSFlashLeachman`, each a damped temperature inversion over the phase surface above,
+  with `SystemGERG2008Eos`'s two-phase configuration and its standard,
+  hydrogen-enhanced and ammonia-extended model types, and `SystemLeachmanEos`'s one
+  hydrogen component. Each answers the branch the wrapper produces: the phase root is
+  an input, standing for the single-phase `TPflash` classification, and a two-phase
+  starting state is the class's logged early return rather than an answer.
+  **Not ported**: `ComponentGERG2004`, `PhaseGERG2004Eos` and the rest of
+  `thermo/util/gerg/`.
 
 ### Tier 4 — the long tail
 

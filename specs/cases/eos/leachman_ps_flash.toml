@@ -1,0 +1,27 @@
+model = "eos.leachman_ps_flash"
+[[cases]]
+id = "leachman_ps_normal"
+tolerance = 1e-08
+[cases.inputs]
+P = 2000000.0
+S = 88.53250777016825
+hydrogen_type = "normal"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 363.5385495070653
+z_factor = 1.0102797542082886
+cp = 29.192272987082468
+s = 88.53250777016825
+[[cases]]
+id = "leachman_ps_para"
+tolerance = 1e-08
+[cases.inputs]
+P = 2000000.0
+S = 95.23292333035158
+hydrogen_type = "para"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 361.96255599433124
+z_factor = 1.010323878214056
+cp = 29.506751594450094
+s = 95.23292333035155

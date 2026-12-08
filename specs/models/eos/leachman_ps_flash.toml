@@ -1,0 +1,152 @@
+id = "eos.leachman_ps_flash"
+name = "Leachman single-phase pressure-entropy flash"
+kind = "procedure"
+assumptions = [
+    "**the model answers the wrapper's single-phase branch.** `PSFlashLeachman.run` runs a `TPflash` and, when it reports more than one phase, logs and returns without solving; no temperature is produced. The phase root is an input and a two-phase feed is outside the contract.",
+    "**the phase split is not re-tested at the answer.** The class checks the phase count only after the initial `TPflash`; a duty that would land in a two-phase region still returns a temperature on the starting root.",
+    "the fluid is pure hydrogen. `SystemLeachmanEos` admits exactly one component, named `hydrogen`, `para-hydrogen` or `ortho-hydrogen`; `hydrogen_type` selects it and no component list is taken.",
+    "the phase root is the class's: below the critical temperature a `liquid` request takes the shared reference-EOS scan, every other request takes `DensityLeachman(0)`'s root, and at or above `Tc` a liquid request answers the single root.",
+    "the procedure is the class's `solveQ`: a damped Newton in `T` from `initial_temperature`, an absolute residual `S_target - S`, a ten-kelvin step clamp and the `correctFactor` recovery; the first pass's damping rule sets the factor to 1.0.",
+    "the returned temperature is the step after the last evaluated state; the model evaluates the surface once more at it for `z_factor`, `cp`, `s` and `residual`, without counting that evaluation as an iteration.",
+    "a trial temperature the phase surface cannot evaluate is fatal: the class has no catch, so the model propagates the failure; only the step clamp is a recovery.",
+    "the class's max/min temperature bracket is inert and is omitted; a 200-pass cap without tolerance is refused rather than returning the last iterate.",
+    "the target entropy is the equation's own slot 8, not a difference from a caller's datum, and is not comparable across `hydrogen_type` values; `z_factor` is the 15-slot kernel value, not the phase's adjusted `Z`.",
+    "the configuration is `SystemLeachmanEos`: one hydrogen component, volume correction disabled, and the fugacity derivatives declared unimplemented; viscosity, conductivity and the solid-phase configuration are outside this state.",
+]
+references = [
+    "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009). \"Fundamental Equations of State for Parahydrogen, Normal Hydrogen, and Orthohydrogen.\" Journal of Physical and Chemical Reference Data 38(3), 721-748.",
+    "NeqSim master, `thermodynamicoperations/flashops/PSFlashLeachman.java` and `thermo/system/SystemLeachmanEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/gerg_leachman_flash_probe.tsv` - the converged temperatures, the spin-isomer variants, the closures and the two-phase early return.",
+]
+[source]
+standard = "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)"
+edition = "The Leachman phase surface at the single root the initial TPflash classified, inverted for the temperature that carries a target total entropy at fixed pressure."
+[source.neqsim]
+class = "PSFlashLeachman"
+members = [
+    "PSFlashLeachman.run",
+    "PSFlashLeachman.solveQ",
+    "PSFlashLeachman.calcdQdT",
+    "PSFlashLeachman.calcdQdTT",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "single_phase_ps_flash_temperature_newton"
+convergence = "absolute"
+tolerance = 1e-08
+max_iterations = 200
+initial_temperature = 298.0
+[inputs]
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, held fixed; the temperature is what is solved for"
+[inputs.S]
+unit = "J/(mol*K)"
+description = "the target molar entropy, the equation's own slot 8 at the reference state; it is not a difference from a caller's datum"
+[inputs.hydrogen_type]
+type = "enum"
+values = ["normal", "para", "ortho"]
+description = "the spin-isomer the equation is parameterised for; normal is the 3:1 ortho:para equilibrium mixture"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "the single-phase root the initial TPflash classified; fixed for the whole inversion"
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the temperature that satisfies the entropy; this is the answer"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the 15-slot kernel compressibility factor at the answer"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the molar isobaric heat capacity at the answer"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the molar entropy at the answer, slot 8 of the 15-slot set"
+[outputs.iterations]
+unit = "dimensionless"
+description = "the wrapper's iteration counter; it starts at one and is incremented before each property evaluation"
+[outputs.residual]
+unit = "J/(mol*K)"
+description = "the absolute entropy closure `S_target - S` at the returned temperature"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PSFlashLeachman.run"
+
+[provenance.outputs.overrides.z_factor]
+source = "NeqSim NeqSimLeachman.propertiesLeachman"
+
+[provenance.outputs.overrides.cp]
+source = "NeqSim NeqSimLeachman.propertiesLeachman"
+
+[provenance.outputs.overrides.s]
+source = "NeqSim NeqSimLeachman.propertiesLeachman"
+
+[provenance.algorithm.convergence]
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[provenance.algorithm.initial_temperature]
+source = "caller"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[provenance.algorithm.scheme]
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "INITIAL_FACTOR"
+value = 0.8
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "MIN_FACTOR"
+value = 0.1
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "INITIAL_ERROR"
+value = 1.0
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "INITIAL_ERROR_OLD"
+value = 1.0e11
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "MAX_TEMPERATURE_STEP"
+value = 10.0
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "NAN_TEMPERATURE_STEP"
+value = 1.0
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "NEGATIVE_TEMPERATURE_GUARD"
+value = 10.0
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[[provenance.constants]]
+name = "MIN_ITERATIONS"
+value = 3
+source = "NeqSim PSFlashLeachman.solveQ"
+
+[implementations]
+python = "azoth.eos.leachman_ps_flash"
+rust = "azoth_eos::leachman_ps_flash"

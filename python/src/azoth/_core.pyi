@@ -4104,6 +4104,16 @@ class Gerg2008Nh3PhaseResult:
     warnings: list[Warning]
 
 @final
+class Gerg2008PhFlashResult:
+    temperature: Qty
+    z_factor: float
+    cp: Qty
+    h: Qty
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
 class Gerg2008PhaseResult:
     z_factor: float
     u: Qty
@@ -4112,6 +4122,16 @@ class Gerg2008PhaseResult:
     cv: Qty
     cp: Qty
     g: Qty
+    warnings: list[Warning]
+
+@final
+class Gerg2008PsFlashResult:
+    temperature: Qty
+    z_factor: float
+    cp: Qty
+    s: Qty
+    iterations: int
+    residual: Qty
     warnings: list[Warning]
 
 @final
@@ -4396,6 +4416,26 @@ class LeachmanEosPhaseResult:
     g: Qty
     w: Qty
     kappa: float
+    warnings: list[Warning]
+
+@final
+class LeachmanPhFlashResult:
+    temperature: Qty
+    z_factor: float
+    cp: Qty
+    h: Qty
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
+class LeachmanPsFlashResult:
+    temperature: Qty
+    z_factor: float
+    cp: Qty
+    s: Qty
+    iterations: int
+    residual: Qty
     warnings: list[Warning]
 
 @final
@@ -10086,12 +10126,28 @@ def gerg2008_nh3_phase(
     P: float,
     z: list[float],
 ) -> Gerg2008Nh3PhaseResult: ...
+def gerg2008_ph_flash(
+    components: list[str],
+    P: float,
+    H: float,
+    z: list[float],
+    gerg_model: str,
+    compressed_phase: str,
+) -> Gerg2008PhFlashResult: ...
 def gerg2008_phase(
     components: list[str],
     T: float,
     P: float,
     z: list[float],
 ) -> Gerg2008PhaseResult: ...
+def gerg2008_ps_flash(
+    components: list[str],
+    P: float,
+    S: float,
+    z: list[float],
+    gerg_model: str,
+    compressed_phase: str,
+) -> Gerg2008PsFlashResult: ...
 def gerg_water_alpha(temperature: float, critical_temperature: float) -> GergWaterAlphaResult: ...
 def gt_surface_tension(
     components: list[str],
@@ -10332,6 +10388,18 @@ def leachman_eos_phase(
     hydrogen_type: str,
     compressed_phase: str,
 ) -> LeachmanEosPhaseResult: ...
+def leachman_ph_flash(
+    P: float,
+    H: float,
+    hydrogen_type: str,
+    compressed_phase: str,
+) -> LeachmanPhFlashResult: ...
+def leachman_ps_flash(
+    P: float,
+    S: float,
+    hydrogen_type: str,
+    compressed_phase: str,
+) -> LeachmanPsFlashResult: ...
 def letsou_stiel_viscosity(
     molar_mass: float,
     tc: float,

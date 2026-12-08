@@ -141,6 +141,10 @@ NAMESPACE_SUPPORT = {
         # here rather than twice under their names, for the same reason `mixture.rs`
         # is: it is one piece of code that both answers depend on.
         "crates/azoth-eos/src/phase_boundary.rs",
+        # The damped temperature inversion the four single-phase PH/PS flash models
+        # share, in Rust and Python: one piece of code four answers depend on.
+        "crates/azoth-eos/src/single_phase_flash.rs",
+        "python/src/azoth/eos/reference/_single_phase_flash.py",
         "crates/azoth-eos/src/model_gen.rs",
         # The mixture layer's own arithmetic has no spec to be hashed under - the
         # registry is scalar and there is nowhere in it for a composition vector - so

@@ -220,8 +220,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # isotherms. 542-544: the three mineral thermochemistry calculations. 545: the ion
     # dosing to scale saturation model; 546: the GERG-2008 hydrogen extension model;
     # 547: the GERG-2008 ammonia extension model. 548: the GERG-2008 phase surface model.
-    # 549: the Leachman phase surface model.
-    assert len(registered) == 549
+    # 549: the Leachman phase surface model. 550-553: the four single-phase GERG-2008 and
+    # Leachman PH and PS flash models.
+    assert len(registered) == 553
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

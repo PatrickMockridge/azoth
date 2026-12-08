@@ -175,6 +175,150 @@ impl CalcResult for LeachmanEosPhaseResult {
     }
 }
 
+/// Result of `eos.gerg2008_ph_flash`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Gerg2008PhFlashResult {
+    /// The temperature that satisfies the enthalpy.
+    pub temperature: ThermodynamicTemperature,
+    /// The phase surface's compressibility factor at the answer.
+    pub z_factor: f64,
+    /// The molar isobaric heat capacity at the answer.
+    pub cp: MolarHeatCapacity,
+    /// The molar enthalpy at the answer.
+    pub h: MolarEnergy,
+    /// The wrapper's iteration counter.
+    pub iterations: u32,
+    /// The relative enthalpy closure at the returned temperature.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Gerg2008PhFlashResult {
+    const CALC_ID: &'static str = "eos.gerg2008_ph_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "z_factor",
+        "cp",
+        "h",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.gerg2008_ps_flash`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Gerg2008PsFlashResult {
+    /// The temperature that satisfies the entropy.
+    pub temperature: ThermodynamicTemperature,
+    /// The phase surface's compressibility factor at the answer.
+    pub z_factor: f64,
+    /// The molar isobaric heat capacity at the answer.
+    pub cp: MolarHeatCapacity,
+    /// The molar entropy at the answer.
+    pub s: MolarHeatCapacity,
+    /// The wrapper's iteration counter.
+    pub iterations: u32,
+    /// The absolute entropy closure at the returned temperature.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Gerg2008PsFlashResult {
+    const CALC_ID: &'static str = "eos.gerg2008_ps_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "z_factor",
+        "cp",
+        "s",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.leachman_ph_flash`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LeachmanPhFlashResult {
+    /// The temperature that satisfies the enthalpy.
+    pub temperature: ThermodynamicTemperature,
+    /// The 15-slot kernel compressibility factor at the answer.
+    pub z_factor: f64,
+    /// The molar isobaric heat capacity at the answer.
+    pub cp: MolarHeatCapacity,
+    /// The molar enthalpy at the answer.
+    pub h: MolarEnergy,
+    /// The wrapper's iteration counter.
+    pub iterations: u32,
+    /// The relative enthalpy closure at the returned temperature.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for LeachmanPhFlashResult {
+    const CALC_ID: &'static str = "eos.leachman_ph_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "z_factor",
+        "cp",
+        "h",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.leachman_ps_flash`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LeachmanPsFlashResult {
+    /// The temperature that satisfies the entropy.
+    pub temperature: ThermodynamicTemperature,
+    /// The 15-slot kernel compressibility factor at the answer.
+    pub z_factor: f64,
+    /// The molar isobaric heat capacity at the answer.
+    pub cp: MolarHeatCapacity,
+    /// The molar entropy at the answer.
+    pub s: MolarHeatCapacity,
+    /// The wrapper's iteration counter.
+    pub iterations: u32,
+    /// The absolute entropy closure at the returned temperature.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for LeachmanPsFlashResult {
+    const CALC_ID: &'static str = "eos.leachman_ps_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "z_factor",
+        "cp",
+        "s",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.helium_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct HeliumPhaseResult {

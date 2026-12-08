@@ -8319,6 +8319,76 @@ impl From<&azoth_eos::results::Gerg2008Nh3PhaseResult> for PyGerg2008Nh3PhaseRes
         }
     }
 }
+/// Result of `eos.gerg2008_ph_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Gerg2008PhFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGerg2008PhFlashResult {
+    /// the temperature that satisfies the enthalpy; this is the answer
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the phase surface's compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar enthalpy at the answer, slot 7 of the 15-slot set
+    #[pyo3(get)]
+    pub h: PyQty,
+    /// the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the relative enthalpy closure `(H - H_target)/|H_target|` at the returned temperature
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGerg2008PhFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Gerg2008PhFlashResult(temperature={:?}, z_factor={:?}, cp={:?}, h={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.h,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::Gerg2008PhFlashResult> for PyGerg2008PhFlashResult {
+    fn from(r: &azoth_eos::results::Gerg2008PhFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            h: PyQty {
+                magnitude_si: r.h.value,
+                unit: "J/mol".to_string(),
+            },
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.gerg2008_phase`, transported.
 #[pyclass(
     frozen,
@@ -8398,6 +8468,79 @@ impl From<&azoth_eos::results::Gerg2008PhaseResult> for PyGerg2008PhaseResult {
             g: PyQty {
                 magnitude_si: r.g.value,
                 unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.gerg2008_ps_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Gerg2008PsFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGerg2008PsFlashResult {
+    /// the temperature that satisfies the entropy; this is the answer
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the phase surface's compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar entropy at the answer, slot 8 of the 15-slot set
+    #[pyo3(get)]
+    pub s: PyQty,
+    /// the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the absolute entropy closure `S_target - S` at the returned temperature
+    #[pyo3(get)]
+    pub residual: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGerg2008PsFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Gerg2008PsFlashResult(temperature={:?}, z_factor={:?}, cp={:?}, s={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.s,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::Gerg2008PsFlashResult> for PyGerg2008PsFlashResult {
+    fn from(r: &azoth_eos::results::Gerg2008PsFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            s: PyQty {
+                magnitude_si: r.s.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            iterations: r.iterations,
+            residual: PyQty {
+                magnitude_si: r.residual,
+                unit: "J/(mol*K)".to_string(),
             },
             warnings: transport(&r.warnings),
         }
@@ -10478,6 +10621,149 @@ impl From<&azoth_eos::results::LeachmanEosPhaseResult> for PyLeachmanEosPhaseRes
                 unit: "m/s".to_string(),
             },
             kappa: r.kappa,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.leachman_ph_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LeachmanPhFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLeachmanPhFlashResult {
+    /// the temperature that satisfies the enthalpy; this is the answer
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the 15-slot kernel compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar enthalpy at the answer, slot 7 of the 15-slot set
+    #[pyo3(get)]
+    pub h: PyQty,
+    /// the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the relative enthalpy closure `(H - H_target)/|H_target|` at the returned temperature
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLeachmanPhFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LeachmanPhFlashResult(temperature={:?}, z_factor={:?}, cp={:?}, h={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.h,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::LeachmanPhFlashResult> for PyLeachmanPhFlashResult {
+    fn from(r: &azoth_eos::results::LeachmanPhFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            h: PyQty {
+                magnitude_si: r.h.value,
+                unit: "J/mol".to_string(),
+            },
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.leachman_ps_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LeachmanPsFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLeachmanPsFlashResult {
+    /// the temperature that satisfies the entropy; this is the answer
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the 15-slot kernel compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar entropy at the answer, slot 8 of the 15-slot set
+    #[pyo3(get)]
+    pub s: PyQty,
+    /// the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the absolute entropy closure `S_target - S` at the returned temperature
+    #[pyo3(get)]
+    pub residual: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLeachmanPsFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LeachmanPsFlashResult(temperature={:?}, z_factor={:?}, cp={:?}, s={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.s,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::LeachmanPsFlashResult> for PyLeachmanPsFlashResult {
+    fn from(r: &azoth_eos::results::LeachmanPsFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            s: PyQty {
+                magnitude_si: r.s.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            iterations: r.iterations,
+            residual: PyQty {
+                magnitude_si: r.residual,
+                unit: "J/(mol*K)".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }

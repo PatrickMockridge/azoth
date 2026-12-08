@@ -166,7 +166,9 @@ pub mod gerg2008_h2_phase;
 mod gerg2008_nh3;
 mod gerg2008_nh3_data;
 pub mod gerg2008_nh3_phase;
+pub mod gerg2008_ph_flash;
 pub mod gerg2008_phase;
+pub mod gerg2008_ps_flash;
 pub mod gerg_water_alpha;
 pub mod gt_surface_tension;
 pub mod gt_surface_tension_simple;
@@ -217,6 +219,8 @@ pub mod langmuir_adsorption;
 pub mod lbc_viscosity;
 pub mod leachman;
 pub mod leachman_eos_phase;
+pub mod leachman_ph_flash;
+pub mod leachman_ps_flash;
 pub mod letsou_stiel_viscosity;
 pub mod lgt_surface_tension;
 pub mod liquid_conductivity_polynom;
@@ -335,6 +339,7 @@ pub mod seawater_properties;
 pub mod siddiqi_lucas_diffusivity;
 pub mod silica_dissolution_constant;
 pub mod silica_scale_saturation;
+pub mod single_phase_flash;
 pub mod sips_adsorption;
 pub mod solid_fugacity;
 pub mod soreide_whitson_2026_aqueous_kij;
@@ -546,7 +551,9 @@ pub use gerg_water_alpha::gerg_water_alpha;
 pub use gerg2008_eos_phase::gerg2008_eos_phase;
 pub use gerg2008_h2_phase::gerg2008_h2_phase;
 pub use gerg2008_nh3_phase::gerg2008_nh3_phase;
+pub use gerg2008_ph_flash::gerg2008_ph_flash;
 pub use gerg2008_phase::gerg2008_phase;
+pub use gerg2008_ps_flash::gerg2008_ps_flash;
 pub use gt_surface_tension::gt_surface_tension;
 pub use gt_surface_tension_simple::gt_surface_tension_simple;
 pub use hayduk_minhas_diffusivity::{HaydukMinhasForm, hayduk_minhas_diffusivity};
@@ -587,6 +594,8 @@ pub use kta_viscosity::kta_viscosity;
 pub use langmuir_adsorption::langmuir_adsorption;
 pub use lbc_viscosity::lbc_viscosity;
 pub use leachman_eos_phase::leachman_eos_phase;
+pub use leachman_ph_flash::leachman_ph_flash;
+pub use leachman_ps_flash::leachman_ps_flash;
 pub use letsou_stiel_viscosity::letsou_stiel_viscosity;
 pub use lgt_surface_tension::lgt_surface_tension;
 pub use liquid_conductivity_polynom::liquid_conductivity_polynom;
@@ -696,11 +705,11 @@ pub use results::{
     FurstElectrolyteMod2004PhaseResult, FurstElectrolytePhaseResult, GeFlashResult,
     GeNrtlFlashResult, GeNrtlPhaseResult, GeUnifacPhaseResult, GeUnifacPsrkPhaseResult,
     GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult, GeVanLaarAcidPhaseResult, GeWilsonPhaseResult,
-    GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhaseResult,
-    GergWaterAlphaResult, GtSurfaceTensionResult, GtSurfaceTensionSimpleResult,
-    HaydukMinhasDiffusivityResult, HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus,
-    HighPressureDiffusivityResult, HumidAirDewPointResult, HumidAirEnthalpyResult,
-    HumidAirHumidityRatioResult, HumidAirRelativeHumidityResult,
+    GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhFlashResult,
+    Gerg2008PhaseResult, Gerg2008PsFlashResult, GergWaterAlphaResult, GtSurfaceTensionResult,
+    GtSurfaceTensionSimpleResult, HaydukMinhasDiffusivityResult, HeatOfVaporizationResult,
+    HeliumPhaseResult, HenryStatus, HighPressureDiffusivityResult, HumidAirDewPointResult,
+    HumidAirEnthalpyResult, HumidAirHumidityRatioResult, HumidAirRelativeHumidityResult,
     HumidAirSaturatedHeatCapacityResult, HumidAirSaturationPressureResult, HybridEosGeFlashResult,
     HydrateFormationTemperatureResult, HydrateFractionResult, HydrateRiskLevel,
     HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrideDesorptionGibbsEnergyResult,
@@ -709,13 +718,13 @@ pub use results::{
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
     InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult, KtaModViscosityResult, KtaViscosityResult, LangmuirAdsorptionResult,
-    LbcViscosityResult, LeachmanEosPhaseResult, LetsouStielViscosityResult,
-    LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
-    LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
-    MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
-    MercuryHydrocarbonBipResult, MethaneViscosityResult, MineralH2sBufferResult,
-    MineralMercuryBufferResult, MolarEnthalpyEntropyResult, MollerupAlphaResult,
-    MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
+    LbcViscosityResult, LeachmanEosPhaseResult, LeachmanPhFlashResult, LeachmanPsFlashResult,
+    LetsouStielViscosityResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
+    LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
+    Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
+    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MethaneViscosityResult,
+    MineralH2sBufferResult, MineralMercuryBufferResult, MolarEnthalpyEntropyResult,
+    MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
     NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
     NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,

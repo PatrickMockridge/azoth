@@ -1,0 +1,53 @@
+model = "eos.leachman_ph_flash"
+[[cases]]
+id = "leachman_ph_normal"
+tolerance = 1e-08
+[cases.inputs]
+P = 1000000.0
+H = 7965.955428192853
+hydrogen_type = "normal"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 299.2591330387107
+z_factor = 1.0058642643539637
+cp = 28.897459047279746
+h = 7965.9554281174715
+[[cases]]
+id = "leachman_ph_normal_plus100"
+tolerance = 1e-08
+[cases.inputs]
+P = 1000000.0
+H = 8065.955428192853
+hydrogen_type = "normal"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 302.71828737778714
+z_factor = 1.0058232852591413
+cp = 28.91993000713622
+h = 8065.955427915967
+[[cases]]
+id = "leachman_ph_para"
+tolerance = 1e-08
+[cases.inputs]
+P = 1000000.0
+H = 8965.861403876708
+hydrogen_type = "para"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 299.1912733822516
+z_factor = 1.005861268522243
+cp = 29.98801205150717
+h = 8965.861403802588
+[[cases]]
+id = "leachman_ph_ortho"
+tolerance = 1e-08
+[cases.inputs]
+P = 1000000.0
+H = 7632.362459875027
+hydrogen_type = "ortho"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 299.3193064393366
+z_factor = 1.0058389949264166
+cp = 28.53421832536749
+h = 7632.362459797097

@@ -1,0 +1,166 @@
+id = "eos.gerg2008_ps_flash"
+name = "GERG-2008 single-phase pressure-entropy flash"
+kind = "procedure"
+assumptions = [
+    "**the model answers the wrapper's single-phase branch.** `PSFlashGERG2008.run` runs a `TPflash` and, when it reports more than one phase, logs and returns without solving; no temperature is produced. The phase root is an input and a two-phase feed is outside the contract.",
+    "**the phase split is not re-tested at the answer.** The class checks the phase count only after the initial `TPflash`; a duty that would land in a two-phase region still returns a temperature on the starting root.",
+    "the phase root is fixed for the whole inversion; `compressed_phase` is the caller's stand-in for the TPflash's single-phase classification, and `getProperties_GERG2008` re-solves the density at each trial temperature through it.",
+    "the procedure is the class's `solveQ`: a damped Newton in `T` from `initial_temperature`, an absolute residual `S_target - S`, a ten-kelvin step clamp and the `correctFactor` recovery; the first pass's damping rule sets the factor to 1.0.",
+    "the returned temperature is the step after the last evaluated state; the model evaluates the surface once more at it for `z_factor`, `cp`, `s` and `residual`, without counting that evaluation as an iteration.",
+    "a trial temperature the phase surface cannot evaluate is fatal: the class has no catch, so the model propagates the failure; only the step clamp is a recovery.",
+    "the class's max/min temperature bracket is inert and is omitted; a 200-pass cap without tolerance is refused rather than returning the last iterate.",
+    "the target entropy is the equation's own slot 8, not a difference from a caller's datum, and is not comparable across `gerg_model` values.",
+    "the configuration is `SystemGERG2008Eos`: two phases by default, volume correction disabled, and the fugacity derivatives declared unimplemented; the solid, hydrate and phase-envelope tracer branches are outside this surface.",
+]
+references = [
+    "Kunz, O.; Wagner, W. (2012). \"The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004.\" Journal of Chemical & Engineering Data 57(11), 3032-3091.",
+    "Beckmuller, R.; Thol, M.; Sampson, I.; Lemmon, E. W.; Span, R. (2022). \"Extension of the equation of state for natural gases GERG-2008 with improved hydrogen parameters.\" Fluid Phase Equilibria 557, 113411.",
+    "Neumann, T.; Herrig, S.; Bell, I. H.; Beckmuller, R.; Span, R.; Thol, M. (2020). \"Ammonia as a constituent in natural gases - Tables for the GERG-2008 mixture model.\" Fluid Phase Equilibria 511, 112496.",
+    "NeqSim master, `thermodynamicoperations/flashops/PSFlashGERG2008.java` and `thermo/system/SystemGERG2008Eos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/gerg_leachman_flash_probe.tsv` - the converged temperatures, the model-type variants, the closures and the two-phase early return.",
+]
+[source]
+standard = "Kunz, O.; Wagner, W. (2012)"
+edition = "The GERG-2008 phase surface at the single root the initial TPflash classified, inverted for the temperature that carries a target total entropy at fixed pressure."
+[source.neqsim]
+class = "PSFlashGERG2008"
+members = [
+    "PSFlashGERG2008.run",
+    "PSFlashGERG2008.solveQ",
+    "PSFlashGERG2008.calcdQdT",
+    "PSFlashGERG2008.calcdQdTT",
+    "SystemGERG2008Eos.setGergModelType",
+    "SystemGERG2008Eos.useHydrogenEnhancedModel",
+    "SystemGERG2008Eos.useAmmoniaExtendedModel",
+    "SystemGERG2008Eos.commonInitialization",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "single_phase_ps_flash_temperature_newton"
+convergence = "absolute"
+tolerance = 1e-08
+max_iterations = 200
+initial_temperature = 298.0
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the GERG-2008 component names, mapped to the model's fixed order"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, held fixed; the temperature is what is solved for"
+[inputs.S]
+unit = "J/(mol*K)"
+description = "the target molar entropy, the equation's own slot 8 at the reference state; it is not a difference from a caller's datum"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, one per component, summing to one"
+[inputs.gerg_model]
+type = "enum"
+values = ["standard", "hydrogen_enhanced", "ammonia_extended"]
+description = "the parameter set: GERG-2008, the Beckmuller et al. (2022) hydrogen extension, or the Neumann et al. (2020) ammonia extension"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "the single-phase root the initial TPflash classified; fixed for the whole inversion"
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the temperature that satisfies the entropy; this is the answer"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the phase surface's compressibility factor at the answer"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the molar isobaric heat capacity at the answer"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the molar entropy at the answer, slot 8 of the 15-slot set"
+[outputs.iterations]
+unit = "dimensionless"
+description = "the wrapper's iteration counter; it starts at one and is incremented before each property evaluation"
+[outputs.residual]
+unit = "J/(mol*K)"
+description = "the absolute entropy closure `S_target - S` at the returned temperature"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PSFlashGERG2008.run"
+
+[provenance.outputs.overrides.z_factor]
+source = "NeqSim NeqSimGERG2008.propertiesGERG"
+
+[provenance.outputs.overrides.cp]
+source = "NeqSim NeqSimGERG2008.propertiesGERG"
+
+[provenance.outputs.overrides.s]
+source = "NeqSim NeqSimGERG2008.propertiesGERG"
+
+[provenance.algorithm.convergence]
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[provenance.algorithm.initial_temperature]
+source = "caller"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[provenance.algorithm.scheme]
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "INITIAL_FACTOR"
+value = 0.8
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "MIN_FACTOR"
+value = 0.1
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "INITIAL_ERROR"
+value = 1.0
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "INITIAL_ERROR_OLD"
+value = 1.0e11
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "MAX_TEMPERATURE_STEP"
+value = 10.0
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "NAN_TEMPERATURE_STEP"
+value = 1.0
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "NEGATIVE_TEMPERATURE_GUARD"
+value = 10.0
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[[provenance.constants]]
+name = "MIN_ITERATIONS"
+value = 3
+source = "NeqSim PSFlashGERG2008.solveQ"
+
+[implementations]
+python = "azoth.eos.gerg2008_ps_flash"
+rust = "azoth_eos::gerg2008_ps_flash"

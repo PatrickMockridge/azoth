@@ -74,6 +74,49 @@ pub fn gerg2008_eos_phase(
         }
     };
 
+    let x = composition(components, z, tables)?;
+
+    let p_kpa = P.value / 1000.0;
+    let density = gerg2008::phase_density(liquid, T.value, p_kpa, &x, tables).ok_or(
+        AzothError::SolverNotConverged {
+            iterations: 0,
+            residual: f64::NAN,
+            tolerance: 1.0e-7,
+        },
+    )?;
+    let props = gerg2008::properties(T.value, density, &x, tables);
+    if !(props.z > 0.0 && props.z.is_finite()) {
+        return Err(AzothError::SolverNotConverged {
+            iterations: 0,
+            residual: f64::NAN,
+            tolerance: 1.0e-7,
+        });
+    }
+    let ln_phi = log_fugacity_coefficients(components, T.value, density, &x, tables, props.z);
+
+    Ok(Gerg2008EosPhaseResult {
+        z_factor: props.z,
+        molar_volume: cubic_meters_per_mole(1.0e-3 / density),
+        ln_phi,
+        u: joules_per_mole(props.u),
+        h: joules_per_mole(props.h),
+        s: joules_per_mole_kelvin(props.s),
+        cv: joules_per_mole_kelvin(props.cv),
+        cp: joules_per_mole_kelvin(props.cp),
+        g: joules_per_mole(props.g),
+        w: meters_per_second(props.w),
+        kappa: props.kappa,
+        warnings,
+    })
+}
+
+/// Map GERG-2008 component names and fractions to the 1-indexed slot array, refusing an
+/// unknown name, an out-of-set component, a length mismatch and a non-unit sum.
+pub(crate) fn composition(
+    components: &[String],
+    z: &[f64],
+    tables: &Tables,
+) -> Result<[f64; MAX_COMPONENTS + 1]> {
     if components.len() != z.len() {
         return Err(AzothError::invalid_input(
             "z",
@@ -110,39 +153,7 @@ pub fn gerg2008_eos_phase(
             ),
         ));
     }
-
-    let p_kpa = P.value / 1000.0;
-    let density = gerg2008::phase_density(liquid, T.value, p_kpa, &x, tables).ok_or(
-        AzothError::SolverNotConverged {
-            iterations: 0,
-            residual: f64::NAN,
-            tolerance: 1.0e-7,
-        },
-    )?;
-    let props = gerg2008::properties(T.value, density, &x, tables);
-    if !(props.z > 0.0 && props.z.is_finite()) {
-        return Err(AzothError::SolverNotConverged {
-            iterations: 0,
-            residual: f64::NAN,
-            tolerance: 1.0e-7,
-        });
-    }
-    let ln_phi = log_fugacity_coefficients(components, T.value, density, &x, tables, props.z);
-
-    Ok(Gerg2008EosPhaseResult {
-        z_factor: props.z,
-        molar_volume: cubic_meters_per_mole(1.0e-3 / density),
-        ln_phi,
-        u: joules_per_mole(props.u),
-        h: joules_per_mole(props.h),
-        s: joules_per_mole_kelvin(props.s),
-        cv: joules_per_mole_kelvin(props.cv),
-        cp: joules_per_mole_kelvin(props.cp),
-        g: joules_per_mole(props.g),
-        w: meters_per_second(props.w),
-        kappa: props.kappa,
-        warnings,
-    })
+    Ok(x)
 }
 
 /// The fugacity coefficients as logarithms, one per named component in the caller's

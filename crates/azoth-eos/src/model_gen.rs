@@ -67,7 +67,9 @@
 //!   - specs/models/eos/gerg2008_eos_phase.toml
 //!   - specs/models/eos/gerg2008_h2_phase.toml
 //!   - specs/models/eos/gerg2008_nh3_phase.toml
+//!   - specs/models/eos/gerg2008_ph_flash.toml
 //!   - specs/models/eos/gerg2008_phase.toml
+//!   - specs/models/eos/gerg2008_ps_flash.toml
 //!   - specs/models/eos/gt_surface_tension.toml
 //!   - specs/models/eos/gt_surface_tension_simple.toml
 //!   - specs/models/eos/hc_dew_pressure.toml
@@ -87,6 +89,8 @@
 //!   - specs/models/eos/kent_eisenberg_phase.toml
 //!   - specs/models/eos/lbc_viscosity.toml
 //!   - specs/models/eos/leachman_eos_phase.toml
+//!   - specs/models/eos/leachman_ph_flash.toml
+//!   - specs/models/eos/leachman_ps_flash.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
 //!   - specs/models/eos/mason_saxena_conductivity.toml
@@ -16336,6 +16340,148 @@ pub static GERG2008_NH3_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: GERG2008_NH3_PHASE_CASES,
 };
 
+static GERG2008_PH_FLASH_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "P",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute pressure; zero and below are not states",
+    },
+}];
+
+static GERG2008_PH_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "gerg_ph_standard",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", -812.96969071507)],
+        flags: &[],
+        lists: &[("components", &["nitrogen", "CO2", "methane"])],
+        strings: &[("gerg_model", "standard"), ("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.01, 0.01, 0.98])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 280.1416575853647),
+            ("z_factor", 0.978490387263474),
+            ("cp", 36.18801364106184),
+            ("h", -812.9696907478565),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "gerg_ph_standard_plus100",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", -712.96969071507)],
+        flags: &[],
+        lists: &[("components", &["nitrogen", "CO2", "methane"])],
+        strings: &[("gerg_model", "standard"), ("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.01, 0.01, 0.98])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 282.9028363554211),
+            ("z_factor", 0.9792313074633487),
+            ("cp", 36.24540454358598),
+            ("h", -712.9696907413573),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "gerg_ph_h2",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", -589.0991987021373)],
+        flags: &[],
+        lists: &[("components", &["methane", "hydrogen"])],
+        strings: &[
+            ("gerg_model", "hydrogen_enhanced"),
+            ("compressed_phase", "vapour"),
+        ],
+        vectors: &[("z", &[0.85, 0.15])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 284.73998716125703),
+            ("z_factor", 0.986400685462179),
+            ("cp", 35.07416539748377),
+            ("h", -589.0991987173911),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "gerg_ph_nh3",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", -5626.26744078884)],
+        flags: &[],
+        lists: &[("components", &["methane", "ammonia"])],
+        strings: &[
+            ("gerg_model", "ammonia_extended"),
+            ("compressed_phase", "vapour"),
+        ],
+        vectors: &[("z", &[0.9, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 300.56955608738025),
+            ("z_factor", 0.9788810436562694),
+            ("cp", 36.70017827423115),
+            ("h", -5626.26744098242),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static GERG2008_PH_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_ph_flash_reciprocal_newton",
+    convergence: "relative",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: Some(298.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.gerg2008_ph_flash`.
+pub static GERG2008_PH_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.gerg2008_ph_flash",
+    kind: "procedure",
+    algorithm: Some(&GERG2008_PH_FLASH_ALGORITHM),
+    checks: GERG2008_PH_FLASH_CHECKS,
+    cases: GERG2008_PH_FLASH_CASES,
+};
+
 static GERG2008_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -16472,6 +16618,124 @@ pub static GERG2008_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&GERG2008_PHASE_ALGORITHM),
     checks: GERG2008_PHASE_CHECKS,
     cases: GERG2008_PHASE_CASES,
+};
+
+static GERG2008_PS_FLASH_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "P",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute pressure; zero and below are not states",
+    },
+}];
+
+static GERG2008_PS_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "gerg_ps_standard",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 2000000.0), ("S", -18.50892889368651)],
+        flags: &[],
+        lists: &[("components", &["nitrogen", "CO2", "methane"])],
+        strings: &[("gerg_model", "standard"), ("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.01, 0.01, 0.98])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 349.96893723363996),
+            ("z_factor", 0.9824757940727024),
+            ("cp", 39.1716780654667),
+            ("s", -18.508928893659107),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "gerg_ps_h2",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 2000000.0), ("S", -15.835262727075728)],
+        flags: &[],
+        lists: &[("components", &["methane", "hydrogen"])],
+        strings: &[
+            ("gerg_model", "hydrogen_enhanced"),
+            ("compressed_phase", "vapour"),
+        ],
+        vectors: &[("z", &[0.85, 0.15])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 351.35991007620873),
+            ("z_factor", 0.9900688604295822),
+            ("cp", 37.647220538729314),
+            ("s", -15.835262727075728),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "gerg_ps_nh3",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("S", -12.376893755208709)],
+        flags: &[],
+        lists: &[("components", &["methane", "ammonia"])],
+        strings: &[
+            ("gerg_model", "ammonia_extended"),
+            ("compressed_phase", "vapour"),
+        ],
+        vectors: &[("z", &[0.9, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("temperature", 349.82807100098694),
+            ("z_factor", 0.9880180617530794),
+            ("cp", 38.243471486827346),
+            ("s", -12.376893755198966),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static GERG2008_PS_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_ps_flash_temperature_newton",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: Some(298.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.gerg2008_ps_flash`.
+pub static GERG2008_PS_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.gerg2008_ps_flash",
+    kind: "procedure",
+    algorithm: Some(&GERG2008_PS_FLASH_ALGORITHM),
+    checks: GERG2008_PS_FLASH_CHECKS,
+    cases: GERG2008_PS_FLASH_CASES,
 };
 
 static GT_SURFACE_TENSION_CHECKS: &[SpecCheck] = &[
@@ -20036,6 +20300,230 @@ pub static LEACHMAN_EOS_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&LEACHMAN_EOS_PHASE_ALGORITHM),
     checks: LEACHMAN_EOS_PHASE_CHECKS,
     cases: LEACHMAN_EOS_PHASE_CASES,
+};
+
+static LEACHMAN_PH_FLASH_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "P",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute pressure; zero and below are not states",
+    },
+}];
+
+static LEACHMAN_PH_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "leachman_ph_normal",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", 7965.955428192853)],
+        flags: &[],
+        lists: &[],
+        strings: &[("hydrogen_type", "normal"), ("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 299.2591330387107),
+            ("z_factor", 1.0058642643539637),
+            ("cp", 28.897459047279746),
+            ("h", 7965.9554281174715),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "leachman_ph_normal_plus100",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", 8065.955428192853)],
+        flags: &[],
+        lists: &[],
+        strings: &[("hydrogen_type", "normal"), ("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 302.71828737778714),
+            ("z_factor", 1.0058232852591413),
+            ("cp", 28.91993000713622),
+            ("h", 8065.955427915967),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "leachman_ph_para",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", 8965.861403876708)],
+        flags: &[],
+        lists: &[],
+        strings: &[("hydrogen_type", "para"), ("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 299.1912733822516),
+            ("z_factor", 1.005861268522243),
+            ("cp", 29.98801205150717),
+            ("h", 8965.861403802588),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "leachman_ph_ortho",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 1000000.0), ("H", 7632.362459875027)],
+        flags: &[],
+        lists: &[],
+        strings: &[("hydrogen_type", "ortho"), ("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 299.3193064393366),
+            ("z_factor", 1.0058389949264166),
+            ("cp", 28.53421832536749),
+            ("h", 7632.362459797097),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static LEACHMAN_PH_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_ph_flash_reciprocal_newton",
+    convergence: "relative",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: Some(298.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.leachman_ph_flash`.
+pub static LEACHMAN_PH_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.leachman_ph_flash",
+    kind: "procedure",
+    algorithm: Some(&LEACHMAN_PH_FLASH_ALGORITHM),
+    checks: LEACHMAN_PH_FLASH_CHECKS,
+    cases: LEACHMAN_PH_FLASH_CASES,
+};
+
+static LEACHMAN_PS_FLASH_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "P",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute pressure; zero and below are not states",
+    },
+}];
+
+static LEACHMAN_PS_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "leachman_ps_normal",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 2000000.0), ("S", 88.53250777016825)],
+        flags: &[],
+        lists: &[],
+        strings: &[("hydrogen_type", "normal"), ("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 363.5385495070653),
+            ("z_factor", 1.0102797542082886),
+            ("cp", 29.192272987082468),
+            ("s", 88.53250777016825),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "leachman_ps_para",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("P", 2000000.0), ("S", 95.23292333035158)],
+        flags: &[],
+        lists: &[],
+        strings: &[("hydrogen_type", "para"), ("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 361.96255599433124),
+            ("z_factor", 1.010323878214056),
+            ("cp", 29.506751594450094),
+            ("s", 95.23292333035155),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static LEACHMAN_PS_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_ps_flash_temperature_newton",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: Some(298.0),
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.leachman_ps_flash`.
+pub static LEACHMAN_PS_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.leachman_ps_flash",
+    kind: "procedure",
+    algorithm: Some(&LEACHMAN_PS_FLASH_ALGORITHM),
+    checks: LEACHMAN_PS_FLASH_CHECKS,
+    cases: LEACHMAN_PS_FLASH_CASES,
 };
 
 static LGT_SURFACE_TENSION_CHECKS: &[SpecCheck] = &[
@@ -45904,7 +46392,9 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &GERG2008_EOS_PHASE_SPEC,
     &GERG2008_H2_PHASE_SPEC,
     &GERG2008_NH3_PHASE_SPEC,
+    &GERG2008_PH_FLASH_SPEC,
     &GERG2008_PHASE_SPEC,
+    &GERG2008_PS_FLASH_SPEC,
     &GT_SURFACE_TENSION_SPEC,
     &GT_SURFACE_TENSION_SIMPLE_SPEC,
     &HC_DEW_PRESSURE_SPEC,
@@ -45924,6 +46414,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &KENT_EISENBERG_PHASE_SPEC,
     &LBC_VISCOSITY_SPEC,
     &LEACHMAN_EOS_PHASE_SPEC,
+    &LEACHMAN_PH_FLASH_SPEC,
+    &LEACHMAN_PS_FLASH_SPEC,
     &LGT_SURFACE_TENSION_SPEC,
     &LIQUID_CONDUCTIVITY_POLYNOM_SPEC,
     &MASON_SAXENA_CONDUCTIVITY_SPEC,

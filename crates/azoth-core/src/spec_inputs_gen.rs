@@ -129,7 +129,9 @@
 //!   - specs/models/eos/gerg2008_eos_phase.toml
 //!   - specs/models/eos/gerg2008_h2_phase.toml
 //!   - specs/models/eos/gerg2008_nh3_phase.toml
+//!   - specs/models/eos/gerg2008_ph_flash.toml
 //!   - specs/models/eos/gerg2008_phase.toml
+//!   - specs/models/eos/gerg2008_ps_flash.toml
 //!   - specs/calcs/eos/gerg_water_alpha.toml
 //!   - specs/models/eos/gt_surface_tension.toml
 //!   - specs/models/eos/gt_surface_tension_simple.toml
@@ -171,6 +173,8 @@
 //!   - specs/calcs/eos/langmuir_adsorption.toml
 //!   - specs/models/eos/lbc_viscosity.toml
 //!   - specs/models/eos/leachman_eos_phase.toml
+//!   - specs/models/eos/leachman_ph_flash.toml
+//!   - specs/models/eos/leachman_ps_flash.toml
 //!   - specs/calcs/eos/letsou_stiel_viscosity.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
@@ -2161,9 +2165,15 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.gerg2008_nh3_phase", "T", "thermodynamic_temperature"),
     ("eos.gerg2008_nh3_phase", "P", "pressure"),
     ("eos.gerg2008_nh3_phase", "z", "dimensionless"),
+    ("eos.gerg2008_ph_flash", "P", "pressure"),
+    ("eos.gerg2008_ph_flash", "H", "molar_energy"),
+    ("eos.gerg2008_ph_flash", "z", "dimensionless"),
     ("eos.gerg2008_phase", "T", "thermodynamic_temperature"),
     ("eos.gerg2008_phase", "P", "pressure"),
     ("eos.gerg2008_phase", "z", "dimensionless"),
+    ("eos.gerg2008_ps_flash", "P", "pressure"),
+    ("eos.gerg2008_ps_flash", "S", "molar_heat_capacity"),
+    ("eos.gerg2008_ps_flash", "z", "dimensionless"),
     (
         "eos.gerg_water_alpha",
         "temperature",
@@ -2482,6 +2492,10 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.lbc_viscosity", "critical_volume", "molar_volume"),
     ("eos.leachman_eos_phase", "T", "thermodynamic_temperature"),
     ("eos.leachman_eos_phase", "P", "pressure"),
+    ("eos.leachman_ph_flash", "P", "pressure"),
+    ("eos.leachman_ph_flash", "H", "molar_energy"),
+    ("eos.leachman_ps_flash", "P", "pressure"),
+    ("eos.leachman_ps_flash", "S", "molar_heat_capacity"),
     ("eos.letsou_stiel_viscosity", "molar_mass", "molar_mass"),
     (
         "eos.letsou_stiel_viscosity",
