@@ -184,6 +184,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.kta_viscosity`](../eos/kta_viscosity.md) | Helium viscosity from the KTA correlation. Use it for pure helium transport screening; the class refuses every other component. | `partially_verified` | — |
 | [`eos.langmuir_adsorption`](../eos/langmuir_adsorption.md) | Surface excess of one gas component on a solid by the Langmuir isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |
 | [`eos.lbc_viscosity`](../eos/lbc_viscosity.md) | Liquid viscosity from the Lohrenz-Bray-Clark correlation | `partially_verified` | — |
+| [`eos.leachman_eos_phase`](../eos/leachman_eos_phase.md) | Leachman hydrogen phase state with the analytic fugacity coefficient | `partially_verified` | — |
 | [`eos.letsou_stiel_viscosity`](../eos/letsou_stiel_viscosity.md) | Saturated-liquid viscosity of a pure component from the Letsou-Stiel correlation. Use it inside its reduced-temperature band; outside it the class refuses. | `partially_verified` | — |
 | [`eos.lgt_surface_tension`](../eos/lgt_surface_tension.md) | Surface tension from the linear-gradient theory | `partially_verified` | — |
 | [`eos.liquid_conductivity_polynom`](../eos/liquid_conductivity_polynom.md) | Liquid thermal conductivity from the LIQCOND polynomial | `partially_verified` | — |

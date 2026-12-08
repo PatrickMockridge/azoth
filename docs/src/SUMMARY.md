@@ -261,6 +261,7 @@
   - [Ionic aqueous phase selection](./eos/ionic_aqueous_phase_equilibrium.md)
   - [Fugacity coefficients of a Kent-Eisenberg phase](./eos/kent_eisenberg_phase.md)
   - [Liquid viscosity from the Lohrenz-Bray-Clark correlation](./eos/lbc_viscosity.md)
+  - [Leachman hydrogen phase state with the analytic fugacity coefficient](./eos/leachman_eos_phase.md)
   - [Surface tension from the linear-gradient theory](./eos/lgt_surface_tension.md)
   - [Liquid thermal conductivity from the LIQCOND polynomial](./eos/liquid_conductivity_polynom.md)
   - [Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities](./eos/mason_saxena_conductivity.md)

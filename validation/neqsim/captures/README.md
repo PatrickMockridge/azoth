@@ -329,6 +329,49 @@ cd validation/neqsim
   > captures/gerg2008_eos_phase_probe.tsv
 ```
 
+## Leachman phase surface
+
+**`LeachmanEosPhaseProbe` records the phase surface over the ported Leachman hydrogen
+equation.** For each state it builds a fresh `SystemLeachmanEos` (solids off), takes the
+`PhaseLeachmanEos`, and initialises it once as `GAS` and once as `LIQUID`, printing the
+density root (`mol/L` and `kg/m³`), the `propertiesLeachman` 15-vector (pressure, Z,
+`dP/dD`, `d²P/dD²`, `d²P/dTD`, `dP/dT`, `u`, `h`, `s`, `cv`, `cp`, `w`, `g`, `JT`, `kappa`),
+the `a0` and `ar` slots, the bar-scaled molar volume beside the physical `1e-3/D`, the
+phase and base getters, and the component's analytic `fugcoef`, `dFdN` and neutralized
+cubic members. It also runs `DensityLeachman(0)` and `DensityLeachman(2)` per isomer and
+`ReferenceEosLiquidDensitySolver.solve` on the Leachman pressure and `dPdDsave` lambdas with
+the class's own bounds, beside a local copy of the 2000-interval arithmetic fallback.
+
+Two root facts constrain the port. The liquid gate is `T < T_c` **and** a `LIQUID`
+initialisation; at or above `T_c` a liquid request silently takes `DensityLeachman(0)`
+(the 40 K/50 bara and 400 K/100 bara pairs are equal). At the triple point
+`DensityLeachman(2)` returns `ierr = 1` — its ideal-gas fallback — while the shared solver
+finds the dense root at 38.1854658 mol/L, which is why `NeqSimLeachman` scans rather than
+reusing the kernel's flag-2 path.
+
+The phase's `Z` is not the kernel slot. After the final `super.init` it is
+`Z_kernel · (R_L/R_NeqSim) · (M_component/M_L)`: the phase's `molarVolume` uses the
+databank molar mass 2.016 g/mol while the kernel's density uses `M_L = 2.01588 g/mol`, and
+the base class uses `R = 8.3144621`. The capture prints `phase_z` and `props.z` side by
+side; the product is 1.0000653, and `ln φ = ar00 + ar01 − ln(phase_z)` (the component's
+analytic `fugcoef`). The internal molar volume is `M_component·1e5/(D·M_L) ≈ 100.006/D`;
+the physical volume is `1e-3/D`. The base `getdPdTVn` uses `+ar11` where the kernel's
+`dPdT` uses `−ar11`, and the base `getSoundSpeed`/`getKappa` recompute with NeqSim's `R`;
+all three are evidence, not the model's contract. Zero temperature and zero pressure do not
+throw through the class (`NO_REFUSAL` rows) — they return degenerate states, so the model
+refuses them in its range checks instead. The probe is in package
+`neqsim.thermo.util.leachman` because `R_L`, `M_L`, `Tc`, `Dc` and `dPdDsave` are
+package-private.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d /tmp/azoth-probes \
+  LeachmanEosPhaseProbe.java
+../../tools/gated.sh java -cp /tmp/azoth-probes:neqsim-588eeac.jar \
+  neqsim.thermo.util.leachman.LeachmanEosPhaseProbe \
+  > captures/leachman_eos_phase_probe.tsv
+```
+
 ## Amine screening and CO2 equilibrium
 
 **`AmineProbe` records the two `thermo/util/amines` utility classes that produce numbers.**

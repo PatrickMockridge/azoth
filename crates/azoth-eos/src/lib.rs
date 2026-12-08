@@ -216,6 +216,7 @@ pub mod kta_viscosity;
 pub mod langmuir_adsorption;
 pub mod lbc_viscosity;
 pub mod leachman;
+pub mod leachman_eos_phase;
 pub mod letsou_stiel_viscosity;
 pub mod lgt_surface_tension;
 pub mod liquid_conductivity_polynom;
@@ -585,6 +586,7 @@ pub use kta_mod_viscosity::kta_mod_viscosity;
 pub use kta_viscosity::kta_viscosity;
 pub use langmuir_adsorption::langmuir_adsorption;
 pub use lbc_viscosity::lbc_viscosity;
+pub use leachman_eos_phase::leachman_eos_phase;
 pub use letsou_stiel_viscosity::letsou_stiel_viscosity;
 pub use lgt_surface_tension::lgt_surface_tension;
 pub use liquid_conductivity_polynom::liquid_conductivity_polynom;
@@ -707,14 +709,15 @@ pub use results::{
     HydrogenPhaseResult, IapwsHenryLawResult, IapwsSaturationPressureResult, IdealGasCpResult,
     InterfacePropertiesResult, IonicAqueousPhaseEquilibriumResult, KatzFiroozabadiBipResult,
     KentEisenbergPhaseResult, KtaModViscosityResult, KtaViscosityResult, LangmuirAdsorptionResult,
-    LbcViscosityResult, LetsouStielViscosityResult, LgtSurfaceTensionResult,
-    LiquidConductivityPolynomResult, LiquidHeatCapacityResult, LiquidViscosityPureResult,
-    MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult,
-    MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult,
-    MethaneViscosityResult, MineralH2sBufferResult, MineralMercuryBufferResult,
-    MolarEnthalpyEntropyResult, MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
-    NaphthenateFitParameterRow, NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult,
-    NaphthenateRisk, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    LbcViscosityResult, LeachmanEosPhaseResult, LetsouStielViscosityResult,
+    LgtSurfaceTensionResult, LiquidConductivityPolynomResult, LiquidHeatCapacityResult,
+    LiquidViscosityPureResult, MasonSaxenaConductivityResult, Matcop5PrumrAlphaResult,
+    MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult, MatcopPrumrNewAlphaResult,
+    MercuryHydrocarbonBipResult, MethaneViscosityResult, MineralH2sBufferResult,
+    MineralMercuryBufferResult, MolarEnthalpyEntropyResult, MollerupAlphaResult,
+    MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
+    NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
+    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenConductivityFactorResult, ParahydrogenConversionHeatResult,
     ParahydrogenCpCorrectionResult, ParahydrogenEquilibrationTimeResult,

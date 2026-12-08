@@ -234,6 +234,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.ionic_aqueous_phase_equilibrium`](./ionic_aqueous_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `IonicAqueousPhaseEquilibrium` |
 | [`eos.kent_eisenberg_phase`](./kent_eisenberg_phase.md) | `direct composition` | NeqSim master `PhaseKentEisenberg` |
 | [`eos.lbc_viscosity`](./lbc_viscosity.md) | `direct composition` | NeqSim master `LBCViscosityMethod` |
+| [`eos.leachman_eos_phase`](./leachman_eos_phase.md) | `safeguarded_liquid_scan` | Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009) |
 | [`eos.lgt_surface_tension`](./lgt_surface_tension.md) | `lgt_density_integration` | NeqSim master `LGTSurfaceTension` |
 | [`eos.liquid_conductivity_polynom`](./liquid_conductivity_polynom.md) | `direct composition` | NeqSim master `liquidphysicalproperties/conductivity/Conductivity` |
 | [`eos.mason_saxena_conductivity`](./mason_saxena_conductivity.md) | `direct composition` | Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988) |

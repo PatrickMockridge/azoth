@@ -858,23 +858,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier3.leachman.port"
-tier = 3
-title = "Leachman"
-state = "port"
-loc = 1093
-deps = 21
-capture = "validation/neqsim/GeGamma.java"
-new_solver = true
-size = "M"
-classes = [
-    "ComponentLeachmanEos",
-    "NeqSimLeachman",
-    "PhaseLeachmanEos",
-    "SystemLeachmanEos",
-]
-
-[[package]]
 id = "tier3.hydrate.unreachable"
 tier = 3
 title = "Hydrate"

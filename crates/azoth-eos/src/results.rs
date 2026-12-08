@@ -124,6 +124,57 @@ impl CalcResult for HydrogenPhaseResult {
     }
 }
 
+/// Result of `eos.leachman_eos_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LeachmanEosPhaseResult {
+    /// The kernel compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The phase's physical molar volume.
+    pub molar_volume: MolarVolume,
+    /// The analytic fugacity coefficient, as a logarithm.
+    pub ln_phi: f64,
+    /// The internal energy.
+    pub u: MolarEnergy,
+    /// The enthalpy.
+    pub h: MolarEnergy,
+    /// The entropy.
+    pub s: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The Gibbs energy.
+    pub g: MolarEnergy,
+    /// The speed of sound.
+    pub w: Velocity,
+    /// The isentropic exponent.
+    pub kappa: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for LeachmanEosPhaseResult {
+    const CALC_ID: &'static str = "eos.leachman_eos_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "molar_volume",
+        "ln_phi",
+        "u",
+        "h",
+        "s",
+        "cv",
+        "cp",
+        "g",
+        "w",
+        "kappa",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.helium_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct HeliumPhaseResult {

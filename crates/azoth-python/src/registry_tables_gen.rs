@@ -189,6 +189,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.kta_viscosity" => azoth_eos::results::KtaViscosityResult::FIELDS.to_vec(),
         "eos.langmuir_adsorption" => azoth_eos::results::LangmuirAdsorptionResult::FIELDS.to_vec(),
         "eos.lbc_viscosity" => azoth_eos::results::LbcViscosityResult::FIELDS.to_vec(),
+        "eos.leachman_eos_phase" => azoth_eos::results::LeachmanEosPhaseResult::FIELDS.to_vec(),
         "eos.letsou_stiel_viscosity" => azoth_eos::results::LetsouStielViscosityResult::FIELDS.to_vec(),
         "eos.lgt_surface_tension" => azoth_eos::results::LgtSurfaceTensionResult::FIELDS.to_vec(),
         "eos.liquid_conductivity_polynom" => azoth_eos::results::LiquidConductivityPolynomResult::FIELDS.to_vec(),
