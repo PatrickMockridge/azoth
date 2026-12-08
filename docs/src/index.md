@@ -326,7 +326,9 @@ Five sections, and the difference between them is the point:
 - [`eos.gerg2008_eos_phase`](./eos/gerg2008_eos_phase.md) — GERG-2008 phase state with fugacity coefficients
 - [`eos.gerg2008_h2_phase`](./eos/gerg2008_h2_phase.md) — GERG-2008-H2 phase state
 - [`eos.gerg2008_nh3_phase`](./eos/gerg2008_nh3_phase.md) — GERG-2008-NH3 phase state
+- [`eos.gerg2008_ph_flash`](./eos/gerg2008_ph_flash.md) — GERG-2008 single-phase pressure-enthalpy flash
 - [`eos.gerg2008_phase`](./eos/gerg2008_phase.md) — GERG-2008 phase state
+- [`eos.gerg2008_ps_flash`](./eos/gerg2008_ps_flash.md) — GERG-2008 single-phase pressure-entropy flash
 - [`eos.gt_surface_tension`](./eos/gt_surface_tension.md) — Surface tension from the full gradient theory
 - [`eos.gt_surface_tension_simple`](./eos/gt_surface_tension_simple.md) — Surface tension from the simplified gradient theory
 - [`eos.hc_dew_pressure`](./eos/hc_dew_pressure.md) — HC dew-point pressure
@@ -346,6 +348,8 @@ Five sections, and the difference between them is the point:
 - [`eos.kent_eisenberg_phase`](./eos/kent_eisenberg_phase.md) — Fugacity coefficients of a Kent-Eisenberg phase
 - [`eos.lbc_viscosity`](./eos/lbc_viscosity.md) — Liquid viscosity from the Lohrenz-Bray-Clark correlation
 - [`eos.leachman_eos_phase`](./eos/leachman_eos_phase.md) — Leachman hydrogen phase state with the analytic fugacity coefficient
+- [`eos.leachman_ph_flash`](./eos/leachman_ph_flash.md) — Leachman single-phase pressure-enthalpy flash
+- [`eos.leachman_ps_flash`](./eos/leachman_ps_flash.md) — Leachman single-phase pressure-entropy flash
 - [`eos.lgt_surface_tension`](./eos/lgt_surface_tension.md) — Surface tension from the linear-gradient theory
 - [`eos.liquid_conductivity_polynom`](./eos/liquid_conductivity_polynom.md) — Liquid thermal conductivity from the LIQCOND polynomial
 - [`eos.mason_saxena_conductivity`](./eos/mason_saxena_conductivity.md) — Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities

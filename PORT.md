@@ -48,7 +48,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 No checkbox: these classes are plumbing, dead, or excluded.
 
-### internal — 278 classes
+### internal — 273 classes
 - Cubic EOS breadth (4 classes)
 - Plumbing (125 classes)
 - the gas diffusivity method (1 classes)
@@ -73,7 +73,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - Upstream support types (4 classes)
 - GERG (1 classes)
 - Hydrate (6 classes)
-- GERG2008/Leachman flash plumbing (5 classes) — system and PH/PS flash wrappers around the already-ported phase equations
 - Plumbing (2 classes)
 - Wax (3 classes)
 - Wax default-model provenance (1 classes)

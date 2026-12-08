@@ -143,7 +143,9 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.gerg2008_eos_phase`](../eos/gerg2008_eos_phase.md) | GERG-2008 phase state with fugacity coefficients | `partially_verified` | — |
 | [`eos.gerg2008_h2_phase`](../eos/gerg2008_h2_phase.md) | GERG-2008-H2 phase state | `partially_verified` | — |
 | [`eos.gerg2008_nh3_phase`](../eos/gerg2008_nh3_phase.md) | GERG-2008-NH3 phase state | `partially_verified` | — |
+| [`eos.gerg2008_ph_flash`](../eos/gerg2008_ph_flash.md) | GERG-2008 single-phase pressure-enthalpy flash | `partially_verified` | — |
 | [`eos.gerg2008_phase`](../eos/gerg2008_phase.md) | GERG-2008 phase state | `partially_verified` | — |
+| [`eos.gerg2008_ps_flash`](../eos/gerg2008_ps_flash.md) | GERG-2008 single-phase pressure-entropy flash | `partially_verified` | — |
 | [`eos.gerg_water_alpha`](../eos/gerg_water_alpha.md) | The GERG water attraction-temperature function, with its solid and liquid coefficient sets. Use it when a cubic EOS carries the GERG water alpha. | `partially_verified` | — |
 | [`eos.gt_surface_tension`](../eos/gt_surface_tension.md) | Surface tension from the full gradient theory | `partially_verified` | — |
 | [`eos.gt_surface_tension_simple`](../eos/gt_surface_tension_simple.md) | Surface tension from the simplified gradient theory | `partially_verified` | — |
@@ -185,6 +187,8 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.langmuir_adsorption`](../eos/langmuir_adsorption.md) | Surface excess of one gas component on a solid by the Langmuir isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |
 | [`eos.lbc_viscosity`](../eos/lbc_viscosity.md) | Liquid viscosity from the Lohrenz-Bray-Clark correlation | `partially_verified` | — |
 | [`eos.leachman_eos_phase`](../eos/leachman_eos_phase.md) | Leachman hydrogen phase state with the analytic fugacity coefficient | `partially_verified` | — |
+| [`eos.leachman_ph_flash`](../eos/leachman_ph_flash.md) | Leachman single-phase pressure-enthalpy flash | `partially_verified` | — |
+| [`eos.leachman_ps_flash`](../eos/leachman_ps_flash.md) | Leachman single-phase pressure-entropy flash | `partially_verified` | — |
 | [`eos.letsou_stiel_viscosity`](../eos/letsou_stiel_viscosity.md) | Saturated-liquid viscosity of a pure component from the Letsou-Stiel correlation. Use it inside its reduced-temperature band; outside it the class refuses. | `partially_verified` | — |
 | [`eos.lgt_surface_tension`](../eos/lgt_surface_tension.md) | Surface tension from the linear-gradient theory | `partially_verified` | — |
 | [`eos.liquid_conductivity_polynom`](../eos/liquid_conductivity_polynom.md) | Liquid thermal conductivity from the LIQCOND polynomial | `partially_verified` | — |

@@ -3406,6 +3406,34 @@ class Gerg2008Nh3PhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Gerg2008PhFlashResult(_HasWarnings):
+    """Result of ``eos.gerg2008_ph_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.gerg2008_ph_flash"
+
+    #: the temperature that satisfies the enthalpy; this is the answer
+    temperature: Q
+
+    #: the phase surface's compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar enthalpy at the answer, slot 7 of the 15-slot set
+    h: Q
+
+    #: the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    iterations: int
+
+    #: the relative enthalpy closure `(H - H_target)/|H_target|` at the returned temperature
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class Gerg2008PhaseResult(_HasWarnings):
     """Result of ``eos.gerg2008_phase``."""
 
@@ -3431,6 +3459,34 @@ class Gerg2008PhaseResult(_HasWarnings):
 
     #: the Gibbs energy, `h - T s`
     g: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Gerg2008PsFlashResult(_HasWarnings):
+    """Result of ``eos.gerg2008_ps_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.gerg2008_ps_flash"
+
+    #: the temperature that satisfies the entropy; this is the answer
+    temperature: Q
+
+    #: the phase surface's compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar entropy at the answer, slot 8 of the 15-slot set
+    s: Q
+
+    #: the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    iterations: int
+
+    #: the absolute entropy closure `S_target - S` at the returned temperature
+    residual: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -4201,6 +4257,62 @@ class LeachmanEosPhaseResult(_HasWarnings):
 
     #: the isentropic exponent `w^2 M_L/(R_L T 1000 Z)`
     kappa: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LeachmanPhFlashResult(_HasWarnings):
+    """Result of ``eos.leachman_ph_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.leachman_ph_flash"
+
+    #: the temperature that satisfies the enthalpy; this is the answer
+    temperature: Q
+
+    #: the 15-slot kernel compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar enthalpy at the answer, slot 7 of the 15-slot set
+    h: Q
+
+    #: the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    iterations: int
+
+    #: the relative enthalpy closure `(H - H_target)/|H_target|` at the returned temperature
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LeachmanPsFlashResult(_HasWarnings):
+    """Result of ``eos.leachman_ps_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.leachman_ps_flash"
+
+    #: the temperature that satisfies the entropy; this is the answer
+    temperature: Q
+
+    #: the 15-slot kernel compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar entropy at the answer, slot 8 of the 15-slot set
+    s: Q
+
+    #: the wrapper's iteration counter; it starts at one and is incremented before each property evaluation
+    iterations: int
+
+    #: the absolute entropy closure `S_target - S` at the returned temperature
+    residual: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

@@ -1,0 +1,46 @@
+model = "eos.gerg2008_ps_flash"
+[[cases]]
+id = "gerg_ps_standard"
+tolerance = 1e-08
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane"]
+z = [0.01, 0.01, 0.98]
+P = 2000000.0
+S = -18.50892889368651
+gerg_model = "standard"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 349.96893723363996
+z_factor = 0.9824757940727024
+cp = 39.1716780654667
+s = -18.508928893659107
+[[cases]]
+id = "gerg_ps_h2"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "hydrogen"]
+z = [0.85, 0.15]
+P = 2000000.0
+S = -15.835262727075728
+gerg_model = "hydrogen_enhanced"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 351.35991007620873
+z_factor = 0.9900688604295822
+cp = 37.647220538729314
+s = -15.835262727075728
+[[cases]]
+id = "gerg_ps_nh3"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "ammonia"]
+z = [0.9, 0.1]
+P = 1000000.0
+S = -12.376893755208709
+gerg_model = "ammonia_extended"
+compressed_phase = "vapour"
+[cases.expected]
+temperature = 349.82807100098694
+z_factor = 0.9880180617530794
+cp = 38.243471486827346
+s = -12.376893755198966

@@ -166,6 +166,8 @@ from azoth.core.result import (
     Gerg2008H2PhaseResult,
     Gerg2008Nh3PhaseResult,
     Gerg2008PhaseResult,
+    Gerg2008PhFlashResult,
+    Gerg2008PsFlashResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
     GeUnifacPsrkPhaseResult,
@@ -213,6 +215,8 @@ from azoth.core.result import (
     LangmuirAdsorptionResult,
     LbcViscosityResult,
     LeachmanEosPhaseResult,
+    LeachmanPhFlashResult,
+    LeachmanPsFlashResult,
     LetsouStielViscosityResult,
     LgtSurfaceTensionResult,
     LiquidConductivityPolynomResult,
@@ -516,7 +520,9 @@ __all__ = [
     "gerg2008_eos_phase",
     "gerg2008_h2_phase",
     "gerg2008_nh3_phase",
+    "gerg2008_ph_flash",
     "gerg2008_phase",
+    "gerg2008_ps_flash",
     "gerg_water_alpha",
     "hayduk_minhas_diffusivity",
     "hc_dew_pressure",
@@ -553,6 +559,8 @@ __all__ = [
     "langmuir_adsorption",
     "lbc_viscosity",
     "leachman_eos_phase",
+    "leachman_ph_flash",
+    "leachman_ps_flash",
     "letsou_stiel_viscosity",
     "liquid_conductivity_polynom",
     "liquid_heat_capacity",
@@ -843,6 +851,8 @@ _GE_UNIFAC_PSRK_PHASE = "eos.ge_unifac_psrk_phase"
 _GE_UNIFAC_UMRPRU_PHASE = "eos.ge_unifac_umrpru_phase"
 _GERG2008_H2_PHASE = "eos.gerg2008_h2_phase"
 _GERG2008_EOS_PHASE = "eos.gerg2008_eos_phase"
+_GERG2008_PH_FLASH = "eos.gerg2008_ph_flash"
+_GERG2008_PS_FLASH = "eos.gerg2008_ps_flash"
 _GERG2008_NH3_PHASE = "eos.gerg2008_nh3_phase"
 _GERG2008_PHASE = "eos.gerg2008_phase"
 _CDFT_SURFACE_TENSION = "eos.cdft_surface_tension"
@@ -884,6 +894,8 @@ _KTA_VISCOSITY = "eos.kta_viscosity"
 _KTA_MOD_VISCOSITY = "eos.kta_mod_viscosity"
 _LBC_VISCOSITY = "eos.lbc_viscosity"
 _LEACHMAN_EOS_PHASE = "eos.leachman_eos_phase"
+_LEACHMAN_PH_FLASH = "eos.leachman_ph_flash"
+_LEACHMAN_PS_FLASH = "eos.leachman_ps_flash"
 _LETSOU_STIEL_VISCOSITY = "eos.letsou_stiel_viscosity"
 _DESMUKH_MATHER_PHASE = "eos.desmukh_mather_phase"
 _EFFECTIVE_DIFFUSION = "eos.effective_diffusion"
@@ -4952,6 +4964,53 @@ def leachman_eos_phase(
     )
 
 
+def leachman_ph_flash(
+    P: Q,
+    H: Q,
+    hydrogen_type: str = "normal",
+    compressed_phase: str = "vapour",
+) -> LeachmanPhFlashResult:
+    """The temperature that carries a target molar enthalpy for pure hydrogen.
+
+    ``compressed_phase`` is the single-phase root the wrapper's ``TPflash`` classified;
+    a two-phase starting feed is the class's logged early return, not an answer. The
+    enthalpy is the equation's own slot 7, not a difference from a caller's datum.
+
+    Raises:
+        OutOfRangeError: if ``P`` is not positive.
+        InvalidInputError: if an isomer or a root is not usable, or ``H`` is zero.
+        SolverNotConvergedError: if a trial temperature has no density root.
+
+    See :func:`azoth.eos.reference.leachman_ph_flash`.
+    """
+    return resolve(_LEACHMAN_PH_FLASH)(  # type: ignore[no-any-return]
+        P=P, H=H, hydrogen_type=hydrogen_type, compressed_phase=compressed_phase
+    )
+
+
+def leachman_ps_flash(
+    P: Q,
+    S: Q,
+    hydrogen_type: str = "normal",
+    compressed_phase: str = "vapour",
+) -> LeachmanPsFlashResult:
+    """The temperature that carries a target molar entropy for pure hydrogen.
+
+    The entropy is the equation's own slot 8; the phase root and the single-phase
+    precondition are the same as the enthalpy flash.
+
+    Raises:
+        OutOfRangeError: if ``P`` is not positive.
+        InvalidInputError: if an isomer or a root is not usable.
+        SolverNotConvergedError: if a trial temperature has no density root.
+
+    See :func:`azoth.eos.reference.leachman_ps_flash`.
+    """
+    return resolve(_LEACHMAN_PS_FLASH)(  # type: ignore[no-any-return]
+        P=P, S=S, hydrogen_type=hydrogen_type, compressed_phase=compressed_phase
+    )
+
+
 def water_phase(T: Q, P: Q) -> WaterPhaseResult:
     """The IAPWS-IF97 water phase state at a temperature and pressure.
 
@@ -5877,6 +5936,67 @@ def gerg2008_eos_phase(
         components=components,
         T=T,
         P=P,
+        z=z,
+        gerg_model=gerg_model,
+        compressed_phase=compressed_phase,
+    )
+
+
+def gerg2008_ph_flash(
+    components: list[str],
+    P: Q,
+    H: Q,
+    z: list[float],
+    gerg_model: str,
+    compressed_phase: str,
+) -> Gerg2008PhFlashResult:
+    """The temperature that carries a target molar enthalpy at fixed pressure.
+
+    ``compressed_phase`` is the single-phase root the wrapper's ``TPflash`` classified;
+    a two-phase starting feed is the class's logged early return, not an answer. ``H``
+    is the equation's own slot 7, and it is not comparable across ``gerg_model`` values.
+
+    Raises:
+        OutOfRangeError: if ``P`` is not positive.
+        InvalidInputError: if a name, a set or a root is not usable, or ``H`` is zero.
+        SolverNotConvergedError: if a trial temperature has no density root.
+
+    See :func:`azoth.eos.reference.gerg2008_ph_flash`.
+    """
+    return resolve(_GERG2008_PH_FLASH)(  # type: ignore[no-any-return]
+        components=components,
+        P=P,
+        H=H,
+        z=z,
+        gerg_model=gerg_model,
+        compressed_phase=compressed_phase,
+    )
+
+
+def gerg2008_ps_flash(
+    components: list[str],
+    P: Q,
+    S: Q,
+    z: list[float],
+    gerg_model: str,
+    compressed_phase: str,
+) -> Gerg2008PsFlashResult:
+    """The temperature that carries a target molar entropy at fixed pressure.
+
+    ``S`` is the equation's own slot 8; the phase root and the single-phase precondition
+    are the same as the enthalpy flash.
+
+    Raises:
+        OutOfRangeError: if ``P`` is not positive.
+        InvalidInputError: if a name, a set or a root is not usable.
+        SolverNotConvergedError: if a trial temperature has no density root.
+
+    See :func:`azoth.eos.reference.gerg2008_ps_flash`.
+    """
+    return resolve(_GERG2008_PS_FLASH)(  # type: ignore[no-any-return]
+        components=components,
+        P=P,
+        S=S,
         z=z,
         gerg_model=gerg_model,
         compressed_phase=compressed_phase,

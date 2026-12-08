@@ -3512,6 +3512,34 @@ pub fn gerg2008_nh3_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// GERG-2008 single-phase pressure-enthalpy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, P, H, z, gerg_model, compressed_phase))]
+#[pyo3(text_signature = "(components, P, H, z, gerg_model, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn gerg2008_ph_flash(
+    py: Python<'_>,
+    components: Vec<String>,
+    P: f64,
+    H: f64,
+    z: Vec<f64>,
+    gerg_model: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyGerg2008PhFlashResult> {
+    azoth_eos::gerg2008_ph_flash::gerg2008_ph_flash(
+        &components,
+        pascals(P),
+        joules_per_mole(H),
+        &z,
+        gerg_model,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyGerg2008PhFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// GERG-2008 phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3529,6 +3557,34 @@ pub fn gerg2008_phase(
     azoth_eos::gerg2008_phase::gerg2008_phase(&components, kelvins(T), pascals(P), &z)
         .map(|r| crate::transport_gen::PyGerg2008PhaseResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// GERG-2008 single-phase pressure-entropy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, P, S, z, gerg_model, compressed_phase))]
+#[pyo3(text_signature = "(components, P, S, z, gerg_model, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn gerg2008_ps_flash(
+    py: Python<'_>,
+    components: Vec<String>,
+    P: f64,
+    S: f64,
+    z: Vec<f64>,
+    gerg_model: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyGerg2008PsFlashResult> {
+    azoth_eos::gerg2008_ps_flash::gerg2008_ps_flash(
+        &components,
+        pascals(P),
+        joules_per_mole_kelvin(S),
+        &z,
+        gerg_model,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyGerg2008PsFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// GERG water alpha function.
@@ -4248,6 +4304,54 @@ pub fn leachman_eos_phase(
         compressed_phase,
     )
     .map(|r| crate::transport_gen::PyLeachmanEosPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Leachman single-phase pressure-enthalpy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, H, hydrogen_type, compressed_phase))]
+#[pyo3(text_signature = "(P, H, hydrogen_type, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn leachman_ph_flash(
+    py: Python<'_>,
+    P: f64,
+    H: f64,
+    hydrogen_type: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyLeachmanPhFlashResult> {
+    azoth_eos::leachman_ph_flash::leachman_ph_flash(
+        pascals(P),
+        joules_per_mole(H),
+        hydrogen_type,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyLeachmanPhFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Leachman single-phase pressure-entropy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, S, hydrogen_type, compressed_phase))]
+#[pyo3(text_signature = "(P, S, hydrogen_type, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn leachman_ps_flash(
+    py: Python<'_>,
+    P: f64,
+    S: f64,
+    hydrogen_type: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyLeachmanPsFlashResult> {
+    azoth_eos::leachman_ps_flash::leachman_ps_flash(
+        pascals(P),
+        joules_per_mole_kelvin(S),
+        hydrogen_type,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyLeachmanPsFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

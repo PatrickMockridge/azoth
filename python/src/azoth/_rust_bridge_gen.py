@@ -237,6 +237,8 @@ from azoth.core.result import (
     Gerg2008H2PhaseResult,
     Gerg2008Nh3PhaseResult,
     Gerg2008PhaseResult,
+    Gerg2008PhFlashResult,
+    Gerg2008PsFlashResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
     GeUnifacPsrkPhaseResult,
@@ -315,6 +317,8 @@ from azoth.core.result import (
     LangmuirAdsorptionResult,
     LbcViscosityResult,
     LeachmanEosPhaseResult,
+    LeachmanPhFlashResult,
+    LeachmanPsFlashResult,
     LeakBlowdownDiagnostic,
     LeakBlowdownPoint,
     LeakBlowdownResult,
@@ -937,7 +941,9 @@ __all__ = [
     "gerg2008_eos_phase",
     "gerg2008_h2_phase",
     "gerg2008_nh3_phase",
+    "gerg2008_ph_flash",
     "gerg2008_phase",
+    "gerg2008_ps_flash",
     "gerg_water_alpha",
     "gibbs_reactor",
     "gt_surface_tension",
@@ -994,6 +1000,8 @@ __all__ = [
     "langmuir_adsorption",
     "lbc_viscosity",
     "leachman_eos_phase",
+    "leachman_ph_flash",
+    "leachman_ps_flash",
     "leak_blowdown",
     "legacy_screening_release",
     "letsou_stiel_viscosity",
@@ -4063,6 +4071,28 @@ def gerg2008_nh3_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Ger
     )
 
 
+def gerg2008_ph_flash(components: list[str], P: Q, H: Q, z: list[float], gerg_model: str, compressed_phase: str) -> Gerg2008PhFlashResult:
+    """``eos.gerg2008_ph_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.gerg2008_ph_flash")
+    result = _core.gerg2008_ph_flash(
+        list(components),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        list(z),
+        gerg_model,
+        compressed_phase,
+    )
+    return Gerg2008PhFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def gerg2008_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg2008PhaseResult:
     """``eos.gerg2008_phase``, computed in Rust."""
     spec = _models_gen.model("eos.gerg2008_phase")
@@ -4080,6 +4110,28 @@ def gerg2008_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg200
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def gerg2008_ps_flash(components: list[str], P: Q, S: Q, z: list[float], gerg_model: str, compressed_phase: str) -> Gerg2008PsFlashResult:
+    """``eos.gerg2008_ps_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.gerg2008_ps_flash")
+    result = _core.gerg2008_ps_flash(
+        list(components),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "S", S),
+        list(z),
+        gerg_model,
+        compressed_phase,
+    )
+    return Gerg2008PsFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        iterations=result.iterations,
+        residual=from_si(result.residual.magnitude_si, result.residual.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -4778,6 +4830,46 @@ def leachman_eos_phase(T: Q, P: Q, hydrogen_type: str='normal', compressed_phase
         g=from_si(result.g.magnitude_si, result.g.unit),
         w=from_si(result.w.magnitude_si, result.w.unit),
         kappa=result.kappa,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def leachman_ph_flash(P: Q, H: Q, hydrogen_type: str='normal', compressed_phase: str='vapour') -> LeachmanPhFlashResult:
+    """``eos.leachman_ph_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.leachman_ph_flash")
+    result = _core.leachman_ph_flash(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        hydrogen_type,
+        compressed_phase,
+    )
+    return LeachmanPhFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def leachman_ps_flash(P: Q, S: Q, hydrogen_type: str='normal', compressed_phase: str='vapour') -> LeachmanPsFlashResult:
+    """``eos.leachman_ps_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.leachman_ps_flash")
+    result = _core.leachman_ps_flash(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "S", S),
+        hydrogen_type,
+        compressed_phase,
+    )
+    return LeachmanPsFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        iterations=result.iterations,
+        residual=from_si(result.residual.magnitude_si, result.residual.unit),
         warnings=_warnings(result.warnings),
     )
 

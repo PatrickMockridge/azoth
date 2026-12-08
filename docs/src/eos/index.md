@@ -215,7 +215,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.gerg2008_eos_phase`](./gerg2008_eos_phase.md) | `bracketed_liquid_scan` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gerg2008_h2_phase`](./gerg2008_h2_phase.md) | `log_volume_newton` | Beckmüller et al. (2022) |
 | [`eos.gerg2008_nh3_phase`](./gerg2008_nh3_phase.md) | `log_volume_newton` | Neumann et al. (2020) |
+| [`eos.gerg2008_ph_flash`](./gerg2008_ph_flash.md) | `single_phase_ph_flash_reciprocal_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gerg2008_phase`](./gerg2008_phase.md) | `log_volume_newton` | Kunz, O.; Wagner, W. (2012) |
+| [`eos.gerg2008_ps_flash`](./gerg2008_ps_flash.md) | `single_phase_ps_flash_temperature_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gt_surface_tension`](./gt_surface_tension.md) | `gt_full_density_newton` | NeqSim master `GTSurfaceTensionFullGT` |
 | [`eos.gt_surface_tension_simple`](./gt_surface_tension_simple.md) | `gt_simple_density_newton` | NeqSim master `GTSurfaceTensionSimple` |
 | [`eos.hc_dew_pressure`](./hc_dew_pressure.md) | `dew_pressure_fixed_point` | NeqSim `HCdewPointPressureFlash` over `DewPointPressureFlash` |
@@ -235,6 +237,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.kent_eisenberg_phase`](./kent_eisenberg_phase.md) | `direct composition` | NeqSim master `PhaseKentEisenberg` |
 | [`eos.lbc_viscosity`](./lbc_viscosity.md) | `direct composition` | NeqSim master `LBCViscosityMethod` |
 | [`eos.leachman_eos_phase`](./leachman_eos_phase.md) | `safeguarded_liquid_scan` | Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009) |
+| [`eos.leachman_ph_flash`](./leachman_ph_flash.md) | `single_phase_ph_flash_reciprocal_newton` | Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009) |
+| [`eos.leachman_ps_flash`](./leachman_ps_flash.md) | `single_phase_ps_flash_temperature_newton` | Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009) |
 | [`eos.lgt_surface_tension`](./lgt_surface_tension.md) | `lgt_density_integration` | NeqSim master `LGTSurfaceTension` |
 | [`eos.liquid_conductivity_polynom`](./liquid_conductivity_polynom.md) | `direct composition` | NeqSim master `liquidphysicalproperties/conductivity/Conductivity` |
 | [`eos.mason_saxena_conductivity`](./mason_saxena_conductivity.md) | `direct composition` | Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988) |
