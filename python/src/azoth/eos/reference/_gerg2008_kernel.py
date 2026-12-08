@@ -5,18 +5,23 @@ The base model and its hydrogen extension differ only in the composition-depende
 tables and leaves the pure-fluid data, the ideal-gas part and the density solve alone. The
 arithmetic therefore lives here once, and each model selects its table set.
 
-The pure-fluid tables and the ideal-gas data are shared and stay in ``_gerg2008_data``.
+The pure-fluid and ideal-gas data, the binary reducing parameters and the pairwise
+departure tables are per-set: the base set is the parent's 21 components, the hydrogen set
+changes pair tables, and the ammonia set adds a 22nd component and its own term families.
 """
 
 from __future__ import annotations
 
 import math
+from typing import Any
 
 from azoth.core.numerics import divide, natural_log
 from azoth.eos.reference import _gerg2008_data as data
+from azoth.eos.reference import _gerg2008_nh3_kernel as nh3_kernel
 
 R = data.R
 NCOMP = data.NCOMP
+MAX_COMPONENTS = 22
 
 _COMPONENT_NAMES = [
     "",
@@ -41,6 +46,7 @@ _COMPONENT_NAMES = [
     "H2S",
     "helium",
     "argon",
+    "ammonia",
 ]
 _NAME_TO_INDEX = {name: i for i, name in enumerate(_COMPONENT_NAMES) if name}
 
@@ -48,32 +54,58 @@ _EPSILON = 1e-15
 
 
 class Tables:
-    """The composition-dependent coefficient tables.
+    """The coefficient tables a `SetupGERG()` fills.
 
-    The binary reducing parameters and the pairwise departure tables; the pure-fluid and
-    ideal-gas data stay in ``_gerg2008_data``, as in the Rust kernel.
+    The component count, the pure-fluid and ideal-gas data, the binary reducing
+    parameters, the pairwise departure tables, and the optional extension blocks.
     """
 
     __slots__ = (
         "BTIJ",
         "BVIJ",
         "CIJK",
+        "COIK",
+        "DC",
         "DIJK",
+        "DOIK",
         "EIJK",
         "FIJ",
+        "GAO",
         "GIJK",
         "GTIJ",
         "GVIJ",
+        "KEXP",
         "KEXPIJ",
+        "KPOL",
         "KPOLIJ",
+        "MM",
         "MNUMB",
+        "N0I",
+        "NCOMP",
+        "NH3_DEP",
         "NIJK",
+        "NOIK",
+        "TC",
+        "TH0I",
         "TIJK",
+        "TOIK",
     )
 
     def __init__(
         self,
         *,
+        NCOMP: int,
+        MM: list[float],
+        DC: list[float],
+        TC: list[float],
+        KPOL: list[int],
+        KEXP: list[int],
+        COIK: list[list[int]],
+        DOIK: list[list[int]],
+        TOIK: list[list[float]],
+        NOIK: list[list[float]],
+        N0I: list[list[float]],
+        TH0I: list[list[float]],
         BVIJ: list[list[float]],
         GVIJ: list[list[float]],
         BTIJ: list[list[float]],
@@ -88,7 +120,21 @@ class Tables:
         CIJK: list[list[float]],
         EIJK: list[list[float]],
         GIJK: list[list[float]],
+        GAO: dict[str, Any] | None,
+        NH3_DEP: dict[str, Any] | None,
     ) -> None:
+        self.NCOMP: int = NCOMP
+        self.MM: list[float] = MM
+        self.DC: list[float] = DC
+        self.TC: list[float] = TC
+        self.KPOL: list[int] = KPOL
+        self.KEXP: list[int] = KEXP
+        self.COIK: list[list[int]] = COIK
+        self.DOIK: list[list[int]] = DOIK
+        self.TOIK: list[list[float]] = TOIK
+        self.NOIK: list[list[float]] = NOIK
+        self.N0I: list[list[float]] = N0I
+        self.TH0I: list[list[float]] = TH0I
         self.BVIJ: list[list[float]] = BVIJ
         self.GVIJ: list[list[float]] = GVIJ
         self.BTIJ: list[list[float]] = BTIJ
@@ -103,9 +149,23 @@ class Tables:
         self.CIJK: list[list[float]] = CIJK
         self.EIJK: list[list[float]] = EIJK
         self.GIJK: list[list[float]] = GIJK
+        self.GAO: dict[str, Any] | None = GAO
+        self.NH3_DEP: dict[str, Any] | None = NH3_DEP
 
 
 BASE = Tables(
+    NCOMP=data.NCOMP,
+    MM=data.MM,
+    DC=data.DC,
+    TC=data.TC,
+    KPOL=data.KPOL,
+    KEXP=data.KEXP,
+    COIK=data.COIK,
+    DOIK=data.DOIK,
+    TOIK=data.TOIK,
+    NOIK=data.NOIK,
+    N0I=data.N0I,
+    TH0I=data.TH0I,
     BVIJ=data.BVIJ,
     GVIJ=data.GVIJ,
     BTIJ=data.BTIJ,
@@ -120,15 +180,22 @@ BASE = Tables(
     CIJK=data.CIJK,
     EIJK=data.EIJK,
     GIJK=data.GIJK,
+    GAO=None,
+    NH3_DEP=None,
 )
 
 
-def composition(components: list[str], z: list[float]) -> list[float]:
-    """Map the component names to the fixed GERG-2008 order."""
-    x = [0.0] * (NCOMP + 1)
+def is_component(name: str) -> bool:
+    """Whether `name` is a GERG component at all, in any table set."""
+    return name in _NAME_TO_INDEX
+
+
+def composition(components: list[str], z: list[float], ncomp: int = NCOMP) -> list[float]:
+    """Map the component names to the fixed GERG-2008 order, within `ncomp` components."""
+    x = [0.0] * (MAX_COMPONENTS + 1)
     for name, fraction in zip(components, z, strict=True):
         index = _NAME_TO_INDEX.get(name)
-        if index is None:
+        if index is None or index > ncomp:
             raise KeyError(name)
         x[index] += fraction
     return x
@@ -138,10 +205,10 @@ def reducing_parameters(x: list[float], tables: Tables) -> tuple[float, float]:
     """The composition-averaged reducing temperature and density."""
     tr = 0.0
     vr = 0.0
-    for i in range(1, NCOMP + 1):
+    for i in range(1, tables.NCOMP + 1):
         if x[i] > _EPSILON:
             f = 1.0
-            for j in range(i, NCOMP + 1):
+            for j in range(i, tables.NCOMP + 1):
                 if x[j] > _EPSILON:
                     xij = f * (x[i] * x[j]) * (x[i] + x[j])
                     vr += xij * tables.GVIJ[i][j] / (tables.BVIJ[i][j] * x[i] + x[j])
@@ -151,39 +218,43 @@ def reducing_parameters(x: list[float], tables: Tables) -> tuple[float, float]:
     return tr, dr
 
 
-def alpha0(t: float, d: float, x: list[float]) -> list[float]:
+def alpha0(t: float, d: float, x: list[float], tables: Tables) -> list[float]:
     """The ideal-gas Helmholtz energy and its first two `tau` derivatives."""
     log_d = natural_log(d) if d > _EPSILON else natural_log(_EPSILON)
     log_t = natural_log(t)
     a0 = [0.0, 0.0, 0.0]
-    for i in range(1, NCOMP + 1):
+    for i in range(1, tables.NCOMP + 1):
         if x[i] > _EPSILON:
             log_xd = log_d + natural_log(x[i])
             sum_hyp0 = 0.0
             sum_hyp1 = 0.0
             sum_hyp2 = 0.0
             for j in range(4, 8):
-                if data.TH0I[i][j] > _EPSILON:
-                    th0t = data.TH0I[i][j] / t
+                if tables.TH0I[i][j] > _EPSILON:
+                    th0t = tables.TH0I[i][j] / t
                     ep = math.exp(th0t)
                     em = 1.0 / ep
                     hsn = (ep - em) / 2.0
                     hcn = (ep + em) / 2.0
                     if j == 4 or j == 6:
                         log_hyp = natural_log(abs(hsn))
-                        sum_hyp0 += data.N0I[i][j] * log_hyp
-                        sum_hyp1 += data.N0I[i][j] * th0t * hcn / hsn
-                        sum_hyp2 += data.N0I[i][j] * (th0t / hsn) * (th0t / hsn)
+                        sum_hyp0 += tables.N0I[i][j] * log_hyp
+                        sum_hyp1 += tables.N0I[i][j] * th0t * hcn / hsn
+                        sum_hyp2 += tables.N0I[i][j] * (th0t / hsn) * (th0t / hsn)
                     else:
                         log_hyp = natural_log(abs(hcn))
-                        sum_hyp0 -= data.N0I[i][j] * log_hyp
-                        sum_hyp1 -= data.N0I[i][j] * th0t * hsn / hcn
-                        sum_hyp2 += data.N0I[i][j] * (th0t / hcn) * (th0t / hcn)
+                        sum_hyp0 -= tables.N0I[i][j] * log_hyp
+                        sum_hyp1 -= tables.N0I[i][j] * th0t * hsn / hcn
+                        sum_hyp2 += tables.N0I[i][j] * (th0t / hcn) * (th0t / hcn)
             a0[0] += x[i] * (
-                log_xd + data.N0I[i][1] + data.N0I[i][2] / t - data.N0I[i][3] * log_t + sum_hyp0
+                log_xd
+                + tables.N0I[i][1]
+                + tables.N0I[i][2] / t
+                - tables.N0I[i][3] * log_t
+                + sum_hyp0
             )
-            a0[1] += x[i] * (data.N0I[i][3] + data.N0I[i][2] / t + sum_hyp1)
-            a0[2] += -x[i] * (data.N0I[i][3] + sum_hyp2)
+            a0[1] += x[i] * (tables.N0I[i][3] + tables.N0I[i][2] / t + sum_hyp1)
+            a0[2] += -x[i] * (tables.N0I[i][3] + sum_hyp2)
     return a0
 
 
@@ -205,58 +276,59 @@ def alphar(itau: bool, t: float, d: float, x: list[float], tables: Tables) -> li
 
     # The tau-dependent parts, with the short-form sharing of the propane exponents.
     taup0 = [0.0] * 13
-    for k in range(1, data.KPOL[5] + data.KEXP[5] + 1):
-        taup0[k] = math.exp(data.TOIK[5][k] * lntau)
-    taup = [[0.0] * 25 for _ in range(NCOMP + 1)]
-    for i in range(1, NCOMP + 1):
+    for k in range(1, tables.KPOL[5] + tables.KEXP[5] + 1):
+        taup0[k] = math.exp(tables.TOIK[5][k] * lntau)
+    taup = [[0.0] * 25 for _ in range(MAX_COMPONENTS + 1)]
+    for i in range(1, tables.NCOMP + 1):
         if x[i] > _EPSILON:
             short = i > 4 and i != 15 and i != 18 and i != 20
-            for k in range(1, data.KPOL[i] + data.KEXP[i] + 1):
+            for k in range(1, tables.KPOL[i] + tables.KEXP[i] + 1):
                 if short:
-                    taup[i][k] = data.NOIK[i][k] * taup0[k]
+                    taup[i][k] = tables.NOIK[i][k] * taup0[k]
                 else:
-                    taup[i][k] = data.NOIK[i][k] * math.exp(data.TOIK[i][k] * lntau)
+                    taup[i][k] = tables.NOIK[i][k] * math.exp(tables.TOIK[i][k] * lntau)
 
     # Pure-fluid contributions.
-    for i in range(1, NCOMP + 1):
+    for i in range(1, tables.NCOMP + 1):
         if x[i] <= _EPSILON:
             continue
-        for k in range(1, data.KPOL[i] + 1):
-            ndt = x[i] * delp[data.DOIK[i][k]] * taup[i][k]
-            ndtd = ndt * data.DOIK[i][k]
+        for k in range(1, tables.KPOL[i] + 1):
+            ndt = x[i] * delp[tables.DOIK[i][k]] * taup[i][k]
+            ndtd = ndt * tables.DOIK[i][k]
             ar[0][1] += ndtd
-            ar[0][2] += ndtd * (data.DOIK[i][k] - 1)
+            ar[0][2] += ndtd * (tables.DOIK[i][k] - 1)
             if itau:
-                ndtt = ndt * data.TOIK[i][k]
+                ndtt = ndt * tables.TOIK[i][k]
                 ar[0][0] += ndt
                 ar[1][0] += ndtt
-                ar[2][0] += ndtt * (data.TOIK[i][k] - 1.0)
-                ar[1][1] += ndtt * data.DOIK[i][k]
-                ar[1][2] += ndtt * data.DOIK[i][k] * (data.DOIK[i][k] - 1)
-                ar[0][3] += ndtd * (data.DOIK[i][k] - 1) * (data.DOIK[i][k] - 2)
-        for k in range(1 + data.KPOL[i], data.KPOL[i] + data.KEXP[i] + 1):
-            ndt = x[i] * delp[data.DOIK[i][k]] * taup[i][k] * expd[data.COIK[i][k]]
-            ex = data.COIK[i][k] * delp[data.COIK[i][k]]
-            ex2 = data.DOIK[i][k] - ex
+                ar[2][0] += ndtt * (tables.TOIK[i][k] - 1.0)
+                ar[1][1] += ndtt * tables.DOIK[i][k]
+                ar[1][2] += ndtt * tables.DOIK[i][k] * (tables.DOIK[i][k] - 1)
+                ar[0][3] += ndtd * (tables.DOIK[i][k] - 1) * (tables.DOIK[i][k] - 2)
+        for k in range(1 + tables.KPOL[i], tables.KPOL[i] + tables.KEXP[i] + 1):
+            ndt = x[i] * delp[tables.DOIK[i][k]] * taup[i][k] * expd[tables.COIK[i][k]]
+            ex = tables.COIK[i][k] * delp[tables.COIK[i][k]]
+            ex2 = tables.DOIK[i][k] - ex
             ex3 = ex2 * (ex2 - 1.0)
             ar[0][1] += ndt * ex2
-            ar[0][2] += ndt * (ex3 - data.COIK[i][k] * ex)
+            ar[0][2] += ndt * (ex3 - tables.COIK[i][k] * ex)
             if itau:
-                ndtt = ndt * data.TOIK[i][k]
+                ndtt = ndt * tables.TOIK[i][k]
                 ar[0][0] += ndt
                 ar[1][0] += ndtt
-                ar[2][0] += ndtt * (data.TOIK[i][k] - 1.0)
+                ar[2][0] += ndtt * (tables.TOIK[i][k] - 1.0)
                 ar[1][1] += ndtt * ex2
-                ar[1][2] += ndtt * (ex3 - data.COIK[i][k] * ex)
+                ar[1][2] += ndtt * (ex3 - tables.COIK[i][k] * ex)
                 ar[0][3] += ndt * (
-                    ex3 * (ex2 - 2.0) - ex * (3.0 * ex2 - 3.0 + data.COIK[i][k]) * data.COIK[i][k]
+                    ex3 * (ex2 - 2.0)
+                    - ex * (3.0 * ex2 - 3.0 + tables.COIK[i][k]) * tables.COIK[i][k]
                 )
 
     # Mixture departure contributions.
-    for i in range(1, NCOMP):
+    for i in range(1, tables.NCOMP):
         if x[i] <= _EPSILON:
             continue
-        for j in range(i + 1, NCOMP + 1):
+        for j in range(i + 1, tables.NCOMP + 1):
             if x[j] <= _EPSILON:
                 continue
             mn = tables.MNUMB[i][j]
@@ -302,18 +374,23 @@ def alphar(itau: bool, t: float, d: float, x: list[float], tables: Tables) -> li
                         + 2.0 * tables.DIJK[mn][k]
                     )
 
+    if tables.GAO is not None:
+        nh3_kernel.gao_terms(ar, del_, tau, x[tables.GAO["index"]], itau, tables.GAO)
+    if tables.NH3_DEP is not None:
+        nh3_kernel.nh3_departure(ar, del_, tau, x, itau, tables.NH3_DEP)
+
     return ar
 
 
-def molar_mass(x: list[float]) -> float:
+def molar_mass(x: list[float], tables: Tables) -> float:
     """The molar mass of a composition, g/mol."""
-    return sum(x[i] * data.MM[i] for i in range(1, NCOMP + 1))
+    return sum(x[i] * tables.MM[i] for i in range(1, tables.NCOMP + 1))
 
 
 def properties(t: float, d: float, x: list[float], tables: Tables) -> dict[str, float]:
     """The property set at a temperature (K), density (mol/L) and composition."""
-    mm = molar_mass(x)
-    a0 = alpha0(t, d, x)
+    mm = molar_mass(x, tables)
+    a0 = alpha0(t, d, x, tables)
     ar = alphar(True, t, d, x, tables)
 
     rt = R * t
@@ -341,17 +418,17 @@ def pressure(t: float, d: float, x: list[float], tables: Tables) -> tuple[float,
     return d * R * t * z, R * t * (1.0 + 2.0 * ar[0][1] + ar[0][2])
 
 
-def pseudo_critical(x: list[float]) -> tuple[float, float]:
+def pseudo_critical(x: list[float], tables: Tables) -> tuple[float, float]:
     """The pseudo-critical temperature and density."""
-    tcx = sum(x[i] * data.TC[i] for i in range(1, NCOMP + 1))
-    vcx = sum(x[i] / data.DC[i] for i in range(1, NCOMP + 1))
+    tcx = sum(x[i] * tables.TC[i] for i in range(1, tables.NCOMP + 1))
+    vcx = sum(x[i] / tables.DC[i] for i in range(1, tables.NCOMP + 1))
     dcx = 1.0 / vcx if vcx > _EPSILON else 0.0
     return tcx, dcx
 
 
 def solve_density(t: float, pressure_kpa: float, x: list[float], tables: Tables) -> float:
     """Solve `P(D) = pressure_kpa` for the molar density (mol/L)."""
-    _, dcx = pseudo_critical(x)
+    _, dcx = pseudo_critical(x, tables)
     d = pressure_kpa / R / t
     plog = natural_log(pressure_kpa)
     vlog = -natural_log(d)
@@ -389,11 +466,13 @@ def solve_density(t: float, pressure_kpa: float, x: list[float], tables: Tables)
 
 __all__ = [
     "BASE",
+    "MAX_COMPONENTS",
     "NCOMP",
     "R",
     "Tables",
     "alphar",
     "composition",
+    "is_component",
     "molar_mass",
     "pressure",
     "properties",

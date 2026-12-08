@@ -279,6 +279,30 @@ cd validation/neqsim
   > captures/gerg2008_h2_probe.tsv
 ```
 
+## GERG-2008-NH3
+
+**`Gerg2008Nh3Probe` records the ammonia extension of GERG-2008 beside the base model.**
+It prints, for both `GERG2008` and `GERG2008NH3` after `SetupGERG()`, the molar mass,
+density, compressibility, internal energy, enthalpy, entropy, heat capacities, speed of
+sound, Gibbs energy, Joule-Thomson coefficient and isentropic exponent at twelve states —
+four pure-ammonia states (gas, high-pressure gas, near-critical and supercritical), the
+CH4+NH3, N2+NH3, O2+CO+NH3, H2+NH3 and Ar+NH3 binaries, a natural-gas + hydrogen + ammonia
+blend, and two ammonia-free states (pure methane and an AGA8 gas) that pin the base
+answers. It also dumps the post-setup tables by reflection: `NcGERG`; ammonia's
+`MMiGERG`/`Dc`/`Tc`, `kpol`/`kexp`, and `n0i`/`th0i` entries; the `[i][22]` row of
+`bvij`/`gvij`/`btij`/`gtij` for every component; the Gao 20-term reference arrays
+(`gaoPow*`, `gaoGauss*`, `gaoB*`); and the private GBS departure tables (`nh3Dep*`,
+`nh3Pol*`, `nh3Gbs*`), which the class reads outside the parent's model arrays. The tables
+are the transformed notation `SetupGERG()` produces, not the raw assignments in
+`setupPureAmmoniaParameters()` and `setupBinaryReducingParameters()`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar Gerg2008Nh3Probe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Gerg2008Nh3Probe \
+  > captures/gerg2008_nh3_probe.tsv
+```
+
 ## Amine screening and CO2 equilibrium
 
 **`AmineProbe` records the two `thermo/util/amines` utility classes that produce numbers.**

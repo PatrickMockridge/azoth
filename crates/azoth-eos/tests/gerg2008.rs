@@ -19,8 +19,8 @@ fn assert_close(actual: f64, expected: f64, rel_tol: f64) {
 }
 
 /// Build a 1-indexed composition from `(index, fraction)` pairs.
-fn composition(pairs: &[(usize, f64)]) -> [f64; 22] {
-    let mut x = [0.0; 22];
+fn composition(pairs: &[(usize, f64)]) -> [f64; 23] {
+    let mut x = [0.0; 23];
     for &(i, f) in pairs {
         x[i] = f;
     }

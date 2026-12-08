@@ -163,6 +163,7 @@ from azoth.core.result import (
     GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
     Gerg2008H2PhaseResult,
+    Gerg2008Nh3PhaseResult,
     Gerg2008PhaseResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
@@ -511,6 +512,7 @@ __all__ = [
     "genrtl_modified_activity_coefficients",
     "genrtl_modified_phase",
     "gerg2008_h2_phase",
+    "gerg2008_nh3_phase",
     "gerg2008_phase",
     "gerg_water_alpha",
     "hayduk_minhas_diffusivity",
@@ -836,6 +838,7 @@ _GENRTL_MODIFIED_PHASE = "eos.genrtl_modified_phase"
 _GE_UNIFAC_PSRK_PHASE = "eos.ge_unifac_psrk_phase"
 _GE_UNIFAC_UMRPRU_PHASE = "eos.ge_unifac_umrpru_phase"
 _GERG2008_H2_PHASE = "eos.gerg2008_h2_phase"
+_GERG2008_NH3_PHASE = "eos.gerg2008_nh3_phase"
 _GERG2008_PHASE = "eos.gerg2008_phase"
 _CDFT_SURFACE_TENSION = "eos.cdft_surface_tension"
 _GT_SURFACE_TENSION = "eos.gt_surface_tension"
@@ -5797,6 +5800,23 @@ def gerg2008_h2_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg
     See :func:`azoth.eos.reference.gerg2008_h2_phase`.
     """
     return resolve(_GERG2008_H2_PHASE)(components=components, T=T, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def gerg2008_nh3_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg2008Nh3PhaseResult:
+    """The GERG-2008-NH3 phase state at a temperature, pressure and composition.
+
+    The GERG-2008 equation with the Neumann et al. (2020) ammonia extension: ammonia as a
+    22nd component, evaluated with the Gao reference equation for its pure residual and the
+    GBS departure functions for its pairs with argon and hydrogen. ``components`` names the
+    GERG-2008 components plus ``ammonia`` and ``z`` their mole fractions.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: if a component name is not a GERG-2008-NH3 component.
+
+    See :func:`azoth.eos.reference.gerg2008_nh3_phase`.
+    """
+    return resolve(_GERG2008_NH3_PHASE)(components=components, T=T, P=P, z=z)  # type: ignore[no-any-return]
 
 
 def cdft_surface_tension(

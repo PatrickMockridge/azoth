@@ -146,6 +146,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.genrtl_modified_activity_coefficients" => azoth_eos::results::GenrtlModifiedActivityCoefficientsResult::FIELDS.to_vec(),
         "eos.genrtl_modified_phase" => azoth_eos::results::GenrtlModifiedPhaseResult::FIELDS.to_vec(),
         "eos.gerg2008_h2_phase" => azoth_eos::results::Gerg2008H2PhaseResult::FIELDS.to_vec(),
+        "eos.gerg2008_nh3_phase" => azoth_eos::results::Gerg2008Nh3PhaseResult::FIELDS.to_vec(),
         "eos.gerg2008_phase" => azoth_eos::results::Gerg2008PhaseResult::FIELDS.to_vec(),
         "eos.gerg_water_alpha" => azoth_eos::results::GergWaterAlphaResult::FIELDS.to_vec(),
         "eos.gt_surface_tension" => azoth_eos::results::GtSurfaceTensionResult::FIELDS.to_vec(),

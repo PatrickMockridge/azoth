@@ -4078,6 +4078,17 @@ class Gerg2008H2PhaseResult:
     warnings: list[Warning]
 
 @final
+class Gerg2008Nh3PhaseResult:
+    z_factor: float
+    u: Qty
+    h: Qty
+    s: Qty
+    cv: Qty
+    cp: Qty
+    g: Qty
+    warnings: list[Warning]
+
+@final
 class Gerg2008PhaseResult:
     z_factor: float
     u: Qty
@@ -10031,6 +10042,12 @@ def gerg2008_h2_phase(
     P: float,
     z: list[float],
 ) -> Gerg2008H2PhaseResult: ...
+def gerg2008_nh3_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+) -> Gerg2008Nh3PhaseResult: ...
 def gerg2008_phase(
     components: list[str],
     T: float,

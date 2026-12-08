@@ -588,8 +588,11 @@ The specialist physics.
   `eos.parahydrogen_equilibration_time`.
   **`GERG2008H2` is `eos.gerg2008_h2_phase`**, the Beckmüller et al. (2022) hydrogen
   extension of the equation over the same kernel, with its post-`SetupGERG` table set.
+  **`GERG2008NH3` is `eos.gerg2008_nh3_phase`**, the Neumann et al. (2020) ammonia
+  extension: ammonia as a 22nd component, the Gao reference equation for its pure residual
+  and the GBS departure functions for the argon and hydrogen pairs.
   **Not ported**: `ComponentGERG2008Eos`, `ComponentGERG2004`, `PhaseGERG2008Eos` and the
-  rest of `thermo/util/gerg/` (including `GERG2008NH3`); `ComponentLeachmanEos`, which is
+  rest of `thermo/util/gerg/`; `ComponentLeachmanEos`, which is
   the component the Leachman equation is used through rather than the equation; and the five
   system and PH/PS flash wrappers -
   `SystemGERG2008Eos`, `PHflashGERG2008`, `PSFlashGERG2008`, `PHflashLeachman` and

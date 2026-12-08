@@ -234,6 +234,7 @@ from azoth.core.result import (
     GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
     Gerg2008H2PhaseResult,
+    Gerg2008Nh3PhaseResult,
     Gerg2008PhaseResult,
     GergWaterAlphaResult,
     GeUnifacPhaseResult,
@@ -932,6 +933,7 @@ __all__ = [
     "genrtl_modified_activity_coefficients",
     "genrtl_modified_phase",
     "gerg2008_h2_phase",
+    "gerg2008_nh3_phase",
     "gerg2008_phase",
     "gerg_water_alpha",
     "gibbs_reactor",
@@ -3998,6 +4000,27 @@ def gerg2008_h2_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg
         list(z),
     )
     return Gerg2008H2PhaseResult(
+        z_factor=result.z_factor,
+        u=from_si(result.u.magnitude_si, result.u.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def gerg2008_nh3_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Gerg2008Nh3PhaseResult:
+    """``eos.gerg2008_nh3_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.gerg2008_nh3_phase")
+    result = _core.gerg2008_nh3_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+    )
+    return Gerg2008Nh3PhaseResult(
         z_factor=result.z_factor,
         u=from_si(result.u.magnitude_si, result.u.unit),
         h=from_si(result.h.magnitude_si, result.h.unit),

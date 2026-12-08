@@ -56,7 +56,8 @@ pub fn gerg2008_h2_phase(
         ));
     }
 
-    let mut x = [0.0; gerg2008::NCOMP + 1];
+    let tables = gerg2008_h2_data::h2_tables();
+    let mut x = [0.0; gerg2008::MAX_COMPONENTS + 1];
     for (name, fraction) in components.iter().zip(z) {
         let index = gerg2008::component_index(name).ok_or_else(|| {
             AzothError::invalid_input(
@@ -64,6 +65,12 @@ pub fn gerg2008_h2_phase(
                 format!("unknown GERG-2008 component {name:?}"),
             )
         })?;
+        if index > tables.ncomp {
+            return Err(AzothError::invalid_input(
+                "components",
+                format!("{name:?} is not a component of this GERG-2008 set"),
+            ));
+        }
         x[index] += fraction;
     }
     let sum: f64 = x.iter().skip(1).sum();
@@ -77,7 +84,6 @@ pub fn gerg2008_h2_phase(
     }
 
     let p_kpa = p.value / 1000.0;
-    let tables = gerg2008_h2_data::h2_tables();
     let density = gerg2008::solve_density(t.value, p_kpa, &x, tables);
     let props = gerg2008::properties(t.value, density, &x, tables);
 

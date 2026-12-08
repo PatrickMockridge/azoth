@@ -218,8 +218,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # calculations; 525-532: the eight para/ortho hydrogen calculations. 533-537: the
     # five amine screening and equilibrium calculations; 538-541: the four adsorption
     # isotherms. 542-544: the three mineral thermochemistry calculations. 545: the ion
-    # dosing to scale saturation model; 546: the GERG-2008 hydrogen extension model.
-    assert len(registered) == 546
+    # dosing to scale saturation model; 546: the GERG-2008 hydrogen extension model;
+    # 547: the GERG-2008 ammonia extension model.
+    assert len(registered) == 547
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

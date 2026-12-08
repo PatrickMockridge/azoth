@@ -145,6 +145,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGenrtlModifiedActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyGenrtlModifiedPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008H2PhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyGerg2008Nh3PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGergWaterAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionResult>()?;
@@ -1086,6 +1087,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_h2_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::gerg2008_nh3_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg_water_alpha, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::gt_surface_tension, m)?)?;
