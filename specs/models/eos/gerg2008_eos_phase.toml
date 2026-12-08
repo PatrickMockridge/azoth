@@ -1,0 +1,153 @@
+id = "eos.gerg2008_eos_phase"
+name = "GERG-2008 phase state with fugacity coefficients"
+kind = "procedure"
+assumptions = [
+    "the equation of state is the GERG-2008 wide-range Helmholtz model of Kunz and Wagner over the same kernel as `eos.gerg2008_phase`; `gerg_model` selects the standard, hydrogen (Beckmuller et al. 2022) or ammonia (Neumann et al. 2020) parameter set, as NeqSim's `GERG2008Type` does.",
+    "the density root is the phase class's: `compressed_phase = \"liquid\"` takes the high-density root through `ReferenceEosLiquidDensitySolver`, and a vapour request whose gas root fails the closure and stability checks falls back to the liquid root, as `phaseDensity` does.",
+    "the fugacity coefficients are the phase class's centred, or one-sided for a trace component, finite difference of `n alpha^r` at constant molar density, with the 1e-6 floor and 1e-4 relative step; `ln phi = mu^R - ln Z` carries that difference's conditioning.",
+    "component names are the fixed GERG set; `ammonia` is a component only on the ammonia set. The wrapper refuses an unknown name, a non-unit sum and an out-of-set component rather than applying NeqSim's molar-mass lumping of pseudo-components.",
+    "`SystemGERG2008Eos.commonInitialization` declares the pressure, temperature and composition derivatives of fugacity unimplemented, so the component's `dFdNdN` and `logfugcoefd*` family is out of scope; the live path is `dFdN` and `fugcoef`.",
+    "the bar-scaled molar volume `M 1e5 / rho` is reported in SI m3/mol; the Joule-Thomson coefficient and the pressure and residual derivatives are evidence in the capture, not outputs.",
+    "the phase cache, the thread-local kernel cache and the phase-envelope solver's fourth-order derivative and `legacyRefinement` bisection path are performance and tracer modes, not states, and lie outside this model's contract.",
+]
+references = [
+    "Kunz, O.; Wagner, W. (2012). \"The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004.\" Journal of Chemical & Engineering Data 57(11), 3032-3091.",
+    "Beckmuller, R.; Thol, M.; Sampson, I.; Lemmon, E. W.; Span, R. (2022). \"Extension of the equation of state for natural gases GERG-2008 with improved hydrogen parameters.\" Fluid Phase Equilibria 557, 113411.",
+    "Neumann, T.; Herrig, S.; Bell, I. H.; Beckmuller, R.; Span, R.; Thol, M. (2020). \"Ammonia as a constituent in natural gases - Tables for the GERG-2008 mixture model.\" Fluid Phase Equilibria 511, 112496, and corrigendum 521, 112749.",
+    "NeqSim master, `thermo/phase/PhaseGERG2008Eos.java`, `thermo/component/ComponentGERG2008Eos.java`, `thermo/util/gerg/NeqSimGERG2008.java` and `thermo/util/gerg/ReferenceEosLiquidDensitySolver.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/gerg2008_eos_phase_probe.tsv` - the two density roots, the 15-property set, the per-component fugacity coefficients and the liquid-density solver's baseline, slope-supplied and legacy answers.",
+]
+[source]
+standard = "Kunz, O.; Wagner, W. (2012)"
+edition = "The GERG-2008 Helmholtz mixture with its hydrogen and ammonia parameter sets, evaluated at the phase's chosen density root, with fugacity coefficients from the constant-volume composition derivative of the residual Helmholtz energy."
+
+[source.neqsim]
+class = "PhaseGERG2008Eos"
+members = [
+    "PhaseGERG2008Eos.init",
+    "PhaseGERG2008Eos.getDensity_GERG2008",
+    "PhaseGERG2008Eos.getProperties_GERG2008",
+    "PhaseGERG2008Eos.calculateLogFugacityCoefficients",
+    "PhaseGERG2008Eos.getLogFugacityCoefficient",
+    "PhaseGERG2008Eos.getResidualChemicalPotential",
+    "PhaseGERG2008Eos.molarVolume",
+    "PhaseGERG2008Eos.getHresTP",
+    "PhaseGERG2008Eos.getGresTP",
+    "PhaseGERG2008Eos.getdPdTVn",
+    "PhaseGERG2008Eos.getdPdVTn",
+    "PhaseGERG2008Eos.getdPdrho",
+    "ComponentGERG2008Eos.dFdN",
+    "ComponentGERG2008Eos.fugcoef",
+    "ComponentGERG2008Eos.calca",
+    "ComponentGERG2008Eos.calcb",
+    "ComponentGERG2008Eos.alpha",
+    "ComponentGERG2008Eos.getVolumeCorrection",
+    "NeqSimGERG2008.getMolarDensity",
+    "NeqSimGERG2008.propertiesGERG",
+    "NeqSimGERG2008.getResidualHelmholtzEnergy",
+    "ReferenceEosLiquidDensitySolver.solve",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "bracketed_liquid_scan"
+initialisation = "density_scan_from_ceiling"
+convergence = "relative"
+tolerance = 1e-11
+max_iterations = 80
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the GERG-2008 component names, mapped to the model's fixed order; `ammonia` only with `gerg_model = \"ammonia_extended\"`"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, one per component, summing to one"
+[inputs.gerg_model]
+type = "enum"
+values = ["standard", "hydrogen_enhanced", "ammonia_extended"]
+description = "the parameter set: GERG-2008, the Beckmuller et al. (2022) hydrogen extension, or the Neumann et al. (2020) ammonia extension"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which density root describes the phase; a vapour request with no mechanically stable gas root answers the liquid one"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `Z = P v/(R T)` at the chosen root"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `1e-3/D` for the density `D` in mol/L"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, from the constant-volume composition derivative of the residual Helmholtz energy"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[outputs.w]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.kappa]
+unit = "dimensionless"
+description = "the isentropic exponent `w^2 M/(R T 1000 Z)`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PhaseGERG2008Eos"
+
+[provenance.algorithm.convergence]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[implementations]
+python = "azoth.eos.gerg2008_eos_phase"
+rust = "azoth_eos::gerg2008_eos_phase"

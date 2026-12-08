@@ -1390,6 +1390,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 2,
         "tests_skipped": 0,
     },
+    'eos.gerg2008_eos_phase': {
+        "calc_id": 'eos.gerg2008_eos_phase',
+        "name": 'GERG-2008 phase state with fugacity coefficients',
+        "spec": {'path': 'specs/models/eos/gerg2008_eos_phase.toml', 'sha256': '21a6a0bb0e3b68fa0e51f93a123aa7551df36764a4f613e2b447d8f9f9b251c3'},
+        "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_eos_phase.py', 'sha256': 'e67a241010084c02a292c7165822399399b92fb5205d73ae7ba32c20a3022f1d'}, {'path': 'crates/azoth-eos/src/gerg2008_eos_phase.rs', 'sha256': '0ea816bde4bd6fc0a85c42afa2f81c21b487cdb3351a793b6ed94d07c631a1b3'}],
+        "source": 'Kunz, O.; Wagner, W. (2012)',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 19,
+        "tests_skipped": 0,
+    },
     'eos.gerg2008_h2_phase': {
         "calc_id": 'eos.gerg2008_h2_phase',
         "name": 'GERG-2008-H2 phase state',

@@ -233,6 +233,7 @@ from azoth.core.result import (
     GenrtlModifiedActivityCoefficientsResult,
     GenrtlModifiedPhaseResult,
     GeNrtlPhaseResult,
+    Gerg2008EosPhaseResult,
     Gerg2008H2PhaseResult,
     Gerg2008Nh3PhaseResult,
     Gerg2008PhaseResult,
@@ -932,6 +933,7 @@ __all__ = [
     "generalized_material_balance",
     "genrtl_modified_activity_coefficients",
     "genrtl_modified_phase",
+    "gerg2008_eos_phase",
     "gerg2008_h2_phase",
     "gerg2008_nh3_phase",
     "gerg2008_phase",
@@ -3986,6 +3988,33 @@ def genrtl_modified_phase(components: list[str], rule: str, T: Q, P: Q, x: list[
         p_sat=tuple(from_si(q.magnitude_si, q.unit) for q in result.p_sat),
         henry=tuple(from_si(q.magnitude_si, q.unit) for q in result.henry),
         gamma_inf=tuple(result.gamma_inf),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def gerg2008_eos_phase(components: list[str], T: Q, P: Q, z: list[float], gerg_model: str, compressed_phase: str) -> Gerg2008EosPhaseResult:
+    """``eos.gerg2008_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.gerg2008_eos_phase")
+    result = _core.gerg2008_eos_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        gerg_model,
+        compressed_phase,
+    )
+    return Gerg2008EosPhaseResult(
+        z_factor=result.z_factor,
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        ln_phi=tuple(result.ln_phi),
+        u=from_si(result.u.magnitude_si, result.u.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        g=from_si(result.g.magnitude_si, result.g.unit),
+        w=from_si(result.w.magnitude_si, result.w.unit),
+        kappa=result.kappa,
         warnings=_warnings(result.warnings),
     )
 

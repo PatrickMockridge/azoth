@@ -3301,6 +3301,49 @@ class GenrtlModifiedPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Gerg2008EosPhaseResult(_HasWarnings):
+    """Result of ``eos.gerg2008_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.gerg2008_eos_phase"
+
+    #: the compressibility factor `Z = P v/(R T)` at the chosen root
+    z_factor: float
+
+    #: the phase's molar volume, `1e-3/D` for the density `D` in mol/L
+    molar_volume: Q
+
+    #: the fugacity coefficients, as logarithms, from the constant-volume composition derivative of the residual Helmholtz energy
+    ln_phi: tuple[float, ...]
+
+    #: the internal energy
+    u: Q
+
+    #: the enthalpy
+    h: Q
+
+    #: the entropy
+    s: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the Gibbs energy, `h - T s`
+    g: Q
+
+    #: the speed of sound
+    w: Q
+
+    #: the isentropic exponent `w^2 M/(R T 1000 Z)`
+    kappa: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class Gerg2008H2PhaseResult(_HasWarnings):
     """Result of ``eos.gerg2008_h2_phase``."""
 

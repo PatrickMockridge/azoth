@@ -1690,6 +1690,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.gerg2008_eos_phase"
+name = "GERG-2008 phase state with fugacity coefficients"
+kind = "model"
+namespace = "eos"
+summary = "GERG-2008 phase state with fugacity coefficients"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Kunz, O.; Wagner, W. (2012)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.gerg2008_h2_phase"
 name = "GERG-2008-H2 phase state"
 kind = "model"

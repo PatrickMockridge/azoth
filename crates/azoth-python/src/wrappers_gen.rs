@@ -3446,6 +3446,34 @@ pub fn genrtl_modified_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// GERG-2008 phase state with fugacity coefficients.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, gerg_model, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, gerg_model, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn gerg2008_eos_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    gerg_model: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyGerg2008EosPhaseResult> {
+    azoth_eos::gerg2008_eos_phase::gerg2008_eos_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        gerg_model,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyGerg2008EosPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// GERG-2008-H2 phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

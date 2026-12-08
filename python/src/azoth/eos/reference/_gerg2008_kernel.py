@@ -18,6 +18,7 @@ from typing import Any
 from azoth.core.numerics import divide, natural_log
 from azoth.eos.reference import _gerg2008_data as data
 from azoth.eos.reference import _gerg2008_nh3_kernel as nh3_kernel
+from azoth.eos.reference import _reference_eos_liquid_density as liquid_density
 
 R = data.R
 NCOMP = data.NCOMP
@@ -183,6 +184,11 @@ BASE = Tables(
     GAO=None,
     NH3_DEP=None,
 )
+
+
+def component_index(name: str) -> int:
+    """The GERG slot for a name; ``KeyError`` if it is not a GERG-2008 component."""
+    return _NAME_TO_INDEX[name]
 
 
 def is_component(name: str) -> bool:
@@ -398,6 +404,7 @@ def properties(t: float, d: float, x: list[float], tables: Tables) -> dict[str, 
     pressure_kpa = d * rt * z
     dpdd = rt * (1.0 + 2.0 * ar[0][1] + ar[0][2])
     dpdt = d * R * (1.0 + ar[0][1] - ar[1][1])
+    d2pdtd = R * (1.0 + 2.0 * ar[0][1] + ar[0][2] - 2.0 * ar[1][1] - ar[1][2])
 
     u = rt * (a0[1] + ar[1][0])
     h = rt * (1.0 + ar[0][1] + a0[1] + ar[1][0])
@@ -405,10 +412,34 @@ def properties(t: float, d: float, x: list[float], tables: Tables) -> dict[str, 
     cv = -R * (a0[2] + ar[2][0])
     g = rt * (1.0 + ar[0][1] + a0[0] + ar[0][0])
 
-    cp = cv + t * (dpdt / d) * (dpdt / d) / dpdd if d > _EPSILON else cv + R
+    if d > _EPSILON:
+        cp = cv + divide(t * (dpdt / d) * (dpdt / d), dpdd)
+        d2pdd2 = rt * (2.0 * ar[0][1] + 4.0 * ar[0][2] + ar[0][3]) / d
+        jt = divide(divide(divide(t / d * dpdt, dpdd) - 1.0, cp), d)
+    else:
+        cp = cv + R
+        d2pdd2 = 0.0
+        jt = 1.0e20
     w = math.sqrt(max(0.0, 1000.0 * cp / cv * dpdd / mm)) if cv > _EPSILON else 0.0
+    kappa = divide(w * w * mm, rt * 1000.0 * z)
 
-    return {"z": z, "p": pressure_kpa, "u": u, "h": h, "s": s, "cv": cv, "cp": cp, "g": g, "w": w}
+    return {
+        "z": z,
+        "p": pressure_kpa,
+        "dpdd": dpdd,
+        "d2pdd2": d2pdd2,
+        "dpdt": dpdt,
+        "d2pdtd": d2pdtd,
+        "jt": jt,
+        "kappa": kappa,
+        "u": u,
+        "h": h,
+        "s": s,
+        "cv": cv,
+        "cp": cp,
+        "g": g,
+        "w": w,
+    }
 
 
 def pressure(t: float, d: float, x: list[float], tables: Tables) -> tuple[float, float]:
@@ -464,6 +495,97 @@ def solve_density(t: float, pressure_kpa: float, x: list[float], tables: Tables)
     return pressure_kpa / R / t
 
 
+def residual_energy(t: float, d: float, x: list[float], tables: Tables) -> float:
+    """The dimensionless residual Helmholtz energy ``alpha^r`` at ``(T, D, x)``."""
+    return alphar(True, t, d, x, tables)[0][0]
+
+
+def density_gerg(flag: int, t: float, pressure_kpa: float, x: list[float], tables: Tables) -> float:
+    """The molar density (mol/L) at ``(T, p)`` by ``DensityGERG``'s log-volume Newton."""
+    if pressure_kpa < _EPSILON:
+        return 0.0
+    _, dcx = pseudo_critical(x, tables)
+    d = dcx * 3.0 if flag == 2 else pressure_kpa / R / t
+    plog = natural_log(pressure_kpa)
+    vlog = -natural_log(d)
+    n_fail = 0
+    i_fail = 0
+
+    for it in range(1, 51):
+        if not -7.0 <= vlog <= 100.0 or it in (20, 30, 40) or i_fail == 1:
+            i_fail = 0
+            if n_fail > 2:
+                d = pressure_kpa / R / t
+            n_fail += 1
+            if n_fail == 1:
+                d = dcx * 3.0
+            elif n_fail == 2:
+                d = dcx * 2.5
+            elif n_fail == 3:
+                d = dcx * 2.0
+            vlog = -natural_log(d)
+        d = math.exp(-vlog)
+        p2, dpdd = pressure(t, d, x, tables)
+        if dpdd < _EPSILON or p2 < _EPSILON:
+            vinc = -0.1 if d > dcx else 0.1
+            if it > 5:
+                vinc /= 2.0
+            if 10 < it < 20:
+                vinc /= 5.0
+            vlog += vinc
+        else:
+            dpdlv = -d * dpdd
+            vdiff = (natural_log(p2) - plog) * p2 / dpdlv
+            vlog += -vdiff
+            if abs(vdiff) < 1.0e-7:
+                if dpdd < 0.0:
+                    i_fail = 1
+                else:
+                    d = math.exp(-vlog)
+                    if flag > 0:
+                        props = properties(t, d, x, tables)
+                        if (
+                            props["p"] <= 0.0
+                            or props["dpdd"] <= 0.0
+                            or props["d2pdtd"] <= 0.0
+                            or props["cv"] <= 0.0
+                            or props["cp"] <= 0.0
+                            or props["w"] <= 0.0
+                        ):
+                            return pressure_kpa / R / t
+                    return d
+    return pressure_kpa / R / t
+
+
+def phase_density(
+    liquid: bool, t: float, pressure_kpa: float, x: list[float], tables: Tables
+) -> float | None:
+    """The density root ``GERG2008.phaseDensity`` selects, in mol/L, or ``None``."""
+    if not (t > 0.0 and math.isfinite(t) and pressure_kpa > 0.0 and math.isfinite(pressure_kpa)):
+        return None
+    flag = 2 if liquid else 0
+    density = math.nan
+    if flag == 2:
+        last_slope = [0.0]
+
+        def pressure_at(trial: float) -> float:
+            p, dpdd = pressure(t, trial, x, tables)
+            last_slope[0] = dpdd
+            return p
+
+        density = liquid_density.solve_with_slope(pressure_kpa, pressure_at, lambda: last_slope[0])
+    if not (density > 0.0 and math.isfinite(density)):
+        density = density_gerg(flag, t, pressure_kpa, x, tables)
+        p_calc, dpdd = pressure(t, density, x, tables)
+        if not (
+            density > 0.0 and dpdd > 0.0 and abs(p_calc - pressure_kpa) <= 1.0e-7 * pressure_kpa
+        ):
+            if flag == 2:
+                return None
+            return phase_density(True, t, pressure_kpa, x, tables)
+    return density
+
+
 __all__ = [
     "BASE",
     "MAX_COMPONENTS",
@@ -471,11 +593,15 @@ __all__ = [
     "R",
     "Tables",
     "alphar",
+    "component_index",
     "composition",
+    "density_gerg",
     "is_component",
     "molar_mass",
+    "phase_density",
     "pressure",
     "properties",
     "reducing_parameters",
+    "residual_energy",
     "solve_density",
 ]

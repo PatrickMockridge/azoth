@@ -21,7 +21,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 3 — batch 3.3 (5970 loc)
 
-- [ ] [L] [solver] GERG — `ComponentGERG2004`, `ComponentGERG2008Eos`, `DETAIL`, `EOSCG`, `EOSCGCorrelationBackend`, `GERG2008H2`, `GERG2008NH3`, `NeqSimAGA8Detail`, `NeqSimEOSCG`, `NeqSimGERG2008`, `PhaseGERG2004Eos`, `PhaseGERG2008Eos`, `ReferenceEosLiquidDensitySolver`, `SystemGERG2004Eos`, `SystemGERGwaterEos` (2/15 covered)
+- [ ] [L] [solver] GERG — `ComponentGERG2004`, `ComponentGERG2008Eos`, `DETAIL`, `EOSCG`, `EOSCGCorrelationBackend`, `GERG2008H2`, `GERG2008NH3`, `NeqSimAGA8Detail`, `NeqSimEOSCG`, `NeqSimGERG2008`, `PhaseGERG2004Eos`, `PhaseGERG2008Eos`, `ReferenceEosLiquidDensitySolver`, `SystemGERG2004Eos`, `SystemGERGwaterEos` (6/15 covered)
 
 ## Tier 4 — batch 4.1 (1317 loc)
 

@@ -14,6 +14,7 @@
 // against the source; an iterator rewrite would obscure that correspondence.
 #![allow(clippy::needless_range_loop)]
 
+use std::cell::Cell;
 use std::sync::OnceLock;
 
 use crate::gerg2008_data as data;
@@ -173,6 +174,18 @@ pub struct Properties {
     pub pressure_kpa: f64,
     /// Compressibility factor.
     pub z: f64,
+    /// The pressure's density derivative, kPa/(mol/L).
+    pub dpdd: f64,
+    /// The pressure's second density derivative, kPa/(mol/L)^2.
+    pub d2pdd2: f64,
+    /// The pressure's temperature derivative at constant density, kPa/K.
+    pub dpdt: f64,
+    /// The mixed second derivative, kPa/(mol/L)/K.
+    pub d2pdtd: f64,
+    /// The Joule-Thomson coefficient, K/kPa.
+    pub jt: f64,
+    /// The isentropic exponent, dimensionless.
+    pub kappa: f64,
     /// Internal energy, J/mol.
     pub u: f64,
     /// Enthalpy, J/mol.
@@ -448,6 +461,7 @@ pub fn properties(t: f64, d: f64, x: &[f64], tables: &Tables) -> Properties {
     let pressure_kpa = d * rt * z;
     let dpdd = rt * (1.0 + 2.0 * ar[0][1] + ar[0][2]);
     let dpdt = d * R * (1.0 + ar[0][1] - ar[1][1]);
+    let d2pdtd = R * (1.0 + 2.0 * ar[0][1] + ar[0][2] - 2.0 * ar[1][1] - ar[1][2]);
 
     let u = rt * (a0[1] + ar[1][0]);
     let h = rt * (1.0 + ar[0][1] + a0[1] + ar[1][0]);
@@ -455,10 +469,13 @@ pub fn properties(t: f64, d: f64, x: &[f64], tables: &Tables) -> Properties {
     let cv = -R * (a0[2] + ar[2][0]);
     let g = rt * (1.0 + ar[0][1] + a0[0] + ar[0][0]);
 
-    let cp = if d > EPSILON {
-        cv + t * (dpdt / d) * (dpdt / d) / dpdd
+    let (cp, d2pdd2, jt) = if d > EPSILON {
+        let cp = cv + t * (dpdt / d) * (dpdt / d) / dpdd;
+        let d2pdd2 = rt * (2.0 * ar[0][1] + 4.0 * ar[0][2] + ar[0][3]) / d;
+        let jt = (t / d * dpdt / dpdd - 1.0) / cp / d;
+        (cp, d2pdd2, jt)
     } else {
-        cv + R
+        (cv + R, 0.0, 1.0e20)
     };
 
     let w = if cv > EPSILON {
@@ -466,10 +483,17 @@ pub fn properties(t: f64, d: f64, x: &[f64], tables: &Tables) -> Properties {
     } else {
         0.0
     };
+    let kappa = w * w * mm / (rt * 1000.0 * z);
 
     Properties {
         pressure_kpa,
         z,
+        dpdd,
+        d2pdd2,
+        dpdt,
+        d2pdtd,
+        jt,
+        kappa,
         u,
         h,
         s,
@@ -532,6 +556,122 @@ pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64], tables: &Tables) -> f
         }
     }
     pressure_kpa / R / t
+}
+
+/// The dimensionless residual Helmholtz energy `alpha^r` at `(T, D, x)`, NeqSim's
+/// `GERG2008.residualEnergy`.
+#[must_use]
+pub fn residual_energy(t: f64, d: f64, x: &[f64], tables: &Tables) -> f64 {
+    alphar(true, t, d, x, tables)[0][0]
+}
+
+/// The molar density (mol/L) at `(T, p)` by `DensityGERG`'s log-volume Newton iteration.
+///
+/// `flag == 2` seeds the liquid region; `flag > 0` also applies the two-phase stability
+/// checks and returns the ideal-gas density when they fail.
+#[must_use]
+pub fn density_gerg(flag: i32, t: f64, p_kpa: f64, x: &[f64], tables: &Tables) -> f64 {
+    if p_kpa < EPSILON {
+        return 0.0;
+    }
+    let (_, dcx) = pseudo_critical_point(x, tables);
+    let mut d = if flag == 2 { dcx * 3.0 } else { p_kpa / R / t };
+    let plog = p_kpa.ln();
+    let mut vlog = -d.ln();
+    let mut n_fail = 0;
+    let mut i_fail = 0;
+
+    for it in 1..=50 {
+        if !(-7.0..=100.0).contains(&vlog) || matches!(it, 20 | 30 | 40) || i_fail == 1 {
+            i_fail = 0;
+            if n_fail > 2 {
+                d = p_kpa / R / t;
+            }
+            n_fail += 1;
+            if n_fail == 1 {
+                d = dcx * 3.0;
+            } else if n_fail == 2 {
+                d = dcx * 2.5;
+            } else if n_fail == 3 {
+                d = dcx * 2.0;
+            }
+            vlog = -d.ln();
+        }
+        d = (-vlog).exp();
+        let (p2, dpdd) = pressure(t, d, x, tables);
+        if dpdd < EPSILON || p2 < EPSILON {
+            let mut vinc = if d > dcx { -0.1 } else { 0.1 };
+            if it > 5 {
+                vinc /= 2.0;
+            }
+            if it > 10 && it < 20 {
+                vinc /= 5.0;
+            }
+            vlog += vinc;
+        } else {
+            let dpdlv = -d * dpdd;
+            let vdiff = (p2.ln() - plog) * p2 / dpdlv;
+            vlog += -vdiff;
+            if vdiff.abs() < 1e-7 {
+                if dpdd < 0.0 {
+                    i_fail = 1;
+                } else {
+                    d = (-vlog).exp();
+                    if flag > 0 {
+                        let props = properties(t, d, x, tables);
+                        if props.pressure_kpa <= 0.0
+                            || props.dpdd <= 0.0
+                            || props.d2pdtd <= 0.0
+                            || props.cv <= 0.0
+                            || props.cp <= 0.0
+                            || props.w <= 0.0
+                        {
+                            return p_kpa / R / t;
+                        }
+                    }
+                    return d;
+                }
+            }
+        }
+    }
+    p_kpa / R / t
+}
+
+/// The density root `GERG2008.phaseDensity` selects, mol/L.
+///
+/// `liquid` asks for the high-density branch (flag 2): the reference-EOS liquid solver
+/// first, then `density_gerg` as the fallback, and `None` when neither gives a
+/// mechanically stable pressure-closed root. A gas request (flag 0) that fails the same
+/// check falls back to the liquid branch, as the class does.
+#[must_use]
+pub fn phase_density(liquid: bool, t: f64, p_kpa: f64, x: &[f64], tables: &Tables) -> Option<f64> {
+    if !(t > 0.0 && t.is_finite() && p_kpa > 0.0 && p_kpa.is_finite()) {
+        return None;
+    }
+    let flag = if liquid { 2 } else { 0 };
+    let mut density = f64::NAN;
+    if flag == 2 {
+        let last_slope = Cell::new(0.0);
+        let pressure_at = |d: f64| {
+            let (p, dpdd) = pressure(t, d, x, tables);
+            last_slope.set(dpdd);
+            p
+        };
+        let slope_at = || last_slope.get();
+        density =
+            crate::reference_eos_liquid_density::solve_with_slope(p_kpa, pressure_at, slope_at);
+    }
+    if density <= 0.0 || !density.is_finite() {
+        density = density_gerg(flag, t, p_kpa, x, tables);
+        let (p_calc, dpdd) = pressure(t, density, x, tables);
+        if !(density > 0.0 && dpdd > 0.0 && (p_calc - p_kpa).abs() <= 1e-7 * p_kpa) {
+            if flag == 2 {
+                return None;
+            }
+            return phase_density(true, t, p_kpa, x, tables);
+        }
+    }
+    Some(density)
 }
 
 /// The pseudo-critical temperature and density, mole-fraction averages.
