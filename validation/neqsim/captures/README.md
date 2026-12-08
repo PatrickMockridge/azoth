@@ -372,6 +372,31 @@ cd validation/neqsim
   > captures/leachman_eos_phase_probe.tsv
 ```
 
+## GERG-2008 / Leachman PH and PS flash wrappers
+
+**`GergLeachmanFlashProbe` records the four single-phase flash wrappers.** For each row it
+builds a `SystemGERG2008Eos` (or `SystemLeachmanEos`) at 298 K, runs a `TPflash` at the
+reference pressure, reads the enthalpy and entropy from the phase's 15-slot array
+(`slot[7]`, `slot[8]` times the phase moles), sets the target pressure, classifies the target
+state with a second `TPflash`, and then runs the wrapper class directly. It prints the
+reference and target phase counts and types, the H/S targets, the final temperature, `z`,
+`h`, `s`, `cp`, and the closure at the answer. The PH `+100` rows use a fresh system at the
+declared start temperature, because upstream chains its second flash on the first answer.
+The GERG methane/ethane state at 230 K/18 bar splits two-phase and the wrapper logs and
+returns with the temperature unchanged, which the `early_return` row records; the
+pure-hydrogen candidates at 19.5-21 K stayed single-phase in this pin's TPflash, so that row
+records no split. The system section prints the two-phase default and the model-type switch
+(`GERG2008-EOS`, `GERG2008-H2-EOS`, `GERG2008-NH3-EOS`) and the Leachman configuration. The
+H/S values are the equations' own slots, not differences from a caller's datum.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar -d /tmp/azoth-probes \
+  GergLeachmanFlashProbe.java
+../../tools/gated.sh java -cp /tmp/azoth-probes:neqsim-588eeac.jar \
+  GergLeachmanFlashProbe > captures/gerg_leachman_flash_probe.tsv
+```
+
 ## Amine screening and CO2 equilibrium
 
 **`AmineProbe` records the two `thermo/util/amines` utility classes that produce numbers.**
