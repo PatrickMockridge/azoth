@@ -188,6 +188,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyKtaViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLangmuirAdsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyLbcViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyLeachmanEosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyLetsouStielViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyLgtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyLiquidConductivityPolynomResult>()?;
@@ -1206,6 +1207,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::lbc_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::leachman_eos_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::letsou_stiel_viscosity,
         m

@@ -1,0 +1,221 @@
+model = "eos.leachman_eos_phase"
+[[cases]]
+id = "normal_300k_10bar_gas"
+tolerance = 1e-08
+[cases.inputs]
+T = 300.0
+P = 1000000.0
+hydrogen_type = "normal"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 1.0058554805933522
+molar_volume = 0.002508958635584471
+ln_phi = 0.005784492802525547
+u = 5478.407791143034
+h = 7987.3664267275035
+s = 88.72579075795224
+cv = 20.549489730133
+cp = 28.90237841648583
+g = -18630.37080065817
+w = 1326.9392393606984
+kappa = 1.41472897614086
+[[cases]]
+id = "para_300k_10bar_gas"
+tolerance = 1e-08
+[cases.inputs]
+T = 300.0
+P = 1000000.0
+hydrogen_type = "para"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 1.0058518604932263
+molar_volume = 0.0025089496057768613
+ln_phi = 0.005781444161126742
+u = 6481.159480246872
+h = 8990.109086023733
+s = 95.43353053671136
+cv = 21.62317211531935
+cp = 29.977101922686856
+g = -19639.950074989676
+w = 1317.4013348401538
+kappa = 1.3944692316262381
+[[cases]]
+id = "ortho_300k_10bar_gas"
+tolerance = 1e-08
+[cases.inputs]
+T = 300.0
+P = 1000000.0
+hydrogen_type = "ortho"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 1.0058306247389213
+molar_volume = 0.002508896636309404
+ln_phi = 0.00575703565126733
+u = 5142.892007439726
+h = 7651.788643749128
+s = 86.51448403337969
+cv = 20.19306102417032
+cp = 28.543383896997504
+g = -18302.55656626478
+w = 1330.2300292972486
+kappa = 1.4217898256651087
+[[cases]]
+id = "para_triple_point_gas"
+tolerance = 1e-08
+[cases.inputs]
+T = 13.8033
+P = 7042.0
+hydrogen_type = "para"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9850762560654657
+molar_volume = 0.016054375529133837
+ln_phi = -0.014778675706303715
+u = 685.8649923419205
+h = 798.919904818081
+s = 59.509448319419526
+cv = 12.551863487825074
+cp = 21.234660685782803
+g = -22.50686316936253
+w = 305.6483056805462
+kappa = 1.665786059958457
+[[cases]]
+id = "para_triple_point_liquid"
+tolerance = 1e-08
+[cases.inputs]
+T = 13.8033
+P = 7042.0
+hydrogen_type = "para"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0016068611143290612
+molar_volume = 2.6187974376630777e-05
+ln_phi = -0.014908650574946945
+u = -108.52170786313081
+h = -108.33729214757251
+s = -6.21702868616683
+cv = 10.344497026992508
+cp = 13.958473882666688
+g = -22.521780083805904
+w = 1263.0780972180332
+kappa = 17439.22401693632
+[[cases]]
+id = "normal_13_8k_7042pa_gas"
+tolerance = 1e-08
+[cases.inputs]
+T = 13.8
+P = 7042.0
+hydrogen_type = "normal"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9845727067265416
+molar_volume = 0.016042332675107577
+ln_phi = -0.015294551810010742
+u = 689.8909592143414
+h = 802.8610659124489
+s = 59.47714650405427
+cv = 12.579375403202544
+cp = 21.2839874206593
+g = -17.923555843499972
+w = 305.47937027783075
+kappa = 1.665194280523742
+[[cases]]
+id = "normal_13_8k_7042pa_liquid"
+tolerance = 1e-08
+[cases.inputs]
+T = 13.8
+P = 7042.0
+hydrogen_type = "normal"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0016040377847268417
+molar_volume = 2.613571104517706e-05
+ln_phi = -0.06180257177545114
+u = -111.11676083480546
+h = -110.9327131576249
+s = -6.353102611210944
+cv = 10.403708246073355
+cp = 14.087546497677149
+g = -23.259897122913877
+w = 1272.3924489264107
+kappa = 17732.76675352064
+[[cases]]
+id = "para_14_4k_18_8bar_gas"
+tolerance = 1e-08
+[cases.inputs]
+T = 14.4
+P = 1880000.0
+hydrogen_type = "para"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 1.0074825446036475
+molar_volume = 6.41621389169294e-05
+ln_phi = -5.372061073743549
+u = -1362.8259889757128
+h = -1242.2011678118854
+s = -84.11551661563789
+cv = 396.01455108064175
+cp = 425.2190564894744
+g = -30.937728546699418
+w = 1065.3229266547148
+kappa = 18.966646097335186
+[[cases]]
+id = "para_14_4k_18_8bar_liquid"
+tolerance = 1e-08
+[cases.inputs]
+T = 14.4
+P = 1880000.0
+hydrogen_type = "para"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.40563322844596406
+molar_volume = 2.5832998985717143e-05
+ln_phi = -4.864201409088564
+u = -106.67278629283044
+h = -58.106748199684375
+s = -6.109341736272062
+cv = 10.597668662116822
+cp = 13.899428281900065
+g = 29.867772802633315
+w = 1301.1406672021494
+kappa = 70.27170677744459
+[[cases]]
+id = "normal_supercritical_40k_50bar_liquid_request"
+tolerance = 1e-08
+[cases.inputs]
+T = 40.0
+P = 5000000.0
+hydrogen_type = "normal"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.5859474262902916
+molar_volume = 3.897492588291899e-05
+ln_phi = -0.7660371494727855
+u = 410.84633725484554
+h = 605.7209666694412
+s = 14.914196295584755
+cv = 13.263002386161766
+cp = 38.23398086354668
+g = 9.153114846051075
+w = 844.8293666506928
+kappa = 7.383246654395401
+[[cases]]
+id = "normal_400k_100bar_liquid_request"
+tolerance = 1e-08
+[cases.inputs]
+T = 400.0
+P = 10000000.0
+hydrogen_type = "normal"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 1.0478897352680936
+molar_volume = 0.00034850758731135625
+ln_phi = 0.04769911221287406
+u = 7530.296403451913
+h = 11015.37227656548
+s = 77.88801934493614
+cv = 20.993879621738998
+cp = 29.436928499700713
+g = -20139.83546140898
+w = 1594.019250293946
+kappa = 1.4697367797274699

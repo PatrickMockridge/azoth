@@ -2262,6 +2262,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.leachman_eos_phase"
+name = "Leachman hydrogen phase state with the analytic fugacity coefficient"
+kind = "model"
+namespace = "eos"
+summary = "Leachman hydrogen phase state with the analytic fugacity coefficient"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.letsou_stiel_viscosity"
 name = "Saturated-liquid viscosity from the Letsou-Stiel correlation"
 kind = "calc"

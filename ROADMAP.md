@@ -595,9 +595,12 @@ The specialist physics.
   `PhaseGERG2008Eos`: the liquid and vapour density roots through
   `ReferenceEosLiquidDensitySolver`, the three parameter sets through `NeqSimGERG2008`, and
   the per-component fugacity coefficients of `ComponentGERG2008Eos`.
+  **The Leachman phase surface is `eos.leachman_eos_phase`**, NeqSim's
+  `PhaseLeachmanEos` over `NeqSimLeachman`'s two density roots and
+  `ComponentLeachmanEos`'s analytic fugacity coefficient, with `SystemLeachmanEos`'s
+  single-component configuration.
   **Not ported**: `ComponentGERG2004`, `PhaseGERG2004Eos` and the
-  rest of `thermo/util/gerg/`; `ComponentLeachmanEos`, which is
-  the component the Leachman equation is used through rather than the equation; and the five
+  rest of `thermo/util/gerg/`; and the five
   system and PH/PS flash wrappers -
   `SystemGERG2008Eos`, `PHflashGERG2008`, `PSFlashGERG2008`, `PHflashLeachman` and
   `PSFlashLeachman` - which are plumbing around the ported phase equations.

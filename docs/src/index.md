@@ -345,6 +345,7 @@ Five sections, and the difference between them is the point:
 - [`eos.ionic_aqueous_phase_equilibrium`](./eos/ionic_aqueous_phase_equilibrium.md) — Ionic aqueous phase selection
 - [`eos.kent_eisenberg_phase`](./eos/kent_eisenberg_phase.md) — Fugacity coefficients of a Kent-Eisenberg phase
 - [`eos.lbc_viscosity`](./eos/lbc_viscosity.md) — Liquid viscosity from the Lohrenz-Bray-Clark correlation
+- [`eos.leachman_eos_phase`](./eos/leachman_eos_phase.md) — Leachman hydrogen phase state with the analytic fugacity coefficient
 - [`eos.lgt_surface_tension`](./eos/lgt_surface_tension.md) — Surface tension from the linear-gradient theory
 - [`eos.liquid_conductivity_polynom`](./eos/liquid_conductivity_polynom.md) — Liquid thermal conductivity from the LIQCOND polynomial
 - [`eos.mason_saxena_conductivity`](./eos/mason_saxena_conductivity.md) — Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities

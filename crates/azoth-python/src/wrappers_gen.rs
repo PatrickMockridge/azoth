@@ -4227,6 +4227,30 @@ pub fn lbc_viscosity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Leachman hydrogen phase state with the analytic fugacity coefficient.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, hydrogen_type, compressed_phase))]
+#[pyo3(text_signature = "(T, P, hydrogen_type, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn leachman_eos_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    hydrogen_type: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyLeachmanEosPhaseResult> {
+    azoth_eos::leachman_eos_phase::leachman_eos_phase(
+        kelvins(T),
+        pascals(P),
+        hydrogen_type,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyLeachmanEosPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Saturated-liquid viscosity from the Letsou-Stiel correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

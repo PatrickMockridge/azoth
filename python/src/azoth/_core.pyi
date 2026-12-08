@@ -4384,6 +4384,21 @@ class LbcViscosityResult:
     warnings: list[Warning]
 
 @final
+class LeachmanEosPhaseResult:
+    z_factor: float
+    molar_volume: Qty
+    ln_phi: float
+    u: Qty
+    h: Qty
+    s: Qty
+    cv: Qty
+    cp: Qty
+    g: Qty
+    w: Qty
+    kappa: float
+    warnings: list[Warning]
+
+@final
 class LetsouStielViscosityResult:
     mu: Qty
     warnings: list[Warning]
@@ -10311,6 +10326,12 @@ def lbc_viscosity(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> LbcViscosityResult: ...
+def leachman_eos_phase(
+    T: float,
+    P: float,
+    hydrogen_type: str,
+    compressed_phase: str,
+) -> LeachmanEosPhaseResult: ...
 def letsou_stiel_viscosity(
     molar_mass: float,
     tc: float,

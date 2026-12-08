@@ -314,6 +314,7 @@ from azoth.core.result import (
     KtaViscosityResult,
     LangmuirAdsorptionResult,
     LbcViscosityResult,
+    LeachmanEosPhaseResult,
     LeakBlowdownDiagnostic,
     LeakBlowdownPoint,
     LeakBlowdownResult,
@@ -992,6 +993,7 @@ __all__ = [
     "kta_viscosity",
     "langmuir_adsorption",
     "lbc_viscosity",
+    "leachman_eos_phase",
     "leak_blowdown",
     "legacy_screening_release",
     "letsou_stiel_viscosity",
@@ -4751,6 +4753,31 @@ def lbc_viscosity(mixture: Mixture, T: Q, P: Q, density: Q, z: list[float], crit
     )
     return LbcViscosityResult(
         mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def leachman_eos_phase(T: Q, P: Q, hydrogen_type: str='normal', compressed_phase: str='vapour') -> LeachmanEosPhaseResult:
+    """``eos.leachman_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.leachman_eos_phase")
+    result = _core.leachman_eos_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        hydrogen_type,
+        compressed_phase,
+    )
+    return LeachmanEosPhaseResult(
+        z_factor=result.z_factor,
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        ln_phi=result.ln_phi,
+        u=from_si(result.u.magnitude_si, result.u.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        g=from_si(result.g.magnitude_si, result.g.unit),
+        w=from_si(result.w.magnitude_si, result.w.unit),
+        kappa=result.kappa,
         warnings=_warnings(result.warnings),
     )
 

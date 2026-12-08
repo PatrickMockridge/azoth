@@ -170,6 +170,7 @@
 //!   - specs/calcs/eos/kta_viscosity.toml
 //!   - specs/calcs/eos/langmuir_adsorption.toml
 //!   - specs/models/eos/lbc_viscosity.toml
+//!   - specs/models/eos/leachman_eos_phase.toml
 //!   - specs/calcs/eos/letsou_stiel_viscosity.toml
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
@@ -2479,6 +2480,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.lbc_viscosity", "density", "mass_density"),
     ("eos.lbc_viscosity", "z", "dimensionless"),
     ("eos.lbc_viscosity", "critical_volume", "molar_volume"),
+    ("eos.leachman_eos_phase", "T", "thermodynamic_temperature"),
+    ("eos.leachman_eos_phase", "P", "pressure"),
     ("eos.letsou_stiel_viscosity", "molar_mass", "molar_mass"),
     (
         "eos.letsou_stiel_viscosity",

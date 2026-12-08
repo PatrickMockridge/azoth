@@ -212,6 +212,7 @@ from azoth.core.result import (
     KtaViscosityResult,
     LangmuirAdsorptionResult,
     LbcViscosityResult,
+    LeachmanEosPhaseResult,
     LetsouStielViscosityResult,
     LgtSurfaceTensionResult,
     LiquidConductivityPolynomResult,
@@ -551,6 +552,7 @@ __all__ = [
     "kta_viscosity",
     "langmuir_adsorption",
     "lbc_viscosity",
+    "leachman_eos_phase",
     "letsou_stiel_viscosity",
     "liquid_conductivity_polynom",
     "liquid_heat_capacity",
@@ -881,6 +883,7 @@ _KENT_EISENBERG_PHASE = "eos.kent_eisenberg_phase"
 _KTA_VISCOSITY = "eos.kta_viscosity"
 _KTA_MOD_VISCOSITY = "eos.kta_mod_viscosity"
 _LBC_VISCOSITY = "eos.lbc_viscosity"
+_LEACHMAN_EOS_PHASE = "eos.leachman_eos_phase"
 _LETSOU_STIEL_VISCOSITY = "eos.letsou_stiel_viscosity"
 _DESMUKH_MATHER_PHASE = "eos.desmukh_mather_phase"
 _EFFECTIVE_DIFFUSION = "eos.effective_diffusion"
@@ -4920,6 +4923,31 @@ def hydrogen_phase(
     See :func:`azoth.eos.reference.hydrogen_phase`.
     """
     return resolve(_HYDROGEN_PHASE)(  # type: ignore[no-any-return]
+        T=T, P=P, hydrogen_type=hydrogen_type, compressed_phase=compressed_phase
+    )
+
+
+def leachman_eos_phase(
+    T: Q,
+    P: Q,
+    hydrogen_type: str = "normal",
+    compressed_phase: str = "vapour",
+) -> LeachmanEosPhaseResult:
+    """The Leachman hydrogen phase state at the requested density root.
+
+    ``compressed_phase`` selects the liquid or vapour root; a liquid request at or above
+    the critical temperature answers the single root, as NeqSim does. The result adds the
+    physical molar volume, the analytic fugacity coefficient and the speed of sound and
+    isentropic exponent to the equation-level state.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: if ``hydrogen_type`` or ``compressed_phase`` is not usable.
+        SolverNotConvergedError: if a liquid root has no stable pressure-closed density.
+
+    See :func:`azoth.eos.reference.leachman_eos_phase`.
+    """
+    return resolve(_LEACHMAN_EOS_PHASE)(  # type: ignore[no-any-return]
         T=T, P=P, hydrogen_type=hydrogen_type, compressed_phase=compressed_phase
     )
 

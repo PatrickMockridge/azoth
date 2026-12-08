@@ -4164,6 +4164,49 @@ class LbcViscosityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class LeachmanEosPhaseResult(_HasWarnings):
+    """Result of ``eos.leachman_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.leachman_eos_phase"
+
+    #: the kernel compressibility factor `1 + delta d(alpha^r)/d(delta)`
+    z_factor: float
+
+    #: the physical molar volume `1e-3/D` for the density `D` in mol/L; the class's own `molarVolume` is this scaled by 1e5 and by the databank molar mass
+    molar_volume: Q
+
+    #: the analytic fugacity coefficient `alpha^r + delta d(alpha^r)/d(delta) - ln Z`, with the phase's Z
+    ln_phi: float
+
+    #: the internal energy
+    u: Q
+
+    #: the enthalpy
+    h: Q
+
+    #: the entropy
+    s: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the Gibbs energy, `h - T s`
+    g: Q
+
+    #: the speed of sound
+    w: Q
+
+    #: the isentropic exponent `w^2 M_L/(R_L T 1000 Z)`
+    kappa: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class LetsouStielViscosityResult(_HasWarnings):
     """Result of ``eos.letsou_stiel_viscosity``."""
 

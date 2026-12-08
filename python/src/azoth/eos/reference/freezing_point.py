@@ -34,7 +34,7 @@ from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import FreezingPointResult, Phase
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
-from azoth.eos.reference import hydrogen_phase as fluid
+from azoth.eos.reference import _leachman_kernel as fluid
 from azoth.eos.reference.parahydrogen_solid_phase import parahydrogen_solid_phase
 from azoth.eos.reference.pt_flash import pt_flash
 from azoth.eos.reference.tp_solid_flash import METHANE_NEVER_FREEZES, _tabulated_solid_fugacity

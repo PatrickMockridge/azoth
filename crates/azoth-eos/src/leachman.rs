@@ -12,10 +12,18 @@
 // The coefficient tables are fitted data; one of them (0.6366) happens to sit near 2/pi.
 #![allow(clippy::approx_constant)]
 
+use std::cell::Cell;
+
 /// The gas constant, J/(mol.K).
 pub const R: f64 = 8.31451;
-/// The molar mass of hydrogen, kg/mol.
+/// The molar mass of hydrogen in the equation, kg/mol.
 pub const MOLAR_MASS: f64 = 0.002_015_88;
+/// The molar mass in the equation's own gram units, g/mol.
+pub const MOLAR_MASS_G: f64 = 2.015_88;
+/// The databank molar mass the phase's `molarVolume` uses, kg/mol.
+pub const COMPONENT_MOLAR_MASS: f64 = 0.002_016;
+/// NeqSim's phase gas constant, J/(mol.K).
+pub const NEQSIM_R: f64 = 8.314_462_1;
 
 /// The densest reduced density the dense-root solve will consider.
 ///
@@ -312,6 +320,8 @@ pub struct ResidualHelmholtz {
     pub alpha_delta: f64,
     /// `d^2 alpha^r / d delta^2`.
     pub alpha_delta_delta: f64,
+    /// `d^3 alpha^r / d delta^3`.
+    pub alpha_delta_delta_delta: f64,
     /// `d alpha^r / d tau`.
     pub alpha_tau: f64,
     /// `d^2 alpha^r / d tau^2`.
@@ -348,6 +358,7 @@ pub fn residual(delta: f64, tau: f64, ht: HydrogenType) -> ResidualHelmholtz {
     let mut alpha = 0.0;
     let mut da_dd = 0.0;
     let mut d2a_dd2 = 0.0;
+    let mut d3a_dd3 = 0.0;
     let mut da_dt = 0.0;
     let mut d2a_dt2 = 0.0;
     let mut d2a_dd_dt = 0.0;
@@ -358,6 +369,7 @@ pub fn residual(delta: f64, tau: f64, ht: HydrogenType) -> ResidualHelmholtz {
         alpha += term;
         da_dd += term * d[i] / delta;
         d2a_dd2 += term * d[i] * (d[i] - 1.0) / (delta * delta);
+        d3a_dd3 += term * d[i] * (d[i] - 1.0) * (d[i] - 2.0) / (delta * delta * delta);
         da_dt += term * t[i] / tau;
         d2a_dt2 += term * t[i] * (t[i] - 1.0) / (tau * tau);
         d2a_dd_dt += term * d[i] * t[i] / (delta * tau);
@@ -368,9 +380,11 @@ pub fn residual(delta: f64, tau: f64, ht: HydrogenType) -> ResidualHelmholtz {
         let term = n[i] * delta.powf(d[i]) * tau.powf(t[i]) * (-delta).exp();
         let u = d[i] / delta - 1.0;
         let u_prime = -d[i] / (delta * delta);
+        let u_second = 2.0 * d[i] / (delta * delta * delta);
         alpha += term;
         da_dd += term * u;
         d2a_dd2 += term * (u * u + u_prime);
+        d3a_dd3 += term * (u * u * u + 3.0 * u * u_prime + u_second);
         da_dt += term * t[i] / tau;
         d2a_dt2 += term * t[i] * (t[i] - 1.0) / (tau * tau);
         d2a_dd_dt += term * u * t[i] / tau;
@@ -384,11 +398,13 @@ pub fn residual(delta: f64, tau: f64, ht: HydrogenType) -> ResidualHelmholtz {
             n[i] * delta.powf(d[i]) * tau.powf(t[i]) * (phi[i] * dr * dr + beta[i] * tr * tr).exp();
         let u = d[i] / delta + 2.0 * phi[i] * dr;
         let u_prime = -d[i] / (delta * delta) + 2.0 * phi[i];
+        let u_second = 2.0 * d[i] / (delta * delta * delta);
         let v = t[i] / tau + 2.0 * beta[i] * tr;
         let v_prime = -t[i] / (tau * tau) + 2.0 * beta[i];
         alpha += term;
         da_dd += term * u;
         d2a_dd2 += term * (u * u + u_prime);
+        d3a_dd3 += term * (u * u * u + 3.0 * u * u_prime + u_second);
         da_dt += term * v;
         d2a_dt2 += term * (v * v + v_prime);
         d2a_dd_dt += term * u * v;
@@ -398,6 +414,7 @@ pub fn residual(delta: f64, tau: f64, ht: HydrogenType) -> ResidualHelmholtz {
         alpha,
         alpha_delta: da_dd,
         alpha_delta_delta: d2a_dd2,
+        alpha_delta_delta_delta: d3a_dd3,
         alpha_tau: da_dt,
         alpha_tau_tau: d2a_dt2,
         alpha_delta_tau: d2a_dd_dt,
@@ -547,4 +564,405 @@ pub fn solve_density_dense(t: f64, p: f64, ht: HydrogenType) -> Option<f64> {
         }
     }
     Some((0.5 * (lo + hi)).exp())
+}
+
+/// The residual Helmholtz energy in NeqSim's scaled derivative slots.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ScaledResidual {
+    /// `alpha^r`.
+    pub ar00: f64,
+    /// `delta d(alpha^r)/d(delta)`.
+    pub ar01: f64,
+    /// `delta^2 d^2(alpha^r)/d(delta)^2`.
+    pub ar02: f64,
+    /// `delta^3 d^3(alpha^r)/d(delta)^3`.
+    pub ar03: f64,
+    /// `tau d(alpha^r)/d(tau)`.
+    pub ar10: f64,
+    /// `tau delta d^2(alpha^r)/d(tau)d(delta)`.
+    pub ar11: f64,
+    /// `tau^2 d^2(alpha^r)/d(tau)^2`.
+    pub ar20: f64,
+}
+
+/// The residual Helmholtz energy and its scaled derivatives.
+#[must_use]
+pub fn scaled_residual(delta: f64, tau: f64, ht: HydrogenType) -> ScaledResidual {
+    let res = residual(delta, tau, ht);
+    ScaledResidual {
+        ar00: res.alpha,
+        ar01: delta * res.alpha_delta,
+        ar02: delta * delta * res.alpha_delta_delta,
+        ar03: delta * delta * delta * res.alpha_delta_delta_delta,
+        ar10: tau * res.alpha_tau,
+        ar11: tau * delta * res.alpha_delta_tau,
+        ar20: tau * tau * res.alpha_tau_tau,
+    }
+}
+
+/// The critical density in NeqSim's mol/L.
+fn critical_density_mol_per_l(ht: HydrogenType) -> f64 {
+    ht.rhoc() / 1000.0
+}
+
+/// The pressure at a molar density, as NeqSim's `PressureLeachman`: kPa and its slope.
+#[must_use]
+pub fn pressure_kpa(t: f64, d: f64, ht: HydrogenType) -> (f64, f64) {
+    let delta = d / critical_density_mol_per_l(ht);
+    let ar = scaled_residual(delta, ht.tc() / t, ht);
+    let z = 1.0 + ar.ar01;
+    (d * R * t * z, R * t * (1.0 + 2.0 * ar.ar01 + ar.ar02))
+}
+
+/// NeqSim's `DensityLeachman(0)`: the log-volume Newton on the gas or single root.
+///
+/// Returns the density in mol/L and the class's error flag. A failed solve returns the
+/// ideal-gas density with the flag set, as the class does; it does not refuse.
+// The class's `vlog < -7 || vlog > 100` test, which is false for NaN; a range containment
+// is true for NaN and would take the restart branch instead.
+#[allow(clippy::manual_range_contains)]
+#[must_use]
+pub fn density_leachman(t: f64, p_kpa: f64, ht: HydrogenType) -> (f64, bool) {
+    const EPSILON: f64 = 1.0e-15;
+    const TOLERANCE: f64 = 1.0e-7;
+    if p_kpa < EPSILON {
+        return (0.0, false);
+    }
+    let dc = critical_density_mol_per_l(ht);
+    let plog = p_kpa.ln();
+    let mut density = p_kpa / (R * t);
+    let mut vlog = -density.ln();
+    let mut n_fail = 0;
+    let mut i_fail = false;
+    let mut ierr = false;
+    for it in 1..=50 {
+        if vlog < -7.0 || vlog > 100.0 || it == 20 || it == 30 || it == 40 || i_fail {
+            i_fail = false;
+            if n_fail > 2 {
+                ierr = true;
+                density = p_kpa / (R * t);
+            }
+            n_fail += 1;
+            match n_fail {
+                1 => density = dc * 3.0,
+                2 => density = dc * 2.5,
+                3 => density = dc * 2.0,
+                _ => {}
+            }
+            vlog = -density.ln();
+        }
+        density = (-vlog).exp();
+        let (p_calc, dpdd) = pressure_kpa(t, density, ht);
+        if dpdd < EPSILON || p_calc < EPSILON {
+            let mut vinc = 0.1;
+            if density > dc {
+                vinc = -0.1;
+            }
+            if it > 5 {
+                vinc /= 2.0;
+            }
+            if it > 10 && it < 20 {
+                vinc /= 5.0;
+            }
+            vlog += vinc;
+        } else {
+            let dpdlv = -density * dpdd;
+            let vdiff = (p_calc.ln() - plog) * p_calc / dpdlv;
+            vlog -= vdiff;
+            if vdiff.abs() < TOLERANCE {
+                if dpdd < 0.0 {
+                    i_fail = true;
+                } else {
+                    return ((-vlog).exp(), ierr);
+                }
+            }
+        }
+    }
+    (p_kpa / (R * t), true)
+}
+
+/// NeqSim's `NeqSimLeachman.getLiquidMolarDensity`: the shared scan with its fallback.
+///
+/// The bounds are the class's, above the critical density; the first attempt is the
+/// safeguarded Chebyshev/Newton scan, and a rejected candidate falls back to a
+/// 2000-interval arithmetic scan. Returns `None` where the class throws.
+#[must_use]
+pub fn liquid_density(t: f64, p_kpa: f64, ht: HydrogenType) -> Option<f64> {
+    const INITIAL_GUESS: f64 = 45.0;
+    const SCAN_INTERVALS: usize = 2000;
+    let dc = critical_density_mol_per_l(ht);
+    let minimum = dc * (1.0 + 1.0e-8);
+    let maximum = (4.0 * dc).max(1.5 * INITIAL_GUESS);
+    let last_slope = Cell::new(f64::NAN);
+    let pressure = |density: f64| {
+        let (pressure, slope) = pressure_kpa(t, density, ht);
+        last_slope.set(slope);
+        pressure
+    };
+    let candidate = crate::reference_eos_liquid_density::solve_in(
+        p_kpa,
+        pressure,
+        Some(|| last_slope.get()),
+        minimum,
+        maximum,
+    );
+    let tolerance = 1.0e-10_f64.max(p_kpa.abs() * 1.0e-10);
+    if candidate.is_finite() {
+        let (p_calc, slope) = pressure_kpa(t, candidate, ht);
+        if (p_calc - p_kpa).abs() <= tolerance && slope > 0.0 {
+            return Some(candidate);
+        }
+    }
+    let step = (maximum - minimum) / SCAN_INTERVALS as f64;
+    let mut upper = maximum;
+    let mut upper_residual = pressure_kpa(t, upper, ht).0 - p_kpa;
+    for _ in 0..SCAN_INTERVALS {
+        let lower = upper - step;
+        let lower_residual = pressure_kpa(t, lower, ht).0 - p_kpa;
+        if upper_residual.is_finite()
+            && lower_residual.is_finite()
+            && opposite_signs(upper_residual, lower_residual)
+        {
+            let root = bisect_pressure_root(t, p_kpa, lower, upper, lower_residual, ht);
+            let (_, slope) = pressure_kpa(t, root, ht);
+            if slope > 0.0 {
+                return Some(root);
+            }
+        }
+        upper = lower;
+        upper_residual = lower_residual;
+    }
+    None
+}
+
+/// The `T < Tc` gate of `NeqSimLeachman.getMolarDensity`, in mol/L.
+///
+/// A liquid request at or above the critical temperature takes `DensityLeachman(0)`, as
+/// the class does.
+#[must_use]
+pub fn phase_density(t: f64, p_kpa: f64, ht: HydrogenType, liquid_requested: bool) -> Option<f64> {
+    if t < ht.tc() && liquid_requested {
+        liquid_density(t, p_kpa, ht)
+    } else {
+        Some(density_leachman(t, p_kpa, ht).0)
+    }
+}
+
+/// The 15-slot property set of `propertiesLeachman`, in NeqSim's units.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PhaseProperties {
+    /// Pressure, kPa.
+    pub pressure_kpa: f64,
+    /// Compressibility factor, the kernel slot.
+    pub z: f64,
+    /// `dP/dD` at constant temperature, kPa/(mol/L).
+    pub dpdd: f64,
+    /// `d^2P/dD^2`, kPa/(mol/L)^2.
+    pub d2pdd2: f64,
+    /// `d^2P/dTdD`, kPa/(mol/L)/K, with the class's zero `ar[1][2]` term.
+    pub d2pdtd: f64,
+    /// `dP/dT` at constant density, kPa/K.
+    pub dpdt: f64,
+    /// Internal energy, J/mol.
+    pub u: f64,
+    /// Enthalpy, J/mol.
+    pub h: f64,
+    /// Entropy, J/(mol.K).
+    pub s: f64,
+    /// Isochoric heat capacity, J/(mol.K).
+    pub cv: f64,
+    /// Isobaric heat capacity, J/(mol.K).
+    pub cp: f64,
+    /// Speed of sound, m/s.
+    pub w: f64,
+    /// Gibbs energy, J/mol.
+    pub g: f64,
+    /// Joule-Thomson coefficient, K/kPa.
+    pub jt: f64,
+    /// Isentropic exponent.
+    pub kappa: f64,
+    /// Helmholtz energy, J/mol.
+    pub a: f64,
+    /// The scaled residual slots the fugacity coefficient reads.
+    pub ar00: f64,
+    /// `delta d(alpha^r)/d(delta)`.
+    pub ar01: f64,
+    /// `delta^2 d^2(alpha^r)/d(delta)^2`.
+    pub ar02: f64,
+    /// `delta^3 d^3(alpha^r)/d(delta)^3`.
+    pub ar03: f64,
+    /// `tau d(alpha^r)/d(tau)`.
+    pub ar10: f64,
+    /// `tau delta d^2(alpha^r)/d(tau)d(delta)`.
+    pub ar11: f64,
+    /// `tau^2 d^2(alpha^r)/d(tau)^2`.
+    pub ar20: f64,
+}
+
+/// The 15-slot property set at a temperature and molar density, in NeqSim's units.
+#[must_use]
+pub fn phase_properties(t: f64, d: f64, ht: HydrogenType) -> PhaseProperties {
+    const EPSILON: f64 = 1.0e-15;
+    let delta = d / critical_density_mol_per_l(ht);
+    let tau = ht.tc() / t;
+    let id = ideal(delta, tau, ht);
+    let ar = scaled_residual(delta, tau, ht);
+    let z = 1.0 + ar.ar01;
+    let rt = R * t;
+    let a0_0 = id.alpha;
+    let a0_1 = tau * id.alpha_tau;
+    let a0_2 = tau * tau * id.alpha_tau_tau;
+    let dpdd = rt * (1.0 + 2.0 * ar.ar01 + ar.ar02);
+    let dpdt = d * R * (1.0 + ar.ar01 - ar.ar11);
+    let d2pdtd = R * (1.0 + 2.0 * ar.ar01 + ar.ar02 - 2.0 * ar.ar11);
+    let u = rt * (a0_1 + ar.ar10);
+    let h = rt * (1.0 + ar.ar01 + a0_1 + ar.ar10);
+    let s = R * (a0_1 + ar.ar10 - a0_0 - ar.ar00);
+    let cv = -R * (a0_2 + ar.ar20);
+    let (cp, d2pdd2, jt) = if d > EPSILON {
+        let cp = cv + t * (dpdt / d) * (dpdt / d) / dpdd;
+        let d2pdd2 = rt * (2.0 * ar.ar01 + 4.0 * ar.ar02 + ar.ar03) / d;
+        let jt = (t / d * dpdt / dpdd - 1.0) / cp / d;
+        (cp, d2pdd2, jt)
+    } else {
+        (cv + R, 0.0, 1.0e20)
+    };
+    let mut w_squared = 1000.0 * cp / cv * dpdd / MOLAR_MASS_G;
+    if w_squared < 0.0 {
+        w_squared = 0.0;
+    }
+    let w = w_squared.sqrt();
+    PhaseProperties {
+        pressure_kpa: d * rt * z,
+        z,
+        dpdd,
+        d2pdd2,
+        d2pdtd,
+        dpdt,
+        u,
+        h,
+        s,
+        cv,
+        cp,
+        w,
+        g: rt * (1.0 + ar.ar01 + a0_0 + ar.ar00),
+        jt,
+        kappa: w * w * MOLAR_MASS_G / (rt * 1000.0 * z),
+        a: rt * (a0_0 + ar.ar00),
+        ar00: ar.ar00,
+        ar01: ar.ar01,
+        ar02: ar.ar02,
+        ar03: ar.ar03,
+        ar10: ar.ar10,
+        ar11: ar.ar11,
+        ar20: ar.ar20,
+    }
+}
+
+/// NeqSimLeachman's strict sign bracket: a zero endpoint does not bracket.
+fn opposite_signs(a: f64, b: f64) -> bool {
+    (a < 0.0 && b > 0.0) || (a > 0.0 && b < 0.0)
+}
+
+/// NeqSimLeachman's bisection, with its pressure tolerance and density width.
+fn bisect_pressure_root(
+    t: f64,
+    target_kpa: f64,
+    lower: f64,
+    upper: f64,
+    lower_residual: f64,
+    ht: HydrogenType,
+) -> f64 {
+    let tolerance = 1.0e-10_f64.max(target_kpa.abs() * 1.0e-10);
+    let mut lo = lower;
+    let mut hi = upper;
+    let mut lo_residual = lower_residual;
+    for _ in 0..100 {
+        let middle = 0.5 * (lo + hi);
+        let middle_residual = pressure_kpa(t, middle, ht).0 - target_kpa;
+        if middle_residual.abs() <= tolerance || (hi - lo).abs() <= 1.0e-12 {
+            return middle;
+        }
+        if opposite_signs(lo_residual, middle_residual) {
+            hi = middle;
+        } else {
+            lo = middle;
+            lo_residual = middle_residual;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn relative(actual: f64, expected: f64, tolerance: f64) {
+        assert!(
+            ((actual - expected) / expected).abs() <= tolerance,
+            "{actual} against {expected}"
+        );
+    }
+
+    #[test]
+    fn density_leachman_pins_the_upstream_gas_roots() {
+        let cases = [
+            (HydrogenType::Normal, 0.398_571_736_423_644_24),
+            (HydrogenType::Para, 0.398_573_170_898_888_66),
+            (HydrogenType::Ortho, 0.398_581_585_836_475_07),
+        ];
+        for (ht, expected) in cases {
+            let (density, ierr) = density_leachman(300.0, 1000.0, ht);
+            assert!(!ierr);
+            relative(density, expected, 1.0e-12);
+        }
+    }
+
+    #[test]
+    fn density_leachman_separates_the_two_roots() {
+        let (gas, ierr) = density_leachman(14.4, 1880.0, HydrogenType::Para);
+        assert!(!ierr);
+        relative(gas, 15.585_515_334_747_459, 1.0e-12);
+        let liquid = liquid_density(14.4, 1880.0, HydrogenType::Para).expect("dense root");
+        relative(liquid, 38.710_178_425_388_86, 1.0e-12);
+        let gas_props = phase_properties(14.4, gas, HydrogenType::Para);
+        let liquid_props = phase_properties(14.4, liquid, HydrogenType::Para);
+        relative(gas_props.z, 1.007_482_544_603_647_5, 1.0e-12);
+        relative(liquid_props.z, 0.405_633_228_445_964_06, 1.0e-12);
+    }
+
+    #[test]
+    fn liquid_density_finds_the_triple_point_root() {
+        let density = liquid_density(13.8033, 7.042, HydrogenType::Para).expect("triple point");
+        relative(density, 38.185_465_802_668_75, 1.0e-12);
+        let props = phase_properties(13.8033, density, HydrogenType::Para);
+        relative(props.h, -108.337_292_147_571_8, 1.0e-12);
+        assert!(props.dpdd > 0.0);
+    }
+
+    #[test]
+    fn liquid_density_refuses_a_state_without_a_stable_root() {
+        assert_eq!(liquid_density(20.0, 1.0e11, HydrogenType::Para), None);
+    }
+
+    #[test]
+    fn phase_density_takes_the_gas_root_at_and_above_the_critical_temperature() {
+        let gas = phase_density(400.0, 10_000.0, HydrogenType::Normal, false).expect("gas");
+        let liquid = phase_density(400.0, 10_000.0, HydrogenType::Normal, true).expect("gas");
+        assert_eq!(gas, liquid);
+    }
+
+    #[test]
+    fn phase_properties_agree_with_the_si_properties() {
+        let (density, _) = density_leachman(300.0, 1000.0, HydrogenType::Normal);
+        let phase = phase_properties(300.0, density, HydrogenType::Normal);
+        let si = properties(300.0, density * 1000.0, HydrogenType::Normal);
+        relative(phase.z, si.z, 1.0e-12);
+        relative(phase.u, si.u, 1.0e-12);
+        relative(phase.h, si.h, 1.0e-12);
+        relative(phase.s, si.s, 1.0e-12);
+        relative(phase.cv, si.cv, 1.0e-12);
+        relative(phase.cp, si.cp, 1.0e-12);
+        relative(phase.g, si.g, 1.0e-12);
+    }
 }

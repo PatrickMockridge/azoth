@@ -1,0 +1,276 @@
+id = "eos.leachman_eos_phase"
+name = "Leachman hydrogen phase state with the analytic fugacity coefficient"
+kind = "procedure"
+assumptions = [
+    "the fluid is pure hydrogen; `hydrogen_type` selects normal (the 3:1 ortho:para mixture), para or ortho, and the class admits exactly one component, so no component list is taken.",
+    "a liquid request below `Tc` takes the shared reference-EOS liquid scan, then a 2000-interval arithmetic pressure scan when the candidate fails its closure or slope check.",
+    "every other request, including a liquid request at or above `Tc`, takes `DensityLeachman(0)`'s log-volume Newton; a failed iteration returns the ideal-gas density, as the class does.",
+    "`ln phi = alpha^r + delta d(alpha^r)/d(delta) - ln Z` uses the phase's `Z`, which the base class computes with `R = 8.3144621` and the databank molar mass 2.016; the reported `z_factor` is the kernel slot.",
+    "`w = sqrt(1000 Cp/Cv dPdD/M_L)` and `kappa = W^2 M_L/(R_L T 1000 Z)` are the kernel slots; the base `getSoundSpeed` and `getKappa` recompute with NeqSim's `R` and are not this contract.",
+    "the temperature-density second derivative is truncated as `propertiesLeachman` leaves it: `ar[1][2]` is never filled, so its term is zero; `d2PdD2` and `JT` are capture evidence, not outputs.",
+    "the reported molar volume is the physical `1e-3/D` for `D` in mol/L; the class's `molarVolume` returns the same volume scaled by `1e5` and by the databank molar mass.",
+    "the solid-phase configuration of `SystemLeachmanEos` is outside this surface: it is calibrated to `eos.parahydrogen_solid_phase`, exercised by `eos.freezing_point`, and is a phase-equilibrium configuration rather than a phase state.",
+    "`SystemLeachmanEos` declares the pressure, temperature and composition fugacity derivatives unimplemented and disables volume correction; viscosity, conductivity and component-name aliases are outside this state.",
+    "the phase cache and the base `getdPdTVn` temperature derivative are performance and evidence paths, not outputs; the capture records both beside the kernel slots.",
+]
+references = [
+    "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009). \"Fundamental Equations of State for Parahydrogen, Normal Hydrogen, and Orthohydrogen.\" Journal of Physical and Chemical Reference Data 38(3), 721-748.",
+    "NeqSim master, `thermo/util/leachman/` (`Leachman.java`, `NeqSimLeachman.java`), `thermo/phase/PhaseLeachmanEos.java`, `thermo/component/ComponentLeachmanEos.java` and `thermo/system/SystemLeachmanEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/leachman_eos_phase_probe.tsv` - the gas, triple-point and dense roots, the 15-slot property vector, the phase getters, the solver's slope-supplied candidate and the refused states.",
+]
+[source]
+standard = "Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)"
+edition = "The multiparameter Helmholtz equation for the hydrogen spin-isomers, evaluated at the phase's chosen density root, with the component's analytic single-component fugacity coefficient."
+[source.neqsim]
+class = "PhaseLeachmanEos"
+members = [
+    "PhaseLeachmanEos.init",
+    "PhaseLeachmanEos.molarVolume",
+    "PhaseLeachmanEos.getdPdTVn",
+    "PhaseLeachmanEos.getdPdVTn",
+    "PhaseLeachmanEos.getdPdrho",
+    "PhaseLeachmanEos.getJouleThomsonCoefficient",
+    "NeqSimLeachman.getMolarDensity",
+    "NeqSimLeachman.getLiquidMolarDensity",
+    "NeqSimLeachman.getDensity",
+    "NeqSimLeachman.getPressure",
+    "NeqSimLeachman.propertiesLeachman",
+    "NeqSimLeachman.getAlpha0_Leachman",
+    "NeqSimLeachman.getAlphares_Leachman",
+    "ComponentLeachmanEos.dFdN",
+    "ComponentLeachmanEos.fugcoef",
+    "ComponentLeachmanEos.calca",
+    "ComponentLeachmanEos.calcb",
+    "ComponentLeachmanEos.alpha",
+    "ComponentLeachmanEos.diffaT",
+    "ComponentLeachmanEos.diffdiffaT",
+    "ComponentLeachmanEos.getVolumeCorrection",
+    "SystemLeachmanEos.validateHydrogenComponentName",
+    "SystemLeachmanEos.commonInitialization",
+    "SystemLeachmanEos.addComponent",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "safeguarded_liquid_scan"
+initialisation = "dense_ceiling"
+convergence = "absolute"
+tolerance = 1e-10
+max_iterations = 80
+[algorithm.fallback]
+after = 1
+[algorithm.fallback.algorithm]
+scheme = "dense_pressure_scan"
+initialisation = "dense_ceiling"
+convergence = "absolute"
+tolerance = 1e-10
+max_iterations = 2000
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.hydrogen_type]
+type = "enum"
+values = ["normal", "para", "ortho"]
+description = "the spin-isomer the equation is parameterised for; normal is the 3:1 ortho:para equilibrium mixture"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which density root describes the phase; a liquid request at or above the critical temperature answers the single root, as the class does"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the kernel compressibility factor `1 + delta d(alpha^r)/d(delta)`"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the physical molar volume `1e-3/D` for the density `D` in mol/L; the class's own `molarVolume` is this scaled by 1e5 and by the databank molar mass"
+[outputs.ln_phi]
+unit = "dimensionless"
+description = "the analytic fugacity coefficient `alpha^r + delta d(alpha^r)/d(delta) - ln Z`, with the phase's Z"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[outputs.w]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.kappa]
+unit = "dimensionless"
+description = "the isentropic exponent `w^2 M_L/(R_L T 1000 Z)`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim NeqSimLeachman.propertiesLeachman"
+
+[provenance.outputs.overrides.molar_volume]
+source = "NeqSim PhaseLeachmanEos.molarVolume"
+
+[provenance.outputs.overrides.ln_phi]
+source = "NeqSim ComponentLeachmanEos.fugcoef"
+
+[provenance.algorithm.convergence]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm."fallback.after"]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm."fallback.algorithm.convergence"]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm."fallback.algorithm.initialisation"]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm."fallback.algorithm.max_iterations"]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm."fallback.algorithm.scheme"]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm."fallback.algorithm.tolerance"]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm.scheme]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[[provenance.constants]]
+name = "R_L"
+value = 8.31451
+source = "NeqSim Leachman.R_L"
+
+[[provenance.constants]]
+name = "M_L"
+value = 2.01588
+source = "NeqSim Leachman.M_L"
+
+[[provenance.constants]]
+name = "NEQSIM_R"
+value = 8.3144621
+source = "NeqSim ThermodynamicConstantsInterface.R"
+
+[[provenance.constants]]
+name = "COMPONENT_MOLAR_MASS"
+value = 0.002016
+source = "NeqSim component databank hydrogen molar mass, read by SystemLeachmanEos.addComponent"
+
+[[provenance.constants]]
+name = "TC_NORMAL"
+value = 33.145
+source = "NeqSim Leachman.SetupLeachman"
+
+[[provenance.constants]]
+name = "DC_NORMAL"
+value = 15.508
+source = "NeqSim Leachman.SetupLeachman"
+
+[[provenance.constants]]
+name = "TC_PARA"
+value = 32.938
+source = "NeqSim Leachman.SetupLeachman"
+
+[[provenance.constants]]
+name = "DC_PARA"
+value = 15.538
+source = "NeqSim Leachman.SetupLeachman"
+
+[[provenance.constants]]
+name = "TC_ORTHO"
+value = 33.22
+source = "NeqSim Leachman.SetupLeachman"
+
+[[provenance.constants]]
+name = "DC_ORTHO"
+value = 15.445
+source = "NeqSim Leachman.SetupLeachman"
+
+[[provenance.constants]]
+name = "LIQUID_DENSITY_INITIAL_GUESS"
+value = 45.0
+source = "NeqSim NeqSimLeachman.LIQUID_DENSITY_INITIAL_GUESS"
+
+[[provenance.constants]]
+name = "LIQUID_ROOT_SCAN_INTERVALS"
+value = 2000
+source = "NeqSim NeqSimLeachman.LIQUID_ROOT_SCAN_INTERVALS"
+
+[[provenance.constants]]
+name = "LIQUID_ROOT_MAX_ITERATIONS"
+value = 100
+source = "NeqSim NeqSimLeachman.LIQUID_ROOT_MAX_ITERATIONS"
+
+[[provenance.constants]]
+name = "LIQUID_ROOT_BISECTION_WIDTH"
+value = 1.0e-12
+source = "NeqSim NeqSimLeachman.bisectPressureRoot"
+
+[[provenance.constants]]
+name = "LIQUID_ROOT_ACCEPTANCE_FLOOR"
+value = 1.0e-10
+source = "NeqSim NeqSimLeachman.getLiquidMolarDensity"
+
+[[provenance.constants]]
+name = "GAS_ITERATIONS"
+value = 50
+source = "NeqSim Leachman.DensityLeachman"
+
+[[provenance.constants]]
+name = "GAS_TOLERANCE"
+value = 1.0e-7
+source = "NeqSim Leachman.DensityLeachman"
+
+[[provenance.constants]]
+name = "RESTART_SEED_1"
+value = 3.0
+source = "NeqSim Leachman.DensityLeachman"
+
+[[provenance.constants]]
+name = "RESTART_SEED_2"
+value = 2.5
+source = "NeqSim Leachman.DensityLeachman"
+
+[[provenance.constants]]
+name = "RESTART_SEED_3"
+value = 2.0
+source = "NeqSim Leachman.DensityLeachman"
+
+[implementations]
+python = "azoth.eos.leachman_eos_phase"
+rust = "azoth_eos::leachman_eos_phase"

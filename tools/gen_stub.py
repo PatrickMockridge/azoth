@@ -842,9 +842,12 @@ def transport_parameters(model: dict[str, Any]) -> list[str]:
         if parameter in resolved or parameter not in taken:
             continue
         params.append(render_parameter(parameter, declaration))
-    if "hydrogen_type" in taken:
+    if "hydrogen_type" in taken and not any(
+        parameter.startswith("hydrogen_type:") for parameter in params
+    ):
         # The hydrogen spin-isomer is a boundary-only choice carried as a string, not a
-        # declared input: the spec names `T` and `P`, and the isomer is the caller's.
+        # declared input: the spec names `T` and `P`, and the isomer is the caller's. A
+        # model that does declare it has already added the parameter above.
         params.append('hydrogen_type: str = "normal"')
     if "mixture" in taken:
         # The cubic and the alpha correlation the mixture is evaluated under, the two
