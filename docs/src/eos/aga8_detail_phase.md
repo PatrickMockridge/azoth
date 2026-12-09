@@ -83,10 +83,10 @@ not an equation, and both implementations read it from here.
 | `co2_rich` | components = ['CO2', 'methane'], T = 300.0, P = 5000000.0, z = [0.9, 0.1] | molar_density = 2737.4572271812763, molar_volume = 0.00036530251142213714, molar_mass = 0.0412133, pressure = 5000000.000000006, z_factor = 0.7322590495854789, dp_dd = 1244.6595198171178, d2p_dd2 = -0.3613471777003655, d2p_dtd = 0.0, dp_dt = 31319.44263904076, u = -4098.618038293127, h = -2272.105481182439, s = -35.28506457217773, cv = 35.08138725656907, cp = 66.6317280706368, w = 239.5017804796257, g = 8313.413890470882, jt = 9.636097789689177e-06, kappa = 1.2942918629300213 |
 
 ## How far this is checked
-**`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
+**`verified`** — at least one external case exists and every case is confirmed.
 
 - Tests: 6 declared, every one run
-- External check: no external validation case names it
+- External check: 1 external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
 carries the status, the spec and both kernels with a SHA-256 of each, and which

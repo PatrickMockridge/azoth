@@ -68,10 +68,10 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `natural_gas_density_3_0` | components = ['methane', 'ethane', 'CO2', 'nitrogen'], T = 250.0, molar_density = 3000.0, z = [0.8, 0.1, 0.05, 0.05] | pressure = 4953578.704696022, z_factor = 0.7943714356190233, dp_dd = 1293.1062785207343, d2p_dd2 = -0.1922582796591355, d2p_dtd = 12.714788039329548, dp_dt = 31762.841200433362, u = -4863.70468605749, h = -3212.5117844921488, s = -37.05817730081878, cv = 29.584215023987557, cp = 51.25636340640104, w = 339.4613396612784, g = 6052.032540712546, jt = 6.808482598650363e-06, kappa = 1.3568259691034137 |
 
 ## How far this is checked
-**`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
+**`verified`** — at least one external case exists and every case is confirmed.
 
 - Tests: 4 declared, every one run
-- External check: no external validation case names it
+- External check: 1 external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
 carries the status, the spec and both kernels with a SHA-256 of each, and which
