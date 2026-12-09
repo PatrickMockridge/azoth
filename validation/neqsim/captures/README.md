@@ -4103,3 +4103,25 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar WaxStabilityProbe \
   > captures/wax_stability_probe.tsv
 ```
+
+**`EosCgPropertiesProbe`, `Aga8DetailProbe` and `GergWaterEosProbe` are the portable
+GERG-row remainder.** The first prints `NeqSimEOSCG.propertiesEOSCG(double)` at four fixed
+molar densities and both roots at four (T, P) states, in SI (`Pa`, `mol/m**3`, `J/mol`,
+`J/(mol*K)`, `m/s`, `K/Pa`); the second prints `NeqSimAGA8Detail`'s density, molar mass and
+fifteen-value vector at six states, then `DETAIL.PropertiesDetail` at three fixed densities
+so the arithmetic is checked without the density solve; the third prints `SystemGERGwaterEos`
+through `PhasePrEos`, including the installed `AttractiveTermGERG`, both alpha sets either
+side of 273.16 K, `ln_phi`, the three residual properties and the molar volume. None of the
+three reads a package-private member.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar \
+  EosCgPropertiesProbe.java Aga8DetailProbe.java GergWaterEosProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe \
+  > captures/eos_cg_properties_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar Aga8DetailProbe \
+  > captures/aga8_detail_probe.tsv
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar GergWaterEosProbe \
+  > captures/gerg_water_eos_probe.tsv
+```
