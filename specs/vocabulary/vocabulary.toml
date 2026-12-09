@@ -49,6 +49,14 @@ exponents = [1, 0, -1, 0, 0, 0, 0]
 id = "pressure"
 exponents = [-1, 1, -2, 0, 0, 0, 0]
 [[dimensions]]
+id = "pressure_per_temperature"
+exponents = [-1, 1, -2, 0, -1, 0, 0]
+uom_absent = "uom carries a pressure and a thermodynamic temperature but no quantity for the pressure over the temperature; the unit converts through this crate's own quantity instead."
+[[dimensions]]
+id = "temperature_per_pressure"
+exponents = [1, -1, 2, 0, 1, 0, 0]
+uom_absent = "uom carries a thermodynamic temperature and a pressure but no quantity for the temperature over the pressure; the unit converts through this crate's own quantity instead."
+[[dimensions]]
 id = "force"
 exponents = [1, 1, -2, 0, 0, 0, 0]
 [[dimensions]]
@@ -220,6 +228,14 @@ dimension = "pressure"
 pint = "pascal"
 uom = "pressure::pascal"
 rust_ctor = "pascals"
+[[units]]
+id = "Pa/K"
+dimension = "pressure_per_temperature"
+pint = "pascal/kelvin"
+[[units]]
+id = "K/Pa"
+dimension = "temperature_per_pressure"
+pint = "kelvin/pascal"
 [[units]]
 id = "N"
 dimension = "force"
