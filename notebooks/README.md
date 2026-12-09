@@ -1,6 +1,6 @@
 # Worked notebooks
 
-Eight Jupyter notebooks using the published `azoth-engine` package. They read no repository
+Nine Jupyter notebooks using the published `azoth-engine` package. They read no repository
 file: each one installs, imports `azoth`, and runs. Their outputs are committed so GitHub
 renders the tables and figures, and CI re-executes them so they cannot stop running quietly.
 
@@ -14,11 +14,12 @@ renders the tables and figures, and CI re-executes them so they cannot stop runn
 | [`06-field-development-screening.ipynb`](06-field-development-screening.ipynb) | a drilling report, a PT flash map, a well-deliverability forecast, the host-capacity gate, the separation-stage study that decides NUI against manned, and the tieback hydraulics. |
 | [`07-field-development-design.ipynb`](07-field-development-design.ipynb) | the selected three-stage platform, its export-line hydraulics on both routes, CAPEX and OPEX, a production DCF and the sensitivity behind the recommendation. |
 | [`08-offshore-debottlenecking.ipynb`](08-offshore-debottlenecking.ipynb) | ten years of production, the capacity chain that binds, the relief and flare checks, the fix packages and their ten-year incremental DCF, and the shutdown schedule. |
+| [`09-blue-hydrogen-design-basis.ipynb`](09-blue-hydrogen-design-basis.ipynb) | a 100 MW SMR blue hydrogen basis: the carbon balance, SMR/WGS equilibrium, PSA and 70 barg product compression, 110 barg dense CO2, the HAZOP nodes and the FEED prompt. |
 
 The FEED follow-on to notebook 08 is
 [`case-studies/azoth-feed-08`](../case-studies/azoth-feed-08/README.md): equipment, materials,
 manhours, cost, a DEXPI PFD, an engineering report, a project plan and an independent HAZOP
-close-out.
+close-out. Notebook 09 is the frozen basis for a blue hydrogen FEED and HAZOP study.
 
 ## Run them
 
@@ -33,7 +34,7 @@ jupyter lab
 
 The `notebook` extra in `pyproject.toml` names the same tools; it ships with the next release.
 
-To execute all eight headlessly and check the committed shape:
+To execute all nine headlessly and check the committed shape:
 
 ```bash
 python tools/check_notebooks.py
