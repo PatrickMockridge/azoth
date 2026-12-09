@@ -74,6 +74,12 @@ jobs:
         run: |
           BASE="${{ github.event.before }}"
           case "$BASE" in ""|0000000000000000000000000000000000000000) BASE="HEAD~1" ;; esac
+          # A force-push replaces the head the event recorded, and the old commit is not in the
+          # clone: `git diff` exits 128. Fall back to the base branch, which re-scopes the whole
+          # PR - the state the rewritten history actually presents.
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="HEAD~1"
+          fi
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           python tools/test_scope.py --base "$BASE" --plan \
             ${{ inputs.mode == 'full' && '--full' || '' }} >> "$GITHUB_OUTPUT"
