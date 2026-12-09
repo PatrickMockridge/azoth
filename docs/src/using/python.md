@@ -2,7 +2,7 @@
 
 The library is a Python package with a Rust core. A script and a notebook use the same
 surface: `import azoth`, pass `pint` quantities in, and read a frozen result out. This page is
-the route for both, and the eight worked notebooks under
+the route for both, and the nine worked notebooks under
 [`notebooks/`](https://github.com/PatrickMockridge/azoth/tree/main/notebooks) are the long form.
 
 ## Install and import
@@ -205,6 +205,9 @@ figures without running anything:
 - [`08-offshore-debottlenecking.ipynb`](https://github.com/PatrickMockridge/azoth/blob/main/notebooks/08-offshore-debottlenecking.ipynb)
   — the year-ten debottleneck: the binding capacity chain, the relief and flare checks, the fix
   packages, the incremental DCF and the shutdown schedule.
+- [`09-blue-hydrogen-design-basis.ipynb`](https://github.com/PatrickMockridge/azoth/blob/main/notebooks/09-blue-hydrogen-design-basis.ipynb)
+  — a 100 MW SMR blue hydrogen basis: the carbon balance, SMR/WGS equilibrium, the 70 barg
+  hydrogen product and the 110 barg dense CO2 stream, with the FEED and HAZOP prompts.
 
 They read no repository file; the flowsheet in notebook 04 is embedded as text. CI executes
 them, so an example that stops running fails the push rather than the reader.
