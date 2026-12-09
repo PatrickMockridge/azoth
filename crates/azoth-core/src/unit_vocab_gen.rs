@@ -368,8 +368,8 @@ pub const CONVERSION_PATHS: &[ConversionPath] = &[
         crate::units::square_meters_per_second(v).value
     }),
     ("Pa", |v| crate::units::pascals(v).value),
-    ("Pa/K", |v| v),
-    ("K/Pa", |v| v),
+    ("Pa/K", |v| crate::units::pascals_per_kelvin(v).value),
+    ("K/Pa", |v| crate::units::kelvins_per_pascal(v).value),
     ("N", |v| crate::units::newtons(v).value),
     ("s", |v| crate::units::seconds(v).value),
     ("h", |v| crate::units::hours(v).value),

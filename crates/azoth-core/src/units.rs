@@ -877,6 +877,68 @@ pub fn moles_per_cubic_meter_second(value: f64) -> MolarRateDensity {
     MolarRateDensity::moles_per_cubic_meter_second(value)
 }
 
+/// A pressure derivative with respect to temperature, in pascals per kelvin.
+///
+/// **A dimension of its own rather than a `uom` one.** `uom` carries a pressure and a
+/// thermodynamic temperature and no quantity for one over the other, so an equation of
+/// state's `dP/dT` at fixed density travels as this type; `value` is the SI base magnitude.
+#[derive(Debug, Clone, Copy, Default, PartialEq, PartialOrd)]
+pub struct PressurePerTemperature {
+    /// The SI base magnitude, in `Pa/K`.
+    pub value: f64,
+}
+
+impl PressurePerTemperature {
+    /// A pressure derivative from its SI base magnitude, in `Pa/K`.
+    #[must_use]
+    pub fn from_si(value: f64) -> Self {
+        Self { value }
+    }
+
+    /// A pressure derivative in pascals per kelvin, the dimension's SI base.
+    #[must_use]
+    pub fn pascals_per_kelvin(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+/// A temperature derivative with respect to pressure, in kelvin per pascal.
+///
+/// The Joule-Thomson coefficient's dimension. `uom` carries the temperature and the
+/// pressure and no quantity for one over the other, so the coefficient travels as this
+/// type; `value` is the SI base magnitude.
+#[derive(Debug, Clone, Copy, Default, PartialEq, PartialOrd)]
+pub struct TemperaturePerPressure {
+    /// The SI base magnitude, in `K/Pa`.
+    pub value: f64,
+}
+
+impl TemperaturePerPressure {
+    /// A temperature derivative from its SI base magnitude, in `K/Pa`.
+    #[must_use]
+    pub fn from_si(value: f64) -> Self {
+        Self { value }
+    }
+
+    /// A temperature derivative in kelvin per pascal, the dimension's SI base.
+    #[must_use]
+    pub fn kelvins_per_pascal(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+/// A pressure derivative in pascals per kelvin, the dimension's SI base.
+#[must_use]
+pub fn pascals_per_kelvin(value: f64) -> PressurePerTemperature {
+    PressurePerTemperature::pascals_per_kelvin(value)
+}
+
+/// A temperature derivative in kelvin per pascal, the dimension's SI base.
+#[must_use]
+pub fn kelvins_per_pascal(value: f64) -> TemperaturePerPressure {
+    TemperaturePerPressure::kelvins_per_pascal(value)
+}
+
 /// The canonical unit strings the spec schema permits.
 ///
 /// Generated from `specs/vocabulary/vocabulary.toml`, which is the one

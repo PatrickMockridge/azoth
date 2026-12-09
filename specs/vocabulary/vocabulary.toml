@@ -232,10 +232,12 @@ rust_ctor = "pascals"
 id = "Pa/K"
 dimension = "pressure_per_temperature"
 pint = "pascal/kelvin"
+rust_ctor = "pascals_per_kelvin"
 [[units]]
 id = "K/Pa"
 dimension = "temperature_per_pressure"
 pint = "kelvin/pascal"
+rust_ctor = "kelvins_per_pascal"
 [[units]]
 id = "N"
 dimension = "force"
