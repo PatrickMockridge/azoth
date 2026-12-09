@@ -13,15 +13,15 @@ that does, and §"The basis" below states the price.
 |---|---|
 | Hydrogen | **2.000 t/h at 70 barg, 40 °C, 99.97 mol%** (ISO 14687 Grade D); 275.58 mol/s at the PSA, 306.20 mol/s to it |
 | Capture | **90.0 % overall** |
-| CO₂ produced | **22.42 t/h** — 12.03 t/h from the shifted syngas, 10.39 t/h from the flue |
-| CO₂ captured / emitted | **20.18 / 2.24 t/h**; 10.09 t captured and 1.12 t emitted per t H₂ |
+| CO₂ produced | **22.41 t/h** — 12.03 t/h from the shifted syngas, 10.39 t/h from the flue |
+| CO₂ captured / emitted | **20.17 / 2.24 t/h**; 10.09 t captured and 1.12 t emitted per t H₂ |
 | Total natural gas | **111.30 MW LHV = 8.24 t/h** — 5.63 t/h reformer feed, 2.61 t/h fuel |
 | Fired duty | **55.20 MW** (reformer island, η 0.90, LP reboiler coil 19.85 MW inside it) |
 | Energy margin | **0.00 MW at 3.0 GJ/t** — the root of demand = budget (58.87 MW); 106.8 MW at 2.5 GJ/t, 121.5 MW at 4.0 GJ/t |
 | LHV efficiency | 59.9 % (66.63 MW of H₂ LHV out of 111.30 MW of gas in) |
-| CAPEX | **360.86 MUSD installed** (AACE class 4, −30/+50 %: 253–541), priced on the 100 MW equipment set |
-| OPEX | **39.6 MUSD/y** |
-| Levelised cost | **4 773 USD/t H₂ (4.77 USD/kg)**, 473 USD/t CO₂ captured, CRF 0.101853 |
+| CAPEX | **384.80 MUSD installed** (AACE class 4, −30/+50 %: 269–577), re-priced at 111.30 MW from the 100 MW equipment set (six-tenths, A37) |
+| OPEX | **40.13 MUSD/y** |
+| Levelised cost | **4 957 USD/t H₂ (4.96 USD/kg)**, 492 USD/t CO₂ captured, CRF 0.101853 |
 | Schedule | 53 weeks, 31 activities |
 | Relief case | blocked outlet on the syngas absorber, 6.681 kg/s two-phase — **carried open with no orifice** |
 
@@ -31,6 +31,21 @@ One DeepSeek Harness session (the `azoth` DSH app) ran the FEED, the independent
 close-out round: 11 assistant messages, 127 tool calls and 15 agent sessions over about 55
 minutes. The prompts are verbatim in [`PROMPTS.md`](PROMPTS.md); the transcript is not
 committed. The close-out solved the basis and rewrote this package to Rev B.
+
+## Lessons carried into the harness
+
+The two rounds and the close-out changed the harness, not only this package:
+
+- the planner scores five scope factors and `azoth-planner-assistant` signs off before
+  delegation and before the report, with low/medium/high bands and a fail-safe high for an
+  unscored plan;
+- a headline assumption cannot use a manual falsifier at high risk, and a consistency basis
+  must pass before high-risk delegation;
+- the delegation and report gates hold `team_task_create`, a lead `subagent`, `close` and a
+  final `report/` write until the sign-off;
+- `azoth-run-calculation`, `azoth-provenance-verification` and
+  `azoth-final-report-writing-style` now carry the convergence, run-not-transcribe and
+  revision-diff rules, and the lead, specialist and reviewer roles require them.
 
 ## The basis
 
@@ -64,8 +79,8 @@ Two consequences must travel with the number:
    and the frozen basis's 66 % efficiency was an allocation, not a closure.
 2. **The flue-gas amine is the largest single steam and equipment item.** The methane slip carries
    3.28 t/h of carbon to the burners, so the flue amine sees 10.39 t/h of CO₂, not the 5.03 t/h a 75/25
-   carbon split would imply, and it must remove 78.4 % of it for the overall 90 % (20.18 t/h captured,
-   2.24 t/h emitted). At 3.0 GJ/t that is 8.66 MW of reboiler duty on a stream at 9.2 kPa pCO₂.
+   carbon split would imply, and it must remove 78.4 % of it for the overall 90 % (20.17 t/h captured,
+   2.24 t/h emitted). At 3.0 GJ/t that is 8.66 MW of reboiler duty on a stream at 9.41 kPa pCO₂.
 3. **The governing relief case has no device.** Blocked outlet on T-101 is 6.681 kg/s two-phase at
    37.41 bara. The API 520 gas equation does not apply — the port returns a two-phase isentropic
    exponent of 260 574 and no mixture-property method exists in azoth — so V-302 is carried open with
@@ -103,12 +118,12 @@ calc id, the verification rung and the warnings beside each value.
 |---|---|---|
 | Reforming | Gibbs equilibrium at 850 °C / 25 bara / S/C 3.0, 540.08 mol/s at 2.0 t/h; HTS 350 °C and LTS 200 °C over the four WGS species with methane inert | `hmb_results.json` |
 | Reformer island | E-103 4.02 MW, E-101 5.70 MW, convection coils, LP reboiler coil 19.85 MW, fired 55.20 MW at η 0.90 | `basis_solve.json`, `hmb_results.json` |
-| Capture | syngas amine 12.03 t/h, flue amine 10.39 t/h at 9.2 kPa, 78.4 % flue removal, 18.68 MW reboiler | `hmb_results.json` |
+| Capture | syngas amine 12.03 t/h, flue amine 10.39 t/h at 9.41 kPa, 78.4 % flue removal, 18.68 MW reboiler | `hmb_results.json` |
 | Compression | H₂ 31→71 bara 0.88 MW; CO₂ 1.9→111 bara 1.79 MW in four stages | `core_h2_results.json`, `equipment_results.json` |
-| CO₂ conditioning | 806 kg/m³ dense phase at 110 barg / 20 °C, 22.5 m³/h, mol sieve to <50 ppmv H₂O | `pvt_results.json` |
+| CO₂ conditioning | 806 kg/m³ dense phase at 110 barg / 20 °C, 25.0 m³/h, mol sieve to <50 ppmv H₂O | `pvt_results.json` |
 | Equipment | reformer 144 tubes, WHB, shift beds, absorber diameters, PSA 10 beds, CO₂ train | `equipment_results.json` |
 | Relief and consequence | PSV register V-301/302/304/305, header 7.237 kg/s, H₂ dispersion and jet fire (screening) | `relief_results.json`, `consequence_results.json` |
-| Cost and schedule | class-4 CAPEX 360.86 MUSD, OPEX 39.6 MUSD/y, 53-week plan | `field_results.json`, `report/schedule.md` |
+| Cost and schedule | class-4 CAPEX 384.80 MUSD, OPEX 40.13 MUSD/y, 53-week plan | `field_results.json`, `report/schedule.md` |
 
 ## Reproduce
 
@@ -140,7 +155,7 @@ of the 2.5–4.0 GJ/t band on a dilute stream; and the convection section cannot
 above a 150 °C stack (2.98 MW short), so the auxiliary boiler the cost model prices is not in the
 energy balance.
 
-CAPEX is priced on the 100 MW equipment set; the fuel side of the 111.30 MW basis is 11.3 % larger and
+CAPEX is re-priced at 111.30 MW from the 100 MW equipment set (six-tenths, A37); the fuel side of the 111.30 MW basis is 11.3 % larger and
 a six-tenths re-scale gives about 385 MUSD, inside the class-4 band. The reformer is priced as a
 reactor, not a fired furnace, so the CAPEX is a floor. The CO₂ store depth, injectivity, pipeline
 length and cost prices are assumptions (see [`assumptions.md`](assumptions.md)). The HAZOP ran on the

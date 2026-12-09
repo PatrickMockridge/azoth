@@ -175,3 +175,22 @@ def test_the_assistant_covers_the_az_feed_09_defects() -> None:
     assert "headline: true" in prompt
     assert "manual" in prompt
     assert "consistency" in prompt
+
+
+def test_the_case_study_lessons_reach_the_skills_and_roles() -> None:
+    leader = _read("agents/deepseek/prompts/leader.md").lower()
+    specialist = _read("agents/deepseek/prompts/specialist.md").lower()
+    reviewer = _read("agents/deepseek/prompts/reviewer.md").lower()
+    run_calc = _read("skills/library/run-calculation/SKILL.md").lower()
+    provenance = _read("skills/library/provenance-verification/SKILL.md").lower()
+    report = _read("skills/reporting/final-report-writing-style/SKILL.md")
+    for role in (leader, specialist):
+        assert "transcribe" in role
+        assert "closure" in role or "residual" in role
+        assert "revision" in role
+    assert "superseded" in reviewer
+    assert "final artefact" in reviewer
+    assert ("closure" in run_calc or "residual" in run_calc) and "transcribe" in run_calc
+    assert "revision" in run_calc
+    assert "superseded" in provenance and "final artefact" in provenance
+    assert "Risk and assurance" in report

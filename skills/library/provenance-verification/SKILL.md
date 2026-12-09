@@ -75,6 +75,18 @@ None of this proves the correlation is right for a specific fluid or operating r
 A verified artifact means the code is what it claims to be; the sources are cited in
 each spec, and the papers are the caller's to read.
 
+## The final artefact and the revision
+
+A provenance block proves what a result is, not that the document quotes that result.
+Before a number is published:
+
+- Name the artefact that holds it — the committed JSON, the workbook cell, the drawing —
+  and the revision id. A number copied from a superseded file, or from prose, is unverified.
+- Re-read the final artefact after the last run. A regenerated result that moves a headline
+  number makes every document quoting the old value stale, even when each was traceable when
+  written.
+- A claim that cannot be checked from the final artefact is unverified, not a pass.
+
 ## Related Azoth functionality
 
 - `NOTICE` — what ships and where it came from.

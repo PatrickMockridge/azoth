@@ -58,9 +58,27 @@
   "product_vs_feed": {
     "note": "Three gas rates, interpolated. The PSA product is 0.90 x the LTS H2 flow; 2.0 t/h is reached at 386.58 mol/s.",
     "rows": [
-      {"feed_mol_s": 381.32, "smr_out_mol_s": 532.7346, "lts_h2_mol_s": 302.0075, "product_t_per_h": 1.9728, "calc_id": "process.gibbs_reactor (hmb_results.json, recorded)"},
-      {"feed_mol_s": 386.58, "smr_out_mol_s": 540.0833, "lts_h2_mol_s": 306.195, "product_t_per_h": 2.0001, "calc_id": "process.gibbs_reactor (this solve)"},
-      {"feed_mol_s": 400.00, "smr_out_mol_s": 558.8321, "lts_h2_mol_s": 316.83, "product_t_per_h": 2.0694, "calc_id": "process.gibbs_reactor (this solve)"}
+      {
+        "feed_mol_s": 381.32,
+        "smr_out_mol_s": 532.7346,
+        "lts_h2_mol_s": 302.0075,
+        "product_t_per_h": 1.9728,
+        "calc_id": "process.gibbs_reactor (hmb_results.json, recorded)"
+      },
+      {
+        "feed_mol_s": 386.58,
+        "smr_out_mol_s": 540.0833,
+        "lts_h2_mol_s": 306.195,
+        "product_t_per_h": 2.0001,
+        "calc_id": "process.gibbs_reactor (this solve)"
+      },
+      {
+        "feed_mol_s": 400.0,
+        "smr_out_mol_s": 558.8321,
+        "lts_h2_mol_s": 316.83,
+        "product_t_per_h": 2.0694,
+        "calc_id": "process.gibbs_reactor (this solve)"
+      }
     ],
     "linearity": "product/feed = 5.1728e-3 t/h per mol/s on all three rows (deviation < 0.01 %); the interpolation is exact, not a fit.",
     "process_ng_mw": 76.0346,
@@ -73,7 +91,7 @@
     "e106_mw": 0.411,
     "e108_mw": 6.639,
     "e103_mw": 4.024,
-    "e101_mw": 5.700,
+    "e101_mw": 5.7,
     "lp_coil_mw_at_3_gj_t": 19.846,
     "absorbed_mw": 49.677,
     "fired_duty_mw": 55.197,
@@ -86,10 +104,34 @@
     "budget_mw": "W - 76.0346 + 23.6072",
     "root_mw": 111.3,
     "rows": [
-      {"total_ng_mw": 100.0, "fired_mw": 52.958, "demand_mw": 56.451, "budget_mw": 47.573, "margin_mw": -8.878},
-      {"total_ng_mw": 105.0, "fired_mw": 53.948, "demand_mw": 57.522, "budget_mw": 52.573, "margin_mw": -4.949},
-      {"total_ng_mw": 110.0, "fired_mw": 54.939, "demand_mw": 58.593, "budget_mw": 57.573, "margin_mw": -1.020},
-      {"total_ng_mw": 115.0, "fired_mw": 55.930, "demand_mw": 59.665, "budget_mw": 62.573, "margin_mw": 2.908}
+      {
+        "total_ng_mw": 100.0,
+        "fired_mw": 52.958,
+        "demand_mw": 56.451,
+        "budget_mw": 47.573,
+        "margin_mw": -8.878
+      },
+      {
+        "total_ng_mw": 105.0,
+        "fired_mw": 53.948,
+        "demand_mw": 57.522,
+        "budget_mw": 52.573,
+        "margin_mw": -4.949
+      },
+      {
+        "total_ng_mw": 110.0,
+        "fired_mw": 54.939,
+        "demand_mw": 58.593,
+        "budget_mw": 57.573,
+        "margin_mw": -1.02
+      },
+      {
+        "total_ng_mw": 115.0,
+        "fired_mw": 55.93,
+        "demand_mw": 59.665,
+        "budget_mw": 62.573,
+        "margin_mw": 2.908
+      }
     ],
     "interpolation": "linear between 110 MW (-1.020) and 115 MW (+2.908): 110 + 5 x 1.020/(1.020+2.908) = 111.30 MW; the surface is exactly linear in W, so this equals the closed-form root.",
     "residual_mw": 0.001,
@@ -145,9 +187,21 @@
     "why": "the demand includes 3.68 MW of electric load; at 1:1 it is 3.68 MW of NG, imported it is none of the fuel budget, on site at 39 % it is 9.4 MW of NG"
   },
   "sensitivity_amine_duty": {
-    "2.5": {"total_ng_mw": 106.81, "fired_mw": 50.783, "demand_budget_mw": 54.385},
-    "3.0": {"total_ng_mw": 111.30, "fired_mw": 55.197, "demand_budget_mw": 58.872},
-    "4.0": {"total_ng_mw": 121.51, "fired_mw": 65.244, "demand_budget_mw": 69.084},
+    "2.5": {
+      "total_ng_mw": 106.81,
+      "fired_mw": 50.783,
+      "demand_budget_mw": 54.385
+    },
+    "3.0": {
+      "total_ng_mw": 111.3,
+      "fired_mw": 55.197,
+      "demand_budget_mw": 58.872
+    },
+    "4.0": {
+      "total_ng_mw": 121.51,
+      "fired_mw": 65.244,
+      "demand_budget_mw": 69.084
+    },
     "note": "the vendor range 2.5-4.0 GJ/t moves the root 106.8-121.5 MW; 3.0 GJ/t is the basis and 4.0 GJ/t is the realistic duty for the dilute flue unit"
   },
   "alternative_100_mw": {
@@ -169,7 +223,12 @@
     "capex_musd_priced": 360.86,
     "capex_musd_six_tenths_rescale": 384.8,
     "opex_musd_per_year": 39.6,
-    "opex_lines_rebased": {"natural gas": 19.233, "electricity": 3.534, "amine make-up": 0.726, "co2 transport and storage": 2.421},
+    "opex_lines_rebased": {
+      "natural gas": 19.233,
+      "electricity": 3.534,
+      "amine make-up": 0.726,
+      "co2 transport and storage": 2.421
+    },
     "levelised_usd_per_t_h2": 4773.0,
     "levelised_usd_per_kg_h2": 4.77,
     "levelised_usd_per_t_co2": 473.2,
@@ -195,5 +254,75 @@
     "No heat integration beyond E-103/E-106/E-108/E-107 is modelled; no reformer furnace model, no kinetics, no PSA or amine rate model.",
     "The 2.0 t/h and 90 % are held as the client's requirements; the solve does not test whether the amine can achieve 78.4 % removal on a 10.4 t/h flue load at 9-11 kPa pCO2 (no rate model exists)."
   ],
-  "statement": "A closure exists: 2.0 t/h at 90 % capture needs 111.30 MW of natural gas (8.24 t/h), not 100 MW. Demand equals budget at 58.87 MW with a 55.20 MW fired duty. The price is efficiency: 59.9 % LHV against the 65.8 % the frozen basis implied, and a CO2 intensity of 11.2 t per t H2 produced (10.1 captured, 1.12 emitted). Holding 100 MW instead closes at 1.795 t/h. The frozen 100 MW nameplate and the 2.0 t/h product cannot both hold on this island."
+  "statement": "A closure exists: 2.0 t/h at 90 % capture needs 111.30 MW of natural gas (8.24 t/h), not 100 MW. Demand equals budget at 58.87 MW with a 55.20 MW fired duty. The price is efficiency: 59.9 % LHV against the 65.8 % the frozen basis implied, and a CO2 intensity of 11.2 t per t H2 produced (10.1 captured, 1.12 emitted). Holding 100 MW instead closes at 1.795 t/h. The frozen 100 MW nameplate and the 2.0 t/h product cannot both hold on this island.",
+  "computed": {
+    "note": "Written by model/basis_solve.py --json. The reviewed blocks above are the hand-authored reading of these numbers.",
+    "scale": 1.0137941886079933,
+    "island_non_lp_mw": 29.83,
+    "rows": [
+      {
+        "total_ng_mw": 100.0,
+        "fired": 52.956,
+        "demand": 56.449,
+        "budget": 47.573,
+        "margin": -8.877
+      },
+      {
+        "total_ng_mw": 105.0,
+        "fired": 53.947,
+        "demand": 57.521,
+        "budget": 52.573,
+        "margin": -4.948
+      },
+      {
+        "total_ng_mw": 110.0,
+        "fired": 54.938,
+        "demand": 58.592,
+        "budget": 57.573,
+        "margin": -1.019
+      },
+      {
+        "total_ng_mw": 115.0,
+        "fired": 55.928,
+        "demand": 59.663,
+        "budget": 62.573,
+        "margin": 2.91
+      }
+    ],
+    "root_mw": 111.297,
+    "interp_mw": 111.297,
+    "converged": {
+      "total_ng_mw": 111.297,
+      "fired_mw": 55.195,
+      "demand_mw": 58.87,
+      "budget_mw": 58.87,
+      "margin_mw": -0.0,
+      "total_ng_t_per_h": 8.244,
+      "process_ng_mw": 76.035,
+      "fuel_ng_mw": 35.262
+    },
+    "co2": {
+      "produced_t_per_h": 22.417,
+      "captured_t_per_h": 20.175,
+      "emitted_t_per_h": 2.242
+    },
+    "amine": {
+      "reboiler_mw": 18.681,
+      "coil_mw": 19.496
+    },
+    "efficiency": 0.5987,
+    "cp_island_root_mw": 111.911,
+    "amine_sensitivity_mw": {
+      "2.5": 106.81,
+      "3.0": 111.3,
+      "4.0": 121.51
+    },
+    "alternative_100mw": {
+      "process_ng_mw": 68.228,
+      "fired_mw": 49.553,
+      "h2_t_per_h": 1.795,
+      "budget_mw": 52.956,
+      "demand_mw": 52.956
+    }
+  }
 }

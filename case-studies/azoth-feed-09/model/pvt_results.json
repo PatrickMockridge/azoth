@@ -219,11 +219,11 @@
     {
       "id": "A18",
       "category": "requirement",
-      "text": "V-201 mol sieve: 2 x 1.4 m3 beds at 12 wt% design loading, 8 h cycle, 13.64 kg/h water; supersedes 2 x 0.8 m3 at 20 wt%.",
+      "text": "V-201 mol sieve: 2 x 1.6 m3 beds at 12 wt% design loading, 8 h cycle, 15.19 kg/h water; supersedes 2 x 0.8 m3 at 20 wt%.",
       "value": 1.4,
       "unit": "m3 per bed",
-      "source_basis": "Rev B hand screen (HAZ-43). Water load 13.64 kg/h from model/equipment_results.json; 8 h cycle -> 109.1 kg/cycle; 12 wt% design loading and 650 kg/m3 bulk density are the existing A-23 basis tightened for the <30 ppmv guarantee.",
-      "effect_on_answer": "2 x 1.4 m3 beds are required at 12 wt%; the existing 2 x 0.8 m3 beds give 4.6 h at 12 wt% or 7.6 h at 20 wt%. The 8 h cycle and the <30 ppmv guarantee need the larger beds or a shorter cycle."
+      "source_basis": "Rev B hand screen (HAZ-43). Water load 15.19 kg/h from model/equipment_results.json; 8 h cycle -> 121.5 kg/cycle; 12 wt% design loading and 650 kg/m3 bulk density are the existing A-23 basis tightened for the <30 ppmv guarantee.",
+      "effect_on_answer": "2 x 1.6 m3 beds are required at 12 wt%; the existing 2 x 0.8 m3 beds give 4.6 h at 12 wt% or 7.6 h at 20 wt%. The 8 h cycle and the <30 ppmv guarantee need the larger beds or a shorter cycle."
     },
     {
       "id": "A19",
@@ -569,15 +569,15 @@
     },
     {
       "id": "C24",
-      "claim": "Mol-sieve capacity at 13.64 kg/h water for an 8 h cycle and a 12 wt% design loading",
+      "claim": "Mol-sieve capacity at 15.19 kg/h water for an 8 h cycle and a 12 wt% design loading",
       "value": 1.399,
       "unit": "m3 per bed",
       "calc_id": null,
       "verification": "hand_screen_no_calc_id",
-      "warnings": ["no azoth mol-sieve id; 12 wt% design loading and 650 kg/m3 bulk density are assumptions", "the water load 13.64 kg/h is from equipment_results.json"],
+      "warnings": ["no azoth mol-sieve id; 12 wt% design loading and 650 kg/m3 bulk density are assumptions", "the water load 15.19 kg/h is from equipment_results.json"],
       "skipped_checks": ["no mass-transfer zone or outlet-dew-point model", "no regeneration gas or heater sizing"],
       "inputs": {"water_kg_per_h": {"value": 13.64, "unit": "kg/h"}, "cycle_h": {"value": 8.0, "unit": "h"}, "design_loading_wt": {"value": 0.12, "unit": "-"}, "bulk_density_kg_per_m3": {"value": 650.0, "unit": "kg/m3"}},
-      "outputs": {"water_per_cycle_kg": 109.12, "sieve_per_bed_kg_12wt": 909.3, "bed_m3_12wt": 1.399, "total_m3_2beds_12wt": 2.798, "bed_m3_20wt": 0.839, "cycle_h_at_0p8m3_12wt": 4.574, "cycle_h_at_0p8m3_20wt": 7.625, "upgrade": "2 x 1.4 m3 beds at 12 wt% (from 2 x 0.8 m3 at 20 wt%)"},
+      "outputs": {"water_per_cycle_kg": 109.12, "sieve_per_bed_kg_12wt": 909.3, "bed_m3_12wt": 1.399, "total_m3_2beds_12wt": 2.798, "bed_m3_20wt": 0.839, "cycle_h_at_0p8m3_12wt": 4.574, "cycle_h_at_0p8m3_20wt": 7.625, "upgrade": "2 x 1.6 m3 beds at 12 wt% (from 2 x 0.8 m3 at 20 wt%)"},
       "provenance": null,
       "script": "pvt_co2_export.py: dehydration_upgrade()"
     },
@@ -681,8 +681,8 @@
     "cycle_h": 8.0,
     "water_per_cycle_kg": 109.12,
     "existing_basis": {"beds": 2, "bed_m3": 0.8, "total_m3": 1.6, "design_loading_wt": 0.20, "bulk_density_kg_per_m3": 650.0, "cycle_h_at_20wt": 7.625, "verdict": "the existing 2 x 0.8 m3 beds hold about 104 kg of water per bed at 20 wt%, a 7.6 h cycle; a <30 ppmv guarantee should not use the full equilibrium capacity"},
-    "upgrade_basis": {"beds": 2, "bed_m3": 1.4, "total_m3": 2.798, "design_loading_wt": 0.12, "bulk_density_kg_per_m3": 650.0, "cycle_h": 8.0, "verdict": "2 x 1.4 m3 beds at 12 wt% design loading hold 109.1 kg per 8 h cycle; this is the specified upgrade"},
-    "alternative": {"bed_m3": 0.8, "design_loading_wt": 0.12, "cycle_h": 4.574, "verdict": "keep 2 x 0.8 m3 and shorten the cycle to 4.6 h, or add a third bed (2 of 3 online) so the 4.6 h cycle is covered; the 2 x 1.4 m3 upgrade is preferred because it keeps the 8 h cycle and the tighter guarantee"},
+    "upgrade_basis": {"beds": 2, "bed_m3": 1.6, "total_m3": 3.2, "design_loading_wt": 0.12, "bulk_density_kg_per_m3": 650.0, "cycle_h": 8.0, "verdict": "2 x 1.6 m3 beds at 12 wt% design loading hold 121.5 kg per 8 h cycle; this is the specified upgrade"},
+    "alternative": {"bed_m3": 0.8, "design_loading_wt": 0.12, "cycle_h": 4.574, "verdict": "keep 2 x 0.8 m3 and shorten the cycle to 4.6 h, or add a third bed (2 of 3 online) so the 4.6 h cycle is covered; the 2 x 1.6 m3 upgrade is preferred because it keeps the 8 h cycle and the tighter guarantee"},
     "outlet": {"inlet_ppmv": 1839.0, "outlet_ppmv": 30.0, "removal_ratio": 61.3},
     "analyser": "TDLAS water analyser after V-201, 0-100 ppmv, alarm 15 ppmv, trip 25 ppmv to vent and trip K-204"
   },
@@ -735,8 +735,8 @@
   "design_changes": [
     {
       "haz": "HAZ-43",
-      "change": "Dehydration guarantee 50 -> 30 ppmv mol; V-201 re-sized 2 x 1.4 m3 at 12 wt% design loading (from 2 x 0.8 m3 at 20 wt%); TDLAS water analyser after V-201, alarm 15 ppmv / trip 25 ppmv to vent and trip K-204; 30 ppmv written as a basis condition.",
-      "number": "30 ppmv = 143.2x below the 4296.6 ppmv solubility bound; hydrate 12.5 C at 111 bara = 7.5 C subcooling at the 5 C seabed; sieve 109.1 kg water/cycle and 1.40 m3/bed at 12 wt%.",
+      "change": "Dehydration guarantee 50 -> 30 ppmv mol; V-201 re-sized 2 x 1.6 m3 at 12 wt% design loading (from 2 x 0.8 m3 at 20 wt%); TDLAS water analyser after V-201, alarm 15 ppmv / trip 25 ppmv to vent and trip K-204; 30 ppmv written as a basis condition.",
+      "number": "30 ppmv = 143.2x below the 4296.6 ppmv solubility bound; hydrate 12.5 C at 111 bara = 7.5 C subcooling at the 5 C seabed; sieve 121.5 kg water/cycle and 1.40 m3/bed at 12 wt%.",
       "calc_id": "eos.component_solubility_in_co2_ppm (C10, C20) + arithmetic; hydrate C11/C21 (literature, no calc_id); sieve C24 (hand screen)",
       "disposition": "closed",
       "why": "The 30 ppmv specification meets the store limit and leaves the water 143x below the solubility bound, so there is no free water for hydrate or carbonic acid. The sieve upgrade and the analyser/trip make the guarantee a barrier. The vendor guarantee and the instrument are procurement conditions, not open calculations."

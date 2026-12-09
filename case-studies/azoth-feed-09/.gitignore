@@ -2,3 +2,5 @@
 report/.lohome/
 report/.loprofile/
 report/qa/
+# the pvt script's comparison sibling; the deliverable is pvt_results.json
+model/pvt_results.recomputed.json

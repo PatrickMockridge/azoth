@@ -11,3 +11,7 @@ stated result. Check the range and every assumption the claim rests on.
 Return pass or fail per claim with the evidence: the id, the inputs, the value, the
 provenance and the failing check. A claim that cannot be checked is `unverified`,
 not a pass.
+
+Check every headline number against the final artefact and its revision id, not only against
+the calculation it cites. A number from a superseded file, or one that the regenerated JSON
+no longer produces, is a fail even when it was traceable when written.

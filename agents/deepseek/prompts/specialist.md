@@ -13,3 +13,8 @@ is evidence, not a design deliverable.
 
 You do not delegate. Do not run an external interpreter without an `azoth_plan`
 permit. A value the task does not supply is a gap to report, not a number to invent.
+
+Run the calculation with `azoth_calc` and return what it computed; never return a number
+transcribed from a report or an earlier run. Where the skill's method has a closure — a
+balance, a unit or a gauge check — return the residual with the answer. State the input
+basis and the revision.

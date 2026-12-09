@@ -64,6 +64,10 @@ not to the report itself.
 - [ ] The review record lists the expert findings applied and the findings rejected with a
       reason.
 - [ ] The report carries no diary: no revision narrative, no working notes, no "I".
+- [ ] Every headline number names its final artefact and revision; a superseded value is a
+      defect even when it was traceable when written.
+- [ ] The report carries a Risk and assurance table: the scope-risk scores, the band, the
+      planner assistant's stages, verdicts and every blocking finding's disposition.
 
 ## Common mistakes
 

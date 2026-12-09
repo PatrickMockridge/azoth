@@ -26,15 +26,15 @@ No notebook was modified. Nothing was committed. No binary was rebuilt in this s
 |---|---|---|
 | Hydrogen | **2.000 t/h** at 70 barg, 40 °C, 99.97 mol% | `process.gibbs_reactor` at 386.58 mol/s + PSA 0.90 |
 | Capture | **90.0 %** overall | 90 % on the produced total |
-| CO₂ produced | **22.42 t/h** (12.03 syngas + 10.39 flue) | azoth syngas + carbon balance |
-| CO₂ captured / emitted | **20.18 / 2.24 t/h** (10.09 / 1.12 t per t H₂) | 90 % split |
+| CO₂ produced | **22.41 t/h** (12.03 syngas + 10.39 flue) | azoth syngas + carbon balance |
+| CO₂ captured / emitted | **20.17 / 2.24 t/h** (10.09 / 1.12 t per t H₂) | 90 % split |
 | Total natural gas | **111.30 MW LHV = 8.24 t/h** (5.63 process + 2.61 fuel) | root of demand = budget |
 | Fired duty | **55.20 MW** (island, η 0.90, LP coil 19.85 MW) | `process.heater` + island balance |
 | Energy margin | **0.00 MW at 3.0 GJ/t** | 106.8 MW at 2.5 GJ/t; 121.5 MW at 4.0 GJ/t |
 | LHV efficiency | 59.9 % | 66.63 MW H₂ LHV / 111.30 MW gas |
-| CAPEX | **360.86 MUSD** installed (class 4, 253–541) | `process.topsides_facility_cost` + HAZOP delta |
-| OPEX | **39.6 MUSD/y** | gas 19.23, electricity 3.53, amine 0.73, T&S 2.42 + the rest |
-| Levelised cost | **4 773 USD/t H₂ (4.77 USD/kg)**, 473 USD/t CO₂ | CRF 0.101853, 8 000 h/y |
+| CAPEX | **384.80 MUSD** installed (class 4, 269–577) | `process.topsides_facility_cost` + HAZOP delta |
+| OPEX | **40.13 MUSD/y** | gas 19.23, electricity 3.53, amine 0.73, T&S 2.42 + the rest |
+| Levelised cost | **4 957 USD/t H₂ (4.96 USD/kg)**, 492 USD/t CO₂ | CRF 0.101853, 8 000 h/y |
 | Schedule | **53 weeks**, 31 activities | `report/schedule.md` (unchanged) |
 
 **How the root was found.** With the product fixed at 2.0 t/h the reformer feed is 386.58 mol/s and the
@@ -48,7 +48,7 @@ mean-cp island; 106.8–121.5 MW across the 2.5–4.0 GJ/t amine band.
 
 - **111.30 MW and 2.0 t/h are one basis.** At 100 MW the plant makes 1.795 t/h; at 111.30 MW it makes 2.0.
   Both lie on the same 59.9 % line. Quoting "100 MW, 2.0 t/h" is quoting a point that does not exist.
-- **90 % capture at 111.30 MW means 22.42 t/h of CO₂ produced and 20.18 t/h captured**, not the 18.12 t/h of
+- **90 % capture at 111.30 MW means 22.41 t/h of CO₂ produced and 20.17 t/h captured**, not the 18.12 t/h of
   the 100 MW basis. The captured tonnage rises with the gas rate; the capture *fraction* is what is held.
 
 ## 4. Open items
@@ -58,7 +58,7 @@ mean-cp island; 106.8–121.5 MW across the 2.5–4.0 GJ/t amine band.
 | O-1 | **The basis moved to 111.30 MW.** The client must accept a 111.30 MW gas rate for 2.0 t/h, or a 100 MW rate for 1.795 t/h. | the headline product or the nameplate is wrong | planner / client |
 | O-2 | **Electric load charged 1:1 as gas.** Importing the 3.68 MW puts the root at 108.2 MW; on-site generation at 39 % puts it above 120 MW. | ±3 % on the gas rate, from a convention not a calculation | process |
 | O-3 | **Convection section 2.98 MW short of the LP coil** above a 150 °C stack at the converged duty. The cost model already carries a 13.53 MW auxiliary boiler (20.49 t/h) that the energy balance does not. | the two accounts double-count or omit ~13.5 MW of fuel | process |
-| O-4 | **CAPEX priced on the 100 MW equipment set.** The fuel side grows 11.3 %; a six-tenths re-scale gives ≈385 MUSD. | headline CAPEX low by ~6 %, inside the class-4 band | field |
+| O-4 | **CAPEX re-priced at 111.30 MW.** The six-tenths re-scale (A37) on the priced 100 MW equipment set gives 384.80 MUSD; the class-4 band is 269–577 MUSD. | closed by the Rev C re-price; the priced 100 MW set remains the base | field |
 | O-5 | **V-302 two-phase relief carried open with no orifice.** Omega sizing or a knockout drum required. | the train's worst credible event has no credited device | safety |
 | O-6 | **Flue pCO₂ not recomputed** at the +41 % fuel gas; the 3.0 GJ/t duty is the centre of the band and 4.0 GJ/t is realistic for a 9–11 kPa stream. | 10 % on the gas rate (121.5 MW at 4.0 GJ/t) | process |
 | O-7 | **Island is mean-cp arithmetic** around two azoth exchanger duties. | 0.5 % on the root (111.9 MW) | process |
@@ -78,7 +78,7 @@ What the revised rate changes is the size of the numbers behind eight of the ten
 (reformer), 3 (fuel and flue), 5 (syngas amine), 6 (flue amine), 7 (PSA and H₂), 8 (CO₂ train), 9
 (utilities) and 10 (relief and flare) — require **re-examination at 111.30 MW**: the same rows, the same
 guidewords, the same team's questions, re-answered against 55.20 MW fired, 10.39 t/h of flue CO₂, 30.8 t/h
-of reboiler steam and 22.42 t/h of CO₂ through the train. Nodes 1 and 4 do not move. This is not a re-run
+of reboiler steam and 22.41 t/h of CO₂ through the train. Nodes 1 and 4 do not move. This is not a re-run
 of the HAZOP, and the worksheet must not be presented as having been reviewed at the new rate.
 
 ## 6. How to verify this close-out
