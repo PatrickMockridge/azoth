@@ -15,6 +15,8 @@
 // against the source; an iterator rewrite would obscure that correspondence.
 #![allow(clippy::needless_range_loop)]
 
+use std::cell::Cell;
+
 use crate::eos_cg_data as data;
 
 /// The gas constant of the equation, J/(mol.K).
@@ -71,6 +73,14 @@ pub struct Properties {
     pub pressure_kpa: f64,
     /// Compressibility factor.
     pub z: f64,
+    /// First pressure derivative with respect to density, `kPa/(mol/L)`.
+    pub dpdd: f64,
+    /// Second pressure derivative with respect to density, `kPa/(mol/L)^2`.
+    pub d2pdd2: f64,
+    /// Mixed second pressure derivative, `kPa/(mol/L)/K`.
+    pub d2pdtd: f64,
+    /// Pressure derivative with respect to temperature at constant density, kPa/K.
+    pub dpdt: f64,
     /// Internal energy, J/mol.
     pub u: f64,
     /// Enthalpy, J/mol.
@@ -81,10 +91,14 @@ pub struct Properties {
     pub cv: f64,
     /// Isobaric heat capacity, J/(mol.K).
     pub cp: f64,
-    /// Gibbs energy, J/mol.
-    pub g: f64,
     /// Speed of sound, m/s.
     pub w: f64,
+    /// Gibbs energy, J/mol.
+    pub g: f64,
+    /// Joule-Thomson coefficient, K/kPa.
+    pub jt: f64,
+    /// Isentropic exponent.
+    pub kappa: f64,
 }
 
 /// The reducing temperature and density `(Tr, Dr)` of a composition.
@@ -380,6 +394,7 @@ pub fn properties(t: f64, d: f64, x: &[f64]) -> Properties {
     let pressure_kpa = d * rt * z;
     let dpdd = rt * (1.0 + 2.0 * ar[0][1] + ar[0][2]);
     let dpdt = d * R * (1.0 + ar[0][1] - ar[1][1]);
+    let d2pdtd = R * (1.0 + 2.0 * ar[0][1] + ar[0][2] - 2.0 * ar[1][1] - ar[1][2]);
 
     let u = rt * (a0[1] + ar[1][0]);
     let h = rt * (1.0 + ar[0][1] + a0[1] + ar[1][0]);
@@ -392,49 +407,78 @@ pub fn properties(t: f64, d: f64, x: &[f64]) -> Properties {
     } else {
         cv + R
     };
+    let (d2pdd2, jt) = if d > EPSILON {
+        (
+            rt * (2.0 * ar[0][1] + 4.0 * ar[0][2] + ar[0][3]) / d,
+            (t / d * dpdt / dpdd - 1.0) / cp / d,
+        )
+    } else {
+        (0.0, 1.0e20)
+    };
 
     let w = if cv > EPSILON {
         (1000.0 * cp / cv * dpdd / mm).max(0.0).sqrt()
     } else {
         0.0
     };
+    let kappa = w * w * mm / (rt * 1000.0 * z);
 
     Properties {
         pressure_kpa,
         z,
+        dpdd,
+        d2pdd2,
+        d2pdtd,
+        dpdt,
         u,
         h,
         s,
         cv,
         cp,
-        g,
         w,
+        g,
+        jt,
+        kappa,
     }
 }
 
-/// Solve `P(D) = pressure_kpa` for the molar density (mol/L) by Newton iteration in
-/// `log(1/D)`, with the EOS-CG restart strategy.
+/// Solve `P(D) = pressure_kpa` for the molar density (mol/L), with the flag and error
+/// status of NeqSim's `DensityEOSCG`.
+///
+/// `flag` is 0 for the gas root without phase checks, 1 for the same with the two-phase
+/// check, and 2 for the liquid search with that check. The returned `bool` is the class's
+/// `ierr`: on it the returned density is the ideal-gas estimate.
 #[must_use]
-pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64]) -> f64 {
-    let (tcx, dcx) = pseudo_critical_point(x);
-    let mut d = pressure_kpa / R / t;
+pub fn density_eoscg(flag: i32, t: f64, pressure_kpa: f64, x: &[f64]) -> (f64, bool) {
+    if pressure_kpa < EPSILON {
+        return (0.0, false);
+    }
+    let (_tcx, dcx) = pseudo_critical_point(x);
+    let ideal = pressure_kpa / R / t;
+    let mut d = if flag == 2 { dcx * 3.0 } else { ideal };
+    if !d.is_finite() || d <= 0.0 {
+        d = ideal;
+    }
     let plog = pressure_kpa.ln();
     let mut vlog = -d.ln();
     let tolr = 1e-7;
     let mut n_fail = 0;
     let mut i_fail = 0;
+    let mut ierr = false;
 
     for it in 1..=50 {
         if !(-7.0..=100.0).contains(&vlog) || matches!(it, 20 | 30 | 40) || i_fail == 1 {
             i_fail = 0;
             if n_fail > 2 {
-                return pressure_kpa / R / t;
+                ierr = true;
+                d = ideal;
             }
             n_fail += 1;
             d = match n_fail {
                 1 => dcx * 3.0,
                 2 => dcx * 2.5,
-                _ => dcx * 2.0,
+                3 => dcx * 2.0,
+                _ => d,
             };
             vlog = -d.ln();
         }
@@ -457,13 +501,65 @@ pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64]) -> f64 {
                 if dpdd < 0.0 {
                     i_fail = 1;
                 } else {
-                    let _ = tcx;
-                    return (-vlog).exp();
+                    let density = (-vlog).exp();
+                    if flag > 0 {
+                        let props = properties(t, density, x);
+                        if props.pressure_kpa <= 0.0
+                            || props.dpdd <= 0.0
+                            || props.d2pdtd <= 0.0
+                            || props.cv <= 0.0
+                            || props.cp <= 0.0
+                            || props.w <= 0.0
+                        {
+                            return (ideal, true);
+                        }
+                    }
+                    return (density, ierr);
                 }
             }
         }
     }
-    pressure_kpa / R / t
+    (ideal, true)
+}
+
+/// Solve the gas root, the `eos.eos_cg_phase` entry point.
+#[must_use]
+pub fn solve_density(t: f64, pressure_kpa: f64, x: &[f64]) -> f64 {
+    density_eoscg(0, t, pressure_kpa, x).0
+}
+
+/// The density root `NeqSimEOSCG.getMolarDensity(PhaseType)` selects, mol/L.
+///
+/// A liquid request takes the reference-EOS liquid solver and falls back to
+/// `DensityEOSCG(2)`; a vapour request is `DensityEOSCG(0)`. A failed solve is `None`,
+/// which the model reports as a refusal.
+#[must_use]
+pub fn phase_density(liquid: bool, t: f64, p_kpa: f64, x: &[f64]) -> Option<f64> {
+    if !(t > 0.0 && t.is_finite() && p_kpa > 0.0 && p_kpa.is_finite()) {
+        return None;
+    }
+    if liquid {
+        let last_slope = Cell::new(0.0);
+        let pressure_at = |d: f64| {
+            let (p, dpdd) = pressure(t, d, x);
+            last_slope.set(dpdd);
+            p
+        };
+        let slope_at = || last_slope.get();
+        let density =
+            crate::reference_eos_liquid_density::solve_with_slope(p_kpa, pressure_at, slope_at);
+        if density > 0.0 && density.is_finite() {
+            return Some(density);
+        }
+        let (fallback, ierr) = density_eoscg(2, t, p_kpa, x);
+        return if ierr { None } else { Some(fallback) };
+    }
+    let (density, ierr) = density_eoscg(0, t, p_kpa, x);
+    if ierr || !density.is_finite() || density <= 0.0 {
+        None
+    } else {
+        Some(density)
+    }
 }
 
 /// The pseudo-critical temperature and density, mole-fraction averages.

@@ -850,6 +850,25 @@ pub fn add_ion_to_scale_saturation(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// AGA8-DETAIL phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z))]
+#[pyo3(text_signature = "(components, T, P, z)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn aga8_detail_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyAga8DetailPhaseResult> {
+    azoth_eos::aga8_detail_phase::aga8_detail_phase(&components, kelvins(T), pascals(P), &z)
+        .map(|r| crate::transport_gen::PyAga8DetailPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Differential CO2 heat of absorption in an aqueous amine solution.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -2900,6 +2919,32 @@ pub fn emulsion_viscosity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// EOS-CG phase state on the caller's root.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn eos_cg_eos_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyEosCgEosPhaseResult> {
+    azoth_eos::eos_cg_eos_phase::eos_cg_eos_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyEosCgEosPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// EOS-CG phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -2917,6 +2962,30 @@ pub fn eos_cg_phase(
     azoth_eos::eos_cg_phase::eos_cg_phase(&components, kelvins(T), pascals(P), &z)
         .map(|r| crate::transport_gen::PyEosCgPhaseResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// EOS-CG property vector at a molar density.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, molar_density, z))]
+#[pyo3(text_signature = "(components, T, molar_density, z)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn eos_cg_properties(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    molar_density: f64,
+    z: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyEosCgPropertiesResult> {
+    azoth_eos::eos_cg_properties::eos_cg_properties(
+        &components,
+        kelvins(T),
+        moles_per_cubic_meter(molar_density),
+        &z,
+    )
+    .map(|r| crate::transport_gen::PyEosCgPropertiesResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Homogeneous-equilibrium speed of sound.
@@ -3601,6 +3670,32 @@ pub fn gerg_water_alpha(
     azoth_eos::gerg_water_alpha::gerg_water_alpha(temperature, critical_temperature)
         .map(|r| crate::transport_gen::PyGergWaterAlphaResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// GERG-water Peng-Robinson phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn gerg_water_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyGergWaterPhaseResult> {
+    azoth_eos::gerg_water_phase::gerg_water_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyGergWaterPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Liquid binary diffusivity from the Hayduk-Minhas correlation.

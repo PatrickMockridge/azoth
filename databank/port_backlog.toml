@@ -811,25 +811,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier3.gerg.port"
-tier = 3
-title = "GERG - EOS-CG, AGA8-DETAIL and the GERG-water system"
-state = "port"
-loc = 2568
-deps = 14
-capture = "validation/neqsim/EosCgPropertiesProbe.java"
-new_solver = true
-size = "L"
-classes = [
-    "DETAIL",
-    "EOSCG",
-    "EOSCGCorrelationBackend",
-    "NeqSimAGA8Detail",
-    "NeqSimEOSCG",
-    "SystemGERGwaterEos",
-]
-
-[[package]]
 id = "tier3.gerg.jni.blocked"
 tier = 3
 title = "GERG-2004 JNI wrappers"

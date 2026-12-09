@@ -22,6 +22,7 @@ from azoth.core.result import (
     ActiveFireProtectionScreeningResult,
     ActivityCoefficientRow,
     AddIonToScaleSaturationResult,
+    Aga8DetailPhaseResult,
     AlarpAuditResult,
     AlarpEvaluationResult,
     AmineCo2HeatOfAbsorptionResult,
@@ -170,7 +171,9 @@ from azoth.core.result import (
     EnvelopePoint,
     EnvelopeQuery,
     EnvelopeSummary,
+    EosCgEosPhaseResult,
     EosCgPhaseResult,
+    EosCgPropertiesResult,
     EquilibriumConstantResult,
     EquilibriumSoundSpeedResult,
     EquilibriumSoundSpeedSample,
@@ -240,6 +243,7 @@ from azoth.core.result import (
     Gerg2008PhFlashResult,
     Gerg2008PsFlashResult,
     GergWaterAlphaResult,
+    GergWaterPhaseResult,
     GeUnifacPhaseResult,
     GeUnifacPsrkPhaseResult,
     GeUnifacUmrpruPhaseResult,
@@ -768,6 +772,7 @@ __all__ = [
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
     "add_ion_to_scale_saturation",
+    "aga8_detail_phase",
     "alarp_audit",
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
@@ -886,7 +891,9 @@ __all__ = [
     "electrolyte_phase_boundary_pressure",
     "electrolyte_scale_calculator",
     "emulsion_viscosity",
+    "eos_cg_eos_phase",
     "eos_cg_phase",
+    "eos_cg_properties",
     "equilibrium_constant",
     "equilibrium_sound_speed",
     "equipment_cost_estimate",
@@ -945,6 +952,7 @@ __all__ = [
     "gerg2008_phase",
     "gerg2008_ps_flash",
     "gerg_water_alpha",
+    "gerg_water_phase",
     "gibbs_reactor",
     "gt_surface_tension",
     "gt_surface_tension_simple",
@@ -1888,6 +1896,38 @@ def add_ion_to_scale_saturation(components: list[str], z: list[float], salt: str
         converged=result.converged,
         iterations=result.iterations,
         salts=tuple(ScaleSaltRow(ions=c.ions, saturation_ratio=c.saturation_ratio, solubility_product=c.solubility_product) for c in result.salts),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def aga8_detail_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Aga8DetailPhaseResult:
+    """``eos.aga8_detail_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.aga8_detail_phase")
+    result = _core.aga8_detail_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+    )
+    return Aga8DetailPhaseResult(
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        molar_mass=from_si(result.molar_mass.magnitude_si, result.molar_mass.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        z_factor=result.z_factor,
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        d2p_dd2=from_si(result.d2p_dd2.magnitude_si, result.d2p_dd2.unit),
+        d2p_dtd=from_si(result.d2p_dtd.magnitude_si, result.d2p_dtd.unit),
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        u=from_si(result.u.magnitude_si, result.u.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        w=from_si(result.w.magnitude_si, result.w.unit),
+        g=from_si(result.g.magnitude_si, result.g.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        kappa=result.kappa,
         warnings=_warnings(result.warnings),
     )
 
@@ -3440,6 +3480,39 @@ def emulsion_viscosity(oil_viscosity: Q, water_viscosity: Q, oil_density: Q, wat
     )
 
 
+def eos_cg_eos_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> EosCgEosPhaseResult:
+    """``eos.eos_cg_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.eos_cg_eos_phase")
+    result = _core.eos_cg_eos_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return EosCgEosPhaseResult(
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        molar_mass=from_si(result.molar_mass.magnitude_si, result.molar_mass.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        z_factor=result.z_factor,
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        d2p_dd2=from_si(result.d2p_dd2.magnitude_si, result.d2p_dd2.unit),
+        d2p_dtd=from_si(result.d2p_dtd.magnitude_si, result.d2p_dtd.unit),
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        u=from_si(result.u.magnitude_si, result.u.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        w=from_si(result.w.magnitude_si, result.w.unit),
+        g=from_si(result.g.magnitude_si, result.g.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        kappa=result.kappa,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def eos_cg_phase(components: list[str], T: Q, P: Q, z: list[float]) -> EosCgPhaseResult:
     """``eos.eos_cg_phase``, computed in Rust."""
     spec = _models_gen.model("eos.eos_cg_phase")
@@ -3457,6 +3530,35 @@ def eos_cg_phase(components: list[str], T: Q, P: Q, z: list[float]) -> EosCgPhas
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def eos_cg_properties(components: list[str], T: Q, molar_density: Q, z: list[float]) -> EosCgPropertiesResult:
+    """``eos.eos_cg_properties``, computed in Rust."""
+    spec = _models_gen.model("eos.eos_cg_properties")
+    result = _core.eos_cg_properties(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "molar_density", molar_density),
+        list(z),
+    )
+    return EosCgPropertiesResult(
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        z_factor=result.z_factor,
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        d2p_dd2=from_si(result.d2p_dd2.magnitude_si, result.d2p_dd2.unit),
+        d2p_dtd=from_si(result.d2p_dtd.magnitude_si, result.d2p_dtd.unit),
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        u=from_si(result.u.magnitude_si, result.u.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        w=from_si(result.w.magnitude_si, result.w.unit),
+        g=from_si(result.g.magnitude_si, result.g.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        kappa=result.kappa,
         warnings=_warnings(result.warnings),
     )
 
@@ -4145,6 +4247,27 @@ def gerg_water_alpha(temperature: float, critical_temperature: float) -> GergWat
     )
     return GergWaterAlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def gerg_water_phase(components: list[str], T: Q, P: Q, x: Sequence[float], compressed_phase: str) -> GergWaterPhaseResult:
+    """``eos.gerg_water_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.gerg_water_phase")
+    result = _core.gerg_water_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        compressed_phase,
+    )
+    return GergWaterPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 

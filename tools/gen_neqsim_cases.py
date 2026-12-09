@@ -485,6 +485,182 @@ CASES: tuple[Case, ...] = (
             Mapping("ln_phi", "lnPhi[3]", index=3, under="ln_phi"),
         ),
     ),
+    Case(
+        capture="eos_cg_properties_probe.tsv",
+        shape="block",
+        state=0,
+        id="co2_eos_cg_properties_against_neqsim",
+        calc="eos.eos_cg_properties",
+        tol=1.0e-08,
+        command="java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe",
+        header="# fixed CO2 T=298.15 D_mol_per_L=0.4",
+        attribution=(
+            "NeqSim master, NeqSimEOSCG.propertiesEOSCG(double), run from "
+            "validation/neqsim/EosCgPropertiesProbe.java"
+        ),
+        notes=(
+            "The fifteen-value vector at a fixed density, so the case isolates the "
+            "Helmholtz derivatives from the root solve. The capture prints SI directly; "
+            "the string-keyed `getProperties` is not the contract (see the spec)."
+        ),
+        note=(
+            "The EOS-CG property surface at a density the caller states: pressure and its "
+            "derivatives, the caloric properties, the speed of sound and the isentropic "
+            "exponent."
+        ),
+        inputs={"components": ["CO2"], "T": 298.15, "molar_density": 400.0, "z": [1.0]},
+        eos=None,
+        mappings=(
+            Mapping("pressure", "pressure"),
+            Mapping("z_factor", "z_factor"),
+            Mapping("dp_dd", "dp_dd"),
+            Mapping("d2p_dd2", "d2p_dd2"),
+            Mapping("d2p_dtd", "d2p_dtd"),
+            Mapping("dp_dt", "dp_dt"),
+            Mapping("u", "u"),
+            Mapping("h", "h"),
+            Mapping("s", "s"),
+            Mapping("cv", "cv"),
+            Mapping("cp", "cp"),
+            Mapping("w", "w"),
+            Mapping("g", "g"),
+            Mapping("jt", "jt"),
+            Mapping("kappa", "kappa"),
+        ),
+    ),
+    Case(
+        capture="eos_cg_properties_probe.tsv",
+        shape="block",
+        state=4,
+        id="co2_eos_cg_phase_against_neqsim",
+        calc="eos.eos_cg_eos_phase",
+        tol=1.0e-08,
+        command="java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe",
+        header="# phase CO2 T=298.15 P=10.0 root=GAS",
+        attribution=(
+            "NeqSim master, NeqSimEOSCG.getMolarDensity(PhaseType), run from "
+            "validation/neqsim/EosCgPropertiesProbe.java"
+        ),
+        notes=(
+            "The gas Newton root at a state the existing `eos.eos_cg_phase` case also "
+            "pins, so the two ids agree where they should. The capture prints SI."
+        ),
+        note=(
+            "The root-solving entry point: the density and its volume, then the same "
+            "fifteen-value property vector."
+        ),
+        inputs={
+            "components": ["CO2"],
+            "T": 298.15,
+            "P": 1000000.0,
+            "z": [1.0],
+            "compressed_phase": "vapour",
+        },
+        eos=None,
+        mappings=(
+            Mapping("molar_density", "molar_density"),
+            Mapping("molar_volume", "molar_volume"),
+            Mapping("molar_mass", "molar_mass"),
+            Mapping("pressure", "pressure"),
+            Mapping("z_factor", "z_factor"),
+            Mapping("dp_dd", "dp_dd"),
+            Mapping("d2p_dd2", "d2p_dd2"),
+            Mapping("d2p_dtd", "d2p_dtd"),
+            Mapping("dp_dt", "dp_dt"),
+            Mapping("u", "u"),
+            Mapping("h", "h"),
+            Mapping("s", "s"),
+            Mapping("cv", "cv"),
+            Mapping("cp", "cp"),
+            Mapping("w", "w"),
+            Mapping("g", "g"),
+            Mapping("jt", "jt"),
+            Mapping("kappa", "kappa"),
+        ),
+    ),
+    Case(
+        capture="aga8_detail_probe.tsv",
+        shape="block",
+        state=0,
+        id="methane_aga8_detail_against_neqsim",
+        calc="eos.aga8_detail_phase",
+        tol=1.0e-08,
+        command="java -cp .:neqsim-588eeac.jar Aga8DetailProbe",
+        header="# phase methane T=300.0 P=10.0",
+        attribution=(
+            "NeqSim master, NeqSimAGA8Detail and DETAIL, run from "
+            "validation/neqsim/Aga8DetailProbe.java"
+        ),
+        notes=(
+            "The density solve, the molar mass and the fifteen-value vector at a pure "
+            "methane state. The probe's `test_mix` block independently reproduces the "
+            "molar mass `DETAILTest` pins at 17.320946 g/mol."
+        ),
+        note=(
+            "The detailed AGA8 method's phase state: the density root at (T, P) and the "
+            "caloric properties built on it."
+        ),
+        inputs={"components": ["methane"], "T": 300.0, "P": 1000000.0, "z": [1.0]},
+        eos=None,
+        mappings=(
+            Mapping("molar_density", "molar_density"),
+            Mapping("molar_volume", "molar_volume"),
+            Mapping("molar_mass", "molar_mass"),
+            Mapping("pressure", "pressure"),
+            Mapping("z_factor", "z_factor"),
+            Mapping("dp_dd", "dp_dd"),
+            Mapping("d2p_dd2", "d2p_dd2"),
+            Mapping("d2p_dtd", "d2p_dtd"),
+            Mapping("dp_dt", "dp_dt"),
+            Mapping("u", "u"),
+            Mapping("h", "h"),
+            Mapping("s", "s"),
+            Mapping("cv", "cv"),
+            Mapping("cp", "cp"),
+            Mapping("w", "w"),
+            Mapping("g", "g"),
+            Mapping("jt", "jt"),
+            Mapping("kappa", "kappa"),
+        ),
+    ),
+    Case(
+        capture="gerg_water_eos_probe.tsv",
+        shape="block",
+        state=0,
+        id="water_gerg_water_phase_against_neqsim",
+        calc="eos.gerg_water_phase",
+        tol=1.0e-08,
+        command="java -cp .:neqsim-588eeac.jar GergWaterEosProbe",
+        header="# water_liquid_cold T=250.0 P=1.0 phase=LIQUID",
+        attribution=(
+            "NeqSim master, SystemGERGwaterEos with AttractiveTermGERG, run from "
+            "validation/neqsim/GergWaterEosProbe.java"
+        ),
+        notes=(
+            "The cold liquid state exercises the ice coefficient set; the probe prints "
+            "both alpha sets either side of 273.16 K as evidence."
+        ),
+        note=(
+            "The GERG-water system's phase state: the installed term's water alpha, the "
+            "fugacity coefficients and the residual properties at the chosen root."
+        ),
+        inputs={
+            "components": ["water"],
+            "T": 250.0,
+            "P": 100000.0,
+            "x": [1.0],
+            "compressed_phase": "liquid",
+        },
+        eos=None,
+        mappings=(
+            Mapping("z_factor", "z_factor"),
+            Mapping("ln_phi", "ln_phi", index=0, under="ln_phi"),
+            Mapping("h_res", "h_res"),
+            Mapping("s_res", "s_res"),
+            Mapping("cp_res", "cp_res"),
+            Mapping("molar_volume", "molar_volume"),
+        ),
+    ),
 )
 
 

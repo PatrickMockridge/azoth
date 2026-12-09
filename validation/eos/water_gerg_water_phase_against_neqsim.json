@@ -1,0 +1,26 @@
+{
+  "id": "water_gerg_water_phase_against_neqsim",
+  "calc": "eos.gerg_water_phase",
+  "source": {
+    "attribution": "NeqSim master, SystemGERGwaterEos with AttractiveTermGERG, run from validation/neqsim/GergWaterEosProbe.java",
+    "verification": "verified",
+    "notes": "The cold liquid state exercises the ice coefficient set; the probe prints both alpha sets either side of 273.16 K as evidence."
+  },
+  "derivation": "The GERG-water system's phase state: the installed term's water alpha, the fugacity coefficients and the residual properties at the chosen root.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar GergWaterEosProbe`, reading `gerg_water_eos_probe.tsv`; this is its state 0, whose own header line is:\n\n    # water_liquid_cold T=250.0 P=1.0 phase=LIQUID\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "inputs": {
+    "components": ["water"],
+    "T": 250.0,
+    "P": 100000.0,
+    "x": [1.0],
+    "compressed_phase": "liquid"
+  },
+  "expected": {
+    "z_factor": 0.0009922974715550219,
+    "h_res": -51344.32888327288,
+    "s_res": -145.64370308498988,
+    "cp_res": 12.30992943346618,
+    "molar_volume": 2.0626049297925146e-05,
+    "ln_phi": [-7.184302692064901]
+  },
+  "tolerance": 1e-08
+}

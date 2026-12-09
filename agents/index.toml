@@ -442,6 +442,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.aga8_detail_phase"
+name = "AGA8-DETAIL phase state"
+kind = "model"
+namespace = "eos"
+summary = "The detailed AGA8/ISO 12213 method: the density root at a temperature and pressure, its compressibility, and the caloric properties. Use it for a natural-gas state whose composition is known to the DETAIL component set."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "AGA Report No. 8 (1992)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.amine_co2_heat_of_absorption"
 name = "Differential CO2 heat of absorption in an aqueous amine solution"
 kind = "calc"
@@ -1378,12 +1391,38 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.eos_cg_eos_phase"
+name = "EOS-CG phase state on the caller's root"
+kind = "model"
+namespace = "eos"
+summary = "The EOS-CG Helmholtz state at a temperature and pressure, on the requested liquid or vapour root: the density, its compressibility, and the caloric properties. Use it when the phase root is known and the density must be solved."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "Gernert, J.; Span, R. (2016)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.eos_cg_phase"
 name = "EOS-CG phase state"
 kind = "model"
 namespace = "eos"
 summary = "EOS-CG phase state"
 summary_source = "name"
+verification = "partially_verified"
+source_standard = "Gernert, J.; Span, R. (2016)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.eos_cg_properties"
+name = "EOS-CG property vector at a molar density"
+kind = "model"
+namespace = "eos"
+summary = "The EOS-CG Helmholtz property vector at a given molar density: pressure, its derivatives, and the caloric properties. Use it when the density is already known and only the state's properties are wanted."
+summary_source = "spec"
 verification = "partially_verified"
 source_standard = "Gernert, J.; Span, R. (2016)"
 group = "core"
@@ -1776,6 +1815,19 @@ summary = "The GERG water attraction-temperature function, with its solid and li
 summary_source = "spec"
 verification = "partially_verified"
 source_standard = "NeqSim master `AttractiveTermGERG`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.gerg_water_phase"
+name = "GERG-water Peng-Robinson phase state"
+kind = "model"
+namespace = "eos"
+summary = "NeqSim's SystemGERGwaterEos: a Peng-Robinson phase whose water takes the ISO 18453 / GERG alpha and whose other components take the plain PR Soave form. Use it for a water-bearing cubic state at a chosen root."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `SystemGERGwaterEos`"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

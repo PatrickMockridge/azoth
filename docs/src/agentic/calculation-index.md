@@ -44,6 +44,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 |---|---|---|---|
 | [`eos.acid_solubility_in_co2_ppm`](../eos/acid_solubility_in_co2_ppm.md) | Acid solubility in a CO2 carrier | `partially_verified` | — |
 | [`eos.add_ion_to_scale_saturation`](../eos/add_ion_to_scale_saturation.md) | Dose one ion into a brine until a named scale salt reaches saturation, and report every applicable salt's ratio. | `partially_verified` | — |
+| [`eos.aga8_detail_phase`](../eos/aga8_detail_phase.md) | The detailed AGA8/ISO 12213 method: the density root at a temperature and pressure, its compressibility, and the caloric properties. Use it for a natural-gas state whose composition is known to the DETAIL component set. | `partially_verified` | — |
 | [`eos.amine_co2_heat_of_absorption`](../eos/amine_co2_heat_of_absorption.md) | The differential heat released per mole of CO2 absorbed into an aqueous amine solution at a stated loading, amine concentration and temperature, by the class's screening correlations. | `partially_verified` | — |
 | [`eos.amine_co2_partial_pressure`](../eos/amine_co2_partial_pressure.md) | The equilibrium CO2 partial pressure over an aqueous amine solution, from the class's apparent-equilibrium (Kent-Eisenberg) speciation and Henry's law. | `partially_verified` | — |
 | [`eos.amine_diffusivity`](../eos/amine_diffusivity.md) | Aqueous amine effective diffusivities | `partially_verified` | — |
@@ -116,7 +117,9 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.electrolyte_phase_boundary_pressure`](../eos/electrolyte_phase_boundary_pressure.md) | Electrolyte phase boundary, bisected on pressure | `partially_verified` | — |
 | [`eos.electrolyte_scale_calculator`](../eos/electrolyte_scale_calculator.md) | Mineral-scale saturation indices from a brine analysis, with activity coefficients. Use it to screen a produced-water or injection-water stream for scaling. | `partially_verified` | — |
 | [`eos.emulsion_viscosity`](../eos/emulsion_viscosity.md) | Oil-water emulsion viscosity and phase-inversion water cut. Use it for multiphase pressure-drop and pump-sizing screening. | `partially_verified` | — |
+| [`eos.eos_cg_eos_phase`](../eos/eos_cg_eos_phase.md) | The EOS-CG Helmholtz state at a temperature and pressure, on the requested liquid or vapour root: the density, its compressibility, and the caloric properties. Use it when the phase root is known and the density must be solved. | `partially_verified` | — |
 | [`eos.eos_cg_phase`](../eos/eos_cg_phase.md) | EOS-CG phase state | `partially_verified` | — |
+| [`eos.eos_cg_properties`](../eos/eos_cg_properties.md) | The EOS-CG Helmholtz property vector at a given molar density: pressure, its derivatives, and the caloric properties. Use it when the density is already known and only the state's properties are wanted. | `partially_verified` | — |
 | [`eos.equilibrium_sound_speed`](../eos/equilibrium_sound_speed.md) | Homogeneous-equilibrium speed of sound | `partially_verified` | — |
 | [`eos.erosion_prediction`](../eos/erosion_prediction.md) | Erosional velocity and sand-erosion rate from API RP 14E and DNV RP O501. Use it to screen a line or fitting for sand and droplet erosion. | `partially_verified` | `azoth-sand-erosion-screening` |
 | [`eos.filippov_conductivity`](../eos/filippov_conductivity.md) | Liquid thermal conductivity from the Filippov mixing rule | `partially_verified` | — |
@@ -147,6 +150,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.gerg2008_phase`](../eos/gerg2008_phase.md) | GERG-2008 phase state | `partially_verified` | — |
 | [`eos.gerg2008_ps_flash`](../eos/gerg2008_ps_flash.md) | GERG-2008 single-phase pressure-entropy flash | `partially_verified` | — |
 | [`eos.gerg_water_alpha`](../eos/gerg_water_alpha.md) | The GERG water attraction-temperature function, with its solid and liquid coefficient sets. Use it when a cubic EOS carries the GERG water alpha. | `partially_verified` | — |
+| [`eos.gerg_water_phase`](../eos/gerg_water_phase.md) | NeqSim's SystemGERGwaterEos: a Peng-Robinson phase whose water takes the ISO 18453 / GERG alpha and whose other components take the plain PR Soave form. Use it for a water-bearing cubic state at a chosen root. | `partially_verified` | — |
 | [`eos.gt_surface_tension`](../eos/gt_surface_tension.md) | Surface tension from the full gradient theory | `partially_verified` | — |
 | [`eos.gt_surface_tension_simple`](../eos/gt_surface_tension_simple.md) | Surface tension from the simplified gradient theory | `partially_verified` | — |
 | [`eos.hayduk_minhas_diffusivity`](../eos/hayduk_minhas_diffusivity.md) | Liquid binary diffusivity from the Hayduk-Minhas correlation. Use it for liquid-phase mass-transfer screening when a solute molar volume and viscosity are available. | `partially_verified` | — |

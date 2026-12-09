@@ -3219,6 +3219,28 @@ class AddIonToScaleSaturationResult:
     warnings: list[Warning]
 
 @final
+class Aga8DetailPhaseResult:
+    molar_density: Qty
+    molar_volume: Qty
+    molar_mass: Qty
+    pressure: Qty
+    z_factor: float
+    dp_dd: Qty
+    d2p_dd2: Qty
+    d2p_dtd: Qty
+    dp_dt: Qty
+    u: Qty
+    h: Qty
+    s: Qty
+    cv: Qty
+    cp: Qty
+    w: Qty
+    g: Qty
+    jt: Qty
+    kappa: float
+    warnings: list[Warning]
+
+@final
 class AmineCo2HeatOfAbsorptionResult:
     heat: Qty
     warnings: list[Warning]
@@ -3844,6 +3866,28 @@ class EmulsionViscosityResult:
     warnings: list[Warning]
 
 @final
+class EosCgEosPhaseResult:
+    molar_density: Qty
+    molar_volume: Qty
+    molar_mass: Qty
+    pressure: Qty
+    z_factor: float
+    dp_dd: Qty
+    d2p_dd2: Qty
+    d2p_dtd: Qty
+    dp_dt: Qty
+    u: Qty
+    h: Qty
+    s: Qty
+    cv: Qty
+    cp: Qty
+    w: Qty
+    g: Qty
+    jt: Qty
+    kappa: float
+    warnings: list[Warning]
+
+@final
 class EosCgPhaseResult:
     z_factor: float
     u: Qty
@@ -3852,6 +3896,25 @@ class EosCgPhaseResult:
     cv: Qty
     cp: Qty
     g: Qty
+    warnings: list[Warning]
+
+@final
+class EosCgPropertiesResult:
+    pressure: Qty
+    z_factor: float
+    dp_dd: Qty
+    d2p_dd2: Qty
+    d2p_dtd: Qty
+    dp_dt: Qty
+    u: Qty
+    h: Qty
+    s: Qty
+    cv: Qty
+    cp: Qty
+    w: Qty
+    g: Qty
+    jt: Qty
+    kappa: float
     warnings: list[Warning]
 
 @final
@@ -4137,6 +4200,16 @@ class Gerg2008PsFlashResult:
 @final
 class GergWaterAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class GergWaterPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
     warnings: list[Warning]
 
 @final
@@ -9243,6 +9316,12 @@ def add_ion_to_scale_saturation(
     T: float,
     P: float,
 ) -> AddIonToScaleSaturationResult: ...
+def aga8_detail_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+) -> Aga8DetailPhaseResult: ...
 def amine_co2_heat_of_absorption(
     amine_type: str,
     amine_mass_fraction: float,
@@ -9835,7 +9914,20 @@ def emulsion_viscosity(
     demulsifier_present: bool,
     demulsifier_efficiency: float,
 ) -> EmulsionViscosityResult: ...
+def eos_cg_eos_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> EosCgEosPhaseResult: ...
 def eos_cg_phase(components: list[str], T: float, P: float, z: list[float]) -> EosCgPhaseResult: ...
+def eos_cg_properties(
+    components: list[str],
+    T: float,
+    molar_density: float,
+    z: list[float],
+) -> EosCgPropertiesResult: ...
 def equilibrium_sound_speed(
     components: list[str],
     T: float,
@@ -10149,6 +10241,13 @@ def gerg2008_ps_flash(
     compressed_phase: str,
 ) -> Gerg2008PsFlashResult: ...
 def gerg_water_alpha(temperature: float, critical_temperature: float) -> GergWaterAlphaResult: ...
+def gerg_water_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    compressed_phase: str,
+) -> GergWaterPhaseResult: ...
 def gt_surface_tension(
     components: list[str],
     eos: str,

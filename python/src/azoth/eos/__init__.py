@@ -72,6 +72,7 @@ from azoth._dispatch import resolve
 from azoth.core.result import (
     AcidSolubilityInCo2PpmResult,
     AddIonToScaleSaturationResult,
+    Aga8DetailPhaseResult,
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
@@ -144,7 +145,9 @@ from azoth.core.result import (
     ElectrolytePhaseBoundaryPressureResult,
     ElectrolyteScaleCalculatorResult,
     EmulsionViscosityResult,
+    EosCgEosPhaseResult,
     EosCgPhaseResult,
+    EosCgPropertiesResult,
     EquilibriumSoundSpeedResult,
     ErosionPredictionResult,
     FilippovConductivityResult,
@@ -169,6 +172,7 @@ from azoth.core.result import (
     Gerg2008PhFlashResult,
     Gerg2008PsFlashResult,
     GergWaterAlphaResult,
+    GergWaterPhaseResult,
     GeUnifacPhaseResult,
     GeUnifacPsrkPhaseResult,
     GeUnifacUmrpruPhaseResult,
@@ -434,6 +438,7 @@ __all__ = [
     "Mixture",
     "acid_solubility_in_co2_ppm",
     "add_ion_to_scale_saturation",
+    "aga8_detail_phase",
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
@@ -498,7 +503,9 @@ __all__ = [
     "effective_diffusion",
     "electrolyte_cpa_statoil_phase",
     "electrolyte_phase_boundary_pressure",
+    "eos_cg_eos_phase",
     "eos_cg_phase",
+    "eos_cg_properties",
     "equilibrium_sound_speed",
     "freundlich_adsorption",
     "from_model",
@@ -515,6 +522,7 @@ __all__ = [
     "ge_uniquac_phase",
     "ge_van_laar_acid_phase",
     "ge_wilson_phase",
+    "gerg_water_phase",
     "genrtl_modified_activity_coefficients",
     "genrtl_modified_phase",
     "gerg2008_eos_phase",
@@ -792,6 +800,10 @@ _PARAHYDROGEN_FROZEN_ROTATIONAL_CP = "eos.parahydrogen_frozen_rotational_cp"
 _PARAHYDROGEN_NORMAL_CONVERSION_HEAT = "eos.parahydrogen_normal_conversion_heat"
 _PARAHYDROGEN_SOLID_PHASE = "eos.parahydrogen_solid_phase"
 _EOS_CG_PHASE = "eos.eos_cg_phase"
+_EOS_CG_PROPERTIES = "eos.eos_cg_properties"
+_EOS_CG_EOS_PHASE = "eos.eos_cg_eos_phase"
+_AGA8_DETAIL_PHASE = "eos.aga8_detail_phase"
+_GERG_WATER_PHASE = "eos.gerg_water_phase"
 _SRK_CPA_PHASE = "eos.srk_cpa_phase"
 _PCSAFT_RAHMAT_PHASE = "eos.pcsaft_rahmat_phase"
 _SAFT_VR_MIE_PHASE = "eos.saft_vr_mie_phase"
@@ -5071,6 +5083,85 @@ def eos_cg_phase(components: list[str], T: Q, P: Q, z: list[float]) -> EosCgPhas
     See :func:`azoth.eos.reference.eos_cg_phase`.
     """
     return resolve(_EOS_CG_PHASE)(components=components, T=T, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def eos_cg_properties(
+    components: list[str], T: Q, molar_density: Q, z: list[float]
+) -> EosCgPropertiesResult:
+    """The EOS-CG property vector at a molar density.
+
+    The fifteen-value property set at the caller's density: pressure, its derivatives,
+    and the caloric properties. The density is not solved here;
+    :func:`eos_cg_eos_phase` is the root-solving entry point.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``molar_density`` is not positive.
+        InvalidInputError: if a component name is not an EOS-CG component.
+
+    See :func:`azoth.eos.reference.eos_cg_properties`.
+    """
+    return resolve(_EOS_CG_PROPERTIES)(  # type: ignore[no-any-return]
+        components=components, T=T, molar_density=molar_density, z=z
+    )
+
+
+def eos_cg_eos_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> EosCgEosPhaseResult:
+    """The EOS-CG phase state on the requested liquid or vapour root.
+
+    The liquid request takes the reference-EOS liquid scan and the vapour request the
+    gas Newton root. A failed root is a refusal.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: if a component name is not an EOS-CG component, or the root
+            spelling is not one this model has.
+        SolverNotConvergedError: if no mechanically stable root is found.
+
+    See :func:`azoth.eos.reference.eos_cg_eos_phase`.
+    """
+    return resolve(_EOS_CG_EOS_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def aga8_detail_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Aga8DetailPhaseResult:
+    """The AGA8-DETAIL phase state at a temperature, pressure and composition.
+
+    The detailed AGA8 method: the density root at ``(T, P)`` from the virial terms, then
+    the caloric properties. A failed density solve is returned at the ideal-gas density
+    with a ``SOLVER_NOT_CONVERGED`` warning, as the class does.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: if a component name is not a DETAIL component.
+
+    See :func:`azoth.eos.reference.aga8_detail_phase`.
+    """
+    return resolve(_AGA8_DETAIL_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z
+    )
+
+
+def gerg_water_phase(
+    components: list[str], T: Q, P: Q, x: Sequence[float], compressed_phase: str
+) -> GergWaterPhaseResult:
+    """NeqSim's ``SystemGERGwaterEos`` phase state.
+
+    A Peng-Robinson phase whose water takes the ISO 18453 / GERG alpha and whose other
+    components take the plain PR Soave form. No flash: the root is the caller's.
+
+    Raises:
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+        InvalidInputError: for an unknown name or ion, a composition of the wrong length
+            or sum, or a root spelling the model does not have.
+
+    See :func:`azoth.eos.reference.gerg_water_phase`.
+    """
+    return resolve(_GERG_WATER_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
 
 
 def ge_nrtl_phase(

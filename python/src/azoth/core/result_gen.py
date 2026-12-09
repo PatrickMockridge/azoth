@@ -949,6 +949,70 @@ class AddIonToScaleSaturationResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Aga8DetailPhaseResult(_HasWarnings):
+    """Result of ``eos.aga8_detail_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.aga8_detail_phase"
+
+    #: the molar density at the solved root
+    molar_density: Q
+
+    #: the molar volume, `1/D`
+    molar_volume: Q
+
+    #: the mixture's molar mass
+    molar_mass: Q
+
+    #: the pressure at the solved root
+    pressure: Q
+
+    #: the compressibility factor `Z = P v/(R T)`
+    z_factor: float
+
+    #: the first derivative of pressure with respect to molar density at constant temperature
+    dp_dd: Q
+
+    #: the second derivative of pressure with respect to molar density at constant temperature
+    d2p_dd2: Q
+
+    #: the mixed second derivative of pressure with respect to temperature and molar density; identically zero in the class
+    d2p_dtd: Q
+
+    #: the derivative of pressure with respect to temperature at constant molar density
+    dp_dt: Q
+
+    #: the internal energy
+    u: Q
+
+    #: the enthalpy
+    h: Q
+
+    #: the entropy
+    s: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the speed of sound
+    w: Q
+
+    #: the Gibbs energy, `h - T s`
+    g: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: the isentropic exponent
+    kappa: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmineCo2HeatOfAbsorptionResult(_HasWarnings):
     """Result of ``eos.amine_co2_heat_of_absorption``."""
 
@@ -2680,6 +2744,70 @@ class EmulsionViscosityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class EosCgEosPhaseResult(_HasWarnings):
+    """Result of ``eos.eos_cg_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.eos_cg_eos_phase"
+
+    #: the molar density at the solved root
+    molar_density: Q
+
+    #: the molar volume, `1/D`
+    molar_volume: Q
+
+    #: the mixture's molar mass
+    molar_mass: Q
+
+    #: the pressure at the solved root
+    pressure: Q
+
+    #: the compressibility factor `Z = P v/(R T)`
+    z_factor: float
+
+    #: the first derivative of pressure with respect to molar density at constant temperature
+    dp_dd: Q
+
+    #: the second derivative of pressure with respect to molar density at constant temperature
+    d2p_dd2: Q
+
+    #: the mixed second derivative of pressure with respect to temperature and molar density
+    d2p_dtd: Q
+
+    #: the derivative of pressure with respect to temperature at constant molar density
+    dp_dt: Q
+
+    #: the internal energy
+    u: Q
+
+    #: the enthalpy
+    h: Q
+
+    #: the entropy
+    s: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the speed of sound
+    w: Q
+
+    #: the Gibbs energy, `h - T s`
+    g: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: the isentropic exponent
+    kappa: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class EosCgPhaseResult(_HasWarnings):
     """Result of ``eos.eos_cg_phase``."""
 
@@ -2705,6 +2833,61 @@ class EosCgPhaseResult(_HasWarnings):
 
     #: the Gibbs energy, `h - T s`
     g: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class EosCgPropertiesResult(_HasWarnings):
+    """Result of ``eos.eos_cg_properties``."""
+
+    CALC_ID: ClassVar[str] = "eos.eos_cg_properties"
+
+    #: the pressure at the given density
+    pressure: Q
+
+    #: the compressibility factor `Z = P v/(R T)`
+    z_factor: float
+
+    #: the first derivative of pressure with respect to molar density at constant temperature
+    dp_dd: Q
+
+    #: the second derivative of pressure with respect to molar density at constant temperature
+    d2p_dd2: Q
+
+    #: the mixed second derivative of pressure with respect to temperature and molar density
+    d2p_dtd: Q
+
+    #: the derivative of pressure with respect to temperature at constant molar density
+    dp_dt: Q
+
+    #: the internal energy
+    u: Q
+
+    #: the enthalpy
+    h: Q
+
+    #: the entropy
+    s: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the speed of sound
+    w: Q
+
+    #: the Gibbs energy, `h - T s`
+    g: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: the isentropic exponent
+    kappa: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -3500,6 +3683,34 @@ class GergWaterAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function.
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class GergWaterPhaseResult(_HasWarnings):
+    """Result of ``eos.gerg_water_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.gerg_water_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

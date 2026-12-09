@@ -12,8 +12,9 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result, Warning};
 
 use crate::alpha_term::{
-    Alpha, AlphaTerm, Danesh, Delft1998, Gassem2001, MatCop, MatCopFallback, Mollerup, RkAlpha,
-    Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, TwuCoonParam, matcop_kappa, umr_kappa,
+    Alpha, AlphaTerm, Danesh, Delft1998, Gassem2001, GergWater, MatCop, MatCopFallback, Mollerup,
+    RkAlpha, Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, TwuCoonParam, matcop_kappa,
+    umr_kappa,
 };
 use crate::association::{
     Association, AssociationCubic, AssociationRecord, NON_ASSOCIATING, R, SiteDerivatives,
@@ -1028,6 +1029,27 @@ impl Mixture {
                             kappa: kappa.kappa,
                             is_methane,
                         })
+                    }
+                    Alpha::GergWater => {
+                        // **Water by name, as `AttractiveTermGERG.alpha` reads it.** The
+                        // term is installed on every component; the class delegates a
+                        // non-water component to `AttractiveTermPr`, whose `m` is
+                        // `eos.pr_kappa`'s. The mixture carries the names, the components
+                        // do not.
+                        let is_water = self
+                            .names
+                            .as_ref()
+                            .and_then(|names| names.get(index))
+                            .is_some_and(|name| name == "water");
+                        if is_water {
+                            non_soave(&GergWater {
+                                critical_temperature: component.tc.value,
+                            })
+                        } else {
+                            let kappa = pr_kappa(component.omega)?;
+                            warnings.extend(kappa.warnings);
+                            non_soave(&Soave { kappa: kappa.kappa })
+                        }
                     }
                     Alpha::SoreideWhitson => {
                         // **Water by role, and the salinity from the same rule.** The role

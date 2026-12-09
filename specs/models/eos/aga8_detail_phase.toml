@@ -1,0 +1,151 @@
+id = "eos.aga8_detail_phase"
+name = "AGA8-DETAIL phase state"
+summary = "The detailed AGA8/ISO 12213 method: the density root at a temperature and pressure, its compressibility, and the caloric properties. Use it for a natural-gas state whose composition is known to the DETAIL component set."
+kind = "procedure"
+assumptions = [
+    "the equation is the detailed characterization method of AGA Report No. 8, as NeqSim's `thermo.util.gerg.DETAIL` carries it: eighteen second-virial terms, the residual terms 13 to 58, and the composition-dependent `K3` and `U` scales.",
+    "**`R = 8.31451` J/(mol.K)**, the class's value, not CODATA's. It is an input to every number below and is not interchangeable with the EOS-CG constant.",
+    "the component names are DETAIL's fixed 21-component set (`methane`, `nitrogen`, `CO2`, ... `argon`); an unknown name is refused rather than lumped by molar mass as the class does.",
+    "the density solve is the class's `DensityDetail` (Newton in log volume, twenty iterations, no restart). On failure it returns the ideal-gas density with `ierr = 1`, and NeqSim's wrapper ignores the flag; this id returns that state with a `SolverNotConverged` warning.",
+    "`d2PdTD` is identically zero in `PropertiesDetail`, not computed.",
+    "the class's ideal-gas reference is its own: `d0 = 101.325 / R / 298.15` and the shifted `n0i`, as `SetupDetail` leaves them.",
+]
+references = [
+    "AGA (1992). \"Compressibility Factors of Natural Gas and Other Related Hydrocarbon Gases.\" AGA Report No. 8, Transmission Measurement Committee Report.",
+    "ISO 12213-3:2006. \"Natural gas - Calculation of compression factor - Part 3: Calculation using physical properties.\"",
+    "NeqSim master, `thermo/util/gerg/NeqSimAGA8Detail.java` and `thermo/util/gerg/DETAIL.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/aga8_detail_probe.tsv` - six phase states and three fixed-density states, in SI.",
+]
+[source]
+standard = "AGA Report No. 8 (1992)"
+edition = "The detailed method, 21 components and 58 residual terms, with NeqSim's `RDetail = 8.31451`."
+
+[source.neqsim]
+class = "NeqSimAGA8Detail"
+members = [
+    "NeqSimAGA8Detail.getMolarDensity",
+    "NeqSimAGA8Detail.propertiesDetail",
+    "NeqSimAGA8Detail.getPressure",
+    "NeqSimAGA8Detail.getMolarMass",
+    "NeqSimAGA8Detail.setPhase",
+    "DETAIL.DensityDetail",
+    "DETAIL.PropertiesDetail",
+    "DETAIL.PressureDetail",
+    "DETAIL.MolarMassDetail",
+    "DETAIL.SetupDetail",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "log_volume_newton"
+initialisation = "ideal_gas"
+convergence = "absolute"
+tolerance = 1e-7
+max_iterations = 20
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the DETAIL component names, mapped to the model's fixed 21-component order"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, one per component, summing to one"
+[outputs]
+[outputs.molar_density]
+unit = "mol/m**3"
+description = "the molar density at the solved root"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the molar volume, `1/D`"
+[outputs.molar_mass]
+unit = "kg/mol"
+description = "the mixture's molar mass"
+[outputs.pressure]
+unit = "Pa"
+description = "the pressure at the solved root"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `Z = P v/(R T)`"
+[outputs.dp_dd]
+unit = "J/mol"
+description = "the first derivative of pressure with respect to molar density at constant temperature"
+[outputs.d2p_dd2]
+unit = "Pa*m**6/mol**2"
+description = "the second derivative of pressure with respect to molar density at constant temperature"
+[outputs.d2p_dtd]
+unit = "J/(mol*K)"
+description = "the mixed second derivative of pressure with respect to temperature and molar density; identically zero in the class"
+[outputs.dp_dt]
+unit = "Pa/K"
+description = "the derivative of pressure with respect to temperature at constant molar density"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.w]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[outputs.jt]
+unit = "K/Pa"
+description = "the Joule-Thomson coefficient"
+[outputs.kappa]
+unit = "dimensionless"
+description = "the isentropic exponent"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim NeqSimAGA8Detail"
+
+[provenance.algorithm.convergence]
+source = "NeqSim DETAIL.DensityDetail"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim DETAIL.DensityDetail"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim DETAIL.DensityDetail"
+
+[provenance.algorithm.scheme]
+source = "NeqSim DETAIL.DensityDetail"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim DETAIL.DensityDetail"
+
+[implementations]
+python = "azoth.eos.aga8_detail_phase"
+rust = "azoth_eos::aga8_detail_phase"

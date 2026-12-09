@@ -1,0 +1,97 @@
+model = "eos.gerg_water_phase"
+[[cases]]
+id = "water_liquid_cold"
+tolerance = 1e-08
+[cases.inputs]
+components = ["water"]
+T = 250.0
+P = 100000.0
+x = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0009922974715550219
+ln_phi = [-7.184302692064901]
+h_res = -51344.32888327288
+s_res = -145.64370308498988
+cp_res = 12.30992943346618
+molar_volume = 2.0626049297925146e-05
+[[cases]]
+id = "water_liquid"
+tolerance = 1e-08
+[cases.inputs]
+components = ["water"]
+T = 300.0
+P = 100000.0
+x = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0008530663423054474
+ln_phi = [-3.3444777228304368]
+h_res = -43976.17383426766
+s_res = -118.77971284345762
+cp_res = 40.971126339648386
+molar_volume = 2.127836331565281e-05
+[[cases]]
+id = "water_gas"
+tolerance = 1e-08
+[cases.inputs]
+components = ["water"]
+T = 700.0
+P = 20000000.0
+x = [1.0]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.7057160738186349
+ln_phi = [-0.2772912818579863]
+h_res = -6688.363515229628
+s_res = -7.249277168087968
+cp_res = 33.28751869761971
+molar_volume = 0.00020536773421940451
+[[cases]]
+id = "methane_water"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "water"]
+T = 300.0
+P = 5000000.0
+x = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9000172136052108
+ln_phi = [-0.09654182398520088, -0.18229070411870177]
+h_res = -900.222818773183
+s_res = -2.126753811255374
+cp_res = 5.621055089585457
+molar_volume = 0.0004489895407120879
+[[cases]]
+id = "gas_mix"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "ethane", "CO2"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8412979426934363
+ln_phi = [-0.09656863045542026, -0.3640503470008725, -0.21963154653492709]
+h_res = -1363.8471634363073
+s_res = -3.196127479385985
+cp_res = 9.48634418562866
+molar_volume = 0.000419696391559953
+[[cases]]
+id = "liquid_mix"
+tolerance = 1e-08
+[cases.inputs]
+components = ["methane", "ethane", "CO2"]
+T = 250.0
+P = 5000000.0
+x = [0.7, 0.2, 0.1]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.6822921807777066
+ln_phi = [-0.17186022540302484, -0.683373199484257, -0.41900301647487403]
+h_res = -2120.624596799202
+s_res = -5.997496072289051
+cp_res = 25.908389837810873
+molar_volume = 0.00028364462391012956

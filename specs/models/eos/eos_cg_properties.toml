@@ -1,0 +1,115 @@
+id = "eos.eos_cg_properties"
+name = "EOS-CG property vector at a molar density"
+summary = "The EOS-CG Helmholtz property vector at a given molar density: pressure, its derivatives, and the caloric properties. Use it when the density is already known and only the state's properties are wanted."
+kind = "direct"
+assumptions = [
+    "the equation of state is the EOS-CG multi-fluid Helmholtz model of Gernert et al., as NeqSim's `thermo.util.gerg.EOSCGModel` carries it: composition-averaged reducing parameters, an ideal and a residual Helmholtz part, and a pairwise departure contribution.",
+    "the component names are the EOS-CG set (`methane`, `nitrogen`, `CO2`, `ethane`, ... `MDEA`), mapped to the model's fixed 28-component order rather than resolved against the general databank; an unknown name is refused rather than lumped by molar mass as the class does.",
+    "**the density is the caller's**, in mol/m3; this id does not solve a pressure-density root. `eos.eos_cg_eos_phase` is the root-solving entry point.",
+    "the vector is NeqSim's `NeqSimEOSCG.propertiesEOSCG(double)`, converted from kPa and mol-per-litre to SI. The string-keyed `getProperties` is not the contract: it indexes by `density`, `Cp`, `Cv` and `soundSpeed` where the entries are pressure, Z, dP/dD and d2P/dD2.",
+    "the coefficients are vendored verbatim from NeqSim's `EOSCGModel.setup()`, not transcribed by hand.",
+]
+references = [
+    "Gernert, J.; Span, R. (2016). \"EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures.\" Journal of Chemical Thermodynamics 93, 274-293.",
+    "NeqSim master, `thermo/util/gerg/NeqSimEOSCG.java`, `thermo/util/gerg/EOSCG.java`, `thermo/util/gerg/EOSCGCorrelationBackend.java` and `thermo/util/gerg/EOSCGModel.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/eos_cg_properties_probe.tsv` - the property vector at four fixed densities, in SI.",
+]
+[source]
+standard = "Gernert, J.; Span, R. (2016)"
+edition = "The 28-component EOS-CG Helmholtz mixture, evaluated at the caller's molar density in the reduced variables tau = Tr/T and delta = D/Dr."
+
+[source.neqsim]
+class = "NeqSimEOSCG"
+members = [
+    "NeqSimEOSCG.propertiesEOSCG",
+    "NeqSimEOSCG.getPressure",
+    "NeqSimEOSCG.getMolarMass",
+    "NeqSimEOSCG.setPhase",
+    "EOSCG.properties",
+    "EOSCGCorrelationBackend.properties",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the EOS-CG component names, mapped to the model's fixed 28-component order"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.molar_density]
+unit = "mol/m**3"
+description = "the mixture's molar density at which the vector is evaluated"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, one per component, summing to one"
+[outputs]
+[outputs.pressure]
+unit = "Pa"
+description = "the pressure at the given density"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `Z = P v/(R T)`"
+[outputs.dp_dd]
+unit = "J/mol"
+description = "the first derivative of pressure with respect to molar density at constant temperature"
+[outputs.d2p_dd2]
+unit = "Pa*m**6/mol**2"
+description = "the second derivative of pressure with respect to molar density at constant temperature"
+[outputs.d2p_dtd]
+unit = "J/(mol*K)"
+description = "the mixed second derivative of pressure with respect to temperature and molar density"
+[outputs.dp_dt]
+unit = "Pa/K"
+description = "the derivative of pressure with respect to temperature at constant molar density"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.w]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[outputs.jt]
+unit = "K/Pa"
+description = "the Joule-Thomson coefficient"
+[outputs.kappa]
+unit = "dimensionless"
+description = "the isentropic exponent"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "molar_density"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a molar density; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim NeqSimEOSCG"
+
+[implementations]
+python = "azoth.eos.eos_cg_properties"
+rust = "azoth_eos::eos_cg_properties"

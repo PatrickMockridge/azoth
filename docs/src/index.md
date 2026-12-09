@@ -262,6 +262,7 @@ Five sections, and the difference between them is the point:
 
 - [`eos.acid_solubility_in_co2_ppm`](./eos/acid_solubility_in_co2_ppm.md) — Acid solubility in a CO2 carrier
 - [`eos.add_ion_to_scale_saturation`](./eos/add_ion_to_scale_saturation.md) — Ion dosing to scale saturation
+- [`eos.aga8_detail_phase`](./eos/aga8_detail_phase.md) — AGA8-DETAIL phase state
 - [`eos.amine_diffusivity`](./eos/amine_diffusivity.md) — Aqueous amine effective diffusivities
 - [`eos.amine_viscosity`](./eos/amine_viscosity.md) — Aqueous amine viscosity from the Weiland and Teng correlations
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
@@ -303,7 +304,9 @@ Five sections, and the difference between them is the point:
 - [`eos.effective_diffusion`](./eos/effective_diffusion.md) — Effective diffusion coefficients from a binary matrix
 - [`eos.electrolyte_cpa_statoil_phase`](./eos/electrolyte_cpa_statoil_phase.md) — Phase state of an electrolyte-CPA fluid
 - [`eos.electrolyte_phase_boundary_pressure`](./eos/electrolyte_phase_boundary_pressure.md) — Electrolyte phase boundary, bisected on pressure
+- [`eos.eos_cg_eos_phase`](./eos/eos_cg_eos_phase.md) — EOS-CG phase state on the caller's root
 - [`eos.eos_cg_phase`](./eos/eos_cg_phase.md) — EOS-CG phase state
+- [`eos.eos_cg_properties`](./eos/eos_cg_properties.md) — EOS-CG property vector at a molar density
 - [`eos.equilibrium_sound_speed`](./eos/equilibrium_sound_speed.md) — Homogeneous-equilibrium speed of sound
 - [`eos.filippov_conductivity`](./eos/filippov_conductivity.md) — Liquid thermal conductivity from the Filippov mixing rule
 - [`eos.flowline_scale_profile`](./eos/flowline_scale_profile.md) — Mineral-scale saturation indices along a flowline's temperature and pressure profile
@@ -329,6 +332,7 @@ Five sections, and the difference between them is the point:
 - [`eos.gerg2008_ph_flash`](./eos/gerg2008_ph_flash.md) — GERG-2008 single-phase pressure-enthalpy flash
 - [`eos.gerg2008_phase`](./eos/gerg2008_phase.md) — GERG-2008 phase state
 - [`eos.gerg2008_ps_flash`](./eos/gerg2008_ps_flash.md) — GERG-2008 single-phase pressure-entropy flash
+- [`eos.gerg_water_phase`](./eos/gerg_water_phase.md) — GERG-water Peng-Robinson phase state
 - [`eos.gt_surface_tension`](./eos/gt_surface_tension.md) — Surface tension from the full gradient theory
 - [`eos.gt_surface_tension_simple`](./eos/gt_surface_tension_simple.md) — Surface tension from the simplified gradient theory
 - [`eos.hc_dew_pressure`](./eos/hc_dew_pressure.md) — HC dew-point pressure

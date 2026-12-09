@@ -1,0 +1,34 @@
+{
+  "id": "co2_eos_cg_properties_against_neqsim",
+  "calc": "eos.eos_cg_properties",
+  "source": {
+    "attribution": "NeqSim master, NeqSimEOSCG.propertiesEOSCG(double), run from validation/neqsim/EosCgPropertiesProbe.java",
+    "verification": "verified",
+    "notes": "The fifteen-value vector at a fixed density, so the case isolates the Helmholtz derivatives from the root solve. The capture prints SI directly; the string-keyed `getProperties` is not the contract (see the spec)."
+  },
+  "derivation": "The EOS-CG property surface at a density the caller states: pressure and its derivatives, the caloric properties, the speed of sound and the isentropic exponent.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe`, reading `eos_cg_properties_probe.tsv`; this is its state 0, whose own header line is:\n\n    # fixed CO2 T=298.15 D_mol_per_L=0.4\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "inputs": {
+    "components": ["CO2"],
+    "T": 298.15,
+    "molar_density": 400.0,
+    "z": [1.0]
+  },
+  "expected": {
+    "pressure": 943519.8296206546,
+    "z_factor": 0.9515290285098041,
+    "dp_dd": 2240.59289866017,
+    "d2p_dd2": -0.5813378148124588,
+    "d2p_dtd": 9.377110835252374,
+    "dp_dt": 3539.059453535796,
+    "u": -2759.639490361096,
+    "h": -400.8399163094592,
+    "s": -19.500150403074358,
+    "cv": 29.897561338576974,
+    "cp": 40.314199844651625,
+    "w": 262.01092462582653,
+    "g": 5413.12992636716,
+    "jt": 1.0997000311856884e-05,
+    "kappa": 1.2808379690432008
+  },
+  "tolerance": 1e-08
+}
