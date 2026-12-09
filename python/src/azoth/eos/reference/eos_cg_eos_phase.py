@@ -83,7 +83,7 @@ def eos_cg_eos_phase(
         pressure=from_si(props["p"] * 1000.0, "Pa"),
         z_factor=props["z"],
         dp_dd=from_si(props["dp_dd"], "J/mol"),
-        d2p_dd2=props["d2p_dd2"] * 1.0e-3,
+        d2p_dd2=from_si(props["d2p_dd2"] * 1.0e-3, "Pa*m**6/mol**2"),
         d2p_dtd=from_si(props["d2p_dtd"], "J/(mol*K)"),
         dp_dt=from_si(props["dp_dt"] * 1000.0, "Pa/K"),
         u=from_si(props["u"], "J/mol"),

@@ -10,6 +10,7 @@ density in mol/L, pressure in kPa, and ``R = 8.31451`` J/(mol.K). The tables liv
 from __future__ import annotations
 
 import math
+from typing import NamedTuple
 
 from azoth.eos.reference import _aga8_detail_data as data
 
@@ -43,6 +44,14 @@ COMPONENT_NAMES = (
 _NAME_TO_INDEX = {name: i for i, name in enumerate(COMPONENT_NAMES) if name}
 
 
+class Terms(NamedTuple):
+    """The composition terms ``xTermsDetail`` computes, as the Rust ``Terms`` pairs them."""
+
+    k3: float
+    bs: list[float]
+    csn: list[float]
+
+
 def composition(components: list[str], z: list[float]) -> list[float]:
     """The DETAIL-order composition, refusing an unknown name."""
     from azoth.core.errors import InvalidInputError
@@ -61,7 +70,7 @@ def molar_mass(x: list[float]) -> float:
     return sum(x[i] * data.MMIDETAIL[i] for i in range(1, NCDETAIL + 1))
 
 
-def x_terms(x: list[float]) -> dict[str, list[float] | float]:
+def x_terms(x: list[float]) -> Terms:
     """``xTermsDetail``: ``K3``, the second-virial terms ``Bs`` and ``Csn``."""
     k3 = 0.0
     u = 0.0
@@ -104,7 +113,7 @@ def x_terms(x: list[float]) -> dict[str, list[float] | float]:
         if data.FN[n] == 1:
             coefficient *= f
         csn[n] = coefficient
-    return {"k3": k3, "bs": bs, "csn": csn}
+    return Terms(k3=k3, bs=bs, csn=csn)
 
 
 def alpha0_detail(t: float, d: float, x: list[float]) -> list[float]:
@@ -146,13 +155,13 @@ def alpha0_detail(t: float, d: float, x: list[float]) -> list[float]:
     return a0
 
 
-def alphar_detail(itau: bool, t: float, d: float, terms: dict) -> list[list[float]]:
+def alphar_detail(itau: bool, t: float, d: float, terms: Terms) -> list[list[float]]:
     """``AlpharDetail``: the residual Helmholtz energy and its derivatives at ``(T, D, x)``."""
     ar = [[0.0] * 4 for _ in range(4)]
     tun = [0.0] * 59
     for n in range(1, 59):
         tun[n] = math.pow(t, -data.UN[n])
-    d_red = terms["k3"] * d
+    d_red = terms.k3 * d
     dknn = [0.0] * 10
     dknn[0] = 1.0
     for n in range(1, 10):
@@ -174,12 +183,12 @@ def alphar_detail(itau: bool, t: float, d: float, terms: dict) -> list[list[floa
         coef_t1[n] = RDETAIL * (data.UN[n] - 1.0)
         coef_t2[n] = coef_t1[n] * data.UN[n]
         if n <= 18:
-            value = terms["bs"][n] * d
+            value = terms.bs[n] * d
             if n >= 13:
-                value += -terms["csn"][n] * d_red
+                value += -terms.csn[n] * d_red
             sum_b[n] = value * tun[n]
         if n >= 13:
-            sum0[n] = terms["csn"][n] * dknn[data.BN[n]] * tun[n] * expn[data.KN[n]]
+            sum0[n] = terms.csn[n] * dknn[data.BN[n]] * tun[n] * expn[data.KN[n]]
             bkd = data.BN[n] - data.KN[n] * dknn[data.KN[n]]
             ckd = data.KN[n] * data.KN[n] * dknn[data.KN[n]]
             coef_d1[n] = bkd
@@ -201,7 +210,7 @@ def alphar_detail(itau: bool, t: float, d: float, terms: dict) -> list[list[floa
     return ar
 
 
-def pressure_detail(t: float, d: float, terms: dict) -> tuple[float, float, float]:
+def pressure_detail(t: float, d: float, terms: Terms) -> tuple[float, float, float]:
     """``PressureDetail``: pressure (kPa), compressibility and ``dP/dD``."""
     ar = alphar_detail(False, t, d, terms)
     z = 1.0 + ar[0][1] / RDETAIL / t
@@ -210,7 +219,7 @@ def pressure_detail(t: float, d: float, terms: dict) -> tuple[float, float, floa
     return p, z, dpdd
 
 
-def density_detail(t: float, p_kpa: float, terms: dict) -> tuple[float, bool]:
+def density_detail(t: float, p_kpa: float, terms: Terms) -> tuple[float, bool]:
     """``DensityDetail``: the density (mol/L) at ``(T, P)``, and the class's ``ierr``."""
     if abs(p_kpa) < data.EPSILON:
         return 0.0, False
@@ -234,7 +243,7 @@ def density_detail(t: float, p_kpa: float, terms: dict) -> tuple[float, bool]:
     return ideal, True
 
 
-def properties_detail(t: float, d: float, x: list[float], terms: dict) -> dict[str, float]:
+def properties_detail(t: float, d: float, x: list[float], terms: Terms) -> dict[str, float]:
     """``PropertiesDetail`` at ``(T, D, x)``, in the class's units."""
     mm = molar_mass(x)
     a0 = alpha0_detail(t, d, x)
