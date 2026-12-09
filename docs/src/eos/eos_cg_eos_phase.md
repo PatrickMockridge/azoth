@@ -81,6 +81,16 @@ not an equation, and both implementations read it from here.
 | `rich_gas_liquid` | components = ['methane', 'ethane', 'propane', 'n-butane'], T = 180.0, P = 3800000.0, z = [0.8, 0.12, 0.05, 0.03], compressed_phase = liquid | molar_density = 19519.995002188727, molar_volume = 5.122952131329299e-05, molar_mass = 0.0203906998, pressure = 3800000.0000252253, z_factor = 0.13007600927566554, dp_dd = 8038.566054501157, d2p_dd2 = 3.897723325619372, d2p_dtd = 132.41992336457375, dp_dt = 766007.4065033717, u = -13486.317571341404, h = -13291.645390349597, s = -81.70655432430928, cv = 34.95349290868464, cp = 69.43612858738129, w = 884.9539777004785, g = 1415.5343880260743, jt = -8.94845527651839e-08, kappa = 82.02941374101103 |
 | `co2_hydrogen_liquid` | components = ['CO2', 'hydrogen'], T = 245.0, P = 6800000.0, z = [0.9677, 0.0323], compressed_phase = liquid | molar_density = 24722.874167691112, molar_volume = 4.0448371545200107e-05, molar_mass = 0.042653106074, pressure = 6799999.999999839, z_factor = 0.13502360058621576, dp_dd = 11685.57219677173, d2p_dd2 = 4.351633998773288, d2p_dtd = 163.12134047536912, dp_dt = 1172051.1100599875, u = -15714.610965813774, h = -15439.56203930642, s = -84.6453330276049, cv = 40.4238365401672, cp = 87.54448794776897, w = 770.2741066765658, g = 5298.544552456785, jt = -2.796187790479119e-09, kappa = 92.00921097610336 |
 
+## How far this is checked
+**`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
+
+- Tests: 6 declared, every one run
+- External check: no external validation case names it
+
+The same account travels with every result this returns: `result.provenance`
+carries the status, the spec and both kernels with a SHA-256 of each, and which
+declared checks *that call* could not evaluate.
+
 ## References
 
 - Gernert, J.; Span, R. (2016). "EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures." Journal of Chemical Thermodynamics 93, 274-293.

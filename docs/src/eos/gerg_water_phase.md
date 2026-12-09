@@ -61,6 +61,16 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `gas_mix` | components = ['methane', 'ethane', 'CO2'], T = 300.0, P = 5000000.0, x = [0.7, 0.2, 0.1], compressed_phase = vapour | z_factor = 0.8412979426934363, ln_phi = [-0.09656863045542026, -0.3640503470008725, -0.21963154653492709], h_res = -1363.8471634363073, s_res = -3.196127479385985, cp_res = 9.48634418562866, molar_volume = 0.000419696391559953 |
 | `liquid_mix` | components = ['methane', 'ethane', 'CO2'], T = 250.0, P = 5000000.0, x = [0.7, 0.2, 0.1], compressed_phase = liquid | z_factor = 0.6822921807777066, ln_phi = [-0.17186022540302484, -0.683373199484257, -0.41900301647487403], h_res = -2120.624596799202, s_res = -5.997496072289051, cp_res = 25.908389837810873, molar_volume = 0.00028364462391012956 |
 
+## How far this is checked
+**`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
+
+- Tests: 6 declared, every one run
+- External check: no external validation case names it
+
+The same account travels with every result this returns: `result.provenance`
+carries the status, the spec and both kernels with a SHA-256 of each, and which
+declared checks *that call* could not evaluate.
+
 ## References
 
 - ISO 18453:2004. "Natural gas - Correlation between water content and water dew point and pressure." The water attraction function.
