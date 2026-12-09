@@ -47,9 +47,7 @@ def eos_cg_properties(
 
     t_si = input_to_si(spec, "T", T)
     density_si = input_to_si(spec, "molar_density", molar_density)
-    apply_checks(
-        checks.on_input, {"T": t_si, "molar_density": density_si}.get, warnings
-    )
+    apply_checks(checks.on_input, {"T": t_si, "molar_density": density_si}.get, warnings)
 
     if len(components) != len(z):
         raise InvalidInputError(

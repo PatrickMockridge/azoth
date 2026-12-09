@@ -138,9 +138,7 @@ def alpha0_detail(t: float, d: float, x: list[float]) -> list[float]:
             a0[0] += x[i] * (
                 log_xd + data.N0I[i][1] + data.N0I[i][2] / t - data.N0I[i][3] * log_t + sum_hyp0
             )
-            a0[1] += x[i] * (
-                log_xd + data.N0I[i][1] - data.N0I[i][3] * (1.0 + log_t) + sum_hyp1
-            )
+            a0[1] += x[i] * (log_xd + data.N0I[i][1] - data.N0I[i][3] * (1.0 + log_t) + sum_hyp1)
             a0[2] += -x[i] * (data.N0I[i][3] + sum_hyp2)
     a0[0] *= RDETAIL * t
     a0[1] *= RDETAIL

@@ -157,6 +157,9 @@ src = ["python/src", "python/tests"]
 # emits one adapter per id with the id's own declared signature, and a model with
 # nine inputs is a long `def` line whatever style is applied. Its exact text is held
 # by `gen_python_bridge.py --check`, which is the stronger comparison.
+# `_aga8_detail_data.py` is a coefficient table dumped from NeqSim's `DETAIL`: its
+# rows are the model's own twenty-two-component interactions, and a row is longer than
+# the line limit whatever style is applied.
 extend-exclude = [
     "docs",
     # The FEED case study's model and build scripts are the study's own working
@@ -164,6 +167,7 @@ extend-exclude = [
     "case-studies",
     "python/src/azoth/_core.pyi",
     "python/src/azoth/_rust_bridge_gen.py",
+    "python/src/azoth/eos/reference/_aga8_detail_data.py",
 ]
 
 [tool.ruff.lint]

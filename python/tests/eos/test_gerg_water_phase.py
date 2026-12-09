@@ -33,10 +33,7 @@ def test_the_cold_water_case(backend: Literal["python", "rust"]) -> None:
     assert abs(result.h_res.to("J/mol").magnitude / -51344.32888327288 - 1.0) <= 1e-8
     assert abs(result.s_res.to("J/(mol*K)").magnitude / -145.64370308498988 - 1.0) <= 1e-8
     assert abs(result.cp_res.to("J/(mol*K)").magnitude / 12.30992943346618 - 1.0) <= 1e-8
-    assert (
-        abs(result.molar_volume.to("m**3/mol").magnitude / 2.0626049297925146e-05 - 1.0)
-        <= 1e-8
-    )
+    assert abs(result.molar_volume.to("m**3/mol").magnitude / 2.0626049297925146e-05 - 1.0) <= 1e-8
 
 
 @pytest.mark.parametrize("backend", ["python", "rust"])

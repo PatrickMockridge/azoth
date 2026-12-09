@@ -335,9 +335,7 @@ def pseudo_critical(x: list[float]) -> tuple[float, float]:
     return tcx, dcx
 
 
-def density_eoscg(
-    flag: int, t: float, pressure_kpa: float, x: list[float]
-) -> tuple[float, bool]:
+def density_eoscg(flag: int, t: float, pressure_kpa: float, x: list[float]) -> tuple[float, bool]:
     """The density with ``DensityEOSCG``'s flag and error status.
 
     ``flag`` is 0 for the gas root without checks, 1 with the two-phase check, and 2 for
@@ -421,9 +419,7 @@ def phase_density(liquid: bool, t: float, p_kpa: float, x: list[float]) -> float
             last_slope[0] = dpdd
             return p
 
-        density = liquid_density.solve_with_slope(
-            p_kpa, pressure_at_density, lambda: last_slope[0]
-        )
+        density = liquid_density.solve_with_slope(p_kpa, pressure_at_density, lambda: last_slope[0])
         if density > 0.0 and math.isfinite(density):
             return density
         fallback, ierr = density_eoscg(2, t, p_kpa, x)
