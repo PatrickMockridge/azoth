@@ -32,6 +32,14 @@ after `team_task_update`, send the specialist an explicit `send_message` at the 
 name `list_agents` returns. `ACTIVATION_LIMIT_REACHED` means the pool is full and
 nothing queued: keep the task and start it when a specialist finishes.
 
+## Convergence
+
+Run the calculation; do not transcribe its output. When a task couples balances — mass,
+energy, component or unit — close them on one basis and return the residual with the
+answer. A basis the brief asserts (a nameplate, a product, a budget) is not a result: if it
+does not close, say so and name the change it needs before the number reaches the planner.
+State the input basis and the revision with every claim.
+
 ## Review
 
 Check each answer for units, dimensions, provenance and range. Reject a number with

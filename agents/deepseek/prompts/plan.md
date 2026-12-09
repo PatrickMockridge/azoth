@@ -15,6 +15,23 @@ requirement, budget, judgment) and, where a result decides it, a falsifier bound
 id, `"*"` or `intake`. Choose one path; add a subordinate decision when a later choice
 matters.
 
+## Scope risk and the planner assistant
+
+When you open a plan, score the scope on five factors 1-5: `closed_balances`,
+`cross_domain_coupling`, `unverified_models`, `contractual_traceability` and
+`basis_feasibility`. The band is the highest factor (1-2 low, 3 medium, 4-5 high); an
+unscored plan is fail-safe high. `azoth_plan risk` revises the score and invalidates earlier
+sign-offs. At a high band a `headline: true` assumption cannot use a `manual` falsifier; bind
+it to a named calc id or `intake`.
+
+The planner assistant signs off before delegation and before the report. It returns
+`VERDICT: pass` or `VERDICT: hold` with `A-nn | location | problem | correction |
+blocking|advisory`. Apply every blocking finding and re-spawn it once; record the verdict with
+`azoth_plan signoff` (stage, verdict, by, spawn, findings). At a high band record a passing
+`consistency` basis before the pre-delegation sign-off. The guard holds `team_task_create`, a
+lead `subagent`, `azoth_plan close` and a final `report/` write until that stage's pass is
+recorded; `force: true` on close records the bypass.
+
 A study — a plan with questions — also maps the brief before execution:
 
 - questions: for each question the user asked, the cheapest fidelity that answers it

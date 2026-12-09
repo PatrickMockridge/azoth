@@ -1,0 +1,1457 @@
+{
+  "schema": "azoth-feed09/relief-results/2",
+  "case": "AZ-FEED-09",
+  "module": "model/safety_relief.py",
+  "basis": "model/feed09_basis.json (frozen) + hazop/worksheet.json HAZ-54/55/56/57",
+  "route": "D1 candidate A: knockout drum V-306 ahead of the PSV, then a vapour-only PSV. The omega route (candidate B) is rejected: no azoth id sources a mixture latent heat or liquid heat capacity at the relieving state, the two_phase branch selects no orifice, and 36 % of the relieving mass is liquid water the flare cannot take.",
+  "governing_case": "V-302 blocked outlet, 6.681 kg/s two-phase at 37.41 bara; after the drum, 4.256 kg/s vapour to a K orifice. V-304's fire case governs that tag (G orifice) but not the train.",
+  "no_design_value": "every row is partially_verified screening evidence, not a design orifice",
+  "range_check_note": "RANGE_CHECK_SKIPPED on psv_sizing, psv_fire_sizing, fire_case_relief, separator and api537 means the port never ran its own range assertions: 'never checked', not 'passed'.",
+  "rows": [
+    {
+      "tag": "V-302",
+      "case": "relieving-state flash at 37.41 bara / 313.15 K",
+      "calc_id": "eos.pt_flash",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "components": [
+          "hydrogen",
+          "water",
+          "CO2",
+          "methane",
+          "CO"
+        ],
+        "T": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "P": {
+          "value": 3740867.5,
+          "unit": "Pa"
+        },
+        "z": [
+          0.56689957,
+          0.25415342,
+          0.1405685,
+          0.03683353,
+          0.00154498
+        ]
+      },
+      "outputs": {
+        "vapour_fraction": 0.7473108895817397,
+        "x": [
+          2.1892308734026483e-06,
+          0.9999571857828282,
+          4.061057979058162e-05,
+          3.71449223829002e-09,
+          1.0692007442341767e-08
+        ],
+        "y": [
+          0.7585852483997445,
+          0.001973915125224166,
+          0.18808536060191466,
+          0.04928809358311842,
+          0.002067382290000959
+        ],
+        "k": [
+          346507.6514386538,
+          0.00197399964047347,
+          4631.437462154512,
+          13269133.550756421,
+          193357.7301689719
+        ],
+        "ln_phi_liquid": [
+          12.772287764919856,
+          -6.335282359213161,
+          8.34508377367117,
+          16.357985157626782,
+          12.16286352939171
+        ],
+        "ln_phi_vapour": [
+          0.016627585477528545,
+          -0.10758883911132401,
+          -0.09553879221222265,
+          -0.04296595271087043,
+          -0.009433747030591324
+        ],
+        "z_liquid": 0.030773016258196416,
+        "z_vapour": 0.9935820087555319,
+        "min_t_over_tc": 0.48377877336629077,
+        "phase": "two_phase",
+        "iterations": 6,
+        "residual": 9.029994259215816e-12
+      },
+      "note": "two-phase: 74.73 mol% vapour over a liquid that is 99.996 mol% water. This is why the omega route cannot be defended (no mixture latent heat or liquid cp id at this state) and why a knockout drum is the route that closes the tag.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "eos.pt_flash",
+        "name": "Pressure-temperature flash",
+        "spec_path": "specs/models/eos/pt_flash.toml",
+        "spec_sha256": "3edd91783b194ff18eb63f098392ba88c45abf58281ef1190f6696b9a461eb86",
+        "python_path": "python/src/azoth/eos/reference/pt_flash.py",
+        "python_sha256": "564004929742eed952edb8b19707b655909ccd21687a20669e704f572da5b16f",
+        "rust_path": "crates/azoth-eos/src/pt_flash.rs",
+        "rust_sha256": "bcd773d5ac60575a1df4087f35f37b5d4bffd6fd0a602c5e531741d237225e69",
+        "source": "Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982)",
+        "verification": "partially_verified",
+        "validation_cases": 20,
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "V-302",
+      "case": "vapour-only load at the drum outlet (phase check and gas properties)",
+      "calc_id": "process.blocked_outlet_relief",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [
+        "Relief rate set equal to full inflow per TR3001 SR-26460"
+      ],
+      "inputs": {
+        "components": [
+          "hydrogen",
+          "water",
+          "CO2",
+          "methane",
+          "CO"
+        ],
+        "mole_fractions": [
+          0.7585852483997445,
+          0.001973915125224166,
+          0.18808536060191466,
+          0.04928809358311842,
+          0.002067382290000959
+        ],
+        "inflow_rate": {
+          "value": 4.256,
+          "unit": "kg/s"
+        },
+        "relief_pressure": {
+          "value": 3740867.5,
+          "unit": "Pa"
+        },
+        "relief_temperature": {
+          "value": 313.15,
+          "unit": "K"
+        }
+      },
+      "outputs": {
+        "name": "V-306 knockout drum vapour outlet, V-302 relieving state",
+        "relief_rate": {
+          "magnitude": 4.256,
+          "unit": "kg/s"
+        },
+        "phase": "vapour",
+        "relief_temperature": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "molar_mass": {
+          "magnitude": 0.010691142992524248,
+          "unit": "kg/mol"
+        },
+        "compressibility": 0.9935820087555319,
+        "specific_heat_ratio": 1.3971425235889585
+      },
+      "note": "phase vapour, Z 0.9936, kappa 1.3971, M 0.010691 kg/mol: these are gas properties, so the API 520 gas branch is the right branch for the drum outlet. The 4.256 kg/s is arithmetic on the flash (6.681 - 2.425).",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.blocked_outlet_relief",
+        "name": "Blocked outlet relief",
+        "spec_path": "specs/models/process/blocked_outlet_relief.toml",
+        "spec_sha256": "daa51cd67051eb0e5270f32c14cdb3cb4ba80b43c09ed10a592ffbd565932d33",
+        "python_path": "python/src/azoth/process/reference/blocked_outlet_relief.py",
+        "python_sha256": "6fe1d0d8afe800867d738b650a7eb17aa9e4aa734db03fd72d7b5f7ec44b207e",
+        "rust_path": "crates/azoth-process/src/models/blocked_outlet_relief.rs",
+        "rust_sha256": "8c727dbf2420d4a22bb87a698c9ae8ea2d46910677c9096c02d8386c42372a57",
+        "source": "NeqSim process/safety/overpressure/BlockedOutletRelief.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 5,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "V-306",
+      "case": "knockout drum ahead of the V-302 PSV (auto-size at the relieving state)",
+      "calc_id": "process.separator",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `internal_diameter` (must satisfy internal_diameter > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'internal_diameter'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `design_gas_load_factor` (must satisfy design_gas_load_factor > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'design_gas_load_factor'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `design_liquid_level_fraction` (must satisfy design_liquid_level_fraction >= 0 and design_liquid_level_fraction < 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'design_liquid_level_fraction'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `separator_length` (must satisfy separator_length > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'separator_length'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `liquid_level_fraction` (must satisfy liquid_level_fraction >= 0 and liquid_level_fraction < 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'liquid_level_fraction'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `fg` (must satisfy fg >= 0 and fg < 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'fg'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `volume_safety_factor` (must satisfy volume_safety_factor > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'volume_safety_factor'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `allowable_stress` (must satisfy allowable_stress > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'allowable_stress'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `joint_efficiency` (must satisfy joint_efficiency > 0 and joint_efficiency <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'joint_efficiency'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "components": [
+          "hydrogen",
+          "water",
+          "CO2",
+          "methane",
+          "CO"
+        ],
+        "feed_n": {
+          "value": 532.694,
+          "unit": "mol/s"
+        },
+        "feed_p": {
+          "value": 3740867.5,
+          "unit": "Pa"
+        },
+        "feed_t": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "auto_size": true,
+        "safety_factor": 1.2,
+        "retention_time": {
+          "value": 60.0,
+          "unit": "s"
+        },
+        "max_operation_pressure": {
+          "value": 3740867.5,
+          "unit": "Pa"
+        },
+        "corrosion_allowance": {
+          "value": 3.0,
+          "unit": "mm"
+        }
+      },
+      "outputs": {
+        "vapour_n": {
+          "magnitude": 398.08802701485524,
+          "unit": "mol/s"
+        },
+        "vapour_z": [
+          0.7585852483997445,
+          0.001973915125224166,
+          0.18808536060191466,
+          0.04928809358311842,
+          0.002067382290000959
+        ],
+        "vapour_p": {
+          "magnitude": 3740867.5,
+          "unit": "Pa"
+        },
+        "vapour_t": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "vapour_h": {
+          "magnitude": 1076.9486930822704,
+          "unit": "J/mol"
+        },
+        "liquid_n": {
+          "magnitude": 134.60597298514472,
+          "unit": "mol/s"
+        },
+        "liquid_z": [
+          2.1892308734026483e-06,
+          0.9999571857828282,
+          4.061057979058162e-05,
+          3.71449223829002e-09,
+          1.0692007442341767e-08
+        ],
+        "liquid_p": {
+          "magnitude": 3740867.5,
+          "unit": "Pa"
+        },
+        "liquid_t": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "liquid_h": {
+          "magnitude": -43605.18698004735,
+          "unit": "J/mol"
+        },
+        "capacity_utilization": null,
+        "max_allowable_gas_velocity": null,
+        "gas_superficial_velocity": null,
+        "gas_load_factor": null,
+        "is_overloaded": null,
+        "gas_area_fraction": null,
+        "rated_gas_load_factor_by_phase": null,
+        "required_diameter": null,
+        "design_inner_diameter": {
+          "magnitude": 1.8085220297213769,
+          "unit": "m"
+        },
+        "design_tantan_length": {
+          "magnitude": 3.6170440594427538,
+          "unit": "m"
+        },
+        "design_outer_diameter": {
+          "magnitude": 1.8085220297213769,
+          "unit": "m"
+        },
+        "design_wall_thickness": {
+          "magnitude": 0.0,
+          "unit": "m"
+        },
+        "max_design_gas_volume_flow": {
+          "magnitude": 1189.2710022233987,
+          "unit": "m**3/h"
+        },
+        "vessel_shell_weight": {
+          "magnitude": 0.0,
+          "unit": "kg"
+        },
+        "piping_weight": {
+          "magnitude": 0.0,
+          "unit": "kg"
+        },
+        "structural_weight": {
+          "magnitude": 0.0,
+          "unit": "kg"
+        },
+        "electrical_weight": {
+          "magnitude": 0.0,
+          "unit": "kg"
+        },
+        "internals_weight": {
+          "magnitude": 0.0,
+          "unit": "kg"
+        },
+        "total_weight": {
+          "magnitude": 0.0,
+          "unit": "kg"
+        },
+        "module_width": {
+          "magnitude": 3.6170440594427538,
+          "unit": "m"
+        },
+        "module_length": {
+          "magnitude": 5.42556608916413,
+          "unit": "m"
+        },
+        "module_height": {
+          "magnitude": 4.617044059442754,
+          "unit": "m"
+        },
+        "vessel_volume": {
+          "magnitude": 2.0,
+          "unit": "m**3"
+        },
+        "hhll": {
+          "magnitude": 1.4468176237771015,
+          "unit": "m"
+        },
+        "hll": {
+          "magnitude": 1.2659654208049638,
+          "unit": "m"
+        },
+        "nll": {
+          "magnitude": 0.9042610148606884,
+          "unit": "m"
+        },
+        "lll": {
+          "magnitude": 0.542556608916413,
+          "unit": "m"
+        },
+        "llll": {
+          "magnitude": 0.2712783044582065,
+          "unit": "m"
+        },
+        "weir_height": {
+          "magnitude": 0.4521305074303442,
+          "unit": "m"
+        },
+        "nil": {
+          "magnitude": 0.3617044059442754,
+          "unit": "m"
+        },
+        "effective_length_liquid": {
+          "magnitude": 2.965976128743058,
+          "unit": "m"
+        },
+        "effective_length_gas": {
+          "magnitude": 2.3149081980433626,
+          "unit": "m"
+        },
+        "inlet_nozzle_id": {
+          "magnitude": 0.30000000000000004,
+          "unit": "m"
+        },
+        "gas_outlet_nozzle_id": {
+          "magnitude": 0.15000000000000002,
+          "unit": "m"
+        },
+        "oil_outlet_nozzle_id": {
+          "magnitude": 0.05,
+          "unit": "m"
+        },
+        "surge_volume": {
+          "magnitude": 1.887137150224722,
+          "unit": "m**3"
+        },
+        "surge_time": {
+          "magnitude": 2356445.0614245757,
+          "unit": "s"
+        },
+        "liquid_retention_time": {
+          "magnitude": 4756954.510482006,
+          "unit": "s"
+        }
+      },
+      "note": "D 1.81 m x 3.62 m T/T. Vapour 398.088 mol/s and liquid 134.606 mol/s, i.e. 8.73 t/h of water against the basis 8.72 t/h -- a closure check that passes. CAVEATS: the port's vessel_volume (2 m3) disagrees with its own D and L (9.29 m3), its wall thickness and weights are zero (auto_size skips the mechanical design), and its surge/retention times carry the documented m3/s-as-m3/h slip, so neither time is quoted.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.separator",
+        "name": "Separator",
+        "spec_path": "specs/models/process/separator.toml",
+        "spec_sha256": "f01c99616c0490c90ba6f3cf40a3e4e8fb22996affb3449bf4cedf637e734171",
+        "python_path": "python/src/azoth/process/reference/separator.py",
+        "python_sha256": "5b71eea91965edab4af378d155234653b02e1c57e56d17acf770f90ac04aa0b5",
+        "rust_path": "crates/azoth-process/src/models/separator.rs",
+        "rust_sha256": "30a62eb3372f567c89d4ab85473bcfabca60abb40a257733b52dd805ae90877c",
+        "source": "NeqSim process/equipment/separator/Separator.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 18,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "allowable_stress",
+          "design_gas_load_factor",
+          "design_liquid_level_fraction",
+          "fg",
+          "internal_diameter",
+          "joint_efficiency",
+          "liquid_level_fraction",
+          "separator_length",
+          "volume_safety_factor"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-302",
+      "case": "vapour-only PSV after the V-306 knockout drum",
+      "calc_id": "process.psv_sizing",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `volume_flow` (must satisfy volume_flow > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'volume_flow'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `liquid_density` (must satisfy liquid_density > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'liquid_density'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `viscosity` (must satisfy viscosity >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'viscosity'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `gas_fraction` (must satisfy gas_fraction >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'gas_fraction'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `gas_fraction` (must satisfy gas_fraction <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'gas_fraction'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `gas_density` (must satisfy gas_density > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'gas_density'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `latent_heat` (must satisfy latent_heat > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'latent_heat'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `liquid_heat_capacity` (must satisfy liquid_heat_capacity > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'liquid_heat_capacity'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `orifice_area` (must satisfy orifice_area > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'orifice_area'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `capacity_discharge_coefficient` (must satisfy capacity_discharge_coefficient > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'capacity_discharge_coefficient'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "service": "gas",
+        "set_pressure": {
+          "value": 3410000.0,
+          "unit": "Pa"
+        },
+        "overpressure_fraction": 0.1,
+        "back_pressure": {
+          "value": 150000.0,
+          "unit": "Pa"
+        },
+        "mass_flow": {
+          "value": 4.256,
+          "unit": "kg/s"
+        },
+        "temperature": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "molar_mass": {
+          "value": 0.010691142992524248,
+          "unit": "kg/mol"
+        },
+        "compressibility": 0.9935820087555319,
+        "specific_heat_ratio": 1.3971425235889585
+      },
+      "outputs": {
+        "relieving_pressure": {
+          "magnitude": 3740867.5,
+          "unit": "Pa"
+        },
+        "back_pressure_fraction": 0.04009765114642526,
+        "discharge_coefficient": 0.975,
+        "required_area": {
+          "magnitude": 0.0008379788600126094,
+          "unit": "m**2"
+        },
+        "required_area_in2": 1.2988698307592061,
+        "recommended_orifice": "K",
+        "selected_area_in2": 1.838,
+        "back_pressure_correction": 1.0,
+        "combination_correction": 1.0,
+        "viscosity_correction": null,
+        "mass_flow_rate": null,
+        "mass_flow_capacity": null
+      },
+      "note": "1.2989 in2 required, K orifice (1.838 in2). HAZ-54 closes: the tag that had a load and no orifice now has an orifice. Back pressure 1.5 bara is 0.04 of the relieving pressure, so Kb = 1.0 and a conventional valve is not derated.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.psv_sizing",
+        "name": "PSV sizing",
+        "spec_path": "specs/models/process/psv_sizing.toml",
+        "spec_sha256": "4cecaf00c7cf13605308d894ea363c5e10ddc3d3e1f1059bdcfa9f0faa0e250d",
+        "python_path": "python/src/azoth/process/reference/psv_sizing.py",
+        "python_sha256": "bd924a00fa3bb747c661a7bdc828d55a1bce97a6d50513b04f953859f38407c3",
+        "rust_path": "crates/azoth-process/src/models/psv_sizing.rs",
+        "rust_sha256": "b2414cf1d7caef7dcad205d2c052aad9dfecfea52077dcd43d71fc498a607bb5",
+        "source": "NeqSim process/util/fire/ReliefValveSizing.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 14,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "capacity_discharge_coefficient",
+          "gas_density",
+          "gas_fraction",
+          "latent_heat",
+          "liquid_density",
+          "liquid_heat_capacity",
+          "orifice_area",
+          "viscosity",
+          "volume_flow"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "fire heat input over the 33.3 m2 exposed shell (API 521 Table 4)",
+      "calc_id": "process.fire_case_relief",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `vessel_diameter` (must satisfy vessel_diameter >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'vessel_diameter'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `wetted_height` (must satisfy wetted_height >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'wetted_height'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `latent_heat` (must satisfy latent_heat >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'latent_heat'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "has_drainage": true,
+        "has_fire_fighting": true,
+        "wetted_area": {
+          "value": 33.3,
+          "unit": "m**2"
+        },
+        "relieving_temperature": {
+          "value": 313.15,
+          "unit": "K"
+        }
+      },
+      "outputs": {
+        "latent_heat": 350000.0,
+        "relief_rate": {
+          "magnitude": 2.186470329778434,
+          "unit": "kg/s"
+        },
+        "relief_rate_kg_per_hr": {
+          "magnitude": 7871.293187202362,
+          "unit": "kg/h"
+        },
+        "relieving_temperature": {
+          "magnitude": 313.15,
+          "unit": "K"
+        }
+      },
+      "note": "2.1865 kg/s at the class's published 350 kJ/kg, i.e. Q = 765.3 kW over 33.3 m2 (23.0 kW/m2). Q, not the boiling rate, is what the gas-expansion sizing uses. The 33.3 m2 is an ASSUMPTION: the basis freezes no V-304 geometry, and it is the number that decides F versus G.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.fire_case_relief",
+        "name": "Fire case relief",
+        "spec_path": "specs/models/process/fire_case_relief.toml",
+        "spec_sha256": "4dc0c6f384d0277872ebf5e040cf7f74db2e7b0474d8426b5d34433b4c058e69",
+        "python_path": "python/src/azoth/process/reference/fire_case_relief.py",
+        "python_sha256": "3e7f823e1b41756203e8368230fe256c07ec7346392ba8a4cf0596a529697f64",
+        "rust_path": "crates/azoth-process/src/models/fire_case_relief.rs",
+        "rust_sha256": "b5aae7793b0c6b58000a73eb148c3b9f4c4a35e21f99b096bb57cfb493264eb1",
+        "source": "NeqSim process/safety/overpressure/FireCaseRelief.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "latent_heat",
+          "vessel_diameter",
+          "wetted_height"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "fire case, gas-expansion route (21 % overpressure)",
+      "calc_id": "process.psv_fire_sizing",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `blowdown_percent` (must satisfy blowdown_percent >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'blowdown_percent'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `blowdown_percent` (must satisfy blowdown_percent <= 100) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'blowdown_percent'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `orifice_area` (must satisfy orifice_area > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'orifice_area'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `cv_discharge_coefficient` (must satisfy cv_discharge_coefficient > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'cv_discharge_coefficient'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "initial_mass": {
+          "value": 52.8,
+          "unit": "kg"
+        },
+        "initial_pressure": {
+          "value": 7100000.0,
+          "unit": "Pa"
+        },
+        "set_pressure": {
+          "value": 7809999.999999999,
+          "unit": "Pa"
+        },
+        "initial_temperature": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "fire_heat_input": {
+          "value": 765264.6,
+          "unit": "W"
+        },
+        "vessel_volume": {
+          "value": 10.0,
+          "unit": "m**3"
+        },
+        "molar_mass": {
+          "value": 0.002016,
+          "unit": "kg/mol"
+        },
+        "specific_heat_ratio": 1.4114019328854996,
+        "compressibility": 1.0408425333608,
+        "heat_capacity": {
+          "value": 14512.439805,
+          "unit": "J/(kg*K)"
+        },
+        "blowdown_time": {
+          "value": 900.0,
+          "unit": "s"
+        }
+      },
+      "outputs": {
+        "overpressure_fraction": 0.21,
+        "required_area": {
+          "magnitude": 0.00021120475950335695,
+          "unit": "m**2"
+        },
+        "required_area_in2": 0.32736803196626724,
+        "recommended_orifice": "G",
+        "selected_area_in2": 0.503,
+        "back_pressure_fraction": 0.010746305602818296,
+        "discharge_coefficient": 0.975,
+        "back_pressure_correction": 1.0,
+        "combination_correction": 1.0,
+        "blowdown_pressure": null,
+        "flow_coefficient": null
+      },
+      "note": "0.3274 in2 required -> G (0.503 in2). The E orifice (0.196 in2) cannot be retained. initial_mass 52.8 kg = 5.281 kg/m3 (package core_h2_results at 71 bara) x 10 m3; cp = 29.257/0.002016 from eos.gerg2008_h2_phase.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.psv_fire_sizing",
+        "name": "PSV fire sizing",
+        "spec_path": "specs/models/process/psv_fire_sizing.toml",
+        "spec_sha256": "b0ff7c1e70da55bb515a7a6d99554f0fa96499e8a888a6b510cd1e6be4c00397",
+        "python_path": "python/src/azoth/process/reference/psv_fire_sizing.py",
+        "python_sha256": "41af53ee028a290d5f3661a90d81b3332e4ed9ef11688d5a71330349ba34e4d2",
+        "rust_path": "crates/azoth-process/src/models/psv_fire_sizing.rs",
+        "rust_sha256": "4fe8480955e2b89e5099ff5af33aaf2a4e31ec0cd3d4bc114aeb1a5190944a5f",
+        "source": "NeqSim process/util/fire/ReliefValveSizing.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 3,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "blowdown_percent",
+          "cv_discharge_coefficient",
+          "orifice_area"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "governing-case study: blocked outlet vs fire vs leak",
+      "calc_id": "process.overpressure_protection_study",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "mawp": {
+          "value": 7809999.999999999,
+          "unit": "Pa"
+        },
+        "relief_set_pressure": {
+          "value": 7809999.999999999,
+          "unit": "Pa"
+        },
+        "back_pressure": {
+          "value": 150000.0,
+          "unit": "Pa"
+        }
+      },
+      "outputs": {
+        "governing_name": "V-304 fire, gas expansion, 33.3 m2 shell",
+        "governing_cause": "fire",
+        "governing_phase": "vapour",
+        "governing_relief_rate": {
+          "magnitude": 1.054574,
+          "unit": "kg/s"
+        },
+        "required_area": {
+          "magnitude": 0.00019349033404379815,
+          "unit": "m**2"
+        },
+        "required_area_in2": 0.2999106175891223,
+        "recommended_orifice": "F",
+        "selected_area_in2": 0.307,
+        "selected_orifice_capacity": {
+          "magnitude": 1.0795023550768164,
+          "unit": "kg/s"
+        },
+        "capacity_adequate": true,
+        "acceptance_peak_pressure": {
+          "magnitude": 9428821.749999998,
+          "unit": "Pa"
+        },
+        "acceptance_allowable_pressure": {
+          "magnitude": 9428821.749999998,
+          "unit": "Pa"
+        },
+        "acceptance_accumulation_factor": 1.21,
+        "acceptance_margin": {
+          "magnitude": 0.0,
+          "unit": "Pa"
+        },
+        "accepted": true,
+        "messages": []
+      },
+      "note": "governing = fire, 1.0546 kg/s, F 0.307 in2 at 0.2999 required, capacity 1.0795 kg/s, acceptance accepted at the 21 % fire accumulation. F's 2 % margin is why the fire-specific screen (G, 0.503 in2) is selected instead.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.overpressure_protection_study",
+        "name": "Overpressure protection study",
+        "spec_path": "specs/models/process/overpressure_protection_study.toml",
+        "spec_sha256": "0d662c61d1165264c31fb90faacbc5fff9f226a8afcee624c66b57260de3f2be",
+        "python_path": "python/src/azoth/process/reference/overpressure_protection_study.py",
+        "python_sha256": "9eefbd7ddcfd194cfa5b9faa569733147da4ecbf8f74ff30fe541ab7694fc1ed",
+        "rust_path": "crates/azoth-process/src/models/overpressure_protection_study.rs",
+        "rust_sha256": "099ce1e1440b20fb5eb1ac544409fdb9afc3b44c076ee2dc6ba19cdd9ffcb98a",
+        "source": "NeqSim process/safety/overpressure/OverpressureProtectionStudy.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "E-orifice (0.196 in2) capacity at the relieving state",
+      "calc_id": "process.psv_sizing",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `volume_flow` (must satisfy volume_flow > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'volume_flow'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `liquid_density` (must satisfy liquid_density > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'liquid_density'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `viscosity` (must satisfy viscosity >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'viscosity'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `gas_fraction` (must satisfy gas_fraction >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'gas_fraction'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `gas_fraction` (must satisfy gas_fraction <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'gas_fraction'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `gas_density` (must satisfy gas_density > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'gas_density'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `latent_heat` (must satisfy latent_heat > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'latent_heat'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `liquid_heat_capacity` (must satisfy liquid_heat_capacity > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'liquid_heat_capacity'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "service": "gas",
+        "set_pressure": {
+          "value": 7809999.999999999,
+          "unit": "Pa"
+        },
+        "back_pressure": {
+          "value": 150000.0,
+          "unit": "Pa"
+        },
+        "mass_flow": {
+          "value": 0.5555555555555556,
+          "unit": "kg/s"
+        },
+        "temperature": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "molar_mass": {
+          "value": 0.002016,
+          "unit": "kg/mol"
+        },
+        "compressibility": 1.0408425333608,
+        "specific_heat_ratio": 1.4114019328854996,
+        "orifice_area": {
+          "value": 0.000126451,
+          "unit": "m**2"
+        },
+        "capacity_discharge_coefficient": 0.975
+      },
+      "outputs": {
+        "relieving_pressure": {
+          "magnitude": 8580867.5,
+          "unit": "Pa"
+        },
+        "back_pressure_fraction": 0.017480750052369414,
+        "discharge_coefficient": 0.975,
+        "required_area": {
+          "magnitude": 0.00011200462055404946,
+          "unit": "m**2"
+        },
+        "required_area_in2": 0.17360750907379482,
+        "recommended_orifice": "E",
+        "selected_area_in2": 0.196,
+        "back_pressure_correction": 1.0,
+        "combination_correction": 1.0,
+        "viscosity_correction": null,
+        "mass_flow_rate": null,
+        "mass_flow_capacity": {
+          "magnitude": 0.6265459427529813,
+          "unit": "kg/s"
+        }
+      },
+      "note": "0.6265 kg/s capacity against 0.5556 blocked outlet and 0.117 kg/s leak: the E is adequate for both process cases and fails only on the fire case.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.psv_sizing",
+        "name": "PSV sizing",
+        "spec_path": "specs/models/process/psv_sizing.toml",
+        "spec_sha256": "4cecaf00c7cf13605308d894ea363c5e10ddc3d3e1f1059bdcfa9f0faa0e250d",
+        "python_path": "python/src/azoth/process/reference/psv_sizing.py",
+        "python_sha256": "bd924a00fa3bb747c661a7bdc828d55a1bce97a6d50513b04f953859f38407c3",
+        "rust_path": "crates/azoth-process/src/models/psv_sizing.rs",
+        "rust_sha256": "b2414cf1d7caef7dcad205d2c052aad9dfecfea52077dcd43d71fc498a607bb5",
+        "source": "NeqSim process/util/fire/ReliefValveSizing.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 14,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "gas_density",
+          "gas_fraction",
+          "latent_heat",
+          "liquid_density",
+          "liquid_heat_capacity",
+          "viscosity",
+          "volume_flow"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "header",
+      "case": "LP flare header DN300 at the simultaneous load (4.812 kg/s)",
+      "calc_id": "process.pipe",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `outlet_pressure` (must satisfy outlet_pressure > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'outlet_pressure'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "components": [
+          "hydrogen",
+          "water",
+          "CO2",
+          "methane",
+          "CO"
+        ],
+        "inlet_n": {
+          "value": 673.66,
+          "unit": "mol/s"
+        },
+        "inlet_z": [
+          0.857334,
+          0.001166,
+          0.11115,
+          0.029125,
+          0.001225
+        ],
+        "inlet_p": {
+          "value": 200000.0,
+          "unit": "Pa"
+        },
+        "inlet_t": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "length": {
+          "value": 150.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.3,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 4.6e-05,
+          "unit": "m"
+        },
+        "fittings": [
+          {
+            "ld_ratio": 30.0,
+            "count": 4.0
+          }
+        ]
+      },
+      "outputs": {
+        "outlet_n": {
+          "magnitude": 673.66,
+          "unit": "mol/s"
+        },
+        "outlet_z": [
+          0.857334,
+          0.001166,
+          0.11115,
+          0.029125,
+          0.001225
+        ],
+        "outlet_p": {
+          "magnitude": 160038.91328935392,
+          "unit": "Pa"
+        },
+        "outlet_t": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "outlet_h": {
+          "magnitude": 1189.9977620071897,
+          "unit": "J/mol"
+        },
+        "effective_length": {
+          "magnitude": 186.0,
+          "unit": "m"
+        },
+        "pressure_drop": {
+          "magnitude": 39961.08671064608,
+          "unit": "Pa"
+        }
+      },
+      "note": "outlet 1.6004 bara, drop 0.3996 bar over 186 m effective. Header Mach 0.17: velocity 124.1 m/s (mass flow / ideal-gas density 0.5487 kg/m3 / 0.07069 m2) over the azoth sound speed 710.2 m/s at this state.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.pipe",
+        "name": "Pipe",
+        "spec_path": "specs/models/process/pipe.toml",
+        "spec_sha256": "3bc1cbdfd849239c20d586871b4d769c426208db43eb5fb80c9924530fd5df42",
+        "python_path": "python/src/azoth/process/reference/pipe.py",
+        "python_sha256": "da0df9ab9d15bcab8a8881ae7bc566b03916f535c785e325fe46c9a7dd5cbbad",
+        "rust_path": "crates/azoth-process/src/models/pipe.rs",
+        "rust_sha256": "a189cad2466bf1cd9a649bd028ca883651c03dcfe0547e3a6ed234c6292047f4",
+        "source": "NeqSim process/equipment/pipeline/AdiabaticPipe.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 7,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "outlet_pressure"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "flare",
+      "case": "flare duty and tip velocity at the simultaneous load",
+      "calc_id": "process.flare",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "components": [
+          "hydrogen",
+          "methane",
+          "CO2"
+        ],
+        "inlet_n": {
+          "value": 672.055,
+          "unit": "mol/s"
+        },
+        "inlet_z": [
+          0.859393,
+          0.029194,
+          0.111413
+        ],
+        "inlet_p": {
+          "value": 120000.0,
+          "unit": "Pa"
+        },
+        "inlet_t": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "flame_height": {
+          "value": 30.0,
+          "unit": "m"
+        },
+        "radiant_fraction": 0.18,
+        "tip_diameter": {
+          "value": 0.6,
+          "unit": "m"
+        },
+        "ground_distance": {
+          "value": 100.0,
+          "unit": "m"
+        },
+        "radiation_flux_threshold": {
+          "value": 4730.0,
+          "unit": "W/m**2"
+        }
+      },
+      "outputs": {
+        "product_n": {
+          "magnitude": 672.055,
+          "unit": "mol/s"
+        },
+        "product_z": [
+          0.859393,
+          0.029194,
+          0.111413
+        ],
+        "product_p": {
+          "magnitude": 120000.0,
+          "unit": "Pa"
+        },
+        "product_t": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "product_h": {
+          "magnitude": 1190.8117555569388,
+          "unit": "J/mol"
+        },
+        "heat_duty": {
+          "magnitude": 163905101.46054637,
+          "unit": "W"
+        },
+        "co2_emission": {
+          "magnitude": 4.158753001313849,
+          "unit": "kg/s"
+        },
+        "radiation_flux": {
+          "magnitude": 215.3915264759829,
+          "unit": "W/m**2"
+        },
+        "radiation_distance": {
+          "magnitude": 0.0,
+          "unit": "m"
+        },
+        "exit_velocity": {
+          "magnitude": 51.584996244750194,
+          "unit": "m/s"
+        },
+        "momentum_flux": {
+          "magnitude": 871.0636724995862,
+          "unit": "Pa"
+        },
+        "standard_volume_rate": {
+          "magnitude": 15.890625259701515,
+          "unit": "m**3/s"
+        },
+        "heat_utilization": null,
+        "mass_utilization": null,
+        "molar_utilization": null,
+        "overloaded": null
+      },
+      "note": "163.9 MW duty, 51.6 m/s tip velocity at 0.6 m. The duty is the number the package never had: there was no flare capacity result anywhere in it. radiation_distance returns 0 because this point source sits at 30 m and the 4.73 kW/m2 sphere is inside the flame height -- see the api537 rows.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.flare",
+        "name": "Flare",
+        "spec_path": "specs/models/process/flare.toml",
+        "spec_sha256": "0caa660f2824990d242c39089ae145a44d7bb39e32b7bc5b4b56a77bb42d2587",
+        "python_path": "python/src/azoth/process/reference/flare.py",
+        "python_sha256": "e8c3f649a80547035171711f14560f2a202faf5a03685fde0b0786e35754be35",
+        "rust_path": "crates/azoth-process/src/models/flare.rs",
+        "rust_sha256": "e49499aef85e10be4bba5e32dba70d5777d8aa0a4a06d7b3888a4c7e887212dc",
+        "source": "NeqSim process/equipment/flare/Flare.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 9,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "X-301",
+      "case": "dense-phase leak on the API 520 gas branch (port kappa 14.30, Z 0.254)",
+      "calc_id": "process.overpressure_protection_study",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "mawp": {
+          "value": 12210000.0,
+          "unit": "Pa"
+        },
+        "relief_set_pressure": {
+          "value": 12210000.0,
+          "unit": "Pa"
+        },
+        "back_pressure": {
+          "value": 170000.0,
+          "unit": "Pa"
+        }
+      },
+      "outputs": {
+        "governing_name": "X-301 dense phase, API 520 gas branch with port kappa 14.30 and Z 0.254",
+        "governing_cause": "check_valve_leakage",
+        "governing_phase": "vapour",
+        "governing_relief_rate": {
+          "magnitude": 0.104869,
+          "unit": "kg/s"
+        },
+        "required_area": {
+          "magnitude": 8.096553562221315e-07,
+          "unit": "m**2"
+        },
+        "required_area_in2": 0.0012549683120809281,
+        "recommended_orifice": "D",
+        "selected_area_in2": 0.11,
+        "selected_orifice_capacity": {
+          "magnitude": 9.191937269612998,
+          "unit": "kg/s"
+        },
+        "capacity_adequate": true,
+        "acceptance_peak_pressure": {
+          "magnitude": 13420867.5,
+          "unit": "Pa"
+        },
+        "acceptance_allowable_pressure": {
+          "magnitude": 13420867.5,
+          "unit": "Pa"
+        },
+        "acceptance_accumulation_factor": 1.1,
+        "acceptance_margin": {
+          "magnitude": 0.0,
+          "unit": "Pa"
+        },
+        "accepted": true,
+        "messages": []
+      },
+      "note": "0.001255 in2 -> D, capacity 9.19 kg/s for a 0.105 kg/s leak. Absurd: the branch is not applicable.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.overpressure_protection_study",
+        "name": "Overpressure protection study",
+        "spec_path": "specs/models/process/overpressure_protection_study.toml",
+        "spec_sha256": "0d662c61d1165264c31fb90faacbc5fff9f226a8afcee624c66b57260de3f2be",
+        "python_path": "python/src/azoth/process/reference/overpressure_protection_study.py",
+        "python_sha256": "9eefbd7ddcfd194cfa5b9faa569733147da4ecbf8f74ff30fe541ab7694fc1ed",
+        "rust_path": "crates/azoth-process/src/models/overpressure_protection_study.rs",
+        "rust_sha256": "099ce1e1440b20fb5eb1ac544409fdb9afc3b44c076ee2dc6ba19cdd9ffcb98a",
+        "source": "NeqSim process/safety/overpressure/OverpressureProtectionStudy.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "X-301",
+      "case": "dense-phase leak on the API 520 liquid branch (840.3 kg/m3)",
+      "calc_id": "process.overpressure_protection_study",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "mawp": {
+          "value": 12210000.0,
+          "unit": "Pa"
+        },
+        "relief_set_pressure": {
+          "value": 12210000.0,
+          "unit": "Pa"
+        },
+        "back_pressure": {
+          "value": 170000.0,
+          "unit": "Pa"
+        }
+      },
+      "outputs": {
+        "governing_name": "X-301 dense phase, API 520 liquid branch at 840.3 kg/m3",
+        "governing_cause": "check_valve_leakage",
+        "governing_phase": "liquid",
+        "governing_relief_rate": {
+          "magnitude": 0.104869,
+          "unit": "kg/s"
+        },
+        "required_area": {
+          "magnitude": 1.0809130981179328e-06,
+          "unit": "m**2"
+        },
+        "required_area_in2": 0.0016754186529201018,
+        "recommended_orifice": "D",
+        "selected_area_in2": 0.11,
+        "selected_orifice_capacity": {
+          "magnitude": 6.885198502412827,
+          "unit": "kg/s"
+        },
+        "capacity_adequate": true,
+        "acceptance_peak_pressure": {
+          "magnitude": 13420867.5,
+          "unit": "Pa"
+        },
+        "acceptance_allowable_pressure": {
+          "magnitude": 13420867.5,
+          "unit": "Pa"
+        },
+        "acceptance_accumulation_factor": 1.1,
+        "acceptance_margin": {
+          "magnitude": 0.0,
+          "unit": "Pa"
+        },
+        "accepted": true,
+        "messages": []
+      },
+      "note": "0.001675 in2 -> D, capacity 6.89 kg/s. A liquid screen cannot see flashing or dry ice either.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.overpressure_protection_study",
+        "name": "Overpressure protection study",
+        "spec_path": "specs/models/process/overpressure_protection_study.toml",
+        "spec_sha256": "0d662c61d1165264c31fb90faacbc5fff9f226a8afcee624c66b57260de3f2be",
+        "python_path": "python/src/azoth/process/reference/overpressure_protection_study.py",
+        "python_sha256": "9eefbd7ddcfd194cfa5b9faa569733147da4ecbf8f74ff30fe541ab7694fc1ed",
+        "rust_path": "crates/azoth-process/src/models/overpressure_protection_study.rs",
+        "rust_sha256": "099ce1e1440b20fb5eb1ac544409fdb9afc3b44c076ee2dc6ba19cdd9ffcb98a",
+        "source": "NeqSim process/safety/overpressure/OverpressureProtectionStudy.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 8,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "V-305 / V-201",
+      "case": "tag register correction (no new calculation)",
+      "calc_id": "none (basis pressures)",
+      "verification": "n/a -- register correction",
+      "warnings": [],
+      "inputs": {},
+      "outputs": {
+        "v305_service": {
+          "value": "CO2 compressor suction drum, 1.7-1.9 bara",
+          "unit": null
+        },
+        "v305_device": {
+          "value": "PSV set 2.5 bara, K orifice (1.838 in2), vents locally to atmosphere",
+          "unit": null
+        },
+        "v201_service": {
+          "value": "CO2 mol-sieve dehydration, 50 barg design (51.01 bara)",
+          "unit": null
+        },
+        "v201_upstream_pressure": {
+          "value": 4010000.0,
+          "unit": "Pa"
+        },
+        "v201_device": {
+          "value": "thermal relief, set 50 barg; new relief tag V-307",
+          "unit": null
+        }
+      },
+      "note": "One tag cannot be both a 1.7 bara drum and a 50 barg sieve. V-305 is the drum; the sieve is re-tagged V-307. K-203's 40.1 bara is below the sieve's 51.01 bara set, so the sieve has no blocked-outlet demand -- its device is a thermal relief for a blocked-in regeneration, not a process PSV.",
+      "script": "model/safety_relief.py"
+    },
+    {
+      "tag": "header",
+      "case": "revised disposal network (simultaneous summation)",
+      "calc_id": "process.relief_disposal_network",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "contributions": [
+          {
+            "item_name": "V-302 drum vapour",
+            "cause": "blocked_outlet",
+            "phase": "vapour",
+            "mass_flow": {
+              "value": 4.256,
+              "unit": "kg/s"
+            },
+            "simultaneous": true
+          },
+          {
+            "item_name": "V-304 H2 product buffer",
+            "cause": "blocked_outlet",
+            "phase": "vapour",
+            "mass_flow": {
+              "value": 0.5555555555555556,
+              "unit": "kg/s"
+            },
+            "simultaneous": true
+          },
+          {
+            "item_name": "V-305 CO2 suction drum",
+            "cause": "fire",
+            "phase": "vapour",
+            "mass_flow": {
+              "value": 0.7763562564078993,
+              "unit": "kg/s"
+            },
+            "simultaneous": false
+          },
+          {
+            "item_name": "V-301 LTS separator",
+            "cause": "blocked_outlet",
+            "phase": "vapour",
+            "mass_flow": {
+              "value": 6.68108,
+              "unit": "kg/s"
+            },
+            "simultaneous": false
+          }
+        ]
+      },
+      "outputs": {
+        "total_simultaneous": {
+          "magnitude": 4.811555555555556,
+          "unit": "kg/s"
+        },
+        "total_simultaneous_kg_hr": {
+          "magnitude": 17321.6,
+          "unit": "kg/h"
+        },
+        "peak_single": {
+          "magnitude": 6.68108,
+          "unit": "kg/s"
+        },
+        "governing_contributor": "V-301 LTS separator",
+        "contributions": [
+          {
+            "item_name": "V-302 drum vapour",
+            "cause": "blocked_outlet",
+            "phase": "vapour",
+            "mass_flow": {
+              "magnitude": 4.256,
+              "unit": "kg/s"
+            },
+            "mass_flow_kg_hr": {
+              "magnitude": 15321.6,
+              "unit": "kg/h"
+            },
+            "simultaneous": true
+          },
+          {
+            "item_name": "V-304 H2 product buffer",
+            "cause": "blocked_outlet",
+            "phase": "vapour",
+            "mass_flow": {
+              "magnitude": 0.5555555555555556,
+              "unit": "kg/s"
+            },
+            "mass_flow_kg_hr": {
+              "magnitude": 2000.0,
+              "unit": "kg/h"
+            },
+            "simultaneous": true
+          },
+          {
+            "item_name": "V-305 CO2 suction drum",
+            "cause": "fire",
+            "phase": "vapour",
+            "mass_flow": {
+              "magnitude": 0.7763562564078993,
+              "unit": "kg/s"
+            },
+            "mass_flow_kg_hr": {
+              "magnitude": 2794.8825230684374,
+              "unit": "kg/h"
+            },
+            "simultaneous": false
+          },
+          {
+            "item_name": "V-301 LTS separator",
+            "cause": "blocked_outlet",
+            "phase": "vapour",
+            "mass_flow": {
+              "magnitude": 6.68108,
+              "unit": "kg/s"
+            },
+            "mass_flow_kg_hr": {
+              "magnitude": 24051.888,
+              "unit": "kg/h"
+            },
+            "simultaneous": false
+          }
+        ]
+      },
+      "note": "4.812 kg/s (17 323 kg/h) simultaneous: V-302's drum vapour plus V-304. The fire cases are single worst cases, and V-301 is not simultaneous with V-302.",
+      "script": "model/safety_relief.py",
+      "provenance": {
+        "calc_id": "process.relief_disposal_network",
+        "name": "Relief disposal network",
+        "spec_path": "specs/models/process/relief_disposal_network.toml",
+        "spec_sha256": "e2fbb79e9596e8cba7ab7ee28ea02cd3dc84d185ab1949928ef0c5bd95e177be",
+        "python_path": "python/src/azoth/process/reference/relief_disposal_network.py",
+        "python_sha256": "54d4c718af23ebd5bd1a94cfd3dc63178c5f146799df75d3be4e8c4cc96ca50f",
+        "rust_path": "crates/azoth-process/src/models/relief_disposal_network.rs",
+        "rust_sha256": "558962fca145766280ccfe3d4ef18712dfb807e79648e3535705daeb595238ab",
+        "source": "NeqSim process/safety/overpressure/ReliefDisposalNetwork.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    }
+  ],
+  "open_items": [
+    "V-304's 33.3 m2 exposed shell is an ASSUMPTION; at 16.7 m2 the F orifice would hold and G would be unnecessary. Freeze the buffer geometry.",
+    "V-306's wall thickness, weights and nozzle loads need the mechanical design (auto_size does not run it).",
+    "The header Mach number is arithmetic on eos.sound_speed and an ideal-gas density at 2 bara; process.real_gas_fanno_release refused its upstream_z input three times and could not be used.",
+    "process.flare has no ISO 6976 row for CO, so a syngas flare duty cannot be priced with CO in the stream.",
+    "X-301 needs vendor-qualified dense-phase hardware plus a dry-ice and cold-temperature assessment; this package specifies, it does not size."
+  ]
+}

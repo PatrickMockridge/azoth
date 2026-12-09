@@ -51,6 +51,16 @@ brief's scope and signs. The HAZOP and intake modes are four-role studies. The c
 after the first turn, and [the agentic layer](../agentic/index.md) describes each
 composition.
 
+## Scope risk and the planner assistant
+
+Before a Planner session delegates, it scores the scope on five factors, each 1-5: closed
+balances, cross-domain coupling, unverified models, number traceability and basis
+feasibility. The band is the highest factor (low 1-2, medium 3, high 4-5); an unscored plan
+is treated as high. An `azoth-planner-assistant` reviews the plan before delegation and, for
+medium and high risk, the draft before the report; at high risk a closure calculation must
+pass before the first sign-off. The score and sign-offs are in `azoth_plan status` and the
+report's Risk and assurance table.
+
 ## Ask a question
 
 Ask in plant terms — a pump, a pipe, a separator, a relief case, a fire case. The
@@ -112,6 +122,7 @@ states the caps, the trust boundaries and the telemetry position.
 | The composer is frozen and no model is listed | Connect a provider and save its key in Settings → Models. A route with no key advertises no models. |
 | `--check` fails | Read the failing probe: it names the path, plugin, pin or contract clause. `--check` sends nothing and is safe to repeat. |
 | A spawn is refused with `ACTIVATION_LIMIT_REACHED` | The live pool is at its cap. Lower `--max-agents` or let the planner work in waves. |
+| A spawn or close is refused with `AZOTH_RISK_*` | The scope-risk gate is holding delegation or the report: score the plan, spawn the planner assistant, apply its blocking findings and record `azoth_plan signoff`. |
 | A headless hierarchy session cannot be resumed | That is the headless profile's rule; start a new session. |
 | The manual link is missing in the app | The launcher had no `[manual].url` to inject. Check `harness.toml` and `--print-config`. |
 | A HAZOP or intake study was refused | Both are web-profile experiences; HAZOP also needs a flowsheet. |

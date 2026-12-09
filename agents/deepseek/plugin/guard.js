@@ -125,6 +125,20 @@ const REQUIRED_BASIS = {
   solver: ['flow', 'diameter', 'pressure_drop', 'composition', 'consistency'],
   olga: ['flow', 'diameter', 'pressure_drop', 'composition', 'consistency'],
 }
+const RISK_FACTORS = [
+  'closed_balances',
+  'cross_domain_coupling',
+  'unverified_models',
+  'contractual_traceability',
+  'basis_feasibility',
+]
+const RISK_BANDS = ['low', 'medium', 'high']
+const SIGNOFF_STAGES = ['pre-delegation', 'pre-report']
+const SIGNOFF_VERDICTS = ['pass', 'hold']
+const FINDING_SEVERITIES = ['blocking', 'advisory']
+const MAX_SIGNOFFS = 20
+const MAX_FINDINGS = 50
+const REPORT_WRITE_PREFIX = 'report/'
 
 const OUTPUT_SCHEMA = { type: 'object', additionalProperties: true }
 
@@ -180,6 +194,48 @@ function normalizeConfig(config = {}) {
       categories[code] = category
     }
   }
+  const riskRaw = config.risk && typeof config.risk === 'object' ? config.risk : null
+  let risk = {
+    enabled: false,
+    factors: RISK_FACTORS,
+    assistant: 'azoth-planner-assistant',
+    lowMax: 2,
+    mediumMax: 3,
+    omittedBand: 'high',
+    preDelegationBands: RISK_BANDS,
+    coValidationBands: ['high'],
+    preReportBands: ['medium', 'high'],
+    closureBands: ['high'],
+    plannerLeads: [],
+  }
+  if (riskRaw && riskRaw.enabled !== false) {
+    const factors =
+      Array.isArray(riskRaw.factors) && riskRaw.factors.length
+        ? riskRaw.factors.map(String)
+        : RISK_FACTORS
+    const lowMax = integer(riskRaw.lowMax, 2, 1, 4)
+    const mediumMax = integer(riskRaw.mediumMax, Math.max(lowMax + 1, 3), lowMax + 1, 5)
+    const bands = (value, fallback) =>
+      Array.isArray(value) ? value.filter((band) => RISK_BANDS.includes(band)) : fallback
+    risk = {
+      enabled: true,
+      factors,
+      assistant:
+        typeof riskRaw.assistant === 'string' && riskRaw.assistant
+          ? riskRaw.assistant
+          : 'azoth-planner-assistant',
+      lowMax,
+      mediumMax,
+      omittedBand: RISK_BANDS.includes(riskRaw.omittedBand) ? riskRaw.omittedBand : 'high',
+      preDelegationBands: bands(riskRaw.preDelegationBands, RISK_BANDS),
+      coValidationBands: bands(riskRaw.coValidationBands, ['high']),
+      preReportBands: bands(riskRaw.preReportBands, ['medium', 'high']),
+      closureBands: bands(riskRaw.closureBands, ['high']),
+      plannerLeads: Array.isArray(riskRaw.plannerLeads)
+        ? riskRaw.plannerLeads.map(String)
+        : [],
+    }
+  }
   return {
     policy: typeof config.policy === 'string' && config.policy.trim() ? config.policy : DEFAULT_POLICY,
     requirePlanAfter: integer(config.requirePlanAfter, 1, 0, 1000),
@@ -197,6 +253,7 @@ function normalizeConfig(config = {}) {
     gateSanctionedBridge: config.gateSanctionedBridge !== false,
     reviewAfterMinutes: integer(config.reviewAfterMinutes, 30, 0, 10_080),
     failureTripAfter: integer(config.failureTripAfter, 3, 0, 100),
+    risk,
   }
 }
 
@@ -351,6 +408,12 @@ function createState() {
     comparisons: [],
     jobs: [],
     dispensations: [],
+    risk: null,
+    signoffs: [],
+    riskRevisions: [],
+    leadDelegations: 0,
+    assistantSpawns: [],
+    reportSignoffBypassed: false,
     activeStepId: null,
     ceremony: 'simple',
     reviewWindowStartedAt: Date.now(),
@@ -728,6 +791,7 @@ function validateCandidates(
   cfg,
   existingAssumptions,
   seedCandidates = candidateIds(state),
+  band = null,
 ) {
   if (!Array.isArray(raw)) throw new Error('azoth_plan: `candidates` must be an array')
   if (raw.length < cfg.minimumCandidates || raw.length > MAX_CANDIDATES) {
@@ -801,6 +865,13 @@ function validateCandidates(
           `azoth_plan: assumption "${assumptionId}" needs falsifier (${FALSIFIERS.join(', ')})`,
         )
       }
+      const headline = entry.headline === true
+      if (band === 'high' && headline && falsifier === 'manual') {
+        throw new Error(
+          `azoth_plan: at band high a headline assumption cannot use a manual falsifier; ` +
+            'bind an automatic falsifier to a calc id or intake',
+        )
+      }
       let calc = null
       if (falsifier !== 'manual') {
         calc = text(entry.calc, `assumption ${assumptionId}.calc`, 120)
@@ -827,6 +898,7 @@ function validateCandidates(
         falsifier,
         ...(calc ? { calc } : {}),
         ...(dispensation ? { dispensation } : {}),
+        ...(headline ? { headline: true } : {}),
       })
     }
     candidates.push({
@@ -846,6 +918,216 @@ function validateCandidates(
     )
   }
   return candidates
+}
+
+// ---------------------------------------------------------------------------------------
+// scope risk and the planner assistant
+
+function parseRisk(raw, cfg) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('azoth_plan: `risk` must be an object with the five scope factors')
+  }
+  const factors = {}
+  for (const name of cfg.risk.factors) {
+    const value = raw[name]
+    if (!Number.isInteger(value) || value < 1 || value > 5) {
+      throw new Error(`azoth_plan: risk factor \`${name}\` must be an integer 1-5`)
+    }
+    factors[name] = value
+  }
+  const unknown = Object.keys(raw).filter(
+    (key) => key !== 'rationale' && !cfg.risk.factors.includes(key),
+  )
+  if (unknown.length) throw new Error(`azoth_plan: unknown risk factor \`${unknown[0]}\``)
+  const highest = Math.max(...cfg.risk.factors.map((name) => factors[name]))
+  const band =
+    highest <= cfg.risk.lowMax ? 'low' : highest <= cfg.risk.mediumMax ? 'medium' : 'high'
+  return {
+    scored: true,
+    band,
+    factors,
+    rationale:
+      raw.rationale === undefined ? null : text(raw.rationale, 'risk.rationale', 1000),
+    at: now(),
+  }
+}
+
+function riskSummary(risk) {
+  if (!risk?.scored) return 'risk unscored (fail-safe high)'
+  const highest = Math.max(...Object.values(risk.factors))
+  return `risk ${risk.band} (max ${highest}: ${Object.entries(risk.factors)
+    .map(([name, value]) => `${name} ${value}`)
+    .join(', ')})`
+}
+
+function recordRisk(state, args, context, cfg) {
+  if (!state.decisions.length || state.closedAt) {
+    throw new Error('azoth_plan: open a plan before scoring its risk')
+  }
+  const risk = parseRisk(args.risk, cfg)
+  state.risk = risk
+  state.riskRevisions = [
+    ...(state.riskRevisions ?? []),
+    { band: risk.band, factors: risk.factors, at: risk.at },
+  ].slice(-20)
+  for (const signoff of state.signoffs ?? []) signoff.stale = true
+  state.updatedAt = now()
+  return { message: `${riskSummary(risk)}; earlier sign-offs are stale` }
+}
+
+function parseSignoff(raw, state, cfg) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('azoth_plan: `signoff` must be an object')
+  }
+  const stage = String(raw.stage ?? '')
+  if (!SIGNOFF_STAGES.includes(stage)) {
+    throw new Error(`azoth_plan: signoff.stage must be ${SIGNOFF_STAGES.join(' or ')}`)
+  }
+  const verdict = String(raw.verdict ?? '')
+  if (!SIGNOFF_VERDICTS.includes(verdict)) {
+    throw new Error(`azoth_plan: signoff.verdict must be ${SIGNOFF_VERDICTS.join(' or ')}`)
+  }
+  const by = text(raw.by, 'signoff.by', 120)
+  if (by !== cfg.risk.assistant) {
+    throw new Error(`azoth_plan: signoff.by must be ${cfg.risk.assistant}`)
+  }
+  const spawn = text(raw.spawn, 'signoff.spawn', 120)
+  const recorded = (state.assistantSpawns ?? []).find((item) => item.name === spawn)
+  if (!recorded) {
+    throw new Error(`azoth_plan: signoff.spawn ${spawn} is not a recorded assistant spawn`)
+  }
+  const rawFindings = Array.isArray(raw.findings) ? raw.findings : []
+  if (rawFindings.length > MAX_FINDINGS) {
+    throw new Error(`azoth_plan: a sign-off carries at most ${MAX_FINDINGS} findings`)
+  }
+  const findings = rawFindings.map((finding, index) => {
+    if (!finding || typeof finding !== 'object') {
+      throw new Error(`azoth_plan: finding ${index + 1} must be an object`)
+    }
+    const severity = String(finding.severity ?? '')
+    if (!FINDING_SEVERITIES.includes(severity)) {
+      throw new Error(`azoth_plan: finding ${index + 1} severity must be blocking or advisory`)
+    }
+    return {
+      id: text(finding.id, `findings[${index}].id`, 20),
+      location: text(finding.location, `findings[${index}].location`, 300),
+      problem: text(finding.problem, `findings[${index}].problem`, 600),
+      correction: text(finding.correction, `findings[${index}].correction`, 600),
+      severity,
+    }
+  })
+  const blocking = findings.filter((finding) => finding.severity === 'blocking')
+  if (verdict === 'pass' && blocking.length) {
+    throw new Error('azoth_plan: a pass cannot carry a blocking finding')
+  }
+  if (verdict === 'hold' && !blocking.length) {
+    throw new Error('azoth_plan: a hold needs at least one blocking finding')
+  }
+  return { stage, verdict, by, spawn, findings, at: now(), stale: false }
+}
+
+function recordSignoff(state, args, context, cfg) {
+  if (!state.decisions.length || state.closedAt) {
+    throw new Error('azoth_plan: open a plan before recording a sign-off')
+  }
+  const signoff = parseSignoff(args.signoff, state, cfg)
+  if (signoff.verdict === 'hold') {
+    for (const item of state.signoffs ?? []) {
+      if (item.stage === signoff.stage) item.stale = true
+    }
+  }
+  state.signoffs = [...(state.signoffs ?? []), signoff].slice(-MAX_SIGNOFFS)
+  state.updatedAt = now()
+  return { message: `sign-off recorded: ${signoff.stage} ${signoff.verdict}` }
+}
+
+function signoffHold(state, cfg, stage) {
+  if (!cfg.risk?.enabled || !state) return null
+  const band = state.risk?.scored ? state.risk.band : cfg.risk.omittedBand
+  const required =
+    stage === 'pre-delegation'
+      ? cfg.risk.preDelegationBands.includes(band)
+      : cfg.risk.preReportBands.includes(band)
+  if (!required) return null
+  if (stage === 'pre-delegation' && state.risk?.scored !== true) {
+    return {
+      reason:
+        'azoth_plan: this session is delegating to a lead with no risk record. Call ' +
+        'azoth_plan open with the five-factor risk object (or azoth_plan risk if the plan is ' +
+        `already open), then spawn ${cfg.risk.assistant} for the pre-delegation stage.`,
+      info: { name: 'AzothRiskRequired', code: 'AZOTH_RISK_REQUIRED' },
+    }
+  }
+  if (stage === 'pre-delegation' && cfg.risk.closureBands.includes(band)) {
+    const closure = (state.basis ?? []).some(
+      (item) => item.check === 'consistency' && item.verdict === 'pass',
+    )
+    if (!closure) {
+      return {
+        reason:
+          `azoth_plan: band ${band} needs a consistency basis pass before delegation. Run the ` +
+          'closure-feasibility calculation, record azoth_plan basis {check:"consistency", ' +
+          'verdict:"pass", evidence:"<calc ids and residual>"}, then obtain the pre-delegation ' +
+          'sign-off.',
+        info: { name: 'AzothRiskClosure', code: 'AZOTH_RISK_CLOSURE_REQUIRED' },
+      }
+    }
+  }
+  if (stage === 'pre-report' && cfg.risk.preDelegationBands.includes(band)) {
+    const pre = (state.signoffs ?? []).some(
+      (item) => item.stage === 'pre-delegation' && item.verdict === 'pass' && !item.stale,
+    )
+    if (!pre) {
+      return {
+        reason:
+          `azoth_plan: band ${band} report is held: the pre-delegation sign-off is missing or ` +
+          `stale. Spawn ${cfg.risk.assistant} at pre-delegation and record azoth_plan signoff first.`,
+        info: { name: 'AzothRiskReportSignoff', code: 'AZOTH_RISK_REPORT_SIGNOFF' },
+      }
+    }
+  }
+  const pass = (state.signoffs ?? []).some(
+    (item) => item.stage === stage && item.verdict === 'pass' && !item.stale,
+  )
+  if (!pass) {
+    return {
+      reason:
+        `azoth_plan: band ${band} ${stage === 'pre-delegation' ? 'delegation' : 'report'} is ` +
+        `held: no passing ${stage} sign-off from ${cfg.risk.assistant}. Spawn it with the plan ` +
+        'snapshot and the basis artefacts, apply every blocking finding, then record azoth_plan ' +
+        `signoff {stage:"${stage}", verdict:"pass", ...}.`,
+      info: {
+        name: 'AzothRiskSignoff',
+        code:
+          stage === 'pre-delegation'
+            ? 'AZOTH_RISK_DELEGATION_SIGNOFF'
+            : 'AZOTH_RISK_REPORT_SIGNOFF',
+      },
+    }
+  }
+  return null
+}
+
+function delegationGate(exec, state, cfg) {
+  if (!cfg.risk?.enabled || !state) return null
+  const target =
+    exec.name === 'subagent'
+      ? String(exec.arguments?.agent_preset ?? exec.arguments?.agentPreset ?? '')
+      : ''
+  if (exec.name === 'subagent' && target === cfg.risk.assistant) return null
+  const isLead = exec.name === 'subagent' && cfg.risk.plannerLeads.includes(target)
+  const taskGate =
+    exec.name === 'team_task_create' &&
+    (state.risk?.scored === true || (state.leadDelegations ?? 0) > 0)
+  if (!isLead && !taskGate) return null
+  return signoffHold(state, cfg, 'pre-delegation')
+}
+
+function reportGate(state, cfg) {
+  if (!cfg.risk?.enabled || !state) return null
+  const engaged = state.risk?.scored === true || (state.leadDelegations ?? 0) > 0
+  if (!engaged) return null
+  return signoffHold(state, cfg, 'pre-report')
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1471,6 +1753,10 @@ function reduce(state, args, context) {
   switch (action) {
     case 'open':
       return openPlan(state, args, context, cfg)
+    case 'risk':
+      return recordRisk(state, args, context, cfg)
+    case 'signoff':
+      return recordSignoff(state, args, context, cfg)
     case 'add':
       return addDecision(state, args, context, cfg)
     case 'choose':
@@ -1502,13 +1788,14 @@ function reduce(state, args, context) {
     case 'dispense':
       return dispense(state, args, context, cfg)
     case 'close':
-      return closePlan(state, args, context)
+      return closePlan(state, args, context, cfg)
     case 'status':
       return { message: renderState(state) }
     default:
       throw new Error(
-        'azoth_plan: `action` must be open, add, choose, step, basis, feasibility, fail, ' +
-          'target, compare, job, trip, reopen, resolve, review, permit, dispense, close or status',
+        'azoth_plan: `action` must be open, risk, signoff, add, choose, step, basis, ' +
+          'feasibility, fail, target, compare, job, trip, reopen, resolve, review, permit, ' +
+          'dispense, close or status',
       )
   }
 }
@@ -1520,7 +1807,9 @@ function openPlan(state, args, context, cfg) {
   const problem = text(args.problem, 'problem', 2000)
   const criteria = stringList(args.criteria, 'criteria', 1, 10, 500)
   state.questions = []
-  const candidates = validateCandidates(state, args.candidates, cfg, new Set(), new Set())
+  const risk = cfg.risk.enabled && args.risk !== undefined ? parseRisk(args.risk, cfg) : null
+  const band = cfg.risk.enabled ? (risk ? risk.band : cfg.risk.omittedBand) : null
+  const candidates = validateCandidates(state, args.candidates, cfg, new Set(), new Set(), band)
   const questions = parseQuestions(state, args.questions, 'D1', candidates)
   attachQuestionAnswers(candidates, questions)
   requireStudyFields(state, candidates, questions)
@@ -1539,6 +1828,12 @@ function openPlan(state, args, context, cfg) {
   state.comparisons = []
   state.jobs = []
   state.dispensations = []
+  state.risk = risk
+  state.signoffs = []
+  state.riskRevisions = risk ? [{ band: risk.band, factors: risk.factors, at: risk.at }] : []
+  state.leadDelegations = 0
+  state.assistantSpawns = []
+  state.reportSignoffBypassed = false
   state.activeStepId = null
   state.ceremony = questions.length ? 'study' : 'simple'
   state.reviewWindowStartedAt = Date.now()
@@ -1569,7 +1864,14 @@ function addDecision(state, args, context, cfg) {
   }
   const question = text(args.question, 'question', 2000)
   const decisionId = nextId(state.decisions, 'D')
-  const candidates = validateCandidates(state, args.candidates, cfg, assumptionIds(state))
+  const candidates = validateCandidates(
+    state,
+    args.candidates,
+    cfg,
+    assumptionIds(state),
+    candidateIds(state),
+    cfg.risk.enabled ? (state.risk?.band ?? cfg.risk.omittedBand) : null,
+  )
   const questions = parseQuestions(state, args.questions, decisionId, candidates)
   attachQuestionAnswers(candidates, questions)
   requireStudyFields(state, candidates, questions)
@@ -3070,10 +3372,20 @@ function pathOf(exec) {
   return typeof value === 'string' && value.trim() ? value.trim() : null
 }
 
-function fileWriteGate(exec, state) {
+function fileWriteGate(exec, state, cfg) {
   if (!state || state.closedAt) return null
-  if (!state.dispensations.some((item) => item.status === 'granted')) return null
   const raw = pathOf(exec)
+  if (raw) {
+    const path = raw.replace(/^\.\//, '').replaceAll('\\', '/')
+    const finalReport =
+      (path.startsWith(REPORT_WRITE_PREFIX) || path.includes(`/${REPORT_WRITE_PREFIX}`)) &&
+      !path.includes('.draft.')
+    if (finalReport) {
+      const hold = reportGate(state, cfg)
+      if (hold) return { reason: hold.reason, info: hold.info }
+    }
+  }
+  if (!state.dispensations.some((item) => item.status === 'granted')) return null
   if (!raw) {
     const patch = String(exec?.arguments?.patch ?? exec?.arguments?.diff ?? '')
     if (PROTECTED_WRITE_PREFIXES.some((prefix) => patch.includes(prefix))) {
@@ -3157,7 +3469,7 @@ function renderRegister(state) {
   return lines.join('\n') + '\n'
 }
 
-function closePlan(state, args) {
+function closePlan(state, args, context, cfg) {
   const reason = text(args.reason, 'reason', 4000)
   const open = holdingTrips(state)
   if (open.length && args.force !== true) {
@@ -3176,6 +3488,11 @@ function closePlan(state, args) {
         'dispensation(s) need a decision or disposition; close them first, or pass force: true ' +
         'with a reason to abandon the plan',
     )
+  }
+  const reportHold = reportGate(state, cfg)
+  if (reportHold) {
+    if (args.force !== true) throw new Error(`azoth_plan: ${reportHold.reason}`)
+    state.reportSignoffBypassed = true
   }
   if (args.force !== true) {
     for (const decision of state.decisions) {
@@ -3206,6 +3523,7 @@ function closePlan(state, args) {
   return {
     message: [
       'plan closed; a later azoth_plan open starts a new record',
+      renderRiskRecord(state),
       register
         ? `write this register under the study and cite it in the report:\n\n${register}`
         : '',
@@ -3221,6 +3539,11 @@ function closePlan(state, args) {
 function serialize(state) {
   return {
     v: state.v,
+    risk: state.risk,
+    signoffs: (state.signoffs ?? []).slice(-MAX_SIGNOFFS),
+    leadDelegations: state.leadDelegations ?? 0,
+    assistantSpawns: (state.assistantSpawns ?? []).slice(-20),
+    reportSignoffBypassed: state.reportSignoffBypassed === true,
     problem: state.problem,
     criteria: state.criteria,
     decisions: state.decisions.map((decision) => ({
@@ -3301,6 +3624,14 @@ function serialize(state) {
 function compactState(state) {
   return {
     ...state,
+    risk: state.risk
+      ? {
+          ...state.risk,
+          rationale: state.risk.rationale ? state.risk.rationale.slice(0, 400) : null,
+        }
+      : null,
+    signoffs: (state.signoffs ?? []).slice(-MAX_SIGNOFFS),
+    assistantSpawns: (state.assistantSpawns ?? []).slice(-20),
     calcLog: state.calcLog.slice(-10),
     reviews: state.reviews.slice(-5),
     steps: state.steps.slice(-50).map((step) => ({
@@ -3379,10 +3710,26 @@ function snapshotLine(state) {
   return `${SNAPSHOT_MARKER} ${body}`
 }
 
+function renderRiskRecord(state) {
+  if (!state.risk?.scored) return 'Assurance: risk unscored (fail-safe high).'
+  const factors = Object.entries(state.risk.factors)
+    .map(([name, value]) => `${name} ${value}`)
+    .join(', ')
+  const signs = (state.signoffs ?? [])
+    .map((item) => `${item.stage} ${item.verdict}${item.stale ? ' (stale)' : ''}`)
+    .join('; ')
+  return `Assurance: risk ${state.risk.band} (${factors}); sign-offs: ${signs || 'none'}.`
+}
+
 function renderState(state) {
   if (!state.decisions.length) return 'azoth plan: no plan is open'
   const lines = [`azoth plan: ${state.problem || '(no problem stated)'}`]
   if (state.criteria.length) lines.push(`criteria: ${state.criteria.join(', ')}`)
+  if (state.risk?.scored) lines.push(riskSummary(state.risk))
+  const signoffs = (state.signoffs ?? []).filter((item) => !item.stale)
+  if (signoffs.length) {
+    lines.push(`sign-offs: ${signoffs.map((item) => `${item.stage} ${item.verdict}`).join('; ')}`)
+  }
   for (const decision of state.decisions) {
     const depth = ancestorIds(state, decision).length
     const indent = '  '.repeat(depth)
@@ -3563,10 +3910,18 @@ function normalizeState(value) {
     'comparisons',
     'jobs',
     'dispensations',
+    'signoffs',
+    'riskRevisions',
+    'assistantSpawns',
   ]) {
     if (!Array.isArray(state[key])) state[key] = []
   }
   state.criteria = Array.isArray(state.criteria) ? state.criteria : []
+  state.leadDelegations = Number.isInteger(state.leadDelegations) ? state.leadDelegations : 0
+  state.reportSignoffBypassed = state.reportSignoffBypassed === true
+  if (!state.risk || typeof state.risk !== 'object' || !RISK_BANDS.includes(state.risk.band)) {
+    state.risk = null
+  }
   state.activeStepId = typeof state.activeStepId === 'string' ? state.activeStepId : null
   state.ceremony = state.ceremony === 'study' ? 'study' : 'simple'
   state.reviewWindowStartedAt = Number.isFinite(state.reviewWindowStartedAt)
@@ -3731,6 +4086,8 @@ export function apply(ctx, config = {}) {
           type: 'string',
           enum: [
             'open',
+            'risk',
+            'signoff',
             'add',
             'choose',
             'step',
@@ -3791,6 +4148,10 @@ export function apply(ctx, config = {}) {
                     dispensation: {
                       type: 'string',
                       description: 'the id of a granted dispensation this assumption rests on',
+                    },
+                    headline: {
+                      type: 'boolean',
+                      description: 'a report headline depends on this assumption',
                     },
                   },
                   required: ['id', 'text', 'category', 'falsifier'],
@@ -3953,6 +4314,44 @@ export function apply(ctx, config = {}) {
         remaining_minutes: { type: 'number' },
         fallback_started: { type: 'boolean' },
         extend_minutes: { type: 'number' },
+        risk: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            closed_balances: { type: 'integer', minimum: 1, maximum: 5 },
+            cross_domain_coupling: { type: 'integer', minimum: 1, maximum: 5 },
+            unverified_models: { type: 'integer', minimum: 1, maximum: 5 },
+            contractual_traceability: { type: 'integer', minimum: 1, maximum: 5 },
+            basis_feasibility: { type: 'integer', minimum: 1, maximum: 5 },
+            rationale: { type: 'string' },
+          },
+        },
+        signoff: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            stage: { type: 'string', enum: SIGNOFF_STAGES },
+            verdict: { type: 'string', enum: SIGNOFF_VERDICTS },
+            by: { type: 'string' },
+            spawn: { type: 'string' },
+            findings: {
+              type: 'array',
+              items: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  id: { type: 'string' },
+                  location: { type: 'string' },
+                  problem: { type: 'string' },
+                  correction: { type: 'string' },
+                  severity: { type: 'string', enum: FINDING_SEVERITIES },
+                },
+                required: ['id', 'location', 'problem', 'correction', 'severity'],
+              },
+            },
+          },
+          required: ['stage', 'verdict', 'by', 'spawn'],
+        },
       },
       required: ['action'],
     },
@@ -3998,6 +4397,26 @@ export function apply(ctx, config = {}) {
   }
   if (typeof ctx.on === 'function') {
     ctx.on('tools/pre-execute', async (exec, next) => {
+      if (exec.name === 'team_task_create' || exec.name === 'subagent') {
+        const state = planFor(exec.agent?.session)
+        const denial = delegationGate(exec, state, cfg)
+        if (denial) return { kind: 'deny', ...denial }
+        if (state && exec.name === 'subagent') {
+          const target = String(
+            exec.arguments?.agent_preset ?? exec.arguments?.agentPreset ?? '',
+          )
+          if (target === cfg.risk.assistant) {
+            state.assistantSpawns = [
+              ...(state.assistantSpawns ?? []),
+              { name: String(exec.arguments?.name ?? ''), at: now() },
+            ].slice(-20)
+          }
+          if (cfg.risk.plannerLeads.includes(target)) {
+            state.leadDelegations = (state.leadDelegations ?? 0) + 1
+          }
+        }
+        return next()
+      }
       if (exec.name === 'bash') {
         const decision = bashGate(exec, cfg)
         return decision ?? next()
@@ -4007,7 +4426,7 @@ export function apply(ctx, config = {}) {
         return denial ? { kind: 'deny', ...denial } : next()
       }
       if (FILE_WRITE_TOOLS.has(exec.name)) {
-        const denial = fileWriteGate(exec, planFor(exec.agent?.session))
+        const denial = fileWriteGate(exec, planFor(exec.agent?.session), cfg)
         return denial ? { kind: 'deny', ...denial } : next()
       }
       if (exec.name === 'azoth_plan' && cfg.dispensation === 'ask') {
@@ -4224,6 +4643,14 @@ export const internals = {
   dispensedQuestions,
   findUserGrant,
   fileWriteGate,
+  parseRisk,
+  recordRisk,
+  parseSignoff,
+  recordSignoff,
+  signoffHold,
+  delegationGate,
+  reportGate,
+  renderRiskRecord,
   renderRegister,
   normalizeConfig,
   classifyCommand,

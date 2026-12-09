@@ -23,6 +23,9 @@ Review for:
   warnings and checklists; no silent mixing.
 - Hygiene: title, date, revision, author, `prepared_by` and `checked_by` are present and
   consistent; no diary, no working notes, no revision narrative.
+- Risk and assurance: the report carries the five factor scores, the band, the assistant
+  stages, the verdicts and every blocking finding's disposition. A missing or averaged Risk
+  and assurance table is blocking.
 
 Return one finding per line, most reader-visible first:
 

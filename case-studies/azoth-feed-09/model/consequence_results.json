@@ -1,0 +1,903 @@
+{
+  "schema": "azoth-feed09/consequence-results/2",
+  "case": "AZ-FEED-09",
+  "module": "model/safety_consequence.py",
+  "basis": "model/feed09_basis.json (frozen) + hazop/worksheet.json HAZ-55/HAZ-58",
+  "screening_statement": "process.gas_dispersion and process.api537_flare_flame_model are SCREENING. The Gaussian plume has no buoyant-rise term and cannot represent a detonable H2 cloud; the API 537 point source with a 30 m stack returns zero sterile radii at 163.9 MW, which is a model property, not a plot-boundary result. Layout and detector placement need CFD with a buoyancy-aware model plus UV/IR detection and must not be read off these distances.",
+  "headline": "flare: 163.9 MW, 51.6 m/s tip velocity, 198.8 W/m2 at 100 m, sterile radii 0 m at 1.58-9.46 kW/m2; H2: 0.117 kg/s -> 31.9 m to LFL, 1.811 kg/s -> 139.0 m to LFL (both SCREENING).",
+  "rows": [
+    {
+      "tag": "flare",
+      "case": "API 537 point-source radiation at 100 m ground distance",
+      "calc_id": "process.api537_flare_flame_model",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `transmissivity` (must satisfy transmissivity >= 0 and transmissivity <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'transmissivity'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `acoustic_efficiency` (must satisfy acoustic_efficiency >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'acoustic_efficiency'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "mass_flow": {
+          "value": 4.7745,
+          "unit": "kg/s"
+        },
+        "heat_of_combustion": {
+          "value": 34329000.0,
+          "unit": "J/kg"
+        },
+        "radiative_fraction": 0.18,
+        "exit_velocity": {
+          "value": 51.585,
+          "unit": "m/s"
+        },
+        "ground_distance": {
+          "value": 100.0,
+          "unit": "m"
+        },
+        "sound_distance": {
+          "value": 100.0,
+          "unit": "m"
+        },
+        "stack_height": {
+          "value": 30.0,
+          "unit": "m"
+        },
+        "wind_speed": {
+          "value": 2.0,
+          "unit": "m/s"
+        }
+      },
+      "outputs": {
+        "heat_release": {
+          "magnitude": 163903810.5,
+          "unit": "W"
+        },
+        "radiative_power": {
+          "magnitude": 29502685.89,
+          "unit": "W"
+        },
+        "flame_length": {
+          "magnitude": 27.52904629466721,
+          "unit": "m"
+        },
+        "flame_tilt": 0.03875155138001877,
+        "flame_center_horizontal": {
+          "magnitude": 0.5332631372380063,
+          "unit": "m"
+        },
+        "flame_center_height": {
+          "magnitude": 43.754189467211276,
+          "unit": "m"
+        },
+        "flame_tip_horizontal": {
+          "magnitude": 1.0665262744760127,
+          "unit": "m"
+        },
+        "flame_tip_height": {
+          "magnitude": 57.50837893442256,
+          "unit": "m"
+        },
+        "heat_flux_at_ground_distance": {
+          "magnitude": 198.82596974547056,
+          "unit": "W/m**2"
+        },
+        "sterile_radii": [
+          {
+            "flux": {
+              "magnitude": 1580.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          },
+          {
+            "flux": {
+              "magnitude": 4730.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          },
+          {
+            "flux": {
+              "magnitude": 6300.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          },
+          {
+            "flux": {
+              "magnitude": 9460.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          }
+        ],
+        "sound_power_level": 146.9171030505579,
+        "sound_pressure_level": 95.9171030505579,
+        "equivalent_flame_temperature": {
+          "magnitude": 1161.6735256084128,
+          "unit": "K"
+        }
+      },
+      "note": "163.9 MW heat release, 29.5 MW radiated, flame 27.5 m long, centre 43.8 m and tip 57.5 m above grade. Sterile radii are all zero: with the source that high the ground flux never reaches 1.58 kW/m2. SCREENING point source at this duty -- not a plot-boundary design.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "process.api537_flare_flame_model",
+        "name": "API 537 flare flame model",
+        "spec_path": "specs/models/process/api537_flare_flame_model.toml",
+        "spec_sha256": "9261804c3ef2d390648d270042d749eb65aeba5c163994177dc1ba6da9ad9b55",
+        "python_path": "python/src/azoth/process/reference/api537_flare_flame_model.py",
+        "python_sha256": "d1b84527fe7cfeaecc7d13c1cf87254f685bc4bfb162835ff139a84233498358",
+        "rust_path": "crates/azoth-process/src/models/api537_flare_flame_model.rs",
+        "rust_sha256": "b696d713928de7beaf8edd3bc6bbfc90ebacaa3ecfa0b2e8685a49304eefc6a2",
+        "source": "NeqSim process/safety/fire/Api537FlareFlameModel.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "acoustic_efficiency",
+          "transmissivity"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "flare",
+      "case": "API 537 point-source radiation at 30 m ground distance",
+      "calc_id": "process.api537_flare_flame_model",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `transmissivity` (must satisfy transmissivity >= 0 and transmissivity <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'transmissivity'}",
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `acoustic_efficiency` (must satisfy acoustic_efficiency >= 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'acoustic_efficiency'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "mass_flow": {
+          "value": 4.7745,
+          "unit": "kg/s"
+        },
+        "heat_of_combustion": {
+          "value": 34329000.0,
+          "unit": "J/kg"
+        },
+        "radiative_fraction": 0.18,
+        "exit_velocity": {
+          "value": 51.585,
+          "unit": "m/s"
+        },
+        "ground_distance": {
+          "value": 30.0,
+          "unit": "m"
+        },
+        "sound_distance": {
+          "value": 30.0,
+          "unit": "m"
+        },
+        "stack_height": {
+          "value": 30.0,
+          "unit": "m"
+        },
+        "wind_speed": {
+          "value": 2.0,
+          "unit": "m/s"
+        }
+      },
+      "outputs": {
+        "heat_release": {
+          "magnitude": 163903810.5,
+          "unit": "W"
+        },
+        "radiative_power": {
+          "magnitude": 29502685.89,
+          "unit": "W"
+        },
+        "flame_length": {
+          "magnitude": 27.52904629466721,
+          "unit": "m"
+        },
+        "flame_tilt": 0.03875155138001877,
+        "flame_center_horizontal": {
+          "magnitude": 0.5332631372380063,
+          "unit": "m"
+        },
+        "flame_center_height": {
+          "magnitude": 43.754189467211276,
+          "unit": "m"
+        },
+        "flame_tip_horizontal": {
+          "magnitude": 1.0665262744760127,
+          "unit": "m"
+        },
+        "flame_tip_height": {
+          "magnitude": 57.50837893442256,
+          "unit": "m"
+        },
+        "heat_flux_at_ground_distance": {
+          "magnitude": 843.689306362618,
+          "unit": "W/m**2"
+        },
+        "sterile_radii": [
+          {
+            "flux": {
+              "magnitude": 1580.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          },
+          {
+            "flux": {
+              "magnitude": 4730.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          },
+          {
+            "flux": {
+              "magnitude": 6300.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          },
+          {
+            "flux": {
+              "magnitude": 9460.0,
+              "unit": "W/m**2"
+            },
+            "radius": {
+              "magnitude": 0.0,
+              "unit": "m"
+            }
+          }
+        ],
+        "sound_power_level": 146.9171030505579,
+        "sound_pressure_level": 106.37467795616465,
+        "equivalent_flame_temperature": {
+          "magnitude": 1161.6735256084128,
+          "unit": "K"
+        }
+      },
+      "note": "163.9 MW heat release, 29.5 MW radiated, flame 27.5 m long, centre 43.8 m and tip 57.5 m above grade. Sterile radii are all zero: with the source that high the ground flux never reaches 1.58 kW/m2. SCREENING point source at this duty -- not a plot-boundary design.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "process.api537_flare_flame_model",
+        "name": "API 537 flare flame model",
+        "spec_path": "specs/models/process/api537_flare_flame_model.toml",
+        "spec_sha256": "9261804c3ef2d390648d270042d749eb65aeba5c163994177dc1ba6da9ad9b55",
+        "python_path": "python/src/azoth/process/reference/api537_flare_flame_model.py",
+        "python_sha256": "d1b84527fe7cfeaecc7d13c1cf87254f685bc4bfb162835ff139a84233498358",
+        "rust_path": "crates/azoth-process/src/models/api537_flare_flame_model.rs",
+        "rust_sha256": "b696d713928de7beaf8edd3bc6bbfc90ebacaa3ecfa0b2e8685a49304eefc6a2",
+        "source": "NeqSim process/safety/fire/Api537FlareFlameModel.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 6,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "acoustic_efficiency",
+          "transmissivity"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "6.35 mm hole on the 71 bara H2 export line",
+      "calc_id": "process.check_valve_leak_relief",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `discharge_coefficient` (must satisfy discharge_coefficient > 0 and discharge_coefficient <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'discharge_coefficient'}"
+      ],
+      "assumptions": [
+        "Leak area = 1.56% of nominal flow area per TR3001 SR-26466",
+        "Upstream pressure taken at high-pressure source MAAP",
+        "Discharge coefficient Cd = 0.85"
+      ],
+      "inputs": {
+        "components": [
+          "hydrogen"
+        ],
+        "nominal_diameter": {
+          "value": 0.0508,
+          "unit": "m"
+        },
+        "leak_area_fraction": 0.015625,
+        "upstream_pressure": {
+          "value": 7100000.0,
+          "unit": "Pa"
+        },
+        "upstream_temperature": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "downstream_pressure": {
+          "value": 101325.0,
+          "unit": "Pa"
+        }
+      },
+      "outputs": {
+        "name": "Check valve leakage",
+        "relief_rate": {
+          "magnitude": 0.11685469631600523,
+          "unit": "kg/s"
+        },
+        "phase": "vapour",
+        "relief_temperature": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "molar_mass": {
+          "magnitude": 0.002016,
+          "unit": "kg/mol"
+        },
+        "compressibility": 1.0231401657389634,
+        "specific_heat_ratio": 1.4610011214716887
+      },
+      "note": "Orifice flow, not a hydrogen model; the hole size is the ASSUMPTION.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "process.check_valve_leak_relief",
+        "name": "Check valve leak relief",
+        "spec_path": "specs/models/process/check_valve_leak_relief.toml",
+        "spec_sha256": "4f2e74dc556d1fd76963d082145c0cad73384510f83123c8853515928f45d7bc",
+        "python_path": "python/src/azoth/process/reference/check_valve_leak_relief.py",
+        "python_sha256": "919a5edbd8fd25f722fd73859041b3a968653dfed0e7f9865dfd719d21b3efdb",
+        "rust_path": "crates/azoth-process/src/models/check_valve_leak_relief.rs",
+        "rust_sha256": "4c286a9d32a42452ec43c37b995c0fe3d2a84836f61fbded0c61d3b3a7f17ae3",
+        "source": "NeqSim process/safety/overpressure/CheckValveLeakRelief.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "discharge_coefficient"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "25 mm hole on the 71 bara H2 export line",
+      "calc_id": "process.check_valve_leak_relief",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `discharge_coefficient` (must satisfy discharge_coefficient > 0 and discharge_coefficient <= 1) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'discharge_coefficient'}"
+      ],
+      "assumptions": [
+        "Leak area = 24.22% of nominal flow area per TR3001 SR-26466",
+        "Upstream pressure taken at high-pressure source MAAP",
+        "Discharge coefficient Cd = 0.85"
+      ],
+      "inputs": {
+        "components": [
+          "hydrogen"
+        ],
+        "nominal_diameter": {
+          "value": 0.0508,
+          "unit": "m"
+        },
+        "leak_area_fraction": 0.2422,
+        "upstream_pressure": {
+          "value": 7100000.0,
+          "unit": "Pa"
+        },
+        "upstream_temperature": {
+          "value": 313.15,
+          "unit": "K"
+        },
+        "downstream_pressure": {
+          "value": 101325.0,
+          "unit": "Pa"
+        }
+      },
+      "outputs": {
+        "name": "Check valve leakage",
+        "relief_rate": {
+          "magnitude": 1.8113412766551338,
+          "unit": "kg/s"
+        },
+        "phase": "vapour",
+        "relief_temperature": {
+          "magnitude": 313.15,
+          "unit": "K"
+        },
+        "molar_mass": {
+          "magnitude": 0.002016,
+          "unit": "kg/mol"
+        },
+        "compressibility": 1.0231401657389634,
+        "specific_heat_ratio": 1.4610011214716887
+      },
+      "note": "Orifice flow, not a hydrogen model; the hole size is the ASSUMPTION.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "process.check_valve_leak_relief",
+        "name": "Check valve leak relief",
+        "spec_path": "specs/models/process/check_valve_leak_relief.toml",
+        "spec_sha256": "4f2e74dc556d1fd76963d082145c0cad73384510f83123c8853515928f45d7bc",
+        "python_path": "python/src/azoth/process/reference/check_valve_leak_relief.py",
+        "python_sha256": "919a5edbd8fd25f722fd73859041b3a968653dfed0e7f9865dfd719d21b3efdb",
+        "rust_path": "crates/azoth-process/src/models/check_valve_leak_relief.rs",
+        "rust_sha256": "4c286a9d32a42452ec43c37b995c0fe3d2a84836f61fbded0c61d3b3a7f17ae3",
+        "source": "NeqSim process/safety/overpressure/CheckValveLeakRelief.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 4,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "discharge_coefficient"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "H2 plume to LFL, 6.35 mm hole, 2 m/s, Pasquill D",
+      "calc_id": "process.gas_dispersion",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `lower_flammable_limit` (must satisfy lower_flammable_limit > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'lower_flammable_limit'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "components": [
+          "hydrogen"
+        ],
+        "mass_release_rate": {
+          "value": 0.116855,
+          "unit": "kg/s"
+        },
+        "ambient_temperature": {
+          "value": 288.15,
+          "unit": "K"
+        },
+        "atmospheric_pressure": {
+          "value": 101325.0,
+          "unit": "Pa"
+        },
+        "wind_speed": {
+          "value": 2.0,
+          "unit": "m/s"
+        },
+        "pasquill_stability_class": "D",
+        "surface_roughness": {
+          "value": 0.1,
+          "unit": "m"
+        },
+        "release_height": {
+          "value": 1.0,
+          "unit": "m"
+        }
+      },
+      "outputs": {
+        "selected_model": "gaussian_plume",
+        "mass_release_rate": {
+          "magnitude": 0.116855,
+          "unit": "kg/s"
+        },
+        "flammable_mass_release_rate": {
+          "magnitude": 0.116855,
+          "unit": "kg/s"
+        },
+        "source_density": {
+          "magnitude": 0.08521972582259046,
+          "unit": "kg/m**3"
+        },
+        "air_density": {
+          "magnitude": 1.2250122659906946,
+          "unit": "kg/m**3"
+        },
+        "fuel_mole_fraction": 1.0,
+        "fuel_mass_fraction": 1.0,
+        "lower_flammable_limit": 0.04,
+        "flammable_endpoint_fraction": 0.5,
+        "distance_to_flammable_endpoint": {
+          "magnitude": 46.818857143450856,
+          "unit": "m"
+        },
+        "distance_to_half_lfl": {
+          "magnitude": 46.818857143450856,
+          "unit": "m"
+        },
+        "distance_to_lfl": {
+          "magnitude": 31.85699751594616,
+          "unit": "m"
+        },
+        "flammable_cloud_volume": {
+          "magnitude": 68.55090430242399,
+          "unit": "m**3"
+        },
+        "toxic_component": "",
+        "toxic_threshold": null,
+        "toxic_distance": null,
+        "wind_speed": {
+          "magnitude": 2.0,
+          "unit": "m/s"
+        },
+        "stability_class": "D",
+        "screening_basis": "gaussian_plume_briggs",
+        "has_flammable_cloud": true,
+        "has_toxic_endpoint": false
+      },
+      "note": "SCREENING. Source density 0.0852 against air 1.225: the port knows the release is buoyant and still models it as a neutral ground-level point source. The contour is the wrong shape and contains no detonable range.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "process.gas_dispersion",
+        "name": "Gas dispersion screening",
+        "spec_path": "specs/models/process/gas_dispersion.toml",
+        "spec_sha256": "5d9c6f973c27038b231c691515b71e6de59d12007420273da11b27bc58e1c961",
+        "python_path": "python/src/azoth/process/reference/gas_dispersion.py",
+        "python_sha256": "a1f4315d6cf1deadfa1f2e84f0f81d447de42e762e52121275183d159da6e5f2",
+        "rust_path": "crates/azoth-process/src/models/gas_dispersion.rs",
+        "rust_sha256": "a74058afdd2055358b963d5e3fba003f9a4058004fc710c632f55e7025d59674",
+        "source": "NeqSim process/safety/dispersion/GasDispersionAnalyzer.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 13,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "lower_flammable_limit"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "V-304",
+      "case": "H2 plume to LFL, 25 mm hole, 2 m/s, Pasquill D",
+      "calc_id": "process.gas_dispersion",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [
+        "{'code': 'RANGE_CHECK_SKIPPED', 'message': 'could not check `lower_flammable_limit` (must satisfy lower_flammable_limit > 0) because an input it depends on was not supplied; this range is UNVERIFIED for this result', 'field': 'lower_flammable_limit'}"
+      ],
+      "assumptions": [],
+      "inputs": {
+        "components": [
+          "hydrogen"
+        ],
+        "mass_release_rate": {
+          "value": 1.811341,
+          "unit": "kg/s"
+        },
+        "ambient_temperature": {
+          "value": 288.15,
+          "unit": "K"
+        },
+        "atmospheric_pressure": {
+          "value": 101325.0,
+          "unit": "Pa"
+        },
+        "wind_speed": {
+          "value": 2.0,
+          "unit": "m/s"
+        },
+        "pasquill_stability_class": "D",
+        "surface_roughness": {
+          "value": 0.1,
+          "unit": "m"
+        },
+        "release_height": {
+          "value": 1.0,
+          "unit": "m"
+        }
+      },
+      "outputs": {
+        "selected_model": "gaussian_plume",
+        "mass_release_rate": {
+          "magnitude": 1.811341,
+          "unit": "kg/s"
+        },
+        "flammable_mass_release_rate": {
+          "magnitude": 1.811341,
+          "unit": "kg/s"
+        },
+        "source_density": {
+          "magnitude": 0.08521972582259046,
+          "unit": "kg/m**3"
+        },
+        "air_density": {
+          "magnitude": 1.2250122659906946,
+          "unit": "kg/m**3"
+        },
+        "fuel_mole_fraction": 1.0,
+        "fuel_mass_fraction": 1.0,
+        "lower_flammable_limit": 0.04,
+        "flammable_endpoint_fraction": 0.5,
+        "distance_to_flammable_endpoint": {
+          "magnitude": 200.8193363001292,
+          "unit": "m"
+        },
+        "distance_to_half_lfl": {
+          "magnitude": 200.8193363001292,
+          "unit": "m"
+        },
+        "distance_to_lfl": {
+          "magnitude": 139.03142629935394,
+          "unit": "m"
+        },
+        "flammable_cloud_volume": {
+          "magnitude": 7993.134072474632,
+          "unit": "m**3"
+        },
+        "toxic_component": "",
+        "toxic_threshold": null,
+        "toxic_distance": null,
+        "wind_speed": {
+          "magnitude": 2.0,
+          "unit": "m/s"
+        },
+        "stability_class": "D",
+        "screening_basis": "gaussian_plume_briggs",
+        "has_flammable_cloud": true,
+        "has_toxic_endpoint": false
+      },
+      "note": "SCREENING. Source density 0.0852 against air 1.225: the port knows the release is buoyant and still models it as a neutral ground-level point source. The contour is the wrong shape and contains no detonable range.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "process.gas_dispersion",
+        "name": "Gas dispersion screening",
+        "spec_path": "specs/models/process/gas_dispersion.toml",
+        "spec_sha256": "5d9c6f973c27038b231c691515b71e6de59d12007420273da11b27bc58e1c961",
+        "python_path": "python/src/azoth/process/reference/gas_dispersion.py",
+        "python_sha256": "a1f4315d6cf1deadfa1f2e84f0f81d447de42e762e52121275183d159da6e5f2",
+        "rust_path": "crates/azoth-process/src/models/gas_dispersion.rs",
+        "rust_sha256": "a74058afdd2055358b963d5e3fba003f9a4058004fc710c632f55e7025d59674",
+        "source": "NeqSim process/safety/dispersion/GasDispersionAnalyzer.java",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 13,
+        "tests_skipped": 0,
+        "skipped_checks": [
+          "lower_flammable_limit"
+        ],
+        "warning_codes": [
+          "RANGE_CHECK_SKIPPED"
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tag": "X-301",
+      "case": "CO2 export state, 111 bara / 293.15 K",
+      "calc_id": "eos.co2_srk_density",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "P": {
+          "value": 11100000.0,
+          "unit": "Pa"
+        },
+        "T": {
+          "value": 293.15,
+          "unit": "K"
+        }
+      },
+      "outputs": {
+        "density_kg_per_m3": {
+          "magnitude": 806.3644311914485,
+          "unit": "kg/m**3"
+        },
+        "z_factor": 0.26370702104775257,
+        "molar_volume": {
+          "magnitude": 5.457830020475081e-05,
+          "unit": "m**3/mol"
+        }
+      },
+      "note": "dense phase: above the 73.8 bar critical pressure there is no vapour phase to size an ideal-gas PSV with. Z 0.264 at the export state, 0.307 at relieving.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "eos.co2_srk_density",
+        "name": "Pure-CO2 SRK density at a temperature and pressure",
+        "spec_path": "specs/calcs/eos/co2_srk_density.toml",
+        "spec_sha256": "63df4fb58572a2c0fa770d8e33326e6808ffc711d3946f21dc66eb2a72276350",
+        "python_path": "python/src/azoth/eos/reference/co2_srk_density.py",
+        "python_sha256": "1d4ca44de2de4f28fb27766e91e44b7d45bcabb83bc21b710dedb6aeac6b9987",
+        "rust_path": "crates/azoth-eos/src/co2_srk_density.rs",
+        "rust_sha256": "e7183640ec012f57a3cdb74d24043e42ce353b34d16b3a4d0d7d13e880512ed5",
+        "source": "NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3`",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "X-301",
+      "case": "CO2 relieving state, 134.2 bara / 293.15 K",
+      "calc_id": "eos.co2_srk_density",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "P": {
+          "value": 13419867.0,
+          "unit": "Pa"
+        },
+        "T": {
+          "value": 293.15,
+          "unit": "K"
+        }
+      },
+      "outputs": {
+        "density_kg_per_m3": {
+          "magnitude": 840.306933037315,
+          "unit": "kg/m**3"
+        },
+        "z_factor": 0.30668292252415347,
+        "molar_volume": {
+          "magnitude": 5.237371997030241e-05,
+          "unit": "m**3/mol"
+        }
+      },
+      "note": "dense phase: above the 73.8 bar critical pressure there is no vapour phase to size an ideal-gas PSV with. Z 0.264 at the export state, 0.307 at relieving.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "eos.co2_srk_density",
+        "name": "Pure-CO2 SRK density at a temperature and pressure",
+        "spec_path": "specs/calcs/eos/co2_srk_density.toml",
+        "spec_sha256": "63df4fb58572a2c0fa770d8e33326e6808ffc711d3946f21dc66eb2a72276350",
+        "python_path": "python/src/azoth/eos/reference/co2_srk_density.py",
+        "python_sha256": "1d4ca44de2de4f28fb27766e91e44b7d45bcabb83bc21b710dedb6aeac6b9987",
+        "rust_path": "crates/azoth-eos/src/co2_srk_density.rs",
+        "rust_sha256": "e7183640ec012f57a3cdb74d24043e42ce353b34d16b3a4d0d7d13e880512ed5",
+        "source": "NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3`",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 2,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "X-301",
+      "case": "CO2 triple point 216.6 K / 5.18 bar (dry-ice threshold)",
+      "calc_id": "eos.co2_phase",
+      "verification": "partially_verified (screening value, not a design deliverable)",
+      "warnings": [],
+      "assumptions": [],
+      "inputs": {
+        "T": {
+          "value": 216.6,
+          "unit": "K"
+        },
+        "P": {
+          "value": 518000.0,
+          "unit": "Pa"
+        }
+      },
+      "outputs": {
+        "z_factor": 0.9198695040938357,
+        "u": {
+          "magnitude": 17286.198046594338,
+          "unit": "J/mol"
+        },
+        "h": {
+          "magnitude": 18942.812070253007,
+          "unit": "J/mol"
+        },
+        "s": {
+          "magnitude": 94.13856313200357,
+          "unit": "J/(mol*K)"
+        },
+        "cv": {
+          "magnitude": 27.691335031628746,
+          "unit": "J/(mol*K)"
+        },
+        "cp": {
+          "magnitude": 39.9922067031646,
+          "unit": "J/(mol*K)"
+        },
+        "g": {
+          "magnitude": -1447.600704138966,
+          "unit": "J/mol"
+        }
+      },
+      "note": "any dense-phase discharge below 5.18 bar crosses the sublimation line and deposits solid CO2 in the tailpipe, the device outlet and the flare tip. That is why X-301 is not routed to the LP flare.",
+      "script": "model/safety_consequence.py",
+      "provenance": {
+        "calc_id": "eos.co2_phase",
+        "name": "CO2 reference phase state",
+        "spec_path": "specs/models/eos/co2_phase.toml",
+        "spec_sha256": "d5594fd0a3741196c4ac4fbbff4ff4c4847aa27e404825bb990b44b1079d0933",
+        "python_path": "python/src/azoth/eos/reference/co2_phase.py",
+        "python_sha256": "0796982286b772bd5ecc2522e17d3bf32cfc42c6c5ce0562ef956afb409f10dd",
+        "rust_path": "crates/azoth-eos/src/co2_phase.rs",
+        "rust_sha256": "8bf3e205dc2d4a5059c4f0ccd1cd3726e78aa2c7064dc52691b37f0cde171962",
+        "source": "Span, R.; Wagner, W. (1996)",
+        "verification": "partially_verified",
+        "validation_cases": 0,
+        "tests_active": 3,
+        "tests_skipped": 0,
+        "skipped_checks": [],
+        "warning_codes": [],
+        "clean": true
+      }
+    },
+    {
+      "tag": "V-304 / analyser house / compressor enclosure / PSA valve skid",
+      "case": "HAZ-58 detection and layout philosophy (no new calculation)",
+      "calc_id": "none (specification)",
+      "verification": "n/a -- specification, not a calculation",
+      "warnings": [],
+      "inputs": {},
+      "outputs": {
+        "h2_detection": {
+          "value": "point detectors at the high point of every enclosure and along the 70 barg export line; 1oo2 voting",
+          "unit": null
+        },
+        "flame_detection": {
+          "value": "UV/IR flame detectors covering the invisible H2 flame (NFPA 2 visible-indicator requirement); not a radiation contour",
+          "unit": null
+        },
+        "co2_detection": {
+          "value": "point detectors low in the CO2 compressor enclosure, suction-drum area and analyser house, ventilation drawn from the bottom",
+          "unit": null
+        },
+        "ventilation": {
+          "value": "mechanical ventilation with H2 high-point and CO2 low-point extraction; permeation basis for gaskets and polymers",
+          "unit": null
+        },
+        "hazardous_area": {
+          "value": "IEC 60079 zone 2 for the enclosures, zone 1 at the compressor seals and PSA valve skid; bonding and grounding for a 0.017 mJ minimum ignition energy",
+          "unit": null
+        },
+        "exclusion_zone_basis": {
+          "value": "CFD dispersion with a buoyancy-aware model; the 31.9 m and 139.0 m Gaussian contours are the scope envelope, not the zone",
+          "unit": null
+        },
+        "cfd_scope": {
+          "value": "6.35 mm and 25 mm holes at 71 bara, D5 and F2 stability, enclosure and open configurations, detonable 18-59 vol% envelope, ignition-probability screen",
+          "unit": null
+        }
+      },
+      "note": "The design envelope is the detonable 18-59 vol% cloud at 0.017 mJ, which no azoth model covers. Radiation is not the H2 design parameter: the flame is nearly invisible, so detection is the protection and CFD is the layout route.",
+      "script": "model/safety_consequence.py"
+    }
+  ],
+  "open_items": [
+    "A 25 mm H2 hole releases 1.811 kg/s and puts the screening LFL contour at 139.0 m: the FEED hole-size spectrum is not yet frozen.",
+    "The flare point source returns zero sterile radii at this duty; a multi-point/CFD flare assessment and a stack height decision are FEED deliverables.",
+    "No azoth id covers detonation, confined explosion, ignition probability, embrittlement or permeation; the CFD study and the B31.12 assessment carry those.",
+    "eos.co2_phase resolves only the gas-like root; the dense phase is carried by eos.co2_srk_density throughout."
+  ]
+}

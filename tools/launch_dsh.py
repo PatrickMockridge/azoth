@@ -578,6 +578,8 @@ REVIEW_SKILLS = (
     "azoth-units-vocabulary",
     "azoth-provenance-verification",
 )
+#: The planner assistant and the reviewer share the crosscutting verification skills.
+ASSISTANT_SKILLS = REVIEW_SKILLS
 #: The host-plane rows a preset owns. Web disables these already; headless keeps
 #: them enabled, so the hierarchy overlay disables both to make the presets
 #: authoritative and to keep host and preset registrations from colliding.
@@ -634,16 +636,20 @@ class ExpertPlan:
 class HierarchyPlan:
     planner_id: str
     reviewer_id: str
+    assistant_id: str
     planner_prompt: Path
     reviewer_prompt: Path
+    assistant_prompt: Path
     specialist_prompt: Path
     planner_order: int
     reviewer_order: int
+    assistant_order: int
     max_depth: int
     max_active: int
     skills: tuple[SkillMeta, ...]
     leads: tuple[LeadGroup, ...]
     reviewer_skills: tuple[SkillMeta, ...]
+    assistant_skills: tuple[SkillMeta, ...]
     experts: tuple[ExpertPlan, ...]
 
 
@@ -965,10 +971,24 @@ def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> Hierarc
     reviewer_skills = tuple(skill for skill in skills if skill.name in REVIEW_SKILLS)
     if not reviewer_skills:
         raise SystemExit("launch_dsh: [hierarchy] reviewer has none of its crosscutting skills")
+    assistant_meta = _named_preset(config, str(section.get("assistant", "planner-assistant")))
+    assistant_prompt = _harness_path(root, str(assistant_meta["prompt"]))
+    _read_prompt(assistant_prompt, "[presets.planner-assistant].prompt")
+    assistant_skills = tuple(skill for skill in skills if skill.name in ASSISTANT_SKILLS)
+    if not assistant_skills:
+        raise SystemExit("launch_dsh: [hierarchy] assistant has none of its crosscutting skills")
+    fixed_orders = [
+        int(planner_meta.get("order", 2)),
+        int(reviewer_meta.get("order", 90)),
+        int(assistant_meta.get("order", 3)),
+    ]
+    if len(set(fixed_orders)) != len(fixed_orders):
+        raise SystemExit("launch_dsh: the planner, assistant and reviewer need distinct orders")
     experts = _expert_plan(args, config, skills)
     ids = [
         str(planner_meta["id"]),
         str(reviewer_meta["id"]),
+        str(assistant_meta["id"]),
         *(lead.preset_id for lead in leads),
         *(skill.name for skill in skills),
         *(expert.preset_id for expert in experts),
@@ -978,16 +998,20 @@ def _hierarchy_plan(args: argparse.Namespace, config: dict[str, Any]) -> Hierarc
     return HierarchyPlan(
         planner_id=str(planner_meta["id"]),
         reviewer_id=str(reviewer_meta["id"]),
+        assistant_id=str(assistant_meta["id"]),
         planner_prompt=planner_prompt,
         reviewer_prompt=reviewer_prompt,
+        assistant_prompt=assistant_prompt,
         specialist_prompt=specialist_prompt,
         planner_order=int(planner_meta.get("order", 2)),
         reviewer_order=int(reviewer_meta.get("order", 90)),
+        assistant_order=int(assistant_meta.get("order", 3)),
         max_depth=depth,
         max_active=max_active,
         skills=skills,
         leads=tuple(leads),
         reviewer_skills=reviewer_skills,
+        assistant_skills=assistant_skills,
         experts=experts,
     )
 
@@ -1093,6 +1117,9 @@ def _agent_skill_scopes(root: Path, plan: HierarchyPlan) -> dict[str, dict[str, 
         scopes[skill.name] = _scope_skill_texts(root, (skill.name,))
     scopes[plan.reviewer_id] = _scope_skill_texts(
         root, tuple(skill.name for skill in plan.reviewer_skills)
+    )
+    scopes[plan.assistant_id] = _scope_skill_texts(
+        root, tuple(skill.name for skill in plan.assistant_skills)
     )
     return scopes
 
@@ -1222,7 +1249,11 @@ def _plugin_config(tc: Toolchain, config: dict[str, Any]) -> dict[str, Any]:
 
 
 def _plan_config(
-    tc: Toolchain, config: dict[str, Any], args: argparse.Namespace, mode: str
+    tc: Toolchain,
+    config: dict[str, Any],
+    args: argparse.Namespace,
+    mode: str,
+    hierarchy: HierarchyPlan | None = None,
 ) -> dict[str, Any]:
     plan = config.get("plan") or {}
     prompt = Path(tc.root) / "agents" / "deepseek" / str(plan.get("prompt", "prompts/plan.md"))
@@ -1242,6 +1273,32 @@ def _plan_config(
     if mode == "headless":
         # No approval card: a case is recorded and carried into the report, never granted.
         dispensation = "deny"
+    risk = plan.get("risk") or {}
+    risk_enabled = bool(risk.get("enabled", True))
+    factors = [str(item) for item in risk.get("factors", [])]
+    if risk_enabled and not factors:
+        raise SystemExit("launch_dsh: [plan.risk].factors must be a non-empty list")
+    low_max = int(risk.get("low_max", 2))
+    medium_max = int(risk.get("medium_max", 3))
+    if not 1 <= low_max < medium_max <= 5:
+        raise SystemExit("launch_dsh: [plan.risk] needs 1 <= low_max < medium_max <= 5")
+    output_band = str(risk.get("omitted_band", "high"))
+    bands = ("low", "medium", "high")
+    if output_band not in bands:
+        raise SystemExit("launch_dsh: [plan.risk].omitted_band must be low, medium or high")
+    band_lists: dict[str, list[str]] = {}
+    for key in (
+        "pre_delegation_bands",
+        "co_validation_bands",
+        "pre_report_bands",
+        "closure_bands",
+    ):
+        values = [str(item) for item in risk.get(key, [])]
+        unknown = [item for item in values if item not in bands]
+        if unknown:
+            raise SystemExit(f"launch_dsh: [plan.risk].{key} names unknown band {unknown[0]!r}")
+        band_lists[key] = values
+    assistant_meta = _named_preset(config, str(risk.get("assistant", "planner-assistant")))
     return {
         "policy": prompt.read_text(encoding="utf-8").strip(),
         "requirePlanAfter": int(plan.get("require_plan_after", 1)),
@@ -1255,6 +1312,19 @@ def _plan_config(
         "gateSanctionedBridge": bool(plan.get("gate_sanctioned_bridge", True)),
         "reviewAfterMinutes": int(plan.get("review_after_minutes", 30)),
         "failureTripAfter": int(plan.get("failure_trip_after", 3)),
+        "risk": {
+            "enabled": risk_enabled,
+            "factors": factors,
+            "assistant": str(assistant_meta["id"]),
+            "lowMax": low_max,
+            "mediumMax": medium_max,
+            "omittedBand": output_band,
+            "preDelegationBands": band_lists["pre_delegation_bands"],
+            "coValidationBands": band_lists["co_validation_bands"],
+            "preReportBands": band_lists["pre_report_bands"],
+            "closureBands": band_lists["closure_bands"],
+            "plannerLeads": [lead.preset_id for lead in hierarchy.leads] if hierarchy else [],
+        },
     }
 
 
@@ -1289,9 +1359,11 @@ def _persona(prompt: Path) -> dict[str, Any]:
     return _persona_text(prompt.read_text(encoding="utf-8").rstrip("\n"))
 
 
-def _role_plugins(skill_config: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+def _role_plugins(
+    skill_config: dict[str, Any] | None = None, read_only: bool = False
+) -> list[dict[str, Any]]:
     skill = skill_config or {"includeDefaultRoots": True}
-    return [
+    plugins: list[dict[str, Any]] = [
         {
             "id": "agent-instructions",
             "name": "@deepseek-ai/dsh-agent-instructions",
@@ -1313,13 +1385,17 @@ def _role_plugins(skill_config: dict[str, Any] | None = None) -> list[dict[str, 
             "name": "@deepseek-ai/dsh-tool-fs-search",
             "config": {"sampleOverCapGlobResults": False},
         },
-        {"id": "tool-bash", "name": "@deepseek-ai/dsh-tool-bash"},
-        {
-            "id": "tool-todo",
-            "name": "@deepseek-ai/dsh-tool-todo",
-            "config": {"allowParallelInProgress": True},
-        },
     ]
+    if not read_only:
+        plugins.append({"id": "tool-bash", "name": "@deepseek-ai/dsh-tool-bash"})
+        plugins.append(
+            {
+                "id": "tool-todo",
+                "name": "@deepseek-ai/dsh-tool-todo",
+                "config": {"allowParallelInProgress": True},
+            }
+        )
+    return plugins
 
 
 def _scope_config(args: argparse.Namespace, preset_id: str) -> dict[str, Any]:
@@ -1334,10 +1410,11 @@ def _preset_plugins(
     config: dict[str, Any],
     prompt: str,
     skill_config: dict[str, Any] | None = None,
+    read_only: bool = False,
 ) -> list[dict[str, Any]]:
-    plugins = [_persona_text(prompt), *_role_plugins(skill_config)]
+    plugins = [_persona_text(prompt), *_role_plugins(skill_config, read_only)]
     plugins.insert(1, {"id": "time-context", "name": "@deepseek-ai/dsh-time-context"})
-    if bool((config.get("plan") or {}).get("job_tools", True)):
+    if not read_only and bool((config.get("plan") or {}).get("job_tools", True)):
         plugins.append({"id": "tool-jobs", "name": "@deepseek-ai/dsh-tool-jobs"})
     plugins.append(_compaction_plugins())
     return plugins
@@ -1414,6 +1491,7 @@ def _planner_preset(config: dict[str, Any], plan: HierarchyPlan, mode: str) -> d
     values = {
         "leads": "\n".join(_lead_bullet(lead) for lead in plan.leads),
         "reviewer": plan.reviewer_id,
+        "assistant": plan.assistant_id,
         "max_agents": str(plan.max_active),
         "max_depth": str(plan.max_depth),
         "experts": (
@@ -1429,6 +1507,7 @@ def _planner_preset(config: dict[str, Any], plan: HierarchyPlan, mode: str) -> d
             [
                 *(lead.preset_id for lead in plan.leads),
                 plan.reviewer_id,
+                plan.assistant_id,
                 *(expert.preset_id for expert in plan.experts),
             ],
             plan.leads[0].preset_id,
@@ -1527,6 +1606,29 @@ def _reviewer_preset(
     }
 
 
+def _assistant_preset(
+    args: argparse.Namespace, config: dict[str, Any], plan: HierarchyPlan
+) -> dict[str, Any]:
+    meta = _named_preset(
+        config, str((config.get("hierarchy") or {}).get("assistant", "planner-assistant"))
+    )
+    values = {"skills": "\n".join(_skill_bullet(skill) for skill in plan.assistant_skills)}
+    prompt = _render_prompt(plan.assistant_prompt, values, "[presets.planner-assistant].prompt")
+    return {
+        "id": f"preset-{plan.assistant_id}",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+            "id": plan.assistant_id,
+            "order": plan.assistant_order,
+            "name": str(meta.get("name", "Planner assistant")),
+            "description": _capped(str(meta.get("description", ""))),
+            "plugins": _preset_plugins(
+                config, prompt, _scope_config(args, plan.assistant_id), read_only=True
+            ),
+        },
+    }
+
+
 def _expert_preset(
     args: argparse.Namespace, config: dict[str, Any], expert: ExpertPlan
 ) -> dict[str, Any]:
@@ -1559,7 +1661,7 @@ def _hierarchy_presets(
     args: argparse.Namespace, config: dict[str, Any], plan: HierarchyPlan, mode: str
 ) -> list[dict[str, Any]]:
     start = int(config["hierarchy"].get("specialist_order_start", 1000))
-    rows = [_planner_preset(config, plan, mode)]
+    rows = [_planner_preset(config, plan, mode), _assistant_preset(args, config, plan)]
     rows.extend(_lead_preset(args, config, plan, lead) for lead in plan.leads)
     rows.extend(
         _specialist_preset(args, config, plan, skill, start + index)
@@ -1655,12 +1757,15 @@ def build_overlay(
         )
     guard = tc.root / "agents" / "deepseek" / "plugin" / "guard.js"
     plan = config.get("plan") or {}
+    hierarchy = None
+    if args.persona == "engineer" and _roster_active(args, config, study, mode):
+        hierarchy = _hierarchy_plan(args, config)
     if args.persona == "engineer" and bool(plan.get("enabled", True)) and guard.is_file():
         inserts.append(
             {
                 "id": "azoth-plan",
                 "name": str(guard),
-                "config": _plan_config(tc, config, args, mode),
+                "config": _plan_config(tc, config, args, mode, hierarchy),
             }
         )
     ui = tc.root / "agents" / "deepseek" / "ui" / "index.js"
@@ -2338,6 +2443,7 @@ def _probe_preset(args: argparse.Namespace, tc: Toolchain, config: dict[str, Any
             return Check("preset", "fail", str(exc))
         parts = [
             plan.planner_id,
+            plan.assistant_id,
             f"{len(plan.leads)} leads",
             f"{len(plan.skills)} specialists",
             plan.reviewer_id,
@@ -2456,6 +2562,9 @@ def _contract_families(args: argparse.Namespace, config: dict[str, Any]) -> dict
 
     families: dict[str, set[str]] = {
         "preset-planner": {preset("planner")},
+        "preset-planner-assistant": {
+            preset(str(config["hierarchy"].get("assistant", "planner-assistant")))
+        },
         "preset-leads": {f"preset-{lead.preset_id}" for lead in plan.leads},
         "preset-specialists": {f"preset-{skill.name}" for skill in plan.skills},
         "preset-reviewer": {preset("reviewer")},

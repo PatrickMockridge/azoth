@@ -2093,3 +2093,318 @@ test('the case class survives the register and a snapshot', async () => {
   const restored = internals.planFor(session('case-class-session', [line]))
   assert.equal(restored.dispensations[0].case_category, 'requirement')
 })
+
+// --- scope risk and the planner assistant ---------------------------------------------
+
+const RISK_LOW = {
+  closed_balances: 1,
+  cross_domain_coupling: 1,
+  unverified_models: 1,
+  contractual_traceability: 1,
+  basis_feasibility: 1,
+}
+const RISK_MEDIUM = { ...RISK_LOW, basis_feasibility: 3 }
+const RISK_HIGH = { ...RISK_LOW, basis_feasibility: 5 }
+
+function riskConfig(overrides = {}) {
+  return {
+    risk: {
+      enabled: true,
+      factors: [
+        'closed_balances',
+        'cross_domain_coupling',
+        'unverified_models',
+        'contractual_traceability',
+        'basis_feasibility',
+      ],
+      assistant: 'azoth-planner-assistant',
+      lowMax: 2,
+      mediumMax: 3,
+      omittedBand: 'high',
+      preDelegationBands: ['low', 'medium', 'high'],
+      coValidationBands: ['high'],
+      preReportBands: ['medium', 'high'],
+      closureBands: ['high'],
+      plannerLeads: ['azoth-lead-core'],
+      ...overrides,
+    },
+  }
+}
+
+async function openRisk(h, s, scores, list = candidates()) {
+  await plan(h.tools, s, {
+    action: 'open',
+    problem: 'a coupled basis check',
+    criteria: ['closure'],
+    candidates: list,
+    risk: scores,
+  })
+  return plan(h.tools, s, {
+    action: 'choose',
+    decision: 'D1',
+    candidate: 'C1',
+    rationale: 'the cheapest closed path',
+  })
+}
+
+function basisPass(h, s) {
+  return plan(h.tools, s, {
+    action: 'basis',
+    check: 'consistency',
+    verdict: 'pass',
+    evidence: 'demand equals budget at the converged rate',
+  })
+}
+
+function signoff(h, s, stage, verdict, spawn, findings = []) {
+  return plan(h.tools, s, {
+    action: 'signoff',
+    signoff: {
+      stage,
+      verdict,
+      by: 'azoth-planner-assistant',
+      spawn,
+      findings,
+    },
+  })
+}
+
+async function preExec(h, exec) {
+  const handler = h.handlers.get('tools/pre-execute')[0]
+  let passed = false
+  const decision = await handler(exec, () => {
+    passed = true
+  })
+  return { decision, passed }
+}
+
+function subagent(s, preset, name = 'lead') {
+  return {
+    name: 'subagent',
+    arguments: { agent_preset: preset, name },
+    agent: { session: s },
+  }
+}
+
+function teamTask(s) {
+  return {
+    name: 'team_task_create',
+    arguments: { subject: 'a question' },
+    agent: { session: s },
+  }
+}
+
+function writeReport(s, path) {
+  return { name: 'write', arguments: { file_path: path }, agent: { session: s } }
+}
+
+function headlineManualCandidates() {
+  const list = candidates()
+  list[1].assumptions[0].headline = true
+  list[1].assumptions[0].falsifier = 'manual'
+  return list
+}
+
+test('the risk band is the highest factor and never an average', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, { ...RISK_LOW, basis_feasibility: 5 })
+  assert.equal(internals.planFor(s).risk.band, 'high')
+})
+
+test('a missing or out-of-range risk factor is refused', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await assert.rejects(
+    openRisk(h, s, { ...RISK_LOW, basis_feasibility: 6 }),
+    /must be an integer 1-5/,
+  )
+  const missing = { ...RISK_LOW }
+  delete missing.closed_balances
+  await assert.rejects(openRisk(h, s, missing), /must be an integer 1-5/)
+})
+
+test('an omitted risk is fail-safe high and holds a lead spawn', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await plan(h.tools, s, {
+    action: 'open',
+    problem: 'a coupled basis check',
+    criteria: ['closure'],
+    candidates: candidates(),
+  })
+  const denied = await preExec(h, subagent(s, 'azoth-lead-core'))
+  assert.equal(denied.passed, false)
+  assert.equal(denied.decision.info.code, 'AZOTH_RISK_REQUIRED')
+})
+
+test('the assistant may spawn before its sign-off but a lead may not', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_HIGH)
+  const assistant = await preExec(
+    h,
+    subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'),
+  )
+  assert.equal(assistant.passed, true)
+  const lead = await preExec(h, subagent(s, 'azoth-lead-core'))
+  assert.equal(lead.passed, false)
+  assert.equal(lead.decision.info.code, 'AZOTH_RISK_CLOSURE_REQUIRED')
+})
+
+test('a high-risk plan needs the closure basis before delegation', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_HIGH)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  const closure = await preExec(h, subagent(s, 'azoth-lead-core'))
+  assert.equal(closure.passed, false)
+  assert.equal(closure.decision.info.code, 'AZOTH_RISK_CLOSURE_REQUIRED')
+  await basisPass(h, s)
+  const released = await preExec(h, subagent(s, 'azoth-lead-core'))
+  assert.equal(released.passed, true)
+})
+
+test('a pass refuses a blocking finding and a hold requires one', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_HIGH)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  const blocking = [
+    {
+      id: 'A-01',
+      location: 'basis',
+      problem: 'the basis does not close',
+      correction: 'solve the gas rate',
+      severity: 'blocking',
+    },
+  ]
+  await assert.rejects(
+    signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation', blocking),
+    /pass cannot carry a blocking finding/,
+  )
+  await assert.rejects(
+    signoff(h, s, 'pre-delegation', 'hold', 'risk-pre-delegation', []),
+    /hold needs at least one blocking finding/,
+  )
+  await signoff(h, s, 'pre-delegation', 'hold', 'risk-pre-delegation', blocking)
+})
+
+test('a manual falsifier on a headline assumption is refused at high risk', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await assert.rejects(
+    openRisk(h, s, RISK_HIGH, headlineManualCandidates()),
+    /manual falsifier/,
+  )
+  const low = session()
+  await openRisk(h, low, RISK_LOW, headlineManualCandidates())
+  assert.equal(internals.planFor(low).risk.band, 'low')
+})
+
+test('low risk delegates after one pass and closes without a pre-report pass', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_LOW)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  const lead = await preExec(h, subagent(s, 'azoth-lead-core'))
+  assert.equal(lead.passed, true)
+  await plan(h.tools, s, { action: 'close', reason: 'done' })
+})
+
+test('medium risk holds close and a final report write without a pre-report pass', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_MEDIUM)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  await assert.rejects(
+    plan(h.tools, s, { action: 'close', reason: 'done' }),
+    /pre-report sign-off/,
+  )
+  const final = await preExec(h, writeReport(s, 'report/study.md'))
+  assert.equal(final.passed, false)
+  const draft = await preExec(h, writeReport(s, 'report/study.draft.md'))
+  assert.equal(draft.passed, true)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-report'))
+  await signoff(h, s, 'pre-report', 'pass', 'risk-pre-report')
+  await plan(h.tools, s, { action: 'close', reason: 'done' })
+})
+
+test('high risk needs both stages and the closure', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_HIGH)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await basisPass(h, s)
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  await assert.rejects(
+    plan(h.tools, s, { action: 'close', reason: 'done' }),
+    /pre-report sign-off/,
+  )
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-report'))
+  await signoff(h, s, 'pre-report', 'pass', 'risk-pre-report')
+  await plan(h.tools, s, { action: 'close', reason: 'done' })
+})
+
+test('a risk revision invalidates an earlier pass', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_MEDIUM)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  await plan(h.tools, s, { action: 'risk', risk: RISK_HIGH })
+  const lead = await preExec(h, subagent(s, 'azoth-lead-core'))
+  assert.equal(lead.passed, false)
+})
+
+test('the risk and sign-offs survive a snapshot', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_MEDIUM)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  const restored = internals.normalizeState(
+    JSON.parse(JSON.stringify(internals.serialize(internals.planFor(s)))),
+  )
+  assert.equal(restored.risk.band, 'medium')
+  assert.equal(restored.signoffs.length, 1)
+  assert.equal(restored.leadDelegations, 0)
+})
+
+test('team_task_create is held after the score until the pass', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_LOW)
+  const held = await preExec(h, teamTask(s))
+  assert.equal(held.passed, false)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  const released = await preExec(h, teamTask(s))
+  assert.equal(released.passed, true)
+})
+
+test('a force close records the report sign-off bypass', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  await openRisk(h, s, RISK_HIGH)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await basisPass(h, s)
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  const result = await plan(h.tools, s, {
+    action: 'close',
+    reason: 'abandon',
+    force: true,
+  })
+  assert.match(result.message, /Assurance:/)
+  assert.equal(internals.planFor(s).reportSignoffBypassed, true)
+})
+
+test('a lead can still spawn a specialist with no risk record', async () => {
+  const h = harness(riskConfig())
+  const s = session()
+  const result = await preExec(h, subagent(s, 'azoth-specialist-example', 'spec'))
+  assert.equal(result.passed, true)
+})

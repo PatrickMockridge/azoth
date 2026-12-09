@@ -120,6 +120,23 @@ design value. A skill's `calculation_basis` is the other half: `azoth` and `hybr
 the library, `screening` is an educational placeholder, and `advisory`/`data-retrieval`
 carry no azoth number.
 
+## Convergence and revision
+
+A number is not evidence until the balance it belongs to closes. Before a headline number
+is used:
+
+- **Close the balances it depends on** — mass, energy, component and unit — and record the
+  residual. A basis that is asserted (a nameplate, a target product, a budget) is not a
+  result: solve it, or state the residual and the basis change it needs.
+- **Bind a headline assumption to an automatic falsifier** — a calc id or `intake` — not a
+  manual one. A number whose only check is prose is unverified.
+- **Run the script; do not transcribe it.** A committed result must be what the script
+  writes, and a re-run must reproduce it. A JSON assembled by hand from earlier output is
+  not evidence.
+- **When a calculation moves the basis, re-baseline the downstream numbers and the documents
+  in the same revision.** Quote the revision id beside every headline; a superseded number
+  in a current document is a defect even when it was traceable when written.
+
 ## Related Azoth functionality
 
 The ids below are namespaced by domain and are what a caller reaches for; each has a

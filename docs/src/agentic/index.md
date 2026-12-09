@@ -69,7 +69,9 @@ and [`agents/deepseek/README.md`](../../../agents/deepseek/README.md) is the set
 [`case-studies/`](../../../case-studies/README.md) collects complete packages produced through
 the harness. The first, [`azoth-feed-08`](../../../case-studies/azoth-feed-08/README.md), is the
 notebook-08 FEED follow-on: equipment, materials, manhours, cost, a DEXPI PFD, reports, a project
-plan and an independent HAZOP close-out.
+plan and an independent HAZOP close-out. The second,
+[`azoth-feed-09`](../../../case-studies/azoth-feed-09/README.md), is the notebook-09 blue-hydrogen
+FEED follow-on with a solved 111.30 MW SMR + CCS basis and an independent 10-node HAZOP.
 
 The distribution name `azoth-engine` is on PyPI; the launcher and the skills are
 repository features, because `tools/launch_dsh.py` is a repository tool. The

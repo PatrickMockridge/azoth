@@ -156,8 +156,8 @@ A mode is a preset. The launcher generates every preset row from `harness.toml` 
 prompts; no hand-written preset YAML is accepted outside the launcher. The web roster MUST
 contain, in one registry:
 
-- the planning hierarchy: `azoth-planner`, one `azoth-lead-*` per `[hierarchy.groups]`,
-  one preset per catalog skill, `azoth-reviewer`;
+- the planning hierarchy: `azoth-planner`, `azoth-planner-assistant`, one `azoth-lead-*`
+  per `[hierarchy.groups]`, one preset per catalog skill, `azoth-reviewer`;
 - the engineer trio: `azoth-engineer`, `azoth-engineer-checker`,
   `azoth-engineer-originator`;
 - the deliverable experts named by `[deliverables]`: `azoth-report-editor`,
@@ -189,10 +189,13 @@ separate roster object, mailbox or membership record. `allowedAgentPresets` on a
 `tool-subagent` row is the only delegation authority; the model cannot name a preset outside
 that list. Depth and the live-child cap are configuration, not model choice.
 
-Each role is a preset. The planner delegates to its leads and the reviewer; a lead delegates
-to its group's skills; a specialist, the reviewer and an expert mount no delegation tool;
-the paired checker delegates to the originator and the experts; a study root delegates to
-its members. A child is a full session with its own guard state.
+Each role is a preset. The planner delegates to its leads, the reviewer and the planner
+assistant; a lead delegates to its group's skills; a specialist, the reviewer, the planner
+assistant and an expert mount no delegation tool; the paired checker delegates to the
+originator and the experts; a study root delegates to its members. A child is a full session
+with its own guard state. The assistant is a scoped leaf like the reviewer: it reads the
+plan snapshot and the named artefacts, returns a verdict, and cannot calculate, edit or
+delegate.
 
 The custom-team seam is reserved: a `azoth-team-lead` preset plus a generic
 `azoth-specialist` leaf, where a role is a name, 1..N skills and instructions, and the lead
@@ -281,6 +284,17 @@ review is due. It is a host plugin with per-session state. The contract's rule i
 mounted for every engineering session, including the study roles; a study role that never
 calls `azoth_calc` is unaffected. `[plan].enabled = false` is the only way to run without
 it. A single lookup is free; a plan is required from the second calculation.
+
+The guard also carries the scope-risk gate. `open` — and `risk` on a revision — records five
+factors, each 1-5: `closed_balances`, `cross_domain_coupling`, `unverified_models`,
+`contractual_traceability`, `basis_feasibility`. The band is the **highest** factor (1-2 low,
+3 medium, 4-5 high), never an average; an unscored plan is fail-safe high. `signoff` records
+the planner assistant's verdict for a stage, `pre-delegation` or `pre-report`. The guard
+holds `team_task_create`, a lead `subagent`, `close` and a final `report/` write until that
+stage's passing sign-off is recorded; `force: true` on close records the bypass. At high risk
+a `headline: true` assumption cannot use a manual falsifier, and a `consistency` basis pass is
+required before delegation. The score, band, verdicts and findings are in `status`, in the
+close register and in the report's Risk and assurance table.
 
 `open` records the problem, the criteria and at least two candidate paths. Each candidate
 carries a cost, an estimate (`minutes`, `compute`, `risk`), a fallback and its fidelities;
@@ -640,7 +654,9 @@ through the harness. The first, [`azoth-feed-08`](../../../case-studies/azoth-fe
 is the notebook-08 offshore-debottlenecking FEED follow-on: equipment, materials, manhours, cost,
 a DEXPI PFD, reports, a project plan and an independent HAZOP close-out. Its README records the
 prompts, the 23-minute and 7-minute rounds, and the roughly half-hour, roughly 12-million-token
-session.
+session. The second, [`azoth-feed-09`](../../../case-studies/azoth-feed-09/README.md), is the
+notebook-09 blue-hydrogen FEED follow-on: a solved 111.30 MW SMR + CCS basis, equipment, cost,
+schedule, drawings, a report and an independent 10-node HAZOP.
 
 ## Licence
 
