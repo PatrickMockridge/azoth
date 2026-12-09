@@ -2613,7 +2613,7 @@
             <String>azoth</String>
         </Data>
         <Data property="OriginatingSystemVersion">
-            <String>0.2.0</String>
+            <String>0.2.1</String>
         </Data>
         <Components property="ShapeCatalogues">
             <Object type="Core/Diagram.ShapeCatalogue">
