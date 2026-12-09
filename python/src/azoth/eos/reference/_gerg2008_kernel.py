@@ -15,6 +15,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from azoth.core.errors import InvalidInputError
 from azoth.core.numerics import divide, natural_log
 from azoth.eos.reference import _gerg2008_data as data
 from azoth.eos.reference import _gerg2008_nh3_kernel as nh3_kernel
@@ -198,12 +199,27 @@ def is_component(name: str) -> bool:
 
 def composition(components: list[str], z: list[float], ncomp: int = NCOMP) -> list[float]:
     """Map the component names to the fixed GERG-2008 order, within `ncomp` components."""
+    if len(components) != len(z):
+        raise InvalidInputError(
+            "z", f"{len(components)} components but {len(z)} fractions; the two must match"
+        )
     x = [0.0] * (MAX_COMPONENTS + 1)
     for name, fraction in zip(components, z, strict=True):
         index = _NAME_TO_INDEX.get(name)
         if index is None or index > ncomp:
             raise KeyError(name)
         x[index] += fraction
+    total = sum(x[1:])
+    if not math.isfinite(total):
+        raise InvalidInputError(
+            "z", "the composition is not finite; every mole fraction must be a number"
+        )
+    if abs(total - 1.0) > 1.0e-9:
+        raise InvalidInputError(
+            "z",
+            f"the composition sums to {total}, not to one; renormalising here would hide "
+            f"a caller's error",
+        )
     return x
 
 

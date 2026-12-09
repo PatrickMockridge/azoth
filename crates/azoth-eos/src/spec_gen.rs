@@ -8801,7 +8801,7 @@ static HUMID_AIR_DEW_POINT_CHECKS: &[SpecCheck] = &[
         check: RangeCheck {
             quantity: "humidity_ratio",
             min: Some(0.0),
-            min_inclusive: true,
+            min_inclusive: false,
             max: None,
             max_inclusive: true,
             equals: None,
@@ -8816,7 +8816,7 @@ static HUMID_AIR_DEW_POINT_CHECKS: &[SpecCheck] = &[
         check: RangeCheck {
             quantity: "P",
             min: Some(0.0),
-            min_inclusive: true,
+            min_inclusive: false,
             max: None,
             max_inclusive: true,
             equals: None,
@@ -20990,7 +20990,7 @@ static SULFUR_ALLOTROPE_DISTRIBUTION_CHECKS: &[SpecCheck] = &[
         check: RangeCheck {
             quantity: "T",
             min: Some(0.0),
-            min_inclusive: true,
+            min_inclusive: false,
             max: None,
             max_inclusive: true,
             equals: None,
@@ -21005,7 +21005,7 @@ static SULFUR_ALLOTROPE_DISTRIBUTION_CHECKS: &[SpecCheck] = &[
         check: RangeCheck {
             quantity: "sulfur_partial_pressure",
             min: Some(0.0),
-            min_inclusive: true,
+            min_inclusive: false,
             max: None,
             max_inclusive: true,
             equals: None,

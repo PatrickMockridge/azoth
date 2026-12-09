@@ -62,8 +62,8 @@ Implementation detail: where this port departs from its source, which branches a
 
 | Bound | On violation | Why |
 |---|---|---|
-| `T >= 0` | raises | Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state. |
-| `sulfur_partial_pressure >= 0` | raises | The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state. |
+| `T > 0` | raises | Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state. |
+| `sulfur_partial_pressure > 0` | raises | The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state. |
 
 
 ## Conditions for a valid result
