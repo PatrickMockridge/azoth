@@ -6634,7 +6634,7 @@ pub static CALCS: &[CalcForm] = &[
                 description: "The humidity ratio, kg of water per kg of dry air, above zero.\n",
                 range: &[CalcRange {
                     min: Some(0.0),
-                    min_inclusive: true,
+                    min_inclusive: false,
                     max: None,
                     max_inclusive: true,
                     equals: None,
@@ -6655,7 +6655,7 @@ pub static CALCS: &[CalcForm] = &[
                 description: "Total pressure of the moist air, above zero.\n",
                 range: &[CalcRange {
                     min: Some(0.0),
-                    min_inclusive: true,
+                    min_inclusive: false,
                     max: None,
                     max_inclusive: true,
                     equals: None,
@@ -17916,7 +17916,7 @@ pub static CALCS: &[CalcForm] = &[
                 description: "Absolute temperature, above zero.\n",
                 range: &[CalcRange {
                     min: Some(0.0),
-                    min_inclusive: true,
+                    min_inclusive: false,
                     max: None,
                     max_inclusive: true,
                     equals: None,
@@ -17937,7 +17937,7 @@ pub static CALCS: &[CalcForm] = &[
                 description: "The elemental-sulfur partial pressure, above zero. The class takes bar; this calc takes Pa and converts at the boundary.\n",
                 range: &[CalcRange {
                     min: Some(0.0),
-                    min_inclusive: true,
+                    min_inclusive: false,
                     max: None,
                     max_inclusive: true,
                     equals: None,

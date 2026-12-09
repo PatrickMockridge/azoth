@@ -87,6 +87,10 @@ def gerg2008_eos_phase(
         )
         raise InvalidInputError("components", detail) from error
     total = sum(x[1:])
+    if not math.isfinite(total):
+        raise InvalidInputError(
+            "z", "the composition is not finite; every mole fraction must be a number"
+        )
     if abs(total - 1.0) > 1.0e-9:
         raise InvalidInputError(
             "z",

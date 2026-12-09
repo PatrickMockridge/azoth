@@ -55,8 +55,8 @@ Implementation detail: where this port departs from its source, which branches a
 
 | Bound | On violation | Why |
 |---|---|---|
-| `humidity_ratio >= 0` | raises | A zero or negative ratio makes the water partial pressure zero or negative, and the iteration's relative test divides by it. |
-| `P >= 0` | raises | The total pressure multiplies the ratio; a non-positive pressure is not a state. |
+| `humidity_ratio > 0` | raises | A zero or negative ratio makes the water partial pressure zero or negative, and the iteration's relative test divides by it. |
+| `P > 0` | raises | The total pressure multiplies the ratio; a non-positive pressure is not a state. |
 
 
 ## Conditions for a valid result

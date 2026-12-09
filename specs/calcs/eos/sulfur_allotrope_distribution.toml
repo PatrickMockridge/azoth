@@ -65,11 +65,13 @@ description = "The mean number of sulfur atoms per vapour molecule; 7.899 at 450
 [[valid_range]]
 quantity = "T"
 min = 0
+min_inclusive = false
 severity = "error"
 rationale = "Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state.\n"
 [[valid_range]]
 quantity = "sulfur_partial_pressure"
 min = 0
+min_inclusive = false
 severity = "error"
 rationale = "The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state.\n"
 [worked_example]

@@ -6230,7 +6230,7 @@
               "max": null,
               "max_inclusive": true,
               "min": 0.0,
-              "min_inclusive": true,
+              "min_inclusive": false,
               "rationale": "A zero or negative ratio makes the water partial pressure zero or negative, and the iteration's relative test divides by it.\n",
               "severity": "error"
             }
@@ -6253,7 +6253,7 @@
               "max": null,
               "max_inclusive": true,
               "min": 0.0,
-              "min_inclusive": true,
+              "min_inclusive": false,
               "rationale": "The total pressure multiplies the ratio; a non-positive pressure is not a state.\n",
               "severity": "error"
             }
@@ -6279,7 +6279,7 @@
       "provenance": {
         "python_sha256": "c52315c1cbaccb4ea3a5cbb00380c85ac4426b08c473aae33df0f3018c8758c8",
         "rust_sha256": "d442637c65dac2df155815bb69d38d5dafbdff49f53077741c8e12631a86adb1",
-        "spec_sha256": "117fbe36b7caca96dc9967e1252c8f8f1a6acf531aaf9bbe95f381972b4f9f00",
+        "spec_sha256": "39a7db3fc1d60fc466322390dc55e57d6c45855499ee325c227e54ba6bd35c6b",
         "tests_active": 4,
         "tests_skipped": 0,
         "validation_cases": 0,
@@ -16996,7 +16996,7 @@
               "max": null,
               "max_inclusive": true,
               "min": 0.0,
-              "min_inclusive": true,
+              "min_inclusive": false,
               "rationale": "Absolute temperature divides the Gibbs exponents; zero is singular and below it the exponents are not a state.\n",
               "severity": "error"
             }
@@ -17019,7 +17019,7 @@
               "max": null,
               "max_inclusive": true,
               "min": 0.0,
-              "min_inclusive": true,
+              "min_inclusive": false,
               "rationale": "The partial pressure enters through its logarithm; zero is the absent-sulfur limit and below it is not a state.\n",
               "severity": "error"
             }
@@ -17108,7 +17108,7 @@
       "provenance": {
         "python_sha256": "686b2fa0ec9c15ee23e5d00cb7ec6ca75e040c7fcc867aea649b544a793606a0",
         "rust_sha256": "4f3926148bec4fc7bcb0ffcc44885d7b59783a28bb41c0e2c7cd7be6b4e0da0a",
-        "spec_sha256": "1dddb809a05938b835303189af34d7aa67bec9202efd425d486f15b7f1c81f2e",
+        "spec_sha256": "68a5c58455a97e67b44f75879aa1f1845c384475f278bcb8120510caeb82c4aa",
         "tests_active": 4,
         "tests_skipped": 0,
         "validation_cases": 0,

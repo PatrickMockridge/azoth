@@ -41,11 +41,13 @@ description = "The temperature at which the water partial pressure equals the sa
 [[valid_range]]
 quantity = "humidity_ratio"
 min = 0
+min_inclusive = false
 severity = "error"
 rationale = "A zero or negative ratio makes the water partial pressure zero or negative, and the iteration's relative test divides by it.\n"
 [[valid_range]]
 quantity = "P"
 min = 0
+min_inclusive = false
 severity = "error"
 rationale = "The total pressure multiplies the ratio; a non-positive pressure is not a state.\n"
 [worked_example]

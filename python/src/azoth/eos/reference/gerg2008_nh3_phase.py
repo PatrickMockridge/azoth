@@ -8,6 +8,8 @@ pure residual and the GBS departure functions for its pairs with argon and hydro
 
 from __future__ import annotations
 
+import math
+
 from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import Gerg2008Nh3PhaseResult
@@ -58,6 +60,10 @@ def gerg2008_nh3_phase(T: Q, P: Q, components: list[str], z: list[float]) -> Ger
         )
         raise InvalidInputError("components", detail) from error
     total = sum(x[1:])
+    if not math.isfinite(total):
+        raise InvalidInputError(
+            "z", "the composition is not finite; every mole fraction must be a number"
+        )
     if abs(total - 1.0) > 1.0e-9:
         raise InvalidInputError(
             "z",
