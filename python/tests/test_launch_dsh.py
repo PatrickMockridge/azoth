@@ -132,6 +132,24 @@ def _root(tmp_path: Path) -> Path:
                 "failure_trip_after = 3",
                 "job_tools = true",
                 "",
+                "[plan.risk]",
+                "enabled = true",
+                "factors = [",
+                '  "closed_balances",',
+                '  "cross_domain_coupling",',
+                '  "unverified_models",',
+                '  "contractual_traceability",',
+                '  "basis_feasibility",',
+                "]",
+                'assistant = "planner-assistant"',
+                "low_max = 2",
+                "medium_max = 3",
+                'omitted_band = "high"',
+                'pre_delegation_bands = ["low", "medium", "high"]',
+                'co_validation_bands = ["high"]',
+                'pre_report_bands = ["medium", "high"]',
+                'closure_bands = ["high"]',
+                "",
                 "[plan.warning_categories]",
                 'SOLVER_NOT_CONVERGED = "numerical"',
                 'TRIVIAL_SOLUTION = "numerical"',
@@ -145,6 +163,7 @@ def _root(tmp_path: Path) -> Path:
                 "enabled = true",
                 'planner = "planner"',
                 'reviewer = "reviewer"',
+                'assistant = "planner-assistant"',
                 'lead_prompt = "prompts/leader.md"',
                 'specialist_prompt = "prompts/specialist.md"',
                 "max_depth = 2",
@@ -266,6 +285,14 @@ def _root(tmp_path: Path) -> Path:
                 "order = 2",
                 'prompt = "prompts/planner.md"',
                 "",
+                "[presets.planner-assistant]",
+                'id = "azoth-planner-assistant"',
+                "order = 3",
+                'name = "Planner assistant — risk gate"',
+                'description = "Enforce basis closure and number traceability before delegation '
+                'and before the report."',
+                'prompt = "prompts/planner-assistant.md"',
+                "",
                 "[presets.reviewer]",
                 'id = "azoth-reviewer"',
                 "order = 90",
@@ -367,6 +394,7 @@ def _root(tmp_path: Path) -> Path:
         "intake-assessor",
         "intake-auditor",
         "plan",
+        "planner-assistant",
     ):
         (harness / "prompts" / f"{name}.md").write_bytes(
             (ROOT / "agents" / "deepseek" / "prompts" / f"{name}.md").read_bytes()
@@ -506,6 +534,7 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
         "azoth-lead-safety",
         "azoth-lead-data",
         "azoth-reviewer",
+        "azoth-planner-assistant",
         "azoth-report-editor",
         "azoth-data-scientist",
         "azoth-data-visualiser",
@@ -518,6 +547,7 @@ def test_default_web_overlay_mounts_the_planner_hierarchy(tmp_path: Path) -> Non
         "azoth-eos-flash",
         "azoth-psv-orifice-screening",
         "azoth-reviewer",
+        "azoth-planner-assistant",
         "azoth-report-editor",
         "azoth-data-scientist",
         "azoth-data-visualiser",
@@ -1654,3 +1684,57 @@ def test_the_ui_manifest_condition_covers_studies() -> None:
     assert "studies included" in rows["azoth-ui"]["condition"]
     assert "no study" not in rows["azoth-ui"]["condition"]
     assert "no study" not in rows["azoth-plan"]["condition"]
+
+
+def test_the_planner_assistant_is_a_leaf_with_scoped_skills(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    rows = _rows(root, "--flowsheet", "case.toml")
+    preset = _find(rows, "preset-azoth-planner-assistant")
+    assert preset is not None
+    plugins = _plugins(preset)
+    assert "tool-subagent" not in plugins
+    assert "tool-subagent-control" not in plugins
+    assert "tool-bash" not in plugins
+    assert "tool-todo" not in plugins
+    assert "tool-jobs" not in plugins
+    assert "tool-fs" in plugins
+    assert "tool-skill" in plugins
+    assert plugins["skill-filesystem"]["config"]["customSkillDirs"] == [
+        str(root / ".dsh" / "agent-skills" / "azoth-planner-assistant")
+    ]
+
+
+def test_the_assistant_is_not_a_session_root(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _, config = _args(root)
+    assert "azoth-planner-assistant" not in launch_dsh._session_root_ids(config)
+
+
+def test_the_contract_covers_the_planner_assistant_family(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    families = launch_dsh._contract_families(args, config)
+    assert families["preset-planner-assistant"] == {"preset-azoth-planner-assistant"}
+
+
+def test_the_risk_config_reaches_the_guard(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    risk = config["plan"]["risk"]
+    assert risk["factors"] == [
+        "closed_balances",
+        "cross_domain_coupling",
+        "unverified_models",
+        "contractual_traceability",
+        "basis_feasibility",
+    ]
+    assert 1 <= risk["low_max"] < risk["medium_max"] <= 5
+    plan = launch_dsh._hierarchy_plan(args, config)
+    plan_config = launch_dsh._plan_config(_toolchain(root), config, args, "web", plan)
+    assert plan_config["risk"]["assistant"] == "azoth-planner-assistant"
+    assert plan_config["risk"]["omittedBand"] == "high"
+    assert plan_config["risk"]["plannerLeads"] == [
+        "azoth-lead-core",
+        "azoth-lead-safety",
+        "azoth-lead-data",
+    ]

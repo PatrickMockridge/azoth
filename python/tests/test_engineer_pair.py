@@ -132,3 +132,46 @@ def test_the_expected_findings_cover_the_recorded_defects() -> None:
         "16.73",
     ):
         assert phrase in text, phrase
+
+
+def test_the_planner_assistant_carries_the_risk_contract() -> None:
+    prompt = _read("agents/deepseek/prompts/planner-assistant.md")
+    for phrase in (
+        "closed_balances",
+        "cross_domain_coupling",
+        "unverified_models",
+        "contractual_traceability",
+        "basis_feasibility",
+        "maximum",
+        "VERDICT: pass",
+        "VERDICT: hold",
+        "A-nn",
+        "headline: true",
+        "do not do engineering",
+        "do not rewrite",
+        "delegate",
+    ):
+        assert phrase in prompt, phrase
+
+
+def test_the_risk_rubric_matches_the_config_and_the_guard() -> None:
+    config = tomllib.loads(_read("agents/deepseek/harness.toml"))
+    risk = config["plan"]["risk"]
+    assert risk["omitted_band"] == "high"
+    assert 1 <= risk["low_max"] < risk["medium_max"] <= 5
+    prompt = _read("agents/deepseek/prompts/planner.md")
+    guard = _read("agents/deepseek/plugin/guard.js")
+    assert "highest factor" in " ".join(prompt.split())
+    for factor in risk["factors"]:
+        assert factor in prompt, factor
+        assert f"'{factor}'" in guard, factor
+
+
+def test_the_assistant_covers_the_az_feed_09_defects() -> None:
+    prompt = _read("agents/deepseek/prompts/planner-assistant.md")
+    basis = _read("case-studies/azoth-feed-09/model/basis_solve.json")
+    assert "8.176" in basis
+    assert "8.18" in prompt
+    assert "headline: true" in prompt
+    assert "manual" in prompt
+    assert "consistency" in prompt

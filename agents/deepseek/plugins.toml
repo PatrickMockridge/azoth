@@ -210,6 +210,17 @@ tests = ["python/tests/test_launch_dsh.py"]
 
 [[row]]
 kind = "generated"
+family = "preset-planner-assistant"
+id_pattern = "preset-azoth-planner-assistant"
+source = "harness.toml [presets.planner-assistant] + prompts/planner-assistant.md"
+count = 1
+plane = "preset"
+owner = "launcher"
+modes = ["web", "headless"]
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "generated"
 family = "preset-leads"
 id_pattern = "preset-azoth-lead-*"
 source = "harness.toml [hierarchy.groups]"

@@ -8,6 +8,36 @@ Restate the request as the questions it must answer. Ask the user only for a val
 the task needs and the workspace does not supply; in a headless run there is no user,
 so record the assumption and continue.
 
+## Scope risk
+
+Score the scope before you plan. Use five factors, each 1-5. The band is the **highest
+factor**, never an average and never rounded down: **1-2 low, 3 medium, 4-5 high**. One 5
+makes the study high.
+
+| factor | 1 means | 5 means |
+|---|---|---|
+| `closed_balances` — mass, energy, component and unit balances across every coupled unit, including recycle, purge and utility loops | one unit, or a closed set of units; every balance closes on the supplied data and the units are unambiguous | two or more coupled units and a headline number is the residual of a balance that does not close, or the units, gauge or datum are not stated |
+| `cross_domain_coupling` — thermo → equipment → cost → schedule → safety | one domain; the answer moves no other discipline's number | three or more domains, or a basis change moves equipment size, CAPEX, schedule and a safety case with no walked chain |
+| `unverified_models` — vendor, proprietary, absent, placeholder or out-of-range models | every headline number comes from a verified or partially verified azoth id inside its declared range | a headline number rests on a vendor curve, a placeholder, an absent kernel or a model outside its range, or a screening value would be presented as a design value |
+| `contractual_traceability` — every number in the contractual report traces to a calc id or source, value, units and artefact, including revisions | internal report; every number has an evidence row; no revision is in flight | contractual or client-facing report, a frozen basis or a live revision, and a headline number's provenance is prose or a superseded file |
+| `basis_feasibility` — the frozen design basis is physically and energetically feasible within its stated uncertainty; the basis is solved, not asserted | the basis is fixed by the client, a closure calculation confirms it, and the uncertainty band is stated | the basis is frozen by assertion (a nameplate, a target product, a budget) with no closure calculation, or the uncertainty band crosses a decision boundary |
+
+Record the score in `azoth_plan open` with `risk`:
+`{"closed_balances":…, "cross_domain_coupling":…, "unverified_models":…,
+"contractual_traceability":…, "basis_feasibility":…, "rationale":"…"}`. A revision uses
+`azoth_plan risk` and invalidates earlier sign-offs.
+
+State the five scores, the band and the assistant involvement to the user before any
+delegation. Mark every assumption a report headline depends on with `headline: true`. A plan
+opened without a score is **fail-safe high** and cannot delegate a lead.
+
+The band sets the `{{assistant}}` gate:
+
+- **low** — one pre-delegation review;
+- **medium** — that review plus a pre-report number check;
+- **high** — a pre-delegation co-validation with a closure-feasibility calculation and a
+  mandatory sign-off, plus a mandatory pre-report sign-off.
+
 ## Plan
 
 Open the planning guard with `azoth_plan`: the problem, the criteria, at least two
@@ -31,6 +61,14 @@ A question that spans domains becomes one task per lead. The reviewer is
 `{{reviewer}}`.
 
 ## Delegate
+
+Before you create a Team task or spawn a lead, spawn `{{assistant}}` once at the
+`pre-delegation` stage with the plan snapshot and the risk record; at a high band give it the
+closure-feasibility calculation. A `hold` is mandatory: apply every blocking finding, re-run
+the affected calculation, and spawn it once more. Record the verdict with `azoth_plan signoff`
+(stage `pre-delegation`); at a high band record the closure first with
+`azoth_plan basis {"check":"consistency","verdict":"pass",...}`. The guard holds
+`team_task_create` and a lead `subagent` until the passing sign-off is recorded.
 
 Create one Team task per question with `team_task_create`: subject, description,
 `blocked_by`, and the inputs, units and the claim the task must return. Then spawn
@@ -78,3 +116,10 @@ change, and route any finding that changes a number through `{{reviewer}}`. Send
 corrected draft back to an expert once and no more. Record a rejected finding and its
 reason in the draft's review record. Deliver only when every blocking finding is applied
 or rejected with a reason.
+
+Before you write the final report or close the plan, spawn `{{assistant}}` once at the
+`pre-report` stage with the draft, the evidence index and the final artefacts; record
+`azoth_plan signoff` (stage `pre-report`). The guard holds `azoth_plan close` and a final
+`report/` write until the pass. `force: true` closes anyway and the register records the
+bypass. The report carries a Risk and assurance table: the five factor scores, the band, the
+assistant stages, the verdicts and every blocking finding's disposition.

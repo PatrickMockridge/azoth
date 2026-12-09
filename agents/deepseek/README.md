@@ -111,7 +111,10 @@ be changed in the composer's model menu.
   reason. A trip holds the calculation until `reopen` returns to the decision or `resolve`
   records evidence that the assumption survived. `permit` records an external bash
   calculation — command, scope, purpose and verification — and a matching command is
-  refused until the user approves it. `dispense` records the minimum departure from the
+  refused until the user approves it. `risk` scores the five-factor scope risk and `signoff`
+  records the planner assistant's verdict for the pre-delegation or pre-report stage; the
+  guard holds lead delegation, `close` and a final `report/` write until the stage's passing
+  sign-off. `dispense` records the minimum departure from the
   requested method or scope when no available calculation resolves a gap — an input from a
   named source, another route, a narrower question or an omitted quantity — and holds
   calculations until the user grants or declines it; a grant is bannered on every result it
@@ -162,7 +165,8 @@ curated subset in [`harness.toml`](harness.toml) instead; the roster requires `f
 [`agents/deepseek/skills/azoth-intake.md`](skills/azoth-intake.md) are harness-only procedures, not catalog
 skills: they are what `/azoth-hazop` and `/intake` load.
 
-The web launch composes one roster: the planning hierarchy (`azoth-planner`, the
+The web launch composes one roster: the planning hierarchy (`azoth-planner`,
+`azoth-planner-assistant`, the
 `azoth-lead-*` presets, one preset per catalog skill, `azoth-reviewer`), the
 deliverable experts, the engineer presets, and the HAZOP and intake quartets. The
 planner sees the full catalog and routes each question to a lead; a lead sees its domains'

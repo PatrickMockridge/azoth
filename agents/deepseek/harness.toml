@@ -51,6 +51,27 @@ failure_trip_after = 3
 # Mount the job_output/job_list/job_kill tools for the web engineer.
 job_tools = true
 
+# The scope-risk gate. The planner scores five factors 1-5 and the band is the highest
+# factor; an unscored plan is fail-safe high. The planner assistant must sign off at the
+# stages the band selects before delegation and before the report.
+[plan.risk]
+enabled = true
+factors = [
+  "closed_balances",
+  "cross_domain_coupling",
+  "unverified_models",
+  "contractual_traceability",
+  "basis_feasibility",
+]
+assistant = "planner-assistant"
+low_max = 2
+medium_max = 3
+omitted_band = "high"
+pre_delegation_bands = ["low", "medium", "high"]
+co_validation_bands = ["high"]
+pre_report_bands = ["medium", "high"]
+closure_bands = ["high"]
+
 [plan.warning_categories]
 SOLVER_NOT_CONVERGED = "numerical"
 TRIVIAL_SOLUTION = "numerical"
@@ -67,6 +88,7 @@ MISSING_EVIDENCE = "evidence"
 enabled = true
 planner = "planner"
 reviewer = "reviewer"
+assistant = "planner-assistant"
 lead_prompt = "prompts/leader.md"
 specialist_prompt = "prompts/specialist.md"
 # planner -> lead -> specialist; a depth-3 spawn is refused.
@@ -262,6 +284,13 @@ prompt = "prompts/engineer-originator.md"
 id = "azoth-planner"
 order = 2
 prompt = "prompts/planner.md"
+
+[presets.planner-assistant]
+id = "azoth-planner-assistant"
+order = 3
+name = "Planner assistant — risk gate"
+description = "Enforce basis closure, falsifier discipline and number traceability before delegation and before the report. Spawned by the planner; do not select as a session root."
+prompt = "prompts/planner-assistant.md"
 
 [presets.reviewer]
 id = "azoth-reviewer"
