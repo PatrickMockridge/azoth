@@ -75,13 +75,6 @@ pub fn gerg2008_eos_phase(
     };
 
     let x = composition(components, z, tables)?;
-    let sum: f64 = x.iter().skip(1).sum();
-    if !sum.is_finite() {
-        return Err(AzothError::invalid_input(
-            "z",
-            "the composition is not finite; every mole fraction must be a number",
-        ));
-    }
 
     let p_kpa = P.value / 1000.0;
     let density = gerg2008::phase_density(liquid, T.value, p_kpa, &x, tables).ok_or(
@@ -152,6 +145,12 @@ pub(crate) fn composition(
         x[index] += fraction;
     }
     let sum: f64 = x.iter().skip(1).sum();
+    if !sum.is_finite() {
+        return Err(AzothError::invalid_input(
+            "z",
+            "the composition is not finite; every mole fraction must be a number",
+        ));
+    }
     if (sum - 1.0).abs() > 1.0e-9 {
         return Err(AzothError::invalid_input(
             "z",
