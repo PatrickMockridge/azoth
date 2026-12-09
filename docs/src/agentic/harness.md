@@ -640,7 +640,9 @@ through the harness. The first, [`azoth-feed-08`](../../../case-studies/azoth-fe
 is the notebook-08 offshore-debottlenecking FEED follow-on: equipment, materials, manhours, cost,
 a DEXPI PFD, reports, a project plan and an independent HAZOP close-out. Its README records the
 prompts, the 23-minute and 7-minute rounds, and the roughly half-hour, roughly 12-million-token
-session.
+session. The second, [`azoth-feed-09`](../../../case-studies/azoth-feed-09/README.md), is the
+notebook-09 blue-hydrogen FEED follow-on: a solved 111.30 MW SMR + CCS basis, equipment, cost,
+schedule, drawings, a report and an independent 10-node HAZOP.
 
 ## Licence
 

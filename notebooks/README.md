@@ -19,7 +19,8 @@ renders the tables and figures, and CI re-executes them so they cannot stop runn
 The FEED follow-on to notebook 08 is
 [`case-studies/azoth-feed-08`](../case-studies/azoth-feed-08/README.md): equipment, materials,
 manhours, cost, a DEXPI PFD, an engineering report, a project plan and an independent HAZOP
-close-out. Notebook 09 is the frozen basis for a blue hydrogen FEED and HAZOP study.
+close-out. Notebook 09 is the frozen basis for a blue hydrogen FEED and HAZOP study; its
+follow-on is [`case-studies/azoth-feed-09`](../case-studies/azoth-feed-09/README.md).
 
 ## Run them
 

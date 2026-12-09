@@ -1,0 +1,364 @@
+{
+  "case": "AZ-FEED-09",
+  "revision": "Rev B — cost and schedule consequences of the independent HAZOP",
+  "question": "Q6 rev B — what the 12 basis-invalidating HAZOP actions cost, what they do to the schedule, and what the levelised cost becomes",
+  "screening": "every cost is AACE Class 4, 2025 USD, CEPCI 810, location factor 1.15, band -30/+50 % on the delta; not a quotation",
+  "produced_by": "model/field_cost.py rev B",
+  "provenance": {
+    "path_used": "factored (this transcription); model/field_cost.py re-issues the azoth calls and rewrites this file — its output governs if the two disagree",
+    "baseline": "process.equipment_cost_estimate (10 rows) + process.topsides_facility_cost (10 rows), rev A, partially_verified",
+    "new_items": "derived: arithmetic on process.equipment_cost_estimate outputs — area^0.6 scaling from the package's own waste-heat boiler (1200 m2, TMC 1.517 MUSD), a weight rate for V-306, volume^0.6 for the V-201 upgrade — times the package's installed/module ratio 3.4119.  The script re-costs the same six items directly with process.equipment_cost_estimate and re-runs process.topsides_facility_cost on the 16 rows.",
+    "v306_size": "Souders-Brown K 0.107 m/s, the package's A-11 basis (0.63 m required, 0.9 m selected, 5 t); process.separator sizes it in the script",
+    "allowances": "ASSUMPTION A22-A26: azoth has no kind for a packaged boiler, a flare package, a gas detector, a rupture disc or an engineering study",
+    "warnings": "every azoth id behind the baseline is partially_verified; a partially verified screening number is not a design deliverable, and a class-4 estimate is not a quotation"
+  },
+  "baseline_rev_a": {
+    "total_installed_musd": 339.301103816,
+    "total_module_musd": 99.444812749,
+    "installed_per_module_ratio": 3.4119,
+    "opex_musd_per_year": 34.165203548,
+    "class_4_range_musd": [237.5, 509.0]
+  },
+  "hazop_delta_capex": {
+    "total_module_musd": 2.8134,
+    "total_installed_musd": 21.559,
+    "class_4_band_musd": [15.09, 32.34],
+    "items": [
+      {
+        "id": "D1",
+        "hazop_rows": ["HAZ-13", "HAZ-12", "HAZ-17"],
+        "item": "E-103 feed/effluent exchanger (6.0 MW) and reformer convection feed-preheat coil (2.943 MW): the 8.943 MW the energy closure is short",
+        "size_basis": "E-103: 26 t/h mixed feed heated 298->533 K; U 50 W/m2K, LMTD 503 K, Ft 0.95 -> 251 m2, +10 % margin = 275 m2.  Convection coil: 2.943 MW, flue 1050->600 C, U 25 W/m2K, LMTD 478 K -> 246 m2 = 250 m2.",
+        "total_module_musd": 1.2187,
+        "installed_from_module_musd": 4.158,
+        "allowances_musd": [{"what": "Reformer convection-bank addition (ductwork, supports, stack, burner trim) in the reformer vendor's scope", "installed_musd": 2.5}],
+        "delta_installed_musd": 6.658
+      },
+      {
+        "id": "D2",
+        "hazop_rows": ["HAZ-53"],
+        "item": "LP steam coil in the convection section (4.60 MW, 7.74 t/h) and a fired auxiliary boiler for the balance (20.49 t/h of the 28.23 t/h)",
+        "size_basis": "coil: flue 600->250 C, U 35 W/m2K, LMTD 195 K -> 674 m2 = 700 m2.  Boiler: 28.23 - 7.74 = 20.49 t/h at 2.14 GJ/t = 12.18 MW thermal, 13.53 MW fuel at 0.90.",
+        "total_module_musd": 1.0977,
+        "installed_from_module_musd": 3.745,
+        "allowances_musd": [{"what": "Packaged gas-fired auxiliary boiler, 21 t/h, 12.2 MW", "installed_musd": 2.97}],
+        "delta_installed_musd": 6.715
+      },
+      {
+        "id": "D3",
+        "hazop_rows": ["HAZ-54", "HAZ-55"],
+        "item": "V-306 knockout drum ahead of the two-phase PSV and the re-sized LP flare package",
+        "size_basis": "V-306: 6.681 kg/s two-phase at 37.41 bara / 313.15 K; K 0.107 m/s -> u 0.68 m/s, 0.210 m3/s -> 0.63 m required, 0.9 m x 3.5 m T/T, 40 barg, 5 t.  Flare: 26 052 kg/h simultaneous header load.",
+        "total_module_musd": 0.2755,
+        "installed_from_module_musd": 0.94,
+        "allowances_musd": [{"what": "LP flare package: tip, 60 m stack, ignition, KO drum and radiation study for 26 052 kg/h", "installed_musd": 4.2}],
+        "delta_installed_musd": 5.14
+      },
+      {
+        "id": "D4",
+        "hazop_rows": ["HAZ-43"],
+        "item": "CO2 dehydration upgrade from <50 ppmv to <30 ppmv water (V-201)",
+        "size_basis": "13.64 kg/h water x 8 h / 20 kg water per 100 kg sieve = 545 kg/bed at 650 kg/m3 = 0.839 m3; a 40 % mass-transfer-zone margin for the <30 ppmv guarantee gives 1.17 m3/bed, 2.35 m3 total against 1.68 m3: 1.35 m x 9.5 m with 7.0 m of sieve.",
+        "total_module_musd": 0.2215,
+        "installed_from_module_musd": 0.756,
+        "allowances_musd": [{"what": "Water analyser after V-201 with a trip to the vent", "installed_musd": 0.15}],
+        "delta_installed_musd": 0.906
+      },
+      {
+        "id": "D5",
+        "hazop_rows": ["HAZ-58"],
+        "item": "H2 detection and UV/IR flame-detection package (analyser house, compressor enclosure, PSA valve skid)",
+        "size_basis": "32 point H2 detectors at 2 800 USD, 14 UV/IR at 6 500 USD, F&G panel 250 000, engineering 150 000, installation 60 % of devices.",
+        "total_module_musd": 0.0,
+        "installed_from_module_musd": 0.0,
+        "allowances_musd": [{"what": "H2 detection and UV/IR package", "installed_musd": 0.69}],
+        "delta_installed_musd": 0.69
+      },
+      {
+        "id": "D6",
+        "hazop_rows": ["HAZ-56"],
+        "item": "CO2 dense-phase relief device on X-301 (vendor-qualified, dry-ice assessed)",
+        "size_basis": "134 bara dense phase; kappa 14.30 and Z 0.254 bar the API 520 gas equation, so the device is a qualified rupture disc plus restriction orifice and a cold vent.",
+        "total_module_musd": 0.0,
+        "installed_from_module_musd": 0.0,
+        "allowances_musd": [{"what": "Dense-phase relief device and vendor qualification", "installed_musd": 0.85}],
+        "delta_installed_musd": 0.85
+      },
+      {
+        "id": "D7",
+        "hazop_rows": ["HAZ-40"],
+        "item": "PSA bed fatigue assessment to ASME VIII-2 Part 5 and B31.12 (262 800 cycles/y per bed)",
+        "size_basis": "third-party cyclic assessment, 8 weeks, 2 engineers; a fabrication-release hold point, not a delivery.",
+        "total_module_musd": 0.0,
+        "installed_from_module_musd": 0.0,
+        "allowances_musd": [{"what": "PSA fatigue assessment", "installed_musd": 0.25}],
+        "delta_installed_musd": 0.25
+      },
+      {
+        "id": "D8",
+        "hazop_rows": ["HAZ-58"],
+        "item": "Buoyancy-aware CFD dispersion study and detector siting",
+        "size_basis": "10 weeks; the 31.9 m LFL contour and the 5.40 m 4.73 kW/m2 distance are SCREENING and are not layout distances.",
+        "total_module_musd": 0.0,
+        "installed_from_module_musd": 0.0,
+        "allowances_musd": [{"what": "CFD dispersion study", "installed_musd": 0.35}],
+        "delta_installed_musd": 0.35
+      }
+    ]
+  },
+  "capex_new": {
+    "total_installed_musd": 360.86,
+    "delta_musd": 21.559,
+    "delta_fraction": 0.0635,
+    "class_4_band_musd": [252.6, 541.3],
+    "note": "the reformer is still priced as a reactor, not a fired furnace, so this remains a floor (rev A R10); the delta does not repair that.  The delta is 6.4 % of the installed CAPEX and covers 10 of the 59 HAZOP rows; the other 49 carry a calculation, a vendor guarantee or scope owned by another group (K-100 inlet compressor, gas analysers, ESD/valve packages, burner management, V-101/A-101 relief)."
+  },
+  "opex_new": {
+    "delta_lines": [
+      {"line": "auxiliary boiler fuel (LP reboiler steam balance)", "basis": "20.49 t/h at 2.14 GJ/t = 12.18 MW thermal, 0.90 efficiency = 13.53 MW NG at 6.0 USD/GJ = 389 606 GJ/y", "value_musd": 2.338},
+      {"line": "maintenance on the added equipment", "basis": "4 % of the added total module cost (2.8134 MUSD)", "value_musd": 0.113},
+      {"line": "maintenance on the installed allowances", "basis": "2 % of the boiler, flare, detection, drum and convection-bank installed cost (11.21 MUSD)", "value_musd": 0.224},
+      {"line": "insurance and G&A on the added CAPEX", "basis": "1.0 % of the 21.559 MUSD delta", "value_musd": 0.216},
+      {"line": "detection package maintenance and calibration", "basis": "allowance for 46 detectors and the F&G panel", "value_musd": 0.1}
+    ],
+    "delta_musd_per_year": 2.991,
+    "total_musd_per_year": 37.156,
+    "note": "the rev-A 'flare, blowdown and consumables' allowance of 0.5 MUSD/y is now the operating cost of a costed flare package, not removed; the mol-sieve sorbent increment is 0.002 MUSD/y and is not carried"
+  },
+  "levelised": {
+    "convention": "annual capital charge = CRF(8 %, 20 y) = 0.101853 on total installed CAPEX, plus the full OPEX; no escalation, no working capital; 8 000 h/y (A03); 2.0 t/h H2 and 18.124 t/h CO2 captured",
+    "before": {
+      "capex_musd": 339.301,
+      "annual_capital_charge_musd": 34.559,
+      "opex_musd_per_year": 34.165,
+      "total_annual_musd": 68.724,
+      "crf": 0.101853,
+      "opex_usd_per_t_h2": 2135.3,
+      "levelised_usd_per_t_h2": 4295.3,
+      "levelised_usd_per_kg_h2": 4.295,
+      "opex_usd_per_t_co2": 235.7,
+      "levelised_usd_per_t_co2": 474.1
+    },
+    "after": {
+      "capex_musd": 360.86,
+      "annual_capital_charge_musd": 36.755,
+      "opex_musd_per_year": 37.156,
+      "total_annual_musd": 73.911,
+      "crf": 0.101853,
+      "opex_usd_per_t_h2": 2322.2,
+      "levelised_usd_per_t_h2": 4619.4,
+      "levelised_usd_per_kg_h2": 4.619,
+      "opex_usd_per_t_co2": 256.3,
+      "levelised_usd_per_t_co2": 509.9
+    },
+    "delta": {
+      "levelised_usd_per_t_h2": 324.1,
+      "levelised_usd_per_kg_h2": 0.324,
+      "levelised_usd_per_t_co2": 35.8,
+      "fraction_of_levelised": 0.0755
+    },
+    "sensitivity": {
+      "boiler flue captured (A33)": "16.6 MW of fuel instead of 13.53 (+23 %), OPEX +0.54 MUSD/y, 90 % capture held: +34 USD/t H2",
+      "carbon price on the vented boiler CO2 (21 818 t/y)": "80 USD/t adds 1.75 MUSD/y: +109 USD/t H2; 40 USD/t adds +55 USD/t H2",
+      "boiler at full 28.23 t/h (no convection coil credit)": "13.53 -> 18.65 MW fuel, +0.88 MUSD/y: +55 USD/t H2",
+      "class-4 band on the delta": "CAPEX 354.4-371.6 MUSD, levelised 4 578-4 688 USD/t H2"
+    }
+  },
+  "emissions_consequence": {
+    "boiler_co2_t_per_year": 21818.0,
+    "boiler_co2_t_per_h": 2.727,
+    "capture_before": 0.9,
+    "capture_after_boiler_vented": 0.7927,
+    "emitted_t_per_h_after": 4.741,
+    "note": "A33: the boiler flue is vented in this cost case, so the 90 % claim falls to 79.3 %.  Capturing it puts 2.73 t/h more CO2 into the flue amine, which needs 8.2 GJ/h more reboiler duty, which needs 2.5 MW more fuel: the loop closes at 16.6 MW of fuel (a 23 % larger boiler) and holds 90 %.  The amine duty must be re-run to confirm it."
+  },
+  "schedule": {
+    "baseline_weeks": 48,
+    "new_duration_weeks": 53,
+    "delta_weeks": 5,
+    "zero_float_activities": ["A01", "A02", "A22", "A06", "A10", "A11", "A12", "A13", "A14", "A15", "A17", "A18", "A19", "A20"],
+    "critical_path": "A01 (0-4) -> A02 (2-8) -> A22 (8-34) -> A11 (30-40) -> A12 (34-44) -> A18 (45-48) -> A19 (48-51) -> A20 (51-53), with a second zero-float chain through detailed engineering A01 -> A06 (4-24) -> A10 (20-32) -> A11",
+    "baseline_critical_path": "A01 -> A06 -> A10 -> A11 -> A12 -> A18 -> A19 -> A20",
+    "baseline_reproduction": {
+      "duration_weeks": 48,
+      "zero_float_activities": ["A01", "A06", "A10", "A11", "A12", "A13", "A14", "A15", "A17", "A18", "A19", "A20"],
+      "verdict": "the same lags and link kinds on the frozen 20-activity set reproduce 48 weeks and the frozen critical path is inside the zero-float set, so the 5 weeks are the new items"
+    },
+    "activities": [
+      {"id": "A01", "activity": "FEED close-out and design freeze (P&IDs, datasheets, line list)", "start_week": 0, "duration_weeks": 4, "finish_week": 4, "total_float_weeks": 0, "changed": ""},
+      {"id": "A02", "activity": "Long-lead PO: reformer tubes, manifolds, catalyst + the convection bank", "start_week": 2, "duration_weeks": 6, "finish_week": 8, "total_float_weeks": 0, "changed": "extended 4 -> 6 weeks for the convection-bank and E-103 scope"},
+      {"id": "A03", "activity": "Long-lead PO: PSA package (22-week lead)", "start_week": 2, "duration_weeks": 4, "finish_week": 6, "total_float_weeks": 47, "changed": ""},
+      {"id": "A04", "activity": "Long-lead PO: CO2 compressor train, 4 stages (26-week lead)", "start_week": 2, "duration_weeks": 4, "finish_week": 6, "total_float_weeks": 10, "changed": ""},
+      {"id": "A05", "activity": "Long-lead PO: syngas and flue-gas amine packages (24-week lead)", "start_week": 2, "duration_weeks": 4, "finish_week": 6, "total_float_weeks": 47, "changed": ""},
+      {"id": "A06", "activity": "Detailed engineering: civil, structural, piping, E&I", "start_week": 4, "duration_weeks": 20, "finish_week": 24, "total_float_weeks": 0, "changed": "extended 16 -> 20 weeks for 8 new packages"},
+      {"id": "A07", "activity": "HAZOP, LOPA and SIL assignment (10 nodes) and the 12 basis-invalidating actions", "start_week": 8, "duration_weeks": 8, "finish_week": 16, "total_float_weeks": 37, "changed": "extended 4 -> 8 weeks"},
+      {"id": "A08", "activity": "Environmental permit application (SEPA) and COMAH notification", "start_week": 4, "duration_weeks": 12, "finish_week": 16, "total_float_weeks": 4, "changed": ""},
+      {"id": "A09", "activity": "PSR notification, H2 and CO2 pipeline design and route survey", "start_week": 6, "duration_weeks": 18, "finish_week": 24, "total_float_weeks": 9, "changed": ""},
+      {"id": "A10", "activity": "Civil works, piling and foundations", "start_week": 20, "duration_weeks": 12, "finish_week": 32, "total_float_weeks": 0, "changed": ""},
+      {"id": "A11", "activity": "Steel erection and equipment setting (reformer, columns, PSA)", "start_week": 30, "duration_weeks": 10, "finish_week": 40, "total_float_weeks": 0, "changed": ""},
+      {"id": "A12", "activity": "Piping erection and mechanical completion", "start_week": 34, "duration_weeks": 10, "finish_week": 44, "total_float_weeks": 0, "changed": ""},
+      {"id": "A13", "activity": "E&I installation, loop checks and function testing", "start_week": 38, "duration_weeks": 8, "finish_week": 46, "total_float_weeks": 0, "changed": ""},
+      {"id": "A14", "activity": "Vendor commissioning: reformer, shift, amine, PSA", "start_week": 40, "duration_weeks": 8, "finish_week": 48, "total_float_weeks": 0, "changed": ""},
+      {"id": "A15", "activity": "CO2 compressor and H2 compressor run-in (API 617 checks)", "start_week": 42, "duration_weeks": 6, "finish_week": 48, "total_float_weeks": 0, "changed": ""},
+      {"id": "A16", "activity": "CO2 export pipeline tie-in and dense-phase readiness", "start_week": 36, "duration_weeks": 8, "finish_week": 44, "total_float_weeks": 9, "changed": ""},
+      {"id": "A17", "activity": "Nitrogen leak test, drying, inerting and gas freeing", "start_week": 44, "duration_weeks": 4, "finish_week": 48, "total_float_weeks": 0, "changed": ""},
+      {"id": "A18", "activity": "First gas, reformer heat-up and catalyst reduction/activation", "start_week": 45, "duration_weeks": 3, "finish_week": 48, "total_float_weeks": 0, "changed": ""},
+      {"id": "A19", "activity": "Energisation, performance test at 2.0 t/h, 90 % capture and the LP steam balance", "start_week": 48, "duration_weeks": 3, "finish_week": 51, "total_float_weeks": 0, "changed": "extended 2 -> 3 weeks for the steam and detection tests"},
+      {"id": "A20", "activity": "Handover, punch-list close-out and ramp-up", "start_week": 51, "duration_weeks": 2, "finish_week": 53, "total_float_weeks": 0, "changed": ""},
+      {"id": "A21", "activity": "E-103 feed/effluent exchanger: PO and fabrication (30-week lead)", "start_week": 8, "duration_weeks": 30, "finish_week": 38, "total_float_weeks": 2, "changed": "new"},
+      {"id": "A22", "activity": "Reformer convection bank + LP steam coil: vendor redesign and delivery (26 weeks)", "start_week": 8, "duration_weeks": 26, "finish_week": 34, "total_float_weeks": 0, "changed": "new"},
+      {"id": "A23", "activity": "Auxiliary boiler package: PO and delivery (22 weeks)", "start_week": 8, "duration_weeks": 22, "finish_week": 30, "total_float_weeks": 14, "changed": "new"},
+      {"id": "A24", "activity": "V-306 knockout drum: fabrication and delivery (16 weeks)", "start_week": 10, "duration_weeks": 16, "finish_week": 26, "total_float_weeks": 8, "changed": "new"},
+      {"id": "A25", "activity": "Flare package: vendor design, fabrication and delivery (24 weeks)", "start_week": 10, "duration_weeks": 24, "finish_week": 34, "total_float_weeks": 11, "changed": "new"},
+      {"id": "A26", "activity": "V-201 dehydration upgrade: vendor design and delivery (24 weeks)", "start_week": 8, "duration_weeks": 24, "finish_week": 32, "total_float_weeks": 18, "changed": "new"},
+      {"id": "A27", "activity": "CO2 dense-phase relief device: vendor qualification and delivery (20 weeks)", "start_week": 10, "duration_weeks": 20, "finish_week": 30, "total_float_weeks": 20, "changed": "new"},
+      {"id": "A28", "activity": "H2 detection and UV/IR package: design, procurement, FAT (14 weeks)", "start_week": 10, "duration_weeks": 14, "finish_week": 24, "total_float_weeks": 20, "changed": "new"},
+      {"id": "A29", "activity": "PSA fatigue assessment (VIII-2 Pt 5 / B31.12 cyclic, 8 weeks)", "start_week": 8, "duration_weeks": 8, "finish_week": 16, "total_float_weeks": 37, "changed": "new"},
+      {"id": "A30", "activity": "CFD dispersion study (buoyancy-aware) and detector siting (10 weeks)", "start_week": 6, "duration_weeks": 10, "finish_week": 16, "total_float_weeks": 8, "changed": "new"},
+      {"id": "A31", "activity": "Flare package erection, relief and detection commissioning", "start_week": 34, "duration_weeks": 8, "finish_week": 42, "total_float_weeks": 11, "changed": "new"}
+    ],
+    "note": "A29's 37 weeks is float to handover, not the governing constraint: the fatigue assessment is a fabrication-release hold on the PSA package at wk 16.  The frozen overlaps are kept as they are (A36); this is a rebuild of the same plan with the new scope, not a re-logic of the old one."
+  },
+  "assumptions": [
+    {"id": "A01", "name": "natural gas price", "value": 6.0, "unit": "USD/GJ LHV", "effect": "OPEX +/- 2.88 MUSD/yr per 1 USD/GJ; +/- 180 USD/t H2 per 1 USD/GJ"},
+    {"id": "A02", "name": "industrial electricity price", "value": 0.1, "unit": "USD/kWh", "effect": "OPEX +/- 0.335 MUSD/yr per 0.01 USD/kWh at 8000 h and 4.18 MW"},
+    {"id": "A03", "name": "annual operating hours", "value": 8000, "unit": "h/yr", "effect": "91.3 % availability; every OPEX line and the cost per t H2 scale with it"},
+    {"id": "A04", "name": "discount rate (annualisation only)", "value": 0.08, "unit": "-", "effect": "20-year CRF 0.1018; +/- 1 % moves the annual capital charge +/- 3.5 MUSD/yr"},
+    {"id": "A05", "name": "ASU specific power (ATR alternative only)", "value": 0.4, "unit": "kWh/Nm3 O2", "effect": "VENDOR/ASSUMPTION: 1.39 MW at 3,462 Nm3/h O2; 0.11 MUSD/yr"},
+    {"id": "A06", "name": "amine make-up", "value": 1.5, "unit": "kg/t CO2", "effect": "0.65 MUSD/yr at 3.0 USD/kg and 144,960 t CO2/yr"},
+    {"id": "A07", "name": "catalyst and sorbent replacement", "value": 0.44, "unit": "MUSD/yr", "effect": "SMR 40 t/5 y, HTS 25 t/5 y, LTS 20 t/4 y, PSA sorbent 72 t/8 y"},
+    {"id": "A08", "name": "operations labour", "value": 2.4, "unit": "MUSD/yr", "effect": "40 FTE at 60,000 USD/yr"},
+    {"id": "A09", "name": "maintenance", "value": 0.04, "unit": "fraction of total module cost", "effect": "3.98 MUSD/yr on the calc's 99.44 MUSD total module cost"},
+    {"id": "A10", "name": "insurance and G&A", "value": 0.01, "unit": "fraction of installed CAPEX", "effect": "3.39 MUSD/yr on the 339.3 MUSD installed CAPEX"},
+    {"id": "A11", "name": "CO2 transport and storage", "value": 15.0, "unit": "USD/t CO2", "effect": "2.17 MUSD/yr on 144,960 t/yr; +/- 5 USD/t moves OPEX +/- 0.72 MUSD/yr"},
+    {"id": "A12", "name": "flare, blowdown and consumables allowance", "value": 0.5, "unit": "MUSD/yr", "effect": "no azoth flare-package kind; carried as an allowance, now the operating cost of a costed flare package"},
+    {"id": "A13", "name": "grey hydrogen benchmark", "value": 10.0, "unit": "kg CO2/kg H2", "effect": "the CO2-avoided basis; 20.0 t/h at 2.0 t/h H2"},
+    {"id": "A14", "name": "ATR fired-fuel share", "value": 0.05, "unit": "fraction of NG", "effect": "autothermal ATR needs 5 % of the NG for preheat/utilities against the SMR's 25 %"},
+    {"id": "A15", "name": "ASU battery-limit cost (ATR alternative only)", "value": 50.0, "unit": "MUSD", "effect": "CAPEX increment; the ATR drops the flue-gas amine the calc prices"},
+    {"id": "A16", "name": "CAPEX basis year and index", "value": 2025, "unit": "year (CEPCI 810)", "effect": "the class default; no escalation applied"},
+    {"id": "A17", "name": "location factor", "value": 1.15, "unit": "-", "effect": "UK/Scotland onshore on a US Gulf Coast base (Turton 1.10-1.20)"},
+    {"id": "A18", "name": "heat-integration split of the 8.943 MW gap", "value": 8.943, "unit": "MW", "effect": "E-103 6.000 MW + convection feed coil 2.943 MW; +/- 0.3 MUSD of installed cost"},
+    {"id": "A19", "name": "flue-gas heat available in the convection section", "value": 45.0, "unit": "t/h at 1050 C, cp 1.15 kJ/kg/K", "effect": "~12.8 MW between 1050 and 160 C; the feed coil takes 2.94 MW (1050-600 C) and the LP coil 4.60 MW (600-250 C)"},
+    {"id": "A20", "name": "flue-gas heat the convection section may NOT take", "value": 0.0, "unit": "MW beyond A18", "effect": "the 0.80 fired efficiency already counts that heat as lost; taking it twice is the double count HAZ-53 flags"},
+    {"id": "A21", "name": "LP steam split and boiler efficiency", "value": 0.9, "unit": "-", "effect": "coil 7.74 t/h of the 28.23 t/h; boiler 20.49 t/h = 12.18 MW thermal = 13.53 MW fuel"},
+    {"id": "A22", "name": "auxiliary boiler CAPEX", "value": 145.0, "unit": "kUSD per t/h", "effect": "2.97 MUSD installed at 20.5 t/h; a firm 28.2 t/h boiler is +0.9 MUSD"},
+    {"id": "A23", "name": "flare package CAPEX", "value": 161.0, "unit": "USD per kg/h", "effect": "4.20 MUSD installed for the 26 052 kg/h LP header"},
+    {"id": "A24", "name": "H2 detection unit rates", "value": 2800.0, "unit": "USD per point detector", "effect": "32 point detectors, 14 UV/IR at 6 500, panel 250 000, engineering 150 000, installation 60 % = 0.690 MUSD"},
+    {"id": "A25", "name": "dense-phase relief device", "value": 0.85, "unit": "MUSD", "effect": "rupture disc plus restriction orifice plus cold vent and vendor qualification"},
+    {"id": "A26", "name": "engineering studies", "value": 0.6, "unit": "MUSD", "effect": "fatigue assessment 0.25 + CFD dispersion 0.35"},
+    {"id": "A27", "name": "exchange-area cost exponent and vessel rate", "value": 0.6, "unit": "-", "effect": "TMC scales as A^0.6; V-306 at 55.1 USD/kg from the package's own CO2 dehydration vessel"},
+    {"id": "A28", "name": "installed/module ratio for incremental items", "value": 3.4119, "unit": "-", "effect": "the rev-A package's own 339.301/99.445; +/- 0.2 on the ratio moves the module-scaled part of the delta +/- 0.56 MUSD"},
+    {"id": "A29", "name": "maintenance on incremental scope", "value": 0.04, "unit": "fraction of added module cost", "effect": "0.113 MUSD/y; 2 % of the installed allowances adds 0.224 MUSD/y"},
+    {"id": "A30", "name": "insurance and G&A on incremental CAPEX", "value": 0.01, "unit": "fraction of installed CAPEX", "effect": "0.216 MUSD/y"},
+    {"id": "A31", "name": "detection package maintenance and calibration", "value": 0.1, "unit": "MUSD/y", "effect": "one line; +/- 50 % is 0.05 MUSD/y"},
+    {"id": "A32", "name": "flue-gas CO2 factor", "value": 56.0, "unit": "kg CO2/GJ", "effect": "A01's own factor; the boiler's 389 606 GJ/y is 21 818 t CO2/y"},
+    {"id": "A33", "name": "boiler flue route", "value": 0.0, "unit": "-", "effect": "base case vents the boiler flue: 90.0 % -> 79.3 % overall capture.  Routing it to the flue amine closes the loop at 16.6 MW of fuel (a 23 % larger boiler)"},
+    {"id": "A34", "name": "class-4 band on the delta", "value": [-0.3, 0.5], "unit": "-", "effect": "21.56 MUSD delta carries 15.1-32.3 MUSD; the new total 354.4-371.6 MUSD"},
+    {"id": "A35", "name": "levelised-cost convention", "value": 0.101853, "unit": "CRF", "effect": "8 % over 20 y on total installed CAPEX plus the full OPEX; no escalation and no working capital"},
+    {"id": "A36", "name": "schedule lags", "value": 1.0, "unit": "week", "effect": "the rebuilt network reproduces the frozen 48-week plan exactly, then adds the new items"}
+  ],
+  "capex": {
+    "calc_id": "process.equipment_cost_estimate + process.topsides_facility_cost",
+    "basis_year": 2025,
+    "index": "CEPCI 810 (class default)",
+    "aace_class": 4,
+    "location_factor": 1.15,
+    "currency": "USD",
+    "scope": "onshore greenfield, utilities and offsites included",
+    "purchased_equipment_musd": 15.791749568,
+    "bare_module_musd": 79.555850199,
+    "total_module_musd": 99.444812749,
+    "grass_roots_items_unlocated_musd": 149.167219124,
+    "installation_man_hours": 52575,
+    "total_installed_musd": 339.301103816,
+    "class_4_range_musd": [237.5, 509.0],
+    "project_stack_musd": {
+      "engineeringProcurementProjectManagement": 32.760106575,
+      "constructionManagement": 14.040045675,
+      "projectContingency": 35.100114188,
+      "ownerCost": 23.400076125
+    },
+    "items": [
+      {"name": "SMR reformer (furnace and tubes)", "type": "reactor", "purchased_musd": 1.195938223, "total_module_musd": 12.007967221, "grass_roots_musd": 18.011950832},
+      {"name": "HTS shift reactor", "type": "reactor", "purchased_musd": 0.401792793, "total_module_musd": 1.830668414, "grass_roots_musd": 2.746002621},
+      {"name": "LTS shift reactor", "type": "reactor", "purchased_musd": 0.448646987, "total_module_musd": 2.044147835, "grass_roots_musd": 3.066221752},
+      {"name": "Waste heat boiler", "type": "exchanger", "purchased_musd": 0.204811431, "total_module_musd": 1.517268684, "grass_roots_musd": 2.275903027},
+      {"name": "Syngas amine absorber", "type": "absorber", "purchased_musd": 1.375114221, "total_module_musd": 10.187018037, "grass_roots_musd": 15.280527055},
+      {"name": "Flue-gas amine absorber", "type": "absorber", "purchased_musd": 7.247377943, "total_module_musd": 45.25081603, "grass_roots_musd": 67.876224045},
+      {"name": "PSA hydrogen purification", "type": "psa-cascade", "purchased_musd": 2.796306104, "total_module_musd": 12.740669686, "grass_roots_musd": 19.11100453},
+      {"name": "H2 product compressor", "type": "compressor", "purchased_musd": 0.857489999, "total_module_musd": 7.018019714, "grass_roots_musd": 10.52702957},
+      {"name": "CO2 compressor train (4 stages)", "type": "compressor", "purchased_musd": 1.170012938, "total_module_musd": 6.02191034, "grass_roots_musd": 9.03286551},
+      {"name": "CO2 dehydration (molecular sieve)", "type": "column", "purchased_musd": 0.094258929, "total_module_musd": 0.826326788, "grass_roots_musd": 1.239490182}
+    ],
+    "excluded": [
+      "flare and blowdown package — now costed in hazop_delta_capex D3",
+      "NG reception and desulphurisation (reactor + KO drum) and the BFW/cooling-water packages",
+      "the class applies its offshore installation and hook-up lines (13.3 MUSD, 3.9 %) on an onshore plant: a conservative bias"
+    ]
+  },
+  "opex": {
+    "operating_hours": 8000.0,
+    "lines": [
+      {"line": "natural gas", "basis": "100 MW LHV x 8000 h", "value_musd": 17.28},
+      {"line": "electricity", "basis": "4.185 MW x 8000 h at 0.10 USD/kWh", "value_musd": 3.34768},
+      {"line": "steam (imported)", "basis": "rev A: zero, on the assumption the WHB carries it; rev B costs the LP steam in opex_new", "value_musd": 0.0},
+      {"line": "amine make-up", "basis": "1.5 kg/t CO2 x 144,960 t at 3.0 USD/kg", "value_musd": 0.65232},
+      {"line": "catalyst and sorbent", "basis": "SMR/HTS/LTS charges over 4-5 y, PSA sorbent over 8 y", "value_musd": 0.44},
+      {"line": "maintenance", "basis": "4 % of the calc's total module cost", "value_musd": 3.97779251},
+      {"line": "operations labour", "basis": "40 FTE at 60,000 USD/yr", "value_musd": 2.4},
+      {"line": "insurance and G&A", "basis": "1.0 % of installed CAPEX", "value_musd": 3.393011038},
+      {"line": "CO2 transport and storage", "basis": "15 USD/t x 144,960 t", "value_musd": 2.1744},
+      {"line": "flare and consumables allowance", "basis": "allowance (no azoth flare kind); now the operating cost of a costed package", "value_musd": 0.5}
+    ],
+    "total_musd_per_year": 34.165203548,
+    "per_t_h2_usd": 2135.325222,
+    "per_t_co2_captured_usd": 235.68674
+  },
+  "levelised_proxy": {
+    "annual_capital_charge_musd": 34.5588,
+    "crf_8pct_20y": 0.101853,
+    "total_annual_cost_musd": 68.724,
+    "usd_per_t_h2": 4295.25,
+    "usd_per_kg_h2": 4.29525,
+    "note": "rev A named this its levelised proxy; rev B supersedes it in the levelised block above, which carries the same convention before and after the HAZOP scope"
+  },
+  "compression": {
+    "calc_id": "process.compressor",
+    "stage_kw": 453.64992544120835,
+    "train_mw": 1.8145997017648334,
+    "stage_outlet_t_k": 413.90336224336767,
+    "co2_export_m3_h": 22.5
+  },
+  "atr_screen": {
+    "calc_id": "process.gibbs_reactor",
+    "design_point": {"T_K": 1273.15, "P_bar": 25.0, "steam_to_carbon": 2.0, "O2_to_carbon": 0.45, "note": "equilibrium only: no kinetics, burner mixing or soot"},
+    "atr_outlet_mol_s": {"methane": 1.629, "oxygen": 0.0, "water": 155.768, "CO": 66.714, "CO2": 26.988, "hydrogen": 222.296},
+    "atr_methane_slip_fraction": 0.004953,
+    "shifted_mol_s": {"CO": 1.43, "CO2": 92.259, "water": 90.444, "hydrogen": 287.567},
+    "co2_mole_fraction_wet": 0.195588,
+    "co2_partial_pressure_bar": 4.8897,
+    "h2_gross_t_per_h": 2.08696,
+    "h2_product_t_per_h_at_90pct": 1.87826,
+    "ng_process_mw": 74.328,
+    "ng_total_mw_with_fuel": 78.24,
+    "ng_mw_per_2t_h": 83.311,
+    "h2_yield_gj_per_gj_ng": 0.80021,
+    "asu_o2_nm3_per_h": 3461.5,
+    "asu_power_mw": 1.3846,
+    "smr_reference": {"h2_shifted_mol_s": 301.984, "co2_shifted_mol_s": 74.88, "h2_gross_t_per_h": 2.19154, "co2_partial_pressure_bar": 3.5142, "ng_mw_total": 100.0, "h2_yield_gj_per_gj_ng": 0.66667},
+    "capex_increment_musd": {"asu_battery_limit": 50.0, "flue_gas_amine_avoided": -45.25, "net": 4.75, "note": "ASU is ASSUMPTION A15; the flue amine is this study's own class-4 total module cost"},
+    "verdict": "ATR is thermodynamically better and capex-neutral to within the screen, but the SMR meets the frozen basis; the HAZOP delta does not change that ranking"
+  },
+  "emissions": {
+    "emitted_t_per_h": 2.01,
+    "emitted_t_per_year": 16080.0,
+    "captured_t_per_year": 144960.0,
+    "intensity_t_co2_per_t_h2": 1.005,
+    "grey_benchmark_t_per_h": 20.0,
+    "avoided_t_per_year": 143920.0,
+    "avoided_fraction": 0.8995,
+    "nox_kg_per_h_vendor": 1.35,
+    "nox_t_per_year_vendor": 10.8,
+    "labels": "rev A, before the HAZOP scope; the boiler's 21 818 t/y and the 79.3 % capture are in emissions_consequence"
+  }
+}

@@ -1,0 +1,499 @@
+id = "flowsheets.feed09_blue_hydrogen"
+name = "AZ-FEED-09 SMR blue hydrogen - HAZOP binding flowsheet (rev B tags)"
+products = ["Hydrogen product", "CO2 captured", "Condensate", "Flue gas to stack", "Fuel gas to burners", "Rich amine (syngas)", "Rich amine (flue)"]
+
+# ---------------------------------------------------------------------------------------
+# REV B: every tag below is the tag in the frozen equipment table (hazop/basis.md key
+# equipment, model/equipment_results.json). The rev A file used K-101 for the PSA feed
+# compressor, K-104 for the H2 product compressor, K-103 for the CO2 train, E-101 for the
+# feed preheater, E-103 for the waste-heat boiler and E-105 for the process cooler; those
+# tags did not exist in the table. Reconciled per TRACEABILITY I4 / HAZOP report s8.7:
+#
+#   N01  NG reception, knockout and metering .......... V-101
+#   N02  Reformer feed mixing and preheat ............. M-100, E-103, E-106
+#   N03  SMR reformer (furnace = boundary) ............ R-101
+#   N04  Waste-heat boiler + feed/effluent hot leg .... E-101 (with E-103's hot leg)
+#   N05  HTS/LTS shift and intercooling ............... R-102, E-104, R-103
+#   N06  Process-gas cooling, knockout and PSA feed ... E-102, V-102
+#   N07  Syngas amine absorber ........................ T-101
+#   N08  PSA and hydrogen export compression .......... V-103, K-101
+#   N09  Tail gas, fuel gas mixing and flare .......... M-101, FL-101
+#   N10  Flue-gas amine, convection coils, CO2 train .. E-108, E-107, T-103, K-201..K-204
+#
+# Two bindings this file declares rather than solves:
+#   * E-103 is the feed/effluent exchanger. The cold leg is the heater E-103 below; the hot
+#     leg is inside the E-101 cooler (E-101 and E-103 cool the effluent 1123.15 -> 623.15 K
+#     together: 5.498 MW to E-101 and 3.665 MW to E-103, see model/hmb_results.json
+#     reformer_island). A binder has one instance per tag and cannot show both legs.
+#   * E-108 (reaction-steam coil) and E-107 (LP reboiler-steam coil) are convection-section
+#     flue-side coolers here: the steam they raise leaves the flowsheet as duty, not as a
+#     stream. The flue reaches T-103 at 150 C; the 120 C basis tie-in and the 90 C absorber
+#     design need the flue cooler that HAZ-32 records as absent from the equipment table.
+#
+# NOT MODELLED, DECLARED BOUNDARIES (azoth has no id for any of them):
+#   * the reformer furnace and its burners - the flue gas enters as the BURNER-FLUE input
+#   * amine regeneration - each absorber's liquid_out leaves as rich amine, and the CO2
+#     regenerator overhead enters as the REGEN-CO2 input
+#   * the PSA is a component splitter (split_factors), not an adsorber
+#   * the WGS beds: this flowsheet feeds R-102/R-103 the five-component SMR gas, and a
+#     Gibbs solve over all five methanates at 350 C (see model/hmb_results.json,
+#     formulation_note). The FEED equilibrium numbers come from the four-species WGS runs
+#     with methane carried through as inert; this binding file shows the plant topology,
+#     not that solve.
+# ---------------------------------------------------------------------------------------
+
+[[inputs]]
+name = "NG-FEED"
+components = ["methane", "ethane", "propane", "n-butane", "co2", "nitrogen"]
+n = 120.14
+z = [0.940, 0.040, 0.008, 0.002, 0.006, 0.004]
+P = 40.0e5
+T = 288.15
+
+[[inputs]]
+name = "STEAM"
+components = ["water"]
+n = 285.99
+z = [1.0]
+P = 25.0e5
+T = 573.15
+
+[[inputs]]
+name = "LEAN-AMINE-SG"
+components = ["water"]
+n = 900.0
+z = [1.0]
+P = 31.0e5
+T = 313.15
+
+[[inputs]]
+name = "LEAN-AMINE-FG"
+components = ["water"]
+n = 400.0
+z = [1.0]
+P = 1.1e5
+T = 313.15
+
+[[inputs]]
+name = "BURNER-FLUE"
+components = ["nitrogen", "oxygen", "co2", "water"]
+n = 707.4
+z = [0.7139, 0.0243, 0.0738, 0.188]
+P = 1.05e5
+T = 1273.15
+
+[[inputs]]
+name = "REGEN-CO2"
+components = ["co2"]
+n = 316.0
+z = [1.0]
+P = 1.8e5
+T = 313.15
+
+[[instances]]
+id = "V-101"
+unit = "unit_ops.separator"
+[instances.parameters]
+pressure_drop = 0.5e5
+gas_in_liquid = 0.0
+
+[[instances]]
+id = "M-100"
+unit = "unit_ops.mixer"
+
+[[instances]]
+id = "E-103"
+unit = "unit_ops.heater"
+[instances.parameters]
+# cold leg of the feed/effluent exchanger; hot leg is in the E-101 cooler
+outlet_temperature = 770.76
+pressure_drop = 0.5e5
+
+[[instances]]
+id = "E-106"
+unit = "unit_ops.heater"
+[instances.parameters]
+# convection-section feed preheat coil, 0.709 MW
+outlet_temperature = 823.15
+pressure_drop = 0.2e5
+
+[[instances]]
+id = "R-101"
+unit = "unit_ops.gibbs_reactor"
+[instances.parameters]
+energy_mode = "isothermal"
+damping_composition = 0.05
+max_iterations = 5000
+convergence_tolerance = 0.001
+min_iterations = 100
+
+[[instances]]
+id = "E-101"
+unit = "unit_ops.cooler"
+[instances.parameters]
+# waste-heat boiler (5.498 MW) + the hot leg of E-103 (3.665 MW): 850 -> 350 C
+outlet_temperature = 623.15
+pressure_drop = 0.5e5
+
+[[instances]]
+id = "R-102"
+unit = "unit_ops.gibbs_reactor"
+[instances.parameters]
+energy_mode = "isothermal"
+damping_composition = 0.05
+max_iterations = 5000
+convergence_tolerance = 0.001
+min_iterations = 100
+
+[[instances]]
+id = "E-104"
+unit = "unit_ops.cooler"
+[instances.parameters]
+# HTS/LTS intercooler (BFW preheat), 2.54 MW
+outlet_temperature = 473.15
+pressure_drop = 0.3e5
+
+[[instances]]
+id = "R-103"
+unit = "unit_ops.gibbs_reactor"
+[instances.parameters]
+energy_mode = "isothermal"
+damping_composition = 0.05
+max_iterations = 5000
+convergence_tolerance = 0.001
+min_iterations = 100
+
+[[instances]]
+id = "E-102"
+unit = "unit_ops.cooler"
+[instances.parameters]
+# process-gas cooler to 40 C, 8.77 MW incl. condensation
+outlet_temperature = 313.15
+pressure_drop = 0.2e5
+
+[[instances]]
+id = "V-102"
+unit = "unit_ops.separator"
+[instances.parameters]
+pressure_drop = 0.0
+gas_in_liquid = 0.0
+
+[[instances]]
+id = "T-101"
+unit = "unit_ops.absorption_column"
+[instances.parameters]
+number_of_stages = 20
+top_pressure = 31.0e5
+bottom_pressure = 31.5e5
+
+[[instances]]
+id = "V-103"
+unit = "unit_ops.component_splitter"
+[instances.parameters]
+# fraction to products[0] (hydrogen product) per component, in the stream's own order:
+# [methane, water, CO, CO2, hydrogen]. PSA H2 recovery 0.90 (vendor 0.85-0.92; 2.0 t/h
+# needs >= 0.9124, see hmb_results.psa_recovery_band).
+split_factors = [0.0, 0.0, 0.0, 0.0, 0.90]
+
+[[instances]]
+id = "K-101"
+unit = "unit_ops.compressor"
+[instances.parameters]
+# H2 product compressor, two stages in one casing/tag: 31 -> 46.915 -> 71 bara
+outlet_pressure = 71.0e5
+isentropic_efficiency = 0.75
+
+[[instances]]
+id = "M-101"
+unit = "unit_ops.mixer"
+
+[[instances]]
+id = "FL-101"
+unit = "unit_ops.flare"
+
+[[instances]]
+id = "E-108"
+unit = "unit_ops.cooler"
+[instances.parameters]
+# convection-section reaction-steam coil (6.672 MW): flue side cools, steam leaves as duty
+outlet_temperature = 903.15
+pressure_drop = 0.02e5
+
+[[instances]]
+id = "E-107"
+unit = "unit_ops.cooler"
+[instances.parameters]
+# convection-section LP reboiler-steam coil (17.83 MW, 28.2 t/h at 2.5 bara)
+outlet_temperature = 423.15
+pressure_drop = 0.02e5
+
+[[instances]]
+id = "T-103"
+unit = "unit_ops.absorption_column"
+[instances.parameters]
+number_of_stages = 18
+top_pressure = 1.05e5
+bottom_pressure = 1.10e5
+
+[[instances]]
+id = "V-201"
+unit = "unit_ops.separator"
+[instances.parameters]
+# CO2 mol sieve; a no-op on dry REGEN-CO2, declared as the dehydration boundary
+pressure_drop = 0.0
+gas_in_liquid = 0.0
+
+[[instances]]
+id = "K-201"
+unit = "unit_ops.compressor"
+[instances.parameters]
+outlet_pressure = 5.25e5
+isentropic_efficiency = 0.78
+
+[[instances]]
+id = "E-201"
+unit = "unit_ops.cooler"
+[instances.parameters]
+outlet_temperature = 313.15
+
+[[instances]]
+id = "K-202"
+unit = "unit_ops.compressor"
+[instances.parameters]
+outlet_pressure = 14.5e5
+isentropic_efficiency = 0.78
+
+[[instances]]
+id = "E-202"
+unit = "unit_ops.cooler"
+[instances.parameters]
+outlet_temperature = 313.15
+
+[[instances]]
+id = "K-203"
+unit = "unit_ops.compressor"
+[instances.parameters]
+outlet_pressure = 40.1e5
+isentropic_efficiency = 0.78
+
+[[instances]]
+id = "E-203"
+unit = "unit_ops.cooler"
+[instances.parameters]
+outlet_temperature = 313.15
+
+[[instances]]
+id = "K-204"
+unit = "unit_ops.compressor"
+[instances.parameters]
+outlet_pressure = 111.0e5
+isentropic_efficiency = 0.78
+
+[[instances]]
+id = "E-204"
+unit = "unit_ops.cooler"
+[instances.parameters]
+outlet_temperature = 293.15
+
+[[connections]]
+from = "NG-FEED"
+to = "V-101.feed"
+
+[[connections]]
+from = "V-101.vapour"
+to = "M-100.feed[0]"
+
+[[connections]]
+from = "STEAM"
+to = "M-100.feed[1]"
+
+[[connections]]
+from = "M-100.product"
+to = "E-103.inlet"
+
+[[connections]]
+from = "E-103.outlet"
+to = "E-106.inlet"
+
+[[connections]]
+from = "E-106.outlet"
+to = "R-101.feed"
+
+[[connections]]
+from = "R-101.product"
+to = "E-101.inlet"
+
+[[connections]]
+from = "E-101.outlet"
+to = "R-102.feed"
+
+[[connections]]
+from = "R-102.product"
+to = "E-104.inlet"
+
+[[connections]]
+from = "E-104.outlet"
+to = "R-103.feed"
+
+[[connections]]
+from = "R-103.product"
+to = "E-102.inlet"
+
+[[connections]]
+from = "E-102.outlet"
+to = "V-102.feed"
+
+[[connections]]
+from = "V-102.liquid"
+to = "Condensate"
+
+[[connections]]
+from = "V-102.vapour"
+to = "T-101.gas_in"
+
+[[connections]]
+from = "LEAN-AMINE-SG"
+to = "T-101.solvent_in"
+
+[[connections]]
+from = "T-101.gas_out"
+to = "V-103.feed"
+
+[[connections]]
+from = "T-101.liquid_out"
+to = "Rich amine (syngas)"
+
+[[connections]]
+from = "V-103.products[0]"
+to = "K-101.inlet"
+
+[[connections]]
+from = "K-101.outlet"
+to = "Hydrogen product"
+
+[[connections]]
+from = "V-103.products[1]"
+to = "M-101.feed[0]"
+
+[[connections]]
+from = "V-101.liquid"
+to = "Fuel gas to burners"
+
+[[connections]]
+from = "M-101.product"
+to = "Fuel gas to burners"
+
+[[connections]]
+from = "BURNER-FLUE"
+to = "E-108.inlet"
+
+[[connections]]
+from = "E-108.outlet"
+to = "E-107.inlet"
+
+[[connections]]
+from = "E-107.outlet"
+to = "T-103.gas_in"
+
+[[connections]]
+from = "LEAN-AMINE-FG"
+to = "T-103.solvent_in"
+
+[[connections]]
+from = "T-103.gas_out"
+to = "Flue gas to stack"
+
+[[connections]]
+from = "T-103.liquid_out"
+to = "Rich amine (flue)"
+
+[[connections]]
+from = "REGEN-CO2"
+to = "K-201.inlet"
+
+[[connections]]
+from = "K-201.outlet"
+to = "E-201.inlet"
+
+[[connections]]
+from = "E-201.outlet"
+to = "K-202.inlet"
+
+[[connections]]
+from = "K-202.outlet"
+to = "E-202.inlet"
+
+[[connections]]
+from = "E-202.outlet"
+to = "K-203.inlet"
+
+[[connections]]
+from = "K-203.outlet"
+to = "E-203.inlet"
+
+[[connections]]
+from = "E-203.outlet"
+to = "V-201.feed"
+
+[[connections]]
+from = "V-201.vapour"
+to = "K-204.inlet"
+
+[[connections]]
+from = "K-204.outlet"
+to = "E-204.inlet"
+
+[[connections]]
+from = "E-204.outlet"
+to = "CO2 captured"
+
+[[connections]]
+from = "M-101.product"
+to = "FL-101.inlet"
+
+[layout.inputs]
+"NG-FEED" = [0, 80]
+"STEAM" = [0, 200]
+"LEAN-AMINE-SG" = [1500, 40]
+"LEAN-AMINE-FG" = [1900, 460]
+"BURNER-FLUE" = [1700, 620]
+"REGEN-CO2" = [2400, 420]
+
+[layout.instances]
+V-101 = [180, 80]
+M-100 = [360, 120]
+E-103 = [500, 120]
+E-106 = [640, 120]
+R-101 = [790, 120]
+E-101 = [940, 120]
+R-102 = [1090, 120]
+E-104 = [1230, 120]
+R-103 = [1370, 120]
+E-102 = [1510, 120]
+V-102 = [1650, 120]
+T-101 = [1500, 40]
+V-103 = [1830, 120]
+K-101 = [1980, 120]
+M-101 = [2130, 120]
+FL-101 = [2130, 300]
+E-108 = [1900, 620]
+E-107 = [2050, 620]
+T-103 = [2200, 460]
+V-201 = [2300, 300]
+K-201 = [2400, 460]
+E-201 = [2470, 460]
+K-202 = [2540, 460]
+E-202 = [2610, 460]
+K-203 = [2680, 460]
+E-203 = [2750, 460]
+K-204 = [2820, 460]
+E-204 = [2890, 460]
+
+[layout.products]
+"Hydrogen product" = [2200, 120]
+"Condensate" = [1650, 300]
+"Fuel gas to burners" = [2300, 200]
+"Rich amine (syngas)" = [1500, 340]
+"Flue gas to stack" = [2300, 560]
+"Rich amine (flue)" = [2200, 700]
+"CO2 captured" = [2960, 460]

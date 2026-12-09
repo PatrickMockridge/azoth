@@ -143,10 +143,11 @@ flowsheet edits but refuses file writes. The full interface —
 modes, flags, provider keys, the bridge's JSON envelopes and the check report — is
 [the DeepSeek Harness chapter](docs/src/agentic/harness.md).
 
-The harness's worked output is in [`case-studies/`](case-studies/README.md): the AZ-FEED-08
-offshore-debottlenecking FEED study is a notebook-08 follow-on with equipment, materials,
-manhours, cost, a DEXPI PFD, reports, a project plan and an independent HAZOP close-out. Its
-README records the roughly half-hour, roughly 12-million-token session and the prompts.
+The harness's worked output is in [`case-studies/`](case-studies/README.md): AZ-FEED-08, the
+notebook-08 offshore-debottlenecking FEED follow-on, and AZ-FEED-09, the notebook-09 blue
+hydrogen FEED follow-on with a solved 111.30 MW SMR + CCS basis and an independent 10-node
+HAZOP. Both carry equipment, materials, manhours, cost, drawings, reports and a project plan;
+their READMEs record the prompts and sessions.
 
 ## Inherent safety
 

@@ -1,0 +1,199 @@
+{
+  "schema": "azoth-feed09/basis-solve/1",
+  "case": "AZ-FEED-09",
+  "title": "Basis solve: the total natural gas that holds 2.0 t/h H2 at 90 % capture",
+  "revision": "Rev B close-out, 9 December 2026",
+  "question": "Hold 2.0 t/h H2 and 90 % overall capture. At the 100 MW frozen basis the integrated demand is 56.46 MW against a 48.286 MW gross budget (-8.176 MW at 3.0 GJ/t, hmb_results.reformer_island). At what total natural gas does demand equal budget, with the amine duty at 3.0 GJ/t on the CO2 entering both absorbers and the rev-B reformer island unchanged?",
+  "answer_short": "2.0 t/h at 90 % closes at 111.30 MW total NG (8.24 t/h), demand = budget = 58.87 MW, fired duty 55.20 MW. The 100 MW nameplate closes at 1.79 t/h instead. Both points lie on one line of 59.8 % LHV efficiency.",
+  "conventions": [
+    "Demand = reformer furnace fired duty (absorbed/0.90) + H2 compression + CO2 compression + BOP, with 1 MW of electric load charged as 1 MW of NG LHV (the package convention that produced the -8.176 MW headline). Generating the 3.7 MW on site at 39 % would put the root higher; importing it puts it at 108.2 MW. See 'convention_band'.",
+    "Budget = external fuel NG + PSA tail-gas LHV. Process NG (reformer feed) is set by the 2.0 t/h product and does not enter the budget.",
+    "The reformer island is the rev-B balance (radiant 22.781 + E-106 + E-108 + E-107 at eta 0.90) with the E-103 and E-101 duties replaced by the azoth process.heater results at the 2.0 t/h feed.",
+    "The amine duty is 3.0 GJ/t on the CO2 entering both absorbers, i.e. on the total CO2 produced, converted to a 2.5 bara coil duty at 2276.2 kJ/kg (BFW 105 C to saturated vapour)."
+  ],
+  "calc_calls": [
+    {
+      "id": "process.gibbs_reactor",
+      "call": "SMR equilibrium at 386.58 mol/s, 25 bara, 1123.15 K, feed CH4/H2O 0.25/0.75",
+      "result": "product_n 540.0833 mol/s, z H2 0.480307, CO2 0.0539751, CH4 0.0368339, CO 0.0881357, H2O 0.340748; converged, 237 iterations, element balance 1.7e-11 mol/s",
+      "verification": "partially_verified (8 RANGE_CHECK_SKIPPED, unconditional on this id)"
+    },
+    {
+      "id": "process.gibbs_reactor",
+      "call": "HTS equilibrium at 520.186 mol/s, 25 bara, 623.15 K over water/CO/CO2/H2",
+      "result": "product_n 520.1875 mol/s, z H2O 0.276872, CO 0.0146012, CO2 0.132946, H2 0.575581; converged, 451 iterations",
+      "verification": "partially_verified"
+    },
+    {
+      "id": "process.gibbs_reactor",
+      "call": "LTS equilibrium at 520.1875 mol/s, 25 bara, 473.15 K over water/CO/CO2/H2",
+      "result": "product_n 520.1893 mol/s, z H2O 0.263873, CO 0.00160259, CO2 0.145946, H2 0.588579; converged, 297 iterations",
+      "verification": "partially_verified"
+    },
+    {
+      "id": "process.gibbs_reactor",
+      "call": "SMR homogeneity check at 400 mol/s (third gas rate)",
+      "result": "product_n 558.8321 mol/s; z identical to the 386.58 and 381.32 runs to 1e-8, so the stage is homogeneous and n scales exactly with feed",
+      "verification": "partially_verified"
+    },
+    {
+      "id": "process.heater",
+      "call": "E-103 products 1123.15 -> 923.15 K at 540.0833 mol/s",
+      "result": "outlet_duty -4.0240 MW (rev-B cp estimate 3.665 MW, +9.8 %)",
+      "verification": "partially_verified"
+    },
+    {
+      "id": "process.heater",
+      "call": "E-101 products 923.15 -> 623.15 K at 540.0833 mol/s",
+      "result": "outlet_duty -5.6999 MW (rev-B cp estimate 5.498 MW, +3.7 %)",
+      "verification": "partially_verified"
+    },
+    {
+      "id": "process.heater",
+      "call": "wet flue gas 1273.15 -> 423.15 K, 817.4 mol/s, 1.05 bar",
+      "result": "outlet_duty -24.172 MW above a 150 C stack at the 55.8 MW fired duty",
+      "verification": "partially_verified"
+    }
+  ],
+  "product_vs_feed": {
+    "note": "Three gas rates, interpolated. The PSA product is 0.90 x the LTS H2 flow; 2.0 t/h is reached at 386.58 mol/s.",
+    "rows": [
+      {"feed_mol_s": 381.32, "smr_out_mol_s": 532.7346, "lts_h2_mol_s": 302.0075, "product_t_per_h": 1.9728, "calc_id": "process.gibbs_reactor (hmb_results.json, recorded)"},
+      {"feed_mol_s": 386.58, "smr_out_mol_s": 540.0833, "lts_h2_mol_s": 306.195, "product_t_per_h": 2.0001, "calc_id": "process.gibbs_reactor (this solve)"},
+      {"feed_mol_s": 400.00, "smr_out_mol_s": 558.8321, "lts_h2_mol_s": 316.83, "product_t_per_h": 2.0694, "calc_id": "process.gibbs_reactor (this solve)"}
+    ],
+    "linearity": "product/feed = 5.1728e-3 t/h per mol/s on all three rows (deviation < 0.01 %); the interpolation is exact, not a fit.",
+    "process_ng_mw": 76.0346,
+    "process_ng_t_per_h": 5.632,
+    "scale": 1.013794
+  },
+  "island_at_2_t_h": {
+    "note": "Radix: q_rad = 29.986 - 7.205 = 22.781 MW (process duty 29.578 MW scaled by 1.013794, less the feed sensible 298.15 -> 823.15 K at cp 35.5 J/mol/K). E-106 from the E-103 azoth outlet; E-108 = 12.339 MW reaction steam less the E-101 azoth steam.",
+    "q_radiant_mw": 22.781,
+    "e106_mw": 0.411,
+    "e108_mw": 6.639,
+    "e103_mw": 4.024,
+    "e101_mw": 5.700,
+    "lp_coil_mw_at_3_gj_t": 19.846,
+    "absorbed_mw": 49.677,
+    "fired_duty_mw": 55.197,
+    "fired_efficiency": 0.9,
+    "calc_id": "process.heater (E-103, E-101) + process.gibbs_reactor + derived: cp/steam-table arithmetic (A-24, A-26)"
+  },
+  "closure": {
+    "demand_mw": "fired(W) + 0.882 (H2 comp) + 1.000 (BOP) + 0.01611 W (CO2 comp)",
+    "fired_mw": "(29.831 + 0.17831 W) / 0.90",
+    "budget_mw": "W - 76.0346 + 23.6072",
+    "root_mw": 111.3,
+    "rows": [
+      {"total_ng_mw": 100.0, "fired_mw": 52.958, "demand_mw": 56.451, "budget_mw": 47.573, "margin_mw": -8.878},
+      {"total_ng_mw": 105.0, "fired_mw": 53.948, "demand_mw": 57.522, "budget_mw": 52.573, "margin_mw": -4.949},
+      {"total_ng_mw": 110.0, "fired_mw": 54.939, "demand_mw": 58.593, "budget_mw": 57.573, "margin_mw": -1.020},
+      {"total_ng_mw": 115.0, "fired_mw": 55.930, "demand_mw": 59.665, "budget_mw": 62.573, "margin_mw": 2.908}
+    ],
+    "interpolation": "linear between 110 MW (-1.020) and 115 MW (+2.908): 110 + 5 x 1.020/(1.020+2.908) = 111.30 MW; the surface is exactly linear in W, so this equals the closed-form root.",
+    "residual_mw": 0.001,
+    "note": "The hmb recorded 108.176 MW as the basis change. That figure held the LP coil at its 100 MW value; re-solving with the amine duty on the CO2 entering both absorbers (which rises with total NG, because the extra fuel NG's carbon also passes the flue amine) moves the root to 111.30 MW."
+  },
+  "converged": {
+    "total_ng_mw": 111.3,
+    "total_ng_t_per_h": 8.244,
+    "process_ng_mw": 76.035,
+    "process_ng_t_per_h": 5.632,
+    "fuel_ng_mw": 35.265,
+    "fuel_ng_t_per_h": 2.612,
+    "fired_duty_mw": 55.197,
+    "h2_compression_mw": 0.882,
+    "co2_compression_mw": 1.793,
+    "bop_mw": 1.0,
+    "demand_mw": 58.872,
+    "budget_mw": 58.872,
+    "margin_mw": 0.0,
+    "h2_product_t_per_h": 2.0,
+    "h2_product_mol_s": 275.576,
+    "product_lhv_mw": 66.63,
+    "lhv_efficiency": 0.599,
+    "calc_id": "derived: arithmetic on the azoth calls above"
+  },
+  "co2": {
+    "produced_t_per_h": 22.418,
+    "syngas_amine_t_per_h": 12.031,
+    "flue_amine_t_per_h": 10.387,
+    "captured_t_per_h": 20.176,
+    "emitted_t_per_h": 2.242,
+    "captured_per_t_h2": 10.09,
+    "emitted_per_t_h2": 1.12,
+    "flue_removal_fraction": 0.7841,
+    "flue_pco2_kpa_dry": "9.21 at the 100 MW basis; rises with the +41 % fuel NG and is not recomputed here (open item O-6)",
+    "calc_id": "process.gibbs_reactor (syngas CO2 75.919 mol/s = 12.031 t/h) + derived: fuel NG carbon 5.035 x 35.265/25 = 7.103 t/h + tail carbon 19.8948 CH4 + 0.8337 CO = 3.284 t/h"
+  },
+  "amine": {
+    "specific_gj_per_t": 3.0,
+    "co2_entering_both_absorbers_t_per_h": 22.418,
+    "reboiler_mw": 18.682,
+    "coil_mw": 19.846,
+    "steam_t_per_h": 30.84,
+    "syngas_amine_mw": 10.026,
+    "flue_amine_mw": 8.656,
+    "calc_id": "derived: 3.0 GJ/t x 22.418 t/h / 3.6 = 18.682 MW; coil = reboiler x 2276.2/2181.0 = 19.846 MW"
+  },
+  "convention_band": {
+    "note": "The root depends on how the 3.68 MW of electric load is charged, not on the chemistry.",
+    "fuel_equivalent_1_to_1": 111.3,
+    "electric_imported": 108.2,
+    "onsite_generation_39pct": "above 120 (not solved)",
+    "why": "the demand includes 3.68 MW of electric load; at 1:1 it is 3.68 MW of NG, imported it is none of the fuel budget, on site at 39 % it is 9.4 MW of NG"
+  },
+  "sensitivity_amine_duty": {
+    "2.5": {"total_ng_mw": 106.81, "fired_mw": 50.783, "demand_budget_mw": 54.385},
+    "3.0": {"total_ng_mw": 111.30, "fired_mw": 55.197, "demand_budget_mw": 58.872},
+    "4.0": {"total_ng_mw": 121.51, "fired_mw": 65.244, "demand_budget_mw": 69.084},
+    "note": "the vendor range 2.5-4.0 GJ/t moves the root 106.8-121.5 MW; 3.0 GJ/t is the basis and 4.0 GJ/t is the realistic duty for the dilute flue unit"
+  },
+  "alternative_100_mw": {
+    "basis": "hold total NG at the frozen 100 MW and let the product fall until demand = budget",
+    "process_ng_mw": 68.226,
+    "process_ng_t_per_h": 5.054,
+    "fuel_ng_mw": 31.774,
+    "fired_duty_mw": 49.556,
+    "demand_budget_mw": 52.955,
+    "h2_product_t_per_h": 1.795,
+    "co2_produced_t_per_h": 20.137,
+    "co2_captured_t_per_h": 18.123,
+    "co2_emitted_t_per_h": 2.014,
+    "lhv_efficiency": 0.598,
+    "note": "the task's ~1.82 t/h was a pro-rata estimate (1.973 x 100/108.176); solving the island gives 1.795 t/h. Both points sit on the same 59.8 % line."
+  },
+  "cost": {
+    "note": "the cost basis is the rev-B class-4 estimate; the fuel side of the converged basis is 11.3 % larger than the 100 MW set it was priced on",
+    "capex_musd_priced": 360.86,
+    "capex_musd_six_tenths_rescale": 384.8,
+    "opex_musd_per_year": 39.6,
+    "opex_lines_rebased": {"natural gas": 19.233, "electricity": 3.534, "amine make-up": 0.726, "co2 transport and storage": 2.421},
+    "levelised_usd_per_t_h2": 4773.0,
+    "levelised_usd_per_kg_h2": 4.77,
+    "levelised_usd_per_t_co2": 473.2,
+    "crf": 0.101853,
+    "calc_id": "process.equipment_cost_estimate + process.topsides_facility_cost (priced, field_results.json) + derived: 17.28 x 111.30/100 = 19.233 MUSD/y gas, 0.652 x 22.418/20.137 = 0.726 amine, 2.174 x 20.176/18.123 = 2.421 T&S"
+  },
+  "cross_check_scaling": {
+    "note": "P2 of the plan: the recorded 381.32 mol/s stage scaled by 1.013794, against the fresh calls at 386.58 mol/s.",
+    "lts_h2_mol_s_scaled": 306.172,
+    "lts_h2_mol_s_fresh": 306.195,
+    "syngas_co2_t_per_h_scaled": 12.031,
+    "syngas_co2_t_per_h_fresh": 12.031,
+    "agreement": "0.008 % on H2, 0.000 % on CO2; the homogeneity assumption (A1) holds",
+    "root_on_cp_island": 111.9,
+    "root_on_azoth_island": 111.3,
+    "root_difference": "0.6 MW (0.5 %) - the azoth E-103/E-101 duties are 0.43 MW lower on the furnace than the mean-cp estimates because more of the effluent heat is recovered to the feed and less reaction steam is fired in the convection section"
+  },
+  "limitations": [
+    "The island balance is still a hybrid: q_rad, E-106 and E-108 come from mean-cp arithmetic (A-24) around azoth E-103/E-101 duties; a full enthalpy-based island does not exist in azoth.",
+    "The electric load is charged 1:1 as fuel; the root moves 108.2-111.3 MW with that convention alone.",
+    "The flue-gas amine duty is 3.0 GJ/t on a dilute stream; at 4.0 GJ/t the root is 121.5 MW.",
+    "The convection section cannot carry the LP coil at the converged duty (2.98 MW short above a 150 C stack); the package's cost model already carries a 13.53 MW auxiliary boiler that the energy balance does not, and the two are not reconciled (open item O-3).",
+    "No heat integration beyond E-103/E-106/E-108/E-107 is modelled; no reformer furnace model, no kinetics, no PSA or amine rate model.",
+    "The 2.0 t/h and 90 % are held as the client's requirements; the solve does not test whether the amine can achieve 78.4 % removal on a 10.4 t/h flue load at 9-11 kPa pCO2 (no rate model exists)."
+  ],
+  "statement": "A closure exists: 2.0 t/h at 90 % capture needs 111.30 MW of natural gas (8.24 t/h), not 100 MW. Demand equals budget at 58.87 MW with a 55.20 MW fired duty. The price is efficiency: 59.9 % LHV against the 65.8 % the frozen basis implied, and a CO2 intensity of 11.2 t per t H2 produced (10.1 captured, 1.12 emitted). Holding 100 MW instead closes at 1.795 t/h. The frozen 100 MW nameplate and the 2.0 t/h product cannot both hold on this island."
+}

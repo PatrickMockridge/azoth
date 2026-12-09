@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html><head><meta charset='utf-8'/><title>AZ-FEED-09 - Blue hydrogen FEED report</title><meta name='author' content='azoth engineering-data'/><style>
+@page { size: A4; margin: 17mm 16mm 17mm 16mm; }
+body { font-family: "Liberation Serif", "DejaVu Serif", serif; font-size: 10pt;
+       line-height: 1.33; color: #111111; }
+h1 { font-family: "Liberation Sans", sans-serif; font-size: 19pt; color: #1F3864;
+     margin: 0 0 2pt 0; line-height: 1.15; }
+h2 { font-family: "Liberation Sans", sans-serif; font-size: 13pt; color: #1F3864;
+     margin: 15pt 0 4pt 0; padding-bottom: 1.5pt; border-bottom: 0.75pt solid #8EA9C8; }
+h3 { font-family: "Liberation Sans", sans-serif; font-size: 11pt; color: #1F3864;
+     margin: 11pt 0 3pt 0; }
+p { margin: 0 0 5pt 0; text-align: justify; }
+ul, ol { margin: 3pt 0 6pt 0; padding-left: 16pt; }
+li { margin-bottom: 3pt; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt 0; font-size: 8.4pt; }
+th { background-color: #DCE6F2; border: 0.5pt solid #8EA9C8; padding: 2.5pt 3.5pt;
+     text-align: left; font-family: "Liberation Sans", sans-serif; font-size: 8.2pt; }
+td { border: 0.5pt solid #8EA9C8; padding: 2.5pt 3.5pt; vertical-align: top; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; color: #333333; }
+a { color: #1F3864; text-decoration: none; }
+hr { border: none; border-top: 0.75pt solid #8EA9C8; margin: 9pt 0; }
+figure { margin: 8pt 0 10pt 0; text-align: center; }
+figure img { border: 0.5pt solid #B4C6E0; }
+figcaption { font-family: "Liberation Sans", sans-serif; font-size: 8pt; color: #444444;
+             margin-top: 3pt; text-align: center; }
+.small { font-size: 8.4pt; color: #444444; }
+</style></head><body>
+<h1>AZ-FEED-09 — Blue hydrogen FEED engineering report</h1>
+<p>Rev B · 9 December 2026 · SMR + CCS · St Fergus / Peterhead, north-east Scotland Screening/FEED study, not for construction · issued after an independent 10-node HAZOP</p>
+<h2>1. Executive summary</h2>
+<p>A fired-SMR blue hydrogen plant produces <strong>2.000 t/h of 99.97 mol% H₂ at 70 barg, 40 °C</strong> and captures <strong>20.18 t/h of CO₂ at 90 % overall</strong>, exported as dense phase at 110 barg, 20 °C. It burns <strong>111.30 MW (8.24 t/h) of natural gas</strong>, of which 5.63 t/h is reformer feed and 2.61 t/h is fuel. The reformer furnace fires 55.20 MW and the plant closes with a zero energy margin at 3.0 GJ/t of amine duty. The overall LHV efficiency is <strong>59.9 %</strong>.</p>
+<p>Rev B exists because the frozen 100 MW premise does not hold 2.0 t/h at 90 % capture. The solve in <a href="../model/basis_solve.json"><code>model/basis_solve.json</code></a> holds the product and the capture, moves the gas rate, and finds the root at 111.30 MW. Held at 100 MW the same model closes at <strong>1.795 t/h</strong>.</p>
+<p>Three findings govern the package:</p>
+<ol><li><strong>The energy closure is a line, not a point.</strong> The reformer island, the amine reboiler coil and the CO₂ compression all scale with throughput, so demand equals budget along a line of 59.9 % LHV efficiency. 2.0 t/h sits at 111.30 MW and 100 MW sits at 1.795 t/h; neither is a special case. The frozen basis implied 65.8 %, which was an allocation of 75/25 gas between process and fuel, not a closure of the island.</li><li><strong>The flue-gas amine is the largest single steam and equipment item behind the 90 %.</strong> The methane slip (19.89 mol/s) carries 3.28 t/h of carbon into the tail gas and the burners, so the flue amine sees <strong>10.39 t/h</strong> of CO₂, not the 5.03 t/h a 75/25 carbon allocation implies, and it must remove <strong>78.4 %</strong> of it. At 3.0 GJ/t that is 8.66 MW of reboiler duty on a 9.2 kPa stream — the duty sits at the optimistic end of the 2.5–4.0 GJ/t band, and the root moves to 121.5 MW at 4.0 GJ/t.</li><li><strong>The governing relief case has no device.</strong> Blocked outlet on the syngas absorber is 6.681 kg/s two-phase at 37.41 bara. The API 520 gas equation does not apply: the port returns a two-phase isentropic exponent of 260 574, no mixture-property or omega-method id exists in azoth, and a knockout drum would change the case rather than size it. V-302 is therefore carried open with <strong>no orifice</strong>, and the package states that rather than quoting a gas-sized device.</li></ol>
+<h2>2. Basis</h2>
+<p>Natural gas 94.0 CH₄ / 4.0 C₂H₆ / 0.8 C₃H₈ / 0.2 n-C₄H₁₀ / 0.6 CO₂ / 0.4 N₂ mol%, 48.6 MJ/kg LHV, 111.30 MW (8.24 t/h): 76.03 MW reformer feed and 35.27 MW fuel, the fuel being external gas plus the 23.61 MW PSA tail gas. SMR 850 °C, 25 bara, S/C 3.0; HTS 350 °C, LTS 200 °C; amine on the shifted syngas and on the flue gas; PSA 31 bara, 90 % recovery, polishing to 99.97 mol% (ISO 14687:2019 Grade D). CO₂ 110 barg, 20 °C, dense phase, &lt;50 ppmv H₂O, &lt;0.5 % non-condensables. Standards NORSOK/ISO/EN where equal or better plus UK HSE, PSR and COMAH. Ambient −15 to 30 °C, cooling water 5–15 °C, 50 Hz. The concept is frozen from notebook 09 (PR #149); this report changes the gas rate and the product it carries, and every assumption is in <a href="../assumptions.md">assumptions.md</a>.</p>
+<p><strong>The basis solve.</strong> Demand is the furnace fired duty plus 0.88 MW of H₂ compression, 1.79 MW of CO₂ compression and 1.0 MW of BOP; budget is the external fuel gas plus the tail-gas LHV. Both are linear in the gas rate once the product is fixed, so the root is one division and one interpolation:</p>
+<table>
+<tr><th>Total gas (MW)</th><th>100</th><th>105</th><th>110</th><th>115</th><th><strong>111.30</strong></th></tr>
+<tr><td>Fired duty (MW)</td><td>52.96</td><td>53.95</td><td>54.94</td><td>55.93</td><td><strong>55.20</strong></td></tr>
+<tr><td>Demand (MW)</td><td>56.45</td><td>57.52</td><td>58.59</td><td>59.67</td><td><strong>58.87</strong></td></tr>
+<tr><td>Budget (MW)</td><td>47.57</td><td>52.57</td><td>57.57</td><td>62.57</td><td><strong>58.87</strong></td></tr>
+<tr><td>Margin (MW)</td><td>−8.88</td><td>−4.95</td><td>−1.02</td><td>+2.91</td><td><strong>0.00</strong></td></tr>
+</table>
+<p>The reformer feed for 2.0 t/h is 386.58 mol/s: three <code>process.gibbs_reactor</code> rates (381.32, 386.58, 400 mol/s) give 1.973, 2.000 and 2.069 t/h, linear to 0.01 % because the Gibbs stage is homogeneous at fixed temperature, pressure and composition. The island duties are the rev-B balance with E-103 (4.024 MW) and E-101 (5.700 MW) taken from <code>process.heater</code> at that feed.</p>
+<p>Three conventions bound the answer and are stated rather than hidden: the 3.68 MW electric load is charged as 1 MW of gas per MW (importing it puts the root at 108.2 MW); the amine duty is 3.0 GJ/t (2.5 GJ/t gives 106.8 MW, 4.0 GJ/t gives 121.5 MW); and the island is mean-cp arithmetic around two azoth exchanger duties (the pure cp reading gives 111.9 MW, +0.5 %).</p>
+<h2>3. Process description</h2>
+<figure style="page-break-before: always"><img src="file:///home/patrick/ChemEng-wt-feed09/case-studies/azoth-feed-09/drawings/AZ-FEED-09-BFD-001.png" width="640"/><figcaption>Figure 1 - AZ-FEED-09-BFD-001 block flow diagram: the 10 HAZOP nodes with the headline streams (100 MW NG, 2.0 t/h H2 at 70 barg, 18.1 t/h CO2 at 110 barg, 18.5 t/h process steam, 8.27 t/h flue CO2). Reduced for A4; the A2 vector original is drawings/AZ-FEED-09-BFD-001.pdf.</figcaption></figure>
+<p><strong>Reforming.</strong> NG is metered, knocked out (V-101), desulphurised over ZnO (A-101), mixed with recycled process steam (S/C 3.0) and preheated in E-103 against the effluent and in the convection coil E-106 before the 144 HK40 tubes (R-101) at 850 °C and 25 bara. Gibbs equilibrium gives 540.08 mol/s at 48.0 mol% H₂ and 2.72 mol H₂ per mol CH₄-equivalent. E-101 raises 8.7 t/h of 25 bara steam from the 9.7 MW the effluent releases above the HTS inlet; the balance of the 18.8 t/h reaction steam (6.6 MW) is fired in the convection coil E-108.</p>
+<p><strong>Shift and knockout.</strong> HTS (Fe-Cr, 350 °C) and LTS (Cu-Zn, 200 °C) take CO conversion to 98.3 %; the shifted gas is cooled to 40 °C and the condensate is knocked out (V-102) before the amine. <strong>The methane is inert through the shift</strong> and is carried as a separate stream: a five-species Gibbs solve at 350 °C methanates, which no WGS catalyst does, so the four-species WGS subset is the correct model. The inert methane later becomes the tail-gas carbon that drives the flue-gas amine size.</p>
+<p><strong>Capture.</strong> The syngas amine (T-101/T-102) removes 12.03 t/h of CO₂ at 31 bara. The dry, CO₂-free gas goes to the PSA. The tail gas (LHV 23.61 MW, 3.28 t/h of carbon as CH₄ + CO) returns to the reformer burners and its carbon leaves in the flue. The flue-gas amine (T-103/T-104) therefore treats 10.39 t/h of CO₂ in a dilute stream (9.2 kPa dry) — the fuel-gas carbon plus the tail-gas carbon — and must remove <strong>78.4 %</strong> of it for the overall 90 %. A tail-gas recycle to the reformer feed was screened and rejected: it returns the same carbon to the syngas amine, lifts the product for the same gas, and breaks the frozen 2.0 t/h concept.</p>
+<p><strong>Purification and export.</strong> PSA at 31 bara, 90 % recovery, 10 beds, 2 min cycle, gives 2.000 t/h from 306.20 mol/s of H₂; a polishing step (deoxo/dryer) reaches 99.97 mol%. Two-stage compression 31 → 46.9 → 71 bara at 75 % isentropic takes 0.88 MW and discharges at 93 °C. H₂ at 70 barg is Z 1.041, 5.28 kg/m³, 1406 m/s speed of sound — supercritical and less compressible than an ideal gas.</p>
+<p><strong>CO₂ conditioning.</strong> CO₂ is compressed in four stages from 1.9 to 111 bara (1.79 MW, PR cubic, intercooled to 40 °C), dehydrated in a mol sieve (V-201) to &lt;50 ppmv H₂O at 40 bara, then cooled to 20 °C. The product is 806 kg/m³, Z 0.264, 25.0 m³/h at 20.18 t/h. No export pump is needed; the 200 km line drops 2.33 bar to a 108.7 bara wellhead and the stream stays dense with a 50 bar margin. Hydrate temperature at 111 bara is 12.5 °C — a 7.5 °C subcooling at the 5 °C seabed, so the dehydration guarantee is the hydrate barrier.</p>
+<h2>4. Equipment</h2>
+<figure><img src="file:///home/patrick/ChemEng-wt-feed09/case-studies/azoth-feed-09/drawings/AZ-FEED-09-PFD-001.png" width="640"/><figcaption>Figure 2 - AZ-FEED-09-PFD-001 process flow diagram: equipment tags, stream table with flow/P/T, utility header and relief routes. Reduced for A4; the A1 vector original is drawings/AZ-FEED-09-PFD-001.pdf.</figcaption></figure>
+<p>The equipment table is in <a href="../hazop/basis.md#key-equipment">hazop/basis.md</a> with tags, duties, sizes, design P/T and materials. Sizing method and evidence are in <code>model/equipment_results.json</code>: reformer 144 tubes (200–250 kW/tube), waste-heat boiler 8.7 t/h at 25 bara, HTS 0.99 m³ at GHSV 4000 h⁻¹, LTS 1.51 m³ at 2000 h⁻¹, syngas absorber D 1.0 m with 12 m of packing, flue absorber D 3.2 m with 14 m, PSA vendor 10 beds, CO₂ train 4 × 0.35–0.44 MW, mol sieve 1.7 m³. The reboiler steam is the largest utility: 18.68 MW at 3.0 GJ/t, delivered as 30.8 t/h of 2.5 bara steam in the convection coil E-107 (19.85 MW absorbed), which is 2.98 MW more than the flue can carry above a 150 °C stack — the open item O-3 in <a href="../CLOSEOUT.md"><code>CLOSEOUT.md</code></a>.</p>
+<h2>5. Materials</h2>
+<p>Carbon steel with 3 mm corrosion allowance for dry syngas and dry CO₂; 316L for the amine loops, wet CO₂ and the process-gas cooler; HK40/HP40-Mod centrifugally cast tubes in the reformer; ASME B31.12 material and hardness rules for the 70 barg H₂ line; −29 °C minimum metal temperature on the CO₂ line; ISO 12944 C5-M external coating for the coastal site. No H₂S, so ISO 15156 is not triggered. H₂ embrittlement and permeation are an assessment, not a calculation — azoth has no model.</p>
+<h2>6. Relief and safety</h2>
+<p>The governing case is blocked outlet on the syngas absorber (6.681 kg/s, two-phase, 37.41 bara); the LP flare header sums to 7.237 kg/s. The CO₂ compressor suction drum V-305 is fire-governed (0.776 kg/s) and is protected by a K-orifice PSV (1.84 in², set 2.5 bara). Separately, the dense-phase CO₂ export (X-301, 134.2 bara, 840 kg/m³) requires a dense-phase-qualified device; no orifice is claimed for it here. H₂ consequence screening gives 31.9 m to LFL and 5.40 m to 4.73 kW/m² — <strong>screening only</strong>; the Gaussian model has no buoyancy term and an H₂ flame is invisible, so layout needs CFD, UV/IR detection and ventilation. The full case is in <a href="../hazop/basis.md#relief-and-safety-case">hazop/basis.md</a> and <code>hazop/safety_case.md</code>.</p>
+<p><strong>V-302 is carried open.</strong> It has a load and no orifice, deliberately. A two-phase PSV cannot be sized on the API 520 gas equation — at 37.41 bara and a 0.748 vapour fraction the gas form is not the flow regime, and <code>process.blocked_outlet_relief</code> publishes a two-phase isentropic exponent (260 574) where a gas kappa belongs. The alternatives are an omega-method (Leung) sizing, for which azoth has no provenance-traceable id, or a knockout drum ahead of the PSV that would make the gas case valid by changing the relief stream. Until one is chosen and reviewed, the train's worst credible event has no credited device. That is finding 3 of §1 and HAZ-54 of the HAZOP.</p>
+<h2>7. Cost and schedule</h2>
+<p>Class-4 (AACE) screening, 2025 USD, location factor 1.15: purchased equipment 15.8 MUSD, bare module 79.6 MUSD, <strong>total installed CAPEX 360.86 MUSD</strong> (−30/+50 % band 253–541), annual OPEX <strong>39.6 MUSD/y</strong>, <strong>4 773 USD/t H₂</strong> and 473 USD/t CO₂ captured. The reformer is priced as a reactor, not a fired furnace, so the CAPEX is a floor. The CAPEX is priced on the 100 MW equipment set; the fuel side of the 111.30 MW basis is 11.3 % larger and a six-tenths re-scale gives about 385 MUSD, inside the class-4 band. OPEX carries the gas at 19.23 MUSD/y, electricity 3.53, amine make-up 0.73 and transport and storage 2.42, plus the HAZOP scope. Schedule: 53 weeks, 31 activities, critical path through the reformer convection bank, fed by the reformer tubes/catalyst and the CO₂ compressor; the PSA is long-lead but not critical (<a href="schedule.md">report/schedule.md</a>).</p>
+<p><strong>ATR + ASU screen.</strong> Autothermal reforming at 1273 K, S/C 2.0, O₂/C 0.45 gives 0.80 GJ H₂ per GJ NG and needs <strong>83.3 MW per 2 t/h</strong> against the SMR's 111.3 MW — a 25 % gas advantage, not the 20 % the frozen basis implied, because the SMR's fired duty now includes the full amine reboiler coil. It also gives a 4.89 bar CO₂ partial pressure instead of 3.51 and no flue-gas amine, but it needs a 50 MUSD ASU, 1.38 MW of ASU power and oxygen cleaning. Net CAPEX is +4.75 MUSD, neutral inside a class-4 band. <strong>SMR remains the base case</strong> on the frozen concept; ATR should be re-screened with vendor data before it displaces it, and the 25 % gas gap makes that re-screen more urgent than the frozen basis stated.</p>
+<h2>8. Risks and open items</h2>
+<table>
+<tr><th>ID</th><th>Risk / open item</th><th>Effect</th><th>Owner</th></tr>
+<tr><td>R1</td><td>Basis moved to 111.30 MW (O-1)</td><td>the 100 MW nameplate holds 1.795 t/h, not 2.0</td><td>planner</td></tr>
+<tr><td>R2</td><td>Electric load charged 1:1 as gas (O-2)</td><td>root 108.2–111.3 MW on the convention alone</td><td>process</td></tr>
+<tr><td>R3</td><td>Convection section 2.98 MW short of the LP coil (O-3)</td><td>auxiliary boiler needed; not in the energy balance</td><td>process</td></tr>
+<tr><td>R4</td><td>Flue amine at 10.39 t/h and 9.2 kPa pCO₂ (O-6)</td><td>3.5–4.0 GJ/t is the realistic duty; root 121.5 MW</td><td>process</td></tr>
+<tr><td>R5</td><td>Two-phase relief on T-101 (O-5)</td><td>no PSV orifice; omega method or knockout drum</td><td>safety</td></tr>
+<tr><td>R6</td><td>CO₂ spec: 50 ppmv H₂O fails a 30 ppmv store spec</td><td>export spec negotiation</td><td>pvt</td></tr>
+<tr><td>R7</td><td>Injectivity at 100 m depth fails the fracture gradient</td><td>needs a 1 km+ store</td><td>pvt</td></tr>
+<tr><td>R8</td><td>PSA recovery 90 % and 99.97 % purity are vendor numbers</td><td>±2 points moves product ±0.04 t/h</td><td>process</td></tr>
+<tr><td>R9</td><td>Scope 2: 3.7 MW at 0.2 kg/kWh ≈ 0.7 t/h CO₂</td><td>the "blue" claim needs low-carbon power</td><td>planner</td></tr>
+<tr><td>R10</td><td>H₂ embrittlement, permeation, detonation unmodelled</td><td>material test + CFD</td><td>safety</td></tr>
+<tr><td>R11</td><td>Reformer tube life and CAPEX (priced as reactor)</td><td>CAPEX floor</td><td>field</td></tr>
+</table>
+<h2>9. Evidence index</h2>
+<table>
+<tr><th>Claim</th><th>Value</th><th>Unit</th><th>Calc id / source</th><th>Artefact</th></tr>
+<tr><td>Total natural gas</td><td>111.30</td><td>MW LHV</td><td>derived: root of demand = budget</td><td>model/basis_solve.json</td></tr>
+<tr><td>Total natural gas</td><td>8.24</td><td>t/h</td><td>derived: 111.30 × 3.6 / 48.6</td><td>model/basis_solve.json</td></tr>
+<tr><td>Reformer outlet</td><td>540.0833</td><td>mol/s</td><td>process.gibbs_reactor</td><td>model/basis_solve.json</td></tr>
+<tr><td>H₂ product</td><td>2.000</td><td>t/h</td><td>process.gibbs_reactor + PSA 90 %</td><td>model/basis_solve.json</td></tr>
+<tr><td>Syngas CO₂</td><td>12.031</td><td>t/h</td><td>process.gibbs_reactor + eos.pt_flash</td><td>model/basis_solve.json</td></tr>
+<tr><td>Flue CO₂</td><td>10.387</td><td>t/h</td><td>carbon balance on the same runs</td><td>model/basis_solve.json</td></tr>
+<tr><td>CO₂ produced / captured / emitted</td><td>22.418 / 20.176 / 2.242</td><td>t/h</td><td>90 % on the produced total</td><td>model/basis_solve.json</td></tr>
+<tr><td>Flue pCO₂</td><td>9.21</td><td>kPa dry</td><td>combustion stoichiometry (100 MW basis)</td><td>model/hmb_results.json</td></tr>
+<tr><td>E-103 / E-101 duty</td><td>4.024 / 5.700</td><td>MW</td><td>process.heater</td><td>model/basis_solve.json</td></tr>
+<tr><td>Fired duty</td><td>55.197</td><td>MW</td><td>island balance, η 0.90</td><td>model/basis_solve.json</td></tr>
+<tr><td>Amine reboilers</td><td>18.682</td><td>MW</td><td>3.0 GJ/t on 22.418 t/h</td><td>model/basis_solve.json</td></tr>
+<tr><td>H₂ compression</td><td>0.882</td><td>MW</td><td>eos.gerg2008_ps_flash + ph_flash</td><td>model/core_h2_results.json</td></tr>
+<tr><td>H₂ Z / density</td><td>1.0408 / 5.28</td><td>– / kg m⁻³</td><td>eos.gerg2008_eos_phase</td><td>model/core_h2_results.json</td></tr>
+<tr><td>CO₂ compression</td><td>1.793</td><td>MW</td><td>process.compressor ×4, scaled to 22.4 t/h</td><td>model/equipment_results.json</td></tr>
+<tr><td>CO₂ density</td><td>806.4</td><td>kg m⁻³</td><td>eos.co2_srk_density</td><td>model/pvt_results.json</td></tr>
+<tr><td>Wellhead pressure</td><td>108.674</td><td>bara</td><td>darcy_weisbach</td><td>model/pvt_results.json</td></tr>
+<tr><td>Governing relief</td><td>6.681</td><td>kg/s</td><td>process.blocked_outlet_relief</td><td>model/relief_results.json</td></tr>
+<tr><td>Header sum</td><td>7.237</td><td>kg/s</td><td>process.relief_disposal_network</td><td>model/relief_results.json</td></tr>
+<tr><td>LFL distance (screening)</td><td>31.86</td><td>m</td><td>process.gas_dispersion</td><td>model/consequence_results.json</td></tr>
+<tr><td>Jet fire 4.73 kW/m² (screening)</td><td>5.40</td><td>m</td><td>process.jet_fire</td><td>model/consequence_results.json</td></tr>
+<tr><td>Installed CAPEX</td><td>360.86</td><td>MUSD</td><td>process.topsides_facility_cost + HAZOP delta</td><td>model/field_results.json</td></tr>
+<tr><td>OPEX</td><td>39.6</td><td>MUSD/y</td><td>assembled from field_results + the re-based gas line</td><td>model/basis_solve.json</td></tr>
+</table>
+<p>Every azoth number carries <code>calc_id</code>, <code>verification</code>, <code>skipped_checks</code>, <code>warnings</code>, inputs with units and the script in the JSON. Verification status is <code>partially_verified</code> throughout: these are screening numbers, not design deliverables.</p>
+<h2>10. Conclusion</h2>
+<p>The concept is feasible at <strong>2.0 t/h and 90 % capture on 111.30 MW of natural gas</strong>, with a zero energy margin at 3.0 GJ/t and 59.9 % LHV efficiency, provided the flue-gas amine is sized for 10.39 t/h, the convection section's 2.98 MW shortfall is resolved, and the two-phase relief case is closed. It is a 111.30 MW gas plant, not a 100 MW one; at 100 MW the same model holds 1.795 t/h. The HAZOP was run on the 100 MW basis and the nodes it touched must be re-examined at the solved rate (see <a href="../hazop/report.md">hazop/report.md</a> §14 and <a href="../CLOSEOUT.md"><code>CLOSEOUT.md</code></a>).</p>
+<h2 style="page-break-before: always">Appendix A - Utility summary</h2>
+<h3>AZ-FEED-09 — utility summary</h3>
+<p>Rev B · 9 December 2026 · screening/FEED · node 9 of the HAZOP</p>
+<p>Every row is read from <code>model/equipment_results.json</code> (<code>utilities</code>, <code>claims</code>, <code>energy_verdict</code>) and <code>model/hmb_results.json</code> (<code>amine_duty</code>). No value is re-derived here; the JSON path is the trace. The workbook's <strong>Utilities</strong> sheet carries the same rows with the same paths.</p>
+<h4>1. Demand</h4>
+<table>
+<tr><th>Utility</th><th>Condition</th><th>Demand</th><th>Basis</th><th>JSON path</th></tr>
+<tr><td>Process steam</td><td>25 bara, saturated, S/C 3.0</td><td>18.55 t/h</td><td>hand basis, equals the E-101 output</td><td><code>equipment_results.json / utilities.reaction_steam_t_per_h</code></td></tr>
+<tr><td>BFW to E-101</td><td>105 °C, 25 bara</td><td>18.92 t/h</td><td>hand basis, A-12 enthalpy balance</td><td><code>equipment_results.json / utilities.bfw_t_per_h</code></td></tr>
+<tr><td>LP steam to the amine reboilers</td><td>10 bara saturated, 2.14 GJ/t latent</td><td>28.23 t/h</td><td>derived: 16.781 MW ÷ 2.14 GJ/t</td><td><code>hmb_results.json / amine_duty.steam_t_per_h</code></td></tr>
+<tr><td>LP steam, second reading on record</td><td>10 bara</td><td>28.8 t/h</td><td>hand basis (2.10 GJ/t implied)</td><td><code>equipment_results.json / utilities.amine_reboiler_lp_steam_t_per_h</code></td></tr>
+<tr><td>Cooling water</td><td>5–15 °C supply, 10 °C rise</td><td>1010 m³/h</td><td>hand basis, A-19</td><td><code>equipment_results.json / utilities.cooling_water_m3_per_h</code></td></tr>
+<tr><td>Cooling-water duty</td><td>—</td><td>11.75 MW</td><td>sum of E-102, CO₂ intercoolers, E-204</td><td><code>equipment_results.json / utilities.cooling_water_mw</code></td></tr>
+<tr><td>Instrument air</td><td>7 barg, dry</td><td>300 Nm³/h</td><td>ASSUMPTION A-19</td><td><code>equipment_results.json / utilities.instrument_air_nm3_per_h</code></td></tr>
+<tr><td>Electric power</td><td>11 kV, 50 Hz</td><td>3.398 MW</td><td>by user, see §3</td><td><code>equipment_results.json / utilities.electric_mw_by_user.total</code></td></tr>
+</table>
+<h4>2. The steam balance does not close on E-101 alone</h4>
+<p>E-101 raises 18.5 t/h of 25 bara steam and the reaction consumes 18.55 t/h at S/C 3.0. The waste-heat boiler is therefore fully consumed by the reformer feed and cannot also supply the 28.2 t/h of LP steam the two amine reboilers need (<code>energy_verdict.steam_note</code>, verbatim).</p>
+<p>Consequence for the HAZOP, node 9: the LP reboiler steam must come from the flue-gas convection section or a fired auxiliary boiler, and that heat comes out of the same 48.29 MW gross budget that is already 5.5 MW short before compression (<code>energy_verdict.headline</code>). A loss of LP steam is a loss of CO₂ capture on both absorbers, not a loss of H₂ production — that is the node 9 deviation to carry into the worksheet.</p>
+<p>The 2 % discrepancy between 28.23 and 28.8 t/h is an implied latent heat of 2.14 vs 2.10 GJ/t. Both readings are listed above; <strong>the workbook does not pick one silently</strong>. The derived value (28.23 t/h) is the one consistent with the 16.781 MW reboiler duty and the 2.14 GJ/t VENDOR latent heat.</p>
+<h4>3. Electric power by user</h4>
+<table>
+<tr><th>User</th><th>Power (MW)</th><th>Note</th></tr>
+<tr><td>K-201…K-204 CO₂ train</td><td>1.611</td><td><code>process.compressor</code> ×4, PR cubic</td></tr>
+<tr><td>K-101 H₂ compressor</td><td>0.870</td><td>notebook 09 §8, GERG-2008-H2</td></tr>
+<tr><td>P-101 A/B amine circulation</td><td>0.167</td><td><code>hydraulics.pump_power</code>, 2 × 100 %</td></tr>
+<tr><td>P-201 CO₂ pump</td><td>0.000</td><td>not required, the 4-stage train reaches 111 bara</td></tr>
+<tr><td>Air coolers, BFW pump, balance of plant</td><td>0.750</td><td>ASSUMPTION</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>3.398</strong></td><td><code>utilities.electric_mw_by_user.total</code></td></tr>
+</table>
+<p>Scope 2: 3.398 MW at 8 000 h/y and 0.2 kg CO₂/kWh is about 0.68 t/h CO₂ — 34 % of the 2.01 t/h stack emission again, so the "blue" claim depends on a low-carbon power contract (report risk R8).</p>
+<h4>4. Cooling water</h4>
+<p>11.75 MW at a 10 °C rise gives 1010 m³/h. The 10 °C rise is ASSUMPTION A-19; the site allows 5–15 °C, so at a 5 °C rise the flow doubles to about 2020 m³/h and the circulating-water pumps, not the exchangers, become the constraint. The cooling-water return temperature is also the CO₂ intercooler limit: stages 1–3 are intercooled to 40 °C, which needs a supply below about 30 °C — inside the 5–15 °C site envelope.</p>
+<h4>5. What this summary is not</h4>
+<p>It is not a utility P&amp;ID, a hydraulic balance or a steam-header design. There is no let-down station, no deaerator sizing, no condensate-polishing train and no instrument-air dryer sizing. azoth has no utility-network model; every row above is a hand basis or a vendor value, and the <code>calc_id</code> column in the workbook reads <code>(none)</code> where that is so.</p>
+<h2 style="page-break-before: always">Appendix B - FEED-to-energisation schedule</h2>
+<h3>AZ-FEED-09 — FEED-to-energisation schedule (Q6, Rev B after the HAZOP)</h3>
+<p><strong>Rev B · screening · not for construction.</strong> 53-week plan from design freeze to handover for the 100 MW SMR + 90 % capture blue-hydrogen plant on the north-east Scotland site. Week 0 is the FEED design freeze; <strong>week 53 is handover</strong>. Rev A was 48 weeks over 20 activities (<code>report/schedule.md</code> rev A, superseded here); Rev B adds the 11 activities the independent HAZOP (<a href="../hazop/report.md"><code>hazop/report.md</code></a>, <a href="../hazop/worksheet.json"><code>hazop/worksheet.json</code></a>) makes necessary and extends four of the rev-A activities (A02, A06, A07, A19).</p>
+<p>Durations are calendar weeks and include the vendor's own lead time where the activity is a package. <code>start_week</code> and <code>duration_weeks</code> are the fields to plot; <code>total_float_weeks</code> is the backward-pass result on the same network.</p>
+<p><strong>Method.</strong> The 20 rev-A activities keep their durations and their overlaps; the overlaps are back-fitted as start-to-start and finish-to-start lags so the same code reproduces the frozen 48 weeks exactly (verification row V1). The new activities carry a declared duration and lead time. Float is computed, not asserted, and the HAZOP items that end up with float are listed so the next plan does not treat them as free.</p>
+<h4>Activity table</h4>
+<p><code>lag</code> is weeks from the predecessor's start (SS) or finish (FS). A negative lag is the overlap the frozen plan already carries.</p>
+<table>
+<tr><th>id</th><th>activity</th><th>start wk</th><th>dur wk</th><th>finish wk</th><th>pred (kind, lag)</th><th>float</th><th>rev</th></tr>
+<tr><td>A01</td><td>FEED close-out and design freeze (P&amp;IDs, datasheets, line list)</td><td>0</td><td>4</td><td>4</td><td>—</td><td>0</td><td></td></tr>
+<tr><td>A02</td><td>Long-lead PO: reformer tubes, manifolds, catalyst <strong>+ convection bank and E-103 scope</strong></td><td>2</td><td>6</td><td>8</td><td>A01 (SS, +2)</td><td>0</td><td><strong>extended 4→6</strong></td></tr>
+<tr><td>A03</td><td>Long-lead PO: PSA package (22-week lead)</td><td>2</td><td>4</td><td>6</td><td>A01 (SS, +2)</td><td>47</td><td></td></tr>
+<tr><td>A04</td><td>Long-lead PO: CO2 compressor train, 4 stages (26-week lead)</td><td>2</td><td>4</td><td>6</td><td>A01 (SS, +2)</td><td>10</td><td></td></tr>
+<tr><td>A05</td><td>Long-lead PO: syngas and flue-gas amine packages (24-week lead)</td><td>2</td><td>4</td><td>6</td><td>A01 (SS, +2)</td><td>47</td><td></td></tr>
+<tr><td>A06</td><td>Detailed engineering: civil, structural, piping, E&amp;I (8 new packages)</td><td>4</td><td>20</td><td>24</td><td>A01 (FS, 0), A30 (FF, 0)</td><td>0</td><td><strong>extended 16→20</strong></td></tr>
+<tr><td>A07</td><td>HAZOP, LOPA and SIL assignment (10 nodes) and the 12 basis-invalidating actions</td><td>8</td><td>8</td><td>16</td><td>A01 (FS, +4)</td><td>37</td><td><strong>extended 4→8</strong></td></tr>
+<tr><td>A08</td><td>Environmental permit application (SEPA) and COMAH notification</td><td>4</td><td>12</td><td>16</td><td>A01 (FS, 0)</td><td>4</td><td></td></tr>
+<tr><td>A09</td><td>PSR notification, H2 and CO2 pipeline design and route survey</td><td>6</td><td>18</td><td>24</td><td>A01 (FS, +2)</td><td>9</td><td></td></tr>
+<tr><td>A10</td><td>Civil works, piling and foundations</td><td>20</td><td>12</td><td>32</td><td>A06 (FS, −4), A08 (FS, 0)</td><td>0</td><td></td></tr>
+<tr><td>A11</td><td>Steel erection and equipment setting (reformer, columns, PSA)</td><td>30</td><td>10</td><td>40</td><td>A10 (FS, −2), A22 (FS, −4), A24 (FS, −4)</td><td>0</td><td></td></tr>
+<tr><td>A12</td><td>Piping erection and mechanical completion</td><td>34</td><td>10</td><td>44</td><td>A11 (SS, +4), A21 (FS, −6)</td><td>0</td><td></td></tr>
+<tr><td>A13</td><td>E&amp;I installation, loop checks and function testing</td><td>38</td><td>8</td><td>46</td><td>A11 (SS, +8)</td><td>0</td><td></td></tr>
+<tr><td>A14</td><td>Vendor commissioning: reformer, shift, amine, PSA</td><td>40</td><td>8</td><td>48</td><td>A12 (SS, +6)</td><td>0</td><td></td></tr>
+<tr><td>A15</td><td>CO2 compressor and H2 compressor run-in (API 617 checks)</td><td>42</td><td>6</td><td>48</td><td>A12 (SS, +8), A04 (FS, +26), A26 (FS, −8), A27 (FS, −8)</td><td>0</td><td></td></tr>
+<tr><td>A16</td><td>CO2 export pipeline tie-in and dense-phase readiness</td><td>36</td><td>8</td><td>44</td><td>A09 (FS, +12)</td><td>9</td><td></td></tr>
+<tr><td>A17</td><td>Nitrogen leak test, drying, inerting and gas freeing</td><td>44</td><td>4</td><td>48</td><td>A12 (FS, 0), A13 (FS, −2), A23 (FS, 0), A28 (FS, 0)</td><td>0</td><td></td></tr>
+<tr><td>A18</td><td>First gas, reformer heat-up and catalyst reduction/activation</td><td>45</td><td>3</td><td>48</td><td>A14 (FS, −3), A17 (FS, −3)</td><td>0</td><td></td></tr>
+<tr><td>A19</td><td>Energisation, performance test at 2.0 t/h, 90 % capture and the LP steam balance</td><td>48</td><td>3</td><td>51</td><td>A15 (FS, 0), A18 (FS, 0)</td><td>0</td><td><strong>extended 2→3</strong></td></tr>
+<tr><td>A20</td><td>Handover, punch-list close-out and ramp-up</td><td>51</td><td>2</td><td>53</td><td>A19 (FS, 0)</td><td>0</td><td></td></tr>
+<tr><td><strong>A21</strong></td><td><strong>E-103 feed/effluent exchanger: PO and fabrication (30-week lead)</strong></td><td>8</td><td>30</td><td>38</td><td>A01 (FS, +4)</td><td>2</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A22</strong></td><td><strong>Reformer convection bank + LP steam coil: vendor redesign and delivery (26 weeks)</strong></td><td>8</td><td>26</td><td>34</td><td>A02 (FS, 0)</td><td>0</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A23</strong></td><td><strong>Auxiliary boiler package: PO and delivery (22 weeks)</strong></td><td>8</td><td>22</td><td>30</td><td>A01 (FS, +4)</td><td>14</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A24</strong></td><td><strong>V-306 knockout drum: fabrication and delivery (16 weeks)</strong></td><td>10</td><td>16</td><td>26</td><td>A01 (FS, +6)</td><td>8</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A25</strong></td><td><strong>Flare package: vendor design, fabrication and delivery (24 weeks)</strong></td><td>10</td><td>24</td><td>34</td><td>A01 (FS, +6)</td><td>11</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A26</strong></td><td><strong>V-201 dehydration upgrade: vendor design and delivery (24 weeks)</strong></td><td>8</td><td>24</td><td>32</td><td>A01 (FS, +4)</td><td>18</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A27</strong></td><td><strong>CO2 dense-phase relief device: vendor qualification and delivery (20 weeks)</strong></td><td>10</td><td>20</td><td>30</td><td>A01 (FS, +6)</td><td>20</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A28</strong></td><td><strong>H2 detection and UV/IR package: design, procurement, FAT (14 weeks)</strong></td><td>10</td><td>14</td><td>24</td><td>A01 (FS, +6)</td><td>20</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A29</strong></td><td><strong>PSA fatigue assessment (VIII-2 Pt 5 / B31.12 cyclic, 8 weeks)</strong></td><td>8</td><td>8</td><td>16</td><td>A01 (FS, +4)</td><td>37¹</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A30</strong></td><td><strong>CFD dispersion study (buoyancy-aware) and detector siting (10 weeks)</strong></td><td>6</td><td>10</td><td>16</td><td>A01 (FS, +2); gated into A06 by a finish-to-finish link</td><td>8</td><td><strong>new</strong></td></tr>
+<tr><td><strong>A31</strong></td><td><strong>Flare package erection, relief and detection commissioning</strong></td><td>34</td><td>8</td><td>42</td><td>A25 (FS, 0)</td><td>11</td><td><strong>new</strong></td></tr>
+</table>
+<p>¹ A29's 37 weeks is float to handover, not the governing constraint. The fatigue assessment is a <strong>fabrication-release hold</strong> on the PSA package at wk 16: the PO is placed at wk 2–6 on the vendor's standard bed, and the vendor may not release bed fabrication until the assessment closes. If it requires a bed change, the PSA package takes a 4-week slip and A11 loses its float behind A22 — that is the largest single schedule risk this rebuild creates.</p>
+<h4>Milestones</h4>
+<table>
+<tr><th>wk</th><th>milestone</th><th>acceptance</th><th>rev A</th></tr>
+<tr><td>4</td><td>design freeze</td><td>P&amp;IDs issued Rev 1; all datasheets released</td><td>4</td></tr>
+<tr><td>8</td><td>all long-lead POs placed <strong>including the convection-bank and E-103 scope</strong></td><td>vendor acknowledgements, lead times and the convection-bank scope confirmed in writing</td><td>6</td></tr>
+<tr><td>16</td><td>HAZOP close-out</td><td>59 rows dispositioned; 12 basis-invalidating actions either closed or re-issued into the basis; SIL targets assigned</td><td>12</td></tr>
+<tr><td>24</td><td>detailed engineering complete</td><td>AFC drawings; MTO frozen with the 8 new packages in it</td><td>20</td></tr>
+<tr><td>30–38</td><td>convection bank, boiler, V-306, V-201, flare and E-103 on site</td><td>delivery inspections; the convection bank (wk 34) is the gating delivery and E-103 (wk 38) the last</td><td>32</td></tr>
+<tr><td>32</td><td>foundations complete</td><td>civil completion certificate</td><td>28</td></tr>
+<tr><td>40</td><td>mechanical completion of the reformer train</td><td>equipment set, alignment records</td><td>36</td></tr>
+<tr><td>44</td><td>piping mechanical completion</td><td>hydrotest and reinstatement complete</td><td>40</td></tr>
+<tr><td>48</td><td>systems complete, inerted, first hydrogen at the battery limit</td><td>loop checks, N2 test, drying, catalyst reduction; PSA on spec</td><td>44</td></tr>
+<tr><td>51</td><td>performance test passed</td><td>2.0 t/h at 99.97 mol %, 18.12 t/h CO2 captured, <strong>and the 28.23 t/h LP steam balance demonstrated with the boiler and the convection coil</strong></td><td>46</td></tr>
+<tr><td>53</td><td>handover</td><td>punch list closed; operating procedures issued, including the new detection, flare and dense-phase relief systems</td><td>48</td></tr>
+</table>
+<h4>Critical path — 53 weeks</h4>
+<p>Two chains are zero-float. Both reach handover at wk 53; both must be managed, and neither has slack to give the other.</p>
+<ol><li><strong>Through the reformer's own delivery (new):</strong> A01 (0–4) → A02 (2–8) → <strong>A22 (8–34)</strong> → A11 (30–40) → A12 (34–44) → A18 (45–48) → A19 (48–51) → A20 (51–53).</li><li><strong>Through detailed engineering (was the whole rev-A path):</strong> A01 → A06 (4–24) → A10 (20–32) → A11 → A12 → A18 → A19 → A20.</li></ol>
+<p>The rev-A path was A01 → A06 → A10 → A11 → A12 → A18 → A19 → A20 at 48 weeks. The <strong>convection bank on the reformer package is the new driving item</strong>: it moves the reformer delivery from wk 30 to wk 34 and, with the 20-week detailed engineering and the 3-week performance test, that is the whole of the 5-week extension. A21 (E-103, delivery wk 38) has <strong>2 weeks of float</strong> and is the next item to become critical if the exchanger slip is more than a fortnight.</p>
+<p>Float on the new scope, as computed: A21 2 · A24 8 · A30 8 · A25 11 · A31 11 · A23 14 · A26 18 · A27 20 · A28 20 · A29 37 weeks; A22 has none. None of these is free money — a delivery slip inside float still costs the commissioning window it was meant to protect.</p>
+<h4>What moved, and why it is not recoverable by compressing engineering</h4>
+<ul><li><strong>A06 16 → 20 weeks.</strong> Eight new packages (E-103, a convection coil, an LP steam coil, a boiler,</li></ul>
+<p>V-306, a flare package, a detection package, a dense-phase device) plus a re-issued V-201 add P&amp;IDs, datasheets, stress cases and a relief register re-issue. Four weeks is the engineering estimate, not a buffer.</p>
+<ul><li><strong>A07 4 → 8 weeks.</strong> The HAZOP leaves 12 basis-invalidating actions and 14 "calculation</li></ul>
+<p>required" rows; dispositioning them is engineering work, not a meeting.</p>
+<ul><li><strong>A19 2 → 3 weeks.</strong> The performance test now has to demonstrate the LP steam balance (boiler +</li></ul>
+<p>convection coil), the detection coverage and the flare back-pressure, not only 2.0 t/h and 90 %.</p>
+<ul><li><strong>A02 4 → 6 weeks and a 26-week lead.</strong> The convection bank is a reformer-vendor scope change</li></ul>
+<p>inside a live PO. It is the one extension that could be bought back: if the vendor can carry the convection bank on the existing tube-bundle lead (24 weeks from wk 8 = wk 32, with the bank delivered separately), A22 finishes at 32 rather than 34 and the plan returns to ~51 weeks. That is a vendor question, not a planner's assumption, and it is _not_ in the 53 weeks.</p>
+<h4>What this schedule is not</h4>
+<ul><li><strong>Not resource-loaded.</strong> No manhour histogram, no vendor slot allocation, no winter-working</li></ul>
+<p>allowance (the −15 °C basis case remains a commissioning constraint on A17/A18).</p>
+<ul><li><strong>Not a re-logic of the frozen plan.</strong> The rev-A overlaps are reproduced, not improved. A</li></ul>
+<p>clean re-logic (A12 and A13 sequenced rather than overlapped, A14 and A18 not overlapped) would read longer; this rebuild deliberately keeps the comparison to the frozen plan honest.</p>
+<ul><li><strong>Not costed against manhours.</strong> The CAPEX delta in <code>model/field_results.json</code> is equipment and</li></ul>
+<p>allowance based; the four extra engineering weeks in A06 and A07 are inside the rev-A project stack's EPCM line, not added to it. A 4-week EPCM extension at the rev-A rate (32.76 MUSD over the plan's engineering window) is roughly 1.5–2 MUSD and is _not_ in the delta — an understatement, stated.</p>
+<ul><li><strong>Not verified by a scheduler.</strong> The network, lags and float are computed by</li></ul>
+<p><code>model/field_cost.py</code>; a planner's own P6 model should reproduce the 48-week baseline before it is trusted with the 53.</p>
+<h4>Verification record</h4>
+<table>
+<tr><th>#</th><th>Check</th><th>Result</th></tr>
+<tr><td>V1</td><td>the same lags and link kinds on the frozen 20-activity set reproduce rev A</td><td><strong>48 weeks</strong>, and the rev-A critical path A01-A06-A10-A11-A12-A18-A19-A20 is inside the zero-float set (the overlapping lags also make A13, A14, A15 and A17 zero-float) — asserted in <code>field_cost.py</code>, it raises if the rebuild drifts</td></tr>
+<tr><td>V2</td><td>the new duration</td><td>53 weeks = A20 finish; +5 weeks on 48</td></tr>
+<tr><td>V3</td><td>every new delivery has a commissioning constraint</td><td>A21→A12, A22→A11, A23→A17, A24→A11, A25→A31, A26→A15, A27→A15, A28→A17, A30→A06; A29 is a hold point, not a link</td></tr>
+<tr><td>V4</td><td>float accounting</td><td>the eleven new activities carry 2–37 weeks of float; only A22 is on the zero-float set</td></tr>
+<tr><td>V5</td><td>A22 is the only new item on the critical path</td><td>it delivers the convection bank; its 6-week extension is the whole of the delta</td></tr>
+</table>
+</body></html>

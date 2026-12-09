@@ -208,7 +208,9 @@ execution mapping, not a proof.
 
 A complete worked output is
 [`case-studies/azoth-feed-08`](../../case-studies/azoth-feed-08/README.md), the notebook-08 FEED
-study and HAZOP close-out.
+study and HAZOP close-out; the second is
+[`case-studies/azoth-feed-09`](../../case-studies/azoth-feed-09/README.md), the notebook-09 blue
+hydrogen FEED study and 10-node HAZOP.
 
 ## Security and limits
 

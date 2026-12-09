@@ -1,0 +1,106 @@
+{
+  "schema": "azoth-feed09/basis/1",
+  "case": "AZ-FEED-09",
+  "title": "Frozen interface numbers for the blue hydrogen FEED",
+  "status": "frozen for the study; do not re-derive, cite this file and notebook 09",
+  "source": "notebooks/09-blue-hydrogen-design-basis.ipynb (PR #149), sections cited per row",
+  "pressure_convention": "azoth takes absolute bar; the tables quote barg and add 1.01325 bar (notebook A18)",
+  "units": "SI unless a row says otherwise",
+  "plant": {
+    "ng_lhv_mw": {"value": 100.0, "unit": "MW", "source": "nb09 s1, A01/A03"},
+    "process_share": {"value": 0.75, "unit": "-", "source": "nb09 s1, A03"},
+    "fuel_share": {"value": 0.25, "unit": "-", "source": "nb09 s1, A03"},
+    "ng_kg_per_s": {"value": 2.0578, "unit": "kg/s", "source": "nb09 s3: 100 MW / 48.6 MJ/kg"},
+    "ng_kg_per_h": {"value": 7408.0, "unit": "kg/h", "source": "nb09 s3"},
+    "ng_molar_mass": {"value": 17.128, "unit": "kg/kmol", "source": "nb09 s3 from the composition"},
+    "ng_mol_per_s": {"value": 120.14, "unit": "mol/s", "source": "nb09 s3"},
+    "ng_carbon_mol_per_s": {"value": 127.11, "unit": "mol C/s", "source": "nb09 s3, 1.058 kmol C/kmol NG"},
+    "co2_total_t_per_h": {"value": 20.14, "unit": "t/h", "source": "nb09 s3 carbon balance"},
+    "co2_process_t_per_h": {"value": 15.10, "unit": "t/h", "source": "nb09 s3, 75% allocation"},
+    "co2_flue_t_per_h": {"value": 5.03, "unit": "t/h", "source": "nb09 s3, 25% allocation"},
+    "co2_captured_t_per_h": {"value": 18.12, "unit": "t/h", "source": "nb09 s3, 90% target"},
+    "co2_emitted_t_per_h": {"value": 2.01, "unit": "t/h", "source": "nb09 s3, 90% target"},
+    "co2_captured_per_t_h2": {"value": 9.06, "unit": "t/t", "source": "nb09 s3"},
+    "co2_emitted_per_t_h2": {"value": 1.01, "unit": "t/t", "source": "nb09 s3"}
+  },
+  "ng_composition_mol_fraction": {
+    "methane": 0.940, "ethane": 0.040, "propane": 0.008, "n-butane": 0.002,
+    "CO2": 0.006, "nitrogen": 0.004,
+    "source": "nb09 s1 s3, A01"
+  },
+  "smr": {
+    "t_k": {"value": 1123.15, "unit": "K", "source": "nb09 s1, A09"},
+    "p_bar": {"value": 25.0, "unit": "bar", "source": "nb09 s1, A09 (bara)"},
+    "steam_to_carbon": {"value": 3.0, "unit": "mol/mol C", "source": "nb09 s1, A09"},
+    "feed_carbon_mol_per_s": {"value": 95.33, "unit": "mol C/s", "source": "nb09 s4: 0.12711 kmol C/s x 0.75"},
+    "feed_total_mol_per_s": {"value": 381.32, "unit": "mol/s", "source": "nb09 s4: carbon x (1 + S/C)"},
+    "feed_mole_fraction": {"methane_equivalent": 0.25, "water": 0.75, "source": "nb09 s4"},
+    "outlet_mol_per_s": {"methane": 19.621, "water": 181.514, "CO": 46.949, "CO2": 28.752, "hydrogen": 255.856, "total": 532.692, "source": "nb09 s4 gibbs_reactor output"},
+    "h2_per_carbon": {"value": 2.68, "unit": "mol/mol", "source": "nb09 s4, guard 2.4-3.6"}
+  },
+  "wgs": {
+    "hts_t_k": {"value": 623.15, "unit": "K", "source": "nb09 s1, A09"},
+    "lts_t_k": {"value": 473.15, "unit": "K", "source": "nb09 s1, A09"},
+    "p_bar": {"value": 25.0, "unit": "bar", "source": "nb09 s5: pressure held at the reformer's"},
+    "hts_out_mol_per_s": {"CO": 7.492, "CO2": 68.211, "water": 142.055, "hydrogen": 295.314, "source": "nb09 s5"},
+    "lts_out_mol_per_s": {"CO": 0.823, "CO2": 74.880, "water": 135.386, "hydrogen": 301.984, "source": "nb09 s5"},
+    "methane_inert_mol_per_s": {"value": 19.621, "unit": "mol/s", "source": "nb09 s5, carried through"},
+    "co_conversion": {"value": 0.9825, "unit": "-", "source": "nb09 s5"}
+  },
+  "capture": {
+    "overall_target": {"value": 0.90, "unit": "-", "source": "nb09 s1, A04"},
+    "syngas_amine_inlet_co2_mol_per_s": {"value": 74.880, "unit": "mol/s", "source": "nb09 s5 LTS outlet, = 11.86 t/h"},
+    "syngas_amine_inlet_co2_t_per_h": {"value": 11.86, "unit": "t/h", "source": "derived from the LTS outlet"},
+    "tail_gas_carbon_mol_per_s": {"value": 20.444, "unit": "mol C/s", "source": "derived: CH4 19.621 + CO 0.823 in the LTS outlet"},
+    "tail_gas_carbon_t_per_h_as_co2": {"value": 3.24, "unit": "t/h", "source": "derived, 20.444 mol C/s x 44.01"},
+    "flue_amine_inlet_t_per_h": {"value": 8.27, "unit": "t/h", "source": "derived: 5.03 allocated fuel carbon + 3.24 tail-gas carbon"},
+    "note": "The notebook allocates 75/25 by carbon. The LTS outlet shows the methane slip carries 19.62 mol C/s into the PSA tail gas, so the flue-gas amine sees about 8.27 t/h, not 5.03 t/h. The FEED must decide the split and state the resulting reboiler duty; the 18.12 t/h total is unchanged."
+  },
+  "psa": {
+    "p_bar": {"value": 31.0, "unit": "bar", "source": "nb09 s1: 30 barg"},
+    "recovery": {"value": 0.90, "unit": "-", "source": "nb09 s6, A05 (vendor range 0.85-0.92)"},
+    "h2_in_mol_per_s": {"value": 301.984, "unit": "mol/s", "source": "nb09 s6"},
+    "h2_product_mol_per_s": {"value": 271.79, "unit": "mol/s", "source": "nb09 s6"},
+    "h2_product_t_per_h": {"value": 1.973, "unit": "t/h", "source": "nb09 s6, -1.4% against the 2.0 t/h basis"},
+    "h2_product_basis_t_per_h": {"value": 2.0, "unit": "t/h", "source": "frozen basis, A11; the closure is stated not hidden"},
+    "product_lhv_mw": {"value": 65.8, "unit": "MW", "source": "nb09 s6"},
+    "purity_mol_fraction": {"value": 0.9997, "unit": "-", "source": "ISO 14687:2019 Grade D, A15"},
+    "tail_gas_h2_mol_per_s": {"value": 30.198, "unit": "mol/s", "source": "derived: 10% slip"}
+  },
+  "h2_export": {
+    "p_barg": {"value": 70.0, "unit": "barg", "source": "nb09 s1, A11"},
+    "p_bar": {"value": 71.0, "unit": "bar", "source": "A11 + 1.0"},
+    "t_k": {"value": 313.15, "unit": "K", "source": "nb09 s1, A11 (40 C)"},
+    "compressor_stages": {"value": 2, "unit": "-", "source": "nb09 s8, A06"},
+    "isentropic_efficiency": {"value": 0.75, "unit": "-", "source": "nb09 s8, A06"},
+    "interstage_t_k": {"value": 313.15, "unit": "K", "source": "nb09 s8, intercooled 40 C"},
+    "compression_mw": {"value": 0.87, "unit": "MW", "source": "nb09 s8, GERG-2008-H2 two-stage"},
+    "Z_at_export": {"value": 1.04025, "unit": "-", "source": "nb09 s7"},
+    "density_at_export": {"value": 5.210, "unit": "kg/m3", "source": "nb09 s7, 1/molar volume"},
+    "cp_at_export": {"value": 29.253, "unit": "J/(mol K)", "source": "nb09 s7"},
+    "speed_of_sound": {"value": 1405.1, "unit": "m/s", "source": "nb09 s7"}
+  },
+  "co2_export": {
+    "p_barg": {"value": 110.0, "unit": "barg", "source": "nb09 s1, A07"},
+    "t_k": {"value": 293.15, "unit": "K", "source": "nb09 s1, A07 (20 C)"},
+    "density_srk": {"value": 806.4, "unit": "kg/m3", "source": "nb09 s9, SRK cross-check"},
+    "z_reference": {"value": 0.23067, "unit": "-", "source": "nb09 s9, CO2 reference model"},
+    "z_srk": {"value": 0.26371, "unit": "-", "source": "nb09 s9"},
+    "volumetric_flow_m3_per_h": {"value": 22.5, "unit": "m3/h", "source": "nb09 s9 at export conditions"},
+    "water_spec_ppmv": {"value": 50.0, "unit": "ppmv", "source": "nb09 s9, A07"},
+    "non_condensables_max_fraction": {"value": 0.005, "unit": "-", "source": "nb09 s9, A14"},
+    "model_limit": "eos.co2_phase returned no root at 30 C and 111 bar in the notebook; the state is evaluated at 20 C and cross-checked with eos.co2_srk_density"
+  },
+  "site": {
+    "location": "onshore coastal north-east Scotland, St Fergus / Peterhead area",
+    "ambient_c": {"min": -15.0, "max": 30.0, "unit": "C", "source": "nb09 s1, A08"},
+    "cooling_water_c": {"min": 5.0, "max": 15.0, "unit": "C", "source": "nb09 s1, A08"},
+    "frequency_hz": 50.0,
+    "standards": "NORSOK/ISO/EN where equal or better, plus UK HSE/PSR and COMAH",
+    "co2_store": "Scottish North Sea storage site, pipeline from the battery limit"
+  },
+  "conventions": {
+    "screening": "every generic consequence result is screening, never design",
+    "no_models": "azoth has no PSA, amine, embrittlement, permeation, explosion, kinetics or pipeline hydraulics model; those claims are ASSUMPTION or VENDOR DATA"
+  }
+}
