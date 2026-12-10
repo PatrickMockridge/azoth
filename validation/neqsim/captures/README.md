@@ -4155,3 +4155,23 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar GergWaterEosProbe \
   > captures/gerg_water_eos_probe.tsv
 ```
+
+**`CpaWaterBoundaryProbe` is the CPA water phase boundary.** It builds the states of the
+pin's own `CpaWaterPhaseBoundaryCalculatorTest` - the documented propane-bearing gas, the
+lean and rich gases at 20/50/80 bara, the MEG and methanol inhibited fluids (with and
+without the test's `CH4/nC7 = 0.02` pair), and pure water - and prints the calculator's
+`WaterPhaseBoundaryResult` by boundary (`status`, Celsius and Kelvin temperature, residual,
+water activity, diagnostic, phase reference) beside the state's model name, mixing rule,
+attractive term, TPflash phase inventory and the arithmetic under each boundary: the
+mixed-liquid `waterDewPointTemperatureFlash(true)`, the `FreezingPointTemperatureFlash` with
+the water solid check, and the `HydrateFormationTemperatureFlash` with
+`PhaseHydrate.hydrateModelFor`. The three constructor refusals and the tabulated water/methane
+solid state come last. The documented gas pins the test's own `-6.73048`, `-5.99035` and
+`-2.79076` C.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar CpaWaterBoundaryProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar CpaWaterBoundaryProbe \
+  > captures/cpa_water_boundary_probe.tsv
+```

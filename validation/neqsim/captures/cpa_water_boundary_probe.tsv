@@ -1,0 +1,710 @@
+
+# documented gas, 50 bara
+
+# state: documented
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00430812745857650
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -6.73048367176375
+liquid_water.temperature_k = 266.419516328236
+liquid_water.residual = -1.62997615418231e-10
+liquid_water.water_activity = 0.998071180293551
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9980467551481591]
+ice.status = CONVERGED
+ice.temperature_c = -5.99035382872074
+ice.temperature_k = 267.159646171279
+ice.residual = 1.37863054305853e-11
+ice.water_activity = 0.946819957513022
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -2.79077481973008
+hydrate.temperature_k = 270.359225180270
+hydrate.residual = 8.86861511228965e-07
+hydrate.water_activity = 0.756401593493148
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+dew.temperature_K = 266.419516328236
+dew.phase_count = 2.00000000000000
+dew.phase[0].type = GAS
+dew.phase[0].beta = 0.999999999900000
+dew.phase[0].x_water = 0.000100000000000000
+dew.phase[0].f_water = 0.00398593082384740
+dew.phase[1].type = AQUEOUS
+dew.phase[1].beta = 1.00000000000000e-10
+dew.phase[1].x_water = 0.998046755148159
+dew.phase[1].f_water = 0.00398593082449710
+freezing.temperature_K = 267.159646171279
+freezing.temperature_C = -5.99035382872074
+freezing.residual = 1.37863054305853e-11
+freezing.converged = 1.00000000000000
+freezing.iterations = 44.0000000000000
+freezing.failure = 
+freezing.phase_count = 1.00000000000000
+freezing.phase[0].type = GAS
+freezing.phase[0].beta = 1.00000000000000
+freezing.phase[0].x_water = 0.000100000000000000
+freezing.phase[0].f_water = 0.00399671999397590
+hydrate.model = CPAHydrateModel
+hydrate.temperature_K = 270.359225180270
+hydrate.last_residual = 8.86861511228965e-07
+hydrate.converged = 1.00000000000000
+hydrate.phase_count = 1.00000000000000
+hydrate.phase[0].type = GAS
+hydrate.phase[0].beta = 1.00000000000000
+hydrate.phase[0].x_water = 0.000100000000000000
+hydrate.phase[0].f_water = 0.00404193946450355
+
+
+# rich gas, 20.0 bara
+
+# state: rich@20.0
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 20.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00188823991407846
+result.pressure_bara = 20.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -16.5122317552180
+liquid_water.temperature_k = 256.637768244782
+liquid_water.residual = -7.10618675267474e-10
+liquid_water.water_activity = 0.998874264102704
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9988664314299073]
+ice.status = CONVERGED
+ice.temperature_c = -14.7326693714052
+ice.temperature_k = 258.417330628595
+ice.residual = 9.87281367770265e-11
+ice.water_activity = 0.867235451612148
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -12.3803682815956
+hydrate.temperature_k = 260.769631718404
+hydrate.residual = 3.76879609742531e-08
+hydrate.water_activity = 0.721719565365746
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+
+
+# rich gas, 50.0 bara
+
+# state: rich@50.0
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00430812745857650
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -6.73048367176375
+liquid_water.temperature_k = 266.419516328236
+liquid_water.residual = -1.62997615418231e-10
+liquid_water.water_activity = 0.998071180293551
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9980467551481591]
+ice.status = CONVERGED
+ice.temperature_c = -5.99035382872074
+ice.temperature_k = 267.159646171279
+ice.residual = 1.37863054305853e-11
+ice.water_activity = 0.946819957513022
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -2.79077481973008
+hydrate.temperature_k = 270.359225180270
+hydrate.residual = 8.86861511228965e-07
+hydrate.water_activity = 0.756401593493148
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+
+
+# rich gas, 80.0 bara
+
+# state: rich@80.0
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 80.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00624918479787523
+result.pressure_bara = 80.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -2.47337761210935
+liquid_water.temperature_k = 270.676622387891
+liquid_water.residual = -9.43200629156152e-10
+liquid_water.water_activity = 0.997519672543163
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9974785277440602]
+ice.status = CONVERGED
+ice.temperature_c = -2.26504620642413
+ice.temperature_k = 270.884953793576
+ice.residual = -5.51327872244656e-11
+ice.water_activity = 0.983867039742333
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = 1.41565691373609
+hydrate.temperature_k = 274.565656913736
+hydrate.residual = 1.03389674599441e-09
+hydrate.water_activity = 0.773662032448074
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+
+
+# lean gas, 20.0 bara
+
+# state: lean@20.0
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 20.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00188219998633691
+result.pressure_bara = 20.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -16.5904983337030
+liquid_water.temperature_k = 256.559501666297
+liquid_water.residual = -6.47037978960870e-10
+liquid_water.water_activity = 0.998557248905969
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9985465410080265]
+ice.status = CONVERGED
+ice.temperature_c = -14.8042951439774
+ice.temperature_k = 258.345704856023
+ice.residual = 1.89359639080067e-11
+ice.water_activity = 0.866624871928693
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -13.5367132245889
+hydrate.temperature_k = 259.613286775411
+hydrate.residual = 5.44601752583418e-09
+hydrate.water_activity = 0.784691801687638
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+
+
+# lean gas, 50.0 bara
+
+# state: lean@50.0
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00427660554113544
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -6.89534234915737
+liquid_water.temperature_k = 266.254657650843
+liquid_water.residual = -1.34514288605724e-10
+liquid_water.water_activity = 0.997596909732615
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9975642348458189]
+ice.status = CONVERGED
+ice.temperature_c = -6.13996992479201
+ice.temperature_k = 267.010030075208
+ice.residual = -4.13766798601500e-11
+ice.water_activity = 0.945441326382497
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -4.03112353108338
+hydrate.temperature_k = 269.118876468917
+hydrate.residual = 2.14405715404098e-10
+hydrate.water_activity = 0.815126988729717
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+
+
+# lean gas, 80.0 bara
+
+# state: lean@80.0
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 80.0000000000000
+water_mole_fraction = 0.000100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 0.000100000000000000
+tpflash.phase[0].f_water = 0.00618777620392357
+result.pressure_bara = 80.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.000100000000000000
+result.is_complete = 1.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = CONVERGED
+liquid_water.temperature_c = -2.67529442011568
+liquid_water.temperature_k = 270.474705579884
+liquid_water.residual = -9.80578396739858e-10
+liquid_water.water_activity = 0.996955099763491
+liquid_water.diagnostic = Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.
+liquid_water.phase_reference = incipient water-rich liquid against GAS [x_water=1.0E-4]; AQUEOUS [x_water=0.9969004882261728]
+ice.status = CONVERGED
+ice.temperature_c = -2.44840993000537
+ice.temperature_k = 270.701590069995
+ice.residual = 2.21671569988757e-11
+ice.water_activity = 0.982120117049004
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=1.0E-4]
+hydrate.status = CONVERGED
+hydrate.temperature_c = 0.152131028559381
+hydrate.temperature_k = 273.302131028559
+hydrate.residual = 2.00600647204396e-11
+hydrate.water_activity = 0.828403497258897
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=1.0E-4]
+
+
+# inhibited MEG, pinned kij
+
+# state: inhibited_MEG_kij
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 3.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 0.715390129820787
+tpflash.phase[0].x_water = 0.000354919607670731
+tpflash.phase[0].f_water = 0.0151868120387969
+tpflash.phase[1].type = OIL
+tpflash.phase[1].beta = 0.134509090793573
+tpflash.phase[1].x_water = 0.000193864297766653
+tpflash.phase[1].f_water = 0.0151868120387881
+tpflash.phase[2].type = AQUEOUS
+tpflash.phase[2].beta = 0.150100779385640
+tpflash.phase[2].x_water = 0.664353762275636
+tpflash.phase[2].f_water = 0.0151868120387946
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.100000000000000
+result.is_complete = 0.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = NOT_APPLICABLE
+liquid_water.temperature_c = NaN
+liquid_water.temperature_k = NaN
+liquid_water.residual = NaN
+liquid_water.water_activity = NaN
+liquid_water.diagnostic = A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.
+liquid_water.phase_reference = liquid-water gas dew point against GAS [x_water=3.549196076707306E-4, x_MEG=1.0796808040692518E-6]; OIL [x_water=1.938642977666526E-4, x_MEG=2.7209909439960503E-5]; AQUEOUS [x_water=0.6643537622756359, x_MEG=0.33308000019358563]
+ice.status = CONVERGED
+ice.temperature_c = -58.5743174013476
+ice.temperature_k = 214.575682598652
+ice.residual = -1.70662496933160e-11
+ice.water_activity = 0.561754011642011
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=5.872229147980381E-7, x_MEG=1.0209728228936089E-10]; OIL [x_water=9.348087756127653E-7, x_MEG=2.296294261847669E-8]; AQUEOUS [x_water=0.6634029221228506, x_MEG=0.33170336776116915]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -20.8253332835172
+hydrate.temperature_k = 252.324666716483
+hydrate.residual = -1.36352262813944e-10
+hydrate.water_activity = 0.597906050241121
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=2.068641699854164E-5, x_MEG=1.6782080759204432E-8]; OIL [x_water=1.7621642970401177E-5, x_MEG=1.324442580939144E-6]; AQUEOUS [x_water=0.6644768144673436, x_MEG=0.33229362407133506]
+
+
+# inhibited MEG, databank kij
+
+# state: inhibited_MEG_databank
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 3.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 0.715390129820787
+tpflash.phase[0].x_water = 0.000354919607670731
+tpflash.phase[0].f_water = 0.0151868120387969
+tpflash.phase[1].type = OIL
+tpflash.phase[1].beta = 0.134509090793573
+tpflash.phase[1].x_water = 0.000193864297766653
+tpflash.phase[1].f_water = 0.0151868120387881
+tpflash.phase[2].type = AQUEOUS
+tpflash.phase[2].beta = 0.150100779385640
+tpflash.phase[2].x_water = 0.664353762275636
+tpflash.phase[2].f_water = 0.0151868120387946
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.100000000000000
+result.is_complete = 0.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = NOT_APPLICABLE
+liquid_water.temperature_c = NaN
+liquid_water.temperature_k = NaN
+liquid_water.residual = NaN
+liquid_water.water_activity = NaN
+liquid_water.diagnostic = A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.
+liquid_water.phase_reference = liquid-water gas dew point against GAS [x_water=3.549196076707306E-4, x_MEG=1.0796808040692518E-6]; OIL [x_water=1.938642977666526E-4, x_MEG=2.7209909439960503E-5]; AQUEOUS [x_water=0.6643537622756359, x_MEG=0.33308000019358563]
+ice.status = CONVERGED
+ice.temperature_c = -58.5743174013476
+ice.temperature_k = 214.575682598652
+ice.residual = -1.70662496933160e-11
+ice.water_activity = 0.561754011642011
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=5.872229147980381E-7, x_MEG=1.0209728228936089E-10]; OIL [x_water=9.348087756127653E-7, x_MEG=2.296294261847669E-8]; AQUEOUS [x_water=0.6634029221228506, x_MEG=0.33170336776116915]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -20.8253332835172
+hydrate.temperature_k = 252.324666716483
+hydrate.residual = -1.36352262813944e-10
+hydrate.water_activity = 0.597906050241121
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=2.068641699854164E-5, x_MEG=1.6782080759204432E-8]; OIL [x_water=1.7621642970401177E-5, x_MEG=1.324442580939144E-6]; AQUEOUS [x_water=0.6644768144673436, x_MEG=0.33229362407133506]
+dew.failure = IllegalStateException: No water-rich incipient liquid; use the full multiphase operation
+freezing.temperature_K = 214.575682598652
+freezing.temperature_C = -58.5743174013476
+freezing.residual = -1.70662496933160e-11
+freezing.converged = 1.00000000000000
+freezing.iterations = 48.0000000000000
+freezing.failure = 
+freezing.phase_count = 3.00000000000000
+freezing.phase[0].type = GAS
+freezing.phase[0].beta = 0.596541871992648
+freezing.phase[0].x_water = 5.87222914798038e-07
+freezing.phase[0].f_water = 1.65126448530978e-05
+freezing.phase[1].type = OIL
+freezing.phase[1].beta = 0.252721056890618
+freezing.phase[1].x_water = 9.34808775612765e-07
+freezing.phase[1].f_water = 1.65126448530912e-05
+freezing.phase[2].type = AQUEOUS
+freezing.phase[2].beta = 0.150737071116734
+freezing.phase[2].x_water = 0.663402922122851
+freezing.phase[2].f_water = 1.65126448530975e-05
+hydrate.model = CPAHydrateModel
+hydrate.temperature_K = 252.324666716483
+hydrate.last_residual = -1.36352262813944e-10
+hydrate.converged = 1.00000000000000
+hydrate.phase_count = 3.00000000000000
+hydrate.phase[0].type = GAS
+hydrate.phase[0].beta = 0.686076286191303
+hydrate.phase[0].x_water = 2.06864169985416e-05
+hydrate.phase[0].f_water = 0.000777020576008511
+hydrate.phase[1].type = OIL
+hydrate.phase[1].beta = 0.163455066873034
+hydrate.phase[1].x_water = 1.76216429704012e-05
+hydrate.phase[1].f_water = 0.000777020576008048
+hydrate.phase[2].type = AQUEOUS
+hydrate.phase[2].beta = 0.150468646935663
+hydrate.phase[2].x_water = 0.664476814467344
+hydrate.phase[2].f_water = 0.000777020576008471
+
+
+# inhibited methanol, pinned kij
+
+# state: inhibited_methanol_kij
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 3.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 0.718301208176958
+tpflash.phase[0].x_water = 0.000401746322566854
+tpflash.phase[0].f_water = 0.0164383100538747
+tpflash.phase[1].type = OIL
+tpflash.phase[1].beta = 0.133063854594747
+tpflash.phase[1].x_water = 0.000377757873073620
+tpflash.phase[1].f_water = 0.0164383100565957
+tpflash.phase[2].type = AQUEOUS
+tpflash.phase[2].beta = 0.148634937228295
+tpflash.phase[2].x_water = 0.670509646459059
+tpflash.phase[2].f_water = 0.0164383100538786
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.100000000000000
+result.is_complete = 0.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = NOT_APPLICABLE
+liquid_water.temperature_c = NaN
+liquid_water.temperature_k = NaN
+liquid_water.residual = NaN
+liquid_water.water_activity = NaN
+liquid_water.diagnostic = A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.
+liquid_water.phase_reference = liquid-water gas dew point against GAS [x_water=4.017463225668542E-4, x_methanol=0.0014641468184596826]; OIL [x_water=3.7775787307362045E-4, x_methanol=0.005620279750189346]; AQUEOUS [x_water=0.6705096464590585, x_methanol=0.3242874547714843]
+ice.status = CONVERGED
+ice.temperature_c = -46.7314664086779
+ice.temperature_k = 226.418533591322
+ice.residual = 8.21487116883530e-11
+ice.water_activity = 0.632447288922060
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=2.237419198549483E-6, x_methanol=1.7961590318531043E-5]; OIL [x_water=4.05652989691953E-6, x_methanol=2.17097985339057E-4]; AQUEOUS [x_water=0.6579046466278071, x_methanol=0.3286019464828147]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -15.5818778694899
+hydrate.temperature_k = 257.568122130510
+hydrate.residual = 3.55893092773840e-12
+hydrate.water_activity = 0.653756581367269
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=3.4863864452017355E-5, x_methanol=1.8512274377538126E-4]; OIL [x_water=4.3969574721007755E-5, x_methanol=0.001260698048955911]; AQUEOUS [x_water=0.6628394272870871, x_methanol=0.32938574735969145]
+
+
+# inhibited methanol, databank kij
+
+# state: inhibited_methanol_databank
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 0.100000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 3.00000000000000
+tpflash.phase[0].type = GAS
+tpflash.phase[0].beta = 0.715938773924496
+tpflash.phase[0].x_water = 0.000401727676224647
+tpflash.phase[0].f_water = 0.0164389505432540
+tpflash.phase[1].type = OIL
+tpflash.phase[1].beta = 0.135433004209121
+tpflash.phase[1].x_water = 0.000377665536878696
+tpflash.phase[1].f_water = 0.0164389505460513
+tpflash.phase[2].type = AQUEOUS
+tpflash.phase[2].beta = 0.148628221866383
+tpflash.phase[2].x_water = 0.670540479797743
+tpflash.phase[2].f_water = 0.0164389505432579
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 0.100000000000000
+result.is_complete = 0.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = NOT_APPLICABLE
+liquid_water.temperature_c = NaN
+liquid_water.temperature_k = NaN
+liquid_water.residual = NaN
+liquid_water.water_activity = NaN
+liquid_water.diagnostic = A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.
+liquid_water.phase_reference = liquid-water gas dew point against GAS [x_water=4.017276762246474E-4, x_methanol=0.0014639998944588133]; OIL [x_water=3.776655368786964E-4, x_methanol=0.005596928984457147]; AQUEOUS [x_water=0.6705404797977433, x_methanol=0.3242577768786327]
+ice.status = CONVERGED
+ice.temperature_c = -46.7318743856871
+ice.temperature_k = 226.418125614313
+ice.residual = 8.39366970161815e-11
+ice.water_activity = 0.632444706055715
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against GAS [x_water=2.237279933610195E-6, x_methanol=1.795360199204557E-5]; OIL [x_water=4.0800257800757305E-6, x_methanol=2.1193006863090406E-4]; AQUEOUS [x_water=0.6579127431907693, x_methanol=0.32859700341578724]
+hydrate.status = CONVERGED
+hydrate.temperature_c = -15.5884462007049
+hydrate.temperature_k = 257.561553799295
+hydrate.residual = 3.54705154137491e-12
+hydrate.water_activity = 0.653765583574489
+hydrate.diagnostic = Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.
+hydrate.phase_reference = water/guest hydrate against GAS [x_water=3.484595030950895E-5, x_methanol=1.85026604511527E-4]; OIL [x_water=4.399492278766904E-5, x_methanol=0.0012495710401553492]; AQUEOUS [x_water=0.6628548239524342, x_methanol=0.32937105180912873]
+dew.failure = IllegalStateException: No water-rich incipient liquid; use the full multiphase operation
+freezing.temperature_K = 226.418125614313
+freezing.temperature_C = -46.7318743856871
+freezing.residual = 8.39366970161815e-11
+freezing.converged = 1.00000000000000
+freezing.iterations = 47.0000000000000
+freezing.failure = 
+freezing.phase_count = 3.00000000000000
+freezing.phase[0].type = GAS
+freezing.phase[0].beta = 0.639025599041679
+freezing.phase[0].x_water = 2.23727993361020e-06
+freezing.phase[0].f_water = 7.04814837378698e-05
+freezing.phase[1].type = OIL
+freezing.phase[1].beta = 0.208982030079803
+freezing.phase[1].x_water = 4.08002578007573e-06
+freezing.phase[1].f_water = 7.04814839210837e-05
+freezing.phase[2].type = AQUEOUS
+freezing.phase[2].beta = 0.151992370878518
+freezing.phase[2].x_water = 0.657912743190769
+freezing.phase[2].f_water = 7.04814837378614e-05
+hydrate.model = CPAHydrateModel
+hydrate.temperature_K = 257.561553799295
+hydrate.last_residual = 3.54705154137491e-12
+hydrate.converged = 1.00000000000000
+hydrate.phase_count = 3.00000000000000
+hydrate.phase[0].type = GAS
+hydrate.phase[0].beta = 0.690872964016612
+hydrate.phase[0].x_water = 3.48459503095090e-05
+hydrate.phase[0].f_water = 0.00130947771193242
+hydrate.phase[1].type = OIL
+hydrate.phase[1].beta = 0.158311265514955
+hydrate.phase[1].x_water = 4.39949227876690e-05
+hydrate.phase[1].f_water = 0.00130947771268667
+hydrate.phase[2].type = AQUEOUS
+hydrate.phase[2].beta = 0.150815770468434
+hydrate.phase[2].x_water = 0.662854823952434
+hydrate.phase[2].f_water = 0.00130947771193254
+
+
+# pure water, 50 bara
+
+# state: pure_water
+model_name = CPAs-SRK-EOS-statoil
+mixing_rule = 10.0000000000000
+input_temperature_K = 293.150000000000
+input_pressure_bara = 50.0000000000000
+water_mole_fraction = 1.00000000000000
+attractive_term_number = 15.0000000000000
+water_attractive_term = AttractiveTermCPAstatoil
+tpflash.phase_count = 1.00000000000000
+tpflash.phase[0].type = AQUEOUS
+tpflash.phase[0].beta = 1.00000000000000
+tpflash.phase[0].x_water = 1.00000000000000
+tpflash.phase[0].f_water = 0.0243746745185210
+result.pressure_bara = 50.0000000000000
+result.model = CPAs-SRK-EOS-statoil
+result.mixing_rule = 10.0000000000000
+result.water_mole_fraction = 1.00000000000000
+result.is_complete = 0.00000000000000
+result.explanation = Separate equilibrium calculations on the same initial inventory: liquid water is metastable below freezing; ice is a pure solid-water reference; hydrate is a water/guest clathrate. Ice and hydrate use the actual coexisting fluid split, including oil and inhibitors. These are not a sequential cooling path: precipitation changes the remaining water inventory. Equilibrium convergence does not establish nucleation kinetics or experimental accuracy.
+liquid_water.status = NOT_APPLICABLE
+liquid_water.temperature_c = NaN
+liquid_water.temperature_k = NaN
+liquid_water.residual = NaN
+liquid_water.water_activity = NaN
+liquid_water.diagnostic = A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.
+liquid_water.phase_reference = liquid-water gas dew point against AQUEOUS [x_water=1.0]
+ice.status = CONVERGED
+ice.temperature_c = -0.361698431934656
+ice.temperature_k = 272.788301568065
+ice.residual = 2.00213179368802e-11
+ice.water_activity = 1.00000000000000
+ice.diagnostic = Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.
+ice.phase_reference = pure water ice against AQUEOUS [x_water=1.0]
+hydrate.status = NOT_APPLICABLE
+hydrate.temperature_c = NaN
+hydrate.temperature_k = NaN
+hydrate.residual = NaN
+hydrate.water_activity = NaN
+hydrate.diagnostic = No positive hydrate-former inventory is present; a guest-free water reference is not a gas-hydrate onset.
+hydrate.phase_reference = water/guest hydrate
+dew.temperature_K = 273.150000000000
+dew.phase_count = 2.00000000000000
+dew.phase[0].type = AQUEOUS
+dew.phase[0].beta = 0.999999999900000
+dew.phase[0].x_water = 1.00000000000000
+dew.phase[0].f_water = 0.00653170068764312
+dew.phase[1].type = AQUEOUS
+dew.phase[1].beta = 1.00000000000000e-10
+dew.phase[1].x_water = 1.00000000000000
+dew.phase[1].f_water = 0.00653170068764312
+freezing.temperature_K = 272.788301568065
+freezing.temperature_C = -0.361698431934656
+freezing.residual = 2.00213179368802e-11
+freezing.converged = 1.00000000000000
+freezing.iterations = 42.0000000000000
+freezing.failure = 
+freezing.phase_count = 1.00000000000000
+freezing.phase[0].type = AQUEOUS
+freezing.phase[0].beta = 1.00000000000000
+freezing.phase[0].x_water = 1.00000000000000
+freezing.phase[0].f_water = 0.00636554701741130
+hydrate.model = CPAHydrateModel
+hydrate.temperature_K = 233.068607203844
+hydrate.last_residual = -1.03831401698784e-07
+hydrate.converged = 1.00000000000000
+hydrate.phase_count = 1.00000000000000
+hydrate.phase[0].type = AQUEOUS
+hydrate.phase[0].beta = 1.00000000000000
+hydrate.phase[0].x_water = 1.00000000000000
+hydrate.phase[0].f_water = 0.000221289269197993
+
+
+# constructor refusals
+dry = IllegalArgumentException: CPA water boundaries require positive finite water content
+wrong_rule = IllegalArgumentException: Configure SystemSrkCPAstatoil with mixing rule 10; automatic conversion could discard characterization or fitted parameters
+plain_srk = IllegalArgumentException: Configure SystemSrkCPAstatoil with mixing rule 10; automatic conversion could discard characterization or fitted parameters
+
+# the tabulated solid coefficient, water/methane at 273.15 K and 10 bara
+solid_example.phase_count = 2.00000000000000
+solid_example.phase[0].type = GAS
+solid_example.phase[0].beta = 0.500214238734527
+solid_example.phase[0].x_water = 0.000428304193305976
+solid_example.phase[0].f_water = 0.00408028293509844
+solid_example.phase[1].type = AQUEOUS
+solid_example.phase[1].beta = 0.499785761265473
+solid_example.phase[1].x_water = 0.999999989752695
+solid_example.phase[1].f_water = 0.00408028293509871

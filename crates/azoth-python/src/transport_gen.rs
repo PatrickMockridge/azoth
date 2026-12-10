@@ -17,9 +17,9 @@ use crate::record_outputs_gen::{
     PyActivityCoefficientRow, PyAlarpEvaluationResult, PyAppliedStandardRow, PyBlackOilResultRow,
     PyBrineMixingPointRow, PyBubbleTransferZoneReleaseStation, PyCcePoint,
     PyCharacterizationComponent, PyChemicalWarningRow, PyComponentSelectiveReleaseStation,
-    PyConsequenceOutcomeResult, PyCostBomRow, PyCostEstimationResultRow, PyCvdPoint, PyCvdStage,
-    PyDepositionSegmentRow, PyDepressurizationPoint, PyDisciplineCostLine, PyDlePoint,
-    PyDriftFluxReleaseStation, PyEnvelopePoint, PyEnvelopeQuery, PyEnvelopeSummary,
+    PyConsequenceOutcomeResult, PyCostBomRow, PyCostEstimationResultRow, PyCpaWaterBoundaryRow,
+    PyCvdPoint, PyCvdStage, PyDepositionSegmentRow, PyDepressurizationPoint, PyDisciplineCostLine,
+    PyDlePoint, PyDriftFluxReleaseStation, PyEnvelopePoint, PyEnvelopeQuery, PyEnvelopeSummary,
     PyEquilibriumSoundSpeedSample, PyEquipmentCostResultRow, PyEquipmentMtoRow,
     PyEquipmentQualityFlag, PyEscalationItemResult, PyEsdContribution, PyEventTreeOutcome,
     PyFetkovichState, PyFiniteRateReleaseStation, PyFittedParameterRow, PyFlowlineScaleSegment,
@@ -5330,6 +5330,84 @@ impl From<&azoth_eos::results::CpaWaterCaloricAlphaResult> for PyCpaWaterCaloric
     fn from(r: &azoth_eos::results::CpaWaterCaloricAlphaResult) -> Self {
         Self {
             alpha: r.alpha,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.cpa_water_phase_boundary`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CpaWaterPhaseBoundaryResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCpaWaterPhaseBoundaryResult {
+    /// the calculation pressure.
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the fluid model, `CPAs-SRK-EOS-statoil`.
+    #[pyo3(get)]
+    pub model: String,
+    /// the CPA mixing rule, `10`.
+    #[pyo3(get)]
+    pub mixing_rule: f64,
+    /// water's overall mole fraction.
+    #[pyo3(get)]
+    pub water_mole_fraction: f64,
+    /// the overall mole fractions, in caller order.
+    #[pyo3(get)]
+    pub mole_fractions: Vec<f64>,
+    /// the three boundaries, always in liquid-water, ice, hydrate order.
+    #[pyo3(get)]
+    pub boundaries: Vec<PyCpaWaterBoundaryRow>,
+    /// whether all three boundaries converged.
+    #[pyo3(get)]
+    pub complete: bool,
+    /// the class's fixed interpretation of the three independent results.
+    #[pyo3(get)]
+    pub explanation: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCpaWaterPhaseBoundaryResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "CpaWaterPhaseBoundaryResult(pressure={:?}, model={:?}, mixing_rule={:?}, water_mole_fraction={:?}, mole_fractions={:?}, boundaries={:?}, complete={:?}, explanation={:?}, {} warning(s))",
+            self.pressure,
+            self.model,
+            self.mixing_rule,
+            self.water_mole_fraction,
+            self.mole_fractions,
+            self.boundaries,
+            self.complete,
+            self.explanation,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CpaWaterPhaseBoundaryResult> for PyCpaWaterPhaseBoundaryResult {
+    fn from(r: &azoth_eos::results::CpaWaterPhaseBoundaryResult) -> Self {
+        Self {
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            model: r.model.clone(),
+            mixing_rule: r.mixing_rule,
+            water_mole_fraction: r.water_mole_fraction,
+            mole_fractions: r.mole_fractions.clone(),
+            boundaries: r
+                .boundaries
+                .iter()
+                .map(PyCpaWaterBoundaryRow::from)
+                .collect(),
+            complete: r.complete,
+            explanation: r.explanation.clone(),
             warnings: transport(&r.warnings),
         }
     }

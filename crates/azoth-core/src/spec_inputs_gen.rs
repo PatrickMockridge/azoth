@@ -87,6 +87,7 @@
 //!   - specs/calcs/eos/costald_molar_volume.toml
 //!   - specs/models/eos/coutinho_wax_fugacity.toml
 //!   - specs/calcs/eos/cpa_water_caloric_alpha.toml
+//!   - specs/models/eos/cpa_water_phase_boundary.toml
 //!   - specs/models/eos/cricondenbar_refinement.toml
 //!   - specs/models/eos/cricondentherm_refinement.toml
 //!   - specs/models/eos/critical_point.toml
@@ -1689,6 +1690,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "critical_temperature",
         "thermodynamic_temperature",
     ),
+    ("eos.cpa_water_phase_boundary", "z", "dimensionless"),
+    (
+        "eos.cpa_water_phase_boundary",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.cpa_water_phase_boundary", "P", "pressure"),
     (
         "eos.cricondenbar_refinement",
         "T",

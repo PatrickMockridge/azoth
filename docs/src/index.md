@@ -292,6 +292,7 @@ Five sections, and the difference between them is the point:
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state
 - [`eos.component_solubility_in_co2_ppm`](./eos/component_solubility_in_co2_ppm.md) — Water or acid solubility in a CO2 carrier
 - [`eos.coutinho_wax_fugacity`](./eos/coutinho_wax_fugacity.md) — The Coutinho predictive-UNIQUAC wax fugacity coefficients
+- [`eos.cpa_water_phase_boundary`](./eos/cpa_water_phase_boundary.md) — CPA water phase boundaries
 - [`eos.cricondenbar_refinement`](./eos/cricondenbar_refinement.md) — Cricondenbar refinement
 - [`eos.cricondentherm_refinement`](./eos/cricondentherm_refinement.md) — Cricondentherm refinement
 - [`eos.critical_point`](./eos/critical_point.md) — Mixture critical point

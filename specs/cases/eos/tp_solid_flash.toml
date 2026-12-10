@@ -6,18 +6,12 @@ source = """NeqSim master, from `validation/neqsim/captures/solid_flash_probe.ts
 methane 0.5 at 273.15 K and 10 bara, `setSolidPhaseCheck("water")` and a plain `TPflash` - the
 `SolidFlash` route, which is the one `AsphalteneOnsetPressureFlash` takes.
 
-**Nearly all the water freezes**: the solid takes `0.499785776882074` of the feed and the gas
-that is left holds water at `0.000428262703006822` - its fugacity pinned to the ice's, which
-is `0.000407988772148464` at this state. The aqueous phase the fluid-only flash seeded is gone,
-which is the removal and restart the solve performs when a fluid phase's fraction falls under
-`1.01e-9`.
-
-**The tolerance is `1e-6`, which is looser than the agreement and looser than NeqSim's own.**
-The outer loop stops on a `1e-3` change in the solid's fraction and takes at least four steps,
-so the answer it lands on is the fourth iterate and not a converged one; a tighter tolerance
-would pin this port's iteration path rather than the state. The two routes agree here to ten
-digits (`SolidFlash1` gives `0.499785776904777`), which is why the state is the one the case
-pins."""
+**Nothing freezes at this state.** The capture's 273.15 K block is a gas beside an aqueous
+phase and no solid: `ComponentSolid.fugcoef2`'s water branch - the IAPWS Clapeyron fusion
+volume - puts the ice's coefficient at `0.000408282`, above the coexisting liquid water's
+`0.000408028`, so 0.01 K below the triple point is not enough. The `0.499785776882074` this
+case used to pin was the port's arithmetic without that term, which read the aqueous phase as
+the solid; the capture refutes it. The colder state beside it is the one that freezes."""
 [cases.inputs]
 components = ["water", "methane"]
 solid = "water"
@@ -26,7 +20,7 @@ T = 273.15
 P = 1000000.0
 z = [0.5, 0.5]
 [cases.expected]
-solid_fraction = 0.499785776882074
+solid_fraction = 0.0
 phase_count = 2
 [[cases]]
 id = "ice_from_the_same_feed_colder"

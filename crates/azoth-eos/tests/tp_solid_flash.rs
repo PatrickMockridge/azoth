@@ -66,17 +66,17 @@ fn every_case_in_the_spec() {
     }
 }
 
-/// **The three states the probe captured, layer by layer**, against NeqSim's own numbers.
+/// **The two states the probe captured, layer by layer**, against NeqSim's own numbers.
 ///
-/// The case pins the solid's share; this pins the gas the solid was taken from, which is the
-/// half a wrong `E_solid` would leave right. The tolerance is `1e-6` for the reason the case
-/// states: the outer loop stops on a `1e-3` change and takes at least four steps, so neither
-/// implementation's answer is a converged one.
+/// The case pins the solid's share; this pins the gas it was taken from, which is the half a
+/// wrong `E_solid` would leave right. **At 273.15 K the pin freezes nothing** - the water
+/// branch's Clapeyron volume puts the ice above the liquid at that marginal state - so the
+/// gas is found by its composition rather than by its position.
 #[test]
 fn the_gas_agrees_with_the_two_route_capture() {
     let names = ["water", "methane"];
     for (temperature, solid, water) in [
-        (273.15, 0.499_785_776_882_074, 0.000_428_262_703_006_822),
+        (273.15, 0.0, 0.000_428_304_193_305_976),
         (253.15, 0.499_967_499_063_729, 6.499_760_686_357_46e-05),
     ] {
         let result = tp_solid_flash(
@@ -94,14 +94,21 @@ fn the_gas_agrees_with_the_two_route_capture() {
             1.0e-06,
             &format!("the solid at {temperature} K"),
         );
+        let gas_water = result
+            .x
+            .iter()
+            .map(|row| row[0])
+            .find(|fraction| *fraction < 0.5)
+            .expect("a phase with less than half water is the gas");
+        // **The gas's water is the outer loop's iterate, not a converged value**: the loop
+        // stops on a `1e-3` change in the solid's fraction, so its gas is compared at that
+        // bound. The solid's own share above is the case's `1e-6` claim.
         common::assert_close(
-            result.x[0][0],
+            gas_water,
             water,
-            1.0e-06,
+            1.0e-03,
             &format!("the gas's water at {temperature} K"),
         );
-        // The gas is one phase here and the solid is the other: the aqueous the fluid-only
-        // flash seeded was removed by the solve, and `phase_count` is where that shows.
         assert_eq!(result.phase_count, 2, "at {temperature} K");
     }
 }
@@ -180,7 +187,9 @@ fn colder_freezes_more() {
     let mut previous = 0.0;
     let mut previous_coefficient = f64::INFINITY;
     for step in 0..5 {
-        let temperature = 273.15 - f64::from(step);
+        // The 273.15 K state is the pin's marginal one and freezes nothing; the solid appears
+        // a kelvin colder, so the shape is taken from there.
+        let temperature = 272.15 - f64::from(step);
         let result = tp_solid_flash(
             &names,
             "water",

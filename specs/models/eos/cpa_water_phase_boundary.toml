@@ -1,0 +1,154 @@
+id = "eos.cpa_water_phase_boundary"
+name = "CPA water phase boundaries"
+kind = "procedure"
+assumptions = [
+    "**the fluid is `SystemSrkCPAstatoil` with mixing rule 10**, and the id has no model input because the class's constructor refuses anything else. The port builds it as `associating_mixture_of(Srk)` plus the Chapman distribution `saturate_with_water` already uses.",
+    "**the dew point is the `allowDissolvedComponents` route, not the legacy one.** `waterDewPointTemperatureFlash(true)` equilibrates the dissolved species in the incipient liquid; `eos.water_dew_point_temperature` remains the `false` route.",
+    "**the ice point uses `ComponentSolid.fugcoef2`'s water branch**: the triple point `273.16 K` / `611.657 Pa`, the hardcoded `37.12 J/(mol K)` heat-capacity difference, the IAPWS R14-08 Clapeyron fusion volume, and a pure-liquid reference on the host's own model (CPA water, not a plain cubic).",
+    "**the hydrate is Guo-Finch**, `PhaseHydrate.hydrateModelFor(SystemSrkCPA)`'s `CPAHydrateModel`. `setFug` reads the gas phase, and the water phase is the one with the largest water mole fraction above `0.3`, else the gas.",
+    "**the hydrate sub-solve is the class's own secant from the input temperature**, not the public `eos.hydrate_formation_temperature` spec's scan; the residual, the `1e-6` tolerance and the 50-step cap are the class's.",
+    "**the three boundaries are independent.** A boundary that fails numerically is a row with status `failed`, not an error; the class catches each exception so one failure cannot remove another.",
+    "**a single-gas input's ice sub-solve tries the two-phase flash and falls back to the multiphase one** when it cannot bracket or converge; the hydrate keeps the multiphase flash, whose aqueous split sets its water activity.",
+    "**the temperatures are SI.** The class returns Celsius; this id returns Kelvin.",
+    "**the phase reference names the coexisting phase types**, not the class's mole fractions: those are the flash's, and the two implementations' flashes differ below the case tolerance, so the port publishes the structure and the activity carries the water-side number.",
+    "**a failed row's diagnostic is the port's error text**, not the class's `ExceptionClass: message`.",
+    "**the id takes mole fractions, not amounts**, and refuses a set that does not sum to one; the class normalises amounts itself.",
+    "**a characterized TBP or plus fraction is not expressible**: the id takes databank names, and the class's test for that state is out of scope.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `CpaWaterPhaseBoundaryCalculator` and `WaterPhaseBoundaryResult` are the port source; the three saturation flashes and `ComponentSolid.fugcoef2` are the operations under it.",
+    "`validation/neqsim/captures/cpa_water_boundary_probe.tsv` - the pin's own test states, the three boundaries' statuses, temperatures, residuals and activities, and the layer attribution under each.",
+]
+[source]
+standard = "NeqSim master `CpaWaterPhaseBoundaryCalculator`"
+edition = "Its `calculate`, the three `calculate*` methods, `converged`, `unavailable`, `waterActivity` and `phaseBasis`, over the three saturation operations and `WaterPhaseBoundaryResult`."
+
+[source.neqsim]
+class = "CpaWaterPhaseBoundaryCalculator"
+members = [
+    "CpaWaterPhaseBoundaryCalculator.calculate",
+    "CpaWaterPhaseBoundaryCalculator.calculateLiquidWater",
+    "CpaWaterPhaseBoundaryCalculator.calculateIce",
+    "CpaWaterPhaseBoundaryCalculator.calculateHydrate",
+    "CpaWaterPhaseBoundaryCalculator.converged",
+    "CpaWaterPhaseBoundaryCalculator.unavailable",
+    "CpaWaterPhaseBoundaryCalculator.waterActivity",
+    "CpaWaterPhaseBoundaryCalculator.phaseBasis",
+    "CpaWaterPhaseBoundaryCalculator.failure",
+    "WaterPhaseBoundaryResult.getPressureBara",
+    "WaterPhaseBoundaryResult.getModel",
+    "WaterPhaseBoundaryResult.getMixingRule",
+    "WaterPhaseBoundaryResult.getMoleFractions",
+    "WaterPhaseBoundaryResult.getWaterMoleFraction",
+    "WaterPhaseBoundaryResult.getLiquidWater",
+    "WaterPhaseBoundaryResult.getIce",
+    "WaterPhaseBoundaryResult.getHydrate",
+    "WaterPhaseBoundaryResult.isComplete",
+    "WaterPhaseBoundaryResult.getExplanation",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "independent_cpa_water_boundaries"
+initialisation = "input_state"
+convergence = "absolute"
+tolerance = 1.0e-06
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name; one of them is water."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fluid's overall mole fractions, checked rather than renormalised."
+[inputs.T]
+unit = "K"
+description = "the input state's temperature, at which the dew's single-gas applicability is decided and the freezing search starts."
+[inputs.P]
+unit = "Pa"
+description = "the fixed pressure all three boundaries are evaluated at."
+[outputs]
+[outputs.pressure]
+unit = "Pa"
+description = "the calculation pressure."
+[outputs.model]
+type = "string"
+description = "the fluid model, `CPAs-SRK-EOS-statoil`."
+[outputs.mixing_rule]
+unit = "dimensionless"
+description = "the CPA mixing rule, `10`."
+[outputs.water_mole_fraction]
+unit = "dimensionless"
+description = "water's overall mole fraction."
+[outputs.mole_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the overall mole fractions, in caller order."
+[outputs.boundaries]
+type = "record_list"
+description = "the three boundaries, always in liquid-water, ice, hydrate order."
+[outputs.boundaries.fields.boundary]
+type = "enum"
+values = ["liquid_water", "ice", "hydrate"]
+description = "which boundary the row is."
+[outputs.boundaries.fields.status]
+type = "enum"
+values = ["converged", "failed", "not_applicable"]
+description = "the boundary's outcome."
+[outputs.boundaries.fields.temperature]
+unit = "K"
+optional = true
+description = "the boundary temperature, absent unless the boundary converged."
+[outputs.boundaries.fields.residual]
+unit = "dimensionless"
+optional = true
+description = "the boundary-specific equilibrium residual, absent unless the boundary converged."
+[outputs.boundaries.fields.water_activity]
+unit = "dimensionless"
+optional = true
+description = "water's fugacity over pure same-CPA liquid water, absent unless the boundary converged."
+[outputs.boundaries.fields.diagnostic]
+type = "string"
+description = "the class's fixed success or applicability text; a failure carries the port's error text."
+[outputs.boundaries.fields.phase_reference]
+type = "string"
+description = "the condensed reference and the coexisting phase types."
+[outputs.complete]
+type = "boolean"
+description = "whether all three boundaries converged."
+[outputs.explanation]
+type = "string"
+description = "the class's fixed interpretation of the three independent results."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.algorithm.scheme]
+source = "NeqSim CpaWaterPhaseBoundaryCalculator.calculate"
+[provenance.algorithm.initialisation]
+source = "NeqSim CpaWaterPhaseBoundaryCalculator constructor, the caller's system state"
+[provenance.algorithm.convergence]
+source = "NeqSim CpaWaterPhaseBoundaryCalculator.converged"
+[provenance.algorithm.tolerance]
+source = "NeqSim CpaWaterPhaseBoundaryCalculator.converged (the loosest of the three)"
+[provenance.algorithm.max_iterations]
+source = "NeqSim CpaWaterPhaseBoundaryCalculator (three independent sub-solvers)"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim CpaWaterPhaseBoundaryCalculator"
+[implementations]
+python = "azoth.eos.cpa_water_phase_boundary"
+rust = "azoth_eos::cpa_water_phase_boundary"

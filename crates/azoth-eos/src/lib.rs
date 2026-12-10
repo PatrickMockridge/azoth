@@ -106,6 +106,7 @@ pub mod corresponding_states_diffusivity;
 pub mod costald_molar_volume;
 pub mod coutinho_wax_fugacity;
 pub mod cpa_water_caloric_alpha;
+pub mod cpa_water_phase_boundary;
 pub mod cricondenbar_refinement;
 pub mod cricondentherm_refinement;
 pub mod critical_point;
@@ -520,6 +521,7 @@ pub use corresponding_states_diffusivity::corresponding_states_diffusivity;
 pub use costald_molar_volume::costald_molar_volume;
 pub use coutinho_wax_fugacity::coutinho_wax_fugacity;
 pub use cpa_water_caloric_alpha::cpa_water_caloric_alpha;
+pub use cpa_water_phase_boundary::cpa_water_phase_boundary;
 pub use cricondenbar_refinement::cricondenbar_refinement;
 pub use cricondentherm_refinement::cricondentherm_refinement;
 pub use critical_point::critical_point;
@@ -710,7 +712,8 @@ pub use results::{
     Co2SulfuricAcidKijResult, Co2ViscosityResult, Co2WaterDiffusivityResult,
     ComponentSolubilityInCo2PpmResult, CooldownVerdict, CoolingWaterTransportResult,
     CorrespondingStatesDiffusivityResult, CorrosionSeverity, CostaldMolarVolumeResult,
-    CpaWaterCaloricAlphaResult, CriticalPointResult, CspPhaseResult, CubicComponentConstantsResult,
+    CpaWaterBoundaryRow, CpaWaterCaloricAlphaResult, CpaWaterPhaseBoundaryResult,
+    CriticalPointResult, CspPhaseResult, CubicComponentConstantsResult,
     DeBoerAsphalteneScreeningResult, DeBoerBoundariesResult, DeBoerRisk,
     DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
     DewPressureResult, DewTemperatureDerResult, DewTemperatureResult, EffectiveDiffusionResult,

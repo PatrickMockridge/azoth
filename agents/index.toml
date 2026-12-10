@@ -1183,6 +1183,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.cpa_water_phase_boundary"
+name = "CPA water phase boundaries"
+kind = "model"
+namespace = "eos"
+summary = "CPA water phase boundaries"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `CpaWaterPhaseBoundaryCalculator`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.cricondenbar_refinement"
 name = "Cricondenbar refinement"
 kind = "model"

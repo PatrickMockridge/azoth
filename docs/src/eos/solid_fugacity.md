@@ -37,9 +37,9 @@ Implementation detail: where this port departs from its source, which branches a
 - **this is NeqSim's `ComponentSolid.fugcoef2`**, the **tabulated** solid route: the heat of fusion, the triple point and the heat capacity come from a component's own columns rather than from a correlation. That is what tells it apart from `eos.parahydrogen_solid_phase`'s Helmholtz equation.
 - **the reference phase is a *liquid*** - `fugcoef2` initialises it `PhaseType.LIQUID` - and it is the host's own class, so `eos` is a real input and not a label. NeqSim's other entry, `fugcoef`, uses a *gas* reference at the component's solid vapour pressure instead, and is a different model.
 - **the heat-capacity difference is an input, because NeqSim computes it two ways**: from the table as `-(cp_solid(T_tp) - cp_liquid(T_tp))` for every component, and **hardcoded to `37.12` for the one named `water`**. Measured, the table gives water `38.0276196`, so reading it there is 2.4 % out.
-- the `dV_sl` term is the solid's molar volume over the liquid's, **negative for a solid that is denser**; a component whose tabulated solid density is zero falls back to the liquid's own, which is what makes the term vanish for water.
+- the `dV_sl` term is the solid's molar volume over the liquid's, **negative for a solid that is denser**; a component whose tabulated solid density is zero falls back to the liquid's own. Water's solid path does not use this id's volume: `fugcoef2` overrides it with the IAPWS Clapeyron slope.
 - the volume term is referred to `P = 1` in NeqSim's **bar**-valued code, so in pascals the bracket is `(P/1e5 - 1)` - and its `R` is `8.3144621`, the one `Component` states as a literal.
-- **verified against NeqSim to 14 digits** on the capture's water at 273.15 K and 10 bara: this gives `0.0004079887721484625` against `0.000407988772148464`.
+- **the water branch is not this id's.** `fugcoef2` replaces water's fusion volume with the IAPWS Clapeyron slope; the tabulated solid route carries that. The captured `0.000407988772148464` is this id's `dV_sl = 0` arithmetic at the state.
 - the coefficient is a ratio to `P x` and so dimensionless. A component that is not allowed to precipitate is excluded by its own reader, not here: this computes the coefficient of a solid the caller has already decided can form.
 
 ## Inputs
@@ -109,7 +109,7 @@ Source: NeqSim master, `ComponentSolid.fugcoef2`, from `validation/neqsim/captur
 
 Relative tolerance: `1e-12`
 
-The probe's water at 0 C and 10 bara, where NeqSim reports the solid's coefficient as `0.000407988772148464` and its own `deltaCpSL` as the hardcoded `37.12`: dH_fus = 6010.0 J/mol, T_tp = 273.16 K, T = 273.15 K, dV_sl = 0 phi_liq(water) = 0.00040802829769106055 (the liquid root at the state) fusion = -6010/(8.3144621*273.15) * (1 - 273.15/273.16) = -9.68743...e-05 cpTerm = 37.12/(8.3144621*273.15)*(273.16 - 273.15) - 37.12/8.3144621*ln(273.16/273.15) = +1.63461e-04 - 1.63461e-04 = 3.7e-09 (the two cancel to a part in 1e5) exponent = -9.68743e-05 phi = 0.00040802829769106055 * exp(-9.68743e-05) = 0.0004079887721484625 The capture's `solid_fugacity_coefficient[water]` is that last number.
+The capture's water at 0 C and 10 bara, with this id's `dV_sl = 0` - the class's non-water branch at the state; the pin's water branch adds the Clapeyron term: dH_fus = 6010.0 J/mol, T_tp = 273.16 K, T = 273.15 K, dV_sl = 0 phi_liq(water) = 0.00040802829769106055 (the liquid root at the state) fusion = -6010/(8.3144621*273.15) * (1 - 273.15/273.16) = -9.68743...e-05 cpTerm = 37.12/(8.3144621*273.15)*(273.16 - 273.15) - 37.12/8.3144621*ln(273.16/273.15) = +1.63461e-04 - 1.63461e-04 = 3.7e-09 (the two cancel to a part in 1e5) exponent = -9.68743e-05 phi = 0.00040802829769106055 * exp(-9.68743e-05) = 0.0004079887721484625 The capture's `solid_fugacity_coefficient[water]` is that last number.
 
 
 ## Tests

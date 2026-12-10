@@ -2391,6 +2391,30 @@ pub fn cpa_water_caloric_alpha(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// CPA water phase boundaries.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, T, P))]
+#[pyo3(text_signature = "(components, z, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn cpa_water_phase_boundary(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyCpaWaterPhaseBoundaryResult> {
+    azoth_eos::cpa_water_phase_boundary::cpa_water_phase_boundary(
+        &components,
+        &z,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyCpaWaterPhaseBoundaryResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Cricondenbar refinement.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

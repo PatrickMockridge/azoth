@@ -106,6 +106,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.costald_molar_volume" => azoth_eos::results::CostaldMolarVolumeResult::FIELDS.to_vec(),
         "eos.coutinho_wax_fugacity" => azoth_eos::results::CoutinhoWaxFugacityResult::FIELDS.to_vec(),
         "eos.cpa_water_caloric_alpha" => azoth_eos::results::CpaWaterCaloricAlphaResult::FIELDS.to_vec(),
+        "eos.cpa_water_phase_boundary" => azoth_eos::results::CpaWaterPhaseBoundaryResult::FIELDS.to_vec(),
         "eos.cricondenbar_refinement" => azoth_eos::results::CricondenbarRefinementResult::FIELDS.to_vec(),
         "eos.cricondentherm_refinement" => azoth_eos::results::CricondenthermRefinementResult::FIELDS.to_vec(),
         "eos.critical_point" => azoth_eos::results::CriticalPointResult::FIELDS.to_vec(),

@@ -8048,6 +8048,71 @@ impl CalcResult for AddIonToScaleSaturationResult {
     }
 }
 
+/// One boundary of `eos.cpa_water_phase_boundary`.
+///
+/// **A `record_list` output's row, so its fields are the spec's own `fields` block.** The
+/// boundary and status carry the spec's enum names; an unavailable boundary omits its
+/// temperature, residual and activity, which is the port's form of the class's `NaN`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CpaWaterBoundaryRow {
+    /// `liquid_water`, `ice` or `hydrate`.
+    pub boundary: String,
+    /// `converged`, `failed` or `not_applicable`.
+    pub status: String,
+    /// The boundary temperature, absent when unavailable.
+    pub temperature: Option<ThermodynamicTemperature>,
+    /// The boundary's dimensionless residual, absent when unavailable.
+    pub residual: Option<f64>,
+    /// Water fugacity over pure same-CPA liquid water, absent when unavailable.
+    pub water_activity: Option<f64>,
+    /// The class's success or applicability text; a failure carries the port's error text.
+    pub diagnostic: String,
+    /// The phases and condensed reference, in the port's deterministic rendering.
+    pub phase_reference: String,
+}
+
+/// Result of `eos.cpa_water_phase_boundary`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CpaWaterPhaseBoundaryResult {
+    /// The calculation pressure.
+    pub pressure: Pressure,
+    /// The fluid model, `"CPAs-SRK-EOS-statoil"`.
+    pub model: String,
+    /// The CPA mixing rule, `10`.
+    pub mixing_rule: f64,
+    /// Water's overall mole fraction.
+    pub water_mole_fraction: f64,
+    /// The overall mole fractions, in caller order.
+    pub mole_fractions: Vec<f64>,
+    /// The three boundaries, always in `liquid_water`, `ice`, `hydrate` order.
+    pub boundaries: Vec<CpaWaterBoundaryRow>,
+    /// Whether all three boundaries converged.
+    pub complete: bool,
+    /// The class's fixed explanation.
+    pub explanation: String,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for CpaWaterPhaseBoundaryResult {
+    const CALC_ID: &'static str = "eos.cpa_water_phase_boundary";
+    const FIELDS: &'static [&'static str] = &[
+        "pressure",
+        "model",
+        "mixing_rule",
+        "water_mole_fraction",
+        "mole_fractions",
+        "boundaries",
+        "complete",
+        "explanation",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// One point of `eos.flowline_scale_profile`'s grid.
 ///
 /// **A `record_list` output's row, so its fields are the spec's own `fields` block.** The five

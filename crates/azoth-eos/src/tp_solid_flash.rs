@@ -55,7 +55,7 @@ use crate::Cubic;
 use crate::mixture::{Component, Mixture, ReducedParameters, RootSide};
 use crate::pt_flash::pt_flash;
 use crate::results::{Phase as FlashPhase, TpSolidFlashResult};
-use crate::solid_fugacity::{R, solid_fugacity};
+use crate::solid_fugacity::R;
 use crate::{algorithm_of, databank, model_gen};
 
 /// The floor under a fluid phase fraction, NeqSim's `phaseFractionMinimumLimit`.
@@ -89,9 +89,6 @@ const MINIMUM_OUTER: u32 = 4;
 
 /// The outer loop's stopping rule on the solid's fraction, upstream's `1e-3`.
 const SOLID_TOLERANCE: f64 = 1.0e-3;
-
-/// The heat-capacity difference NeqSim overrides for water, in J/(mol K).
-const WATER_DELTA_CP: f64 = 37.12;
 
 /// The factor NeqSim's `getDensity()` carries, which its own fallback divides back out.
 ///
@@ -155,7 +152,14 @@ fn cubic_of(eos: &str) -> Result<Cubic> {
 /// infinitely volatile and its residual has no sign change.
 pub(crate) const METHANE_NEVER_FREEZES: f64 = 1.0e30;
 
-/// A pure solid's fugacity coefficient from the named component's own tables.
+/// A pure solid's fugacity coefficient from the named component's own tables, on the host's
+/// own reference phase.
+///
+/// **The reference is the host's model**, as `ComponentSolid.setSolidRefFluidPhase` builds
+/// it: a CPA fluid's water reference is water under the CPA attraction and association, not
+/// a plain cubic. Water then takes the pin's Clapeyron branch, which replaces both the
+/// tabulated fusion volume (its solid-density column is zero) and the table's heat-capacity
+/// difference with the class's overrides.
 #[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
 pub(crate) fn tabulated_solid_fugacity(
     mixture: &Mixture,
@@ -163,7 +167,6 @@ pub(crate) fn tabulated_solid_fugacity(
     solid: &str,
     T: ThermodynamicTemperature,
     P: Pressure,
-    eos: &str,
 ) -> Result<f64> {
     let component = &mixture.components()[index];
     let triple_point = component.triple_point_temperature;
@@ -184,52 +187,51 @@ pub(crate) fn tabulated_solid_fugacity(
         ));
     }
 
-    // `ComponentSolid.fugcoef2`: the solid-liquid difference at the triple point, from the
-    // tables, with the one override the class states by name.
-    let delta_cp_sl = if solid.trim().to_lowercase() == "water" {
-        WATER_DELTA_CP
-    } else {
-        (polyval(&component.cp_liquid, triple_point) - polyval(&component.cp_solid, triple_point))
-            / 1000.0
-    };
+    let reference = databank::pure_reference_mixture_of(solid, mixture)?;
+    if solid.trim().to_lowercase() == "water" {
+        return crate::solid_fugacity::solid_fugacity_on(
+            &reference,
+            component.heat_of_fusion,
+            triple_point,
+            0.0,
+            0.0,
+            T,
+            P,
+            true,
+        );
+    }
+
+    let delta_cp_sl = (polyval(&component.cp_liquid, triple_point)
+        - polyval(&component.cp_solid, triple_point))
+        / 1000.0;
 
     // The liquid side. Where the table states no correlation, NeqSim falls back to the
-    // *reference phase's* own molar volume - the component alone, on the fluid's cubic, on
+    // *reference phase's* own molar volume - the component alone, on the host's model, on
     // the liquid root at the fluid's state.
     let liquid =
         match tabulated_molar_volume(component, &component.liquid_density_coefs, triple_point) {
             Some(volume) => volume,
             None => {
-                let reference = Mixture::new(vec![component.clone()], vec![0.0])?
-                    .with_cubic(cubic_of(eos)?)
-                    .with_alpha(match cubic_of(eos)? {
-                        Cubic::Pr => crate::Alpha::Pr,
-                        _ => crate::Alpha::Srk,
-                    });
                 let reduced = reference.reduced_parameters(T, P)?;
                 let state = reference.phase_state(&reduced, &[1.0], RootSide::Liquid)?;
                 state.z * R * T.value / P.value / DENSITY_SCALE
             }
         };
-    // The solid side, falling back to the liquid's own volume - which is what makes the
-    // difference vanish for water rather than become a division by zero.
+    // The solid side, falling back to the liquid's own volume.
     let solid_volume =
         tabulated_molar_volume(component, &component.solid_density_coefs, triple_point)
             .unwrap_or(liquid);
 
-    let result = solid_fugacity(
+    crate::solid_fugacity::solid_fugacity_on(
+        &reference,
         component.heat_of_fusion,
         triple_point,
         delta_cp_sl,
         solid_volume - liquid,
-        component.tc,
-        component.pc,
-        component.omega,
         T,
         P,
-        eos,
-    )?;
-    Ok(result.fugacity_coefficient)
+        false,
+    )
 }
 
 /// The fugacity coefficients of every component in every fluid phase, row-major by phase.
@@ -338,7 +340,7 @@ pub fn tp_solid_flash(
 
     let algorithm = algorithm_of(spec)?;
     let reduced = mixture.reduced_parameters(T, P)?;
-    let phi_solid = tabulated_solid_fugacity(&mixture, index, solid, T, P, eos)?;
+    let phi_solid = tabulated_solid_fugacity(&mixture, index, solid, T, P)?;
 
     // **The fluid-only flash seeds it**, and is the answer where nothing precipitates.
     let flash = pt_flash(&mixture, T, P, z)?;
