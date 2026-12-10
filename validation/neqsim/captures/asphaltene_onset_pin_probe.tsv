@@ -1,0 +1,85 @@
+row.tc_K = 1050.00000000000
+row.pc_Pa = 8.00000000000000
+row.omega = 1.50000000000000
+row.molar_mass = 0.750000000000000
+row.heat_of_fusion = 50000.0000000000
+row.triple_point_K = 573.150000000000
+row.normal_liquid_density = 1.10000000000000
+
+# asphaltene 0.0200000000000000, T = 333.150000000000 K
+  solid_at[150.000000000] = 0.978292490302251
+  solid_at[100.000000000] = 0.979856363221972
+  solid_at[60.0000000000] = 0.981693353636954
+  # class search failed: IllegalStateException: Asphaltene is already precipitated at the starting pressure; choose an undersaturated start to bracket onset
+  # fresh scan: start is precipitated
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=543.150000000] = 439.243750000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=333.150000000] = 439.243750000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=543.150000000] = 520.806250000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=333.150000000] = 445.806250000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+
+# asphaltene 0.00500000000000000, T = 333.150000000000 K
+  solid_at[150.000000000] = 0.911840930000282
+  solid_at[100.000000000] = 0.918192169004704
+  solid_at[60.0000000000] = 0.925652711867389
+  # class search failed: IllegalStateException: Asphaltene is already precipitated at the starting pressure; choose an undersaturated start to bracket onset
+  # fresh scan: start is precipitated
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=543.150000000] = 396.431250000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=333.150000000] = 396.431250000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=543.150000000] = 525.806250000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=333.150000000] = 400.493750000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+
+# asphaltene 0.00200000000000000, T = 333.150000000000 K
+  solid_at[150.000000000] = 0.778937809424360
+  solid_at[100.000000000] = 0.794863780569707
+  solid_at[60.0000000000] = 0.813571439916746
+  # class search failed: IllegalStateException: Asphaltene is already precipitated at the starting pressure; choose an undersaturated start to bracket onset
+  # fresh scan: start is precipitated
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=543.150000000] = 371.431250000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=333.150000000] = 371.431250000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=543.150000000] = 526.743750000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=333.150000000] = 375.493750000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+
+# asphaltene 0.000500000000000000, T = 333.150000000000 K
+  solid_at[150.000000000] = 0.114422206507739
+  solid_at[100.000000000] = 0.178221838458768
+  solid_at[60.0000000000] = 0.253165089000478
+  # class search failed: IllegalStateException: Asphaltene is already precipitated at the starting pressure; choose an undersaturated start to bracket onset
+  # fresh scan: start is precipitated
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=543.150000000] = 339.243750000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=333.150000000] = 339.243750000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=543.150000000] = 527.056250000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=333.150000000] = 343.618750000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+
+# asphaltene 0.000200000000000000, T = 333.150000000000 K
+  solid_at[150.000000000] = 0.00000000000000
+  solid_at[100.000000000] = 0.00000000000000
+  solid_at[60.0000000000] = 0.00000000000000
+  class.onset_pressure_bara = NaN
+  class.lower_onset_pressure_bara = NaN
+  class.onset_found = 0.00000000000000
+  class.precipitated_fraction = 0.00000000000000
+  fresh.onset_pressure_bara = NaN
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=333.150000000] = 320.806250000000
+  class.onset_temperature[P=60.0000000000,dir=1.00000000000,start=543.150000000] = 320.806250000000
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=333.150000000] = NaN
+  class.onset_temperature[P=60.0000000000,dir=0.00000000000,start=543.150000000] = NaN
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=333.150000000] = 325.493750000000
+  class.onset_temperature[P=10.0000000000,dir=1.00000000000,start=543.150000000] = 527.056250000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=333.150000000] = 527.056250000000
+  class.onset_temperature[P=10.0000000000,dir=0.00000000000,start=543.150000000] = NaN
