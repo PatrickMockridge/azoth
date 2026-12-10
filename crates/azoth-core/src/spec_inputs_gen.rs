@@ -30,6 +30,7 @@
 //!   - specs/models/characterization/whitson_gamma_split.toml
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/add_ion_to_scale_saturation.toml
+//!   - specs/models/eos/aga8_detail_phase.toml
 //!   - specs/calcs/eos/amine_co2_heat_of_absorption.toml
 //!   - specs/calcs/eos/amine_co2_partial_pressure.toml
 //!   - specs/models/eos/amine_diffusivity.toml
@@ -102,7 +103,9 @@
 //!   - specs/models/eos/electrolyte_phase_boundary_pressure.toml
 //!   - specs/calcs/eos/electrolyte_scale_calculator.toml
 //!   - specs/calcs/eos/emulsion_viscosity.toml
+//!   - specs/models/eos/eos_cg_eos_phase.toml
 //!   - specs/models/eos/eos_cg_phase.toml
+//!   - specs/models/eos/eos_cg_properties.toml
 //!   - specs/models/eos/equilibrium_sound_speed.toml
 //!   - specs/calcs/eos/erosion_prediction.toml
 //!   - specs/models/eos/filippov_conductivity.toml
@@ -133,6 +136,7 @@
 //!   - specs/models/eos/gerg2008_phase.toml
 //!   - specs/models/eos/gerg2008_ps_flash.toml
 //!   - specs/calcs/eos/gerg_water_alpha.toml
+//!   - specs/models/eos/gerg_water_phase.toml
 //!   - specs/models/eos/gt_surface_tension.toml
 //!   - specs/models/eos/gt_surface_tension_simple.toml
 //!   - specs/calcs/eos/hayduk_minhas_diffusivity.toml
@@ -1024,6 +1028,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.add_ion_to_scale_saturation", "P", "pressure"),
+    ("eos.aga8_detail_phase", "T", "thermodynamic_temperature"),
+    ("eos.aga8_detail_phase", "P", "pressure"),
+    ("eos.aga8_detail_phase", "z", "dimensionless"),
     (
         "eos.amine_co2_heat_of_absorption",
         "amine_mass_fraction",
@@ -1866,9 +1873,19 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "demulsifier_efficiency",
         "dimensionless",
     ),
+    ("eos.eos_cg_eos_phase", "T", "thermodynamic_temperature"),
+    ("eos.eos_cg_eos_phase", "P", "pressure"),
+    ("eos.eos_cg_eos_phase", "z", "dimensionless"),
     ("eos.eos_cg_phase", "T", "thermodynamic_temperature"),
     ("eos.eos_cg_phase", "P", "pressure"),
     ("eos.eos_cg_phase", "z", "dimensionless"),
+    ("eos.eos_cg_properties", "T", "thermodynamic_temperature"),
+    (
+        "eos.eos_cg_properties",
+        "molar_density",
+        "amount_concentration",
+    ),
+    ("eos.eos_cg_properties", "z", "dimensionless"),
     (
         "eos.equilibrium_sound_speed",
         "T",
@@ -2184,6 +2201,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "critical_temperature",
         "thermodynamic_temperature",
     ),
+    ("eos.gerg_water_phase", "T", "thermodynamic_temperature"),
+    ("eos.gerg_water_phase", "P", "pressure"),
+    ("eos.gerg_water_phase", "x", "dimensionless"),
     (
         "eos.gt_surface_tension",
         "influence_parameters",

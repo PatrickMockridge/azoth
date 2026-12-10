@@ -1,0 +1,38 @@
+{
+  "id": "co2_eos_cg_phase_against_neqsim",
+  "calc": "eos.eos_cg_eos_phase",
+  "source": {
+    "attribution": "NeqSim master, NeqSimEOSCG.getMolarDensity(PhaseType), run from validation/neqsim/EosCgPropertiesProbe.java",
+    "verification": "verified",
+    "notes": "The gas Newton root at a state the existing `eos.eos_cg_phase` case also pins, so the two ids agree where they should. The capture prints SI."
+  },
+  "derivation": "The root-solving entry point: the density and its volume, then the same fifteen-value property vector.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe`, reading `eos_cg_properties_probe.tsv`; this is its state 4, whose own header line is:\n\n    # phase CO2 T=298.15 P=10.0 root=GAS\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "inputs": {
+    "components": ["CO2"],
+    "T": 298.15,
+    "P": 1000000.0,
+    "z": [1.0],
+    "compressed_phase": "vapour"
+  },
+  "expected": {
+    "molar_density": 425.29057867912405,
+    "molar_volume": 0.0023513335355460257,
+    "molar_mass": 0.0440095,
+    "pressure": 1000000.0000000001,
+    "z_factor": 0.9485172625063629,
+    "dp_dd": 2225.9136712512795,
+    "d2p_dd2": -0.579507939510943,
+    "d2p_dtd": 9.443576865214927,
+    "dp_dt": 3777.052662945172,
+    "u": -2777.281577797542,
+    "h": -425.94804225151586,
+    "s": -20.04359836195858,
+    "cv": 29.965547962488664,
+    "cp": 40.5303424446541,
+    "w": 261.55315666552,
+    "g": 5550.050809366435,
+    "jt": 1.099834258213413e-05,
+    "kappa": 1.280419053916274
+  },
+  "tolerance": 1e-08
+}

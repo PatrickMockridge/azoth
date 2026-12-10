@@ -811,31 +811,20 @@ classes = [
 ]
 
 [[package]]
-id = "tier3.gerg.port"
+id = "tier3.gerg.jni.blocked"
 tier = 3
-title = "GERG"
+title = "GERG-2004 JNI wrappers"
 state = "port"
-loc = 5970
-deps = 22
-capture = "validation/neqsim/GeGamma.java"
-new_solver = true
-size = "L"
+loc = 389
+deps = 11
+capture = ""
+new_solver = false
+size = "M"
+blocked_by = "the three classes are thin wrappers over the JNI `GERG2004EOS` (`System.loadLibrary(\"test2\")` under a `TODO: does not work`, every method `native`) and only a Windows `gerg2004.dll` ships; there is no Java arithmetic to port and no Linux oracle"
 classes = [
     "ComponentGERG2004",
-    "ComponentGERG2008Eos",
-    "DETAIL",
-    "EOSCG",
-    "EOSCGCorrelationBackend",
-    "GERG2008H2",
-    "GERG2008NH3",
-    "NeqSimAGA8Detail",
-    "NeqSimEOSCG",
-    "NeqSimGERG2008",
     "PhaseGERG2004Eos",
-    "PhaseGERG2008Eos",
-    "ReferenceEosLiquidDensitySolver",
     "SystemGERG2004Eos",
-    "SystemGERGwaterEos",
 ]
 
 [[package]]

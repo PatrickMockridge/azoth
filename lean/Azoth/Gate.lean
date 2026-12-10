@@ -32,6 +32,8 @@ import Azoth.Vocabulary
 #print axioms Azoth.Vocabulary.u_m_per_s_dimension
 #print axioms Azoth.Vocabulary.u_m_pow_2_per_s_dimension
 #print axioms Azoth.Vocabulary.u_Pa_dimension
+#print axioms Azoth.Vocabulary.u_Pa_per_K_dimension
+#print axioms Azoth.Vocabulary.u_K_per_Pa_dimension
 #print axioms Azoth.Vocabulary.u_N_dimension
 #print axioms Azoth.Vocabulary.u_s_dimension
 #print axioms Azoth.Vocabulary.u_h_dimension

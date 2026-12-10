@@ -151,6 +151,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 |---|---|---|
 | [`eos.acid_solubility_in_co2_ppm`](./acid_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm` |
 | [`eos.add_ion_to_scale_saturation`](./add_ion_to_scale_saturation.md) | `signed_ion_dose_bracket` | NeqSim master `AddIonToScaleSaturation` over the COMPSALT correlations |
+| [`eos.aga8_detail_phase`](./aga8_detail_phase.md) | `log_volume_newton` | AGA Report No. 8 (1992) |
 | [`eos.amine_diffusivity`](./amine_diffusivity.md) | `direct composition` | NeqSim master `AmineDiffusivity` |
 | [`eos.amine_viscosity`](./amine_viscosity.md) | `direct composition` | NeqSim master `AmineViscosity` |
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
@@ -192,7 +193,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.effective_diffusion`](./effective_diffusion.md) | `direct composition` | NeqSim master `Diffusivity` |
 | [`eos.electrolyte_cpa_statoil_phase`](./electrolyte_cpa_statoil_phase.md) | `direct composition` | NeqSim master `SystemElectrolyteCPAstatoil` |
 | [`eos.electrolyte_phase_boundary_pressure`](./electrolyte_phase_boundary_pressure.md) | `bracketed_bisection` | NeqSim master `ElectrolytePhaseBoundaryFlash` |
+| [`eos.eos_cg_eos_phase`](./eos_cg_eos_phase.md) | `bracketed_liquid_scan` | Gernert, J.; Span, R. (2016) |
 | [`eos.eos_cg_phase`](./eos_cg_phase.md) | `log_volume_newton` | Gernert, J.; Span, R. (2016) |
+| [`eos.eos_cg_properties`](./eos_cg_properties.md) | `direct composition` | Gernert, J.; Span, R. (2016) |
 | [`eos.equilibrium_sound_speed`](./equilibrium_sound_speed.md) | `fixed_entropy_pressure_stencil` | NeqSim thermo/util/EquilibriumSoundSpeed.java |
 | [`eos.filippov_conductivity`](./filippov_conductivity.md) | `direct composition` | NeqSim master `FilippovConductivityMethod` |
 | [`eos.flowline_scale_profile`](./flowline_scale_profile.md) | `direct composition` | NeqSim master `FlowlineScaleProfile` |
@@ -218,6 +221,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.gerg2008_ph_flash`](./gerg2008_ph_flash.md) | `single_phase_ph_flash_reciprocal_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gerg2008_phase`](./gerg2008_phase.md) | `log_volume_newton` | Kunz, O.; Wagner, W. (2012) |
 | [`eos.gerg2008_ps_flash`](./gerg2008_ps_flash.md) | `single_phase_ps_flash_temperature_newton` | Kunz, O.; Wagner, W. (2012) |
+| [`eos.gerg_water_phase`](./gerg_water_phase.md) | `direct composition` | NeqSim master `SystemGERGwaterEos` |
 | [`eos.gt_surface_tension`](./gt_surface_tension.md) | `gt_full_density_newton` | NeqSim master `GTSurfaceTensionFullGT` |
 | [`eos.gt_surface_tension_simple`](./gt_surface_tension_simple.md) | `gt_simple_density_newton` | NeqSim master `GTSurfaceTensionSimple` |
 | [`eos.hc_dew_pressure`](./hc_dew_pressure.md) | `dew_pressure_fixed_point` | NeqSim `HCdewPointPressureFlash` over `DewPointPressureFlash` |

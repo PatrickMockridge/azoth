@@ -48,6 +48,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyWhitsonGammaSplitResult>()?;
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
     m.add_class::<crate::transport_gen::PyAddIonToScaleSaturationResult>()?;
+    m.add_class::<crate::transport_gen::PyAga8DetailPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyAmineCo2HeatOfAbsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyAmineCo2PartialPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
@@ -120,7 +121,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyElectrolytePhaseBoundaryPressureResult>()?;
     m.add_class::<crate::transport_gen::PyElectrolyteScaleCalculatorResult>()?;
     m.add_class::<crate::transport_gen::PyEmulsionViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyEosCgEosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyEosCgPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyEosCgPropertiesResult>()?;
     m.add_class::<crate::transport_gen::PyEquilibriumSoundSpeedResult>()?;
     m.add_class::<crate::transport_gen::PyErosionPredictionResult>()?;
     m.add_class::<crate::transport_gen::PyFilippovConductivityResult>()?;
@@ -151,6 +154,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGerg2008PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGerg2008PsFlashResult>()?;
     m.add_class::<crate::transport_gen::PyGergWaterAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyGergWaterPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionResult>()?;
     m.add_class::<crate::transport_gen::PyGtSurfaceTensionSimpleResult>()?;
     m.add_class::<crate::transport_gen::PyHaydukMinhasDiffusivityResult>()?;
@@ -801,6 +805,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::add_ion_to_scale_saturation,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::aga8_detail_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::amine_co2_heat_of_absorption,
         m
@@ -1023,7 +1028,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::emulsion_viscosity,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_eos_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_properties, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::equilibrium_sound_speed,
         m
@@ -1105,6 +1112,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg2008_ps_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg_water_alpha, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::gerg_water_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::gt_surface_tension, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::gt_surface_tension_simple, m)?)?;
     m.add_function(wrap_pyfunction!(

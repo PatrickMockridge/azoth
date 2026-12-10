@@ -419,6 +419,56 @@ class SoreideWhitsonWater:
         return 2.0 * tr * (d1 / a + tr * (d2 / a - (d1 / a) ** 2))
 
 
+class GergWater:
+    """Water's ISO 18453 / GERG alpha, the water branch of NeqSim's ``AttractiveTermGERG``.
+
+    ``alpha = P(u)**2`` with ``u = 1 - sqrt(Tr)`` and ``P = 1 + c1 u + c2 u**2 + c3 u**4``.
+    The coefficients are the liquid set at and above 273.16 K and the ice set below it, so
+    the term carries the critical temperature to recover ``T`` from ``Tr``. Every other
+    component of a GERG-water mixture is Peng-Robinson's Soave form, which is
+    :class:`Soave` with ``eos.pr_kappa``.
+    """
+
+    def __init__(self, critical_temperature: float) -> None:
+        self.critical_temperature = critical_temperature
+
+    def _coefficients(self, tr: float) -> tuple[float, float, float]:
+        temperature = tr * self.critical_temperature
+        if temperature < 273.16:
+            return 0.106025, 2.683845, -4.75638
+        return 0.905436, -0.213781, 0.26005
+
+    def alpha(self, tr: float) -> float:
+        """The attraction scale at reduced temperature ``Tr``."""
+        c1, c2, c3 = self._coefficients(tr)
+        u = 1.0 - math.sqrt(tr)
+        u2 = u * u
+        polynomial = 1.0 + c1 * u + c2 * u2 + c3 * u2 * u2
+        return polynomial * polynomial
+
+    def psi(self, tr: float) -> float:
+        """``d ln alpha / d ln T``, the logarithmic derivative."""
+        c1, c2, c3 = self._coefficients(tr)
+        sqrt_tr = math.sqrt(tr)
+        u = 1.0 - sqrt_tr
+        u2 = u * u
+        polynomial = 1.0 + c1 * u + c2 * u2 + c3 * u2 * u2
+        slope = c1 + 2.0 * c2 * u + 4.0 * c3 * u * u2
+        return -sqrt_tr * slope / polynomial
+
+    def psi_t(self, tr: float) -> float:
+        """``T * d(psi)/dT``, already multiplied by ``T``."""
+        c1, c2, c3 = self._coefficients(tr)
+        sqrt_tr = math.sqrt(tr)
+        u = 1.0 - sqrt_tr
+        u2 = u * u
+        polynomial = 1.0 + c1 * u + c2 * u2 + c3 * u2 * u2
+        slope = c1 + 2.0 * c2 * u + 4.0 * c3 * u * u2
+        curvature = 2.0 * c2 + 12.0 * c3 * u2
+        psi = -sqrt_tr * slope / polynomial
+        return psi / 2.0 + 0.5 * tr * curvature / polynomial - 0.5 * psi * psi
+
+
 class TwuCoonParam:
     """Twu-Coon's three-parameter alpha function, ``alpha = Tr**p exp(a(1 - Tr**q))``.
 

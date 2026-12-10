@@ -608,8 +608,17 @@ The specialist physics.
   hydrogen component. Each answers the branch the wrapper produces: the phase root is
   an input, standing for the single-phase `TPflash` classification, and a two-phase
   starting state is the class's logged early return rather than an answer.
-  **Not ported**: `ComponentGERG2004`, `PhaseGERG2004Eos` and the rest of
-  `thermo/util/gerg/`.
+  **The rest of `thermo/util/gerg/` is ported**: `NeqSimEOSCG`,
+  `EOSCG` and `EOSCGCorrelationBackend` as `eos.eos_cg_properties` and
+  `eos.eos_cg_eos_phase` (the given-density vector and the two roots over
+  `eos.eos_cg_phase`'s `EOSCGModel`); `NeqSimAGA8Detail` and `DETAIL` as
+  `eos.aga8_detail_phase`, the detailed AGA8 method; and `SystemGERGwaterEos` as
+  `eos.gerg_water_phase`, PR with the ISO 18453 water alpha.
+  **Not ported, and blocked**: `ComponentGERG2004`, `PhaseGERG2004Eos` and
+  `SystemGERG2004Eos` are thin wrappers over the JNI `GERG2004EOS`
+  (`System.loadLibrary("test2")` under a `TODO: does not work`, every method
+  `native`), and only a Windows `gerg2004.dll` ships - there is no Java arithmetic
+  to port and no Linux oracle.
 
 ### Tier 4 — the long tail
 

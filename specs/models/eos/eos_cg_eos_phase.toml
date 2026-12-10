@@ -1,0 +1,145 @@
+id = "eos.eos_cg_eos_phase"
+name = "EOS-CG phase state on the caller's root"
+summary = "The EOS-CG Helmholtz state at a temperature and pressure, on the requested liquid or vapour root: the density, its compressibility, and the caloric properties. Use it when the phase root is known and the density must be solved."
+kind = "procedure"
+assumptions = [
+    "the equation of state is the EOS-CG multi-fluid Helmholtz model of Gernert et al., as NeqSim's `thermo.util.gerg.EOSCGModel` carries it; the coefficients are vendored verbatim from `EOSCGModel.setup()`.",
+    "the component names are the EOS-CG set (`methane`, `nitrogen`, `CO2`, `ethane`, ... `MDEA`), mapped to the model's fixed 28-component order; an unknown name is refused rather than lumped by molar mass as the class does.",
+    "**the root is the caller's** and is `NeqSimEOSCG.getMolarDensity(PhaseType)`: a liquid request takes the reference-EOS liquid solver and falls back to `DensityEOSCG(2)`, and a vapour request is `DensityEOSCG(0)`. A failed root is a refusal, not a silent ideal-gas fallback.",
+    "the property vector is `NeqSimEOSCG.propertiesEOSCG`'s, converted from kPa and mol-per-litre to SI; the string-keyed `getProperties` is misindexed upstream and is not the contract.",
+]
+references = [
+    "Gernert, J.; Span, R. (2016). \"EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures.\" Journal of Chemical Thermodynamics 93, 274-293.",
+    "NeqSim master, `thermo/util/gerg/NeqSimEOSCG.java` and `thermo/util/gerg/ReferenceEosLiquidDensitySolver.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "`validation/neqsim/captures/eos_cg_properties_probe.tsv` - the gas and liquid roots at four states, in SI.",
+]
+[source]
+standard = "Gernert, J.; Span, R. (2016)"
+edition = "The 28-component EOS-CG Helmholtz mixture, with the gas and liquid density roots and the class's two-phase check."
+
+[source.neqsim]
+class = "NeqSimEOSCG"
+members = [
+    "NeqSimEOSCG.getMolarDensity",
+    "NeqSimEOSCG.propertiesEOSCG",
+    "NeqSimEOSCG.setPhase",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "bracketed_liquid_scan"
+initialisation = "density_scan_from_ceiling"
+convergence = "relative"
+tolerance = 1e-11
+max_iterations = 80
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the EOS-CG component names, mapped to the model's fixed 28-component order"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, one per component, summing to one"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root to solve: the reference-EOS liquid scan for `liquid`, the gas Newton root for `vapour`"
+[outputs]
+[outputs.molar_density]
+unit = "mol/m**3"
+description = "the molar density at the solved root"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the molar volume, `1/D`"
+[outputs.molar_mass]
+unit = "kg/mol"
+description = "the mixture's molar mass"
+[outputs.pressure]
+unit = "Pa"
+description = "the pressure at the solved root"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `Z = P v/(R T)`"
+[outputs.dp_dd]
+unit = "J/mol"
+description = "the first derivative of pressure with respect to molar density at constant temperature"
+[outputs.d2p_dd2]
+unit = "Pa*m**6/mol**2"
+description = "the second derivative of pressure with respect to molar density at constant temperature"
+[outputs.d2p_dtd]
+unit = "J/(mol*K)"
+description = "the mixed second derivative of pressure with respect to temperature and molar density"
+[outputs.dp_dt]
+unit = "Pa/K"
+description = "the derivative of pressure with respect to temperature at constant molar density"
+[outputs.u]
+unit = "J/mol"
+description = "the internal energy"
+[outputs.h]
+unit = "J/mol"
+description = "the enthalpy"
+[outputs.s]
+unit = "J/(mol*K)"
+description = "the entropy"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.w]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.g]
+unit = "J/mol"
+description = "the Gibbs energy, `h - T s`"
+[outputs.jt]
+unit = "K/Pa"
+description = "the Joule-Thomson coefficient"
+[outputs.kappa]
+unit = "dimensionless"
+description = "the isentropic exponent"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim NeqSimEOSCG"
+
+[provenance.algorithm.convergence]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim ReferenceEosLiquidDensitySolver"
+
+[implementations]
+python = "azoth.eos.eos_cg_eos_phase"
+rust = "azoth_eos::eos_cg_eos_phase"

@@ -93,6 +93,10 @@ UOM_TYPES: dict[tuple[int, ...], str | None] = {
     (-2, 1, -1, 0, 0, 0, 0): "MassFlux",
     (2, 0, -1, 0, 0, 0, 0): "DiffusionCoefficient",
     (-1, 1, -2, 0, 0, 0, 0): "Pressure",
+    # A pressure over a temperature, and its reciprocal: uom carries both quantities
+    # but no quantity for one over the other, so these are azoth's own.
+    (-1, 1, -2, 0, -1, 0, 0): None,
+    (1, -1, 2, 0, 1, 0, 0): None,
     # `F = ma`, over the existing length, mass and time slots: no new base slot.
     (1, 1, -2, 0, 0, 0, 0): "Force",
     (-1, 1, -1, 0, 0, 0, 0): "DynamicViscosity",
@@ -186,6 +190,8 @@ LEAN_DIMENSIONS: dict[str, str] = {
     "kg/(m**2*s)": "Dimension.Mass / (Dimension.Area * Dimension.Time)",
     "m**2/s": "Dimension.Area / Dimension.Time",
     "Pa": "Dimension.Pressure",
+    "Pa/K": "Dimension.Pressure / Dimension.Temperature",
+    "K/Pa": "Dimension.Temperature / Dimension.Pressure",
     "Pa*s": "Dimension.Pressure * Dimension.Time",
     "K": "Dimension.Temperature",
     "W": "Dimension.Power",

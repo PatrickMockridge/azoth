@@ -8,8 +8,9 @@
 use azoth_core::units::{
     AvailableEnergy, DiffusionCoefficient, DynamicViscosity, HeatTransfer, Length, Mass,
     MassDensity, MassRate, Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity, MolarMass,
-    MolarVolume, Pressure, SpecificHeatCapacity, SurfaceTension, TemperatureInterval,
-    ThermalConductivity, ThermodynamicTemperature, Time, Velocity,
+    MolarVolume, Pressure, PressurePerTemperature, SpecificHeatCapacity, SurfaceTension,
+    TemperatureInterval, TemperaturePerPressure, ThermalConductivity, ThermodynamicTemperature,
+    Time, Velocity,
 };
 use azoth_core::{CalcResult, Warning};
 
@@ -521,6 +522,199 @@ impl CalcResult for EosCgPhaseResult {
     const CALC_ID: &'static str = "eos.eos_cg_phase";
     const FIELDS: &'static [&'static str] =
         &["z_factor", "u", "h", "s", "cv", "cp", "g", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.eos_cg_properties`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EosCgPropertiesResult {
+    /// The pressure at the given density.
+    pub pressure: Pressure,
+    /// The compressibility factor `Z = P v/(R T)`.
+    pub z_factor: f64,
+    /// The first pressure derivative with respect to density.
+    pub dp_dd: MolarEnergy,
+    /// The second pressure derivative with respect to density.
+    pub d2p_dd2: f64,
+    /// The mixed second pressure derivative.
+    pub d2p_dtd: MolarHeatCapacity,
+    /// The pressure derivative with respect to temperature at constant density.
+    pub dp_dt: PressurePerTemperature,
+    /// The internal energy.
+    pub u: MolarEnergy,
+    /// The enthalpy.
+    pub h: MolarEnergy,
+    /// The entropy.
+    pub s: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The speed of sound.
+    pub w: Velocity,
+    /// The Gibbs energy.
+    pub g: MolarEnergy,
+    /// The Joule-Thomson coefficient.
+    pub jt: TemperaturePerPressure,
+    /// The isentropic exponent.
+    pub kappa: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for EosCgPropertiesResult {
+    const CALC_ID: &'static str = "eos.eos_cg_properties";
+    const FIELDS: &'static [&'static str] = &[
+        "pressure", "z_factor", "dp_dd", "d2p_dd2", "d2p_dtd", "dp_dt", "u", "h", "s", "cv", "cp",
+        "w", "g", "jt", "kappa", "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.eos_cg_eos_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EosCgEosPhaseResult {
+    /// The molar density at the solved root.
+    pub molar_density: MolarConcentration,
+    /// The molar volume, the root's inverse.
+    pub molar_volume: MolarVolume,
+    /// The mixture's molar mass.
+    pub molar_mass: MolarMass,
+    /// The pressure at the solved root.
+    pub pressure: Pressure,
+    /// The compressibility factor `Z = P v/(R T)`.
+    pub z_factor: f64,
+    /// The first pressure derivative with respect to density.
+    pub dp_dd: MolarEnergy,
+    /// The second pressure derivative with respect to density.
+    pub d2p_dd2: f64,
+    /// The mixed second pressure derivative.
+    pub d2p_dtd: MolarHeatCapacity,
+    /// The pressure derivative with respect to temperature at constant density.
+    pub dp_dt: PressurePerTemperature,
+    /// The internal energy.
+    pub u: MolarEnergy,
+    /// The enthalpy.
+    pub h: MolarEnergy,
+    /// The entropy.
+    pub s: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The speed of sound.
+    pub w: Velocity,
+    /// The Gibbs energy.
+    pub g: MolarEnergy,
+    /// The Joule-Thomson coefficient.
+    pub jt: TemperaturePerPressure,
+    /// The isentropic exponent.
+    pub kappa: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for EosCgEosPhaseResult {
+    const CALC_ID: &'static str = "eos.eos_cg_eos_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "molar_density",
+        "molar_volume",
+        "molar_mass",
+        "pressure",
+        "z_factor",
+        "dp_dd",
+        "d2p_dd2",
+        "d2p_dtd",
+        "dp_dt",
+        "u",
+        "h",
+        "s",
+        "cv",
+        "cp",
+        "w",
+        "g",
+        "jt",
+        "kappa",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.aga8_detail_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Aga8DetailPhaseResult {
+    /// The molar density at the solved root.
+    pub molar_density: MolarConcentration,
+    /// The molar volume, the root's inverse.
+    pub molar_volume: MolarVolume,
+    /// The mixture's molar mass.
+    pub molar_mass: MolarMass,
+    /// The pressure at the solved root.
+    pub pressure: Pressure,
+    /// The compressibility factor `Z = P v/(R T)`.
+    pub z_factor: f64,
+    /// The first pressure derivative with respect to density.
+    pub dp_dd: MolarEnergy,
+    /// The second pressure derivative with respect to density.
+    pub d2p_dd2: f64,
+    /// The mixed second pressure derivative.
+    pub d2p_dtd: MolarHeatCapacity,
+    /// The pressure derivative with respect to temperature at constant density.
+    pub dp_dt: PressurePerTemperature,
+    /// The internal energy.
+    pub u: MolarEnergy,
+    /// The enthalpy.
+    pub h: MolarEnergy,
+    /// The entropy.
+    pub s: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The speed of sound.
+    pub w: Velocity,
+    /// The Gibbs energy.
+    pub g: MolarEnergy,
+    /// The Joule-Thomson coefficient.
+    pub jt: TemperaturePerPressure,
+    /// The isentropic exponent.
+    pub kappa: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Aga8DetailPhaseResult {
+    const CALC_ID: &'static str = "eos.aga8_detail_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "molar_density",
+        "molar_volume",
+        "molar_mass",
+        "pressure",
+        "z_factor",
+        "dp_dd",
+        "d2p_dd2",
+        "d2p_dtd",
+        "dp_dt",
+        "u",
+        "h",
+        "s",
+        "cv",
+        "cp",
+        "w",
+        "g",
+        "jt",
+        "kappa",
+        "warnings",
+    ];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings
@@ -3524,6 +3718,7 @@ macro_rules! selector_phase_result {
 
 selector_phase_result!(SrkPhaseResult, "eos.srk_phase");
 selector_phase_result!(Pr78PhaseResult, "eos.pr78_phase");
+selector_phase_result!(GergWaterPhaseResult, "eos.gerg_water_phase");
 selector_phase_result!(PrDelft1998PhaseResult, "eos.pr_delft1998_phase");
 selector_phase_result!(PrGassemPhaseResult, "eos.pr_gassem_phase");
 selector_phase_result!(PrDaneshPhaseResult, "eos.pr_danesh_phase");

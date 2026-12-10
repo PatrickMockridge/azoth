@@ -33,6 +33,7 @@ from azoth.eos.alpha_term import (
     Danesh,
     Delft1998,
     Gassem2001,
+    GergWater,
     MatCop,
     MatCopFallback,
     Mollerup,
@@ -432,6 +433,27 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
             b_reduced = rk_ab.b_reduced
             psi_value = rk_term.psi(reduced_temperature)
             psi_t_value = rk_term.psi_t(reduced_temperature)
+        elif mixture.alpha == "gerg_water":
+            # **Water by name, as `AttractiveTermGERG.alpha` reads it.** The term is
+            # installed on every component; a non-water component delegates to
+            # `AttractiveTermPr`, whose `m` is `eos.pr_kappa`'s.
+            is_water = mixture.names is not None and mixture.names[index] == "water"
+            if is_water:
+                a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
+                    mixture.cubic,
+                    GergWater(critical_temperature=component.Tc.to_base_units().magnitude),
+                    reduced_temperature,
+                    reduced_pressure,
+                )
+            else:
+                gerg_kappa = pr_kappa(component.omega)
+                warnings.extend(gerg_kappa.warnings)
+                a_reduced, b_reduced, psi_value, psi_t_value = _non_soave(
+                    mixture.cubic,
+                    Soave(kappa=gerg_kappa.kappa),
+                    reduced_temperature,
+                    reduced_pressure,
+                )
         elif mixture.alpha == "soreide_whitson":
             # **Water by role, and the salinity from the rule.** This is the one alpha
             # that is not a function of the component and the temperature alone, and the

@@ -161,6 +161,3 @@ def test_every_mapped_field_is_an_output_of_the_model() -> None:
         declared = set(spec["outputs"])
         mapped = {mapping.under or mapping.field for mapping in case.mappings}
         assert mapped <= declared, f"{case.id}: {sorted(mapped - declared)} are not outputs"
-        assert "cp_res" not in declared, (
-            "no shipped model reports a residual heat capacity, and nothing here should claim one"
-        )

@@ -96,6 +96,15 @@ pub enum Alpha {
     MatCop5PrUmr,
     /// Delft (1998), methane-specific, Soave otherwise.
     Delft1998,
+    /// **Water takes the ISO 18453 / GERG form and everything else is Peng-Robinson's
+    /// Soave.**
+    ///
+    /// This is NeqSim's `AttractiveTermGERG`, term 10, which `SystemGERGwaterEos`
+    /// installs on every component: its `alpha` checks the component's name, and a
+    /// non-water component delegates to `AttractiveTermPr`. The water coefficients switch
+    /// at 273.16 K between the liquid and the ice set, so the term carries the component's
+    /// critical temperature to recover the absolute temperature from `Tr`.
+    GergWater,
     /// Soreide-Whitson: **water takes the salinity-dependent form and everything else is
     /// `Pr78`**.
     ///
@@ -129,6 +138,7 @@ impl Alpha {
             Alpha::MatCopPrUmr => "matcop_prumr",
             Alpha::MatCop5PrUmr => "matcop_5prumr",
             Alpha::Delft1998 => "delft1998",
+            Alpha::GergWater => "gerg_water",
             Alpha::SoreideWhitson => "soreide_whitson",
         }
     }
@@ -156,12 +166,13 @@ impl std::str::FromStr for Alpha {
             "matcop_prumr" => Ok(Alpha::MatCopPrUmr),
             "matcop_5prumr" => Ok(Alpha::MatCop5PrUmr),
             "delft1998" => Ok(Alpha::Delft1998),
+            "gerg_water" => Ok(Alpha::GergWater),
             "soreide_whitson" => Ok(Alpha::SoreideWhitson),
             other => Err(format!(
                 "unknown alpha `{other}`; expected `pr`, `srk`, `pr78`, `twu`, `twucoon`, \
                  `twucoon_param`, `twucoon_statoil`, `gassem2001`, `danesh`, \
                  `schwartzentruber`, `mollerup`, `matcop`, `matcop_pr`, `matcop_prumr`, \
-                 `matcop_5prumr`, `delft1998`, `soreide_whitson` or `srk_fitted`"
+                 `matcop_5prumr`, `delft1998`, `gerg_water`, `soreide_whitson` or `srk_fitted`"
             )),
         }
     }
@@ -249,6 +260,61 @@ impl AlphaTerm for Soave {
         let sqrt_tr = tr.sqrt();
         -self.kappa * (1.0 + self.kappa) * tr
             / (2.0 * sqrt_tr * (1.0 + self.kappa * (1.0 - sqrt_tr)).powi(2))
+    }
+}
+
+/// Water's ISO 18453 / GERG term, `AttractiveTermGERG`'s water branch.
+///
+/// `alpha = P(u)^2` with `u = 1 - sqrt(Tr)` and `P = 1 + c1 u + c2 u^2 + c3 u^4`. The
+/// coefficients are the liquid set at and above 273.16 K and the ice set below it, so the
+/// term carries the critical temperature: `T = Tr * Tc` is what the switch reads.
+#[derive(Debug, Clone, Copy)]
+pub struct GergWater {
+    /// The component's critical temperature, in K.
+    pub critical_temperature: f64,
+}
+
+impl GergWater {
+    /// The coefficient set at this reduced temperature, in the switch's order.
+    fn coefficients(&self, tr: f64) -> [f64; 3] {
+        let temperature = tr * self.critical_temperature;
+        if temperature < 273.16 {
+            [0.106025, 2.683845, -4.75638]
+        } else {
+            [0.905436, -0.213781, 0.26005]
+        }
+    }
+}
+
+impl AlphaTerm for GergWater {
+    fn alpha(&self, tr: f64) -> f64 {
+        let [c1, c2, c3] = self.coefficients(tr);
+        let u = 1.0 - tr.sqrt();
+        let u2 = u * u;
+        let polynomial = 1.0 + c1 * u + c2 * u2 + c3 * u2 * u2;
+        polynomial * polynomial
+    }
+
+    fn psi(&self, tr: f64) -> f64 {
+        let [c1, c2, c3] = self.coefficients(tr);
+        let sqrt_tr = tr.sqrt();
+        let u = 1.0 - sqrt_tr;
+        let u2 = u * u;
+        let polynomial = 1.0 + c1 * u + c2 * u2 + c3 * u2 * u2;
+        let slope = c1 + 2.0 * c2 * u + 4.0 * c3 * u * u2;
+        -sqrt_tr * slope / polynomial
+    }
+
+    fn psi_t(&self, tr: f64) -> f64 {
+        let [c1, c2, c3] = self.coefficients(tr);
+        let sqrt_tr = tr.sqrt();
+        let u = 1.0 - sqrt_tr;
+        let u2 = u * u;
+        let polynomial = 1.0 + c1 * u + c2 * u2 + c3 * u2 * u2;
+        let slope = c1 + 2.0 * c2 * u + 4.0 * c3 * u * u2;
+        let curvature = 2.0 * c2 + 12.0 * c3 * u2;
+        let psi = -sqrt_tr * slope / polynomial;
+        psi / 2.0 + 0.5 * tr * curvature / polynomial - 0.5 * psi * psi
     }
 }
 

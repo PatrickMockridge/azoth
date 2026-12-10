@@ -1,0 +1,37 @@
+{
+  "id": "methane_aga8_detail_against_neqsim",
+  "calc": "eos.aga8_detail_phase",
+  "source": {
+    "attribution": "NeqSim master, NeqSimAGA8Detail and DETAIL, run from validation/neqsim/Aga8DetailProbe.java",
+    "verification": "verified",
+    "notes": "The density solve, the molar mass and the fifteen-value vector at a pure methane state. The probe's `test_mix` block independently reproduces the molar mass `DETAILTest` pins at 17.320946 g/mol."
+  },
+  "derivation": "The detailed AGA8 method's phase state: the density root at (T, P) and the caloric properties built on it.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar Aga8DetailProbe`, reading `aga8_detail_probe.tsv`; this is its state 0, whose own header line is:\n\n    # phase methane T=300.0 P=10.0\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "inputs": {
+    "components": ["methane"],
+    "T": 300.0,
+    "P": 1000000.0,
+    "z": [1.0]
+  },
+  "expected": {
+    "molar_density": 407.7391690442111,
+    "molar_volume": 0.002452548285572167,
+    "molar_mass": 0.016042999999999998,
+    "pressure": 1000000.0,
+    "z_factor": 0.983240257322106,
+    "dp_dd": 2411.716338997824,
+    "d2p_dd2": -0.19550326845033789,
+    "d2p_dtd": 0.0,
+    "dp_dt": 3487.2687641147013,
+    "u": -2542.0338166501692,
+    "h": -89.48553107800217,
+    "s": -19.193238949138753,
+    "cv": 27.63595536286027,
+    "cp": 36.735109074115556,
+    "w": 447.0166984644292,
+    "g": 5668.486153663624,
+    "jt": 4.2657026352875635e-06,
+    "kappa": 1.307120152165764
+  },
+  "tolerance": 1e-08
+}

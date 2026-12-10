@@ -3401,6 +3401,7 @@ _ALPHAS: frozenset[str] = frozenset(
         "matcop_prumr",
         "matcop_5prumr",
         "delft1998",
+        "gerg_water",
         "soreide_whitson",
     }
 )

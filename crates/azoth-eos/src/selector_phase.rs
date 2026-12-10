@@ -26,6 +26,8 @@ pub(crate) enum Selector {
     Srk,
     /// `SystemPrEos1978`, term 6: PR78.
     Pr78,
+    /// `SystemGERGwaterEos`, term 10: PR with the GERG water alpha.
+    GergWater,
     /// `SystemPrEosDelft1998`, term 7: the fitted methane cubic.
     Delft1998,
     /// `SystemPrGassemEos`, term 8.
@@ -56,6 +58,9 @@ impl Selector {
             Selector::Pr78 => databank::mixture_of(names, Cubic::Pr, None)?
                 .0
                 .with_alpha(Alpha::Pr78),
+            Selector::GergWater => databank::mixture_of(names, Cubic::Pr, None)?
+                .0
+                .with_alpha(Alpha::GergWater),
             Selector::Delft1998 => databank::pr_delft1998_mixture_of(names, None)?.0,
             Selector::Gassem2001 => databank::mixture_of(names, Cubic::Pr, None)?
                 .0
