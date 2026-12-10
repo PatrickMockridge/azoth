@@ -1923,6 +1923,36 @@ both ends of `(0, 1)`, and the setter arithmetic from API and density.
   > captures/asphaltene_screening_probe.tsv
 ```
 
+**The asphaltene onset pin probe** takes the onset classes at `588eeac` from a start the
+fluid is whole at, which the older `AsphalteneOnsetProbe` could not: it prints the databank
+row's constants (the `TC` column is Celsius, so the row is 1050 K), sweeps the asphaltene
+inventory over five loadings and the solid fraction at 60, 100 and 150 bara, records the
+pressure class's answer beside a scan that builds a fresh system at every trial, and runs the
+temperature class in both directions from two starts at 60 and 10 bara. **It pins no upper
+pressure onset**: the placeholder solid's zero density tables make precipitation rise with
+pressure, so an undersaturated fluid stays whole all the way down and a rich one is already
+precipitated at the start. The temperature onset is pinned at every loading, e.g.
+`439.24375` K at the 2 mol% fluid and 60 bara.
+
+```bash
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar AsphalteneOnsetPinProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar AsphalteneOnsetPinProbe \
+  > captures/asphaltene_onset_pin_probe.tsv
+```
+
+**The Flory-Huggins probe** takes `FloryHugginsAsphalteneModel` at `588eeac`: its defaults,
+a pressure ladder for both `delta_L` methods (density correlation and EOS cohesive energy),
+the three-slice `gammaSplit`, the onset and lower-onset scans — which return their own start
+while the default fluid is supersaturated everywhere — and a model calibrated to an 80 bara
+onset, where the upper onset is `97.07470703125` bara and the lower `80.0`, with the
+precipitated fraction on both sides of each crossover.
+
+```bash
+../../tools/gated.sh javac -proc:none -cp neqsim-588eeac.jar FloryHugginsProbe.java
+../../tools/gated.sh java -cp .:neqsim-588eeac.jar FloryHugginsProbe \
+  > captures/flory_huggins_probe.tsv
+```
+
 **The characterization fluid-rebuild probe** records `PseudoComponentCombiner`'s two fluid
 builders and its binary-interaction transfer: two and three unequal reservoir fluids combined at
 a target pseudo-component count, a target beyond the pool, base-only fluids and a base-only fluid

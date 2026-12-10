@@ -13,7 +13,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 3 — batch 3.1 (6103 loc)
 
-- [ ] [L] Asphaltene, carried on a defect upstream rather than for want of a port — `AsphalteneMethodComparison`, `AsphalteneMultiMethodBenchmark`, `AsphalteneOnsetFitting`, `AsphalteneOnsetFunction`, `AsphalteneOnsetPressureFlash`, `AsphalteneOnsetTemperatureFlash`, `AsphalteneStabilityAnalyzer`, `DeBoerAsphalteneScreening`, `FloryHugginsAsphalteneModel`, `RefractiveIndexAsphalteneScreening` (2/10 covered)
+- [ ] [L] Asphaltene, carried on a defect upstream rather than for want of a port — `AsphalteneMethodComparison`, `AsphalteneMultiMethodBenchmark`, `AsphalteneOnsetFitting`, `AsphalteneOnsetFunction`, `AsphalteneOnsetPressureFlash`, `AsphalteneOnsetTemperatureFlash`, `AsphalteneStabilityAnalyzer`, `DeBoerAsphalteneScreening`, `FloryHugginsAsphalteneModel`, `RefractiveIndexAsphalteneScreening` (4/10 covered)
 
 ## Tier 4 — batch 4.1 (1317 loc)
 

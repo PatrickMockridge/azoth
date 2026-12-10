@@ -8110,6 +8110,66 @@ unit = "1/K**2"
 value = -3.11e-07
 unit = "1/K**3"
 
+[components.asphaltene.Tc]
+value = 1050.0
+unit = "K"
+
+[components.asphaltene.Pc]
+value = 800000.0
+unit = "Pa"
+
+[components.asphaltene.omega]
+value = 1.5
+unit = "dimensionless"
+
+[components.asphaltene.cp_a]
+value = 500.0
+unit = "J/(mol*K)"
+
+[components.asphaltene.cp_b]
+value = 0.5
+unit = "J/(mol*K**2)"
+
+[components.asphaltene.cp_c]
+value = 0.0
+unit = "J/(mol*K**3)"
+
+[components.asphaltene.cp_d]
+value = 0.0
+unit = "J/(mol*K**4)"
+
+[components.asphaltene.cp_e]
+value = 0.0
+unit = "J/(mol*K**5)"
+
+[components.asphaltene.ionic_charge]
+value = 0.0
+unit = "dimensionless"
+
+[components.asphaltene.deshmukh_mather_diameter]
+value = 1.0
+unit = "angstrom"
+
+[components.asphaltene.dielectric_1]
+value = 0.0
+unit = "dimensionless"
+
+[components.asphaltene.dielectric_2]
+value = 0.0
+unit = "K"
+
+[components.asphaltene.dielectric_3]
+value = 0.0
+unit = "1/K"
+
+[components.asphaltene.dielectric_4]
+value = 0.0
+unit = "1/K**2"
+
+[components.asphaltene.dielectric_5]
+value = 0.0
+unit = "1/K**3"
+
 [components."ba++".Tc]
 value = 717.3
 unit = "K"
@@ -24536,6 +24596,45 @@ unit = "m**3/mol"
 
 [associations.ammonia.m_pr]
 value = 0.9037
+unit = "dimensionless"
+
+[associations.asphaltene]
+scheme = "1A"
+
+[associations.asphaltene.energy]
+value = 3500.0
+unit = "J/mol"
+
+[associations.asphaltene.volume_srk]
+value = 0.005
+unit = "dimensionless"
+
+[associations.asphaltene.a_srk]
+value = 25.000000000000004
+unit = "Pa*m**6/mol**2"
+
+[associations.asphaltene.b_srk]
+value = 0.0006000000000000001
+unit = "m**3/mol"
+
+[associations.asphaltene.m_srk]
+value = 1.2
+unit = "dimensionless"
+
+[associations.asphaltene.volume_pr]
+value = 0.005
+unit = "dimensionless"
+
+[associations.asphaltene.a_pr]
+value = 27.500000000000004
+unit = "Pa*m**6/mol**2"
+
+[associations.asphaltene.b_pr]
+value = 0.0006000000000000001
+unit = "m**3/mol"
+
+[associations.asphaltene.m_pr]
+value = 1.2
 unit = "dimensionless"
 
 [associations.benzene]

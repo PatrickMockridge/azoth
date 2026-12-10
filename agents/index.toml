@@ -598,6 +598,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.asphaltene_onset_temperature"
+name = "Asphaltene onset temperature"
+kind = "model"
+namespace = "eos"
+summary = "Asphaltene onset temperature"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneOnsetTemperatureFlash`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.asphaltene_solid_calibration"
 name = "Calibration of the solid asphaltene model from measured onsets"
 kind = "model"
@@ -1477,6 +1490,32 @@ summary = "Gas-liquid interface tension from the Firoozabadi-Ramey correlation. 
 summary_source = "spec"
 verification = "partially_verified"
 source_standard = "NeqSim master `FirozabadiRamleyInterfaceTension`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.flory_huggins_asphaltene"
+name = "Flory-Huggins asphaltene precipitation at a state"
+kind = "model"
+namespace = "eos"
+summary = "Flory-Huggins asphaltene precipitation at a state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `FloryHugginsAsphalteneModel`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.flory_huggins_asphaltene_onset"
+name = "Flory-Huggins asphaltene onset pressures"
+kind = "model"
+namespace = "eos"
+summary = "Flory-Huggins asphaltene onset pressures"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `FloryHugginsAsphalteneModel`"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

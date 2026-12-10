@@ -540,11 +540,11 @@ class DatabankEntry:
     #: Never computed with.
     component_type: str
     #: The association parameters, or ``None`` for a component the table gives no
-    #: scheme - which is 182 of the 349 compiled rows, and is the table's own marker
+    #: scheme - which is 182 of the 350 compiled rows, and is the table's own marker
     #: rather than a missing value.
     association: AssociationParameters | None
     #: PC-SAFT's segment number ``m``, dimensionless. **Zero means the table carries no
-    #: PC-SAFT set**, which is how 107 of the 349 rows spell absence - the column is never
+    #: PC-SAFT set**, which is how 107 of the 350 rows spell absence - the column is never
     #: blank - so a model must refuse a zero rather than solve for a fluid with no
     #: segments. The rule ``ComponentSrkCPA``'s ``|aCPA| > 1e-6`` guard already follows.
     m_saft: float
@@ -556,14 +556,14 @@ class DatabankEntry:
     epsik_saft: float
     #: SAFT-VR-Mie's repulsive exponent ``lambda_r``, dimensionless. **It is an absence
     #: marker too, on exactly the rows :attr:`m_mie` is**: the table carries the standard
-    #: ``12`` on 337 of its 349 rows and a fitted exponent on the 12 with a set, so
+    #: ``12`` on 338 of its 350 rows and a fitted exponent on the 12 with a set, so
     #: ``lambda_r_mie == 12.0`` and ``m_mie == 0.0`` hold on the same rows.
     lambda_r_mie: float
-    #: SAFT-VR-Mie's attractive exponent ``lambda_a``, dimensionless, ``6`` on 347 rows.
+    #: SAFT-VR-Mie's attractive exponent ``lambda_a``, dimensionless, ``6`` on 348 rows.
     #: Not a marker: the fitted rows carry ``6`` as well, apart from ``co2`` at ``5.055``.
     lambda_a_mie: float
     #: SAFT-VR-Mie's segment number ``m``, dimensionless. **Zero means the table carries
-    #: no SAFT-VR-Mie set**, which is how 337 of the 349 rows spell absence - 12 carry
+    #: no SAFT-VR-Mie set**, which is how 338 of the 350 rows spell absence - 12 carry
     #: one, the light alkanes with ``co2``, nitrogen and water. ``sigma_mie`` and
     #: ``epsik_mie`` are zero on exactly those rows, so a model refuses rather than
     #: solving for a fluid with no segments.
@@ -598,7 +598,7 @@ class DatabankEntry:
     #: read by every occupancy loop. Water is excluded by name rather than by this.
     hydrate_former: bool
     #: Whether the substance precipitates as wax: NeqSim's ``waxformer``, read by the wax
-    #: family. 16 of the 349 rows carry it and they are the n-alkanes from n-hexane up.
+    #: family. 16 of the 350 rows carry it and they are the n-alkanes from n-hexane up.
     wax_former: bool
     #: Heat of fusion in J/mol and the triple-point temperature in K, read for **every**
     #: substance and not only the solids - NeqSim's ``Component`` constructor reads them
@@ -642,7 +642,7 @@ class DatabankEntry:
     #: ``neqsim-internal`` - so no conversion is applied and none is guessed.
     dielectric: tuple[float, float, float, float, float]
     #: The four coefficients of NeqSim's Henry correlation. **All four are zero on 296 of
-    #: the 349 rows**, which is how the table spells "no correlation", so a caller must
+    #: the 350 rows**, which is how the table spells "no correlation", so a caller must
     #: refuse rather than evaluate - see :mod:`azoth.eos.reference._henry`, which is the
     #: surface a model takes them through.
     henry: HenryRecord

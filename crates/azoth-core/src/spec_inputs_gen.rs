@@ -42,6 +42,7 @@
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_onset_temperature.toml
 //!   - specs/models/eos/asphaltene_solid_calibration.toml
 //!   - specs/models/eos/asphaltene_solid_model.toml
 //!   - specs/models/eos/asphaltene_solid_onset.toml
@@ -110,6 +111,8 @@
 //!   - specs/calcs/eos/erosion_prediction.toml
 //!   - specs/models/eos/filippov_conductivity.toml
 //!   - specs/calcs/eos/firozabadi_ramley_interface_tension.toml
+//!   - specs/models/eos/flory_huggins_asphaltene.toml
+//!   - specs/models/eos/flory_huggins_asphaltene_onset.toml
 //!   - specs/models/eos/flowline_scale_profile.toml
 //!   - specs/models/eos/freezing_point.toml
 //!   - specs/calcs/eos/freundlich_adsorption.toml
@@ -1116,6 +1119,33 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.aqueous_viscosity", "z", "dimensionless"),
     ("eos.argon_solid_phase", "T", "thermodynamic_temperature"),
     ("eos.argon_solid_phase", "P", "pressure"),
+    ("eos.asphaltene_onset_temperature", "z", "dimensionless"),
+    ("eos.asphaltene_onset_temperature", "pressure", "pressure"),
+    (
+        "eos.asphaltene_onset_temperature",
+        "start_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_onset_temperature",
+        "min_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_onset_temperature",
+        "max_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_onset_temperature",
+        "temperature_step",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_onset_temperature",
+        "temperature_tolerance",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.asphaltene_solid_calibration",
         "kij_exponent",
@@ -1970,6 +2000,155 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "eos.firozabadi_ramley_interface_tension",
         "rho_2",
         "mass_density",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.flory_huggins_asphaltene", "P", "pressure"),
+    ("eos.flory_huggins_asphaltene", "z", "dimensionless"),
+    (
+        "eos.flory_huggins_asphaltene",
+        "asphalt_molar_volume",
+        "molar_volume",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "asphaltene_solubility_parameter",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "asphaltene_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "asphaltene_density",
+        "mass_density",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "asphaltene_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "delta_rho_coefficient_a",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "delta_rho_coefficient_b",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "temperature_coefficient",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "number_of_asphaltene_fractions",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene",
+        "distribution_shape",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.flory_huggins_asphaltene_onset", "P", "pressure"),
+    ("eos.flory_huggins_asphaltene_onset", "z", "dimensionless"),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "asphalt_molar_volume",
+        "molar_volume",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "asphaltene_solubility_parameter",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "asphaltene_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "asphaltene_density",
+        "mass_density",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "asphaltene_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "delta_rho_coefficient_a",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "delta_rho_coefficient_b",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "temperature_coefficient",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "number_of_asphaltene_fractions",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "distribution_shape",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "start_pressure",
+        "pressure",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "min_pressure",
+        "pressure",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "pressure_step",
+        "pressure",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "onset_detection_threshold",
+        "dimensionless",
+    ),
+    (
+        "eos.flory_huggins_asphaltene_onset",
+        "pressure_tolerance",
+        "pressure",
     ),
     ("eos.flowline_scale_profile", "calcium", "mass_density"),
     ("eos.flowline_scale_profile", "barium", "mass_density"),

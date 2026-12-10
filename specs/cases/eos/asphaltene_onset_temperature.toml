@@ -1,0 +1,61 @@
+model = "eos.asphaltene_onset_temperature"
+
+# The rows are `validation/neqsim/captures/asphaltene_onset_pin_probe.tsv`: the
+# temperature transitions the class finds in both directions, and the rich fluid's
+# scan that walks already-precipitated states and finds no change.
+
+[[cases]]
+id = "the_rich_oil_dissolves_at_60_bara"
+tolerance = 1.0e-06
+source = "The capture's 2 mol% fluid at 60 bara, scanned down from 543.15 K: the class reports 439.24375 K."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-butane", "n-heptane", "nC10", "asphaltene"]
+z = [0.30, 0.05, 0.05, 0.03, 0.05, 0.50, 0.02]
+pressure = 6.0e6
+start_temperature = 543.15
+min_temperature = 273.15
+max_temperature = 543.15
+temperature_step = 10.0
+temperature_tolerance = 0.5
+search_decreasing = true
+eos = "srk"
+[cases.expected]
+onset_temperature = 439.24375
+onset_found = true
+
+[[cases]]
+id = "the_lean_oil_precipitates_at_60_bara"
+tolerance = 1.0e-06
+source = "The 0.02 mol% fluid at 60 bara, scanned down from 333.15 K: 320.80625 K."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-butane", "n-heptane", "nC10", "asphaltene"]
+z = [0.3060612244897959, 0.05101020408163266, 0.05101020408163266, 0.030606122448979593, 0.05101020408163266, 0.5101020408163266, 0.0002]
+pressure = 6.0e6
+start_temperature = 333.15
+min_temperature = 273.15
+max_temperature = 543.15
+temperature_step = 10.0
+temperature_tolerance = 0.5
+search_decreasing = true
+eos = "srk"
+[cases.expected]
+onset_temperature = 320.80625
+onset_found = true
+
+[[cases]]
+id = "a_precipitated_start_walking_down_finds_nothing"
+tolerance = 1.0e-06
+source = "The rich fluid at 60 bara from 333.15 K: every state is already precipitated, so the scan reports no transition."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-butane", "n-heptane", "nC10", "asphaltene"]
+z = [0.30, 0.05, 0.05, 0.03, 0.05, 0.50, 0.02]
+pressure = 6.0e6
+start_temperature = 333.15
+min_temperature = 273.15
+max_temperature = 543.15
+temperature_step = 10.0
+temperature_tolerance = 0.5
+search_decreasing = true
+eos = "srk"
+[cases.expected]
+onset_found = false

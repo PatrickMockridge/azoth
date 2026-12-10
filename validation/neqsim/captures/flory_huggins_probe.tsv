@@ -1,0 +1,152 @@
+defaults.asphalt_molar_volume_cm3 = 682.000000000000
+defaults.solubility_parameter_MPa05 = 21.0000000000000
+defaults.molar_mass = 750.000000000000
+defaults.density_kg_m3 = 1100.00000000000
+defaults.mass_fraction = 0.0500000000000000
+defaults.onset_threshold = 0.00100000000000000
+defaults.live_oil_basis = 1.00000000000000
+defaults.fractions = 1
+defaults.shape = 2.50000000000000
+defaults.reference_temperature_K = 298.150000000000
+defaults.temperature_coefficient = 0.00000000000000
+
+# states at 333.150000000000 K
+state[100.000000000].method = DENSITY_CORRELATION
+  state[100.000000000].oil_density = 656.630244307003
+  state[100.000000000].oil_molar_volume_cm3 = 146.195215392969
+  state[100.000000000].delta_l_density = 14.2945648479936
+  state[100.000000000].delta_l_eos = 13.1408913379403
+  state[100.000000000].chi = 11.0710412909087
+  state[100.000000000].max_dissolved = 0.000614503528941184
+  state[100.000000000].precipitated = 0.0489709984669757
+state[80.0000000000].method = DENSITY_CORRELATION
+  state[80.0000000000].oil_density = 658.216966558265
+  state[80.0000000000].oil_molar_volume_cm3 = 149.392938771576
+  state[80.0000000000].delta_l_density = 14.3220897188862
+  state[80.0000000000].delta_l_eos = 13.1476983832396
+  state[80.0000000000].chi = 10.9803376928817
+  state[80.0000000000].max_dissolved = 0.000608812515931732
+  state[80.0000000000].precipitated = 0.0492392356213972
+state[60.0000000000].method = DENSITY_CORRELATION
+  state[60.0000000000].oil_density = 671.025439257857
+  state[60.0000000000].oil_molar_volume_cm3 = 157.209326604692
+  state[60.0000000000].delta_l_density = 14.5442782948061
+  state[60.0000000000].delta_l_eos = 13.2870738942630
+  state[60.0000000000].chi = 10.2618139803246
+  state[60.0000000000].max_dissolved = 0.00100130475679842
+  state[60.0000000000].precipitated = 0.0493348981454086
+state[50.0000000000].method = DENSITY_CORRELATION
+  state[50.0000000000].oil_density = 677.417431195172
+  state[50.0000000000].oil_molar_volume_cm3 = 161.411787664976
+  state[50.0000000000].delta_l_density = 14.6551601789427
+  state[50.0000000000].delta_l_eos = 13.3559335967448
+  state[50.0000000000].chi = 9.91233250913385
+  state[50.0000000000].max_dissolved = 0.00127349366716800
+  state[50.0000000000].precipitated = 0.0492637649913627
+state[40.0000000000].method = DENSITY_CORRELATION
+  state[40.0000000000].oil_density = 683.823673482948
+  state[40.0000000000].oil_molar_volume_cm3 = 165.844966923310
+  state[40.0000000000].delta_l_density = 14.7662892639087
+  state[40.0000000000].delta_l_eos = 13.4243697691486
+  state[40.0000000000].chi = 9.56814676763800
+  state[40.0000000000].max_dissolved = 0.00161235256715046
+  state[40.0000000000].precipitated = 0.0490978399495420
+state[30.0000000000].method = DENSITY_CORRELATION
+  state[30.0000000000].oil_density = 690.290616940581
+  state[30.0000000000].oil_molar_volume_cm3 = 170.560072097202
+  state[30.0000000000].delta_l_density = 14.8784713320683
+  state[30.0000000000].delta_l_eos = 13.4926529880566
+  state[30.0000000000].chi = 9.22686809875654
+  state[30.0000000000].max_dissolved = 0.00203583119497668
+  state[30.0000000000].precipitated = 0.0488250331968906
+state[20.0000000000].method = DENSITY_CORRELATION
+  state[20.0000000000].oil_density = 696.955997512254
+  state[20.0000000000].oil_molar_volume_cm3 = 175.684024577545
+  state[20.0000000000].delta_l_density = 14.9940956888451
+  state[20.0000000000].delta_l_eos = 13.5615973976769
+  state[20.0000000000].chi = 8.88160294426756
+  state[20.0000000000].max_dissolved = 0.00257642592979631
+  state[20.0000000000].precipitated = 0.0484362795087840
+state[10.0000000000].method = DENSITY_CORRELATION
+  state[10.0000000000].oil_density = 704.438519891806
+  state[10.0000000000].oil_molar_volume_cm3 = 181.744284375508
+  state[10.0000000000].delta_l_density = 15.1238950045632
+  state[10.0000000000].delta_l_eos = 13.6348767120077
+  state[10.0000000000].chi = 8.50185377889952
+  state[10.0000000000].max_dissolved = 0.00333985961405828
+  state[10.0000000000].precipitated = 0.0479431470357325
+state[5.00000000000].method = DENSITY_CORRELATION
+  state[5.00000000000].oil_density = 709.641463359607
+  state[5.00000000000].oil_molar_volume_cm3 = 186.110729838345
+  state[5.00000000000].delta_l_density = 15.2141504648991
+  state[5.00000000000].delta_l_eos = 13.6799636264352
+  state[5.00000000000].chi = 8.24268697897201
+  state[5.00000000000].max_dissolved = 0.00399327877266381
+  state[5.00000000000].precipitated = 0.0476974725512646
+state[1.00000000000].method = DENSITY_CORRELATION
+  state[1.00000000000].oil_density = 718.015118565040
+  state[1.00000000000].oil_molar_volume_cm3 = 193.409975276567
+  state[1.00000000000].delta_l_density = 15.3594082617478
+  state[1.00000000000].delta_l_eos = 13.7404237676617
+  state[1.00000000000].chi = 7.83400547622945
+  state[1.00000000000].max_dissolved = 0.00530947795567612
+  state[1.00000000000].precipitated = 0.0477725742290226
+
+state[60.0000000000].method = EOS
+  state[60.0000000000].oil_density = 671.025439257857
+  state[60.0000000000].oil_molar_volume_cm3 = 157.209326604692
+  state[60.0000000000].delta_l_density = 14.5442782948061
+  state[60.0000000000].delta_l_eos = 13.2870738942630
+  state[60.0000000000].chi = 10.2618139803246
+  state[60.0000000000].max_dissolved = 0.00100130475679842
+  state[60.0000000000].precipitated = 0.0509551749544629
+
+# gamma split, mean 750 g/mol, min 375, shape 2.5, 3 slices
+  split.mw[0] = 528.034828829783
+  split.mole[0] = 0.334694562716006
+  split.mw[1] = 704.724117068913
+  split.mole[1] = 0.332068221480100
+  split.mw[2] = 1018.05294723274
+  split.mole[2] = 0.333237215803893
+
+# onsets
+  onset[n=1,method=DENSITY_CORRELATION,start=60.0000000000] = 60.0000000000000
+  lower_onset[n=1,method=DENSITY_CORRELATION,start=60.0000000000] = NaN
+  onset[n=1,method=DENSITY_CORRELATION,start=100.000000000] = 100.000000000000
+  lower_onset[n=1,method=DENSITY_CORRELATION,start=100.000000000] = NaN
+  onset[n=1,method=EOS,start=60.0000000000] = 60.0000000000000
+  lower_onset[n=1,method=EOS,start=60.0000000000] = NaN
+  onset[n=1,method=EOS,start=100.000000000] = 100.000000000000
+  lower_onset[n=1,method=EOS,start=100.000000000] = NaN
+  onset[n=3,method=DENSITY_CORRELATION,start=60.0000000000] = 60.0000000000000
+  lower_onset[n=3,method=DENSITY_CORRELATION,start=60.0000000000] = NaN
+  onset[n=3,method=DENSITY_CORRELATION,start=100.000000000] = 100.000000000000
+  lower_onset[n=3,method=DENSITY_CORRELATION,start=100.000000000] = NaN
+  onset[n=3,method=EOS,start=60.0000000000] = 60.0000000000000
+  lower_onset[n=3,method=EOS,start=60.0000000000] = NaN
+  onset[n=3,method=EOS,start=100.000000000] = 100.000000000000
+  lower_onset[n=3,method=EOS,start=100.000000000] = NaN
+
+# stateless: the same call twice
+  repeat.one = 0.0493348981454086
+  repeat.two = 0.0493348981454086
+
+# calibrated to an 80 bara onset at 333.150000000000 K
+  calibrated.delta_a = 19.8044225079925
+  calibrated.reference_temperature_K = 333.150000000000
+  calibrated.precipitated[100.000000000] = 0.00000000000000
+  calibrated.precipitated[85.0000000000] = 0.00635821111818209
+  calibrated.precipitated[80.0000000000] = 0.000999999571250007
+  calibrated.precipitated[75.0000000000] = 0.00000000000000
+  calibrated.precipitated[60.0000000000] = 0.00000000000000
+  calibrated.onset[100.000000000] = 97.0747070312500
+  calibrated.lower_onset[100.000000000] = 80.0000000000000
+  calibrated.onset[60.0000000000] = NaN
+  calibrated.lower_onset[60.0000000000] = NaN
+
+# configured from API gravity 30
+  api.molar_mass = 1049.96443434715
+  api.solubility_parameter = 20.8000000000000
+  api.molar_volume_cm3 = 954.513122133773
+  api.precipitated[100] = 0.0498038454990568
+  api.onset[100] = 100.000000000000

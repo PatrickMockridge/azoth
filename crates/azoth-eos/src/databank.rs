@@ -264,7 +264,7 @@ pub struct Entry {
     /// `ComponentPR.getVolumeCorrection()` builds from it: the shift is
     /// `0.50033*(0.25969 - Z_RA)*R*Tc/Pc`, and NeqSim falls back to
     /// `Z_RA = 0.29056 - 0.08775*omega` only where this column is zero. The fallback is
-    /// the whole of the correlation for 205 of the 349 rows and **the wrong answer for
+    /// the whole of the correlation for 205 of the 350 rows and **the wrong answer for
     /// the other 144**, water among them - where it gives a shift of the wrong sign.
     pub rackett_z: f64,
     /// The four liquid-viscosity parameters `LIQVISC1`-`LIQVISC4`, whose meaning is
@@ -304,12 +304,12 @@ pub struct Entry {
     pub formula: String,
     /// The association parameters, or `None` for a component the table gives no scheme.
     ///
-    /// 182 of the 349 compiled rows carry `0` in the scheme column and are non-associating;
+    /// 182 of the 350 compiled rows carry `0` in the scheme column and are non-associating;
     /// the rest name `1A`, `2A`, `2B` or `4C`.
     pub association: Option<AssociationRecord>,
     /// PC-SAFT's segment number `m`, dimensionless.
     ///
-    /// **Zero means the table carries no PC-SAFT set**, which is how 107 of the 349 rows
+    /// **Zero means the table carries no PC-SAFT set**, which is how 107 of the 350 rows
     /// spell absence - the column is never blank. A model must refuse a zero rather than
     /// compute with it, the rule `ComponentSrkCPA`'s `|aCPA| > 1e-6` guard already follows.
     pub m_saft: f64,
@@ -326,7 +326,7 @@ pub struct Entry {
     /// **Every component may carry these, associating or not.** NeqSim reads them in
     /// `Component.createComponent` (line 404) before any attractive term is chosen, and
     /// `ComponentUMRCPA.setAttractiveTerm` installs term 22 for a component whose set
-    /// has them - a hydrocarbon as readily as a glycol. 23 of the 349 rows carry one.
+    /// has them - a hydrocarbon as readily as a glycol. 23 of the 350 rows carry one.
     pub umrcpa_mc: [f64; 5],
     /// The cubic alpha function's parameters, as **a card** states them: a contiguous
     /// prefix of the five `alpha_param_*` names, and empty for every shipped row.
@@ -350,7 +350,7 @@ pub struct Entry {
     ///
     /// Read by `eos.srk_twucoon_param_phase` and `eos.srk_twucoon_statoil_phase`, the
     /// systems NeqSim calls `SystemSrkTwuCoonParamEos` and `SystemSrkTwuCoonStatoilEos`.
-    /// **205 of the 349 rows carry `0, 0, 0`, and the formula then gives `alpha = 1`** -
+    /// **206 of the 350 rows carry `0, 0, 0`, and the formula then gives `alpha = 1`** -
     /// a value rather than an absent set, so a zero triple must not be refused.
     pub twucoon: [f64; 3],
     /// `MC1..3`, the three Mathias-Copeman coefficients.
@@ -387,7 +387,7 @@ pub struct Entry {
     ///
     /// **It is the flag that decides whether a substance can be in a wax phase at all** -
     /// `ComponentWax.fugcoef` returns its `1e50` marker for one that is not - so a model
-    /// reading it and a model ignoring it are answers about different fluids. 16 of the 349
+    /// reading it and a model ignoring it are answers about different fluids. 16 of the 350
     /// compiled rows carry it, and they are the n-alkanes from n-hexane up.
     pub wax_former: bool,
     /// The parachor, in NeqSim's mixed unit `(mN/m)**(1/4) * cm**3/mol`: NeqSim's `PARACHOR`.
@@ -439,17 +439,17 @@ pub struct Entry {
     /// SAFT-VR-Mie's repulsive exponent `lambda_r`, dimensionless.
     ///
     /// **This one is an absence marker too, on exactly the rows `m_mie` is.** The table
-    /// carries the standard `12` on 337 of its 349 rows and a fitted exponent on the 12
+    /// carries the standard `12` on 338 of its 350 rows and a fitted exponent on the 12
     /// that have a set, so `lambda_r_mie == 12.0` and `m_mie == 0.0` hold on the same 336
     /// rows. Two markers for one fact, which is why `m_mie` is the one read.
     pub lambda_r_mie: f64,
-    /// SAFT-VR-Mie's attractive exponent `lambda_a`, dimensionless, `6` on 347 rows.
+    /// SAFT-VR-Mie's attractive exponent `lambda_a`, dimensionless, `6` on 348 rows.
     ///
     /// Not a marker: the fitted rows carry `6` as well, apart from `co2` at `5.055`.
     pub lambda_a_mie: f64,
     /// SAFT-VR-Mie's segment number `m`, dimensionless.
     ///
-    /// **Zero means the table carries no SAFT-VR-Mie set**, which is how 337 of the 349
+    /// **Zero means the table carries no SAFT-VR-Mie set**, which is how 338 of the 350
     /// rows spell absence - 12 carry one, the light alkanes with `co2`, nitrogen and
     /// water. `sigma_mie` and `epsik_mie` are zero on exactly those rows.
     pub m_mie: f64,
@@ -493,7 +493,7 @@ pub struct Entry {
     pub liquid_density_kg_per_m3: f64,
     /// The four coefficients of NeqSim's Henry correlation.
     ///
-    /// **All four are zero on 270 of the 349 rows**, which is how the table spells "no
+    /// **All four are zero on 271 of the 350 rows**, which is how the table spells "no
     /// correlation", so a caller must refuse rather than evaluate - see
     /// [`crate::henry`], which is the surface a model takes them through.
     pub henry: crate::henry::HenryRecord,
@@ -1451,7 +1451,7 @@ fn parse_association(
 /// One row's `UMRCPA_*` set, or `None` where the row does not carry one.
 ///
 /// NeqSim's guard is two-part (`Component.java:534`): `UMRCPA_associating` is one **and**
-/// `|UMRCPA_a0| > 1e-20`. Seven of the 349 rows pass it - water, methanol, ethanol and
+/// `|UMRCPA_a0| > 1e-20`. Seven of the 350 rows pass it - water, methanol, ethanol and
 /// the four glycols - and a row that fails it keeps the PR family's fitted values, which
 /// is what `ComponentUMRCPA` reads first for being a `ComponentPR`.
 fn parse_umr_cpa(

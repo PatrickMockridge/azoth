@@ -1201,6 +1201,22 @@ class ArgonSolidPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneOnsetTemperatureResult(_HasWarnings):
+    """Result of ``eos.asphaltene_onset_temperature``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_onset_temperature"
+
+    #: the transition temperature, absent when the range holds no change.
+    onset_temperature: Q | None
+
+    #: whether a transition was found.
+    onset_found: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AsphalteneSolidCalibrationResult(_HasWarnings):
     """Result of ``eos.asphaltene_solid_calibration``."""
 
@@ -2994,6 +3010,56 @@ class FirozabadiRamleyInterfaceTensionResult(_HasWarnings):
 
     #: The interfacial tension.
     sigma: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class FloryHugginsAsphalteneResult(_HasWarnings):
+    """Result of ``eos.flory_huggins_asphaltene``."""
+
+    CALC_ID: ClassVar[str] = "eos.flory_huggins_asphaltene"
+
+    #: the flashed oil phase's density.
+    oil_density: Q
+
+    #: its molar volume.
+    oil_molar_volume: Q
+
+    #: the feed's mass over the oil phase's mass.
+    oil_mass_ratio: float
+
+    #: the liquid solubility parameter, in MPa^0.5.
+    liquid_solubility_parameter: float
+
+    #: the Flory-Huggins interaction parameter.
+    chi: float
+
+    #: the dissolved asphaltene volume fraction at the solubility limit.
+    max_dissolved_volume_fraction: float
+
+    #: the precipitated asphaltene mass fraction of the oil.
+    precipitated_mass_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class FloryHugginsAsphalteneOnsetResult(_HasWarnings):
+    """Result of ``eos.flory_huggins_asphaltene_onset``."""
+
+    CALC_ID: ClassVar[str] = "eos.flory_huggins_asphaltene_onset"
+
+    #: the upper onset, absent when no crossing is found.
+    onset_pressure: Q | None
+
+    #: the lower onset, absent when no crossing is found.
+    lower_onset_pressure: Q | None
+
+    #: whether an upper onset was found.
+    onset_found: bool
 
     #: Caveats.
     warnings: tuple[Warning, ...]

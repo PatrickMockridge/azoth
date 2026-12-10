@@ -1,0 +1,101 @@
+model = "eos.flory_huggins_asphaltene_onset"
+
+# The rows are `validation/neqsim/captures/flory_huggins_probe.tsv`: the default
+# supersaturated fluid whose scan returns its own start, and the model calibrated to an
+# 80 bara onset, whose upper and lower crossings the probe prints.
+
+[[cases]]
+id = "the_calibrated_model_brackets_both_crossings"
+tolerance = 1.0e-09
+source = "The capture's `calibrated.onset[100]` and `.lower_onset[100]`: 97.07470703125 bara and 80.0 bara, with delta_a 19.8044225079925 at 333.15 K."
+[cases.inputs]
+components = ["methane", "n-butane", "nC10"]
+z = [0.30, 0.10, 0.60]
+T = 333.15
+P = 8.5e6
+eos = "srk"
+asphalt_molar_volume = 6.82e-4
+asphaltene_solubility_parameter = 19.8044225079925
+asphaltene_molar_mass = 0.750
+asphaltene_density = 1100.0
+asphaltene_mass_fraction = 0.05
+delta_rho_coefficient_a = 0.017347
+delta_rho_coefficient_b = 2.904
+reference_temperature = 333.15
+temperature_coefficient = 0.0
+solubility_parameter_method = "density_correlation"
+live_oil_basis = true
+number_of_asphaltene_fractions = 1.0
+distribution_shape = 2.5
+start_pressure = 1.0e7
+min_pressure = 1.0e5
+pressure_step = 2.0e5
+onset_detection_threshold = 0.001
+pressure_tolerance = 100.0
+[cases.expected]
+onset_pressure = 9.707470703125e6
+lower_onset_pressure = 8.0e6
+onset_found = true
+
+[[cases]]
+id = "a_supersaturated_start_is_the_onset"
+tolerance = 1.0e-09
+source = "The capture's default-fluid `onset[100]`: the class's `previousWasStable` begins false, so the first unstable state is answered without a bracket, and the answer is the start."
+[cases.inputs]
+components = ["methane", "n-butane", "nC10"]
+z = [0.30, 0.10, 0.60]
+T = 333.15
+P = 1.0e7
+eos = "srk"
+asphalt_molar_volume = 6.82e-4
+asphaltene_solubility_parameter = 21.0
+asphaltene_molar_mass = 0.750
+asphaltene_density = 1100.0
+asphaltene_mass_fraction = 0.05
+delta_rho_coefficient_a = 0.017347
+delta_rho_coefficient_b = 2.904
+reference_temperature = 298.15
+temperature_coefficient = 0.0
+solubility_parameter_method = "density_correlation"
+live_oil_basis = true
+number_of_asphaltene_fractions = 1.0
+distribution_shape = 2.5
+start_pressure = 1.0e7
+min_pressure = 1.0e5
+pressure_step = 2.0e5
+onset_detection_threshold = 0.001
+pressure_tolerance = 100.0
+[cases.expected]
+onset_pressure = 1.0e7
+onset_found = true
+
+[[cases]]
+id = "a_stable_start_walking_down_finds_nothing"
+tolerance = 1.0e-09
+source = "The capture's `calibrated.onset[60]`: the fluid is stable from 60 bara down, so the scan reports no crossing."
+[cases.inputs]
+components = ["methane", "n-butane", "nC10"]
+z = [0.30, 0.10, 0.60]
+T = 333.15
+P = 6.0e6
+eos = "srk"
+asphalt_molar_volume = 6.82e-4
+asphaltene_solubility_parameter = 19.8044225079925
+asphaltene_molar_mass = 0.750
+asphaltene_density = 1100.0
+asphaltene_mass_fraction = 0.05
+delta_rho_coefficient_a = 0.017347
+delta_rho_coefficient_b = 2.904
+reference_temperature = 333.15
+temperature_coefficient = 0.0
+solubility_parameter_method = "density_correlation"
+live_oil_basis = true
+number_of_asphaltene_fractions = 1.0
+distribution_shape = 2.5
+start_pressure = 6.0e6
+min_pressure = 1.0e5
+pressure_step = 2.0e5
+onset_detection_threshold = 0.001
+pressure_tolerance = 100.0
+[cases.expected]
+onset_found = false
