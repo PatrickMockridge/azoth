@@ -68,7 +68,11 @@ pub fn flory_huggins_asphaltene_onset(
         &mut warnings,
     )?;
 
-    if !(start_pressure.value > 0.0) || !(min_pressure.value > 0.0) {
+    if !start_pressure.value.is_finite()
+        || start_pressure.value <= 0.0
+        || !min_pressure.value.is_finite()
+        || min_pressure.value <= 0.0
+    {
         return Err(AzothError::invalid_input(
             "start_pressure",
             "the scan's pressures must be positive".to_owned(),
@@ -80,19 +84,19 @@ pub fn flory_huggins_asphaltene_onset(
             "the start pressure must be at least the minimum".to_owned(),
         ));
     }
-    if !(pressure_step.value > 0.0) || !pressure_step.value.is_finite() {
+    if !pressure_step.value.is_finite() || pressure_step.value <= 0.0 {
         return Err(AzothError::invalid_input(
             "pressure_step",
             "the step must be finite and positive".to_owned(),
         ));
     }
-    if !(pressure_tolerance.value > 0.0) || !pressure_tolerance.value.is_finite() {
+    if !pressure_tolerance.value.is_finite() || pressure_tolerance.value <= 0.0 {
         return Err(AzothError::invalid_input(
             "pressure_tolerance",
             "the tolerance must be finite and positive".to_owned(),
         ));
     }
-    if !(onset_detection_threshold >= 0.0) || !onset_detection_threshold.is_finite() {
+    if !onset_detection_threshold.is_finite() || onset_detection_threshold < 0.0 {
         return Err(AzothError::invalid_input(
             "onset_detection_threshold",
             "the threshold must be finite and non-negative".to_owned(),

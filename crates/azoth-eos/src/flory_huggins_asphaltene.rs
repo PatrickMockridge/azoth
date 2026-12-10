@@ -39,28 +39,28 @@ pub(crate) fn config(
             format!("{asphaltene_mass_fraction} is not a mass fraction between zero and one"),
         ));
     }
-    if !(asphaltene_molar_mass.value > 0.0) {
+    if !asphaltene_molar_mass.value.is_finite() || asphaltene_molar_mass.value <= 0.0 {
         return Err(AzothError::out_of_range(
             "asphaltene_molar_mass",
             asphaltene_molar_mass.value,
             "a molar mass is positive",
         ));
     }
-    if !(asphaltene_density.value > 0.0) {
+    if !asphaltene_density.value.is_finite() || asphaltene_density.value <= 0.0 {
         return Err(AzothError::out_of_range(
             "asphaltene_density",
             asphaltene_density.value,
             "a density is positive",
         ));
     }
-    if !(asphalt_molar_volume.value > 0.0) {
+    if !asphalt_molar_volume.value.is_finite() || asphalt_molar_volume.value <= 0.0 {
         return Err(AzothError::out_of_range(
             "asphalt_molar_volume",
             asphalt_molar_volume.value,
             "a molar volume is positive",
         ));
     }
-    if !(distribution_shape > 0.0) {
+    if !distribution_shape.is_finite() || distribution_shape <= 0.0 {
         return Err(AzothError::invalid_input(
             "distribution_shape",
             "the gamma split's shape is positive".to_owned(),

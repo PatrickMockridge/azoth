@@ -172,19 +172,19 @@ pub fn asphaltene_onset_temperature(
     let tolerance = temperature_tolerance.map_or(DEFAULT_TOLERANCE, |value| value.value);
     let decreasing = search_decreasing.unwrap_or(true);
 
-    if !(minimum > 0.0) || !(maximum > minimum) {
+    if !minimum.is_finite() || minimum <= 0.0 || !maximum.is_finite() || maximum <= minimum {
         return Err(AzothError::invalid_input(
             "min_temperature",
             format!("the range [{minimum}, {maximum}] K is not a positive interval"),
         ));
     }
-    if !(step > 0.0) || !step.is_finite() {
+    if !step.is_finite() || step <= 0.0 {
         return Err(AzothError::invalid_input(
             "temperature_step",
             "the step must be finite and positive".to_owned(),
         ));
     }
-    if !(tolerance > 0.0) || !tolerance.is_finite() {
+    if !tolerance.is_finite() || tolerance <= 0.0 {
         return Err(AzothError::invalid_input(
             "temperature_tolerance",
             "the tolerance must be finite and positive".to_owned(),

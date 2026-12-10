@@ -116,7 +116,7 @@ pub(crate) fn oil_state(
         .zip(&x)
         .map(|(component, fraction)| fraction * component.molar_mass.unwrap_or(0.0))
         .sum();
-    if !(molar_mass > 0.0) || !molar_mass.is_finite() {
+    if !molar_mass.is_finite() || molar_mass <= 0.0 {
         return Err(AzothError::property_unavailable(
             "mixture".to_owned(),
             "molar mass".to_owned(),
@@ -124,7 +124,7 @@ pub(crate) fn oil_state(
         ));
     }
     let volume_eos = state.z * R_THERMO * temperature / pressure;
-    if !(volume_eos > 0.0) || !volume_eos.is_finite() {
+    if !volume_eos.is_finite() || volume_eos <= 0.0 {
         return Err(AzothError::property_unavailable(
             "oil".to_owned(),
             "molar volume".to_owned(),
@@ -156,7 +156,7 @@ pub(crate) fn oil_state(
             }
         };
     let molar_volume_m3 = volume_eos - shift;
-    if !(molar_volume_m3 > 0.0) || !molar_volume_m3.is_finite() {
+    if !molar_volume_m3.is_finite() || molar_volume_m3 <= 0.0 {
         return Err(AzothError::property_unavailable(
             "oil".to_owned(),
             "molar volume".to_owned(),
@@ -230,13 +230,13 @@ pub(crate) fn chi(
 /// `ln(phi) + (1 - r)(1 - phi) + chi (1 - phi)^2 = 0`, found from the analytic
 /// stationary points of the left side and a bisection in `u = ln(phi)`.
 pub(crate) fn solubility_limit(chi: f64, ratio: f64) -> f64 {
-    if !(chi > 0.0) || !(ratio > 0.0) || chi.is_infinite() || ratio.is_infinite() {
+    if !chi.is_finite() || chi <= 0.0 || !ratio.is_finite() || ratio <= 0.0 {
         return 1.0;
     }
     let a = 2.0 * chi;
     let b = ratio - 1.0 - 2.0 * chi;
     let discriminant = b * b - 4.0 * a;
-    if !(discriminant >= 0.0) {
+    if discriminant.is_nan() || discriminant < 0.0 {
         return 1.0;
     }
     let root = discriminant.sqrt();
@@ -256,7 +256,7 @@ pub(crate) fn solubility_limit(chi: f64, ratio: f64) -> f64 {
             }
         }
     }
-    if !(best_g > 0.0) {
+    if best_g.is_nan() || best_g <= 0.0 {
         return 1.0;
     }
     let mut low = -1.0e3;
@@ -289,7 +289,14 @@ pub(crate) fn gamma_split(
     shape: f64,
     slices: usize,
 ) -> Result<(Vec<f64>, Vec<f64>)> {
-    if !(mean_mw > min_mw) || !(min_mw >= 0.0) || !(shape > 0.0) || slices < 1 {
+    if !mean_mw.is_finite()
+        || !min_mw.is_finite()
+        || !shape.is_finite()
+        || mean_mw <= min_mw
+        || min_mw < 0.0
+        || shape <= 0.0
+        || slices < 1
+    {
         return Err(AzothError::invalid_input(
             "number_of_asphaltene_fractions",
             "the gamma split needs meanMW > minMW >= 0, shape > 0 and at least one slice"
@@ -409,6 +416,7 @@ pub(crate) struct Onsets {
 
 /// The class's pressure scan. A flash the model cannot answer is treated as unstable and
 /// the scan continues, which is what its `NaN` branch does.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn onset_pressures(
     mixture: &Mixture,
     temperature: f64,
