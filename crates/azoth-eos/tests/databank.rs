@@ -1193,7 +1193,7 @@ fn the_saft_vr_mie_columns_are_read_and_zero_means_absent() {
     );
 
     // A substance with no SAFT-VR-Mie set is absent as a zero in all five, which is the
-    // shape a model has to refuse rather than compute with. **Twelve of the table's 349
+    // shape a model has to refuse rather than compute with. **Twelve of the table's 350
     // rows carry one** - the light alkanes, `co2`, nitrogen and water - and the count is
     // asserted rather than left to a sample, so a generator that stopped emitting the
     // columns fails here rather than at a model. Counting it off the CSV with a
