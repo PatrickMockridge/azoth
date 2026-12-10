@@ -568,11 +568,21 @@ The specialist physics.
   `RefractiveIndexAsphalteneScreening` as `eos.refractive_index_from_density`,
   `eos.refractive_index_onset_from_sara` and `eos.refractive_index_stability`. Their report
   methods and the system-backed bubble-point and in-situ-density helpers are the caller's.
-  The remaining eight are chained: `FloryHugginsAsphalteneModel` waits on the flash and the
-  `PedersenAsphalteneCharacterization` gamma split; the two onset flashes wait on a fresh pin
-  probe, because the committed capture pins no onset; and `AsphalteneStabilityAnalyzer`,
-  `AsphalteneOnsetFunction`, `AsphalteneOnsetFitting`, `AsphalteneMethodComparison` and
-  `AsphalteneMultiMethodBenchmark` wait on the flash pair and the LM stack.
+  **The reachable core is ported**: `AsphalteneOnsetTemperatureFlash` as
+  `eos.asphaltene_onset_temperature` - the solid-check scan over `eos.tp_solid_flash`, which
+  pins the dissolution transition at `439.24375` K on the 2 mol% fluid at 60 bara and
+  `320.80625` K on a lean one - and `FloryHugginsAsphalteneModel` as
+  `eos.flory_huggins_asphaltene` (the state at a temperature and pressure, both
+  solubility-parameter routes, the gamma split and the live-oil basis) and
+  `eos.flory_huggins_asphaltene_onset` (the pressure scan; the probe's calibrated fluid
+  brackets `97.07470703125` and `80.0` bara). **The pressure onset is not ported**: the
+  placeholder row has zero density tables, so precipitation rises with pressure and no
+  inventory gives an upper onset to bracket - the class returns its own start or nothing.
+  The 10 bara temperature transition the probe records is `isAsphalteneRich`'s liquid branch,
+  not a solid: a fresh solid-check flash at those states reports two fluid phases.
+  The remaining five are chained on the flash pair and the LM stack:
+  `AsphalteneStabilityAnalyzer`, `AsphalteneOnsetFunction`, `AsphalteneOnsetFitting`,
+  `AsphalteneMethodComparison` and `AsphalteneMultiMethodBenchmark`.
 - **Hydrogen and cryogenic.** Ported, each with the id that carries it:
   `thermo/util/leachman/` as `eos.hydrogen_phase`, the Leachman equation of state for the two
   spin isomers with both the dilute and the dense root selectable;

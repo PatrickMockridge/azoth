@@ -87,10 +87,11 @@ not carry the CO2-cation-Cl zeta rows and the upstream caller supplies them as z
 are `advisory` — their maps are NeqSim's `fluidmechanics/`, which is not a port
 source — and `azoth-olga-multiphase-simulator` is `data-retrieval`, because it
 drives a commercial simulator rather than computing anything.
-**Asphaltene is carried rather than pending**: the reachable pair of onset flashes
-scans over a flash that upstream collapses to the feed, so there is nothing to
-drive, and [`ROADMAP.md`](../../../ROADMAP.md) records the defect and what would
-have to change. No skill is blocked on it.
+**Asphaltene's reachable core is ported**: the temperature onset scans the solid-check
+flash (`eos.asphaltene_onset_temperature`), and Flory-Huggins carries its state and its
+pressure scan. [`ROADMAP.md`](../../../ROADMAP.md) records the placeholder solid whose
+inverted pressure dependence leaves the upper pressure onset without a bracket, and the
+five classes that wait on the flash pair and the LM stack. No skill is blocked on it.
 
 **Petroleum-fraction characterisation** is the fourth block, and it is not a
 tranche's: the `pvt/` pseudocomponent and regression skills wait on Tier 1 of
