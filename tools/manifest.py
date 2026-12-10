@@ -430,8 +430,10 @@ def _body(path: Path) -> io.StringIO:
 #: Which of NeqSim's `COMPTYPE` values the compiled table keeps.
 #:
 #: Read from NeqSim's own `COMPTYPE` column rather than guessed. Of `COMP.csv`'s 389
-#: rows, 62 are `ion`, 19 `GEN`, 18 carry no type, and 4 are `ice`, `salt`, `seawater`
-#: and `asphaltene`; the nine types below are the other 286.
+#: rows, 62 are `ion`, 19 `GEN`, 18 carry no type, and 3 are `ice`, `salt` and
+#: `seawater`; the ten types below are the other 287. `asphaltene` is kept because the
+#: solid-flash route reads its heat of fusion, triple point and density tables, and the
+#: onset scans flash it as a component of the fluid.
 #:
 #: **The ion rows are kept for what an electrolyte model reads, not for their critical
 #: constants.** Those columns are filler: `Pc = 290.89 bar` on 27 of the 62 rows,
@@ -462,6 +464,7 @@ KEEP_TYPES = frozenset(
         "amine",
         "chlorine",
         "water",
+        "asphaltene",
         "ion",
     }
 )

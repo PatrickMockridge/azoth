@@ -14,7 +14,7 @@ upstream_path = "src/main/resources/data/COMP.csv"
 vendored_source = "databank/sources/neqsim/COMP.csv"
 compiled_to = "data/components/components.csv"
 source_rows = 390
-compiled_rows = 349
+compiled_rows = 350
 generated = ["citation"]
 [[upstreams.files.rows]]
 selector = "COMPTYPE == 'ion'"
@@ -74,14 +74,14 @@ reason = """\
 selector = "COMPTYPE == 'asphaltene'"
 count = 1
 reason = """\
-    not-ported: the asphaltene models. **This is the one of the four rows whose model is \
-    reachable**, and it is carried because the route to it is defective upstream - \
-    `setSolidPhaseCheck` turns on the multiphase check as a side effect and the flash then \
-    returns a two-phase fluid as the feed - which `ROADMAP.md` records. The route is \
-    `AsphalteneCharacterization`, whose one `src/main` construction site is \
-    `AsphalteneCharacterization.java:235`. The row is also a placeholder rather than a \
-    characterisation: 750 g/mol with a 50000 J/mol heat of fusion at 573.15 K, which \
-    `AsphalteneCharacterization` overwrites the molar mass of."""
+    used: the asphaltene models. The row is reachable and now carried: `eos.tp_solid_flash` \
+    reads its heat of fusion, triple point and zero density tables for the solid-check \
+    route, and the onset scans flash it as a fluid component. The upstream defect that \
+    carried this row - `setSolidPhaseCheck` turning on the multiphase check while the flash \
+    returned a two-phase fluid as the feed - is closed at the pin, where a plain `TPflash()` \
+    reaches `Flash.solidPhaseFlash()`. The row is a placeholder rather than a \
+    characterisation: 750 g/mol with a 50000 J/mol heat of fusion at 573.15 K, and the `TC` \
+    column's 776.85 is read as Celsius, so the active critical temperature is 1050 K."""
 [[upstreams.files.columns]]
 name = "ID"
 disposition = "dropped"
@@ -250,7 +250,7 @@ reason = """\
 [[upstreams.files.columns]]
 name = "volcorrSRK_T"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "LJDIAMETER"
 disposition = "used"
@@ -522,7 +522,7 @@ reason = "read by `eos.tp_solid_flash`, as the same polynomial. NeqSim reads it 
 [[upstreams.files.columns]]
 name = "SOLIDDENSITYCOEFS5"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "LIQUIDDENSITYCOEFS1"
 disposition = "used"
@@ -550,7 +550,7 @@ reason = "read by `eos.tp_solid_flash`, as the same polynomial. NeqSim reads it 
 [[upstreams.files.columns]]
 name = "LIQUIDDENSITYCOEFS5"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "HEATOFVAPORIZATIONCOEFS1"
 disposition = "vendored"
@@ -586,7 +586,7 @@ reason = """\
 [[upstreams.files.columns]]
 name = "HEATOFVAPORIZATIONCOEFS5"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "STDDENS"
 disposition = "vendored"
@@ -622,15 +622,15 @@ reason = """\
 [[upstreams.files.columns]]
 name = "MC1Solid"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "MC2Solid"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "MC3Solid"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "TwuCoon1"
 disposition = "used"
@@ -1057,7 +1057,7 @@ reason = "read by `eos.tp_solid_flash`, as the same polynomial. NeqSim reads it 
 [[upstreams.files.columns]]
 name = "CPsolid5"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files.columns]]
 name = "CPliquid1"
 disposition = "used"
@@ -1210,7 +1210,7 @@ unit = "dimensionless"
 [[upstreams.files.columns]]
 name = "UMRCPA_volcorr_T"
 disposition = "dropped"
-reason = "empty-upstream: zero over all 348 rows kept"
+reason = "empty-upstream: zero over all 350 rows kept"
 [[upstreams.files]]
 id = "neqsim/INTER.csv"
 upstream_path = "src/main/resources/data/INTER.csv"

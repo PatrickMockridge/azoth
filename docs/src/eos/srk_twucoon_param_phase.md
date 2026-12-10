@@ -42,7 +42,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 - this is NeqSim's `SystemSrkTwuCoonParamEos`: Soave-Redlich-Kwong with the classic `KIJSRK` mixing rule and `attractiveTermNumber = 12`.
 - **every component takes `AttractiveTermTwuCoonParam`**, with its own `COMP.csv` `TwuCoon1..3` as `(a, b, c)`: `alpha = Tr**(c(b-1)) exp(a(1 - Tr**(b*c)))`. Term 12 has no fallback, so a component without the triple is refused rather than given Soave's alpha.
-- **205 of the 349 databank rows carry `0, 0, 0`, and that is `alpha = 1`** - a value rather than an absent set. Methanol, MEG, TEG and the ions take that branch and must not be refused.
+- **206 of the 350 databank rows carry `0, 0, 0`, and that is `alpha = 1`** - a value rather than an absent set. Methanol, MEG, TEG and the ions take that branch and must not be refused.
 - no flash: the root is the caller's `compressed_phase`, chosen by ordering, and `x` is the phase's composition - checked rather than renormalised.
 - no `h_res` or `s_res`: the oracle is NeqSim's `Phase.getFugacityCoefficient` surface, and a departure would be a claim without one.
 

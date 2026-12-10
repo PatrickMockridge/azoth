@@ -61,6 +61,41 @@ fn the_transport_fields_carry_what_neqsim_ships() {
     );
 }
 
+/// NeqSim's `COMP.csv` writes temperatures in Celsius; the asphaltene row's `776.85`
+/// is one, so the row the solid flash reads is at 1050 K. The rest of the row is the
+/// placeholder the onset models are built on, and its zero density tables are what
+/// make the Poynting term vanish.
+#[test]
+fn the_asphaltene_row_is_carried_with_its_solid_data() {
+    let entry = databank::entry("asphaltene", None).expect("asphaltene is in the databank");
+    assert_eq!(entry.class, "asphaltene");
+    assert!((entry.tc - 1050.0).abs() < 1e-9, "Tc: {}", entry.tc);
+    assert!((entry.pc - 8.0e5).abs() < 1e-6, "Pc: {}", entry.pc);
+    assert!((entry.omega - 1.5).abs() < 1e-12, "omega: {}", entry.omega);
+    assert_eq!(entry.molar_mass, Some(0.75));
+    assert!((entry.liquid_density_kg_per_m3 - 1100.0).abs() < 1e-9);
+    assert!(
+        (entry.heat_of_fusion - 50_000.0).abs() < 1e-9,
+        "heat of fusion: {}",
+        entry.heat_of_fusion
+    );
+    assert!((entry.triple_point_temperature - 573.15).abs() < 1e-9);
+    assert!((entry.melting_point_temperature - 573.15).abs() < 1e-9);
+    assert_eq!(entry.cp, Some([500.0, 0.5, 0.0, 0.0, 0.0]));
+    assert_eq!(entry.cp_solid, [0.0; 4]);
+    assert_eq!(entry.cp_liquid, [0.0; 5]);
+    assert_eq!(entry.solid_density_coefs, [0.0; 4]);
+    assert_eq!(entry.liquid_density_coefs, [0.0; 4]);
+
+    // The component the solid flash receives: the fields `component()` wires.
+    let component = entry.component().expect("a cubic component");
+    assert!((component.heat_of_fusion - 50_000.0).abs() < 1e-9);
+    assert!((component.triple_point_temperature - 573.15).abs() < 1e-9);
+    assert_eq!(component.molar_mass, Some(0.75));
+    assert_eq!(component.solid_density_coefs, [0.0; 4]);
+    assert_eq!(component.liquid_density_coefs, [0.0; 4]);
+}
+
 #[test]
 fn a_name_is_matched_without_regard_to_case_or_surrounding_space() {
     let lower = databank::entry("methane", None).expect("methane");
@@ -1121,7 +1156,7 @@ fn the_cubic_ln_phi_is_the_derivative_at_the_association_shifted_root() {
 
 /// The PC-SAFT columns are read, and zero is how the table spells absence.
 ///
-/// The three are vendored and unparsed until a model reads them, and 107 of the 349 rows
+/// The three are vendored and unparsed until a model reads them, and 107 of the 350 rows
 /// carry `0` in all three rather than a blank - so "the table has no PC-SAFT set for this
 /// substance" is a *value*, and a model that computed with `m = 0` would be solving for a
 /// fluid with no segments rather than refusing one it has no parameters for.

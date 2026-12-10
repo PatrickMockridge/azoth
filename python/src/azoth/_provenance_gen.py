@@ -2945,7 +2945,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.saft_vr_mie_phase',
         "name": 'SAFT-VR-Mie phase state',
         "spec": {'path': 'specs/models/eos/saft_vr_mie_phase.toml', 'sha256': '43337397a78eee68dbf68189fc3278418b6a2ed2e2dc6b79ed3ab7cac95f722a'},
-        "code": [{'path': 'python/src/azoth/eos/reference/saft_vr_mie_phase.py', 'sha256': '08e82651d7746cde71bcfbdd510d6a386bf0939645e961d406dece64af167bdd'}, {'path': 'crates/azoth-eos/src/saft_vr_mie_phase.rs', 'sha256': 'ebd184d06abd0a361076d5757682c6fc28b476e66cb3ffdf8bd56dc2a4612de9'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/saft_vr_mie_phase.py', 'sha256': '08e82651d7746cde71bcfbdd510d6a386bf0939645e961d406dece64af167bdd'}, {'path': 'crates/azoth-eos/src/saft_vr_mie_phase.rs', 'sha256': '9df92144d5595dfd6ca7f9685623f52c2a4be70e65271055929a48c8e75899fd'}],
         "source": 'Lafitte, T. et al. (2013)',
         "verification": 'verified',
         "validation_cases": 1,
@@ -3329,7 +3329,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_twucoon_param_phase': {
         "calc_id": 'eos.srk_twucoon_param_phase',
         "name": 'Phase state of an SRK Twu-Coon parameter fluid',
-        "spec": {'path': 'specs/models/eos/srk_twucoon_param_phase.toml', 'sha256': 'f21059dca739e675920e93c971847b478b2b1fad83cf54315b6d0cf0e53682c7'},
+        "spec": {'path': 'specs/models/eos/srk_twucoon_param_phase.toml', 'sha256': '1032c1feab360d3d6c9cd77b7b5dc0fa0e2a833d78d8171d7a04751426524885'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_twucoon_param_phase.py', 'sha256': 'd43b96dde3cacee63124d06eaa537c6f4ff0cd8ddc245c3bbaddb1a9be0cdd05'}, {'path': 'crates/azoth-eos/src/srk_twucoon_param_phase.rs', 'sha256': '9dcb55ba718eb4296c3c681252c198d30709ede9fe17912a7f73508dff936d91'}],
         "source": 'NeqSim master `SystemSrkTwuCoonParamEos`',
         "verification": 'partially_verified',
