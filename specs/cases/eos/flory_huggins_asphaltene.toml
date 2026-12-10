@@ -1,0 +1,92 @@
+model = "eos.flory_huggins_asphaltene"
+
+# The rows are `validation/neqsim/captures/flory_huggins_probe.tsv`: the default
+# configuration at 100 bara, the EOS solubility parameter at 60, and the model
+# calibrated to an 80 bara onset, whose asphaltene solubility parameter the probe
+# prints.
+
+[[cases]]
+id = "the_default_state_at_100_bara"
+tolerance = 1.0e-09
+source = "The capture's `state[100]` with the density correlation: density 656.630244307003 kg/m3, molar volume 146.195215392969 cm3/mol, delta_L 14.2945648479936, chi 11.0710412909087, limit 0.000614503528941184, precipitated 0.0489709984669757."
+[cases.inputs]
+components = ["methane", "n-butane", "nC10"]
+z = [0.30, 0.10, 0.60]
+T = 333.15
+P = 1.0e7
+eos = "srk"
+asphalt_molar_volume = 6.82e-4
+asphaltene_solubility_parameter = 21.0
+asphaltene_molar_mass = 0.750
+asphaltene_density = 1100.0
+asphaltene_mass_fraction = 0.05
+delta_rho_coefficient_a = 0.017347
+delta_rho_coefficient_b = 2.904
+reference_temperature = 298.15
+temperature_coefficient = 0.0
+solubility_parameter_method = "density_correlation"
+live_oil_basis = true
+number_of_asphaltene_fractions = 1.0
+distribution_shape = 2.5
+[cases.expected]
+oil_density = 656.630244307003
+oil_molar_volume = 1.46195215392969e-4
+liquid_solubility_parameter = 14.2945648479936
+chi = 11.0710412909087
+max_dissolved_volume_fraction = 0.000614503528941184
+precipitated_mass_fraction = 0.0489709984669757
+
+[[cases]]
+id = "the_eos_solubility_parameter_at_60_bara"
+tolerance = 1.0e-05
+source = "The capture's `state[60].method = EOS`: delta_L 13.2870738942630 and precipitated 0.0509551749544629. The tolerance is 1e-5 because the EOS `delta_L` is derived from the phase's departure enthalpy, and the port's cubic caloric formula differs from NeqSim's `getHresTP` at 1.4e-6 relative - the density-correlation case is held to 1e-9."
+[cases.inputs]
+components = ["methane", "n-butane", "nC10"]
+z = [0.30, 0.10, 0.60]
+T = 333.15
+P = 6.0e6
+eos = "srk"
+asphalt_molar_volume = 6.82e-4
+asphaltene_solubility_parameter = 21.0
+asphaltene_molar_mass = 0.750
+asphaltene_density = 1100.0
+asphaltene_mass_fraction = 0.05
+delta_rho_coefficient_a = 0.017347
+delta_rho_coefficient_b = 2.904
+reference_temperature = 298.15
+temperature_coefficient = 0.0
+solubility_parameter_method = "eos"
+live_oil_basis = true
+number_of_asphaltene_fractions = 1.0
+distribution_shape = 2.5
+[cases.expected]
+oil_density = 671.025439257857
+oil_molar_volume = 1.57209326604692e-4
+liquid_solubility_parameter = 13.2870738942630
+precipitated_mass_fraction = 0.0509551749544629
+
+[[cases]]
+id = "the_calibrated_model_at_85_bara"
+tolerance = 1.0e-09
+source = "The capture's `calibrated.precipitated[85]` with delta_a 19.8044225079925 at 333.15 K: 0.00635821111818209."
+[cases.inputs]
+components = ["methane", "n-butane", "nC10"]
+z = [0.30, 0.10, 0.60]
+T = 333.15
+P = 8.5e6
+eos = "srk"
+asphalt_molar_volume = 6.82e-4
+asphaltene_solubility_parameter = 19.8044225079925
+asphaltene_molar_mass = 0.750
+asphaltene_density = 1100.0
+asphaltene_mass_fraction = 0.05
+delta_rho_coefficient_a = 0.017347
+delta_rho_coefficient_b = 2.904
+reference_temperature = 333.15
+temperature_coefficient = 0.0
+solubility_parameter_method = "density_correlation"
+live_oil_basis = true
+number_of_asphaltene_fractions = 1.0
+distribution_shape = 2.5
+[cases.expected]
+precipitated_mass_fraction = 0.00635821111818209

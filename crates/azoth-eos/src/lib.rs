@@ -62,6 +62,7 @@ pub mod antoine_vapor_pressure;
 pub mod aqueous_viscosity;
 pub mod argon_solid;
 pub mod argon_solid_phase;
+pub mod asphaltene_onset_temperature;
 pub mod asphaltene_solid;
 pub mod asphaltene_solid_calibration;
 pub mod asphaltene_solid_model;
@@ -139,6 +140,9 @@ pub mod firozabadi_ramley_interface_tension;
 pub mod flash_iteration;
 pub mod flash_newton;
 pub mod flash_property;
+pub(crate) mod flory_huggins;
+pub mod flory_huggins_asphaltene;
+pub mod flory_huggins_asphaltene_onset;
 pub mod flowline_scale_profile;
 pub mod freezing_point;
 pub mod freundlich_adsorption;
@@ -473,6 +477,7 @@ pub use ammonia_phase::ammonia_phase;
 pub use antoine_vapor_pressure::{AntoineForm, antoine_vapor_pressure, form_from_type};
 pub use aqueous_viscosity::aqueous_viscosity;
 pub use argon_solid_phase::argon_solid_phase;
+pub use asphaltene_onset_temperature::asphaltene_onset_temperature;
 pub use asphaltene_solid_calibration::asphaltene_solid_calibration;
 pub use asphaltene_solid_model::asphaltene_solid_model;
 pub use asphaltene_solid_onset::asphaltene_solid_onset;
@@ -538,6 +543,8 @@ pub use eos_cg_properties::eos_cg_properties;
 pub use erosion_prediction::erosion_prediction;
 pub use filippov_conductivity::filippov_conductivity;
 pub use firozabadi_ramley_interface_tension::firozabadi_ramley_interface_tension;
+pub use flory_huggins_asphaltene::flory_huggins_asphaltene;
+pub use flory_huggins_asphaltene_onset::flory_huggins_asphaltene_onset;
 pub use freezing_point::freezing_point;
 pub use freundlich_adsorption::freundlich_adsorption;
 pub use friction_theory_conductivity::friction_theory_conductivity;
@@ -688,10 +695,10 @@ pub use results::{
     AcidSolubilityInCo2PpmResult, AmineCo2HeatOfAbsorptionResult, AmineCo2PartialPressureResult,
     AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult,
     AmineTotalHeatReleasedResult, AmineViscosityResult, AmmoniaPhaseResult,
-    AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneSolidCalibrationResult,
-    AsphalteneSolidModelResult, AsphalteneSolidOnsetResult, BeggsBrillSegmentResult,
-    BetAdsorptionResult, BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult,
-    BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
+    AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneOnsetTemperatureResult,
+    AsphalteneSolidCalibrationResult, AsphalteneSolidModelResult, AsphalteneSolidOnsetResult,
+    BeggsBrillSegmentResult, BetAdsorptionResult, BnsCharacterizationResult, BnsLbcViscosityResult,
+    BnsPhaseResult, BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
     BrineSalinityCorrectionResult, BubblePressureDerResult, BubblePressureResult,
     BubbleTemperatureNoDerResult, BubbleTemperatureResult, BukacekWaterDewPointResult,
     BukacekWaterInGasResult, BwrsPhaseResult, CalcIonicCompositionResult,
@@ -710,16 +717,17 @@ pub use results::{
     ElectrolyteCpaStatoilPhaseResult, ElectrolytePhaseBoundaryPressureResult,
     ElectrolyteScaleCalculatorResult, EmulsionType, EmulsionViscosityResult, EosCgPhaseResult,
     FeSMorphology, FilippovConductivityResult, FirozabadiRamleyInterfaceTensionResult,
-    FreezingPointResult, FreundlichAdsorptionResult, FrictionTheoryConductivityResult,
-    FrictionTheoryViscosityResult, FullerSchettlerGiddingsDiffusivityResult,
-    FurstElectrolyteMod2004PhaseResult, FurstElectrolytePhaseResult, GeFlashResult,
-    GeNrtlFlashResult, GeNrtlPhaseResult, GeUnifacPhaseResult, GeUnifacPsrkPhaseResult,
-    GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult, GeVanLaarAcidPhaseResult, GeWilsonPhaseResult,
-    GenrtlModifiedActivityCoefficientsResult, GenrtlModifiedPhaseResult, Gerg2008PhFlashResult,
-    Gerg2008PhaseResult, Gerg2008PsFlashResult, GergWaterAlphaResult, GtSurfaceTensionResult,
-    GtSurfaceTensionSimpleResult, HaydukMinhasDiffusivityResult, HeatOfVaporizationResult,
-    HeliumPhaseResult, HenryStatus, HighPressureDiffusivityResult, HumidAirDewPointResult,
-    HumidAirEnthalpyResult, HumidAirHumidityRatioResult, HumidAirRelativeHumidityResult,
+    FloryHugginsAsphalteneOnsetResult, FloryHugginsAsphalteneResult, FreezingPointResult,
+    FreundlichAdsorptionResult, FrictionTheoryConductivityResult, FrictionTheoryViscosityResult,
+    FullerSchettlerGiddingsDiffusivityResult, FurstElectrolyteMod2004PhaseResult,
+    FurstElectrolytePhaseResult, GeFlashResult, GeNrtlFlashResult, GeNrtlPhaseResult,
+    GeUnifacPhaseResult, GeUnifacPsrkPhaseResult, GeUnifacUmrpruPhaseResult, GeUniquacPhaseResult,
+    GeVanLaarAcidPhaseResult, GeWilsonPhaseResult, GenrtlModifiedActivityCoefficientsResult,
+    GenrtlModifiedPhaseResult, Gerg2008PhFlashResult, Gerg2008PhaseResult, Gerg2008PsFlashResult,
+    GergWaterAlphaResult, GtSurfaceTensionResult, GtSurfaceTensionSimpleResult,
+    HaydukMinhasDiffusivityResult, HeatOfVaporizationResult, HeliumPhaseResult, HenryStatus,
+    HighPressureDiffusivityResult, HumidAirDewPointResult, HumidAirEnthalpyResult,
+    HumidAirHumidityRatioResult, HumidAirRelativeHumidityResult,
     HumidAirSaturatedHeatCapacityResult, HumidAirSaturationPressureResult, HybridEosGeFlashResult,
     HydrateFormationTemperatureResult, HydrateFractionResult, HydrateRiskLevel,
     HydrateRiskMapResult, HydrateRiskPoint, HydrateStructure, HydrideDesorptionGibbsEnergyResult,

@@ -84,6 +84,7 @@ from azoth.core.result import (
     AntoineVaporPressureResult,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneOnsetTemperatureResult,
     AsphalteneSolidCalibrationResult,
     AsphalteneSolidModelResult,
     AsphalteneSolidOnsetResult,
@@ -152,6 +153,8 @@ from azoth.core.result import (
     ErosionPredictionResult,
     FilippovConductivityResult,
     FirozabadiRamleyInterfaceTensionResult,
+    FloryHugginsAsphalteneOnsetResult,
+    FloryHugginsAsphalteneResult,
     FlowlineScaleProfileResult,
     FreezingPointResult,
     FreundlichAdsorptionResult,
@@ -449,6 +452,7 @@ __all__ = [
     "ammonia_phase",
     "antoine_vapor_pressure",
     "argon_solid_phase",
+    "asphaltene_onset_temperature",
     "asphaltene_solid_calibration",
     "asphaltene_solid_model",
     "asphaltene_solid_onset",
@@ -507,6 +511,8 @@ __all__ = [
     "eos_cg_phase",
     "eos_cg_properties",
     "equilibrium_sound_speed",
+    "flory_huggins_asphaltene",
+    "flory_huggins_asphaltene_onset",
     "freundlich_adsorption",
     "from_model",
     "from_names",
@@ -973,8 +979,11 @@ _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SILICA_DISSOLUTION_CONSTANT = "eos.silica_dissolution_constant"
 _SILICA_SCALE_SATURATION = "eos.silica_scale_saturation"
 _ASPHALTENE_SOLID_CALIBRATION = "eos.asphaltene_solid_calibration"
+_ASPHALTENE_ONSET_TEMPERATURE = "eos.asphaltene_onset_temperature"
 _ASPHALTENE_SOLID_MODEL = "eos.asphaltene_solid_model"
 _ASPHALTENE_SOLID_ONSET = "eos.asphaltene_solid_onset"
+_FLORY_HUGGINS_ASPHALTENE = "eos.flory_huggins_asphaltene"
+_FLORY_HUGGINS_ASPHALTENE_ONSET = "eos.flory_huggins_asphaltene_onset"
 _NAPHTENATE_MODEL_FITTING = "eos.naphthenate_model_fitting"
 _NAPHTENATE_PRECIPITATION_MODEL = "eos.naphthenate_precipitation_model"
 _SOREIDE_WHITSON_ALPHA = "eos.soreide_whitson_alpha"
@@ -8595,6 +8604,166 @@ def asphaltene_solid_onset(
         asphaltene_component=asphaltene_component,
         kij_exponent=kij_exponent,
         solid_enthalpy=solid_enthalpy,
+    )
+
+
+def asphaltene_onset_temperature(
+    components: Sequence[str],
+    start_temperature: Q,
+    pressure: Q,
+    z: Sequence[float],
+    min_temperature: Q | None = None,
+    max_temperature: Q | None = None,
+    temperature_step: Q | None = None,
+    temperature_tolerance: Q | None = None,
+    search_decreasing: bool | None = None,
+    eos: str = "srk",
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetTemperatureResult:
+    """The temperature at which a solid asphaltene dissolves or appears.
+
+    A walk from ``start_temperature`` in one direction, a solid-check flash at every
+    trial and a bisection on the first change in whether a precipitate is present.
+
+    Raises:
+        InvalidInputError: for a feed without exactly one asphaltene, an asphaltene
+            with no inventory, a non-positive step or range, or a start outside it.
+        SolverNotConvergedError: if the search exhausts its step budget.
+
+    See :func:`azoth.eos.reference.asphaltene_onset_temperature`.
+    """
+    return resolve(_ASPHALTENE_ONSET_TEMPERATURE)(  # type: ignore[no-any-return]
+        components=components,
+        start_temperature=start_temperature,
+        pressure=pressure,
+        z=z,
+        min_temperature=min_temperature,
+        max_temperature=max_temperature,
+        temperature_step=temperature_step,
+        temperature_tolerance=temperature_tolerance,
+        search_decreasing=search_decreasing,
+        eos=eos,
+        asphaltene_component=asphaltene_component,
+    )
+
+
+def flory_huggins_asphaltene(
+    components: Sequence[str],
+    T: Q,
+    P: Q,
+    z: Sequence[float],
+    eos: str,
+    asphalt_molar_volume: Q,
+    asphaltene_solubility_parameter: float,
+    asphaltene_molar_mass: Q,
+    asphaltene_density: Q,
+    asphaltene_mass_fraction: float,
+    delta_rho_coefficient_a: float,
+    delta_rho_coefficient_b: float,
+    reference_temperature: Q,
+    temperature_coefficient: float,
+    solubility_parameter_method: str,
+    live_oil_basis: bool,
+    number_of_asphaltene_fractions: float,
+    distribution_shape: float,
+) -> FloryHugginsAsphalteneResult:
+    """The Flory-Huggins asphaltene state at a temperature and pressure.
+
+    The oil is flashed, its density (or its cohesive energy density) gives a
+    solubility parameter, and the regular solution sets how much asphaltene the oil
+    can hold. The solubility parameters are in NeqSim's MPa^0.5, stated as
+    dimensionless because the vocabulary carries integer dimensions only.
+
+    Raises:
+        InvalidInputError: for a composition of the wrong length or sum, an unknown
+            substance, an unported cubic, or a configuration value outside its domain.
+        OutOfRangeError: for a non-positive temperature or pressure.
+
+    See :func:`azoth.eos.reference.flory_huggins_asphaltene`.
+    """
+    return resolve(_FLORY_HUGGINS_ASPHALTENE)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        z=z,
+        eos=eos,
+        asphalt_molar_volume=asphalt_molar_volume,
+        asphaltene_solubility_parameter=asphaltene_solubility_parameter,
+        asphaltene_molar_mass=asphaltene_molar_mass,
+        asphaltene_density=asphaltene_density,
+        asphaltene_mass_fraction=asphaltene_mass_fraction,
+        delta_rho_coefficient_a=delta_rho_coefficient_a,
+        delta_rho_coefficient_b=delta_rho_coefficient_b,
+        reference_temperature=reference_temperature,
+        temperature_coefficient=temperature_coefficient,
+        solubility_parameter_method=solubility_parameter_method,
+        live_oil_basis=live_oil_basis,
+        number_of_asphaltene_fractions=number_of_asphaltene_fractions,
+        distribution_shape=distribution_shape,
+    )
+
+
+def flory_huggins_asphaltene_onset(
+    components: Sequence[str],
+    T: Q,
+    P: Q,
+    z: Sequence[float],
+    eos: str,
+    asphalt_molar_volume: Q,
+    asphaltene_solubility_parameter: float,
+    asphaltene_molar_mass: Q,
+    asphaltene_density: Q,
+    asphaltene_mass_fraction: float,
+    delta_rho_coefficient_a: float,
+    delta_rho_coefficient_b: float,
+    reference_temperature: Q,
+    temperature_coefficient: float,
+    solubility_parameter_method: str,
+    live_oil_basis: bool,
+    number_of_asphaltene_fractions: float,
+    distribution_shape: float,
+    start_pressure: Q,
+    min_pressure: Q,
+    pressure_step: Q,
+    onset_detection_threshold: float,
+    pressure_tolerance: Q,
+) -> FloryHugginsAsphalteneOnsetResult:
+    """The Flory-Huggins asphaltene onset pressures by a downward scan.
+
+    A start the oil is already precipitated at returns the start, which is the class's
+    `previousWasStable` quirk.
+
+    Raises:
+        InvalidInputError: for a composition of the wrong length or sum, a
+            configuration value outside its domain, or scan bounds or steps that are
+            not positive.
+
+    See :func:`azoth.eos.reference.flory_huggins_asphaltene_onset`.
+    """
+    return resolve(_FLORY_HUGGINS_ASPHALTENE_ONSET)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        z=z,
+        eos=eos,
+        asphalt_molar_volume=asphalt_molar_volume,
+        asphaltene_solubility_parameter=asphaltene_solubility_parameter,
+        asphaltene_molar_mass=asphaltene_molar_mass,
+        asphaltene_density=asphaltene_density,
+        asphaltene_mass_fraction=asphaltene_mass_fraction,
+        delta_rho_coefficient_a=delta_rho_coefficient_a,
+        delta_rho_coefficient_b=delta_rho_coefficient_b,
+        reference_temperature=reference_temperature,
+        temperature_coefficient=temperature_coefficient,
+        solubility_parameter_method=solubility_parameter_method,
+        live_oil_basis=live_oil_basis,
+        number_of_asphaltene_fractions=number_of_asphaltene_fractions,
+        distribution_shape=distribution_shape,
+        start_pressure=start_pressure,
+        min_pressure=min_pressure,
+        pressure_step=pressure_step,
+        onset_detection_threshold=onset_detection_threshold,
+        pressure_tolerance=pressure_tolerance,
     )
 
 

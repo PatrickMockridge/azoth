@@ -56,6 +56,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.antoine_vapor_pressure`](../eos/antoine_vapor_pressure.md) | Saturation pressure of a pure component from an Antoine-type correlation. Use it for boiling, flash and relief screening when a fitted vapour-pressure curve is available. | `verified` | — |
 | [`eos.aqueous_viscosity`](../eos/aqueous_viscosity.md) | Liquid viscosity of an aqueous phase | `partially_verified` | — |
 | [`eos.argon_solid_phase`](../eos/argon_solid_phase.md) | Solid argon reference phase state | `partially_verified` | — |
+| [`eos.asphaltene_onset_temperature`](../eos/asphaltene_onset_temperature.md) | Asphaltene onset temperature | `partially_verified` | — |
 | [`eos.asphaltene_solid_calibration`](../eos/asphaltene_solid_calibration.md) | Calibration of the solid asphaltene model from measured onsets | `partially_verified` | — |
 | [`eos.asphaltene_solid_model`](../eos/asphaltene_solid_model.md) | The calibrated solid asphaltene model at a state | `partially_verified` | — |
 | [`eos.asphaltene_solid_onset`](../eos/asphaltene_solid_onset.md) | Upper and lower asphaltene onset pressures | `partially_verified` | — |
@@ -124,6 +125,8 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.erosion_prediction`](../eos/erosion_prediction.md) | Erosional velocity and sand-erosion rate from API RP 14E and DNV RP O501. Use it to screen a line or fitting for sand and droplet erosion. | `partially_verified` | `azoth-sand-erosion-screening` |
 | [`eos.filippov_conductivity`](../eos/filippov_conductivity.md) | Liquid thermal conductivity from the Filippov mixing rule | `partially_verified` | — |
 | [`eos.firozabadi_ramley_interface_tension`](../eos/firozabadi_ramley_interface_tension.md) | Gas-liquid interface tension from the Firoozabadi-Ramey correlation. Use it for multiphase-flow and separator screening when interfacial tension is not measured. | `partially_verified` | — |
+| [`eos.flory_huggins_asphaltene`](../eos/flory_huggins_asphaltene.md) | Flory-Huggins asphaltene precipitation at a state | `partially_verified` | — |
+| [`eos.flory_huggins_asphaltene_onset`](../eos/flory_huggins_asphaltene_onset.md) | Flory-Huggins asphaltene onset pressures | `partially_verified` | — |
 | [`eos.flowline_scale_profile`](../eos/flowline_scale_profile.md) | Mineral-scale saturation indices along a flowline's temperature and pressure profile | `partially_verified` | — |
 | [`eos.freezing_point`](../eos/freezing_point.md) | Freezing-point temperature | `partially_verified` | — |
 | [`eos.freundlich_adsorption`](../eos/freundlich_adsorption.md) | Surface excess of one gas component on a solid by the Freundlich isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |

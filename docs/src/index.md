@@ -268,6 +268,7 @@ Five sections, and the difference between them is the point:
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
+- [`eos.asphaltene_onset_temperature`](./eos/asphaltene_onset_temperature.md) — Asphaltene onset temperature
 - [`eos.asphaltene_solid_calibration`](./eos/asphaltene_solid_calibration.md) — Calibration of the solid asphaltene model from measured onsets
 - [`eos.asphaltene_solid_model`](./eos/asphaltene_solid_model.md) — The calibrated solid asphaltene model at a state
 - [`eos.asphaltene_solid_onset`](./eos/asphaltene_solid_onset.md) — Upper and lower asphaltene onset pressures
@@ -309,6 +310,8 @@ Five sections, and the difference between them is the point:
 - [`eos.eos_cg_properties`](./eos/eos_cg_properties.md) — EOS-CG property vector at a molar density
 - [`eos.equilibrium_sound_speed`](./eos/equilibrium_sound_speed.md) — Homogeneous-equilibrium speed of sound
 - [`eos.filippov_conductivity`](./eos/filippov_conductivity.md) — Liquid thermal conductivity from the Filippov mixing rule
+- [`eos.flory_huggins_asphaltene`](./eos/flory_huggins_asphaltene.md) — Flory-Huggins asphaltene precipitation at a state
+- [`eos.flory_huggins_asphaltene_onset`](./eos/flory_huggins_asphaltene_onset.md) — Flory-Huggins asphaltene onset pressures
 - [`eos.flowline_scale_profile`](./eos/flowline_scale_profile.md) — Mineral-scale saturation indices along a flowline's temperature and pressure profile
 - [`eos.freezing_point`](./eos/freezing_point.md) — Freezing-point temperature
 - [`eos.friction_theory_conductivity`](./eos/friction_theory_conductivity.md) — Thermal conductivity from the friction-theory residual

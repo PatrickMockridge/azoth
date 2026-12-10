@@ -44,6 +44,15 @@ public final class AsphalteneOnsetPinProbe {
       runFreshScan(z, 333.15, 60.0, 1.0);
       runTemperatureClass(z);
     }
+    // The class's 10 bara transition is not a solid: the oil phase there is more than
+    // half asphaltene by mass, and `hasPrecipitate` counts an asphaltene-rich liquid.
+    // A fresh solid-check flash at those temperatures reports two fluid phases.
+    System.out.printf("%n# fresh solid fractions at 10 bara, rich fluid%n");
+    double[] rich = feed(0.02);
+    for (double temperature = 543.15; temperature >= 493.15; temperature -= 10.0) {
+      System.out.printf("  solid_at_T[%.12g] = %.15g%n", temperature,
+          solidFraction(rich, temperature, 10.0));
+    }
   }
 
   private static void printRowConstants() {

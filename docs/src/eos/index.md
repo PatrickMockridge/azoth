@@ -157,6 +157,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
+| [`eos.asphaltene_onset_temperature`](./asphaltene_onset_temperature.md) | `scan_and_bisection` | NeqSim master `AsphalteneOnsetTemperatureFlash` |
 | [`eos.asphaltene_solid_calibration`](./asphaltene_solid_calibration.md) | `golden_section_onset_fit` | NeqSim master `AsphalteneSolidModel` |
 | [`eos.asphaltene_solid_model`](./asphaltene_solid_model.md) | `flash_and_bisection` | NeqSim master `AsphalteneSolidModel` |
 | [`eos.asphaltene_solid_onset`](./asphaltene_solid_onset.md) | `scan_and_bisection` | NeqSim master `AsphalteneSolidModel` |
@@ -198,6 +199,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.eos_cg_properties`](./eos_cg_properties.md) | `direct composition` | Gernert, J.; Span, R. (2016) |
 | [`eos.equilibrium_sound_speed`](./equilibrium_sound_speed.md) | `fixed_entropy_pressure_stencil` | NeqSim thermo/util/EquilibriumSoundSpeed.java |
 | [`eos.filippov_conductivity`](./filippov_conductivity.md) | `direct composition` | NeqSim master `FilippovConductivityMethod` |
+| [`eos.flory_huggins_asphaltene`](./flory_huggins_asphaltene.md) | `direct composition` | NeqSim master `FloryHugginsAsphalteneModel` |
+| [`eos.flory_huggins_asphaltene_onset`](./flory_huggins_asphaltene_onset.md) | `scan_and_bisection` | NeqSim master `FloryHugginsAsphalteneModel` |
 | [`eos.flowline_scale_profile`](./flowline_scale_profile.md) | `direct composition` | NeqSim master `FlowlineScaleProfile` |
 | [`eos.freezing_point`](./freezing_point.md) | `freezing_point_bracket_bisection` | NeqSim master `FreezingPointTemperatureFlash` |
 | [`eos.friction_theory_conductivity`](./friction_theory_conductivity.md) | `direct composition` | NeqSim master `FrictionTheoryConductivityMethod` |

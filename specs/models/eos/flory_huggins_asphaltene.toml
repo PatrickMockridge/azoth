@@ -1,0 +1,139 @@
+id = "eos.flory_huggins_asphaltene"
+name = "Flory-Huggins asphaltene precipitation at a state"
+kind = "direct"
+assumptions = [
+    "**the oil is `eos.pt_flash`'s**, and the phase is the flashed liquid; a single-phase feed is used whole at the root the flash reported, because the class's `flashOilPhase` takes the `oil` phase when there is one and phase 0 otherwise.",
+    "**the density is the cubic's**, `M / (Z R T / P)` with `R = 8.3144621`; the class's `getDensity(\"kg/m3\")` is the physical-properties density and the probe's `SystemSrkEos` leaves volume correction off.",
+    "**`delta_L` is either `A rho + B`** (the class's default, `A = 17.347e-3` MPa^0.5/(kg/m3), `B = 2.904` MPa^0.5) **or the phase's cohesive energy density**, `sqrt(-U_res / V) / 1e3` with `U_res = H_res - (Z - 1) R T`.",
+    "**the EOS route's departure enthalpy is the port's cubic formula**, which agrees with NeqSim's `getHresTP` to `1.4e-6` relative at the captured state; the case holds `delta_L` to `1e-5` for that reason.",
+    "**the interaction parameter is `V_a (delta_a - delta_L)^2 / (R T)`** with `V_a` in cm3/mol and the deltas converted to Pa^0.5; **the class's gas constant is the literal `8.314`, not the physical `8.3144621`.**",
+    "**the solubility limit is the non-trivial root of `ln(phi) + (1 - r)(1 - phi) + chi (1 - phi)^2 = 0`**, found from the analytic stationary points of the left side and a bisection in `u = ln(phi)`; no root below one means fully miscible.",
+    "**the precipitated fraction is a mass fraction of the oil.** The asphaltene present is the configured mass fraction, scaled by total mass over oil mass under the live-oil basis; each of the `number_of_asphaltene_fractions` gamma slices precipitates what exceeds its own limit.",
+    "**the gamma split is `PedersenAsphalteneCharacterization.gammaSplit`**: equal-mole slices of a 20,000-point midpoint quadrature, its mean molecular weight corrected to the configured mean. It is cited here rather than named as a source class, because only this one static method is borrowed.",
+    "**the solubility parameters are MPa^0.5 and the temperature coefficient MPa^0.5/K.** The vocabulary carries integer dimensions only, so these are dimensionless with the unit named here, the precedent being the USD costs in the shell-and-tube spec.",
+    "**the asphaltene is a model configuration, not a fluid component.** It is not part of the flashed oil unless the caller also adds it to `components`.",
+]
+references = [
+    "Flory, P. J. (1942). \"Thermodynamics of high polymer solutions.\" Journal of Chemical Physics 10(1), 51-61.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `pvtsimulation/flowassurance/FloryHugginsAsphalteneModel.java` and `PedersenAsphalteneCharacterization.gammaSplit` are the port source.",
+    "`validation/neqsim/captures/flory_huggins_probe.tsv` - the defaults, both solubility-parameter methods over a pressure ladder, the three-slice split, and the calibrated state.",
+]
+[source]
+standard = "NeqSim master `FloryHugginsAsphalteneModel`"
+edition = "Its `oilState`, `calculatePrecipitatedFraction`, `calculateLiquidSolubilityParameter`, `calculateEosSolubilityParameter`, `calculateChiParameter`, `calculateMaxDissolvedFraction`, `solubilityLimit` and `chi`."
+
+[source.neqsim]
+class = "FloryHugginsAsphalteneModel"
+members = [
+    "FloryHugginsAsphalteneModel.oilState",
+    "FloryHugginsAsphalteneModel.calculatePrecipitatedFraction",
+    "FloryHugginsAsphalteneModel.calculateLiquidSolubilityParameter",
+    "FloryHugginsAsphalteneModel.calculateEosSolubilityParameter",
+    "FloryHugginsAsphalteneModel.calculateChiParameter",
+    "FloryHugginsAsphalteneModel.calculateMaxDissolvedFraction",
+    "FloryHugginsAsphalteneModel.solubilityLimit",
+    "FloryHugginsAsphalteneModel.chi",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name; the asphaltene is a configuration below, not necessarily one of them."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the oil is flashed under."
+[inputs.asphalt_molar_volume]
+unit = "m**3/mol"
+description = "the asphaltene's molar volume; the class's default is `682e-6` (682 cm3/mol)."
+[inputs.asphaltene_solubility_parameter]
+unit = "dimensionless"
+description = "the asphaltene solubility parameter at the reference temperature, in MPa^0.5; the class's default is `21`."
+[inputs.asphaltene_molar_mass]
+unit = "kg/mol"
+description = "the asphaltene's molar mass; the class's default is `0.750`."
+[inputs.asphaltene_density]
+unit = "kg/m**3"
+description = "the asphaltene's density; the class's default is `1100`."
+[inputs.asphaltene_mass_fraction]
+unit = "dimensionless"
+description = "the asphaltene mass fraction of the oil; the class's default is `0.05`."
+[inputs.delta_rho_coefficient_a]
+unit = "dimensionless"
+description = "`A` of `delta_L = A rho + B`, in MPa^0.5/(kg/m3); the class's default is `17.347e-3`."
+[inputs.delta_rho_coefficient_b]
+unit = "dimensionless"
+description = "`B` of `delta_L = A rho + B`, in MPa^0.5; the class's default is `2.904`."
+[inputs.reference_temperature]
+unit = "K"
+description = "the reference temperature of the asphaltene solubility parameter; the class's default is `298.15` K."
+[inputs.temperature_coefficient]
+unit = "dimensionless"
+description = "the asphaltene solubility parameter's linear temperature coefficient, MPa^0.5/K; the class's default is `0`."
+[inputs.solubility_parameter_method]
+type = "enum"
+values = ["density_correlation", "eos"]
+description = "whether `delta_L` comes from the density correlation or the phase's cohesive energy density."
+[inputs.live_oil_basis]
+type = "boolean"
+description = "whether the asphaltene follows the oil phase's mass below the bubble point."
+[inputs.number_of_asphaltene_fractions]
+unit = "dimensionless"
+description = "the number of gamma-distributed asphaltene slices; `1` is monodisperse."
+[inputs.distribution_shape]
+unit = "dimensionless"
+description = "the gamma distribution's shape; the class's default is `2.5`."
+[outputs]
+[outputs.oil_density]
+unit = "kg/m**3"
+description = "the flashed oil phase's density."
+[outputs.oil_molar_volume]
+unit = "m**3/mol"
+description = "its molar volume."
+[outputs.oil_mass_ratio]
+unit = "dimensionless"
+description = "the feed's mass over the oil phase's mass."
+[outputs.liquid_solubility_parameter]
+unit = "dimensionless"
+description = "the liquid solubility parameter, in MPa^0.5."
+[outputs.chi]
+unit = "dimensionless"
+description = "the Flory-Huggins interaction parameter."
+[outputs.max_dissolved_volume_fraction]
+unit = "dimensionless"
+description = "the dissolved asphaltene volume fraction at the solubility limit."
+[outputs.precipitated_mass_fraction]
+unit = "dimensionless"
+description = "the precipitated asphaltene mass fraction of the oil."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim FloryHugginsAsphalteneModel"
+[implementations]
+python = "azoth.eos.flory_huggins_asphaltene"
+rust = "azoth_eos::flory_huggins_asphaltene"

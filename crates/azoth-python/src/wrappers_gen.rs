@@ -1126,6 +1126,46 @@ pub fn argon_solid_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Asphaltene onset temperature.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, pressure, start_temperature, min_temperature, max_temperature, temperature_step, temperature_tolerance, search_decreasing, eos, asphaltene_component))]
+#[pyo3(
+    text_signature = "(components, z, pressure, start_temperature, min_temperature, max_temperature, temperature_step, temperature_tolerance, search_decreasing, eos, asphaltene_component)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_onset_temperature(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    pressure: f64,
+    start_temperature: f64,
+    min_temperature: Option<f64>,
+    max_temperature: Option<f64>,
+    temperature_step: Option<f64>,
+    temperature_tolerance: Option<f64>,
+    search_decreasing: Option<bool>,
+    eos: &str,
+    asphaltene_component: Option<&str>,
+) -> PyResult<crate::transport_gen::PyAsphalteneOnsetTemperatureResult> {
+    azoth_eos::asphaltene_onset_temperature::asphaltene_onset_temperature(
+        &components,
+        kelvins(start_temperature),
+        pascals(pressure),
+        &z,
+        min_temperature.map(kelvins),
+        max_temperature.map(kelvins),
+        temperature_step.map(kelvin_intervals),
+        temperature_tolerance.map(kelvin_intervals),
+        search_decreasing,
+        eos,
+        asphaltene_component,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneOnsetTemperatureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// The calibrated solid asphaltene model at a state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -3123,6 +3163,126 @@ pub fn firozabadi_ramley_interface_tension(
         kilograms_per_cubic_meter(rho_2),
     )
     .map(|r| crate::transport_gen::PyFirozabadiRamleyInterfaceTensionResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Flory-Huggins asphaltene precipitation at a state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, eos, asphalt_molar_volume, asphaltene_solubility_parameter, asphaltene_molar_mass, asphaltene_density, asphaltene_mass_fraction, delta_rho_coefficient_a, delta_rho_coefficient_b, reference_temperature, temperature_coefficient, solubility_parameter_method, live_oil_basis, number_of_asphaltene_fractions, distribution_shape))]
+#[pyo3(
+    text_signature = "(components, T, P, z, eos, asphalt_molar_volume, asphaltene_solubility_parameter, asphaltene_molar_mass, asphaltene_density, asphaltene_mass_fraction, delta_rho_coefficient_a, delta_rho_coefficient_b, reference_temperature, temperature_coefficient, solubility_parameter_method, live_oil_basis, number_of_asphaltene_fractions, distribution_shape)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn flory_huggins_asphaltene(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    eos: &str,
+    asphalt_molar_volume: f64,
+    asphaltene_solubility_parameter: f64,
+    asphaltene_molar_mass: f64,
+    asphaltene_density: f64,
+    asphaltene_mass_fraction: f64,
+    delta_rho_coefficient_a: f64,
+    delta_rho_coefficient_b: f64,
+    reference_temperature: f64,
+    temperature_coefficient: f64,
+    solubility_parameter_method: &str,
+    live_oil_basis: bool,
+    number_of_asphaltene_fractions: f64,
+    distribution_shape: f64,
+) -> PyResult<crate::transport_gen::PyFloryHugginsAsphalteneResult> {
+    azoth_eos::flory_huggins_asphaltene::flory_huggins_asphaltene(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        eos,
+        cubic_meters_per_mole(asphalt_molar_volume),
+        asphaltene_solubility_parameter,
+        kilograms_per_mole(asphaltene_molar_mass),
+        kilograms_per_cubic_meter(asphaltene_density),
+        asphaltene_mass_fraction,
+        delta_rho_coefficient_a,
+        delta_rho_coefficient_b,
+        kelvins(reference_temperature),
+        temperature_coefficient,
+        solubility_parameter_method,
+        live_oil_basis,
+        number_of_asphaltene_fractions,
+        distribution_shape,
+    )
+    .map(|r| crate::transport_gen::PyFloryHugginsAsphalteneResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Flory-Huggins asphaltene onset pressures.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, eos, asphalt_molar_volume, asphaltene_solubility_parameter, asphaltene_molar_mass, asphaltene_density, asphaltene_mass_fraction, delta_rho_coefficient_a, delta_rho_coefficient_b, reference_temperature, temperature_coefficient, solubility_parameter_method, live_oil_basis, number_of_asphaltene_fractions, distribution_shape, start_pressure, min_pressure, pressure_step, onset_detection_threshold, pressure_tolerance))]
+#[pyo3(
+    text_signature = "(components, T, P, z, eos, asphalt_molar_volume, asphaltene_solubility_parameter, asphaltene_molar_mass, asphaltene_density, asphaltene_mass_fraction, delta_rho_coefficient_a, delta_rho_coefficient_b, reference_temperature, temperature_coefficient, solubility_parameter_method, live_oil_basis, number_of_asphaltene_fractions, distribution_shape, start_pressure, min_pressure, pressure_step, onset_detection_threshold, pressure_tolerance)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn flory_huggins_asphaltene_onset(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    eos: &str,
+    asphalt_molar_volume: f64,
+    asphaltene_solubility_parameter: f64,
+    asphaltene_molar_mass: f64,
+    asphaltene_density: f64,
+    asphaltene_mass_fraction: f64,
+    delta_rho_coefficient_a: f64,
+    delta_rho_coefficient_b: f64,
+    reference_temperature: f64,
+    temperature_coefficient: f64,
+    solubility_parameter_method: &str,
+    live_oil_basis: bool,
+    number_of_asphaltene_fractions: f64,
+    distribution_shape: f64,
+    start_pressure: f64,
+    min_pressure: f64,
+    pressure_step: f64,
+    onset_detection_threshold: f64,
+    pressure_tolerance: f64,
+) -> PyResult<crate::transport_gen::PyFloryHugginsAsphalteneOnsetResult> {
+    azoth_eos::flory_huggins_asphaltene_onset::flory_huggins_asphaltene_onset(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        eos,
+        cubic_meters_per_mole(asphalt_molar_volume),
+        asphaltene_solubility_parameter,
+        kilograms_per_mole(asphaltene_molar_mass),
+        kilograms_per_cubic_meter(asphaltene_density),
+        asphaltene_mass_fraction,
+        delta_rho_coefficient_a,
+        delta_rho_coefficient_b,
+        kelvins(reference_temperature),
+        temperature_coefficient,
+        solubility_parameter_method,
+        live_oil_basis,
+        number_of_asphaltene_fractions,
+        distribution_shape,
+        pascals(start_pressure),
+        pascals(min_pressure),
+        pascals(pressure_step),
+        onset_detection_threshold,
+        pascals(pressure_tolerance),
+    )
+    .map(|r| crate::transport_gen::PyFloryHugginsAsphalteneOnsetResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

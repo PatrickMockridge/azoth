@@ -1,0 +1,125 @@
+id = "eos.asphaltene_onset_temperature"
+name = "Asphaltene onset temperature"
+kind = "procedure"
+assumptions = [
+    "**the scan walks from the start in the requested direction by the step.** A trial is `previous + direction * step`, clamped to the range limit; the class's `for (previousTemp != limitTemp)` stops when the clamp lands on the limit, so a start already at the limit scans nothing.",
+    "**the state is a change in whether the solid-check flash reports a precipitate**, not a change in a computed fraction: `AsphalteneOnsetFlashSupport.hasPrecipitate` counts an asphaltene-bearing solid phase with more than `1e-10` mol on a one-mole feed.",
+    "**the solid is `eos.tp_solid_flash`'s `SolidFlash` route**, the one a `TPflash` takes when `setSolidPhaseCheck` named the component.",
+    "**each transition is bisected to `0.5` K or 60 steps**, the class's `temperatureTolerance` and bisection cap, and the search is capped at 100 steps.",
+    "**the asphaltene is one component.** The name contains `asphalten` or starts `asph_`; a feed naming none or several is refused, and the named one must carry positive inventory.",
+    "**the scan reuses one system upstream and the port does not.** Every trial is a fresh equilibrium at that temperature; the probe records the class's own scan beside a manual fresh-system scan.",
+    "**a flash the scan cannot answer is an error**, as the class's `AsphalteneOnsetFlashSupport.flash` wraps it in an `IllegalStateException`.",
+    "**only the solid route is modelled.** `hasPrecipitate` also counts an asphaltene-rich liquid phase (`isAsphalteneRich`, more than half asphaltene by mass) and the `PhaseType.ASPHALTENE`/`LIQUID_ASPHALTENE` splits; this id does not.",
+    "**the capture's 10 bara transition is that liquid branch**: the oil there is more than half asphaltene by mass, and a fresh solid-check flash at those temperatures reports two fluid phases and no solid.",
+    "**the onset is a numerical scan result, not a phase boundary.** A range with no transition returns no onset rather than an error.",
+    "**the temperatures are SI.** The class's `getOnsetTemperature(String)` unit conversions are the caller's.",
+    "**the asphaltene row is NeqSim's placeholder**: 750 g/mol with a 50000 J/mol heat of fusion at 573.15 K, and its `TC` column read as Celsius, so the active critical temperature is 1050 K. Its zero density tables make the solid's Poynting term vanish.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AsphalteneOnsetTemperatureFlash` and `AsphalteneOnsetFlashSupport` are the port source; the solid is `SolidFlash` over `ComponentSolid`.",
+    "`validation/neqsim/captures/asphaltene_onset_pin_probe.tsv` - the inventory sweep, the temperature transitions in both directions at 60 and 10 bara, and the pressure searches that pin no upper onset.",
+]
+[source]
+standard = "NeqSim master `AsphalteneOnsetTemperatureFlash`"
+edition = "Its `run` and `refineTemperature`, over `AsphalteneOnsetFlashSupport.prepare`, `.flash`, `.hasPrecipitate` and `Flash.solidPhaseFlash`'s `SolidFlash`."
+
+[source.neqsim]
+class = "AsphalteneOnsetTemperatureFlash"
+members = [
+    "AsphalteneOnsetTemperatureFlash.run",
+    "AsphalteneOnsetTemperatureFlash.refineTemperature",
+    "AsphalteneOnsetFlashSupport.prepare",
+    "AsphalteneOnsetFlashSupport.flash",
+    "AsphalteneOnsetFlashSupport.hasPrecipitate",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "scan_and_bisection"
+initialisation = "start_temperature"
+convergence = "absolute"
+tolerance = 0.5
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, one of which is the asphaltene."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.pressure]
+unit = "Pa"
+description = "the fixed pressure the temperature scan runs at."
+[inputs.start_temperature]
+unit = "K"
+description = "where the scan starts; the class takes the system's own temperature."
+[inputs.min_temperature]
+unit = "K"
+optional = true
+description = "the bottom of the range; absent is the class's `273.15` K."
+[inputs.max_temperature]
+unit = "K"
+optional = true
+description = "the top of the range; absent is the class's `473.15` K."
+[inputs.temperature_step]
+unit = "K"
+interval = true
+optional = true
+description = "the scan's step; absent is the class's `10` K."
+[inputs.temperature_tolerance]
+unit = "K"
+interval = true
+optional = true
+description = "the bisection's tolerance; absent is the class's `0.5` K."
+[inputs.search_decreasing]
+type = "boolean"
+optional = true
+description = "the scan direction; absent is the class's `true` (towards lower temperatures)."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under."
+[inputs.asphaltene_component]
+type = "string"
+optional = true
+description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`."
+[outputs]
+[outputs.onset_temperature]
+unit = "K"
+optional = true
+description = "the transition temperature, absent when the range holds no change."
+[outputs.onset_found]
+type = "boolean"
+description = "whether a transition was found."
+[[valid_range]]
+quantity = "pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "start_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneOnsetTemperatureFlash.run"
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneOnsetTemperatureFlash.run"
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneOnsetTemperatureFlash.refineTemperature"
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneOnsetTemperatureFlash.temperatureTolerance"
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneOnsetTemperatureFlash.MAX_ITERATIONS"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AsphalteneOnsetTemperatureFlash"
+[implementations]
+python = "azoth.eos.asphaltene_onset_temperature"
+rust = "azoth_eos::asphaltene_onset_temperature"

@@ -1,0 +1,166 @@
+id = "eos.flory_huggins_asphaltene_onset"
+name = "Flory-Huggins asphaltene onset pressures"
+kind = "procedure"
+assumptions = [
+    "**the scan walks down from the start by the step to the minimum.** The upper onset is the first pressure at which the precipitated mass fraction exceeds the detection threshold, the lower the first later pressure at which it falls back below it.",
+    "**a start that is already precipitated returns the start**, because the class's `previousWasStable` begins false and the first unstable state is answered before any bracket exists. The probe records the quirk beside the calibrated state where the scan has a bracket.",
+    "**each crossing is bisected to `1e-3` bar or 50 steps**, the class's `bisectUpperOnset`/`bisectLowerOnset`.",
+    "**a flash the state model cannot answer is treated as unstable and the scan continues**, which is what `calculateOnsetPressure` does with its `NaN`. The state id itself refuses such a state.",
+    "**the onset detection is a mass fraction of the oil**, the class's `onsetDetectionThreshold`, `0.001` by default.",
+    "**the state is `eos.flory_huggins_asphaltene`'s** at every trial, on the same configuration inputs.",
+    "**the solubility parameters are MPa^0.5.** They are dimensionless with the unit named in the description, as in the state id.",
+    "**the onset is a numerical scan result, not a phase boundary.** A window with no crossing returns no onset rather than an error.",
+]
+references = [
+    "Flory, P. J. (1942). \"Thermodynamics of high polymer solutions.\" Journal of Chemical Physics 10(1), 51-61.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `FloryHugginsAsphalteneModel.calculateOnsetPressure`, `.calculateLowerOnsetPressure`, `.bisectUpperOnset` and `.bisectLowerOnset` are the port source.",
+    "`validation/neqsim/captures/flory_huggins_probe.tsv` - the scans that return their own start on the supersaturated default fluid, and the calibrated model whose upper onset is `97.07470703125` bara and lower `80.0`.",
+]
+[source]
+standard = "NeqSim master `FloryHugginsAsphalteneModel`"
+edition = "Its `calculateOnsetPressure`, `calculateLowerOnsetPressure`, `bisectUpperOnset` and `bisectLowerOnset`."
+
+[source.neqsim]
+class = "FloryHugginsAsphalteneModel"
+members = [
+    "FloryHugginsAsphalteneModel.calculateOnsetPressure",
+    "FloryHugginsAsphalteneModel.calculateLowerOnsetPressure",
+    "FloryHugginsAsphalteneModel.bisectUpperOnset",
+    "FloryHugginsAsphalteneModel.bisectLowerOnset",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "scan_and_bisection"
+initialisation = "start_pressure"
+convergence = "absolute"
+tolerance = 100.0
+max_iterations = 50
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name; the asphaltene is a configuration below, not necessarily one of them."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "the pressure the configuration is stated at; the scan varies it."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the oil is flashed under."
+[inputs.asphalt_molar_volume]
+unit = "m**3/mol"
+description = "the asphaltene's molar volume; the class's default is `682e-6` (682 cm3/mol)."
+[inputs.asphaltene_solubility_parameter]
+unit = "dimensionless"
+description = "the asphaltene solubility parameter at the reference temperature, in MPa^0.5; the class's default is `21`."
+[inputs.asphaltene_molar_mass]
+unit = "kg/mol"
+description = "the asphaltene's molar mass; the class's default is `0.750`."
+[inputs.asphaltene_density]
+unit = "kg/m**3"
+description = "the asphaltene's density; the class's default is `1100`."
+[inputs.asphaltene_mass_fraction]
+unit = "dimensionless"
+description = "the asphaltene mass fraction of the oil; the class's default is `0.05`."
+[inputs.delta_rho_coefficient_a]
+unit = "dimensionless"
+description = "`A` of `delta_L = A rho + B`, in MPa^0.5/(kg/m3); the class's default is `17.347e-3`."
+[inputs.delta_rho_coefficient_b]
+unit = "dimensionless"
+description = "`B` of `delta_L = A rho + B`, in MPa^0.5; the class's default is `2.904`."
+[inputs.reference_temperature]
+unit = "K"
+description = "the reference temperature of the asphaltene solubility parameter; the class's default is `298.15` K."
+[inputs.temperature_coefficient]
+unit = "dimensionless"
+description = "the asphaltene solubility parameter's linear temperature coefficient, MPa^0.5/K; the class's default is `0`."
+[inputs.solubility_parameter_method]
+type = "enum"
+values = ["density_correlation", "eos"]
+description = "whether `delta_L` comes from the density correlation or the phase's cohesive energy density."
+[inputs.live_oil_basis]
+type = "boolean"
+description = "whether the asphaltene follows the oil phase's mass below the bubble point."
+[inputs.number_of_asphaltene_fractions]
+unit = "dimensionless"
+description = "the number of gamma-distributed asphaltene slices; `1` is monodisperse."
+[inputs.distribution_shape]
+unit = "dimensionless"
+description = "the gamma distribution's shape; the class's default is `2.5`."
+[inputs.start_pressure]
+unit = "Pa"
+description = "the top of the scan, where it starts."
+[inputs.min_pressure]
+unit = "Pa"
+description = "the bottom of the scan."
+[inputs.pressure_step]
+unit = "Pa"
+description = "the scan's step; the class's own default is `2` bar."
+[inputs.onset_detection_threshold]
+unit = "dimensionless"
+description = "the precipitated mass fraction that counts as an onset; the class's default is `0.001`."
+[inputs.pressure_tolerance]
+unit = "Pa"
+description = "the bisection's tolerance; the class's own is `1e-3` bar."
+[outputs]
+[outputs.onset_pressure]
+unit = "Pa"
+optional = true
+description = "the upper onset, absent when no crossing is found."
+[outputs.lower_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the lower onset, absent when no crossing is found."
+[outputs.onset_found]
+type = "boolean"
+description = "whether an upper onset was found."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "start_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the scan starts at an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "min_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the scan ends at an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim FloryHugginsAsphalteneModel.calculateOnsetPressure"
+[provenance.algorithm.scheme]
+source = "NeqSim FloryHugginsAsphalteneModel.calculateOnsetPressure"
+[provenance.algorithm.initialisation]
+source = "NeqSim FloryHugginsAsphalteneModel.calculateOnsetPressure"
+[provenance.algorithm.convergence]
+source = "NeqSim FloryHugginsAsphalteneModel.bisectUpperOnset"
+[provenance.algorithm.tolerance]
+source = "NeqSim FloryHugginsAsphalteneModel.bisectUpperOnset"
+[provenance.algorithm.max_iterations]
+source = "NeqSim FloryHugginsAsphalteneModel.bisectUpperOnset"
+[implementations]
+python = "azoth.eos.flory_huggins_asphaltene_onset"
+rust = "azoth_eos::flory_huggins_asphaltene_onset"

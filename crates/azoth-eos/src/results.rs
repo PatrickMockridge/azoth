@@ -9543,6 +9543,92 @@ impl CalcResult for AsphalteneSolidOnsetResult {
     }
 }
 
+/// Result of `eos.asphaltene_onset_temperature`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneOnsetTemperatureResult {
+    /// The onset temperature, K, absent when no transition is found.
+    pub onset_temperature: Option<f64>,
+    /// Whether a transition was found.
+    pub onset_found: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneOnsetTemperatureResult {
+    const CALC_ID: &'static str = "eos.asphaltene_onset_temperature";
+    const FIELDS: &'static [&'static str] = &["onset_temperature", "onset_found", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.flory_huggins_asphaltene`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FloryHugginsAsphalteneResult {
+    /// The flashed oil phase's density.
+    pub oil_density: MassDensity,
+    /// Its molar volume.
+    pub oil_molar_volume: MolarVolume,
+    /// The feed's mass over the oil phase's mass.
+    pub oil_mass_ratio: f64,
+    /// The liquid solubility parameter, in NeqSim's MPa^0.5.
+    pub liquid_solubility_parameter: f64,
+    /// The Flory-Huggins interaction parameter.
+    pub chi: f64,
+    /// The dissolved asphaltene volume fraction at the limit.
+    pub max_dissolved_volume_fraction: f64,
+    /// The precipitated asphaltene mass fraction of the oil.
+    pub precipitated_mass_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for FloryHugginsAsphalteneResult {
+    const CALC_ID: &'static str = "eos.flory_huggins_asphaltene";
+    const FIELDS: &'static [&'static str] = &[
+        "oil_density",
+        "oil_molar_volume",
+        "oil_mass_ratio",
+        "liquid_solubility_parameter",
+        "chi",
+        "max_dissolved_volume_fraction",
+        "precipitated_mass_fraction",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.flory_huggins_asphaltene_onset`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FloryHugginsAsphalteneOnsetResult {
+    /// The upper onset pressure, absent when no crossing is found.
+    pub onset_pressure: Option<Pressure>,
+    /// The lower onset pressure, absent when no crossing is found.
+    pub lower_onset_pressure: Option<Pressure>,
+    /// Whether an upper onset was found.
+    pub onset_found: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for FloryHugginsAsphalteneOnsetResult {
+    const CALC_ID: &'static str = "eos.flory_huggins_asphaltene_onset";
+    const FIELDS: &'static [&'static str] = &[
+        "onset_pressure",
+        "lower_onset_pressure",
+        "onset_found",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// The De Boer plot's risk classification.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DeBoerRisk {

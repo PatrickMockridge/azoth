@@ -3311,6 +3311,12 @@ class ArgonSolidPhaseResult:
     warnings: list[Warning]
 
 @final
+class AsphalteneOnsetTemperatureResult:
+    onset_temperature: Qty | None
+    onset_found: bool
+    warnings: list[Warning]
+
+@final
 class AsphalteneSolidCalibrationResult:
     solid_molar_volume: Qty
     solid_enthalpy: Qty
@@ -3953,6 +3959,24 @@ class FilippovConductivityResult:
 @final
 class FirozabadiRamleyInterfaceTensionResult:
     sigma: Qty
+    warnings: list[Warning]
+
+@final
+class FloryHugginsAsphalteneResult:
+    oil_density: Qty
+    oil_molar_volume: Qty
+    oil_mass_ratio: float
+    liquid_solubility_parameter: float
+    chi: float
+    max_dissolved_volume_fraction: float
+    precipitated_mass_fraction: float
+    warnings: list[Warning]
+
+@final
+class FloryHugginsAsphalteneOnsetResult:
+    onset_pressure: Qty | None
+    lower_onset_pressure: Qty | None
+    onset_found: bool
     warnings: list[Warning]
 
 @final
@@ -9397,6 +9421,19 @@ def aqueous_viscosity(
     alpha_params: list[list[float]] | None = None,
 ) -> AqueousViscosityResult: ...
 def argon_solid_phase(T: float, P: float) -> ArgonSolidPhaseResult: ...
+def asphaltene_onset_temperature(
+    components: list[str],
+    z: list[float],
+    pressure: float,
+    start_temperature: float,
+    eos: str,
+    min_temperature: float | None = None,
+    max_temperature: float | None = None,
+    temperature_step: float | None = None,
+    temperature_tolerance: float | None = None,
+    search_decreasing: bool | None = None,
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetTemperatureResult: ...
 def asphaltene_solid_calibration(
     components: list[AsphalteneComponent],
     eos: str,
@@ -9969,6 +10006,51 @@ def firozabadi_ramley_interface_tension(
     rho_1: float,
     rho_2: float,
 ) -> FirozabadiRamleyInterfaceTensionResult: ...
+def flory_huggins_asphaltene(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    eos: str,
+    asphalt_molar_volume: float,
+    asphaltene_solubility_parameter: float,
+    asphaltene_molar_mass: float,
+    asphaltene_density: float,
+    asphaltene_mass_fraction: float,
+    delta_rho_coefficient_a: float,
+    delta_rho_coefficient_b: float,
+    reference_temperature: float,
+    temperature_coefficient: float,
+    solubility_parameter_method: str,
+    live_oil_basis: bool,
+    number_of_asphaltene_fractions: float,
+    distribution_shape: float,
+) -> FloryHugginsAsphalteneResult: ...
+def flory_huggins_asphaltene_onset(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    eos: str,
+    asphalt_molar_volume: float,
+    asphaltene_solubility_parameter: float,
+    asphaltene_molar_mass: float,
+    asphaltene_density: float,
+    asphaltene_mass_fraction: float,
+    delta_rho_coefficient_a: float,
+    delta_rho_coefficient_b: float,
+    reference_temperature: float,
+    temperature_coefficient: float,
+    solubility_parameter_method: str,
+    live_oil_basis: bool,
+    number_of_asphaltene_fractions: float,
+    distribution_shape: float,
+    start_pressure: float,
+    min_pressure: float,
+    pressure_step: float,
+    onset_detection_threshold: float,
+    pressure_tolerance: float,
+) -> FloryHugginsAsphalteneOnsetResult: ...
 def flowline_scale_profile(
     calcium: float,
     barium: float,

@@ -60,6 +60,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyAntoineVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAqueousViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyArgonSolidPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneOnsetTemperatureResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneSolidCalibrationResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneSolidModelResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneSolidOnsetResult>()?;
@@ -128,6 +129,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyErosionPredictionResult>()?;
     m.add_class::<crate::transport_gen::PyFilippovConductivityResult>()?;
     m.add_class::<crate::transport_gen::PyFirozabadiRamleyInterfaceTensionResult>()?;
+    m.add_class::<crate::transport_gen::PyFloryHugginsAsphalteneResult>()?;
+    m.add_class::<crate::transport_gen::PyFloryHugginsAsphalteneOnsetResult>()?;
     m.add_class::<crate::transport_gen::PyFlowlineScaleProfileResult>()?;
     m.add_class::<crate::transport_gen::PyFreezingPointResult>()?;
     m.add_class::<crate::transport_gen::PyFreundlichAdsorptionResult>()?;
@@ -833,6 +836,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::eos::aqueous_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::argon_solid_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_onset_temperature,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::eos::asphaltene_solid_calibration,
         m
     )?)?;
@@ -1045,6 +1052,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::firozabadi_ramley_interface_tension,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::flory_huggins_asphaltene,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::flory_huggins_asphaltene_onset,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

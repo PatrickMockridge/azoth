@@ -209,8 +209,11 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "contributing",
         # The asphaltene solid model's two flags. `python/tests/models/test_model_cases.py`
         # compares every expected key of a case, boolean or not, with the model's answer.
+        # The onset scans' `onset_found` is the same kind of flag: the "no transition"
+        # cases state only it, so it has to be carried.
         "asphaltene_liquid_split",
         "unstable_at_maximum_pressure",
+        "onset_found",
         # The optimizer's flags, asserted by its own test and by the case ids.
         "unique_optimum",
         "is_minimum_api_binding",

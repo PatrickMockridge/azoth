@@ -40,6 +40,7 @@ from azoth.core.result import (
     AppliedStandardRow,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneOnsetTemperatureResult,
     AsphalteneSolidCalibrationResult,
     AsphalteneSolidModelResult,
     AsphalteneSolidOnsetResult,
@@ -206,6 +207,8 @@ from azoth.core.result import (
     FittedParameterRow,
     FivLikelihood,
     FlareResult,
+    FloryHugginsAsphalteneOnsetResult,
+    FloryHugginsAsphalteneResult,
     FlowInducedPulsationResult,
     FlowlineScaleProfileResult,
     FlowlineScaleSegment,
@@ -788,6 +791,7 @@ __all__ = [
     "api537_flare_flame_model",
     "aqueous_viscosity",
     "argon_solid_phase",
+    "asphaltene_onset_temperature",
     "asphaltene_solid_calibration",
     "asphaltene_solid_model",
     "asphaltene_solid_onset",
@@ -913,6 +917,8 @@ __all__ = [
     "fire_water_demand",
     "firozabadi_ramley_interface_tension",
     "flare",
+    "flory_huggins_asphaltene",
+    "flory_huggins_asphaltene_onset",
     "flow_induced_pulsation_screening",
     "flowline_scale_profile",
     "fmea_worksheet",
@@ -2128,6 +2134,29 @@ def argon_solid_phase(T: Q, P: Q) -> ArgonSolidPhaseResult:
         cv=from_si(result.cv.magnitude_si, result.cv.unit),
         cp=from_si(result.cp.magnitude_si, result.cp.unit),
         g=from_si(result.g.magnitude_si, result.g.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_onset_temperature(components: Sequence[str], start_temperature: Q, pressure: Q, z: Sequence[float], min_temperature: Q | None=None, max_temperature: Q | None=None, temperature_step: Q | None=None, temperature_tolerance: Q | None=None, search_decreasing: bool | None=None, eos: str='srk', asphaltene_component: str | None=None) -> AsphalteneOnsetTemperatureResult:
+    """``eos.asphaltene_onset_temperature``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_onset_temperature")
+    result = _core.asphaltene_onset_temperature(
+        list(components),
+        list(z),
+        input_to_si(spec, "pressure", pressure),
+        input_to_si(spec, "start_temperature", start_temperature),
+        None if min_temperature is None else input_to_si(spec, "min_temperature", min_temperature),
+        None if max_temperature is None else input_to_si(spec, "max_temperature", max_temperature),
+        None if temperature_step is None else input_to_si(spec, "temperature_step", temperature_step),
+        None if temperature_tolerance is None else input_to_si(spec, "temperature_tolerance", temperature_tolerance),
+        search_decreasing,
+        eos,
+        asphaltene_component,
+    )
+    return AsphalteneOnsetTemperatureResult(
+        onset_temperature=None if result.onset_temperature is None else from_si(result.onset_temperature.magnitude_si, result.onset_temperature.unit),
+        onset_found=result.onset_found,
         warnings=_warnings(result.warnings),
     )
 
@@ -3654,6 +3683,77 @@ def firozabadi_ramley_interface_tension(T: Q, pseudo_critical_temperature: Q, rh
     )
     return FirozabadiRamleyInterfaceTensionResult(
         sigma=from_si(result.sigma.magnitude_si, result.sigma.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def flory_huggins_asphaltene(components: Sequence[str], T: Q, P: Q, z: Sequence[float], eos: str, asphalt_molar_volume: Q, asphaltene_solubility_parameter: float, asphaltene_molar_mass: Q, asphaltene_density: Q, asphaltene_mass_fraction: float, delta_rho_coefficient_a: float, delta_rho_coefficient_b: float, reference_temperature: Q, temperature_coefficient: float, solubility_parameter_method: str, live_oil_basis: bool, number_of_asphaltene_fractions: float, distribution_shape: float) -> FloryHugginsAsphalteneResult:
+    """``eos.flory_huggins_asphaltene``, computed in Rust."""
+    spec = _models_gen.model("eos.flory_huggins_asphaltene")
+    result = _core.flory_huggins_asphaltene(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        eos,
+        input_to_si(spec, "asphalt_molar_volume", asphalt_molar_volume),
+        asphaltene_solubility_parameter,
+        input_to_si(spec, "asphaltene_molar_mass", asphaltene_molar_mass),
+        input_to_si(spec, "asphaltene_density", asphaltene_density),
+        asphaltene_mass_fraction,
+        delta_rho_coefficient_a,
+        delta_rho_coefficient_b,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        temperature_coefficient,
+        solubility_parameter_method,
+        live_oil_basis,
+        number_of_asphaltene_fractions,
+        distribution_shape,
+    )
+    return FloryHugginsAsphalteneResult(
+        oil_density=from_si(result.oil_density.magnitude_si, result.oil_density.unit),
+        oil_molar_volume=from_si(result.oil_molar_volume.magnitude_si, result.oil_molar_volume.unit),
+        oil_mass_ratio=result.oil_mass_ratio,
+        liquid_solubility_parameter=result.liquid_solubility_parameter,
+        chi=result.chi,
+        max_dissolved_volume_fraction=result.max_dissolved_volume_fraction,
+        precipitated_mass_fraction=result.precipitated_mass_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def flory_huggins_asphaltene_onset(components: Sequence[str], T: Q, P: Q, z: Sequence[float], eos: str, asphalt_molar_volume: Q, asphaltene_solubility_parameter: float, asphaltene_molar_mass: Q, asphaltene_density: Q, asphaltene_mass_fraction: float, delta_rho_coefficient_a: float, delta_rho_coefficient_b: float, reference_temperature: Q, temperature_coefficient: float, solubility_parameter_method: str, live_oil_basis: bool, number_of_asphaltene_fractions: float, distribution_shape: float, start_pressure: Q, min_pressure: Q, pressure_step: Q, onset_detection_threshold: float, pressure_tolerance: Q) -> FloryHugginsAsphalteneOnsetResult:
+    """``eos.flory_huggins_asphaltene_onset``, computed in Rust."""
+    spec = _models_gen.model("eos.flory_huggins_asphaltene_onset")
+    result = _core.flory_huggins_asphaltene_onset(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        eos,
+        input_to_si(spec, "asphalt_molar_volume", asphalt_molar_volume),
+        asphaltene_solubility_parameter,
+        input_to_si(spec, "asphaltene_molar_mass", asphaltene_molar_mass),
+        input_to_si(spec, "asphaltene_density", asphaltene_density),
+        asphaltene_mass_fraction,
+        delta_rho_coefficient_a,
+        delta_rho_coefficient_b,
+        input_to_si(spec, "reference_temperature", reference_temperature),
+        temperature_coefficient,
+        solubility_parameter_method,
+        live_oil_basis,
+        number_of_asphaltene_fractions,
+        distribution_shape,
+        input_to_si(spec, "start_pressure", start_pressure),
+        input_to_si(spec, "min_pressure", min_pressure),
+        input_to_si(spec, "pressure_step", pressure_step),
+        onset_detection_threshold,
+        input_to_si(spec, "pressure_tolerance", pressure_tolerance),
+    )
+    return FloryHugginsAsphalteneOnsetResult(
+        onset_pressure=None if result.onset_pressure is None else from_si(result.onset_pressure.magnitude_si, result.onset_pressure.unit),
+        lower_onset_pressure=None if result.lower_onset_pressure is None else from_si(result.lower_onset_pressure.magnitude_si, result.lower_onset_pressure.unit),
+        onset_found=result.onset_found,
         warnings=_warnings(result.warnings),
     )
 

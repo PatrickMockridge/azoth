@@ -2727,6 +2727,52 @@ impl From<&azoth_eos::results::ArgonSolidPhaseResult> for PyArgonSolidPhaseResul
         }
     }
 }
+/// Result of `eos.asphaltene_onset_temperature`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneOnsetTemperatureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneOnsetTemperatureResult {
+    /// the transition temperature, absent when the range holds no change.
+    #[pyo3(get)]
+    pub onset_temperature: Option<PyQty>,
+    /// whether a transition was found.
+    #[pyo3(get)]
+    pub onset_found: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneOnsetTemperatureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneOnsetTemperatureResult(onset_temperature={:?}, onset_found={:?}, {} warning(s))",
+            self.onset_temperature,
+            self.onset_found,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneOnsetTemperatureResult>
+    for PyAsphalteneOnsetTemperatureResult
+{
+    fn from(r: &azoth_eos::results::AsphalteneOnsetTemperatureResult) -> Self {
+        Self {
+            onset_temperature: r.onset_temperature.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "K".to_string(),
+            }),
+            onset_found: r.onset_found,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.asphaltene_solid_calibration`, transported.
 #[pyclass(
     frozen,
@@ -7277,6 +7323,132 @@ impl From<&azoth_eos::results::FirozabadiRamleyInterfaceTensionResult>
                 magnitude_si: r.sigma.value,
                 unit: "N/m".to_string(),
             },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.flory_huggins_asphaltene`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "FloryHugginsAsphalteneResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyFloryHugginsAsphalteneResult {
+    /// the flashed oil phase's density.
+    #[pyo3(get)]
+    pub oil_density: PyQty,
+    /// its molar volume.
+    #[pyo3(get)]
+    pub oil_molar_volume: PyQty,
+    /// the feed's mass over the oil phase's mass.
+    #[pyo3(get)]
+    pub oil_mass_ratio: f64,
+    /// the liquid solubility parameter, in MPa^0.5.
+    #[pyo3(get)]
+    pub liquid_solubility_parameter: f64,
+    /// the Flory-Huggins interaction parameter.
+    #[pyo3(get)]
+    pub chi: f64,
+    /// the dissolved asphaltene volume fraction at the solubility limit.
+    #[pyo3(get)]
+    pub max_dissolved_volume_fraction: f64,
+    /// the precipitated asphaltene mass fraction of the oil.
+    #[pyo3(get)]
+    pub precipitated_mass_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyFloryHugginsAsphalteneResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "FloryHugginsAsphalteneResult(oil_density={:?}, oil_molar_volume={:?}, oil_mass_ratio={:?}, liquid_solubility_parameter={:?}, chi={:?}, max_dissolved_volume_fraction={:?}, precipitated_mass_fraction={:?}, {} warning(s))",
+            self.oil_density,
+            self.oil_molar_volume,
+            self.oil_mass_ratio,
+            self.liquid_solubility_parameter,
+            self.chi,
+            self.max_dissolved_volume_fraction,
+            self.precipitated_mass_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::FloryHugginsAsphalteneResult> for PyFloryHugginsAsphalteneResult {
+    fn from(r: &azoth_eos::results::FloryHugginsAsphalteneResult) -> Self {
+        Self {
+            oil_density: PyQty {
+                magnitude_si: r.oil_density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            oil_molar_volume: PyQty {
+                magnitude_si: r.oil_molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            oil_mass_ratio: r.oil_mass_ratio,
+            liquid_solubility_parameter: r.liquid_solubility_parameter,
+            chi: r.chi,
+            max_dissolved_volume_fraction: r.max_dissolved_volume_fraction,
+            precipitated_mass_fraction: r.precipitated_mass_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.flory_huggins_asphaltene_onset`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "FloryHugginsAsphalteneOnsetResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyFloryHugginsAsphalteneOnsetResult {
+    /// the upper onset, absent when no crossing is found.
+    #[pyo3(get)]
+    pub onset_pressure: Option<PyQty>,
+    /// the lower onset, absent when no crossing is found.
+    #[pyo3(get)]
+    pub lower_onset_pressure: Option<PyQty>,
+    /// whether an upper onset was found.
+    #[pyo3(get)]
+    pub onset_found: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyFloryHugginsAsphalteneOnsetResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "FloryHugginsAsphalteneOnsetResult(onset_pressure={:?}, lower_onset_pressure={:?}, onset_found={:?}, {} warning(s))",
+            self.onset_pressure,
+            self.lower_onset_pressure,
+            self.onset_found,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::FloryHugginsAsphalteneOnsetResult>
+    for PyFloryHugginsAsphalteneOnsetResult
+{
+    fn from(r: &azoth_eos::results::FloryHugginsAsphalteneOnsetResult) -> Self {
+        Self {
+            onset_pressure: r.onset_pressure.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            lower_onset_pressure: r.lower_onset_pressure.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            onset_found: r.onset_found,
             warnings: transport(&r.warnings),
         }
     }
