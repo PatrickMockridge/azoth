@@ -1130,9 +1130,9 @@ pub fn argon_solid_phase(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, z, pressure, start_temperature, min_temperature, max_temperature, temperature_step, temperature_tolerance, search_decreasing, eos, asphaltene_component))]
+#[pyo3(signature = (components, z, pressure, start_temperature, eos, min_temperature, max_temperature, temperature_step, temperature_tolerance, search_decreasing, asphaltene_component))]
 #[pyo3(
-    text_signature = "(components, z, pressure, start_temperature, min_temperature, max_temperature, temperature_step, temperature_tolerance, search_decreasing, eos, asphaltene_component)"
+    text_signature = "(components, z, pressure, start_temperature, eos, min_temperature, max_temperature, temperature_step, temperature_tolerance, search_decreasing, asphaltene_component)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn asphaltene_onset_temperature(
@@ -1141,25 +1141,25 @@ pub fn asphaltene_onset_temperature(
     z: Vec<f64>,
     pressure: f64,
     start_temperature: f64,
+    eos: &str,
     min_temperature: Option<f64>,
     max_temperature: Option<f64>,
     temperature_step: Option<f64>,
     temperature_tolerance: Option<f64>,
     search_decreasing: Option<bool>,
-    eos: &str,
     asphaltene_component: Option<&str>,
 ) -> PyResult<crate::transport_gen::PyAsphalteneOnsetTemperatureResult> {
     azoth_eos::asphaltene_onset_temperature::asphaltene_onset_temperature(
         &components,
-        kelvins(start_temperature),
-        pascals(pressure),
         &z,
+        pascals(pressure),
+        kelvins(start_temperature),
+        eos,
         min_temperature.map(kelvins),
         max_temperature.map(kelvins),
         temperature_step.map(kelvin_intervals),
         temperature_tolerance.map(kelvin_intervals),
         search_decreasing,
-        eos,
         asphaltene_component,
     )
     .map(|r| crate::transport_gen::PyAsphalteneOnsetTemperatureResult::from(&r))

@@ -469,8 +469,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_onset_temperature': {
         "calc_id": 'eos.asphaltene_onset_temperature',
         "name": 'Asphaltene onset temperature',
-        "spec": {'path': 'specs/models/eos/asphaltene_onset_temperature.toml', 'sha256': 'cc945fca7afb778b042c02a7375b769600f065ebbbd6c69073bfd3bd41d88612'},
-        "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_onset_temperature.py', 'sha256': '70c6b6d80e414f949e735dd3ffe961d6ced0adca7c1cad5395a7e67d7f20a48d'}, {'path': 'crates/azoth-eos/src/asphaltene_onset_temperature.rs', 'sha256': '10240a10dda569c3beb1d1fcaea41c39a6ed7fa591f6e9c2ac22b24b22154bb3'}],
+        "spec": {'path': 'specs/models/eos/asphaltene_onset_temperature.toml', 'sha256': '0134217b3470b1d7ca7e1c7f453eb51dc29fd956f4e9c1b441f50b3c61e3abb0'},
+        "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_onset_temperature.py', 'sha256': '70c6b6d80e414f949e735dd3ffe961d6ced0adca7c1cad5395a7e67d7f20a48d'}, {'path': 'crates/azoth-eos/src/asphaltene_onset_temperature.rs', 'sha256': '1c1c2f354515944c2cc2362011edc8d1b1096d45aa39118f5ead8a987453c402'}],
         "source": 'NeqSim master `AsphalteneOnsetTemperatureFlash`',
         "verification": 'partially_verified',
         "validation_cases": 0,

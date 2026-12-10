@@ -27,9 +27,6 @@ pub(crate) const R_GAS: f64 = 8.314;
 /// The gas constant NeqSim's `Phase.getMolarVolume()` uses (`ThermodynamicConstantsInterface.R`).
 pub(crate) const R_THERMO: f64 = 8.314_462_1;
 
-/// The class's bisection tolerance on the onset, in bar.
-pub(crate) const ONSET_TOLERANCE_BAR: f64 = 1.0e-3;
-
 /// The class's bisection cap.
 pub(crate) const ONSET_BISECTIONS: u32 = 50;
 

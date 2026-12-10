@@ -32,12 +32,12 @@ not an equation, and both implementations read it from here.
 | `z` | dimensionless | the feed's mole fractions, checked rather than renormalised. |
 | `pressure` | Pa | the fixed pressure the temperature scan runs at. |
 | `start_temperature` | K | where the scan starts; the class takes the system's own temperature. |
+| `eos` | pr / srk | the cubic the fluid is flashed under. |
 | `min_temperature` | K | *Optional.* the bottom of the range; absent is the class's `273.15` K. |
 | `max_temperature` | K | *Optional.* the top of the range; absent is the class's `473.15` K. |
 | `temperature_step` | K (interval) | *Optional.* the scan's step; absent is the class's `10` K. |
 | `temperature_tolerance` | K (interval) | *Optional.* the bisection's tolerance; absent is the class's `0.5` K. |
 | `search_decreasing` | - | *Optional.* the scan direction; absent is the class's `true` (towards lower temperatures). |
-| `eos` | pr / srk | the cubic the fluid is flashed under. |
 | `asphaltene_component` | - | *Optional.* the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`. |
 
 

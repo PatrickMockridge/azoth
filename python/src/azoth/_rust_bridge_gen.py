@@ -2146,12 +2146,12 @@ def asphaltene_onset_temperature(components: Sequence[str], start_temperature: Q
         list(z),
         input_to_si(spec, "pressure", pressure),
         input_to_si(spec, "start_temperature", start_temperature),
+        eos,
         None if min_temperature is None else input_to_si(spec, "min_temperature", min_temperature),
         None if max_temperature is None else input_to_si(spec, "max_temperature", max_temperature),
         None if temperature_step is None else input_to_si(spec, "temperature_step", temperature_step),
         None if temperature_tolerance is None else input_to_si(spec, "temperature_tolerance", temperature_tolerance),
         search_decreasing,
-        eos,
         asphaltene_component,
     )
     return AsphalteneOnsetTemperatureResult(

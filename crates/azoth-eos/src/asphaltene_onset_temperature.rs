@@ -76,15 +76,15 @@ fn has_precipitate(
 #[allow(clippy::too_many_arguments, non_snake_case)]
 pub fn asphaltene_onset_temperature(
     components: &[String],
-    start_temperature: ThermodynamicTemperature,
-    pressure: Pressure,
     z: &[f64],
+    pressure: Pressure,
+    start_temperature: ThermodynamicTemperature,
+    eos: &str,
     min_temperature: Option<ThermodynamicTemperature>,
     max_temperature: Option<ThermodynamicTemperature>,
     temperature_step: Option<TemperatureInterval>,
     temperature_tolerance: Option<TemperatureInterval>,
     search_decreasing: Option<bool>,
-    eos: &str,
     asphaltene_component: Option<&str>,
 ) -> Result<AsphalteneOnsetTemperatureResult> {
     let spec = &model_gen::ASPHALTENE_ONSET_TEMPERATURE_SPEC;
