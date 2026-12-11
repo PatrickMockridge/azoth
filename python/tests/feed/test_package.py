@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from azoth.feed import package
+from azoth.feed import cli, package
 from azoth.feed import toml as toml_writer
 from azoth.feed import workspaces as workspace_registry
 
@@ -250,3 +250,35 @@ def test_a_contract_without_a_signoff_fails(tmp_path: Path) -> None:
     result = package.check(root, workspaces=_workspace_rows())
     assert not result["ok"]
     assert any("no sign-off" in finding for finding in result["findings"])
+
+
+def test_the_cli_package_check_accepts_the_workspace_registry(tmp_path: Path) -> None:
+    root = tmp_path / "pkg"
+    _fixture(root)
+    code = cli.main(
+        [
+            "package",
+            "check",
+            str(root),
+            "--workspaces",
+            str(ROOT / "agents" / "deepseek" / "workspaces.toml"),
+            "--json",
+        ]
+    )
+    assert code == 0
+
+
+def test_the_cli_package_seal_accepts_the_workspace_registry(tmp_path: Path) -> None:
+    root = tmp_path / "pkg"
+    _fixture(root)
+    code = cli.main(
+        [
+            "package",
+            "seal",
+            str(root),
+            "--workspaces",
+            str(ROOT / "agents" / "deepseek" / "workspaces.toml"),
+            "--json",
+        ]
+    )
+    assert code == 0
