@@ -123,6 +123,9 @@ fn pure_mercury_mixture(eos: &str) -> Result<Mixture> {
 }
 
 /// The fugacity of pure condensed mercury at a state, in pascals.
+///
+/// The reference is the fluid's own phase class and attractive term at the liquid root;
+/// below the melting point the fusion and solid-volume corrections are added.
 fn pure_mercury_fugacity(
     eos: &str,
     temperature: ThermodynamicTemperature,

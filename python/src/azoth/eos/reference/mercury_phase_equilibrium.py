@@ -104,6 +104,7 @@ def _pure_state(eos: str, t: float, p: float) -> PhaseState:
 
 
 def _pure_mercury_fugacity(eos: str, t: float, p: float) -> float:
+    """The pure condensed mercury fugacity; the solid correction applies below 234.321 K."""
     state = _pure_state(eos, t, p)
     log_phi = state.ln_phi[0]
     if t < MELTING_TEMPERATURE:
