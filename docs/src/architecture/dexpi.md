@@ -24,7 +24,8 @@ differences is a separate, accountable step.
 The Process profile imports the Core and Process information models at
 `https://data.dexpi.org/models/2.0.0/Core.xml` and `.../Process.xml`; the Plant profile
 imports Core and `.../Plant.xml`. DEXPI 2.0.1 publishes a byte-identical XML schema, so one
-digest pins both releases:
+digest pins both releases, and the validator accepts either release's import URI for each
+model:
 
 ```
 sha256 0bd6568b7c52fd59ac4ef6d8547ab2b2aa890c009a3a1bfbc5d7cc18c53b36e6

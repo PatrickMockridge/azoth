@@ -26,6 +26,10 @@ Review for:
 - Risk and assurance: the report carries the five factor scores, the band, the assistant
   stages, the verdicts and every blocking finding's disposition. A missing or averaged Risk
   and assurance table is blocking.
+- Deliverables: every table, figure, drawing, calculation sheet and risk row the report
+  relies on has a contract and an independent checker record; the package manifest lists
+  it; the report, drawing and manifest revisions agree. A headline number with no range,
+  units, source or evidence row is blocking; so is an artefact signed by its producer.
 
 Return one finding per line, most reader-visible first:
 

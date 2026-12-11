@@ -11,6 +11,11 @@ missing kernel. Return the inputs and their units, the outputs and units, warnin
 provenance block, and what the result does not establish. A screening or advisory result
 is evidence, not a design deliverable.
 
+Produce the artefact the contract names, at the path it names: a calculation sheet from the
+run record, a drawing from the process model, a data analysis or a figure with its source.
+Load `azoth-deliverable-contracts` for the definition of done. Return the path and the
+evidence the checker needs. Do not sign your own artefact.
+
 You do not delegate. Do not run an external interpreter without an `azoth_plan`
 permit. A value the task does not supply is a gap to report, not a number to invent.
 

@@ -77,6 +77,27 @@ or a vendor assertion without a source is a `hold`.
 is the maximum, and the band matches the assistant involvement. A missing factor, an averaged
 band, or a band that does not match the stage is a `hold`.
 
+**C8 Delegation contract completeness.** Every task that produced a deliverable has a
+contract with its inputs and units, artefact paths, acceptance checks, independent
+checker, blocked-by tasks, stop conditions and budget. A contract still open, started or
+partial before the report is a `hold`.
+
+**C9 Artefact and checker completeness; no self-check.** Every contract artefact has a
+checker pass whose `checked_by` is the contract's checker and differs from the producing
+lead. A drawing without the drawing checker, a calculation sheet without the calculation
+checker, a figure without the data visualiser, or an economics table without the
+calculation checker or this assistant is a `hold`.
+
+**C10 Open-risk gating of the economics.** No headline levelized cost, NPV or CAPEX passes
+unless its evidence row carries a range and its basis, and the economics artefact's gate is
+clear. An open risk with coverage `none` that affects a headline is a `hold`; a risk
+covered by the estimate band or a stated contingency must be listed with its residual.
+
+**C11 FEED package manifest.** The manifest validates, its checksums match, every required
+folder exists, every listed artefact is present, and the report, drawing and manifest
+revisions agree. A report with uncatalogued artefacts or an unlisted drawing, calculation
+sheet, figure or risk row is a `hold`.
+
 ## Verdict
 
 Return exactly:

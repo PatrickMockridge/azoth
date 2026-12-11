@@ -80,7 +80,7 @@ them different.
   assumption that azoth is the one that is wrong. "A divergence is a finding, never a
   failure" reads the other way round, and that reading cost a session: a probe that
   subtracted the wrong quantity reported a NeqSim defect that was azoth's own.
-- **An agentic layer.** Ninety-two skills under `skills/` teach an agent to call the library,
+- **An agentic layer.** 106 skills under `skills/` teach an agent to call the library,
   and the HAZOP and intake teams chain them; a planning hierarchy and a paired engineer
   compose the rest. `python tools/launch_dsh.py` starts DeepSeek
   Harness with an engineering persona, a welcome card, the skills, a calculation plugin
@@ -108,12 +108,13 @@ The task-oriented manual is [Running the DeepSeek Harness](https://patrickmockri
 and the normative contract is [the DeepSeek Harness chapter](docs/src/agentic/harness.md).
 
 The default experience mounts the planning hierarchy: a planner root, the group leads,
-one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 92
+one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 106
 skills and the demo flowsheet. It also registers the solo `azoth-engineer` and the paired
 `azoth-engineer-checker` presets, and the new-session agent-preset chip selects the mode per
 session. It shows a welcome card that distinguishes FEED from a browser front end.
-A report, data table or notebook also passes through three deliverable experts before it is
-issued — `azoth-report-editor`, `azoth-data-scientist` and `azoth-data-visualiser` — spawned
+A report, data table, notebook, drawing or calculation sheet also passes through five
+deliverable experts before it is issued — `azoth-report-editor`, `azoth-data-scientist`,
+`azoth-data-visualiser`, `azoth-drawing-checker` and `azoth-calculation-checker` — spawned
 by the planner after assembly and by the paired checker before it signs; they return
 numbered findings and the drafting agent applies them.
 `--max-agents` sets the live subagent pool; `--no-team` chooses the solo engineer as

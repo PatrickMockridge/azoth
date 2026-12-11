@@ -48,6 +48,18 @@ gate_sanctioned_bridge = true
 # The wall-clock checkpoint, and the failures with one signature that trip a path.
 review_after_minutes = 30
 failure_trip_after = 3
+# Record a typed delegation contract before a Team task or a lead spawn, and require every
+# contract artefact to carry an independent checker's pass before the report or a close.
+contracts = true
+deliverable_checkers = [
+  "azoth-drawing-checker",
+  "azoth-calculation-checker",
+  "azoth-report-editor",
+  "azoth-data-scientist",
+  "azoth-data-visualiser",
+  "azoth-reviewer",
+  "azoth-planner-assistant",
+]
 # Mount the job_output/job_list/job_kill tools for the web engineer.
 job_tools = true
 
@@ -140,6 +152,10 @@ domains = ["field-development", "environment"]
 [hierarchy.groups.data]
 label = "engineering data and reporting"
 domains = ["engineering-data", "reporting"]
+
+[hierarchy.groups.draughting]
+label = "draughting office: DEXPI, PFD, P&ID and drawing checking"
+domains = ["draughting"]
 
 # The provider routes the startup dialog and headless launches configure. A web
 # launch mounts the base adapters with no default; `--provider` is the headless
@@ -254,7 +270,13 @@ root_asks_user = true
 # delivered. The list is independent of `[hierarchy]`: the planner and the paired checker
 # both spawn these leaves.
 [deliverables]
-experts = ["report-editor", "data-scientist", "data-visualiser"]
+experts = [
+  "report-editor",
+  "data-scientist",
+  "data-visualiser",
+  "drawing-checker",
+  "calculation-checker",
+]
 
 [presets.engineer]
 id = "azoth-engineer"
@@ -270,7 +292,14 @@ order = 6
 name = "Engineer — paired (checker + originator)"
 description = "A checked engineering study: the checker owns the brief's scope and signs; the originator plans and calculates."
 prompt = "prompts/engineer-checker.md"
-members = ["engineer-originator", "report-editor", "data-scientist", "data-visualiser"]
+members = [
+  "engineer-originator",
+  "report-editor",
+  "data-scientist",
+  "data-visualiser",
+  "drawing-checker",
+  "calculation-checker",
+]
 asks_user = true
 
 [presets.engineer-originator]
@@ -307,6 +336,7 @@ skills = [
   "azoth-final-report-writing-style",
   "azoth-prose-english",
   "azoth-standard-engineering-english",
+  "azoth-deliverable-contracts",
 ]
 
 [presets.data-scientist]
@@ -315,7 +345,7 @@ order = 92
 name = "Data scientist"
 description = "Review the data handling, statistics and reproducibility behind a table or notebook. Spawned by the planner or paired checker; do not select as a session root."
 prompt = "prompts/data-scientist.md"
-skills = ["azoth-data-analysis"]
+skills = ["azoth-data-analysis", "azoth-deliverable-contracts"]
 
 [presets.data-visualiser]
 id = "azoth-data-visualiser"
@@ -323,7 +353,23 @@ order = 93
 name = "Data visualiser"
 description = "Review every chart's choice, axes, units, palette, labels and export. Spawned by the planner or paired checker; do not select as a session root."
 prompt = "prompts/data-visualiser.md"
-skills = ["azoth-data-visualisation"]
+skills = ["azoth-data-visualisation", "azoth-deliverable-contracts"]
+
+[presets.drawing-checker]
+id = "azoth-drawing-checker"
+order = 94
+name = "Drawing checker"
+description = "Independently check a DEXPI, PFD or P&ID sheet: title block, symbols, tags, line numbers, register, revision and validation. Spawned by the planner or paired checker; do not select as a session root."
+prompt = "prompts/drawing-checker.md"
+skills = ["azoth-deliverable-contracts", "azoth-drawing-check"]
+
+[presets.calculation-checker]
+id = "azoth-calculation-checker"
+order = 95
+name = "Calculation checker"
+description = "Independently check a calculation sheet or economics table: inputs, units, re-execution, outputs, provenance, range and gate. Spawned by the planner or paired checker; do not select as a session root."
+prompt = "prompts/calculation-checker.md"
+skills = ["azoth-deliverable-contracts", "azoth-calculation-check"]
 
 [presets.chair]
 id = "azoth-hazop-chair"

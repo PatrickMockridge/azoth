@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 import {
+  buildFeedInvocation,
   buildInvocation,
   parseBridgeStdout,
   runBridge,
@@ -178,4 +179,43 @@ test('runProcess propagates an abort', async () => {
   )
   controller.abort()
   await assert.rejects(running, /aborted/)
+})
+
+test('the feed bridge builds the sheet, risk, economics and package commands', () => {
+  const sheet = buildFeedInvocation(
+    { action: 'sheet', records: 'model/records', out: 'calculations', execute: true },
+    CONFIG,
+  )
+  assert.deepEqual(sheet.args.slice(0, 4), ['-B', '-m', 'azoth.feed', 'sheet'])
+  assert.ok(sheet.args.includes('--records'))
+  assert.ok(sheet.args.includes('--execute'))
+  assert.ok(sheet.args.includes('--json'))
+
+  const risk = buildFeedInvocation(
+    { action: 'risk', worksheet: 'hazop/worksheet.json', out: 'risks/risk_register.toml' },
+    CONFIG,
+  )
+  assert.deepEqual(risk.args.slice(0, 4), ['-B', '-m', 'azoth.feed', 'risk'])
+  assert.ok(risk.args.includes('--worksheet'))
+
+  const economics = buildFeedInvocation(
+    { action: 'economics', basis: 'economics/basis.toml', risks: 'risks/risk_register.toml' },
+    CONFIG,
+  )
+  assert.deepEqual(economics.args.slice(0, 4), ['-B', '-m', 'azoth.feed', 'economics'])
+
+  const seal = buildFeedInvocation(
+    { action: 'package', command: 'seal', path: 'study', pdf: true },
+    CONFIG,
+  )
+  assert.deepEqual(seal.args.slice(0, 5), ['-B', '-m', 'azoth.feed', 'package', 'seal'])
+  assert.ok(seal.args.includes('study'))
+  assert.ok(seal.args.includes('--pdf'))
+})
+
+test('the feed bridge refuses an unknown action', () => {
+  assert.throws(
+    () => buildFeedInvocation({ action: 'publish' }, CONFIG),
+    /action must be/,
+  )
 })

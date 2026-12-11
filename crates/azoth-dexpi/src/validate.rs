@@ -75,36 +75,34 @@ pub fn validate(document: &Document) -> ValidationReport {
                 "this import prefix is declared twice",
             );
         }
-        let expected = selected
+        let known = selected
             .imports()
             .iter()
-            .find_map(|(prefix, uri)| (import.prefix == *prefix).then_some(*uri));
-        match expected {
-            Some(uri) if import.source == uri => {}
-            Some(uri) => report.error(
-                "wrong_import",
-                &import.prefix,
-                format!(
-                    "`{}` must resolve to `{uri}` at this release",
-                    import.source
-                ),
-            ),
-            None => report.error(
+            .any(|(prefix, _)| import.prefix == *prefix);
+        if !known {
+            report.error(
                 "unknown_import",
                 &import.prefix,
                 format!(
                     "the {:?} profile imports exactly `Core` and `{:?}`",
                     selected, selected
                 ),
-            ),
+            );
+        } else if !selected.accepts_import(&import.prefix, &import.source) {
+            report.error(
+                "wrong_import",
+                &import.prefix,
+                format!(
+                    "`{}` must resolve to the 2.0.0 or 2.0.1 model at this release",
+                    import.source
+                ),
+            );
         }
     }
     for (prefix, uri) in selected.imports() {
-        if !model
-            .imports
-            .iter()
-            .any(|import| import.prefix == prefix && import.source == uri)
-        {
+        if !model.imports.iter().any(|import| {
+            import.prefix == prefix && selected.accepts_import(prefix, &import.source)
+        }) {
             report.error(
                 "missing_import",
                 prefix,

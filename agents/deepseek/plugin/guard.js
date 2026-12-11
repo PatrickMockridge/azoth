@@ -139,6 +139,38 @@ const FINDING_SEVERITIES = ['blocking', 'advisory']
 const MAX_SIGNOFFS = 20
 const MAX_FINDINGS = 50
 const REPORT_WRITE_PREFIX = 'report/'
+const MAX_CONTRACTS = 40
+const MAX_DELIVERABLES = 120
+const CONTRACT_KINDS = [
+  'drawing',
+  'calculation-sheet',
+  'data-analysis',
+  'figure',
+  'economics-table',
+  'risk-row',
+  'report',
+  'package',
+]
+const CONTRACT_STATUSES = ['open', 'started', 'partial', 'delivered', 'carried']
+const DELIVERABLE_STATUSES = ['partial', 'delivered', 'carried']
+const DEFAULT_CHECKERS = [
+  'azoth-drawing-checker',
+  'azoth-calculation-checker',
+  'azoth-report-editor',
+  'azoth-data-scientist',
+  'azoth-data-visualiser',
+  'azoth-reviewer',
+  'azoth-planner-assistant',
+]
+const PRODUCER_FOLDERS = [
+  'drawings/',
+  'calculations/',
+  'data/',
+  'model/',
+  'economics/',
+  'risks/',
+  'hazop/',
+]
 
 const OUTPUT_SCHEMA = { type: 'object', additionalProperties: true }
 
@@ -254,6 +286,10 @@ function normalizeConfig(config = {}) {
     reviewAfterMinutes: integer(config.reviewAfterMinutes, 30, 0, 10_080),
     failureTripAfter: integer(config.failureTripAfter, 3, 0, 100),
     risk,
+    contracts: config.contracts === true,
+    deliverableCheckers: Array.isArray(config.deliverableCheckers) && config.deliverableCheckers.length
+      ? config.deliverableCheckers.map(String)
+      : DEFAULT_CHECKERS,
   }
 }
 
@@ -408,6 +444,8 @@ function createState() {
     comparisons: [],
     jobs: [],
     dispensations: [],
+    contracts: [],
+    deliverables: [],
     risk: null,
     signoffs: [],
     riskRevisions: [],
@@ -1041,6 +1079,401 @@ function recordSignoff(state, args, context, cfg) {
   return { message: `sign-off recorded: ${signoff.stage} ${signoff.verdict}` }
 }
 
+// ---------------------------------------------------------------------------------------
+// delegation contracts
+
+function findContract(state, key) {
+  if (!key) return null
+  return (
+    (state.contracts ?? []).find((item) => item.id === key || item.subject === key) ?? null
+  )
+}
+
+function requireContractLead(lead, cfg) {
+  if (cfg.risk.plannerLeads.length && !cfg.risk.plannerLeads.includes(lead)) {
+    throw new Error(
+      `azoth_plan: AZOTH_CONTRACT_INVALID: lead "${lead}" is not a generated planner lead`,
+    )
+  }
+  if (
+    lead === 'planner' ||
+    lead === 'azoth-planner' ||
+    lead === 'reviewer' ||
+    lead === 'azoth-reviewer' ||
+    lead === cfg.risk.assistant
+  ) {
+    throw new Error(
+      'azoth_plan: AZOTH_CONTRACT_INVALID: the planner, reviewer or assistant cannot own an ' +
+        'engineering artefact; name a producing lead',
+    )
+  }
+}
+
+function parseContract(raw, state, cfg) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('azoth_plan: AZOTH_CONTRACT_INVALID: `contract` must be an object')
+  }
+  const subject = text(raw.subject, 'contract.subject', 300)
+  const lead = text(raw.lead, 'contract.lead', 120)
+  const question = text(raw.question, 'contract.question', 2000)
+  requireContractLead(lead, cfg)
+  if ((state.contracts ?? []).some((item) => item.subject === subject)) {
+    throw new Error(
+      `azoth_plan: AZOTH_CONTRACT_SUBJECT: a contract for "${subject}" already exists`,
+    )
+  }
+  if (!Array.isArray(raw.inputs) || !raw.inputs.length) {
+    throw new Error('azoth_plan: AZOTH_CONTRACT_INVALID: `contract.inputs` must be non-empty')
+  }
+  if (raw.inputs.length > MAX_FINDINGS) {
+    throw new Error('azoth_plan: AZOTH_CONTRACT_INVALID: too many contract inputs')
+  }
+  const inputs = raw.inputs.map((item, index) => {
+    const field = `contract.inputs[${index}]`
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new Error(`azoth_plan: AZOTH_CONTRACT_INVALID: ${field} must be an object`)
+    }
+    const value = item.value
+    const ok =
+      (typeof value === 'string' && value.trim().length > 0) ||
+      (typeof value === 'number' && Number.isFinite(value))
+    if (!ok) {
+      throw new Error(
+        `azoth_plan: AZOTH_CONTRACT_INVALID: ${field}.value must be a string or finite number`,
+      )
+    }
+    return {
+      name: text(item.name, `${field}.name`, 120),
+      value: typeof value === 'string' ? value.trim().slice(0, 4000) : value,
+      unit: text(item.unit, `${field}.unit`, 120),
+      source: text(item.source, `${field}.source`, 500),
+    }
+  })
+  if (!Array.isArray(raw.artefacts) || !raw.artefacts.length) {
+    throw new Error(
+      'azoth_plan: AZOTH_CONTRACT_INVALID: `contract.artefacts` must be non-empty',
+    )
+  }
+  if (raw.artefacts.length > MAX_FINDINGS) {
+    throw new Error('azoth_plan: AZOTH_CONTRACT_INVALID: too many contract artefacts')
+  }
+  const artefacts = raw.artefacts.map((item, index) => {
+    const field = `contract.artefacts[${index}]`
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new Error(`azoth_plan: AZOTH_CONTRACT_INVALID: ${field} must be an object`)
+    }
+    const kind = text(item.kind, `${field}.kind`, 40)
+    if (!CONTRACT_KINDS.includes(kind)) {
+      throw new Error(
+        `azoth_plan: AZOTH_CONTRACT_INVALID: ${field}.kind must be one of ` +
+          CONTRACT_KINDS.join(', '),
+      )
+    }
+    const checker =
+      item.checker === undefined ? null : text(item.checker, `${field}.checker`, 120)
+    if (checker) {
+      if (checker === lead) {
+        throw new Error(
+          `azoth_plan: AZOTH_CONTRACT_SELF_CHECK: ${field}.checker cannot be the producing lead`,
+        )
+      }
+      if (!cfg.deliverableCheckers.includes(checker)) {
+        throw new Error(
+          `azoth_plan: AZOTH_CONTRACT_CHECKER: ${field}.checker "${checker}" is not a ` +
+            'configured deliverable checker',
+        )
+      }
+    }
+    return { kind, path: text(item.path, `${field}.path`, 500), checker }
+  })
+  let acceptance
+  let stopWhen
+  try {
+    acceptance = stringList(raw.acceptance, 'contract.acceptance', 1, 20, 600)
+    stopWhen = stringList(raw.stop_when, 'contract.stop_when', 1, 20, 600)
+  } catch (error) {
+    throw new Error(`azoth_plan: AZOTH_CONTRACT_INVALID: ${error.message}`)
+  }
+  const checker = text(raw.checker, 'contract.checker', 120)
+  if (checker === lead) {
+    throw new Error(
+      'azoth_plan: AZOTH_CONTRACT_SELF_CHECK: the checker must differ from the producing lead',
+    )
+  }
+  if (!cfg.deliverableCheckers.includes(checker)) {
+    throw new Error(
+      `azoth_plan: AZOTH_CONTRACT_CHECKER: "${checker}" is not a configured deliverable checker`,
+    )
+  }
+  const blockedBy =
+    raw.blocked_by === undefined ? [] : stringList(raw.blocked_by, 'contract.blocked_by', 0, 20, 300)
+  const budget = raw.budget
+  if (!budget || typeof budget !== 'object' || Array.isArray(budget)) {
+    throw new Error(
+      'azoth_plan: AZOTH_CONTRACT_INVALID: `contract.budget` must be {minutes, calcs, ' +
+        'external_commands}',
+    )
+  }
+  const minutes = Number(budget.minutes)
+  const calcs = Number(budget.calcs)
+  const external = Number(budget.external_commands)
+  if (!Number.isFinite(minutes) || minutes <= 0) {
+    throw new Error('azoth_plan: AZOTH_CONTRACT_INVALID: `contract.budget.minutes` must be positive')
+  }
+  if (!Number.isInteger(calcs) || calcs < 0) {
+    throw new Error(
+      'azoth_plan: AZOTH_CONTRACT_INVALID: `contract.budget.calcs` must be a non-negative integer',
+    )
+  }
+  if (!Number.isInteger(external) || external < 0) {
+    throw new Error(
+      'azoth_plan: AZOTH_CONTRACT_INVALID: `contract.budget.external_commands` must be a ' +
+        'non-negative integer',
+    )
+  }
+  return {
+    subject,
+    lead,
+    question,
+    inputs,
+    artefacts,
+    acceptance,
+    checker,
+    blocked_by: blockedBy,
+    stop_when: stopWhen,
+    budget: { minutes, calcs, external_commands: external },
+  }
+}
+
+function recordContract(state, args, context, cfg) {
+  if (!state.decisions.length || state.closedAt) {
+    throw new Error('azoth_plan: open a plan before recording a delegation contract')
+  }
+  if ((state.contracts ?? []).length >= MAX_CONTRACTS) {
+    throw new Error(`azoth_plan: a plan is limited to ${MAX_CONTRACTS} contracts`)
+  }
+  const parsed = parseContract(args.contract, state, cfg)
+  const contract = {
+    id: `C${(state.contracts ?? []).length + 1}`,
+    ...parsed,
+    status: 'open',
+    at: now(),
+    startedAt: null,
+    spawnedAt: null,
+    deliveredAt: null,
+  }
+  state.contracts = [...(state.contracts ?? []), contract]
+  state.updatedAt = now()
+  return {
+    message:
+      `contract ${contract.id} recorded for ${contract.lead}: ${contract.subject}; ` +
+      `checker ${contract.checker}. Create the task with the same subject, then spawn the lead.`,
+  }
+}
+
+function parseDeliverableArtefacts(raw, contract, cfg) {
+  if (!Array.isArray(raw) || !raw.length) {
+    throw new Error('azoth_plan: AZOTH_DELIVERABLE_INVALID: `artefacts` must be non-empty')
+  }
+  if (raw.length > MAX_FINDINGS) {
+    throw new Error('azoth_plan: AZOTH_DELIVERABLE_INVALID: too many artefacts')
+  }
+  return raw.map((item, index) => {
+    const field = `artefacts[${index}]`
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new Error(`azoth_plan: AZOTH_DELIVERABLE_INVALID: ${field} must be an object`)
+    }
+    const kind = text(item.kind, `${field}.kind`, 40)
+    if (!CONTRACT_KINDS.includes(kind)) {
+      throw new Error(
+        `azoth_plan: AZOTH_DELIVERABLE_INVALID: ${field}.kind must be one of ` +
+          CONTRACT_KINDS.join(', '),
+      )
+    }
+    const verdict = text(item.verdict, `${field}.verdict`, 20)
+    if (!['pass', 'fail'].includes(verdict)) {
+      throw new Error(
+        `azoth_plan: AZOTH_DELIVERABLE_INVALID: ${field}.verdict must be pass or fail`,
+      )
+    }
+    const checkedBy = text(item.checked_by, `${field}.checked_by`, 120)
+    if (checkedBy === contract.lead) {
+      throw new Error(
+        `azoth_plan: AZOTH_SELF_CHECK: ${field} is signed by the producing lead ` +
+          `"${contract.lead}"`,
+      )
+    }
+    const required = contract.artefacts.find(
+      (artefact) => artefact.kind === kind && artefact.path === item.path,
+    )
+    if (verdict === 'pass' && !required) {
+      throw new Error(
+        `azoth_plan: AZOTH_DELIVERABLE_INVALID: ${field} passes ${item.path}, which is not ` +
+          'one of the contract artefacts',
+      )
+    }
+    const expected = required?.checker ?? contract.checker
+    if (checkedBy !== expected) {
+      throw new Error(
+        `azoth_plan: AZOTH_DELIVERABLE_INVALID: ${field}.checked_by must be "${expected}"`,
+      )
+    }
+    return {
+      kind,
+      path: text(item.path, `${field}.path`, 500),
+      checked_by: checkedBy,
+      verdict,
+      evidence: text(item.evidence, `${field}.evidence`, 500),
+    }
+  })
+}
+
+function recordDeliverable(state, args, context, cfg) {
+  if (!state.decisions.length || state.closedAt) {
+    throw new Error('azoth_plan: open a plan before recording a deliverable')
+  }
+  const contract = findContract(state, args.contract_id)
+  if (!contract) {
+    throw new Error(
+      `azoth_plan: AZOTH_CONTRACT_REQUIRED: no contract "${args.contract_id ?? ''}"`,
+    )
+  }
+  if ((state.deliverables ?? []).length >= MAX_DELIVERABLES) {
+    throw new Error(`azoth_plan: a plan is limited to ${MAX_DELIVERABLES} deliverables`)
+  }
+  const status = text(args.deliverable_status, 'deliverable_status', 20)
+  if (!DELIVERABLE_STATUSES.includes(status)) {
+    throw new Error(
+      `azoth_plan: AZOTH_DELIVERABLE_INVALID: deliverable_status must be one of ` +
+        DELIVERABLE_STATUSES.join(', '),
+    )
+  }
+  const artefacts = parseDeliverableArtefacts(args.artefacts, contract, cfg)
+  const reason =
+    status === 'carried'
+      ? text(args.reason, 'reason', 2000)
+      : optionalText(args.reason, 'reason', 2000)
+  const record = { contract: contract.id, subject: contract.subject, status, artefacts, reason, at: now() }
+  state.deliverables = [...(state.deliverables ?? []), record]
+
+  const passed = new Set(
+    (state.deliverables ?? [])
+      .filter((item) => item.contract === contract.id)
+      .flatMap((item) => item.artefacts.filter((artefact) => artefact.verdict === 'pass'))
+      .map((artefact) => `${artefact.kind}:${artefact.path}`),
+  )
+  const missing = contract.artefacts.filter(
+    (artefact) => !passed.has(`${artefact.kind}:${artefact.path}`),
+  )
+  if (status === 'carried') {
+    contract.status = 'carried'
+  } else if (!missing.length) {
+    contract.status = 'delivered'
+    contract.deliveredAt = now()
+  } else {
+    contract.status = 'partial'
+  }
+  state.updatedAt = now()
+  const tail = missing.length
+    ? `${missing.length} artefact(s) still unchecked: ` +
+      missing.map((artefact) => artefact.path).join(', ')
+    : 'every contract artefact is checked'
+  return {
+    message: `deliverable recorded for ${contract.id}: ${status}; ${tail}`,
+  }
+}
+
+function contractHold(state) {
+  if (!state) return null
+  const open = (state.contracts ?? []).filter((item) =>
+    ['open', 'started', 'partial'].includes(item.status),
+  )
+  if (!open.length) return null
+  return {
+    reason:
+      `azoth_plan: ${open.length} delegation contract(s) are not delivered or carried: ` +
+      open.map((item) => `${item.id} ${item.subject}`).join('; ') +
+      '. Record each deliverable with its independent checker before the report or a close.',
+    info: { name: 'AzothContractOpen', code: 'AZOTH_CONTRACT_OPEN' },
+  }
+}
+
+function contractGate(exec, state, cfg) {
+  if (!cfg.contracts || !state) return null
+  if (exec.name === 'team_task_create') {
+    if (!(state.contracts ?? []).length) {
+      return {
+        reason:
+          'azoth_plan: AZOTH_CONTRACT_REQUIRED: record a delegation contract with ' +
+          'azoth_plan contract before creating a Team task',
+        info: { name: 'AzothContractRequired', code: 'AZOTH_CONTRACT_REQUIRED' },
+      }
+    }
+    const subject = String(exec.arguments?.subject ?? '')
+    const contract = (state.contracts ?? []).find(
+      (item) =>
+        item.subject === subject && !['delivered', 'carried'].includes(item.status),
+    )
+    if (!contract) {
+      return {
+        reason:
+          `azoth_plan: AZOTH_CONTRACT_MISMATCH: no open contract has the subject ` +
+          `"${subject}". Record the contract first; the task subject must equal it.`,
+        info: { name: 'AzothContractMismatch', code: 'AZOTH_CONTRACT_MISMATCH' },
+      }
+    }
+    if (contract.status === 'open') contract.status = 'started'
+    if (!contract.startedAt) contract.startedAt = now()
+    return null
+  }
+  if (exec.name === 'subagent') {
+    const target = String(
+      exec.arguments?.agent_preset ?? exec.arguments?.agentPreset ?? '',
+    )
+    if (!cfg.risk.plannerLeads.includes(target)) return null
+    const contract = (state.contracts ?? []).find(
+      (item) => item.lead === target && !['delivered', 'carried'].includes(item.status),
+    )
+    if (!contract) {
+      return {
+        reason:
+          `azoth_plan: AZOTH_CONTRACT_REQUIRED: no open contract names ${target} as its lead`,
+        info: { name: 'AzothContractRequired', code: 'AZOTH_CONTRACT_REQUIRED' },
+      }
+    }
+    if (target.startsWith('azoth-lead-')) {
+      const slug = target.slice('azoth-lead-'.length)
+      const name = String(exec.arguments?.name ?? '')
+      if (name && name !== slug) {
+        return {
+          reason:
+            `azoth_plan: AZOTH_CONTRACT_MISMATCH: the lead spawn is named "${name}" but ` +
+            `${target} is the ${slug} group`,
+          info: { name: 'AzothContractMismatch', code: 'AZOTH_CONTRACT_MISMATCH' },
+        }
+      }
+    }
+    if (!contract.spawnedAt) contract.spawnedAt = now()
+    return null
+  }
+  return null
+}
+
+function plannerProduceGate(exec, state, cfg) {
+  if (!cfg.contracts || !state || !(state.contracts ?? []).length) return null
+  const raw = pathOf(exec)
+  if (!raw) return null
+  const path = raw.replace(/^\.\//, '').replaceAll('\\', '/')
+  const folder = PRODUCER_FOLDERS.find((prefix) => path.startsWith(prefix))
+  if (!folder) return null
+  return {
+    reason:
+      `azoth_plan: AZOTH_PLANNER_PRODUCES: the planner assembles; a delegated lead produces ` +
+      `${folder} artefacts. Give the contract to the owning lead.`,
+    info: { name: 'AzothPlannerProduces', code: 'AZOTH_PLANNER_PRODUCES' },
+  }
+}
+
 function signoffHold(state, cfg, stage) {
   if (!cfg.risk?.enabled || !state) return null
   const band = state.risk?.scored ? state.risk.band : cfg.risk.omittedBand
@@ -1124,7 +1557,12 @@ function delegationGate(exec, state, cfg) {
 }
 
 function reportGate(state, cfg) {
-  if (!cfg.risk?.enabled || !state) return null
+  if (!state) return null
+  if (cfg.contracts) {
+    const contracts = contractHold(state)
+    if (contracts) return contracts
+  }
+  if (!cfg.risk?.enabled) return null
   const engaged = state.risk?.scored === true || (state.leadDelegations ?? 0) > 0
   if (!engaged) return null
   return signoffHold(state, cfg, 'pre-report')
@@ -1787,6 +2225,10 @@ function reduce(state, args, context) {
       return recordPermit(state, args, context)
     case 'dispense':
       return dispense(state, args, context, cfg)
+    case 'contract':
+      return recordContract(state, args, context, cfg)
+    case 'deliverable':
+      return recordDeliverable(state, args, context, cfg)
     case 'close':
       return closePlan(state, args, context, cfg)
     case 'status':
@@ -1795,7 +2237,7 @@ function reduce(state, args, context) {
       throw new Error(
         'azoth_plan: `action` must be open, risk, signoff, add, choose, step, basis, ' +
           'feasibility, fail, target, compare, job, trip, reopen, resolve, review, permit, ' +
-          'dispense, close or status',
+          'dispense, contract, deliverable, close or status',
       )
   }
 }
@@ -1828,6 +2270,8 @@ function openPlan(state, args, context, cfg) {
   state.comparisons = []
   state.jobs = []
   state.dispensations = []
+  state.contracts = []
+  state.deliverables = []
   state.risk = risk
   state.signoffs = []
   state.riskRevisions = risk ? [{ band: risk.band, factors: risk.factors, at: risk.at }] : []
@@ -3541,6 +3985,8 @@ function serialize(state) {
     v: state.v,
     risk: state.risk,
     signoffs: (state.signoffs ?? []).slice(-MAX_SIGNOFFS),
+    contracts: (state.contracts ?? []).slice(-MAX_CONTRACTS),
+    deliverables: (state.deliverables ?? []).slice(-MAX_DELIVERABLES),
     leadDelegations: state.leadDelegations ?? 0,
     assistantSpawns: (state.assistantSpawns ?? []).slice(-20),
     reportSignoffBypassed: state.reportSignoffBypassed === true,
@@ -3730,6 +4176,15 @@ function renderState(state) {
   if (signoffs.length) {
     lines.push(`sign-offs: ${signoffs.map((item) => `${item.stage} ${item.verdict}`).join('; ')}`)
   }
+  if ((state.contracts ?? []).length) {
+    lines.push('contracts:')
+    for (const contract of state.contracts) {
+      lines.push(
+        `  ${contract.id} ${contract.subject} [${contract.status}] lead ${contract.lead}; ` +
+          `checker ${contract.checker}`,
+      )
+    }
+  }
   for (const decision of state.decisions) {
     const depth = ancestorIds(state, decision).length
     const indent = '  '.repeat(depth)
@@ -3910,6 +4365,8 @@ function normalizeState(value) {
     'comparisons',
     'jobs',
     'dispensations',
+    'contracts',
+    'deliverables',
     'signoffs',
     'riskRevisions',
     'assistantSpawns',
@@ -4109,6 +4566,102 @@ export function apply(ctx, config = {}) {
         },
         problem: { type: 'string' },
         criteria: { type: 'array', items: { type: 'string' } },
+        subject: { type: 'string', description: 'the Team task subject a contract binds' },
+        lead: { type: 'string', description: 'the generated planner lead preset id' },
+        checker: { type: 'string', description: 'the independent deliverable checker' },
+        acceptance: { type: 'array', items: { type: 'string' } },
+        stop_when: { type: 'array', items: { type: 'string' } },
+        blocked_by: { type: 'array', items: { type: 'string' } },
+        inputs: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              name: { type: 'string' },
+              value: { type: ['string', 'number'] },
+              unit: { type: 'string' },
+              source: { type: 'string' },
+            },
+            required: ['name', 'value', 'unit', 'source'],
+          },
+        },
+        artefacts: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              kind: { type: 'string', enum: CONTRACT_KINDS },
+              path: { type: 'string' },
+              checker: { type: 'string' },
+            },
+            required: ['kind', 'path'],
+          },
+        },
+        contract: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            subject: { type: 'string' },
+            lead: { type: 'string' },
+            question: { type: 'string' },
+            inputs: {
+              type: 'array',
+              items: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  name: { type: 'string' },
+                  value: { type: ['string', 'number'] },
+                  unit: { type: 'string' },
+                  source: { type: 'string' },
+                },
+                required: ['name', 'value', 'unit', 'source'],
+              },
+            },
+            artefacts: {
+              type: 'array',
+              items: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  kind: { type: 'string', enum: CONTRACT_KINDS },
+                  path: { type: 'string' },
+                  checker: { type: 'string' },
+                },
+                required: ['kind', 'path'],
+              },
+            },
+            acceptance: { type: 'array', items: { type: 'string' } },
+            checker: { type: 'string' },
+            blocked_by: { type: 'array', items: { type: 'string' } },
+            stop_when: { type: 'array', items: { type: 'string' } },
+            budget: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                minutes: { type: 'number' },
+                calcs: { type: 'integer' },
+                external_commands: { type: 'integer' },
+              },
+              required: ['minutes', 'calcs', 'external_commands'],
+            },
+          },
+          required: [
+            'subject',
+            'lead',
+            'question',
+            'inputs',
+            'artefacts',
+            'acceptance',
+            'checker',
+            'stop_when',
+            'budget',
+          ],
+        },
+        contract_id: { type: 'string' },
+        deliverable_status: { type: 'string', enum: DELIVERABLE_STATUSES },
         candidates: {
           type: 'array',
           items: {
@@ -4401,6 +4954,8 @@ export function apply(ctx, config = {}) {
         const state = planFor(exec.agent?.session)
         const denial = delegationGate(exec, state, cfg)
         if (denial) return { kind: 'deny', ...denial }
+        const contract = contractGate(exec, state, cfg)
+        if (contract) return { kind: 'deny', ...contract }
         if (state && exec.name === 'subagent') {
           const target = String(
             exec.arguments?.agent_preset ?? exec.arguments?.agentPreset ?? '',
@@ -4425,8 +4980,20 @@ export function apply(ctx, config = {}) {
         const denial = gate(exec)
         return denial ? { kind: 'deny', ...denial } : next()
       }
+      if (exec.name === 'azoth_feed' && cfg.contracts) {
+        const state = planFor(exec.agent?.session)
+        const action = String(exec.arguments?.action ?? '')
+        const command = String(exec.arguments?.command ?? '')
+        if (action === 'package' && ['seal', 'issue'].includes(command)) {
+          const hold = contractHold(state)
+          if (hold) return { kind: 'deny', ...hold }
+        }
+      }
       if (FILE_WRITE_TOOLS.has(exec.name)) {
-        const denial = fileWriteGate(exec, planFor(exec.agent?.session), cfg)
+        const state = planFor(exec.agent?.session)
+        const produced = plannerProduceGate(exec, state, cfg)
+        if (produced) return { kind: 'deny', ...produced }
+        const denial = fileWriteGate(exec, state, cfg)
         return denial ? { kind: 'deny', ...denial } : next()
       }
       if (exec.name === 'azoth_plan' && cfg.dispensation === 'ask') {
@@ -4643,6 +5210,12 @@ export const internals = {
   dispensedQuestions,
   findUserGrant,
   fileWriteGate,
+  findContract,
+  recordContract,
+  recordDeliverable,
+  contractHold,
+  contractGate,
+  plannerProduceGate,
   parseRisk,
   recordRisk,
   parseSignoff,

@@ -15,3 +15,8 @@ not a pass.
 Check every headline number against the final artefact and its revision id, not only against
 the calculation it cites. A number from a superseded file, or one that the regenerated JSON
 no longer produces, is a fail even when it was traceable when written.
+
+Check the contract and the checker record for each deliverable. A task without a contract,
+an artefact without its independent checker's pass, or an artefact signed by its producing
+lead is a fail. A drawing must carry its DEXPI validation, a calculation sheet must
+re-execute, and a headline without a range at a conceptual or FEED stage is a fail.

@@ -239,6 +239,9 @@ jobs:
       # the vendored schema's digest checked on the way. Stdlib plus `rustfmt`, like the two
       # above.
       - run: python tools/gen_dexpi_mapping.py --check
+      # The P&ID palette-to-symbol table: one row per palette entry, and the generated
+      # Rust table the first-cut drawing reads.
+      - run: python tools/gen_pnid_mapping.py --check
       # The vendored OpenPnID symbols: the generated const table and the
       # per-file manifest, held to the byte-for-byte files at the pin. Stdlib
       # plus `rustfmt`, like the generators above; the manifest check also

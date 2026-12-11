@@ -180,12 +180,14 @@ solo engineer as the default; it does not drop the other modes. In headless,
 cannot be resumed. The group table is `[hierarchy.groups]`; every catalog domain must be
 assigned exactly once.
 
-A deliverable that is a report, or carries a chart, data table or notebook, goes through
-three leaf experts: `azoth-report-editor` (prose, structure, evidence tables, captions and
-carried limits), `azoth-data-scientist` (data handling, statistics and notebook
-reproducibility) and `azoth-data-visualiser` (chart choice, axes, palette, labels and
-export). The planner spawns them after assembly; the paired checker spawns them before it
-signs. They return numbered findings, the drafting agent applies the blocking ones and
+A deliverable that is a report, or carries a chart, data table, notebook, drawing or
+calculation sheet, goes through five leaf experts: `azoth-report-editor` (prose, structure,
+evidence tables, captions and carried limits), `azoth-data-scientist` (data handling,
+statistics and notebook reproducibility), `azoth-data-visualiser` (chart choice, axes,
+palette, labels and export), `azoth-drawing-checker` (DEXPI, title block, tags, lines,
+register and revision) and `azoth-calculation-checker` (inputs, units, re-execution,
+provenance, range and gate). The planner spawns them after assembly; the paired checker
+spawns them before it signs. They return numbered findings, the drafting agent applies the blocking ones and
 re-sends once, and the deliverable is not issued with an unapplied finding. The list is
 `[deliverables] experts`; each preset's `skills` key scopes its catalog tree, written even
 under `--no-team` web.
@@ -193,7 +195,7 @@ under `--no-team` web.
 The engineer runs solo or paired. The launcher registers `azoth-engineer` (the solo
 default under `--no-team`), `azoth-engineer-checker` and `azoth-engineer-originator`; DSH's
 new-session agent-preset chip selects the mode per session and locks it after the first
-turn. The checker owns the brief's numbered scope, spawns the originator and the three
+turn. The checker owns the brief's numbered scope, spawns the originator and the five
 deliverable experts, and signs; the originator owns the plan and the calculations. The
 `azoth-plan` guard is per session and applies to both. The headless one-shot has no preset
 roster and runs solo. The definition is

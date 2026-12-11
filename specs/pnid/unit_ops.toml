@@ -1,0 +1,199 @@
+# The azoth palette -> P&ID symbol mapping.
+#
+# A first-cut drawing places one ISO symbol per unit operation. The symbol is the nearest
+# reviewed DEXPI class in the OpenPnID set; `disposition` states what the drawing loses, and
+# `note` says it. A refused row has no symbol: the unit is carried as an open item and the
+# draughtsman draws it by hand.
+#
+# `tools/gen_pnid_mapping.py` compiles this into `crates/azoth-pnid/src/mapping_gen.rs` and
+# holds it to `specs/unit_ops/`, so a new palette entry cannot leave the drawing silently
+# incomplete.
+
+schema_version = 1
+profile = "azoth-pnid-symbols"
+
+[[unit]]
+azoth_id = "unit_ops.absorption_column"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The column symbol carries the shell; packing and absorber internals are a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.component_splitter"
+symbol = "PipeTee"
+disposition = "lossy"
+note = "A composition split is not a plant item; the tee shows the topology, not the split ratio."
+
+[[unit]]
+azoth_id = "unit_ops.compressor"
+symbol = "CentrifugalCompressor"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.cooler"
+symbol = "TubularHeatExchanger"
+disposition = "lossy"
+note = "The unit is a generic cooler; the shell-and-tube symbol states one geometry."
+
+[[unit]]
+azoth_id = "unit_ops.distillation_column"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The symbol carries the shell; trays or packing are a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.ejector"
+symbol = "AirEjector"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.expander"
+symbol = "SteamTurbine"
+disposition = "lossy"
+note = "A gas expander is drawn with the turbine symbol; the working fluid is not the steam the symbol names."
+
+[[unit]]
+azoth_id = "unit_ops.filter"
+symbol = "Strainer"
+disposition = "lossy"
+note = "The strainer symbol is the nearest reviewed filter symbol; media and mesh are a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.flare"
+symbol = "Flare"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.gas_scrubber"
+symbol = "ScrubbingSeparator"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.gibbs_reactor"
+symbol = "PressureVessel"
+disposition = "lossy"
+note = "No reactor symbol is in the set; the vessel shows the boundary, not the reaction."
+
+[[unit]]
+azoth_id = "unit_ops.heater"
+symbol = "Furnace"
+disposition = "lossy"
+note = "The fired-heater symbol is used for the generic heater; an electric or utility heater needs a datasheet note."
+
+[[unit]]
+azoth_id = "unit_ops.heat_exchanger"
+symbol = "TubularHeatExchanger"
+disposition = "lossy"
+note = "The unit is a two-stream exchanger of any kind; the symbol states one geometry."
+
+[[unit]]
+azoth_id = "unit_ops.manifold"
+symbol = "PipeTee"
+disposition = "lossy"
+note = "A manifold is drawn as a tee; the number of branches is a line-list item."
+
+[[unit]]
+azoth_id = "unit_ops.map_turbo_expander_compressor"
+symbol = "CentrifugalCompressor"
+disposition = "lossy"
+note = "The map form is a compressor with an expander on one shaft; one symbol cannot state both."
+
+[[unit]]
+azoth_id = "unit_ops.mixer"
+symbol = "PipeTee"
+disposition = "faithful"
+note = "A mixing junction is a tee."
+
+[[unit]]
+azoth_id = "unit_ops.packed_column"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The symbol carries the shell; the packing is a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.pipe"
+symbol = "PipeCoupling"
+disposition = "lossy"
+note = "A pipe run is a line, not an item; the coupling marks the unit boundary."
+
+[[unit]]
+azoth_id = "unit_ops.plug_flow_reactor"
+symbol = "PressureVessel"
+disposition = "lossy"
+note = "No reactor symbol is in the set; the vessel shows the boundary, not the reaction."
+
+[[unit]]
+azoth_id = "unit_ops.pump"
+symbol = "CentrifugalPump"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.rate_based_packed_column"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The symbol carries the shell; the rate-based formulation and the packing are datasheet items."
+
+[[unit]]
+azoth_id = "unit_ops.separator"
+symbol = "GravitationalSeparator"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.shortcut_distillation_column"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The symbol carries the shell; the shortcut model is not a drawing property."
+
+[[unit]]
+azoth_id = "unit_ops.simple_absorber"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The column symbol carries the shell; the absorber internals are a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.splitter"
+symbol = "PipeTee"
+disposition = "faithful"
+note = "A splitting junction is a tee."
+
+[[unit]]
+azoth_id = "unit_ops.stirred_tank_reactor"
+symbol = "PressureVessel"
+disposition = "lossy"
+note = "No reactor symbol is in the set; the vessel shows the boundary, and the agitator needs a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.stripping_column"
+symbol = "ProcessColumn"
+disposition = "lossy"
+note = "The symbol carries the shell; the internals are a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.tank"
+symbol = "Tank"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.three_phase_separator"
+symbol = "GravitationalSeparator"
+disposition = "lossy"
+note = "The separator symbol carries one liquid outlet; the third phase is a datasheet item."
+
+[[unit]]
+azoth_id = "unit_ops.throttling_valve"
+symbol = "GlobeValve"
+disposition = "faithful"
+note = ""
+
+[[unit]]
+azoth_id = "unit_ops.turbo_expander_compressor"
+symbol = "CentrifugalCompressor"
+disposition = "lossy"
+note = "One symbol cannot state both the compressor and the expander on the shaft."

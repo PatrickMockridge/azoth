@@ -448,6 +448,7 @@ SPEC_GENERATORS = frozenset(
         "gen_models",
         "gen_palette",
         "gen_parameter_bounds",
+        "gen_pnid_mapping",
         "gen_python_bridge",
         "gen_python_record_outputs",
         "gen_python_records",
@@ -550,6 +551,7 @@ NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
     # registration sweeps, which is what a standards change is verified by.
     "standards": (),
     "batch": (f"{TESTS}/test_batch.py",),
+    "feed": (f"{TESTS}/feed",),
     "properties": (f"{TESTS}/test_properties.py", f"{TESTS}/test_data_agreement.py"),
     # `azoth.core` is the Python mirror of `azoth-core`: units, dispatch and the record
     # machinery that every other namespace imports. The tests that name it are the unit,
@@ -581,6 +583,7 @@ MODULE_TESTS: dict[str, tuple[str, ...]] = {
     "_dispatch": (f"{TESTS}/test_dispatch.py", f"{TESTS}/test_cross_impl.py"),
     "_rust_bridge": (f"{TESTS}/test_registration_completeness.py",),
     "dexpi": (f"{TESTS}/test_dexpi.py",),
+    "feed": (f"{TESTS}/feed",),
 }
 
 #: Ids whose cross-implementation cases are slow-sweep only (`test_cross_impl_slow`), so
@@ -633,8 +636,13 @@ SPEC_TREES: tuple[tuple[str, Claim], ...] = (
                     SCRIPT,
                     "python tools/gen_ui_fixtures.py --check",
                 ),
+                Command(
+                    "the palette-to-symbol table covers the palette",
+                    SCRIPT,
+                    "python tools/gen_pnid_mapping.py --check",
+                ),
             ),
-            files=(f"{TESTS}/test_gen_ui_fixtures.py",),
+            files=(f"{TESTS}/test_gen_ui_fixtures.py", f"{TESTS}/test_gen_pnid_mapping.py"),
             generated=True,
         ),
     ),

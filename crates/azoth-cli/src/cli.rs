@@ -79,10 +79,16 @@ pub enum PnidCommand {
     Drawing(PnidInputArgs),
     /// Apply one command and print the envelope.
     Edit(PnidEditArgs),
-    /// Write the sheet as DEXPI XML or DXF.
+    /// Write the sheet as DEXPI XML, DXF or SVG.
     Export(PnidExportArgs),
     /// Read a Proteus file into the native TOML.
     Import(PnidImportArgs),
+    /// Place a first-cut P&ID from a flowsheet.
+    FromFlowsheet(PnidFromFlowsheetArgs),
+    /// Write the projected sheet as SVG.
+    Render(PnidRenderArgs),
+    /// Compare a drawing with its flowsheet.
+    Reconcile(PnidReconcileArgs),
 }
 
 #[derive(Debug, clap::Args)]
@@ -136,6 +142,56 @@ pub struct PnidImportArgs {
     /// The native TOML to write; `-` is stdout.
     #[arg(long)]
     pub out: String,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidFromFlowsheetArgs {
+    /// The flowsheet TOML.
+    #[arg(long)]
+    pub flowsheet: std::path::PathBuf,
+    /// The sheet size: A0, A1, A2, A3 or A4.
+    #[arg(long, default_value = "a1")]
+    pub sheet: String,
+    /// The drawing number.
+    #[arg(long)]
+    pub drawing_no: Option<String>,
+    /// The issue revision.
+    #[arg(long)]
+    pub revision: Option<String>,
+    /// The drawing title.
+    #[arg(long)]
+    pub title: Option<String>,
+    #[arg(long)]
+    pub project: Option<String>,
+    #[arg(long)]
+    pub plant: Option<String>,
+    /// The native TOML to write; `-` is stdout.
+    #[arg(long, default_value = "-")]
+    pub out: String,
+    /// Write the report JSON here instead of printing it.
+    #[arg(long)]
+    pub report: Option<std::path::PathBuf>,
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidRenderArgs {
+    #[arg(long)]
+    pub input: std::path::PathBuf,
+    /// The SVG to write; `-` is stdout.
+    #[arg(long, default_value = "-")]
+    pub out: String,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidReconcileArgs {
+    #[arg(long)]
+    pub input: std::path::PathBuf,
+    #[arg(long)]
+    pub flowsheet: std::path::PathBuf,
     #[arg(long)]
     pub json: bool,
 }

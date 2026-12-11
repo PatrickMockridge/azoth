@@ -126,9 +126,12 @@ agent = [
     { name = "deepseek-harness-sdk" },
 ]
 dev = [
+    { name = "ipykernel" },
     { name = "jsonschema" },
     { name = "maturin" },
     { name = "mypy" },
+    { name = "nbclient" },
+    { name = "nbformat" },
     { name = "pydexpi" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -147,12 +150,15 @@ notebook = [
 [package.metadata]
 requires-dist = [
     { name = "deepseek-harness-sdk", marker = "extra == 'agent'", specifier = ">=0.2.2rc2,<0.3" },
+    { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.29" },
     { name = "ipykernel", marker = "extra == 'notebook'", specifier = ">=6.29" },
     { name = "jsonschema", marker = "extra == 'dev'", specifier = ">=4.20" },
     { name = "matplotlib", marker = "extra == 'notebook'", specifier = ">=3.9" },
     { name = "maturin", marker = "extra == 'dev'", specifier = ">=1.15" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13" },
+    { name = "nbclient", marker = "extra == 'dev'", specifier = ">=0.10" },
     { name = "nbclient", marker = "extra == 'notebook'", specifier = ">=0.10" },
+    { name = "nbformat", marker = "extra == 'dev'", specifier = ">=5.10" },
     { name = "nbformat", marker = "extra == 'notebook'", specifier = ">=5.10" },
     { name = "numpy", marker = "extra == 'notebook'", specifier = ">=1.26" },
     { name = "pandas", marker = "extra == 'notebook'", specifier = ">=2.2" },

@@ -1312,6 +1312,22 @@ def _plan_config(
         "gateSanctionedBridge": bool(plan.get("gate_sanctioned_bridge", True)),
         "reviewAfterMinutes": int(plan.get("review_after_minutes", 30)),
         "failureTripAfter": int(plan.get("failure_trip_after", 3)),
+        "contracts": bool(plan.get("contracts", True)),
+        "deliverableCheckers": [
+            str(item)
+            for item in plan.get(
+                "deliverable_checkers",
+                [
+                    "azoth-drawing-checker",
+                    "azoth-calculation-checker",
+                    "azoth-report-editor",
+                    "azoth-data-scientist",
+                    "azoth-data-visualiser",
+                    "azoth-reviewer",
+                    "azoth-planner-assistant",
+                ],
+            )
+        ],
         "risk": {
             "enabled": risk_enabled,
             "factors": factors,

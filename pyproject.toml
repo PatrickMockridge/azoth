@@ -59,6 +59,12 @@ dev = [
   # imports it, and the exchange itself runs in Rust. A missing check is an invisible gap, so
   # it is here rather than in an optional extra.
   "pydexpi>=2.1",
+  # `python/tests/feed/test_sheets.py` executes the notebook `write_sheet` renders, so the
+  # reader, the client and a kernel are all needed. CI installs this list and nothing else;
+  # without them the sheet test fails rather than skipping.
+  "nbformat>=5.10",
+  "nbclient>=0.10",
+  "ipykernel>=6.29",
 ]
 agent = [
   # The DeepSeek Harness runtime, when the npm `dsh` is not already on PATH. Exporting

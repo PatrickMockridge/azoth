@@ -54,6 +54,9 @@ fn run_pnid(args: PnidArgs) -> std::process::ExitCode {
         PnidCommand::Edit(edit) => pnid::edit(&edit),
         PnidCommand::Export(export) => pnid::export(&export),
         PnidCommand::Import(import) => pnid::import(&import),
+        PnidCommand::FromFlowsheet(from) => pnid::from_flowsheet(&from),
+        PnidCommand::Render(render) => pnid::render(&render),
+        PnidCommand::Reconcile(reconcile) => pnid::reconcile(&reconcile),
     };
     match outcome {
         Ok(outcome) => {

@@ -11,7 +11,7 @@ function harness() {
   }
 }
 
-test('apply registers the five azoth tools', () => {
+test('apply registers the six azoth tools', () => {
   const { ctx, tools } = harness()
   apply(ctx, { python: '/usr/bin/python3' })
   assert.deepEqual([...tools.keys()], [
@@ -20,6 +20,7 @@ test('apply registers the five azoth tools', () => {
     'azoth_spec',
     'azoth_intake',
     'azoth_calc',
+    'azoth_feed',
   ])
   const calc = tools.get('azoth_calc')
   assert.deepEqual(calc.parameters.required, ['id'])
