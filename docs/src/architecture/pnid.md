@@ -73,10 +73,19 @@ and a sheet with no piping.
 
 ## Doors
 
-`azoth pnid` has `catalogue`, `check`, `drawing`, `edit`, `export` and `import`;
+`azoth pnid` has `catalogue`, `check`, `drawing`, `edit`, `export` and `import`, plus the
+first-cut door: `from-flowsheet` places one ISO symbol per palette unit at the flowsheet's
+layout, tags it and connects the lines; `render` writes the projection as SVG; `reconcile`
+compares the drawing's tags and line numbers with the flowsheet.
 `azoth serve --pnid` exposes the same session at `POST /pnid`, and the wasm `PnidEditor`
 exposes it to the Drawing window. A served page uses the HTTP door; an unserved page loads
 the wasm module. The editor is deliberately not a second surface: all three answer with the
 same envelope, the same projection and the same writers.
+
+The first cut is equipment, boundaries and lines: instruments, controls and sizes are the
+draughtsman's additions. The native `export --format dexpi` is the P&ID's own Plant/Diagram
+package; until its semantic validation is closed, the issued exchange is the flowsheet's
+`azoth dexpi export --profile plant`, and the drawing checker holds the native export as an
+open item rather than shipping it as valid.
 
 *Enforcement: check — `tools/gen_pnid_symbols.py --check` and `tools/check_pnid_manifest.py` hold the symbol table and manifest to the vendored bytes; `crates/azoth-pnid/tests/` compares the symbols, sheet, layout, commands, issues, DEXPI inventory, Proteus import and DXF entities against the committed OpenPnID captures, and validates both exports with `xmllint` against the pinned XSD; `python/tests/test_pnid_export.py` loads the exported DEXPI with pyDEXPI; and `tools/gen_ui_fixtures.py --check` holds the Drawing window's fixtures to the CLI.*

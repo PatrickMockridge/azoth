@@ -422,7 +422,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.basket_test_regression`](../process/basket_test_regression.md) | Basket-test regression | `partially_verified` | — |
 | [`process.bleve`](../process/bleve.md) | BLEVE fireball radiation | `partially_verified` | `azoth-flare-radiation-screening`, `azoth-jet-fire-radiation-screening` |
 | [`process.blocked_outlet_overpressure`](../process/blocked_outlet_overpressure.md) | Blocked-outlet overpressure | `partially_verified` | `azoth-depressurization-screening` |
-| [`process.blocked_outlet_relief`](../process/blocked_outlet_relief.md) | Blocked outlet relief | `partially_verified` | `azoth-relief-load-screening` |
+| [`process.blocked_outlet_relief`](../process/blocked_outlet_relief.md) | Blocked outlet relief | `partially_verified` | `azoth-relief-case-closure`, `azoth-relief-load-screening` |
 | [`process.blowdown_pressure_profile`](../process/blowdown_pressure_profile.md) | Blowdown pressure profile | `partially_verified` | — |
 | [`process.bow_tie`](../process/bow_tie.md) | Bow-tie risk | `partially_verified` | — |
 | [`process.bubble_transfer_zone_release`](../process/bubble_transfer_zone_release.md) | Predictive bubble transfer-zone orifice release | `partially_verified` | — |
@@ -449,7 +449,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.fault_tree`](../process/fault_tree.md) | Fault tree | `partially_verified` | — |
 | [`process.filter`](../process/filter.md) | Filter | `partially_verified` | — |
 | [`process.finite_rate_release`](../process/finite_rate_release.md) | Finite-rate drift-flux orifice release | `partially_verified` | — |
-| [`process.fire_case_relief`](../process/fire_case_relief.md) | Fire case relief | `partially_verified` | `azoth-psv-orifice-screening`, `azoth-relief-load-screening` |
+| [`process.fire_case_relief`](../process/fire_case_relief.md) | Fire case relief | `partially_verified` | `azoth-psv-orifice-screening`, `azoth-relief-case-closure`, `azoth-relief-load-screening` |
 | [`process.fire_monitor_coverage`](../process/fire_monitor_coverage.md) | Fire monitor coverage | `partially_verified` | `azoth-firewater-deluge-design` |
 | [`process.fire_water_coverage_assessment`](../process/fire_water_coverage_assessment.md) | Fire-water coverage assessment | `partially_verified` | `azoth-firewater-deluge-design` |
 | [`process.fire_water_demand`](../process/fire_water_demand.md) | Fire-water demand | `partially_verified` | `azoth-firewater-deluge-design` |
@@ -503,7 +503,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.probit`](../process/probit.md) | Probit dose-response | `partially_verified` | `azoth-gas-dispersion-distance-screening` |
 | [`process.process_cost_estimate`](../process/process_cost_estimate.md) | Process cost estimate | `partially_verified` | — |
 | [`process.psv_fire_sizing`](../process/psv_fire_sizing.md) | PSV fire sizing | `partially_verified` | `azoth-depressurization-screening`, `azoth-psv-orifice-screening`, `azoth-relief-load-screening` |
-| [`process.psv_sizing`](../process/psv_sizing.md) | PSV sizing | `partially_verified` | `azoth-acoustic-induced-vibration-screening`, `azoth-depressurization-screening`, `azoth-psv-orifice-screening`, `azoth-relief-load-screening` |
+| [`process.psv_sizing`](../process/psv_sizing.md) | PSV sizing | `partially_verified` | `azoth-acoustic-induced-vibration-screening`, `azoth-depressurization-screening`, `azoth-psv-orifice-screening`, `azoth-relief-case-closure`, `azoth-relief-load-screening` |
 | [`process.psv_valve`](../process/psv_valve.md) | PSV latch and relief flow | `partially_verified` | `azoth-depressurization-screening` |
 | [`process.pump`](../process/pump.md) | Liquid pump duty and first-pass mechanical design: the isentropic or curve-driven head, outlet state, power, NPSH available and required, a cavitation flag, and the API 610 design sizing behind `mechanical_design`. Use it for pump hydraulics, an NPSH screen or a preliminary pump selection. | `partially_verified` | — |
 | [`process.pump_deadhead`](../process/pump_deadhead.md) | Pump deadhead and minimum-flow temperature rise | `partially_verified` | — |

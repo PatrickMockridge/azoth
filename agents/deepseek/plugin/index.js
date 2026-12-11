@@ -1,4 +1,4 @@
-// The DSH plugin: five tools over `python -m azoth.harness`.
+// The DSH plugin: six tools over `python -m azoth.harness` and `python -m azoth.feed`.
 //
 // It imports nothing from @deepseek-ai/*. `ToolsService.register` accepts a plain
 // ToolDefinition (`output.schema`, `output.render`, `execute`), so the plugin mounts by
@@ -6,7 +6,7 @@
 // `defineTool` compiles. All engineering logic lives in the Python bridge; this file only
 // validates the model's arguments and renders the envelope.
 
-import { runBridge } from './bridge.js'
+import { runBridge, runFeedBridge } from './bridge.js'
 
 export const name = 'azoth-calc'
 export const inject = ['tools']
@@ -435,6 +435,44 @@ export function apply(ctx, config = {}) {
         return runBridge('run', args, cfg, exec)
       },
       render: renderResult,
+    }),
+  )
+
+  ctx.tools.register(
+    tool({
+      name: 'azoth_feed',
+      description:
+        'The FEED deliverable tools. `sheet` renders calculation sheets and executed ' +
+        'notebooks from harness run records. `risk` joins the HAZOP worksheet and the ' +
+        'authored open items into the risk register and checks it. `economics` applies ' +
+        'the AACE class band, the coherent low/high corners and the open-risk gate. ' +
+        '`package` scaffolds, checks or seals the FEED folder and its manifest. A check ' +
+        'or seal that fails is the finding; do not present the folder as issued.',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', enum: ['sheet', 'risk', 'economics', 'package'] },
+          record: { type: 'string', description: 'one run-record JSON' },
+          records: { type: 'string', description: 'a directory of run records' },
+          out: { type: 'string', description: 'the output directory or file' },
+          name: { type: 'string', description: 'the sheet file stem' },
+          execute: { type: 'boolean', description: 'execute the sheet notebook' },
+          worksheet: { type: 'string', description: 'the HAZOP worksheet JSON' },
+          open_items: { type: 'string', description: 'the authored open-items TOML' },
+          basis: { type: 'string', description: 'the economics basis TOML' },
+          risks: { type: 'string', description: 'the risk register TOML' },
+          command: { type: 'string', enum: ['init', 'check', 'seal'] },
+          path: { type: 'string', description: 'the FEED package folder' },
+          case: { type: 'string', description: 'the case name for package init' },
+          revision: { type: 'string', description: 'the revision for package init' },
+          pdf: { type: 'boolean', description: 'require a PDF for every drawing' },
+          zip: { type: 'string', description: 'write the sealed package zip here' },
+        },
+        required: ['action'],
+        additionalProperties: false,
+      },
+      timeoutMs: cfg.timeoutMs,
+      execute: (args, exec) => runFeedBridge(args ?? {}, cfg, exec),
     }),
   )
 }

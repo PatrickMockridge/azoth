@@ -16,6 +16,25 @@ pub const PROCESS_MODEL: &str = "https://data.dexpi.org/models/2.0.0/Process.xml
 /// The Plant information model, at the release this crate pins.
 pub const PLANT_MODEL: &str = "https://data.dexpi.org/models/2.0.0/Plant.xml";
 
+/// The 2.0.1 URI of the same model. 2.0.1 publishes a byte-identical schema, so an exchange
+/// written to either release is the same document; the validator accepts both.
+pub const CORE_MODEL_201: &str = "https://data.dexpi.org/models/2.0.1/Core.xml";
+
+/// See [`CORE_MODEL_201`].
+pub const PROCESS_MODEL_201: &str = "https://data.dexpi.org/models/2.0.1/Process.xml";
+
+/// See [`CORE_MODEL_201`].
+pub const PLANT_MODEL_201: &str = "https://data.dexpi.org/models/2.0.1/Plant.xml";
+
+fn accepted(prefix: &str, source: &str) -> bool {
+    match prefix {
+        "Core" => source == CORE_MODEL || source == CORE_MODEL_201,
+        "Process" => source == PROCESS_MODEL || source == PROCESS_MODEL_201,
+        "Plant" => source == PLANT_MODEL || source == PLANT_MODEL_201,
+        _ => false,
+    }
+}
+
 /// The profile an exchange is written to or read as.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -46,17 +65,23 @@ impl Profile {
             .model
             .imports
             .iter()
-            .any(|import| import.source == PROCESS_MODEL);
+            .any(|import| accepted("Process", &import.source));
         let plant = document
             .model
             .imports
             .iter()
-            .any(|import| import.source == PLANT_MODEL);
+            .any(|import| accepted("Plant", &import.source));
         match (plant, process) {
             (true, false) => Some(Self::Plant),
             (false, true) => Some(Self::Process),
             _ => None,
         }
+    }
+
+    /// Whether `source` is an accepted URI for one of this profile's imports.
+    #[must_use]
+    pub fn accepts_import(self, prefix: &str, source: &str) -> bool {
+        self.imports().iter().any(|(name, _)| *name == prefix) && accepted(prefix, source)
     }
 
     /// The object types this profile supports.

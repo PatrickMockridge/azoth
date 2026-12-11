@@ -5240,7 +5240,7 @@ verification = "partially_verified"
 source_standard = "NeqSim process/safety/overpressure/BlockedOutletRelief.java"
 group = "process"
 lead = "azoth-lead-process"
-skills = ["azoth-relief-load-screening"]
+skills = ["azoth-relief-case-closure", "azoth-relief-load-screening"]
 
 [[id]]
 id = "process.blowdown_pressure_profile"
@@ -5591,7 +5591,7 @@ verification = "partially_verified"
 source_standard = "NeqSim process/safety/overpressure/FireCaseRelief.java"
 group = "process"
 lead = "azoth-lead-process"
-skills = ["azoth-psv-orifice-screening", "azoth-relief-load-screening"]
+skills = ["azoth-psv-orifice-screening", "azoth-relief-case-closure", "azoth-relief-load-screening"]
 
 [[id]]
 id = "process.fire_monitor_coverage"
@@ -6293,7 +6293,7 @@ verification = "partially_verified"
 source_standard = "NeqSim process/util/fire/ReliefValveSizing.java"
 group = "process"
 lead = "azoth-lead-process"
-skills = ["azoth-acoustic-induced-vibration-screening", "azoth-depressurization-screening", "azoth-psv-orifice-screening", "azoth-relief-load-screening"]
+skills = ["azoth-acoustic-induced-vibration-screening", "azoth-depressurization-screening", "azoth-psv-orifice-screening", "azoth-relief-case-closure", "azoth-relief-load-screening"]
 
 [[id]]
 id = "process.psv_valve"

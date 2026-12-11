@@ -129,6 +129,12 @@ number carries a range and an evidence row. Every open risk that affects a headl
 the risk register with its coverage or it makes the headline conditional. Run the package
 check before you record the report deliverable; a failing check is a blocking finding.
 
+A table, a figure or a notebook is a production task, not a paragraph: delegate it to the
+`azoth-data-analysis` or `azoth-data-visualisation` specialist under a contract, with the
+data manifest and the generation script as the artefact. The data scientist and data
+visualiser experts then review what those specialists produced; a figure with no source
+table, no units and no caption is blocking.
+
 Spawn the experts that own the draft in one assistant message, one `subagent` call each,
 with the draft path, the figure paths, the notebook path and the evidence index:
 

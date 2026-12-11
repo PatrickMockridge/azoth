@@ -1,6 +1,6 @@
 # Planning hierarchy
 
-The default agent: a planner that maps the request to seven group leads, each of which
+The default agent: a planner that maps the request to eight group leads, each of which
 answers a single-skill task itself or spawns one specialist per skill. The pipeline is
 
 `question → group → skill → result`
@@ -18,6 +18,7 @@ is a peer of the leads and checks units, provenance and claims independently.
 | `azoth-lead-flow` | flow-assurance, subsea |
 | `azoth-lead-field` | field-development, environment |
 | `azoth-lead-data` | engineering-data, reporting |
+| `azoth-lead-draughting` | draughting |
 
 Depth is two: planner (0) → lead (1) → specialist (2). A specialist mounts no
 `subagent` tool, so a third-level spawn is impossible. The live pool is

@@ -38,6 +38,9 @@ Skills are grouped under `skills/<domain>/`:
   `pvt/`, `subsea/`, `field-development/`, `environment/`, `subsurface/`,
   `reporting/`, `engineering-data/` — where a `screening`/`advisory`/`data-retrieval`
   skill is a placeholder until the port reaches the tranche that backs it.
+- `draughting/` — the drawing office: PFD/P&ID authoring over the native P&ID model,
+  DEXPI exchange, the ISO sheet and register, the line list and MTO, and the independent
+  drawing check.
 
 See [The roadmap](./roadmap.md) for which tranche backs each domain.
 

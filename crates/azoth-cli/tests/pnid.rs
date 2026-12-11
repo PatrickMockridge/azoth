@@ -91,3 +91,67 @@ fn a_proteus_file_imports_to_the_native_toml() {
     assert!(text.contains("schema_version = 1"));
     assert!(text.contains("FT-101"));
 }
+
+#[test]
+fn a_flowsheet_becomes_a_rendered_and_reconciled_sheet() {
+    let flowsheet = root()
+        .join("specs/flowsheets/demo.toml")
+        .display()
+        .to_string();
+    let native = temp("generated.pnid.toml");
+    let report_path = temp("generated.report.json");
+    let generated = azoth(&[
+        "pnid",
+        "from-flowsheet",
+        "--flowsheet",
+        &flowsheet,
+        "--sheet",
+        "a1",
+        "--drawing-no",
+        "AZ-DEMO-PFD-001",
+        "--revision",
+        "A",
+        "--out",
+        &native,
+        "--report",
+        &report_path,
+    ]);
+    assert!(
+        generated.status.success(),
+        "{}",
+        String::from_utf8_lossy(&generated.stderr)
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&report_path).unwrap()).unwrap();
+    assert_eq!(report["items"], 6);
+    assert_eq!(report["pipes"], 6);
+    assert_eq!(report["unmapped_units"].as_array().unwrap().len(), 0);
+
+    let rendered = azoth(&[
+        "pnid",
+        "render",
+        "--input",
+        &native,
+        "--out",
+        &temp("generated.svg"),
+    ]);
+    assert!(
+        rendered.status.success(),
+        "{}",
+        String::from_utf8_lossy(&rendered.stderr)
+    );
+    let svg = std::fs::read_to_string(temp("generated.svg")).unwrap();
+    assert!(svg.starts_with("<svg"));
+    assert!(svg.contains("AZ-DEMO-PFD-001"));
+
+    let reconciling = azoth(&[
+        "pnid",
+        "reconcile",
+        "--input",
+        &native,
+        "--flowsheet",
+        &flowsheet,
+    ]);
+    assert!(reconciling.status.success());
+    assert!(String::from_utf8_lossy(&reconciling.stdout).contains("agree"));
+}

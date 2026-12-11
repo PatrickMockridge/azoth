@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import inspect
+import json
 import platform
 from collections.abc import Mapping
 from pathlib import Path
@@ -173,11 +174,26 @@ def run(
         "kind": "result",
         "id": calc_id,
         "backend": selected,
+        "inputs": inputs,
         "result": document,
+        "record": {
+            "schema": "azoth.calc-record/1",
+            "id": calc_id,
+            "backend": selected,
+            "inputs_sha256": _digest(inputs),
+            "result_sha256": _digest(document),
+            "record_sha256": _digest({"id": calc_id, "inputs": inputs, "result": document}),
+        },
     }
     if intake_block is not None:
         envelope["intake"] = intake_block
     return envelope
+
+
+def _digest(value: Any) -> str:
+    """A stable SHA-256 over a JSON value, for the run record and the calc sheet."""
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def version_info() -> dict[str, Any]:

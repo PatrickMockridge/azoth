@@ -594,8 +594,15 @@ def skills_screening_p11() -> int:
 
 
 def skills_placeholders() -> int:
-    """Every skill that is not `azoth`-basis - a placeholder, by the catalogue's own words."""
-    return positive(len(_skills()) - skills_azoth(), "placeholder skills")
+    """The skills that produce no azoth number: screening, advisory and data-retrieval.
+
+    A `hybrid` skill calls the library for part of its answer, so it is not a placeholder;
+    counting it as one made the catalogue's statement about placeholders wrong.
+    """
+    return positive(
+        skills_screening() + skills_advisory() + skills_data_retrieval(),
+        "placeholder skills",
+    )
 
 
 def skills_screening() -> int:

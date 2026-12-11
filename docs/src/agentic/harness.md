@@ -161,7 +161,8 @@ contain, in one registry:
 - the engineer trio: `azoth-engineer`, `azoth-engineer-checker`,
   `azoth-engineer-originator`;
 - the deliverable experts named by `[deliverables]`: `azoth-report-editor`,
-  `azoth-data-scientist`, `azoth-data-visualiser`;
+  `azoth-data-scientist`, `azoth-data-visualiser`, `azoth-drawing-checker` and
+  `azoth-calculation-checker`;
 - the HAZOP quartet and the intake quartet, as `[studies.*]` declare them;
 - the team seam reserved by the custom-team clause below.
 
@@ -227,9 +228,9 @@ id (`deepseek-official`, `openai`, `anthropic`, `moonshotai`, `minimax`).
 
 ## The model's tool surface
 
-The calculation plugin registers five tools. Four are calls to the bridge, one of which
-reviews the supplied evidence; the fifth is the orientation the model reads when the user
-asks what azoth can do. The planning guard adds a sixth:
+The calculation plugin registers six tools. Five are calls to the bridge, one of which
+reviews the supplied evidence; the sixth is the orientation the model reads when the user
+asks what azoth can do. The planning guard adds a seventh:
 
 | tool | arguments | bridge command |
 |---|---|---|
@@ -238,7 +239,14 @@ asks what azoth can do. The planning guard adds a sixth:
 | `azoth_spec` | `id`, `full` | `spec` |
 | `azoth_intake` | `dossier` or `dossier_path`, optional `id` | `review` |
 | `azoth_calc` | `id`, `inputs` or `dossier`/`dossier_path`, `keycard`, `backend` | `run` |
+| `azoth_feed` | `action` = `sheet`, `risk`, `economics` or `package`, with its arguments | `azoth.feed` (a second Python module) |
 | `azoth_plan` | `action` and its arguments; see the planning guard | none; records the decision tree |
+
+`azoth_feed` is the delivery surface: it renders calculation sheets from harness records,
+builds and checks the risk register, bands the economics, and scaffolds, checks or seals the
+FEED package. The drawings are produced by the `azoth pnid` and `azoth dexpi` commands the
+draughting skills call; the package check is what refuses an unvalidated DEXPI file, an
+unlisted artefact, a point-value headline or a blocking open risk.
 
 Each `catalogue` item carries a purpose `summary`, its `summary_source` (`spec` or `name`),
 its `verification` status, the `group` and `lead` that own it, and the `skills` that cover

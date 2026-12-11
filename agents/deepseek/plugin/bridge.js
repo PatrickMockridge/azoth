@@ -221,6 +221,76 @@ export async function runBridge(tool, args, cfg, exec = {}) {
   })
 }
 
+export function buildFeedInvocation(args, cfg) {
+  if (!cfg || !cfg.python) {
+    throw new Error('azoth bridge: config.python is required')
+  }
+  const pythonpath = [...(cfg.pythonpath ?? []), process.env.PYTHONPATH]
+    .filter(Boolean)
+    .join(delimiter)
+  const env = {
+    ...process.env,
+    PYTHONPATH: pythonpath,
+    PYTHONDONTWRITEBYTECODE: '1',
+  }
+  const base = [cfg.python, '-B', '-m', 'azoth.feed']
+  const action = String(args.action ?? '')
+  let argv
+  if (action === 'sheet') {
+    argv = [...base, 'sheet']
+    if (args.record) argv.push('--record', String(args.record))
+    if (args.records) argv.push('--records', String(args.records))
+    if (!args.record && !args.records) {
+      throw new Error('azoth_feed: `record` or `records` is required')
+    }
+    argv.push('--out', String(args.out ?? 'calculations'), '--json')
+    if (args.name) argv.push('--name', String(args.name))
+    if (args.execute === true) argv.push('--execute')
+  } else if (action === 'risk') {
+    if (!args.worksheet) throw new Error('azoth_feed: `worksheet` is required')
+    argv = [...base, 'risk', '--worksheet', String(args.worksheet)]
+    if (args.open_items) argv.push('--open-items', String(args.open_items))
+    argv.push('--out', String(args.out ?? 'risks/risk_register.toml'), '--json')
+  } else if (action === 'economics') {
+    if (!args.basis) throw new Error('azoth_feed: `basis` is required')
+    argv = [...base, 'economics', '--basis', String(args.basis)]
+    if (args.risks) argv.push('--risks', String(args.risks))
+    argv.push('--out', String(args.out ?? 'economics/economics.toml'))
+  } else if (action === 'package') {
+    const command = String(args.command ?? 'check')
+    if (!['init', 'check', 'seal'].includes(command)) {
+      throw new Error('azoth_feed: package command must be init, check or seal')
+    }
+    if (!args.path) throw new Error('azoth_feed: `path` is required')
+    argv = [...base, 'package', command, String(args.path), '--json']
+    if (command === 'init') {
+      if (!args.case) throw new Error('azoth_feed: package init needs `case`')
+      argv.push('--case', String(args.case))
+      if (args.revision) argv.push('--revision', String(args.revision))
+    } else {
+      if (args.pdf === true) argv.push('--pdf')
+      if (args.zip) argv.push('--zip', String(args.zip))
+    }
+  } else {
+    throw new Error('azoth_feed: action must be sheet, risk, economics or package')
+  }
+  return {
+    command: argv[0],
+    args: argv.slice(1),
+    env,
+    cwd: cfg.cwd,
+  }
+}
+
+export async function runFeedBridge(args, cfg, exec = {}) {
+  const invocation = buildFeedInvocation(args, cfg)
+  return runProcess(invocation, {
+    timeoutMs: cfg.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+    maxOutputBytes: cfg.maxOutputBytes ?? DEFAULT_MAX_OUTPUT_BYTES,
+    signal: exec.signal,
+  })
+}
+
 export async function selftest(cfg) {
   const version = await runBridge('version', {}, cfg)
   const catalogue = await runBridge('catalogue', { limit: 1 }, cfg)

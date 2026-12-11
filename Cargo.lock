@@ -136,6 +136,7 @@ name = "azoth-pnid"
 version = "0.2.1"
 dependencies = [
  "azoth-dexpi",
+ "azoth-process",
  "serde",
  "serde_json",
  "thiserror",

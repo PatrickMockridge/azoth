@@ -817,3 +817,91 @@ description = "Independently check a calculation sheet or economics table: input
 calculation_basis = "advisory"
 path = "skills/engineering-data/calculation-check/SKILL.md"
 tags = ["engineering-data", "calculation", "checking"]
+
+[[skill]]
+name = "azoth-pfd-and-pid-authoring"
+version = "0.1.0"
+description = "Turn a simulation flowsheet into a tagged, to-scale PFD and first-cut P&ID with ISO symbols, line numbers and a title block. USE WHEN: a study needs a process drawing, a drawing is missing from a FEED package, or a schematic has to become an engineering sheet."
+calculation_basis = "advisory"
+path = "skills/draughting/pfd-and-pid-authoring/SKILL.md"
+tags = ["draughting", "pfd", "pid", "dexpi"]
+
+[[skill]]
+name = "azoth-dexpi-exchange"
+version = "0.1.0"
+description = "Export a flowsheet or drawing as DEXPI 2.0, validate the file and read a partner's file back. USE WHEN: a drawing must be exchanged with a CAD or CAE tool, a DEXPI file must be validated, or an imported file must be read as a flowsheet scaffold."
+calculation_basis = "advisory"
+path = "skills/draughting/dexpi-exchange/SKILL.md"
+tags = ["draughting", "dexpi", "exchange"]
+
+[[skill]]
+name = "azoth-drawing-sheet-and-register"
+version = "0.1.0"
+description = "Lay a drawing on a bordered ISO sheet, complete its title block and keep the register that indexes every issued sheet. USE WHEN: a drawing is about to be issued, a revision changes, or the drawing set's index must be assembled for a FEED package."
+calculation_basis = "advisory"
+path = "skills/draughting/drawing-sheet-and-register/SKILL.md"
+tags = ["draughting", "sheet", "register", "title-block"]
+
+[[skill]]
+name = "azoth-line-list-and-mto"
+version = "0.1.0"
+description = "Derive the line list and material take-off from the process model and reconcile them with the drawing. USE WHEN: a FEED package needs a line list, an MTO, or the drawing's lines and tags must reconcile with the model that sized them."
+calculation_basis = "advisory"
+path = "skills/draughting/line-list-and-mto/SKILL.md"
+tags = ["draughting", "line-list", "mto"]
+
+[[skill]]
+name = "azoth-calculation-write-up"
+version = "0.1.0"
+description = "Turn a harness run record into a checkable calculation sheet: inputs, method, outputs, checks, provenance and a notebook that re-runs it. USE WHEN: a FEED package needs a calculation sheet, a result must be written up for a report, or a loose script must become a deliverable."
+calculation_basis = "advisory"
+path = "skills/reporting/calculation-write-up/SKILL.md"
+tags = ["reporting", "calculation", "notebook"]
+
+[[skill]]
+name = "azoth-result-uncertainty"
+version = "0.1.0"
+description = "Present every conceptual- and FEED-stage result with the range and basis it actually has. USE WHEN: a report, table or decision record states a headline number at concept, study, screening or FEED stage, especially a cost, NPV, levelised cost or equipment duty."
+calculation_basis = "hybrid"
+path = "skills/reporting/result-uncertainty/SKILL.md"
+tags = ["reporting", "uncertainty", "range"]
+
+[[skill]]
+name = "azoth-economic-uncertainty"
+version = "0.1.0"
+description = "Band CAPEX, OPEX, levelised cost and NPV with the AACE class estimate and the study's sensitivities, and carry the open-risk gate. USE WHEN: a FEED or concept study states an economic result, a class-4 estimate is quoted, or a decision needs a range rather than a point."
+calculation_basis = "hybrid"
+path = "skills/field-development/economic-uncertainty/SKILL.md"
+tags = ["field-development", "economics", "aace", "uncertainty"]
+
+[[skill]]
+name = "azoth-risk-adjusted-economics"
+version = "0.1.0"
+description = "Carry the open risks into the economics and make the headline conditional when a gating risk has no coverage. USE WHEN: a FEED economics is assembled, a HAZOP or open item has a cost impact, or a report states an NPV while materials, relief or line sizing are still open."
+calculation_basis = "hybrid"
+path = "skills/field-development/risk-adjusted-economics/SKILL.md"
+tags = ["field-development", "risk", "economics"]
+
+[[skill]]
+name = "azoth-feed-risk-register"
+version = "0.1.0"
+description = "Join the HAZOP worksheet, the open items and the design changes into one register with an owner, a coverage and a headline gate. USE WHEN: a HAZOP has finished, a FEED package is being assembled, or an open item must be carried into the economics."
+calculation_basis = "hybrid"
+path = "skills/field-development/feed-risk-register/SKILL.md"
+tags = ["field-development", "risk", "hazop", "register"]
+
+[[skill]]
+name = "azoth-materials-selection-screening"
+version = "0.1.0"
+description = "Screen a process service against the material rules that govern it: hydrogen embrittlement, sour service, low-temperature service and corrosion allowance. USE WHEN: a FEED study needs a material class, a hydrogen or H2S service is present, or a report claims an NPV while the materials are not selected."
+calculation_basis = "advisory"
+path = "skills/process/materials-selection/SKILL.md"
+tags = ["process", "materials", "hydrogen", "sour-service"]
+
+[[skill]]
+name = "azoth-relief-case-closure"
+version = "0.1.0"
+description = "Drive every relief case to a disposition: sized, not required, or carried open with a device and its economics. USE WHEN: a FEED study has a relief and flare study, a governing case has no orifice, or a report claims a complete train while a relief case is open."
+calculation_basis = "hybrid"
+path = "skills/safety/relief-case-closure/SKILL.md"
+tags = ["safety", "relief", "psv", "closure"]

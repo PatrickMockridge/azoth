@@ -15,7 +15,7 @@ The orchestration layer: skills combined into agents, and agents composed into t
   a role is a named process, a team its parallel composition.
 
 Four compositions run today. The default is a **planning hierarchy** — a planner root,
-seven group leads, one specialist per catalog skill and a reviewer — whose definition is
+eight group leads, one specialist per catalog skill and a reviewer — whose definition is
 [`agents/hierarchy/README.md`](hierarchy/README.md). **HAZOP** — four roles, chair,
 process, safety and scribe — runs over the pipeline
 `guideword → deviation → cause → consequence → safeguard`; its definition is
