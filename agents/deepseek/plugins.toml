@@ -37,6 +37,26 @@ tests = ["agents/deepseek/plugin/test/guard.test.mjs"]
 
 [[row]]
 kind = "fixed"
+id = "azoth-delegate"
+module = "agents/deepseek/plugin/delegate.js"
+plane = "host"
+owner = "launcher"
+modes = ["web", "headless"]
+condition = "engineer persona, [plan].enabled, [plan].contracts, delegate file exists"
+tests = ["agents/deepseek/plugin/test/delegate.test.mjs"]
+
+[[row]]
+kind = "fixed"
+id = "ui-brand-official"
+module = "shipped"
+plane = "browser"
+owner = "launcher"
+modes = ["web"]
+condition = "engineer persona, web mode; disabled so Azoth owns the brand"
+tests = ["python/tests/test_launch_dsh.py"]
+
+[[row]]
+kind = "fixed"
 id = "azoth-ui"
 module = "agents/deepseek/ui/index.js"
 plane = "browser"

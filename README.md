@@ -91,10 +91,11 @@ them different.
   their card and EOS, recorded signatures, limits and r-gen references — with
   `python -m azoth.qos`.
 
-## The DeepSeek Harness interface
+## The Azoth agent app
 
-DeepSeek Harness (`dsh`) is the runtime the agentic layer executes on — MIT-licensed,
-plugin-first, and a `0.2` developer preview. The launcher exports the skills, pins the
+The Azoth agent app runs on DeepSeek Harness (`dsh`) — MIT-licensed, plugin-first, and a
+`0.2` developer preview. Azoth owns the product surface, skills, calculations, planning
+guard and workspace flow; DSH is the runtime. The launcher exports the skills, pins the
 checkout as the session workspace, renders the profile overlay, and starts it:
 
 ```bash
@@ -104,8 +105,8 @@ python tools/launch_dsh.py web --permission-mode read-only --provider openai --m
 python tools/launch_dsh.py headless --permission-mode read-only "Size a pump for 100 m³/h"
 ```
 
-The task-oriented manual is [Running the DeepSeek Harness](https://patrickmockridge.github.io/azoth/manual/using/deepseek-harness.html),
-and the normative contract is [the DeepSeek Harness chapter](docs/src/agentic/harness.md).
+The task-oriented manual is [Running the Azoth app](https://patrickmockridge.github.io/azoth/manual/using/deepseek-harness.html),
+and the normative contract is [the integration contract](docs/src/agentic/harness.md).
 
 The default experience mounts the planning hierarchy: a planner root, the group leads,
 one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 106
@@ -119,6 +120,14 @@ by the planner after assembly and by the paired checker before it signs; they re
 numbered findings and the drafting agent applies them.
 `--max-agents` sets the live subagent pool; `--no-team` chooses the solo engineer as
 the web default; `--persona software` leaves DSH's coding preset in place.
+
+The web app opens on the **Project** tab: the agent tree, a Gantt of contract phases, the
+producer/checker matrix and a challenge composer, with a typed delegation form. The Studio
+and Project header show the absolute workspace path and the study root; **New study
+workspace** creates the folder, scaffolds the FEED package, adopts the workspace and starts
+the planner in one step. The deliverable workspaces are one registry,
+[`agents/deepseek/workspaces.toml`](agents/deepseek/workspaces.toml), enforced by the guard
+and the package check.
 
 | Surface | Names | What it exposes |
 |---|---|---|

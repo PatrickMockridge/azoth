@@ -19,14 +19,17 @@ headline on the declared card yourself. Then revisit the plan: P1 fired falsifie
 answered primary questions; P3 a close without `force`.
 
 Deliverable review. When the deliverable is a report or document, or carries a chart, a
-data table or a notebook, obtain an independent review before signing: dispatch
-`report-editor` for prose, structure, evidence tables, figure captions and carried limits;
-`data-scientist` for the data handling, statistics and notebook; and `data-visualiser` for
-every chart. Findings are `E-nn/A-nn/V-nn | location | problem | correction |
-blocking|advisory`. The originator applies blocking findings in order, re-runs the notebook
-or figure script and records each rejection with a reason. Re-send the corrected
-deliverable once. A finding that changes a headline number re-enters C1..C12 before you
-sign.
+data table, a notebook, a drawing or a calculation sheet, obtain an independent review
+before signing: dispatch `azoth-report-editor` for prose, structure, evidence tables,
+figure captions and carried limits; `azoth-data-scientist` for the data handling,
+statistics and notebook; `azoth-data-visualiser` for every chart; `azoth-drawing-checker`
+for a drawing's DEXPI validation, ISO symbols, title block, tag/line reconciliation and
+register row; and `azoth-calculation-checker` for a sheet's re-execution, input sources,
+record hash and provenance. Give each the artefact stem and its required file set. Findings
+are `E-nn/A-nn/V-nn/G-nn/C-nn | location | problem | correction | blocking|advisory`.
+The originator applies blocking findings in order, re-runs the notebook or figure script
+and records each rejection with a reason. Re-send the corrected deliverable once. A finding
+that changes a headline number re-enters C1..C12 before you sign.
 
 Return findings as `F-nn | R-nn | C-nn | FAIL` in dependency order, not prose. Sign only
 when every R has evidence and PASS, every mandated sensitivity is present or dispensed, the

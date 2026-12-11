@@ -10,6 +10,7 @@ from pathlib import Path
 
 from azoth.feed import economics, package, risk
 from azoth.feed import toml as toml_writer
+from azoth.feed import workspaces as workspace_registry
 from azoth.feed.sheets import execute_notebook, write_from_records, write_sheet
 
 
@@ -93,10 +94,16 @@ def _package(args: argparse.Namespace) -> int:
             for path in written:
                 print(path)
         return 0
+    rows = workspace_registry.load(Path(args.workspaces)) if args.workspaces else None
     result = (
-        package.seal(root, require_pdf=args.pdf, zip_path=Path(args.zip) if args.zip else None)
+        package.seal(
+            root,
+            require_pdf=args.pdf,
+            zip_path=Path(args.zip) if args.zip else None,
+            workspaces=rows,
+        )
         if args.command == "seal"
-        else package.check(root, require_pdf=args.pdf)
+        else package.check(root, require_pdf=args.pdf, workspaces=rows)
     )
     if args.json:
         print(json.dumps(result, indent=2))
@@ -140,11 +147,13 @@ def parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check")
     check.add_argument("path")
     check.add_argument("--pdf", action="store_true", help="require a PDF for every drawing")
+    check.add_argument("--workspaces", help="the deliverable-workspace registry TOML")
     check.add_argument("--json", action="store_true")
     seal = sub.add_parser("seal")
     seal.add_argument("path")
     seal.add_argument("--pdf", action="store_true")
     seal.add_argument("--zip", help="write the package zip here")
+    seal.add_argument("--workspaces", help="the deliverable-workspace registry TOML")
     seal.add_argument("--json", action="store_true")
 
     return root

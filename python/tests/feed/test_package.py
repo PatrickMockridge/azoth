@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from azoth.feed import package
 from azoth.feed import toml as toml_writer
+from azoth.feed import workspaces as workspace_registry
+
+ROOT = Path(__file__).resolve().parents[3]
 
 SHEET = """# A calculation
 
@@ -52,10 +56,13 @@ Screening.
 
 def _fixture(root: Path) -> None:
     package.init(root, case="AZ-TEST", revision="A")
-    (root / "report" / "REPORT.md").write_text("# Report\n\nThe answer.\n", encoding="utf-8")
+    (root / "report" / "report.md").write_text("# Report\n\nThe answer.\n", encoding="utf-8")
     (root / "calculations" / "CALC-001.md").write_text(SHEET, encoding="utf-8")
     (root / "calculations" / "CALC-001.record.json").write_text(
         json.dumps({"record": {"record_sha256": "abc"}}), encoding="utf-8"
+    )
+    (root / "drawings" / "DWG-001.pnid.toml").write_text(
+        'schema = "azoth.pnid/1"\n', encoding="utf-8"
     )
     (root / "drawings" / "DWG-001.xml").write_text("<Model/>", encoding="utf-8")
     (root / "drawings" / "DWG-001.svg").write_text("<svg/>", encoding="utf-8")
@@ -83,10 +90,10 @@ def _fixture(root: Path) -> None:
         "status": "draft",
         "document": [
             {
-                "path": "report/REPORT.md",
+                "path": "report/report.md",
                 "role": "report",
                 "revision": "A",
-                "sha256": package.sha256(root / "report" / "REPORT.md"),
+                "sha256": package.sha256(root / "report" / "report.md"),
             }
         ],
         "calculation": [
@@ -94,19 +101,41 @@ def _fixture(root: Path) -> None:
                 "id": "CALC-001",
                 "sheet": "calculations/CALC-001.md",
                 "record": "calculations/CALC-001.record.json",
+                "checked_by": "azoth-calculation-checker",
+                "contract": "C2",
             }
         ],
         "drawing": [
             {
                 "number": "DWG-001",
                 "revision": "A",
+                "source": "drawings/DWG-001.pnid.toml",
                 "dexpi": "drawings/DWG-001.xml",
                 "validation": "drawings/DWG-001.validation.json",
                 "svg": "drawings/DWG-001.svg",
                 "dxf": "drawings/DWG-001.dxf",
                 "dexpi_profile": "plant",
                 "checked_by": "azoth-drawing-checker",
+                "contract": "C1",
             }
+        ],
+        "signoff": [
+            {
+                "contract": "C1",
+                "artefact": "drawings/DWG-001",
+                "producer": "azoth-lead-draughting",
+                "checker": "azoth-drawing-checker",
+                "verdict": "pass",
+                "evidence": "drawings/DWG-001.validation.json",
+            },
+            {
+                "contract": "C2",
+                "artefact": "calculations/CALC-001",
+                "producer": "azoth-lead-process",
+                "checker": "azoth-calculation-checker",
+                "verdict": "pass",
+                "evidence": "calculations/CALC-001.record.json",
+            },
         ],
     }
     (root / "manifest.toml").write_text(toml_writer.dumps(manifest), encoding="utf-8")
@@ -126,7 +155,7 @@ def test_a_complete_package_passes_and_seals(tmp_path: Path) -> None:
 def test_a_tampered_report_fails_the_hash(tmp_path: Path) -> None:
     root = tmp_path / "pkg"
     _fixture(root)
-    (root / "report" / "REPORT.md").write_text("# A different report\n", encoding="utf-8")
+    (root / "report" / "report.md").write_text("# A different report\n", encoding="utf-8")
     result = package.check(root)
     assert not result["ok"]
     assert any("hash does not match" in finding for finding in result["findings"])
@@ -167,3 +196,57 @@ def test_a_blocked_economics_gate_fails(tmp_path: Path) -> None:
     result = package.check(root)
     assert not result["ok"]
     assert any("gate is blocked" in finding for finding in result["findings"])
+
+
+def _workspace_rows() -> dict[str, dict[str, Any]]:
+    return workspace_registry.load(ROOT / "agents" / "deepseek" / "workspaces.toml")
+
+
+def _manifest(root: Path) -> dict[str, Any]:
+    import tomllib
+
+    return tomllib.loads((root / "manifest.toml").read_text(encoding="utf-8"))
+
+
+def _write_manifest(root: Path, manifest: dict[str, Any]) -> None:
+    (root / "manifest.toml").write_text(toml_writer.dumps(manifest), encoding="utf-8")
+
+
+def test_a_complete_package_passes_the_workspace_registry(tmp_path: Path) -> None:
+    root = tmp_path / "pkg"
+    _fixture(root)
+    result = package.check(root, workspaces=_workspace_rows())
+    assert result["ok"], result["findings"]
+
+
+def test_a_drawing_path_outside_its_workspace_fails(tmp_path: Path) -> None:
+    root = tmp_path / "pkg"
+    _fixture(root)
+    manifest = _manifest(root)
+    manifest["drawing"][0]["svg"] = "calculations/DWG-001.svg"
+    _write_manifest(root, manifest)
+    result = package.check(root, workspaces=_workspace_rows())
+    assert not result["ok"]
+    assert any("not under drawings/" in finding for finding in result["findings"])
+
+
+def test_a_producer_signing_its_own_row_fails(tmp_path: Path) -> None:
+    root = tmp_path / "pkg"
+    _fixture(root)
+    manifest = _manifest(root)
+    manifest["signoff"][0]["checker"] = "azoth-lead-draughting"
+    _write_manifest(root, manifest)
+    result = package.check(root, workspaces=_workspace_rows())
+    assert not result["ok"]
+    assert any("signs its own artefact" in finding for finding in result["findings"])
+
+
+def test_a_contract_without_a_signoff_fails(tmp_path: Path) -> None:
+    root = tmp_path / "pkg"
+    _fixture(root)
+    manifest = _manifest(root)
+    manifest["signoff"] = []
+    _write_manifest(root, manifest)
+    result = package.check(root, workspaces=_workspace_rows())
+    assert not result["ok"]
+    assert any("no sign-off" in finding for finding in result["findings"])

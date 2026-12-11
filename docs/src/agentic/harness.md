@@ -1,9 +1,10 @@
 # The DeepSeek Harness integration contract
 
 DeepSeek Harness (`dsh`) is the runtime the agentic layer executes on: a plugin-first
-agent harness from DeepSeek AI, MIT-licensed and a `0.2` developer preview. azoth supplies
-the launcher, the engineering persona, the browser UI, the skills, the calculation tools,
-the planning guard and the HAZOP, intake and deliverable-expert role definitions.
+agent harness from DeepSeek AI, MIT-licensed and a `0.2` developer preview. The product is
+**Azoth**; DSH is the runtime. azoth supplies the launcher, the engineering persona, the
+browser UI, the skills, the calculation tools, the planning guard and the HAZOP, intake and
+deliverable-expert role definitions.
 
 This page is the normative contract for that integration. It governs the launcher, the
 host plugins, the browser entry, the presets, the skills, the providers, the guard, the
@@ -49,7 +50,7 @@ DSH is the product name; "DHS" is not a name used by this contract.
    launch MUST mount one roster containing every mode; a mode is a session choice, never a
    second server.
 3. **One browser entry.** `agents/deepseek/ui/` is one client plugin. Every surface — the
-   key gate, the provider sign-in, the welcome/studio, a future cockpit — is a module of
+   key gate, the provider sign-in, the welcome/studio, the Project cockpit — is a module of
    that entry. The first-run provider choice is the azoth welcome frame's modal; DSH's own
    credential onboarding is turned off in the web overlay, and later edits are DSH's
    Settings → Models. No second browser row, no second UI app.
@@ -203,6 +204,39 @@ The custom-team seam is reserved: a `azoth-team-lead` preset plus a generic
 spawns one specialist per role. It is not part of the current launcher. It MUST use the
 same preset/`allowedAgentPresets`/task-board mechanism; it MUST NOT introduce a parallel
 roster or a second delegation path.
+
+### Delegation contracts and the workspace registry
+
+A delegation is a typed contract recorded with `azoth_plan contract` before the task or the
+lead spawn: subject, lead, question, inputs with units and sources, artefacts, acceptance,
+checker, blocked-by, stop conditions and budget. `azoth_plan deliverable` records the
+returned artefact paths and the independent check. The contract state is project-rooted:
+the planner's session is the root, and a lead's write is checked against the root's
+contracts.
+
+`agents/deepseek/workspaces.toml` is the one deliverable-workspace registry. It binds each
+contract kind to a study-folder root, a naming rule, the files a stem stands for, and the
+independent checker. The launcher validates it (every kind owned exactly once, checkers in
+`[plan].deliverable_checkers`, roots relative); the guard enforces it at contract time and
+at write time; `azoth.feed package` validates the manifest against it; the browser renders
+the same rows. A contract artefact is a stem (`drawings/AZ-FEED-10-PFD-001`) or a single
+file; a deliverable passes only with its required file set.
+
+The hard write gate is part of the guard: the root planner may write only the workspaces
+marked `planner_may_write` (`report/`, the package files); a lead or specialist may write
+only a path its ancestor's started contract names, including the required suffixes of a
+stem. A producer path outside the study root is refused. Input workspaces (`model/`,
+`hazop/`, `materials/`) are not gated; paths outside every workspace are scratch. Legacy
+contracts without a workspace keep the older permissive behaviour so a resumed session is
+not bricked.
+
+`/azoth-delegate` is the direct command: it records the contract through the guard service,
+creates the Team task, and spawns the chosen lead with the contract rendered as its brief.
+It requires an open study plan; the browser routes the first delegation to the planner with
+an `azoth-delegate:` JSON block, which the planner records verbatim. Both paths share one
+schema and one guard validator. `/azoth-study` validates a study folder and scaffolds the
+FEED package when empty; the browser creates the folder through the directory-picker
+remote, adopts the workspace, and starts the planner.
 
 ## Providers, models and credentials
 
@@ -462,9 +496,14 @@ the `slots`, `modelDirectories`, `conversation` and `sessions` services and regi
 | slot | id | scope | surface |
 |---|---|---|---|
 | `conversation.input.dock` | `azoth-key-gate` | session | the composer freeze until a model is routable |
-| `conversation.input.dock` | `azoth-studio` | session | the modes-first session panel |
+| `conversation.input.dock` | `azoth-studio` | session | the modes-first session panel and the workspace path |
 | `conversation.hero.frame` | `azoth-welcome` | root | the welcome frame and the first-run provider modal |
 | `conversation.hero.options` | `azoth-starters` | session | the starter buttons |
+| `conversation.view` | `azoth-project` | session | the Project tab: agents, Gantt, deliverable matrix, risks, challenge and delegation |
+| `conversation.session.header.actions` | `azoth-project-strip` | session | the compact agents/deliverables/risks strip that opens Project |
+| `shell.overlay` | `azoth-new-study` | root | the new study workspace dialog |
+| `sidebar.brand.mark` | (single occupant) | root | the Azoth mark |
+| `sidebar.brand.name` | (single occupant) | root | the Azoth wordmark |
 
 The provider picker reads the `[providers]` table the launcher injects as
 `__AZOTH_PROVIDERS__` through DSH's `webserver/index-inject` event, joins each entry with
@@ -485,6 +524,45 @@ offers `startSession(undefined, { agentPreset })` for a new session. The studio 
 register `conversation.hero.agentPreset`, keep a second current-mode store, or enumerate a
 preset absent from the roster: the DSH preset chip and the studio read one roster and one
 projection.
+
+### The Project view and the workspace flow
+
+The Project tab is one `conversation.view` of the same entry. It reads the root session's
+`azothProject` projection (contracts, deliverables, sign-offs, risk and project root) plus
+DSH's `subagentCatalog`, `subagentTiming`, `agentTeam` and the session list
+(`parentSessionId`, `depth`, `running`, `updatedAt`, `cwd`, `agentPreset`). It renders the
+agent tree, a Gantt of contract phases and live turns, the producer/checker matrix, the
+risk-row contracts and sign-offs, a challenge composer for any agent or the planner, and
+the typed delegation form. It never parses conversation text or reads repository files.
+
+The form sends the same contract JSON to `/azoth-delegate` when the study plan is open; the
+direct command records the contract, creates the Team task and spawns the chosen lead. With
+no plan open, the form sends `azoth-delegate: {json}` to the planner, which records it
+verbatim. A successful command's contract reaches `azothProject` on the next `azoth_plan`
+result; the UI keeps the submitted payload as a pending row and the Team task appears
+immediately through `agentTeam`.
+
+The Studio shows the session's workspace title and **absolute path** above the mode cards,
+and the Project header shows the workspace path and the study root. The new-study dialog
+browses with `remote.directoryPicker.list`, creates the child folder with
+`createDirectory`, runs `/azoth-study`, adopts the result with `workspaces.create`, and
+starts `azoth-planner` with `startSession(workspaceId, …)` in one explicit state machine.
+It MUST NOT use the multi-step shipped workspace picker for a study folder, and it MUST
+offer a typed absolute path when the browse capability is absent.
+
+The client injects `uiConversation`, `workspaces`, `remote.commands`, `remote.subagents`,
+`remote.directoryPicker` and `remote.workspace` for these surfaces.
+
+### The product brand
+
+Azoth is the product; DeepSeek Harness is the runtime. `[brand]` in `harness.toml` declares
+the product, tagline and icon; the launcher injects it as `__AZOTH_BRAND__` and the entry
+sets `document.title`, the mobile-web-app title, the favicon links, the `sidebar.brand.mark`
+and `sidebar.brand.name` occupants and the home copy. The web overlay disables the shipped
+`ui-brand-official` row so its whale and wordmark do not render. DSH-owned settings and
+account pages keep their own copy because `ctx.locale.register` refuses a duplicate
+namespace and the browser MUST NOT intercept DOM text; the static `index.html` title can
+flash before the entry applies. Those residuals are stated, not hacked around.
 
 The UI MUST NOT use a user-visible string or a DOM attribute as a selector. A surface that
 needs the workspace uses a supported workspace-row action or

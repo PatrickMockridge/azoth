@@ -1,8 +1,9 @@
-# Running the DeepSeek Harness
+# Running the Azoth app
 
-DeepSeek Harness (`dsh`) is the runtime the agentic layer executes on. The launcher exports
-the skills, mounts the calculation plugin, the planning guard and the demo flowsheet, and
-starts either a browser app or a one-shot session. This page is the task-oriented manual.
+The Azoth app runs on DeepSeek Harness (`dsh`), the runtime the agentic layer executes on.
+The launcher exports the skills, mounts the calculation plugin, the planning guard and the
+demo flowsheet, and starts either a browser app or a one-shot session. This page is the
+task-oriented manual.
 The normative contract — the one-app invariants, ownership, the plugin manifest, providers
 and the bridge — is [the DeepSeek Harness chapter](../agentic/harness.md); the setup view is
 [`agents/deepseek/README.md`](../../../agents/deepseek/README.md).

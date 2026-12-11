@@ -112,6 +112,9 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
     URL,
     __AZOTH_PROVIDERS__: config.providers,
     __AZOTH_MANUAL_URL__: config.manualUrl,
+    __AZOTH_WORKSPACES__: config.workspaces,
+    __AZOTH_ROSTER__: config.roster,
+    __AZOTH_BRAND__: config.brand,
   }
   vm.runInNewContext(SOURCE, sandbox)
   assert.equal(module.id, 'azoth-dsh-ui')
@@ -164,8 +167,38 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
           value: Object.fromEntries(refs.map((ref) => [ref, { configured: false }])),
         }),
       },
+      commands: {
+        execute: async () => ({ ok: true, value: { kind: 'success', text: 'ok' } }),
+      },
+      subagents: {
+        prompt: async () => ({ ok: true, value: {} }),
+        interruptByUser: async () => ({ ok: true, value: {} }),
+      },
+      directoryPicker: {
+        list: async () => ({
+          ok: true,
+          value: { path: '/tmp', home: '/tmp', crumbs: [], entries: [], truncated: false },
+        }),
+        createDirectory: async (parent, name) => ({ ok: true, value: `${parent}/${name}` }),
+      },
     },
     uiWorkspace: { startSession() {} },
+    uiConversation: { binding: () => ({ activate() {} }) },
+    workspaces: {
+      list: snapshot({ items: [] }),
+      create: async (input) => ({
+        workspaceId: 'workspace-1',
+        title: 'study',
+        path: input.path,
+        sessionIds: [],
+      }),
+      rename: async (workspaceId, title) => ({
+        workspaceId,
+        title,
+        path: '',
+        sessionIds: [],
+      }),
+    },
     inject(_deps, callback) {
       callback(ctx)
     },
@@ -835,4 +868,280 @@ test('directoryEntry joins the provider on its settings namespace', () => {
   assert.equal(directoryEntry([entry], PROVIDERS[1]), entry)
   assert.equal(directoryEntry([], PROVIDERS[1]), undefined)
   assert.equal(directoryEntry(undefined, PROVIDERS[1]), undefined)
+})
+
+const WORKSPACES = {
+  drawings: {
+    label: 'Drawings',
+    root: 'drawings/',
+    kinds: ['drawing'],
+    stem: true,
+    required: ['svg', 'xml'],
+    checker: 'azoth-drawing-checker',
+    produces: true,
+    planner_may_write: false,
+  },
+  report: {
+    label: 'Report',
+    root: 'report/',
+    kinds: ['report'],
+    checker: 'azoth-report-editor',
+    produces: true,
+    planner_may_write: true,
+  },
+}
+
+const PROJECT_ROSTER = {
+  leads: [{ id: 'azoth-lead-draughting', label: 'Draughting lead' }],
+  experts: [],
+  checkers: ['azoth-drawing-checker', 'azoth-report-editor'],
+  limits: { maxDepth: 2, maxActiveSubagents: 64, maxTasks: 256 },
+}
+
+const BRAND = {
+  product: 'Azoth',
+  tagline: 'Process engineering',
+  icon: '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
+}
+
+function projectFixture() {
+  return {
+    schema: 'azoth.project/1',
+    projectRoot: 'study',
+    plan: { problem: 'Draw the FEED', criteria: ['tags'], riskBand: 'low', decisions: [{ id: 'D1' }] },
+    contracts: [
+      {
+        id: 'C1',
+        subject: 'PFD-001',
+        lead: 'azoth-lead-draughting',
+        question: 'Draw the PFD',
+        inputs: [],
+        artefacts: [
+          {
+            kind: 'drawing',
+            workspace: 'drawings',
+            path: 'study/drawings/AZ-FEED-10-PFD-001',
+            checker: 'azoth-drawing-checker',
+          },
+        ],
+        acceptance: [],
+        checker: 'azoth-drawing-checker',
+        blocked_by: [],
+        stop_when: [],
+        budget: { minutes: 60, calcs: 0, external_commands: 0 },
+        status: 'delivered',
+        at: '2026-12-11T10:00:00.000Z',
+        startedAt: '2026-12-11T10:01:00.000Z',
+        deliveredAt: '2026-12-11T10:30:00.000Z',
+      },
+    ],
+    deliverables: [
+      {
+        contract: 'C1',
+        status: 'delivered',
+        at: '2026-12-11T10:30:00.000Z',
+        artefacts: [
+          {
+            kind: 'drawing',
+            path: 'study/drawings/AZ-FEED-10-PFD-001',
+            checked_by: 'azoth-drawing-checker',
+            verdict: 'pass',
+            evidence: 'tags reconcile',
+          },
+        ],
+      },
+    ],
+    signoffs: [],
+  }
+}
+
+function treeFixture() {
+  return {
+    byId: {
+      root: {
+        id: 'root',
+        title: 'Planner',
+        projectionValues: { agentPreset: 'azoth-planner' },
+      },
+      lead: {
+        id: 'lead',
+        title: 'Draughting lead',
+        parentSessionId: 'root',
+        projectionValues: { agentPreset: 'azoth-lead-draughting' },
+      },
+    },
+  }
+}
+
+test('the workspace registry normalizes objects and arrays', () => {
+  const { workspaceRows } = load().internals
+  assert.equal(workspaceRows(WORKSPACES).length, 2)
+  assert.equal(workspaceRows({ workspace: WORKSPACES }).length, 2)
+  assert.equal(workspaceRows([{ id: 'drawings', root: 'drawings/' }])[0].id, 'drawings')
+  assert.equal(workspaceRows(undefined).length, 0)
+})
+
+test('the workspace line resolves the session cwd and title', () => {
+  const { workspaceForSession } = load().internals
+  const rows = [
+    { workspaceId: 'w1', title: 'Study', path: '/studies/one', sessionIds: ['s1'] },
+  ]
+  const found = workspaceForSession({ cwd: '/studies/one' }, { items: rows }, 's1')
+  assert.equal(found.workspaceId, 'w1')
+  assert.equal(found.title, 'Study')
+  assert.equal(found.path, '/studies/one')
+  assert.equal(workspaceForSession({ cwd: '/other' }, { items: rows }, 's2').path, '/other')
+})
+
+test('the project tree and root follow the session lineage', () => {
+  const { rootSessionId, projectTree } = load().internals
+  const list = treeFixture()
+  assert.equal(rootSessionId(list, 'lead'), 'root')
+  assert.equal(
+    JSON.stringify(projectTree(list, 'root').map((row) => [row.id, row.depth])),
+    JSON.stringify([
+      ['root', 0],
+      ['lead', 1],
+    ]),
+  )
+})
+
+test('the Gantt turns contracts into agent lanes and bars', () => {
+  const { buildGantt } = load().internals
+  const list = treeFixture()
+  const tree = [{ ...list.byId.root, depth: 0 }, { ...list.byId.lead, depth: 1 }]
+  const gantt = buildGantt(projectFixture(), tree, {}, Date.parse('2026-12-11T11:00:00Z'))
+  const lane = gantt.lanes.find((item) => item.id === 'lead')
+  assert.ok(lane)
+  assert.equal(lane.bars[0].label, 'PFD-001')
+  assert.equal(lane.bars[0].status, 'delivered')
+  assert.ok(gantt.end > gantt.start)
+})
+
+test('the deliverable matrix joins the contract, the checker and the file set', () => {
+  const { deliverableRows } = load().internals
+  const rows = deliverableRows(projectFixture(), workspaceRowsLocal())
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].producer, 'azoth-lead-draughting')
+  assert.equal(rows[0].checkedBy, 'azoth-drawing-checker')
+  assert.equal(rows[0].verdict, 'pass')
+  assert.deepEqual(rows[0].files, [
+    'study/drawings/AZ-FEED-10-PFD-001.svg',
+    'study/drawings/AZ-FEED-10-PFD-001.xml',
+  ])
+})
+
+function workspaceRowsLocal() {
+  return load().internals.workspaceRows(WORKSPACES)
+}
+
+test('a delegation payload fills the workspace root and refuses missing fields', () => {
+  const { delegationPayload } = load().internals
+  const built = delegationPayload(
+    {
+      projectRoot: 'study',
+      subject: 'PFD-001',
+      lead: 'azoth-lead-draughting',
+      question: 'Draw the PFD',
+      inputs: [{ name: 'flow', value: '10', unit: 'm3/h', source: 'basis' }],
+      artefacts: [{ kind: 'drawing', path: 'AZ-FEED-10-PFD-001' }],
+      acceptance: 'tags reconcile',
+      stopWhen: 'DEXPI invalid',
+      blockedBy: '',
+      minutes: '60',
+      calcs: '0',
+      external: '0',
+      checker: '',
+    },
+    WORKSPACES,
+  )
+  assert.equal(built.ok, true)
+  assert.equal(built.payload.contract.artefacts[0].path, 'study/drawings/AZ-FEED-10-PFD-001')
+  assert.equal(built.payload.contract.checker, 'azoth-drawing-checker')
+  const bad = delegationPayload({ projectRoot: 'study' }, WORKSPACES)
+  assert.equal(bad.ok, false)
+  assert.match(bad.error, /subject/)
+})
+
+test('the challenge target distinguishes the planner from a child', () => {
+  const { challengeTarget } = load().internals
+  assert.equal(challengeTarget(treeFixture(), 'root', 'root').kind, 'root')
+  assert.equal(challengeTarget(treeFixture(), 'root', 'lead').kind, 'child')
+  assert.equal(challengeTarget(treeFixture(), 'root', 'missing'), undefined)
+})
+
+test('the brand helpers name Azoth and carry the icon', () => {
+  const { brandTitle, brandIconHref } = load({ brand: BRAND }).internals
+  assert.equal(brandTitle(BRAND), 'Azoth · Process engineering')
+  assert.match(brandIconHref(BRAND), /^data:image\/svg\+xml,/)
+  assert.equal(brandIconHref({}), undefined)
+})
+
+test('the UI registers the project view, strip, study dialog and Azoth brand', () => {
+  const ui = load({ workspaces: WORKSPACES, roster: PROJECT_ROSTER, brand: BRAND })
+  assert.equal(ui.entry('conversation.view', 'azoth-project').meta.label(), 'Project')
+  assert.ok(ui.entry('conversation.session.header.actions', 'azoth-project-strip'))
+  assert.ok(ui.entry('shell.overlay', 'azoth-new-study'))
+  assert.equal(ui.entries('sidebar.brand.mark').length, 1)
+  assert.equal(ui.entries('sidebar.brand.name').length, 1)
+})
+
+test('the project strip and workspace line render the location and counts', () => {
+  const { AzothProjectStrip, WorkspaceLine } = load({
+    workspaces: WORKSPACES,
+    roster: PROJECT_ROSTER,
+    brand: BRAND,
+  }).internals
+  const strip = render(
+    AzothProjectStrip({
+      counts: { agents: 2, contracts: 2, delivered: 1, risks: 1 },
+      workspace: { path: '/studies/one', title: 'Study' },
+      onOpen() {},
+    }),
+  )
+  assert.match(text(strip), /1\/2 delivered/)
+  assert.match(text(strip), /\/studies\/one|one/)
+  const line = render(
+    WorkspaceLine({
+      workspace: { path: '/studies/one', title: 'Study' },
+      onNewStudy() {},
+    }),
+  )
+  assert.match(text(line), /\/studies\/one/)
+  assert.match(text(line), /New study workspace/)
+})
+
+test('the project view renders the matrix and the delegation form', () => {
+  const { AzothProjectView } = load({
+    workspaces: WORKSPACES,
+    roster: PROJECT_ROSTER,
+    brand: BRAND,
+  }).internals
+  const list = treeFixture()
+  const tree = [
+    { ...list.byId.root, depth: 0 },
+    { ...list.byId.lead, depth: 1 },
+  ]
+  const view = render(
+    AzothProjectView({
+      project: projectFixture(),
+      tree,
+      timings: {},
+      team: { tasks: [] },
+      workspace: { path: '/studies/one', title: 'Study' },
+      workspaces: workspaceRowsLocal(),
+      roster: PROJECT_ROSTER,
+      onOpenAgent() {},
+      onInterrupt() {},
+      onChallenge: async () => ({ ok: true, text: 'sent' }),
+      onDelegate: async () => ({ ok: true, text: 'delegated' }),
+      onSendToPlanner: async () => ({ ok: true, text: 'sent' }),
+      onCopyPath() {},
+    }),
+  )
+  const body = text(view)
+  assert.match(body, /study\/drawings\/AZ-FEED-10-PFD-001/)
+  assert.match(body, /Deliverables and checks/)
+  assert.match(body, /Delegate a work package/)
+  assert.match(body, /Challenge an agent/)
 })

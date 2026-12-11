@@ -1,0 +1,120 @@
+# The deliverable-workspace registry: one row binds a contract artefact kind to the study
+# folder it lives in, the naming rule its path obeys, the files a stem stands for, and the
+# independent checker. `tools/launch_dsh.py` validates it; the guard enforces it at contract
+# and write time; `azoth.feed package` validates the manifest against it; the browser renders
+# it. No second copy.
+
+schema = "azoth.workspaces/1"
+
+[workspace.drawings]
+label = "Drawings"
+root = "drawings/"
+kinds = ["drawing"]
+stem = true
+naming = "^[A-Z0-9][A-Z0-9-]{2,}$"
+required = ["pnid.toml", "xml", "validation.json", "dxf", "svg"]
+checker = "azoth-drawing-checker"
+planner_may_write = false
+produces = true
+skill = "azoth-pfd-and-pid-authoring"
+
+[workspace.calculations]
+label = "Calculation sheets"
+root = "calculations/"
+kinds = ["calculation-sheet"]
+stem = true
+naming = "^[A-Z0-9][A-Z0-9-]{2,}$"
+required = ["md", "ipynb", "record.json"]
+checker = "azoth-calculation-checker"
+planner_may_write = false
+produces = true
+skill = "azoth-calculation-write-up"
+
+[workspace.figures]
+label = "Figures"
+root = "report/figures/"
+kinds = ["figure"]
+stem = true
+naming = "^[a-z0-9][a-z0-9-]*$"
+required = ["svg", "png"]
+checker = "azoth-data-visualiser"
+planner_may_write = false
+produces = true
+skill = "azoth-data-visualisation"
+
+[workspace.data]
+label = "Data"
+root = "data/"
+kinds = ["data-analysis"]
+stem = true
+naming = "^[a-z0-9][a-z0-9-]*$"
+required = ["ipynb"]
+checker = "azoth-data-scientist"
+planner_may_write = false
+produces = true
+skill = "azoth-data-analysis"
+
+[workspace.economics]
+label = "Economics"
+root = "economics/"
+kinds = ["economics-table"]
+naming = "^[a-z0-9][a-z0-9_-]*\\.toml$"
+required = []
+checker = "azoth-calculation-checker"
+planner_may_write = false
+produces = true
+skill = "azoth-economic-uncertainty"
+
+[workspace.risks]
+label = "Risks"
+root = "risks/"
+kinds = ["risk-row"]
+naming = "^[a-z0-9][a-z0-9_-]*\\.toml$"
+required = []
+checker = "azoth-calculation-checker"
+planner_may_write = false
+produces = true
+skill = "azoth-feed-risk-register"
+
+[workspace.report]
+label = "Report"
+root = "report/"
+kinds = ["report"]
+naming = "^[a-z0-9][a-z0-9-]*(\\.draft)?\\.md$"
+required = []
+checker = "azoth-report-editor"
+planner_may_write = true
+produces = true
+skill = "azoth-final-report-writing-style"
+
+[workspace.package]
+label = "Package"
+root = ""
+files = ["manifest.toml", "evidence.toml", "README.md"]
+kinds = ["package"]
+naming = "^(manifest|evidence)\\.toml$|^README\\.md$"
+required = []
+checker = "azoth-planner-assistant"
+planner_may_write = true
+produces = true
+
+[workspace.materials]
+label = "Materials"
+root = "materials/"
+kinds = []
+produces = false
+planner_may_write = false
+
+[workspace.hazop]
+label = "HAZOP"
+root = "hazop/"
+kinds = []
+produces = false
+planner_may_write = false
+
+[workspace.model]
+label = "Model"
+root = "model/"
+kinds = []
+produces = false
+planner_may_write = false

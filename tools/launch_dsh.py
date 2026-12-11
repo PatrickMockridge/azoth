@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Launch DeepSeek Harness with azoth's skills, tools, planner hierarchy and studies.
+"""Launch the Azoth agent app on DeepSeek Harness with azoth's skills, tools, planner
+hierarchy and studies.
 
 The launcher does four things:
 
@@ -1237,6 +1238,128 @@ def agent_skills_report(args: argparse.Namespace, config: dict[str, Any]) -> tup
 # the overlay
 
 
+CONTRACT_KINDS = (
+    "drawing",
+    "calculation-sheet",
+    "data-analysis",
+    "figure",
+    "economics-table",
+    "risk-row",
+    "report",
+    "package",
+)
+WORKSPACES_SCHEMA = "azoth.workspaces/1"
+DEFAULT_DELIVERABLE_CHECKERS = (
+    "azoth-drawing-checker",
+    "azoth-calculation-checker",
+    "azoth-report-editor",
+    "azoth-data-scientist",
+    "azoth-data-visualiser",
+    "azoth-reviewer",
+    "azoth-planner-assistant",
+)
+
+
+def _deliverable_checkers(plan: dict[str, Any]) -> list[str]:
+    return [str(item) for item in plan.get("deliverable_checkers", DEFAULT_DELIVERABLE_CHECKERS)]
+
+
+def _workspaces_path(tc: Toolchain) -> Path:
+    return tc.root / "agents" / "deepseek" / "workspaces.toml"
+
+
+def _workspaces_config(tc: Toolchain, config: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Read and validate the deliverable-workspace registry; return rows keyed by id."""
+    path = _workspaces_path(tc)
+    if not path.is_file():
+        raise SystemExit(f"launch_dsh: {path} is missing")
+    try:
+        document = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        raise SystemExit(f"launch_dsh: {path}: {exc}") from exc
+    if document.get("schema") != WORKSPACES_SCHEMA:
+        raise SystemExit(f"launch_dsh: {path}: schema must be {WORKSPACES_SCHEMA}")
+    table = document.get("workspace")
+    if not isinstance(table, dict) or not table:
+        raise SystemExit(f"launch_dsh: {path}: no [workspace.*] entries")
+    checkers = set(_deliverable_checkers(config.get("plan") or {}))
+    rows: dict[str, dict[str, Any]] = {}
+    kind_owner: dict[str, str] = {}
+    for key, item in table.items():
+        workspace_id = str(key)
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", workspace_id):
+            raise SystemExit(f"launch_dsh: workspace id {workspace_id!r} is not a slug")
+        if not isinstance(item, dict):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id} must be a table")
+        produces = item.get("produces", True) is not False
+        root = item.get("root", "")
+        if not isinstance(root, str):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id}.root must be a string")
+        root = root.strip().replace("\\", "/")
+        if root.startswith("/") or ".." in root.split("/"):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id}.root must be relative")
+        if root and not root.endswith("/"):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id}.root must end with /")
+        kinds = item.get("kinds", [])
+        if not isinstance(kinds, list) or any(not isinstance(kind, str) for kind in kinds):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id}.kinds must be strings")
+        if not produces and kinds:
+            raise SystemExit(
+                f"launch_dsh: workspace.{workspace_id} is an input workspace and cannot own kinds"
+            )
+        for kind in kinds:
+            if kind not in CONTRACT_KINDS:
+                raise SystemExit(
+                    f"launch_dsh: workspace.{workspace_id} names unknown kind {kind!r}"
+                )
+            if kind in kind_owner:
+                raise SystemExit(
+                    f"launch_dsh: kind {kind!r} is claimed by {kind_owner[kind]} and {workspace_id}"
+                )
+            kind_owner[kind] = workspace_id
+        checker = item.get("checker")
+        if produces and kinds and (not isinstance(checker, str) or checker not in checkers):
+            raise SystemExit(
+                f"launch_dsh: workspace.{workspace_id}.checker must be one of "
+                f"{', '.join(sorted(checkers))}"
+            )
+        naming = item.get("naming")
+        if naming is not None:
+            if not isinstance(naming, str):
+                raise SystemExit(f"launch_dsh: workspace.{workspace_id}.naming must be a string")
+            try:
+                re.compile(naming)
+            except re.error as exc:
+                raise SystemExit(f"launch_dsh: workspace.{workspace_id}.naming: {exc}") from exc
+        required = item.get("required", [])
+        files = item.get("files", [])
+        if not isinstance(required, list) or any(not isinstance(v, str) for v in required):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id}.required must be strings")
+        if not isinstance(files, list) or any(not isinstance(v, str) for v in files):
+            raise SystemExit(f"launch_dsh: workspace.{workspace_id}.files must be strings")
+        if root == "" and produces and kinds and not files:
+            raise SystemExit(
+                f"launch_dsh: workspace.{workspace_id} has a root-level row and needs files"
+            )
+        rows[workspace_id] = {
+            "label": str(item.get("label", workspace_id)),
+            "root": root,
+            "kinds": list(kinds),
+            "stem": item.get("stem", False) is True,
+            "naming": naming,
+            "required": list(required),
+            "files": list(files),
+            "checker": checker if isinstance(checker, str) else None,
+            "planner_may_write": item.get("planner_may_write", False) is True,
+            "produces": produces,
+            "skill": str(item.get("skill", "")),
+        }
+    missing = [kind for kind in CONTRACT_KINDS if kind not in kind_owner]
+    if missing:
+        raise SystemExit(f"launch_dsh: no workspace owns contract kind(s) {', '.join(missing)}")
+    return rows
+
+
 def _plugin_config(tc: Toolchain, config: dict[str, Any]) -> dict[str, Any]:
     return {
         "python": str(tc.python),
@@ -1245,6 +1368,7 @@ def _plugin_config(tc: Toolchain, config: dict[str, Any]) -> dict[str, Any]:
         "timeoutMs": int(config["plugin"]["timeout_ms"]),
         "maxOutputBytes": int(config["plugin"]["max_output_bytes"]),
         "requireDossier": bool(config["plugin"].get("require_dossier", False)),
+        "workspaces": str(_workspaces_path(tc)),
     }
 
 
@@ -1313,21 +1437,8 @@ def _plan_config(
         "reviewAfterMinutes": int(plan.get("review_after_minutes", 30)),
         "failureTripAfter": int(plan.get("failure_trip_after", 3)),
         "contracts": bool(plan.get("contracts", True)),
-        "deliverableCheckers": [
-            str(item)
-            for item in plan.get(
-                "deliverable_checkers",
-                [
-                    "azoth-drawing-checker",
-                    "azoth-calculation-checker",
-                    "azoth-report-editor",
-                    "azoth-data-scientist",
-                    "azoth-data-visualiser",
-                    "azoth-reviewer",
-                    "azoth-planner-assistant",
-                ],
-            )
-        ],
+        "deliverableCheckers": _deliverable_checkers(plan),
+        "workspaces": _workspaces_config(tc, config),
         "risk": {
             "enabled": risk_enabled,
             "factors": factors,
@@ -1734,6 +1845,49 @@ def _manual_url(config: dict[str, Any]) -> str:
     return str(manual.get("url", "")).strip()
 
 
+def _browser_brand(tc: Toolchain, config: dict[str, Any]) -> dict[str, Any]:
+    brand = config.get("brand") or {}
+    icon_path = tc.root / str(brand.get("icon", "ui/public/favicon.svg"))
+    icon = icon_path.read_text(encoding="utf-8") if icon_path.is_file() else ""
+    return {
+        "product": str(brand.get("product", "Azoth")),
+        "tagline": str(brand.get("tagline", "Process engineering")),
+        "icon": icon,
+    }
+
+
+def _browser_roster(args: argparse.Namespace, config: dict[str, Any]) -> dict[str, Any]:
+    plan = _hierarchy_plan(args, config)
+    return {
+        "leads": [
+            {
+                "id": lead.preset_id,
+                "slug": lead.slug,
+                "label": lead.label,
+                "domains": list(lead.domains),
+                "order": lead.order,
+            }
+            for lead in plan.leads
+        ],
+        "experts": [
+            {
+                "id": expert.preset_id,
+                "slug": expert.slug,
+                "name": expert.name,
+                "description": expert.description,
+                "order": expert.order,
+            }
+            for expert in plan.experts
+        ],
+        "checkers": _deliverable_checkers(config.get("plan") or {}),
+        "limits": {
+            "maxDepth": plan.max_depth,
+            "maxActiveSubagents": plan.max_active,
+            "maxTasks": int(config["harness"]["max_tasks"]),
+        },
+    }
+
+
 def _browser_providers(config: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for key, meta in (config.get("providers") or {}).items():
@@ -1784,6 +1938,20 @@ def build_overlay(
                 "config": _plan_config(tc, config, args, mode, hierarchy),
             }
         )
+    delegate = tc.root / "agents" / "deepseek" / "plugin" / "delegate.js"
+    if (
+        args.persona == "engineer"
+        and bool(plan.get("enabled", True))
+        and bool(plan.get("contracts", True))
+        and delegate.is_file()
+    ):
+        inserts.append(
+            {
+                "id": "azoth-delegate",
+                "name": str(delegate),
+                "config": _plugin_config(tc, config),
+            }
+        )
     ui = tc.root / "agents" / "deepseek" / "ui" / "index.js"
     if args.persona == "engineer" and mode == "web" and ui.is_file():
         inserts.append(
@@ -1793,6 +1961,9 @@ def build_overlay(
                 "config": {
                     "providers": _browser_providers(config),
                     "manualUrl": _manual_url(config),
+                    "workspaces": _workspaces_config(tc, config),
+                    "roster": _browser_roster(args, config),
+                    "brand": _browser_brand(tc, config),
                 },
             }
         )
@@ -1914,6 +2085,8 @@ def build_overlay(
                 },
             }
         )
+        # Azoth owns the product brand: the shipped whale and wordmark occupants are off.
+        rows.append({"id": "ui-brand-official", "disabled": True})
         # Preset-scoped tools are authoritative in both profiles.
         for row_id in HOST_PLANE_ROWS:
             rows.append({"id": row_id, "disabled": True})
@@ -2415,8 +2588,9 @@ def _probe_plugin(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) 
         return Check("plugin", "warn", "node not found; plugin not checked")
     guard = plugin / "guard.js"
     preset_root = plugin / "preset-root.js"
+    delegate = plugin / "delegate.js"
     sources = [index, bridge]
-    for extra in (guard, preset_root):
+    for extra in (guard, preset_root, delegate):
         if extra.is_file():
             sources.append(extra)
     tests = sorted((plugin / "test").glob("*.test.mjs"))
@@ -2440,7 +2614,7 @@ def _probe_plugin(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) 
     except (OSError, subprocess.TimeoutExpired) as exc:
         return Check("plugin", "fail", str(exc))
     suffix = f", {len(tests)} node tests" if tests else ""
-    extras = [path.name for path in (guard, preset_root) if path.is_file()]
+    extras = [path.name for path in (guard, preset_root, delegate) if path.is_file()]
     detail = ", ".join([index.name, *extras]) + suffix
     return Check("plugin", "ok", detail)
 
@@ -2542,6 +2716,35 @@ def _manual_page(root: Path, config: dict[str, Any]) -> Path | None:
         return None
     relative = path[len(site) :].removesuffix(".html")
     return root / "docs" / "src" / f"{relative}.md"
+
+
+def _probe_brand(tc: Toolchain, config: dict[str, Any]) -> Check:
+    """The product brand is declared and its icon is a bundled SVG."""
+    brand = config.get("brand") or {}
+    product = str(brand.get("product", "")).strip()
+    if not product:
+        return Check("brand", "fail", "harness.toml has no [brand].product")
+    icon = tc.root / str(brand.get("icon", "ui/public/favicon.svg"))
+    if not icon.is_file():
+        return Check("brand", "fail", f"{icon} is missing")
+    try:
+        body = icon.read_text(encoding="utf-8")
+    except OSError as exc:
+        return Check("brand", "fail", str(exc))
+    if "<svg" not in body:
+        return Check("brand", "fail", f"{icon} is not an SVG")
+    tagline = str(brand.get("tagline", "")).strip()
+    return Check("brand", "ok", f"{product} · {tagline} ({icon.relative_to(tc.root)})")
+
+
+def _probe_workspaces(tc: Toolchain, config: dict[str, Any]) -> Check:
+    """The deliverable-workspace registry is current and covers every contract kind."""
+    try:
+        rows = _workspaces_config(tc, config)
+    except SystemExit as exc:
+        return Check("workspaces", "fail", str(exc))
+    producing = sum(1 for row in rows.values() if row["produces"] and row["kinds"])
+    return Check("workspaces", "ok", f"{len(rows)} workspaces, {producing} producing")
 
 
 def _probe_docs(tc: Toolchain, config: dict[str, Any]) -> Check:
@@ -2865,6 +3068,8 @@ def run_checks(args: argparse.Namespace, config: dict[str, Any]) -> list[Check]:
         checks.append(_probe_bridge(args, tc, env))
         checks.append(_probe_agent_index(args, tc, env))
         checks.append(_probe_plugin(args, tc, env))
+        checks.append(_probe_workspaces(tc, config))
+        checks.append(_probe_brand(tc, config))
         checks.append(_probe_workspace(args, tc))
         preset = _probe_preset(args, tc, config)
         if preset is not None:

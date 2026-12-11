@@ -213,6 +213,24 @@ test('the feed bridge builds the sheet, risk, economics and package commands', (
   assert.ok(seal.args.includes('--pdf'))
 })
 
+test('the feed bridge passes the workspace registry to the package check', () => {
+  const invocation = buildFeedInvocation(
+    { action: 'package', command: 'check', path: 'study' },
+    { ...CONFIG, workspaces: '/repo/agents/deepseek/workspaces.toml' },
+  )
+  assert.deepEqual(invocation.args.slice(0, 6), [
+    '-B',
+    '-m',
+    'azoth.feed',
+    'package',
+    'check',
+    'study',
+  ])
+  const index = invocation.args.indexOf('--workspaces')
+  assert.notEqual(index, -1)
+  assert.equal(invocation.args[index + 1], '/repo/agents/deepseek/workspaces.toml')
+})
+
 test('the feed bridge refuses an unknown action', () => {
   assert.throws(
     () => buildFeedInvocation({ action: 'publish' }, CONFIG),

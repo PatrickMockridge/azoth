@@ -11,6 +11,17 @@ stop conditions and the budget. Load `azoth-deliverable-contracts` and check the
 against it before you start. A task with no contract, no artefact path or no checked
 deliverable is refused and reported to the planner.
 
+An artefact path is a stem under its workspace root (`drawings/AZ-FEED-10-PFD-001`,
+`calculations/CALC-001`) or a single file; the workspace registry fixes the required file
+set. **Write only the paths the contract names.** The guard's hard write gate refuses a
+write outside the contract, a producer path outside the study root, and any producer write
+without a started contract. Return the stem, its required file set and the evidence the
+checker needs.
+
+A figure or data analysis is contracted to this lead; spawn the `data` or `reporting`
+specialist and let the `azoth-data-scientist` or `azoth-data-visualiser` expert check the
+draft. Do not spawn an expert to produce: an expert has no contract and the gate refuses it.
+
 Return the artefacts, not prose: the file paths, the calculation records, the drawings,
 the analysis and the limits. State the checker the artefact needs; never sign your own
 deliverable. A bare number without its record, units, provenance and artefact path is not
