@@ -288,10 +288,13 @@ reaches equilibrium through.
   `CoolingWaterTransport` (`eos.cooling_water_transport`), `BrineSalinityCorrection`
   (`eos.brine_salinity_correction`, `eos.brine_mass_fraction`) and `SystemSeawater`
   (`eos.seawater_phase`). **`CpaWaterPhaseBoundaryCalculator` and its
-  `WaterPhaseBoundaryResult` stay owed**: the calculator needs a Statoil-CPA fluid and runs a
-  dew-point, a freezing-point and a hydrate flash on it, while this tree's freezing, hydrate
-  and dew-point models build a plain cubic, so the row is gated on `tier4.cpa.port` plus those
-  three CPA-capable operations.
+  `WaterPhaseBoundaryResult` are `eos.cpa_water_phase_boundary` now**, and the row closes at
+  6/6: the three independent boundaries are the **mixed-liquid** dew point
+  (`waterDewPointTemperatureFlash(true)`, not this file's prescribed route), the ice point on
+  `ComponentSolid.fugcoef2`'s water branch (273.16 K, the hardcoded 37.12 heat-capacity
+  difference, the IAPWS Clapeyron fusion volume and a CPA-water reference) and the Guo-Finch
+  hydrate (`CPAHydrateModel`, the model `PhaseHydrate.hydrateModelFor` selects for a
+  `SystemSrkCPA`). The CPA row's own classes are cited in the spec's assumptions, not claimed.
 - **Water content and dehydration.** Two of the four classes in this bullet are ids now.
   `WaterDewPointTemperatureFlash` is `eos.water_dew_point_temperature`: it **prescribes** its
   incipient phase - `1e-30` on every component but one `water`-or-`MEG` at `1.0` - and walks the

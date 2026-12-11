@@ -73,7 +73,7 @@ not an equation, and both implementations read it from here.
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `ice_from_a_water_methane_feed` | components = ['water', 'methane'], solid = water, eos = srk, T = 273.15, P = 1000000.0, z = [0.5, 0.5] | solid_fraction = 0.499785776882074, phase_count = 2 |
+| `ice_from_a_water_methane_feed` | components = ['water', 'methane'], solid = water, eos = srk, T = 273.15, P = 1000000.0, z = [0.5, 0.5] | solid_fraction = 0.0, phase_count = 2 |
 | `ice_from_the_same_feed_colder` | components = ['water', 'methane'], solid = water, eos = srk, T = 253.15, P = 1000000.0, z = [0.5, 0.5] | solid_fraction = 0.499967499063729, phase_count = 2 |
 | `nothing_freezes_above_the_triple_point` | components = ['water', 'methane'], solid = water, eos = srk, T = 278.15, P = 1000000.0, z = [0.5, 0.5] | solid_fraction = 0.0, phase_count = 2 |
 | `carbon_dioxide_ice_where_the_tables_are_not_water` | components = ['CO2', 'methane'], solid = CO2, eos = srk, T = 193.15, P = 1000000.0, z = [0.5, 0.5] | solid_fraction = 0.444150617161187, phase_count = 2 |

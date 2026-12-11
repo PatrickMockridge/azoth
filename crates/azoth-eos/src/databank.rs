@@ -3222,6 +3222,28 @@ pub fn associating_mixture_of(
     Ok((mixture, ideal_gas))
 }
 
+/// A one-component mixture on the **host's own model**: the pure reference phase NeqSim's
+/// solid and hydrate classes build from the host phase's class.
+///
+/// `ComponentSolid.setSolidRefFluidPhase` and `ComponentHydrate`'s reference phase are a
+/// phase of the host system's own class. For a Statoil-CPA host that is the component alone
+/// under the CPA attraction, its fitted association and the host's radial distribution
+/// function; a plain cubic host gets the plain one-component mixture.
+///
+/// # Errors
+/// As [`associating_mixture_of`] and [`mixture_of`].
+pub(crate) fn pure_reference_mixture_of(name: &str, host: &Mixture) -> Result<Mixture> {
+    let names = [name];
+    if let Some(association) = host.association()
+        && entry(name, None)?.association.is_some()
+    {
+        let (reference, _) = associating_mixture_of(&names, host.cubic(), None)?;
+        Ok(reference.with_rdf_form(association.rdf_form()))
+    } else {
+        Ok(mixture_of(&names, host.cubic(), None)?.0)
+    }
+}
+
 /// Replace every component's parachor with its **CPA** column.
 ///
 /// `Component.createComponent` tests `this instanceof ComponentSrkCPA`, so a CPA component -

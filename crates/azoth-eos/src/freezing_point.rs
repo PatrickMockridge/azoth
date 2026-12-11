@@ -49,6 +49,7 @@ use crate::mixture::Mixture;
 use crate::model_gen;
 use crate::parahydrogen_solid;
 use crate::results::FreezingPointResult;
+use crate::tp_multiflash::Inventory;
 
 /// NeqSim's `ThermodynamicConstantsInterface.R`, which its residual divides by. **Not** the
 /// equation's own `R`: the two reference equations here carry their own rounded constants, and
@@ -202,9 +203,9 @@ fn tabulated_residual(
     z: &[f64],
     index: usize,
     solid: &str,
-    eos: &str,
     t: f64,
     p: f64,
+    inventory: Inventory,
 ) -> Result<f64> {
     // A `NaN` fraction is as much a refusal as a zero one, and `<=` alone would let it past.
     if z[index] <= 0.0 || !z[index].is_finite() {
@@ -216,7 +217,6 @@ fn tabulated_residual(
             ),
         ));
     }
-    let flash = crate::pt_flash::pt_flash(mixture, kelvins(t), pascals(p), z)?;
     // **Methane never freezes in NeqSim.** `ComponentSolid.fugcoef` opens with
     // `if (componentName.equals("methane")) return 1e30;`, and that is the entry point the
     // solid phase calls - so a methane candidate's solid is infinitely volatile, its residual
@@ -231,24 +231,11 @@ fn tabulated_residual(
             solid,
             kelvins(t),
             pascals(p),
-            eos,
         )?
     };
     let ln_phi_solid = phi_solid.ln();
 
-    // The fluid's phases, as `(amount, ln phi of this component)`. A two-phase flash has two;
-    // a single-phase one has one, carrying the whole feed.
-    let mut phases: Vec<(f64, f64)> = Vec::new();
-    match flash.phase {
-        crate::results::Phase::TwoPhase => {
-            let beta = flash.vapour_fraction.unwrap_or(0.0);
-            phases.push((1.0 - beta, flash.ln_phi_liquid[index]));
-            phases.push((beta, flash.ln_phi_vapour[index]));
-        }
-        crate::results::Phase::AllLiquid => phases.push((1.0, flash.ln_phi_liquid[index])),
-        _ => phases.push((1.0, flash.ln_phi_vapour[index])),
-    }
-
+    let phases = tabulated_phases(mixture, index, z, t, p, inventory)?;
     let terms: Vec<f64> = phases
         .iter()
         .filter(|(amount, _)| *amount > 0.0)
@@ -264,6 +251,74 @@ fn tabulated_residual(
     }
     let scaled: f64 = terms.iter().map(|term| (term - maximum).exp()).sum();
     Ok(z[index].ln() - maximum - scaled.ln())
+}
+
+/// The fluid's phases at a trial state, as `(amount, ln phi of the candidate)`.
+///
+/// The public id reads the two-phase cubic flash; the CPA water boundary reads the
+/// multiphase flash, because the water fugacity that decides the ice point is the aqueous
+/// phase's and a two-phase flash would merge it with an oil liquid.
+fn tabulated_phases(
+    mixture: &Mixture,
+    index: usize,
+    z: &[f64],
+    t: f64,
+    p: f64,
+    inventory: Inventory,
+) -> Result<Vec<(f64, f64)>> {
+    match inventory {
+        Inventory::TwoPhase => {
+            let flash = crate::pt_flash::pt_flash(mixture, kelvins(t), pascals(p), z)?;
+            Ok(match flash.phase {
+                crate::results::Phase::TwoPhase => {
+                    let beta = flash.vapour_fraction.unwrap_or(0.0);
+                    vec![
+                        (1.0 - beta, flash.ln_phi_liquid[index]),
+                        (beta, flash.ln_phi_vapour[index]),
+                    ]
+                }
+                crate::results::Phase::AllLiquid => vec![(1.0, flash.ln_phi_liquid[index])],
+                _ => vec![(1.0, flash.ln_phi_vapour[index])],
+            })
+        }
+        Inventory::Multiflash => {
+            let flash = crate::tp_multiflash::tp_multiflash(mixture, kelvins(t), pascals(p), z)?;
+            let phases: Vec<(f64, f64)> = flash
+                .phase_fractions
+                .iter()
+                .zip(&flash.ln_phi)
+                .filter(|(amount, ln_phi)| **amount > 0.0 && ln_phi.len() > index)
+                .map(|(amount, ln_phi)| (*amount, ln_phi[index]))
+                .collect();
+            if phases.is_empty() {
+                return Err(AzothError::out_of_range(
+                    "P",
+                    p,
+                    "the multiphase flash left no phase that carries the solid's component",
+                ));
+            }
+            Ok(phases)
+        }
+    }
+}
+
+/// The tabulated freezing point on a prebuilt mixture, from the class's start temperature.
+#[allow(clippy::too_many_arguments)]
+fn tabulated_freezing_point(
+    mixture: &Mixture,
+    z: &[f64],
+    index: usize,
+    solid: &str,
+    p: f64,
+    start: f64,
+    tolerance: f64,
+    inventory: Inventory,
+) -> Result<(f64, f64, u32)> {
+    solve(
+        |t| tabulated_residual(mixture, z, index, solid, t, p, inventory),
+        Search { start },
+        tolerance,
+    )
 }
 
 /// Where a solve starts, and how far it may walk.
@@ -416,7 +471,6 @@ pub fn freezing_point(
         start: algorithm.initial_temperature.unwrap_or(14.0),
     };
     let p_pa = p.value;
-    let eos = "srk";
 
     let (temperature, residual, iterations) = match route_for(solid) {
         SolidRoute::Helmholtz => {
@@ -435,10 +489,15 @@ pub fn freezing_point(
         SolidRoute::Tabulated => {
             let borrowed: Vec<&str> = components.iter().map(String::as_str).collect();
             let (mixture, _) = crate::databank::mixture_of(&borrowed, crate::Cubic::Srk, None)?;
-            solve(
-                |t| tabulated_residual(&mixture, z, index, solid, eos, t, p_pa),
-                search,
+            tabulated_freezing_point(
+                &mixture,
+                z,
+                index,
+                solid,
+                p_pa,
+                search.start,
                 algorithm.tolerance,
+                Inventory::TwoPhase,
             )?
         }
     };
@@ -449,5 +508,55 @@ pub fn freezing_point(
         iterations,
         residual,
         warnings,
+    })
+}
+
+/// The tabulated freezing point of a prebuilt fluid, for the CPA water boundary.
+///
+/// The class starts its freezing flash at the system's own temperature and flashes every
+/// trial with its caller's multiphase flag; `start_temperature` is the first, and
+/// `inventory` is the second. The public id keeps its own SRK mixture and two-phase flash,
+/// so its cases are unchanged.
+///
+/// # Errors
+/// * [`AzothError::InvalidInput`] if `z` does not match the mixture, or the candidate carries
+///   no melt data.
+/// * [`AzothError::SolverNotConverged`] if no span brackets a sign change.
+pub(crate) fn freezing_point_on(
+    mixture: &Mixture,
+    z: &[f64],
+    index: usize,
+    solid: &str,
+    p: Pressure,
+    start_temperature: f64,
+    inventory: Inventory,
+) -> Result<FreezingPointResult> {
+    if z.len() != mixture.len() {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!(
+                "a feed for {} components has {} entries",
+                mixture.len(),
+                z.len()
+            ),
+        ));
+    }
+    let (temperature, residual, iterations) = tabulated_freezing_point(
+        mixture,
+        z,
+        index,
+        solid,
+        p.value,
+        start_temperature,
+        RESIDUAL_TOLERANCE,
+        inventory,
+    )?;
+
+    Ok(FreezingPointResult {
+        temperature: kelvins(temperature),
+        component: solid.to_owned(),
+        iterations,
+        residual,
+        warnings: Vec::new(),
     })
 }

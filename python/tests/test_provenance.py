@@ -223,8 +223,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # 549: the Leachman phase surface model. 550-553: the four single-phase GERG-2008 and
     # Leachman PH and PS flash models. 554-557: the EOS-CG property vector and phase
     # state, the AGA8-DETAIL phase state and the GERG-water phase. 558-560: the asphaltene
-    # temperature onset and the Flory-Huggins state and onset.
-    assert len(registered) == 560
+    # temperature onset and the Flory-Huggins state and onset. 561: the CPA water phase
+    # boundary.
+    assert len(registered) == 561
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

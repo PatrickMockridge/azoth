@@ -181,6 +181,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.co2_phase`](./co2_phase.md) | `newton_density_solve` | Span, R.; Wagner, W. (1996) |
 | [`eos.component_solubility_in_co2_ppm`](./component_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm` |
 | [`eos.coutinho_wax_fugacity`](./coutinho_wax_fugacity.md) | `direct composition` | NeqSim master `ComponentCoutinhoWax` |
+| [`eos.cpa_water_phase_boundary`](./cpa_water_phase_boundary.md) | `independent_cpa_water_boundaries` | NeqSim master `CpaWaterPhaseBoundaryCalculator` |
 | [`eos.cricondenbar_refinement`](./cricondenbar_refinement.md) | `envelope_extremum_slope_zero` | NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations |
 | [`eos.cricondentherm_refinement`](./cricondentherm_refinement.md) | `envelope_extremum_slope_zero` | NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations |
 | [`eos.critical_point`](./critical_point.md) | `heidemann_khalil_critical` | Heidemann, R. A.; Khalil, A. M. (1980) |

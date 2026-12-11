@@ -1,0 +1,113 @@
+model = "eos.cpa_water_phase_boundary"
+[[cases]]
+id = "the_pins_documented_gas_at_50_bara"
+tolerance = 1e-02
+source = """NeqSim's own `CpaWaterPhaseBoundaryCalculatorTest.documentedGasExampleIsExecutable`,
+from `validation/neqsim/captures/cpa_water_boundary_probe.tsv`: a
+`SystemSrkCPAstatoil(293.15, 50)` with methane 0.90, ethane 0.08, propane 0.02 and water
+100 ppmv on the wet basis, mixing rule 10. The class answers -6.73048, -5.99035 and
+-2.79076 C, all converged, which the probe reprints in Kelvin beside the residual, activity,
+diagnostic and phase reference. The capture also pins the same gas at 20 and 80 bara and the
+pin's lean CO2/nitrogen gas, which the case set does not repeat.
+
+**The tolerance is `1e-2` K, not the pin's `1e-3`.** The two independent implementations'
+flashes agree at the mK level (the hydrate's secant stops on `1e-6` in a fugacity ratio), and
+the case pins both languages."""
+[cases.inputs]
+components = ["methane", "ethane", "propane", "water"]
+z = [0.89991, 0.079992, 0.019998, 0.0001]
+T = 293.15
+P = 5000000.0
+[cases.expected]
+model = "CPAs-SRK-EOS-statoil"
+[[cases.expected.boundaries]]
+boundary = "liquid_water"
+status = "converged"
+temperature = 266.419516328236
+residual = 0.0
+water_activity = 0.998071180293551
+diagnostic = "Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested."
+phase_reference = "incipient water-rich liquid against GAS; AQUEOUS"
+[[cases.expected.boundaries]]
+boundary = "ice"
+status = "converged"
+temperature = 267.159646171279
+residual = 0.0
+water_activity = 0.946819957513022
+diagnostic = "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS."
+phase_reference = "pure water ice against GAS"
+[[cases.expected.boundaries]]
+boundary = "hydrate"
+status = "converged"
+temperature = 270.359225180270
+residual = 0.0
+water_activity = 0.756401593493148
+diagnostic = "Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added."
+phase_reference = "water/guest hydrate against GAS"
+[[cases]]
+id = "the_meg_inhibited_oil_at_50_bara"
+tolerance = 1e-02
+source = """The pin's inhibitor test's MEG fluid on the databank's methane/n-heptane pair, from
+the same capture's `inhibited_MEG_databank` block: methane 0.70, ethane 0.05, n-heptane 0.10,
+water 0.10 and MEG 0.05. The state is three phases, so the dew point is not applicable; the
+ice and hydrate boundaries retain the oil and the inhibitor. The probe also runs the test's
+custom `CH4/nC7 = 0.02` pair, which the capture records but this name-based id cannot take."""
+[cases.inputs]
+components = ["methane", "ethane", "n-heptane", "water", "meg"]
+z = [0.70, 0.05, 0.10, 0.10, 0.05]
+T = 293.15
+P = 5000000.0
+[cases.expected]
+model = "CPAs-SRK-EOS-statoil"
+[[cases.expected.boundaries]]
+boundary = "liquid_water"
+status = "not_applicable"
+diagnostic = "A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation."
+phase_reference = "liquid-water gas dew point against GAS; OIL; AQUEOUS"
+[[cases.expected.boundaries]]
+boundary = "ice"
+status = "converged"
+temperature = 214.575682598652
+residual = 0.0
+water_activity = 0.561754011642011
+diagnostic = "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS."
+phase_reference = "pure water ice against GAS; OIL; AQUEOUS"
+[[cases.expected.boundaries]]
+boundary = "hydrate"
+status = "converged"
+temperature = 252.324666716483
+residual = 0.0
+water_activity = 0.597906050241121
+diagnostic = "Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added."
+phase_reference = "water/guest hydrate against GAS; OIL; AQUEOUS"
+[[cases]]
+id = "pure_water_at_50_bara"
+tolerance = 1e-02
+source = """Pure water at 50 bara, from the same capture: the state is one aqueous phase, so the
+dew point is not applicable; the ice boundary converges at the pure-water freezing point and
+the hydrate has no guest."""
+[cases.inputs]
+components = ["water"]
+z = [1.0]
+T = 293.15
+P = 5000000.0
+[cases.expected]
+model = "CPAs-SRK-EOS-statoil"
+[[cases.expected.boundaries]]
+boundary = "liquid_water"
+status = "not_applicable"
+diagnostic = "A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation."
+phase_reference = "liquid-water gas dew point against AQUEOUS"
+[[cases.expected.boundaries]]
+boundary = "ice"
+status = "converged"
+temperature = 272.788301568065
+residual = 0.0
+water_activity = 1.0
+diagnostic = "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS."
+phase_reference = "pure water ice against AQUEOUS"
+[[cases.expected.boundaries]]
+boundary = "hydrate"
+status = "not_applicable"
+diagnostic = "No positive hydrate-former inventory is present; a guest-free water reference is not a gas-hydrate onset."
+phase_reference = "water/guest hydrate"

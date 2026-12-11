@@ -58,7 +58,7 @@ not an equation, and both implementations read it from here.
 - **a fluid naming neither `water` nor `MEG` is refused.** NeqSim's `maxTemperature` stays at its initialised `0.0` there and the class writes a zero temperature, which is not a state this library represents.
 - **a component carrying no melting-point temperature is refused**, because that is the seed: a card's substance has none, and seeding the fixed point at zero kelvin is not a state either.
 - **the feed is phase 0 at the vapour root and the incipient phase at the liquid root**, chosen by which root of the cubic each claims by ordering and not by an initial guess.
-- **the answer is a plain cubic's.** The class runs whatever fluid it is handed, and NeqSim's own test asserts the prescribed route on `SystemSrkEos` and the multiphase sibling on `SystemSrkCPAstatoil`, an associating water this library cannot flash.
+- **the answer is a plain cubic's.** The class runs whatever fluid it is handed; this id remains the prescribed route on a plain cubic, and the associating-water boundary is `eos.cpa_water_phase_boundary`.
 - **the residual and the step count are this port's own.** NeqSim's iteration counter and residual are locals of `run()`, and its `ThermodynamicOperations` wrapper publishes only the temperature.
 
 ## Cases

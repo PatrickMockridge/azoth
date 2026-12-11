@@ -1597,6 +1597,18 @@ class BrineMixingPointRow:
     si_srso4: float
 
 @final
+class CpaWaterBoundaryRow:
+    """the three boundaries, always in liquid-water, ice, hydrate order."""
+
+    boundary: str
+    status: str
+    temperature: Qty | None
+    residual: float | None
+    water_activity: float | None
+    diagnostic: str
+    phase_reference: str
+
+@final
 class EquilibriumSoundSpeedSample:
     """the accepted stencil's states, centre first."""
 
@@ -3672,6 +3684,18 @@ class CoutinhoWaxFugacityResult:
 @final
 class CpaWaterCaloricAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class CpaWaterPhaseBoundaryResult:
+    pressure: Qty
+    model: str
+    mixing_rule: float
+    water_mole_fraction: float
+    mole_fractions: list[float]
+    boundaries: list[CpaWaterBoundaryRow]
+    complete: bool
+    explanation: str
     warnings: list[Warning]
 
 @final
@@ -9781,6 +9805,12 @@ def cpa_water_caloric_alpha(
     temperature: float,
     critical_temperature: float,
 ) -> CpaWaterCaloricAlphaResult: ...
+def cpa_water_phase_boundary(
+    components: list[str],
+    z: list[float],
+    T: float,
+    P: float,
+) -> CpaWaterPhaseBoundaryResult: ...
 def cricondenbar_refinement(
     Tc: list[float],
     Pc: list[float],

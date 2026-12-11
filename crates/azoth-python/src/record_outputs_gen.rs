@@ -1160,6 +1160,71 @@ impl From<&azoth_process::models::cost_estimation::CostEstimationResultRow>
     }
 }
 
+/// the three boundaries, always in liquid-water, ice, hydrate order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CpaWaterBoundaryRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCpaWaterBoundaryRow {
+    /// which boundary the row is.
+    #[pyo3(get)]
+    pub boundary: String,
+    /// the boundary's outcome.
+    #[pyo3(get)]
+    pub status: String,
+    /// the boundary temperature, absent unless the boundary converged.
+    #[pyo3(get)]
+    pub temperature: Option<PyQty>,
+    /// the boundary-specific equilibrium residual, absent unless the boundary converged.
+    #[pyo3(get)]
+    pub residual: Option<f64>,
+    /// water's fugacity over pure same-CPA liquid water, absent unless the boundary converged.
+    #[pyo3(get)]
+    pub water_activity: Option<f64>,
+    /// the class's fixed success or applicability text; a failure carries the port's error text.
+    #[pyo3(get)]
+    pub diagnostic: String,
+    /// the condensed reference and the coexisting phase types.
+    #[pyo3(get)]
+    pub phase_reference: String,
+}
+
+#[pymethods]
+impl PyCpaWaterBoundaryRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "CpaWaterBoundaryRow(boundary={}, status={}, temperature={:?}, residual={:?}, water_activity={:?}, diagnostic={}, phase_reference={})",
+            self.boundary,
+            self.status,
+            self.temperature,
+            self.residual,
+            self.water_activity,
+            self.diagnostic,
+            self.phase_reference
+        )
+    }
+}
+
+impl From<&azoth_eos::results::CpaWaterBoundaryRow> for PyCpaWaterBoundaryRow {
+    fn from(row: &azoth_eos::results::CpaWaterBoundaryRow) -> Self {
+        Self {
+            boundary: row.boundary.clone(),
+            status: row.status.clone(),
+            temperature: row.temperature.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            residual: row.residual,
+            water_activity: row.water_activity,
+            diagnostic: row.diagnostic.clone(),
+            phase_reference: row.phase_reference.clone(),
+        }
+    }
+}
+
 /// one row per pressure.
 #[pyclass(frozen, skip_from_py_object, module = "azoth._core", name = "CvdPoint")]
 #[derive(Debug, Clone, PartialEq)]

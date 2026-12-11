@@ -101,6 +101,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.costald_molar_volume`](../eos/costald_molar_volume.md) | Saturated liquid molar volume from the COSTALD equation. Use it for liquid density and volumetric-flow estimates when critical properties and an acentric factor are known. | `partially_verified` | — |
 | [`eos.coutinho_wax_fugacity`](../eos/coutinho_wax_fugacity.md) | The Coutinho predictive-UNIQUAC wax fugacity coefficients | `partially_verified` | — |
 | [`eos.cpa_water_caloric_alpha`](../eos/cpa_water_caloric_alpha.md) | The caloric-data-fitted five-parameter alpha function for SRK-CPA water. Use it when an SRK-CPA water phase carries the calibration. | `partially_verified` | — |
+| [`eos.cpa_water_phase_boundary`](../eos/cpa_water_phase_boundary.md) | CPA water phase boundaries | `partially_verified` | — |
 | [`eos.cricondenbar_refinement`](../eos/cricondenbar_refinement.md) | Cricondenbar refinement | `partially_verified` | — |
 | [`eos.cricondentherm_refinement`](../eos/cricondentherm_refinement.md) | Cricondentherm refinement | `partially_verified` | — |
 | [`eos.critical_point`](../eos/critical_point.md) | Mixture critical point | `partially_verified` | `azoth-eos-phase-boundary` |

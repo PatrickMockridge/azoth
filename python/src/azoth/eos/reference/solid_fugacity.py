@@ -38,6 +38,59 @@ R = 8.3144621
 #: One atmosphere in bar: the pressure the volume term is referred to in NeqSim's own code.
 REFERENCE_PRESSURE_BAR = 1.0
 
+#: Water's triple-point temperature, IAPWS R14-08(2011), K.
+WATER_TRIPLE_TEMPERATURE = 273.16
+
+#: Water's triple-point pressure, IAPWS R14-08(2011), Pa.
+WATER_TRIPLE_PRESSURE = 611.657
+
+#: The solid-liquid heat-capacity difference NeqSim overrides for water, J/(mol K).
+WATER_DELTA_CP = 37.12
+
+#: Ice-Ih's melting-pressure slope at the triple point, Pa/K, IAPWS R14-08(2011) eq. 1.
+WATER_MELTING_PRESSURE_SLOPE = -(WATER_TRIPLE_PRESSURE / WATER_TRIPLE_TEMPERATURE) * (
+    1195393.37 * 3.0 + 80818.3159 * 25.75 + 3338.26860 * 103.75
+)
+
+
+def _solid_fugacity_on(
+    reference: Mixture,
+    heat_of_fusion: float,
+    triple_point_temperature: float,
+    delta_cp_sl: float,
+    delta_solid_volume: float,
+    t_si: float,
+    p_si: float,
+    water: bool,
+) -> float:
+    """NeqSim's ``ComponentSolid.fugcoef2`` on a caller's reference phase, in SI.
+
+    ``water`` selects the class's override: the ``273.16 K`` / ``611.657 Pa`` triple point,
+    the hardcoded ``37.12`` heat-capacity difference and the IAPWS Clapeyron fusion volume,
+    which ignore the caller's ``delta_cp_sl`` and ``delta_solid_volume``.
+    """
+    reduced = reduced_parameters(reference, t_si, p_si)
+    state = phase_state(reduced, reference.kij, [1.0], liquid=True)
+    phi_liquid = math.exp(state.ln_phi[0])
+    if water:
+        fusion_volume = -heat_of_fusion / (WATER_TRIPLE_TEMPERATURE * WATER_MELTING_PRESSURE_SLOPE)
+        pressure_correction = fusion_volume * (p_si - WATER_TRIPLE_PRESSURE) / (R * t_si)
+        exponent = (
+            -heat_of_fusion / (R * t_si) * (1.0 - t_si / WATER_TRIPLE_TEMPERATURE)
+            + WATER_DELTA_CP / (R * t_si) * (WATER_TRIPLE_TEMPERATURE - t_si)
+            - WATER_DELTA_CP / R * math.log(WATER_TRIPLE_TEMPERATURE / t_si)
+            + pressure_correction
+        )
+    else:
+        pressure_bar = p_si / 1.0e5
+        exponent = (
+            -heat_of_fusion / (R * t_si) * (1.0 - t_si / triple_point_temperature)
+            + delta_cp_sl / (R * t_si) * (triple_point_temperature - t_si)
+            - delta_cp_sl / R * math.log(triple_point_temperature / t_si)
+            - delta_solid_volume * (pressure_bar - REFERENCE_PRESSURE_BAR) / (R * t_si)
+        )
+    return phi_liquid * math.exp(exponent)
+
 
 def solid_fugacity(
     heat_of_fusion: Q,
@@ -104,17 +157,11 @@ def solid_fugacity(
         cubic=PR if eos == "pr" else SRK,
         alpha="pr" if eos == "pr" else "srk",
     )
-    reduced = reduced_parameters(reference, t_si, p_si)
-    state = phase_state(reduced, reference.kij, [1.0], liquid=True)
-    phi_liquid = math.exp(state.ln_phi[0])
-
-    pressure_bar = p_si / 1.0e5
-    fusion = -fusion_si / (R * t_si) * (1.0 - t_si / ttp_si)
-    heat_capacity = dcp_si / (R * t_si) * (ttp_si - t_si) - dcp_si / R * math.log(ttp_si / t_si)
-    volume = -dvol_si * (pressure_bar - REFERENCE_PRESSURE_BAR) / (R * t_si)
 
     return SolidFugacityResult(
-        fugacity_coefficient=phi_liquid * math.exp(fusion + heat_capacity + volume),
+        fugacity_coefficient=_solid_fugacity_on(
+            reference, fusion_si, ttp_si, dcp_si, dvol_si, t_si, p_si, False
+        ),
         warnings=tuple(warnings),
     )
 

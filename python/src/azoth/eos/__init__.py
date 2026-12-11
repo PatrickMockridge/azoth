@@ -129,6 +129,7 @@ from azoth.core.result import (
     CostaldMolarVolumeResult,
     CoutinhoWaxFugacityResult,
     CpaWaterCaloricAlphaResult,
+    CpaWaterPhaseBoundaryResult,
     CricondenbarRefinementResult,
     CricondenthermRefinementResult,
     CriticalPointResult,
@@ -493,6 +494,7 @@ __all__ = [
     "costald_molar_volume",
     "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
+    "cpa_water_phase_boundary",
     "cricondenbar_refinement",
     "cricondentherm_refinement",
     "critical_point",
@@ -852,6 +854,7 @@ _CALC_IONIC_COMPOSITION = "eos.calc_ionic_composition"
 _CALCIUM_SULFATE_PHASE_BOUNDARY_QUALIFICATION = "eos.calcium_sulfate_phase_boundary_qualification"
 _CO2_BRINE_PHASE_EQUILIBRIUM = "eos.co2_brine_phase_equilibrium"
 _IONIC_AQUEOUS_PHASE_EQUILIBRIUM = "eos.ionic_aqueous_phase_equilibrium"
+_CPA_WATER_PHASE_BOUNDARY = "eos.cpa_water_phase_boundary"
 _SATURATE_WITH_WATER = "eos.saturate_with_water"
 _ELECTROLYTE_CPA_STATOIL_PHASE = "eos.electrolyte_cpa_statoil_phase"
 _FURST_ELECTROLYTE_PHASE = "eos.furst_electrolyte_phase"
@@ -7563,6 +7566,32 @@ def ionic_aqueous_phase_equilibrium(
     """
     return resolve(_IONIC_AQUEOUS_PHASE_EQUILIBRIUM)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, moles=moles
+    )
+
+
+def cpa_water_phase_boundary(
+    components: list[str],
+    z: list[float],
+    T: Q,
+    P: Q,
+) -> CpaWaterPhaseBoundaryResult:
+    """The three water-phase boundaries of a Statoil-CPA fluid.
+
+    NeqSim's ``CpaWaterPhaseBoundaryCalculator``: a liquid-water gas dew point (the
+    mixed-liquid route), an ice point (the tabulated solid's water branch) and a hydrate
+    formation temperature (Guo-Finch), each computed independently on a
+    ``SystemSrkCPAstatoil`` with mixing rule 10.
+
+    Raises:
+        InvalidInputError: if ``z`` does not match ``components``, a mole fraction is
+            negative or the set does not sum to one, water is absent or carries no
+            inventory, or the fluid cannot be built.
+        OutOfRangeError: if ``T`` or ``P`` is not positive.
+
+    See :func:`azoth.eos.reference.cpa_water_phase_boundary`.
+    """
+    return resolve(_CPA_WATER_PHASE_BOUNDARY)(  # type: ignore[no-any-return]
+        components=components, z=z, T=T, P=P
     )
 
 

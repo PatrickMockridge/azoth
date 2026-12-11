@@ -645,25 +645,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier2.the_water_eos.port"
-tier = 2
-title = "The water EOS"
-state = "port"
-loc = 1052
-deps = 11
-capture = "validation/neqsim/FreezingProbe.java"
-new_solver = false
-size = "M"
-classes = [
-    "BrineSalinityCorrection",
-    "CoolingWaterTransport",
-    "CpaWaterPhaseBoundaryCalculator",
-    "SeawaterProperties",
-    "SystemSeawater",
-    "WaterPhaseBoundaryResult",
-]
-
-[[package]]
 id = "tier2.duan_sun_unreachable.unreachable"
 tier = 2
 title = "Duan-Sun, unreachable"

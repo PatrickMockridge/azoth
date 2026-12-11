@@ -33,6 +33,7 @@
 //!   - specs/models/eos/co2_phase.toml
 //!   - specs/models/eos/component_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/coutinho_wax_fugacity.toml
+//!   - specs/models/eos/cpa_water_phase_boundary.toml
 //!   - specs/models/eos/cricondenbar_refinement.toml
 //!   - specs/models/eos/cricondentherm_refinement.toml
 //!   - specs/models/eos/critical_point.toml
@@ -9161,6 +9162,389 @@ pub static COUTINHO_WAX_FUGACITY_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: COUTINHO_WAX_FUGACITY_CHECKS,
     cases: COUTINHO_WAX_FUGACITY_CASES,
+};
+
+static CPA_WATER_PHASE_BOUNDARY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static CPA_WATER_PHASE_BOUNDARY_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_pins_documented_gas_at_50_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.01,
+        numbers: &[("T", 293.15), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane", "propane", "water"])],
+        strings: &[],
+        vectors: &[("z", &[0.89991, 0.079992, 0.019998, 0.0001])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("model", "CPAs-SRK-EOS-statoil")],
+        records: &[],
+        expected_records: &[(
+            "boundaries",
+            &[
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("liquid_water"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("converged"),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(266.419516328236),
+                    },
+                    RecordField {
+                        name: "residual",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "water_activity",
+                        value: FieldValue::Number(0.998071180293551),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "Fixed-feed gas against an incipient water-rich liquid (>50 mol% water), including dissolved components. Metastable liquid below freezing; other liquid branches are not globally stability-tested.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("incipient water-rich liquid against GAS; AQUEOUS"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("ice"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("converged"),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(267.159646171279),
+                    },
+                    RecordField {
+                        name: "residual",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "water_activity",
+                        value: FieldValue::Number(0.946819957513022),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("pure water ice against GAS"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("hydrate"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("converged"),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(270.35922518027),
+                    },
+                    RecordField {
+                        name: "residual",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "water_activity",
+                        value: FieldValue::Number(0.756401593493148),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("water/guest hydrate against GAS"),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "the_meg_inhibited_oil_at_50_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.01,
+        numbers: &[("T", 293.15), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[(
+            "components",
+            &["methane", "ethane", "n-heptane", "water", "meg"],
+        )],
+        strings: &[],
+        vectors: &[("z", &[0.7, 0.05, 0.1, 0.1, 0.05])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("model", "CPAs-SRK-EOS-statoil")],
+        records: &[],
+        expected_records: &[(
+            "boundaries",
+            &[
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("liquid_water"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("not_applicable"),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name(
+                            "liquid-water gas dew point against GAS; OIL; AQUEOUS",
+                        ),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("ice"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("converged"),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(214.575682598652),
+                    },
+                    RecordField {
+                        name: "residual",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "water_activity",
+                        value: FieldValue::Number(0.561754011642011),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("pure water ice against GAS; OIL; AQUEOUS"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("hydrate"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("converged"),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(252.324666716483),
+                    },
+                    RecordField {
+                        name: "residual",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "water_activity",
+                        value: FieldValue::Number(0.597906050241121),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("water/guest hydrate against GAS; OIL; AQUEOUS"),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "pure_water_at_50_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.01,
+        numbers: &[("T", 293.15), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["water"])],
+        strings: &[],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("model", "CPAs-SRK-EOS-statoil")],
+        records: &[],
+        expected_records: &[(
+            "boundaries",
+            &[
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("liquid_water"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("not_applicable"),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "A gas dew point is not defined from the overall composition of an already liquid/multiphase fluid. Use a defined gas-phase sample or a dedicated multiphase water-phase boundary calculation.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("liquid-water gas dew point against AQUEOUS"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("ice"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("converged"),
+                    },
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(272.788301568065),
+                    },
+                    RecordField {
+                        name: "residual",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "water_activity",
+                        value: FieldValue::Number(1.0),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("pure water ice against AQUEOUS"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "boundary",
+                        value: FieldValue::Name("hydrate"),
+                    },
+                    RecordField {
+                        name: "status",
+                        value: FieldValue::Name("not_applicable"),
+                    },
+                    RecordField {
+                        name: "diagnostic",
+                        value: FieldValue::Name(
+                            "No positive hydrate-former inventory is present; a guest-free water reference is not a gas-hydrate onset.",
+                        ),
+                    },
+                    RecordField {
+                        name: "phase_reference",
+                        value: FieldValue::Name("water/guest hydrate"),
+                    },
+                ],
+            ],
+        )],
+    },
+];
+
+static CPA_WATER_PHASE_BOUNDARY_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "independent_cpa_water_boundaries",
+    convergence: "absolute",
+    tolerance: 1e-06,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("input_state"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.cpa_water_phase_boundary`.
+pub static CPA_WATER_PHASE_BOUNDARY_SPEC: ModelSpec = ModelSpec {
+    id: "eos.cpa_water_phase_boundary",
+    kind: "procedure",
+    algorithm: Some(&CPA_WATER_PHASE_BOUNDARY_ALGORITHM),
+    checks: CPA_WATER_PHASE_BOUNDARY_CHECKS,
+    cases: CPA_WATER_PHASE_BOUNDARY_CASES,
 };
 
 static CRICONDENBAR_REFINEMENT_CHECKS: &[SpecCheck] = &[
@@ -43242,7 +43626,7 @@ static TP_SOLID_FLASH_CASES: &[TestCase] = &[
         strings: &[("solid", "water"), ("eos", "srk")],
         vectors: &[("z", &[0.5, 0.5])],
         matrices: &[],
-        expected: &[("solid_fraction", 0.499785776882074), ("phase_count", 2.0)],
+        expected: &[("solid_fraction", 0.0), ("phase_count", 2.0)],
         expected_vectors: &[],
         expected_strings: &[],
         records: &[],
@@ -47919,6 +48303,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &CO2_PHASE_SPEC,
     &COMPONENT_SOLUBILITY_IN_CO2_PPM_SPEC,
     &COUTINHO_WAX_FUGACITY_SPEC,
+    &CPA_WATER_PHASE_BOUNDARY_SPEC,
     &CRICONDENBAR_REFINEMENT_SPEC,
     &CRICONDENTHERM_REFINEMENT_SPEC,
     &CRITICAL_POINT_SPEC,

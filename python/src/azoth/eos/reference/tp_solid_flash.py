@@ -26,6 +26,7 @@ The Rust kernel carries the reasoning; this is the same arithmetic.
 
 from __future__ import annotations
 
+import dataclasses
 import math
 from typing import Any, NamedTuple
 
@@ -33,7 +34,7 @@ from azoth import _models_gen
 from azoth.core.errors import InvalidInputError, SolverNotConvergedError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import TpSolidFlashResult
-from azoth.core.units import Q, from_si, input_to_si
+from azoth.core.units import Q, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import components as databank
 from azoth.eos.mixture import Mixture
@@ -43,7 +44,7 @@ from azoth.eos.reference._mixture_state import (
     reduced_parameters,
 )
 from azoth.eos.reference.pt_flash import pt_flash
-from azoth.eos.reference.solid_fugacity import R, solid_fugacity
+from azoth.eos.reference.solid_fugacity import R, _solid_fugacity_on
 
 MODEL_ID = "eos.tp_solid_flash"
 
@@ -68,9 +69,6 @@ MINIMUM_OUTER = 4
 
 #: The outer loop's stopping rule on the solid's fraction, upstream's ``1e-3``.
 SOLID_TOLERANCE = 1.0e-3
-
-#: The heat-capacity difference NeqSim overrides for water, in J/(mol K).
-WATER_DELTA_CP = 37.12
 
 #: The factor NeqSim's ``getDensity()`` carries, which its own fallback divides back out.
 DENSITY_SCALE = 1.0e5
@@ -109,8 +107,23 @@ def _molar_volume(
 METHANE_NEVER_FREEZES = 1.0e30
 
 
+def _pure_reference(name: str, host: Mixture, eos: str) -> Mixture:
+    """The one-component reference phase on the **host's own model**.
+
+    NeqSim's ``ComponentSolid.setSolidRefFluidPhase`` builds a phase of the host system's
+    class: for a Statoil-CPA fluid that is the component alone under the CPA attraction,
+    its fitted association and the host's radial distribution function.
+    """
+    entry = databank.entry(name)
+    if host.associating and entry.association is not None:
+        reference, _ = databank.mixture_of([name], eos=eos, associating=True)
+        return dataclasses.replace(reference, rdf_form=host.rdf_form)
+    reference, _ = databank.mixture_of([name], eos=eos)
+    return reference
+
+
 def _tabulated_solid_fugacity(
-    mixture: Mixture, index: int, solid: str, t_si: float, p_si: float, T: Q, P: Q, eos: str
+    mixture: Mixture, index: int, solid: str, t_si: float, p_si: float, _T: Q, _P: Q, eos: str
 ) -> float:
     """A pure solid's fugacity coefficient from the named component's own tables."""
     component = mixture.components[index]
@@ -128,18 +141,27 @@ def _tabulated_solid_fugacity(
             f"`{solid}` carries no molar mass, and both density correlations scale by it",
         )
 
+    reference = _pure_reference(solid, mixture, eos)
     if solid.strip().lower() == "water":
-        delta_cp_sl = WATER_DELTA_CP
-    else:
-        delta_cp_sl = (
-            _polyval(component.cp_liquid, triple_point) - _polyval(component.cp_solid, triple_point)
-        ) / 1000.0
+        return _solid_fugacity_on(
+            reference,
+            component.heat_of_fusion,
+            triple_point,
+            0.0,
+            0.0,
+            t_si,
+            p_si,
+            True,
+        )
+
+    delta_cp_sl = (
+        _polyval(component.cp_liquid, triple_point) - _polyval(component.cp_solid, triple_point)
+    ) / 1000.0
 
     liquid = _molar_volume(component, component.liquid_density_coefs, triple_point)
     if liquid is None:
         # The fallback: the reference phase's own molar volume, read the way NeqSim's
         # `getDensity()` is.
-        reference, _ = databank.mixture_of([solid], eos=eos)
         reference_reduced = reduced_parameters(reference, t_si, p_si)
         state = phase_state(reference_reduced, reference.kij, [1.0], liquid=True)
         liquid = state.z * R * t_si / p_si / DENSITY_SCALE
@@ -147,18 +169,16 @@ def _tabulated_solid_fugacity(
     if solid_volume is None:
         solid_volume = liquid
 
-    return solid_fugacity(
-        heat_of_fusion=from_si(component.heat_of_fusion, "J/mol"),
-        triple_point_temperature=from_si(triple_point, "K"),
-        delta_cp_sl=from_si(delta_cp_sl, "J/(mol*K)"),
-        delta_solid_volume=from_si(solid_volume - liquid, "m**3/mol"),
-        tc=component.Tc,
-        pc=component.Pc,
-        omega=component.omega,
-        T=T,
-        P=P,
-        eos=eos,
-    ).fugacity_coefficient
+    return _solid_fugacity_on(
+        reference,
+        component.heat_of_fusion,
+        triple_point,
+        delta_cp_sl,
+        solid_volume - liquid,
+        t_si,
+        p_si,
+        False,
+    )
 
 
 def _coefficients(

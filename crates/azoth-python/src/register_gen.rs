@@ -105,6 +105,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyCostaldMolarVolumeResult>()?;
     m.add_class::<crate::transport_gen::PyCoutinhoWaxFugacityResult>()?;
     m.add_class::<crate::transport_gen::PyCpaWaterCaloricAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyCpaWaterPhaseBoundaryResult>()?;
     m.add_class::<crate::transport_gen::PyCricondenbarRefinementResult>()?;
     m.add_class::<crate::transport_gen::PyCricondenthermRefinementResult>()?;
     m.add_class::<crate::transport_gen::PyCriticalPointResult>()?;
@@ -592,6 +593,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyConsequenceOutcomeResult>()?;
     m.add_class::<crate::record_outputs_gen::PyCostBomRow>()?;
     m.add_class::<crate::record_outputs_gen::PyCostEstimationResultRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyCpaWaterBoundaryRow>()?;
     m.add_class::<crate::record_outputs_gen::PyCvdPoint>()?;
     m.add_class::<crate::record_outputs_gen::PyCvdStage>()?;
     m.add_class::<crate::record_outputs_gen::PyDepositionSegmentRow>()?;
@@ -977,6 +979,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::eos::coutinho_wax_fugacity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::cpa_water_caloric_alpha,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::cpa_water_phase_boundary,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

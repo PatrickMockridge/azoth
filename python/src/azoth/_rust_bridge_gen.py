@@ -129,7 +129,9 @@ from azoth.core.result import (
     CostEstimationResult,
     CostEstimationResultRow,
     CoutinhoWaxFugacityResult,
+    CpaWaterBoundaryRow,
     CpaWaterCaloricAlphaResult,
+    CpaWaterPhaseBoundaryResult,
     CricondenbarRefinementResult,
     CricondenthermRefinementResult,
     CriticalPointResult,
@@ -865,6 +867,7 @@ __all__ = [
     "costald_molar_volume",
     "coutinho_wax_fugacity",
     "cpa_water_caloric_alpha",
+    "cpa_water_phase_boundary",
     "crane_k_factors",
     "cricondenbar_refinement",
     "cricondentherm_refinement",
@@ -3069,6 +3072,28 @@ def cpa_water_caloric_alpha(temperature: float, critical_temperature: float) -> 
     )
     return CpaWaterCaloricAlphaResult(
         alpha=result.alpha,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def cpa_water_phase_boundary(components: list[str], z: list[float], T: Q, P: Q) -> CpaWaterPhaseBoundaryResult:
+    """``eos.cpa_water_phase_boundary``, computed in Rust."""
+    spec = _models_gen.model("eos.cpa_water_phase_boundary")
+    result = _core.cpa_water_phase_boundary(
+        list(components),
+        list(z),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return CpaWaterPhaseBoundaryResult(
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        model=result.model,
+        mixing_rule=result.mixing_rule,
+        water_mole_fraction=result.water_mole_fraction,
+        mole_fractions=tuple(result.mole_fractions),
+        boundaries=tuple(CpaWaterBoundaryRow(boundary=c.boundary, status=c.status, temperature=None if c.temperature is None else from_si(c.temperature.magnitude_si, c.temperature.unit), residual=c.residual, water_activity=c.water_activity, diagnostic=c.diagnostic, phase_reference=c.phase_reference) for c in result.boundaries),
+        complete=result.complete,
+        explanation=result.explanation,
         warnings=_warnings(result.warnings),
     )
 

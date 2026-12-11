@@ -35,6 +35,7 @@ from azoth.core.record_outputs_gen import (
     ConsequenceOutcomeResult,
     CostBomRow,
     CostEstimationResultRow,
+    CpaWaterBoundaryRow,
     CvdPoint,
     CvdStage,
     DepositionSegmentRow,
@@ -2197,6 +2198,40 @@ class CpaWaterCaloricAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function.
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CpaWaterPhaseBoundaryResult(_HasWarnings):
+    """Result of ``eos.cpa_water_phase_boundary``."""
+
+    CALC_ID: ClassVar[str] = "eos.cpa_water_phase_boundary"
+
+    #: the calculation pressure.
+    pressure: Q
+
+    #: the fluid model, `CPAs-SRK-EOS-statoil`.
+    model: str
+
+    #: the CPA mixing rule, `10`.
+    mixing_rule: float
+
+    #: water's overall mole fraction.
+    water_mole_fraction: float
+
+    #: the overall mole fractions, in caller order.
+    mole_fractions: tuple[float, ...]
+
+    #: the three boundaries, always in liquid-water, ice, hydrate order.
+    boundaries: tuple[CpaWaterBoundaryRow, ...]
+
+    #: whether all three boundaries converged.
+    complete: bool
+
+    #: the class's fixed interpretation of the three independent results.
+    explanation: str
 
     #: Caveats.
     warnings: tuple[Warning, ...]

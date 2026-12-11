@@ -456,6 +456,32 @@ class CostEstimationResultRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class CpaWaterBoundaryRow:
+    """the three boundaries, always in liquid-water, ice, hydrate order."""
+
+    #: which boundary the row is.
+    boundary: str
+
+    #: the boundary's outcome.
+    status: str
+
+    #: the boundary temperature, absent unless the boundary converged.
+    temperature: Q | None
+
+    #: the boundary-specific equilibrium residual, absent unless the boundary converged.
+    residual: float | None
+
+    #: water's fugacity over pure same-CPA liquid water, absent unless the boundary converged.
+    water_activity: float | None
+
+    #: the class's fixed success or applicability text; a failure carries the port's error text.
+    diagnostic: str
+
+    #: the condensed reference and the coexisting phase types.
+    phase_reference: str
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class CvdPoint:
     """one row per pressure."""
 

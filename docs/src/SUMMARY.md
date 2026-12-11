@@ -208,6 +208,7 @@
   - [CO2 reference phase state](./eos/co2_phase.md)
   - [Water or acid solubility in a CO2 carrier](./eos/component_solubility_in_co2_ppm.md)
   - [The Coutinho predictive-UNIQUAC wax fugacity coefficients](./eos/coutinho_wax_fugacity.md)
+  - [CPA water phase boundaries](./eos/cpa_water_phase_boundary.md)
   - [Cricondenbar refinement](./eos/cricondenbar_refinement.md)
   - [Cricondentherm refinement](./eos/cricondentherm_refinement.md)
   - [Mixture critical point](./eos/critical_point.md)

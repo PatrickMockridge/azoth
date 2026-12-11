@@ -150,6 +150,21 @@ fn distance(a: &[f64], b: &[f64]) -> f64 {
     a.iter().zip(b).map(|(x, y)| (x - y).abs()).sum()
 }
 
+/// Which flash a caller's phase inventory comes from.
+///
+/// The public freezing-point and hydrate ids use the two-phase cubic flash, which is what
+/// their own cases pin. A fluid NeqSim flashes with `setMultiPhaseCheck(true)` - the CPA
+/// water boundary's three operations - must read the multiphase flash's inventory instead:
+/// a two-phase flash merges an aqueous and an oil liquid into one, and the water fugacity
+/// that decides an ice or hydrate boundary is the aqueous phase's.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Inventory {
+    /// [`crate::pt_flash::pt_flash`]: one liquid and one vapour.
+    TwoPhase,
+    /// [`tp_multiflash`]: every phase the tangent-plane trial and the fraction solve find.
+    Multiflash,
+}
+
 /// The multiphase flash: the two-phase flash, the tangent-plane trial, and the fraction solve.
 ///
 /// # Errors
