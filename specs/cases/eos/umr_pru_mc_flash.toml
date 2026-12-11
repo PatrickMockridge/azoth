@@ -1,0 +1,45 @@
+model = "eos.umr_pru_mc_flash"
+[[cases]]
+id = "dry_condensate_at_minus_30_c_21_bara"
+tolerance = 1e-08
+source = "NeqSim `SystemUMRPRUMCEos` + `setMultiPhaseCheck(true)` + `TPflash()`, from validation/neqsim/UmrPruMcProbe.java and captures/umr_pru_mc_probe.tsv. Two phases. The phase order is the solver's and is not promised, so the case pins the count; the fractions are held by the Rust integration test, which matches them as a multiset."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "n-nonane", "nC10", "nC13", "nC17", "nC20", "mercury"]
+T = 243.15
+P = 2100000.0
+z = [0.0059523809404761902, 0.023809523761904761, 0.65476190345238094, 0.083333333166666662, 0.047619047523809521, 0.01190476188095238, 0.023809523761904761, 0.01190476188095238, 0.01190476188095238, 0.017857142821428567, 0.023809523761904761, 0.023809523761904761, 0.01190476188095238, 0.017857142821428567, 0.01190476188095238, 0.0095238095047619035, 0.0083333333166666652, 2.0000000000000001e-09]
+[cases.expected]
+phase_count = 2
+[[cases]]
+id = "wet_condensate_at_5_c_70_bara"
+tolerance = 1e-08
+source = "NeqSim master, as the first case: validation/neqsim/UmrPruMcProbe.java. Water 0.15 forms the aqueous phase; three phases."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "n-nonane", "nC10", "nC13", "nC17", "nC20", "water", "mercury"]
+T = 278.15
+P = 7000000.0
+z = [0.0050505050404040398, 0.020202020161616159, 0.55555555444444438, 0.07070707056565656, 0.040404040323232318, 0.01010101008080808, 0.020202020161616159, 0.01010101008080808, 0.01010101008080808, 0.015151515121212118, 0.020202020161616159, 0.020202020161616159, 0.01010101008080808, 0.015151515121212118, 0.01010101008080808, 0.0080808080646464636, 0.0070707070565656557, 0.1515151512121212, 2.0000000000000001e-09]
+[cases.expected]
+phase_count = 3
+[[cases]]
+id = "sour_wet_gas_at_30_c_60_bara"
+tolerance = 1e-08
+source = "NeqSim master, as the first case: validation/neqsim/UmrPruMcProbe.java. H2S 0.01 and water 0.02; gas and aqueous only."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "benzene", "c-hexane", "toluene", "n-heptane", "H2S", "water", "mercury"]
+T = 303.15
+P = 6000000.0
+z = [0.0097087378155339809, 0.019417475631067962, 0.82524271432038832, 0.067961164708737878, 0.029126213446601941, 0.0048543689077669904, 0.0077669902524271847, 0.0019417475631067962, 0.0019417475631067962, 0.00097087378155339809, 0.00048543689077669904, 0.00048543689077669904, 0.00048543689077669904, 0.00048543689077669904, 0.0097087378155339809, 0.019417475631067962, 5.0000000000000009e-09]
+[cases.expected]
+phase_count = 2
+[[cases]]
+id = "liquid_mercury_feed_at_20_c_21_bara"
+tolerance = 1e-08
+source = "NeqSim master, as the first case: validation/neqsim/UmrPruMcProbe.java. Mercury at 0.01 in the feed; the flash itself returns gas, oil and aqueous, and the separate mercury phase is the equilibrium model's, not this flash's."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "n-nonane", "nC10", "nC13", "nC17", "nC20", "water", "mercury"]
+T = 293.15
+P = 2100000.0
+z = [0.0050000000000000001, 0.02, 0.55000000000000004, 0.070000000000000007, 0.040000000000000001, 0.01, 0.02, 0.01, 0.01, 0.014999999999999999, 0.02, 0.02, 0.01, 0.014999999999999999, 0.01, 0.0080000000000000002, 0.0070000000000000001, 0.14999999999999999, 0.01]
+[cases.expected]
+phase_count = 3

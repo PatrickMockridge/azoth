@@ -3344,6 +3344,39 @@ pub fn umr_pru_mixture_of(names: &[&str]) -> Result<(Mixture, IdealGasModel)> {
     Ok((mixture, ideal_gas))
 }
 
+/// NeqSim's `SystemUMRPRUMCEos`: Peng-Robinson with the **three-parameter
+/// Mathias-Copeman alpha** (`attractiveTermNumber = 13`, the `MCPR1..3` set) and the UMR
+/// mixing rule on the **`_umrmc`** UNIFAC tables, with the quadratic co-volume
+/// (`setBmixType(1)`) the parent `SystemUMRPRUEos` sets.
+///
+/// The mercury and water group parameters in the `_umrmc` tables are those of the
+/// Equinor mercury calculator; the pure-component `MCPR` triples and the `_umrmc` group
+/// parameters were regressed together and are used as a matched set. `SystemUMRPRUEos`
+/// (`umr_pru_mixture_of`) is the same rule with the standard PR alpha and the `_umr`
+/// tables; `SystemUMRPRUMCEosNew` (term 19, five-parameter alpha) is not this fluid.
+///
+/// # Errors
+/// As [`mixture_of`] and [`unifac_umrpru_parameters`], plus a component with no
+/// `MCPR1..3` set when the Mathias-Copeman term is asked for it.
+pub fn umr_pru_mc_mixture_of(names: &[&str]) -> Result<(Mixture, IdealGasModel)> {
+    let (base, ideal_gas) = mixture_of(names, Cubic::Pr, None)?;
+    let n = names.len();
+    let unifac = unifac_umrpru_parameters(names, UmrpruSet::Umrmc)?;
+    let mut mixture = base;
+    for (index, name) in names.iter().enumerate() {
+        let resolved = entry(name, None)?;
+        mixture = mixture.with_alpha_params_at(index, resolved.mc_pr.to_vec());
+    }
+    let mixture = mixture
+        .with_alpha(Alpha::MatCopPr)
+        .with_mixing_rule(MixingRule::Umr {
+            kij: vec![0.0; n * n],
+            unifac,
+            quadratic_co_volume: true,
+        });
+    Ok((mixture, ideal_gas))
+}
+
 /// The NRTL non-randomness matrix for a list of names, flattened row-major.
 ///
 /// `alpha[i][j] = alpha_ij`, symmetric; the diagonal and any pair the table does not
@@ -4285,9 +4318,18 @@ fn parse_interaction_table(text: &str) -> Result<HashMap<(i64, i64), f64>> {
         .from_reader(text.as_bytes());
     let header = reader.headers().map_err(csv_failure)?.clone();
     let main_idx = column(&header, "maingroup")?;
+    // **The width is the table's, not 64.** The original UNIFAC and `_umr` tables carry
+    // `n1..n64`; the `_umrmc` and `_umrcpa` tables carry `n1..n70`, and their high main
+    // groups are real - group 65 is mercury and 69/70 are MEG/TEG. Reading only 64
+    // silently gave every pair with those groups a zero interaction, which is the one
+    // kind of wrong answer this databank is not allowed to produce.
     let mut n_idx = HashMap::new();
-    for n in 1..=64 {
-        n_idx.insert(n, column(&header, &format!("n{n}"))?);
+    for (index, name) in header.iter().enumerate() {
+        if let Some(rest) = name.strip_prefix('n')
+            && let Ok(n) = rest.parse::<i64>()
+        {
+            n_idx.insert(n, index);
+        }
     }
     for (offset, record) in reader.records().enumerate() {
         let record = record.map_err(csv_failure)?;

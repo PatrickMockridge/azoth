@@ -1,0 +1,154 @@
+model = "eos.mercury_phase_equilibrium"
+[[cases]]
+id = "dry_condensate_at_minus_30_c_21_bara"
+tolerance = 1e-06
+source = "NeqSim `MercuryPhaseEquilibrium`, from validation/neqsim/MercuryPhaseEquilibriumProbe.java and captures/mercury_phase_equilibrium_probe.tsv. The phase order is the reference flash's and is not promised, so the case pins the order-independent scalars; the vectors are held by the Rust integration test and the cross-implementation test."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "n-nonane", "nC10", "nC13", "nC17", "nC20", "mercury"]
+eos = "umr_pru_mc"
+T = 243.15
+P = 2100000.0
+z = [0.0059523809404761902, 0.023809523761904761, 0.65476190345238094, 0.083333333166666662, 0.047619047523809521, 0.01190476188095238, 0.023809523761904761, 0.01190476188095238, 0.01190476188095238, 0.017857142821428567, 0.023809523761904761, 0.023809523761904761, 0.01190476188095238, 0.017857142821428567, 0.01190476188095238, 0.0095238095047619035, 0.0083333333166666652, 2.0000000000000001e-09]
+[cases.expected]
+phase_count = 2
+free_mercury_state = "none"
+free_mercury_fraction = 0.0
+saturation_ratio = 0.2642326507453737
+pure_mercury_fugacity = 0.000932479663148338
+[[cases]]
+id = "wet_condensate_at_5_c_70_bara"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. Water 0.15; gas, oil and aqueous."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "n-nonane", "nC10", "nC13", "nC17", "nC20", "water", "mercury"]
+eos = "umr_pru_mc"
+T = 278.15
+P = 7000000.0
+z = [0.0050505050404040398, 0.020202020161616159, 0.55555555444444438, 0.07070707056565656, 0.040404040323232318, 0.01010101008080808, 0.020202020161616159, 0.01010101008080808, 0.01010101008080808, 0.015151515121212118, 0.020202020161616159, 0.020202020161616159, 0.01010101008080808, 0.015151515121212118, 0.01010101008080808, 0.0080808080646464636, 0.0070707070565656557, 0.1515151512121212, 2.0000000000000001e-09]
+[cases.expected]
+phase_count = 3
+free_mercury_state = "none"
+free_mercury_fraction = 0.0
+saturation_ratio = 0.015601487933635546
+pure_mercury_fugacity = 0.044472571023273007
+[[cases]]
+id = "sour_wet_gas_at_30_c_60_bara"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. H2S 0.01 and water 0.02; gas and aqueous only."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "benzene", "c-hexane", "toluene", "n-heptane", "H2S", "water", "mercury"]
+eos = "umr_pru_mc"
+T = 303.15
+P = 6000000.0
+z = [0.0097087378155339809, 0.019417475631067962, 0.82524271432038832, 0.067961164708737878, 0.029126213446601941, 0.0048543689077669904, 0.0077669902524271847, 0.0019417475631067962, 0.0019417475631067962, 0.00097087378155339809, 0.00048543689077669904, 0.00048543689077669904, 0.00048543689077669904, 0.00048543689077669904, 0.0097087378155339809, 0.019417475631067962, 5.0000000000000009e-09]
+[cases.expected]
+phase_count = 2
+free_mercury_state = "none"
+free_mercury_fraction = 0.0
+saturation_ratio = 0.04190916024819736
+pure_mercury_fugacity = 0.3978969314369613
+[[cases]]
+id = "liquid_mercury_at_20_c_21_bara"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. Mercury 0.01; a separate liquid mercury phase. The feed free fraction is 0.00999971561017252 and free plus dissolved equals the feed."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "n-nonane", "nC10", "nC13", "nC17", "nC20", "water", "mercury"]
+eos = "umr_pru_mc"
+T = 293.15
+P = 2100000.0
+z = [0.0050000000000000001, 0.02, 0.55000000000000004, 0.070000000000000007, 0.040000000000000001, 0.01, 0.02, 0.01, 0.01, 0.014999999999999999, 0.02, 0.02, 0.01, 0.014999999999999999, 0.01, 0.0080000000000000002, 0.0070000000000000001, 0.14999999999999999, 0.01]
+[cases.expected]
+phase_count = 3
+free_mercury_state = "liquid"
+free_mercury_moles = 0.00999971561017252
+free_mercury_fraction = 0.00999971561017252
+dissolved_mercury_moles = 2.8438982748e-07
+saturation_ratio = 35164.02079261696
+pure_mercury_fugacity = 0.17112921920407915
+[[cases]]
+id = "liquid_mercury_from_gas_at_minus_20_c_70_bara"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. Mercury 1e-7 in a cold dense gas; liquid mercury drops out."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "benzene", "c-hexane", "toluene", "n-heptane", "mercury"]
+eos = "umr_pru_mc"
+T = 253.15
+P = 7000000.0
+z = [0.009999998999999999, 0.019999997999999998, 0.84999991499999994, 0.069999992999999996, 0.029999996999999997, 0.0049999994999999995, 0.0079999991999999999, 0.0019999998, 0.0019999998, 0.00099999989999999999, 0.00049999994999999999, 0.00049999994999999999, 0.00049999994999999999, 0.00049999994999999999, 9.9999999999999982e-08]
+[cases.expected]
+phase_count = 2
+free_mercury_state = "liquid"
+free_mercury_fraction = 9.805175315785603e-08
+saturation_ratio = 51.328267957536845
+pure_mercury_fugacity = 0.003182483165009024
+[[cases]]
+id = "solid_mercury_at_minus_50_c_30_bara"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. Below 234.321 K the free phase is solid; the class's libhg reference is corrected by 0.907 for its unit defect, and the capture is NeqSim's own value."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "mercury"]
+eos = "umr_pru_mc"
+T = 223.15
+P = 3000000.0
+z = [0.009999998999999999, 0.019999997999999998, 0.8699999129999999, 0.069999992999999996, 0.019999997999999998, 0.009999998999999999, 9.9999999999999982e-08]
+[cases.expected]
+phase_count = 2
+free_mercury_state = "solid"
+free_mercury_fraction = 9.9924758605145e-08
+saturation_ratio = 1329.055903629599
+pure_mercury_fugacity = 5.685263037492507e-05
+[[cases]]
+id = "melting_point_below"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. 0.01 K below the melting point at 1.01325 bara."
+[cases.inputs]
+components = ["methane", "mercury"]
+eos = "umr_pru_mc"
+T = 234.311
+P = 101325.0
+z = [0.999999000001, 1.0e-06]
+[cases.expected]
+phase_count = 1
+free_mercury_state = "solid"
+[[cases]]
+id = "melting_point_above"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. 0.01 K above the melting point; the free phase is liquid and the solubility is continuous."
+[cases.inputs]
+components = ["methane", "mercury"]
+eos = "umr_pru_mc"
+T = 234.331
+P = 101325.0
+z = [0.999999000001, 1.0e-06]
+[cases.expected]
+phase_count = 1
+free_mercury_state = "liquid"
+[[cases]]
+id = "near_saturation_below"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. 0.999 of the saturated capacity; no free mercury, ratio 0.999."
+[cases.inputs]
+components = ["methane", "propane", "mercury"]
+eos = "umr_pru_mc"
+T = 293.15
+P = 5000000.0
+z = [0.8999999541317963, 0.09999999490353292, 5.0964670687539437e-08]
+[cases.expected]
+phase_count = 1
+free_mercury_state = "none"
+saturation_ratio = 0.9990000018499392
+[[cases]]
+id = "near_saturation_above"
+tolerance = 1e-06
+source = "NeqSim master, as the first case. 1.001 of the saturated capacity; the excess drops out as liquid mercury."
+[cases.inputs]
+components = ["methane", "propane", "mercury"]
+eos = "umr_pru_mc"
+T = 293.15
+P = 5000000.0
+z = [0.8999999540399682, 0.09999999489332981, 5.1066702055076856e-08]
+[cases.expected]
+phase_count = 1
+free_mercury_state = "liquid"
+free_mercury_fraction = 5.101568636870937e-11
+saturation_ratio = 1.0010018534324079

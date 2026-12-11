@@ -85,10 +85,11 @@ ENUM_ALIASES = {
     "HenryStatus": "_HenryStatus",
 }
 
-#: The one enum that crosses as its own spelling rather than as the enum: the spec declares
-#: `dataset` an enum and `PitzerPhaseResult.dataset` is annotated `str`, so the Python field is a
-#: string and a caller reads the name.
-ENUMS_THAT_STAY_STRINGS = {"PitzerDataset"}
+#: The enums that cross as their own spelling rather than as an enum class. `PitzerDataset` is
+#: one: the spec declares `dataset` an enum and `PitzerPhaseResult.dataset` is annotated `str`.
+#: `String` is the other: a spec enum whose Rust field is a plain `String` - mercury's free state
+#: is the first - has no enum class to name, and the Python field is the string.
+ENUMS_THAT_STAY_STRINGS = {"PitzerDataset", "String"}
 
 #: A parameter the caller may omit and the extension's own type does not accept as absent.
 #:

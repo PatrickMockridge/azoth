@@ -3592,6 +3592,54 @@ def umr_pru_mixture_of(
     )
 
 
+def umr_pru_mc_mixture_of(
+    names: list[str],
+    *,
+    card: keycard.Keycard | None = None,
+) -> tuple[Mixture, IdealGasModel]:
+    """The UMR-PRU-MC fluid: PR, the ``MCPR1..3`` alpha, the ``_umrmc`` tables.
+
+    NeqSim's ``SystemUMRPRUMCEos``: ``attractiveTermNumber = 13`` (the three-parameter
+    Mathias-Copeman alpha, read from ``MCPR1..3``), the UMR mixing rule on the
+    ``_umrmc`` UNIFAC tables, and the quadratic co-volume ``setBmixType(1)``. The pure
+    component triples and the group tables were regressed together and are used as a
+    matched set. This is not ``SystemUMRPRUEos`` (standard alpha, ``_umr`` tables) and
+    not ``SystemUMRPRUMCEosNew`` (term 19, five-parameter alpha).
+    """
+    if not names:
+        raise InvalidInputError("components", "a mixture needs at least one component")
+    resolved = [name.strip().lower() for name in names]
+    entries = [entry(name, card=card) for name in resolved]
+
+    missing = [e.name for e in entries if e.cp is None]
+    if missing:
+        raise InvalidInputError(
+            "components",
+            f"no heat-capacity coefficients for {missing}. The databank carries them for "
+            f"every substance it ships; one a keycard adds needs its own",
+        )
+
+    fluid = mixture(
+        tuple(e.component(alpha="matcop_pr") for e in entries),
+        cubic=_cubic("pr"),
+        alpha="matcop_pr",
+        mixing_rule="umr",
+        umr=unifac_umrpru_parameters(resolved, "umrmc"),
+        umr_bmix_type=1,
+        names=resolved,
+    )
+    return (
+        fluid,
+        IdealGasModel(
+            cp_a=tuple(e.cp[0] for e in entries),  # type: ignore[index]
+            cp_b=tuple(e.cp[1] for e in entries),  # type: ignore[index]
+            cp_c=tuple(e.cp[2] for e in entries),  # type: ignore[index]
+            cp_d=tuple(e.cp[3] for e in entries),  # type: ignore[index]
+            cp_e=tuple(e.cp[4] for e in entries),  # type: ignore[index]
+        ),
+    )
+
+
 def soreide_whitson_mixture_of(
     names: list[str],
     salinity: float,

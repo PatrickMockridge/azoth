@@ -1,0 +1,137 @@
+id = "eos.umr_pru_mc_flash"
+name = "UMR-PRU-MC multiphase flash at fixed temperature and pressure"
+kind = "procedure"
+assumptions = [
+    "**the fluid is NeqSim's `SystemUMRPRUMCEos`**: Peng-Robinson with the three-parameter Mathias-Copeman alpha (`attractiveTermNumber = 13`, the `MCPR1..3` set) and the UMR mixing rule on the **`_umrmc`** UNIFAC tables, with the quadratic co-volume (`setBmixType(1)`) the parent `SystemUMRPRUEos` sets.",
+    "**the flash is `TPmultiflash`**, reached through `TPflash.runInternal()` under `system.doMultiPhaseCheck()`; a mercury test fluid splits gas/oil/aqueous, and the two-phase `eos.pt_flash` is not enough. Up to three phases, never four.",
+    "the UMR-MC fluid is not `SystemUMRPRUEos` (standard PR alpha on the `_umr` tables) and not `SystemUMRPRUMCEosNew` (term 19, five-parameter alpha). Both are separate fluids and neither is this model.",
+    "the phase order is the solve's own and **no order is promised**; `z_factor` identifies a phase physically, so a reader matches phases by composition or root rather than by index.",
+    "`z` is checked (non-negative, sums to one) rather than renormalised.",
+]
+references = [
+    "Voutsas, E.; Magoulas, K.; Tassios, D. (2004). \"Universal mixing rule for cubic equations of state.\" Industrial & Engineering Chemistry Research 43(19), 6238-6246. DOI 10.1021/ie049580p.",
+    "Michelsen, M. L. (1982). \"The isothermal flash problem. Part I. Stability.\" Fluid Phase Equilibria 9(1), 1-19. DOI 10.1016/0378-3812(82)85001-2.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/system/SystemUMRPRUMCEos.java` sets term 13 and the model name; `TPmultiflash.solveBeta` and `stabilityAnalysis` are the flash's port source.",
+    "`validation/neqsim/UmrPruMcProbe.java` and `captures/umr_pru_mc_probe.tsv` - the dry condensate, wet condensate, sour wet gas and liquid-mercury states this model is held to.",
+]
+[source]
+standard = "NeqSim `SystemUMRPRUMCEos`; `TPmultiflash` for the split"
+edition = "PR with `attractiveTermNumber = 13` (the `MCPR1..3` Mathias-Copeman set) and the UMR rule on the `_umrmc` tables, flashed by `TPmultiflash.solveBeta` with the stability seeding of `TPmultiflash.stabilityAnalysis`."
+
+[source.neqsim]
+class = "SystemUMRPRUMCEos"
+members = ["SystemUMRPRUMCEos"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "multiphase_fraction_newton"
+initialisation = "wilson_stability_trial"
+convergence = "absolute"
+tolerance = 1e-12
+max_iterations = 50
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank with the keycard's overrides applied. Each name needs an `UNIFACcompUMRPRU` group decomposition and the `_umrmc` interaction tables."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions. Checked rather than renormalised."
+[outputs.phase_count]
+unit = "dimensionless"
+description = "How many phases the feed splits into: one, two or three."
+[outputs.phase_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per phase"
+description = "The mole fraction of the feed in each phase, summing to one."
+[outputs.x]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "The composition of each phase. Rows are in the solve's order and no order is promised."
+[outputs.z_factor]
+type = "vector"
+unit = "dimensionless"
+length = "one per phase"
+description = "The root of the cubic each phase sits on, as `Z = PV/RT`."
+[outputs.ln_phi]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "`ln phi_i` in each phase. A row is empty where the cubic cannot evaluate that phase's composition."
+[outputs.seeded]
+type = "enum"
+values = [
+    "two_phase_flash",
+    "stability_seeded",
+    "enhanced_seeded",
+    "gas_seeded",
+    "oil_seeded",
+    "aqueous_seeded",
+]
+description = "Which construct added a phase that survived the merge."
+[outputs.tm]
+type = "vector"
+unit = "dimensionless"
+length = "one per trial"
+description = "The tangent-plane distance at each trial's stationary point; negative means the trial lies below the tangent plane through phase 0."
+[outputs.iterations]
+unit = "dimensionless"
+description = "Fraction-solve steps taken."
+[outputs.residual]
+unit = "dimensionless"
+description = "The Euclidean norm of the last fraction correction, in mole fractions of the feed."
+[outputs.min_t_over_tc]
+unit = "dimensionless"
+description = "The smallest `T / Tc_i` over the components."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "phase_count"
+max = 3
+max_inclusive = true
+severity = "warning"
+rationale = "At three phases the model is at the ceiling upstream raises the system to, not at a converged answer."
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim TPmultiflash.solveBeta"
+
+[provenance.algorithm.convergence]
+source = "NeqSim TPmultiflash.solveBeta"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim TPmultiflash.stabilityAnalysis"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim TPmultiflash.solveBeta"
+
+[provenance.algorithm.scheme]
+source = "NeqSim TPmultiflash.solveBeta"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim TPmultiflash.solveBeta"
+
+[implementations]
+python = "azoth.eos.umr_pru_mc_flash"
+rust = "azoth_eos::umr_pru_mc_flash"

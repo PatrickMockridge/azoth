@@ -9,12 +9,12 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 4 — batch 4.1 (1317 loc)
 
-- [ ] [M] Mercury — `MercuryFluidConverter`, `MercuryPhaseEquilibrium`
+- [ ] [M] Mercury — `MercuryFluidConverter`, `MercuryPhaseEquilibrium` (1/2 covered)
 - [ ] [M] Solids — `ComponentSolidHelmholtzEos`, `Density`, `PHsolidFlash`, `PhaseSolidComplex`, `SolidHelmholtzState`, `SystemSolidHelmholtzEos`
 
 ## Tier 4 — batch 4.2 (1140 loc)
 
-- [ ] [M] [solver] UMR — `ComponentUMRCPAvolcor`, `PhaseUMRCPAvolcor`, `SystemUMRCPAEoS`, `SystemUMRCPAvolcor`, `SystemUMRPRUMCEos`, `SystemUMRPRUMCEosNew`
+- [ ] [M] [solver] UMR — `ComponentUMRCPAvolcor`, `PhaseUMRCPAvolcor`, `SystemUMRCPAEoS`, `SystemUMRCPAvolcor`, `SystemUMRPRUMCEos`, `SystemUMRPRUMCEosNew` (1/6 covered)
 
 ## Tier 4 — batch 4.3 (9682 loc)
 

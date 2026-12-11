@@ -255,6 +255,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.lgt_surface_tension`](./lgt_surface_tension.md) | `lgt_density_integration` | NeqSim master `LGTSurfaceTension` |
 | [`eos.liquid_conductivity_polynom`](./liquid_conductivity_polynom.md) | `direct composition` | NeqSim master `liquidphysicalproperties/conductivity/Conductivity` |
 | [`eos.mason_saxena_conductivity`](./mason_saxena_conductivity.md) | `direct composition` | Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988) |
+| [`eos.mercury_phase_equilibrium`](./mercury_phase_equilibrium.md) | `mercury_equal_fugacity_redistribution` | NeqSim master `MercuryPhaseEquilibrium` |
 | [`eos.molar_enthalpy_entropy`](./molar_enthalpy_entropy.md) | `direct composition` | The composition of ideal-gas and residual contributions |
 | [`eos.multi_mineral_scale_equilibrium`](./multi_mineral_scale_equilibrium.md) | `greedy_coordinate_descent` | NeqSim master `MultiMineralScaleEquilibrium` |
 | [`eos.multiflash_stability_test`](./multiflash_stability_test.md) | `multiflash_stability_seeding` | NeqSim master `TPmultiflash.stabilityAnalysis` |
@@ -336,6 +337,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.tv_fraction_flash`](./tv_fraction_flash.md) | `volume_fraction_newton_pressure` | ASTM D6377-20 |
 | [`eos.umr_cpa_phase`](./umr_cpa_phase.md) | `direct composition` | Voutsas, E. et al. (2004) |
 | [`eos.umr_pru_flash`](./umr_pru_flash.md) | `successive_substitution_flash` | NeqSim `SystemUMRPRUEos`; Michelsen (1982) for the flash |
+| [`eos.umr_pru_mc_flash`](./umr_pru_mc_flash.md) | `multiphase_fraction_newton` | NeqSim `SystemUMRPRUMCEos`; `TPmultiflash` for the split |
 | [`eos.unifac_activity_coefficients`](./unifac_activity_coefficients.md) | `direct composition` | Fredenslund et al. (1975); Hansen et al. (1991) |
 | [`eos.unifac_psrk_activity_coefficients`](./unifac_psrk_activity_coefficients.md) | `direct composition` | Holderbaum, T.; Gmehling, J. (1991) |
 | [`eos.unifac_umrpru_activity_coefficients`](./unifac_umrpru_activity_coefficients.md) | `direct composition` | Voutsas, E.; Magoulas, K.; Tassios, D. (2004) |

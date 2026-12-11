@@ -12472,6 +12472,166 @@ impl From<&azoth_eos::results::MercuryHydrocarbonBipResult> for PyMercuryHydroca
         }
     }
 }
+/// Result of `eos.mercury_phase_equilibrium`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryPhaseEquilibriumResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryPhaseEquilibriumResult {
+    /// How many fluid phases the feed splits into: one, two or three. The free mercury is not one of them.
+    #[pyo3(get)]
+    pub phase_count: u32,
+    /// Trace-flash attempts the reference mercury content took.
+    #[pyo3(get)]
+    pub reference_attempts: u32,
+    /// Whether the near-saturation mode flip fired once.
+    #[pyo3(get)]
+    pub mode_changed: bool,
+    /// Total moles of the feed, on the `total_moles` basis.
+    #[pyo3(get)]
+    pub feed_moles: PyQty,
+    /// Mercury moles in the feed.
+    #[pyo3(get)]
+    pub feed_mercury_moles: PyQty,
+    /// Mercury moles in the separate condensed phase; zero when none forms.
+    #[pyo3(get)]
+    pub free_mercury_moles: PyQty,
+    /// Mercury moles dissolved in the fluid phases.
+    #[pyo3(get)]
+    pub dissolved_mercury_moles: PyQty,
+    /// Free mercury moles divided by the feed moles.
+    #[pyo3(get)]
+    pub free_mercury_fraction: f64,
+    /// The free mercury's state; `none` when no separate phase forms.
+    #[pyo3(get)]
+    pub free_mercury_state: String,
+    /// The all-dissolved mercury fugacity divided by the pure condensed mercury fugacity; above one means a separate phase.
+    #[pyo3(get)]
+    pub saturation_ratio: f64,
+    /// The fugacity of pure condensed mercury at the feed's temperature and pressure.
+    #[pyo3(get)]
+    pub pure_mercury_fugacity: PyQty,
+    /// Mole fraction of the feed in each fluid phase, on the feed basis, summing to one minus the free-mercury fraction.
+    #[pyo3(get)]
+    pub phase_fractions: Vec<f64>,
+    /// The phase label of each fluid phase: gas, oil or aqueous.
+    #[pyo3(get)]
+    pub phase_kinds: Vec<String>,
+    /// The molar mass of each fluid phase.
+    #[pyo3(get)]
+    pub phase_molar_masses: Vec<PyQty>,
+    /// Mercury moles in each fluid phase, on the feed basis.
+    #[pyo3(get)]
+    pub phase_mercury_moles: Vec<PyQty>,
+    /// Mercury mole fraction in each fluid phase.
+    #[pyo3(get)]
+    pub phase_mercury_mole_fractions: Vec<f64>,
+    /// Mercury concentration in each phase, micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub phase_mercury_ug_sm3: Vec<f64>,
+    /// Mercury concentration in each phase, micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub phase_mercury_ug_nm3: Vec<f64>,
+    /// Mercury concentration in each phase, micrograms per kilogram of the phase.
+    #[pyo3(get)]
+    pub phase_mercury_ug_per_kg: Vec<f64>,
+    /// Mercury mole fraction times 1e9.
+    #[pyo3(get)]
+    pub phase_mercury_ppb: Vec<f64>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryPhaseEquilibriumResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryPhaseEquilibriumResult(phase_count={:?}, reference_attempts={:?}, mode_changed={:?}, feed_moles={:?}, feed_mercury_moles={:?}, free_mercury_moles={:?}, dissolved_mercury_moles={:?}, free_mercury_fraction={:?}, free_mercury_state={:?}, saturation_ratio={:?}, pure_mercury_fugacity={:?}, phase_fractions={:?}, phase_kinds={:?}, phase_molar_masses={:?}, phase_mercury_moles={:?}, phase_mercury_mole_fractions={:?}, phase_mercury_ug_sm3={:?}, phase_mercury_ug_nm3={:?}, phase_mercury_ug_per_kg={:?}, phase_mercury_ppb={:?}, {} warning(s))",
+            self.phase_count,
+            self.reference_attempts,
+            self.mode_changed,
+            self.feed_moles,
+            self.feed_mercury_moles,
+            self.free_mercury_moles,
+            self.dissolved_mercury_moles,
+            self.free_mercury_fraction,
+            self.free_mercury_state,
+            self.saturation_ratio,
+            self.pure_mercury_fugacity,
+            self.phase_fractions,
+            self.phase_kinds,
+            self.phase_molar_masses,
+            self.phase_mercury_moles,
+            self.phase_mercury_mole_fractions,
+            self.phase_mercury_ug_sm3,
+            self.phase_mercury_ug_nm3,
+            self.phase_mercury_ug_per_kg,
+            self.phase_mercury_ppb,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MercuryPhaseEquilibriumResult> for PyMercuryPhaseEquilibriumResult {
+    fn from(r: &azoth_eos::results::MercuryPhaseEquilibriumResult) -> Self {
+        Self {
+            phase_count: r.phase_count,
+            reference_attempts: r.reference_attempts,
+            mode_changed: r.mode_changed,
+            feed_moles: PyQty {
+                magnitude_si: r.feed_moles,
+                unit: "mol".to_string(),
+            },
+            feed_mercury_moles: PyQty {
+                magnitude_si: r.feed_mercury_moles,
+                unit: "mol".to_string(),
+            },
+            free_mercury_moles: PyQty {
+                magnitude_si: r.free_mercury_moles,
+                unit: "mol".to_string(),
+            },
+            dissolved_mercury_moles: PyQty {
+                magnitude_si: r.dissolved_mercury_moles,
+                unit: "mol".to_string(),
+            },
+            free_mercury_fraction: r.free_mercury_fraction,
+            free_mercury_state: r.free_mercury_state.clone(),
+            saturation_ratio: r.saturation_ratio,
+            pure_mercury_fugacity: PyQty {
+                magnitude_si: r.pure_mercury_fugacity.value,
+                unit: "Pa".to_string(),
+            },
+            phase_fractions: r.phase_fractions.clone(),
+            phase_kinds: r.phase_kinds.clone(),
+            phase_molar_masses: r
+                .phase_molar_masses
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "kg/mol".to_string(),
+                })
+                .collect(),
+            phase_mercury_moles: r
+                .phase_mercury_moles
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "mol".to_string(),
+                })
+                .collect(),
+            phase_mercury_mole_fractions: r.phase_mercury_mole_fractions.clone(),
+            phase_mercury_ug_sm3: r.phase_mercury_ug_sm3.clone(),
+            phase_mercury_ug_nm3: r.phase_mercury_ug_nm3.clone(),
+            phase_mercury_ug_per_kg: r.phase_mercury_ug_per_kg.clone(),
+            phase_mercury_ppb: r.phase_mercury_ppb.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.methane_viscosity`, transported.
 #[pyclass(
     frozen,
@@ -21680,6 +21840,87 @@ impl From<&azoth_eos::results::UmrPruFlashResult> for PyUmrPruFlashResult {
             phase: r.phase.as_str().to_string(),
             iterations: r.iterations,
             residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.umr_pru_mc_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "UmrPruMcFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyUmrPruMcFlashResult {
+    /// How many phases the feed splits into: one, two or three.
+    #[pyo3(get)]
+    pub phase_count: u32,
+    /// The mole fraction of the feed in each phase, summing to one.
+    #[pyo3(get)]
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase. Rows are in the solve's order and no order is promised.
+    #[pyo3(get)]
+    pub x: Vec<Vec<f64>>,
+    /// The root of the cubic each phase sits on, as `Z = PV/RT`.
+    #[pyo3(get)]
+    pub z_factor: Vec<f64>,
+    /// `ln phi_i` in each phase. A row is empty where the cubic cannot evaluate that phase's composition.
+    #[pyo3(get)]
+    pub ln_phi: Vec<Vec<f64>>,
+    /// Which construct added a phase that survived the merge.
+    #[pyo3(get)]
+    pub seeded: String,
+    /// The tangent-plane distance at each trial's stationary point; negative means the trial lies below the tangent plane through phase 0.
+    #[pyo3(get)]
+    pub tm: Vec<f64>,
+    /// Fraction-solve steps taken.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// The Euclidean norm of the last fraction correction, in mole fractions of the feed.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// The smallest `T / Tc_i` over the components.
+    #[pyo3(get)]
+    pub min_t_over_tc: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyUmrPruMcFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "UmrPruMcFlashResult(phase_count={:?}, phase_fractions={:?}, x={:?}, z_factor={:?}, ln_phi={:?}, seeded={:?}, tm={:?}, iterations={:?}, residual={:?}, min_t_over_tc={:?}, {} warning(s))",
+            self.phase_count,
+            self.phase_fractions,
+            self.x,
+            self.z_factor,
+            self.ln_phi,
+            self.seeded,
+            self.tm,
+            self.iterations,
+            self.residual,
+            self.min_t_over_tc,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::UmrPruMcFlashResult> for PyUmrPruMcFlashResult {
+    fn from(r: &azoth_eos::results::UmrPruMcFlashResult) -> Self {
+        Self {
+            phase_count: r.phase_count,
+            phase_fractions: r.phase_fractions.clone(),
+            x: r.x.clone(),
+            z_factor: r.z_factor.clone(),
+            ln_phi: r.ln_phi.clone(),
+            seeded: r.seeded.as_str().to_string(),
+            tm: r.tm.clone(),
+            iterations: r.iterations,
+            residual: r.residual,
+            min_t_over_tc: r.min_t_over_tc,
             warnings: transport(&r.warnings),
         }
     }

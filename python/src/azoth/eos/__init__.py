@@ -242,6 +242,7 @@ from azoth.core.result import (
     MatcopPrumrAlphaResult,
     MatcopPrumrNewAlphaResult,
     MercuryHydrocarbonBipResult,
+    MercuryPhaseEquilibriumResult,
     MethaneViscosityResult,
     MineralH2sBufferResult,
     MineralMercuryBufferResult,
@@ -388,6 +389,7 @@ from azoth.core.result import (
     UmrCpaPhaseResult,
     UmrprAlphaResult,
     UmrPruFlashResult,
+    UmrPruMcFlashResult,
     UnifacActivityCoefficientsResult,
     UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult,
@@ -591,6 +593,7 @@ __all__ = [
     "liquid_heat_capacity",
     "liquid_viscosity_pure",
     "mason_saxena_conductivity",
+    "mercury_phase_equilibrium",
     "methane_viscosity",
     "mineral_h2s_buffer",
     "mineral_mercury_buffer",
@@ -705,6 +708,7 @@ __all__ = [
     "tyn_calus_diffusivity",
     "umr_cpa_phase",
     "umr_pru_flash",
+    "umr_pru_mc_flash",
     "unifac_activity_coefficients",
     "unifac_psrk_activity_coefficients",
     "unifac_umrpru_activity_coefficients",
@@ -971,10 +975,12 @@ _TWUCOON_STATOIL_ALPHA = "eos.twucoon_statoil_alpha"
 _CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
 _KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
 _MERCURY_HYDROCARBON_BIP = "eos.mercury_hydrocarbon_bip"
+_MERCURY_PHASE_EQUILIBRIUM = "eos.mercury_phase_equilibrium"
 _SOREIDE_WHITSON_2026_AQUEOUS_KIJ = "eos.soreide_whitson_2026_aqueous_kij"
 _SOREIDE_WHITSON_2026_NON_AQUEOUS_KIJ = "eos.soreide_whitson_2026_non_aqueous_kij"
 _TYN_CALUS_DIFFUSIVITY = "eos.tyn_calus_diffusivity"
 _UMRPR_ALPHA = "eos.umrpr_alpha"
+_UMR_PRU_MC_FLASH = "eos.umr_pru_mc_flash"
 _UNIFAC_ACTIVITY_COEFFICIENTS = "eos.unifac_activity_coefficients"
 _UNIFAC_PSRK_ACTIVITY_COEFFICIENTS = "eos.unifac_psrk_activity_coefficients"
 _UNIFAC_UMRPRU_ACTIVITY_COEFFICIENTS = "eos.unifac_umrpru_activity_coefficients"
@@ -6347,6 +6353,55 @@ def umr_pru_flash(
         P=P,
         z=z,
         tolerance=tolerance,
+    )
+
+
+def umr_pru_mc_flash(
+    components: list[str],
+    T: Q,
+    P: Q,
+    z: list[float],
+) -> UmrPruMcFlashResult:
+    """The UMR-PRU-MC multiphase flash: PR, the ``MCPR1..3`` alpha, the ``_umrmc`` tables.
+
+    NeqSim's ``SystemUMRPRUMCEos``. The split is ``TPmultiflash``'s, because a mercury
+    test fluid can split gas/oil/aqueous; the two-phase ``pt_flash`` is not enough. The
+    phase order is the solver's and is not promised.
+
+    See :func:`azoth.eos.reference.umr_pru_mc_flash.umr_pru_mc_flash`.
+    """
+    return resolve(_UMR_PRU_MC_FLASH)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        z=z,
+    )
+
+
+def mercury_phase_equilibrium(
+    components: list[str],
+    eos: str,
+    T: Q,
+    P: Q,
+    z: list[float],
+    total_moles: Q | None = None,
+) -> MercuryPhaseEquilibriumResult:
+    """Mercury distributed between the fluid phases and a separate condensed phase.
+
+    The fluid's split comes from a trace-mercury flash; each phase's mercury is then
+    solved to a common fugacity, limited by the pure condensed mercury. ``eos`` is
+    ``umr_pru_mc``, ``srk``, ``pr`` or ``srk_twucoon_statoil``. The free phase is not one
+    of the ``phase_*`` entries, and the phase order is the reference flash's.
+
+    See :func:`azoth.eos.reference.mercury_phase_equilibrium.mercury_phase_equilibrium`.
+    """
+    return resolve(_MERCURY_PHASE_EQUILIBRIUM)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        T=T,
+        P=P,
+        z=z,
+        total_moles=total_moles,
     )
 
 

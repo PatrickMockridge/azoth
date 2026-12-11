@@ -4988,6 +4988,76 @@ class MercuryHydrocarbonBipResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MercuryPhaseEquilibriumResult(_HasWarnings):
+    """Result of ``eos.mercury_phase_equilibrium``."""
+
+    CALC_ID: ClassVar[str] = "eos.mercury_phase_equilibrium"
+
+    #: How many fluid phases the feed splits into: one, two or three. The free mercury is not one of them.
+    phase_count: int
+
+    #: Trace-flash attempts the reference mercury content took.
+    reference_attempts: int
+
+    #: Whether the near-saturation mode flip fired once.
+    mode_changed: bool
+
+    #: Total moles of the feed, on the `total_moles` basis.
+    feed_moles: Q
+
+    #: Mercury moles in the feed.
+    feed_mercury_moles: Q
+
+    #: Mercury moles in the separate condensed phase; zero when none forms.
+    free_mercury_moles: Q
+
+    #: Mercury moles dissolved in the fluid phases.
+    dissolved_mercury_moles: Q
+
+    #: Free mercury moles divided by the feed moles.
+    free_mercury_fraction: float
+
+    #: The free mercury's state; `none` when no separate phase forms.
+    free_mercury_state: str
+
+    #: The all-dissolved mercury fugacity divided by the pure condensed mercury fugacity; above one means a separate phase.
+    saturation_ratio: float
+
+    #: The fugacity of pure condensed mercury at the feed's temperature and pressure.
+    pure_mercury_fugacity: Q
+
+    #: Mole fraction of the feed in each fluid phase, on the feed basis, summing to one minus the free-mercury fraction.
+    phase_fractions: tuple[float, ...]
+
+    #: The phase label of each fluid phase: gas, oil or aqueous.
+    phase_kinds: tuple[str, ...]
+
+    #: The molar mass of each fluid phase.
+    phase_molar_masses: tuple[Q, ...]
+
+    #: Mercury moles in each fluid phase, on the feed basis.
+    phase_mercury_moles: tuple[Q, ...]
+
+    #: Mercury mole fraction in each fluid phase.
+    phase_mercury_mole_fractions: tuple[float, ...]
+
+    #: Mercury concentration in each phase, micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    phase_mercury_ug_sm3: tuple[float, ...]
+
+    #: Mercury concentration in each phase, micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    phase_mercury_ug_nm3: tuple[float, ...]
+
+    #: Mercury concentration in each phase, micrograms per kilogram of the phase.
+    phase_mercury_ug_per_kg: tuple[float, ...]
+
+    #: Mercury mole fraction times 1e9.
+    phase_mercury_ppb: tuple[float, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MethaneViscosityResult(_HasWarnings):
     """Result of ``eos.methane_viscosity``."""
 
@@ -8652,6 +8722,46 @@ class UmrPruFlashResult(_HasWarnings):
 
     #: the last step's convergence measure.
     residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class UmrPruMcFlashResult(_HasWarnings):
+    """Result of ``eos.umr_pru_mc_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.umr_pru_mc_flash"
+
+    #: How many phases the feed splits into: one, two or three.
+    phase_count: int
+
+    #: The mole fraction of the feed in each phase, summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: The composition of each phase. Rows are in the solve's order and no order is promised.
+    x: tuple[tuple[float, ...], ...]
+
+    #: The root of the cubic each phase sits on, as `Z = PV/RT`.
+    z_factor: tuple[float, ...]
+
+    #: `ln phi_i` in each phase. A row is empty where the cubic cannot evaluate that phase's composition.
+    ln_phi: tuple[tuple[float, ...], ...]
+
+    #: Which construct added a phase that survived the merge.
+    seeded: TpMultiflashSeed
+
+    #: The tangent-plane distance at each trial's stationary point; negative means the trial lies below the tangent plane through phase 0.
+    tm: tuple[float, ...]
+
+    #: Fraction-solve steps taken.
+    iterations: int
+
+    #: The Euclidean norm of the last fraction correction, in mole fractions of the feed.
+    residual: float
+
+    #: The smallest `T / Tc_i` over the components.
+    min_t_over_tc: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
