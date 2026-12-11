@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, NamedTuple
 from azoth.core.units import quantity
 from azoth.eos.cubic import SRK
 from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
-from azoth.eos.reference.pt_flash import pt_flash
+from azoth.eos.reference.pt_flash import _pt_flash
 
 if TYPE_CHECKING:
     from azoth.eos.mixture import Component, Mixture
@@ -186,7 +186,11 @@ def oil_state(
     mixture: Mixture, temperature: float, pressure: float, z: list[float], config: Config
 ) -> OilState:
     """The oil phase at ``(T, P)``: the flashed liquid, else the feed at its reported root."""
-    flash = pt_flash(mixture, quantity(temperature, "K"), quantity(pressure, "Pa"), z)
+    # NeqSim's ``TPflash`` returns its last iterate at the cap, so the model's state is the
+    # non-strict flash's; ``eos.pt_flash``'s strict raising is that id's contract.
+    flash = _pt_flash(
+        mixture, quantity(temperature, "K"), quantity(pressure, "Pa"), z, strict=False
+    )[0]
     if flash.phase.name == "TWO_PHASE":
         x = list(flash.x)
         liquid = True

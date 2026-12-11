@@ -25,6 +25,11 @@ from azoth.core.record_outputs_gen import (
     ActivityCoefficientRow,
     AlarpEvaluationResult,
     AppliedStandardRow,
+    AsphalteneEnvelopeRow,
+    AsphalteneFitPredictionRow,
+    BenchmarkAgreementRow,
+    BenchmarkCurveRow,
+    BenchmarkMethodRow,
     BlackOilResultRow,
     BrineMixingPointRow,
     BubbleTransferZoneReleaseStation,
@@ -75,6 +80,7 @@ from azoth.core.record_outputs_gen import (
     LeakBlowdownDiagnostic,
     LeakBlowdownPoint,
     LegacyScreeningReleaseStation,
+    LiteratureCaseRow,
     LopaLayerContribution,
     MahBarrier,
     MahConsequence,
@@ -154,7 +160,14 @@ from azoth.core.record_outputs_gen import (
     ZoneRatingRow,
 )
 from azoth.core.result_base import (
+    AsphalteneComparisonConfidence,
+    AsphalteneComparisonVerdict,
+    AsphalteneOnsetKind,
+    AsphalteneOnsetStatus,
+    AsphalteneRisk,
     BeggsBrillRegime,
+    BenchmarkConsensus,
+    BenchmarkMethod,
     BlowbyVerdict,
     ConvergenceReason,
     CooldownVerdict,
@@ -1202,6 +1215,151 @@ class ArgonSolidPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneMethodComparisonResult(_HasWarnings):
+    """Result of ``eos.asphaltene_method_comparison``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_method_comparison"
+
+    #: the bubble-point pressure at the reservoir temperature, absent when the flash fails.
+    bubble_point_pressure: Q | None
+
+    #: the in-situ oil density at the reservoir state, absent when the flash fails.
+    in_situ_density: Q | None
+
+    #: the De Boer API gravity, absent when the density gives no positive specific gravity.
+    api_gravity: float | None
+
+    #: the De Boer band mapped onto the analyzer's five.
+    de_boer_risk: AsphalteneRisk | None
+
+    #: the De Boer risk index.
+    de_boer_index: float | None
+
+    #: the Colloidal Instability Index, absent when no SARA set was given.
+    cii: float | None
+
+    #: the resin-to-asphaltene ratio, absent when no SARA set was given.
+    resin_ratio: float | None
+
+    #: the SARA stability band; MODERATE when no SARA set was given.
+    sara_risk: AsphalteneRisk
+
+    #: the thermodynamic onset pressure, absent unless the search converged.
+    onset_pressure: Q | None
+
+    #: how the onset search ended.
+    onset_status: AsphalteneOnsetStatus
+
+    #: the three-method verdict.
+    verdict: AsphalteneComparisonVerdict
+
+    #: the confidence in the verdict.
+    confidence: AsphalteneComparisonConfidence
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneBenchmarkResult(_HasWarnings):
+    """Result of ``eos.asphaltene_multi_method_benchmark``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_multi_method_benchmark"
+
+    #: the arms that ran, in the class's order.
+    methods: tuple[BenchmarkMethodRow, ...]
+
+    #: the pairwise agreement matrix, row-major.
+    agreement: tuple[BenchmarkAgreementRow, ...]
+
+    #: the Flory-Huggins precipitation curve, one row per pressure.
+    curves: tuple[BenchmarkCurveRow, ...]
+
+    #: how many rows the class counts as stable.
+    stable_count: float
+
+    #: how many it counts as moderate.
+    moderate_count: float
+
+    #: how many it counts as high risk.
+    high_risk_count: float
+
+    #: the consensus, absent when no arm ran.
+    consensus: BenchmarkConsensus | None
+
+    #: how many arms produced a finite onset.
+    methods_with_onset: float | None
+
+    #: the mean absolute error.
+    aad: Q | None
+
+    #: the mean absolute relative error, per cent.
+    aard: float | None
+
+    #: the root-mean-square error.
+    rmsd: Q | None
+
+    #: the largest absolute error.
+    max_error: Q | None
+
+    #: the arm with the smallest error.
+    best_method: BenchmarkMethod | None
+
+    #: its error.
+    best_method_error: Q | None
+
+    #: the arm with the largest error.
+    worst_method: BenchmarkMethod | None
+
+    #: its error.
+    worst_method_error: Q | None
+
+    #: the seven hard-coded literature cases.
+    literature_cases: tuple[LiteratureCaseRow, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneOnsetFunctionResult(_HasWarnings):
+    """Result of ``eos.asphaltene_onset_function``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_onset_function"
+
+    #: the onset pressure, or the start or minimum the function answers instead.
+    onset_pressure: Q
+
+    #: which of the three finite answers was returned.
+    kind: AsphalteneOnsetKind
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneOnsetPressureResult(_HasWarnings):
+    """Result of ``eos.asphaltene_onset_pressure``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_onset_pressure"
+
+    #: the upper onset pressure, absent when the range holds no change.
+    onset_pressure: Q | None
+
+    #: the lower onset where the precipitate re-dissolves, absent when it persists to the minimum.
+    lower_onset_pressure: Q | None
+
+    #: whether an upper onset was found.
+    onset_found: bool
+
+    #: the asphaltene inventory's precipitated share just below the onset.
+    precipitated_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AsphalteneOnsetTemperatureResult(_HasWarnings):
     """Result of ``eos.asphaltene_onset_temperature``."""
 
@@ -1290,6 +1448,46 @@ class AsphalteneSolidOnsetResult(_HasWarnings):
 
     #: whether the maximum pressure is itself supersaturated.
     unstable_at_maximum_pressure: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneStabilityResult(_HasWarnings):
+    """Result of ``eos.asphaltene_stability``."""
+
+    CALC_ID: ClassVar[str] = "eos.asphaltene_stability"
+
+    #: the Colloidal Instability Index, absent when no SARA set was given.
+    cii: float | None
+
+    #: the resin-to-asphaltene ratio, absent when no SARA set was given.
+    resin_ratio: float | None
+
+    #: the SARA stability band; MODERATE when no SARA set was given.
+    sara_risk: AsphalteneRisk
+
+    #: the De Boer band mapped onto the analyzer's five, when its three inputs were given.
+    de_boer_risk: AsphalteneRisk | None
+
+    #: the De Boer risk index, absent when the reservoir is below saturation.
+    de_boer_index: float | None
+
+    #: the upper onset pressure at the input temperature, absent when the search fails.
+    onset_pressure: Q | None
+
+    #: the lower onset pressure, absent when none is found.
+    lower_onset_pressure: Q | None
+
+    #: the onset temperature at the input pressure, absent when the scan finds no transition.
+    onset_temperature: Q | None
+
+    #: the bubble-point pressure at the input temperature, absent when the flash fails.
+    bubble_point_pressure: Q | None
+
+    #: the precipitation envelope, one row per temperature; empty when its range was not given.
+    envelope: tuple[AsphalteneEnvelopeRow, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -16102,6 +16300,40 @@ class VesselRuptureResult(_HasWarnings):
 
     #: one row per input state, in the caller's order.
     history: tuple[VesselRuptureStep, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneOnsetFittingResult(_HasWarnings):
+    """Result of ``pvt.asphaltene_onset_fitting``."""
+
+    CALC_ID: ClassVar[str] = "pvt.asphaltene_onset_fitting"
+
+    #: whether the optimizer ran.
+    solved: bool
+
+    #: whether it stopped on a tolerance rather than its cap or a singular matrix.
+    converged: bool
+
+    #: the optimizer's own reason, empty when it never ran.
+    convergence_reason: str
+
+    #: the fitted interaction parameter, when that was the mode.
+    fitted_methane_kij: float | None
+
+    #: the fitted molar mass, when that was the mode.
+    fitted_asphaltene_molar_mass: Q | None
+
+    #: the optimizer's steps, absent when it never ran.
+    iterations: float | None
+
+    #: the final weighted chi-square in bara^2, absent when it never ran.
+    chi_square: float | None
+
+    #: the fitted model at each measured point.
+    predictions: tuple[AsphalteneFitPredictionRow, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

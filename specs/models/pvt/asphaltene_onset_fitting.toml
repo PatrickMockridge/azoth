@@ -1,0 +1,166 @@
+id = "pvt.asphaltene_onset_fitting"
+name = "Asphaltene onset parameter fitting"
+kind = "procedure"
+assumptions = [
+    "**the optimizer is the generic `LevenbergMarquardt`**, the loop `pvt.regression` carries: a five-iteration floor, `1e-6` chi-square and gradient tolerances, damping from ten, and the class's cap of 50.",
+    "**the model is `eos.asphaltene_onset_function`**, evaluated at each measured temperature with the current parameter; its finite fallbacks are what keep the Jacobian defined.",
+    "**the optimizer works in the class's units**: pressures in bara and, for the molar-mass mode, the parameter in g/mol, so its iteration path and absolute tolerances are the class's. The id's inputs and outputs are SI, converted once at the boundary.",
+    "**the parameter type is the two cubic modes**: `binary_interaction` fits the size-scaled asphaltene-methane `kij`, and `molar_mass` fits the asphaltene's molar mass. The class's `association_parameters` and `combined` modes need a CPA phase and are a caller's calculation.",
+    "**a measured point's standard deviation defaults to the class's 5 bara**, and the class's 0.1 K temperature uncertainty is not read by the model, which takes the temperature as given.",
+    "**the parameter carries no bounds upstream**, so the optimizer is given the unbounded interval; a fit that lands on a clamp is a finding, not a pass.",
+    "**`solved` is the class's `isSolved`**: true when the optimizer ran, even at its cap; false with no data or when the optimizer fails. `converged` is the optimizer's own reason, and `convergence_reason` names it.",
+    "**the predictions are the fitted model at the measured temperatures**, with the relative error the class prints, `100 (calculated - measured) / measured`.",
+    "**the chi-square is the optimizer's weighted sum in bara^2**, its own unit; it is reported dimensionless with that unit stated, the precedent of the MPa^0.5 parameters.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AsphalteneOnsetFitting` is the port source; its `solve` builds the `SampleSet`, and `neqsim.statistics.parameterfitting.nonlinearparameterfitting.LevenbergMarquardt` is the optimizer, the same class `PVTRegression` runs.",
+    "`validation/neqsim/captures/asphaltene_remainder_probe.tsv` - the cubic fixture's three synthetic points at a known -0.05 kij, the recovered -0.0499998903929789 in 8 iterations at a zero chi-square, and the predicted onsets.",
+]
+[source]
+standard = "NeqSim master `AsphalteneOnsetFitting`"
+edition = "Its `solve`, `addOnsetPoint`, `setInitialGuess`, `setPressureRange`, `setParameterType`, `calculateOnsetPressure`, `isSolved` and the fitted-parameter getters, over `AsphalteneOnsetFunction` and `LevenbergMarquardt`."
+
+[source.neqsim]
+class = "AsphalteneOnsetFitting"
+members = [
+    "AsphalteneOnsetFitting.solve",
+    "AsphalteneOnsetFitting.addOnsetPoint",
+    "AsphalteneOnsetFitting.addOnsetPointCelsius",
+    "AsphalteneOnsetFitting.setInitialGuess",
+    "AsphalteneOnsetFitting.setPressureRange",
+    "AsphalteneOnsetFitting.setParameterType",
+    "AsphalteneOnsetFitting.calculateOnsetPressure",
+    "AsphalteneOnsetFitting.isSolved",
+    "AsphalteneOnsetFitting.getFittedParameters",
+    "AsphalteneOnsetFitting.getNumberOfDataPoints",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "levenberg_marquardt"
+initialisation = "initial_parameter_guess"
+convergence = "absolute"
+tolerance = 1.0e-06
+max_iterations = 50
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, one of which is the asphaltene."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under."
+[inputs.parameter_type]
+type = "enum"
+values = ["binary_interaction", "molar_mass"]
+description = "which fitting parameter the optimizer controls."
+[inputs.onset_points]
+type = "record_list"
+row_type = "AsphalteneOnsetPoint"
+description = "the measured onset points the fit is taken against; the required record list."
+[inputs.onset_points.fields.temperature]
+unit = "K"
+description = "the measurement's temperature."
+[inputs.onset_points.fields.pressure]
+unit = "Pa"
+description = "the measured onset pressure."
+[inputs.onset_points.fields.std_dev]
+unit = "Pa"
+optional = true
+description = "the measurement's standard deviation; absent is the class's 5 bara."
+[inputs.base_methane_kij]
+unit = "dimensionless"
+optional = true
+description = "a size-scaled asphaltene-methane interaction already carried by the fluid, applied before the parameter."
+[inputs.initial_methane_kij]
+unit = "dimensionless"
+optional = true
+description = "the binary-interaction mode's initial guess; absent is zero, the class's allocated default."
+[inputs.initial_asphaltene_molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the molar-mass mode's initial guess; absent is zero, the class's allocated default."
+[inputs.start_pressure]
+unit = "Pa"
+optional = true
+description = "the onset scan's start; absent is the function's `500` bara."
+[inputs.min_pressure]
+unit = "Pa"
+optional = true
+description = "the onset scan's minimum; absent is the function's `10` bara."
+[inputs.pressure_step]
+unit = "Pa"
+optional = true
+description = "the scan's step; absent is the function's `10` bara."
+[inputs.pressure_tolerance]
+unit = "Pa"
+optional = true
+description = "the scan's tolerance; absent is the function's `0.5` bara."
+[inputs.asphaltene_component]
+type = "string"
+optional = true
+description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`."
+[outputs]
+[outputs.solved]
+type = "boolean"
+description = "whether the optimizer ran."
+[outputs.converged]
+type = "boolean"
+description = "whether it stopped on a tolerance rather than its cap or a singular matrix."
+[outputs.convergence_reason]
+type = "string"
+description = "the optimizer's own reason, empty when it never ran."
+[outputs.fitted_methane_kij]
+unit = "dimensionless"
+optional = true
+description = "the fitted interaction parameter, when that was the mode."
+[outputs.fitted_asphaltene_molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the fitted molar mass, when that was the mode."
+[outputs.iterations]
+unit = "dimensionless"
+optional = true
+description = "the optimizer's steps, absent when it never ran."
+[outputs.chi_square]
+unit = "dimensionless"
+optional = true
+description = "the final weighted chi-square in bara^2, absent when it never ran."
+[outputs.predictions]
+type = "record_list"
+description = "the fitted model at each measured point."
+[outputs.predictions.fields.temperature]
+unit = "K"
+description = "the point's temperature."
+[outputs.predictions.fields.measured]
+unit = "Pa"
+description = "the measured onset pressure."
+[outputs.predictions.fields.calculated]
+unit = "Pa"
+description = "the fitted model's onset pressure."
+[outputs.predictions.fields.relative_error]
+unit = "dimensionless"
+description = "the relative error, per cent."
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneOnsetFitting.solve, LevenbergMarquardt"
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneOnsetFunction.setInitialGuess"
+[provenance.algorithm.convergence]
+source = "NeqSim LevenbergMarquardt.solve"
+[provenance.algorithm.tolerance]
+source = "NeqSim LevenbergMarquardt CHI_SQUARE_TOLERANCE and GRADIENT_TOLERANCE"
+[provenance.algorithm.max_iterations]
+source = "NeqSim LevenbergMarquardt.maxNumberOfIterations"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AsphalteneOnsetFitting"
+[implementations]
+python = "azoth.pvt.asphaltene_onset_fitting"
+rust = "azoth_pvt::asphaltene_onset_fitting"

@@ -56,10 +56,15 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.antoine_vapor_pressure`](../eos/antoine_vapor_pressure.md) | Saturation pressure of a pure component from an Antoine-type correlation. Use it for boiling, flash and relief screening when a fitted vapour-pressure curve is available. | `verified` | — |
 | [`eos.aqueous_viscosity`](../eos/aqueous_viscosity.md) | Liquid viscosity of an aqueous phase | `partially_verified` | — |
 | [`eos.argon_solid_phase`](../eos/argon_solid_phase.md) | Solid argon reference phase state | `partially_verified` | — |
+| [`eos.asphaltene_method_comparison`](../eos/asphaltene_method_comparison.md) | Asphaltene method comparison | `partially_verified` | — |
+| [`eos.asphaltene_multi_method_benchmark`](../eos/asphaltene_multi_method_benchmark.md) | Asphaltene multi-method benchmark | `partially_verified` | — |
+| [`eos.asphaltene_onset_function`](../eos/asphaltene_onset_function.md) | Asphaltene onset function at a temperature | `partially_verified` | — |
+| [`eos.asphaltene_onset_pressure`](../eos/asphaltene_onset_pressure.md) | Asphaltene onset pressure | `partially_verified` | — |
 | [`eos.asphaltene_onset_temperature`](../eos/asphaltene_onset_temperature.md) | Asphaltene onset temperature | `partially_verified` | — |
 | [`eos.asphaltene_solid_calibration`](../eos/asphaltene_solid_calibration.md) | Calibration of the solid asphaltene model from measured onsets | `partially_verified` | — |
 | [`eos.asphaltene_solid_model`](../eos/asphaltene_solid_model.md) | The calibrated solid asphaltene model at a state | `partially_verified` | — |
 | [`eos.asphaltene_solid_onset`](../eos/asphaltene_solid_onset.md) | Upper and lower asphaltene onset pressures | `partially_verified` | — |
+| [`eos.asphaltene_stability`](../eos/asphaltene_stability.md) | Asphaltene stability analysis | `partially_verified` | — |
 | [`eos.barite_celestite_solid_solution`](../eos/barite_celestite_solid_solution.md) | Barite-celestite solid-solution composition and saturation | `partially_verified` | — |
 | [`eos.beggs_brill_segment`](../eos/beggs_brill_segment.md) | Liquid holdup and pressure gradient for one pipe segment from the Beggs-and-Brill correlation. Use it for multiphase line pressure-drop screening. | `partially_verified` | — |
 | [`eos.bet_adsorption`](../eos/bet_adsorption.md) | Surface excess of one gas component on a solid by the BET multilayer isotherm at a caller-supplied saturation pressure. | `partially_verified` | — |
@@ -544,6 +549,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 
 | id | Purpose | Verification | Covering skill |
 |---|---|---|---|
+| [`pvt.asphaltene_onset_fitting`](../pvt/asphaltene_onset_fitting.md) | Asphaltene onset parameter fitting | `partially_verified` | — |
 | [`pvt.black_oil_correlations`](../pvt/black_oil_correlations.md) | Black-oil correlation table | `partially_verified` | — |
 | [`pvt.constant_mass_expansion`](../pvt/constant_mass_expansion.md) | Constant mass expansion | `partially_verified` | `azoth-pvt-regression-characterization-factor` |
 | [`pvt.constant_volume_depletion`](../pvt/constant_volume_depletion.md) | Constant volume depletion | `partially_verified` | `azoth-pvt-regression-characterization-factor` |

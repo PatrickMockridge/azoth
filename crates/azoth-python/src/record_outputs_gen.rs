@@ -115,6 +115,266 @@ impl From<&azoth_thermal::results::AppliedStandardRow> for PyAppliedStandardRow 
     }
 }
 
+/// the precipitation envelope, one row per temperature; empty when its range was not given.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneEnvelopeRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneEnvelopeRow {
+    /// the row's temperature.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the upper onset pressure, absent where the search failed.
+    #[pyo3(get)]
+    pub upper_onset: Option<PyQty>,
+    /// the lower onset pressure, absent where none was found.
+    #[pyo3(get)]
+    pub lower_onset: Option<PyQty>,
+    /// the bubble-point pressure, absent where the flash failed.
+    #[pyo3(get)]
+    pub bubble_point: Option<PyQty>,
+}
+
+#[pymethods]
+impl PyAsphalteneEnvelopeRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneEnvelopeRow(temperature={:?}, upper_onset={:?}, lower_onset={:?}, bubble_point={:?})",
+            self.temperature, self.upper_onset, self.lower_onset, self.bubble_point
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneEnvelopeRow> for PyAsphalteneEnvelopeRow {
+    fn from(row: &azoth_eos::results::AsphalteneEnvelopeRow) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: row.temperature,
+                unit: "K".to_string(),
+            },
+            upper_onset: row.upper_onset.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            lower_onset: row.lower_onset.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            bubble_point: row.bubble_point.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+        }
+    }
+}
+
+/// the fitted model at each measured point.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneFitPredictionRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneFitPredictionRow {
+    /// the point's temperature.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the measured onset pressure.
+    #[pyo3(get)]
+    pub measured: PyQty,
+    /// the fitted model's onset pressure.
+    #[pyo3(get)]
+    pub calculated: PyQty,
+    /// the relative error, per cent.
+    #[pyo3(get)]
+    pub relative_error: f64,
+}
+
+#[pymethods]
+impl PyAsphalteneFitPredictionRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneFitPredictionRow(temperature={:?}, measured={:?}, calculated={:?}, relative_error={})",
+            self.temperature, self.measured, self.calculated, self.relative_error
+        )
+    }
+}
+
+impl From<&azoth_pvt::asphaltene_onset_fitting::AsphalteneFitPredictionRow>
+    for PyAsphalteneFitPredictionRow
+{
+    fn from(row: &azoth_pvt::asphaltene_onset_fitting::AsphalteneFitPredictionRow) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: row.temperature,
+                unit: "K".to_string(),
+            },
+            measured: PyQty {
+                magnitude_si: row.measured,
+                unit: "Pa".to_string(),
+            },
+            calculated: PyQty {
+                magnitude_si: row.calculated,
+                unit: "Pa".to_string(),
+            },
+            relative_error: row.relative_error,
+        }
+    }
+}
+
+/// the pairwise agreement matrix, row-major.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BenchmarkAgreementRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBenchmarkAgreementRow {
+    /// the first arm.
+    #[pyo3(get)]
+    pub method_a: String,
+    /// the second arm.
+    #[pyo3(get)]
+    pub method_b: String,
+    /// whether their risk bands agree in the class's broad sense.
+    #[pyo3(get)]
+    pub agrees: bool,
+}
+
+#[pymethods]
+impl PyBenchmarkAgreementRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "BenchmarkAgreementRow(method_a={}, method_b={}, agrees={:?})",
+            self.method_a, self.method_b, self.agrees
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BenchmarkAgreementRow> for PyBenchmarkAgreementRow {
+    fn from(row: &azoth_eos::results::BenchmarkAgreementRow) -> Self {
+        Self {
+            method_a: row.method_a.as_str().to_string(),
+            method_b: row.method_b.as_str().to_string(),
+            agrees: row.agrees,
+        }
+    }
+}
+
+/// the Flory-Huggins precipitation curve, one row per pressure.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BenchmarkCurveRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBenchmarkCurveRow {
+    /// the arm the curve belongs to.
+    #[pyo3(get)]
+    pub method: String,
+    /// the pressure.
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the precipitated mass percentage of the oil.
+    #[pyo3(get)]
+    pub precipitated_wt_percent: f64,
+}
+
+#[pymethods]
+impl PyBenchmarkCurveRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "BenchmarkCurveRow(method={}, pressure={:?}, precipitated_wt_percent={})",
+            self.method, self.pressure, self.precipitated_wt_percent
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BenchmarkCurveRow> for PyBenchmarkCurveRow {
+    fn from(row: &azoth_eos::results::BenchmarkCurveRow) -> Self {
+        Self {
+            method: row.method.as_str().to_string(),
+            pressure: PyQty {
+                magnitude_si: row.pressure,
+                unit: "Pa".to_string(),
+            },
+            precipitated_wt_percent: row.precipitated_wt_percent,
+        }
+    }
+}
+
+/// the arms that ran, in the class's order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "BenchmarkMethodRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyBenchmarkMethodRow {
+    /// which arm the row is.
+    #[pyo3(get)]
+    pub method: String,
+    /// the class's own risk name for that arm.
+    #[pyo3(get)]
+    pub risk: String,
+    /// the onset pressure, where the arm has one.
+    #[pyo3(get)]
+    pub onset_pressure: Option<PyQty>,
+    /// the bubble-point pressure, where the arm has one.
+    #[pyo3(get)]
+    pub bubble_point_pressure: Option<PyQty>,
+    /// the absolute error against the measured onset.
+    #[pyo3(get)]
+    pub absolute_error: Option<PyQty>,
+    /// the relative error against the measured onset, per cent.
+    #[pyo3(get)]
+    pub relative_error: Option<f64>,
+}
+
+#[pymethods]
+impl PyBenchmarkMethodRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "BenchmarkMethodRow(method={}, risk={}, onset_pressure={:?}, bubble_point_pressure={:?}, absolute_error={:?}, relative_error={:?})",
+            self.method,
+            self.risk,
+            self.onset_pressure,
+            self.bubble_point_pressure,
+            self.absolute_error,
+            self.relative_error
+        )
+    }
+}
+
+impl From<&azoth_eos::results::BenchmarkMethodRow> for PyBenchmarkMethodRow {
+    fn from(row: &azoth_eos::results::BenchmarkMethodRow) -> Self {
+        Self {
+            method: row.method.as_str().to_string(),
+            risk: row.risk.clone(),
+            onset_pressure: row.onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            bubble_point_pressure: row.bubble_point_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            absolute_error: row.absolute_error.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            relative_error: row.relative_error,
+        }
+    }
+}
+
 /// one row per input row, in caller order; only the fields the calculation answers are present.
 #[pyclass(
     frozen,
@@ -4298,6 +4558,118 @@ impl From<&azoth_process::models::legacy_screening_release::LegacyScreeningRelea
                 magnitude_si: v.value,
                 unit: "m/s".to_string(),
             }),
+        }
+    }
+}
+
+/// the seven hard-coded literature cases.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LiteratureCaseRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLiteratureCaseRow {
+    /// the case's label.
+    #[pyo3(get)]
+    pub label: String,
+    /// its literature reference.
+    #[pyo3(get)]
+    pub reference: String,
+    /// the reservoir pressure.
+    #[pyo3(get)]
+    pub reservoir_pressure: PyQty,
+    /// the reservoir temperature.
+    #[pyo3(get)]
+    pub reservoir_temperature: PyQty,
+    /// the bubble-point pressure.
+    #[pyo3(get)]
+    pub bubble_point: PyQty,
+    /// the measured onset pressure.
+    #[pyo3(get)]
+    pub measured_onset: PyQty,
+    /// the in-situ density.
+    #[pyo3(get)]
+    pub in_situ_density: PyQty,
+    /// the SARA saturates fraction.
+    #[pyo3(get)]
+    pub sara_saturates: f64,
+    /// the SARA aromatics fraction.
+    #[pyo3(get)]
+    pub sara_aromatics: f64,
+    /// the SARA resins fraction.
+    #[pyo3(get)]
+    pub sara_resins: f64,
+    /// the SARA asphaltenes fraction.
+    #[pyo3(get)]
+    pub sara_asphaltenes: f64,
+    /// the API gravity.
+    #[pyo3(get)]
+    pub api_gravity: f64,
+    /// the oil's description.
+    #[pyo3(get)]
+    pub oil_description: String,
+    /// the field observation the case records.
+    #[pyo3(get)]
+    pub field_observation: String,
+}
+
+#[pymethods]
+impl PyLiteratureCaseRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "LiteratureCaseRow(label={}, reference={}, reservoir_pressure={:?}, reservoir_temperature={:?}, bubble_point={:?}, measured_onset={:?}, in_situ_density={:?}, sara_saturates={}, sara_aromatics={}, sara_resins={}, sara_asphaltenes={}, api_gravity={}, oil_description={}, field_observation={})",
+            self.label,
+            self.reference,
+            self.reservoir_pressure,
+            self.reservoir_temperature,
+            self.bubble_point,
+            self.measured_onset,
+            self.in_situ_density,
+            self.sara_saturates,
+            self.sara_aromatics,
+            self.sara_resins,
+            self.sara_asphaltenes,
+            self.api_gravity,
+            self.oil_description,
+            self.field_observation
+        )
+    }
+}
+
+impl From<&azoth_eos::results::LiteratureCaseRow> for PyLiteratureCaseRow {
+    fn from(row: &azoth_eos::results::LiteratureCaseRow) -> Self {
+        Self {
+            label: row.label.clone(),
+            reference: row.reference.clone(),
+            reservoir_pressure: PyQty {
+                magnitude_si: row.reservoir_pressure,
+                unit: "Pa".to_string(),
+            },
+            reservoir_temperature: PyQty {
+                magnitude_si: row.reservoir_temperature,
+                unit: "K".to_string(),
+            },
+            bubble_point: PyQty {
+                magnitude_si: row.bubble_point,
+                unit: "Pa".to_string(),
+            },
+            measured_onset: PyQty {
+                magnitude_si: row.measured_onset,
+                unit: "Pa".to_string(),
+            },
+            in_situ_density: PyQty {
+                magnitude_si: row.in_situ_density,
+                unit: "kg/m**3".to_string(),
+            },
+            sara_saturates: row.sara_saturates,
+            sara_aromatics: row.sara_aromatics,
+            sara_resins: row.sara_resins,
+            sara_asphaltenes: row.sara_asphaltenes,
+            api_gravity: row.api_gravity,
+            oil_description: row.oil_description.clone(),
+            field_observation: row.field_observation.clone(),
         }
     }
 }

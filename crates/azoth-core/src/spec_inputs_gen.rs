@@ -42,10 +42,15 @@
 //!   - specs/calcs/eos/antoine_vapor_pressure.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_method_comparison.toml
+//!   - specs/models/eos/asphaltene_multi_method_benchmark.toml
+//!   - specs/models/eos/asphaltene_onset_function.toml
+//!   - specs/models/eos/asphaltene_onset_pressure.toml
 //!   - specs/models/eos/asphaltene_onset_temperature.toml
 //!   - specs/models/eos/asphaltene_solid_calibration.toml
 //!   - specs/models/eos/asphaltene_solid_model.toml
 //!   - specs/models/eos/asphaltene_solid_onset.toml
+//!   - specs/models/eos/asphaltene_stability.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/calcs/eos/beggs_brill_segment.toml
 //!   - specs/calcs/eos/bet_adsorption.toml
@@ -515,6 +520,7 @@
 //!   - specs/models/process/vce.toml
 //!   - specs/models/process/vessel_filling.toml
 //!   - specs/models/process/vessel_rupture.toml
+//!   - specs/models/pvt/asphaltene_onset_fitting.toml
 //!   - specs/models/pvt/black_oil_correlations.toml
 //!   - specs/models/pvt/constant_mass_expansion.toml
 //!   - specs/models/pvt/constant_volume_depletion.toml
@@ -1120,6 +1126,153 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.aqueous_viscosity", "z", "dimensionless"),
     ("eos.argon_solid_phase", "T", "thermodynamic_temperature"),
     ("eos.argon_solid_phase", "P", "pressure"),
+    ("eos.asphaltene_method_comparison", "z", "dimensionless"),
+    (
+        "eos.asphaltene_method_comparison",
+        "reservoir_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_method_comparison",
+        "reservoir_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_method_comparison",
+        "sara_saturates",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_method_comparison",
+        "sara_aromatics",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_method_comparison",
+        "sara_resins",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_method_comparison",
+        "sara_asphaltenes",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "z",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "reservoir_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "reservoir_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "in_situ_density",
+        "mass_density",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "sara_saturates",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "sara_aromatics",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "sara_resins",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "sara_asphaltenes",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "measured_onset_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "measured_ri",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "measured_ri_onset",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_multi_method_benchmark",
+        "api_gravity",
+        "dimensionless",
+    ),
+    ("eos.asphaltene_onset_function", "z", "dimensionless"),
+    (
+        "eos.asphaltene_onset_function",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_onset_function",
+        "base_methane_kij",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_onset_function",
+        "methane_kij",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_onset_function",
+        "asphaltene_molar_mass",
+        "molar_mass",
+    ),
+    (
+        "eos.asphaltene_onset_function",
+        "start_pressure",
+        "pressure",
+    ),
+    ("eos.asphaltene_onset_function", "min_pressure", "pressure"),
+    ("eos.asphaltene_onset_function", "pressure_step", "pressure"),
+    (
+        "eos.asphaltene_onset_function",
+        "pressure_tolerance",
+        "pressure",
+    ),
+    ("eos.asphaltene_onset_pressure", "z", "dimensionless"),
+    (
+        "eos.asphaltene_onset_pressure",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_onset_pressure",
+        "start_pressure",
+        "pressure",
+    ),
+    ("eos.asphaltene_onset_pressure", "min_pressure", "pressure"),
+    ("eos.asphaltene_onset_pressure", "pressure_step", "pressure"),
+    (
+        "eos.asphaltene_onset_pressure",
+        "pressure_tolerance",
+        "pressure",
+    ),
     ("eos.asphaltene_onset_temperature", "z", "dimensionless"),
     ("eos.asphaltene_onset_temperature", "pressure", "pressure"),
     (
@@ -1270,6 +1423,55 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "eos.asphaltene_solid_onset",
         "solid_enthalpy",
         "molar_energy",
+    ),
+    ("eos.asphaltene_stability", "z", "dimensionless"),
+    (
+        "eos.asphaltene_stability",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.asphaltene_stability", "pressure", "pressure"),
+    (
+        "eos.asphaltene_stability",
+        "sara_saturates",
+        "dimensionless",
+    ),
+    (
+        "eos.asphaltene_stability",
+        "sara_aromatics",
+        "dimensionless",
+    ),
+    ("eos.asphaltene_stability", "sara_resins", "dimensionless"),
+    (
+        "eos.asphaltene_stability",
+        "sara_asphaltenes",
+        "dimensionless",
+    ),
+    ("eos.asphaltene_stability", "reservoir_pressure", "pressure"),
+    (
+        "eos.asphaltene_stability",
+        "saturation_pressure",
+        "pressure",
+    ),
+    (
+        "eos.asphaltene_stability",
+        "in_situ_density",
+        "mass_density",
+    ),
+    (
+        "eos.asphaltene_stability",
+        "envelope_min_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_stability",
+        "envelope_max_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.asphaltene_stability",
+        "envelope_points",
+        "dimensionless",
     ),
     (
         "eos.barite_celestite_solid_solution",
@@ -8699,6 +8901,30 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "process.vessel_rupture",
         "tensile_strength_factor",
         "dimensionless",
+    ),
+    ("pvt.asphaltene_onset_fitting", "z", "dimensionless"),
+    (
+        "pvt.asphaltene_onset_fitting",
+        "base_methane_kij",
+        "dimensionless",
+    ),
+    (
+        "pvt.asphaltene_onset_fitting",
+        "initial_methane_kij",
+        "dimensionless",
+    ),
+    (
+        "pvt.asphaltene_onset_fitting",
+        "initial_asphaltene_molar_mass",
+        "molar_mass",
+    ),
+    ("pvt.asphaltene_onset_fitting", "start_pressure", "pressure"),
+    ("pvt.asphaltene_onset_fitting", "min_pressure", "pressure"),
+    ("pvt.asphaltene_onset_fitting", "pressure_step", "pressure"),
+    (
+        "pvt.asphaltene_onset_fitting",
+        "pressure_tolerance",
+        "pressure",
     ),
     (
         "pvt.constant_mass_expansion",

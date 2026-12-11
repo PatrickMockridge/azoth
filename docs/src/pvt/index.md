@@ -13,6 +13,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 
 | Model | Scheme | Source |
 |---|---|---|
+| [`pvt.asphaltene_onset_fitting`](./asphaltene_onset_fitting.md) | `levenberg_marquardt` | NeqSim master `AsphalteneOnsetFitting` |
 | [`pvt.black_oil_correlations`](./black_oil_correlations.md) | `black_oil_correlation_dispatch` | NeqSim pvtsimulation/util/BlackOilCorrelations.java and SaturationPressureCorrelation.java |
 | [`pvt.constant_mass_expansion`](./constant_mass_expansion.md) | `direct composition` | NeqSim pvtsimulation/simulation/ConstantMassExpansion.java |
 | [`pvt.constant_volume_depletion`](./constant_volume_depletion.md) | `direct composition` | NeqSim pvtsimulation/simulation/ConstantVolumeDepletion.java |

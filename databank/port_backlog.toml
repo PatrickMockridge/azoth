@@ -769,29 +769,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier3.asphaltene_carried_on_a_defect_upstream_rather_than_for_want_of_a_port.port"
-tier = 3
-title = "Asphaltene, carried on a defect upstream rather than for want of a port"
-state = "port"
-loc = 6103
-deps = 17
-capture = "validation/neqsim/AsphalteneOnsetPinProbe.java"
-new_solver = false
-size = "L"
-classes = [
-    "AsphalteneMethodComparison",
-    "AsphalteneMultiMethodBenchmark",
-    "AsphalteneOnsetFitting",
-    "AsphalteneOnsetFunction",
-    "AsphalteneOnsetPressureFlash",
-    "AsphalteneOnsetTemperatureFlash",
-    "AsphalteneStabilityAnalyzer",
-    "DeBoerAsphalteneScreening",
-    "FloryHugginsAsphalteneModel",
-    "RefractiveIndexAsphalteneScreening",
-]
-
-[[package]]
 id = "tier3.gerg.jni.blocked"
 tier = 3
 title = "GERG-2004 JNI wrappers"

@@ -9,6 +9,7 @@
 //! * [`standard`] — the standard state and the class conversion literals every id here states
 //!   its inputs against.
 
+pub mod asphaltene_onset_fitting;
 pub mod black_oil_correlations;
 pub mod constant_mass_expansion;
 pub mod constant_volume_depletion;
@@ -42,6 +43,10 @@ pub mod van_everdingen_hurst_aquifer;
 pub mod volume;
 pub mod water_correlations;
 
+pub use asphaltene_onset_fitting::{
+    AsphalteneFitPredictionRow, AsphalteneOnsetFittingResult, AsphalteneOnsetPoint,
+    asphaltene_onset_fitting,
+};
 pub use black_oil_correlations::{
     BlackOilCorrelationsResult, BlackOilQuery, BlackOilResultRow, black_oil_correlations,
 };

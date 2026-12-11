@@ -22,7 +22,14 @@ from azoth.core.record_outputs_gen import *  # noqa: F403
 from azoth.core.result_base import LAMINAR_MAX as LAMINAR_MAX
 from azoth.core.result_base import TURBULENT_MIN as TURBULENT_MIN
 from azoth.core.result_base import AlarpVerdict as AlarpVerdict
+from azoth.core.result_base import AsphalteneComparisonConfidence as AsphalteneComparisonConfidence
+from azoth.core.result_base import AsphalteneComparisonVerdict as AsphalteneComparisonVerdict
+from azoth.core.result_base import AsphalteneOnsetKind as AsphalteneOnsetKind
+from azoth.core.result_base import AsphalteneOnsetStatus as AsphalteneOnsetStatus
+from azoth.core.result_base import AsphalteneRisk as AsphalteneRisk
 from azoth.core.result_base import BeggsBrillRegime as BeggsBrillRegime
+from azoth.core.result_base import BenchmarkConsensus as BenchmarkConsensus
+from azoth.core.result_base import BenchmarkMethod as BenchmarkMethod
 from azoth.core.result_base import BlowbyVerdict as BlowbyVerdict
 from azoth.core.result_base import ConvergenceReason as ConvergenceReason
 from azoth.core.result_base import CooldownVerdict as CooldownVerdict

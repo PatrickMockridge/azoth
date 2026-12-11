@@ -268,10 +268,15 @@ Five sections, and the difference between them is the point:
 - [`eos.ammonia_phase`](./eos/ammonia_phase.md) — Ammonia reference phase state
 - [`eos.aqueous_viscosity`](./eos/aqueous_viscosity.md) — Liquid viscosity of an aqueous phase
 - [`eos.argon_solid_phase`](./eos/argon_solid_phase.md) — Solid argon reference phase state
+- [`eos.asphaltene_method_comparison`](./eos/asphaltene_method_comparison.md) — Asphaltene method comparison
+- [`eos.asphaltene_multi_method_benchmark`](./eos/asphaltene_multi_method_benchmark.md) — Asphaltene multi-method benchmark
+- [`eos.asphaltene_onset_function`](./eos/asphaltene_onset_function.md) — Asphaltene onset function at a temperature
+- [`eos.asphaltene_onset_pressure`](./eos/asphaltene_onset_pressure.md) — Asphaltene onset pressure
 - [`eos.asphaltene_onset_temperature`](./eos/asphaltene_onset_temperature.md) — Asphaltene onset temperature
 - [`eos.asphaltene_solid_calibration`](./eos/asphaltene_solid_calibration.md) — Calibration of the solid asphaltene model from measured onsets
 - [`eos.asphaltene_solid_model`](./eos/asphaltene_solid_model.md) — The calibrated solid asphaltene model at a state
 - [`eos.asphaltene_solid_onset`](./eos/asphaltene_solid_onset.md) — Upper and lower asphaltene onset pressures
+- [`eos.asphaltene_stability`](./eos/asphaltene_stability.md) — Asphaltene stability analysis
 - [`eos.barite_celestite_solid_solution`](./eos/barite_celestite_solid_solution.md) — Barite-celestite solid-solution composition and saturation
 - [`eos.bns_characterization`](./eos/bns_characterization.md) — BNS fluid characterisation
 - [`eos.bns_lbc_viscosity`](./eos/bns_lbc_viscosity.md) — BNS gas viscosity from the fitted LBC parameters
@@ -626,6 +631,7 @@ Five sections, and the difference between them is the point:
 
 *Models* — whose specs fix a procedure rather than an equation:
 
+- [`pvt.asphaltene_onset_fitting`](./pvt/asphaltene_onset_fitting.md) — Asphaltene onset parameter fitting
 - [`pvt.black_oil_correlations`](./pvt/black_oil_correlations.md) — Black-oil correlation table
 - [`pvt.constant_mass_expansion`](./pvt/constant_mass_expansion.md) — Constant mass expansion
 - [`pvt.constant_volume_depletion`](./pvt/constant_volume_depletion.md) — Constant volume depletion

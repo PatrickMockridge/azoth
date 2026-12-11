@@ -1,0 +1,190 @@
+id = "eos.asphaltene_stability"
+name = "Asphaltene stability analysis"
+kind = "procedure"
+assumptions = [
+    "**the pieces are independent**: the class's three calculation methods throw on a state they cannot answer, and this id reports an absent value for each failing piece and keeps the rest, so a feed without asphaltene can still be screened by SARA and De Boer.",
+    "**the CII is `(S + A) / (Ar + R)`**, its denominator under `1e-10` answering +∞ and the resin-to-asphaltene ratio's asphaltene under `1e-10` answering +∞, the class's `AsphalteneCharacterization` arithmetic.",
+    "**the SARA bands are `0.7`, `0.9` and `1.1`**: STABLE below the first, MODERATE the second, HIGH the third, SEVERE at or above it; a non-finite index is MODERATE, the class's conservative default.",
+    "**De Boer is delegated**, and a reservoir below its saturation is LOW_RISK before any De Boer arithmetic, which is the analyzer's `deBoerScreening` rule, not the screening id's.",
+    "**the onset pressure is the pressure flash from the system's pressure to 1 bara** with the class's default step and tolerance; the onset temperature is the temperature flash at the input pressure from the input temperature; the bubble point is `eos.bubble_pressure` at the input temperature.",
+    "**the envelope is the class's `generatePrecipitationEnvelope`**: one row per temperature from the minimum to the maximum, each with the upper onset the system's pressure starts, the lower onset, and the bubble point at that temperature.",
+    "**a failed envelope point is an absent row**, as the class's NaN is; it does not remove the other points.",
+    "**the four SARA fractions are set together or not at all**, as are the envelope's three range inputs; a partial group is refused.",
+    "**the temperatures and pressures are SI.** The class's defaults are bara and its methods return bara; this id takes and returns Pa and K.",
+    "**the class's report text is the caller's.** `comprehensiveAssessment` is presentation over these values, not an output of this id.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AsphalteneStabilityAnalyzer` is the port source; the CII and the ratio are `AsphalteneCharacterization`'s, and the onsets are the two flash classes.",
+    "`validation/neqsim/captures/asphaltene_remainder_probe.tsv` - the CII and R/A states, the De Boer bands, the onset pressure 429.3359375 bara and temperature 448.59375 K at 450 K/500 bara, the bubble points, and the 449-451 K envelope.",
+]
+[source]
+standard = "NeqSim master `AsphalteneStabilityAnalyzer`"
+edition = "Its `evaluateSARAStability`, `deBoerScreening`, `calculateOnsetPressure`, `calculateOnsetTemperature`, `calculateBubblePointPressure` and `generatePrecipitationEnvelope`, over `AsphalteneCharacterization`, `DeBoerAsphalteneScreening` and the two onset flashes."
+
+[source.neqsim]
+class = "AsphalteneStabilityAnalyzer"
+members = [
+    "AsphalteneStabilityAnalyzer.getColloidalInstabilityIndex",
+    "AsphalteneStabilityAnalyzer.getResinToAsphalteneRatio",
+    "AsphalteneStabilityAnalyzer.evaluateSARAStability",
+    "AsphalteneStabilityAnalyzer.deBoerScreening",
+    "AsphalteneStabilityAnalyzer.calculateOnsetPressure",
+    "AsphalteneStabilityAnalyzer.calculateOnsetTemperature",
+    "AsphalteneStabilityAnalyzer.calculateBubblePointPressure",
+    "AsphalteneStabilityAnalyzer.generatePrecipitationEnvelope",
+    "AsphalteneStabilityAnalyzer.setSARAFractions",
+    "AsphalteneStabilityAnalyzer.getLowerOnsetPressure",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "composed_asphaltene_analysis"
+initialisation = "input_state"
+convergence = "absolute"
+tolerance = 0.5
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name; the asphaltene component is needed only by the onset and envelope outputs."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.temperature]
+unit = "K"
+description = "the analysis temperature: the system's own, where the flashes start."
+[inputs.pressure]
+unit = "Pa"
+description = "the analysis pressure: the system's own, where the pressure flash starts."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under."
+[inputs.sara_saturates]
+unit = "dimensionless"
+optional = true
+description = "the SARA saturates weight fraction; set with the other three."
+[inputs.sara_aromatics]
+unit = "dimensionless"
+optional = true
+description = "the SARA aromatics weight fraction."
+[inputs.sara_resins]
+unit = "dimensionless"
+optional = true
+description = "the SARA resins weight fraction."
+[inputs.sara_asphaltenes]
+unit = "dimensionless"
+optional = true
+description = "the SARA asphaltenes weight fraction; also the De Boer screening's asphaltene content."
+[inputs.reservoir_pressure]
+unit = "Pa"
+optional = true
+description = "the reservoir pressure for the De Boer screening; set with the saturation pressure and the density."
+[inputs.saturation_pressure]
+unit = "Pa"
+optional = true
+description = "the saturation pressure for the De Boer screening."
+[inputs.in_situ_density]
+unit = "kg/m**3"
+optional = true
+description = "the in-situ oil density for the De Boer screening."
+[inputs.envelope_min_temperature]
+unit = "K"
+optional = true
+description = "the bottom of the precipitation envelope's temperature range; set with the maximum and the point count."
+[inputs.envelope_max_temperature]
+unit = "K"
+optional = true
+description = "the top of the precipitation envelope's temperature range."
+[inputs.envelope_points]
+unit = "dimensionless"
+optional = true
+description = "the number of envelope points; a whole number of at least one."
+[outputs]
+[outputs.cii]
+unit = "dimensionless"
+optional = true
+description = "the Colloidal Instability Index, absent when no SARA set was given."
+[outputs.resin_ratio]
+unit = "dimensionless"
+optional = true
+description = "the resin-to-asphaltene ratio, absent when no SARA set was given."
+[outputs.sara_risk]
+type = "enum"
+values = ["stable", "low_risk", "moderate_risk", "high_risk", "severe_risk"]
+description = "the SARA stability band; MODERATE when no SARA set was given."
+[outputs.de_boer_risk]
+type = "enum"
+values = ["stable", "low_risk", "moderate_risk", "high_risk", "severe_risk"]
+optional = true
+description = "the De Boer band mapped onto the analyzer's five, when its three inputs were given."
+[outputs.de_boer_index]
+unit = "dimensionless"
+optional = true
+description = "the De Boer risk index, absent when the reservoir is below saturation."
+[outputs.onset_pressure]
+unit = "Pa"
+optional = true
+description = "the upper onset pressure at the input temperature, absent when the search fails."
+[outputs.lower_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the lower onset pressure, absent when none is found."
+[outputs.onset_temperature]
+unit = "K"
+optional = true
+description = "the onset temperature at the input pressure, absent when the scan finds no transition."
+[outputs.bubble_point_pressure]
+unit = "Pa"
+optional = true
+description = "the bubble-point pressure at the input temperature, absent when the flash fails."
+[outputs.envelope]
+type = "record_list"
+description = "the precipitation envelope, one row per temperature; empty when its range was not given."
+[outputs.envelope.fields.temperature]
+unit = "K"
+description = "the row's temperature."
+[outputs.envelope.fields.upper_onset]
+unit = "Pa"
+optional = true
+description = "the upper onset pressure, absent where the search failed."
+[outputs.envelope.fields.lower_onset]
+unit = "Pa"
+optional = true
+description = "the lower onset pressure, absent where none was found."
+[outputs.envelope.fields.bubble_point]
+unit = "Pa"
+optional = true
+description = "the bubble-point pressure, absent where the flash failed."
+[[valid_range]]
+quantity = "temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneStabilityAnalyzer, a composition of the two onset flashes and the De Boer screening"
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneStabilityAnalyzer constructor, the caller's system state"
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneOnsetPressureFlash.refinePressure and AsphalteneOnsetTemperatureFlash.refineTemperature"
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneOnsetTemperatureFlash.temperatureTolerance"
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneOnsetPressureFlash.MAX_ITERATIONS"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AsphalteneStabilityAnalyzer"
+[implementations]
+python = "azoth.eos.asphaltene_stability"
+rust = "azoth_eos::asphaltene_stability"

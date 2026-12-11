@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import BeggsBrillRegime, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -1306,6 +1306,13 @@ class VesselRuptureState(TypedDict):
     internal_pressure: float
     metal_temperature: float
 
+class AsphalteneOnsetPoint(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    temperature: float
+    pressure: float
+    std_dev: float | None
+
 class BlackOilQuery(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -1585,6 +1592,61 @@ class ScaleSaltRow:
     ions: str
     saturation_ratio: float
     solubility_product: float
+
+@final
+class BenchmarkMethodRow:
+    """the arms that ran, in the class's order."""
+
+    method: str
+    risk: str
+    onset_pressure: Qty | None
+    bubble_point_pressure: Qty | None
+    absolute_error: Qty | None
+    relative_error: float | None
+
+@final
+class BenchmarkAgreementRow:
+    """the pairwise agreement matrix, row-major."""
+
+    method_a: str
+    method_b: str
+    agrees: bool
+
+@final
+class BenchmarkCurveRow:
+    """the Flory-Huggins precipitation curve, one row per pressure."""
+
+    method: str
+    pressure: Qty
+    precipitated_wt_percent: float
+
+@final
+class LiteratureCaseRow:
+    """the seven hard-coded literature cases."""
+
+    label: str
+    reference: str
+    reservoir_pressure: Qty
+    reservoir_temperature: Qty
+    bubble_point: Qty
+    measured_onset: Qty
+    in_situ_density: Qty
+    sara_saturates: float
+    sara_aromatics: float
+    sara_resins: float
+    sara_asphaltenes: float
+    api_gravity: float
+    oil_description: str
+    field_observation: str
+
+@final
+class AsphalteneEnvelopeRow:
+    """the precipitation envelope, one row per temperature; empty when its range was not given."""
+
+    temperature: Qty
+    upper_onset: Qty | None
+    lower_onset: Qty | None
+    bubble_point: Qty | None
 
 @final
 class BrineMixingPointRow:
@@ -2745,6 +2807,15 @@ class VesselRuptureStep:
     margin: Qty
 
 @final
+class AsphalteneFitPredictionRow:
+    """the fitted model at each measured point."""
+
+    temperature: Qty
+    measured: Qty
+    calculated: Qty
+    relative_error: float
+
+@final
 class BlackOilResultRow:
     """one row per input row, in caller order; only the fields the calculation answers are present."""
 
@@ -3323,6 +3394,57 @@ class ArgonSolidPhaseResult:
     warnings: list[Warning]
 
 @final
+class AsphalteneMethodComparisonResult:
+    bubble_point_pressure: Qty | None
+    in_situ_density: Qty | None
+    api_gravity: float | None
+    de_boer_risk: AsphalteneRisk | None
+    de_boer_index: float | None
+    cii: float | None
+    resin_ratio: float | None
+    sara_risk: AsphalteneRisk
+    onset_pressure: Qty | None
+    onset_status: AsphalteneOnsetStatus
+    verdict: AsphalteneComparisonVerdict
+    confidence: AsphalteneComparisonConfidence
+    warnings: list[Warning]
+
+@final
+class AsphalteneBenchmarkResult:
+    methods: list[BenchmarkMethodRow]
+    agreement: list[BenchmarkAgreementRow]
+    curves: list[BenchmarkCurveRow]
+    stable_count: float
+    moderate_count: float
+    high_risk_count: float
+    consensus: BenchmarkConsensus | None
+    methods_with_onset: float | None
+    aad: Qty | None
+    aard: float | None
+    rmsd: Qty | None
+    max_error: Qty | None
+    best_method: BenchmarkMethod | None
+    best_method_error: Qty | None
+    worst_method: BenchmarkMethod | None
+    worst_method_error: Qty | None
+    literature_cases: list[LiteratureCaseRow]
+    warnings: list[Warning]
+
+@final
+class AsphalteneOnsetFunctionResult:
+    onset_pressure: Qty
+    kind: AsphalteneOnsetKind
+    warnings: list[Warning]
+
+@final
+class AsphalteneOnsetPressureResult:
+    onset_pressure: Qty | None
+    lower_onset_pressure: Qty | None
+    onset_found: bool
+    precipitated_fraction: float
+    warnings: list[Warning]
+
+@final
 class AsphalteneOnsetTemperatureResult:
     onset_temperature: Qty | None
     onset_found: bool
@@ -3354,6 +3476,20 @@ class AsphalteneSolidOnsetResult:
     upper_onset_pressure: Qty | None
     lower_onset_pressure: Qty | None
     unstable_at_maximum_pressure: bool
+    warnings: list[Warning]
+
+@final
+class AsphalteneStabilityResult:
+    cii: float | None
+    resin_ratio: float | None
+    sara_risk: AsphalteneRisk
+    de_boer_risk: AsphalteneRisk | None
+    de_boer_index: float | None
+    onset_pressure: Qty | None
+    lower_onset_pressure: Qty | None
+    onset_temperature: Qty | None
+    bubble_point_pressure: Qty | None
+    envelope: list[AsphalteneEnvelopeRow]
     warnings: list[Warning]
 
 @final
@@ -8607,6 +8743,18 @@ class VesselRuptureResult:
     warnings: list[Warning]
 
 @final
+class AsphalteneOnsetFittingResult:
+    solved: bool
+    converged: bool
+    convergence_reason: str
+    fitted_methane_kij: float | None
+    fitted_asphaltene_molar_mass: Qty | None
+    iterations: float | None
+    chi_square: float | None
+    predictions: list[AsphalteneFitPredictionRow]
+    warnings: list[Warning]
+
+@final
 class BlackOilCorrelationsResult:
     queries: list[BlackOilResultRow]
     warnings: list[Warning]
@@ -9445,6 +9593,61 @@ def aqueous_viscosity(
     alpha_params: list[list[float]] | None = None,
 ) -> AqueousViscosityResult: ...
 def argon_solid_phase(T: float, P: float) -> ArgonSolidPhaseResult: ...
+def asphaltene_method_comparison(
+    components: list[str],
+    z: list[float],
+    eos: str,
+    reservoir_temperature: float,
+    reservoir_pressure: float,
+    sara_saturates: float | None = None,
+    sara_aromatics: float | None = None,
+    sara_resins: float | None = None,
+    sara_asphaltenes: float | None = None,
+) -> AsphalteneMethodComparisonResult: ...
+def asphaltene_multi_method_benchmark(
+    components: list[str],
+    z: list[float],
+    eos: str,
+    reservoir_temperature: float,
+    reservoir_pressure: float,
+    pressure: float,
+    in_situ_density: float | None = None,
+    sara_saturates: float | None = None,
+    sara_aromatics: float | None = None,
+    sara_resins: float | None = None,
+    sara_asphaltenes: float | None = None,
+    measured_onset_pressure: float | None = None,
+    measured_ri: float | None = None,
+    measured_ri_onset: float | None = None,
+    api_gravity: float | None = None,
+) -> AsphalteneBenchmarkResult: ...
+def asphaltene_onset_function(
+    components: list[str],
+    z: list[float],
+    temperature: float,
+    eos: str,
+    parameter_type: str,
+    base_methane_kij: float | None = None,
+    methane_kij: float | None = None,
+    asphaltene_molar_mass: float | None = None,
+    start_pressure: float | None = None,
+    min_pressure: float | None = None,
+    pressure_step: float | None = None,
+    pressure_tolerance: float | None = None,
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetFunctionResult: ...
+def asphaltene_onset_pressure(
+    components: list[str],
+    z: list[float],
+    temperature: float,
+    start_pressure: float,
+    eos: str,
+    min_pressure: float | None = None,
+    pressure_step: float | None = None,
+    pressure_tolerance: float | None = None,
+    search_lower_onset: bool | None = None,
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetPressureResult: ...
 def asphaltene_onset_temperature(
     components: list[str],
     z: list[float],
@@ -9502,6 +9705,23 @@ def asphaltene_solid_onset(
     kij_exponent: float | None = None,
     solid_enthalpy: float | None = None,
 ) -> AsphalteneSolidOnsetResult: ...
+def asphaltene_stability(
+    components: list[str],
+    z: list[float],
+    temperature: float,
+    pressure: float,
+    eos: str,
+    sara_saturates: float | None = None,
+    sara_aromatics: float | None = None,
+    sara_resins: float | None = None,
+    sara_asphaltenes: float | None = None,
+    reservoir_pressure: float | None = None,
+    saturation_pressure: float | None = None,
+    in_situ_density: float | None = None,
+    envelope_min_temperature: float | None = None,
+    envelope_max_temperature: float | None = None,
+    envelope_points: float | None = None,
+) -> AsphalteneStabilityResult: ...
 def barite_celestite_solid_solution(
     margules: float,
     a_ba: float,
@@ -14071,6 +14291,21 @@ def vessel_rupture(
     grade: str | None = None,
     tensile_strength_factor: float | None = None,
 ) -> VesselRuptureResult: ...
+def asphaltene_onset_fitting(
+    components: list[str],
+    z: list[float],
+    eos: str,
+    parameter_type: str,
+    onset_points: list[AsphalteneOnsetPoint],
+    base_methane_kij: float | None = None,
+    initial_methane_kij: float | None = None,
+    initial_asphaltene_molar_mass: float | None = None,
+    start_pressure: float | None = None,
+    min_pressure: float | None = None,
+    pressure_step: float | None = None,
+    pressure_tolerance: float | None = None,
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetFittingResult: ...
 def black_oil_correlations(queries: list[BlackOilQuery]) -> BlackOilCorrelationsResult: ...
 def constant_mass_expansion(
     components: list[FluidComponent],

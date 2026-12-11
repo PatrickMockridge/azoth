@@ -40,16 +40,34 @@ from azoth.core.result import (
     AppliedStandardRow,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneBenchmarkResult,
+    AsphalteneComparisonConfidence,
+    AsphalteneComparisonVerdict,
+    AsphalteneEnvelopeRow,
+    AsphalteneFitPredictionRow,
+    AsphalteneMethodComparisonResult,
+    AsphalteneOnsetFittingResult,
+    AsphalteneOnsetFunctionResult,
+    AsphalteneOnsetKind,
+    AsphalteneOnsetPressureResult,
+    AsphalteneOnsetStatus,
     AsphalteneOnsetTemperatureResult,
+    AsphalteneRisk,
     AsphalteneSolidCalibrationResult,
     AsphalteneSolidModelResult,
     AsphalteneSolidOnsetResult,
+    AsphalteneStabilityResult,
     AssayMassFractionsResult,
     BariteCelestiteSolidSolutionResult,
     BarrierRegisterValidationResult,
     BasketTestRegressionResult,
     BeggsBrillRegime,
     BeggsBrillSegmentResult,
+    BenchmarkAgreementRow,
+    BenchmarkConsensus,
+    BenchmarkCurveRow,
+    BenchmarkMethod,
+    BenchmarkMethodRow,
     BetAdsorptionResult,
     BlackOilCorrelationsResult,
     BlackOilResultRow,
@@ -338,6 +356,7 @@ from azoth.core.result import (
     LiquidConductivityPolynomResult,
     LiquidHeatCapacityResult,
     LiquidViscosityPureResult,
+    LiteratureCaseRow,
     LmtdCorrectionFactorResult,
     LopaLayerContribution,
     LopaResult,
@@ -793,10 +812,16 @@ __all__ = [
     "api537_flare_flame_model",
     "aqueous_viscosity",
     "argon_solid_phase",
+    "asphaltene_method_comparison",
+    "asphaltene_multi_method_benchmark",
+    "asphaltene_onset_fitting",
+    "asphaltene_onset_function",
+    "asphaltene_onset_pressure",
     "asphaltene_onset_temperature",
     "asphaltene_solid_calibration",
     "asphaltene_solid_model",
     "asphaltene_solid_onset",
+    "asphaltene_stability",
     "assay_mass_fractions",
     "barite_celestite_solid_solution",
     "barrier_register_validation",
@@ -2141,6 +2166,128 @@ def argon_solid_phase(T: Q, P: Q) -> ArgonSolidPhaseResult:
     )
 
 
+def asphaltene_method_comparison(components: Sequence[str], reservoir_temperature: Q, reservoir_pressure: Q, z: Sequence[float], eos: str='srk', sara_saturates: float | None=None, sara_aromatics: float | None=None, sara_resins: float | None=None, sara_asphaltenes: float | None=None) -> AsphalteneMethodComparisonResult:
+    """``eos.asphaltene_method_comparison``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_method_comparison")
+    result = _core.asphaltene_method_comparison(
+        list(components),
+        list(z),
+        eos,
+        input_to_si(spec, "reservoir_temperature", reservoir_temperature),
+        input_to_si(spec, "reservoir_pressure", reservoir_pressure),
+        None if sara_saturates is None else sara_saturates,
+        None if sara_aromatics is None else sara_aromatics,
+        None if sara_resins is None else sara_resins,
+        None if sara_asphaltenes is None else sara_asphaltenes,
+    )
+    return AsphalteneMethodComparisonResult(
+        bubble_point_pressure=None if result.bubble_point_pressure is None else from_si(result.bubble_point_pressure.magnitude_si, result.bubble_point_pressure.unit),
+        in_situ_density=None if result.in_situ_density is None else from_si(result.in_situ_density.magnitude_si, result.in_situ_density.unit),
+        api_gravity=result.api_gravity,
+        de_boer_risk=None if result.de_boer_risk is None else AsphalteneRisk(result.de_boer_risk),
+        de_boer_index=result.de_boer_index,
+        cii=result.cii,
+        resin_ratio=result.resin_ratio,
+        sara_risk=AsphalteneRisk(result.sara_risk),
+        onset_pressure=None if result.onset_pressure is None else from_si(result.onset_pressure.magnitude_si, result.onset_pressure.unit),
+        onset_status=AsphalteneOnsetStatus(result.onset_status),
+        verdict=AsphalteneComparisonVerdict(result.verdict),
+        confidence=AsphalteneComparisonConfidence(result.confidence),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_multi_method_benchmark(components: Sequence[str], reservoir_temperature: Q, reservoir_pressure: Q, pressure: Q, z: Sequence[float], eos: str='srk', in_situ_density: Q | None=None, sara_saturates: float | None=None, sara_aromatics: float | None=None, sara_resins: float | None=None, sara_asphaltenes: float | None=None, measured_onset_pressure: Q | None=None, measured_ri: float | None=None, measured_ri_onset: float | None=None, api_gravity: float | None=None) -> AsphalteneBenchmarkResult:
+    """``eos.asphaltene_multi_method_benchmark``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_multi_method_benchmark")
+    result = _core.asphaltene_multi_method_benchmark(
+        list(components),
+        list(z),
+        eos,
+        input_to_si(spec, "reservoir_temperature", reservoir_temperature),
+        input_to_si(spec, "reservoir_pressure", reservoir_pressure),
+        input_to_si(spec, "pressure", pressure),
+        None if in_situ_density is None else input_to_si(spec, "in_situ_density", in_situ_density),
+        None if sara_saturates is None else sara_saturates,
+        None if sara_aromatics is None else sara_aromatics,
+        None if sara_resins is None else sara_resins,
+        None if sara_asphaltenes is None else sara_asphaltenes,
+        None if measured_onset_pressure is None else input_to_si(spec, "measured_onset_pressure", measured_onset_pressure),
+        None if measured_ri is None else measured_ri,
+        None if measured_ri_onset is None else measured_ri_onset,
+        None if api_gravity is None else api_gravity,
+    )
+    return AsphalteneBenchmarkResult(
+        methods=tuple(BenchmarkMethodRow(method=c.method, risk=c.risk, onset_pressure=None if c.onset_pressure is None else from_si(c.onset_pressure.magnitude_si, c.onset_pressure.unit), bubble_point_pressure=None if c.bubble_point_pressure is None else from_si(c.bubble_point_pressure.magnitude_si, c.bubble_point_pressure.unit), absolute_error=None if c.absolute_error is None else from_si(c.absolute_error.magnitude_si, c.absolute_error.unit), relative_error=c.relative_error) for c in result.methods),
+        agreement=tuple(BenchmarkAgreementRow(method_a=c.method_a, method_b=c.method_b, agrees=c.agrees) for c in result.agreement),
+        curves=tuple(BenchmarkCurveRow(method=c.method, pressure=from_si(c.pressure.magnitude_si, c.pressure.unit), precipitated_wt_percent=c.precipitated_wt_percent) for c in result.curves),
+        stable_count=result.stable_count,
+        moderate_count=result.moderate_count,
+        high_risk_count=result.high_risk_count,
+        consensus=None if result.consensus is None else BenchmarkConsensus(result.consensus),
+        methods_with_onset=result.methods_with_onset,
+        aad=None if result.aad is None else from_si(result.aad.magnitude_si, result.aad.unit),
+        aard=result.aard,
+        rmsd=None if result.rmsd is None else from_si(result.rmsd.magnitude_si, result.rmsd.unit),
+        max_error=None if result.max_error is None else from_si(result.max_error.magnitude_si, result.max_error.unit),
+        best_method=None if result.best_method is None else BenchmarkMethod(result.best_method),
+        best_method_error=None if result.best_method_error is None else from_si(result.best_method_error.magnitude_si, result.best_method_error.unit),
+        worst_method=None if result.worst_method is None else BenchmarkMethod(result.worst_method),
+        worst_method_error=None if result.worst_method_error is None else from_si(result.worst_method_error.magnitude_si, result.worst_method_error.unit),
+        literature_cases=tuple(LiteratureCaseRow(label=c.label, reference=c.reference, reservoir_pressure=from_si(c.reservoir_pressure.magnitude_si, c.reservoir_pressure.unit), reservoir_temperature=from_si(c.reservoir_temperature.magnitude_si, c.reservoir_temperature.unit), bubble_point=from_si(c.bubble_point.magnitude_si, c.bubble_point.unit), measured_onset=from_si(c.measured_onset.magnitude_si, c.measured_onset.unit), in_situ_density=from_si(c.in_situ_density.magnitude_si, c.in_situ_density.unit), sara_saturates=c.sara_saturates, sara_aromatics=c.sara_aromatics, sara_resins=c.sara_resins, sara_asphaltenes=c.sara_asphaltenes, api_gravity=c.api_gravity, oil_description=c.oil_description, field_observation=c.field_observation) for c in result.literature_cases),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_onset_function(components: Sequence[str], temperature: Q, z: Sequence[float], eos: str='srk', parameter_type: str='binary_interaction', base_methane_kij: float | None=None, methane_kij: float | None=None, asphaltene_molar_mass: Q | None=None, start_pressure: Q | None=None, min_pressure: Q | None=None, pressure_step: Q | None=None, pressure_tolerance: Q | None=None, asphaltene_component: str | None=None) -> AsphalteneOnsetFunctionResult:
+    """``eos.asphaltene_onset_function``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_onset_function")
+    result = _core.asphaltene_onset_function(
+        list(components),
+        list(z),
+        input_to_si(spec, "temperature", temperature),
+        eos,
+        parameter_type,
+        None if base_methane_kij is None else base_methane_kij,
+        None if methane_kij is None else methane_kij,
+        None if asphaltene_molar_mass is None else input_to_si(spec, "asphaltene_molar_mass", asphaltene_molar_mass),
+        None if start_pressure is None else input_to_si(spec, "start_pressure", start_pressure),
+        None if min_pressure is None else input_to_si(spec, "min_pressure", min_pressure),
+        None if pressure_step is None else input_to_si(spec, "pressure_step", pressure_step),
+        None if pressure_tolerance is None else input_to_si(spec, "pressure_tolerance", pressure_tolerance),
+        asphaltene_component,
+    )
+    return AsphalteneOnsetFunctionResult(
+        onset_pressure=from_si(result.onset_pressure.magnitude_si, result.onset_pressure.unit),
+        kind=AsphalteneOnsetKind(result.kind),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_onset_pressure(components: Sequence[str], start_pressure: Q, temperature: Q, z: Sequence[float], min_pressure: Q | None=None, pressure_step: Q | None=None, pressure_tolerance: Q | None=None, search_lower_onset: bool | None=None, eos: str='srk', asphaltene_component: str | None=None) -> AsphalteneOnsetPressureResult:
+    """``eos.asphaltene_onset_pressure``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_onset_pressure")
+    result = _core.asphaltene_onset_pressure(
+        list(components),
+        list(z),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "start_pressure", start_pressure),
+        eos,
+        None if min_pressure is None else input_to_si(spec, "min_pressure", min_pressure),
+        None if pressure_step is None else input_to_si(spec, "pressure_step", pressure_step),
+        None if pressure_tolerance is None else input_to_si(spec, "pressure_tolerance", pressure_tolerance),
+        search_lower_onset,
+        asphaltene_component,
+    )
+    return AsphalteneOnsetPressureResult(
+        onset_pressure=None if result.onset_pressure is None else from_si(result.onset_pressure.magnitude_si, result.onset_pressure.unit),
+        lower_onset_pressure=None if result.lower_onset_pressure is None else from_si(result.lower_onset_pressure.magnitude_si, result.lower_onset_pressure.unit),
+        onset_found=result.onset_found,
+        precipitated_fraction=result.precipitated_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def asphaltene_onset_temperature(components: Sequence[str], start_temperature: Q, pressure: Q, z: Sequence[float], min_temperature: Q | None=None, max_temperature: Q | None=None, temperature_step: Q | None=None, temperature_tolerance: Q | None=None, search_decreasing: bool | None=None, eos: str='srk', asphaltene_component: str | None=None) -> AsphalteneOnsetTemperatureResult:
     """``eos.asphaltene_onset_temperature``, computed in Rust."""
     spec = _models_gen.model("eos.asphaltene_onset_temperature")
@@ -2244,6 +2391,41 @@ def asphaltene_solid_onset(components: Sequence[Mapping[str, Any]], eos: str, so
         upper_onset_pressure=None if result.upper_onset_pressure is None else from_si(result.upper_onset_pressure.magnitude_si, result.upper_onset_pressure.unit),
         lower_onset_pressure=None if result.lower_onset_pressure is None else from_si(result.lower_onset_pressure.magnitude_si, result.lower_onset_pressure.unit),
         unstable_at_maximum_pressure=result.unstable_at_maximum_pressure,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_stability(components: Sequence[str], temperature: Q, pressure: Q, z: Sequence[float], eos: str='srk', sara_saturates: float | None=None, sara_aromatics: float | None=None, sara_resins: float | None=None, sara_asphaltenes: float | None=None, reservoir_pressure: Q | None=None, saturation_pressure: Q | None=None, in_situ_density: Q | None=None, envelope_min_temperature: Q | None=None, envelope_max_temperature: Q | None=None, envelope_points: float | None=None) -> AsphalteneStabilityResult:
+    """``eos.asphaltene_stability``, computed in Rust."""
+    spec = _models_gen.model("eos.asphaltene_stability")
+    result = _core.asphaltene_stability(
+        list(components),
+        list(z),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "pressure", pressure),
+        eos,
+        None if sara_saturates is None else sara_saturates,
+        None if sara_aromatics is None else sara_aromatics,
+        None if sara_resins is None else sara_resins,
+        None if sara_asphaltenes is None else sara_asphaltenes,
+        None if reservoir_pressure is None else input_to_si(spec, "reservoir_pressure", reservoir_pressure),
+        None if saturation_pressure is None else input_to_si(spec, "saturation_pressure", saturation_pressure),
+        None if in_situ_density is None else input_to_si(spec, "in_situ_density", in_situ_density),
+        None if envelope_min_temperature is None else input_to_si(spec, "envelope_min_temperature", envelope_min_temperature),
+        None if envelope_max_temperature is None else input_to_si(spec, "envelope_max_temperature", envelope_max_temperature),
+        None if envelope_points is None else envelope_points,
+    )
+    return AsphalteneStabilityResult(
+        cii=result.cii,
+        resin_ratio=result.resin_ratio,
+        sara_risk=AsphalteneRisk(result.sara_risk),
+        de_boer_risk=None if result.de_boer_risk is None else AsphalteneRisk(result.de_boer_risk),
+        de_boer_index=result.de_boer_index,
+        onset_pressure=None if result.onset_pressure is None else from_si(result.onset_pressure.magnitude_si, result.onset_pressure.unit),
+        lower_onset_pressure=None if result.lower_onset_pressure is None else from_si(result.lower_onset_pressure.magnitude_si, result.lower_onset_pressure.unit),
+        onset_temperature=None if result.onset_temperature is None else from_si(result.onset_temperature.magnitude_si, result.onset_temperature.unit),
+        bubble_point_pressure=None if result.bubble_point_pressure is None else from_si(result.bubble_point_pressure.magnitude_si, result.bubble_point_pressure.unit),
+        envelope=tuple(AsphalteneEnvelopeRow(temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), upper_onset=None if c.upper_onset is None else from_si(c.upper_onset.magnitude_si, c.upper_onset.unit), lower_onset=None if c.lower_onset is None else from_si(c.lower_onset.magnitude_si, c.lower_onset.unit), bubble_point=None if c.bubble_point is None else from_si(c.bubble_point.magnitude_si, c.bubble_point.unit)) for c in result.envelope),
         warnings=_warnings(result.warnings),
     )
 
@@ -14023,6 +14205,37 @@ def vessel_rupture(inner_radius: Q, wall_thickness: Q, material: str, history: l
         ambient_yield_strength=from_si(result.ambient_yield_strength.magnitude_si, result.ambient_yield_strength.unit),
         ambient_tensile_strength=from_si(result.ambient_tensile_strength.magnitude_si, result.ambient_tensile_strength.unit),
         history=tuple(VesselRuptureStep(time=from_si(c.time.magnitude_si, c.time.unit), von_mises_stress=from_si(c.von_mises_stress.magnitude_si, c.von_mises_stress.unit), allowable_stress=from_si(c.allowable_stress.magnitude_si, c.allowable_stress.unit), margin=from_si(c.margin.magnitude_si, c.margin.unit)) for c in result.history),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def asphaltene_onset_fitting(components: Sequence[str], z: Sequence[float], eos: str='srk', parameter_type: str='binary_interaction', base_methane_kij: float | None=None, initial_methane_kij: float | None=None, initial_asphaltene_molar_mass: Q | None=None, onset_points: Sequence[Mapping[str, Any]]=(), start_pressure: Q | None=None, min_pressure: Q | None=None, pressure_step: Q | None=None, pressure_tolerance: Q | None=None, asphaltene_component: str | None=None) -> AsphalteneOnsetFittingResult:
+    """``pvt.asphaltene_onset_fitting``, computed in Rust."""
+    spec = _models_gen.model("pvt.asphaltene_onset_fitting")
+    result = _core.asphaltene_onset_fitting(
+        list(components),
+        list(z),
+        eos,
+        parameter_type,
+        input_records_to_si(spec, "onset_points", onset_points),
+        None if base_methane_kij is None else base_methane_kij,
+        None if initial_methane_kij is None else initial_methane_kij,
+        None if initial_asphaltene_molar_mass is None else input_to_si(spec, "initial_asphaltene_molar_mass", initial_asphaltene_molar_mass),
+        None if start_pressure is None else input_to_si(spec, "start_pressure", start_pressure),
+        None if min_pressure is None else input_to_si(spec, "min_pressure", min_pressure),
+        None if pressure_step is None else input_to_si(spec, "pressure_step", pressure_step),
+        None if pressure_tolerance is None else input_to_si(spec, "pressure_tolerance", pressure_tolerance),
+        asphaltene_component,
+    )
+    return AsphalteneOnsetFittingResult(
+        solved=result.solved,
+        converged=result.converged,
+        convergence_reason=result.convergence_reason,
+        fitted_methane_kij=result.fitted_methane_kij,
+        fitted_asphaltene_molar_mass=None if result.fitted_asphaltene_molar_mass is None else from_si(result.fitted_asphaltene_molar_mass.magnitude_si, result.fitted_asphaltene_molar_mass.unit),
+        iterations=result.iterations,
+        chi_square=result.chi_square,
+        predictions=tuple(AsphalteneFitPredictionRow(temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), measured=from_si(c.measured.magnitude_si, c.measured.unit), calculated=from_si(c.calculated.magnitude_si, c.calculated.unit), relative_error=c.relative_error) for c in result.predictions),
         warnings=_warnings(result.warnings),
     )
 

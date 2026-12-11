@@ -677,14 +677,25 @@ def ordered_parameters(inputs: Mapping[str, dict[str, Any]]) -> list[tuple[str, 
 
 
 def result_base_enums(entries: list[dict[str, Any]]) -> list[str]:
-    """Every enum the result dataclasses annotate, which `azoth.core.result_base` declares."""
+    """Every enum the result dataclasses annotate, which `azoth.core.result_base` declares.
+
+    **An optional enum is a union, not a class**: `BenchmarkMethod | None` is a
+    `types.UnionType`, and the first run of this reader missed the two enums that only
+    appear optionally. The union's members are read too.
+    """
     import inspect
+    import types
+    import typing
 
     names: set[str] = set()
     for entry in entries:
         for hint in get_type_hints(result_type(entry["id"])).values():
-            if inspect.isclass(hint) and hint.__module__ == "azoth.core.result_base":
-                names.add(hint.__name__)
+            candidates = [hint]
+            if isinstance(hint, types.UnionType):
+                candidates.extend(typing.get_args(hint))
+            for candidate in candidates:
+                if inspect.isclass(candidate) and candidate.__module__ == "azoth.core.result_base":
+                    names.add(candidate.__name__)
     return sorted(names)
 
 

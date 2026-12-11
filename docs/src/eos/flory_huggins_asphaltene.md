@@ -58,7 +58,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 ## Assumptions
 
-- **the oil is `eos.pt_flash`'s**, and the phase is the flashed liquid; a single-phase feed is used whole at the root the flash reported, because the class's `flashOilPhase` takes the `oil` phase when there is one and phase 0 otherwise.
+- **the oil is the non-strict flash's**, as the class's `TPflash` returns its last iterate at the cap, and the phase is the flashed liquid; a single-phase feed is used whole at the root the flash reported, because `flashOilPhase` takes the `oil` phase when there is one and phase 0 otherwise.
 - **the density is the cubic's**, `M / (Z R T / P)` with `R = 8.3144621`; the class's `getDensity("kg/m3")` is the physical-properties density and the probe's `SystemSrkEos` leaves volume correction off.
 - **`delta_L` is either `A rho + B`** (the class's default, `A = 17.347e-3` MPa^0.5/(kg/m3), `B = 2.904` MPa^0.5) **or the phase's cohesive energy density**, `sqrt(-U_res / V) / 1e3` with `U_res = H_res - (Z - 1) R T`.
 - **the EOS route's departure enthalpy is the port's cubic formula**, which agrees with NeqSim's `getHresTP` to `1.4e-6` relative at the captured state; the case holds `delta_L` to `1e-5` for that reason.

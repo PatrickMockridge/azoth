@@ -11,6 +11,7 @@
 
 use azoth_core::{CalcResult, Warning};
 
+use crate::asphaltene_onset_fitting::AsphalteneOnsetFittingResult;
 use crate::black_oil_correlations::BlackOilCorrelationsResult;
 use crate::constant_mass_expansion::ConstantMassExpansionResult;
 use crate::constant_volume_depletion::ConstantVolumeDepletionResult;
@@ -34,6 +35,25 @@ use crate::swelling_test::SwellingTestResult;
 use crate::tune_to_saturation::TuneToSaturationResult;
 use crate::van_everdingen_hurst_aquifer::VanEverdingenHurstAquiferResult;
 use crate::water_correlations::WaterCorrelationsResult;
+
+impl CalcResult for AsphalteneOnsetFittingResult {
+    const CALC_ID: &'static str = "pvt.asphaltene_onset_fitting";
+    const FIELDS: &'static [&'static str] = &[
+        "solved",
+        "converged",
+        "convergence_reason",
+        "fitted_methane_kij",
+        "fitted_asphaltene_molar_mass",
+        "iterations",
+        "chi_square",
+        "predictions",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
 
 impl CalcResult for BlackOilCorrelationsResult {
     const CALC_ID: &'static str = "pvt.black_oil_correlations";

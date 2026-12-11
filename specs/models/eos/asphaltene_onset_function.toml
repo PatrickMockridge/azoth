@@ -1,0 +1,128 @@
+id = "eos.asphaltene_onset_function"
+name = "Asphaltene onset function at a temperature"
+kind = "procedure"
+assumptions = [
+    "**the answer is always finite**, because the Levenberg-Marquardt Jacobian needs it: a start that is already precipitated returns the start, and a scan that reaches its minimum without a transition returns the minimum. `kind` names which of the three answers was given.",
+    "**the scan is the pressure flash's**, from the function's start with its own step and tolerance and the lower-onset search off; each trial is a solid-check flash on `eos.tp_solid_flash`'s route.",
+    "**the class catches `IllegalStateException` and answers the start**: an exhausted search, an unclosed bracket and a failed trial flash all become the start pressure. A refused setting is not caught and is a caller error here too.",
+    "**`binary_interaction` scales each non-water component's `kij` by its size asymmetry**, `kij_k = p * sym(asph, k) / sym(asph, methane)`, both directions; methane's default size is `190.564 K / 45.99 bar`; `base_methane_kij` applies the same scaling first.",
+    "**`molar_mass` re-characterises the asphaltene with its mass conserved**: clamp to `[500, 5000]` g/mol, the moles become mass over the clamped mass, the feed renormalises. A database asphaltene keeps its critical and solid constants; a TBP pseudo-component is a caller's.",
+    "**the association modes are outside this id.** `association_parameters` and `combined` need a CPA phase; the class throws on a cubic, and this id offers only the two cubic parameter types.",
+    "**the asphaltene is one component.** The name contains `asphalten` or starts `asph_`; a feed naming none or several is refused, and the named one must carry positive inventory.",
+    "**the pressures are SI.** The class's `startPressure`, `minPressure` and `pressureStep` are bara; this id takes and returns Pa, reproducing the bara arithmetic internally.",
+    "**the temperatures are SI and the parameter's units are the mode's**: the interaction parameter is dimensionless and the molar mass is kg/mol, so the two modes carry distinct inputs rather than one polymorphic value.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AsphalteneOnsetFunction` is the port source; the onset is `AsphalteneOnsetPressureFlash` over `SolidFlash`, and `AsphalteneSolidModel.sizeAsymmetryKij` is the scaling.",
+    "`validation/neqsim/captures/asphaltene_remainder_probe.tsv` - the cubic fixture's onsets at kij -0.05 and -0.08, the start and minimum fallbacks, the molar-mass onsets at 600 and 2000 g/mol, and the association-mode refusal.",
+]
+[source]
+standard = "NeqSim master `AsphalteneOnsetFunction`"
+edition = "Its `calcValue`, `applyParameters`, `applyScaledKij`, `applyMolarMass` and `calculateOnsetPressure`, over `AsphalteneOnsetPressureFlash`."
+
+[source.neqsim]
+class = "AsphalteneOnsetFunction"
+members = [
+    "AsphalteneOnsetFunction.calcValue",
+    "AsphalteneOnsetFunction.applyParameters",
+    "AsphalteneOnsetFunction.applyScaledKij",
+    "AsphalteneOnsetFunction.applyMolarMass",
+    "AsphalteneOnsetFunction.calculateOnsetPressure",
+    "AsphalteneOnsetFunction.setFittingParams",
+    "AsphalteneOnsetFunction.setParameterType",
+    "AsphalteneOnsetFunction.setPressureRange",
+    "AsphalteneOnsetFunction.setPressureTolerance",
+    "AsphalteneOnsetFunction.setAsphalteneComponentName",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "scan_and_bisection"
+initialisation = "start_pressure"
+convergence = "absolute"
+tolerance = 5.0e4
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, one of which is the asphaltene."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.temperature]
+unit = "K"
+description = "the temperature the onset is evaluated at."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under."
+[inputs.parameter_type]
+type = "enum"
+values = ["binary_interaction", "molar_mass"]
+description = "which fitting parameter is applied."
+[inputs.base_methane_kij]
+unit = "dimensionless"
+optional = true
+description = "a size-scaled asphaltene-methane interaction already carried by the fluid, applied before the parameter; the class's stateful test sets it with one call and fits the molar mass with the next."
+[inputs.methane_kij]
+unit = "dimensionless"
+optional = true
+description = "the asphaltene-methane interaction parameter; required by `binary_interaction` and not read by `molar_mass`."
+[inputs.asphaltene_molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the asphaltene's molar mass; required by `molar_mass` and not read by `binary_interaction`."
+[inputs.start_pressure]
+unit = "Pa"
+optional = true
+description = "the top of the scan; absent is the class's `500` bara."
+[inputs.min_pressure]
+unit = "Pa"
+optional = true
+description = "the bottom of the scan; absent is the class's `10` bara."
+[inputs.pressure_step]
+unit = "Pa"
+optional = true
+description = "the scan's step; absent is the class's `10` bara."
+[inputs.pressure_tolerance]
+unit = "Pa"
+optional = true
+description = "the bisection's tolerance; absent is the class's `0.5` bara."
+[inputs.asphaltene_component]
+type = "string"
+optional = true
+description = "the asphaltene row's name; absent requires exactly one name containing `asphalten` or starting `asph_`."
+[outputs]
+[outputs.onset_pressure]
+unit = "Pa"
+description = "the onset pressure, or the start or minimum the function answers instead."
+[outputs.kind]
+type = "enum"
+values = ["onset", "start_precipitated", "no_onset"]
+description = "which of the three finite answers was returned."
+[[valid_range]]
+quantity = "temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneOnsetFunction.calculateOnsetPressure"
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneOnsetFunction.startPressure"
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneOnsetPressureFlash.refinePressure"
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneOnsetFunction.pressureTolerance"
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneOnsetPressureFlash.MAX_ITERATIONS"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AsphalteneOnsetFunction"
+[implementations]
+python = "azoth.eos.asphaltene_onset_function"
+rust = "azoth_eos::asphaltene_onset_function"

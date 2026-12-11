@@ -9628,6 +9628,492 @@ impl CalcResult for AsphalteneOnsetTemperatureResult {
     }
 }
 
+/// Result of `eos.asphaltene_onset_pressure`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneOnsetPressureResult {
+    /// The upper onset pressure, Pa, absent when the range holds no transition.
+    pub onset_pressure: Option<f64>,
+    /// The lower onset pressure where the precipitate re-dissolves, Pa, absent when it
+    /// persists to the search's minimum.
+    pub lower_onset_pressure: Option<f64>,
+    /// Whether an upper onset was found.
+    pub onset_found: bool,
+    /// The asphaltene inventory's precipitated fraction just below the onset.
+    pub precipitated_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneOnsetPressureResult {
+    const CALC_ID: &'static str = "eos.asphaltene_onset_pressure";
+    const FIELDS: &'static [&'static str] = &[
+        "onset_pressure",
+        "lower_onset_pressure",
+        "onset_found",
+        "precipitated_fraction",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Which of the onset function's three finite answers a call produced.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AsphalteneOnsetKind {
+    /// A solid-stability transition was bracketed and bisected.
+    Onset,
+    /// The start pressure was already precipitated, so the function answered it.
+    StartPrecipitated,
+    /// The scan reached its minimum pressure without a transition, so it answered it.
+    NoOnset,
+}
+
+impl AsphalteneOnsetKind {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Onset => "onset",
+            Self::StartPrecipitated => "start_precipitated",
+            Self::NoOnset => "no_onset",
+        }
+    }
+}
+
+/// Result of `eos.asphaltene_onset_function`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneOnsetFunctionResult {
+    /// The onset pressure, Pa; the start or the minimum when no transition was found.
+    pub onset_pressure: f64,
+    /// Which of the three finite answers was returned.
+    pub kind: AsphalteneOnsetKind,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneOnsetFunctionResult {
+    const CALC_ID: &'static str = "eos.asphaltene_onset_function";
+    const FIELDS: &'static [&'static str] = &["onset_pressure", "kind", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// `AsphalteneStabilityAnalyzer.AsphalteneRisk`, the analyzer's five bands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AsphalteneRisk {
+    /// No significant risk.
+    Stable,
+    /// Minor precipitation possible.
+    LowRisk,
+    /// Asphaltene management may be needed.
+    ModerateRisk,
+    /// Significant precipitation expected.
+    HighRisk,
+    /// Extensive mitigation required.
+    SevereRisk,
+}
+
+impl AsphalteneRisk {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Stable => "stable",
+            Self::LowRisk => "low_risk",
+            Self::ModerateRisk => "moderate_risk",
+            Self::HighRisk => "high_risk",
+            Self::SevereRisk => "severe_risk",
+        }
+    }
+
+    /// The class's own description of the band.
+    #[must_use]
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::Stable => "Stable - No asphaltene issues expected",
+            Self::LowRisk => "Low Risk - Minor precipitation possible",
+            Self::ModerateRisk => "Moderate Risk - Consider asphaltene management",
+            Self::HighRisk => "High Risk - Significant precipitation expected",
+            Self::SevereRisk => "Severe Risk - Extensive mitigation required",
+        }
+    }
+}
+
+/// One point of the asphaltene precipitation envelope.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneEnvelopeRow {
+    /// The temperature, K.
+    pub temperature: f64,
+    /// The upper onset pressure at that temperature, Pa, absent where the search failed.
+    pub upper_onset: Option<f64>,
+    /// The lower onset pressure, Pa, absent where none was found.
+    pub lower_onset: Option<f64>,
+    /// The bubble-point pressure at that temperature, Pa.
+    pub bubble_point: Option<f64>,
+}
+
+/// Result of `eos.asphaltene_stability`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneStabilityResult {
+    /// The Colloidal Instability Index, absent when no SARA set was given.
+    pub cii: Option<f64>,
+    /// The resin-to-asphaltene ratio, absent when no SARA set was given.
+    pub resin_ratio: Option<f64>,
+    /// The SARA stability band; MODERATE when no SARA set was given.
+    pub sara_risk: AsphalteneRisk,
+    /// The De Boer band mapped onto the analyzer's five, when its inputs were given.
+    pub de_boer_risk: Option<AsphalteneRisk>,
+    /// The De Boer risk index, absent when the reservoir is below saturation.
+    pub de_boer_index: Option<f64>,
+    /// The upper onset pressure at the input temperature, Pa.
+    pub onset_pressure: Option<f64>,
+    /// The lower onset pressure, Pa.
+    pub lower_onset_pressure: Option<f64>,
+    /// The onset temperature at the input pressure, K.
+    pub onset_temperature: Option<f64>,
+    /// The bubble-point pressure at the input temperature, Pa.
+    pub bubble_point_pressure: Option<f64>,
+    /// The precipitation envelope, empty when its range was not given.
+    pub envelope: Vec<AsphalteneEnvelopeRow>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+/// How the comparison's thermodynamic onset search ended.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AsphalteneOnsetStatus {
+    /// An upper onset was bracketed.
+    Converged,
+    /// The scan completed and found no transition.
+    NotFound,
+    /// The search could not run: no characterized asphaltene, or a state it refused.
+    Unavailable,
+}
+
+impl AsphalteneOnsetStatus {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Converged => "converged",
+            Self::NotFound => "not_found",
+            Self::Unavailable => "unavailable",
+        }
+    }
+}
+
+/// The comparison's three-method verdict.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AsphalteneComparisonVerdict {
+    /// None of the three methods flagged a problem.
+    AllLowRisk,
+    /// All three did.
+    AllHighRisk,
+    /// The methods disagree.
+    Disagree,
+}
+
+impl AsphalteneComparisonVerdict {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::AllLowRisk => "all_low_risk",
+            Self::AllHighRisk => "all_high_risk",
+            Self::Disagree => "disagree",
+        }
+    }
+}
+
+/// The comparison's confidence in its verdict.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AsphalteneComparisonConfidence {
+    /// The three methods agreed.
+    High,
+    /// They did not.
+    Moderate,
+}
+
+impl AsphalteneComparisonConfidence {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::High => "high",
+            Self::Moderate => "moderate",
+        }
+    }
+}
+
+/// Result of `eos.asphaltene_method_comparison`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneMethodComparisonResult {
+    /// The bubble-point pressure at the reservoir temperature, Pa.
+    pub bubble_point_pressure: Option<f64>,
+    /// The in-situ oil density at the reservoir state, kg/m3.
+    pub in_situ_density: Option<f64>,
+    /// The De Boer API gravity, absent when the density gives no positive specific gravity.
+    pub api_gravity: Option<f64>,
+    /// The De Boer band mapped onto the analyzer's five.
+    pub de_boer_risk: Option<AsphalteneRisk>,
+    /// The De Boer risk index.
+    pub de_boer_index: Option<f64>,
+    /// The Colloidal Instability Index, absent when no SARA set was given.
+    pub cii: Option<f64>,
+    /// The resin-to-asphaltene ratio, absent when no SARA set was given.
+    pub resin_ratio: Option<f64>,
+    /// The SARA stability band; MODERATE when no SARA set was given.
+    pub sara_risk: AsphalteneRisk,
+    /// The thermodynamic onset pressure, Pa, absent unless the search converged.
+    pub onset_pressure: Option<f64>,
+    /// How the onset search ended.
+    pub onset_status: AsphalteneOnsetStatus,
+    /// The three-method verdict.
+    pub verdict: AsphalteneComparisonVerdict,
+    /// Its confidence.
+    pub confidence: AsphalteneComparisonConfidence,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneMethodComparisonResult {
+    const CALC_ID: &'static str = "eos.asphaltene_method_comparison";
+    const FIELDS: &'static [&'static str] = &[
+        "bubble_point_pressure",
+        "in_situ_density",
+        "api_gravity",
+        "de_boer_risk",
+        "de_boer_index",
+        "cii",
+        "resin_ratio",
+        "sara_risk",
+        "onset_pressure",
+        "onset_status",
+        "verdict",
+        "confidence",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// The benchmark's four screening arms (the class's CPA and Pedersen arms are a caller's).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BenchmarkMethod {
+    /// The De Boer undersaturation plot.
+    DeBoer,
+    /// The SARA Colloidal Instability Index.
+    SaraCii,
+    /// The refractive-index screen.
+    RefractiveIndex,
+    /// The Flory-Huggins regular solution.
+    FloryHuggins,
+}
+
+impl BenchmarkMethod {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::DeBoer => "de_boer",
+            Self::SaraCii => "sara_cii",
+            Self::RefractiveIndex => "refractive_index",
+            Self::FloryHuggins => "flory_huggins",
+        }
+    }
+}
+
+/// The benchmark's consensus over its method rows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BenchmarkConsensus {
+    /// At least 60 % of the methods are stable.
+    Stable,
+    /// At least 60 % are high risk.
+    HighRisk,
+    /// Neither reaches 60 %.
+    Inconclusive,
+}
+
+impl BenchmarkConsensus {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Stable => "stable",
+            Self::HighRisk => "high_risk",
+            Self::Inconclusive => "inconclusive",
+        }
+    }
+}
+
+/// One arm's row in the benchmark.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BenchmarkMethodRow {
+    /// Which arm.
+    pub method: BenchmarkMethod,
+    /// The class's own risk name for that arm.
+    pub risk: String,
+    /// The onset pressure, Pa, where the arm has one.
+    pub onset_pressure: Option<f64>,
+    /// The bubble-point pressure, Pa, where the arm has one.
+    pub bubble_point_pressure: Option<f64>,
+    /// The absolute error against the measured onset, Pa.
+    pub absolute_error: Option<f64>,
+    /// The relative error, per cent.
+    pub relative_error: Option<f64>,
+}
+
+/// One pair of arms in the agreement matrix.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BenchmarkAgreementRow {
+    /// The first arm.
+    pub method_a: BenchmarkMethod,
+    /// The second arm.
+    pub method_b: BenchmarkMethod,
+    /// Whether their risk bands agree in the class's broad sense.
+    pub agrees: bool,
+}
+
+/// One point of the Flory-Huggins precipitation curve.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BenchmarkCurveRow {
+    /// The arm the curve belongs to.
+    pub method: BenchmarkMethod,
+    /// The pressure, Pa.
+    pub pressure: f64,
+    /// The precipitated mass percentage of the oil.
+    pub precipitated_wt_percent: f64,
+}
+
+/// One of the seven hard-coded literature cases.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LiteratureCaseRow {
+    /// The case's label.
+    pub label: String,
+    /// Its literature reference.
+    pub reference: String,
+    /// The reservoir pressure, Pa.
+    pub reservoir_pressure: f64,
+    /// The reservoir temperature, K.
+    pub reservoir_temperature: f64,
+    /// The bubble-point pressure, Pa.
+    pub bubble_point: f64,
+    /// The measured onset pressure, Pa.
+    pub measured_onset: f64,
+    /// The in-situ density, kg/m3.
+    pub in_situ_density: f64,
+    /// The SARA saturates fraction.
+    pub sara_saturates: f64,
+    /// The SARA aromatics fraction.
+    pub sara_aromatics: f64,
+    /// The SARA resins fraction.
+    pub sara_resins: f64,
+    /// The SARA asphaltenes fraction.
+    pub sara_asphaltenes: f64,
+    /// The API gravity.
+    pub api_gravity: f64,
+    /// The oil's description.
+    pub oil_description: String,
+    /// The field observation the case records.
+    pub field_observation: String,
+}
+
+/// Result of `eos.asphaltene_multi_method_benchmark`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AsphalteneBenchmarkResult {
+    /// The arms the inputs supported, in the class's order.
+    pub methods: Vec<BenchmarkMethodRow>,
+    /// The pairwise agreement matrix.
+    pub agreement: Vec<BenchmarkAgreementRow>,
+    /// The Flory-Huggins precipitation curve.
+    pub curves: Vec<BenchmarkCurveRow>,
+    /// How many rows the class counts as stable.
+    pub stable_count: f64,
+    /// How many it counts as moderate.
+    pub moderate_count: f64,
+    /// How many it counts as high risk.
+    pub high_risk_count: f64,
+    /// The consensus, absent when no arm ran.
+    pub consensus: Option<BenchmarkConsensus>,
+    /// How many arms produced a finite onset.
+    pub methods_with_onset: Option<f64>,
+    /// The mean absolute error, Pa.
+    pub aad: Option<f64>,
+    /// The mean absolute relative error, per cent.
+    pub aard: Option<f64>,
+    /// The root-mean-square error, Pa.
+    pub rmsd: Option<f64>,
+    /// The largest absolute error, Pa.
+    pub max_error: Option<f64>,
+    /// The best arm.
+    pub best_method: Option<BenchmarkMethod>,
+    /// Its error, Pa.
+    pub best_method_error: Option<f64>,
+    /// The worst arm.
+    pub worst_method: Option<BenchmarkMethod>,
+    /// Its error, Pa.
+    pub worst_method_error: Option<f64>,
+    /// The seven literature cases.
+    pub literature_cases: Vec<LiteratureCaseRow>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AsphalteneBenchmarkResult {
+    const CALC_ID: &'static str = "eos.asphaltene_multi_method_benchmark";
+    const FIELDS: &'static [&'static str] = &[
+        "methods",
+        "agreement",
+        "curves",
+        "stable_count",
+        "moderate_count",
+        "high_risk_count",
+        "consensus",
+        "methods_with_onset",
+        "aad",
+        "aard",
+        "rmsd",
+        "max_error",
+        "best_method",
+        "best_method_error",
+        "worst_method",
+        "worst_method_error",
+        "literature_cases",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for AsphalteneStabilityResult {
+    const CALC_ID: &'static str = "eos.asphaltene_stability";
+    const FIELDS: &'static [&'static str] = &[
+        "cii",
+        "resin_ratio",
+        "sara_risk",
+        "de_boer_risk",
+        "de_boer_index",
+        "onset_pressure",
+        "lower_onset_pressure",
+        "onset_temperature",
+        "bubble_point_pressure",
+        "envelope",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.flory_huggins_asphaltene`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct FloryHugginsAsphalteneResult {

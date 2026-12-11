@@ -60,10 +60,15 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyAntoineVaporPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAqueousViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyArgonSolidPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneMethodComparisonResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneBenchmarkResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneOnsetFunctionResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneOnsetPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneOnsetTemperatureResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneSolidCalibrationResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneSolidModelResult>()?;
     m.add_class::<crate::transport_gen::PyAsphalteneSolidOnsetResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneStabilityResult>()?;
     m.add_class::<crate::transport_gen::PyBariteCelestiteSolidSolutionResult>()?;
     m.add_class::<crate::transport_gen::PyBeggsBrillSegmentResult>()?;
     m.add_class::<crate::transport_gen::PyBetAdsorptionResult>()?;
@@ -533,6 +538,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyVceResult>()?;
     m.add_class::<crate::transport_gen::PyVesselFillingResult>()?;
     m.add_class::<crate::transport_gen::PyVesselRuptureResult>()?;
+    m.add_class::<crate::transport_gen::PyAsphalteneOnsetFittingResult>()?;
     m.add_class::<crate::transport_gen::PyBlackOilCorrelationsResult>()?;
     m.add_class::<crate::transport_gen::PyConstantMassExpansionResult>()?;
     m.add_class::<crate::transport_gen::PyConstantVolumeDepletionResult>()?;
@@ -583,6 +589,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyActivityCoefficientRow>()?;
     m.add_class::<crate::record_outputs_gen::PyAlarpEvaluationResult>()?;
     m.add_class::<crate::record_outputs_gen::PyAppliedStandardRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyAsphalteneEnvelopeRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyAsphalteneFitPredictionRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyBenchmarkAgreementRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyBenchmarkCurveRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyBenchmarkMethodRow>()?;
     m.add_class::<crate::record_outputs_gen::PyBlackOilResultRow>()?;
     m.add_class::<crate::record_outputs_gen::PyBrineMixingPointRow>()?;
     m.add_class::<crate::record_outputs_gen::PyBubbleTransferZoneReleaseStation>()?;
@@ -633,6 +644,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyLeakBlowdownDiagnostic>()?;
     m.add_class::<crate::record_outputs_gen::PyLeakBlowdownPoint>()?;
     m.add_class::<crate::record_outputs_gen::PyLegacyScreeningReleaseStation>()?;
+    m.add_class::<crate::record_outputs_gen::PyLiteratureCaseRow>()?;
     m.add_class::<crate::record_outputs_gen::PyLopaLayerContribution>()?;
     m.add_class::<crate::record_outputs_gen::PyMahBarrier>()?;
     m.add_class::<crate::record_outputs_gen::PyMahConsequence>()?;
@@ -838,6 +850,22 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::eos::aqueous_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::argon_solid_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_method_comparison,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_multi_method_benchmark,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_onset_function,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_onset_pressure,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::asphaltene_onset_temperature,
         m
     )?)?;
@@ -851,6 +879,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::asphaltene_solid_onset,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_stability,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
@@ -2042,6 +2074,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vce, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vessel_filling, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vessel_rupture, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::asphaltene_onset_fitting,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::black_oil_correlations,
         m

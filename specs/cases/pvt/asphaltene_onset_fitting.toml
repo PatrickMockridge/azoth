@@ -1,0 +1,53 @@
+model = "pvt.asphaltene_onset_fitting"
+
+# The rows are `validation/neqsim/captures/asphaltene_remainder_probe.tsv`: three synthetic
+# points generated at a known -0.05 kij on the pin's cubic fixture, fitted from -0.02.
+
+[[cases]]
+id = "the_cubic_kij_is_recovered"
+tolerance = 1.0e-06
+source = "Methane 0.40, ethane 0.06, propane 0.04, n-heptane 0.25, nC10 0.20, asphaltene 0.004 at 355, 363.15 and 375 K with measured onsets 293.59375, 194.53125 and 41.40625 bara; started at -0.02, the class recovers -0.0499998903929789 in 8 iterations at a zero chi-square."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10", "asphaltene"]
+z = [0.4192872117400419, 0.06289308176100629, 0.04192872117400419, 0.26205450733752617, 0.20964360587002095, 0.004192872117400419]
+eos = "srk"
+parameter_type = "binary_interaction"
+initial_methane_kij = -0.02
+start_pressure = 6.0e7
+min_pressure = 1.0e6
+pressure_step = 1.0e6
+pressure_tolerance = 5.0e4
+[[cases.inputs.onset_points]]
+temperature = 355.0
+pressure = 2.9359375e7
+std_dev = 5.0e5
+[[cases.inputs.onset_points]]
+temperature = 363.15
+pressure = 1.9453125e7
+std_dev = 5.0e5
+[[cases.inputs.onset_points]]
+temperature = 375.0
+pressure = 4.140625e6
+std_dev = 5.0e5
+[cases.expected]
+solved = true
+converged = true
+convergence_reason = "chi_square_tolerance"
+fitted_methane_kij = -0.0499998903929789
+iterations = 8.0
+chi_square = 0.0
+[[cases.expected.predictions]]
+temperature = 355.0
+measured = 2.9359375e7
+calculated = 2.9359375e7
+relative_error = 0.0
+[[cases.expected.predictions]]
+temperature = 363.15
+measured = 1.9453125e7
+calculated = 1.9453125e7
+relative_error = 0.0
+[[cases.expected.predictions]]
+temperature = 375.0
+measured = 4.140625e6
+calculated = 4.140625e6
+relative_error = 0.0
