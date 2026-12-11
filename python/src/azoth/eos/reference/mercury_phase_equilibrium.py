@@ -22,13 +22,13 @@ from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos.components import mixture_of, umr_pru_mc_mixture_of
 from azoth.eos.mixture import Mixture
-from azoth.eos.reference.molar_enthalpy_entropy import IdealGasModel
 from azoth.eos.reference._mixture_state import (
     PhaseState,
     phase_state,
     reduced_parameters,
 )
 from azoth.eos.reference.hydrate_inhibitor_wt import GAS, phase_label
+from azoth.eos.reference.molar_enthalpy_entropy import IdealGasModel
 from azoth.eos.reference.tp_multiflash import tp_multiflash
 
 MODEL_ID = "eos.mercury_phase_equilibrium"
