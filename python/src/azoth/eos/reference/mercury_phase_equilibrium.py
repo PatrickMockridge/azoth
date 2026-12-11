@@ -5,7 +5,8 @@ Spec: ``specs/models/eos/mercury_phase_equilibrium.toml``. NeqSim's
 comes from a trace-mercury flash, and each phase's mercury is then solved to a common
 fugacity, limited by the pure condensed mercury fugacity. The pure reference is a
 one-component phase of the fluid's cubic and alpha; below 234.321 K it carries the fusion
-and solid-volume corrections.
+and solid-volume corrections. The result carries no warnings: the reference flash's caveats
+belong to the flash rather than to this model.
 """
 
 from __future__ import annotations

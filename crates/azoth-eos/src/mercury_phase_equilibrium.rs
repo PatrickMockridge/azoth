@@ -12,6 +12,9 @@
 //! The algorithm is three steps, in upstream's order: a trace-mercury reference flash
 //! with the 12-attempt halving loop, a Henry-law estimate of the all-dissolved fugacity,
 //! and up to 50 equal-fugacity redistribution steps with one saturation-mode flip.
+//!
+//! The result carries no warnings: the class's public result has no warning getter, and
+//! the reference flash's caveats belong to the flash rather than to this model.
 
 use azoth_core::units::{
     MolarMass, Pressure, ThermodynamicTemperature, kilograms_per_mole, pascals,
