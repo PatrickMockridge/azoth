@@ -396,6 +396,10 @@ NO_INTERIOR: dict[str, str] = {
         "the answer is the fitted vector and its two ledgers; the optimizer's sample values "
         "are its steps, not a state a capture names"
     ),
+    "pvt.asphaltene_onset_fitting": (
+        "the answer is the fitted parameter and the model at each measured point; the "
+        "optimizer's trial onsets are its steps, not a state a capture names"
+    ),
     "pvt.tune_to_saturation": (
         "the answer is the tuned molar mass and the last saturation pressure; the iteration "
         "path is the loop's own and no intermediate state is published"

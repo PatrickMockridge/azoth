@@ -60,6 +60,20 @@ description = "the cubic the fluid is flashed under."
 type = "enum"
 values = ["binary_interaction", "molar_mass"]
 description = "which fitting parameter the optimizer controls."
+[inputs.onset_points]
+type = "record_list"
+row_type = "AsphalteneOnsetPoint"
+description = "the measured onset points the fit is taken against; the required record list."
+[inputs.onset_points.fields.temperature]
+unit = "K"
+description = "the measurement's temperature."
+[inputs.onset_points.fields.pressure]
+unit = "Pa"
+description = "the measured onset pressure."
+[inputs.onset_points.fields.std_dev]
+unit = "Pa"
+optional = true
+description = "the measurement's standard deviation; absent is the class's 5 bara."
 [inputs.base_methane_kij]
 unit = "dimensionless"
 optional = true
@@ -72,20 +86,6 @@ description = "the binary-interaction mode's initial guess; absent is zero, the 
 unit = "kg/mol"
 optional = true
 description = "the molar-mass mode's initial guess; absent is zero, the class's allocated default."
-[inputs.onset_points]
-type = "record_list"
-row_type = "AsphalteneOnsetPoint"
-description = "the measured onset points the fit is taken against."
-[inputs.onset_points.fields.temperature]
-unit = "K"
-description = "the measurement's temperature."
-[inputs.onset_points.fields.pressure]
-unit = "Pa"
-description = "the measured onset pressure."
-[inputs.onset_points.fields.std_dev]
-unit = "Pa"
-optional = true
-description = "the measurement's standard deviation; absent is the class's 5 bara."
 [inputs.start_pressure]
 unit = "Pa"
 optional = true

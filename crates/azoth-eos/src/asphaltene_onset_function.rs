@@ -81,6 +81,7 @@ fn scaled_kij(mixture: Mixture, index: usize, kij: f64) -> Mixture {
 
 /// The mixture with the base `kij` and the parameter applied, and the feed it is flashed
 /// with (the molar-mass mode renormalises it).
+#[allow(clippy::too_many_arguments)]
 fn parameterised_mixture(
     components: &[String],
     z: &[f64],
@@ -201,6 +202,7 @@ fn has_precipitate(
 }
 
 /// The function's onset pressure at a temperature, in bara, with its finite fallbacks.
+#[allow(clippy::too_many_arguments)]
 fn scan(
     mixture: &Mixture,
     index: usize,
@@ -370,19 +372,19 @@ pub fn asphaltene_onset_function(
     let minimum = min_pressure.map_or(DEFAULT_MINIMUM_PRESSURE, |value| value.value / BARA);
     let step = pressure_step.map_or(DEFAULT_STEP, |value| value.value / BARA);
     let tolerance = pressure_tolerance.map_or(DEFAULT_TOLERANCE, |value| value.value / BARA);
-    if !(minimum > 0.0) || !(start >= minimum) {
+    if !minimum.is_finite() || minimum <= 0.0 || !start.is_finite() || start < minimum {
         return Err(AzothError::invalid_input(
             "min_pressure",
             format!("the range [{minimum}, {start}] bara is not a positive interval"),
         ));
     }
-    if !(step > 0.0) {
+    if !step.is_finite() || step <= 0.0 {
         return Err(AzothError::invalid_input(
             "pressure_step",
             "the step must be positive".to_owned(),
         ));
     }
-    if !(tolerance > 0.0) {
+    if !tolerance.is_finite() || tolerance <= 0.0 {
         return Err(AzothError::invalid_input(
             "pressure_tolerance",
             "the tolerance must be positive".to_owned(),

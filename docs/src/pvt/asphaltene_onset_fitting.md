@@ -32,10 +32,10 @@ not an equation, and both implementations read it from here.
 | `z` | dimensionless | the feed's mole fractions, checked rather than renormalised. |
 | `eos` | pr / srk | the cubic the fluid is flashed under. |
 | `parameter_type` | binary_interaction / molar_mass | which fitting parameter the optimizer controls. |
+| `onset_points` | - | the measured onset points the fit is taken against; the required record list. |
 | `base_methane_kij` | dimensionless | *Optional.* a size-scaled asphaltene-methane interaction already carried by the fluid, applied before the parameter. |
 | `initial_methane_kij` | dimensionless | *Optional.* the binary-interaction mode's initial guess; absent is zero, the class's allocated default. |
 | `initial_asphaltene_molar_mass` | kg/mol | *Optional.* the molar-mass mode's initial guess; absent is zero, the class's allocated default. |
-| `onset_points` | - | the measured onset points the fit is taken against. |
 | `start_pressure` | Pa | *Optional.* the onset scan's start; absent is the function's `500` bara. |
 | `min_pressure` | Pa | *Optional.* the onset scan's minimum; absent is the function's `10` bara. |
 | `pressure_step` | Pa | *Optional.* the scan's step; absent is the function's `10` bara. |

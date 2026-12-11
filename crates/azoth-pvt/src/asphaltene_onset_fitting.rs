@@ -85,10 +85,10 @@ pub fn asphaltene_onset_fitting(
     z: &[f64],
     eos: &str,
     parameter_type: &str,
+    onset_points: &[AsphalteneOnsetPoint],
     base_methane_kij: Option<f64>,
     initial_methane_kij: Option<f64>,
     initial_asphaltene_molar_mass: Option<MolarMass>,
-    onset_points: &[AsphalteneOnsetPoint],
     start_pressure: Option<Pressure>,
     min_pressure: Option<Pressure>,
     pressure_step: Option<Pressure>,
@@ -120,14 +120,18 @@ pub fn asphaltene_onset_fitting(
         }
     };
     for point in onset_points {
-        if !(point.temperature > 0.0) || !(point.pressure > 0.0) {
+        if !point.temperature.is_finite()
+            || point.temperature <= 0.0
+            || !point.pressure.is_finite()
+            || point.pressure <= 0.0
+        {
             return Err(AzothError::invalid_input(
                 "onset_points",
                 "a measured point needs a positive temperature and pressure".to_owned(),
             ));
         }
         if let Some(std_dev) = point.std_dev
-            && !(std_dev > 0.0)
+            && (!std_dev.is_finite() || std_dev <= 0.0)
         {
             return Err(AzothError::invalid_input(
                 "onset_points",

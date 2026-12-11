@@ -5727,8 +5727,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.asphaltene_onset_fitting': {
         "calc_id": 'pvt.asphaltene_onset_fitting',
         "name": 'Asphaltene onset parameter fitting',
-        "spec": {'path': 'specs/models/pvt/asphaltene_onset_fitting.toml', 'sha256': 'e2f15e308c9fd813bdf527ac114e5edda0b8a7146c0dfe30523191620cb25021'},
-        "code": [{'path': 'python/src/azoth/pvt/reference/asphaltene_onset_fitting.py', 'sha256': '061c7f8e1b6c9d4e7edba8070b7b0fb3c6e7325d8bff29303f96559d5863b7ea'}, {'path': 'crates/azoth-pvt/src/asphaltene_onset_fitting.rs', 'sha256': '81a78fbb8404d50420f4b8e73f087965de5093b3967edf2a5071763cfd4becce'}],
+        "spec": {'path': 'specs/models/pvt/asphaltene_onset_fitting.toml', 'sha256': '9055490034376ac1616a0f9d849407d04270ec3fe898111973b7cf025828d986'},
+        "code": [{'path': 'python/src/azoth/pvt/reference/asphaltene_onset_fitting.py', 'sha256': '061c7f8e1b6c9d4e7edba8070b7b0fb3c6e7325d8bff29303f96559d5863b7ea'}, {'path': 'crates/azoth-pvt/src/asphaltene_onset_fitting.rs', 'sha256': '9f4075b34d08e7ada590874d2f046e639a3cce1f44a6d46148d9587d2759203d'}],
         "source": 'NeqSim master `AsphalteneOnsetFitting`',
         "verification": 'partially_verified',
         "validation_cases": 0,

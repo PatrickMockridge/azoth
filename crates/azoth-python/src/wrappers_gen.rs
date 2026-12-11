@@ -14431,9 +14431,9 @@ pub fn vessel_rupture(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, z, eos, parameter_type, base_methane_kij, initial_methane_kij, initial_asphaltene_molar_mass, onset_points, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component))]
+#[pyo3(signature = (components, z, eos, parameter_type, onset_points, base_methane_kij, initial_methane_kij, initial_asphaltene_molar_mass, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component))]
 #[pyo3(
-    text_signature = "(components, z, eos, parameter_type, base_methane_kij, initial_methane_kij, initial_asphaltene_molar_mass, onset_points, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component)"
+    text_signature = "(components, z, eos, parameter_type, onset_points, base_methane_kij, initial_methane_kij, initial_asphaltene_molar_mass, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn asphaltene_onset_fitting(
@@ -14442,10 +14442,10 @@ pub fn asphaltene_onset_fitting(
     z: Vec<f64>,
     eos: &str,
     parameter_type: &str,
+    onset_points: Vec<crate::records_gen::AsphalteneOnsetPoint>,
     base_methane_kij: Option<f64>,
     initial_methane_kij: Option<f64>,
     initial_asphaltene_molar_mass: Option<f64>,
-    onset_points: Vec<crate::records_gen::AsphalteneOnsetPoint>,
     start_pressure: Option<f64>,
     min_pressure: Option<f64>,
     pressure_step: Option<f64>,
@@ -14468,10 +14468,10 @@ pub fn asphaltene_onset_fitting(
         &z,
         eos,
         parameter_type,
+        &onset_points_records,
         base_methane_kij,
         initial_methane_kij,
         initial_asphaltene_molar_mass.map(kilograms_per_mole),
-        &onset_points_records,
         start_pressure.map(pascals),
         min_pressure.map(pascals),
         pressure_step.map(pascals),
