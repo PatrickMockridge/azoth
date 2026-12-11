@@ -90,7 +90,7 @@ impl WorkPhase {
     }
 }
 
-/// The mixture a fluid model names.
+/// The mixture a fluid model names; the pure reference's builder is separate.
 fn fluid_mixture(eos: &str, names: &[&str]) -> Result<Mixture> {
     match eos {
         "umr_pru_mc" => Ok(umr_pru_mc_mixture_of(names)?.0),

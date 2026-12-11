@@ -69,6 +69,7 @@ class _WorkPhase:
 
 
 def _fluid_mixture(eos: str, names: list[str]) -> tuple[Mixture, IdealGasModel]:
+    """The fluid model's mixture, named by the EOS spelling."""
     if eos == "umr_pru_mc":
         return umr_pru_mc_mixture_of(names)
     if eos == "srk":
