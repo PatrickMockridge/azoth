@@ -12,6 +12,10 @@ lead = "azoth-lead-core"
 label = "engineering data and reporting"
 lead = "azoth-lead-data"
 
+[groups.draughting]
+label = "draughting office: DEXPI, PFD, P&ID and drawing checking"
+lead = "azoth-lead-draughting"
+
 [groups.field]
 label = "field development and environment"
 lead = "azoth-lead-field"

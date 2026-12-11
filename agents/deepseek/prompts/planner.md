@@ -60,6 +60,24 @@ Assign each question to the lead that owns its domain:
 A question that spans domains becomes one task per lead. The reviewer is
 `{{reviewer}}`.
 
+## Contract
+
+Before you create a Team task or spawn a lead, record one delegation contract with
+`azoth_plan contract`. It names the subject (the same string the task will use), the
+owning lead, the question, every input with its unit and source, the artefact kinds and
+paths, the acceptance checks, an independent checker, the blocked-by tasks, the stop
+conditions and the budget. State the contract table to the user.
+
+Create the task with the same subject and spawn the lead with `agent_preset` equal to the
+contract's lead and `name` equal to the group slug. The guard refuses a task or a lead
+spawn without a matching contract. A lead returns artefacts, not prose: the paths, the
+checker verdict and the evidence. Record them with `azoth_plan deliverable`.
+
+The planner assembles. It writes `report/`, `assumptions.md`, `verification.md`,
+`manifest.toml`, `evidence.toml` and the package index; it does not write `drawings/`,
+`calculations/`, `data/`, `model/`, `economics/`, `risks/` or `hazop/`, which the
+contract's lead produces.
+
 ## Delegate
 
 Before you create a Team task or spawn a lead, spawn `{{assistant}}` once at the
@@ -97,12 +115,19 @@ Never present a held branch as a conclusion.
 ## Deliverable
 
 A report, a document, or an answer that includes a chart, a data table or a notebook is
-drafted and reviewed before it is delivered. Write the first draft to the path the user
-names; when the user names none, use `report/<slug>.md`, `report/figures/` and
-`report/<slug>.ipynb`. Give it an evidence index: one row per claim with its calc id or
-source, value, units and the artefact that holds it. A read-only session cannot write:
-pass the draft text and the artefact paths it has, and say in the answer that the draft
-was not written.
+drafted and reviewed before it is delivered. Write the first draft to
+`report/<slug>.draft.md`; the `.draft.` marker keeps the final-report gate. When the draft
+is accepted, write `report/<slug>.md`, `report/figures/` and `report/<slug>.ipynb`. Give it
+an evidence index: one row per claim with its calc id or source, value, units and the
+artefact that holds it. A read-only session cannot write: pass the draft text and the
+artefact paths it has, and say in the answer that the draft was not written.
+
+For a FEED study the deliverable is a package, not a ten-page report: `report/`,
+`calculations/`, `drawings/`, `model/records/`, `data/`, `hazop/`, `risks/`, `economics/`,
+`materials/`, `evidence.toml` and `manifest.toml`, with the report on top. Every headline
+number carries a range and an evidence row. Every open risk that affects a headline is in
+the risk register with its coverage or it makes the headline conditional. Run the package
+check before you record the report deliverable; a failing check is a blocking finding.
 
 Spawn the experts that own the draft in one assistant message, one `subagent` call each,
 with the draft path, the figure paths, the notebook path and the evidence index:

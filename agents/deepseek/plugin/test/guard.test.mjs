@@ -2408,3 +2408,198 @@ test('a lead can still spawn a specialist with no risk record', async () => {
   const result = await preExec(h, subagent(s, 'azoth-specialist-example', 'spec'))
   assert.equal(result.passed, true)
 })
+
+// ---------------------------------------------------------------------------------------
+// delegation contracts
+
+function contractFixture(overrides = {}) {
+  return {
+    subject: 'a question',
+    lead: 'azoth-lead-core',
+    question: 'what does the calculation answer',
+    inputs: [
+      { name: 'feed', value: '0.3', unit: 'dimensionless', source: 'the frozen basis' },
+    ],
+    artefacts: [{ kind: 'calculation-sheet', path: 'calculations/C1.md' }],
+    acceptance: ['the sheet re-executes to the recorded output'],
+    checker: 'azoth-calculation-checker',
+    blocked_by: [],
+    stop_when: ['the calculation refuses the input'],
+    budget: { minutes: 30, calcs: 2, external_commands: 0 },
+    ...overrides,
+  }
+}
+
+async function contractPlan(h, s, overrides = {}) {
+  await openAndChoose(h, s)
+  return plan(h.tools, s, { action: 'contract', contract: contractFixture(overrides) })
+}
+
+function deliverable(s, overrides = {}) {
+  return {
+    action: 'deliverable',
+    contract_id: 'C1',
+    deliverable_status: 'delivered',
+    artefacts: [
+      {
+        kind: 'calculation-sheet',
+        path: 'calculations/C1.md',
+        checked_by: 'azoth-calculation-checker',
+        verdict: 'pass',
+        evidence: 'calculations/C1.check.json',
+      },
+    ],
+    ...overrides,
+  }
+}
+
+test('a contract needs artefacts, acceptance and an independent checker', async () => {
+  const h = harness({ contracts: true })
+  const s = session()
+  await openAndChoose(h, s)
+  await assert.rejects(
+    plan(h.tools, s, { action: 'contract', contract: contractFixture({ artefacts: [] }) }),
+    /AZOTH_CONTRACT_INVALID/,
+  )
+  await assert.rejects(
+    plan(h.tools, s, { action: 'contract', contract: contractFixture({ acceptance: [] }) }),
+    /AZOTH_CONTRACT_INVALID/,
+  )
+  await assert.rejects(
+    plan(h.tools, s, {
+      action: 'contract',
+      contract: contractFixture({ checker: 'azoth-lead-core' }),
+    }),
+    /AZOTH_CONTRACT_SELF_CHECK/,
+  )
+  await assert.rejects(
+    plan(h.tools, s, {
+      action: 'contract',
+      contract: contractFixture({ checker: 'not-a-checker' }),
+    }),
+    /AZOTH_CONTRACT_CHECKER/,
+  )
+})
+
+test('a Team task needs a contract with the same subject', async () => {
+  const h = harness({ contracts: true })
+  const s = session()
+  await openAndChoose(h, s)
+  const refused = await preExec(h, teamTask(s))
+  assert.equal(refused.passed, false)
+  assert.equal(refused.decision.info.code, 'AZOTH_CONTRACT_REQUIRED')
+  await plan(h.tools, s, { action: 'contract', contract: contractFixture() })
+  const mismatch = await preExec(h, {
+    name: 'team_task_create',
+    arguments: { subject: 'another question' },
+    agent: { session: s },
+  })
+  assert.equal(mismatch.passed, false)
+  assert.equal(mismatch.decision.info.code, 'AZOTH_CONTRACT_MISMATCH')
+  const accepted = await preExec(h, teamTask(s))
+  assert.equal(accepted.passed, true)
+})
+
+test('a lead spawn needs a contract that names it, with the group slug', async () => {
+  const h = harness({ ...riskConfig(), contracts: true })
+  const s = session()
+  await openRisk(h, s, RISK_LOW)
+  await preExec(h, subagent(s, 'azoth-planner-assistant', 'risk-pre-delegation'))
+  await signoff(h, s, 'pre-delegation', 'pass', 'risk-pre-delegation')
+  const refused = await preExec(h, subagent(s, 'azoth-lead-core', 'core'))
+  assert.equal(refused.passed, false)
+  assert.equal(refused.decision.info.code, 'AZOTH_CONTRACT_REQUIRED')
+  await plan(h.tools, s, { action: 'contract', contract: contractFixture() })
+  const wrongName = await preExec(h, subagent(s, 'azoth-lead-core', 'lead'))
+  assert.equal(wrongName.passed, false)
+  assert.equal(wrongName.decision.info.code, 'AZOTH_CONTRACT_MISMATCH')
+  const accepted = await preExec(h, subagent(s, 'azoth-lead-core', 'core'))
+  assert.equal(accepted.passed, true)
+})
+
+test('a deliverable needs every artefact checked and not by the lead', async () => {
+  const h = harness({ contracts: true })
+  const s = session()
+  await contractPlan(h, s)
+  await assert.rejects(
+    plan(h.tools, s, deliverable(s, {
+      artefacts: [
+        {
+          kind: 'calculation-sheet',
+          path: 'calculations/other.md',
+          checked_by: 'azoth-calculation-checker',
+          verdict: 'pass',
+          evidence: 'calculations/other.check.json',
+        },
+      ],
+    })),
+    /AZOTH_DELIVERABLE_INVALID/,
+  )
+  await assert.rejects(
+    plan(h.tools, s, deliverable(s, {
+      artefacts: [
+        {
+          kind: 'calculation-sheet',
+          path: 'calculations/C1.md',
+          checked_by: 'azoth-lead-core',
+          verdict: 'pass',
+          evidence: 'calculations/C1.check.json',
+        },
+      ],
+    })),
+    /AZOTH_SELF_CHECK/,
+  )
+  await plan(h.tools, s, deliverable(s, {
+    deliverable_status: 'partial',
+    artefacts: [
+      {
+        kind: 'calculation-sheet',
+        path: 'calculations/C1.md',
+        checked_by: 'azoth-calculation-checker',
+        verdict: 'fail',
+        evidence: 'calculations/C1.check.json',
+      },
+    ],
+  }))
+  const closed = await plan(h.tools, s, deliverable(s))
+  assert.match(closed.message, /every contract artefact is checked/)
+  assert.equal(internals.planFor(s).contracts[0].status, 'delivered')
+})
+
+test('an open contract holds the report and a close', async () => {
+  const h = harness({ contracts: true })
+  const s = session()
+  await contractPlan(h, s)
+  const report = await preExec(h, writeReport(s, 'report/study.md'))
+  assert.equal(report.passed, false)
+  assert.equal(report.decision.info.code, 'AZOTH_CONTRACT_OPEN')
+  await assert.rejects(
+    plan(h.tools, s, { action: 'close', reason: 'done' }),
+    /AZOTH_CONTRACT_OPEN|contract/i,
+  )
+  await plan(h.tools, s, deliverable(s))
+  const released = await preExec(h, writeReport(s, 'report/study.md'))
+  assert.equal(released.passed, true)
+})
+
+test('the planner cannot write a producer folder', async () => {
+  const h = harness({ contracts: true })
+  const s = session()
+  await contractPlan(h, s)
+  const denied = await preExec(h, writeReport(s, 'drawings/AZ-PFD-001.svg'))
+  assert.equal(denied.passed, false)
+  assert.equal(denied.decision.info.code, 'AZOTH_PLANNER_PRODUCES')
+})
+
+test('contracts and deliverables survive a snapshot', async () => {
+  const h = harness({ contracts: true })
+  const s = session()
+  await contractPlan(h, s)
+  await plan(h.tools, s, deliverable(s))
+  const restored = internals.normalizeState(
+    JSON.parse(JSON.stringify(internals.serialize(internals.planFor(s)))),
+  )
+  assert.equal(restored.contracts.length, 1)
+  assert.equal(restored.contracts[0].status, 'delivered')
+  assert.equal(restored.deliverables.length, 1)
+})

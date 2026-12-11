@@ -581,6 +581,7 @@ INDEX: Final[dict[str, dict[str, Any]]] = {
 GROUPS: Final[dict[str, dict[str, Any]]] = {
     'core': {'label': 'core thermodynamics, EOS, hydraulics and heat transfer', 'lead': 'azoth-lead-core'},
     'data': {'label': 'engineering data and reporting', 'lead': 'azoth-lead-data'},
+    'draughting': {'label': 'draughting office: DEXPI, PFD, P&ID and drawing checking', 'lead': 'azoth-lead-draughting'},
     'field': {'label': 'field development and environment', 'lead': 'azoth-lead-field'},
     'flow': {'label': 'flow assurance, pipelines and subsea', 'lead': 'azoth-lead-flow'},
     'process': {'label': 'process equipment and unit operations', 'lead': 'azoth-lead-process'},

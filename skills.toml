@@ -793,3 +793,27 @@ description = "Choose, build and review charts that state a quantitative relatio
 calculation_basis = "advisory"
 path = "skills/reporting/data-visualisation/SKILL.md"
 tags = ["reporting"]
+
+[[skill]]
+name = "azoth-deliverable-contracts"
+version = "0.1.0"
+description = "Define and check the definition of done for an engineering deliverable, the independent checker and the evidence that closes it. USE WHEN: work is delegated for a drawing, calculation sheet, data analysis, figure, economics table, risk register row, report or FEED package, or an artefact must be accepted or rejected before the report is issued."
+calculation_basis = "advisory"
+path = "skills/library/deliverable-contracts/SKILL.md"
+tags = ["deliverables", "contracts", "checking"]
+
+[[skill]]
+name = "azoth-drawing-check"
+version = "0.1.0"
+description = "Independently check a PFD, P&ID or DEXPI drawing against the process model, the register and the issue revision. USE WHEN: a drawing is about to be issued or revised, or a checker must accept or reject a DEXPI, SVG, DXF or title-block artefact."
+calculation_basis = "advisory"
+path = "skills/draughting/drawing-check/SKILL.md"
+tags = ["draughting", "drawing", "dexpi", "checking"]
+
+[[skill]]
+name = "azoth-calculation-check"
+version = "0.1.0"
+description = "Independently check a calculation sheet or economics table: inputs, units, re-execution, outputs, provenance, range and gate. USE WHEN: a calculation sheet, notebook or economics table is about to be issued, or a checker must accept or reject a record, a sheet or a band."
+calculation_basis = "advisory"
+path = "skills/engineering-data/calculation-check/SKILL.md"
+tags = ["engineering-data", "calculation", "checking"]
