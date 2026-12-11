@@ -8434,6 +8434,141 @@ impl CalcResult for UmrPruFlashResult {
     }
 }
 
+/// Result of `eos.umr_pru_mc_flash`: the multiphase split of the UMR-PRU-MC fluid.
+///
+/// The field set is [`TpMultiflashResult`]'s, because the arithmetic is
+/// `eos.tp_multiflash` on a different mixture; only the fluid builder differs.
+#[derive(Debug, Clone, PartialEq)]
+pub struct UmrPruMcFlashResult {
+    /// How many phases the feed splits into: one, two or three.
+    pub phase_count: u32,
+    /// The mole fraction of the feed in each phase, summing to one.
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase, one vector per phase.
+    pub x: Vec<Vec<f64>>,
+    /// The compressibility factor each phase sits on.
+    pub z_factor: Vec<f64>,
+    /// `ln phi_i` in each phase, one vector per phase.
+    pub ln_phi: Vec<Vec<f64>>,
+    /// Which construct put a phase into the answer.
+    pub seeded: TpMultiflashSeed,
+    /// The tangent-plane distance at each trial's stationary point.
+    pub tm: Vec<f64>,
+    /// Fraction-solve steps taken.
+    pub iterations: u32,
+    /// The norm of the last fraction correction.
+    pub residual: f64,
+    /// The smallest `T / Tc_i` over the components.
+    pub min_t_over_tc: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for UmrPruMcFlashResult {
+    const CALC_ID: &'static str = "eos.umr_pru_mc_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "phase_count",
+        "phase_fractions",
+        "x",
+        "z_factor",
+        "ln_phi",
+        "seeded",
+        "tm",
+        "iterations",
+        "residual",
+        "min_t_over_tc",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.mercury_phase_equilibrium`.
+///
+/// The phases are parallel vectors in the solve's order (no order is promised):
+/// `phase_kinds` carries `gas`/`oil`/`aqueous`, and the four concentration vectors are
+/// the same mercury mole fraction in `ug/Sm3`, `ug/Nm3`, `ug/kg` and `ppb`. The free
+/// mercury is a separate condensed phase, not one of the `phase_*` entries.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MercuryPhaseEquilibriumResult {
+    /// How many fluid phases the feed splits into: one, two or three.
+    pub phase_count: u32,
+    /// Trace-flash attempts the reference mercury content took.
+    pub reference_attempts: u32,
+    /// Whether the near-saturation mode flip fired once.
+    pub mode_changed: bool,
+    /// Total moles of the feed, on the `total_moles` basis.
+    pub feed_moles: f64,
+    /// Mercury moles in the feed.
+    pub feed_mercury_moles: f64,
+    /// Mercury moles in the separate condensed phase; zero when none forms.
+    pub free_mercury_moles: f64,
+    /// Mercury moles dissolved in the fluid phases.
+    pub dissolved_mercury_moles: f64,
+    /// Free mercury moles divided by the feed moles.
+    pub free_mercury_fraction: f64,
+    /// `none`, `liquid` or `solid`.
+    pub free_mercury_state: String,
+    /// Fugacity of mercury with all of it dissolved, divided by the pure-mercury
+    /// fugacity; above one means a separate phase.
+    pub saturation_ratio: f64,
+    /// Fugacity of pure condensed mercury at the feed's temperature and pressure.
+    pub pure_mercury_fugacity: Pressure,
+    /// Mole fraction of the feed in each fluid phase, on the feed basis.
+    pub phase_fractions: Vec<f64>,
+    /// The phase label of each fluid phase.
+    pub phase_kinds: Vec<String>,
+    /// The molar mass of each fluid phase.
+    pub phase_molar_masses: Vec<MolarMass>,
+    /// Mercury moles in each fluid phase, on the feed basis.
+    pub phase_mercury_moles: Vec<f64>,
+    /// Mercury mole fraction in each fluid phase.
+    pub phase_mercury_mole_fractions: Vec<f64>,
+    /// Mercury concentration in each phase, `ug/Sm3`.
+    pub phase_mercury_ug_sm3: Vec<f64>,
+    /// Mercury concentration in each phase, `ug/Nm3`.
+    pub phase_mercury_ug_nm3: Vec<f64>,
+    /// Mercury concentration in each phase, `ug/kg`.
+    pub phase_mercury_ug_per_kg: Vec<f64>,
+    /// Mercury concentration in each phase, `ppb` (mole fraction times 1e9).
+    pub phase_mercury_ppb: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for MercuryPhaseEquilibriumResult {
+    const CALC_ID: &'static str = "eos.mercury_phase_equilibrium";
+    const FIELDS: &'static [&'static str] = &[
+        "phase_count",
+        "reference_attempts",
+        "mode_changed",
+        "feed_moles",
+        "feed_mercury_moles",
+        "free_mercury_moles",
+        "dissolved_mercury_moles",
+        "free_mercury_fraction",
+        "free_mercury_state",
+        "saturation_ratio",
+        "pure_mercury_fugacity",
+        "phase_fractions",
+        "phase_kinds",
+        "phase_molar_masses",
+        "phase_mercury_moles",
+        "phase_mercury_mole_fractions",
+        "phase_mercury_ug_sm3",
+        "phase_mercury_ug_nm3",
+        "phase_mercury_ug_per_kg",
+        "phase_mercury_ppb",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.gerg_water_alpha`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct GergWaterAlphaResult {

@@ -2656,6 +2656,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.mercury_phase_equilibrium"
+name = "Mercury phase equilibrium with a separate condensed mercury phase"
+kind = "model"
+namespace = "eos"
+summary = "Mercury phase equilibrium with a separate condensed mercury phase"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `MercuryPhaseEquilibrium`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.methane_viscosity"
 name = "Methane viscosity from the corrected LBC correlation"
 kind = "calc"
@@ -4536,6 +4549,19 @@ summary = "UMR-PRU pressure-temperature flash"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim `SystemUMRPRUEos`; Michelsen (1982) for the flash"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.umr_pru_mc_flash"
+name = "UMR-PRU-MC multiphase flash at fixed temperature and pressure"
+kind = "model"
+namespace = "eos"
+summary = "UMR-PRU-MC multiphase flash at fixed temperature and pressure"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim `SystemUMRPRUMCEos`; `TPmultiflash` for the split"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

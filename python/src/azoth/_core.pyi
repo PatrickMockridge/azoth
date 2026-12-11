@@ -4757,6 +4757,30 @@ class MercuryHydrocarbonBipResult:
     warnings: list[Warning]
 
 @final
+class MercuryPhaseEquilibriumResult:
+    phase_count: int
+    reference_attempts: int
+    mode_changed: bool
+    feed_moles: Qty
+    feed_mercury_moles: Qty
+    free_mercury_moles: Qty
+    dissolved_mercury_moles: Qty
+    free_mercury_fraction: float
+    free_mercury_state: str
+    saturation_ratio: float
+    pure_mercury_fugacity: Qty
+    phase_fractions: list[float]
+    phase_kinds: list[str]
+    phase_molar_masses: list[Qty]
+    phase_mercury_moles: list[Qty]
+    phase_mercury_mole_fractions: list[float]
+    phase_mercury_ug_sm3: list[float]
+    phase_mercury_ug_nm3: list[float]
+    phase_mercury_ug_per_kg: list[float]
+    phase_mercury_ppb: list[float]
+    warnings: list[Warning]
+
+@final
 class MethaneViscosityResult:
     mu: Qty
     warnings: list[Warning]
@@ -6074,6 +6098,20 @@ class UmrPruFlashResult:
     phase: str
     iterations: int
     residual: float
+    warnings: list[Warning]
+
+@final
+class UmrPruMcFlashResult:
+    phase_count: int
+    phase_fractions: list[float]
+    x: list[list[float]]
+    z_factor: list[float]
+    ln_phi: list[list[float]]
+    seeded: str
+    tm: list[float]
+    iterations: int
+    residual: float
+    min_t_over_tc: float
     warnings: list[Warning]
 
 @final
@@ -10926,6 +10964,14 @@ def mercury_hydrocarbon_bip(
     hydrocarbon_type: str,
     cubic: str,
 ) -> MercuryHydrocarbonBipResult: ...
+def mercury_phase_equilibrium(
+    components: list[str],
+    eos: str,
+    T: float,
+    P: float,
+    z: list[float],
+    total_moles: float | None = None,
+) -> MercuryPhaseEquilibriumResult: ...
 def methane_viscosity(
     component: str,
     T: float,
@@ -12057,6 +12103,12 @@ def umr_pru_flash(
     z: list[float],
     tolerance: float | None = None,
 ) -> UmrPruFlashResult: ...
+def umr_pru_mc_flash(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+) -> UmrPruMcFlashResult: ...
 def umrpr_alpha(omega: float, Tr: float) -> UmrprAlphaResult: ...
 def unifac_activity_coefficients(
     groups: list[float],

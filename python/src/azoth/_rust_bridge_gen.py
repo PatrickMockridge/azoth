@@ -376,6 +376,7 @@ from azoth.core.result import (
     MatcopPrumrNewAlphaResult,
     MdmtResult,
     MercuryHydrocarbonBipResult,
+    MercuryPhaseEquilibriumResult,
     MethaneViscosityResult,
     MineralEquilibriumRow,
     MineralH2sBufferResult,
@@ -709,6 +710,7 @@ from azoth.core.result import (
     UmrCpaPhaseResult,
     UmrprAlphaResult,
     UmrPruFlashResult,
+    UmrPruMcFlashResult,
     UnifacActivityCoefficientsResult,
     UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult,
@@ -1066,6 +1068,7 @@ __all__ = [
     "matcop_prumr_new_alpha",
     "mdmt",
     "mercury_hydrocarbon_bip",
+    "mercury_phase_equilibrium",
     "methane_viscosity",
     "mineral_h2s_buffer",
     "mineral_mercury_buffer",
@@ -1316,6 +1319,7 @@ __all__ = [
     "tyn_calus_diffusivity",
     "umr_cpa_phase",
     "umr_pru_flash",
+    "umr_pru_mc_flash",
     "umrpr_alpha",
     "unifac_activity_coefficients",
     "unifac_psrk_activity_coefficients",
@@ -5508,6 +5512,42 @@ def mercury_hydrocarbon_bip(normal_boiling_point: Q, molar_mass: Q, hydrocarbon_
     )
 
 
+def mercury_phase_equilibrium(components: list[str], eos: str, T: Q, P: Q, z: list[float], total_moles: Q | None=None) -> MercuryPhaseEquilibriumResult:
+    """``eos.mercury_phase_equilibrium``, computed in Rust."""
+    spec = _models_gen.model("eos.mercury_phase_equilibrium")
+    result = _core.mercury_phase_equilibrium(
+        list(components),
+        eos,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        None if total_moles is None else input_to_si(spec, "total_moles", total_moles),
+    )
+    return MercuryPhaseEquilibriumResult(
+        phase_count=result.phase_count,
+        reference_attempts=result.reference_attempts,
+        mode_changed=result.mode_changed,
+        feed_moles=from_si(result.feed_moles.magnitude_si, result.feed_moles.unit),
+        feed_mercury_moles=from_si(result.feed_mercury_moles.magnitude_si, result.feed_mercury_moles.unit),
+        free_mercury_moles=from_si(result.free_mercury_moles.magnitude_si, result.free_mercury_moles.unit),
+        dissolved_mercury_moles=from_si(result.dissolved_mercury_moles.magnitude_si, result.dissolved_mercury_moles.unit),
+        free_mercury_fraction=result.free_mercury_fraction,
+        free_mercury_state=result.free_mercury_state,
+        saturation_ratio=result.saturation_ratio,
+        pure_mercury_fugacity=from_si(result.pure_mercury_fugacity.magnitude_si, result.pure_mercury_fugacity.unit),
+        phase_fractions=tuple(result.phase_fractions),
+        phase_kinds=tuple(result.phase_kinds),
+        phase_molar_masses=tuple(from_si(q.magnitude_si, q.unit) for q in result.phase_molar_masses),
+        phase_mercury_moles=tuple(from_si(q.magnitude_si, q.unit) for q in result.phase_mercury_moles),
+        phase_mercury_mole_fractions=tuple(result.phase_mercury_mole_fractions),
+        phase_mercury_ug_sm3=tuple(result.phase_mercury_ug_sm3),
+        phase_mercury_ug_nm3=tuple(result.phase_mercury_ug_nm3),
+        phase_mercury_ug_per_kg=tuple(result.phase_mercury_ug_per_kg),
+        phase_mercury_ppb=tuple(result.phase_mercury_ppb),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def methane_viscosity(component: str, T: Q, P: Q, density: Q, tc: Q, pc: Q, molar_mass: Q, critical_volume: Q) -> MethaneViscosityResult:
     """``eos.methane_viscosity``, computed in Rust."""
     spec = _spec_for("eos.methane_viscosity")
@@ -8619,6 +8659,30 @@ def umr_pru_flash(components: list[str], T: Q, P: Q, z: list[float], tolerance: 
         phase=_Phase(result.phase),
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def umr_pru_mc_flash(components: list[str], T: Q, P: Q, z: list[float]) -> UmrPruMcFlashResult:
+    """``eos.umr_pru_mc_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.umr_pru_mc_flash")
+    result = _core.umr_pru_mc_flash(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+    )
+    return UmrPruMcFlashResult(
+        phase_count=result.phase_count,
+        phase_fractions=tuple(result.phase_fractions),
+        x=tuple(tuple(row) for row in result.x),
+        z_factor=tuple(result.z_factor),
+        ln_phi=tuple(tuple(row) for row in result.ln_phi),
+        seeded=_TpMultiflashSeed(result.seeded),
+        tm=tuple(result.tm),
+        iterations=result.iterations,
+        residual=result.residual,
+        min_t_over_tc=result.min_t_over_tc,
         warnings=_warnings(result.warnings),
     )
 

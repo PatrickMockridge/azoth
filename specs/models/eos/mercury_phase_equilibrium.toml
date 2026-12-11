@@ -1,0 +1,220 @@
+id = "eos.mercury_phase_equilibrium"
+name = "Mercury phase equilibrium with a separate condensed mercury phase"
+kind = "procedure"
+assumptions = [
+    "**mercury is a dilute solute.** The other components' split comes from a trace-mercury flash; each phase's mercury is then solved to a common fugacity, limited by the pure condensed mercury. The error is of the order of the dissolved mole fraction.",
+    "**the pure mercury reference is a one-component phase of the fluid's cubic and alpha**, classic mixing: `pr_matcop_mixture_of` for UMR-PRU-MC, `srk_twucoon_statoil_mixture_of` for Statoil, plain PR/SRK otherwise. Below 234.321 K the fusion and solid-volume corrections apply.",
+    "**the trace reference flash uses the fluid's multiphase flash**, `eos.tp_multiflash` for the UMR-PRU-MC and PR/SRK fluids, with the class's 12-attempt halving loop: a phase above `x_Hg = 0.01` scales the reference by `1e-3`, else by `0.01/saturation` until the reference saturation is at most 0.1.",
+    "**the redistribution is an equal-fugacity fixed point**, up to 50 steps, each phase's mercury scaled to the common target while the other components' phase amounts stay fixed; one saturation-mode flip is allowed, exactly as the class writes it.",
+    "**the free mercury is a separate condensed phase**, not one of the `phase_*` entries: `phase_fractions` sum to one minus the free-mercury fraction. Its state is `solid` below 234.321 K and `liquid` at or above it.",
+    "**the phase order is the reference flash's and no order is promised**; `phase_kinds` labels each phase gas, oil or aqueous, so a reader matches by label rather than by index.",
+    "**a saturated feed reports the Henry-law ratio, which may exceed one**, and an unsaturated feed reports the converged equal-fugacity ratio over the pure fugacity; the class's `getSaturationRatio` does the same.",
+    "the model is a pure function of its inputs: the feed composition is not mutated, and no fluid object is returned. `z` is checked rather than renormalised.",
+]
+references = [
+    "Kossifos, S. (2022). *Mercury in Natural Gas and Liquid Hydrocarbons and New Numerical and Experimental Methods to Simulate and Evaluate Processes for Mercury Removal and Mercury Reduction.* PhD thesis, NTUA. The mercury-solubility workflow the class follows.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mercury/MercuryPhaseEquilibrium.java` is the port source; its `calcPureMercuryFugacity`, `run`, `meanMercuryFugacity` and the two concentration conversions are the behaviour table.",
+    "`validation/neqsim/MercuryPhaseEquilibriumProbe.java` and `captures/mercury_phase_equilibrium_probe.tsv` - the ten states, the four concentration conversions and the flow conversions this model is held to.",
+]
+[source]
+standard = "NeqSim master `MercuryPhaseEquilibrium`"
+edition = "the trace reference flash, the Henry estimate, the 50-step equal-fugacity redistribution and the pure condensed mercury reference, ported verbatim; the static concentration and flow conversions are carried internally."
+
+[source.neqsim]
+class = "MercuryPhaseEquilibrium"
+members = [
+    "MercuryPhaseEquilibrium",
+    "MercuryPhaseEquilibrium.run",
+    "MercuryPhaseEquilibrium.calcPureMercuryFugacity",
+    "MercuryPhaseEquilibrium.meanMercuryFugacity",
+    "MercuryPhaseEquilibrium.convertMercuryConcentration",
+    "MercuryPhaseEquilibrium.convertMercuryFlow",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "mercury_equal_fugacity_redistribution"
+initialisation = "henry_law_trace_flash"
+convergence = "relative"
+tolerance = 1e-10
+max_iterations = 50
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank with the keycard's overrides applied. The fluid must contain `mercury` and at least one other component."
+[inputs.eos]
+type = "enum"
+values = ["umr_pru_mc", "srk", "pr", "srk_twucoon_statoil"]
+description = "the fluid model whose cubic and mixing rule the reference flash and the pure mercury phase use."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions, mercury included. Checked rather than renormalised."
+[inputs.total_moles]
+unit = "mol"
+optional = true
+description = "the feed's total moles; absent takes 1 mol. The results are proportional to it."
+[outputs.phase_count]
+unit = "dimensionless"
+description = "How many fluid phases the feed splits into: one, two or three. The free mercury is not one of them."
+[outputs.reference_attempts]
+unit = "dimensionless"
+description = "Trace-flash attempts the reference mercury content took."
+[outputs.mode_changed]
+type = "boolean"
+description = "Whether the near-saturation mode flip fired once."
+[outputs.feed_moles]
+unit = "mol"
+description = "Total moles of the feed, on the `total_moles` basis."
+[outputs.feed_mercury_moles]
+unit = "mol"
+description = "Mercury moles in the feed."
+[outputs.free_mercury_moles]
+unit = "mol"
+description = "Mercury moles in the separate condensed phase; zero when none forms."
+[outputs.dissolved_mercury_moles]
+unit = "mol"
+description = "Mercury moles dissolved in the fluid phases."
+[outputs.free_mercury_fraction]
+unit = "dimensionless"
+description = "Free mercury moles divided by the feed moles."
+[outputs.free_mercury_state]
+type = "enum"
+values = ["none", "liquid", "solid"]
+description = "The free mercury's state; `none` when no separate phase forms."
+[outputs.saturation_ratio]
+unit = "dimensionless"
+description = "The all-dissolved mercury fugacity divided by the pure condensed mercury fugacity; above one means a separate phase."
+[outputs.pure_mercury_fugacity]
+unit = "Pa"
+description = "The fugacity of pure condensed mercury at the feed's temperature and pressure."
+[outputs.phase_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per fluid phase"
+description = "Mole fraction of the feed in each fluid phase, on the feed basis, summing to one minus the free-mercury fraction."
+[outputs.phase_kinds]
+type = "vector_string"
+length = "one per fluid phase"
+description = "The phase label of each fluid phase: gas, oil or aqueous."
+[outputs.phase_molar_masses]
+type = "vector"
+unit = "kg/mol"
+length = "one per fluid phase"
+description = "The molar mass of each fluid phase."
+[outputs.phase_mercury_moles]
+type = "vector"
+unit = "mol"
+length = "one per fluid phase"
+description = "Mercury moles in each fluid phase, on the feed basis."
+[outputs.phase_mercury_mole_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per fluid phase"
+description = "Mercury mole fraction in each fluid phase."
+[outputs.phase_mercury_ug_sm3]
+type = "vector"
+unit = "dimensionless"
+length = "one per fluid phase"
+description = "Mercury concentration in each phase, micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara."
+[outputs.phase_mercury_ug_nm3]
+type = "vector"
+unit = "dimensionless"
+length = "one per fluid phase"
+description = "Mercury concentration in each phase, micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara."
+[outputs.phase_mercury_ug_per_kg]
+type = "vector"
+unit = "dimensionless"
+length = "one per fluid phase"
+description = "Mercury concentration in each phase, micrograms per kilogram of the phase."
+[outputs.phase_mercury_ppb]
+type = "vector"
+unit = "dimensionless"
+length = "one per fluid phase"
+description = "Mercury mole fraction times 1e9."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "phase_count"
+max = 3
+max_inclusive = true
+severity = "warning"
+rationale = "Three is the multiphase flash's ceiling, not a convergence result; a feed needing a fourth fluid phase is reported three-phase."
+[[provenance.constants]]
+name = "MELTING_TEMPERATURE"
+value = 234.321
+source = "NeqSim `MercuryPhaseEquilibrium.MELTING_TEMPERATURE`"
+[[provenance.constants]]
+name = "HEAT_OF_FUSION"
+value = 2290.0
+source = "NeqSim `MercuryPhaseEquilibrium.HEAT_OF_FUSION`"
+[[provenance.constants]]
+name = "SOLID_MOLAR_VOLUME"
+value = 14.142
+source = "NeqSim `MercuryPhaseEquilibrium.SOLID_MOLAR_VOLUME` (cm3/mol)"
+[[provenance.constants]]
+name = "HEAT_OF_SUBLIMATION"
+value = 61390.0
+source = "NeqSim `MercuryPhaseEquilibrium.HEAT_OF_SUBLIMATION`"
+[[provenance.constants]]
+name = "SUBLIMATION_REFERENCE_PRESSURE"
+value = 1.65e-9
+source = "NeqSim `MercuryPhaseEquilibrium.SUBLIMATION_REFERENCE_PRESSURE` (bara)"
+[[provenance.constants]]
+name = "SUBLIMATION_REFERENCE_TEMPERATURE"
+value = 234.22
+source = "NeqSim `MercuryPhaseEquilibrium.SUBLIMATION_REFERENCE_TEMPERATURE`"
+[[provenance.constants]]
+name = "TRACE_MOLE_FRACTION"
+value = 1.0e-10
+source = "NeqSim `MercuryPhaseEquilibrium.TRACE_MOLE_FRACTION`"
+[[provenance.constants]]
+name = "MOLES_PER_SM3"
+value = 42.29255785
+source = "NeqSim `MercuryPhaseEquilibrium.MOLES_PER_SM3`"
+[[provenance.constants]]
+name = "MOLES_PER_NM3"
+value = 44.61503
+source = "NeqSim `MercuryPhaseEquilibrium.MOLES_PER_NM3`"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MercuryPhaseEquilibrium"
+
+[provenance.algorithm.convergence]
+source = "NeqSim MercuryPhaseEquilibrium.run"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim MercuryPhaseEquilibrium.run"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim MercuryPhaseEquilibrium.run"
+
+[provenance.algorithm.scheme]
+source = "NeqSim MercuryPhaseEquilibrium.run"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim MercuryPhaseEquilibrium.run"
+
+[implementations]
+python = "azoth.eos.mercury_phase_equilibrium"
+rust = "azoth_eos::mercury_phase_equilibrium"

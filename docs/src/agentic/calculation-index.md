@@ -214,6 +214,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.matcop_prumr_alpha`](../eos/matcop_prumr_alpha.md) | Mathias-Copeman alpha function with the UMR-PR fallback. Use it when a cubic EOS needs this form across the critical point. | `partially_verified` | — |
 | [`eos.matcop_prumr_new_alpha`](../eos/matcop_prumr_new_alpha.md) | Five-parameter Mathias-Copeman alpha function, UMR-PR new variant. Use it when a cubic EOS needs this attraction-temperature form. | `partially_verified` | — |
 | [`eos.mercury_hydrocarbon_bip`](../eos/mercury_hydrocarbon_bip.md) | Mercury-hydrocarbon binary interaction parameter. Use it to estimate mercury's kij with a hydrocarbon from the hydrocarbon's normal boiling point and molar mass. | `partially_verified` | — |
+| [`eos.mercury_phase_equilibrium`](../eos/mercury_phase_equilibrium.md) | Mercury phase equilibrium with a separate condensed mercury phase | `partially_verified` | — |
 | [`eos.methane_viscosity`](../eos/methane_viscosity.md) | Pure-methane viscosity from the class's LBC base with four empirical corrections. Use it for pure methane; the class refuses every other component. | `partially_verified` | — |
 | [`eos.mineral_h2s_buffer`](../eos/mineral_h2s_buffer.md) | The H2S fugacity a mineral assemblage fixes in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the condensed-phase pressure correction. | `partially_verified` | — |
 | [`eos.mineral_mercury_buffer`](../eos/mineral_mercury_buffer.md) | The elemental-mercury fugacity a mineral assemblage allows in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the mercury vapour pressure. | `partially_verified` | — |
@@ -359,6 +360,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.tyn_calus_diffusivity`](../eos/tyn_calus_diffusivity.md) | Liquid binary diffusivity from the Tyn-Calus correlation. Use it for liquid-phase mass-transfer screening when molar volumes and viscosity are known. | `partially_verified` | — |
 | [`eos.umr_cpa_phase`](../eos/umr_cpa_phase.md) | UMR-CPA phase state | `verified` | — |
 | [`eos.umr_pru_flash`](../eos/umr_pru_flash.md) | UMR-PRU pressure-temperature flash | `partially_verified` | — |
+| [`eos.umr_pru_mc_flash`](../eos/umr_pru_mc_flash.md) | UMR-PRU-MC multiphase flash at fixed temperature and pressure | `partially_verified` | — |
 | [`eos.umrpr_alpha`](../eos/umrpr_alpha.md) | UMR-PR alpha function. Use it when a cubic EOS needs the UMR-PR attraction-temperature form. | `partially_verified` | — |
 | [`eos.unifac_activity_coefficients`](../eos/unifac_activity_coefficients.md) | Activity coefficients from the UNIFAC group-contribution model | `verified` | — |
 | [`eos.unifac_psrk_activity_coefficients`](../eos/unifac_psrk_activity_coefficients.md) | Activity coefficients from UNIFAC with PSRK temperature-dependent interaction parameters | `partially_verified` | — |

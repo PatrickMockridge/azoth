@@ -234,7 +234,12 @@ def _pt_flash(
                     temperature=t_si,
                     pressure=p_si,
                 )
-            except SolverNotConvergedError:
+            except (SolverNotConvergedError, InvalidInputError):
+                # **A rule with no composition derivatives has no second-order step, and that
+                # is not a failed flash.** The UMR rule refuses `phase_derivatives`, and the
+                # Rust kernel's `if let Ok` hands the iteration back to the outer scheme on
+                # that refusal; this side caught only the solver error, so a UMR-PRU-MC
+                # trace flash raised here while Rust answered.
                 from_newton = False
             else:
                 u = stepped.u

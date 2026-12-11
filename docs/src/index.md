@@ -366,6 +366,7 @@ Five sections, and the difference between them is the point:
 - [`eos.lgt_surface_tension`](./eos/lgt_surface_tension.md) — Surface tension from the linear-gradient theory
 - [`eos.liquid_conductivity_polynom`](./eos/liquid_conductivity_polynom.md) — Liquid thermal conductivity from the LIQCOND polynomial
 - [`eos.mason_saxena_conductivity`](./eos/mason_saxena_conductivity.md) — Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities
+- [`eos.mercury_phase_equilibrium`](./eos/mercury_phase_equilibrium.md) — Mercury phase equilibrium with a separate condensed mercury phase
 - [`eos.molar_enthalpy_entropy`](./eos/molar_enthalpy_entropy.md) — Molar enthalpy and entropy of a mixture
 - [`eos.multi_mineral_scale_equilibrium`](./eos/multi_mineral_scale_equilibrium.md) — Coupled multi-mineral scale equilibrium of a water analysis
 - [`eos.multiflash_stability_test`](./eos/multiflash_stability_test.md) — Multiflash seeding stability test
@@ -447,6 +448,7 @@ Five sections, and the difference between them is the point:
 - [`eos.tv_fraction_flash`](./eos/tv_fraction_flash.md) — Temperature and vapour-volume-fraction flash
 - [`eos.umr_cpa_phase`](./eos/umr_cpa_phase.md) — UMR-CPA phase state
 - [`eos.umr_pru_flash`](./eos/umr_pru_flash.md) — UMR-PRU pressure-temperature flash
+- [`eos.umr_pru_mc_flash`](./eos/umr_pru_mc_flash.md) — UMR-PRU-MC multiphase flash at fixed temperature and pressure
 - [`eos.unifac_activity_coefficients`](./eos/unifac_activity_coefficients.md) — Activity coefficients from the UNIFAC group-contribution model
 - [`eos.unifac_psrk_activity_coefficients`](./eos/unifac_psrk_activity_coefficients.md) — Activity coefficients from UNIFAC with PSRK temperature-dependent interaction parameters
 - [`eos.unifac_umrpru_activity_coefficients`](./eos/unifac_umrpru_activity_coefficients.md) — Activity coefficients from UNIFAC with UMR-PRU group-interaction parameters

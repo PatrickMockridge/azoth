@@ -200,6 +200,7 @@
 //!   - specs/calcs/eos/matcop_prumr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_new_alpha.toml
 //!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
+//!   - specs/models/eos/mercury_phase_equilibrium.toml
 //!   - specs/calcs/eos/methane_viscosity.toml
 //!   - specs/calcs/eos/mineral_h2s_buffer.toml
 //!   - specs/calcs/eos/mineral_mercury_buffer.toml
@@ -345,6 +346,7 @@
 //!   - specs/calcs/eos/tyn_calus_diffusivity.toml
 //!   - specs/models/eos/umr_cpa_phase.toml
 //!   - specs/models/eos/umr_pru_flash.toml
+//!   - specs/models/eos/umr_pru_mc_flash.toml
 //!   - specs/calcs/eos/umrpr_alpha.toml
 //!   - specs/models/eos/unifac_activity_coefficients.toml
 //!   - specs/models/eos/unifac_psrk_activity_coefficients.toml
@@ -3031,6 +3033,14 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("eos.mercury_hydrocarbon_bip", "molar_mass", "molar_mass"),
+    (
+        "eos.mercury_phase_equilibrium",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.mercury_phase_equilibrium", "P", "pressure"),
+    ("eos.mercury_phase_equilibrium", "z", "dimensionless"),
+    ("eos.mercury_phase_equilibrium", "total_moles", "amount"),
     ("eos.methane_viscosity", "T", "thermodynamic_temperature"),
     ("eos.methane_viscosity", "P", "pressure"),
     ("eos.methane_viscosity", "density", "mass_density"),
@@ -4327,6 +4337,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.umr_pru_flash", "P", "pressure"),
     ("eos.umr_pru_flash", "z", "dimensionless"),
     ("eos.umr_pru_flash", "tolerance", "dimensionless"),
+    ("eos.umr_pru_mc_flash", "T", "thermodynamic_temperature"),
+    ("eos.umr_pru_mc_flash", "P", "pressure"),
+    ("eos.umr_pru_mc_flash", "z", "dimensionless"),
     ("eos.umrpr_alpha", "omega", "dimensionless"),
     ("eos.umrpr_alpha", "Tr", "dimensionless"),
     (

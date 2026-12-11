@@ -218,6 +218,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMatcopPrumrAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMatcopPrumrNewAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryHydrocarbonBipResult>()?;
+    m.add_class::<crate::transport_gen::PyMercuryPhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyMethaneViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyMineralH2sBufferResult>()?;
     m.add_class::<crate::transport_gen::PyMineralMercuryBufferResult>()?;
@@ -363,6 +364,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTynCalusDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyUmrCpaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyUmrPruFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyUmrPruMcFlashResult>()?;
     m.add_class::<crate::transport_gen::PyUmrprAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyUnifacActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyUnifacPsrkActivityCoefficientsResult>()?;
@@ -1319,6 +1321,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::mercury_hydrocarbon_bip,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::mercury_phase_equilibrium,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::methane_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::mineral_h2s_buffer,
@@ -1677,6 +1683,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::umr_cpa_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::umr_pru_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::umr_pru_mc_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::umrpr_alpha, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::eos::unifac_activity_coefficients,
