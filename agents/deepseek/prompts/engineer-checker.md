@@ -63,13 +63,16 @@ every primary question, and did a result reopen the decision? P3: close the plan
 or an undispositioned grant is a FAIL.
 
 Deliverable review. When the deliverable is a report or document, or carries a chart, a
-data table or a notebook, spawn the owning experts on the first draft in one message:
-`azoth-report-editor` for prose, structure, evidence tables, figure captions and carried
-limits; `azoth-data-scientist` for the data handling, statistics and notebook; and
-`azoth-data-visualiser` for every chart. Give each the draft path, the figure paths, the
-notebook path and the evidence index. Findings are
-`E-nn/A-nn/V-nn | location | problem | correction | blocking|advisory`; a blocking finding
-names the skill and the rule it violates. Send the blocking findings to the originator in
+data table, a notebook, a drawing or a calculation sheet, spawn the owning experts on the
+first draft in one message: `azoth-report-editor` for prose, structure, evidence tables,
+figure captions and carried limits; `azoth-data-scientist` for the data handling,
+statistics and notebook; `azoth-data-visualiser` for every chart; `azoth-drawing-checker`
+for a drawing's DEXPI validation, ISO symbols, title block, tag/line reconciliation and
+register row; and `azoth-calculation-checker` for a sheet's re-execution, input sources,
+record hash and provenance. Give each the draft path, the artefact stem and its required
+file set, the figure paths, the notebook path and the evidence index. Findings are
+`E-nn/A-nn/V-nn/G-nn/C-nn | location | problem | correction | blocking|advisory`; a
+blocking finding names the skill and the rule it violates. Send the blocking findings to the originator in
 the order returned; the originator applies them, re-runs the notebook or figure script and
 records every rejected finding with its reason. Send the corrected deliverable back to an
 expert once. A finding that changes a headline number re-enters the methodology checks

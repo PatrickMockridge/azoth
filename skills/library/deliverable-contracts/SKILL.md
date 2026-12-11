@@ -44,6 +44,29 @@ is the contract between the planner, the producing lead, the checker and the rep
 | Report | Answer-first structure; evidence index; generated headline and uncertainty tables; open risks carried; Risk and assurance table; review record | Every headline has a value, range, units, source and artefact; every limit and warning is carried; the report revision matches the manifest | Report editor |
 | FEED package | Manifest and index; all required folders; checksums; every artefact checked | The package validator passes; no blocking risk; every contract is delivered or carried; report, drawing and manifest revisions agree | Planner assistant |
 
+## Workspaces
+
+`agents/deepseek/workspaces.toml` is the one registry: the launcher validates it, the guard
+enforces it at contract and write time, and `azoth.feed package` validates the manifest
+against it. A contract artefact is a **stem** under its workspace root, or a single file for
+the single-file kinds; the required files follow from the stem.
+
+| Kind | Workspace | Path | Required files | Checker |
+|---|---|---|---|---|
+| `drawing` | `drawings/` | stem | `.pnid.toml`, `.xml`, `.validation.json`, `.dxf`, `.svg` | `azoth-drawing-checker` |
+| `calculation-sheet` | `calculations/` | stem | `.md`, `.ipynb`, `.record.json` | `azoth-calculation-checker` |
+| `figure` | `report/figures/` | stem | `.svg`, `.png` | `azoth-data-visualiser` |
+| `data-analysis` | `data/` | stem | `.ipynb` | `azoth-data-scientist` |
+| `economics-table` | `economics/` | file | — | `azoth-calculation-checker` |
+| `risk-row` | `risks/` | file | — | `azoth-calculation-checker` |
+| `report` | `report/` | file | — | `azoth-report-editor` |
+| `package` | study root | file | `manifest.toml`, `evidence.toml`, `README.md` | `azoth-planner-assistant` |
+
+The hard write gate: the planner cannot write a producer workspace; a lead or specialist
+can write only a path its started contract names, including the required suffixes of a
+stem. A write outside the contract is refused in the transcript, not discovered at the
+package check. Inputs (`model/`, `hazop/`, `materials/`) are not gated.
+
 ## How a calculation runs
 
 No azoth calculation runs. This is the method for recording a contract, checking an
@@ -66,6 +89,8 @@ Not applicable. The keycard belongs to the calculations the artefact cites.
 - [ ] Every input carries a unit and a source.
 - [ ] Every artefact returned is the path the contract named, with a checker verdict and
       evidence.
+- [ ] The path sits in its kind's workspace, names a stem, and carries the required file
+      set; the checker is the workspace's checker.
 - [ ] No artefact is signed by its producing lead.
 - [ ] Every open contract is delivered or carried with a reason before the report or the
       package is sealed.

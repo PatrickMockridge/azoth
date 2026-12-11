@@ -39,12 +39,20 @@ def test_the_native_twins_are_byte_identical() -> None:
 def test_the_deliverable_experts_match_the_config() -> None:
     config = tomllib.loads(_read("agents/deepseek/harness.toml"))
     slugs = config["deliverables"]["experts"]
-    assert slugs == ["report-editor", "data-scientist", "data-visualiser"]
+    assert slugs == [
+        "report-editor",
+        "data-scientist",
+        "data-visualiser",
+        "drawing-checker",
+        "calculation-checker",
+    ]
     ids = [config["presets"][slug]["id"] for slug in slugs]
     assert ids == [
         "azoth-report-editor",
         "azoth-data-scientist",
         "azoth-data-visualiser",
+        "azoth-drawing-checker",
+        "azoth-calculation-checker",
     ]
     for slug in slugs:
         assert slug in config["presets"]["engineer-checker"]["members"], slug
@@ -52,7 +60,13 @@ def test_the_deliverable_experts_match_the_config() -> None:
     for preset_id in ids:
         assert preset_id in checker, preset_id
     native = _read(".claude/agents/engineer-checker.md")
-    for name in ("report-editor", "data-scientist", "data-visualiser"):
+    for name in (
+        "report-editor",
+        "data-scientist",
+        "data-visualiser",
+        "drawing-checker",
+        "calculation-checker",
+    ):
         assert name in native, name
 
 
@@ -69,6 +83,8 @@ def test_every_expert_prompt_carries_its_finding_format() -> None:
         ("report-editor", "E"),
         ("data-scientist", "A"),
         ("data-visualiser", "V"),
+        ("drawing-checker", "G"),
+        ("calculation-checker", "C"),
     ):
         text = _read(f"agents/deepseek/{config['presets'][slug]['prompt']}")
         assert f"{prefix}-nn" in text, slug

@@ -269,6 +269,7 @@ export function buildFeedInvocation(args, cfg) {
       if (args.revision) argv.push('--revision', String(args.revision))
     } else {
       if (args.pdf === true) argv.push('--pdf')
+      if (cfg.workspaces) argv.push('--workspaces', String(cfg.workspaces))
       if (args.zip) argv.push('--zip', String(args.zip))
     }
   } else {

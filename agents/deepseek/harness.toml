@@ -17,6 +17,13 @@ max_tasks = 256
 # `__AZOTH_MANUAL_URL__`; it is a deployment fact, not a bundled asset.
 url = "https://patrickmockridge.github.io/azoth/manual/using/deepseek-harness.html"
 
+[brand]
+# Azoth owns the product surface; DeepSeek Harness is the runtime. The launcher injects this
+# table as `__AZOTH_BRAND__` and disables DSH's own brand occupants in the web overlay.
+product = "Azoth"
+tagline = "Process engineering"
+icon = "ui/public/favicon.svg"
+
 [plugin]
 timeout_ms = 120000
 max_output_bytes = 4194304

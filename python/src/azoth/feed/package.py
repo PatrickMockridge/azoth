@@ -18,6 +18,7 @@ from typing import Any
 
 from azoth.feed import risk as risk_register
 from azoth.feed import toml as toml_writer
+from azoth.feed import workspaces as workspace_registry
 
 SCHEMA = "azoth.feed-package/1"
 DIRECTORIES = (
@@ -109,6 +110,10 @@ def _listed_paths(manifest: dict[str, Any]) -> set[str]:
             value = drawing.get(key)
             if value:
                 listed.add(str(value))
+    for signoff in manifest.get("signoff", []):
+        evidence = signoff.get("evidence")
+        if evidence:
+            listed.add(str(evidence))
     listed.update(
         {
             "risks/risk_register.toml",
@@ -263,7 +268,80 @@ def _check_revision(manifest: dict[str, Any]) -> list[str]:
     return findings
 
 
-def check(root: Path, *, require_pdf: bool = False) -> dict[str, Any]:
+DOCUMENT_KINDS = {
+    "report": "report",
+    "figure": "figure",
+    "data": "data-analysis",
+    "data-analysis": "data-analysis",
+    "economics": "economics-table",
+    "risk": "risk-row",
+    "package": "package",
+}
+
+
+def _check_workspaces(
+    manifest: dict[str, Any], workspaces: dict[str, dict[str, Any]] | None
+) -> list[str]:
+    if not workspaces:
+        return []
+    findings: list[str] = []
+    drawing_workspace = workspace_registry.for_kind(workspaces, "drawing")
+    for drawing in manifest.get("drawing", []):
+        label = str(drawing.get("number") or drawing.get("id") or "drawing")
+        for key in ("dexpi", "validation", "dxf", "svg", "pdf"):
+            value = drawing.get(key)
+            if value:
+                findings += workspace_registry.check_path(
+                    workspaces, "drawing", str(value), f"{label}: {key}"
+                )
+        checked = drawing.get("checked_by")
+        if (
+            checked
+            and drawing_workspace
+            and drawing_workspace.get("checker")
+            and checked != drawing_workspace["checker"]
+        ):
+            findings.append(f"{label}: checked_by {checked} is not {drawing_workspace['checker']}")
+    calculation_workspace = workspace_registry.for_kind(workspaces, "calculation-sheet")
+    for calculation in manifest.get("calculation", []):
+        label = str(calculation.get("id") or calculation.get("sheet") or "calculation")
+        for key in ("sheet", "record"):
+            value = calculation.get(key)
+            if value:
+                findings += workspace_registry.check_path(
+                    workspaces, "calculation-sheet", str(value), f"{label}: {key}"
+                )
+        checked = calculation.get("checked_by")
+        if (
+            checked
+            and calculation_workspace
+            and calculation_workspace.get("checker")
+            and checked != calculation_workspace["checker"]
+        ):
+            findings.append(
+                f"{label}: checked_by {checked} is not {calculation_workspace['checker']}"
+            )
+    for document in manifest.get("document", []):
+        role = str(document.get("role", ""))
+        kind = DOCUMENT_KINDS.get(role)
+        if kind is None:
+            continue
+        path = document.get("path")
+        if path:
+            findings += workspace_registry.check_path(workspaces, kind, str(path), f"{role} {path}")
+        checked = document.get("checked_by")
+        workspace = workspace_registry.for_kind(workspaces, kind)
+        if checked and workspace and workspace.get("checker") and checked != workspace["checker"]:
+            findings.append(f"{role} {path}: checked_by {checked} is not {workspace['checker']}")
+    return findings
+
+
+def check(
+    root: Path,
+    *,
+    require_pdf: bool = False,
+    workspaces: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     """Validate the folder, its manifest, its hashes and the artefact rules."""
     root = Path(root)
     findings: list[str] = []
@@ -290,6 +368,8 @@ def check(root: Path, *, require_pdf: bool = False) -> dict[str, Any]:
     findings += _check_calculations(root, manifest)
     findings += _check_risks(root)
     findings += _check_economics(root)
+    findings += _check_workspaces(manifest, workspaces)
+    findings += workspace_registry.check_signoffs(manifest)
     findings += _unlisted(root, manifest)
     for row in manifest.get("document", []):
         path = root / str(row.get("path", ""))
@@ -309,10 +389,16 @@ def check(root: Path, *, require_pdf: bool = False) -> dict[str, Any]:
     }
 
 
-def seal(root: Path, *, require_pdf: bool = False, zip_path: Path | None = None) -> dict[str, Any]:
+def seal(
+    root: Path,
+    *,
+    require_pdf: bool = False,
+    zip_path: Path | None = None,
+    workspaces: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     """Check, write every hash into the manifest, then SHA256SUMS and the zip."""
     root = Path(root)
-    result = check(root, require_pdf=require_pdf)
+    result = check(root, require_pdf=require_pdf, workspaces=workspaces)
     if not result["ok"]:
         return result
     manifest = _manifest(root)

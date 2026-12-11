@@ -18,5 +18,7 @@ no longer produces, is a fail even when it was traceable when written.
 
 Check the contract and the checker record for each deliverable. A task without a contract,
 an artefact without its independent checker's pass, or an artefact signed by its producing
-lead is a fail. A drawing must carry its DEXPI validation, a calculation sheet must
-re-execute, and a headline without a range at a conceptual or FEED stage is a fail.
+lead is a fail. The artefact path must sit in its kind's workspace, name a stem, and carry
+the workspace's required file set; a path outside the registry or a missing sibling is a
+fail. A drawing must carry its DEXPI validation, a calculation sheet must re-execute, and a
+headline without a range at a conceptual or FEED stage is a fail.

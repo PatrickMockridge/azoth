@@ -1,20 +1,27 @@
-# DeepSeek Harness
+# Azoth agent app
 
 The engineering entry point for azoth: a launcher, a calculation plugin, a planning guard,
 a welcome card, the skill catalog, a default planning hierarchy, a solo or paired engineer
-and two studies, HAZOP and intake. DeepSeek Harness (`dsh`) is a developer preview from
-DeepSeek AI, built on Cordis;
-this directory holds the azoth side of it.
+and two studies, HAZOP and intake. The product is **Azoth**; it runs on DeepSeek Harness
+(`dsh`), a developer preview from DeepSeek AI built on Cordis, and this directory holds the
+Azoth side of it.
 
 The normative contract — terminology, the one-app invariants, ownership, the plugin
 manifest, modes and teams, providers, the browser entry, the checks and the change
-checklist — is the [DeepSeek Harness chapter](../../docs/src/agentic/harness.md). This page
-is the setup and orientation view; where they differ, the chapter wins. The task-oriented
-manual is [Running the DeepSeek Harness](../../docs/src/using/deepseek-harness.md). The
+checklist — is the [integration contract](../../docs/src/agentic/harness.md). This page is
+the setup and orientation view; where they differ, the chapter wins. The task-oriented
+manual is [Running the Azoth app](../../docs/src/using/deepseek-harness.md). The
 machine-readable half is [`plugins.toml`](plugins.toml). The complete calculation index is
 [`agents/index.toml`](../index.toml), and the situation map is
 [Choosing a calculation](../../docs/src/agentic/choosing-a-calculation.md); the roster and
 the index are generated from the same tree, so a lead sees the same groups the index names.
+
+The browser entry adds a **Project** tab: the agent tree, a Gantt of contract phases, the
+producer/checker matrix and a challenge composer, with a typed delegation form. The
+deliverable workspaces are one registry, [`workspaces.toml`](workspaces.toml), enforced by
+the guard at contract and write time and by `azoth.feed package`; the direct commands are
+[`plugin/delegate.js`](plugin/delegate.js) (`/azoth-delegate`, `/azoth-study`). The brand is
+Azoth; DeepSeek Harness is the runtime.
 
 ## Run it
 

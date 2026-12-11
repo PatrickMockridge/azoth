@@ -2603,3 +2603,294 @@ test('contracts and deliverables survive a snapshot', async () => {
   assert.equal(restored.contracts[0].status, 'delivered')
   assert.equal(restored.deliverables.length, 1)
 })
+
+function workspaceRegistry() {
+  return {
+    drawings: {
+      root: 'drawings/',
+      kinds: ['drawing'],
+      stem: true,
+      naming: '^[A-Z0-9][A-Z0-9-]{2,}$',
+      required: ['svg', 'xml'],
+      checker: 'azoth-drawing-checker',
+      produces: true,
+      planner_may_write: false,
+    },
+    calculations: {
+      root: 'calculations/',
+      kinds: ['calculation-sheet'],
+      stem: true,
+      naming: '^[A-Z0-9][A-Z0-9-]{2,}$',
+      required: ['md'],
+      checker: 'azoth-calculation-checker',
+      produces: true,
+      planner_may_write: false,
+    },
+    figures: {
+      root: 'report/figures/',
+      kinds: ['figure'],
+      stem: true,
+      naming: '^[a-z0-9][a-z0-9-]*$',
+      required: ['svg'],
+      checker: 'azoth-data-visualiser',
+      produces: true,
+      planner_may_write: false,
+    },
+    data: {
+      root: 'data/',
+      kinds: ['data-analysis'],
+      stem: true,
+      naming: '^[a-z0-9][a-z0-9-]*$',
+      required: ['ipynb'],
+      checker: 'azoth-data-scientist',
+      produces: true,
+      planner_may_write: false,
+    },
+    economics: {
+      root: 'economics/',
+      kinds: ['economics-table'],
+      naming: '^[a-z0-9][a-z0-9_-]*\\.toml$',
+      required: [],
+      checker: 'azoth-calculation-checker',
+      produces: true,
+      planner_may_write: false,
+    },
+    risks: {
+      root: 'risks/',
+      kinds: ['risk-row'],
+      naming: '^[a-z0-9][a-z0-9_-]*\\.toml$',
+      required: [],
+      checker: 'azoth-calculation-checker',
+      produces: true,
+      planner_may_write: false,
+    },
+    report: {
+      root: 'report/',
+      kinds: ['report'],
+      naming: '^[a-z0-9][a-z0-9-]*\\.md$',
+      required: [],
+      checker: 'azoth-report-editor',
+      produces: true,
+      planner_may_write: true,
+    },
+    package: {
+      root: '',
+      files: ['manifest.toml'],
+      kinds: ['package'],
+      naming: '^manifest\\.toml$',
+      required: [],
+      checker: 'azoth-planner-assistant',
+      produces: true,
+      planner_may_write: true,
+    },
+  }
+}
+
+function workspaceConfig() {
+  return internals.normalizeConfig({ contracts: true, workspaces: workspaceRegistry() })
+}
+
+function drawingContract(overrides = {}) {
+  return {
+    subject: 'PFD-001',
+    lead: 'azoth-lead-draughting',
+    question: 'Draw the PFD',
+    inputs: [{ name: 'flow', value: 10, unit: 'm3/h', source: 'basis' }],
+    artefacts: [{ kind: 'drawing', path: 'study/drawings/AZ-FEED-10-PFD-001' }],
+    acceptance: ['tags reconcile'],
+    checker: 'azoth-drawing-checker',
+    stop_when: ['DEXPI validation fails'],
+    budget: { minutes: 60, calcs: 0, external_commands: 0 },
+    ...overrides,
+  }
+}
+
+function workspaceState() {
+  const state = internals.createState()
+  state.decisions = [{ id: 'D1' }]
+  return state
+}
+
+test('a contract artefact must sit in the workspace its kind owns', () => {
+  const cfg = workspaceConfig()
+  const state = workspaceState()
+  internals.recordContract(
+    state,
+    { contract: drawingContract(), project_root: 'study' },
+    {},
+    cfg,
+  )
+  assert.equal(state.projectRoot, 'study')
+  assert.equal(state.contracts[0].artefacts[0].workspace, 'drawings')
+  assert.equal(state.contracts[0].artefacts[0].checker, 'azoth-drawing-checker')
+})
+
+test('a path outside the study root or the workspace is refused', () => {
+  const cfg = workspaceConfig()
+  assert.throws(
+    () =>
+      internals.recordContract(
+        workspaceState(),
+        {
+          contract: drawingContract({
+            artefacts: [{ kind: 'drawing', path: 'drawings/AZ-FEED-10-PFD-001' }],
+          }),
+          project_root: 'study',
+        },
+        {},
+        cfg,
+      ),
+    /AZOTH_WORKSPACE_PATH/,
+  )
+  assert.throws(
+    () =>
+      internals.recordContract(
+        workspaceState(),
+        {
+          contract: drawingContract({
+            artefacts: [{ kind: 'drawing', path: 'study/calculations/AZ-FEED-10-PFD-001' }],
+          }),
+          project_root: 'study',
+        },
+        {},
+        cfg,
+      ),
+    /AZOTH_WORKSPACE_PATH/,
+  )
+})
+
+test('a bad stem and the wrong workspace checker are refused', () => {
+  const cfg = workspaceConfig()
+  assert.throws(
+    () =>
+      internals.recordContract(
+        workspaceState(),
+        {
+          contract: drawingContract({
+            artefacts: [{ kind: 'drawing', path: 'study/drawings/pfd-001' }],
+          }),
+          project_root: 'study',
+        },
+        {},
+        cfg,
+      ),
+    /AZOTH_WORKSPACE_PATH/,
+  )
+  assert.throws(
+    () =>
+      internals.recordContract(
+        workspaceState(),
+        {
+          contract: drawingContract({
+            artefacts: [
+              {
+                kind: 'drawing',
+                path: 'study/drawings/AZ-FEED-10-PFD-001',
+                checker: 'azoth-calculation-checker',
+              },
+            ],
+          }),
+          project_root: 'study',
+        },
+        {},
+        cfg,
+      ),
+    /AZOTH_WORKSPACE_CHECKER/,
+  )
+})
+
+test('a plan keeps one project root', () => {
+  const cfg = workspaceConfig()
+  const state = workspaceState()
+  internals.recordContract(state, { contract: drawingContract(), project_root: 'study' }, {}, cfg)
+  assert.throws(
+    () =>
+      internals.recordContract(
+        state,
+        {
+          contract: drawingContract({ subject: 'PFD-002' }),
+          project_root: 'other',
+        },
+        {},
+        cfg,
+      ),
+    /AZOTH_PROJECT_ROOT/,
+  )
+})
+
+test('a lead writes only its contracted stem and the planner only its own folders', () => {
+  const cfg = workspaceConfig()
+  const root = { id: 'root', header: { agentPreset: 'azoth-planner' } }
+  const lead = {
+    id: 'lead',
+    header: { agentPreset: 'azoth-lead-draughting', parentSession: 'root' },
+  }
+  const other = {
+    id: 'other',
+    header: { agentPreset: 'azoth-lead-process', parentSession: 'root' },
+  }
+  const sessions = {
+    get: (id) => ({ root, lead, other })[id],
+  }
+  const project = {
+    projectRoot: 'study',
+    contracts: [
+      {
+        id: 'C1',
+        lead: 'azoth-lead-draughting',
+        status: 'started',
+        artefacts: [
+          {
+            kind: 'drawing',
+            path: 'study/drawings/AZ-FEED-10-PFD-001',
+            workspace: 'drawings',
+          },
+        ],
+      },
+    ],
+  }
+  const gate = (path, s = lead) =>
+    internals.workspaceWriteGate(
+      { name: 'write', arguments: { file_path: path } },
+      s,
+      project,
+      cfg,
+      sessions,
+    )
+  assert.equal(gate('study/drawings/AZ-FEED-10-PFD-001.svg'), null)
+  assert.equal(gate('study/drawings/AZ-FEED-10-PFD-001.xml'), null)
+  assert.equal(gate('study/drawings/AZ-FEED-10-PFD-001.png').info.code, 'AZOTH_CONTRACT_SCOPE')
+  assert.equal(gate('study/drawings/AZ-FEED-10-PFD-002.svg').info.code, 'AZOTH_CONTRACT_SCOPE')
+  assert.equal(gate('study/calculations/CALC-001.md', other).info.code, 'AZOTH_CONTRACT_REQUIRED')
+  assert.equal(gate('drawings/AZ-FEED-10-PFD-001.svg').info.code, 'AZOTH_WORKSPACE_PATH')
+  assert.equal(
+    internals.plannerProduceGate(
+      { name: 'write', arguments: { file_path: 'study/drawings/AZ-FEED-10-PFD-001.svg' } },
+      project,
+      cfg,
+      root,
+    ).info.code,
+    'AZOTH_PLANNER_PRODUCES',
+  )
+  assert.equal(
+    internals.plannerProduceGate(
+      { name: 'write', arguments: { file_path: 'study/report/report.md' } },
+      project,
+      cfg,
+      root,
+    ),
+    null,
+  )
+})
+
+test('the project view carries the root, contracts and deliverables', () => {
+  const cfg = workspaceConfig()
+  const state = workspaceState()
+  internals.recordContract(state, { contract: drawingContract(), project_root: 'study' }, {}, cfg)
+  const view = internals.projectView(state)
+  assert.equal(view.schema, 'azoth.project/1')
+  assert.equal(view.projectRoot, 'study')
+  assert.equal(view.contracts.length, 1)
+  assert.equal(view.contracts[0].id, 'C1')
+  assert.equal(view.plan.decisions[0].id, 'D1')
+})

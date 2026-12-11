@@ -103,6 +103,13 @@ def _root(tmp_path: Path) -> Path:
     (harness / "prompts").mkdir()
     (harness / "plugin").mkdir()
     (harness / "plugin" / "guard.js").write_text("export function apply() {}\n", encoding="utf-8")
+    (harness / "plugin" / "delegate.js").write_text(
+        "export function apply() {}\n", encoding="utf-8"
+    )
+    (harness / "workspaces.toml").write_text(
+        (ROOT / "agents" / "deepseek" / "workspaces.toml").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
     (harness / "harness.toml").write_text(
         "\n".join(
             [
@@ -1593,6 +1600,48 @@ def _real_config() -> dict[str, Any]:
 def test_the_browser_mode_copy_covers_every_session_root() -> None:
     source = (ROOT / "agents" / "deepseek" / "ui" / "client.js").read_text(encoding="utf-8")
     assert launch_dsh._browser_mode_copy(source) == launch_dsh._session_root_ids(_real_config())
+
+
+def test_the_workspace_registry_covers_every_contract_kind() -> None:
+    rows = launch_dsh._workspaces_config(_toolchain(ROOT), _real_config())
+    kinds = {kind for row in rows.values() for kind in row["kinds"]}
+    assert kinds == set(launch_dsh.CONTRACT_KINDS)
+    assert rows["drawings"]["checker"] == "azoth-drawing-checker"
+    assert rows["package"]["files"] == ["manifest.toml", "evidence.toml", "README.md"]
+
+
+def test_a_missing_workspace_registry_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    (root / "agents" / "deepseek" / "workspaces.toml").unlink()
+    with pytest.raises(SystemExit, match=r"workspaces\.toml"):
+        launch_dsh._workspaces_config(_toolchain(root), _real_config())
+
+
+def test_the_web_overlay_mounts_the_project_commands_and_azoth_brand(
+    tmp_path: Path,
+) -> None:
+    rows = _rows(_root(tmp_path), "--web")
+    assert _find(rows, "azoth-delegate") is not None
+    brand = _find(rows, "ui-brand-official")
+    assert brand is not None and brand["disabled"] is True
+    ui = _find(rows, "azoth-ui")
+    assert ui is not None
+    config = ui["config"]
+    assert config["brand"]["product"] == "Azoth"
+    assert config["workspaces"]["drawings"]["root"] == "drawings/"
+    assert config["roster"]["leads"]
+
+
+def test_the_check_probes_the_workspace_registry(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _, config = _args(root)
+    check = launch_dsh._probe_workspaces(_toolchain(root), config)
+    assert check.status == "ok"
+
+
+def test_the_brand_icon_is_present_and_is_an_svg() -> None:
+    check = launch_dsh._probe_brand(_toolchain(ROOT), _real_config())
+    assert check.status == "ok"
 
 
 def test_the_browser_is_one_entry_and_does_not_claim_the_preset_chip() -> None:

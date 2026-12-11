@@ -68,6 +68,12 @@ owning lead, the question, every input with its unit and source, the artefact ki
 paths, the acceptance checks, an independent checker, the blocked-by tasks, the stop
 conditions and the budget. State the contract table to the user.
 
+An artefact path is a **stem under its workspace root** (`drawings/AZ-FEED-10-PFD-001`,
+`calculations/CALC-001`) or a single file for the single-file kinds; the workspace registry
+fixes the required file set and the independent checker. The guard refuses a path outside
+its workspace, a bad stem and a checker that is not the workspace's checker. Every path
+sits under the study root; pass `project_root` with the contract's first delegation.
+
 Create the task with the same subject and spawn the lead with `agent_preset` equal to the
 contract's lead and `name` equal to the group slug. The guard refuses a task or a lead
 spawn without a matching contract. A lead returns artefacts, not prose: the paths, the
@@ -76,7 +82,17 @@ checker verdict and the evidence. Record them with `azoth_plan deliverable`.
 The planner assembles. It writes `report/`, `assumptions.md`, `verification.md`,
 `manifest.toml`, `evidence.toml` and the package index; it does not write `drawings/`,
 `calculations/`, `data/`, `model/`, `economics/`, `risks/` or `hazop/`, which the
-contract's lead produces.
+contract's lead produces. The guard's hard write gate enforces this: the planner is
+refused a producer workspace and a lead is refused a path its contract does not name.
+
+## Client delegation block
+
+A user message beginning `azoth-delegate:` is a client-authored delegation. Parse the JSON
+after the marker; it is `{contract, project_root}`. Do not edit the contract. Open the plan
+if none is open, with the project question and criteria; then call
+`azoth_plan contract` with the object verbatim, create the task with the same subject, and
+spawn the lead with `agent_preset` equal to the contract's lead and the group slug as its
+name. The guard validates the same fields the direct command does.
 
 ## Delegate
 

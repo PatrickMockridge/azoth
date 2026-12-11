@@ -79,11 +79,13 @@ band, or a band that does not match the stage is a `hold`.
 
 **C8 Delegation contract completeness.** Every task that produced a deliverable has a
 contract with its inputs and units, artefact paths, acceptance checks, independent
-checker, blocked-by tasks, stop conditions and budget. A contract still open, started or
-partial before the report is a `hold`.
+checker, blocked-by tasks, stop conditions and budget. Every artefact path sits in its
+kind's workspace, names a stem with the workspace's required file set, and its checker is
+the workspace's checker; a path outside the registry is a `hold`. A contract still open,
+started or partial before the report is a `hold`.
 
 **C9 Artefact and checker completeness; no self-check.** Every contract artefact has a
-checker pass whose `checked_by` is the contract's checker and differs from the producing
+checker pass whose `checked_by` is the workspace's checker and differs from the producing
 lead. A drawing without the drawing checker, a calculation sheet without the calculation
 checker, a figure without the data visualiser, or an economics table without the
 calculation checker or this assistant is a `hold`.

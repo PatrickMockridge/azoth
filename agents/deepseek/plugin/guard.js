@@ -172,6 +172,215 @@ const PRODUCER_FOLDERS = [
   'hazop/',
 ]
 
+// ---------------------------------------------------------------------------------------
+// deliverable workspaces
+//
+// One registry binds a contract artefact kind to a study-folder root, a naming rule, the
+// file set a stem stands for, and the independent checker. The launcher passes the parsed
+// agents/deepseek/workspaces.toml as cfg.workspaces; the guard owns the kind coverage check
+// so the JS enum and the TOML cannot drift silently.
+
+const PASSTHROUGH_SCHEMA = { parse: (value) => value }
+
+function cleanWorkspacePath(value, field) {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`azoth-plan: ${field} must be a non-empty string`)
+  }
+  const path = value.trim().replaceAll('\\', '/').replace(/^\.\//, '')
+  if (path.startsWith('/') || /^[A-Za-z]:\//.test(path) || path.split('/').includes('..')) {
+    throw new Error(`azoth-plan: ${field} must be a relative path without ".."`)
+  }
+  return path
+}
+
+function normalizeWorkspaces(raw, checkers) {
+  if (raw === undefined || raw === null) return null
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('azoth-plan: workspaces must be a table')
+  }
+  const source =
+    raw.workspace && typeof raw.workspace === 'object' && !Array.isArray(raw.workspace)
+      ? raw.workspace
+      : raw
+  const rows = []
+  const kindOwner = new Map()
+  for (const [idValue, item] of Object.entries(source)) {
+    const id = String(idValue)
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new Error(`azoth-plan: workspace.${id} must be a table`)
+    }
+    const produces = item.produces !== false
+    const rootValue = item.root === undefined ? '' : item.root
+    if (typeof rootValue !== 'string') {
+      throw new Error(`azoth-plan: workspace.${id}.root must be a string`)
+    }
+    const root = rootValue === '' ? '' : cleanWorkspacePath(rootValue, `workspace.${id}.root`)
+    if (root !== '' && !root.endsWith('/')) {
+      throw new Error(`azoth-plan: workspace.${id}.root must end with "/"`)
+    }
+    const kinds = Array.isArray(item.kinds) ? item.kinds.map(String) : []
+    if (!produces && kinds.length) {
+      throw new Error(`azoth-plan: workspace.${id} is an input workspace and cannot own kinds`)
+    }
+    for (const kind of kinds) {
+      if (!CONTRACT_KINDS.includes(kind)) {
+        throw new Error(`azoth-plan: workspace.${id} names unknown kind "${kind}"`)
+      }
+      if (kindOwner.has(kind)) {
+        throw new Error(
+          `azoth-plan: kind "${kind}" is claimed by ${kindOwner.get(kind)} and ${id}`,
+        )
+      }
+      kindOwner.set(kind, id)
+    }
+    const checker = item.checker === undefined ? null : String(item.checker)
+    if (produces && kinds.length) {
+      if (!checker) throw new Error(`azoth-plan: workspace.${id} needs a checker`)
+      if (!checkers.includes(checker)) {
+        throw new Error(
+          `azoth-plan: workspace.${id}.checker "${checker}" is not a configured deliverable checker`,
+        )
+      }
+    }
+    let naming = null
+    if (item.naming !== undefined) {
+      naming = String(item.naming)
+      try {
+        new RegExp(naming)
+      } catch {
+        throw new Error(`azoth-plan: workspace.${id}.naming is not a valid regular expression`)
+      }
+    }
+    rows.push({
+      id,
+      label: typeof item.label === 'string' ? item.label : id,
+      root,
+      kinds,
+      stem: item.stem === true,
+      naming,
+      required: Array.isArray(item.required)
+        ? item.required.map(String).filter((suffix) => suffix.length > 0)
+        : [],
+      files: Array.isArray(item.files)
+        ? item.files.map(String).filter((file) => file.length > 0)
+        : [],
+      checker,
+      planner_may_write: item.planner_may_write === true,
+      produces,
+      skill: typeof item.skill === 'string' ? item.skill : null,
+    })
+  }
+  for (const kind of CONTRACT_KINDS) {
+    if (!kindOwner.has(kind)) {
+      throw new Error(`azoth-plan: no workspace owns contract kind "${kind}"`)
+    }
+  }
+  return rows
+}
+
+function workspaceForKind(workspaces, kind) {
+  return (workspaces ?? []).find((row) => row.kinds.includes(kind)) ?? null
+}
+
+function workspaceForPath(workspaces, projectRoot, path) {
+  if (!workspaces || !path) return null
+  const root = projectRoot ? `${projectRoot}/` : ''
+  if (root && !path.startsWith(root)) return null
+  const relative = root ? path.slice(root.length) : path
+  for (const row of workspaces) {
+    if (row.root === '' && row.files.includes(relative)) return row
+  }
+  let best = null
+  for (const row of workspaces) {
+    if (row.root === '') continue
+    if (relative.startsWith(row.root) && (!best || row.root.length > best.root.length)) {
+      best = row
+    }
+  }
+  return best
+}
+
+function workspaceNamingMatches(row, relative) {
+  if (!row?.naming) return true
+  const name = relative.slice(row.root.length)
+  return new RegExp(row.naming).test(name)
+}
+
+function workspaceCovers(row, artefact, path) {
+  if (!row || !artefact) return false
+  if (path === artefact.path) return true
+  if (artefact.path.endsWith('/')) return path.startsWith(artefact.path)
+  if (!row.stem) return false
+  const prefix = `${artefact.path}.`
+  if (!path.startsWith(prefix)) return false
+  return row.required.includes(path.slice(prefix.length))
+}
+
+function rootSessionOf(session, sessions) {
+  let current = session
+  const seen = new Set()
+  while (current && current.header?.parentSession) {
+    if (!current.id || seen.has(current.id)) break
+    seen.add(current.id)
+    const parent = sessions?.get?.(current.header.parentSession)
+    if (!parent) break
+    current = parent
+  }
+  return current ?? session
+}
+
+function projectPlanFor(session, sessions, planFor) {
+  if (!session) return null
+  const root = rootSessionOf(session, sessions)
+  return planFor(root)
+}
+
+function isRootSession(session) {
+  return Boolean(session) && !session.header?.parentSession
+}
+
+function ancestorContract(session, project, sessions) {
+  if (!session || !project) return null
+  const contracts = project.contracts ?? []
+  let current = session
+  const seen = new Set()
+  while (current) {
+    if (current.id) {
+      if (seen.has(current.id)) break
+      seen.add(current.id)
+    }
+    const preset = current.header?.agentPreset
+    if (preset) {
+      const contract = contracts.find(
+        (item) => item.lead === preset && ['open', 'started', 'partial'].includes(item.status),
+      )
+      if (contract) return contract
+    }
+    const parentId = current.header?.parentSession
+    if (!parentId) break
+    const parent = sessions?.get?.(parentId)
+    if (!parent) break
+    current = parent
+  }
+  return null
+}
+
+function relativeWritePath(session, projectRoot, raw) {
+  if (!raw) return null
+  let path = raw.trim().replaceAll('\\', '/').replace(/^\.\//, '')
+  const cwd = session?.header?.cwd
+  if (path.startsWith('/') || /^[A-Za-z]:\//.test(path)) {
+    if (!cwd) return null
+    const base = cwd.replaceAll('\\', '/').replace(/\/$/, '')
+    const root = projectRoot ? `${base}/${projectRoot}` : base
+    if (path.startsWith(`${root}/`)) path = path.slice(root.length + 1)
+    else if (path.startsWith(`${base}/`)) path = path.slice(base.length + 1)
+    else return null
+  }
+  if (path.split('/').includes('..')) return null
+  return path
+}
+
 const OUTPUT_SCHEMA = { type: 'object', additionalProperties: true }
 
 let sequence = 0
@@ -268,6 +477,10 @@ function normalizeConfig(config = {}) {
         : [],
     }
   }
+  const deliverableCheckers =
+    Array.isArray(config.deliverableCheckers) && config.deliverableCheckers.length
+      ? config.deliverableCheckers.map(String)
+      : DEFAULT_CHECKERS
   return {
     policy: typeof config.policy === 'string' && config.policy.trim() ? config.policy : DEFAULT_POLICY,
     requirePlanAfter: integer(config.requirePlanAfter, 1, 0, 1000),
@@ -287,9 +500,8 @@ function normalizeConfig(config = {}) {
     failureTripAfter: integer(config.failureTripAfter, 3, 0, 100),
     risk,
     contracts: config.contracts === true,
-    deliverableCheckers: Array.isArray(config.deliverableCheckers) && config.deliverableCheckers.length
-      ? config.deliverableCheckers.map(String)
-      : DEFAULT_CHECKERS,
+    deliverableCheckers,
+    workspaces: normalizeWorkspaces(config.workspaces, deliverableCheckers),
   }
 }
 
@@ -429,6 +641,7 @@ function classifyCommand(command) {
 function createState() {
   return {
     v: 1,
+    projectRoot: '',
     problem: '',
     criteria: [],
     decisions: [],
@@ -1109,6 +1322,31 @@ function requireContractLead(lead, cfg) {
   }
 }
 
+function resolveProjectRoot(raw, existing) {
+  const current = typeof existing === 'string' ? existing : ''
+  if (raw === undefined || raw === null) return current
+  if (typeof raw !== 'string') {
+    throw new Error('azoth_plan: AZOTH_PROJECT_ROOT: `project_root` must be a string')
+  }
+  let cleaned = raw.trim().replaceAll('\\', '/').replace(/^\.\//, '').replace(/\/+$/, '')
+  if (cleaned === '.') cleaned = ''
+  if (
+    cleaned.startsWith('/') ||
+    /^[A-Za-z]:\//.test(cleaned) ||
+    cleaned.split('/').includes('..')
+  ) {
+    throw new Error(
+      'azoth_plan: AZOTH_PROJECT_ROOT: `project_root` must be a relative path without ".."',
+    )
+  }
+  if (current && cleaned && current !== cleaned) {
+    throw new Error(
+      `azoth_plan: AZOTH_PROJECT_ROOT: the plan is already rooted at "${current}"`,
+    )
+  }
+  return cleaned || current
+}
+
 function parseContract(raw, state, cfg) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw new Error('azoth_plan: AZOTH_CONTRACT_INVALID: `contract` must be an object')
@@ -1169,8 +1407,48 @@ function parseContract(raw, state, cfg) {
           CONTRACT_KINDS.join(', '),
       )
     }
-    const checker =
-      item.checker === undefined ? null : text(item.checker, `${field}.checker`, 120)
+    const workspace = cfg.workspaces ? workspaceForKind(cfg.workspaces, kind) : null
+    if (cfg.workspaces && !workspace) {
+      throw new Error(`azoth_plan: AZOTH_WORKSPACE_UNKNOWN: no workspace owns kind "${kind}"`)
+    }
+    const declared =
+      item.workspace === undefined ? null : text(item.workspace, `${field}.workspace`, 80)
+    if (declared && workspace && declared !== workspace.id) {
+      throw new Error(
+        `azoth_plan: AZOTH_WORKSPACE_UNKNOWN: ${field}.workspace "${declared}" does not own ` +
+          `kind "${kind}" (expected "${workspace.id}")`,
+      )
+    }
+    const path = cleanWorkspacePath(item.path, `${field}.path`)
+    if (workspace) {
+      const projectRoot = state.projectRoot ?? ''
+      if (projectRoot && !path.startsWith(`${projectRoot}/`)) {
+        throw new Error(
+          `azoth_plan: AZOTH_WORKSPACE_PATH: ${path} is outside the study root "${projectRoot}"`,
+        )
+      }
+      const relative = projectRoot ? path.slice(projectRoot.length + 1) : path
+      if (workspace.root === '') {
+        if (!workspace.files.includes(relative)) {
+          throw new Error(
+            `azoth_plan: AZOTH_WORKSPACE_PATH: ${path} is not one of the package files ` +
+              workspace.files.join(', '),
+          )
+        }
+      } else if (!relative.startsWith(workspace.root)) {
+        throw new Error(
+          `azoth_plan: AZOTH_WORKSPACE_PATH: ${path} is not under ${workspace.root}`,
+        )
+      }
+      if (!workspaceNamingMatches(workspace, relative)) {
+        throw new Error(
+          `azoth_plan: AZOTH_WORKSPACE_PATH: ${relative} does not match ${workspace.id} ` +
+            `naming ${workspace.naming}`,
+        )
+      }
+    }
+    let checker =
+      item.checker === undefined ? (workspace?.checker ?? null) : text(item.checker, `${field}.checker`, 120)
     if (checker) {
       if (checker === lead) {
         throw new Error(
@@ -1183,8 +1461,14 @@ function parseContract(raw, state, cfg) {
             'configured deliverable checker',
         )
       }
+      if (workspace?.checker && checker !== workspace.checker) {
+        throw new Error(
+          `azoth_plan: AZOTH_WORKSPACE_CHECKER: ${field}.checker must be "${workspace.checker}" ` +
+            `for the ${workspace.id} workspace`,
+        )
+      }
     }
-    return { kind, path: text(item.path, `${field}.path`, 500), checker }
+    return { kind, path, checker, workspace: workspace?.id ?? null }
   })
   let acceptance
   let stopWhen
@@ -1252,7 +1536,8 @@ function recordContract(state, args, context, cfg) {
   if ((state.contracts ?? []).length >= MAX_CONTRACTS) {
     throw new Error(`azoth_plan: a plan is limited to ${MAX_CONTRACTS} contracts`)
   }
-  const parsed = parseContract(args.contract, state, cfg)
+  const projectRoot = resolveProjectRoot(args.project_root, state.projectRoot)
+  const parsed = parseContract(args.contract, { ...state, projectRoot }, cfg)
   const contract = {
     id: `C${(state.contracts ?? []).length + 1}`,
     ...parsed,
@@ -1262,6 +1547,7 @@ function recordContract(state, args, context, cfg) {
     spawnedAt: null,
     deliveredAt: null,
   }
+  state.projectRoot = projectRoot
   state.contracts = [...(state.contracts ?? []), contract]
   state.updatedAt = now()
   return {
@@ -1459,10 +1745,39 @@ function contractGate(exec, state, cfg) {
   return null
 }
 
-function plannerProduceGate(exec, state, cfg) {
+function workspaceWriteTarget(session, projectRoot, raw, workspaces) {
+  const path = relativeWritePath(session, projectRoot, raw)
+  if (!path) return null
+  const workspace = workspaceForPath(workspaces, projectRoot, path)
+  const loose = workspace ? null : workspaceForPath(workspaces, '', path)
+  return { path, workspace, loose }
+}
+
+function plannerProduceGate(exec, state, cfg, session) {
   if (!cfg.contracts || !state || !(state.contracts ?? []).length) return null
+  if (!isRootSession(session)) return null
   const raw = pathOf(exec)
   if (!raw) return null
+  if (cfg.workspaces) {
+    const target = workspaceWriteTarget(session, state.projectRoot ?? '', raw, cfg.workspaces)
+    const row = target?.workspace ?? target?.loose
+    if (!row || !row.produces) return null
+    if (!target.workspace) {
+      return {
+        reason:
+          `azoth_plan: AZOTH_WORKSPACE_PATH: ${target.path} is a producer path outside the ` +
+          `study root "${state.projectRoot || '.'}"`,
+        info: { name: 'AzothWorkspacePath', code: 'AZOTH_WORKSPACE_PATH' },
+      }
+    }
+    if (row.planner_may_write) return null
+    return {
+      reason:
+        `azoth_plan: AZOTH_PLANNER_PRODUCES: the planner assembles; a delegated lead produces ` +
+        `${row.root} artefacts. Give the contract to the owning lead.`,
+      info: { name: 'AzothPlannerProduces', code: 'AZOTH_PLANNER_PRODUCES' },
+    }
+  }
   const path = raw.replace(/^\.\//, '').replaceAll('\\', '/')
   const folder = PRODUCER_FOLDERS.find((prefix) => path.startsWith(prefix))
   if (!folder) return null
@@ -1472,6 +1787,47 @@ function plannerProduceGate(exec, state, cfg) {
       `${folder} artefacts. Give the contract to the owning lead.`,
     info: { name: 'AzothPlannerProduces', code: 'AZOTH_PLANNER_PRODUCES' },
   }
+}
+
+function workspaceWriteGate(exec, session, project, cfg, sessions) {
+  if (!cfg.contracts || !cfg.workspaces || !session || isRootSession(session)) return null
+  const raw = pathOf(exec)
+  if (!raw) return null
+  const projectRoot = project?.projectRoot ?? ''
+  const target = workspaceWriteTarget(session, projectRoot, raw, cfg.workspaces)
+  const row = target?.workspace ?? target?.loose
+  if (!row || !row.produces) return null
+  if (!target.workspace) {
+    return {
+      reason:
+        `azoth_plan: AZOTH_WORKSPACE_PATH: ${target.path} is a producer path outside the ` +
+        `study root "${projectRoot || '.'}"`,
+      info: { name: 'AzothWorkspacePath', code: 'AZOTH_WORKSPACE_PATH' },
+    }
+  }
+  const contract = ancestorContract(session, project, sessions)
+  if (!contract) {
+    return {
+      reason:
+        'azoth_plan: AZOTH_CONTRACT_REQUIRED: this session has no started contract for ' +
+        `${row.id}; the planner must record the contract first`,
+      info: { name: 'AzothContractRequired', code: 'AZOTH_CONTRACT_REQUIRED' },
+    }
+  }
+  const covered = (contract.artefacts ?? []).some((artefact) => {
+    const kindWorkspace = artefact.kind ? workspaceForKind(cfg.workspaces, artefact.kind) : null
+    const workspaceId = artefact.workspace ?? kindWorkspace?.id ?? null
+    return workspaceId === row.id && workspaceCovers(row, artefact, target.path)
+  })
+  if (!covered) {
+    return {
+      reason:
+        `azoth_plan: AZOTH_CONTRACT_SCOPE: ${target.path} is not one of contract ` +
+        `${contract.id}'s ${row.id} artefacts`,
+      info: { name: 'AzothContractScope', code: 'AZOTH_CONTRACT_SCOPE' },
+    }
+  }
+  return null
 }
 
 function signoffHold(state, cfg, stage) {
@@ -2248,6 +2604,7 @@ function openPlan(state, args, context, cfg) {
   }
   const problem = text(args.problem, 'problem', 2000)
   const criteria = stringList(args.criteria, 'criteria', 1, 10, 500)
+  state.projectRoot = ''
   state.questions = []
   const risk = cfg.risk.enabled && args.risk !== undefined ? parseRisk(args.risk, cfg) : null
   const band = cfg.risk.enabled ? (risk ? risk.band : cfg.risk.omittedBand) : null
@@ -3980,9 +4337,49 @@ function closePlan(state, args, context, cfg) {
 // ---------------------------------------------------------------------------------------
 // rendering
 
+function projectView(state) {
+  if (!state) {
+    return {
+      schema: 'azoth.project/1',
+      projectRoot: '',
+      plan: null,
+      contracts: [],
+      deliverables: [],
+      signoffs: [],
+      risk: null,
+      updatedAt: null,
+    }
+  }
+  const risk = state.risk ?? null
+  return {
+    schema: 'azoth.project/1',
+    projectRoot: state.projectRoot ?? '',
+    plan: {
+      problem: state.problem ?? '',
+      criteria: state.criteria ?? [],
+      closedAt: state.closedAt ?? null,
+      riskBand: risk?.band ?? null,
+      decisions: (state.decisions ?? []).map((decision) => ({
+        id: decision.id,
+        question: decision.question,
+        status: decisionState(state, decision),
+        choice: decision.choice ? decision.choice.candidate : null,
+      })),
+    },
+    contracts: (state.contracts ?? []).slice(-MAX_CONTRACTS),
+    deliverables: (state.deliverables ?? []).slice(-MAX_DELIVERABLES),
+    signoffs: (state.signoffs ?? []).slice(-MAX_SIGNOFFS),
+    risk,
+    updatedAt: state.updatedAt ?? null,
+  }
+}
+
 function serialize(state) {
   return {
     v: state.v,
+    projectRoot: state.projectRoot ?? '',
+    closedAt: state.closedAt ?? null,
+    updatedAt: state.updatedAt ?? null,
     risk: state.risk,
     signoffs: (state.signoffs ?? []).slice(-MAX_SIGNOFFS),
     contracts: (state.contracts ?? []).slice(-MAX_CONTRACTS),
@@ -4560,11 +4957,14 @@ export function apply(ctx, config = {}) {
             'review',
             'permit',
             'dispense',
+            'contract',
+            'deliverable',
             'close',
             'status',
           ],
         },
         problem: { type: 'string' },
+        project_root: { type: 'string', description: 'the study root relative to the session workspace' },
         criteria: { type: 'array', items: { type: 'string' } },
         subject: { type: 'string', description: 'the Team task subject a contract binds' },
         lead: { type: 'string', description: 'the generated planner lead preset id' },
@@ -4593,6 +4993,7 @@ export function apply(ctx, config = {}) {
             additionalProperties: false,
             properties: {
               kind: { type: 'string', enum: CONTRACT_KINDS },
+              workspace: { type: 'string', description: 'workspace id; derived from kind when omitted' },
               path: { type: 'string' },
               checker: { type: 'string' },
             },
@@ -4627,6 +5028,7 @@ export function apply(ctx, config = {}) {
                 additionalProperties: false,
                 properties: {
                   kind: { type: 'string', enum: CONTRACT_KINDS },
+                  workspace: { type: 'string', description: 'workspace id; derived from kind when omitted' },
                   path: { type: 'string' },
                   checker: { type: 'string' },
                 },
@@ -4908,7 +5310,11 @@ export function apply(ctx, config = {}) {
       },
       required: ['action'],
     },
-    output: { schema: OUTPUT_SCHEMA, render: renderPlan },
+    output: {
+      schema: OUTPUT_SCHEMA,
+      render: renderPlan,
+      presentationMeta: (_args, value) => ({ azothProject: projectView(value.state) }),
+    },
     async execute(args, exec) {
       const session = exec?.agent?.session
       if (!session) throw new Error('azoth_plan: no calling session')
@@ -4990,9 +5396,14 @@ export function apply(ctx, config = {}) {
         }
       }
       if (FILE_WRITE_TOOLS.has(exec.name)) {
-        const state = planFor(exec.agent?.session)
-        const produced = plannerProduceGate(exec, state, cfg)
+        const session = exec.agent?.session
+        const state = planFor(session)
+        const sessions = typeof ctx.get === 'function' ? ctx.get('sessions') : undefined
+        const project = projectPlanFor(session, sessions, planFor)
+        const produced = plannerProduceGate(exec, project, cfg, session)
         if (produced) return { kind: 'deny', ...produced }
+        const scoped = workspaceWriteGate(exec, session, project, cfg, sessions)
+        if (scoped) return { kind: 'deny', ...scoped }
         const denial = fileWriteGate(exec, state, cfg)
         return denial ? { kind: 'deny', ...denial } : next()
       }
@@ -5180,6 +5591,64 @@ export function apply(ctx, config = {}) {
     })
   }
 
+  ctx.inject?.(['sessionProjections'], (scoped) => {
+    if (typeof scoped.effect !== 'function') return
+    scoped.effect(async () => {
+      const handle = await scoped.sessionProjections.register({
+        key: 'azothProject',
+        stateVersion: 1,
+        stateSchema: PASSTHROUGH_SCHEMA,
+        init: () => projectView(null),
+        apply: (state, event) =>
+          event.type === 'tool/result' && event.data?.meta?.azothProject
+            ? event.data.meta.azothProject
+            : state,
+        wire: { viewSchema: PASSTHROUGH_SCHEMA, view: (state) => state },
+      })
+      return () => handle.dispose()
+    }, 'azoth:project-projection')
+  })
+
+  if (typeof ctx.provide === 'function') {
+    ctx.provide('azothPlan', {
+      config: () => cfg,
+      hasPlan: (agent) => {
+        const state = planFor(agent?.session)
+        return Boolean(state && state.decisions.length > 0 && !state.closedAt)
+      },
+      isRoot: (agent) => isRootSession(agent?.session),
+      recordDelegation: (agent, contract, projectRoot) => {
+        const session = agent?.session
+        const state = planFor(session)
+        if (!state) throw new Error('azoth_plan: no calling session')
+        if (!isRootSession(session)) {
+          throw new Error('azoth_plan: only the root planner can delegate')
+        }
+        const result = reduce(
+          state,
+          { action: 'contract', contract, project_root: projectRoot },
+          { cfg, exec: null, session },
+        )
+        const record = state.contracts[state.contracts.length - 1]
+        return { id: record?.id ?? null, message: result.message, state: serialize(state) }
+      },
+      markStarted: (agent, contractId, name) => {
+        const state = planFor(agent?.session)
+        const contract = findContract(state, contractId)
+        if (!contract) throw new Error(`azoth_plan: no contract "${contractId}"`)
+        if (contract.status === 'open') contract.status = 'started'
+        if (!contract.startedAt) contract.startedAt = now()
+        if (name) {
+          contract.spawnedAt = contract.spawnedAt ?? now()
+          contract.spawnName = String(name)
+        }
+        state.updatedAt = now()
+        return { id: contract.id, status: contract.status }
+      },
+      projectOf: (agent) => projectView(planFor(agent?.session)),
+    })
+  }
+
   ctx.inject?.(['systemPrompt'], (scoped) => {
     let order = 510
     try {
@@ -5226,6 +5695,18 @@ export const internals = {
   renderRiskRecord,
   renderRegister,
   normalizeConfig,
+  projectView,
+  normalizeWorkspaces,
+  workspaceForKind,
+  workspaceForPath,
+  workspaceCovers,
+  workspaceWriteGate,
+  resolveProjectRoot,
+  rootSessionOf,
+  ancestorContract,
+  projectPlanFor,
+  relativeWritePath,
+  isRootSession,
   classifyCommand,
   bashGate,
   findPermit,
