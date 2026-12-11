@@ -17,9 +17,7 @@ use azoth_core::{AzothError, Result, apply_checks};
 use crate::bubble_pressure::bubble_pressure;
 use crate::databank;
 use crate::de_boer_asphaltene_screening::de_boer_asphaltene_screening;
-use crate::flory_huggins::{
-    Config, onset_pressures, oil_state, precipitated_mass_fraction,
-};
+use crate::flory_huggins::{Config, oil_state, onset_pressures, precipitated_mass_fraction};
 use crate::model_gen;
 use crate::refractive_index_from_density::refractive_index_from_density;
 use crate::refractive_index_onset_from_sara::refractive_index_onset_from_sara;
@@ -166,12 +164,10 @@ fn calibrate(
 
 /// Whether two risk strings are in the class's broad agreement.
 fn risks_agree(first: &str, second: &str) -> bool {
-    let stable = |risk: &str| {
-        risk.contains("STABLE") || risk == "NO_PROBLEM" || risk == "VERY_STABLE"
-    };
-    let problem = |risk: &str| {
-        risk.contains("HIGH") || risk.contains("SEVERE") || risk.contains("UNSTABLE")
-    };
+    let stable =
+        |risk: &str| risk.contains("STABLE") || risk == "NO_PROBLEM" || risk == "VERY_STABLE";
+    let problem =
+        |risk: &str| risk.contains("HIGH") || risk.contains("SEVERE") || risk.contains("UNSTABLE");
     stable(first) == stable(second) || problem(first) == problem(second)
 }
 
@@ -342,18 +338,28 @@ pub fn asphaltene_multi_method_benchmark(
     if let Some(bad) = z.iter().position(|&value| value < 0.0) {
         return Err(AzothError::invalid_input(
             "z",
-            format!("z[{bad}] is {} but a mole fraction cannot be negative", z[bad]),
+            format!(
+                "z[{bad}] is {} but a mole fraction cannot be negative",
+                z[bad]
+            ),
         ));
     }
     let sum: f64 = z.iter().sum();
     if (sum - 1.0).abs() > 1.0e-09 {
         return Err(AzothError::invalid_input(
             "z",
-            format!("the mole fractions sum to {sum}, not to one. They are checked, not renormalised"),
+            format!(
+                "the mole fractions sum to {sum}, not to one. They are checked, not renormalised"
+            ),
         ));
     }
 
-    let sara = [sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes];
+    let sara = [
+        sara_saturates,
+        sara_aromatics,
+        sara_resins,
+        sara_asphaltenes,
+    ];
     let provided = sara.iter().filter(|value| value.is_some()).count();
     if provided != 0 && provided != 4 {
         return Err(AzothError::invalid_input(
@@ -424,23 +430,24 @@ pub fn asphaltene_multi_method_benchmark(
 
     // Refractive index
     let oil_ri = measured_ri.or_else(|| {
-        in_situ_density.map(|density| {
-            refractive_index_from_density(density)
-                .map(|result| result.refractive_index)
-        })
-        .and_then(std::result::Result::ok)
+        in_situ_density
+            .map(|density| {
+                refractive_index_from_density(density).map(|result| result.refractive_index)
+            })
+            .and_then(std::result::Result::ok)
     });
     let onset_ri = measured_ri_onset.or_else(|| {
-        sara_set.then(|| {
-            refractive_index_onset_from_sara(
-                sara[0].expect("all four are set"),
-                sara[1].expect("all four are set"),
-                sara[2].expect("all four are set"),
-                sara[3].expect("all four are set"),
-            )
-            .map(|result| result.onset_refractive_index)
-        })
-        .and_then(std::result::Result::ok)
+        sara_set
+            .then(|| {
+                refractive_index_onset_from_sara(
+                    sara[0].expect("all four are set"),
+                    sara[1].expect("all four are set"),
+                    sara[2].expect("all four are set"),
+                    sara[3].expect("all four are set"),
+                )
+                .map(|result| result.onset_refractive_index)
+            })
+            .and_then(std::result::Result::ok)
     });
     if let (Some(oil), Some(onset)) = (oil_ri, onset_ri) {
         if let Ok(stability) = refractive_index_stability(Some(oil), Some(onset), None) {
@@ -486,13 +493,7 @@ pub fn asphaltene_multi_method_benchmark(
     if let Some(asphaltenes) = sara[3] {
         fh_config.asphaltene_mass_fraction = asphaltenes;
     }
-    fh_config = calibrate(
-        fh_config,
-        &mixture,
-        t,
-        pressure.value,
-        z,
-    )?;
+    fh_config = calibrate(fh_config, &mixture, t, pressure.value, z)?;
     let onsets = onset_pressures(
         &mixture,
         t,
@@ -529,8 +530,8 @@ pub fn asphaltene_multi_method_benchmark(
     };
     for index in 0..FH_CURVE_POINTS {
         let p = reservoir - index as f64 * step;
-        let fraction = crate::flory_huggins::precipitated_at(&mixture, t, p, z, &fh_config)
-            .unwrap_or(0.0);
+        let fraction =
+            crate::flory_huggins::precipitated_at(&mixture, t, p, z, &fh_config).unwrap_or(0.0);
         curves.push(BenchmarkCurveRow {
             method: BenchmarkMethod::FloryHuggins,
             pressure: p,
@@ -626,17 +627,7 @@ pub fn asphaltene_multi_method_benchmark(
             }
         }
         if count == 0 {
-            (
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-            )
+            (None, None, None, None, None, None, None, None, None)
         } else {
             let n = count as f64;
             let _ = measured;
@@ -653,9 +644,7 @@ pub fn asphaltene_multi_method_benchmark(
             )
         }
     } else {
-        (
-            None, None, None, None, None, None, None, None, None,
-        )
+        (None, None, None, None, None, None, None, None, None)
     };
 
     Ok(AsphalteneBenchmarkResult {

@@ -188,7 +188,9 @@ def oil_state(
     """The oil phase at ``(T, P)``: the flashed liquid, else the feed at its reported root."""
     # NeqSim's ``TPflash`` returns its last iterate at the cap, so the model's state is the
     # non-strict flash's; ``eos.pt_flash``'s strict raising is that id's contract.
-    flash = _pt_flash(mixture, quantity(temperature, "K"), quantity(pressure, "Pa"), z, strict=False)[0]
+    flash = _pt_flash(
+        mixture, quantity(temperature, "K"), quantity(pressure, "Pa"), z, strict=False
+    )[0]
     if flash.phase.name == "TWO_PHASE":
         x = list(flash.x)
         liquid = True

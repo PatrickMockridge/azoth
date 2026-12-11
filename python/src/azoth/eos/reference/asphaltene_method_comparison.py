@@ -15,6 +15,12 @@ from azoth import _models_gen
 from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import AsphalteneMethodComparisonResult
+from azoth.core.result_base import (
+    AsphalteneComparisonConfidence,
+    AsphalteneComparisonVerdict,
+    AsphalteneOnsetStatus,
+    AsphalteneRisk,
+)
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import components as databank
@@ -44,18 +50,29 @@ DEFAULT_TOLERANCE = 0.1
 
 #: The Flory-Huggins model's default configuration, read only for the oil's density.
 _DENSITY_CONFIG = make_config(
-    682.0e-6, 21.0, 0.750, 1100.0, 0.05, 17.347e-3, 2.904, 298.15, 0.0,
-    "density_correlation", True, 1.0, 2.5,
+    682.0e-6,
+    21.0,
+    0.750,
+    1100.0,
+    0.05,
+    17.347e-3,
+    2.904,
+    298.15,
+    0.0,
+    "density_correlation",
+    True,
+    1.0,
+    2.5,
 )
 
 
-def _de_boer_band(risk: str) -> str:
+def _de_boer_band(risk: str) -> AsphalteneRisk:
     """The De Boer bands mapped onto the analyzer's five."""
     return {
-        "no_problem": "stable",
-        "slight_problem": "low_risk",
-        "moderate_problem": "moderate_risk",
-        "severe_problem": "high_risk",
+        "no_problem": AsphalteneRisk.STABLE,
+        "slight_problem": AsphalteneRisk.LOW_RISK,
+        "moderate_problem": AsphalteneRisk.MODERATE_RISK,
+        "severe_problem": AsphalteneRisk.HIGH_RISK,
     }[risk]
 
 
@@ -113,7 +130,7 @@ def asphaltene_method_comparison(
         cii = None
         cii_value = None
         ratio_value = None
-        sara_risk = "moderate_risk"
+        sara_risk = AsphalteneRisk.MODERATE_RISK
 
     mixture, _ = databank.mixture_of(names, eos=eos)
     try:
@@ -150,24 +167,32 @@ def asphaltene_method_comparison(
             eos=eos,
         )
         onset_pressure = onset.onset_pressure
-        onset_status = "converged" if onset_pressure is not None else "not_found"
+        onset_status = (
+            AsphalteneOnsetStatus.CONVERGED
+            if onset_pressure is not None
+            else AsphalteneOnsetStatus.NOT_FOUND
+        )
     except Exception:
         onset_pressure = None
-        onset_status = "unavailable"
+        onset_status = AsphalteneOnsetStatus.UNAVAILABLE
 
     de_boer_band = _de_boer_band(screening.risk) if screening is not None else None
-    de_boer_problem = de_boer_band is not None and de_boer_band != "stable"
-    cpa_problem = sara_risk != "stable"
+    de_boer_problem = de_boer_band is not None and de_boer_band != AsphalteneRisk.STABLE
+    cpa_problem = sara_risk != AsphalteneRisk.STABLE
     sara_problem = cii is not None and cii >= 0.7
     problem_count = int(de_boer_problem) + int(cpa_problem) + int(sara_problem)
     verdict = (
-        "all_low_risk"
+        AsphalteneComparisonVerdict.ALL_LOW_RISK
         if problem_count == 0
-        else "all_high_risk"
+        else AsphalteneComparisonVerdict.ALL_HIGH_RISK
         if problem_count == 3
-        else "disagree"
+        else AsphalteneComparisonVerdict.DISAGREE
     )
-    confidence = "high" if problem_count in (0, 3) else "moderate"
+    confidence = (
+        AsphalteneComparisonConfidence.HIGH
+        if problem_count in (0, 3)
+        else AsphalteneComparisonConfidence.MODERATE
+    )
 
     return AsphalteneMethodComparisonResult(
         bubble_point_pressure=bubble,

@@ -183,7 +183,11 @@ pub fn asphaltene_onset_fitting(
         .collect();
     let sigma: Vec<f64> = onset_points
         .iter()
-        .map(|point| point.std_dev.map_or(DEFAULT_STD_DEV_BAR, |value| value / BARA))
+        .map(|point| {
+            point
+                .std_dev
+                .map_or(DEFAULT_STD_DEV_BAR, |value| value / BARA)
+        })
         .collect();
     let temperatures: Vec<f64> = onset_points.iter().map(|point| point.temperature).collect();
 
@@ -239,7 +243,8 @@ pub fn asphaltene_onset_fitting(
         ),
         convergence_reason: fitted.reason.name().to_owned(),
         fitted_methane_kij: (parameter_type == "binary_interaction").then_some(parameter),
-        fitted_asphaltene_molar_mass: (parameter_type == "molar_mass").then_some(parameter / 1000.0),
+        fitted_asphaltene_molar_mass: (parameter_type == "molar_mass")
+            .then_some(parameter / 1000.0),
         iterations: Some(fitted.iterations as f64),
         chi_square: Some(fitted.chi_square),
         predictions,

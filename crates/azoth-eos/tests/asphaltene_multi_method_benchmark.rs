@@ -16,12 +16,12 @@ fn names(case: &TestCase) -> Vec<String> {
 }
 
 fn record_flag(row: &[RecordField], name: &str) -> Option<bool> {
-    row.iter().find(|field| field.name == name).and_then(|field| {
-        match field.value {
+    row.iter()
+        .find(|field| field.name == name)
+        .and_then(|field| match field.value {
             FieldValue::Flag(value) => Some(value),
             FieldValue::Name(_) | FieldValue::Number(_) => None,
-        }
-    })
+        })
 }
 
 fn expected_records<'a>(case: &'a TestCase, name: &str) -> &'a [&'a [RecordField]] {
@@ -80,15 +80,25 @@ fn every_case_in_the_spec() {
         }
         for (field, actual) in [
             ("consensus", result.consensus.map(|value| value.as_str())),
-            ("best_method", result.best_method.map(|value| value.as_str())),
-            ("worst_method", result.worst_method.map(|value| value.as_str())),
+            (
+                "best_method",
+                result.best_method.map(|value| value.as_str()),
+            ),
+            (
+                "worst_method",
+                result.worst_method.map(|value| value.as_str()),
+            ),
         ] {
             assert_eq!(actual, case.expected_string(field), "{context}: {field}");
         }
 
         let declared = expected_records(case, "methods");
         if !declared.is_empty() {
-            assert_eq!(result.methods.len(), declared.len(), "{context}: the arm count");
+            assert_eq!(
+                result.methods.len(),
+                declared.len(),
+                "{context}: the arm count"
+            );
             for (row, expected) in result.methods.iter().zip(declared) {
                 assert_eq!(
                     common::record_name(expected, "method"),
@@ -127,7 +137,8 @@ fn every_case_in_the_spec() {
                 }
                 if let Some(want) = common::record_number(expected, "relative_error") {
                     common::assert_close(
-                        row.relative_error.expect("the case states a relative error"),
+                        row.relative_error
+                            .expect("the case states a relative error"),
                         want,
                         case.tolerance,
                         &format!("{context} (relative error)"),

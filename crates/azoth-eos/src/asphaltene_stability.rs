@@ -12,9 +12,7 @@
 //! reports an absent value for each such row rather than removing the others: one failing
 //! piece of evidence is not a failed analysis.
 
-use azoth_core::units::{
-    MassDensity, Pressure, ThermodynamicTemperature, kelvins, pascals,
-};
+use azoth_core::units::{MassDensity, Pressure, ThermodynamicTemperature, kelvins, pascals};
 use azoth_core::{AzothError, Result, apply_checks};
 
 use crate::asphaltene_onset_pressure::asphaltene_onset_pressure;
@@ -49,7 +47,12 @@ const DEFAULT_STEP: f64 = 5.0;
 const DEFAULT_TOLERANCE: f64 = 0.1;
 
 /// The class's Colloidal Instability Index, `(S + A) / (Ar + R)`.
-pub(crate) fn colloidal_instability_index(saturates: f64, aromatics: f64, resins: f64, asphaltenes: f64) -> f64 {
+pub(crate) fn colloidal_instability_index(
+    saturates: f64,
+    aromatics: f64,
+    resins: f64,
+    asphaltenes: f64,
+) -> f64 {
     let denominator = aromatics + resins;
     if denominator < 1.0e-10 {
         f64::INFINITY
@@ -161,18 +164,28 @@ pub fn asphaltene_stability(
     if let Some(bad) = z.iter().position(|&value| value < 0.0) {
         return Err(AzothError::invalid_input(
             "z",
-            format!("z[{bad}] is {} but a mole fraction cannot be negative", z[bad]),
+            format!(
+                "z[{bad}] is {} but a mole fraction cannot be negative",
+                z[bad]
+            ),
         ));
     }
     let sum: f64 = z.iter().sum();
     if (sum - 1.0).abs() > 1.0e-09 {
         return Err(AzothError::invalid_input(
             "z",
-            format!("the mole fractions sum to {sum}, not to one. They are checked, not renormalised"),
+            format!(
+                "the mole fractions sum to {sum}, not to one. They are checked, not renormalised"
+            ),
         ));
     }
 
-    let sara = [sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes];
+    let sara = [
+        sara_saturates,
+        sara_aromatics,
+        sara_resins,
+        sara_asphaltenes,
+    ];
     let provided = sara.iter().filter(|value| value.is_some()).count();
     if provided != 0 && provided != 4 {
         return Err(AzothError::invalid_input(
@@ -287,7 +300,9 @@ pub fn asphaltene_stability(
         de_boer_risk: de_boer.map(|(risk, _)| risk),
         de_boer_index: de_boer.and_then(|(_, index)| index),
         onset_pressure: onset.as_ref().and_then(|result| result.onset_pressure),
-        lower_onset_pressure: onset.as_ref().and_then(|result| result.lower_onset_pressure),
+        lower_onset_pressure: onset
+            .as_ref()
+            .and_then(|result| result.lower_onset_pressure),
         onset_temperature,
         bubble_point_pressure: bubble,
         envelope: envelope.unwrap_or_default(),
@@ -348,7 +363,9 @@ fn envelope_rows(
         rows.push(AsphalteneEnvelopeRow {
             temperature: t,
             upper_onset: onset.as_ref().and_then(|result| result.onset_pressure),
-            lower_onset: onset.as_ref().and_then(|result| result.lower_onset_pressure),
+            lower_onset: onset
+                .as_ref()
+                .and_then(|result| result.lower_onset_pressure),
             bubble_point: bubble,
         });
     }

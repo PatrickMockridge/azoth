@@ -54,17 +54,16 @@ fn every_case_in_the_spec() {
             }
         }
         for (field, actual) in [
-            ("de_boer_risk", result.de_boer_risk.map(|risk| risk.as_str())),
+            (
+                "de_boer_risk",
+                result.de_boer_risk.map(|risk| risk.as_str()),
+            ),
             ("sara_risk", Some(result.sara_risk.as_str())),
             ("onset_status", Some(result.onset_status.as_str())),
             ("verdict", Some(result.verdict.as_str())),
             ("confidence", Some(result.confidence.as_str())),
         ] {
-            assert_eq!(
-                actual,
-                case.expected_string(field),
-                "{context}: {field}"
-            );
+            assert_eq!(actual, case.expected_string(field), "{context}: {field}");
         }
         common::assert_consistent(&result, context);
     }

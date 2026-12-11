@@ -171,7 +171,9 @@ def asphaltene_onset_pressure(
         )
 
     if asphaltene_component is not None:
-        matching = [i for i, name in enumerate(names) if name.lower() == asphaltene_component.lower()]
+        matching = [
+            i for i, name in enumerate(names) if name.lower() == asphaltene_component.lower()
+        ]
         if not matching:
             raise InvalidInputError(
                 "asphaltene_component",
@@ -220,7 +222,8 @@ def asphaltene_onset_pressure(
     if not (start > 0.0) or start < minimum:
         raise InvalidInputError(
             "start_pressure",
-            f"the start {start} bara is not a positive pressure at or above the minimum {minimum} bara",
+            f"the start {start} bara is not a positive pressure at or above "
+            f"the minimum {minimum} bara",
         )
 
     def present(pressure_bara: float) -> bool:

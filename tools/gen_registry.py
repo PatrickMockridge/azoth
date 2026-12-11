@@ -214,11 +214,11 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "asphaltene_liquid_split",
         "unstable_at_maximum_pressure",
         "onset_found",
-        # The asphaltene fitting's two flags and the benchmark's pairwise agreement flag;
-        # the models' own tests read the cases and assert them, and
+        # The asphaltene fitting's solved flag and the benchmark's pairwise agreement
+        # flag; the models' own tests read the cases and assert them, and
         # `python/tests/models/test_model_cases.py` compares them on both backends.
+        # `converged` is already above, for the model that states it.
         "solved",
-        "converged",
         "agrees",
         # The optimizer's flags, asserted by its own test and by the case ids.
         "unique_optimum",

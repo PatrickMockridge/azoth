@@ -9,7 +9,6 @@ and, for a molar mass, g/mol - so its iteration path is the class's.
 
 from __future__ import annotations
 
-import math
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -69,14 +68,15 @@ def asphaltene_onset_fitting(
         initial = (
             0.0
             if initial_asphaltene_molar_mass is None
-            else input_to_si(spec, "initial_asphaltene_molar_mass", initial_asphaltene_molar_mass) * 1000.0
+            else 1000.0
+            * input_to_si(spec, "initial_asphaltene_molar_mass", initial_asphaltene_molar_mass)
         )
     else:
         raise InvalidInputError(
             "parameter_type", f"`{parameter_type}` is not `binary_interaction` or `molar_mass`"
         )
 
-    points = input_records_to_si(spec, "onset_points", list(onset_points))
+    points: list[dict[str, Any]] = input_records_to_si(spec, "onset_points", list(onset_points))
     for point in points:
         if not (float(point["temperature"]) > 0.0) or not (float(point["pressure"]) > 0.0):
             raise InvalidInputError(
@@ -129,9 +129,7 @@ def asphaltene_onset_fitting(
 
     observed = [float(point["pressure"]) / BARA for point in points]
     sigma = [
-        DEFAULT_STD_DEV_BAR
-        if point.get("std_dev") is None
-        else float(point["std_dev"]) / BARA
+        DEFAULT_STD_DEV_BAR if point.get("std_dev") is None else float(point["std_dev"]) / BARA
         for point in points
     ]
     temperatures = [float(point["temperature"]) for point in points]
@@ -177,7 +175,9 @@ def asphaltene_onset_fitting(
         converged=fitted.reason not in ("max_iterations_reached", "singular_matrix"),
         convergence_reason=fitted.reason,
         fitted_methane_kij=parameter if parameter_type == "binary_interaction" else None,
-        fitted_asphaltene_molar_mass=parameter / 1000.0 if parameter_type == "molar_mass" else None,
+        fitted_asphaltene_molar_mass=(
+            from_si(parameter / 1000.0, "kg/mol") if parameter_type == "molar_mass" else None
+        ),
         iterations=float(fitted.iterations),
         chi_square=fitted.chi_square,
         predictions=tuple(predictions),

@@ -29,7 +29,8 @@ fn every_case_in_the_spec() {
             common::input_str(case, "parameter_type"),
             case.input("base_methane_kij"),
             case.input("methane_kij"),
-            case.input("asphaltene_molar_mass").map(azoth_core::units::kilograms_per_mole),
+            case.input("asphaltene_molar_mass")
+                .map(azoth_core::units::kilograms_per_mole),
             case.input("start_pressure").map(pascals),
             case.input("min_pressure").map(pascals),
             case.input("pressure_step").map(pascals),
@@ -47,7 +48,8 @@ fn every_case_in_the_spec() {
         );
         assert_eq!(
             result.kind.as_str(),
-            case.expected_string("kind").expect("the case states a kind"),
+            case.expected_string("kind")
+                .expect("the case states a kind"),
             "{context}: the fallback kind"
         );
         common::assert_consistent(&result, context);

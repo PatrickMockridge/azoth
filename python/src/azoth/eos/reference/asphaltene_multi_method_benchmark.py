@@ -23,9 +23,11 @@ from azoth.core.result import (
     BenchmarkMethodRow,
     LiteratureCaseRow,
 )
+from azoth.core.result_base import BenchmarkConsensus, BenchmarkMethod
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import components as databank
+from azoth.eos.mixture import Mixture
 from azoth.eos.reference.asphaltene_stability import colloidal_instability_index
 from azoth.eos.reference.bubble_pressure import bubble_pressure
 from azoth.eos.reference.de_boer_asphaltene_screening import de_boer_asphaltene_screening
@@ -116,11 +118,15 @@ def _configure_from_sara(
     if sat_fraction > 0.75:
         factor *= 1.01
     return dataclasses.replace(
-        config, asphaltene_mass_fraction=asphaltenes, delta_asphaltene=config.delta_asphaltene * factor
+        config,
+        asphaltene_mass_fraction=asphaltenes,
+        delta_asphaltene=config.delta_asphaltene * factor,
     )
 
 
-def _calibrate(config: Config, mixture, temperature: float, pressure: float, z: list[float]) -> Config:
+def _calibrate(
+    config: Config, mixture: Mixture, temperature: float, pressure: float, z: list[float]
+) -> Config:
     """The class's ``calibrateCorrelation``: the heuristic prior on ``delta_L``'s slope."""
     try:
         state = oil_state(mixture, temperature, pressure, z, config)
@@ -163,24 +169,118 @@ def _risks_agree(first: str, second: str) -> bool:
 
 
 _LITERATURE = (
-    ("Hirschberg North Sea", "Hirschberg et al. (1984) SPE 11202", 450.0, 373.15, 175.0, 360.0,
-     730.0, 0.58, 0.26, 0.13, 0.03, 37.5, "Light undersaturated North Sea crude", "MODERATE_RISK"),
-    ("de Boer Oil A (Severe)", "de Boer et al. (1995) SPE 24987", 690.0, 388.15, 170.0, 580.0,
-     710.0, 0.66, 0.20, 0.10, 0.04, 41.0, "Very light crude with high undersaturation", "SEVERE_RISK"),
-    ("Burke Prinos (Greece)", "Burke et al. (1990) SPE 18273", 197.0, 395.15, 105.0, 165.0,
-     825.0, 0.42, 0.30, 0.18, 0.10, 35.0, "Medium crude with moderate asphaltene content",
-     "MODERATE_RISK"),
-    ("Jamaluddin Middle East", "Jamaluddin et al. (2002) SPE 74393", 345.0, 394.15, 207.0, 310.0,
-     770.0, 0.55, 0.24, 0.14, 0.07, 32.0, "Medium sour crude with notable asphaltene", "HIGH_RISK"),
-    ("Hammami Live Oil", "Hammami et al. (2000) SPE 58786", 400.0, 373.15, 180.0, 347.0,
-     745.0, 0.52, 0.28, 0.15, 0.05, 36.0, "Light oil with moderate asphaltene content",
-     "MODERATE_RISK"),
-    ("Hassi-Messaoud (Algeria)", "Kabour et al. (2014), Hassi-Messaoud field data", 480.0, 391.15,
-     140.0, 430.0, 695.0, 0.67, 0.19, 0.12, 0.02, 44.0,
-     "Very light condensate-like oil, severe asphaltene", "SEVERE_RISK"),
-    ("Akbarzadeh Heavy Oil", "Akbarzadeh et al. (2005) SPE 95514", 200.0, 353.15, 90.0, 155.0,
-     870.0, 0.32, 0.33, 0.22, 0.13, 22.0,
-     "Heavy oil with high asphaltene but good peptization", "LOW_RISK"),
+    (
+        "Hirschberg North Sea",
+        "Hirschberg et al. (1984) SPE 11202",
+        450.0,
+        373.15,
+        175.0,
+        360.0,
+        730.0,
+        0.58,
+        0.26,
+        0.13,
+        0.03,
+        37.5,
+        "Light undersaturated North Sea crude",
+        "MODERATE_RISK",
+    ),
+    (
+        "de Boer Oil A (Severe)",
+        "de Boer et al. (1995) SPE 24987",
+        690.0,
+        388.15,
+        170.0,
+        580.0,
+        710.0,
+        0.66,
+        0.20,
+        0.10,
+        0.04,
+        41.0,
+        "Very light crude with high undersaturation",
+        "SEVERE_RISK",
+    ),
+    (
+        "Burke Prinos (Greece)",
+        "Burke et al. (1990) SPE 18273",
+        197.0,
+        395.15,
+        105.0,
+        165.0,
+        825.0,
+        0.42,
+        0.30,
+        0.18,
+        0.10,
+        35.0,
+        "Medium crude with moderate asphaltene content",
+        "MODERATE_RISK",
+    ),
+    (
+        "Jamaluddin Middle East",
+        "Jamaluddin et al. (2002) SPE 74393",
+        345.0,
+        394.15,
+        207.0,
+        310.0,
+        770.0,
+        0.55,
+        0.24,
+        0.14,
+        0.07,
+        32.0,
+        "Medium sour crude with notable asphaltene",
+        "HIGH_RISK",
+    ),
+    (
+        "Hammami Live Oil",
+        "Hammami et al. (2000) SPE 58786",
+        400.0,
+        373.15,
+        180.0,
+        347.0,
+        745.0,
+        0.52,
+        0.28,
+        0.15,
+        0.05,
+        36.0,
+        "Light oil with moderate asphaltene content",
+        "MODERATE_RISK",
+    ),
+    (
+        "Hassi-Messaoud (Algeria)",
+        "Kabour et al. (2014), Hassi-Messaoud field data",
+        480.0,
+        391.15,
+        140.0,
+        430.0,
+        695.0,
+        0.67,
+        0.19,
+        0.12,
+        0.02,
+        44.0,
+        "Very light condensate-like oil, severe asphaltene",
+        "SEVERE_RISK",
+    ),
+    (
+        "Akbarzadeh Heavy Oil",
+        "Akbarzadeh et al. (2005) SPE 95514",
+        200.0,
+        353.15,
+        90.0,
+        155.0,
+        870.0,
+        0.32,
+        0.33,
+        0.22,
+        0.13,
+        22.0,
+        "Heavy oil with high asphaltene but good peptization",
+        "LOW_RISK",
+    ),
 )
 
 
@@ -284,6 +384,7 @@ def asphaltene_multi_method_benchmark(
             "sara_saturates", "the four SARA fractions are set together or not at all"
         )
     sara_set = provided == 4
+    sara_values = [value if value is not None else 0.0 for value in sara]
     density = (
         None if in_situ_density is None else input_to_si(spec, "in_situ_density", in_situ_density)
     )
@@ -303,7 +404,10 @@ def asphaltene_multi_method_benchmark(
 
     if density is not None and bubble is not None:
         screening = de_boer_asphaltene_screening(
-            from_si(reservoir, "Pa"), bubble, from_si(density, "kg/m**3"), sara[3]
+            from_si(reservoir, "Pa"),
+            bubble,
+            from_si(density, "kg/m**3"),
+            sara_values[3] if sara_set else None,
         )
         rows.append(
             BenchmarkMethodRow(
@@ -317,7 +421,7 @@ def asphaltene_multi_method_benchmark(
         )
 
     if sara_set:
-        cii = colloidal_instability_index(sara[0], sara[1], sara[2], sara[3])  # type: ignore[arg-type]
+        cii = colloidal_instability_index(*sara_values)
         rows.append(
             BenchmarkMethodRow(
                 method="sara_cii",
@@ -338,7 +442,7 @@ def asphaltene_multi_method_benchmark(
     onset_ri = measured_ri_onset
     if onset_ri is None and sara_set:
         try:
-            onset_ri = refractive_index_onset_from_sara(sara[0], sara[1], sara[2], sara[3]).onset_refractive_index  # type: ignore[arg-type]
+            onset_ri = refractive_index_onset_from_sara(*sara_values).onset_refractive_index
         except Exception:
             onset_ri = None
     if oil_ri is not None and onset_ri is not None:
@@ -375,9 +479,9 @@ def asphaltene_multi_method_benchmark(
     if api_gravity is not None:
         config = _configure_from_api(config, api_gravity)
     if sara_set:
-        config = _configure_from_sara(config, sara[0], sara[1], sara[2], sara[3])  # type: ignore[arg-type]
-    if sara[3] is not None:
-        config = dataclasses.replace(config, asphaltene_mass_fraction=sara[3])
+        config = _configure_from_sara(config, *sara_values)
+    if sara_set:
+        config = dataclasses.replace(config, asphaltene_mass_fraction=sara_values[3])
     config = _calibrate(config, mixture, t, p, values)
     upper, _lower = onset_pressures(
         mixture,
@@ -466,33 +570,46 @@ def asphaltene_multi_method_benchmark(
     consensus = None
     if count_total > 0.0:
         if stable_count >= count_total * 0.6:
-            consensus = "stable"
+            consensus = BenchmarkConsensus.STABLE
         elif high_count >= count_total * 0.6:
-            consensus = "high_risk"
+            consensus = BenchmarkConsensus.HIGH_RISK
         else:
-            consensus = "inconclusive"
+            consensus = BenchmarkConsensus.INCONCLUSIVE
 
     with_onset = [
         row for row in rows if row.onset_pressure is not None and row.absolute_error is not None
     ]
+    methods_with_onset: float | None = None
+    aad: float | None = None
+    aard: float | None = None
+    rmsd: float | None = None
+    max_error: float | None = None
+    best_method: BenchmarkMethod | None = None
+    best_error: Q | None = None
+    worst_method: BenchmarkMethod | None = None
+    worst_error: Q | None = None
     if measured is not None and with_onset:
-        errors = [row.absolute_error.to_base_units().magnitude for row in with_onset]
-        relatives = [row.relative_error for row in with_onset]
+        scored = []
+        for row in with_onset:
+            field_error = row.absolute_error
+            field_relative = row.relative_error
+            if field_error is None or field_relative is None:
+                continue
+            scored.append((row, field_error.to_base_units().magnitude, field_relative))
+        errors = [value for _, value, _ in scored]
+        relatives = [value for _, _, value in scored]
         count = float(len(errors))
         methods_with_onset = count
         aad = sum(errors) / count
         aard = sum(relatives) / count
         rmsd = math.sqrt(sum(error * error for error in errors) / count)
         max_error = max(errors)
-        best = min(with_onset, key=lambda row: row.absolute_error.to_base_units().magnitude)
-        worst = max(with_onset, key=lambda row: row.absolute_error.to_base_units().magnitude)
-        best_method = best.method
-        best_error = best.absolute_error
-        worst_method = worst.method
-        worst_error = worst.absolute_error
-    else:
-        methods_with_onset = aad = aard = rmsd = max_error = None
-        best_method = best_error = worst_method = worst_error = None
+        best_row = min(scored, key=lambda item: item[1])[0]
+        worst_row = max(scored, key=lambda item: item[1])[0]
+        best_method = BenchmarkMethod(best_row.method)
+        best_error = best_row.absolute_error
+        worst_method = BenchmarkMethod(worst_row.method)
+        worst_error = worst_row.absolute_error
 
     return AsphalteneBenchmarkResult(
         methods=tuple(rows),

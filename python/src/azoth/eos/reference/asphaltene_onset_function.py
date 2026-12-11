@@ -14,9 +14,10 @@ import dataclasses
 from collections.abc import Sequence
 
 from azoth import _models_gen
-from azoth.core.errors import InvalidInputError, SolverNotConvergedError
+from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import AsphalteneOnsetFunctionResult
+from azoth.core.result_base import AsphalteneOnsetKind
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import components as databank
@@ -67,7 +68,9 @@ def _scaled_kij(mixture: Mixture, names: list[str], index: int, kij: float) -> M
     asph_size = _size(mixture.components[index])
     lower = [name.lower() for name in names]
     methane_size = (
-        _size(mixture.components[lower.index("methane")]) if "methane" in lower else DEFAULT_METHANE_SIZE
+        _size(mixture.components[lower.index("methane")])
+        if "methane" in lower
+        else DEFAULT_METHANE_SIZE
     )
     methane_shape = size_asymmetry_kij(asph_size, methane_size, 1.0)
     matrix = [list(row) for row in mixture.kij]
@@ -88,7 +91,9 @@ def _molar_mass_mixture(
     mixture: Mixture, z: list[float], index: int, molar_mass_kg: float
 ) -> tuple[Mixture, list[float]]:
     """The class's ``applyMolarMass``: mass conserved, the molar mass clamped."""
-    clamped = min(max(molar_mass_kg * 1000.0, MINIMUM_ASPHALTENE_MW), MAXIMUM_ASPHALTENE_MW) / 1000.0
+    clamped = (
+        min(max(molar_mass_kg * 1000.0, MINIMUM_ASPHALTENE_MW), MAXIMUM_ASPHALTENE_MW) / 1000.0
+    )
     old = mixture.components[index].molar_mass
     if old is None:
         raise InvalidInputError(
@@ -143,19 +148,19 @@ def _scan(
     minimum: float,
     step: float,
     tolerance: float,
-) -> tuple[float, str]:
+) -> tuple[float, AsphalteneOnsetKind]:
     """The function's onset pressure in bara with its finite fallbacks."""
 
     def present(pressure_bara: float) -> bool:
         return _has_precipitate(mixture, index, asphaltene, temperature, pressure_bara, z, eos)
 
     if present(start):
-        return start, "start_precipitated"
+        return start, AsphalteneOnsetKind.START_PRECIPITATED
     previous = start
     iteration = 0
     while previous > minimum:
         if iteration >= MAXIMUM_ITERATIONS:
-            return start, "start_precipitated"
+            return start, AsphalteneOnsetKind.START_PRECIPITATED
         current = max(minimum, previous - step)
         if current == previous:
             raise InvalidInputError("pressure_step", "the step is too small to advance the search")
@@ -171,11 +176,11 @@ def _scan(
                 else:
                     high = middle
             if high - low > tolerance:
-                return start, "start_precipitated"
-            return 0.5 * (high + low), "onset"
+                return start, AsphalteneOnsetKind.START_PRECIPITATED
+            return 0.5 * (high + low), AsphalteneOnsetKind.ONSET
         previous = current
         iteration += 1
-    return minimum, "no_onset"
+    return minimum, AsphalteneOnsetKind.NO_ONSET
 
 
 def asphaltene_onset_function(
@@ -217,7 +222,9 @@ def asphaltene_onset_function(
         raise InvalidInputError("z", "the mole fractions do not sum to one")
 
     if asphaltene_component is not None:
-        matching = [i for i, name in enumerate(names) if name.lower() == asphaltene_component.lower()]
+        matching = [
+            i for i, name in enumerate(names) if name.lower() == asphaltene_component.lower()
+        ]
         if not matching:
             raise InvalidInputError(
                 "asphaltene_component",
@@ -269,7 +276,9 @@ def asphaltene_onset_function(
         else input_to_si(spec, "pressure_tolerance", pressure_tolerance) / BARA
     )
     if not (minimum > 0.0) or not (start >= minimum):
-        raise InvalidInputError("min_pressure", f"the range [{minimum}, {start}] bara is not positive")
+        raise InvalidInputError(
+            "min_pressure", f"the range [{minimum}, {start}] bara is not positive"
+        )
     if not (step > 0.0):
         raise InvalidInputError("pressure_step", "the step must be positive")
     if not (tolerance > 0.0):

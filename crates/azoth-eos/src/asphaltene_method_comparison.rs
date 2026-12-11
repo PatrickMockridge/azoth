@@ -14,13 +14,15 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins, pascals};
 use azoth_core::{AzothError, Result, apply_checks};
 
 use crate::asphaltene_onset_pressure::asphaltene_onset_pressure;
-use crate::asphaltene_stability::{colloidal_instability_index, resin_to_asphaltene_ratio, sara_risk};
-use crate::results::AsphalteneRisk;
+use crate::asphaltene_stability::{
+    colloidal_instability_index, resin_to_asphaltene_ratio, sara_risk,
+};
 use crate::databank;
 use crate::de_boer_asphaltene_screening::de_boer_asphaltene_screening;
 use crate::flory_huggins::oil_state;
 use crate::flory_huggins_asphaltene::config;
 use crate::model_gen;
+use crate::results::AsphalteneRisk;
 use crate::results::{
     AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneMethodComparisonResult,
     AsphalteneOnsetStatus, DeBoerRisk,
@@ -98,18 +100,28 @@ pub fn asphaltene_method_comparison(
     if let Some(bad) = z.iter().position(|&value| value < 0.0) {
         return Err(AzothError::invalid_input(
             "z",
-            format!("z[{bad}] is {} but a mole fraction cannot be negative", z[bad]),
+            format!(
+                "z[{bad}] is {} but a mole fraction cannot be negative",
+                z[bad]
+            ),
         ));
     }
     let sum: f64 = z.iter().sum();
     if (sum - 1.0).abs() > 1.0e-09 {
         return Err(AzothError::invalid_input(
             "z",
-            format!("the mole fractions sum to {sum}, not to one. They are checked, not renormalised"),
+            format!(
+                "the mole fractions sum to {sum}, not to one. They are checked, not renormalised"
+            ),
         ));
     }
 
-    let sara = [sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes];
+    let sara = [
+        sara_saturates,
+        sara_aromatics,
+        sara_resins,
+        sara_asphaltenes,
+    ];
     let provided = sara.iter().filter(|value| value.is_some()).count();
     if provided != 0 && provided != 4 {
         return Err(AzothError::invalid_input(
@@ -148,13 +160,9 @@ pub fn asphaltene_method_comparison(
     };
     let (mixture, _) = databank::mixture_of(&names, cubic, None)?;
 
-    let bubble = crate::bubble_pressure::bubble_pressure(
-        &mixture,
-        reservoir_temperature,
-        z,
-    )
-    .ok()
-    .map(|result| result.pressure.value);
+    let bubble = crate::bubble_pressure::bubble_pressure(&mixture, reservoir_temperature, z)
+        .ok()
+        .map(|result| result.pressure.value);
     let density = in_situ_density(
         &mixture,
         reservoir_temperature.value,
@@ -209,8 +217,8 @@ pub fn asphaltene_method_comparison(
     // The class's SARA flag is `cii >= 0.7` on the raw index, so an infinite index (a
     // zero aromatics-plus-resins denominator) is a problem.
     let sara_problem = cii_raw.is_some_and(|value| !value.is_nan() && value >= 0.7);
-    let problem_count = usize::from(de_boer_problem) + usize::from(cpa_problem)
-        + usize::from(sara_problem);
+    let problem_count =
+        usize::from(de_boer_problem) + usize::from(cpa_problem) + usize::from(sara_problem);
     let verdict = match problem_count {
         0 => AsphalteneComparisonVerdict::AllLowRisk,
         3 => AsphalteneComparisonVerdict::AllHighRisk,
@@ -225,7 +233,9 @@ pub fn asphaltene_method_comparison(
     Ok(AsphalteneMethodComparisonResult {
         bubble_point_pressure: bubble,
         in_situ_density: density,
-        api_gravity: screening.as_ref().and_then(|screening| screening.api_gravity),
+        api_gravity: screening
+            .as_ref()
+            .and_then(|screening| screening.api_gravity),
         de_boer_risk: de_boer_band,
         de_boer_index: screening.as_ref().map(|screening| screening.risk_index),
         cii,

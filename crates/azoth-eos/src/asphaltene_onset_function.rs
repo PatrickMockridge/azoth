@@ -56,10 +56,12 @@ const BARA: f64 = 1.0e5;
 /// `applyScaledKij`. Water is skipped and both directions are set.
 fn scaled_kij(mixture: Mixture, index: usize, kij: f64) -> Mixture {
     let asph_size = mixture.components()[index].tc.value / mixture.components()[index].pc.value;
-    let methane_size = mixture.index_of("methane").map_or(DEFAULT_METHANE_SIZE, |position| {
-        let row = &mixture.components()[position];
-        row.tc.value / row.pc.value
-    });
+    let methane_size = mixture
+        .index_of("methane")
+        .map_or(DEFAULT_METHANE_SIZE, |position| {
+            let row = &mixture.components()[position];
+            row.tc.value / row.pc.value
+        });
     let methane_shape = size_asymmetry_kij(asph_size, methane_size, 1.0);
     let mut mixture = mixture;
     for k in 0..mixture.len() {
@@ -141,7 +143,8 @@ fn parameterised_mixture(
                     "the molar-mass mode needs the asphaltene's molar mass".to_owned(),
                 )
             })?;
-            let clamped = (molar_mass.value * 1000.0).clamp(MINIMUM_ASPHALTENE_MW, MAXIMUM_ASPHALTENE_MW)
+            let clamped = (molar_mass.value * 1000.0)
+                .clamp(MINIMUM_ASPHALTENE_MW, MAXIMUM_ASPHALTENE_MW)
                 / 1000.0;
             let old_mass = mixture.components()[index].molar_mass.ok_or_else(|| {
                 AzothError::property_unavailable(
@@ -297,14 +300,19 @@ pub fn asphaltene_onset_function(
     if let Some(bad) = z.iter().position(|&value| value < 0.0) {
         return Err(AzothError::invalid_input(
             "z",
-            format!("z[{bad}] is {} but a mole fraction cannot be negative", z[bad]),
+            format!(
+                "z[{bad}] is {} but a mole fraction cannot be negative",
+                z[bad]
+            ),
         ));
     }
     let sum: f64 = z.iter().sum();
     if (sum - 1.0).abs() > 1.0e-09 {
         return Err(AzothError::invalid_input(
             "z",
-            format!("the mole fractions sum to {sum}, not to one. They are checked, not renormalised"),
+            format!(
+                "the mole fractions sum to {sum}, not to one. They are checked, not renormalised"
+            ),
         ));
     }
 

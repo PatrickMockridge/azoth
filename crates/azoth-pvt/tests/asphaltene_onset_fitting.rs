@@ -40,7 +40,8 @@ fn every_case_in_the_spec() {
             common::input_str(case, "parameter_type"),
             case.input("base_methane_kij"),
             case.input("initial_methane_kij"),
-            case.input("initial_asphaltene_molar_mass").map(kilograms_per_mole),
+            case.input("initial_asphaltene_molar_mass")
+                .map(kilograms_per_mole),
             &points(case),
             case.input("start_pressure").map(pascals),
             case.input("min_pressure").map(pascals),

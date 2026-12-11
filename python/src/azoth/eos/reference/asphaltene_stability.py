@@ -16,6 +16,7 @@ from azoth import _models_gen
 from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import AsphalteneEnvelopeRow, AsphalteneStabilityResult
+from azoth.core.result_base import AsphalteneRisk
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import components as databank
@@ -61,23 +62,25 @@ def resin_asphaltene_ratio(resins: float, asphaltenes: float) -> float:
     return math.inf if asphaltenes < 1.0e-10 else resins / asphaltenes
 
 
-def sara_band(cii: float) -> str:
+def sara_band(cii: float) -> AsphalteneRisk:
     """The class's ``evaluateSARAStability`` bands."""
     if not math.isfinite(cii):
-        return "moderate_risk"
+        return AsphalteneRisk.MODERATE_RISK
     if cii < CII_STABLE_LIMIT:
-        return "stable"
+        return AsphalteneRisk.STABLE
     if cii < CII_UNSTABLE_LIMIT:
-        return "moderate_risk"
+        return AsphalteneRisk.MODERATE_RISK
     if cii < CII_SEVERE_LIMIT:
-        return "high_risk"
-    return "severe_risk"
+        return AsphalteneRisk.HIGH_RISK
+    return AsphalteneRisk.SEVERE_RISK
 
 
-def _de_boer_band(reservoir: float, saturation: float, density: float) -> tuple[str, float | None]:
+def _de_boer_band(
+    reservoir: float, saturation: float, density: float
+) -> tuple[AsphalteneRisk, float | None]:
     """The class's ``deBoerScreening``: LOW_RISK below saturation, else the plot's bands."""
     if reservoir - saturation < 0.0:
-        return "low_risk", None
+        return AsphalteneRisk.LOW_RISK, None
     screening = de_boer_asphaltene_screening(
         from_si(reservoir, "Pa"),
         from_si(saturation, "Pa"),
@@ -85,10 +88,10 @@ def _de_boer_band(reservoir: float, saturation: float, density: float) -> tuple[
         None,
     )
     mapping = {
-        "no_problem": "stable",
-        "slight_problem": "low_risk",
-        "moderate_problem": "moderate_risk",
-        "severe_problem": "high_risk",
+        "no_problem": AsphalteneRisk.STABLE,
+        "slight_problem": AsphalteneRisk.LOW_RISK,
+        "moderate_problem": AsphalteneRisk.MODERATE_RISK,
+        "severe_problem": AsphalteneRisk.HIGH_RISK,
     }
     return mapping[screening.risk], screening.risk_index
 
@@ -148,11 +151,15 @@ def asphaltene_stability(
     else:
         cii_value = None
         ratio_value = None
-        risk = "moderate_risk"
+        risk = AsphalteneRisk.MODERATE_RISK
 
     de_boer_band = None
     de_boer_index = None
-    if reservoir_pressure is not None and saturation_pressure is not None and in_situ_density is not None:
+    if (
+        reservoir_pressure is not None
+        and saturation_pressure is not None
+        and in_situ_density is not None
+    ):
         de_boer_band, de_boer_index = _de_boer_band(
             input_to_si(spec, "reservoir_pressure", reservoir_pressure),
             input_to_si(spec, "saturation_pressure", saturation_pressure),
