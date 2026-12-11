@@ -45,6 +45,7 @@ stated allowance is added, or `none` only when the headline must be blocked.
 
 ```python
 from azoth.feed.risk import build, validate
+
 register = build(worksheet, open_items)
 assert not validate(register)
 ```

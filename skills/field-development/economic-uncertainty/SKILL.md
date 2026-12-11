@@ -47,6 +47,7 @@ the class fraction to the result directly.
 
 ```python
 from azoth.feed.economics import compute
+
 result = compute(basis, risks)
 assert result["headline_gate"]["status"] == "clear"
 ```

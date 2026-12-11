@@ -44,6 +44,7 @@ it used and the command that produced them; it is not forced into one id.
 
 ```python
 from azoth.feed.sheets import write_sheet
+
 paths = write_sheet(record, Path("calculations"), name="CALC-001")
 ```
 

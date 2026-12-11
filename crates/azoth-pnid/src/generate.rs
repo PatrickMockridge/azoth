@@ -224,6 +224,8 @@ pub fn from_flowsheet(
 
     let mut report = FromFlowsheetReport::default();
     let positions = instance_positions(flowsheet);
+    // numerics-ok: the paired min/max fold identities; an empty set gives a negative span
+    // that `.max(1.0)` restores, and nothing is placed from it.
     let min_x = positions.values().map(|(x, _)| *x).fold(f64::MAX, f64::min);
     let max_x = positions.values().map(|(x, _)| *x).fold(f64::MIN, f64::max);
     let min_y = positions.values().map(|(_, y)| *y).fold(f64::MAX, f64::min);

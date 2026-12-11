@@ -43,6 +43,7 @@ is not required and no probability distribution is claimed.
 
 ```python
 from azoth.feed.economics import compute
+
 result = compute(basis, risks)
 print(result["capex"]["low"], result["capex"]["high"], result["headline_gate"])
 ```

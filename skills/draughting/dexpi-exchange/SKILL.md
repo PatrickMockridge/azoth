@@ -50,6 +50,7 @@ refused and record the unit as an open item.
 
 ```python
 from azoth import dexpi
+
 xml, report = dexpi.export_process(document, palette, options)
 assert dexpi.validate(xml)["semantic"] == "valid"
 ```
