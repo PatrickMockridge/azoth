@@ -97,6 +97,7 @@ def _pure_mercury_mixture(eos: str) -> tuple[Mixture, IdealGasModel]:
 
 
 def _pure_state(eos: str, t: float, p: float) -> PhaseState:
+    """The pure condensed mercury reference's liquid-root state at a temperature and pressure."""
     mixture, _ = _pure_mercury_mixture(eos)
     reduced = reduced_parameters(mixture, t, p)
     return phase_state(reduced, mixture.effective_kij(t), [1.0], liquid=True)

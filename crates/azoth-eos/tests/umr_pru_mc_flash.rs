@@ -3,6 +3,8 @@
 //! Values are `validation/neqsim/captures/umr_pru_mc_probe.tsv`. The phase order is the
 //! solver's and is not promised, so the fractions are compared as a sorted multiset.
 
+#![allow(clippy::excessive_precision)] // the literals are the capture's digits, kept verbatim
+
 use azoth_core::units::{kelvins, pascals};
 use azoth_eos::umr_pru_mc_flash;
 

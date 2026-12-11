@@ -164,7 +164,7 @@ fn mean_mercury_fugacity(
         let x = result.x[phase][mercury_index];
         let phi = result.ln_phi[phase][mercury_index].exp();
         let fugacity = x * phi * pressure.value;
-        if !(fugacity > 0.0) || !fugacity.is_finite() {
+        if fugacity <= 0.0 || !fugacity.is_finite() {
             return Err(AzothError::invalid_input(
                 "components",
                 format!(
@@ -179,7 +179,7 @@ fn mean_mercury_fugacity(
         sum += moles / fugacity;
         total += moles;
     }
-    if !(total > 0.0) {
+    if total <= 0.0 || !total.is_finite() {
         return Err(AzothError::invalid_input(
             "components",
             "the reference flash holds no mercury to weight the mean fugacity",
@@ -272,7 +272,7 @@ pub fn mercury_phase_equilibrium(
         ));
     }
     let feed_moles = total_moles.unwrap_or(1.0);
-    if !(feed_moles > 0.0) {
+    if feed_moles <= 0.0 || !feed_moles.is_finite() {
         return Err(AzothError::invalid_input(
             "total_moles",
             "the feed moles must be positive",
@@ -281,7 +281,7 @@ pub fn mercury_phase_equilibrium(
     let mixture = fluid_mixture(eos, components)?;
     let hg_fraction = z[mercury_index];
     let feed_mercury_moles = hg_fraction * feed_moles;
-    if !(feed_mercury_moles > 0.0) {
+    if feed_mercury_moles <= 0.0 || !feed_mercury_moles.is_finite() {
         return Err(AzothError::invalid_input(
             "z",
             "the fluid holds no mercury to distribute",
@@ -289,7 +289,7 @@ pub fn mercury_phase_equilibrium(
     }
     let other_moles = (1.0 - hg_fraction) * feed_moles;
     let pure_fugacity = pure_mercury_fugacity(eos, T, P)?;
-    if !(pure_fugacity > 0.0) || !pure_fugacity.is_finite() {
+    if pure_fugacity <= 0.0 || !pure_fugacity.is_finite() {
         return Err(AzothError::invalid_input(
             "P",
             format!("the pure mercury fugacity is {pure_fugacity}; a state needs a positive one"),
@@ -339,7 +339,7 @@ pub fn mercury_phase_equilibrium(
         };
     }
     let (reference_result, reference_fugacity) =
-        reference.ok_or_else(|| AzothError::SolverNotConverged {
+        reference.ok_or(AzothError::SolverNotConverged {
             iterations: 12,
             residual: f64::NAN,
             tolerance: 0.1,
@@ -398,7 +398,7 @@ pub fn mercury_phase_equilibrium(
             let composition = phase.composition(mercury_index);
             let state = phase_state_of(&mixture, T, P, &composition, phase.side)?;
             let fugacity = composition[mercury_index] * state.ln_phi[mercury_index].exp() * P.value;
-            if !(fugacity > 0.0) || !fugacity.is_finite() {
+            if fugacity <= 0.0 || !fugacity.is_finite() {
                 return Err(AzothError::invalid_input(
                     "components",
                     format!(

@@ -4,6 +4,8 @@
 //! from NeqSim at 588eeac. The phase order is the solver's and is not promised, so every
 //! phase is found by its label rather than by index.
 
+#![allow(clippy::excessive_precision)] // the literals are the capture's digits, kept verbatim
+
 use azoth_core::units::{kelvins, pascals};
 use azoth_eos::mercury_phase_equilibrium;
 
