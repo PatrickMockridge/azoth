@@ -2208,7 +2208,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.mercury_phase_equilibrium',
         "name": 'Mercury phase equilibrium with a separate condensed mercury phase',
         "spec": {'path': 'specs/models/eos/mercury_phase_equilibrium.toml', 'sha256': 'd0cda9e7cc51ae69f2f4215e5b9bceb610a51c5b0b01ba06ec331bd96a9bb15a'},
-        "code": [{'path': 'python/src/azoth/eos/reference/mercury_phase_equilibrium.py', 'sha256': 'b03263a42a6a105bbc703ca0d837cfbac9dbde88a6d843770d5bc928e80c33c8'}, {'path': 'crates/azoth-eos/src/mercury_phase_equilibrium.rs', 'sha256': 'd70a482e8bf84b30649602914e634a866ff337b7afa2dd5371a199e4507a2bda'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/mercury_phase_equilibrium.py', 'sha256': '58c932fb3d27a4c395030caa831ab7dad2aa6f093e6cd9520cc288cdf39f5cc5'}, {'path': 'crates/azoth-eos/src/mercury_phase_equilibrium.rs', 'sha256': '932e74df789073f6fc5ab8df4f72ac51c03cab0a51f1e97db154caff43fbddd6'}],
         "source": 'NeqSim master `MercuryPhaseEquilibrium`',
         "verification": 'partially_verified',
         "validation_cases": 0,

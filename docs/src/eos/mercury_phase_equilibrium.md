@@ -93,6 +93,16 @@ not an equation, and both implementations read it from here.
 | `near_saturation_below` | components = ['methane', 'propane', 'mercury'], eos = umr_pru_mc, T = 293.15, P = 5000000.0, z = [0.8999999541317963, 0.09999999490353292, 5.0964670687539437e-08] | phase_count = 1, free_mercury_state = none, saturation_ratio = 0.9990000018499392 |
 | `near_saturation_above` | components = ['methane', 'propane', 'mercury'], eos = umr_pru_mc, T = 293.15, P = 5000000.0, z = [0.8999999540399682, 0.09999999489332981, 5.1066702055076856e-08] | phase_count = 1, free_mercury_state = liquid, free_mercury_fraction = 5.101568636870937e-11, saturation_ratio = 1.0010018534324079 |
 
+## How far this is checked
+**`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
+
+- Tests: 10 declared, every one run
+- External check: no external validation case names it
+
+The same account travels with every result this returns: `result.provenance`
+carries the status, the spec and both kernels with a SHA-256 of each, and which
+declared checks *that call* could not evaluate.
+
 ## References
 
 - Kossifos, S. (2022). *Mercury in Natural Gas and Liquid Hydrocarbons and New Numerical and Experimental Methods to Simulate and Evaluate Processes for Mercury Removal and Mercury Reduction.* PhD thesis, NTUA. The mercury-solubility workflow the class follows.

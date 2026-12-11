@@ -72,6 +72,16 @@ not an equation, and both implementations read it from here.
 | `sour_wet_gas_at_30_c_60_bara` | components = ['nitrogen', 'CO2', 'methane', 'ethane', 'propane', 'i-butane', 'n-butane', 'i-pentane', 'n-pentane', 'n-hexane', 'benzene', 'c-hexane', 'toluene', 'n-heptane', 'H2S', 'water', 'mercury'], T = 303.15, P = 6000000.0, z = [0.009708737815533981, 0.019417475631067962, 0.8252427143203883, 0.06796116470873788, 0.02912621344660194, 0.0048543689077669904, 0.007766990252427185, 0.0019417475631067962, 0.0019417475631067962, 0.0009708737815533981, 0.00048543689077669904, 0.00048543689077669904, 0.00048543689077669904, 0.00048543689077669904, 0.009708737815533981, 0.019417475631067962, 5.000000000000001e-09] | phase_count = 2 |
 | `liquid_mercury_feed_at_20_c_21_bara` | components = ['nitrogen', 'CO2', 'methane', 'ethane', 'propane', 'i-butane', 'n-butane', 'i-pentane', 'n-pentane', 'n-hexane', 'n-heptane', 'n-octane', 'n-nonane', 'nC10', 'nC13', 'nC17', 'nC20', 'water', 'mercury'], T = 293.15, P = 2100000.0, z = [0.005, 0.02, 0.55, 0.07, 0.04, 0.01, 0.02, 0.01, 0.01, 0.015, 0.02, 0.02, 0.01, 0.015, 0.01, 0.008, 0.007, 0.15, 0.01] | phase_count = 3 |
 
+## How far this is checked
+**`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
+
+- Tests: 4 declared, every one run
+- External check: no external validation case names it
+
+The same account travels with every result this returns: `result.provenance`
+carries the status, the spec and both kernels with a SHA-256 of each, and which
+declared checks *that call* could not evaluate.
+
 ## References
 
 - Voutsas, E.; Magoulas, K.; Tassios, D. (2004). "Universal mixing rule for cubic equations of state." Industrial & Engineering Chemistry Research 43(19), 6238-6246. DOI 10.1021/ie049580p.
