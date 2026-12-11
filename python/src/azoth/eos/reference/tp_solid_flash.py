@@ -43,7 +43,7 @@ from azoth.eos.reference._mixture_state import (
     phase_state,
     reduced_parameters,
 )
-from azoth.eos.reference.pt_flash import pt_flash
+from azoth.eos.reference.pt_flash import _pt_flash
 from azoth.eos.reference.solid_fugacity import R, _solid_fugacity_on
 
 MODEL_ID = "eos.tp_solid_flash"
@@ -280,13 +280,38 @@ def tp_solid_flash(
     except ValueError:
         raise InvalidInputError("solid", f"`{solid}` is not one of the feed's components") from None
 
+    return _solid_flash_on(mixture, index, solid, T, P, t_si, p_si, z, eos, warnings)
+
+
+def _solid_flash_on(
+    mixture: Mixture,
+    index: int,
+    solid: str,
+    T: Q,
+    P: Q,
+    t_si: float,
+    p_si: float,
+    z: list[float],
+    eos: str,
+    warnings: list[Warning],
+) -> TpSolidFlashResult:
+    """The solid flash on a mixture the caller has already built.
+
+    The seam exists for the asphaltene onset function, whose binary-interaction and
+    molar-mass modes change the fluid before the same flash; the name-built mixture the
+    public id takes cannot express a custom ``kij`` or a re-characterised asphaltene.
+    """
+    spec = _models_gen.model(MODEL_ID)
+    n = len(z)
     algorithm = spec["algorithm"]
     tolerance = float(algorithm["tolerance"])
     cap = int(algorithm["max_iterations"])
     reduced = reduced_parameters(mixture, t_si, p_si)
     phi_solid = _tabulated_solid_fugacity(mixture, index, solid, t_si, p_si, T, P, eos)
 
-    flash = pt_flash(mixture, T, P, z)
+    # NeqSim's ``TPflash`` returns its last iterate at the cap rather than throwing;
+    # ``strict=False`` is that contract, and the solid flash is seeded by it.
+    flash = _pt_flash(mixture, T, P, z, strict=False)[0]
     if flash.vapour_fraction is not None:
         phases = [
             _FluidPhase(1.0 - flash.vapour_fraction, list(flash.x), True),

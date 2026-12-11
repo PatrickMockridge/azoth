@@ -1,0 +1,410 @@
+# pressure onset: methane 0.30 / n-heptane 0.65 / asphaltene 0.05, SRK
+
+state.temperature_K = 450.000000000000
+state.start_bara = 500.000000000000
+state.min_bara = 200.000000000000
+state.step_bara = 25.0000000000000
+  onset_pressure_bara = 429.345703125000
+  lower_onset_pressure_bara = NaN
+  onset_found = 1.00000000000000
+  precipitated_fraction = 7.84316473313729e-05
+  final_temperature_K = 450.000000000000
+  final_pressure_bara = 429.345703125000
+  onset_MPa = 42.9345703125000
+  onset_psia = 6227.13294853462
+  onset_Pa = 42934570.3125000
+  solid_at_onset_minus = 0.000145503796725455
+  solid_at_onset_plus = 0.00000000000000
+
+state.temperature_K = 450.000000000000
+state.start_bara = 500.000000000000
+state.min_bara = 495.000000000000
+state.step_bara = 10.0000000000000
+  onset_pressure_bara = NaN
+  lower_onset_pressure_bara = NaN
+  onset_found = 0.00000000000000
+  precipitated_fraction = 0.00000000000000
+  final_temperature_K = 450.000000000000
+  final_pressure_bara = 495.000000000000
+
+state.temperature_K = 350.000000000000
+state.start_bara = 500.000000000000
+state.min_bara = 490.000000000000
+state.step_bara = 5.00000000000000
+  # search failed: IllegalStateException: Asphaltene is already precipitated at the starting pressure; choose an undersaturated start to bracket onset
+
+state.temperature_K = 450.000000000000
+state.start_bara = 500.000000000000
+state.min_bara = 495.000000000000
+state.step_bara = 0.00100000000000000
+  # search failed: IllegalStateException: Asphaltene pressure search exhausted before reaching the minimum pressure
+step[0.00000000000000] = refused: IllegalArgumentException
+step[-1.00000000000000] = refused: IllegalArgumentException
+step[NaN] = refused: IllegalArgumentException
+
+# stability analyzer
+sara[0.400000000000000,0.350000000000000,0.150000000000000,0.100000000000000].cii = 1.00000000000000
+sara[0.100000000000000].resin_ratio = 1.50000000000000
+sara[0.100000000000000].risk = HIGH_RISK
+sara[0.500000000000000,0.300000000000000,0.150000000000000,0.0500000000000000].cii = 1.22222222222222
+sara[0.0500000000000000].resin_ratio = 3.00000000000000
+sara[0.0500000000000000].risk = SEVERE_RISK
+deboer[200,180,850] = STABLE
+deboer[800,100,700] = HIGH_RISK
+onset_pressure[450] = 429.335937500000
+lower_onset_pressure = NaN
+onset_temperature[500] = 448.593750000000
+bubble_point[450] = 109.654713335766
+bubble_point[373.15] = 96.7750108834300
+envelope[0] = 449.000000000000,483.945312500000,NaN,109.505846386884
+envelope[1] = 449.500000000000,455.117187500000,NaN,109.580196788173
+envelope[2] = 450.000000000000,429.335937500000,NaN,109.654713335766
+envelope[3] = 450.500000000000,406.210937500000,NaN,109.729404006947
+envelope[4] = 451.000000000000,385.351562500000,NaN,109.804276888455
+dry.onset = refused: IllegalArgumentException
+
+# method comparison
+report.line = │ Onset Pressure: Unavailable: Asphaltene onset requires a characterized asphaltene component with positive inventory; a generic heavy TBP fraction is insufficient
+bubble_point_bara = 49.3878905554146
+in_situ_density = 667.614020805968
+cpa_onset_bara = NaN
+deboer.risk = SEVERE_PROBLEM
+deboer.index = 9.23821703173056
+deboer.api = 80.4488141204345
+cii = 1.22222222222222
+resin_ratio = 3.00000000000000
+sara_risk = SEVERE_RISK
+
+# onset function: cubicOil at 363.15 K
+binary[-0.05] = 194.531250000000
+binary[-0.08] = 14.5312500000000
+binary[0.00] = 600.000000000000
+binary.separation = 180.000000000000
+molar_mass[600] = 192.343750000000
+molar_mass[600].mass_before = 0.00300000000000000
+molar_mass[600].mass_after = 0.00300000000000000
+molar_mass[600].molar_mass = 0.600000000000000
+molar_mass[2000] = 10.0000000000000
+molar_mass.separation = 182.343750000000
+association.on_cubic = refused: IllegalStateException
+
+# onset fitting: cubicOil, binary interaction
+data[355.000000000000] = 293.593750000000
+data[363.150000000000] = 194.531250000000
+data[375.000000000000] = 41.4062500000000
+
+========================================
+ASPHALTENE ONSET FITTING RESULTS
+========================================
+
+Fitted Parameters:
+  Fitted parameter: -0.0500
+
+Experimental vs Calculated:
+T [K]     | P_exp [bar] | P_calc [bar] | Error [%]
+----------|-------------|--------------|----------
+   355.00 |       293.6 |        293.6 |   +0.00%
+   363.15 |       194.5 |        194.5 |   +0.00%
+   375.00 |        41.4 |         41.4 |   +0.00%
+----------|-------------|--------------|----------
+Average Absolute Error: 0.00%
+
+solved = 1.00000000000000
+fitted[0] = -0.0499998903929789
+predicted[355.000000000000] = 293.593750000000
+predicted[363.150000000000] = 194.531250000000
+predicted[375.000000000000] = 41.4062500000000
+iterations = 8
+chi_square = 0.00000000000000
+converged = 1.00000000000000
+convergence_reason = CHI_SQUARE_TOLERANCE
+no_data.solved = 0.00000000000000
+
+========================================
+ASPHALTENE ONSET FITTING RESULTS
+========================================
+
+Fitted Parameters:
+  Fitted parameter: 0.0000
+
+Experimental vs Calculated:
+T [K]     | P_exp [bar] | P_calc [bar] | Error [%]
+----------|-------------|--------------|----------
+   363.15 |       194.5 |        500.0 | +157.03%
+----------|-------------|--------------|----------
+Average Absolute Error: 157.03%
+
+no_guess.solved = 1.00000000000000
+
+# multi-method benchmark
+
+benchmark[cubic]
+  method[DeBoer].name = De Boer Screening
+  method[DeBoer].risk = MODERATE_PROBLEM
+  method[DeBoer].onset = NaN
+  method[DeBoer].bubble = 132.178767664000
+  method[DeBoer].abs_error = NaN
+  method[DeBoer].rel_error = NaN
+  method[DeBoer].detail[risk_index] = 6.65564876582220
+  method[DeBoer].detail[undersaturation_bar] = 217.821232336000
+  method[DeBoer].detail[api_gravity] = 57.1666666666667
+  method[DeBoer].detail[description] = Moderate Problem - Asphaltene management recommended
+  method[SARA_CII].name = SARA CII Analysis
+  method[SARA_CII].risk = HIGH_RISK
+  method[SARA_CII].onset = NaN
+  method[SARA_CII].bubble = NaN
+  method[SARA_CII].abs_error = NaN
+  method[SARA_CII].rel_error = NaN
+  method[SARA_CII].detail[CII] = 1.22222222222222
+  method[SARA_CII].detail[R_A_ratio] = 2.00000000000000
+  method[SARA_CII].detail[stability_assessment] = Asphaltene Stability Assessment:
+  CII = 1.222
+  R/A = 2.000
+  Status: HIGH RISK - Significant precipitation expected
+  R/A indicates marginal peptization
+
+  method[RefractiveIndex].name = Refractive Index Screening
+  method[RefractiveIndex].risk = HIGHLY_UNSTABLE
+  method[RefractiveIndex].onset = NaN
+  method[RefractiveIndex].bubble = NaN
+  method[RefractiveIndex].abs_error = NaN
+  method[RefractiveIndex].rel_error = NaN
+  method[RefractiveIndex].detail[ri_oil] = 1.43340978907511
+  method[RefractiveIndex].detail[ri_onset] = 1.47114285715596
+  method[RefractiveIndex].detail[ri_margin] = -0.0377330680808470
+  method[RefractiveIndex].detail[description] = Highly Unstable - RI well below onset, severe precipitation expected
+  method[FloryHuggins].name = Flory-Huggins Regular Solution
+  method[FloryHuggins].risk = STABLE
+  method[FloryHuggins].onset = 248.205566406250
+  method[FloryHuggins].bubble = NaN
+  method[FloryHuggins].abs_error = 68.2055664062500
+  method[FloryHuggins].rel_error = 37.8919813368056
+  method[FloryHuggins].detail[asphaltene_solubility_parameter_MPa05] = 21.0000000000000
+  method[FloryHuggins].detail[asphaltene_MW_gmol] = 750.000000000000
+  method[FloryHuggins].curve_points = 30
+  method[FloryHuggins].curve[0] = 350.000000000000,0.00000000000000
+  method[FloryHuggins].curve[10] = 232.758620689655,4.16021860679674
+  method[FloryHuggins].curve[20] = 115.517241379310,9.64202814964187
+  method[Pedersen_Cubic].name = Pedersen Cubic EOS (L-L split)
+  method[Pedersen_Cubic].risk = STABLE
+  method[Pedersen_Cubic].onset = NaN
+  method[Pedersen_Cubic].bubble = NaN
+  method[Pedersen_Cubic].abs_error = NaN
+  method[Pedersen_Cubic].rel_error = NaN
+  method[Pedersen_Cubic].detail[asphaltene_Tc_K] = 1165.09086307094
+  method[Pedersen_Cubic].detail[asphaltene_Pc_bar] = 15.5152436278640
+  method[Pedersen_Cubic].detail[asphaltene_omega] = 0.918517520007578
+  method[Pedersen_Cubic].detail[asphaltene_MW_gmol] = 1200.00000000000
+  method[Pedersen_Cubic].detail[asphaltene_density_gcc] = 1.15000000000000
+  agreement[DeBoer,DeBoer] = 1.00000000000000
+  agreement[DeBoer,SARA_CII] = 1.00000000000000
+  agreement[DeBoer,RefractiveIndex] = 0.00000000000000
+  agreement[DeBoer,FloryHuggins] = 1.00000000000000
+  agreement[DeBoer,Pedersen_Cubic] = 1.00000000000000
+  agreement[SARA_CII,DeBoer] = 1.00000000000000
+  agreement[SARA_CII,SARA_CII] = 1.00000000000000
+  agreement[SARA_CII,RefractiveIndex] = 1.00000000000000
+  agreement[SARA_CII,FloryHuggins] = 0.00000000000000
+  agreement[SARA_CII,Pedersen_Cubic] = 0.00000000000000
+  agreement[RefractiveIndex,DeBoer] = 0.00000000000000
+  agreement[RefractiveIndex,SARA_CII] = 1.00000000000000
+  agreement[RefractiveIndex,RefractiveIndex] = 1.00000000000000
+  agreement[RefractiveIndex,FloryHuggins] = 1.00000000000000
+  agreement[RefractiveIndex,Pedersen_Cubic] = 1.00000000000000
+  agreement[FloryHuggins,DeBoer] = 1.00000000000000
+  agreement[FloryHuggins,SARA_CII] = 0.00000000000000
+  agreement[FloryHuggins,RefractiveIndex] = 1.00000000000000
+  agreement[FloryHuggins,FloryHuggins] = 1.00000000000000
+  agreement[FloryHuggins,Pedersen_Cubic] = 1.00000000000000
+  agreement[Pedersen_Cubic,DeBoer] = 1.00000000000000
+  agreement[Pedersen_Cubic,SARA_CII] = 0.00000000000000
+  agreement[Pedersen_Cubic,RefractiveIndex] = 1.00000000000000
+  agreement[Pedersen_Cubic,FloryHuggins] = 1.00000000000000
+  agreement[Pedersen_Cubic,Pedersen_Cubic] = 1.00000000000000
+  statistics[methods_with_onset] = 1.00000000000000
+  statistics[measured_onset_bara] = 180.000000000000
+  statistics[AAD_bar] = 68.2055664062500
+  statistics[AARD_pct] = 37.8919813368056
+  statistics[RMSD_bar] = 68.2055664062500
+  statistics[max_error_bar] = 68.2055664062500
+  statistics[best_method] = FloryHuggins
+  statistics[best_method_error_bar] = 68.2055664062500
+  statistics[worst_method] = FloryHuggins
+  statistics[worst_method_error_bar] = 68.2055664062500
+
+benchmark[cpa]
+  method[DeBoer].name = De Boer Screening
+  method[DeBoer].risk = MODERATE_PROBLEM
+  method[DeBoer].onset = NaN
+  method[DeBoer].bubble = 140.255759910348
+  method[DeBoer].abs_error = NaN
+  method[DeBoer].rel_error = NaN
+  method[DeBoer].detail[risk_index] = 6.40885178051713
+  method[DeBoer].detail[undersaturation_bar] = 209.744240089652
+  method[DeBoer].detail[api_gravity] = 57.1666666666667
+  method[DeBoer].detail[description] = Moderate Problem - Asphaltene management recommended
+  method[SARA_CII].name = SARA CII Analysis
+  method[SARA_CII].risk = HIGH_RISK
+  method[SARA_CII].onset = NaN
+  method[SARA_CII].bubble = NaN
+  method[SARA_CII].abs_error = NaN
+  method[SARA_CII].rel_error = NaN
+  method[SARA_CII].detail[CII] = 1.22222222222222
+  method[SARA_CII].detail[R_A_ratio] = 2.00000000000000
+  method[SARA_CII].detail[stability_assessment] = Asphaltene Stability Assessment:
+  CII = 1.222
+  R/A = 2.000
+  Status: HIGH RISK - Significant precipitation expected
+  R/A indicates marginal peptization
+
+  method[RefractiveIndex].name = Refractive Index Screening
+  method[RefractiveIndex].risk = HIGHLY_UNSTABLE
+  method[RefractiveIndex].onset = NaN
+  method[RefractiveIndex].bubble = NaN
+  method[RefractiveIndex].abs_error = NaN
+  method[RefractiveIndex].rel_error = NaN
+  method[RefractiveIndex].detail[ri_oil] = 1.43340978907511
+  method[RefractiveIndex].detail[ri_onset] = 1.47114285715596
+  method[RefractiveIndex].detail[ri_margin] = -0.0377330680808470
+  method[RefractiveIndex].detail[description] = Highly Unstable - RI well below onset, severe precipitation expected
+  method[FloryHuggins].name = Flory-Huggins Regular Solution
+  method[FloryHuggins].risk = STABLE
+  method[FloryHuggins].onset = 235.330566406250
+  method[FloryHuggins].bubble = NaN
+  method[FloryHuggins].abs_error = 55.3305664062500
+  method[FloryHuggins].rel_error = 30.7392035590278
+  method[FloryHuggins].detail[asphaltene_solubility_parameter_MPa05] = 21.0000000000000
+  method[FloryHuggins].detail[asphaltene_MW_gmol] = 750.000000000000
+  method[FloryHuggins].curve_points = 30
+  method[FloryHuggins].curve[0] = 350.000000000000,0.00000000000000
+  method[FloryHuggins].curve[10] = 232.758620689655,0.926742902774097
+  method[FloryHuggins].curve[20] = 115.517241379310,7.55596662574654
+  method[CPA_EOS].name = CPA EOS (SRK-CPA)
+  method[CPA_EOS].risk = ERROR
+  method[CPA_EOS].onset = NaN
+  method[CPA_EOS].bubble = NaN
+  method[CPA_EOS].abs_error = NaN
+  method[CPA_EOS].rel_error = NaN
+  method[CPA_EOS].detail[error] = Asphaltene is already precipitated at the starting pressure; choose an undersaturated start to bracket onset
+  method[Pedersen_Cubic].name = Pedersen Cubic EOS (L-L split)
+  method[Pedersen_Cubic].risk = STABLE
+  method[Pedersen_Cubic].onset = NaN
+  method[Pedersen_Cubic].bubble = NaN
+  method[Pedersen_Cubic].abs_error = NaN
+  method[Pedersen_Cubic].rel_error = NaN
+  method[Pedersen_Cubic].detail[asphaltene_Tc_K] = 1165.09086307094
+  method[Pedersen_Cubic].detail[asphaltene_Pc_bar] = 15.5152436278640
+  method[Pedersen_Cubic].detail[asphaltene_omega] = 0.918517520007578
+  method[Pedersen_Cubic].detail[asphaltene_MW_gmol] = 1200.00000000000
+  method[Pedersen_Cubic].detail[asphaltene_density_gcc] = 1.15000000000000
+  agreement[DeBoer,DeBoer] = 1.00000000000000
+  agreement[DeBoer,SARA_CII] = 1.00000000000000
+  agreement[DeBoer,RefractiveIndex] = 0.00000000000000
+  agreement[DeBoer,FloryHuggins] = 1.00000000000000
+  agreement[DeBoer,CPA_EOS] = 1.00000000000000
+  agreement[DeBoer,Pedersen_Cubic] = 1.00000000000000
+  agreement[SARA_CII,DeBoer] = 1.00000000000000
+  agreement[SARA_CII,SARA_CII] = 1.00000000000000
+  agreement[SARA_CII,RefractiveIndex] = 1.00000000000000
+  agreement[SARA_CII,FloryHuggins] = 0.00000000000000
+  agreement[SARA_CII,CPA_EOS] = 1.00000000000000
+  agreement[SARA_CII,Pedersen_Cubic] = 0.00000000000000
+  agreement[RefractiveIndex,DeBoer] = 0.00000000000000
+  agreement[RefractiveIndex,SARA_CII] = 1.00000000000000
+  agreement[RefractiveIndex,RefractiveIndex] = 1.00000000000000
+  agreement[RefractiveIndex,FloryHuggins] = 1.00000000000000
+  agreement[RefractiveIndex,CPA_EOS] = 0.00000000000000
+  agreement[RefractiveIndex,Pedersen_Cubic] = 1.00000000000000
+  agreement[FloryHuggins,DeBoer] = 1.00000000000000
+  agreement[FloryHuggins,SARA_CII] = 0.00000000000000
+  agreement[FloryHuggins,RefractiveIndex] = 1.00000000000000
+  agreement[FloryHuggins,FloryHuggins] = 1.00000000000000
+  agreement[FloryHuggins,CPA_EOS] = 1.00000000000000
+  agreement[FloryHuggins,Pedersen_Cubic] = 1.00000000000000
+  agreement[CPA_EOS,DeBoer] = 1.00000000000000
+  agreement[CPA_EOS,SARA_CII] = 1.00000000000000
+  agreement[CPA_EOS,RefractiveIndex] = 0.00000000000000
+  agreement[CPA_EOS,FloryHuggins] = 1.00000000000000
+  agreement[CPA_EOS,CPA_EOS] = 1.00000000000000
+  agreement[CPA_EOS,Pedersen_Cubic] = 1.00000000000000
+  agreement[Pedersen_Cubic,DeBoer] = 1.00000000000000
+  agreement[Pedersen_Cubic,SARA_CII] = 0.00000000000000
+  agreement[Pedersen_Cubic,RefractiveIndex] = 1.00000000000000
+  agreement[Pedersen_Cubic,FloryHuggins] = 1.00000000000000
+  agreement[Pedersen_Cubic,CPA_EOS] = 1.00000000000000
+  agreement[Pedersen_Cubic,Pedersen_Cubic] = 1.00000000000000
+  statistics[methods_with_onset] = 1.00000000000000
+  statistics[measured_onset_bara] = 180.000000000000
+  statistics[AAD_bar] = 55.3305664062500
+  statistics[AARD_pct] = 30.7392035590278
+  statistics[RMSD_bar] = 55.3305664062500
+  statistics[max_error_bar] = 55.3305664062500
+  statistics[best_method] = FloryHuggins
+  statistics[best_method_error_bar] = 55.3305664062500
+  statistics[worst_method] = FloryHuggins
+  statistics[worst_method_error_bar] = 55.3305664062500
+
+literature_cases
+  case[Hirschberg North Sea].reference = Hirschberg et al. (1984) SPE 11202
+  case[Hirschberg North Sea].reservoir_bara = 450.000000000000
+  case[Hirschberg North Sea].reservoir_K = 373.150000000000
+  case[Hirschberg North Sea].bubble_bara = 175.000000000000
+  case[Hirschberg North Sea].onset_bara = 360.000000000000
+  case[Hirschberg North Sea].density = 730.000000000000
+  case[Hirschberg North Sea].sara = 0.580000000000000,0.260000000000000,0.130000000000000,0.0300000000000000
+  case[Hirschberg North Sea].api = 37.5000000000000
+  case[Hirschberg North Sea].observation = MODERATE_RISK
+  case[de Boer Oil A (Severe)].reference = de Boer et al. (1995) SPE 24987
+  case[de Boer Oil A (Severe)].reservoir_bara = 690.000000000000
+  case[de Boer Oil A (Severe)].reservoir_K = 388.150000000000
+  case[de Boer Oil A (Severe)].bubble_bara = 170.000000000000
+  case[de Boer Oil A (Severe)].onset_bara = 580.000000000000
+  case[de Boer Oil A (Severe)].density = 710.000000000000
+  case[de Boer Oil A (Severe)].sara = 0.660000000000000,0.200000000000000,0.100000000000000,0.0400000000000000
+  case[de Boer Oil A (Severe)].api = 41.0000000000000
+  case[de Boer Oil A (Severe)].observation = SEVERE_RISK
+  case[Burke Prinos (Greece)].reference = Burke et al. (1990) SPE 18273
+  case[Burke Prinos (Greece)].reservoir_bara = 197.000000000000
+  case[Burke Prinos (Greece)].reservoir_K = 395.150000000000
+  case[Burke Prinos (Greece)].bubble_bara = 105.000000000000
+  case[Burke Prinos (Greece)].onset_bara = 165.000000000000
+  case[Burke Prinos (Greece)].density = 825.000000000000
+  case[Burke Prinos (Greece)].sara = 0.420000000000000,0.300000000000000,0.180000000000000,0.100000000000000
+  case[Burke Prinos (Greece)].api = 35.0000000000000
+  case[Burke Prinos (Greece)].observation = MODERATE_RISK
+  case[Jamaluddin Middle East].reference = Jamaluddin et al. (2002) SPE 74393
+  case[Jamaluddin Middle East].reservoir_bara = 345.000000000000
+  case[Jamaluddin Middle East].reservoir_K = 394.150000000000
+  case[Jamaluddin Middle East].bubble_bara = 207.000000000000
+  case[Jamaluddin Middle East].onset_bara = 310.000000000000
+  case[Jamaluddin Middle East].density = 770.000000000000
+  case[Jamaluddin Middle East].sara = 0.550000000000000,0.240000000000000,0.140000000000000,0.0700000000000000
+  case[Jamaluddin Middle East].api = 32.0000000000000
+  case[Jamaluddin Middle East].observation = HIGH_RISK
+  case[Hammami Live Oil].reference = Hammami et al. (2000) SPE 58786
+  case[Hammami Live Oil].reservoir_bara = 400.000000000000
+  case[Hammami Live Oil].reservoir_K = 373.150000000000
+  case[Hammami Live Oil].bubble_bara = 180.000000000000
+  case[Hammami Live Oil].onset_bara = 347.000000000000
+  case[Hammami Live Oil].density = 745.000000000000
+  case[Hammami Live Oil].sara = 0.520000000000000,0.280000000000000,0.150000000000000,0.0500000000000000
+  case[Hammami Live Oil].api = 36.0000000000000
+  case[Hammami Live Oil].observation = MODERATE_RISK
+  case[Hassi-Messaoud (Algeria)].reference = Kabour et al. (2014), Hassi-Messaoud field data
+  case[Hassi-Messaoud (Algeria)].reservoir_bara = 480.000000000000
+  case[Hassi-Messaoud (Algeria)].reservoir_K = 391.150000000000
+  case[Hassi-Messaoud (Algeria)].bubble_bara = 140.000000000000
+  case[Hassi-Messaoud (Algeria)].onset_bara = 430.000000000000
+  case[Hassi-Messaoud (Algeria)].density = 695.000000000000
+  case[Hassi-Messaoud (Algeria)].sara = 0.670000000000000,0.190000000000000,0.120000000000000,0.0200000000000000
+  case[Hassi-Messaoud (Algeria)].api = 44.0000000000000
+  case[Hassi-Messaoud (Algeria)].observation = SEVERE_RISK
+  case[Akbarzadeh Heavy Oil].reference = Akbarzadeh et al. (2005) SPE 95514
+  case[Akbarzadeh Heavy Oil].reservoir_bara = 200.000000000000
+  case[Akbarzadeh Heavy Oil].reservoir_K = 353.150000000000
+  case[Akbarzadeh Heavy Oil].bubble_bara = 90.0000000000000
+  case[Akbarzadeh Heavy Oil].onset_bara = 155.000000000000
+  case[Akbarzadeh Heavy Oil].density = 870.000000000000
+  case[Akbarzadeh Heavy Oil].sara = 0.320000000000000,0.330000000000000,0.220000000000000,0.130000000000000
+  case[Akbarzadeh Heavy Oil].api = 22.0000000000000
+  case[Akbarzadeh Heavy Oil].observation = LOW_RISK

@@ -1,0 +1,31 @@
+model = "eos.asphaltene_method_comparison"
+
+# The row is `validation/neqsim/captures/asphaltene_remainder_probe.tsv`: the pin's cubic
+# test fluid, asphaltene-free, at 400 bara and 373.15 K with SARA (0.50, 0.30, 0.15, 0.05).
+
+[[cases]]
+id = "the_uncharacterized_cubic_at_reservoir_conditions"
+tolerance = 1.0e-09
+source = "Methane 0.15, ethane 0.05, propane 0.05, n-butane 0.05, n-pentane 0.05, n-hexane 0.10, n-heptane 0.15, n-octane 0.15, nC10 0.25 at 400 bara/373.15 K: bubble point 49.3878905554146 bara, density 667.614020805968 kg/m3, API 80.4488141204345, De Boer SEVERE at index 9.23821703173056, CII 1.2222222, R/A 3, and the onset unavailable because the feed carries no asphaltene."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-butane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "nC10"]
+z = [0.15, 0.05, 0.05, 0.05, 0.05, 0.10, 0.15, 0.15, 0.25]
+eos = "srk"
+reservoir_temperature = 373.15
+reservoir_pressure = 4.0e7
+sara_saturates = 0.50
+sara_aromatics = 0.30
+sara_resins = 0.15
+sara_asphaltenes = 0.05
+[cases.expected]
+bubble_point_pressure = 4.93878905554146e6
+in_situ_density = 667.614020805968
+api_gravity = 80.4488141204345
+de_boer_risk = "high_risk"
+de_boer_index = 9.23821703173056
+cii = 1.22222222222222
+resin_ratio = 3.0
+sara_risk = "severe_risk"
+onset_status = "unavailable"
+verdict = "all_high_risk"
+confidence = "high"

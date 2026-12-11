@@ -224,8 +224,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # Leachman PH and PS flash models. 554-557: the EOS-CG property vector and phase
     # state, the AGA8-DETAIL phase state and the GERG-water phase. 558-560: the asphaltene
     # temperature onset and the Flory-Huggins state and onset. 561: the CPA water phase
-    # boundary.
-    assert len(registered) == 561
+    # boundary. 562-567: the asphaltene onset pressure, onset function, stability, method
+    # comparison, multi-method benchmark and the pvt onset fitting.
+    assert len(registered) == 567
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

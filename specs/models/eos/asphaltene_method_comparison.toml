@@ -1,0 +1,155 @@
+id = "eos.asphaltene_method_comparison"
+name = "Asphaltene method comparison"
+kind = "procedure"
+assumptions = [
+    "**the fluid properties are computed, not supplied**: the bubble point is `eos.bubble_pressure` at the reservoir temperature, the in-situ density is the oil phase's from the Flory-Huggins state's flash, and the API gravity is the De Boer screening's.",
+    "**the De Boer screening is the raw plot**, `eos.de_boer_asphaltene_screening`, with the computed bubble point and density and the SARA asphaltenes as its content. The comparison does not use the analyzer's below-saturation shortcut.",
+    "**the SARA index and the analyzer's risk are the analyzer's formulas**, and the thermodynamic onset is the pressure flash from the reservoir pressure to 1 bara at the reservoir temperature with the class's defaults.",
+    "**the onset's three outcomes are named**: `converged` when an upper onset is bracketed, `not_found` when the scan completes without one, and `unavailable` when the search cannot run (no characterized asphaltene, or a state it refuses).",
+    "**the verdict is the three problem flags**: De Boer not STABLE, the analyzer not STABLE, the SARA index at or above `0.7`; none is `all_low_risk`, all three `all_high_risk`, else `disagree`. Confidence is `high` when they agree and `moderate` when they do not.",
+    "**the four SARA fractions are set together or not at all**; without them the SARA index is absent, its risk is MODERATE, and the De Boer screening has no asphaltene content.",
+    "**the class's report and quick summary are presentation.** This id carries the numbers and the verdict the report is built from.",
+    "**the temperatures and pressures are SI.** The class's reservoir conditions are bara and its densities kg/m3; this id takes Pa and K and returns the density in kg/m3.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AsphalteneMethodComparison` is the port source; its `calculateFluidProperties`, `runComparison` and the De Boer, SARA and onset classes under it.",
+    "`validation/neqsim/captures/asphaltene_remainder_probe.tsv` - the pin's asphaltene-free cubic at 400 bara/373.15 K: bubble point 49.3878905554146 bara, density 667.614020805968 kg/m3, API 80.4488141204345, De Boer SEVERE with index 9.23821703173056, CII 1.2222222, and the unavailable onset.",
+]
+[source]
+standard = "NeqSim master `AsphalteneMethodComparison`"
+edition = "Its `runComparison`, `calculateFluidProperties`, `getQuickSummary`, `getBubblePointPressure`, `getInSituDensity`, `getCpaOnsetPressure` and the De Boer and analyzer accessors, over `bubblePointPressureFlash`, the two onset flashes and the SARA formulas."
+
+[source.neqsim]
+class = "AsphalteneMethodComparison"
+members = [
+    "AsphalteneMethodComparison.runComparison",
+    "AsphalteneMethodComparison.calculateFluidProperties",
+    "AsphalteneMethodComparison.getQuickSummary",
+    "AsphalteneMethodComparison.getBubblePointPressure",
+    "AsphalteneMethodComparison.getInSituDensity",
+    "AsphalteneMethodComparison.getCpaOnsetPressure",
+    "AsphalteneMethodComparison.setSARAFractions",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "composed_asphaltene_comparison"
+initialisation = "input_state"
+convergence = "absolute"
+tolerance = 0.1
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name; the asphaltene is needed only by the onset."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under."
+[inputs.reservoir_temperature]
+unit = "K"
+description = "the reservoir temperature the bubble point and the onset are evaluated at."
+[inputs.reservoir_pressure]
+unit = "Pa"
+description = "the reservoir pressure the density is read at and the onset search starts from."
+[inputs.sara_saturates]
+unit = "dimensionless"
+optional = true
+description = "the SARA saturates weight fraction; set with the other three."
+[inputs.sara_aromatics]
+unit = "dimensionless"
+optional = true
+description = "the SARA aromatics weight fraction."
+[inputs.sara_resins]
+unit = "dimensionless"
+optional = true
+description = "the SARA resins weight fraction."
+[inputs.sara_asphaltenes]
+unit = "dimensionless"
+optional = true
+description = "the SARA asphaltenes weight fraction; also the De Boer screening's asphaltene content."
+[outputs]
+[outputs.bubble_point_pressure]
+unit = "Pa"
+optional = true
+description = "the bubble-point pressure at the reservoir temperature, absent when the flash fails."
+[outputs.in_situ_density]
+unit = "kg/m**3"
+optional = true
+description = "the in-situ oil density at the reservoir state, absent when the flash fails."
+[outputs.api_gravity]
+unit = "dimensionless"
+optional = true
+description = "the De Boer API gravity, absent when the density gives no positive specific gravity."
+[outputs.de_boer_risk]
+type = "enum"
+values = ["stable", "low_risk", "moderate_risk", "high_risk", "severe_risk"]
+optional = true
+description = "the De Boer band mapped onto the analyzer's five."
+[outputs.de_boer_index]
+unit = "dimensionless"
+optional = true
+description = "the De Boer risk index."
+[outputs.cii]
+unit = "dimensionless"
+optional = true
+description = "the Colloidal Instability Index, absent when no SARA set was given."
+[outputs.resin_ratio]
+unit = "dimensionless"
+optional = true
+description = "the resin-to-asphaltene ratio, absent when no SARA set was given."
+[outputs.sara_risk]
+type = "enum"
+values = ["stable", "low_risk", "moderate_risk", "high_risk", "severe_risk"]
+description = "the SARA stability band; MODERATE when no SARA set was given."
+[outputs.onset_pressure]
+unit = "Pa"
+optional = true
+description = "the thermodynamic onset pressure, absent unless the search converged."
+[outputs.onset_status]
+type = "enum"
+values = ["converged", "not_found", "unavailable"]
+description = "how the onset search ended."
+[outputs.verdict]
+type = "enum"
+values = ["all_low_risk", "all_high_risk", "disagree"]
+description = "the three-method verdict."
+[outputs.confidence]
+type = "enum"
+values = ["high", "moderate"]
+description = "the confidence in the verdict."
+[[valid_range]]
+quantity = "reservoir_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "reservoir_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneMethodComparison.runComparison"
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneMethodComparison constructor, the caller's system and reservoir state"
+[provenance.algorithm.convergence]
+source = "NeqSim AsphalteneOnsetPressureFlash.refinePressure"
+[provenance.algorithm.tolerance]
+source = "NeqSim AsphalteneOnsetPressureFlash.pressureTolerance"
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneOnsetPressureFlash.MAX_ITERATIONS"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AsphalteneMethodComparison"
+[implementations]
+python = "azoth.eos.asphaltene_method_comparison"
+rust = "azoth_eos::asphaltene_method_comparison"

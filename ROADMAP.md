@@ -240,9 +240,9 @@ process model needs.
   `HydrateRiskMapper` (`eos.hydrate_risk_map`) and `SurfCooldownAnalyzer`
   (`eos.surf_cooldown`). **One class is left**: `CO2CorrosionAnalyzer`, whose pH comes from an
   electrolyte-CPA flash this tree does not carry the system route for; it is Tier 4's alone.
-  The asphaltene screens still owed stay carried on NeqSim defect `#3913` - the two pure
-  De Boer and refractive-index screens are Tier 3's and are ported there - and the one wax
-  (`WaxCurveCalculator`) belongs to Tier 3's wax bullet. **The correlation and reservoir half
+  The asphaltene screens are Tier 3's and are ported there, with the defect that carried
+  them, NeqSim `#3913`, closed at the pin; the one wax (`WaxCurveCalculator`) belongs to
+  Tier 3's wax bullet. **The correlation and reservoir half
   of `pvtsimulation/` is here, as six `pvt.*` ids**: `pvt.black_oil_correlations`,
   `pvt.gas_correlations` and `pvt.water_correlations` are the three scalar tables,
   `pvt.decline_curve` the Arps and Duong arithmetic, and `pvt.gas_material_balance` and
@@ -538,54 +538,52 @@ The specialist physics.
   models share: the Morgan-Kobayashi vaporization enthalpy, the former-composition
   normalisation, the coefficient guard and the solid coefficient. `process/chemistry/wax/` is
   carried with the process tier.
-- **Asphaltene, carried on a defect upstream rather than for want of a port.**
-  `AsphalteneCharacterization`, `PedersenAsphalteneCharacterization`,
-  `AsphalteneOnsetPressureFlash`, `AsphalteneOnsetTemperatureFlash`, the
-  `pvtsimulation/flowassurance/` screens (`DeBoerAsphalteneScreening`,
-  `FloryHugginsAsphalteneModel`, `RefractiveIndexAsphalteneScreening`,
-  `AsphalteneStabilityAnalyzer`, `AsphalteneMethodComparison`,
-  `AsphalteneMultiMethodBenchmark`), the onset fitting pair (`AsphalteneOnsetFitting`,
-  `AsphalteneOnsetFunction`) and `process/chemistry/asphaltene/`.
-  The two onset flashes are the reachable pair, and what they scan over is a `TPflash` with
-  `setSolidPhaseCheck("asphaltene")` — a call that **turns on the multiphase check as a side
-  effect** (`SystemThermo.addSolidPhase`), which then skips `Flash`'s own solid hook and hands
-  back a two-phase fluid collapsed to the feed. Measured on methane 0.30 / n-heptane 0.70 at
-  333.15 K and 60 bara: `GAS 0.092231647152` against `OIL 0.907768352848` without the solid
-  check, and one phase at `x = z` with it. So the sweep the onset is found along is not a
-  sequence of states, and only its endpoint — reached where a solid forms and `SolidFlash`
-  re-derives the phases — is a state at all. The coefficient the family's solid is built on is
-  ported (`eos.solid_fugacity`, `eos.tp_solid_flash`); the solid-check defect is **filed
-  upstream as NeqSim `#3913` and closed at the pin**, so this family is an ordinary slice,
-  not a blocked one, ported in dependency order. The wax family's three models above are
+- **Asphaltene.** Ported in full. The row was carried on the solid-check defect
+  (`SystemThermo.addSolidPhase` turning on the multiphase check and collapsing the fluid),
+  **filed upstream as NeqSim `#3913` and closed at the pin**; the solid the family scans over
+  is `eos.solid_fugacity` and `eos.tp_solid_flash`. The wax family's three models above are
   `#3914`.
   **The flow-assurance solids are ported**: `AsphalteneSolidModel`
   (`eos.asphaltene_solid_calibration`, `eos.asphaltene_solid_model`,
-  `eos.asphaltene_solid_onset`), whose `sizeAsymmetryKij` is what the family row's
-  `AsphalteneOnsetFunction` reads; `NaphthenatePrecipitationModel`
-  (`eos.naphthenate_precipitation_model`) and `NaphthenateModelFitting`
-  (`eos.naphthenate_model_fitting`); and `SilicaScaleSaturation`
-  (`eos.silica_scale_saturation`, `eos.silica_dissolution_constant`). The fitting's
-  `applyTo` and the model's report maps are the caller's.
+  `eos.asphaltene_solid_onset`), whose `sizeAsymmetryKij` is what `AsphalteneOnsetFunction`
+  reads; `NaphthenatePrecipitationModel` (`eos.naphthenate_precipitation_model`) and
+  `NaphthenateModelFitting` (`eos.naphthenate_model_fitting`); and
+  `SilicaScaleSaturation` (`eos.silica_scale_saturation`,
+  `eos.silica_dissolution_constant`). The fitting's `applyTo` and the report maps are the
+  caller's.
   **The two pure screens are ported**: `DeBoerAsphalteneScreening` as
   `eos.de_boer_boundaries` and `eos.de_boer_asphaltene_screening`, and
   `RefractiveIndexAsphalteneScreening` as `eos.refractive_index_from_density`,
   `eos.refractive_index_onset_from_sara` and `eos.refractive_index_stability`. Their report
   methods and the system-backed bubble-point and in-situ-density helpers are the caller's.
-  **The reachable core is ported**: `AsphalteneOnsetTemperatureFlash` as
-  `eos.asphaltene_onset_temperature` - the solid-check scan over `eos.tp_solid_flash`, which
-  pins the dissolution transition at `439.24375` K on the 2 mol% fluid at 60 bara and
-  `320.80625` K on a lean one - and `FloryHugginsAsphalteneModel` as
-  `eos.flory_huggins_asphaltene` (the state at a temperature and pressure, both
-  solubility-parameter routes, the gamma split and the live-oil basis) and
-  `eos.flory_huggins_asphaltene_onset` (the pressure scan; the probe's calibrated fluid
-  brackets `97.07470703125` and `80.0` bara). **The pressure onset is not ported**: the
-  placeholder row has zero density tables, so precipitation rises with pressure and no
-  inventory gives an upper onset to bracket - the class returns its own start or nothing.
+  **The onset pair is ported**: `AsphalteneOnsetTemperatureFlash` as
+  `eos.asphaltene_onset_temperature` (the dissolution transition at `439.24375` K on the
+  2 mol% fluid at 60 bara and `320.80625` K on a lean one) and
+  `AsphalteneOnsetPressureFlash` as `eos.asphaltene_onset_pressure`, the same scan and
+  bisection with the pressure coordinate - the pin's 450 K fixture brackets
+  `429.345703125` bara, and the placeholder row's zero density tables are why the pressure
+  onset exists only where the fluid's own fugacities move it. `FloryHugginsAsphalteneModel`
+  is `eos.flory_huggins_asphaltene` (the state, both solubility-parameter routes, the gamma
+  split and the live-oil basis) and `eos.flory_huggins_asphaltene_onset` (the pressure scan;
+  the probe's calibrated fluid brackets `97.07470703125` and `80.0` bara).
+  **The fitting pair is ported**: `AsphalteneOnsetFunction` as
+  `eos.asphaltene_onset_function` - the size-scaled interaction and the mass-conserving
+  molar mass, with the class's finite start/minimum fallbacks - and
+  `AsphalteneOnsetFitting` as `pvt.asphaltene_onset_fitting`, the generic
+  Levenberg-Marquardt `pvt.regression` already carries. The association and combined modes
+  need a CPA phase and are a caller's; the fitting's CPA/Pedersen models likewise.
+  **The analyzer and its two reports are ported**: `AsphalteneStabilityAnalyzer` as
+  `eos.asphaltene_stability` (the CII and its bands, the De Boer delegation, the onset pair,
+  the bubble point and the precipitation envelope), `AsphalteneMethodComparison` as
+  `eos.asphaltene_method_comparison` (De Boer, SARA and the thermodynamic onset with the
+  three-flag verdict), and `AsphalteneMultiMethodBenchmark` as
+  `eos.asphaltene_multi_method_benchmark` (the De Boer, SARA, refractive-index and
+  Flory-Huggins arms, their agreement, error statistics and the seven literature cases).
+  The benchmark's CPA-EOS and Pedersen-cubic arms need a caller CPA system, a multiphase
+  L-L sweep and `PedersenAsphalteneCharacterization`'s re-characterisation; its JSON,
+  comparison table and wall-clock timing are presentation.
   The 10 bara temperature transition the probe records is `isAsphalteneRich`'s liquid branch,
   not a solid: a fresh solid-check flash at those states reports two fluid phases.
-  The remaining five are chained on the flash pair and the LM stack:
-  `AsphalteneStabilityAnalyzer`, `AsphalteneOnsetFunction`, `AsphalteneOnsetFitting`,
-  `AsphalteneMethodComparison` and `AsphalteneMultiMethodBenchmark`.
 - **Hydrogen and cryogenic.** Ported, each with the id that carries it:
   `thermo/util/leachman/` as `eos.hydrogen_phase`, the Leachman equation of state for the two
   spin isomers with both the dilute and the dense root selectable;

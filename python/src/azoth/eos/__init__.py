@@ -84,7 +84,12 @@ from azoth.core.result import (
     AntoineVaporPressureResult,
     AqueousViscosityResult,
     ArgonSolidPhaseResult,
+    AsphalteneMethodComparisonResult,
+    AsphalteneBenchmarkResult,
+    AsphalteneOnsetFunctionResult,
+    AsphalteneOnsetPressureResult,
     AsphalteneOnsetTemperatureResult,
+    AsphalteneStabilityResult,
     AsphalteneSolidCalibrationResult,
     AsphalteneSolidModelResult,
     AsphalteneSolidOnsetResult,
@@ -453,6 +458,10 @@ __all__ = [
     "ammonia_phase",
     "antoine_vapor_pressure",
     "argon_solid_phase",
+    "asphaltene_method_comparison",
+    "asphaltene_multi_method_benchmark",
+    "asphaltene_onset_function",
+    "asphaltene_onset_pressure",
     "asphaltene_onset_temperature",
     "asphaltene_solid_calibration",
     "asphaltene_solid_model",
@@ -982,7 +991,12 @@ _SIDDIQI_LUCAS_DIFFUSIVITY = "eos.siddiqi_lucas_diffusivity"
 _SILICA_DISSOLUTION_CONSTANT = "eos.silica_dissolution_constant"
 _SILICA_SCALE_SATURATION = "eos.silica_scale_saturation"
 _ASPHALTENE_SOLID_CALIBRATION = "eos.asphaltene_solid_calibration"
+_ASPHALTENE_METHOD_COMPARISON = "eos.asphaltene_method_comparison"
+_ASPHALTENE_MULTI_METHOD_BENCHMARK = "eos.asphaltene_multi_method_benchmark"
+_ASPHALTENE_ONSET_FUNCTION = "eos.asphaltene_onset_function"
+_ASPHALTENE_ONSET_PRESSURE = "eos.asphaltene_onset_pressure"
 _ASPHALTENE_ONSET_TEMPERATURE = "eos.asphaltene_onset_temperature"
+_ASPHALTENE_STABILITY = "eos.asphaltene_stability"
 _ASPHALTENE_SOLID_MODEL = "eos.asphaltene_solid_model"
 _ASPHALTENE_SOLID_ONSET = "eos.asphaltene_solid_onset"
 _FLORY_HUGGINS_ASPHALTENE = "eos.flory_huggins_asphaltene"
@@ -8673,6 +8687,222 @@ def asphaltene_onset_temperature(
         search_decreasing=search_decreasing,
         eos=eos,
         asphaltene_component=asphaltene_component,
+    )
+
+
+def asphaltene_onset_pressure(
+    components: Sequence[str],
+    start_pressure: Q,
+    temperature: Q,
+    z: Sequence[float],
+    min_pressure: Q | None = None,
+    pressure_step: Q | None = None,
+    pressure_tolerance: Q | None = None,
+    search_lower_onset: bool | None = None,
+    eos: str = "srk",
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetPressureResult:
+    """The pressure at which a solid asphaltene appears as pressure falls.
+
+    A walk down from ``start_pressure``, a solid-check flash at every trial and a
+    bisection on the first change in whether a precipitate is present; with
+    ``search_lower_onset`` the walk continues to the re-dissolution pressure.
+
+    Raises:
+        InvalidInputError: for a feed without exactly one asphaltene, an asphaltene
+            with no inventory, or a non-positive step or range.
+        SolverNotConvergedError: if the start is already precipitated or the scan
+            exhausts its budget.
+
+    See :func:`azoth.eos.reference.asphaltene_onset_pressure`.
+    """
+    return resolve(_ASPHALTENE_ONSET_PRESSURE)(  # type: ignore[no-any-return]
+        components=components,
+        start_pressure=start_pressure,
+        temperature=temperature,
+        z=z,
+        min_pressure=min_pressure,
+        pressure_step=pressure_step,
+        pressure_tolerance=pressure_tolerance,
+        search_lower_onset=search_lower_onset,
+        eos=eos,
+        asphaltene_component=asphaltene_component,
+    )
+
+
+def asphaltene_onset_function(
+    components: Sequence[str],
+    temperature: Q,
+    z: Sequence[float],
+    eos: str = "srk",
+    parameter_type: str = "binary_interaction",
+    base_methane_kij: float | None = None,
+    methane_kij: float | None = None,
+    asphaltene_molar_mass: Q | None = None,
+    start_pressure: Q | None = None,
+    min_pressure: Q | None = None,
+    pressure_step: Q | None = None,
+    pressure_tolerance: Q | None = None,
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetFunctionResult:
+    """One onset at a temperature for a fitted parameter.
+
+    The class's finite fallbacks are kept: an already-precipitated start answers the
+    start, and a scan with no transition answers its minimum, so the Jacobian stays
+    defined. The two cubic modes are the size-scaled interaction and the molar mass.
+
+    Raises:
+        InvalidInputError: for a feed without exactly one asphaltene, a parameter type
+            and parameter that disagree, or a non-positive search setting.
+
+    See :func:`azoth.eos.reference.asphaltene_onset_function`.
+    """
+    return resolve(_ASPHALTENE_ONSET_FUNCTION)(  # type: ignore[no-any-return]
+        components=components,
+        temperature=temperature,
+        z=z,
+        eos=eos,
+        parameter_type=parameter_type,
+        base_methane_kij=base_methane_kij,
+        methane_kij=methane_kij,
+        asphaltene_molar_mass=asphaltene_molar_mass,
+        start_pressure=start_pressure,
+        min_pressure=min_pressure,
+        pressure_step=pressure_step,
+        pressure_tolerance=pressure_tolerance,
+        asphaltene_component=asphaltene_component,
+    )
+
+
+def asphaltene_stability(
+    components: Sequence[str],
+    temperature: Q,
+    pressure: Q,
+    z: Sequence[float],
+    eos: str = "srk",
+    sara_saturates: float | None = None,
+    sara_aromatics: float | None = None,
+    sara_resins: float | None = None,
+    sara_asphaltenes: float | None = None,
+    reservoir_pressure: Q | None = None,
+    saturation_pressure: Q | None = None,
+    in_situ_density: Q | None = None,
+    envelope_min_temperature: Q | None = None,
+    envelope_max_temperature: Q | None = None,
+    envelope_points: float | None = None,
+) -> AsphalteneStabilityResult:
+    """The stability analyzer's screening and its onset evidence.
+
+    The SARA index and its bands, the De Boer delegation, the solid onset pressure and
+    temperature, the bubble point, and the precipitation envelope. A piece the state
+    cannot answer is absent rather than an error.
+
+    Raises:
+        InvalidInputError: for a partial SARA or envelope group, or a composition that
+            does not sum to one.
+
+    See :func:`azoth.eos.reference.asphaltene_stability`.
+    """
+    return resolve(_ASPHALTENE_STABILITY)(  # type: ignore[no-any-return]
+        components=components,
+        temperature=temperature,
+        pressure=pressure,
+        z=z,
+        eos=eos,
+        sara_saturates=sara_saturates,
+        sara_aromatics=sara_aromatics,
+        sara_resins=sara_resins,
+        sara_asphaltenes=sara_asphaltenes,
+        reservoir_pressure=reservoir_pressure,
+        saturation_pressure=saturation_pressure,
+        in_situ_density=in_situ_density,
+        envelope_min_temperature=envelope_min_temperature,
+        envelope_max_temperature=envelope_max_temperature,
+        envelope_points=envelope_points,
+    )
+
+
+def asphaltene_method_comparison(
+    components: Sequence[str],
+    reservoir_temperature: Q,
+    reservoir_pressure: Q,
+    z: Sequence[float],
+    eos: str = "srk",
+    sara_saturates: float | None = None,
+    sara_aromatics: float | None = None,
+    sara_resins: float | None = None,
+    sara_asphaltenes: float | None = None,
+) -> AsphalteneMethodComparisonResult:
+    """De Boer, SARA and the thermodynamic onset side by side.
+
+    The bubble point and in-situ density are computed, screened with the De Boer
+    plot, and compared with the SARA index and the analyzer's risk. The verdict is
+    the three problem flags, with the confidence they give.
+
+    Raises:
+        InvalidInputError: for a partial SARA group or a composition that does not
+            sum to one.
+
+    See :func:`azoth.eos.reference.asphaltene_method_comparison`.
+    """
+    return resolve(_ASPHALTENE_METHOD_COMPARISON)(  # type: ignore[no-any-return]
+        components=components,
+        reservoir_temperature=reservoir_temperature,
+        reservoir_pressure=reservoir_pressure,
+        z=z,
+        eos=eos,
+        sara_saturates=sara_saturates,
+        sara_aromatics=sara_aromatics,
+        sara_resins=sara_resins,
+        sara_asphaltenes=sara_asphaltenes,
+    )
+
+
+def asphaltene_multi_method_benchmark(
+    components: Sequence[str],
+    reservoir_temperature: Q,
+    reservoir_pressure: Q,
+    pressure: Q,
+    z: Sequence[float],
+    eos: str = "srk",
+    in_situ_density: Q | None = None,
+    sara_saturates: float | None = None,
+    sara_aromatics: float | None = None,
+    sara_resins: float | None = None,
+    sara_asphaltenes: float | None = None,
+    measured_onset_pressure: Q | None = None,
+    measured_ri: float | None = None,
+    measured_ri_onset: float | None = None,
+    api_gravity: float | None = None,
+) -> AsphalteneBenchmarkResult:
+    """The De Boer, SARA, refractive-index and Flory-Huggins arms side by side.
+
+    Each arm runs when its inputs are present; the agreement matrix, the counts, the
+    error statistics and the seven literature cases are returned beside them. The
+    class's CPA-EOS and Pedersen-cubic arms are a caller's calculations.
+
+    Raises:
+        InvalidInputError: for a partial SARA group, a composition that does not sum
+            to one, or a non-positive state.
+
+    See :func:`azoth.eos.reference.asphaltene_multi_method_benchmark`.
+    """
+    return resolve(_ASPHALTENE_MULTI_METHOD_BENCHMARK)(  # type: ignore[no-any-return]
+        components=components,
+        reservoir_temperature=reservoir_temperature,
+        reservoir_pressure=reservoir_pressure,
+        pressure=pressure,
+        z=z,
+        eos=eos,
+        in_situ_density=in_situ_density,
+        sara_saturates=sara_saturates,
+        sara_aromatics=sara_aromatics,
+        sara_resins=sara_resins,
+        sara_asphaltenes=sara_asphaltenes,
+        measured_onset_pressure=measured_onset_pressure,
+        measured_ri=measured_ri,
+        measured_ri_onset=measured_ri_onset,
+        api_gravity=api_gravity,
     )
 
 

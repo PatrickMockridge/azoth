@@ -157,10 +157,15 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |
 | [`eos.argon_solid_phase`](./argon_solid_phase.md) | `bracketed_log_volume_newton` | Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024) |
+| [`eos.asphaltene_method_comparison`](./asphaltene_method_comparison.md) | `composed_asphaltene_comparison` | NeqSim master `AsphalteneMethodComparison` |
+| [`eos.asphaltene_multi_method_benchmark`](./asphaltene_multi_method_benchmark.md) | `composed_asphaltene_benchmark` | NeqSim master `AsphalteneMultiMethodBenchmark` |
+| [`eos.asphaltene_onset_function`](./asphaltene_onset_function.md) | `scan_and_bisection` | NeqSim master `AsphalteneOnsetFunction` |
+| [`eos.asphaltene_onset_pressure`](./asphaltene_onset_pressure.md) | `scan_and_bisection` | NeqSim master `AsphalteneOnsetPressureFlash` |
 | [`eos.asphaltene_onset_temperature`](./asphaltene_onset_temperature.md) | `scan_and_bisection` | NeqSim master `AsphalteneOnsetTemperatureFlash` |
 | [`eos.asphaltene_solid_calibration`](./asphaltene_solid_calibration.md) | `golden_section_onset_fit` | NeqSim master `AsphalteneSolidModel` |
 | [`eos.asphaltene_solid_model`](./asphaltene_solid_model.md) | `flash_and_bisection` | NeqSim master `AsphalteneSolidModel` |
 | [`eos.asphaltene_solid_onset`](./asphaltene_solid_onset.md) | `scan_and_bisection` | NeqSim master `AsphalteneSolidModel` |
+| [`eos.asphaltene_stability`](./asphaltene_stability.md) | `composed_asphaltene_analysis` | NeqSim master `AsphalteneStabilityAnalyzer` |
 | [`eos.barite_celestite_solid_solution`](./barite_celestite_solid_solution.md) | `solid_mole_fraction_bisection` | NeqSim master `BariteCelestiteSolidSolution` |
 | [`eos.bns_characterization`](./bns_characterization.md) | `direct composition` | NeqSim master `SystemBnsEos` |
 | [`eos.bns_lbc_viscosity`](./bns_lbc_viscosity.md) | `direct composition` | NeqSim master `BnsLbcViscosityMethod` |

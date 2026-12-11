@@ -53,7 +53,7 @@ use azoth_core::{AzothError, ModelAlgorithm, Result, apply_checks};
 
 use crate::Cubic;
 use crate::mixture::{Component, Mixture, ReducedParameters, RootSide};
-use crate::pt_flash::pt_flash;
+use crate::pt_flash::pt_flash_impl;
 use crate::results::{Phase as FlashPhase, TpSolidFlashResult};
 use crate::solid_fugacity::R;
 use crate::{algorithm_of, databank, model_gen};
@@ -332,6 +332,32 @@ pub fn tp_solid_flash(
             format!("`{solid}` is not one of the feed's components"),
         )
     })?;
+    let mut result = tp_solid_flash_on(&mixture, index, solid, T, P, z)?;
+    warnings.append(&mut result.warnings);
+    result.warnings = warnings;
+    Ok(result)
+}
+
+/// The solid flash on a mixture the caller has already built.
+///
+/// The seam exists for the asphaltene onset function, whose binary-interaction and
+/// molar-mass modes change the fluid before the same flash: custom `kij` pairs or a
+/// re-characterised asphaltene cannot be expressed through the name-built mixture the
+/// public id takes. NeqSim's `Flash.solidPhaseFlash` likewise runs on the caller's system.
+///
+/// # Errors
+/// As [`tp_solid_flash`], without the composition and name checks the public id makes.
+#[allow(non_snake_case)]
+pub(crate) fn tp_solid_flash_on(
+    mixture: &Mixture,
+    index: usize,
+    solid: &str,
+    T: ThermodynamicTemperature,
+    P: Pressure,
+    z: &[f64],
+) -> Result<TpSolidFlashResult> {
+    let spec = &model_gen::TP_SOLID_FLASH_SPEC;
+    let mut warnings = Vec::new();
     // **Above the triple point the screen is left to answer**, and it answers a negative
     // amount: NeqSim's `checkAndAddSolidPhase` skips such a component outright, and its
     // `fugcoef2` above the triple point only makes the solid's coefficient larger than the
@@ -340,10 +366,22 @@ pub fn tp_solid_flash(
 
     let algorithm = algorithm_of(spec)?;
     let reduced = mixture.reduced_parameters(T, P)?;
-    let phi_solid = tabulated_solid_fugacity(&mixture, index, solid, T, P)?;
+    let phi_solid = tabulated_solid_fugacity(mixture, index, solid, T, P)?;
 
     // **The fluid-only flash seeds it**, and is the answer where nothing precipitates.
-    let flash = pt_flash(&mixture, T, P, z)?;
+    // **It is the non-strict flash**: NeqSim's `TPflash` returns its last iterate at the
+    // iteration cap rather than throwing, and the class's solid flash is seeded by that
+    // state. `eos.pt_flash`'s strict raising is that id's own contract, not the route a
+    // `setSolidPhaseCheck` `TPflash` takes.
+    let (flash, _) = pt_flash_impl(
+        mixture,
+        T,
+        P,
+        z,
+        &model_gen::PT_FLASH_SPEC,
+        None,
+        Some(false),
+    )?;
     warnings.extend(flash.warnings.iter().cloned());
     let mut phases: Vec<FluidPhase> = match flash.vapour_fraction {
         Some(split) => vec![
@@ -373,7 +411,7 @@ pub fn tp_solid_flash(
 
     // **The candidate screen**, `Flash.solidPhaseFlash`'s: how much of the solid component the
     // fluid phases do not account for at the solid's own fugacity.
-    let start = coefficients(&mixture, &reduced, &phases)?;
+    let start = coefficients(mixture, &reduced, &phases)?;
     let mut candidate = z[index];
     for (k, phase) in phases.iter().enumerate() {
         candidate -= phase.fraction * phi_solid / start[k][index];
@@ -404,7 +442,7 @@ pub fn tp_solid_flash(
         for outer in 1..=MAX_OUTER {
             let previous = solid_fraction;
             let (steps, left, met, removed) = solve_beta(
-                &mixture,
+                mixture,
                 &reduced,
                 z,
                 &mut phases,
@@ -423,8 +461,8 @@ pub fn tp_solid_flash(
                 }
                 break 'restart;
             }
-            set_compositions(&mixture, &reduced, z, &mut phases, index, phi_solid)?;
-            let phi = coefficients(&mixture, &reduced, &phases)?;
+            set_compositions(mixture, &reduced, z, &mut phases, index, phi_solid)?;
+            let phi = coefficients(mixture, &reduced, &phases)?;
             solid_fraction = z[index]
                 - phases
                     .iter()
@@ -445,7 +483,7 @@ pub fn tp_solid_flash(
         .iter()
         .map(|phase| phase.composition.clone())
         .collect();
-    let mut solid_row = vec![0.0; n];
+    let mut solid_row = vec![0.0; mixture.len()];
     solid_row[index] = 1.0;
     x.push(solid_row);
     let keep: Vec<usize> = (0..beta.len())

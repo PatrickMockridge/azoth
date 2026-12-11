@@ -1,0 +1,291 @@
+id = "eos.asphaltene_multi_method_benchmark"
+name = "Asphaltene multi-method benchmark"
+kind = "procedure"
+assumptions = [
+    "**the id carries the four screening arms**: De Boer, the SARA index, the refractive index and Flory-Huggins. The CPA-EOS and Pedersen-cubic arms need a caller CPA system, a multiphase L-L sweep and `PedersenAsphalteneCharacterization`; they are the caller's.",
+    "**an arm whose inputs are absent is skipped**, as the class's `Skipping ...` branches do, and an arm that fails is a row the class's catch would leave out; the rows this id returns are the arms that ran.",
+    "**the De Boer arm's bubble point is the fluid's**, `eos.bubble_pressure` at the reservoir temperature, and its screening is `eos.de_boer_asphaltene_screening` with the in-situ density and the SARA asphaltenes.",
+    "**the SARA arm's bands are the benchmark's own**: STABLE below `0.7`, MODERATE_RISK below `0.9`, HIGH_RISK at or above it.",
+    "**the refractive-index arm uses the measured oil index when given, else the density correlation, and the measured onset index when given, else the SARA estimate**, then `eos.refractive_index_stability`.",
+    "**the Flory-Huggins arm configures from the API gravity and SARA when given**, applies `calibrateCorrelation`, and scans from the fluid's pressure to 10 bara in 2 bar steps with the `0.001` threshold and `1e-3` bar tolerance; its curve is the 30-point sweep from the reservoir pressure.",
+    "**the risk names are the class's own**, and the agreement and counts are its substring rules: arms agree when their STABLE or problem flags coincide, and a name containing `STABLE` counts as stable, so `HIGHLY_UNSTABLE` is too.",
+    "**the errors and statistics are computed only when a measured onset is given**, over the arms that produced a finite onset.",
+    "**the seven literature cases are the class's static table**, not data this calculation fits.",
+    "**the JSON report, the comparison table and `computationTimeMs` are presentation.** This id carries the values they are built from; the timing has no deterministic answer.",
+    "**the temperatures and pressures are SI.** The class's reservoir and measured onsets are bara; this id takes and returns Pa.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AsphalteneMultiMethodBenchmark` is the port source; its four screening arms call the De Boer, SARA, refractive-index and Flory-Huggins classes this tree already carries.",
+    "`validation/neqsim/captures/asphaltene_remainder_probe.tsv` - the cubic fluid at 350 bara/373.15 K with SARA (0.45, 0.25, 0.20, 0.10), its four arms' risks, the Flory-Huggins onset 248.20556640625 bara and errors, the agreement matrix, the statistics, and the seven literature cases.",
+]
+[source]
+standard = "NeqSim master `AsphalteneMultiMethodBenchmark`"
+edition = "Its `runAllMethods`, `runDeBoerMethod`, `runSARAMethod`, `runRefractiveIndexMethod`, `runFloryHugginsMethod`, `getAgreementMatrix`, `risksAgree`, `getErrorStatistics`, `getLiteratureCases` and the `MethodResult` and `LiteratureCase` shapes, for the four screening arms."
+
+[source.neqsim]
+class = "AsphalteneMultiMethodBenchmark"
+members = [
+    "AsphalteneMultiMethodBenchmark.runAllMethods",
+    "AsphalteneMultiMethodBenchmark.runDeBoerMethod",
+    "AsphalteneMultiMethodBenchmark.runSARAMethod",
+    "AsphalteneMultiMethodBenchmark.runRefractiveIndexMethod",
+    "AsphalteneMultiMethodBenchmark.runFloryHugginsMethod",
+    "AsphalteneMultiMethodBenchmark.getAgreementMatrix",
+    "AsphalteneMultiMethodBenchmark.risksAgree",
+    "AsphalteneMultiMethodBenchmark.getErrorStatistics",
+    "AsphalteneMultiMethodBenchmark.getLiteratureCases",
+    "AsphalteneMultiMethodBenchmark.getComparisonTable",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "composed_asphaltene_benchmark"
+initialisation = "input_state"
+convergence = "absolute"
+tolerance = 1.0e2
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the feed's mole fractions, checked rather than renormalised."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid is flashed under."
+[inputs.reservoir_temperature]
+unit = "K"
+description = "the reservoir temperature the flashes and the Flory-Huggins scan run at."
+[inputs.reservoir_pressure]
+unit = "Pa"
+description = "the reservoir pressure the De Boer screening, the Flory-Huggins curve and its risk margin read."
+[inputs.pressure]
+unit = "Pa"
+description = "the fluid's own pressure, where the Flory-Huggins onset scan starts."
+[inputs.in_situ_density]
+unit = "kg/m**3"
+optional = true
+description = "the in-situ oil density; the De Boer arm and the refractive-index fallback need it."
+[inputs.sara_saturates]
+unit = "dimensionless"
+optional = true
+description = "the SARA saturates weight fraction; set with the other three."
+[inputs.sara_aromatics]
+unit = "dimensionless"
+optional = true
+description = "the SARA aromatics weight fraction."
+[inputs.sara_resins]
+unit = "dimensionless"
+optional = true
+description = "the SARA resins weight fraction."
+[inputs.sara_asphaltenes]
+unit = "dimensionless"
+optional = true
+description = "the SARA asphaltenes weight fraction."
+[inputs.measured_onset_pressure]
+unit = "Pa"
+optional = true
+description = "the measured onset the arms' errors are taken against; absent leaves the statistics absent."
+[inputs.measured_ri]
+unit = "dimensionless"
+optional = true
+description = "a measured oil refractive index, preferred by the refractive-index arm over the density correlation."
+[inputs.measured_ri_onset]
+unit = "dimensionless"
+optional = true
+description = "a measured onset refractive index, preferred over the SARA estimate."
+[inputs.api_gravity]
+unit = "dimensionless"
+optional = true
+description = "the oil's API gravity, which configures the Flory-Huggins asphaltene when given."
+[outputs]
+[outputs.methods]
+type = "record_list"
+description = "the arms that ran, in the class's order."
+[outputs.methods.fields.method]
+type = "enum"
+values = ["de_boer", "sara_cii", "refractive_index", "flory_huggins"]
+description = "which arm the row is."
+[outputs.methods.fields.risk]
+type = "string"
+description = "the class's own risk name for that arm."
+[outputs.methods.fields.onset_pressure]
+unit = "Pa"
+optional = true
+description = "the onset pressure, where the arm has one."
+[outputs.methods.fields.bubble_point_pressure]
+unit = "Pa"
+optional = true
+description = "the bubble-point pressure, where the arm has one."
+[outputs.methods.fields.absolute_error]
+unit = "Pa"
+optional = true
+description = "the absolute error against the measured onset."
+[outputs.methods.fields.relative_error]
+unit = "dimensionless"
+optional = true
+description = "the relative error against the measured onset, per cent."
+[outputs.agreement]
+type = "record_list"
+description = "the pairwise agreement matrix, row-major."
+[outputs.agreement.fields.method_a]
+type = "enum"
+values = ["de_boer", "sara_cii", "refractive_index", "flory_huggins"]
+description = "the first arm."
+[outputs.agreement.fields.method_b]
+type = "enum"
+values = ["de_boer", "sara_cii", "refractive_index", "flory_huggins"]
+description = "the second arm."
+[outputs.agreement.fields.agrees]
+type = "boolean"
+description = "whether their risk bands agree in the class's broad sense."
+[outputs.curves]
+type = "record_list"
+description = "the Flory-Huggins precipitation curve, one row per pressure."
+[outputs.curves.fields.method]
+type = "enum"
+values = ["de_boer", "sara_cii", "refractive_index", "flory_huggins"]
+description = "the arm the curve belongs to."
+[outputs.curves.fields.pressure]
+unit = "Pa"
+description = "the pressure."
+[outputs.curves.fields.precipitated_wt_percent]
+unit = "dimensionless"
+description = "the precipitated mass percentage of the oil."
+[outputs.stable_count]
+unit = "dimensionless"
+description = "how many rows the class counts as stable."
+[outputs.moderate_count]
+unit = "dimensionless"
+description = "how many it counts as moderate."
+[outputs.high_risk_count]
+unit = "dimensionless"
+description = "how many it counts as high risk."
+[outputs.consensus]
+type = "enum"
+values = ["stable", "high_risk", "inconclusive"]
+optional = true
+description = "the consensus, absent when no arm ran."
+[outputs.methods_with_onset]
+unit = "dimensionless"
+optional = true
+description = "how many arms produced a finite onset."
+[outputs.aad]
+unit = "Pa"
+optional = true
+description = "the mean absolute error."
+[outputs.aard]
+unit = "dimensionless"
+optional = true
+description = "the mean absolute relative error, per cent."
+[outputs.rmsd]
+unit = "Pa"
+optional = true
+description = "the root-mean-square error."
+[outputs.max_error]
+unit = "Pa"
+optional = true
+description = "the largest absolute error."
+[outputs.best_method]
+type = "enum"
+values = ["de_boer", "sara_cii", "refractive_index", "flory_huggins"]
+optional = true
+description = "the arm with the smallest error."
+[outputs.best_method_error]
+unit = "Pa"
+optional = true
+description = "its error."
+[outputs.worst_method]
+type = "enum"
+values = ["de_boer", "sara_cii", "refractive_index", "flory_huggins"]
+optional = true
+description = "the arm with the largest error."
+[outputs.worst_method_error]
+unit = "Pa"
+optional = true
+description = "its error."
+[outputs.literature_cases]
+type = "record_list"
+description = "the seven hard-coded literature cases."
+[outputs.literature_cases.fields.label]
+type = "string"
+description = "the case's label."
+[outputs.literature_cases.fields.reference]
+type = "string"
+description = "its literature reference."
+[outputs.literature_cases.fields.reservoir_pressure]
+unit = "Pa"
+description = "the reservoir pressure."
+[outputs.literature_cases.fields.reservoir_temperature]
+unit = "K"
+description = "the reservoir temperature."
+[outputs.literature_cases.fields.bubble_point]
+unit = "Pa"
+description = "the bubble-point pressure."
+[outputs.literature_cases.fields.measured_onset]
+unit = "Pa"
+description = "the measured onset pressure."
+[outputs.literature_cases.fields.in_situ_density]
+unit = "kg/m**3"
+description = "the in-situ density."
+[outputs.literature_cases.fields.sara_saturates]
+unit = "dimensionless"
+description = "the SARA saturates fraction."
+[outputs.literature_cases.fields.sara_aromatics]
+unit = "dimensionless"
+description = "the SARA aromatics fraction."
+[outputs.literature_cases.fields.sara_resins]
+unit = "dimensionless"
+description = "the SARA resins fraction."
+[outputs.literature_cases.fields.sara_asphaltenes]
+unit = "dimensionless"
+description = "the SARA asphaltenes fraction."
+[outputs.literature_cases.fields.api_gravity]
+unit = "dimensionless"
+description = "the API gravity."
+[outputs.literature_cases.fields.oil_description]
+type = "string"
+description = "the oil's description."
+[outputs.literature_cases.fields.field_observation]
+type = "string"
+description = "the field observation the case records."
+[[valid_range]]
+quantity = "reservoir_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "reservoir_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.algorithm.scheme]
+source = "NeqSim AsphalteneMultiMethodBenchmark.runAllMethods"
+[provenance.algorithm.initialisation]
+source = "NeqSim AsphalteneMultiMethodBenchmark constructor, the caller's systems and reservoir state"
+[provenance.algorithm.convergence]
+source = "NeqSim FloryHugginsAsphalteneModel.calculateOnsetPressure"
+[provenance.algorithm.tolerance]
+source = "NeqSim FloryHugginsAsphalteneModel.pressureTolerance"
+[provenance.algorithm.max_iterations]
+source = "NeqSim AsphalteneMultiMethodBenchmark, the four arms' own caps"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AsphalteneMultiMethodBenchmark"
+[implementations]
+python = "azoth.eos.asphaltene_multi_method_benchmark"
+rust = "azoth_eos::asphaltene_multi_method_benchmark"

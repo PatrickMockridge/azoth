@@ -21,6 +21,7 @@ from typing import Any
 
 from azoth._dispatch import resolve
 from azoth.core.result import (
+    AsphalteneOnsetFittingResult,
     BlackOilCorrelationsResult,
     ConstantMassExpansionResult,
     ConstantVolumeDepletionResult,
@@ -45,8 +46,10 @@ from azoth.core.result import (
     VanEverdingenHurstAquiferResult,
     WaterCorrelationsResult,
 )
+from azoth.core.units import Q
 from azoth.pvt import layers as layers
 
+_ASPHALTENE_ONSET_FITTING = "pvt.asphaltene_onset_fitting"
 _BLACK_OIL_CORRELATIONS = "pvt.black_oil_correlations"
 _CONSTANT_MASS_EXPANSION = "pvt.constant_mass_expansion"
 _CONSTANT_VOLUME_DEPLETION = "pvt.constant_volume_depletion"
@@ -72,6 +75,7 @@ _VAN_EVERDINGEN_HURST_AQUIFER = "pvt.van_everdingen_hurst_aquifer"
 _WATER_CORRELATIONS = "pvt.water_correlations"
 
 __all__ = [
+    "asphaltene_onset_fitting",
     "black_oil_correlations",
     "constant_mass_expansion",
     "constant_volume_depletion",
@@ -97,6 +101,50 @@ __all__ = [
     "van_everdingen_hurst_aquifer",
     "water_correlations",
 ]
+
+
+def asphaltene_onset_fitting(
+    components: Sequence[str],
+    z: Sequence[float],
+    eos: str = "srk",
+    parameter_type: str = "binary_interaction",
+    base_methane_kij: float | None = None,
+    initial_methane_kij: float | None = None,
+    initial_asphaltene_molar_mass: Q | None = None,
+    onset_points: Sequence[Mapping[str, Any]] = (),
+    start_pressure: Q | None = None,
+    min_pressure: Q | None = None,
+    pressure_step: Q | None = None,
+    pressure_tolerance: Q | None = None,
+    asphaltene_component: str | None = None,
+) -> AsphalteneOnsetFittingResult:
+    """The asphaltene onset parameter fitted to measured points by Levenberg-Marquardt.
+
+    ``onset_points`` is a list of ``temperature``, ``pressure`` and optional ``std_dev``
+    rows; the optimizer fits one parameter - the size-scaled interaction or the
+    molar mass - and publishes the fitted value, its exit and the model at each point.
+
+    Raises:
+        InvalidInputError: for a composition that does not sum to one, a parameter type
+            and initial guess that disagree, or a non-positive measured point.
+
+    See :func:`azoth.pvt.reference.asphaltene_onset_fitting`.
+    """
+    return resolve(_ASPHALTENE_ONSET_FITTING)(  # type: ignore[no-any-return]
+        components=components,
+        z=z,
+        eos=eos,
+        parameter_type=parameter_type,
+        base_methane_kij=base_methane_kij,
+        initial_methane_kij=initial_methane_kij,
+        initial_asphaltene_molar_mass=initial_asphaltene_molar_mass,
+        onset_points=onset_points,
+        start_pressure=start_pressure,
+        min_pressure=min_pressure,
+        pressure_step=pressure_step,
+        pressure_tolerance=pressure_tolerance,
+        asphaltene_component=asphaltene_component,
+    )
 
 
 def black_oil_correlations(

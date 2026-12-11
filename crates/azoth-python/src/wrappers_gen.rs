@@ -1126,6 +1126,172 @@ pub fn argon_solid_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Asphaltene method comparison.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, eos, reservoir_temperature, reservoir_pressure, sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes))]
+#[pyo3(
+    text_signature = "(components, z, eos, reservoir_temperature, reservoir_pressure, sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_method_comparison(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    eos: &str,
+    reservoir_temperature: f64,
+    reservoir_pressure: f64,
+    sara_saturates: Option<f64>,
+    sara_aromatics: Option<f64>,
+    sara_resins: Option<f64>,
+    sara_asphaltenes: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAsphalteneMethodComparisonResult> {
+    azoth_eos::asphaltene_method_comparison::asphaltene_method_comparison(
+        &components,
+        &z,
+        eos,
+        kelvins(reservoir_temperature),
+        pascals(reservoir_pressure),
+        sara_saturates,
+        sara_aromatics,
+        sara_resins,
+        sara_asphaltenes,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneMethodComparisonResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Asphaltene multi-method benchmark.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, eos, reservoir_temperature, reservoir_pressure, pressure, in_situ_density, sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes, measured_onset_pressure, measured_ri, measured_ri_onset, api_gravity))]
+#[pyo3(
+    text_signature = "(components, z, eos, reservoir_temperature, reservoir_pressure, pressure, in_situ_density, sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes, measured_onset_pressure, measured_ri, measured_ri_onset, api_gravity)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_multi_method_benchmark(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    eos: &str,
+    reservoir_temperature: f64,
+    reservoir_pressure: f64,
+    pressure: f64,
+    in_situ_density: Option<f64>,
+    sara_saturates: Option<f64>,
+    sara_aromatics: Option<f64>,
+    sara_resins: Option<f64>,
+    sara_asphaltenes: Option<f64>,
+    measured_onset_pressure: Option<f64>,
+    measured_ri: Option<f64>,
+    measured_ri_onset: Option<f64>,
+    api_gravity: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAsphalteneBenchmarkResult> {
+    azoth_eos::asphaltene_multi_method_benchmark::asphaltene_multi_method_benchmark(
+        &components,
+        &z,
+        eos,
+        kelvins(reservoir_temperature),
+        pascals(reservoir_pressure),
+        pascals(pressure),
+        in_situ_density.map(kilograms_per_cubic_meter),
+        sara_saturates,
+        sara_aromatics,
+        sara_resins,
+        sara_asphaltenes,
+        measured_onset_pressure.map(pascals),
+        measured_ri,
+        measured_ri_onset,
+        api_gravity,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneBenchmarkResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Asphaltene onset function at a temperature.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, temperature, eos, parameter_type, base_methane_kij, methane_kij, asphaltene_molar_mass, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component))]
+#[pyo3(
+    text_signature = "(components, z, temperature, eos, parameter_type, base_methane_kij, methane_kij, asphaltene_molar_mass, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_onset_function(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    temperature: f64,
+    eos: &str,
+    parameter_type: &str,
+    base_methane_kij: Option<f64>,
+    methane_kij: Option<f64>,
+    asphaltene_molar_mass: Option<f64>,
+    start_pressure: Option<f64>,
+    min_pressure: Option<f64>,
+    pressure_step: Option<f64>,
+    pressure_tolerance: Option<f64>,
+    asphaltene_component: Option<&str>,
+) -> PyResult<crate::transport_gen::PyAsphalteneOnsetFunctionResult> {
+    azoth_eos::asphaltene_onset_function::asphaltene_onset_function(
+        &components,
+        &z,
+        kelvins(temperature),
+        eos,
+        parameter_type,
+        base_methane_kij,
+        methane_kij,
+        asphaltene_molar_mass.map(kilograms_per_mole),
+        start_pressure.map(pascals),
+        min_pressure.map(pascals),
+        pressure_step.map(pascals),
+        pressure_tolerance.map(pascals),
+        asphaltene_component,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneOnsetFunctionResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Asphaltene onset pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, temperature, start_pressure, eos, min_pressure, pressure_step, pressure_tolerance, search_lower_onset, asphaltene_component))]
+#[pyo3(
+    text_signature = "(components, z, temperature, start_pressure, eos, min_pressure, pressure_step, pressure_tolerance, search_lower_onset, asphaltene_component)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_onset_pressure(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    temperature: f64,
+    start_pressure: f64,
+    eos: &str,
+    min_pressure: Option<f64>,
+    pressure_step: Option<f64>,
+    pressure_tolerance: Option<f64>,
+    search_lower_onset: Option<bool>,
+    asphaltene_component: Option<&str>,
+) -> PyResult<crate::transport_gen::PyAsphalteneOnsetPressureResult> {
+    azoth_eos::asphaltene_onset_pressure::asphaltene_onset_pressure(
+        &components,
+        &z,
+        kelvins(temperature),
+        pascals(start_pressure),
+        eos,
+        min_pressure.map(pascals),
+        pressure_step.map(pascals),
+        pressure_tolerance.map(pascals),
+        search_lower_onset,
+        asphaltene_component,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneOnsetPressureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Asphaltene onset temperature.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -1275,6 +1441,54 @@ pub fn asphaltene_solid_onset(
         solid_enthalpy,
     )
     .map(|r| crate::transport_gen::PyAsphalteneSolidOnsetResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Asphaltene stability analysis.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, temperature, pressure, eos, sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes, reservoir_pressure, saturation_pressure, in_situ_density, envelope_min_temperature, envelope_max_temperature, envelope_points))]
+#[pyo3(
+    text_signature = "(components, z, temperature, pressure, eos, sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes, reservoir_pressure, saturation_pressure, in_situ_density, envelope_min_temperature, envelope_max_temperature, envelope_points)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_stability(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    temperature: f64,
+    pressure: f64,
+    eos: &str,
+    sara_saturates: Option<f64>,
+    sara_aromatics: Option<f64>,
+    sara_resins: Option<f64>,
+    sara_asphaltenes: Option<f64>,
+    reservoir_pressure: Option<f64>,
+    saturation_pressure: Option<f64>,
+    in_situ_density: Option<f64>,
+    envelope_min_temperature: Option<f64>,
+    envelope_max_temperature: Option<f64>,
+    envelope_points: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAsphalteneStabilityResult> {
+    azoth_eos::asphaltene_stability::asphaltene_stability(
+        &components,
+        &z,
+        kelvins(temperature),
+        pascals(pressure),
+        eos,
+        sara_saturates,
+        sara_aromatics,
+        sara_resins,
+        sara_asphaltenes,
+        reservoir_pressure.map(pascals),
+        saturation_pressure.map(pascals),
+        in_situ_density.map(kilograms_per_cubic_meter),
+        envelope_min_temperature.map(kelvins),
+        envelope_max_temperature.map(kelvins),
+        envelope_points,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneStabilityResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 
@@ -14210,6 +14424,61 @@ pub fn vessel_rupture(
         tensile_strength_factor,
     )
     .map(|r| crate::transport_gen::PyVesselRuptureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Asphaltene onset parameter fitting.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, eos, parameter_type, base_methane_kij, initial_methane_kij, initial_asphaltene_molar_mass, onset_points, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component))]
+#[pyo3(
+    text_signature = "(components, z, eos, parameter_type, base_methane_kij, initial_methane_kij, initial_asphaltene_molar_mass, onset_points, start_pressure, min_pressure, pressure_step, pressure_tolerance, asphaltene_component)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn asphaltene_onset_fitting(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    eos: &str,
+    parameter_type: &str,
+    base_methane_kij: Option<f64>,
+    initial_methane_kij: Option<f64>,
+    initial_asphaltene_molar_mass: Option<f64>,
+    onset_points: Vec<crate::records_gen::AsphalteneOnsetPoint>,
+    start_pressure: Option<f64>,
+    min_pressure: Option<f64>,
+    pressure_step: Option<f64>,
+    pressure_tolerance: Option<f64>,
+    asphaltene_component: Option<&str>,
+) -> PyResult<crate::transport_gen::PyAsphalteneOnsetFittingResult> {
+    let onset_points_records: Vec<azoth_pvt::asphaltene_onset_fitting::AsphalteneOnsetPoint> =
+        onset_points
+            .into_iter()
+            .map(
+                |row| azoth_pvt::asphaltene_onset_fitting::AsphalteneOnsetPoint {
+                    temperature: row.temperature,
+                    pressure: row.pressure,
+                    std_dev: row.std_dev,
+                },
+            )
+            .collect();
+    azoth_pvt::asphaltene_onset_fitting::asphaltene_onset_fitting(
+        &components,
+        &z,
+        eos,
+        parameter_type,
+        base_methane_kij,
+        initial_methane_kij,
+        initial_asphaltene_molar_mass.map(kilograms_per_mole),
+        &onset_points_records,
+        start_pressure.map(pascals),
+        min_pressure.map(pascals),
+        pressure_step.map(pascals),
+        pressure_tolerance.map(pascals),
+        asphaltene_component,
+    )
+    .map(|r| crate::transport_gen::PyAsphalteneOnsetFittingResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

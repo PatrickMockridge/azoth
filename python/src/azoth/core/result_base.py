@@ -249,6 +249,87 @@ class DeBoerRisk(StrEnum):
     SEVERE_PROBLEM = "severe_problem"
 
 
+class AsphalteneRisk(StrEnum):
+    """The stability analyzer's five risk bands."""
+
+    #: No significant risk.
+    STABLE = "stable"
+    #: Minor precipitation possible.
+    LOW_RISK = "low_risk"
+    #: Asphaltene management may be needed.
+    MODERATE_RISK = "moderate_risk"
+    #: Significant precipitation expected.
+    HIGH_RISK = "high_risk"
+    #: Extensive mitigation required.
+    SEVERE_RISK = "severe_risk"
+
+
+class AsphalteneOnsetKind(StrEnum):
+    """Which of the onset function's three finite answers a call produced."""
+
+    #: A solid-stability transition was bracketed.
+    ONSET = "onset"
+    #: The start was already precipitated, so it was answered.
+    START_PRECIPITATED = "start_precipitated"
+    #: The scan reached its minimum without a transition.
+    NO_ONSET = "no_onset"
+
+
+class AsphalteneOnsetStatus(StrEnum):
+    """How the comparison's thermodynamic onset search ended."""
+
+    #: An upper onset was bracketed.
+    CONVERGED = "converged"
+    #: The scan completed and found no transition.
+    NOT_FOUND = "not_found"
+    #: The search could not run.
+    UNAVAILABLE = "unavailable"
+
+
+class AsphalteneComparisonVerdict(StrEnum):
+    """The comparison's three-method verdict."""
+
+    #: None of the methods flagged a problem.
+    ALL_LOW_RISK = "all_low_risk"
+    #: All three did.
+    ALL_HIGH_RISK = "all_high_risk"
+    #: The methods disagree.
+    DISAGREE = "disagree"
+
+
+class AsphalteneComparisonConfidence(StrEnum):
+    """The comparison's confidence in its verdict."""
+
+    #: The methods agreed.
+    HIGH = "high"
+    #: They did not.
+    MODERATE = "moderate"
+
+
+class BenchmarkMethod(StrEnum):
+    """The benchmark's four screening arms."""
+
+    #: The De Boer undersaturation plot.
+    DE_BOER = "de_boer"
+    #: The SARA Colloidal Instability Index.
+    SARA_CII = "sara_cii"
+    #: The refractive-index screen.
+    REFRACTIVE_INDEX = "refractive_index"
+    #: The Flory-Huggins regular solution.
+    FLORY_HUGGINS = "flory_huggins"
+
+
+class BenchmarkConsensus(StrEnum):
+    """The benchmark's consensus over its method rows."""
+
+    #: At least 60 % of the methods are stable.
+    STABLE = "stable"
+    #: At least 60 % are high risk.
+    HIGH_RISK = "high_risk"
+    #: Neither reaches 60 %.
+    INCONCLUSIVE = "inconclusive"
+
+
 class NaphthenateRisk(StrEnum):
     """The naphthenate and calcium soap risk classification."""
 

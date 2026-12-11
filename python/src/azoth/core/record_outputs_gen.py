@@ -46,6 +46,91 @@ class AppliedStandardRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneEnvelopeRow:
+    """the precipitation envelope, one row per temperature; empty when its range was not given."""
+
+    #: the row's temperature.
+    temperature: Q
+
+    #: the upper onset pressure, absent where the search failed.
+    upper_onset: Q | None
+
+    #: the lower onset pressure, absent where none was found.
+    lower_onset: Q | None
+
+    #: the bubble-point pressure, absent where the flash failed.
+    bubble_point: Q | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AsphalteneFitPredictionRow:
+    """the fitted model at each measured point."""
+
+    #: the point's temperature.
+    temperature: Q
+
+    #: the measured onset pressure.
+    measured: Q
+
+    #: the fitted model's onset pressure.
+    calculated: Q
+
+    #: the relative error, per cent.
+    relative_error: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BenchmarkAgreementRow:
+    """the pairwise agreement matrix, row-major."""
+
+    #: the first arm.
+    method_a: str
+
+    #: the second arm.
+    method_b: str
+
+    #: whether their risk bands agree in the class's broad sense.
+    agrees: bool
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BenchmarkCurveRow:
+    """the Flory-Huggins precipitation curve, one row per pressure."""
+
+    #: the arm the curve belongs to.
+    method: str
+
+    #: the pressure.
+    pressure: Q
+
+    #: the precipitated mass percentage of the oil.
+    precipitated_wt_percent: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class BenchmarkMethodRow:
+    """the arms that ran, in the class's order."""
+
+    #: which arm the row is.
+    method: str
+
+    #: the class's own risk name for that arm.
+    risk: str
+
+    #: the onset pressure, where the arm has one.
+    onset_pressure: Q | None
+
+    #: the bubble-point pressure, where the arm has one.
+    bubble_point_pressure: Q | None
+
+    #: the absolute error against the measured onset.
+    absolute_error: Q | None
+
+    #: the relative error against the measured onset, per cent.
+    relative_error: float | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class BlackOilResultRow:
     """one row per input row, in caller order; only the fields the calculation answers are present."""
 
@@ -1607,6 +1692,53 @@ class LegacyScreeningReleaseStation:
 
     #: the liquid phase's velocity; absent, because the screening model resolves no slip.
     liquid_velocity: Q | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LiteratureCaseRow:
+    """the seven hard-coded literature cases."""
+
+    #: the case's label.
+    label: str
+
+    #: its literature reference.
+    reference: str
+
+    #: the reservoir pressure.
+    reservoir_pressure: Q
+
+    #: the reservoir temperature.
+    reservoir_temperature: Q
+
+    #: the bubble-point pressure.
+    bubble_point: Q
+
+    #: the measured onset pressure.
+    measured_onset: Q
+
+    #: the in-situ density.
+    in_situ_density: Q
+
+    #: the SARA saturates fraction.
+    sara_saturates: float
+
+    #: the SARA aromatics fraction.
+    sara_aromatics: float
+
+    #: the SARA resins fraction.
+    sara_resins: float
+
+    #: the SARA asphaltenes fraction.
+    sara_asphaltenes: float
+
+    #: the API gravity.
+    api_gravity: float
+
+    #: the oil's description.
+    oil_description: str
+
+    #: the field observation the case records.
+    field_observation: str
 
 
 @dataclass(frozen=True, slots=True, eq=False)

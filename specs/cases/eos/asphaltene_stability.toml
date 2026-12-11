@@ -1,0 +1,72 @@
+model = "eos.asphaltene_stability"
+
+# The rows are `validation/neqsim/captures/asphaltene_remainder_probe.tsv`: the pin's SRK
+# fixture at 450 K/500 bara, its envelope over 449-451 K, and the two SARA sets.
+
+[[cases]]
+id = "the_450_k_fixture_and_its_envelope"
+tolerance = 1.0e-09
+source = "Methane 0.30 / n-heptane 0.65 / asphaltene 0.05 at 450 K and 500 bara with SARA (0.50, 0.30, 0.15, 0.05): CII 1.2222222, R/A 3, SEVERE, onset pressure 429.3359375 bara at 450 K, onset temperature 448.59375 K at 500 bara, bubble point 109.654713335766 bara, and the 449-451 K envelope."
+[cases.inputs]
+components = ["methane", "n-heptane", "asphaltene"]
+z = [0.30, 0.65, 0.05]
+temperature = 450.0
+pressure = 5.0e7
+eos = "srk"
+sara_saturates = 0.50
+sara_aromatics = 0.30
+sara_resins = 0.15
+sara_asphaltenes = 0.05
+envelope_min_temperature = 449.0
+envelope_max_temperature = 451.0
+envelope_points = 5.0
+[cases.expected]
+cii = 1.22222222222222
+resin_ratio = 3.0
+sara_risk = "severe_risk"
+onset_pressure = 4.293359375e7
+onset_temperature = 448.59375
+bubble_point_pressure = 1.09654713335766e7
+[[cases.expected.envelope]]
+temperature = 449.0
+upper_onset = 4.839453125e7
+bubble_point = 1.09505846386884e7
+[[cases.expected.envelope]]
+temperature = 449.5
+upper_onset = 4.551171875e7
+bubble_point = 1.09580196788173e7
+[[cases.expected.envelope]]
+temperature = 450.0
+upper_onset = 4.293359375e7
+bubble_point = 1.09654713335766e7
+[[cases.expected.envelope]]
+temperature = 450.5
+upper_onset = 4.062109375e7
+bubble_point = 1.09729404006947e7
+[[cases.expected.envelope]]
+temperature = 451.0
+upper_onset = 3.853515625e7
+bubble_point = 1.09804276888455e7
+
+[[cases]]
+id = "the_sara_and_de_boer_bands"
+tolerance = 1.0e-09
+source = "The same fluid with SARA (0.40, 0.35, 0.15, 0.10) and the De Boer inputs (200 bara, 180 bara, 850 kg/m3) from the analyzer's own test: CII 1.0, R/A 1.5, HIGH_RISK, and a STABLE De Boer band."
+[cases.inputs]
+components = ["methane", "n-heptane", "asphaltene"]
+z = [0.30, 0.65, 0.05]
+temperature = 450.0
+pressure = 5.0e7
+eos = "srk"
+sara_saturates = 0.40
+sara_aromatics = 0.35
+sara_resins = 0.15
+sara_asphaltenes = 0.10
+reservoir_pressure = 2.0e7
+saturation_pressure = 1.8e7
+in_situ_density = 850.0
+[cases.expected]
+cii = 1.0
+resin_ratio = 1.5
+sara_risk = "high_risk"
+de_boer_risk = "stable"

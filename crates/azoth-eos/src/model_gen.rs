@@ -9,10 +9,15 @@
 //!   - specs/models/eos/ammonia_phase.toml
 //!   - specs/models/eos/aqueous_viscosity.toml
 //!   - specs/models/eos/argon_solid_phase.toml
+//!   - specs/models/eos/asphaltene_method_comparison.toml
+//!   - specs/models/eos/asphaltene_multi_method_benchmark.toml
+//!   - specs/models/eos/asphaltene_onset_function.toml
+//!   - specs/models/eos/asphaltene_onset_pressure.toml
 //!   - specs/models/eos/asphaltene_onset_temperature.toml
 //!   - specs/models/eos/asphaltene_solid_calibration.toml
 //!   - specs/models/eos/asphaltene_solid_model.toml
 //!   - specs/models/eos/asphaltene_solid_onset.toml
+//!   - specs/models/eos/asphaltene_stability.toml
 //!   - specs/models/eos/barite_celestite_solid_solution.toml
 //!   - specs/models/eos/bns_characterization.toml
 //!   - specs/models/eos/bns_lbc_viscosity.toml
@@ -1935,6 +1940,1343 @@ pub static ARGON_SOLID_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&ARGON_SOLID_PHASE_ALGORITHM),
     checks: ARGON_SOLID_PHASE_CHECKS,
     cases: ARGON_SOLID_PHASE_CASES,
+};
+
+static ASPHALTENE_METHOD_COMPARISON_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "reservoir_temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "reservoir_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static ASPHALTENE_METHOD_COMPARISON_CASES: &[TestCase] = &[TestCase {
+    id: "the_uncharacterized_cubic_at_reservoir_conditions",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-09,
+    numbers: &[
+        ("reservoir_temperature", 373.15),
+        ("reservoir_pressure", 40000000.0),
+        ("sara_saturates", 0.5),
+        ("sara_aromatics", 0.3),
+        ("sara_resins", 0.15),
+        ("sara_asphaltenes", 0.05),
+    ],
+    flags: &[],
+    lists: &[(
+        "components",
+        &[
+            "methane",
+            "ethane",
+            "propane",
+            "n-butane",
+            "n-pentane",
+            "n-hexane",
+            "n-heptane",
+            "n-octane",
+            "nC10",
+        ],
+    )],
+    strings: &[("eos", "srk")],
+    vectors: &[("z", &[0.15, 0.05, 0.05, 0.05, 0.05, 0.1, 0.15, 0.15, 0.25])],
+    matrices: &[],
+    expected: &[
+        ("bubble_point_pressure", 4938789.05554146),
+        ("in_situ_density", 667.614020805968),
+        ("api_gravity", 80.4488141204345),
+        ("de_boer_index", 9.23821703173056),
+        ("cii", 1.22222222222222),
+        ("resin_ratio", 3.0),
+    ],
+    expected_vectors: &[],
+    expected_strings: &[
+        ("de_boer_risk", "high_risk"),
+        ("sara_risk", "severe_risk"),
+        ("onset_status", "unavailable"),
+        ("verdict", "all_high_risk"),
+        ("confidence", "high"),
+    ],
+    records: &[],
+    expected_records: &[],
+}];
+
+static ASPHALTENE_METHOD_COMPARISON_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "composed_asphaltene_comparison",
+    convergence: "absolute",
+    tolerance: 0.1,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("input_state"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_method_comparison`.
+pub static ASPHALTENE_METHOD_COMPARISON_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_method_comparison",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_METHOD_COMPARISON_ALGORITHM),
+    checks: ASPHALTENE_METHOD_COMPARISON_CHECKS,
+    cases: ASPHALTENE_METHOD_COMPARISON_CASES,
+};
+
+static ASPHALTENE_MULTI_METHOD_BENCHMARK_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "reservoir_temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "reservoir_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static ASPHALTENE_MULTI_METHOD_BENCHMARK_CASES: &[TestCase] = &[TestCase {
+    id: "the_cubic_fluid_benchmark",
+    kind: "case",
+    property: None,
+    status: "active",
+    skip_reason: None,
+    tolerance: 1e-09,
+    numbers: &[
+        ("reservoir_temperature", 373.15),
+        ("reservoir_pressure", 35000000.0),
+        ("pressure", 30000000.0),
+        ("in_situ_density", 750.0),
+        ("sara_saturates", 0.45),
+        ("sara_aromatics", 0.25),
+        ("sara_resins", 0.2),
+        ("sara_asphaltenes", 0.1),
+        ("measured_onset_pressure", 18000000.0),
+    ],
+    flags: &[],
+    lists: &[(
+        "components",
+        &["methane", "ethane", "propane", "n-heptane", "nC10"],
+    )],
+    strings: &[("eos", "srk")],
+    vectors: &[(
+        "z",
+        &[
+            0.40816326530612246,
+            0.05102040816326531,
+            0.030612244897959183,
+            0.45918367346938777,
+            0.05102040816326531,
+        ],
+    )],
+    matrices: &[],
+    expected: &[
+        ("stable_count", 2.0),
+        ("moderate_count", 1.0),
+        ("high_risk_count", 1.0),
+        ("methods_with_onset", 1.0),
+        ("aad", 6820556.640625),
+        ("aard", 37.8919813368056),
+        ("rmsd", 6820556.640625),
+        ("max_error", 6820556.640625),
+        ("best_method_error", 6820556.640625),
+        ("worst_method_error", 6820556.640625),
+    ],
+    expected_vectors: &[],
+    expected_strings: &[
+        ("consensus", "inconclusive"),
+        ("best_method", "flory_huggins"),
+        ("worst_method", "flory_huggins"),
+    ],
+    records: &[],
+    expected_records: &[
+        (
+            "methods",
+            &[
+                &[
+                    RecordField {
+                        name: "method",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "risk",
+                        value: FieldValue::Name("MODERATE_PROBLEM"),
+                    },
+                    RecordField {
+                        name: "bubble_point_pressure",
+                        value: FieldValue::Number(13217876.7664),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "risk",
+                        value: FieldValue::Name("HIGH_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "risk",
+                        value: FieldValue::Name("HIGHLY_UNSTABLE"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "risk",
+                        value: FieldValue::Name("STABLE"),
+                    },
+                    RecordField {
+                        name: "onset_pressure",
+                        value: FieldValue::Number(24820556.640625),
+                    },
+                    RecordField {
+                        name: "absolute_error",
+                        value: FieldValue::Number(6820556.640625),
+                    },
+                    RecordField {
+                        name: "relative_error",
+                        value: FieldValue::Number(37.8919813368056),
+                    },
+                ],
+            ],
+        ),
+        (
+            "agreement",
+            &[
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("de_boer"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("sara_cii"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("refractive_index"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "method_a",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "method_b",
+                        value: FieldValue::Name("flory_huggins"),
+                    },
+                    RecordField {
+                        name: "agrees",
+                        value: FieldValue::Flag(true),
+                    },
+                ],
+            ],
+        ),
+        (
+            "literature_cases",
+            &[
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("Hirschberg North Sea"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("Hirschberg et al. (1984) SPE 11202"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(45000000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(373.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(17500000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(36000000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(730.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.58),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.26),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.13),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.03),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(37.5),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name("Light undersaturated North Sea crude"),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("MODERATE_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("de Boer Oil A (Severe)"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("de Boer et al. (1995) SPE 24987"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(69000000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(388.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(17000000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(58000000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(710.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.66),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.2),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.04),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(41.0),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name("Very light crude with high undersaturation"),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("SEVERE_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("Burke Prinos (Greece)"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("Burke et al. (1990) SPE 18273"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(19700000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(395.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(10500000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(16500000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(825.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.42),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.3),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.18),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(35.0),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name("Medium crude with moderate asphaltene content"),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("MODERATE_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("Jamaluddin Middle East"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("Jamaluddin et al. (2002) SPE 74393"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(34500000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(394.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(20700000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(31000000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(770.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.55),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.24),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.14),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.07),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(32.0),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name("Medium sour crude with notable asphaltene"),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("HIGH_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("Hammami Live Oil"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("Hammami et al. (2000) SPE 58786"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(40000000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(373.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(18000000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(34700000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(745.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.52),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.28),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.15),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.05),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(36.0),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name("Light oil with moderate asphaltene content"),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("MODERATE_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("Hassi-Messaoud (Algeria)"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("Kabour et al. (2014), Hassi-Messaoud field data"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(48000000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(391.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(14000000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(43000000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(695.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.67),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.19),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.12),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.02),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(44.0),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name(
+                            "Very light condensate-like oil, severe asphaltene",
+                        ),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("SEVERE_RISK"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("Akbarzadeh Heavy Oil"),
+                    },
+                    RecordField {
+                        name: "reference",
+                        value: FieldValue::Name("Akbarzadeh et al. (2005) SPE 95514"),
+                    },
+                    RecordField {
+                        name: "reservoir_pressure",
+                        value: FieldValue::Number(20000000.0),
+                    },
+                    RecordField {
+                        name: "reservoir_temperature",
+                        value: FieldValue::Number(353.15),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(9000000.0),
+                    },
+                    RecordField {
+                        name: "measured_onset",
+                        value: FieldValue::Number(15500000.0),
+                    },
+                    RecordField {
+                        name: "in_situ_density",
+                        value: FieldValue::Number(870.0),
+                    },
+                    RecordField {
+                        name: "sara_saturates",
+                        value: FieldValue::Number(0.32),
+                    },
+                    RecordField {
+                        name: "sara_aromatics",
+                        value: FieldValue::Number(0.33),
+                    },
+                    RecordField {
+                        name: "sara_resins",
+                        value: FieldValue::Number(0.22),
+                    },
+                    RecordField {
+                        name: "sara_asphaltenes",
+                        value: FieldValue::Number(0.13),
+                    },
+                    RecordField {
+                        name: "api_gravity",
+                        value: FieldValue::Number(22.0),
+                    },
+                    RecordField {
+                        name: "oil_description",
+                        value: FieldValue::Name(
+                            "Heavy oil with high asphaltene but good peptization",
+                        ),
+                    },
+                    RecordField {
+                        name: "field_observation",
+                        value: FieldValue::Name("LOW_RISK"),
+                    },
+                ],
+            ],
+        ),
+    ],
+}];
+
+static ASPHALTENE_MULTI_METHOD_BENCHMARK_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "composed_asphaltene_benchmark",
+    convergence: "absolute",
+    tolerance: 100.0,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("input_state"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_multi_method_benchmark`.
+pub static ASPHALTENE_MULTI_METHOD_BENCHMARK_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_multi_method_benchmark",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_MULTI_METHOD_BENCHMARK_ALGORITHM),
+    checks: ASPHALTENE_MULTI_METHOD_BENCHMARK_CHECKS,
+    cases: ASPHALTENE_MULTI_METHOD_BENCHMARK_CASES,
+};
+
+static ASPHALTENE_ONSET_FUNCTION_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "temperature",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "an absolute temperature; zero and below are not states",
+    },
+}];
+
+static ASPHALTENE_ONSET_FUNCTION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_methane_kij_moves_the_onset",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 363.15),
+            ("methane_kij", -0.05),
+            ("start_pressure", 60000000.0),
+            ("min_pressure", 1000000.0),
+            ("pressure_step", 1000000.0),
+            ("pressure_tolerance", 50000.0),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &[
+                "methane",
+                "ethane",
+                "propane",
+                "n-heptane",
+                "nC10",
+                "asphaltene",
+            ],
+        )],
+        strings: &[("eos", "srk"), ("parameter_type", "binary_interaction")],
+        vectors: &[(
+            "z",
+            &[
+                0.4192872117400419,
+                0.06289308176100629,
+                0.04192872117400419,
+                0.26205450733752617,
+                0.20964360587002095,
+                0.004192872117400419,
+            ],
+        )],
+        matrices: &[],
+        expected: &[("onset_pressure", 19453125.0)],
+        expected_vectors: &[],
+        expected_strings: &[("kind", "onset")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "a_stronger_kij_moves_it_further",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 363.15),
+            ("methane_kij", -0.08),
+            ("start_pressure", 60000000.0),
+            ("min_pressure", 1000000.0),
+            ("pressure_step", 1000000.0),
+            ("pressure_tolerance", 50000.0),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &[
+                "methane",
+                "ethane",
+                "propane",
+                "n-heptane",
+                "nC10",
+                "asphaltene",
+            ],
+        )],
+        strings: &[("eos", "srk"), ("parameter_type", "binary_interaction")],
+        vectors: &[(
+            "z",
+            &[
+                0.4192872117400419,
+                0.06289308176100629,
+                0.04192872117400419,
+                0.26205450733752617,
+                0.20964360587002095,
+                0.004192872117400419,
+            ],
+        )],
+        matrices: &[],
+        expected: &[("onset_pressure", 1453125.0)],
+        expected_vectors: &[],
+        expected_strings: &[("kind", "onset")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "an_unstable_start_answers_the_start",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 363.15),
+            ("methane_kij", 0.0),
+            ("start_pressure", 60000000.0),
+            ("min_pressure", 1000000.0),
+            ("pressure_step", 1000000.0),
+            ("pressure_tolerance", 50000.0),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &[
+                "methane",
+                "ethane",
+                "propane",
+                "n-heptane",
+                "nC10",
+                "asphaltene",
+            ],
+        )],
+        strings: &[("eos", "srk"), ("parameter_type", "binary_interaction")],
+        vectors: &[(
+            "z",
+            &[
+                0.4192872117400419,
+                0.06289308176100629,
+                0.04192872117400419,
+                0.26205450733752617,
+                0.20964360587002095,
+                0.004192872117400419,
+            ],
+        )],
+        matrices: &[],
+        expected: &[("onset_pressure", 60000000.0)],
+        expected_vectors: &[],
+        expected_strings: &[("kind", "start_precipitated")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_molar_mass_on_the_carried_kij",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 363.15),
+            ("base_methane_kij", -0.06),
+            ("asphaltene_molar_mass", 0.6),
+            ("start_pressure", 60000000.0),
+            ("min_pressure", 1000000.0),
+            ("pressure_step", 1000000.0),
+            ("pressure_tolerance", 50000.0),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &[
+                "methane",
+                "ethane",
+                "propane",
+                "n-heptane",
+                "nC10",
+                "asphaltene",
+            ],
+        )],
+        strings: &[("eos", "srk"), ("parameter_type", "molar_mass")],
+        vectors: &[(
+            "z",
+            &[
+                0.4192872117400419,
+                0.06289308176100629,
+                0.04192872117400419,
+                0.26205450733752617,
+                0.20964360587002095,
+                0.004192872117400419,
+            ],
+        )],
+        matrices: &[],
+        expected: &[("onset_pressure", 19234375.0)],
+        expected_vectors: &[],
+        expected_strings: &[("kind", "onset")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_heavier_molar_mass_reaches_the_minimum",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 363.15),
+            ("base_methane_kij", -0.06),
+            ("asphaltene_molar_mass", 2.0),
+            ("start_pressure", 60000000.0),
+            ("min_pressure", 1000000.0),
+            ("pressure_step", 1000000.0),
+            ("pressure_tolerance", 50000.0),
+        ],
+        flags: &[],
+        lists: &[(
+            "components",
+            &[
+                "methane",
+                "ethane",
+                "propane",
+                "n-heptane",
+                "nC10",
+                "asphaltene",
+            ],
+        )],
+        strings: &[("eos", "srk"), ("parameter_type", "molar_mass")],
+        vectors: &[(
+            "z",
+            &[
+                0.4192872117400419,
+                0.06289308176100629,
+                0.04192872117400419,
+                0.26205450733752617,
+                0.20964360587002095,
+                0.004192872117400419,
+            ],
+        )],
+        matrices: &[],
+        expected: &[("onset_pressure", 1000000.0)],
+        expected_vectors: &[],
+        expected_strings: &[("kind", "no_onset")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_ONSET_FUNCTION_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "scan_and_bisection",
+    convergence: "absolute",
+    tolerance: 50000.0,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("start_pressure"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_onset_function`.
+pub static ASPHALTENE_ONSET_FUNCTION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_onset_function",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_ONSET_FUNCTION_ALGORITHM),
+    checks: ASPHALTENE_ONSET_FUNCTION_CHECKS,
+    cases: ASPHALTENE_ONSET_FUNCTION_CASES,
+};
+
+static ASPHALTENE_ONSET_PRESSURE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "start_pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static ASPHALTENE_ONSET_PRESSURE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_fixture_brackets_its_onset_at_450_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 450.0),
+            ("start_pressure", 50000000.0),
+            ("min_pressure", 20000000.0),
+            ("pressure_step", 2500000.0),
+            ("pressure_tolerance", 10000.0),
+        ],
+        flags: &[("search_lower_onset", true)],
+        lists: &[("components", &["methane", "n-heptane", "asphaltene"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.3, 0.65, 0.05])],
+        matrices: &[],
+        expected: &[("onset_pressure", 42934570.3125)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "a_range_above_the_onset_finds_nothing",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 450.0),
+            ("start_pressure", 50000000.0),
+            ("min_pressure", 49500000.0),
+            ("pressure_step", 1000000.0),
+            ("pressure_tolerance", 10000.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "asphaltene"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.3, 0.65, 0.05])],
+        matrices: &[],
+        expected: &[("precipitated_fraction", 0.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "the_class_defaults_walk_to_one_bara",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("temperature", 450.0), ("start_pressure", 50000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "asphaltene"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.3, 0.65, 0.05])],
+        matrices: &[],
+        expected: &[("onset_pressure", 42933593.75)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_ONSET_PRESSURE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "scan_and_bisection",
+    convergence: "absolute",
+    tolerance: 10000.0,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("start_pressure"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_onset_pressure`.
+pub static ASPHALTENE_ONSET_PRESSURE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_onset_pressure",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_ONSET_PRESSURE_ALGORITHM),
+    checks: ASPHALTENE_ONSET_PRESSURE_CHECKS,
+    cases: ASPHALTENE_ONSET_PRESSURE_CASES,
 };
 
 static ASPHALTENE_ONSET_TEMPERATURE_CHECKS: &[SpecCheck] = &[
@@ -4720,6 +6062,201 @@ pub static ASPHALTENE_SOLID_ONSET_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&ASPHALTENE_SOLID_ONSET_ALGORITHM),
     checks: ASPHALTENE_SOLID_ONSET_CHECKS,
     cases: ASPHALTENE_SOLID_ONSET_CASES,
+};
+
+static ASPHALTENE_STABILITY_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "pressure",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static ASPHALTENE_STABILITY_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_450_k_fixture_and_its_envelope",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 450.0),
+            ("pressure", 50000000.0),
+            ("sara_saturates", 0.5),
+            ("sara_aromatics", 0.3),
+            ("sara_resins", 0.15),
+            ("sara_asphaltenes", 0.05),
+            ("envelope_min_temperature", 449.0),
+            ("envelope_max_temperature", 451.0),
+            ("envelope_points", 5.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "asphaltene"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.3, 0.65, 0.05])],
+        matrices: &[],
+        expected: &[
+            ("cii", 1.22222222222222),
+            ("resin_ratio", 3.0),
+            ("onset_pressure", 42933593.75),
+            ("onset_temperature", 448.59375),
+            ("bubble_point_pressure", 10965471.3335766),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("sara_risk", "severe_risk")],
+        records: &[],
+        expected_records: &[(
+            "envelope",
+            &[
+                &[
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(449.0),
+                    },
+                    RecordField {
+                        name: "upper_onset",
+                        value: FieldValue::Number(48394531.25),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(10950584.6386884),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(449.5),
+                    },
+                    RecordField {
+                        name: "upper_onset",
+                        value: FieldValue::Number(45511718.75),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(10958019.6788173),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(450.0),
+                    },
+                    RecordField {
+                        name: "upper_onset",
+                        value: FieldValue::Number(42933593.75),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(10965471.3335766),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(450.5),
+                    },
+                    RecordField {
+                        name: "upper_onset",
+                        value: FieldValue::Number(40621093.75),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(10972940.4006947),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "temperature",
+                        value: FieldValue::Number(451.0),
+                    },
+                    RecordField {
+                        name: "upper_onset",
+                        value: FieldValue::Number(38535156.25),
+                    },
+                    RecordField {
+                        name: "bubble_point",
+                        value: FieldValue::Number(10980427.6888455),
+                    },
+                ],
+            ],
+        )],
+    },
+    TestCase {
+        id: "the_sara_and_de_boer_bands",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[
+            ("temperature", 450.0),
+            ("pressure", 50000000.0),
+            ("sara_saturates", 0.4),
+            ("sara_aromatics", 0.35),
+            ("sara_resins", 0.15),
+            ("sara_asphaltenes", 0.1),
+            ("reservoir_pressure", 20000000.0),
+            ("saturation_pressure", 18000000.0),
+            ("in_situ_density", 850.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "n-heptane", "asphaltene"])],
+        strings: &[("eos", "srk")],
+        vectors: &[("z", &[0.3, 0.65, 0.05])],
+        matrices: &[],
+        expected: &[("cii", 1.0), ("resin_ratio", 1.5)],
+        expected_vectors: &[],
+        expected_strings: &[("sara_risk", "high_risk"), ("de_boer_risk", "stable")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static ASPHALTENE_STABILITY_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "composed_asphaltene_analysis",
+    convergence: "absolute",
+    tolerance: 0.5,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("input_state"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.asphaltene_stability`.
+pub static ASPHALTENE_STABILITY_SPEC: ModelSpec = ModelSpec {
+    id: "eos.asphaltene_stability",
+    kind: "procedure",
+    algorithm: Some(&ASPHALTENE_STABILITY_ALGORITHM),
+    checks: ASPHALTENE_STABILITY_CHECKS,
+    cases: ASPHALTENE_STABILITY_CASES,
 };
 
 static BARITE_CELESTITE_SOLID_SOLUTION_CHECKS: &[SpecCheck] = &[
@@ -48279,10 +49816,15 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &AMMONIA_PHASE_SPEC,
     &AQUEOUS_VISCOSITY_SPEC,
     &ARGON_SOLID_PHASE_SPEC,
+    &ASPHALTENE_METHOD_COMPARISON_SPEC,
+    &ASPHALTENE_MULTI_METHOD_BENCHMARK_SPEC,
+    &ASPHALTENE_ONSET_FUNCTION_SPEC,
+    &ASPHALTENE_ONSET_PRESSURE_SPEC,
     &ASPHALTENE_ONSET_TEMPERATURE_SPEC,
     &ASPHALTENE_SOLID_CALIBRATION_SPEC,
     &ASPHALTENE_SOLID_MODEL_SPEC,
     &ASPHALTENE_SOLID_ONSET_SPEC,
+    &ASPHALTENE_STABILITY_SPEC,
     &BARITE_CELESTITE_SOLID_SOLUTION_SPEC,
     &BNS_CHARACTERIZATION_SPEC,
     &BNS_LBC_VISCOSITY_SPEC,

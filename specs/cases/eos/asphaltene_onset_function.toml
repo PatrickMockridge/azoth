@@ -1,0 +1,102 @@
+model = "eos.asphaltene_onset_function"
+
+# The rows are `validation/neqsim/captures/asphaltene_remainder_probe.tsv`: the pin's cubic
+# fixture at 363.15 K, its two kij states, the start and minimum fallbacks, and the two
+# molar masses on the carried kij.
+
+[[cases]]
+id = "the_methane_kij_moves_the_onset"
+tolerance = 1.0e-09
+source = "The cubic fixture with the asphaltene-methane parameter at -0.05, scanned from 600 to 10 bara in 10 bara steps: the class reports 194.53125 bara."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10", "asphaltene"]
+z = [0.4192872117400419, 0.06289308176100629, 0.04192872117400419, 0.26205450733752617, 0.20964360587002095, 0.004192872117400419]
+temperature = 363.15
+eos = "srk"
+parameter_type = "binary_interaction"
+methane_kij = -0.05
+start_pressure = 6.0e7
+min_pressure = 1.0e6
+pressure_step = 1.0e6
+pressure_tolerance = 5.0e4
+[cases.expected]
+onset_pressure = 1.9453125e7
+kind = "onset"
+
+[[cases]]
+id = "a_stronger_kij_moves_it_further"
+tolerance = 1.0e-09
+source = "The same fixture at -0.08: 14.53125 bara, the separation the pin's test asserts is over 50 bar."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10", "asphaltene"]
+z = [0.4192872117400419, 0.06289308176100629, 0.04192872117400419, 0.26205450733752617, 0.20964360587002095, 0.004192872117400419]
+temperature = 363.15
+eos = "srk"
+parameter_type = "binary_interaction"
+methane_kij = -0.08
+start_pressure = 6.0e7
+min_pressure = 1.0e6
+pressure_step = 1.0e6
+pressure_tolerance = 5.0e4
+[cases.expected]
+onset_pressure = 1.453125e6
+kind = "onset"
+
+[[cases]]
+id = "an_unstable_start_answers_the_start"
+tolerance = 1.0e-09
+source = "No interaction parameter at all: the start is already precipitated, so the function answers 600 bara rather than NaN or an exception."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10", "asphaltene"]
+z = [0.4192872117400419, 0.06289308176100629, 0.04192872117400419, 0.26205450733752617, 0.20964360587002095, 0.004192872117400419]
+temperature = 363.15
+eos = "srk"
+parameter_type = "binary_interaction"
+methane_kij = 0.0
+start_pressure = 6.0e7
+min_pressure = 1.0e6
+pressure_step = 1.0e6
+pressure_tolerance = 5.0e4
+[cases.expected]
+onset_pressure = 6.0e7
+kind = "start_precipitated"
+
+[[cases]]
+id = "the_molar_mass_on_the_carried_kij"
+tolerance = 1.0e-09
+source = "A 600 g/mol asphaltene on the -0.06 interaction the class's test carries over from an earlier call: 192.34375 bara, with the asphaltene mass conserved."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10", "asphaltene"]
+z = [0.4192872117400419, 0.06289308176100629, 0.04192872117400419, 0.26205450733752617, 0.20964360587002095, 0.004192872117400419]
+temperature = 363.15
+eos = "srk"
+parameter_type = "molar_mass"
+base_methane_kij = -0.06
+asphaltene_molar_mass = 0.6
+start_pressure = 6.0e7
+min_pressure = 1.0e6
+pressure_step = 1.0e6
+pressure_tolerance = 5.0e4
+[cases.expected]
+onset_pressure = 1.9234375e7
+kind = "onset"
+
+[[cases]]
+id = "the_heavier_molar_mass_reaches_the_minimum"
+tolerance = 1.0e-09
+source = "A 2000 g/mol asphaltene on the same carried interaction: no transition is bracketed, so the function answers the minimum, 10 bara."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10", "asphaltene"]
+z = [0.4192872117400419, 0.06289308176100629, 0.04192872117400419, 0.26205450733752617, 0.20964360587002095, 0.004192872117400419]
+temperature = 363.15
+eos = "srk"
+parameter_type = "molar_mass"
+base_methane_kij = -0.06
+asphaltene_molar_mass = 2.0
+start_pressure = 6.0e7
+min_pressure = 1.0e6
+pressure_step = 1.0e6
+pressure_tolerance = 5.0e4
+[cases.expected]
+onset_pressure = 1.0e6
+kind = "no_onset"

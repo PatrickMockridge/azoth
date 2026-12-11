@@ -598,6 +598,58 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.asphaltene_method_comparison"
+name = "Asphaltene method comparison"
+kind = "model"
+namespace = "eos"
+summary = "Asphaltene method comparison"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneMethodComparison`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.asphaltene_multi_method_benchmark"
+name = "Asphaltene multi-method benchmark"
+kind = "model"
+namespace = "eos"
+summary = "Asphaltene multi-method benchmark"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneMultiMethodBenchmark`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.asphaltene_onset_function"
+name = "Asphaltene onset function at a temperature"
+kind = "model"
+namespace = "eos"
+summary = "Asphaltene onset function at a temperature"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneOnsetFunction`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.asphaltene_onset_pressure"
+name = "Asphaltene onset pressure"
+kind = "model"
+namespace = "eos"
+summary = "Asphaltene onset pressure"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneOnsetPressureFlash`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.asphaltene_onset_temperature"
 name = "Asphaltene onset temperature"
 kind = "model"
@@ -645,6 +697,19 @@ summary = "Upper and lower asphaltene onset pressures"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim master `AsphalteneSolidModel`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.asphaltene_stability"
+name = "Asphaltene stability analysis"
+kind = "model"
+namespace = "eos"
+summary = "Asphaltene stability analysis"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneStabilityAnalyzer`"
 group = "core"
 lead = "azoth-lead-core"
 skills = []
@@ -6744,6 +6809,19 @@ verification = "partially_verified"
 source_standard = "NeqSim process/safety/rupture/VesselRuptureAnalyzer.java"
 group = "process"
 lead = "azoth-lead-process"
+skills = []
+
+[[id]]
+id = "pvt.asphaltene_onset_fitting"
+name = "Asphaltene onset parameter fitting"
+kind = "model"
+namespace = "pvt"
+summary = "Asphaltene onset parameter fitting"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `AsphalteneOnsetFitting`"
+group = "pvt"
+lead = "azoth-lead-pvt"
 skills = []
 
 [[id]]

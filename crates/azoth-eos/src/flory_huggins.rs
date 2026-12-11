@@ -18,7 +18,7 @@ use azoth_core::units::{kelvins, pascals};
 use azoth_core::{AzothError, Result};
 
 use crate::mixture::{Mixture, RootSide};
-use crate::pt_flash::pt_flash;
+use crate::pt_flash::pt_flash_impl;
 use crate::results::Phase;
 
 /// `FloryHugginsAsphalteneModel.R_GAS`, the class's own literal.
@@ -101,7 +101,19 @@ pub(crate) fn oil_state(
     z: &[f64],
     config: &Config,
 ) -> Result<OilState> {
-    let flash = pt_flash(mixture, kelvins(temperature), pascals(pressure), z)?;
+    // **The non-strict flash**, as NeqSim's `TPflash` returns its last iterate at the cap:
+    // the model's own `flashOilPhase` catches a failed `initProperties` and the class's
+    // state is whatever the flash last held, not an exception. `eos.pt_flash`'s strict
+    // raising is that id's contract.
+    let (flash, _) = pt_flash_impl(
+        mixture,
+        kelvins(temperature),
+        pascals(pressure),
+        z,
+        &crate::model_gen::PT_FLASH_SPEC,
+        None,
+        Some(false),
+    )?;
     let (x, side) = match flash.phase {
         Phase::TwoPhase => (flash.x.clone(), RootSide::Liquid),
         Phase::AllLiquid | Phase::Trivial => (z.to_vec(), RootSide::Liquid),

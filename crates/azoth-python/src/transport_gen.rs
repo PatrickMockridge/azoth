@@ -14,12 +14,14 @@
 //! on any difference.
 
 use crate::record_outputs_gen::{
-    PyActivityCoefficientRow, PyAlarpEvaluationResult, PyAppliedStandardRow, PyBlackOilResultRow,
-    PyBrineMixingPointRow, PyBubbleTransferZoneReleaseStation, PyCcePoint,
-    PyCharacterizationComponent, PyChemicalWarningRow, PyComponentSelectiveReleaseStation,
-    PyConsequenceOutcomeResult, PyCostBomRow, PyCostEstimationResultRow, PyCpaWaterBoundaryRow,
-    PyCvdPoint, PyCvdStage, PyDepositionSegmentRow, PyDepressurizationPoint, PyDisciplineCostLine,
-    PyDlePoint, PyDriftFluxReleaseStation, PyEnvelopePoint, PyEnvelopeQuery, PyEnvelopeSummary,
+    PyActivityCoefficientRow, PyAlarpEvaluationResult, PyAppliedStandardRow,
+    PyAsphalteneEnvelopeRow, PyAsphalteneFitPredictionRow, PyBenchmarkAgreementRow,
+    PyBenchmarkCurveRow, PyBenchmarkMethodRow, PyBlackOilResultRow, PyBrineMixingPointRow,
+    PyBubbleTransferZoneReleaseStation, PyCcePoint, PyCharacterizationComponent,
+    PyChemicalWarningRow, PyComponentSelectiveReleaseStation, PyConsequenceOutcomeResult,
+    PyCostBomRow, PyCostEstimationResultRow, PyCpaWaterBoundaryRow, PyCvdPoint, PyCvdStage,
+    PyDepositionSegmentRow, PyDepressurizationPoint, PyDisciplineCostLine, PyDlePoint,
+    PyDriftFluxReleaseStation, PyEnvelopePoint, PyEnvelopeQuery, PyEnvelopeSummary,
     PyEquilibriumSoundSpeedSample, PyEquipmentCostResultRow, PyEquipmentMtoRow,
     PyEquipmentQualityFlag, PyEscalationItemResult, PyEsdContribution, PyEventTreeOutcome,
     PyFetkovichState, PyFiniteRateReleaseStation, PyFittedParameterRow, PyFlowlineScaleSegment,
@@ -28,20 +30,20 @@ use crate::record_outputs_gen::{
     PyHeaterMechanicalType, PyHemReleaseDiagnostic, PyHemReleaseStation, PyHydrateRiskPoint,
     PyIdealGasFannoReleaseStation, PyIdealGasReleaseStation, PyIncrementalZoneRow, PyKComponent,
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
-    PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat, PyMineralEquilibriumRow,
-    PyMinimalCutSet, PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow,
-    PyNaceIssueRow, PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint,
-    PyOpenDrainAssessment, PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult,
-    PyPerformanceAssessment, PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif,
-    PyPipeFireRupturePoint, PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult,
-    PyProcessCostFlag, PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint,
-    PyPulsationModeResult, PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation,
-    PyRefineryBatchSourceReceipt, PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber,
-    PyRegisterFinding, PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
-    PyRemediationOptionRow, PyReviewAssessment, PyReviewCoverage, PyReviewVerdict,
-    PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem, PySafeChartMissingDevice,
-    PyScaleControlRiskRow, PyScaleControlRow, PyScaleSaltRow, PyScenarioChangeRow,
-    PyScenarioIndexRow, PySelfHeatingTimePoint, PySeparatorStageResult,
+    PyLiteratureCaseRow, PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat,
+    PyMineralEquilibriumRow, PyMinimalCutSet, PyMmpPoint, PyMultiVesselContributionRow,
+    PyMultiVesselProfileRow, PyNaceIssueRow, PyNaphthenateFitParameterRow,
+    PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment, PyOpenDrainResult, PyOperatingCostLine,
+    PyP002FindingResult, PyPerformanceAssessment, PyPerformanceFinding, PyPerformanceInstrument,
+    PyPerformanceSif, PyPipeFireRupturePoint, PyPrescribedSlipReleaseStation,
+    PyProcessCostEquipmentResult, PyProcessCostFlag, PyProcessCostMtoRow, PyProjectCostLine,
+    PyPropertyPoint, PyPulsationModeResult, PyRanzMarshallReleaseStation,
+    PyRealGasFannoReleaseStation, PyRefineryBatchSourceReceipt, PyRefineryLedgerReceipt,
+    PyRefinerySourceBlendingNumber, PyRegisterFinding, PyRegressionObjectiveRow,
+    PyRelativePermeabilityRow, PyReliefDisposalRow, PyRemediationOptionRow, PyReviewAssessment,
+    PyReviewCoverage, PyReviewVerdict, PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem,
+    PySafeChartMissingDevice, PyScaleControlRiskRow, PyScaleControlRow, PyScaleSaltRow,
+    PyScenarioChangeRow, PyScenarioIndexRow, PySelfHeatingTimePoint, PySeparatorStageResult,
     PySettleOutCompartmentResult, PySilIssue, PySterileRadius, PyStreamScaleMineralRow,
     PySts0131FindingResult, PySubFraction, PySwellingPoint, PyTopsidesBreakdownLine,
     PyTopsidesCapitalLine, PyTopsidesFlag, PyTopsidesMtoRow, PyTopsidesProjectLine,
@@ -2727,6 +2729,348 @@ impl From<&azoth_eos::results::ArgonSolidPhaseResult> for PyArgonSolidPhaseResul
         }
     }
 }
+/// Result of `eos.asphaltene_method_comparison`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneMethodComparisonResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneMethodComparisonResult {
+    /// the bubble-point pressure at the reservoir temperature, absent when the flash fails.
+    #[pyo3(get)]
+    pub bubble_point_pressure: Option<PyQty>,
+    /// the in-situ oil density at the reservoir state, absent when the flash fails.
+    #[pyo3(get)]
+    pub in_situ_density: Option<PyQty>,
+    /// the De Boer API gravity, absent when the density gives no positive specific gravity.
+    #[pyo3(get)]
+    pub api_gravity: Option<f64>,
+    /// the De Boer band mapped onto the analyzer's five.
+    #[pyo3(get)]
+    pub de_boer_risk: Option<String>,
+    /// the De Boer risk index.
+    #[pyo3(get)]
+    pub de_boer_index: Option<f64>,
+    /// the Colloidal Instability Index, absent when no SARA set was given.
+    #[pyo3(get)]
+    pub cii: Option<f64>,
+    /// the resin-to-asphaltene ratio, absent when no SARA set was given.
+    #[pyo3(get)]
+    pub resin_ratio: Option<f64>,
+    /// the SARA stability band; MODERATE when no SARA set was given.
+    #[pyo3(get)]
+    pub sara_risk: String,
+    /// the thermodynamic onset pressure, absent unless the search converged.
+    #[pyo3(get)]
+    pub onset_pressure: Option<PyQty>,
+    /// how the onset search ended.
+    #[pyo3(get)]
+    pub onset_status: String,
+    /// the three-method verdict.
+    #[pyo3(get)]
+    pub verdict: String,
+    /// the confidence in the verdict.
+    #[pyo3(get)]
+    pub confidence: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneMethodComparisonResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneMethodComparisonResult(bubble_point_pressure={:?}, in_situ_density={:?}, api_gravity={:?}, de_boer_risk={:?}, de_boer_index={:?}, cii={:?}, resin_ratio={:?}, sara_risk={:?}, onset_pressure={:?}, onset_status={:?}, verdict={:?}, confidence={:?}, {} warning(s))",
+            self.bubble_point_pressure,
+            self.in_situ_density,
+            self.api_gravity,
+            self.de_boer_risk,
+            self.de_boer_index,
+            self.cii,
+            self.resin_ratio,
+            self.sara_risk,
+            self.onset_pressure,
+            self.onset_status,
+            self.verdict,
+            self.confidence,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneMethodComparisonResult>
+    for PyAsphalteneMethodComparisonResult
+{
+    fn from(r: &azoth_eos::results::AsphalteneMethodComparisonResult) -> Self {
+        Self {
+            bubble_point_pressure: r.bubble_point_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            in_situ_density: r.in_situ_density.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "kg/m**3".to_string(),
+            }),
+            api_gravity: r.api_gravity,
+            de_boer_risk: r.de_boer_risk.map(|v| v.as_str().to_string()),
+            de_boer_index: r.de_boer_index,
+            cii: r.cii,
+            resin_ratio: r.resin_ratio,
+            sara_risk: r.sara_risk.as_str().to_string(),
+            onset_pressure: r.onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            onset_status: r.onset_status.as_str().to_string(),
+            verdict: r.verdict.as_str().to_string(),
+            confidence: r.confidence.as_str().to_string(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_multi_method_benchmark`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneBenchmarkResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneBenchmarkResult {
+    /// the arms that ran, in the class's order.
+    #[pyo3(get)]
+    pub methods: Vec<PyBenchmarkMethodRow>,
+    /// the pairwise agreement matrix, row-major.
+    #[pyo3(get)]
+    pub agreement: Vec<PyBenchmarkAgreementRow>,
+    /// the Flory-Huggins precipitation curve, one row per pressure.
+    #[pyo3(get)]
+    pub curves: Vec<PyBenchmarkCurveRow>,
+    /// how many rows the class counts as stable.
+    #[pyo3(get)]
+    pub stable_count: f64,
+    /// how many it counts as moderate.
+    #[pyo3(get)]
+    pub moderate_count: f64,
+    /// how many it counts as high risk.
+    #[pyo3(get)]
+    pub high_risk_count: f64,
+    /// the consensus, absent when no arm ran.
+    #[pyo3(get)]
+    pub consensus: Option<String>,
+    /// how many arms produced a finite onset.
+    #[pyo3(get)]
+    pub methods_with_onset: Option<f64>,
+    /// the mean absolute error.
+    #[pyo3(get)]
+    pub aad: Option<PyQty>,
+    /// the mean absolute relative error, per cent.
+    #[pyo3(get)]
+    pub aard: Option<f64>,
+    /// the root-mean-square error.
+    #[pyo3(get)]
+    pub rmsd: Option<PyQty>,
+    /// the largest absolute error.
+    #[pyo3(get)]
+    pub max_error: Option<PyQty>,
+    /// the arm with the smallest error.
+    #[pyo3(get)]
+    pub best_method: Option<String>,
+    /// its error.
+    #[pyo3(get)]
+    pub best_method_error: Option<PyQty>,
+    /// the arm with the largest error.
+    #[pyo3(get)]
+    pub worst_method: Option<String>,
+    /// its error.
+    #[pyo3(get)]
+    pub worst_method_error: Option<PyQty>,
+    /// the seven hard-coded literature cases.
+    #[pyo3(get)]
+    pub literature_cases: Vec<PyLiteratureCaseRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneBenchmarkResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneBenchmarkResult(methods={:?}, agreement={:?}, curves={:?}, stable_count={:?}, moderate_count={:?}, high_risk_count={:?}, consensus={:?}, methods_with_onset={:?}, aad={:?}, aard={:?}, rmsd={:?}, max_error={:?}, best_method={:?}, best_method_error={:?}, worst_method={:?}, worst_method_error={:?}, literature_cases={:?}, {} warning(s))",
+            self.methods,
+            self.agreement,
+            self.curves,
+            self.stable_count,
+            self.moderate_count,
+            self.high_risk_count,
+            self.consensus,
+            self.methods_with_onset,
+            self.aad,
+            self.aard,
+            self.rmsd,
+            self.max_error,
+            self.best_method,
+            self.best_method_error,
+            self.worst_method,
+            self.worst_method_error,
+            self.literature_cases,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneBenchmarkResult> for PyAsphalteneBenchmarkResult {
+    fn from(r: &azoth_eos::results::AsphalteneBenchmarkResult) -> Self {
+        Self {
+            methods: r.methods.iter().map(PyBenchmarkMethodRow::from).collect(),
+            agreement: r
+                .agreement
+                .iter()
+                .map(PyBenchmarkAgreementRow::from)
+                .collect(),
+            curves: r.curves.iter().map(PyBenchmarkCurveRow::from).collect(),
+            stable_count: r.stable_count,
+            moderate_count: r.moderate_count,
+            high_risk_count: r.high_risk_count,
+            consensus: r.consensus.map(|v| v.as_str().to_string()),
+            methods_with_onset: r.methods_with_onset,
+            aad: r.aad.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            aard: r.aard,
+            rmsd: r.rmsd.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            max_error: r.max_error.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            best_method: r.best_method.map(|v| v.as_str().to_string()),
+            best_method_error: r.best_method_error.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            worst_method: r.worst_method.map(|v| v.as_str().to_string()),
+            worst_method_error: r.worst_method_error.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            literature_cases: r
+                .literature_cases
+                .iter()
+                .map(PyLiteratureCaseRow::from)
+                .collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_onset_function`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneOnsetFunctionResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneOnsetFunctionResult {
+    /// the onset pressure, or the start or minimum the function answers instead.
+    #[pyo3(get)]
+    pub onset_pressure: PyQty,
+    /// which of the three finite answers was returned.
+    #[pyo3(get)]
+    pub kind: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneOnsetFunctionResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneOnsetFunctionResult(onset_pressure={:?}, kind={:?}, {} warning(s))",
+            self.onset_pressure,
+            self.kind,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneOnsetFunctionResult> for PyAsphalteneOnsetFunctionResult {
+    fn from(r: &azoth_eos::results::AsphalteneOnsetFunctionResult) -> Self {
+        Self {
+            onset_pressure: PyQty {
+                magnitude_si: r.onset_pressure,
+                unit: "Pa".to_string(),
+            },
+            kind: r.kind.as_str().to_string(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_onset_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneOnsetPressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneOnsetPressureResult {
+    /// the upper onset pressure, absent when the range holds no change.
+    #[pyo3(get)]
+    pub onset_pressure: Option<PyQty>,
+    /// the lower onset where the precipitate re-dissolves, absent when it persists to the minimum.
+    #[pyo3(get)]
+    pub lower_onset_pressure: Option<PyQty>,
+    /// whether an upper onset was found.
+    #[pyo3(get)]
+    pub onset_found: bool,
+    /// the asphaltene inventory's precipitated share just below the onset.
+    #[pyo3(get)]
+    pub precipitated_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneOnsetPressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneOnsetPressureResult(onset_pressure={:?}, lower_onset_pressure={:?}, onset_found={:?}, precipitated_fraction={:?}, {} warning(s))",
+            self.onset_pressure,
+            self.lower_onset_pressure,
+            self.onset_found,
+            self.precipitated_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneOnsetPressureResult> for PyAsphalteneOnsetPressureResult {
+    fn from(r: &azoth_eos::results::AsphalteneOnsetPressureResult) -> Self {
+        Self {
+            onset_pressure: r.onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            lower_onset_pressure: r.lower_onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            onset_found: r.onset_found,
+            precipitated_fraction: r.precipitated_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.asphaltene_onset_temperature`, transported.
 #[pyclass(
     frozen,
@@ -2962,6 +3306,103 @@ impl From<&azoth_eos::results::AsphalteneSolidOnsetResult> for PyAsphalteneSolid
                 unit: "Pa".to_string(),
             }),
             unstable_at_maximum_pressure: r.unstable_at_maximum_pressure,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.asphaltene_stability`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneStabilityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneStabilityResult {
+    /// the Colloidal Instability Index, absent when no SARA set was given.
+    #[pyo3(get)]
+    pub cii: Option<f64>,
+    /// the resin-to-asphaltene ratio, absent when no SARA set was given.
+    #[pyo3(get)]
+    pub resin_ratio: Option<f64>,
+    /// the SARA stability band; MODERATE when no SARA set was given.
+    #[pyo3(get)]
+    pub sara_risk: String,
+    /// the De Boer band mapped onto the analyzer's five, when its three inputs were given.
+    #[pyo3(get)]
+    pub de_boer_risk: Option<String>,
+    /// the De Boer risk index, absent when the reservoir is below saturation.
+    #[pyo3(get)]
+    pub de_boer_index: Option<f64>,
+    /// the upper onset pressure at the input temperature, absent when the search fails.
+    #[pyo3(get)]
+    pub onset_pressure: Option<PyQty>,
+    /// the lower onset pressure, absent when none is found.
+    #[pyo3(get)]
+    pub lower_onset_pressure: Option<PyQty>,
+    /// the onset temperature at the input pressure, absent when the scan finds no transition.
+    #[pyo3(get)]
+    pub onset_temperature: Option<PyQty>,
+    /// the bubble-point pressure at the input temperature, absent when the flash fails.
+    #[pyo3(get)]
+    pub bubble_point_pressure: Option<PyQty>,
+    /// the precipitation envelope, one row per temperature; empty when its range was not given.
+    #[pyo3(get)]
+    pub envelope: Vec<PyAsphalteneEnvelopeRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneStabilityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneStabilityResult(cii={:?}, resin_ratio={:?}, sara_risk={:?}, de_boer_risk={:?}, de_boer_index={:?}, onset_pressure={:?}, lower_onset_pressure={:?}, onset_temperature={:?}, bubble_point_pressure={:?}, envelope={:?}, {} warning(s))",
+            self.cii,
+            self.resin_ratio,
+            self.sara_risk,
+            self.de_boer_risk,
+            self.de_boer_index,
+            self.onset_pressure,
+            self.lower_onset_pressure,
+            self.onset_temperature,
+            self.bubble_point_pressure,
+            self.envelope,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AsphalteneStabilityResult> for PyAsphalteneStabilityResult {
+    fn from(r: &azoth_eos::results::AsphalteneStabilityResult) -> Self {
+        Self {
+            cii: r.cii,
+            resin_ratio: r.resin_ratio,
+            sara_risk: r.sara_risk.as_str().to_string(),
+            de_boer_risk: r.de_boer_risk.map(|v| v.as_str().to_string()),
+            de_boer_index: r.de_boer_index,
+            onset_pressure: r.onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            lower_onset_pressure: r.lower_onset_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            onset_temperature: r.onset_temperature.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "K".to_string(),
+            }),
+            bubble_point_pressure: r.bubble_point_pressure.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "Pa".to_string(),
+            }),
+            envelope: r
+                .envelope
+                .iter()
+                .map(PyAsphalteneEnvelopeRow::from)
+                .collect(),
             warnings: transport(&r.warnings),
         }
     }
@@ -40294,6 +40735,86 @@ impl From<&azoth_process::models::vessel_rupture::VesselRuptureResult> for PyVes
                 unit: "MPa".to_string(),
             },
             history: r.history.iter().map(PyVesselRuptureStep::from).collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `pvt.asphaltene_onset_fitting`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AsphalteneOnsetFittingResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAsphalteneOnsetFittingResult {
+    /// whether the optimizer ran.
+    #[pyo3(get)]
+    pub solved: bool,
+    /// whether it stopped on a tolerance rather than its cap or a singular matrix.
+    #[pyo3(get)]
+    pub converged: bool,
+    /// the optimizer's own reason, empty when it never ran.
+    #[pyo3(get)]
+    pub convergence_reason: String,
+    /// the fitted interaction parameter, when that was the mode.
+    #[pyo3(get)]
+    pub fitted_methane_kij: Option<f64>,
+    /// the fitted molar mass, when that was the mode.
+    #[pyo3(get)]
+    pub fitted_asphaltene_molar_mass: Option<PyQty>,
+    /// the optimizer's steps, absent when it never ran.
+    #[pyo3(get)]
+    pub iterations: Option<f64>,
+    /// the final weighted chi-square in bara^2, absent when it never ran.
+    #[pyo3(get)]
+    pub chi_square: Option<f64>,
+    /// the fitted model at each measured point.
+    #[pyo3(get)]
+    pub predictions: Vec<PyAsphalteneFitPredictionRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAsphalteneOnsetFittingResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AsphalteneOnsetFittingResult(solved={:?}, converged={:?}, convergence_reason={:?}, fitted_methane_kij={:?}, fitted_asphaltene_molar_mass={:?}, iterations={:?}, chi_square={:?}, predictions={:?}, {} warning(s))",
+            self.solved,
+            self.converged,
+            self.convergence_reason,
+            self.fitted_methane_kij,
+            self.fitted_asphaltene_molar_mass,
+            self.iterations,
+            self.chi_square,
+            self.predictions,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_pvt::asphaltene_onset_fitting::AsphalteneOnsetFittingResult>
+    for PyAsphalteneOnsetFittingResult
+{
+    fn from(r: &azoth_pvt::asphaltene_onset_fitting::AsphalteneOnsetFittingResult) -> Self {
+        Self {
+            solved: r.solved,
+            converged: r.converged,
+            convergence_reason: r.convergence_reason.clone(),
+            fitted_methane_kij: r.fitted_methane_kij,
+            fitted_asphaltene_molar_mass: r.fitted_asphaltene_molar_mass.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "kg/mol".to_string(),
+            }),
+            iterations: r.iterations,
+            chi_square: r.chi_square,
+            predictions: r
+                .predictions
+                .iter()
+                .map(PyAsphalteneFitPredictionRow::from)
+                .collect(),
             warnings: transport(&r.warnings),
         }
     }

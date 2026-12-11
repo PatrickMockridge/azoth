@@ -1,0 +1,222 @@
+model = "eos.asphaltene_multi_method_benchmark"
+
+# The row is `validation/neqsim/captures/asphaltene_remainder_probe.tsv`: the pin's cubic
+# fluid at 350 bara/373.15 K with SARA (0.45, 0.25, 0.20, 0.10), the four screening arms,
+# their agreement, the Flory-Huggins curve's ends and the seven literature cases.
+
+[[cases]]
+id = "the_cubic_fluid_benchmark"
+tolerance = 1.0e-09
+source = "Methane 0.40, ethane 0.05, propane 0.03, n-heptane 0.45, nC10 0.05 at 350 bara/373.15 K, density 750, measured onset 180 bara: De Boer MODERATE with a 132.178767664 bara bubble point, SARA HIGH_RISK, RI HIGHLY_UNSTABLE, Flory-Huggins STABLE at 248.20556640625 bara with a 68.20556640625 bar error, the matrix below, and AAD 68.20556640625 bar."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-heptane", "nC10"]
+z = [0.40816326530612246, 0.05102040816326531, 0.030612244897959183, 0.45918367346938777, 0.05102040816326531]
+eos = "srk"
+reservoir_temperature = 373.15
+reservoir_pressure = 3.5e7
+pressure = 3.0e7
+in_situ_density = 750.0
+sara_saturates = 0.45
+sara_aromatics = 0.25
+sara_resins = 0.20
+sara_asphaltenes = 0.10
+measured_onset_pressure = 1.8e7
+[cases.expected]
+stable_count = 2.0
+moderate_count = 1.0
+high_risk_count = 1.0
+consensus = "inconclusive"
+methods_with_onset = 1.0
+aad = 6.820556640625e6
+aard = 37.8919813368056
+rmsd = 6.820556640625e6
+max_error = 6.820556640625e6
+best_method = "flory_huggins"
+best_method_error = 6.820556640625e6
+worst_method = "flory_huggins"
+worst_method_error = 6.820556640625e6
+[[cases.expected.methods]]
+method = "de_boer"
+risk = "MODERATE_PROBLEM"
+bubble_point_pressure = 1.32178767664e7
+[[cases.expected.methods]]
+method = "sara_cii"
+risk = "HIGH_RISK"
+[[cases.expected.methods]]
+method = "refractive_index"
+risk = "HIGHLY_UNSTABLE"
+[[cases.expected.methods]]
+method = "flory_huggins"
+risk = "STABLE"
+onset_pressure = 2.4820556640625e7
+absolute_error = 6.820556640625e6
+relative_error = 37.8919813368056
+[[cases.expected.agreement]]
+method_a = "de_boer"
+method_b = "de_boer"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "de_boer"
+method_b = "sara_cii"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "de_boer"
+method_b = "refractive_index"
+agrees = false
+[[cases.expected.agreement]]
+method_a = "de_boer"
+method_b = "flory_huggins"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "sara_cii"
+method_b = "de_boer"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "sara_cii"
+method_b = "sara_cii"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "sara_cii"
+method_b = "refractive_index"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "sara_cii"
+method_b = "flory_huggins"
+agrees = false
+[[cases.expected.agreement]]
+method_a = "refractive_index"
+method_b = "de_boer"
+agrees = false
+[[cases.expected.agreement]]
+method_a = "refractive_index"
+method_b = "sara_cii"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "refractive_index"
+method_b = "refractive_index"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "refractive_index"
+method_b = "flory_huggins"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "flory_huggins"
+method_b = "de_boer"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "flory_huggins"
+method_b = "sara_cii"
+agrees = false
+[[cases.expected.agreement]]
+method_a = "flory_huggins"
+method_b = "refractive_index"
+agrees = true
+[[cases.expected.agreement]]
+method_a = "flory_huggins"
+method_b = "flory_huggins"
+agrees = true
+[[cases.expected.literature_cases]]
+label = "Hirschberg North Sea"
+reference = "Hirschberg et al. (1984) SPE 11202"
+reservoir_pressure = 4.5e7
+reservoir_temperature = 373.15
+bubble_point = 1.75e7
+measured_onset = 3.6e7
+in_situ_density = 730.0
+sara_saturates = 0.58
+sara_aromatics = 0.26
+sara_resins = 0.13
+sara_asphaltenes = 0.03
+api_gravity = 37.5
+oil_description = "Light undersaturated North Sea crude"
+field_observation = "MODERATE_RISK"
+[[cases.expected.literature_cases]]
+label = "de Boer Oil A (Severe)"
+reference = "de Boer et al. (1995) SPE 24987"
+reservoir_pressure = 6.9e7
+reservoir_temperature = 388.15
+bubble_point = 1.7e7
+measured_onset = 5.8e7
+in_situ_density = 710.0
+sara_saturates = 0.66
+sara_aromatics = 0.20
+sara_resins = 0.10
+sara_asphaltenes = 0.04
+api_gravity = 41.0
+oil_description = "Very light crude with high undersaturation"
+field_observation = "SEVERE_RISK"
+[[cases.expected.literature_cases]]
+label = "Burke Prinos (Greece)"
+reference = "Burke et al. (1990) SPE 18273"
+reservoir_pressure = 1.97e7
+reservoir_temperature = 395.15
+bubble_point = 1.05e7
+measured_onset = 1.65e7
+in_situ_density = 825.0
+sara_saturates = 0.42
+sara_aromatics = 0.30
+sara_resins = 0.18
+sara_asphaltenes = 0.10
+api_gravity = 35.0
+oil_description = "Medium crude with moderate asphaltene content"
+field_observation = "MODERATE_RISK"
+[[cases.expected.literature_cases]]
+label = "Jamaluddin Middle East"
+reference = "Jamaluddin et al. (2002) SPE 74393"
+reservoir_pressure = 3.45e7
+reservoir_temperature = 394.15
+bubble_point = 2.07e7
+measured_onset = 3.1e7
+in_situ_density = 770.0
+sara_saturates = 0.55
+sara_aromatics = 0.24
+sara_resins = 0.14
+sara_asphaltenes = 0.07
+api_gravity = 32.0
+oil_description = "Medium sour crude with notable asphaltene"
+field_observation = "HIGH_RISK"
+[[cases.expected.literature_cases]]
+label = "Hammami Live Oil"
+reference = "Hammami et al. (2000) SPE 58786"
+reservoir_pressure = 4.0e7
+reservoir_temperature = 373.15
+bubble_point = 1.8e7
+measured_onset = 3.47e7
+in_situ_density = 745.0
+sara_saturates = 0.52
+sara_aromatics = 0.28
+sara_resins = 0.15
+sara_asphaltenes = 0.05
+api_gravity = 36.0
+oil_description = "Light oil with moderate asphaltene content"
+field_observation = "MODERATE_RISK"
+[[cases.expected.literature_cases]]
+label = "Hassi-Messaoud (Algeria)"
+reference = "Kabour et al. (2014), Hassi-Messaoud field data"
+reservoir_pressure = 4.8e7
+reservoir_temperature = 391.15
+bubble_point = 1.4e7
+measured_onset = 4.3e7
+in_situ_density = 695.0
+sara_saturates = 0.67
+sara_aromatics = 0.19
+sara_resins = 0.12
+sara_asphaltenes = 0.02
+api_gravity = 44.0
+oil_description = "Very light condensate-like oil, severe asphaltene"
+field_observation = "SEVERE_RISK"
+[[cases.expected.literature_cases]]
+label = "Akbarzadeh Heavy Oil"
+reference = "Akbarzadeh et al. (2005) SPE 95514"
+reservoir_pressure = 2.0e7
+reservoir_temperature = 353.15
+bubble_point = 9.0e6
+measured_onset = 1.55e7
+in_situ_density = 870.0
+sara_saturates = 0.32
+sara_aromatics = 0.33
+sara_resins = 0.22
+sara_asphaltenes = 0.13
+api_gravity = 22.0
+oil_description = "Heavy oil with high asphaltene but good peptization"
+field_observation = "LOW_RISK"

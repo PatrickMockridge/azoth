@@ -1,0 +1,53 @@
+model = "eos.asphaltene_onset_pressure"
+
+# The rows are `validation/neqsim/captures/asphaltene_remainder_probe.tsv`: the pin's own
+# SRK fixture at 450 K, the range above the onset, and the class's default scan.
+
+[[cases]]
+id = "the_fixture_brackets_its_onset_at_450_k"
+tolerance = 1.0e-09
+source = "Methane 0.30 / n-heptane 0.65 / asphaltene 0.05 at 450 K, scanned from 500 to 200 bara in 25 bara steps: the class reports 429.345703125 bara and no lower onset. The fraction just below it, 7.84316473313729e-05, is the hand test's: the seeded fluid flash stops at its cap here, so the two kernels' last iterates differ at the 1e-4 level."
+[cases.inputs]
+components = ["methane", "n-heptane", "asphaltene"]
+z = [0.30, 0.65, 0.05]
+temperature = 450.0
+start_pressure = 5.0e7
+eos = "srk"
+min_pressure = 2.0e7
+pressure_step = 2.5e6
+pressure_tolerance = 1.0e4
+search_lower_onset = true
+[cases.expected]
+onset_pressure = 4.29345703125e7
+onset_found = true
+
+[[cases]]
+id = "a_range_above_the_onset_finds_nothing"
+tolerance = 1.0e-09
+source = "The same fluid from 500 to 495 bara in 10 bara steps: no trial precipitates, so the class reports no onset and leaves the fraction at zero."
+[cases.inputs]
+components = ["methane", "n-heptane", "asphaltene"]
+z = [0.30, 0.65, 0.05]
+temperature = 450.0
+start_pressure = 5.0e7
+eos = "srk"
+min_pressure = 4.95e7
+pressure_step = 1.0e6
+pressure_tolerance = 1.0e4
+[cases.expected]
+onset_found = false
+precipitated_fraction = 0.0
+
+[[cases]]
+id = "the_class_defaults_walk_to_one_bara"
+tolerance = 1.0e-09
+source = "The same fluid from 500 bara with the class's default minimum, step and tolerance: 429.3359375 bara, the analyzer's own onset at 450 K."
+[cases.inputs]
+components = ["methane", "n-heptane", "asphaltene"]
+z = [0.30, 0.65, 0.05]
+temperature = 450.0
+start_pressure = 5.0e7
+eos = "srk"
+[cases.expected]
+onset_pressure = 4.293359375e7
+onset_found = true
