@@ -246,7 +246,7 @@ pub(crate) fn reaction_warnings(reaction: &Reaction, temperature: f64) -> Vec<Wa
     }
     let unquantified = table::species_without_uncertainty(reaction);
     if !unquantified.is_empty() {
-        let names: Vec<&str> = unquantified.iter().map(|name| *name).collect();
+        let names: Vec<&str> = unquantified.to_vec();
         warnings.push(Warning::new(
             WarningCode::MissingEvidence,
             format!(
@@ -309,7 +309,7 @@ pub(crate) fn solve_for_gas(
     }
     let mut moles = fluid.z.clone();
     let mut total: f64 = moles.iter().sum();
-    if !(moles[target_index] > 0.0) {
+    if moles[target_index].is_nan() || moles[target_index] <= 0.0 {
         moles[target_index] = H2S_SEED * total;
         total += moles[target_index];
     }
@@ -318,7 +318,7 @@ pub(crate) fn solve_for_gas(
             continue;
         }
         let index = fluid.index(gas)?;
-        if !(moles[index] > 0.0) {
+        if moles[index].is_nan() || moles[index] <= 0.0 {
             return Err(AzothError::invalid_input(
                 "components",
                 format!("the fluid must contain a positive amount of {gas}"),

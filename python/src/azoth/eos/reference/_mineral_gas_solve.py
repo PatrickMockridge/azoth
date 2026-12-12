@@ -37,6 +37,31 @@ class ReservoirFluid:
     names: list[str]
     z: list[float]
     mixture: Mixture
+
+    def __post_init__(self) -> None:
+        """The caller's composition, checked rather than renormalised.
+
+        The mirror of Rust's `ReservoirFluid::new`: a length, sign or finite check and
+        the sum, all on field `z`, so the degenerate sweep lands both backends on the
+        same refusal. A derived composition goes through here too - `with_z` and
+        `at_temperature` scale one that already sums to one.
+        """
+        if len(self.z) != len(self.names):
+            raise InvalidInputError(
+                "z",
+                f"a feed for {len(self.names)} components has {len(self.z)} entries",
+            )
+        if any(not math.isfinite(value) or value < 0.0 for value in self.z):
+            raise InvalidInputError("z", "a mole fraction is finite and non-negative")
+        total = sum(self.z)
+        if abs(total - 1.0) > 1.0e-9:
+            raise InvalidInputError(
+                "z",
+                f"the mole fractions sum to {total}, not to one. Renormalising them here "
+                f"would make a composition error invisible in every number downstream, so "
+                f"it is refused instead",
+            )
+
     temperature: float
     pressure: float
 

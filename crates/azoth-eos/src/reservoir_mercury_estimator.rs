@@ -132,14 +132,17 @@ pub(crate) fn estimate(
         }
     }
     let mercury = input.index("mercury")?;
-    if settings.basis == "fluid" {
-        if !input.has("H2S") || !(input.z[input.index("H2S")?] > 0.0) {
-            return Err(AzothError::invalid_input(
-                "components",
-                "Fluid must contain H2S when the H2S basis is the fluid; use the \
-                 pyrite-siderite buffer otherwise",
-            ));
-        }
+    let h2s_is_positive = input
+        .names
+        .iter()
+        .position(|candidate| candidate == "H2S")
+        .is_some_and(|index| input.z[index].is_finite() && input.z[index] > 0.0);
+    if settings.basis == "fluid" && !h2s_is_positive {
+        return Err(AzothError::invalid_input(
+            "components",
+            "Fluid must contain H2S when the H2S basis is the fluid; use the \
+             pyrite-siderite buffer otherwise",
+        ));
     }
     // The trace replacement keeps the other components' amounts and sets mercury to
     // `TRACE * (N - n_Hg)`, on the unit basis. The work composition is renormalised so
@@ -346,8 +349,8 @@ pub(crate) fn estimate(
 }
 
 /// Seeds an absent or zero component at a trace amount, renormalising the rest.
-fn seed_component<'a>(
-    names: &mut Vec<&'a str>,
+fn seed_component(
+    names: &mut Vec<&str>,
     composition: &mut Vec<f64>,
     name: &'static str,
     amount: f64,
@@ -475,6 +478,16 @@ pub fn reservoir_mercury_estimator(
         },
         &mut warnings,
     )?;
+    if z.len() != components.len() {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!(
+                "a feed for {} components has {} entries",
+                components.len(),
+                z.len()
+            ),
+        ));
+    }
     let measured = caller_measured(components, z);
     let (measure_names, measure_z) = measurement_components(components, z)?;
     let (buffer_names, buffer_z) = buffer_components(components, z)?;

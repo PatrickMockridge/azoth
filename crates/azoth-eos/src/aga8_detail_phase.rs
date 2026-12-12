@@ -67,7 +67,7 @@ pub fn aga8_detail_phase(
         x[index] += fraction;
     }
     let sum: f64 = x.iter().skip(1).sum();
-    if (sum - 1.0).abs() > 1.0e-9 {
+    if !sum.is_finite() || (sum - 1.0).abs() > 1.0e-9 {
         return Err(AzothError::invalid_input(
             "z",
             format!(

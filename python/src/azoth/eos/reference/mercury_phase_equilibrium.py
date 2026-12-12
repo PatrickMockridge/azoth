@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from azoth import _models_gen
-from azoth.core.errors import InvalidInputError, SolverNotConvergedError
+from azoth.core.errors import InvalidInputError, OutOfRangeError, SolverNotConvergedError
 from azoth.core.result_gen import MercuryPhaseEquilibriumResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
@@ -182,6 +182,10 @@ def mercury_phase_equilibrium(
     spec = _models_gen.model(MODEL_ID)
     t_si = input_to_si(spec, "T", T)
     p_si = input_to_si(spec, "P", P)
+    if not (t_si > 0.0) or not math.isfinite(t_si):
+        raise OutOfRangeError("T", t_si, "an absolute temperature; zero and below are not states")
+    if not (p_si > 0.0) or not math.isfinite(p_si):
+        raise OutOfRangeError("P", p_si, "an absolute pressure; zero and below are not states")
     feed_moles = 1.0 if total_moles is None else input_to_si(spec, "total_moles", total_moles)
     names = [str(name) for name in components]
     if len(z) != len(names):
