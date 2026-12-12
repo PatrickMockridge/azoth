@@ -9,6 +9,8 @@ the spec's checks and builds the result.
 
 from __future__ import annotations
 
+import math
+
 from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import Aga8DetailPhaseResult
@@ -53,7 +55,7 @@ def aga8_detail_phase(
         )
     x = _aga8_detail.composition(components, z)
     total = sum(x[1:])
-    if abs(total - 1.0) > 1.0e-9:
+    if not math.isfinite(total) or abs(total - 1.0) > 1.0e-9:
         raise InvalidInputError(
             "z",
             f"the composition sums to {total}, not to one; renormalising here would hide "

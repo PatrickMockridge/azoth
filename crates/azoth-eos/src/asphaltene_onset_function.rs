@@ -309,6 +309,12 @@ pub fn asphaltene_onset_function(
         ));
     }
     let sum: f64 = z.iter().sum();
+    if !sum.is_finite() {
+        return Err(AzothError::invalid_input(
+            "z",
+            "the mole fractions must be finite".to_owned(),
+        ));
+    }
     if (sum - 1.0).abs() > 1.0e-09 {
         return Err(AzothError::invalid_input(
             "z",

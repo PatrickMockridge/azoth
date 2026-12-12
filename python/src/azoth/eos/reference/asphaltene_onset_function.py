@@ -11,6 +11,7 @@ mass-conserving re-characterisation.
 from __future__ import annotations
 
 import dataclasses
+import math
 from collections.abc import Sequence
 
 from azoth import _models_gen
@@ -218,6 +219,8 @@ def asphaltene_onset_function(
     if any(value < 0.0 for value in values):
         raise InvalidInputError("z", "a mole fraction cannot be negative")
     total = sum(values)
+    if not math.isfinite(total):
+        raise InvalidInputError("z", "the mole fractions must be finite")
     if abs(total - 1.0) > 1.0e-9:
         raise InvalidInputError("z", "the mole fractions do not sum to one")
 
@@ -286,7 +289,7 @@ def asphaltene_onset_function(
 
     mixture, _ = databank.mixture_of(names, eos=eos)
     if base_methane_kij is not None:
-        if not (base_methane_kij == base_methane_kij):
+        if not math.isfinite(base_methane_kij):
             raise InvalidInputError("base_methane_kij", "the interaction parameter must be finite")
         mixture = _scaled_kij(mixture, names, index, base_methane_kij)
     if parameter_type == "binary_interaction":
@@ -295,7 +298,7 @@ def asphaltene_onset_function(
                 "methane_kij",
                 "the binary-interaction mode needs the asphaltene-methane interaction parameter",
             )
-        if not (methane_kij == methane_kij):
+        if not math.isfinite(methane_kij):
             raise InvalidInputError("methane_kij", "the interaction parameter must be finite")
         mixture = _scaled_kij(mixture, names, index, methane_kij)
         used = values

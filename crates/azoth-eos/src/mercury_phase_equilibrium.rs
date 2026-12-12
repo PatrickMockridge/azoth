@@ -233,6 +233,20 @@ pub fn mercury_phase_equilibrium(
     z: &[f64],
     total_moles: Option<f64>,
 ) -> Result<MercuryPhaseEquilibriumResult> {
+    if !(T.value.is_finite() && T.value > 0.0) {
+        return Err(AzothError::out_of_range(
+            "T",
+            T.value,
+            "an absolute temperature; zero and below are not states",
+        ));
+    }
+    if !(P.value.is_finite() && P.value > 0.0) {
+        return Err(AzothError::out_of_range(
+            "P",
+            P.value,
+            "an absolute pressure; zero and below are not states",
+        ));
+    }
     let names: Vec<String> = components.iter().map(|name| name.to_string()).collect();
     if z.len() != names.len() {
         return Err(AzothError::invalid_input(

@@ -182,6 +182,8 @@ def buffer_components(
 def caller_measured(components: Sequence[str], z: Sequence[float]) -> float | None:
     """The caller's mercury content, before the work composition seeds a trace."""
     names = [str(name) for name in components]
+    if len(z) != len(names):
+        raise InvalidInputError("z", f"a feed for {len(names)} components has {len(z)} entries")
     if "mercury" not in names:
         return None
     index = names.index("mercury")

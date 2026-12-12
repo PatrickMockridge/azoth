@@ -374,7 +374,7 @@ def asphaltene_multi_method_benchmark(
     if any(value < 0.0 for value in values):
         raise InvalidInputError("z", "a mole fraction cannot be negative")
     total = sum(values)
-    if abs(total - 1.0) > 1.0e-9:
+    if not math.isfinite(total) or abs(total - 1.0) > 1.0e-9:
         raise InvalidInputError("z", "the mole fractions do not sum to one")
 
     sara = [sara_saturates, sara_aromatics, sara_resins, sara_asphaltenes]
