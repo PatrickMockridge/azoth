@@ -368,8 +368,8 @@ fn every_palette_entry_has_a_form_and_every_form_a_palette_entry() {
 
 /// **The count of entries a form can render, three ways.**
 ///
-/// Twenty-nine palette entries, twenty-eight with a model, twenty-eight with a kernel - **and
-/// one that is not runnable**, which declares no parameter at all. The count of refusals is the
+/// Thirty-two palette entries, thirty-one with a model, thirty-one with a kernel - **and one
+/// that is not runnable**, which declares no parameter at all. The count of refusals is the
 /// measurement this test exists for: it fell from three to two when the rate-based column's id
 /// landed, and from two to one when `unit_ops.packed_column`'s declaration was made to describe
 /// the machine its notes said it did.
@@ -377,9 +377,9 @@ fn every_palette_entry_has_a_form_and_every_form_a_palette_entry() {
 fn the_one_entry_that_does_not_run_declares_no_parameter() {
     let palette = palette();
     let forms = forms(&palette);
-    assert_eq!(forms.len(), 31);
-    assert_eq!(forms.iter().filter(|f| f.model.is_some()).count(), 30);
-    assert_eq!(forms.iter().filter(|f| f.runnable).count(), 30);
+    assert_eq!(forms.len(), 32);
+    assert_eq!(forms.iter().filter(|f| f.model.is_some()).count(), 31);
+    assert_eq!(forms.iter().filter(|f| f.runnable).count(), 31);
 
     let refused: Vec<&FormSpec> = forms.iter().filter(|f| !f.runnable).collect();
     assert_eq!(refused.len(), 1);
@@ -518,8 +518,11 @@ fn every_model_bound_lands_on_a_parameter_or_in_the_unmodelled_list() {
     // heat, the two holdup volumes, the two film coefficients and the area - 191 + 8 = 199.
     // **And the cooler's transient eleven** - the time step, the design mass flow and three
     // design temperatures, the design and carried openings, the two time constants and the
-    // carried outlet - 199 + 11 = 210.
-    assert_eq!(checked, 210, "the bounds this test walked");
+    // carried outlet - 199 + 11 = 210. **And the mercury bed's ten** - its feed temperature and
+    // pressure, its bed diameter and length, its void fraction, its mercury capacity, its
+    // degradation factor, its bypass fraction, its replacement utilisation and its maximum
+    // operating pressure - 210 + 10 = 220.
+    assert_eq!(checked, 220, "the bounds this test walked");
 }
 
 /// **The generated input table is the spec files' own, read a second time.**
@@ -729,8 +732,14 @@ fn the_generated_input_table_is_the_models_own() {
     // **And the compressor's two** - `mechanical_design` and `max_stages_per_casing` -
     // 752 + 2 = 754. **And the turbine-expander's `mechanical_design`** - 754 + 1 = 755.
     // **And the throttling valve's two choke geometry inputs** - `choke_diameter` and
-    // `discharge_coefficient` - 755 + 2 = 757.
-    assert_eq!(walked, 757, "the inputs this test walked");
+    // `discharge_coefficient` - 755 + 2 = 757. **And the mercury bed's twenty-four** - the
+    // components, the EOS, the three feed fields and its pressure and temperature, the bed's
+    // diameter, length, void fraction, sorbent bulk density and particle diameter, its mercury
+    // capacity, reaction rate constant, activation energy and reference temperature, its
+    // degradation and bypass fractions, its replacement utilisation, its pressure-drop flag, its
+    // mechanical-design flag and selection, its sorbent type, its maximum operating pressure and
+    // its material grade and design code - 757 + 24 = 781.
+    assert_eq!(walked, 781, "the inputs this test walked");
 }
 
 /// **The generated output table is the spec files' own, read a second time.**
@@ -1689,7 +1698,7 @@ fn the_embedded_palette_is_the_directory() {
         bundled, files,
         "the bundle and the directory list the same files"
     );
-    assert_eq!(bundled.len(), 31);
+    assert_eq!(bundled.len(), 32);
 }
 
 /// And the two sources parse to one palette, which is what makes the loader shared rather than
@@ -1701,5 +1710,5 @@ fn the_two_palette_loaders_agree() {
     let from_disk = load_palette(&root().join("specs/unit_ops")).expect("the palette loads");
     let from_text = azoth_process::load_palette_text(PALETTE).expect("the bundle parses");
     assert_eq!(from_disk, from_text);
-    assert_eq!(from_text.len(), 31);
+    assert_eq!(from_text.len(), 32);
 }
