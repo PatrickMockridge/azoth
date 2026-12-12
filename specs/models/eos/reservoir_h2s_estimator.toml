@@ -28,10 +28,6 @@ members = [
     "ReservoirH2SEstimator.setSulfateMineralsPresent",
     "ReservoirH2SEstimator.applyActivities",
     "ReservoirH2SEstimator.Estimate",
-    "SolidGasReactionEquilibrium.solveForGas",
-    "MineralH2SBuffers.pyriteSiderite",
-    "MineralH2SBuffers.sideriteMagnetite",
-    "MineralH2SBuffers.pyritePyrrhotite",
 ]
 commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 

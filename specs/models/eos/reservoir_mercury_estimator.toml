@@ -32,11 +32,6 @@ members = [
     "ReservoirMercuryEstimator.setWaterActivity",
     "ReservoirMercuryEstimator.convertMoleFraction",
     "ReservoirMercuryEstimator.Estimate",
-    "MineralMercuryBuffers.cinnabarMethane",
-    "MineralMercuryBuffers.metacinnabarMethane",
-    "MineralMercuryBuffers.cinnabarPyriteSiderite",
-    "MineralMercuryBuffers.metacinnabarPyriteSiderite",
-    "MineralMercuryBuffers.liquidMercury",
 ]
 commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 

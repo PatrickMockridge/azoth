@@ -3043,7 +3043,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.reservoir_h2s_estimator': {
         "calc_id": 'eos.reservoir_h2s_estimator',
         "name": 'Reservoir H2S from the pyrite-siderite buffer',
-        "spec": {'path': 'specs/models/eos/reservoir_h2s_estimator.toml', 'sha256': 'd549af002297af9bc4bcf204598de6b419855fcc68abeeea25afca7818bf6e16'},
+        "spec": {'path': 'specs/models/eos/reservoir_h2s_estimator.toml', 'sha256': '0418fe29aa6728e0e6e3c41c97e1ac5f1c86cb0327a7eb99774588ea2be8337d'},
         "code": [{'path': 'python/src/azoth/eos/reference/reservoir_h2s_estimator.py', 'sha256': 'd67c751aa76d46363a2207c68a5fc78f09360911dcd656d78fff3aab19757214'}, {'path': 'crates/azoth-eos/src/reservoir_h2s_estimator.rs', 'sha256': '5b821bff6bab4bff864f3eb225886161d204a2059c1eceae19a225fcd769ed30'}],
         "source": 'NeqSim master `ReservoirH2SEstimator`',
         "verification": 'partially_verified',
@@ -3054,7 +3054,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.reservoir_mercury_estimator': {
         "calc_id": 'eos.reservoir_mercury_estimator',
         "name": 'Reservoir mercury limits from sulfide and liquid-mercury equilibrium',
-        "spec": {'path': 'specs/models/eos/reservoir_mercury_estimator.toml', 'sha256': '6d13ccea86e3f8d3d3c5be293deafa1463f60bc6ded48ef8d5c7cac5d7c7eb82'},
+        "spec": {'path': 'specs/models/eos/reservoir_mercury_estimator.toml', 'sha256': '57c6c52062197f901ffea9e1e23aef3fd188ef2293c68c4e0caa28fb61c35684'},
         "code": [{'path': 'python/src/azoth/eos/reference/reservoir_mercury_estimator.py', 'sha256': '2ff9e8ef5290d44633b0ca37d9b4b200b127d66b83fe59a5db39b685893bab64'}, {'path': 'crates/azoth-eos/src/reservoir_mercury_estimator.rs', 'sha256': '86c2ccf8b38675f12308a0db42cf33edc55006127be7292a0f1f5fa21988120f'}],
         "source": 'NeqSim master `ReservoirMercuryEstimator`',
         "verification": 'partially_verified',

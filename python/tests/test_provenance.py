@@ -227,8 +227,10 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # boundary. 562-567: the asphaltene onset pressure, onset function, stability, method
     # comparison, multi-method benchmark and the pvt onset fitting. 568-569: the
     # UMR-PRU-MC mercury fluid and its phase equilibrium. 570: the mercury fluid
-    # converter.
-    assert len(registered) == 570
+    # converter. 571-572: the reservoir H2S estimator and its equilibration
+    # temperature. 573-574: the reservoir mercury estimator and its saturation
+    # temperature.
+    assert len(registered) == 574
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:
