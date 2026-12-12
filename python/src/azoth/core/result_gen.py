@@ -13274,14 +13274,14 @@ class MercuryRemovalBedResult(_HasWarnings):
     #: the inlet temperature, at which the outlet is flashed.
     outlet_t: Q
 
-    #: the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.
-    efficiency: float
+    #: the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.
+    efficiency: float | None
 
     #: the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
     removal_efficiency: float | None
 
-    #: the number of transfer units the efficiency exponent used.
-    ntu: float
+    #: the number of transfer units the efficiency exponent used. **Absent on a transient step.**
+    ntu: float | None
 
     #: the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
     removed_moles: Q
@@ -13301,8 +13301,8 @@ class MercuryRemovalBedResult(_HasWarnings):
     #: `inlet_n / (rho_mol * A)`.
     superficial_velocity: Q
 
-    #: `void * V / max(u * A, 1e-12)`.
-    residence_time: Q
+    #: `void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.
+    residence_time: Q | None
 
     #: the Arrhenius rate constant at the inlet temperature.
     rate_constant: Q
@@ -13336,6 +13336,45 @@ class MercuryRemovalBedResult(_HasWarnings):
 
     #: the transient elapsed time; zero in the steady path.
     elapsed_time_hours: Q
+
+    #: the transient grid's loading as a sorbent mass fraction; empty in the steady path.
+    cell_loading: tuple[float, ...]
+
+    #: the transient grid's gas-phase mercury concentration; empty in the steady path.
+    cell_mercury_concentration: tuple[Q, ...]
+
+    #: the screened contaminant's name; absent when no screen ran.
+    contaminant_component: str | None
+
+    #: the contaminant's mole fraction in the flashed outlet's least-dense phase.
+    contaminant_mole_fraction: float | None
+
+    #: the bulk saturation mole fraction the screen was given.
+    contaminant_saturation_mole_fraction: float | None
+
+    #: `contaminant_mole_fraction / contaminant_saturation_mole_fraction`.
+    contaminant_relative_saturation: float | None
+
+    #: the Kelvin onset relative saturation; zero when the effective radius is not positive.
+    contaminant_kelvin_onset: float | None
+
+    #: the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.
+    contaminant_max_allowable_mole_fraction: float | None
+
+    #: the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.
+    contaminant_pore_filling_fraction: float | None
+
+    #: `kelvin` or `micropore-filling`.
+    contaminant_mechanism: str | None
+
+    #: whether the filling crosses the class's 5 % blocking fraction.
+    contaminant_condensation_expected: bool | None
+
+    #: `contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.
+    contaminant_max_allowable_ppm: float | None
+
+    #: `1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.
+    contaminant_applied_degradation: float | None
 
     #: the design pressure, `1.1 * max_operation_pressure`, in Pa.
     design_pressure: Q | None

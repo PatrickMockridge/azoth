@@ -738,6 +738,12 @@ def _assert_nested(
     """Compare two nested numeric sequences entry by entry."""
     assert len(a) == len(b), f"{context}: {len(a)} entries against {len(b)}"
     for index, (ca, cb) in enumerate(zip(a, b, strict=True)):
+        if isinstance(ca, pint.Quantity) or isinstance(cb, pint.Quantity):
+            assert isinstance(ca, pint.Quantity) and isinstance(cb, pint.Quantity), (
+                f"{context}[{index}]: one side is a bare number and the other a quantity"
+            )
+            ca = ca.to_base_units().magnitude
+            cb = cb.to_base_units().magnitude
         if _is_numeric_nested(ca) and isinstance(ca, (tuple, list)):
             _assert_nested(ca, cb, tolerance, f"{context}[{index}]", absolute_floor, nan_agrees)
         elif nan_agrees and float(ca) != float(ca) and float(cb) != float(cb):

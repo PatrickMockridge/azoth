@@ -27,15 +27,15 @@ const MOLAR_GAS_CONSTANT: f64 = 8.31446261815324;
 /// both the volume and the translation at this one - they differ by 6.2e-8 relative.
 const CLASS_GAS_CONSTANT: f64 = 8.3144621;
 /// The class's Arrhenius literal, `8.314`, which is **not** the EOS's constant.
-const ARRHENIUS_GAS_CONSTANT: f64 = 8.314;
+pub(crate) const ARRHENIUS_GAS_CONSTANT: f64 = 8.314;
 /// The class's hardcoded mercury molar mass, g/mol.
-const MERCURY_MOLAR_MASS_G: f64 = 200.59;
+pub(crate) const MERCURY_MOLAR_MASS_G: f64 = 200.59;
 /// One mass-fraction unit in mg/kg.
-const MG_PER_KG_PER_FRACTION: f64 = 1.0e6;
+pub(crate) const MG_PER_KG_PER_FRACTION: f64 = 1.0e6;
 /// The removal is capped at this fraction of the inlet mercury.
-const REMOVAL_CAP: f64 = 0.9999;
+pub(crate) const REMOVAL_CAP: f64 = 0.9999;
 /// Below this the class does not call `addComponent` at all.
-const REMOVAL_FLOOR: f64 = 1.0e-20;
+pub(crate) const REMOVAL_FLOOR: f64 = 1.0e-20;
 /// `max(superficialVelocity * area, 1e-12)`.
 const RESIDENCE_FLOOR: f64 = 1.0e-12;
 
@@ -162,74 +162,24 @@ pub struct BedFeed<'a> {
     pub p: Pressure,
 }
 
-/// The steady bed's answer.
-#[derive(Debug, Clone)]
-pub struct BedOutcome {
-    /// Outlet molar flow, mol/s.
-    pub outlet_n: f64,
-    /// Outlet composition.
-    pub outlet_z: Vec<f64>,
-    /// Outlet pressure, Pa.
-    pub outlet_p: f64,
-    /// Outlet temperature, K.
-    pub outlet_t: f64,
-    /// The NTU efficiency.
-    pub efficiency: f64,
-    /// The class's removal-efficiency getter, capped at 0.9999; absent where it returns -1.
-    pub removal_efficiency: Option<f64>,
-    /// The number of transfer units.
-    pub ntu: f64,
-    /// The mercury moles removed, mol/s.
-    pub removed_moles: f64,
-    /// The Ergun drop, Pa.
-    pub pressure_drop: f64,
-    /// Phase-0 mass density with the translation, kg/m3.
-    pub gas_density_kg_m3: f64,
-    /// Phase-0 molar density with the translation, mol/m3.
+/// The flashed inlet state the steady and transient paths share.
+pub(crate) struct BedInlet {
+    /// The inlet flash.
+    pub flash: azoth_eos::results::TpMultiflashResult,
+    /// The least-dense phase's index.
+    pub phase: usize,
+    /// That phase's translated molar density, mol/m3.
     pub gas_density_mol_m3: f64,
-    /// Phase-0 dynamic viscosity, Pa s.
+    /// That phase's translated mass density, kg/m3.
+    pub gas_density_kg_m3: f64,
+    /// That phase's dynamic viscosity, Pa s.
     pub viscosity_pa_s: f64,
-    /// The superficial velocity, m/s.
-    pub superficial_velocity_m_s: f64,
-    /// The gas residence time, s.
-    pub residence_time_s: f64,
-    /// The Arrhenius rate constant, 1/s.
-    pub rate_constant_per_s: f64,
-    /// The bed volume, m3.
-    pub bed_volume_m3: f64,
-    /// The sorbent mass, kg.
-    pub sorbent_mass_kg: f64,
-    /// The system-total mercury moles the removal reads, mol/s.
-    pub inlet_mercury_moles: f64,
-    /// The class's lifetime, hours; absent where it returns -1.
-    pub bed_lifetime_hours: Option<f64>,
-    /// The mean cell loading; zero in the steady path.
-    pub average_loading: f64,
-    /// The bed utilisation; zero in the steady path.
-    pub bed_utilisation: f64,
-    /// The mass-transfer-zone length; zero in the steady path.
-    pub mass_transfer_zone_length_m: f64,
-    /// Whether breakthrough occurred; false in the steady path.
-    pub breakthrough_occurred: bool,
-    /// The breakthrough time; absent in the steady path.
-    pub breakthrough_time_hours: Option<f64>,
-    /// The transient elapsed time; zero in the steady path.
-    pub elapsed_time_hours: f64,
-    /// Caveats.
+    /// The inlet's multi-phase caveat, if any.
     pub warnings: Vec<Warning>,
 }
 
-/// One steady `run`.
-///
-/// # Errors
-/// * [`AzothError::InvalidInput`] for a non-positive diameter, length, particle diameter,
-///   bulk density, capacity or rate constant, a void fraction outside `(0, 1)`, or a
-///   composition the mixture cannot resolve.
-/// * Whatever the flash, the viscosity model or the cubic root raises.
-pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result<BedOutcome> {
-    let settings = settings.clamped();
-    check_settings(&settings)?;
-
+/// Flash the inlet and read the least-dense phase's translated properties.
+pub(crate) fn prepare_inlet(feed: &BedFeed<'_>, settings: &BedSettings) -> Result<BedInlet> {
     let mut warnings = Vec::new();
     let names: Vec<&str> = feed.components.iter().map(String::as_str).collect();
     let (mixture, _ideal_gas) = databank::mixture_of(&names, settings.eos.cubic(), None)?;
@@ -244,7 +194,6 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
             ),
         ));
     }
-
     let phase = least_dense_phase(&mixture, &flash, settings.eos, feed.t.value, feed.p.value)?;
     let x0 = &flash.x[phase];
     let z_factor = flash.z_factor[phase];
@@ -268,6 +217,94 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
     let molar_mass = molar_mass_of(&mixture, x0)?;
     let gas_density = gas_density_mol * molar_mass;
     let viscosity_pa_s = viscosity::viscosity(&mixture, feed.t, feed.p, x0)?.mu.value;
+    Ok(BedInlet {
+        flash,
+        phase,
+        gas_density_mol_m3: gas_density_mol,
+        gas_density_kg_m3: gas_density,
+        viscosity_pa_s,
+        warnings,
+    })
+}
+
+/// The steady bed's answer.
+#[derive(Debug, Clone)]
+pub struct BedOutcome {
+    /// Outlet molar flow, mol/s.
+    pub outlet_n: f64,
+    /// Outlet composition.
+    pub outlet_z: Vec<f64>,
+    /// Outlet pressure, Pa.
+    pub outlet_p: f64,
+    /// Outlet temperature, K.
+    pub outlet_t: f64,
+    /// The NTU efficiency; absent on a transient step.
+    pub efficiency: Option<f64>,
+    /// The class's removal-efficiency getter, capped at 0.9999; absent where it returns -1.
+    pub removal_efficiency: Option<f64>,
+    /// The number of transfer units; absent on a transient step.
+    pub ntu: Option<f64>,
+    /// The mercury moles removed, mol/s.
+    pub removed_moles: f64,
+    /// The Ergun drop, Pa.
+    pub pressure_drop: f64,
+    /// Phase-0 mass density with the translation, kg/m3.
+    pub gas_density_kg_m3: f64,
+    /// Phase-0 molar density with the translation, mol/m3.
+    pub gas_density_mol_m3: f64,
+    /// Phase-0 dynamic viscosity, Pa s.
+    pub viscosity_pa_s: f64,
+    /// The superficial velocity, m/s.
+    pub superficial_velocity_m_s: f64,
+    /// The gas residence time, s; absent on a transient step.
+    pub residence_time_s: Option<f64>,
+    /// The Arrhenius rate constant, 1/s.
+    pub rate_constant_per_s: f64,
+    /// The bed volume, m3.
+    pub bed_volume_m3: f64,
+    /// The sorbent mass, kg.
+    pub sorbent_mass_kg: f64,
+    /// The system-total mercury moles the removal reads, mol/s.
+    pub inlet_mercury_moles: f64,
+    /// The class's lifetime, hours; absent where it returns -1.
+    pub bed_lifetime_hours: Option<f64>,
+    /// The mean cell loading; zero in the steady path.
+    pub average_loading: f64,
+    /// The bed utilisation; zero in the steady path.
+    pub bed_utilisation: f64,
+    /// The mass-transfer-zone length; zero in the steady path.
+    pub mass_transfer_zone_length_m: f64,
+    /// Whether breakthrough occurred; false in the steady path.
+    pub breakthrough_occurred: bool,
+    /// The breakthrough time; absent in the steady path.
+    pub breakthrough_time_hours: Option<f64>,
+    /// The transient elapsed time; zero in the steady path.
+    pub elapsed_time_hours: f64,
+    /// The transient grid's loading, mg/kg; empty in the steady path.
+    pub cell_loading_mg_per_kg: Vec<f64>,
+    /// The transient grid's gas-phase mercury concentration, µg/m3; empty in the steady path.
+    pub cell_concentration_ug_per_m3: Vec<f64>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+/// One steady `run`.
+///
+/// # Errors
+/// * [`AzothError::InvalidInput`] for a non-positive diameter, length, particle diameter,
+///   bulk density, capacity or rate constant, a void fraction outside `(0, 1)`, or a
+///   composition the mixture cannot resolve.
+/// * Whatever the flash, the viscosity model or the cubic root raises.
+pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result<BedOutcome> {
+    let settings = settings.clamped();
+    check_settings(&settings)?;
+
+    let inlet = prepare_inlet(feed, &settings)?;
+    let mut warnings = inlet.warnings;
+    let x0 = &inlet.flash.x[inlet.phase];
+    let gas_density_mol = inlet.gas_density_mol_m3;
+    let gas_density = inlet.gas_density_kg_m3;
+    let viscosity_pa_s = inlet.viscosity_pa_s;
 
     let area = std::f64::consts::PI / 4.0 * settings.bed_diameter_m * settings.bed_diameter_m;
     let bed_volume = area * settings.bed_length_m;
@@ -368,16 +405,16 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
         outlet_z,
         outlet_p,
         outlet_t: feed.t.value,
-        efficiency,
+        efficiency: Some(efficiency),
         removal_efficiency,
-        ntu,
+        ntu: Some(ntu),
         removed_moles: removed,
         pressure_drop,
         gas_density_kg_m3: gas_density,
         gas_density_mol_m3: gas_density_mol,
         viscosity_pa_s,
         superficial_velocity_m_s: superficial_velocity,
-        residence_time_s: residence_time,
+        residence_time_s: Some(residence_time),
         rate_constant_per_s: rate_constant,
         bed_volume_m3: bed_volume,
         sorbent_mass_kg: sorbent_mass,
@@ -389,12 +426,14 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
         breakthrough_occurred: false,
         breakthrough_time_hours: None,
         elapsed_time_hours: 0.0,
+        cell_loading_mg_per_kg: Vec::new(),
+        cell_concentration_ug_per_m3: Vec::new(),
         warnings,
     })
 }
 
 /// The phase `TPflash`'s `orderByDensity` leaves first: the smallest corrected mass density.
-fn least_dense_phase(
+pub(crate) fn least_dense_phase(
     mixture: &Mixture,
     flash: &azoth_eos::results::TpMultiflashResult,
     eos: BedEos,
@@ -449,7 +488,7 @@ fn molar_mass_of(mixture: &Mixture, composition: &[f64]) -> Result<f64> {
 }
 
 /// The Ergun drop, Pa.
-fn ergun_drop(
+pub(crate) fn ergun_drop(
     viscosity: f64,
     density: f64,
     velocity: f64,
@@ -466,7 +505,7 @@ fn ergun_drop(
 }
 
 /// The mercury component's index in the feed names.
-fn mercury_index(components: &[String]) -> Option<usize> {
+pub(crate) fn mercury_index(components: &[String]) -> Option<usize> {
     components
         .iter()
         .position(|name| name.eq_ignore_ascii_case("mercury") || name.eq_ignore_ascii_case("Hg"))
@@ -483,7 +522,7 @@ fn check_positive(name: &str, value: f64) -> Result<()> {
     }
 }
 
-fn check_settings(settings: &BedSettings) -> Result<()> {
+pub(crate) fn check_settings(settings: &BedSettings) -> Result<()> {
     check_positive("bed_diameter", settings.bed_diameter_m)?;
     check_positive("bed_length", settings.bed_length_m)?;
     if !(settings.void_fraction > 0.0 && settings.void_fraction < 1.0) {
