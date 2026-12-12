@@ -38516,6 +38516,7 @@
               "unit_ops.expander",
               "unit_ops.filter",
               "unit_ops.heater",
+              "unit_ops.mercury_removal_bed",
               "unit_ops.pipe",
               "unit_ops.pump",
               "unit_ops.throttling_valve",
@@ -52716,6 +52717,695 @@
       "source": "NeqSim process/equipment/heatexchanger/Heater.java",
       "unmodelled_ranges": [
         "inlet_t"
+      ]
+    },
+    {
+      "family": "two_port",
+      "id": "unit_ops.mercury_removal_bed",
+      "model": "process.mercury_removal_bed",
+      "name": "Mercury removal bed",
+      "outputs": [
+        {
+          "description": "the outlet molar flow: `inlet_n` less the mercury removed.\n",
+          "dimension": "molar_flow",
+          "kind": "quantity",
+          "name": "outlet_n",
+          "optional": false,
+          "unit": "mol/s",
+          "values": []
+        },
+        {
+          "description": "the outlet composition after the mercury removal.\n",
+          "dimension": "dimensionless",
+          "kind": "vector",
+          "name": "outlet_z",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`inlet_p` less the applied Ergun drop; the class leaves the pressure unchanged when the drop would reach zero.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "outlet_p",
+          "optional": false,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "description": "the inlet temperature, at which the outlet is flashed.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "outlet_t",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "efficiency",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "removal_efficiency",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the number of transfer units the efficiency exponent used.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ntu",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.\n",
+          "dimension": "molar_flow",
+          "kind": "quantity",
+          "name": "removed_moles",
+          "optional": false,
+          "unit": "mol/s",
+          "values": []
+        },
+        {
+          "description": "the Ergun drop, or zero when `calculate_pressure_drop` is false.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "pressure_drop",
+          "optional": false,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "description": "the phase-0 mass density with the Peneloux translation, which the Ergun inertial term reads.\n",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "gas_density",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "description": "the phase-0 molar density with the Peneloux translation, which the superficial velocity divides by.\n",
+          "dimension": "amount_concentration",
+          "kind": "quantity",
+          "name": "gas_density_mol",
+          "optional": false,
+          "unit": "mol/m**3",
+          "values": []
+        },
+        {
+          "description": "the phase-0 dynamic viscosity: the gas/oil PFCT model, NeqSim's default for `SystemSrkEos`.\n",
+          "dimension": "dynamic_viscosity",
+          "kind": "quantity",
+          "name": "viscosity",
+          "optional": false,
+          "unit": "Pa*s",
+          "values": []
+        },
+        {
+          "description": "`inlet_n / (rho_mol * A)`.\n",
+          "dimension": "velocity",
+          "kind": "quantity",
+          "name": "superficial_velocity",
+          "optional": false,
+          "unit": "m/s",
+          "values": []
+        },
+        {
+          "description": "`void * V / max(u * A, 1e-12)`.\n",
+          "dimension": "time",
+          "kind": "quantity",
+          "name": "residence_time",
+          "optional": false,
+          "unit": "s",
+          "values": []
+        },
+        {
+          "description": "the Arrhenius rate constant at the inlet temperature.\n",
+          "dimension": "per_time",
+          "kind": "quantity",
+          "name": "rate_constant",
+          "optional": false,
+          "unit": "1/s",
+          "values": []
+        },
+        {
+          "description": "the bed's `pi/4 D^2 L`.\n",
+          "dimension": "volume",
+          "kind": "quantity",
+          "name": "bed_volume",
+          "optional": false,
+          "unit": "m**3",
+          "values": []
+        },
+        {
+          "description": "`V (1 - void) bulk density`.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "sorbent_mass",
+          "optional": false,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "the system-total mercury moles the removal reads, from the component getter.\n",
+          "dimension": "molar_flow",
+          "kind": "quantity",
+          "name": "inlet_mercury_moles",
+          "optional": false,
+          "unit": "mol/s",
+          "values": []
+        },
+        {
+          "description": "`estimateBedLifetime`: capacity times utilisation over the phase-0 mercury feed, in hours. **Absent** where the class returns `-1` (no mercury or no feed).\n",
+          "dimension": "time",
+          "kind": "quantity",
+          "name": "bed_lifetime",
+          "optional": true,
+          "unit": "h",
+          "values": []
+        },
+        {
+          "description": "the mean cell loading as a mass fraction. The steady path never populates the grid, so this is zero.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "average_loading",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`average_loading / (capacity * degradation)`; zero in the steady path.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "bed_utilisation",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the transient grid's mass-transfer-zone length; zero in the steady path.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "mass_transfer_zone_length",
+          "optional": false,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "whether the outlet crossed the breakthrough threshold; false in the steady path.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "breakthrough_occurred",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "the breakthrough time; absent in the steady path, where the class returns `-1`.\n",
+          "dimension": "time",
+          "kind": "quantity",
+          "name": "breakthrough_time_hours",
+          "optional": true,
+          "unit": "h",
+          "values": []
+        },
+        {
+          "description": "the transient elapsed time; zero in the steady path.\n",
+          "dimension": "time",
+          "kind": "quantity",
+          "name": "elapsed_time_hours",
+          "optional": false,
+          "unit": "h",
+          "values": []
+        },
+        {
+          "description": "the design pressure, `1.1 * max_operation_pressure`, in Pa.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "design_pressure",
+          "optional": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "description": "the shell thickness from `Pd_MPa D 1000 / (2*137.9*0.85 - Pd_MPa)` mm, floored at 6 mm, in metres.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "wall_thickness",
+          "optional": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the inside diameter plus twice the wall thickness.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "outer_diameter",
+          "optional": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the tangent-to-tangent length, `bed_length + bed_diameter` (two hemispherical ends of `D/2`).\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "tantan_length",
+          "optional": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the empty vessel weight `0.032 t_mm D_mm L_tantan`.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "vessel_shell_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "`0.05 * sorbent_mass + 150`.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "internals_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "the sorbent mass the design charges.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "sorbent_charge_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "5 % of the empty vessel weight.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "nozzle_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "40 % of the empty vessel weight.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "piping_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "10 % of the empty vessel weight.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "structural_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "8 % of the empty vessel weight.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "electrical_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "the shell, internals and nozzles.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "dry_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "the dry weight plus piping, structural and electrical.\n",
+          "dimension": "mass",
+          "kind": "quantity",
+          "name": "total_skid_weight",
+          "optional": true,
+          "unit": "kg",
+          "values": []
+        },
+        {
+          "description": "`2 D`.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "module_width",
+          "optional": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "`2.5 D`.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "module_length",
+          "optional": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "`tantan_length + 1` m.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "module_height",
+          "optional": true,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the design's four rows in the class's order; empty when the design did not run.\n",
+          "dimension": null,
+          "kind": "record_list",
+          "name": "bill_of_materials",
+          "optional": false,
+          "unit": null,
+          "values": []
+        }
+      ],
+      "parameters": [
+        {
+          "description": "the Arrhenius activation energy; absent is 25000.",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "activation_energy",
+          "range": [],
+          "required": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "the bed diameter; absent is 1.5.",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "bed_diameter",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "`validateSetup` reports a non-positive diameter",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the bed length; absent is 4.0.",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "bed_length",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "`validateSetup` reports a non-positive length",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the bypassed flow fraction in [0, 0.99]; absent is 0.",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "bypass_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 0.99,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "`setBypassFraction` clamps to [0, 0.99]; the warning says the input was moved",
+              "severity": "warning"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "whether to compute the Ergun drop; absent is true.",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "calculate_pressure_drop",
+          "range": [],
+          "required": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "the sorbent degradation factor in [0, 1]; absent is 1.",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "degradation_factor",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": true,
+              "rationale": "`setDegradationFactor` clamps to [0, 1]; the warning says the input was moved",
+              "severity": "warning"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the fluid's cubic, `pr` or `srk`; the class reads the inlet stream's system, and a palette stream carries no EOS.",
+          "dimension": null,
+          "kind": "enum",
+          "name": "eos",
+          "range": [],
+          "required": true,
+          "unit": null,
+          "values": [
+            "pr",
+            "srk"
+          ]
+        },
+        {
+          "description": "the sorbent capacity as a mass fraction (100000 mg/kg is 0.1); absent is 0.1.",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "max_mercury_capacity",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "`validateSetup` reports a non-positive capacity",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the sorbent particle diameter; absent is 0.004.",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "particle_diameter",
+          "range": [],
+          "required": false,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "the rate constant at the reference temperature; absent is 0.5.",
+          "dimension": "per_time",
+          "kind": "quantity",
+          "name": "reaction_rate_constant",
+          "range": [],
+          "required": false,
+          "unit": "1/s",
+          "values": []
+        },
+        {
+          "description": "the Arrhenius reference temperature; absent is 298.15.",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "reference_temperature",
+          "range": [],
+          "required": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "the utilisation at replacement in [0.01, 1]; absent is 0.5.",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "replacement_utilisation",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": true,
+              "min": 0.01,
+              "min_inclusive": true,
+              "rationale": "`setReplacementUtilisation` clamps to [0.01, 1]; the warning says the input was moved",
+              "severity": "warning"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the sorbent's bulk density; absent is 1100.",
+          "dimension": "mass_density",
+          "kind": "quantity",
+          "name": "sorbent_bulk_density",
+          "range": [],
+          "required": false,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "description": "the bed void fraction in (0, 1); absent is 0.40.",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "void_fraction",
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": 1.0,
+              "max_inclusive": false,
+              "min": 0.0,
+              "min_inclusive": false,
+              "rationale": "`validateSetup` reports a boundary void fraction",
+              "severity": "error"
+            }
+          ],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "ports": [
+        {
+          "direction": "in",
+          "fields": [
+            {
+              "dimension": "pressure",
+              "name": "P",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "thermodynamic_temperature",
+              "name": "T",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_energy",
+              "name": "h",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_flow",
+              "name": "n",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "dimensionless",
+              "name": "z",
+              "shape": "vector"
+            }
+          ],
+          "multiplicity": "one",
+          "name": "inlet"
+        },
+        {
+          "direction": "out",
+          "fields": [
+            {
+              "dimension": "pressure",
+              "name": "P",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "thermodynamic_temperature",
+              "name": "T",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_energy",
+              "name": "h",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_flow",
+              "name": "n",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "dimensionless",
+              "name": "z",
+              "shape": "vector"
+            }
+          ],
+          "multiplicity": "one",
+          "name": "outlet"
+        }
+      ],
+      "refusal": null,
+      "runnable": true,
+      "source": "NeqSim process/equipment/adsorber/MercuryRemovalBed.java",
+      "unmodelled_ranges": [
+        "inlet_t",
+        "inlet_p",
+        "max_operation_pressure"
       ]
     },
     {

@@ -66,6 +66,12 @@ dexpi_types = []
 note = "A filter removes solids by a barrier; SeparatingByGravity is a different mechanism, and the Process model has no filtering type in the reviewed set."
 
 [[unit]]
+azoth_id = "unit_ops.mercury_removal_bed"
+disposition = "refused"
+dexpi_types = []
+note = "No adsorption or mercury-removal type was reviewed in the Process model; SeparatingByGravity is a different mechanism."
+
+[[unit]]
 azoth_id = "unit_ops.flare"
 disposition = "refused"
 dexpi_types = []

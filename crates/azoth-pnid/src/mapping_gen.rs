@@ -63,6 +63,12 @@ pub static UNIT_SYMBOLS: &[UnitSymbol] = &[
         note: "The strainer symbol is the nearest reviewed filter symbol; media and mesh are a datasheet item.",
     },
     UnitSymbol {
+        azoth_id: "unit_ops.mercury_removal_bed",
+        symbol: "PressureVessel",
+        disposition: "lossy",
+        note: "The bed is a packed vessel; the symbol names the shell, not the sorbent or the internals.",
+    },
+    UnitSymbol {
         azoth_id: "unit_ops.flare",
         symbol: "Flare",
         disposition: "faithful",

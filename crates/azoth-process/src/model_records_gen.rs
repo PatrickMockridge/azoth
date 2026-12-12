@@ -80,6 +80,7 @@ use crate::models::manifold::ManifoldResult;
 use crate::models::map_turbo_expander_compressor::MapTurboExpanderResult;
 use crate::models::mass_balance_leak_detection::MassBalanceLeakDetectionResult;
 use crate::models::mdmt::MdmtResult;
+use crate::models::mercury_removal_bed::MercuryRemovalBedResult;
 use crate::models::mixer::MixerResult;
 use crate::models::multi_vessel_blowdown_study::MultiVesselBlowdownStudyResult;
 use crate::models::nog070_sil_determination::Nog070SilDeterminationResult;
@@ -1745,6 +1746,59 @@ impl CalcResult for MassBalanceLeakDetectionResult {
 impl CalcResult for MdmtResult {
     const CALC_ID: &'static str = "process.mdmt";
     const FIELDS: &'static [&'static str] = &["mdmt", "acceptable", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for MercuryRemovalBedResult {
+    const CALC_ID: &'static str = "process.mercury_removal_bed";
+    const FIELDS: &'static [&'static str] = &[
+        "outlet_n",
+        "outlet_z",
+        "outlet_p",
+        "outlet_t",
+        "efficiency",
+        "removal_efficiency",
+        "ntu",
+        "removed_moles",
+        "pressure_drop",
+        "gas_density",
+        "gas_density_mol",
+        "viscosity",
+        "superficial_velocity",
+        "residence_time",
+        "rate_constant",
+        "bed_volume",
+        "sorbent_mass",
+        "inlet_mercury_moles",
+        "bed_lifetime",
+        "average_loading",
+        "bed_utilisation",
+        "mass_transfer_zone_length",
+        "breakthrough_occurred",
+        "breakthrough_time_hours",
+        "elapsed_time_hours",
+        "design_pressure",
+        "wall_thickness",
+        "outer_diameter",
+        "tantan_length",
+        "vessel_shell_weight",
+        "internals_weight",
+        "sorbent_charge_weight",
+        "nozzle_weight",
+        "piping_weight",
+        "structural_weight",
+        "electrical_weight",
+        "dry_weight",
+        "total_skid_weight",
+        "module_width",
+        "module_length",
+        "module_height",
+        "bill_of_materials",
+        "warnings",
+    ];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

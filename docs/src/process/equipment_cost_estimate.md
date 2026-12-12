@@ -54,6 +54,7 @@ checked against one.
 - **the tank's effective geometry is an expression, not a mutation**: the class writes the design's diameter and height back into itself, so the port publishes the effective values and recomputes the volume from them.
 - **the ejector's pressure ratio is `discharge_bara 1000 / suction_mbar`**, the class's own unit convention, carried as the two stated fields.
 - **`installation_factor` is stored and read by no formula**; it is not an input and the module stack applies no Lang factor.
+- **the mercury bed's lifetime is a stated input for the annual sorbent cost only.** `MercuryRemovalCostEstimate.getAnnualSorbentCost(years)` takes it; `calcAnnualOperatingCost` hardcodes five years, and this id keeps that hardcoded five in `annual_operating_cost`.
 - **`toJson`, `toMap`, the reports and object identity are session surface**, not inputs or outputs of this id.
 
 ## Cases

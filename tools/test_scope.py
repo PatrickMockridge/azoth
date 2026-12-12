@@ -409,6 +409,7 @@ KERNEL_CONSUMERS: dict[str, tuple[str, ...]] = {
     ),
     "expander": ("map_turbo_expander_compressor", "turbo_expander_compressor"),
     "filter_design": ("filter",),
+    "mercury_removal_bed_design": ("mercury_removal_bed",),
     "heater": ("cooler",),
     "heater_electrical": ("heater",),
     "heater_mechanical": ("heater", "heat_exchanger"),

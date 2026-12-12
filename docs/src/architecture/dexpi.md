@@ -72,7 +72,7 @@ A row's disposition is what the exchange costs:
   Gaining a mapping is a review, not a flag; `--map <unit>=<type>` is the explicit override,
   and it is recorded in the report.
 
-The Process mapping covers **31 palette entries**: 11 faithful, 10 lossy and 10 refused.
+The Process mapping covers **32 palette entries**: 11 faithful, 10 lossy and 11 refused.
 
 The reviewed Process types are NeqSim's `Dexpi20ProcessModelWriter.type` set — `Source`,
 `Sink`, `TransportingFluids`, `Compressing`, `Pumping`, `Distilling`, `SeparatingByGravity`,
@@ -213,7 +213,7 @@ joined by one stream are refused (`junction_adjacent`) because that segment woul
 at each end. The reader decides mixer or splitter from the pipes' directions at the tee and
 gives a `many` outlet's streams their positions (`products[0]`, `products[1]`).
 
-The Plant mapping writes **12 of 31 palette entries** and reads 23.
+The Plant mapping writes **12 of 32 palette entries** and reads 23.
 
 Reading is wider than writing by design: NeqSim's reviewed Plant writer emits a narrow set,
 while a real P&ID carries every valve, column and reactor class. A class this port reads but

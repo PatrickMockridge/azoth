@@ -212,6 +212,8 @@ pub struct EquipmentCostSpec {
     pub sorbent_charge_weight: Option<Mass>,
     /// The sorbent price.
     pub sorbent_unit_price: Option<f64>,
+    /// The mercury bed's sorbent replacement interval, years.
+    pub bed_lifetime_years: Option<f64>,
     /// The mercury bed's steel rate.
     pub steel_cost_per_kg: Option<f64>,
     /// The electrolyzer technology.
@@ -323,6 +325,8 @@ pub struct EquipmentCostResultRow {
     pub annual_maintenance_cost: f64,
     /// A published sorbent replacement cost.
     pub sorbent_replacement_cost: f64,
+    /// The annual sorbent cost at the stated bed lifetime.
+    pub annual_sorbent_cost: f64,
     /// The annual operating cost.
     pub annual_operating_cost: f64,
     /// A weight the class computes rather than carries.
@@ -948,7 +952,10 @@ pub fn equipment_cost_estimate(
                         format!("equipment[{index}].steel_cost_per_kg"),
                         row.steel_cost_per_kg.unwrap_or(8.0),
                     )?,
-                    bed_lifetime_years: 5.0,
+                    bed_lifetime_years: finite(
+                        format!("equipment[{index}].bed_lifetime_years"),
+                        row.bed_lifetime_years.unwrap_or(5.0),
+                    )?,
                 })
             }
             "electrolyzer" => {
@@ -1203,6 +1210,7 @@ pub fn equipment_cost_estimate(
             specific_capex_per_kw: evaluated.extras.specific_capex_per_kw.unwrap_or(0.0),
             annual_maintenance_cost: evaluated.extras.annual_maintenance_cost.unwrap_or(0.0),
             sorbent_replacement_cost: evaluated.extras.sorbent_replacement_cost.unwrap_or(0.0),
+            annual_sorbent_cost: evaluated.extras.annual_sorbent_cost.unwrap_or(0.0),
             annual_operating_cost: operating,
             calculated_weight: evaluated.extras.calculated_weight_kg.unwrap_or(0.0),
         });

@@ -135,6 +135,13 @@ pub static PLANT_UNITS: &[PlantMapping] = &[
         note: "A four-port rotating machine has no reviewed Plant class.",
     },
     PlantMapping {
+        azoth_id: "unit_ops.mercury_removal_bed",
+        write: Disposition::Refused,
+        plant_types: &[],
+        reader_types: &[],
+        note: "No native Plant class names a mercury removal bed.",
+    },
+    PlantMapping {
         azoth_id: "unit_ops.mixer",
         write: Disposition::Faithful,
         plant_types: &["Plant/Piping.PipeTee"],
@@ -463,8 +470,8 @@ pub const PLANT_FAITHFUL_COUNT: usize = 7;
 /// Lossy writes: 5.
 pub const PLANT_LOSSY_COUNT: usize = 5;
 
-/// Refused writes: 19.
-pub const PLANT_REFUSED_COUNT: usize = 19;
+/// Refused writes: 20.
+pub const PLANT_REFUSED_COUNT: usize = 20;
 
 /// Rows with at least one readable class name: 23.
 pub const PLANT_READABLE_COUNT: usize = 23;

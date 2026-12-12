@@ -1,0 +1,63 @@
+id = "unit_ops.mercury_removal_bed"
+name = "Mercury removal bed"
+[source]
+standard = "NeqSim process/equipment/adsorber/MercuryRemovalBed.java"
+[parameters.eos]
+required = true
+description = "the fluid's cubic, `pr` or `srk`; the class reads the inlet stream's system, and a palette stream carries no EOS."
+[parameters.bed_diameter]
+unit = "m"
+description = "the bed diameter; absent is 1.5."
+[parameters.bed_length]
+unit = "m"
+description = "the bed length; absent is 4.0."
+[parameters.void_fraction]
+unit = "dimensionless"
+description = "the bed void fraction in (0, 1); absent is 0.40."
+[parameters.sorbent_bulk_density]
+unit = "kg/m**3"
+description = "the sorbent's bulk density; absent is 1100."
+[parameters.particle_diameter]
+unit = "m"
+description = "the sorbent particle diameter; absent is 0.004."
+[parameters.max_mercury_capacity]
+unit = "dimensionless"
+description = "the sorbent capacity as a mass fraction (100000 mg/kg is 0.1); absent is 0.1."
+[parameters.reaction_rate_constant]
+unit = "1/s"
+description = "the rate constant at the reference temperature; absent is 0.5."
+[parameters.activation_energy]
+unit = "J/mol"
+description = "the Arrhenius activation energy; absent is 25000."
+[parameters.reference_temperature]
+unit = "K"
+description = "the Arrhenius reference temperature; absent is 298.15."
+[parameters.degradation_factor]
+unit = "dimensionless"
+description = "the sorbent degradation factor in [0, 1]; absent is 1."
+[parameters.bypass_fraction]
+unit = "dimensionless"
+description = "the bypassed flow fraction in [0, 0.99]; absent is 0."
+[parameters.replacement_utilisation]
+unit = "dimensionless"
+description = "the utilisation at replacement in [0.01, 1]; absent is 0.5."
+[parameters.calculate_pressure_drop]
+description = "whether to compute the Ergun drop; absent is true."
+[[ports]]
+name = "inlet"
+direction = "in"
+[ports.fields]
+n = { dimension = "molar_flow" }
+z = { dimension = "dimensionless", shape = "vector" }
+P = { dimension = "pressure" }
+T = { dimension = "thermodynamic_temperature" }
+h = { dimension = "molar_energy" }
+[[ports]]
+name = "outlet"
+direction = "out"
+[ports.fields]
+n = { dimension = "molar_flow" }
+z = { dimension = "dimensionless", shape = "vector" }
+P = { dimension = "pressure" }
+T = { dimension = "thermodynamic_temperature" }
+h = { dimension = "molar_energy" }

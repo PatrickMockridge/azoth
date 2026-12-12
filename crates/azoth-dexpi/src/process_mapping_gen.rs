@@ -100,6 +100,12 @@ pub static PROCESS_UNITS: &[UnitMapping] = &[
         note: "A four-port rotating machine has no Process step type; Compressing and TransportingFluids are two-port functions.",
     },
     UnitMapping {
+        azoth_id: "unit_ops.mercury_removal_bed",
+        disposition: Disposition::Refused,
+        dexpi_types: &[],
+        note: "No adsorption or mercury-removal type was reviewed in the Process model; SeparatingByGravity is a different mechanism.",
+    },
+    UnitMapping {
         azoth_id: "unit_ops.mixer",
         disposition: Disposition::Faithful,
         dexpi_types: &["Process/Process.MixingSimple"],
@@ -250,5 +256,5 @@ pub const FAITHFUL_COUNT: usize = 11;
 /// Lossy mappings: 10.
 pub const LOSSY_COUNT: usize = 10;
 
-/// Refused mappings: 10.
-pub const REFUSED_COUNT: usize = 10;
+/// Refused mappings: 11.
+pub const REFUSED_COUNT: usize = 11;

@@ -220,6 +220,9 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         # and `python/tests/models/test_model_cases.py` compares them on both backends.
         "buffer_consistent",
         "has_measured",
+        # The mercury bed's steady breakthrough flag: false in the steady path, and the
+        # model's own tests read it.
+        "breakthrough_occurred",
         # The asphaltene fitting's solved flag and the benchmark's pairwise agreement
         # flag; the models' own tests read the cases and assert them, and
         # `python/tests/models/test_model_cases.py` compares them on both backends.
