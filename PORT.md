@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 6
 - open classes: 69
-- remaining not-ported columns: 264
+- remaining not-ported columns: 263
 
 ## Tier 4 — batch 4.1 (1317 loc)
 
@@ -86,7 +86,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 
 ## Data columns
 
-- [ ] neqsim/COMP.csv.NORMBOIL
 - [ ] neqsim/COMP.csv.MWAVG `pvtsimulation/`
 - [ ] neqsim/COMP.csv.PVMODEL `ComponentPVTsim`
 - [ ] neqsim/COMP.csv.Href `Component`
