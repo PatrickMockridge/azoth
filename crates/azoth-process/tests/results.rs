@@ -86,6 +86,14 @@ fn published() -> Vec<(&'static str, Option<&'static [&'static str]>)> {
         // publishes its two outlets and nothing else; the speed and the powers are the model's
         // record, not the wire's.
         ("unit_ops.map_turbo_expander_compressor", None),
+        // **The bed's whole arithmetic crosses here**: the NTU efficiency and the removal
+        // getter, the moles removed, the Ergun drop and the phase-0 densities, velocity and
+        // residence behind it, the rate constant, the bed volume and sorbent mass, and the
+        // lifetime - none of them on the outlet record.
+        (
+            "unit_ops.mercury_removal_bed",
+            Some(models::MercuryRemovalBedResult::FIELDS),
+        ),
         ("unit_ops.mixer", None),
         ("unit_ops.pipe", Some(models::PipeResult::FIELDS)),
         (
