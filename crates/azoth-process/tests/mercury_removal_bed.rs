@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use azoth_core::units::{kelvins, pascals, Pressure};
+use azoth_core::units::{Pressure, kelvins, pascals};
 use azoth_process::executor::{Parameters, dispatch};
 use azoth_process::palette_gen::PALETTE;
 use azoth_process::{MercuryRemovalBedResult, Stream, load_palette_text, mercury_removal_bed};
@@ -82,17 +82,72 @@ fn the_reference_bed_matches_the_capture() {
         "removal_efficiency",
     );
     close(result.ntu, 5.920460806985192, 1e-12, "ntu");
-    close(result.removed_moles, 7.617095211285443e-7, 1e-12, "removed_moles");
-    close(result.pressure_drop.value, 21_012.06586597024, 1e-12, "pressure_drop");
-    close(result.gas_density.value, 49.251364692212086, 1e-12, "gas_density");
-    close(result.gas_density_mol, 2681.2823032667816, 1e-12, "gas_density_mol");
-    close(result.viscosity.value, 1.2925932631643724e-5, 1e-12, "viscosity");
-    close(result.superficial_velocity.value, 0.15957940275725038, 1e-12, "velocity");
-    close(result.residence_time.value, 10.026356612161873, 1e-12, "residence");
-    close(result.rate_constant, 0.5904897497665035, 1e-12, "rate_constant");
-    close(result.bed_volume.value, 7.0685834705770345, 1e-12, "bed_volume");
-    close(result.sorbent_mass.value, 4665.265090580843, 1e-12, "sorbent_mass");
-    close(result.inlet_mercury_moles, 7.637594232400921e-7, 1e-12, "inlet_mercury");
+    close(
+        result.removed_moles,
+        7.617095211285443e-7,
+        1e-12,
+        "removed_moles",
+    );
+    close(
+        result.pressure_drop.value,
+        21_012.06586597024,
+        1e-12,
+        "pressure_drop",
+    );
+    close(
+        result.gas_density.value,
+        49.251364692212086,
+        1e-12,
+        "gas_density",
+    );
+    close(
+        result.gas_density_mol,
+        2681.2823032667816,
+        1e-12,
+        "gas_density_mol",
+    );
+    close(
+        result.viscosity.value,
+        1.2925932631643724e-5,
+        1e-12,
+        "viscosity",
+    );
+    close(
+        result.superficial_velocity.value,
+        0.15957940275725038,
+        1e-12,
+        "velocity",
+    );
+    close(
+        result.residence_time.value,
+        10.026356612161873,
+        1e-12,
+        "residence",
+    );
+    close(
+        result.rate_constant,
+        0.5904897497665035,
+        1e-12,
+        "rate_constant",
+    );
+    close(
+        result.bed_volume.value,
+        7.0685834705770345,
+        1e-12,
+        "bed_volume",
+    );
+    close(
+        result.sorbent_mass.value,
+        4665.265090580843,
+        1e-12,
+        "sorbent_mass",
+    );
+    close(
+        result.inlet_mercury_moles,
+        7.637594232400921e-7,
+        1e-12,
+        "inlet_mercury",
+    );
     close(
         result.bed_lifetime.expect("the lifetime exists").value,
         422_939.229680222 * 3600.0,
@@ -110,8 +165,18 @@ fn the_density_is_the_translated_one() {
     let result = bed(None, None, None, None, None, None);
     // The captured phase-0 molar mass, and the translation the class's physical-properties
     // density applies: `kg/m3 = mol/m3 * M`.
-    close(result.gas_density_mol, 2681.2823032667816, 1e-12, "gas_density_mol");
-    close(result.gas_density.value, 49.251364692212086, 1e-12, "gas_density");
+    close(
+        result.gas_density_mol,
+        2681.2823032667816,
+        1e-12,
+        "gas_density_mol",
+    );
+    close(
+        result.gas_density.value,
+        49.251364692212086,
+        1e-12,
+        "gas_density",
+    );
     let molar_mass = result.gas_density.value / result.gas_density_mol;
     close(molar_mass, 0.018368586042657994, 1e-10, "molar_mass");
     // `P/(ZRT)` at the captured state is 2674.35; the translated density is 2681.28.
@@ -133,7 +198,12 @@ fn a_degraded_bed_removes_less() {
         "removal_efficiency",
     );
     close(result.ntu, 0.005920460806985192, 1e-12, "ntu");
-    close(result.removed_moles, 4.508448515773196e-9, 1e-12, "removed_moles");
+    close(
+        result.removed_moles,
+        4.508448515773196e-9,
+        1e-12,
+        "removed_moles",
+    );
     close(result.outlet_n, 756.121829766942, 1e-12, "outlet_n");
     close(
         result.bed_lifetime.expect("the lifetime exists").value,
@@ -203,7 +273,12 @@ fn a_fluid_without_mercury_has_no_efficiency_or_lifetime() {
     assert!(result.bed_lifetime.is_none());
     close(result.removed_moles, 0.0, 0.0, "removed_moles");
     close(result.outlet_n, 756.1218373485694, 1e-15, "outlet_n");
-    close(result.pressure_drop.value, 21_012.066084519854, 1e-10, "pressure_drop");
+    close(
+        result.pressure_drop.value,
+        21_012.066084519854,
+        1e-10,
+        "pressure_drop",
+    );
 }
 
 #[test]
@@ -217,12 +292,7 @@ fn the_drop_can_be_switched_off() {
 #[test]
 fn a_two_phase_inlet_reads_the_least_dense_phase() {
     let names = [
-        "methane",
-        "ethane",
-        "propane",
-        "nitrogen",
-        "n-hexane",
-        "mercury",
+        "methane", "ethane", "propane", "nitrogen", "n-hexane", "mercury",
     ]
     .map(String::from);
     let z = [
@@ -260,9 +330,24 @@ fn a_two_phase_inlet_reads_the_least_dense_phase() {
         None,
     )
     .expect("the two-phase state resolves");
-    close(result.gas_density.value, 28.633256284344696, 1e-10, "gas_density");
-    close(result.gas_density_mol, 1626.6317753546737, 1e-10, "gas_density_mol");
-    close(result.viscosity.value, 1.04171162473991e-5, 1e-10, "viscosity");
+    close(
+        result.gas_density.value,
+        28.633256284344696,
+        1e-10,
+        "gas_density",
+    );
+    close(
+        result.gas_density_mol,
+        1626.6317753546737,
+        1e-10,
+        "gas_density_mol",
+    );
+    close(
+        result.viscosity.value,
+        1.04171162473991e-5,
+        1e-10,
+        "viscosity",
+    );
     close(result.efficiency, 0.5834955072268374, 1e-12, "efficiency");
     close(
         result.removal_efficiency.expect("mercury present"),
@@ -270,9 +355,24 @@ fn a_two_phase_inlet_reads_the_least_dense_phase() {
         1e-12,
         "removal_efficiency",
     );
-    close(result.removed_moles, 2.1961246981140084e-7, 1e-12, "removed_moles");
-    close(result.inlet_mercury_moles, 3.763738830743476e-7, 1e-12, "inlet_mercury");
-    close(result.pressure_drop.value, 8_341.41787200119, 1e-12, "pressure_drop");
+    close(
+        result.removed_moles,
+        2.1961246981140084e-7,
+        1e-12,
+        "removed_moles",
+    );
+    close(
+        result.inlet_mercury_moles,
+        3.763738830743476e-7,
+        1e-12,
+        "inlet_mercury",
+    );
+    close(
+        result.pressure_drop.value,
+        8_341.41787200119,
+        1e-12,
+        "pressure_drop",
+    );
     close(
         result.bed_lifetime.expect("the lifetime exists").value,
         11_322_208.365962181 * 3600.0,
@@ -283,8 +383,20 @@ fn a_two_phase_inlet_reads_the_least_dense_phase() {
 
 #[test]
 fn the_design_at_60_bara_matches_the_capture() {
-    let result = bed(None, None, None, None, Some(true), Some(pascals(6_000_000.0)));
-    close(result.design_pressure.expect("design ran").value, 6_600_000.0, 1e-12, "design_pressure");
+    let result = bed(
+        None,
+        None,
+        None,
+        None,
+        Some(true),
+        Some(pascals(6_000_000.0)),
+    );
+    close(
+        result.design_pressure.expect("design ran").value,
+        6_600_000.0,
+        1e-12,
+        "design_pressure",
+    );
     close(
         result.wall_thickness.expect("design ran").value,
         0.04345345213536409,
@@ -297,7 +409,12 @@ fn the_design_at_60_bara_matches_the_capture() {
         1e-12,
         "outer_diameter",
     );
-    close(result.tantan_length.expect("design ran").value, 5.5, 1e-12, "tantan_length");
+    close(
+        result.tantan_length.expect("design ran").value,
+        5.5,
+        1e-12,
+        "tantan_length",
+    );
     close(
         result.vessel_shell_weight.expect("design ran").value,
         11_471.71136373612,
@@ -352,24 +469,59 @@ fn the_design_at_60_bara_matches_the_capture() {
         1e-12,
         "total_skid_weight",
     );
-    close(result.module_width.expect("design ran").value, 3.0, 1e-12, "module_width");
-    close(result.module_length.expect("design ran").value, 3.75, 1e-12, "module_length");
-    close(result.module_height.expect("design ran").value, 6.5, 1e-12, "module_height");
+    close(
+        result.module_width.expect("design ran").value,
+        3.0,
+        1e-12,
+        "module_width",
+    );
+    close(
+        result.module_length.expect("design ran").value,
+        3.75,
+        1e-12,
+        "module_length",
+    );
+    close(
+        result.module_height.expect("design ran").value,
+        6.5,
+        1e-12,
+        "module_height",
+    );
 
     let bom = &result.bill_of_materials;
     assert_eq!(bom.len(), 4, "the class's four rows");
     assert_eq!(bom[0].item, "Pressure Vessel Shell");
     assert_eq!(bom[0].material, "SA-516-70");
-    close(bom[0].weight_kg.value, 11_471.71136373612, 1e-12, "bom shell");
+    close(
+        bom[0].weight_kg.value,
+        11_471.71136373612,
+        1e-12,
+        "bom shell",
+    );
     assert_eq!(bom[1].item, "Sorbent Charge (PuraSpec)");
     assert_eq!(bom[1].material, "PuraSpec");
-    close(bom[1].weight_kg.value, 4665.265090580843, 1e-12, "bom sorbent");
+    close(
+        bom[1].weight_kg.value,
+        4665.265090580843,
+        1e-12,
+        "bom sorbent",
+    );
     assert_eq!(bom[2].item, "Support Grids and Distribution Plates");
     assert_eq!(bom[2].material, "SS316L");
-    close(bom[2].weight_kg.value, 383.2632545290422, 1e-12, "bom internals");
+    close(
+        bom[2].weight_kg.value,
+        383.2632545290422,
+        1e-12,
+        "bom internals",
+    );
     assert_eq!(bom[3].item, "Inlet/Outlet Nozzles");
     assert_eq!(bom[3].material, "SA-516-70");
-    close(bom[3].weight_kg.value, 573.585568186806, 1e-12, "bom nozzles");
+    close(
+        bom[3].weight_kg.value,
+        573.585568186806,
+        1e-12,
+        "bom nozzles",
+    );
 }
 
 #[test]
@@ -463,8 +615,8 @@ fn the_unit_op_and_the_model_are_one_arithmetic() {
         kelvins(303.15),
     )
     .expect("the inlet stream resolves");
-    let outcome = dispatch("unit_ops.mercury_removal_bed", &[feed], &parameters)
-        .expect("the unit op runs");
+    let outcome =
+        dispatch("unit_ops.mercury_removal_bed", &[feed], &parameters).expect("the unit op runs");
     let model = bed(None, None, None, None, None, None);
     let outlet = &outcome.streams[0];
     close(outlet.n, model.outlet_n, 1e-15, "outlet_n");

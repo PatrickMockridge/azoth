@@ -32,9 +32,7 @@ use azoth_core::units::{
 use azoth_core::{AzothError, Result};
 
 use crate::kernels;
-use crate::kernels::mercury_removal_bed::{
-    self as bed_kernel, BedEos, BedFeed, BedSettings,
-};
+use crate::kernels::mercury_removal_bed::{self as bed_kernel, BedEos, BedFeed, BedSettings};
 use crate::model_gen;
 use crate::stream::Stream;
 use crate::unit_op::UnitOpSpec;
@@ -394,26 +392,17 @@ pub(crate) fn filter(inlets: &[Stream], p: &Parameters<'_>) -> Result<KernelOutc
     KernelOutcome::publishing(vec![out.outlet], &result)
 }
 
-pub(crate) fn mercury_removal_bed(
-    inlets: &[Stream],
-    p: &Parameters<'_>,
-) -> Result<KernelOutcome> {
+pub(crate) fn mercury_removal_bed(inlets: &[Stream], p: &Parameters<'_>) -> Result<KernelOutcome> {
     let feed = &inlets[0];
     let settings = BedSettings {
         eos: BedEos::parse(&p.text("eos")?)?,
         bed_diameter_m: p.optional_si("bed_diameter")?.unwrap_or(1.5),
         bed_length_m: p.optional_si("bed_length")?.unwrap_or(4.0),
         void_fraction: p.optional_number("void_fraction")?.unwrap_or(0.40),
-        sorbent_bulk_density_kg_m3: p
-            .optional_si("sorbent_bulk_density")?
-            .unwrap_or(1100.0),
+        sorbent_bulk_density_kg_m3: p.optional_si("sorbent_bulk_density")?.unwrap_or(1100.0),
         particle_diameter_m: p.optional_si("particle_diameter")?.unwrap_or(0.004),
-        max_mercury_capacity_fraction: p
-            .optional_number("max_mercury_capacity")?
-            .unwrap_or(0.1),
-        reaction_rate_constant_per_s: p
-            .optional_si("reaction_rate_constant")?
-            .unwrap_or(0.5),
+        max_mercury_capacity_fraction: p.optional_number("max_mercury_capacity")?.unwrap_or(0.1),
+        reaction_rate_constant_per_s: p.optional_si("reaction_rate_constant")?.unwrap_or(0.5),
         activation_energy_j_mol: p.optional_si("activation_energy")?.unwrap_or(25_000.0),
         reference_temperature_k: p.optional_si("reference_temperature")?.unwrap_or(298.15),
         degradation_factor: p.optional_number("degradation_factor")?.unwrap_or(1.0),
@@ -435,11 +424,7 @@ pub(crate) fn mercury_removal_bed(
     // flashes on the inlet stream's EOS, and a 60 bara PR flash of this gas can fail where
     // the SRK one does not. Only the record's `p`, `t`, `n` and `z` are class-portable.
     let names: Vec<&str> = feed.components.iter().map(String::as_str).collect();
-    let (mixture, ideal_gas) = azoth_eos::databank::mixture_of(
-        &names,
-        settings.eos.cubic(),
-        None,
-    )?;
+    let (mixture, ideal_gas) = azoth_eos::databank::mixture_of(&names, settings.eos.cubic(), None)?;
     let (enthalpy, flash) = azoth_eos::ph_flash::enthalpy_at(
         &mixture,
         &ideal_gas,
@@ -462,11 +447,8 @@ pub(crate) fn mercury_removal_bed(
         h: joules_per_mole(enthalpy),
         vapour_fraction,
     };
-    let result = crate::models::MercuryRemovalBedResult::of(
-        &outcome,
-        None,
-        outcome.warnings.clone(),
-    );
+    let result =
+        crate::models::MercuryRemovalBedResult::of(&outcome, None, outcome.warnings.clone());
     KernelOutcome::publishing(vec![outlet], &result)
 }
 

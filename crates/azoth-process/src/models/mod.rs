@@ -309,9 +309,7 @@ pub use mass_balance_leak_detection::{
     MassBalanceLeakDetectionResult, mass_balance_leak_detection,
 };
 pub use mdmt::{MdmtResult, mdmt};
-pub use mercury_removal_bed::{
-    MercuryRemovalBedResult, MercuryRemovalBomRow, mercury_removal_bed,
-};
+pub use mercury_removal_bed::{MercuryRemovalBedResult, MercuryRemovalBomRow, mercury_removal_bed};
 pub use mixer::{MixerResult, mixer};
 pub use multi_vessel_blowdown_study::{
     MultiVesselBlowdownStudyResult, MultiVesselContributionRow, MultiVesselProfileRow,

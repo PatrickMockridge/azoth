@@ -14,9 +14,7 @@ use serde::Serialize;
 
 use crate::executor::json::{optional_scalar, scalar, warnings as wire_warnings};
 use crate::kernels::mercury_removal_bed::{self as kernel, BedEos, BedFeed, BedSettings};
-use crate::kernels::mercury_removal_bed_design::{
-    self as design_kernel, BedDesignRequest,
-};
+use crate::kernels::mercury_removal_bed_design::{self as design_kernel, BedDesignRequest};
 use crate::model_gen;
 
 /// One bill-of-materials row.
@@ -318,9 +316,7 @@ pub fn mercury_removal_bed(
             max_operation_pressure_pa: max_operation_pressure.map_or(1.0e7, |value| value.value),
             sorbent_type: sorbent_type.unwrap_or("PuraSpec").to_string(),
             material_grade: material_grade.unwrap_or("SA-516-70").to_string(),
-            design_standard_code: design_standard_code
-                .unwrap_or("ASME-VIII-Div1")
-                .to_string(),
+            design_standard_code: design_standard_code.unwrap_or("ASME-VIII-Div1").to_string(),
         };
         Some(design_kernel::design(
             settings.bed_diameter_m,
@@ -332,5 +328,9 @@ pub fn mercury_removal_bed(
         None
     };
 
-    Ok(MercuryRemovalBedResult::of(&outcome, design.as_ref(), warnings))
+    Ok(MercuryRemovalBedResult::of(
+        &outcome,
+        design.as_ref(),
+        warnings,
+    ))
 }
