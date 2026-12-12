@@ -316,6 +316,10 @@ from azoth.core.result import (
     RefractiveIndexFromDensityResult,
     RefractiveIndexOnsetFromSaraResult,
     RefractiveIndexStabilityResult,
+    ReservoirH2sEquilibrationTemperatureResult,
+    ReservoirH2sEstimatorResult,
+    ReservoirMercuryEstimatorResult,
+    ReservoirMercurySaturationTemperatureResult,
     RkAlphaAbResult,
     RkDepartureResult,
     RkPhaseResult,
@@ -654,6 +658,10 @@ __all__ = [
     "refractive_index_from_density",
     "refractive_index_onset_from_sara",
     "refractive_index_stability",
+    "reservoir_h2s_equilibration_temperature",
+    "reservoir_h2s_estimator",
+    "reservoir_mercury_estimator",
+    "reservoir_mercury_saturation_temperature",
     "rk_alpha_ab",
     "rk_departure",
     "rk_phase",
@@ -976,6 +984,10 @@ _CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
 _KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
 _MERCURY_HYDROCARBON_BIP = "eos.mercury_hydrocarbon_bip"
 _MERCURY_PHASE_EQUILIBRIUM = "eos.mercury_phase_equilibrium"
+_RESERVOIR_H2S_ESTIMATOR = "eos.reservoir_h2s_estimator"
+_RESERVOIR_H2S_EQUILIBRATION_TEMPERATURE = "eos.reservoir_h2s_equilibration_temperature"
+_RESERVOIR_MERCURY_ESTIMATOR = "eos.reservoir_mercury_estimator"
+_RESERVOIR_MERCURY_SATURATION_TEMPERATURE = "eos.reservoir_mercury_saturation_temperature"
 _SOREIDE_WHITSON_2026_AQUEOUS_KIJ = "eos.soreide_whitson_2026_aqueous_kij"
 _SOREIDE_WHITSON_2026_NON_AQUEOUS_KIJ = "eos.soreide_whitson_2026_non_aqueous_kij"
 _TYN_CALUS_DIFFUSIVITY = "eos.tyn_calus_diffusivity"
@@ -6402,6 +6414,151 @@ def mercury_phase_equilibrium(
         P=P,
         z=z,
         total_moles=total_moles,
+    )
+
+
+def reservoir_h2s_estimator(
+    components: list[str],
+    eos: str,
+    T: Q,
+    P: Q,
+    z: list[float],
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+    sulfate_minerals_present: bool | None = None,
+) -> ReservoirH2sEstimatorResult:
+    """The H2S a pyrite-siderite buffer fixes in a reservoir fluid.
+
+    The buffered H2S is solved by repeated flashes from the fluid's own methane and CO2;
+    the siderite-magnetite and pyrite-pyrrhotite margins say whether the buffer applies.
+    ``eos`` is ``umr_pru_mc``, ``srk``, ``pr`` or ``srk_twucoon_statoil``.
+
+    See :func:`azoth.eos.reference.reservoir_h2s_estimator.reservoir_h2s_estimator`.
+    """
+    return resolve(_RESERVOIR_H2S_ESTIMATOR)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        T=T,
+        P=P,
+        z=z,
+        fe_carbonate_activity=fe_carbonate_activity,
+        water_activity=water_activity,
+        sulfate_minerals_present=sulfate_minerals_present,
+    )
+
+
+def reservoir_h2s_equilibration_temperature(
+    components: list[str],
+    eos: str,
+    T: Q,
+    P: Q,
+    z: list[float],
+    measured_h2s_ppm: float,
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+    sulfate_minerals_present: bool | None = None,
+    low_temperature: Q | None = None,
+    high_temperature: Q | None = None,
+) -> ReservoirH2sEquilibrationTemperatureResult:
+    """The temperature at which the buffered H2S equals a measured H2S.
+
+    The buffer rises with temperature, so the measured value inverts to the temperature at
+    which the pyrite-siderite buffer had it; a value outside the buffered range between the
+    bounds is an absent temperature.
+
+    See
+    :func:`azoth.eos.reference.reservoir_h2s_equilibration_temperature.reservoir_h2s_equilibration_temperature`.
+    """
+    return resolve(_RESERVOIR_H2S_EQUILIBRATION_TEMPERATURE)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        T=T,
+        P=P,
+        z=z,
+        measured_h2s_ppm=measured_h2s_ppm,
+        fe_carbonate_activity=fe_carbonate_activity,
+        water_activity=water_activity,
+        sulfate_minerals_present=sulfate_minerals_present,
+        low_temperature=low_temperature,
+        high_temperature=high_temperature,
+    )
+
+
+def reservoir_mercury_estimator(
+    components: list[str],
+    eos: str,
+    T: Q,
+    P: Q,
+    z: list[float],
+    sulfide_phase: str | None = None,
+    hydrogen_sulfide_basis: str | None = None,
+    mercury_sulfide_activity: float | None = None,
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+) -> ReservoirMercuryEstimatorResult:
+    """The mercury limits of a reservoir fluid.
+
+    Mercury is a dilute solute: a trace flash gives its fugacity coefficient in each
+    phase, a cinnabar or metacinnabar reaction and the liquid-mercury vapour pressure give
+    the limiting fugacities, and their product with the summed ``beta/(phi P)`` is the
+    whole-fluid content at each limit. A positive mercury entry is the measured content,
+    and its saturation indices and apparent HgS activity are reported.
+
+    See
+    :func:`azoth.eos.reference.reservoir_mercury_estimator.reservoir_mercury_estimator`.
+    """
+    return resolve(_RESERVOIR_MERCURY_ESTIMATOR)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        T=T,
+        P=P,
+        z=z,
+        sulfide_phase=sulfide_phase,
+        hydrogen_sulfide_basis=hydrogen_sulfide_basis,
+        mercury_sulfide_activity=mercury_sulfide_activity,
+        fe_carbonate_activity=fe_carbonate_activity,
+        water_activity=water_activity,
+    )
+
+
+def reservoir_mercury_saturation_temperature(
+    components: list[str],
+    eos: str,
+    T: Q,
+    P: Q,
+    z: list[float],
+    mercury_mole_fraction: float,
+    sulfide_phase: str | None = None,
+    hydrogen_sulfide_basis: str | None = None,
+    mercury_sulfide_activity: float | None = None,
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+    low_temperature: Q | None = None,
+    high_temperature: Q | None = None,
+) -> ReservoirMercurySaturationTemperatureResult:
+    """The temperature at which a mercury content equals the sulfide limit.
+
+    The sulfide limit rises with temperature, so a content inverts to the temperature at
+    which the sulfide has that limit; a content outside the limits between the bounds is
+    an absent temperature.
+
+    See
+    :func:`azoth.eos.reference.reservoir_mercury_saturation_temperature.reservoir_mercury_saturation_temperature`.
+    """
+    return resolve(_RESERVOIR_MERCURY_SATURATION_TEMPERATURE)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        T=T,
+        P=P,
+        z=z,
+        mercury_mole_fraction=mercury_mole_fraction,
+        sulfide_phase=sulfide_phase,
+        hydrogen_sulfide_basis=hydrogen_sulfide_basis,
+        mercury_sulfide_activity=mercury_sulfide_activity,
+        fe_carbonate_activity=fe_carbonate_activity,
+        water_activity=water_activity,
+        low_temperature=low_temperature,
+        high_temperature=high_temperature,
     )
 
 

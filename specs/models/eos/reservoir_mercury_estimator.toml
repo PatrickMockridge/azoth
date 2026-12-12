@@ -1,0 +1,258 @@
+id = "eos.reservoir_mercury_estimator"
+name = "Reservoir mercury limits from sulfide and liquid-mercury equilibrium"
+kind = "procedure"
+assumptions = [
+    "**mercury is a dilute solute**: its fugacity coefficient is read at a 1e-10 trace flash, and the whole-fluid content at a limit is the limiting fugacity times the summed `beta_p/(phi_p P)`.",
+    "**the reference phase is the flashed fluid's least dense one**, the largest compressibility factor; the class reads phase 0 and NeqSim orders phases least dense first.",
+    "**the sulfide uses the H2S of the fluid or the pyrite-siderite buffer**: the buffer basis runs the H2S estimator with the same activities, and its inconsistency warns the sulfide limit does not apply.",
+    "**the limits are upper limits**: the actual content is at or below the reported limit and is set by supply when the limit is high; kinetics and aqueous speciation are outside the model.",
+    "**the result is a pure function**: the input fluid is not mutated, no fluid at the limit is returned, and the class's capped fluid content is not reported.",
+]
+references = [
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "Cox, J. D.; Wagman, D. D.; Medvedev, V. A. (1989). \"CODATA Key Values for Thermodynamics.\" Hemisphere.",
+    "Bryndzia et al. (2022), as cited by `ReservoirMercuryEstimatorTest.java`: the apparent HgS activity of about 0.003 that matches a global mercury data set.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/ReservoirMercuryEstimator.java` and `MineralMercuryBuffers.java` are the port sources.",
+    "`validation/neqsim/ReservoirMercuryEstimatorProbe.java` and `captures/reservoir_mercury_estimator_probe.tsv` - the limits, the measured-content indices and the documentation example this model is held to.",
+]
+[source]
+standard = "NeqSim master `ReservoirMercuryEstimator`"
+edition = "the trace-mercury flash, the sulfide and liquid-mercury reactions, the dilute content per fugacity, the controlling limit and the warning set, ported verbatim; the returned limit fluid is not modelled."
+
+[source.neqsim]
+class = "ReservoirMercuryEstimator"
+members = [
+    "ReservoirMercuryEstimator.estimate",
+    "ReservoirMercuryEstimator.sulfideReaction",
+    "ReservoirMercuryEstimator.setSulfidePhase",
+    "ReservoirMercuryEstimator.setHydrogenSulfideBasis",
+    "ReservoirMercuryEstimator.setMercurySulfideActivity",
+    "ReservoirMercuryEstimator.setFeCarbonateActivity",
+    "ReservoirMercuryEstimator.setWaterActivity",
+    "ReservoirMercuryEstimator.convertMoleFraction",
+    "ReservoirMercuryEstimator.Estimate",
+    "MineralMercuryBuffers.cinnabarMethane",
+    "MineralMercuryBuffers.metacinnabarMethane",
+    "MineralMercuryBuffers.cinnabarPyriteSiderite",
+    "MineralMercuryBuffers.metacinnabarPyriteSiderite",
+    "MineralMercuryBuffers.liquidMercury",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "trace_mercury_dilute_solution"
+initialisation = "trace_mercury_flash"
+convergence = "absolute"
+tolerance = 1e-9
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the reservoir fluid is made of, by name, resolved against the component databank. The fluid must contain methane and CO2; mercury may be absent."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk", "umr_pru_mc", "srk_twucoon_statoil"]
+description = "the fluid model whose cubic, alpha and mixing rule the trace flash and the buffer solve use."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions. Checked rather than renormalised; a positive mercury entry is the measured content."
+[inputs.sulfide_phase]
+type = "enum"
+values = ["cinnabar", "metacinnabar"]
+optional = true
+description = "the mercury sulfide polymorph; absent is the class's cinnabar."
+[inputs.hydrogen_sulfide_basis]
+type = "enum"
+values = ["pyrite_siderite_buffer", "fluid"]
+optional = true
+description = "where the sulfide limit's H2S fugacity comes from; absent is the class's pyrite-siderite buffer. The fluid basis requires H2S in the fluid."
+[inputs.mercury_sulfide_activity]
+unit = "dimensionless"
+optional = true
+description = "the HgS activity in the sulfide; absent is 1, and the sulfide limit is proportional to it."
+[inputs.fe_carbonate_activity]
+unit = "dimensionless"
+optional = true
+description = "the FeCO3 activity for the pyrite-siderite basis; absent takes the class's NCS-calibrated 0.38."
+[inputs.water_activity]
+unit = "dimensionless"
+optional = true
+description = "the formation-water activity; absent is 1."
+[outputs.sulfide_limit]
+unit = "dimensionless"
+description = "The whole-fluid mercury mole fraction at the sulfide limit."
+[outputs.liquid_limit]
+unit = "dimensionless"
+description = "The whole-fluid mercury mole fraction at the liquid-mercury limit."
+[outputs.limit]
+unit = "dimensionless"
+description = "The lower of the sulfide and liquid limits; the class's `getLimitMoleFraction`, not capped."
+[outputs.controlling_phase]
+type = "enum"
+values = ["cinnabar", "metacinnabar", "liquid_mercury"]
+description = "The condensed phase that sets the lower limit; the class spells liquid mercury with a space."
+[outputs.has_measured]
+type = "boolean"
+description = "Whether the fluid was given a positive mercury content."
+[outputs.measured]
+unit = "dimensionless"
+optional = true
+description = "The given mercury mole fraction; absent when the fluid held no mercury."
+[outputs.sulfide_saturation_index]
+unit = "dimensionless"
+optional = true
+description = "log10(measured / sulfide limit); negative means supply-limited, positive supersaturation. Absent when no content was given."
+[outputs.liquid_saturation_index]
+unit = "dimensionless"
+optional = true
+description = "log10(measured / liquid limit); positive means free liquid mercury. Absent when no content was given."
+[outputs.apparent_hgs_activity]
+unit = "dimensionless"
+optional = true
+description = "The HgS activity at which the given content would be at equilibrium, `a_HgS * measured / sulfide limit`; absent when no content was given."
+[outputs.sulfide_mercury_fugacity]
+unit = "Pa"
+description = "The mercury fugacity at the sulfide limit."
+[outputs.liquid_mercury_fugacity]
+unit = "Pa"
+description = "The mercury fugacity at the liquid-mercury limit, the vapour pressure with the pressure correction."
+[outputs.mercury_fugacity_coefficient]
+unit = "dimensionless"
+description = "The trace mercury fugacity coefficient in the reference phase."
+[outputs.sulfide_limit_log10_uncertainty]
+unit = "dimensionless"
+description = "The standard uncertainty of log10 of the sulfide limit, divided by the mercury coefficient."
+[outputs.h2s_fugacity]
+unit = "Pa"
+description = "The H2S fugacity used in the sulfide limit."
+[outputs.h2s_ppm]
+unit = "dimensionless"
+description = "The H2S content used in the sulfide limit, in mole ppm."
+[outputs.mercury_sulfide_activity]
+unit = "dimensionless"
+description = "The HgS activity used."
+[outputs.sulfide_limit_ug_sm3]
+unit = "dimensionless"
+description = "The sulfide limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara."
+[outputs.sulfide_limit_ug_nm3]
+unit = "dimensionless"
+description = "The sulfide limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara."
+[outputs.sulfide_limit_ppb]
+unit = "dimensionless"
+description = "The sulfide limit mole fraction times 1e9."
+[outputs.liquid_limit_ug_sm3]
+unit = "dimensionless"
+description = "The liquid limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara."
+[outputs.liquid_limit_ug_nm3]
+unit = "dimensionless"
+description = "The liquid limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara."
+[outputs.liquid_limit_ppb]
+unit = "dimensionless"
+description = "The liquid limit mole fraction times 1e9."
+[outputs.limit_ug_sm3]
+unit = "dimensionless"
+description = "The controlling limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara."
+[outputs.limit_ug_nm3]
+unit = "dimensionless"
+description = "The controlling limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara."
+[outputs.limit_ppb]
+unit = "dimensionless"
+description = "The controlling limit mole fraction times 1e9."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "mercury_sulfide_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "fe_carbonate_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "water_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[provenance.constants]]
+name = "MERCURY_MOLAR_MASS"
+value = 0.20059
+source = "NeqSim `ReservoirMercuryEstimator.MERCURY_MOLAR_MASS`"
+[[provenance.constants]]
+name = "KINETIC_LIMIT_TEMPERATURE"
+value = 333.15
+source = "NeqSim `ReservoirMercuryEstimator.KINETIC_LIMIT_TEMPERATURE`"
+[[provenance.constants]]
+name = "TRACE_MOLE_FRACTION"
+value = 1.0e-10
+source = "NeqSim `ReservoirMercuryEstimator.TRACE_MOLE_FRACTION`"
+[[provenance.constants]]
+name = "DILUTE_LIMIT"
+value = 1.0e-3
+source = "NeqSim `ReservoirMercuryEstimator.DILUTE_LIMIT`"
+[[provenance.constants]]
+name = "NCS_CALIBRATED_FE_CARBONATE_ACTIVITY"
+value = 0.38
+source = "NeqSim `ReservoirH2SEstimator.NCS_CALIBRATED_FE_CARBONATE_ACTIVITY`, the mercury estimator's default"
+[[provenance.constants]]
+name = "MOLES_PER_SM3"
+value = 42.29255785
+source = "NeqSim `MercuryPhaseEquilibrium.MOLES_PER_SM3`"
+[[provenance.constants]]
+name = "MOLES_PER_NM3"
+value = 44.61503
+source = "NeqSim `MercuryPhaseEquilibrium.MOLES_PER_NM3`"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ReservoirMercuryEstimator.Estimate"
+
+[provenance.algorithm.convergence]
+source = "NeqSim SolidGasReactionEquilibrium.solveForGas (the nested H2S buffer solve)"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReservoirMercuryEstimator.estimate (the trace-mercury flash)"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim SolidGasReactionEquilibrium.maxIterations (the nested H2S buffer solve)"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ReservoirMercuryEstimator.estimate"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim SolidGasReactionEquilibrium.tolerance (the nested H2S buffer solve)"
+
+[implementations]
+python = "azoth.eos.reservoir_mercury_estimator"
+rust = "azoth_eos::reservoir_mercury_estimator"

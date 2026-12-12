@@ -544,6 +544,10 @@ from azoth.core.result import (
     ReliefDisposalRow,
     ReliefPhase,
     RemediationOptionRow,
+    ReservoirH2sEquilibrationTemperatureResult,
+    ReservoirH2sEstimatorResult,
+    ReservoirMercuryEstimatorResult,
+    ReservoirMercurySaturationTemperatureResult,
     ReviewAssessment,
     ReviewCoverage,
     ReviewVerdict,
@@ -1197,6 +1201,10 @@ __all__ = [
     "regression",
     "relative_permeability",
     "relief_disposal_network",
+    "reservoir_h2s_equilibration_temperature",
+    "reservoir_h2s_estimator",
+    "reservoir_mercury_estimator",
+    "reservoir_mercury_saturation_temperature",
     "reynolds_number",
     "risk_matrix",
     "rk_alpha_ab",
@@ -5594,8 +5602,8 @@ def mineral_h2s_buffer(buffer: str, T: Q, P: Q, fugacity_methane: Q | None=None,
         condensed_pressure_correction=result.condensed_pressure_correction,
         ln_fugacity_quotient=result.ln_fugacity_quotient,
         ln_fugacity=result.ln_fugacity,
-        fugacity=from_si(result.fugacity.magnitude_si, result.fugacity.unit),
-        enthalpy_per_mole_h2s=from_si(result.enthalpy_per_mole_h2s.magnitude_si, result.enthalpy_per_mole_h2s.unit),
+        fugacity=None if result.fugacity is None else from_si(result.fugacity.magnitude_si, result.fugacity.unit),
+        enthalpy_per_mole_h2s=None if result.enthalpy_per_mole_h2s is None else from_si(result.enthalpy_per_mole_h2s.magnitude_si, result.enthalpy_per_mole_h2s.unit),
         gas_mole_change=result.gas_mole_change,
         within_data_range=result.within_data_range,
         metastable_liquid_reference=result.metastable_liquid_reference,
@@ -7121,6 +7129,123 @@ def refractive_index_stability(oil_refractive_index: float | None=None, onset_re
         stability=RiStability(result.stability),
         stability_description=result.stability_description,
         critical_dilution_ratio=result.critical_dilution_ratio,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def reservoir_h2s_equilibration_temperature(components: list[str], eos: str, T: Q, P: Q, z: list[float], measured_h2s_ppm: float, fe_carbonate_activity: float | None=None, water_activity: float | None=None, sulfate_minerals_present: bool | None=None, low_temperature: Q | None=None, high_temperature: Q | None=None) -> ReservoirH2sEquilibrationTemperatureResult:
+    """``eos.reservoir_h2s_equilibration_temperature``, computed in Rust."""
+    spec = _models_gen.model("eos.reservoir_h2s_equilibration_temperature")
+    result = _core.reservoir_h2s_equilibration_temperature(
+        list(components),
+        eos,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        measured_h2s_ppm,
+        None if fe_carbonate_activity is None else fe_carbonate_activity,
+        None if water_activity is None else water_activity,
+        sulfate_minerals_present,
+        None if low_temperature is None else input_to_si(spec, "low_temperature", low_temperature),
+        None if high_temperature is None else input_to_si(spec, "high_temperature", high_temperature),
+    )
+    return ReservoirH2sEquilibrationTemperatureResult(
+        temperature=None if result.temperature is None else from_si(result.temperature.magnitude_si, result.temperature.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def reservoir_h2s_estimator(components: list[str], eos: str, T: Q, P: Q, z: list[float], fe_carbonate_activity: float | None=None, water_activity: float | None=None, sulfate_minerals_present: bool | None=None) -> ReservoirH2sEstimatorResult:
+    """``eos.reservoir_h2s_estimator``, computed in Rust."""
+    spec = _models_gen.model("eos.reservoir_h2s_estimator")
+    result = _core.reservoir_h2s_estimator(
+        list(components),
+        eos,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        None if fe_carbonate_activity is None else fe_carbonate_activity,
+        None if water_activity is None else water_activity,
+        sulfate_minerals_present,
+    )
+    return ReservoirH2sEstimatorResult(
+        h2s_ppm=result.h2s_ppm,
+        h2s_fugacity=from_si(result.h2s_fugacity.magnitude_si, result.h2s_fugacity.unit),
+        siderite_stability_margin=result.siderite_stability_margin,
+        pyrite_stability_margin=result.pyrite_stability_margin,
+        buffer_consistent=result.buffer_consistent,
+        converged=result.converged,
+        fe_carbonate_activity=result.fe_carbonate_activity,
+        water_activity=result.water_activity,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def reservoir_mercury_estimator(components: list[str], eos: str, T: Q, P: Q, z: list[float], sulfide_phase: str | None=None, hydrogen_sulfide_basis: str | None=None, mercury_sulfide_activity: float | None=None, fe_carbonate_activity: float | None=None, water_activity: float | None=None) -> ReservoirMercuryEstimatorResult:
+    """``eos.reservoir_mercury_estimator``, computed in Rust."""
+    spec = _models_gen.model("eos.reservoir_mercury_estimator")
+    result = _core.reservoir_mercury_estimator(
+        list(components),
+        eos,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        sulfide_phase,
+        hydrogen_sulfide_basis,
+        None if mercury_sulfide_activity is None else mercury_sulfide_activity,
+        None if fe_carbonate_activity is None else fe_carbonate_activity,
+        None if water_activity is None else water_activity,
+    )
+    return ReservoirMercuryEstimatorResult(
+        sulfide_limit=result.sulfide_limit,
+        liquid_limit=result.liquid_limit,
+        limit=result.limit,
+        controlling_phase=result.controlling_phase,
+        has_measured=result.has_measured,
+        measured=result.measured,
+        sulfide_saturation_index=result.sulfide_saturation_index,
+        liquid_saturation_index=result.liquid_saturation_index,
+        apparent_hgs_activity=result.apparent_hgs_activity,
+        sulfide_mercury_fugacity=from_si(result.sulfide_mercury_fugacity.magnitude_si, result.sulfide_mercury_fugacity.unit),
+        liquid_mercury_fugacity=from_si(result.liquid_mercury_fugacity.magnitude_si, result.liquid_mercury_fugacity.unit),
+        mercury_fugacity_coefficient=result.mercury_fugacity_coefficient,
+        sulfide_limit_log10_uncertainty=result.sulfide_limit_log10_uncertainty,
+        h2s_fugacity=from_si(result.h2s_fugacity.magnitude_si, result.h2s_fugacity.unit),
+        h2s_ppm=result.h2s_ppm,
+        mercury_sulfide_activity=result.mercury_sulfide_activity,
+        sulfide_limit_ug_sm3=result.sulfide_limit_ug_sm3,
+        sulfide_limit_ug_nm3=result.sulfide_limit_ug_nm3,
+        sulfide_limit_ppb=result.sulfide_limit_ppb,
+        liquid_limit_ug_sm3=result.liquid_limit_ug_sm3,
+        liquid_limit_ug_nm3=result.liquid_limit_ug_nm3,
+        liquid_limit_ppb=result.liquid_limit_ppb,
+        limit_ug_sm3=result.limit_ug_sm3,
+        limit_ug_nm3=result.limit_ug_nm3,
+        limit_ppb=result.limit_ppb,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def reservoir_mercury_saturation_temperature(components: list[str], eos: str, T: Q, P: Q, z: list[float], mercury_mole_fraction: float, sulfide_phase: str | None=None, hydrogen_sulfide_basis: str | None=None, mercury_sulfide_activity: float | None=None, fe_carbonate_activity: float | None=None, water_activity: float | None=None, low_temperature: Q | None=None, high_temperature: Q | None=None) -> ReservoirMercurySaturationTemperatureResult:
+    """``eos.reservoir_mercury_saturation_temperature``, computed in Rust."""
+    spec = _models_gen.model("eos.reservoir_mercury_saturation_temperature")
+    result = _core.reservoir_mercury_saturation_temperature(
+        list(components),
+        eos,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        mercury_mole_fraction,
+        sulfide_phase,
+        hydrogen_sulfide_basis,
+        None if mercury_sulfide_activity is None else mercury_sulfide_activity,
+        None if fe_carbonate_activity is None else fe_carbonate_activity,
+        None if water_activity is None else water_activity,
+        None if low_temperature is None else input_to_si(spec, "low_temperature", low_temperature),
+        None if high_temperature is None else input_to_si(spec, "high_temperature", high_temperature),
+    )
+    return ReservoirMercurySaturationTemperatureResult(
+        temperature=None if result.temperature is None else from_si(result.temperature.magnitude_si, result.temperature.unit),
         warnings=_warnings(result.warnings),
     )
 

@@ -1,7 +1,9 @@
 """``eos.mineral_h2s_buffer`` - the H2S fugacity a catalogued mineral assemblage fixes.
 
-Spec: ``specs/calcs/eos/mineral_h2s_buffer.toml``. The six keys are
-``MineralH2SBuffers.all()``; the reaction arithmetic is ``_mineral_thermo``.
+Spec: ``specs/calcs/eos/mineral_h2s_buffer.toml``. Six keys are
+``MineralH2SBuffers.all()``; the seventh, ``siderite-magnetite``, is the class's
+standalone factory outside that catalogue and carries no H2S. The reaction arithmetic is
+``_mineral_thermo``.
 
 This is the pure-Python reference: a second, independent expression of the same
 physics as the Rust kernel, held to it by ``test_cross_impl.py``.
@@ -78,7 +80,7 @@ def mineral_h2s_buffer(
 
     reaction_row = table.reaction(table.H2S_REACTIONS, buffer)
     if reaction_row is None:
-        raise InvalidInputError("buffer", f"{buffer} is not one of the six catalogued H2S buffers")
+        raise InvalidInputError("buffer", f"{buffer} is not a catalogued buffer")
     temperature = values["T"]
     pressure_bar = values["P"] / 1.0e5
 
@@ -145,30 +147,45 @@ def mineral_h2s_buffer(
     ln_fugacity_quotient = table.ln_equilibrium_gas_fugacity_quotient(
         reaction_row, tuple(activities), temperature, pressure_bar
     )
-    ln_fugacity = table.ln_equilibrium_gas_fugacity(
-        reaction_row,
-        TARGET,
-        tuple(other_fugacities),
-        tuple(activities),
-        temperature,
-        pressure_bar,
+    # `siderite-magnetite` is the one key whose reaction carries no H2S; its quotient is
+    # the boundary the reservoir H2S estimator reads, and the H2S outputs are absent.
+    target_component = table.component(reaction_row, TARGET)
+    target_species = table.species(TARGET)
+    carries_target = (
+        target_component is not None
+        and target_species is not None
+        and target_species.phase == "ideal_gas"
     )
-    if ln_fugacity is None:
-        raise InvalidInputError("buffer", "the catalogue reaction does not carry H2S as a gas")
-    enthalpy_per_mole_h2s = table.enthalpy_per_mole(reaction_row, TARGET, temperature)
-    if enthalpy_per_mole_h2s is None:
-        raise InvalidInputError("buffer", "the reaction does not carry H2S")
-    fugacity = math.exp(ln_fugacity)
+    ln_fugacity: float | None = None
+    enthalpy_per_mole_h2s: float | None = None
+    fugacity: float | None = None
+    if carries_target:
+        ln_fugacity = table.ln_equilibrium_gas_fugacity(
+            reaction_row,
+            TARGET,
+            tuple(other_fugacities),
+            tuple(activities),
+            temperature,
+            pressure_bar,
+        )
+        if ln_fugacity is None:
+            raise InvalidInputError(
+                "buffer",
+                "the catalogue reaction carries H2S but no positive fugacity for its other gases",
+            )
+        enthalpy_per_mole_h2s = table.enthalpy_per_mole(reaction_row, TARGET, temperature)
+        if enthalpy_per_mole_h2s is None:
+            raise InvalidInputError("buffer", "the reaction does not carry H2S")
+        fugacity = math.exp(ln_fugacity)
 
     if not all(
         math.isfinite(value)
         for value in (
             ln_k,
-            ln_fugacity,
-            fugacity,
             standard_gibbs_energy,
             standard_enthalpy,
             standard_entropy,
+            *(value for value in (ln_fugacity, fugacity) if value is not None),
         )
     ):
         raise InvalidInputError("buffer", "the buffer arithmetic produced a non-finite value")
@@ -185,8 +202,10 @@ def mineral_h2s_buffer(
         condensed_pressure_correction=condensed_pressure_correction,
         ln_fugacity_quotient=ln_fugacity_quotient,
         ln_fugacity=ln_fugacity,
-        fugacity=from_si(fugacity * 1.0e5, "bar"),
-        enthalpy_per_mole_h2s=from_si(enthalpy_per_mole_h2s, "J/mol"),
+        fugacity=from_si(fugacity * 1.0e5, "bar") if fugacity is not None else None,
+        enthalpy_per_mole_h2s=(
+            from_si(enthalpy_per_mole_h2s, "J/mol") if enthalpy_per_mole_h2s is not None else None
+        ),
         gas_mole_change=table.gas_mole_change(reaction_row),
         within_data_range=table.reaction_within_data_range(reaction_row, temperature),
         metastable_liquid_reference=table.reaction_uses_metastable_liquid(

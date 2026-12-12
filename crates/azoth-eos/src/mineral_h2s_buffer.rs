@@ -84,7 +84,7 @@ pub fn mineral_h2s_buffer(
     let Some(reaction) = table::reaction(&table::H2S_REACTIONS, buffer) else {
         return Err(AzothError::invalid_input(
             "buffer",
-            format!("{buffer} is not one of the six catalogued H2S buffers"),
+            format!("{buffer} is not a catalogued buffer"),
         ));
     };
     let temperature = t.value;
@@ -175,27 +175,38 @@ pub fn mineral_h2s_buffer(
         temperature,
         pressure_bar,
     );
-    let ln_fugacity = table::ln_equilibrium_gas_fugacity(
-        reaction,
-        TARGET,
-        &other_fugacities,
-        &activities,
-        temperature,
-        pressure_bar,
-    )
-    .ok_or_else(|| {
-        AzothError::invalid_input(
-            "buffer",
-            "the catalogue reaction does not carry H2S as a gas",
+    // `siderite-magnetite` is the one key whose reaction carries no H2S; its quotient is
+    // the boundary the reservoir H2S estimator reads, and the H2S outputs are absent.
+    let carries_target = table::component(reaction, TARGET).is_some_and(|component| {
+        table::species(component.species).is_some_and(|row| row.phase == SpeciesPhase::IdealGas)
+    });
+    let (ln_fugacity, enthalpy_per_mole_h2s, fugacity) = if carries_target {
+        let value = table::ln_equilibrium_gas_fugacity(
+            reaction,
+            TARGET,
+            &other_fugacities,
+            &activities,
+            temperature,
+            pressure_bar,
         )
-    })?;
-    let enthalpy_per_mole_h2s = table::enthalpy_per_mole(reaction, TARGET, temperature)
-        .ok_or_else(|| AzothError::invalid_input("buffer", "the reaction does not carry H2S"))?;
-    let fugacity = ln_fugacity.exp();
+        .ok_or_else(|| {
+            AzothError::invalid_input(
+                "buffer",
+                "the catalogue reaction carries H2S but no positive fugacity for its other gases",
+            )
+        })?;
+        let enthalpy =
+            table::enthalpy_per_mole(reaction, TARGET, temperature).ok_or_else(|| {
+                AzothError::invalid_input("buffer", "the reaction does not carry H2S")
+            })?;
+        (Some(value), Some(enthalpy), Some(value.exp()))
+    } else {
+        (None, None, None)
+    };
 
     if !ln_k.is_finite()
-        || !ln_fugacity.is_finite()
-        || !fugacity.is_finite()
+        || ln_fugacity.is_some_and(|value| !value.is_finite())
+        || fugacity.is_some_and(|value| !value.is_finite())
         || !standard_gibbs_energy.is_finite()
         || !standard_enthalpy.is_finite()
         || !standard_entropy.is_finite()
@@ -216,8 +227,8 @@ pub fn mineral_h2s_buffer(
         condensed_pressure_correction,
         ln_fugacity_quotient,
         ln_fugacity,
-        fugacity: pascals(fugacity * 1.0e5),
-        enthalpy_per_mole_h2s: joules_per_mole(enthalpy_per_mole_h2s),
+        fugacity: fugacity.map(|value| pascals(value * 1.0e5)),
+        enthalpy_per_mole_h2s: enthalpy_per_mole_h2s.map(joules_per_mole),
         gas_mole_change: table::gas_mole_change(reaction),
         within_data_range: table::reaction_within_data_range(reaction, temperature),
         metastable_liquid_reference: table::reaction_uses_metastable_liquid(reaction, temperature),

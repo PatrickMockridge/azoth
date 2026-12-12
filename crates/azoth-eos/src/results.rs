@@ -11308,12 +11308,13 @@ pub struct MineralH2sBufferResult {
     pub condensed_pressure_correction: f64,
     /// `ln` of the equilibrium gas fugacity quotient.
     pub ln_fugacity_quotient: f64,
-    /// `ln` of the target H2S fugacity divided by 1 bar.
-    pub ln_fugacity: f64,
-    /// The H2S fugacity the buffer fixes. bar.
-    pub fugacity: Pressure,
-    /// The standard enthalpy of reaction per mole of H2S. J/mol.
-    pub enthalpy_per_mole_h2s: MolarEnergy,
+    /// `ln` of the target H2S fugacity divided by 1 bar; `None` for a reaction with no H2S.
+    pub ln_fugacity: Option<f64>,
+    /// The H2S fugacity the buffer fixes. bar; `None` for a reaction with no H2S.
+    pub fugacity: Option<Pressure>,
+    /// The standard enthalpy of reaction per mole of H2S. J/mol; `None` for a reaction
+    /// with no H2S.
+    pub enthalpy_per_mole_h2s: Option<MolarEnergy>,
     /// The sum of the gas stoichiometric coefficients.
     pub gas_mole_change: f64,
     /// Whether every species is inside its heat-capacity data range.
@@ -11412,6 +11413,180 @@ impl CalcResult for MineralMercuryBufferResult {
         "uncertainty_complete",
         "warnings",
     ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.reservoir_h2s_estimator`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ReservoirH2sEstimatorResult {
+    /// The buffered H2S mole fraction of the whole fluid, ppm.
+    pub h2s_ppm: f64,
+    /// The H2S fugacity at the solution.
+    pub h2s_fugacity: Pressure,
+    /// `log10(f_CO2 / f_CO2,boundary)`; positive means siderite is stable.
+    pub siderite_stability_margin: f64,
+    /// `log10(f_H2S / f_H2S,boundary)`; positive means pyrite is stable.
+    pub pyrite_stability_margin: f64,
+    /// Whether both stability margins are positive.
+    pub buffer_consistent: bool,
+    /// Whether the H2S solve met its tolerance.
+    pub converged: bool,
+    /// The FeCO3 activity used.
+    pub fe_carbonate_activity: f64,
+    /// The water activity used.
+    pub water_activity: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ReservoirH2sEstimatorResult {
+    const CALC_ID: &'static str = "eos.reservoir_h2s_estimator";
+    const FIELDS: &'static [&'static str] = &[
+        "h2s_ppm",
+        "h2s_fugacity",
+        "siderite_stability_margin",
+        "pyrite_stability_margin",
+        "buffer_consistent",
+        "converged",
+        "fe_carbonate_activity",
+        "water_activity",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.reservoir_h2s_equilibration_temperature`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ReservoirH2sEquilibrationTemperatureResult {
+    /// The temperature at which the buffered H2S equals the measured value; absent when
+    /// the measured value lies outside the buffered range between the bounds.
+    pub temperature: Option<ThermodynamicTemperature>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ReservoirH2sEquilibrationTemperatureResult {
+    const CALC_ID: &'static str = "eos.reservoir_h2s_equilibration_temperature";
+    const FIELDS: &'static [&'static str] = &["temperature", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.reservoir_mercury_estimator`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ReservoirMercuryEstimatorResult {
+    /// The whole-fluid mercury mole fraction at the sulfide limit.
+    pub sulfide_limit: f64,
+    /// The whole-fluid mercury mole fraction at the liquid-mercury limit.
+    pub liquid_limit: f64,
+    /// The lower of the sulfide and liquid limits, uncapped.
+    pub limit: f64,
+    /// `cinnabar`, `metacinnabar` or `liquid_mercury`.
+    pub controlling_phase: String,
+    /// Whether the fluid was given a positive mercury content.
+    pub has_measured: bool,
+    /// The given mercury mole fraction; absent when the fluid held no mercury.
+    pub measured: Option<f64>,
+    /// `log10(measured / sulfide limit)`; absent when no content was given.
+    pub sulfide_saturation_index: Option<f64>,
+    /// `log10(measured / liquid limit)`; absent when no content was given.
+    pub liquid_saturation_index: Option<f64>,
+    /// The HgS activity at which the given content would be at equilibrium; absent when
+    /// no content was given.
+    pub apparent_hgs_activity: Option<f64>,
+    /// The mercury fugacity at the sulfide limit.
+    pub sulfide_mercury_fugacity: Pressure,
+    /// The mercury fugacity at the liquid-mercury limit.
+    pub liquid_mercury_fugacity: Pressure,
+    /// The trace mercury fugacity coefficient in the reference phase.
+    pub mercury_fugacity_coefficient: f64,
+    /// The log10 uncertainty of the sulfide limit, divided by the mercury coefficient.
+    pub sulfide_limit_log10_uncertainty: f64,
+    /// The H2S fugacity used in the sulfide limit.
+    pub h2s_fugacity: Pressure,
+    /// The H2S content used in the sulfide limit, ppm.
+    pub h2s_ppm: f64,
+    /// The HgS activity used.
+    pub mercury_sulfide_activity: f64,
+    /// The sulfide limit as `ug/Sm3`.
+    pub sulfide_limit_ug_sm3: f64,
+    /// The sulfide limit as `ug/Nm3`.
+    pub sulfide_limit_ug_nm3: f64,
+    /// The sulfide limit mole fraction times 1e9.
+    pub sulfide_limit_ppb: f64,
+    /// The liquid limit as `ug/Sm3`.
+    pub liquid_limit_ug_sm3: f64,
+    /// The liquid limit as `ug/Nm3`.
+    pub liquid_limit_ug_nm3: f64,
+    /// The liquid limit mole fraction times 1e9.
+    pub liquid_limit_ppb: f64,
+    /// The controlling limit as `ug/Sm3`.
+    pub limit_ug_sm3: f64,
+    /// The controlling limit as `ug/Nm3`.
+    pub limit_ug_nm3: f64,
+    /// The controlling limit mole fraction times 1e9.
+    pub limit_ppb: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ReservoirMercuryEstimatorResult {
+    const CALC_ID: &'static str = "eos.reservoir_mercury_estimator";
+    const FIELDS: &'static [&'static str] = &[
+        "sulfide_limit",
+        "liquid_limit",
+        "limit",
+        "controlling_phase",
+        "has_measured",
+        "measured",
+        "sulfide_saturation_index",
+        "liquid_saturation_index",
+        "apparent_hgs_activity",
+        "sulfide_mercury_fugacity",
+        "liquid_mercury_fugacity",
+        "mercury_fugacity_coefficient",
+        "sulfide_limit_log10_uncertainty",
+        "h2s_fugacity",
+        "h2s_ppm",
+        "mercury_sulfide_activity",
+        "sulfide_limit_ug_sm3",
+        "sulfide_limit_ug_nm3",
+        "sulfide_limit_ppb",
+        "liquid_limit_ug_sm3",
+        "liquid_limit_ug_nm3",
+        "liquid_limit_ppb",
+        "limit_ug_sm3",
+        "limit_ug_nm3",
+        "limit_ppb",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.reservoir_mercury_saturation_temperature`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ReservoirMercurySaturationTemperatureResult {
+    /// The temperature at which the sulfide limit equals the given mercury content;
+    /// absent when the content lies outside the limits between the bounds.
+    pub temperature: Option<ThermodynamicTemperature>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for ReservoirMercurySaturationTemperatureResult {
+    const CALC_ID: &'static str = "eos.reservoir_mercury_saturation_temperature";
+    const FIELDS: &'static [&'static str] = &["temperature", "warnings"];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

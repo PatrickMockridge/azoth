@@ -1,0 +1,175 @@
+id = "eos.reservoir_h2s_estimator"
+name = "Reservoir H2S from the pyrite-siderite buffer"
+kind = "procedure"
+assumptions = [
+    "**the fluid is its components, overall mole fractions, temperature and pressure**, and the EOS named; the buffer needs methane and CO2, and H2S is seeded at trace when absent.",
+    "**the buffered H2S is solved by repeated flashes**: only the H2S amount changes, and the methane and CO2 fugacities follow the flashed fluid's first phase.",
+    "**the siderite-magnetite and pyrite-pyrrhotite boundaries are margins**, not predictions; a negative margin warns that the buffer does not apply and the estimate is still returned.",
+    "**the exchange is a thermodynamic limit**: kinetics, mineral availability, polymorph identity and aqueous speciation are outside the model.",
+    "**the result is a pure function**: the input fluid is not mutated and no fluid object is returned.",
+]
+references = [
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "Haaland et al. (1999), as cited by `ReservoirH2SEstimator.java`: the Fe-carbonate activity 0.38 reproduces the Norwegian Continental Shelf correlation over 60-190 C.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/ReservoirH2SEstimator.java` and `SolidGasReactionEquilibrium.solveForGas` are the port sources.",
+    "`validation/neqsim/ReservoirH2SEstimatorProbe.java` and `captures/reservoir_h2s_estimator_probe.tsv` - the states, the inversions and the warnings this model is held to.",
+]
+[source]
+standard = "NeqSim master `ReservoirH2SEstimator`"
+edition = "the clone, the H2S seed, the pyrite-siderite solve, both stability margins, the kinetics and sulfate-reduction warnings and the equilibration-temperature bisection, ported verbatim."
+
+[source.neqsim]
+class = "ReservoirH2SEstimator"
+members = [
+    "ReservoirH2SEstimator.estimate",
+    "ReservoirH2SEstimator.setFeCarbonateActivity",
+    "ReservoirH2SEstimator.setWaterActivity",
+    "ReservoirH2SEstimator.setSulfateMineralsPresent",
+    "ReservoirH2SEstimator.applyActivities",
+    "ReservoirH2SEstimator.Estimate",
+    "SolidGasReactionEquilibrium.solveForGas",
+    "MineralH2SBuffers.pyriteSiderite",
+    "MineralH2SBuffers.sideriteMagnetite",
+    "MineralH2SBuffers.pyritePyrrhotite",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "mineral_gas_equilibrium_by_tp_flash"
+initialisation = "h2s_trace_seed"
+convergence = "absolute"
+tolerance = 1e-9
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the reservoir fluid is made of, by name, resolved against the component databank. The fluid must contain methane and CO2."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk", "umr_pru_mc", "srk_twucoon_statoil"]
+description = "the fluid model whose cubic, alpha and mixing rule the repeated flashes use."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions. Checked rather than renormalised; H2S may be absent."
+[inputs.fe_carbonate_activity]
+unit = "dimensionless"
+optional = true
+description = "the FeCO3 activity in the carbonate; absent takes the class's NCS-calibrated 0.38."
+[inputs.water_activity]
+unit = "dimensionless"
+optional = true
+description = "the formation-water activity; absent is 1."
+[inputs.sulfate_minerals_present]
+type = "boolean"
+optional = true
+description = "whether anhydrite or another sulfate mineral is present, which enables the thermochemical-sulfate-reduction warning; absent is false."
+[outputs.h2s_ppm]
+unit = "dimensionless"
+description = "The buffered H2S mole fraction of the whole fluid times 1e6."
+[outputs.h2s_fugacity]
+unit = "Pa"
+description = "The H2S fugacity at the solution."
+[outputs.siderite_stability_margin]
+unit = "dimensionless"
+description = "log10 of the CO2 fugacity over the siderite-magnetite boundary value; positive means siderite is stable."
+[outputs.pyrite_stability_margin]
+unit = "dimensionless"
+description = "log10 of the buffered H2S fugacity over the pyrite-pyrrhotite boundary value; positive means pyrite is stable."
+[outputs.buffer_consistent]
+type = "boolean"
+description = "Whether both stability margins are positive."
+[outputs.converged]
+type = "boolean"
+description = "Whether the H2S solve met its tolerance; a false result is the last iterate and carries a warning."
+[outputs.fe_carbonate_activity]
+unit = "dimensionless"
+description = "The FeCO3 activity used."
+[outputs.water_activity]
+unit = "dimensionless"
+description = "The water activity used."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "fe_carbonate_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "water_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[provenance.constants]]
+name = "NCS_CALIBRATED_FE_CARBONATE_ACTIVITY"
+value = 0.38
+source = "NeqSim `ReservoirH2SEstimator.NCS_CALIBRATED_FE_CARBONATE_ACTIVITY`"
+[[provenance.constants]]
+name = "KINETIC_LIMIT_TEMPERATURE"
+value = 343.15
+source = "NeqSim `ReservoirH2SEstimator.KINETIC_LIMIT_TEMPERATURE`"
+[[provenance.constants]]
+name = "TSR_ONSET_TEMPERATURE"
+value = 393.15
+source = "NeqSim `ReservoirH2SEstimator.TSR_ONSET_TEMPERATURE`"
+[[provenance.constants]]
+name = "H2S_SEED_MOLE_FRACTION"
+value = 1.0e-9
+source = "NeqSim `ReservoirH2SEstimator.estimate` (the H2S seed `1.0e-9 * total moles`)"
+[[provenance.constants]]
+name = "SOLVER_TOLERANCE"
+value = 1.0e-9
+source = "NeqSim `SolidGasReactionEquilibrium.tolerance`"
+[[provenance.constants]]
+name = "SOLVER_MAX_ITERATIONS"
+value = 100.0
+source = "NeqSim `SolidGasReactionEquilibrium.maxIterations`"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ReservoirH2SEstimator.Estimate"
+
+[provenance.algorithm.convergence]
+source = "NeqSim SolidGasReactionEquilibrium.solveForGas"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReservoirH2SEstimator.estimate"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim SolidGasReactionEquilibrium.maxIterations"
+
+[provenance.algorithm.scheme]
+source = "NeqSim SolidGasReactionEquilibrium.solveForGas"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim SolidGasReactionEquilibrium.tolerance"
+
+[implementations]
+python = "azoth.eos.reservoir_h2s_estimator"
+rust = "azoth_eos::reservoir_h2s_estimator"

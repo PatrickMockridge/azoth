@@ -288,6 +288,10 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.refractive_index_from_density`](../eos/refractive_index_from_density.md) | The refractive index estimated from oil density | `partially_verified` | — |
 | [`eos.refractive_index_onset_from_sara`](../eos/refractive_index_onset_from_sara.md) | The onset refractive index estimated from SARA fractions | `partially_verified` | — |
 | [`eos.refractive_index_stability`](../eos/refractive_index_stability.md) | The refractive-index stability screen | `partially_verified` | — |
+| [`eos.reservoir_h2s_equilibration_temperature`](../eos/reservoir_h2s_equilibration_temperature.md) | Temperature at which the buffered H2S equals a measured H2S | `partially_verified` | — |
+| [`eos.reservoir_h2s_estimator`](../eos/reservoir_h2s_estimator.md) | Reservoir H2S from the pyrite-siderite buffer | `partially_verified` | — |
+| [`eos.reservoir_mercury_estimator`](../eos/reservoir_mercury_estimator.md) | Reservoir mercury limits from sulfide and liquid-mercury equilibrium | `partially_verified` | — |
+| [`eos.reservoir_mercury_saturation_temperature`](../eos/reservoir_mercury_saturation_temperature.md) | Temperature at which a mercury content equals the sulfide limit | `partially_verified` | — |
 | [`eos.rk_alpha_ab`](../eos/rk_alpha_ab.md) | Redlich-Kwong alpha function and reduced attraction parameters. Use it to evaluate the RK attraction term at a reduced temperature and pressure. | `partially_verified` | `azoth-eos-cubic` |
 | [`eos.rk_departure`](../eos/rk_departure.md) | Redlich-Kwong fugacity coefficient and departure functions. Use it to convert between residual and ideal-gas properties in a Redlich-Kwong EOS. | `partially_verified` | `azoth-eos-cubic` |
 | [`eos.rk_phase`](../eos/rk_phase.md) | Redlich-Kwong phase state | `partially_verified` | — |

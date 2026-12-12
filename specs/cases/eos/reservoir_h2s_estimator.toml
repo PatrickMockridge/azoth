@@ -1,0 +1,143 @@
+model = "eos.reservoir_h2s_estimator"
+[[cases]]
+id = "north_sea_gas_at_100_c_320_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`, from validation/neqsim/ReservoirH2SEstimatorProbe.java and captures/reservoir_h2s_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 373.15
+P = 32.0e6
+z = [0.0050000000000000001, 0.01, 0.79000000000000004, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+[cases.expected]
+h2s_ppm = 0.96293413141729056
+h2s_fugacity = 14.628887886769228
+siderite_stability_margin = 2.101253731493232
+pyrite_stability_margin = 1.6917976221841329
+buffer_consistent = true
+converged = true
+fe_carbonate_activity = 0.38
+water_activity = 1.0
+
+[[cases]]
+id = "north_sea_gas_at_160_c_800_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`, from validation/neqsim/ReservoirH2SEstimatorProbe.java and captures/reservoir_h2s_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 433.15
+P = 80.0e6
+z = [0.0050000000000000001, 0.040000000000000001, 0.76000000000000001, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+[cases.expected]
+h2s_ppm = 12.569182999495068
+h2s_fugacity = 617.63698986439283
+siderite_stability_margin = 1.8229263150030157
+pyrite_stability_margin = 1.2091090165184231
+buffer_consistent = true
+converged = true
+fe_carbonate_activity = 0.38
+water_activity = 1.0
+
+[[cases]]
+id = "north_sea_gas_at_140_c_500_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`, from validation/neqsim/ReservoirH2SEstimatorProbe.java and captures/reservoir_h2s_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 413.15
+P = 50.0e6
+z = [0.0050000000000000001, 0.029999999999999999, 0.77000000000000002, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+[cases.expected]
+h2s_ppm = 6.4807136768613525
+h2s_fugacity = 176.84103025200554
+siderite_stability_margin = 1.8725624714585707
+pyrite_stability_margin = 1.3528642304971379
+buffer_consistent = true
+converged = true
+fe_carbonate_activity = 0.38
+water_activity = 1.0
+
+[[cases]]
+id = "low_co2_flags_the_magnetite_field_at_150_c_600_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`: CO2 1e-6; the siderite-magnetite margin is negative and the buffer is inconsistent.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 423.15
+P = 60.0e6
+z = [0.0050000000000000001, 9.9999999999999995e-07, 0.79999900000000002, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+[cases.expected]
+h2s_ppm = 0.18360368845366476
+h2s_fugacity = 6.3313959667089579
+siderite_stability_margin = -2.7154041539672851
+pyrite_stability_margin = -1.5733749918711484
+buffer_consistent = false
+converged = true
+fe_carbonate_activity = 0.38
+water_activity = 1.0
+
+[[cases]]
+id = "a_cool_reservoir_with_sulfate_minerals_at_50_c_150_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`: sulfate minerals present and 50 C; the kinetics and sulfate-reduction warnings both fire.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 323.15
+P = 15.0e6
+z = [0.0050000000000000001, 0.0050000000000000001, 0.79500000000000004, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+sulfate_minerals_present = true
+[cases.expected]
+h2s_ppm = 0.058768429427539959
+h2s_fugacity = 0.41096976476191532
+siderite_stability_margin = 2.9714372270851217
+pyrite_stability_margin = 2.5208065245691831
+buffer_consistent = true
+converged = true
+fe_carbonate_activity = 0.38
+water_activity = 1.0
+
+[[cases]]
+id = "the_iron_activity_scaling_at_130_c_450_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`: Fe-carbonate activity 0.25 against the class default 0.38; lower activity raises the buffered H2S.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 403.15
+P = 45.0e6
+z = [0.0050000000000000001, 0.029999999999999999, 0.77000000000000002, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+fe_carbonate_activity = 0.25
+[cases.expected]
+h2s_ppm = 5.6926931195869281
+h2s_fugacity = 134.08897166024715
+siderite_stability_margin = 2.2298452162743159
+pyrite_stability_margin = 1.5898741489876871
+buffer_consistent = true
+converged = true
+fe_carbonate_activity = 0.25
+water_activity = 1.0
+
+[[cases]]
+id = "the_documentation_example_at_140_c_550_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`: the documentation example, water activity 0.97 and no nitrogen.'
+[cases.inputs]
+components = ["CO2", "methane", "ethane", "propane", "n-hexane"]
+eos = "srk"
+T = 413.15
+P = 55.0e6
+z = [0.029999999999999999, 0.80000000000000004, 0.080000000000000002, 0.040000000000000001, 0.050000000000000003]
+water_activity = 0.97
+[cases.expected]
+h2s_ppm = 6.1376879871891017
+h2s_fugacity = 186.08304595702589
+siderite_stability_margin = 1.9133027372494125
+pyrite_stability_margin = 1.3671025424601899
+buffer_consistent = true
+converged = true
+fe_carbonate_activity = 0.38
+water_activity = 0.96999999999999997

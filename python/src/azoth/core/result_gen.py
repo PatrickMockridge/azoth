@@ -5100,14 +5100,14 @@ class MineralH2sBufferResult(_HasWarnings):
     #: ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.
     ln_fugacity_quotient: float
 
-    #: ln of the target H2S fugacity divided by 1 bar.
-    ln_fugacity: float
+    #: ln of the target H2S fugacity divided by 1 bar; absent for `siderite-magnetite`, whose reaction carries no H2S.
+    ln_fugacity: float | None
 
-    #: The H2S fugacity the buffer fixes.
-    fugacity: Q
+    #: The H2S fugacity the buffer fixes; absent for `siderite-magnetite`.
+    fugacity: Q | None
 
-    #: The standard enthalpy of reaction per mole of H2S.
-    enthalpy_per_mole_h2s: Q
+    #: The standard enthalpy of reaction per mole of H2S; absent for `siderite-magnetite`.
+    enthalpy_per_mole_h2s: Q | None
 
     #: The sum of the gas stoichiometric coefficients.
     gas_mole_change: float
@@ -6874,6 +6874,151 @@ class RefractiveIndexStabilityResult(_HasWarnings):
 
     #: `h/(1-h)`; absent unless the heptane fraction is strictly inside `(0, 1)`.
     critical_dilution_ratio: float | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ReservoirH2sEquilibrationTemperatureResult(_HasWarnings):
+    """Result of ``eos.reservoir_h2s_equilibration_temperature``."""
+
+    CALC_ID: ClassVar[str] = "eos.reservoir_h2s_equilibration_temperature"
+
+    #: The temperature at which the buffered H2S equals the measured value; absent when the measured value lies outside the buffered range between the bounds.
+    temperature: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ReservoirH2sEstimatorResult(_HasWarnings):
+    """Result of ``eos.reservoir_h2s_estimator``."""
+
+    CALC_ID: ClassVar[str] = "eos.reservoir_h2s_estimator"
+
+    #: The buffered H2S mole fraction of the whole fluid times 1e6.
+    h2s_ppm: float
+
+    #: The H2S fugacity at the solution.
+    h2s_fugacity: Q
+
+    #: log10 of the CO2 fugacity over the siderite-magnetite boundary value; positive means siderite is stable.
+    siderite_stability_margin: float
+
+    #: log10 of the buffered H2S fugacity over the pyrite-pyrrhotite boundary value; positive means pyrite is stable.
+    pyrite_stability_margin: float
+
+    #: Whether both stability margins are positive.
+    buffer_consistent: bool
+
+    #: Whether the H2S solve met its tolerance; a false result is the last iterate and carries a warning.
+    converged: bool
+
+    #: The FeCO3 activity used.
+    fe_carbonate_activity: float
+
+    #: The water activity used.
+    water_activity: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ReservoirMercuryEstimatorResult(_HasWarnings):
+    """Result of ``eos.reservoir_mercury_estimator``."""
+
+    CALC_ID: ClassVar[str] = "eos.reservoir_mercury_estimator"
+
+    #: The whole-fluid mercury mole fraction at the sulfide limit.
+    sulfide_limit: float
+
+    #: The whole-fluid mercury mole fraction at the liquid-mercury limit.
+    liquid_limit: float
+
+    #: The lower of the sulfide and liquid limits; the class's `getLimitMoleFraction`, not capped.
+    limit: float
+
+    #: The condensed phase that sets the lower limit; the class spells liquid mercury with a space.
+    controlling_phase: str
+
+    #: Whether the fluid was given a positive mercury content.
+    has_measured: bool
+
+    #: The given mercury mole fraction; absent when the fluid held no mercury.
+    measured: float | None
+
+    #: log10(measured / sulfide limit); negative means supply-limited, positive supersaturation. Absent when no content was given.
+    sulfide_saturation_index: float | None
+
+    #: log10(measured / liquid limit); positive means free liquid mercury. Absent when no content was given.
+    liquid_saturation_index: float | None
+
+    #: The HgS activity at which the given content would be at equilibrium, `a_HgS * measured / sulfide limit`; absent when no content was given.
+    apparent_hgs_activity: float | None
+
+    #: The mercury fugacity at the sulfide limit.
+    sulfide_mercury_fugacity: Q
+
+    #: The mercury fugacity at the liquid-mercury limit, the vapour pressure with the pressure correction.
+    liquid_mercury_fugacity: Q
+
+    #: The trace mercury fugacity coefficient in the reference phase.
+    mercury_fugacity_coefficient: float
+
+    #: The standard uncertainty of log10 of the sulfide limit, divided by the mercury coefficient.
+    sulfide_limit_log10_uncertainty: float
+
+    #: The H2S fugacity used in the sulfide limit.
+    h2s_fugacity: Q
+
+    #: The H2S content used in the sulfide limit, in mole ppm.
+    h2s_ppm: float
+
+    #: The HgS activity used.
+    mercury_sulfide_activity: float
+
+    #: The sulfide limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    sulfide_limit_ug_sm3: float
+
+    #: The sulfide limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    sulfide_limit_ug_nm3: float
+
+    #: The sulfide limit mole fraction times 1e9.
+    sulfide_limit_ppb: float
+
+    #: The liquid limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    liquid_limit_ug_sm3: float
+
+    #: The liquid limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    liquid_limit_ug_nm3: float
+
+    #: The liquid limit mole fraction times 1e9.
+    liquid_limit_ppb: float
+
+    #: The controlling limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    limit_ug_sm3: float
+
+    #: The controlling limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    limit_ug_nm3: float
+
+    #: The controlling limit mole fraction times 1e9.
+    limit_ppb: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ReservoirMercurySaturationTemperatureResult(_HasWarnings):
+    """Result of ``eos.reservoir_mercury_saturation_temperature``."""
+
+    CALC_ID: ClassVar[str] = "eos.reservoir_mercury_saturation_temperature"
+
+    #: The temperature at which the sulfide limit equals the given mercury content; absent when the content lies outside the limits between the bounds.
+    temperature: Q | None
 
     #: Caveats.
     warnings: tuple[Warning, ...]

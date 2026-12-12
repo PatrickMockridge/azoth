@@ -10,7 +10,7 @@ assumptions = [
     "**the standard state is 1 bar and the ideal-gas quotient is f/p0**, so the fugacity inputs and the output are bar.\n",
 ]
 notes = [
-    "**the six keys are `MineralH2SBuffers.all()`**; `sideriteMagnetite()` is outside the catalogue (no H2S in it) and is not a key.\n",
+    "**six keys are `MineralH2SBuffers.all()`**; the seventh, `siderite-magnetite`, is the class's standalone factory outside that catalogue because the reaction carries no H2S. It is a key here so the reservoir H2S estimator's siderite boundary is a calculation, and its H2S-specific outputs are absent.\n",
     "**a gas input the selected reaction does not carry is ignored**, as the class's map lookup ignores it; a required gas's absent or non-positive fugacity is refused.\n",
     "**an activity for a species outside the selected reaction is refused**, as `setActivity` throws; a gas activity is refused too.\n",
     "**the pressure correction is the condensed molar-volume integral**: constant volume for the solids, IF97 Region 1 for water, zero for gases.\n",
@@ -38,6 +38,7 @@ members = [
     "MineralH2SBuffers.pyrrhotiteMagnetite",
     "MineralH2SBuffers.pyrrhotiteSiderite",
     "MineralH2SBuffers.anhydriteSulfateReduction",
+    "MineralH2SBuffers.sideriteMagnetite",
     "MineralH2SBuffers.enthalpyPerMoleH2S",
     "SolidGasReactionEquilibrium.getLnK",
     "SolidGasReactionEquilibrium.getLog10K",
@@ -66,7 +67,7 @@ commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs.buffer]
 type = "enum"
-values = ["pyrite-pyrrhotite", "pyrite-siderite", "pyrite-magnetite", "pyrrhotite-magnetite", "pyrrhotite-siderite", "anhydrite-TSR"]
+values = ["pyrite-pyrrhotite", "pyrite-siderite", "pyrite-magnetite", "pyrrhotite-magnetite", "pyrrhotite-siderite", "anhydrite-TSR", "siderite-magnetite"]
 description = "the catalogue key; an unknown key is refused.\n"
 [inputs.T]
 unit = "K"
@@ -137,13 +138,16 @@ unit = "dimensionless"
 description = "ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.\n"
 [outputs.ln_fugacity]
 unit = "dimensionless"
-description = "ln of the target H2S fugacity divided by 1 bar.\n"
+optional = true
+description = "ln of the target H2S fugacity divided by 1 bar; absent for `siderite-magnetite`, whose reaction carries no H2S.\n"
 [outputs.fugacity]
 unit = "bar"
-description = "The H2S fugacity the buffer fixes.\n"
+optional = true
+description = "The H2S fugacity the buffer fixes; absent for `siderite-magnetite`.\n"
 [outputs.enthalpy_per_mole_h2s]
 unit = "J/mol"
-description = "The standard enthalpy of reaction per mole of H2S.\n"
+optional = true
+description = "The standard enthalpy of reaction per mole of H2S; absent for `siderite-magnetite`.\n"
 [outputs.gas_mole_change]
 unit = "dimensionless"
 description = "The sum of the gas stoichiometric coefficients.\n"
@@ -365,6 +369,22 @@ activity_water = 0.90
 [tests.expected]
 ln_fugacity = 12.850287993189081
 fugacity = 380898.4157344514
+[[tests]]
+id = "the_siderite_magnetite_boundary"
+type = "reference"
+status = "active"
+source = "validation/neqsim/captures/reservoir_h2s_estimator_probe.tsv, h2s.140c_500b_co2_3pct: the quotient the H2S estimator's siderite boundary reads, derived from the captured methane and CO2 fugacities and the reported siderite margin. The reaction carries no H2S, so the H2S-specific outputs are absent.\n"
+tolerance = 1e-12
+[tests.inputs]
+buffer = "siderite-magnetite"
+T = 413.15
+P = 500.0
+fugacity_methane = 419.1888035464011
+fugacity_co2 = 12.02909130120789
+activity_siderite = 0.38
+[tests.expected]
+ln_fugacity_quotient = -14.030149431915298
+gas_mole_change = 12.0
 [[tests]]
 id = "round_trip_units"
 type = "property"

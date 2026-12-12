@@ -409,6 +409,10 @@ Five sections, and the difference between them is the point:
 - [`eos.refractive_index_from_density`](./eos/refractive_index_from_density.md) — The refractive index estimated from oil density
 - [`eos.refractive_index_onset_from_sara`](./eos/refractive_index_onset_from_sara.md) — The onset refractive index estimated from SARA fractions
 - [`eos.refractive_index_stability`](./eos/refractive_index_stability.md) — The refractive-index stability screen
+- [`eos.reservoir_h2s_equilibration_temperature`](./eos/reservoir_h2s_equilibration_temperature.md) — Temperature at which the buffered H2S equals a measured H2S
+- [`eos.reservoir_h2s_estimator`](./eos/reservoir_h2s_estimator.md) — Reservoir H2S from the pyrite-siderite buffer
+- [`eos.reservoir_mercury_estimator`](./eos/reservoir_mercury_estimator.md) — Reservoir mercury limits from sulfide and liquid-mercury equilibrium
+- [`eos.reservoir_mercury_saturation_temperature`](./eos/reservoir_mercury_saturation_temperature.md) — Temperature at which a mercury content equals the sulfide limit
 - [`eos.rk_phase`](./eos/rk_phase.md) — Redlich-Kwong phase state
 - [`eos.saft_vr_mie_phase`](./eos/saft_vr_mie_phase.md) — SAFT-VR-Mie phase state
 - [`eos.salt_precipitation`](./eos/salt_precipitation.md) — Scale precipitation of one mineral

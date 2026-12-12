@@ -3618,6 +3618,58 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.reservoir_h2s_equilibration_temperature"
+name = "Temperature at which the buffered H2S equals a measured H2S"
+kind = "model"
+namespace = "eos"
+summary = "Temperature at which the buffered H2S equals a measured H2S"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `ReservoirH2SEstimator`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.reservoir_h2s_estimator"
+name = "Reservoir H2S from the pyrite-siderite buffer"
+kind = "model"
+namespace = "eos"
+summary = "Reservoir H2S from the pyrite-siderite buffer"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `ReservoirH2SEstimator`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.reservoir_mercury_estimator"
+name = "Reservoir mercury limits from sulfide and liquid-mercury equilibrium"
+kind = "model"
+namespace = "eos"
+summary = "Reservoir mercury limits from sulfide and liquid-mercury equilibrium"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `ReservoirMercuryEstimator`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.reservoir_mercury_saturation_temperature"
+name = "Temperature at which a mercury content equals the sulfide limit"
+kind = "model"
+namespace = "eos"
+summary = "Temperature at which a mercury content equals the sulfide limit"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `ReservoirMercuryEstimator`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.rk_alpha_ab"
 name = "Redlich-Kwong alpha function and reduced attraction parameters"
 kind = "calc"

@@ -35,7 +35,7 @@ The mineral rows; the NIST-JANAF and CODATA rows the reactions also read.
 Implementation detail: where this port departs from its source, which branches are not carried, and known deviations.
 
 
-- **the six keys are `MineralH2SBuffers.all()`**; `sideriteMagnetite()` is outside the catalogue (no H2S in it) and is not a key.
+- **six keys are `MineralH2SBuffers.all()`**; the seventh, `siderite-magnetite`, is the class's standalone factory outside that catalogue because the reaction carries no H2S. It is a key here so the reservoir H2S estimator's siderite boundary is a calculation, and its H2S-specific outputs are absent.
 
 - **a gas input the selected reaction does not carry is ignored**, as the class's map lookup ignores it; a required gas's absent or non-positive fugacity is refused.
 
@@ -52,7 +52,7 @@ Implementation detail: where this port departs from its source, which branches a
 
 | Name | Unit | Description |
 |---|---|---|
-| `buffer` | pyrite-pyrrhotite / pyrite-siderite / pyrite-magnetite / pyrrhotite-magnetite / pyrrhotite-siderite / anhydrite-TSR | the catalogue key; an unknown key is refused. |
+| `buffer` | pyrite-pyrrhotite / pyrite-siderite / pyrite-magnetite / pyrrhotite-magnetite / pyrrhotite-siderite / anhydrite-TSR / siderite-magnetite | the catalogue key; an unknown key is refused. |
 | `T` | K | absolute temperature. |
 | `P` | bar | absolute pressure used for the condensed-phase correction. |
 | `fugacity_methane` | bar | *Optional.* the methane fugacity; required by the reactions that carry methane. |
@@ -78,9 +78,9 @@ Implementation detail: where this port departs from its source, which branches a
 | `standard_entropy` | J/(mol*K) | The standard entropy of reaction at 1 bar. |
 | `condensed_pressure_correction` | dimensionless | -sum(nu_j I_j)/(R T), the condensed-phase pressure correction to ln K. |
 | `ln_fugacity_quotient` | dimensionless | ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities. |
-| `ln_fugacity` | dimensionless | ln of the target H2S fugacity divided by 1 bar. |
-| `fugacity` | bar | The H2S fugacity the buffer fixes. |
-| `enthalpy_per_mole_h2s` | J/mol | The standard enthalpy of reaction per mole of H2S. |
+| `ln_fugacity` | dimensionless | *Optional.* ln of the target H2S fugacity divided by 1 bar; absent for `siderite-magnetite`, whose reaction carries no H2S. |
+| `fugacity` | bar | *Optional.* The H2S fugacity the buffer fixes; absent for `siderite-magnetite`. |
+| `enthalpy_per_mole_h2s` | J/mol | *Optional.* The standard enthalpy of reaction per mole of H2S; absent for `siderite-magnetite`. |
 | `gas_mole_change` | dimensionless | The sum of the gas stoichiometric coefficients. |
 | `within_data_range` | - | Whether every species is inside its heat-capacity data range. |
 | `metastable_liquid_reference` | - | Whether the reaction's water uses the metastable 1-bar liquid reference. |
@@ -164,13 +164,14 @@ pyrite-siderite at 400 K and 100 bar, methane 10 bar, CO2 1 bar, water activity 
 | `the_pressure_correction_at_500_bar` | `reference` | an independent value; active |
 | `the_conditional_gas_set` | `reference` | an independent value; active |
 | `the_water_activity_on_a_product` | `reference` | an independent value; active |
+| `the_siderite_magnetite_boundary` | `reference` | an independent value; active |
 | `round_trip_units` | `property` | unit_round_trip; active |
 
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 9 declared, every one run
+- Tests: 10 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
