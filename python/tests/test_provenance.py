@@ -225,8 +225,10 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # state, the AGA8-DETAIL phase state and the GERG-water phase. 558-560: the asphaltene
     # temperature onset and the Flory-Huggins state and onset. 561: the CPA water phase
     # boundary. 562-567: the asphaltene onset pressure, onset function, stability, method
-    # comparison, multi-method benchmark and the pvt onset fitting.
-    assert len(registered) == 567
+    # comparison, multi-method benchmark and the pvt onset fitting. 568-569: the
+    # UMR-PRU-MC mercury fluid and its phase equilibrium. 570: the mercury fluid
+    # converter.
+    assert len(registered) == 570
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

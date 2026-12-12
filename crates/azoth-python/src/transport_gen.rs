@@ -31,19 +31,20 @@ use crate::record_outputs_gen::{
     PyIdealGasFannoReleaseStation, PyIdealGasReleaseStation, PyIncrementalZoneRow, PyKComponent,
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
     PyLiteratureCaseRow, PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat,
-    PyMineralEquilibriumRow, PyMinimalCutSet, PyMmpPoint, PyMultiVesselContributionRow,
-    PyMultiVesselProfileRow, PyNaceIssueRow, PyNaphthenateFitParameterRow,
-    PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment, PyOpenDrainResult, PyOperatingCostLine,
-    PyP002FindingResult, PyPerformanceAssessment, PyPerformanceFinding, PyPerformanceInstrument,
-    PyPerformanceSif, PyPipeFireRupturePoint, PyPrescribedSlipReleaseStation,
-    PyProcessCostEquipmentResult, PyProcessCostFlag, PyProcessCostMtoRow, PyProjectCostLine,
-    PyPropertyPoint, PyPulsationModeResult, PyRanzMarshallReleaseStation,
-    PyRealGasFannoReleaseStation, PyRefineryBatchSourceReceipt, PyRefineryLedgerReceipt,
-    PyRefinerySourceBlendingNumber, PyRegisterFinding, PyRegressionObjectiveRow,
-    PyRelativePermeabilityRow, PyReliefDisposalRow, PyRemediationOptionRow, PyReviewAssessment,
-    PyReviewCoverage, PyReviewVerdict, PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem,
-    PySafeChartMissingDevice, PyScaleControlRiskRow, PyScaleControlRow, PyScaleSaltRow,
-    PyScenarioChangeRow, PyScenarioIndexRow, PySelfHeatingTimePoint, PySeparatorStageResult,
+    PyMercuryFluidComponentRow, PyMineralEquilibriumRow, PyMinimalCutSet, PyMmpPoint,
+    PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
+    PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment,
+    PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment,
+    PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
+    PyPrescribedSlipReleaseStation, PyProcessCostEquipmentResult, PyProcessCostFlag,
+    PyProcessCostMtoRow, PyProjectCostLine, PyPropertyPoint, PyPulsationModeResult,
+    PyRanzMarshallReleaseStation, PyRealGasFannoReleaseStation, PyRefineryBatchSourceReceipt,
+    PyRefineryLedgerReceipt, PyRefinerySourceBlendingNumber, PyRegisterFinding,
+    PyRegressionObjectiveRow, PyRelativePermeabilityRow, PyReliefDisposalRow,
+    PyRemediationOptionRow, PyReviewAssessment, PyReviewCoverage, PyReviewVerdict,
+    PyRiskAssessmentRow, PyRupturePoint, PySafeChartItem, PySafeChartMissingDevice,
+    PyScaleControlRiskRow, PyScaleControlRow, PyScaleSaltRow, PyScenarioChangeRow,
+    PyScenarioIndexRow, PySelfHeatingTimePoint, PySeparatorStageResult,
     PySettleOutCompartmentResult, PySilIssue, PySterileRadius, PyStreamScaleMineralRow,
     PySts0131FindingResult, PySubFraction, PySwellingPoint, PyTopsidesBreakdownLine,
     PyTopsidesCapitalLine, PyTopsidesFlag, PyTopsidesMtoRow, PyTopsidesProjectLine,
@@ -12427,6 +12428,87 @@ impl From<&azoth_eos::results::MatcopPrumrNewAlphaResult> for PyMatcopPrumrNewAl
     fn from(r: &azoth_eos::results::MatcopPrumrNewAlphaResult) -> Self {
         Self {
             alpha: r.alpha,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.mercury_fluid_converter`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryFluidConverterResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryFluidConverterResult {
+    /// components in the source slate.
+    #[pyo3(get)]
+    pub source_component_count: u32,
+    /// components in the converted slate: the kept source rows plus an added mercury.
+    #[pyo3(get)]
+    pub converted_component_count: u32,
+    /// the converted slate's total moles.
+    #[pyo3(get)]
+    pub converted_moles: PyQty,
+    /// mercury moles in the converted slate; zero when it carries none.
+    #[pyo3(get)]
+    pub mercury_moles: PyQty,
+    /// mercury moles divided by the converted slate's total moles.
+    #[pyo3(get)]
+    pub mercury_mole_fraction: f64,
+    /// whether a positive stated content replaced the source's mercury.
+    #[pyo3(get)]
+    pub mercury_replaced: bool,
+    /// whether a zero content removed the source's mercury.
+    #[pyo3(get)]
+    pub mercury_removed: bool,
+    /// the converted components, in source order with an added mercury last, carrying the same fields as the input rows.
+    #[pyo3(get)]
+    pub converted: Vec<PyMercuryFluidComponentRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryFluidConverterResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryFluidConverterResult(source_component_count={:?}, converted_component_count={:?}, converted_moles={:?}, mercury_moles={:?}, mercury_mole_fraction={:?}, mercury_replaced={:?}, mercury_removed={:?}, converted={:?}, {} warning(s))",
+            self.source_component_count,
+            self.converted_component_count,
+            self.converted_moles,
+            self.mercury_moles,
+            self.mercury_mole_fraction,
+            self.mercury_replaced,
+            self.mercury_removed,
+            self.converted,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MercuryFluidConverterResult> for PyMercuryFluidConverterResult {
+    fn from(r: &azoth_eos::results::MercuryFluidConverterResult) -> Self {
+        Self {
+            source_component_count: r.source_component_count,
+            converted_component_count: r.converted_component_count,
+            converted_moles: PyQty {
+                magnitude_si: r.converted_moles,
+                unit: "mol".to_string(),
+            },
+            mercury_moles: PyQty {
+                magnitude_si: r.mercury_moles,
+                unit: "mol".to_string(),
+            },
+            mercury_mole_fraction: r.mercury_mole_fraction,
+            mercury_replaced: r.mercury_replaced,
+            mercury_removed: r.mercury_removed,
+            converted: r
+                .converted
+                .iter()
+                .map(PyMercuryFluidComponentRow::from)
+                .collect(),
             warnings: transport(&r.warnings),
         }
     }

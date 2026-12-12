@@ -653,14 +653,34 @@ def record_output_rows() -> dict[str, dict[str, Any]]:
     return rows
 
 
-def render_parameter(name: str, declaration: dict[str, Any]) -> str:
+def optional_slice_inputs() -> set[tuple[str, str]]:
+    """The optional inputs the extension takes as a required slice.
+
+    Read from `gen_python_wrappers`, which writes those signatures: a fluid stated
+    by names or by a record slate crosses as two required lists, the empty one being
+    the absent value. The stub describes `_core`, not a Python `def`, so it has to
+    render them where and as the extension takes them.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import gen_python_wrappers
+    finally:
+        sys.path.pop(0)
+    return set(gen_python_wrappers.OPTIONAL_SLICE_INPUTS)
+
+
+def render_parameter(name: str, declaration: dict[str, Any], *, required: bool = False) -> str:
     base = parameter_type(declaration)
-    if declaration.get("optional", False):
+    if declaration.get("optional", False) and not required:
         return f"{name}: {base} | None = None"
     return f"{name}: {base}"
 
 
-def ordered_parameters(inputs: Mapping[str, dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
+def ordered_parameters(
+    inputs: Mapping[str, dict[str, Any]],
+    calc_id: str,
+    slices: set[tuple[str, str]],
+) -> list[tuple[str, dict[str, Any]]]:
     """A model's declared inputs, **with the optional ones last**.
 
     Python has no syntax for a parameter with a default in front of one without, so a
@@ -669,11 +689,17 @@ def ordered_parameters(inputs: Mapping[str, dict[str, Any]]) -> list[tuple[str, 
     exactly that, emitted as a stub that did not parse. The spec's own order is the
     domain's order and is worth keeping; the *signature's* order is a language
     constraint, so it is applied here rather than imposed on every spec.
+
+    **An optional slice is the exception**: it has no default at the boundary, so it
+    keeps the spec's position along with the required inputs.
     """
     items = list(inputs.items())
-    return [item for item in items if not item[1].get("optional", False)] + [
-        item for item in items if item[1].get("optional", False)
+    deferred = [
+        item
+        for item in items
+        if item[1].get("optional", False) and (calc_id, item[0]) not in slices
     ]
+    return [item for item in items if item not in deferred] + deferred
 
 
 def result_base_enums(entries: list[dict[str, Any]]) -> list[str]:
@@ -847,12 +873,15 @@ def transport_parameters(model: dict[str, Any]) -> list[str]:
     # signature. Asking the signature is what keeps the two rules from diverging:
     # `python/tests/_helpers.py` skips exactly these when it builds its own call.
     fluids = fluid_inputs(model)
+    slices = optional_slice_inputs()
     resolved = {name for _, name in fluids}
     resolved |= {f"{prefix}ideal_gas" for prefix, _ in fluids}
-    for parameter, declaration in ordered_parameters(model["inputs"]):
+    for parameter, declaration in ordered_parameters(model["inputs"], model["id"], slices):
         if parameter in resolved or parameter not in taken:
             continue
-        params.append(render_parameter(parameter, declaration))
+        params.append(
+            render_parameter(parameter, declaration, required=(model["id"], parameter) in slices)
+        )
     if "hydrogen_type" in taken and not any(
         parameter.startswith("hydrogen_type:") for parameter in params
     ):
@@ -877,10 +906,14 @@ def render_signature(entry: dict[str, Any]) -> str:
     """One `def <name>(...) -> <Name>Result: ...` block."""
     function = entry["id"].rpartition(".")[2]
     result_name = result_type(entry["id"]).__name__
+    slices = optional_slice_inputs()
     params = (
         transport_parameters(entry)
         if entry["id"] in MODEL_IDS
-        else [render_parameter(name, d) for name, d in ordered_parameters(entry["inputs"])]
+        else [
+            render_parameter(name, d, required=(entry["id"], name) in slices)
+            for name, d in ordered_parameters(entry["inputs"], entry["id"], slices)
+        ]
     )
     if not params:
         return f"def {function}() -> {result_name}: ..."

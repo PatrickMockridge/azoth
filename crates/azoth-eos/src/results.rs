@@ -14,6 +14,7 @@ use azoth_core::units::{
 };
 use azoth_core::{CalcResult, Warning};
 
+use crate::mercury_fluid::MercuryFluidComponentRow;
 use crate::mineral_thermo::{SpeciesPhase, SpeciesPressureModel};
 
 /// Result of `eos.pr_kappa`.
@@ -8561,6 +8562,48 @@ impl CalcResult for MercuryPhaseEquilibriumResult {
         "phase_mercury_ug_nm3",
         "phase_mercury_ug_per_kg",
         "phase_mercury_ppb",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.mercury_fluid_converter`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MercuryFluidConverterResult {
+    /// Components in the source fluid.
+    pub source_component_count: u32,
+    /// Components in the converted slate.
+    pub converted_component_count: u32,
+    /// The converted slate's total moles.
+    pub converted_moles: f64,
+    /// Mercury moles in the converted slate; zero when it carries none.
+    pub mercury_moles: f64,
+    /// Mercury moles divided by the converted slate's total moles.
+    pub mercury_mole_fraction: f64,
+    /// Whether the source's mercury was replaced by a stated content.
+    pub mercury_replaced: bool,
+    /// Whether a zero content removed the source's mercury.
+    pub mercury_removed: bool,
+    /// The converted components, in source order with an added mercury last.
+    pub converted: Vec<MercuryFluidComponentRow>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for MercuryFluidConverterResult {
+    const CALC_ID: &'static str = "eos.mercury_fluid_converter";
+    const FIELDS: &'static [&'static str] = &[
+        "source_component_count",
+        "converted_component_count",
+        "converted_moles",
+        "mercury_moles",
+        "mercury_mole_fraction",
+        "mercury_replaced",
+        "mercury_removed",
+        "converted",
         "warnings",
     ];
 

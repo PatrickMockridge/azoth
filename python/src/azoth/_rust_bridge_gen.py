@@ -375,6 +375,8 @@ from azoth.core.result import (
     MatcopPrumrAlphaResult,
     MatcopPrumrNewAlphaResult,
     MdmtResult,
+    MercuryFluidComponentRow,
+    MercuryFluidConverterResult,
     MercuryHydrocarbonBipResult,
     MercuryPhaseEquilibriumResult,
     MethaneViscosityResult,
@@ -1067,6 +1069,7 @@ __all__ = [
     "matcop_prumr_alpha",
     "matcop_prumr_new_alpha",
     "mdmt",
+    "mercury_fluid_converter",
     "mercury_hydrocarbon_bip",
     "mercury_phase_equilibrium",
     "methane_viscosity",
@@ -5496,6 +5499,27 @@ def matcop_prumr_new_alpha(omega: float, mc1: float, mc2: float, mc3: float, mc4
     )
 
 
+def mercury_fluid_converter(component_records: Sequence[Mapping[str, Any]], mercury_content: float | None=None, mercury_content_unit: str | None=None) -> MercuryFluidConverterResult:
+    """``eos.mercury_fluid_converter``, computed in Rust."""
+    spec = _models_gen.model("eos.mercury_fluid_converter")
+    result = _core.mercury_fluid_converter(
+        input_records_to_si(spec, "component_records", component_records),
+        None if mercury_content is None else mercury_content,
+        mercury_content_unit,
+    )
+    return MercuryFluidConverterResult(
+        source_component_count=result.source_component_count,
+        converted_component_count=result.converted_component_count,
+        converted_moles=from_si(result.converted_moles.magnitude_si, result.converted_moles.unit),
+        mercury_moles=from_si(result.mercury_moles.magnitude_si, result.mercury_moles.unit),
+        mercury_mole_fraction=result.mercury_mole_fraction,
+        mercury_replaced=result.mercury_replaced,
+        mercury_removed=result.mercury_removed,
+        converted=tuple(MercuryFluidComponentRow(name=c.name, pseudo_component=c.pseudo_component, moles=from_si(c.moles.magnitude_si, c.moles.unit), molar_mass=from_si(c.molar_mass.magnitude_si, c.molar_mass.unit), normal_liquid_density=from_si(c.normal_liquid_density.magnitude_si, c.normal_liquid_density.unit), critical_temperature=from_si(c.critical_temperature.magnitude_si, c.critical_temperature.unit), critical_pressure=from_si(c.critical_pressure.magnitude_si, c.critical_pressure.unit), acentric_factor=c.acentric_factor, normal_boiling_point=from_si(c.normal_boiling_point.magnitude_si, c.normal_boiling_point.unit), critical_volume=from_si(c.critical_volume.magnitude_si, c.critical_volume.unit), parachor=c.parachor, rackett_z=c.rackett_z, volume_correction=c.volume_correction) for c in result.converted),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def mercury_hydrocarbon_bip(normal_boiling_point: Q, molar_mass: Q, hydrocarbon_type: str, cubic: str) -> MercuryHydrocarbonBipResult:
     """``eos.mercury_hydrocarbon_bip``, computed in Rust."""
     spec = _spec_for("eos.mercury_hydrocarbon_bip")
@@ -8663,11 +8687,12 @@ def umr_pru_flash(components: list[str], T: Q, P: Q, z: list[float], tolerance: 
     )
 
 
-def umr_pru_mc_flash(components: list[str], T: Q, P: Q, z: list[float]) -> UmrPruMcFlashResult:
+def umr_pru_mc_flash(T: Q, P: Q, z: list[float], components: list[str] | None=None, component_records: Sequence[Mapping[str, Any]] | None=None) -> UmrPruMcFlashResult:
     """``eos.umr_pru_mc_flash``, computed in Rust."""
     spec = _models_gen.model("eos.umr_pru_mc_flash")
     result = _core.umr_pru_mc_flash(
-        list(components),
+        list(components) if components is not None else [],
+        input_records_to_si(spec, "component_records", component_records) if component_records is not None else [],
         input_to_si(spec, "T", T),
         input_to_si(spec, "P", P),
         list(z),

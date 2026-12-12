@@ -228,6 +228,10 @@ pub struct Entry {
     pub pc: f64,
     /// Acentric factor, dimensionless.
     pub omega: f64,
+    /// The normal boiling point, in K: NeqSim's `NORMALBOILINGPOINT`. Read by
+    /// `eos.mercury_fluid_converter`, which copies a pseudo-component's value into the
+    /// converted slate. Zero means the table states none.
+    pub normal_boiling_point: f64,
     /// The `Cp` polynomial's five coefficients, in J/(mol*K**n). `None` for a substance
     /// an overlay added: a card supplies the parameters a cubic needs. `mixture_of`
     /// refuses such a name rather than defaulting to zeros.
@@ -1485,6 +1489,7 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
         "tc_k",
         "pc_pa",
         "acentric_factor",
+        "normal_boiling_point_k",
         "cpa",
         "cpb",
         "cpc",
@@ -1638,6 +1643,12 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                 tc: number(&record, index["tc_k"], "tc_k", row)?,
                 pc: number(&record, index["pc_pa"], "pc_pa", row)?,
                 omega: number(&record, index["acentric_factor"], "acentric_factor", row)?,
+                normal_boiling_point: number(
+                    &record,
+                    index["normal_boiling_point_k"],
+                    "normal_boiling_point_k",
+                    row,
+                )?,
                 // The table carries no per-substance alpha set: `umrcpa_mc` is its own, and
                 // the card's free-form set is a different thing that only a card states.
                 alpha_params: Vec::new(),
@@ -2193,6 +2204,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 tc: over.tc.unwrap_or_default(),
                 pc: over.pc.unwrap_or_default(),
                 omega: over.omega.unwrap_or_default(),
+                // A card states no normal boiling point: it is not a parameter of the
+                // cubic the card is for, and zero is how this table spells absence.
+                normal_boiling_point: 0.0,
                 // The card may also supply the polynomial, in which case the substance
                 // has an enthalpy path; without it, it is a cubic only.
                 cp: over.cp,
@@ -2314,6 +2328,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             tc: over.tc.unwrap_or(base.tc),
             pc: over.pc.unwrap_or(base.pc),
             omega: over.omega.unwrap_or(base.omega),
+            // A card corrects a cubic's parameters, not the boiling point the converter
+            // copies, so the table's value stands.
+            normal_boiling_point: base.normal_boiling_point,
             cp: over.cp.or(base.cp),
             molar_mass: over.molar_mass.or(base.molar_mass),
             critical_volume: over.critical_volume.or(base.critical_volume),
@@ -4049,6 +4066,64 @@ pub fn unifac_umrpru_parameters(names: &[&str], set: UmrpruSet) -> Result<Unifac
     })
 }
 
+/// One substance's UMR-PRU group decomposition, as `UNIFACcompUMRPRU.csv` states it.
+///
+/// # Errors
+/// [`AzothError::PropertyUnavailable`] if the name has no row.
+pub fn unifac_umrpru_groups(name: &str) -> Result<Vec<(i64, i64)>> {
+    let key = name.trim().to_lowercase();
+    umrpru_tables().members.get(&key).cloned().ok_or_else(|| {
+        AzothError::property_unavailable(
+            key,
+            "UNIFAC-UMR-PRU group assignment".to_string(),
+            "not in UNIFACcompUMRPRU.csv; a UNIFAC activity coefficient needs a group \
+                 decomposition for every component"
+                .to_string(),
+        )
+    })
+}
+
+/// The UNIFAC-UMR-PRU inputs for group decompositions already resolved.
+///
+/// This is [`unifac_umrpru_parameters`]'s arithmetic without the name lookup, for a
+/// mixture that carries a pseudo-component: its decomposition is the class's
+/// `(1, 2)` and `(2, round(MW/0.014) - 2)`, not a table row.
+///
+/// # Errors
+/// [`AzothError::InvalidInput`] if `groups` is empty.
+pub fn unifac_umrpru_parameters_from_groups(
+    groups: &[Vec<(i64, i64)>],
+    set: UmrpruSet,
+) -> Result<UnifacUmrpruParameters> {
+    let tables = umrpru_tables();
+    let basis = unifac_basis_from(groups, &tables.group)?;
+    let g = basis.union.len();
+
+    let [a, b, c] = tables.matrices(set);
+    let mut aij = vec![0.0; g * g];
+    let mut bij = vec![0.0; g * g];
+    let mut cij = vec![0.0; g * g];
+    for (k, &s) in basis.union.iter().enumerate() {
+        let (_, _, main) = *tables.group.get(&s).expect("a subgroup with a member row");
+        for (m, &t) in basis.union.iter().enumerate() {
+            let (_, _, main_t) = *tables.group.get(&t).expect("a subgroup with a member row");
+            let key = (main, main_t);
+            aij[k * g + m] = a.get(&key).copied().unwrap_or(0.0);
+            bij[k * g + m] = b.get(&key).copied().unwrap_or(0.0);
+            cij[k * g + m] = c.get(&key).copied().unwrap_or(0.0);
+        }
+    }
+
+    Ok(UnifacUmrpruParameters {
+        groups: basis.groups,
+        group_r: basis.group_r,
+        group_q: basis.group_q,
+        aij,
+        bij,
+        cij,
+    })
+}
+
 /// The parsed UNIFAC-UMR-PRU tables.
 struct UmrpruTables {
     /// Subgroup number -> `(R, Q, main group)`, from the shared group table.
@@ -4459,18 +4534,10 @@ fn unifac_basis(
     group: &HashMap<i64, (f64, f64, i64)>,
     members: &HashMap<String, Vec<(i64, i64)>>,
 ) -> Result<UnifacBasis> {
-    let n = names.len();
-    if n == 0 {
-        return Err(AzothError::invalid_input(
-            "components",
-            "a mixture needs at least one component",
-        ));
-    }
-    let mut union: Vec<i64> = Vec::new();
-    let mut resolved: Vec<&Vec<(i64, i64)>> = Vec::with_capacity(n);
+    let mut resolved: Vec<Vec<(i64, i64)>> = Vec::with_capacity(names.len());
     for name in names {
         let key = name.trim().to_lowercase();
-        let subs = members.get(&key).ok_or_else(|| {
+        let subs = members.get(&key).cloned().ok_or_else(|| {
             AzothError::property_unavailable(
                 key,
                 "UNIFAC group assignment".to_string(),
@@ -4479,12 +4546,34 @@ fn unifac_basis(
                     .to_string(),
             )
         })?;
+        resolved.push(subs);
+    }
+    unifac_basis_from(&resolved, group)
+}
+
+/// The same union-and-count arithmetic over group decompositions already resolved.
+///
+/// A pseudo-component has no row in the decomposition table, so its groups are the
+/// caller's - the only consumer is `eos.mercury_fluid_converter`'s slate, whose cuts
+/// carry `(1, 2)` and `(2, round(MW/0.014) - 2)`.
+fn unifac_basis_from(
+    resolved: &[Vec<(i64, i64)>],
+    group: &HashMap<i64, (f64, f64, i64)>,
+) -> Result<UnifacBasis> {
+    let n = resolved.len();
+    if n == 0 {
+        return Err(AzothError::invalid_input(
+            "components",
+            "a mixture needs at least one component",
+        ));
+    }
+    let mut union: Vec<i64> = Vec::new();
+    for subs in resolved {
         for &(s, _) in subs {
             if !union.contains(&s) {
                 union.push(s);
             }
         }
-        resolved.push(subs);
     }
     union.sort_unstable();
     let g = union.len();

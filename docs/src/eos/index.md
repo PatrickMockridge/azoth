@@ -255,6 +255,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.lgt_surface_tension`](./lgt_surface_tension.md) | `lgt_density_integration` | NeqSim master `LGTSurfaceTension` |
 | [`eos.liquid_conductivity_polynom`](./liquid_conductivity_polynom.md) | `direct composition` | NeqSim master `liquidphysicalproperties/conductivity/Conductivity` |
 | [`eos.mason_saxena_conductivity`](./mason_saxena_conductivity.md) | `direct composition` | Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988) |
+| [`eos.mercury_fluid_converter`](./mercury_fluid_converter.md) | `direct composition` | NeqSim master `MercuryFluidConverter` |
 | [`eos.mercury_phase_equilibrium`](./mercury_phase_equilibrium.md) | `mercury_equal_fugacity_redistribution` | NeqSim master `MercuryPhaseEquilibrium` |
 | [`eos.molar_enthalpy_entropy`](./molar_enthalpy_entropy.md) | `direct composition` | The composition of ideal-gas and residual contributions |
 | [`eos.multi_mineral_scale_equilibrium`](./multi_mineral_scale_equilibrium.md) | `greedy_coordinate_descent` | NeqSim master `MultiMineralScaleEquilibrium` |
