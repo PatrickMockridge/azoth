@@ -4671,8 +4671,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.equipment_cost_estimate': {
         "calc_id": 'process.equipment_cost_estimate',
         "name": 'Equipment cost estimate',
-        "spec": {'path': 'specs/models/process/equipment_cost_estimate.toml', 'sha256': '9e5f48c8a83a2d87e97a95632ca83ada29af09430a355f603a35da0802d0a3ef'},
-        "code": [{'path': 'python/src/azoth/process/reference/equipment_cost_estimate.py', 'sha256': '30d0ae1182e74cf81237def14a837c818e2feb37f8b6dc52e7c8ac8298605bf7'}, {'path': 'crates/azoth-process/src/models/equipment_cost_estimate.rs', 'sha256': 'd9d141513c80744cc43caeac0760aadb95e87b4b5fa46eac63eaffbc56b10ae1'}],
+        "spec": {'path': 'specs/models/process/equipment_cost_estimate.toml', 'sha256': 'f1fc5bfc4c57b3e69a3715b997a49e664316f4330540e34ca9014004a6afc5cf'},
+        "code": [{'path': 'python/src/azoth/process/reference/equipment_cost_estimate.py', 'sha256': 'f041c0075c8811baac51528da6e99487ad079a0378f5f3c4d1331bc3bf06cd94'}, {'path': 'crates/azoth-process/src/models/equipment_cost_estimate.rs', 'sha256': '156230f27d2c26c367e1baeca6c7542ea881ce119a61f89e5dc88c0b65846d9c'}],
         "source": 'NeqSim process/costestimation/UnitCostEstimateBaseClass.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -5095,6 +5095,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "verification": 'partially_verified',
         "validation_cases": 0,
         "tests_active": 8,
+        "tests_skipped": 0,
+    },
+    'process.mercury_removal_bed': {
+        "calc_id": 'process.mercury_removal_bed',
+        "name": 'Mercury removal bed',
+        "spec": {'path': 'specs/models/process/mercury_removal_bed.toml', 'sha256': '2ee57bd7d6fec69dfd57669cd2ab1b9deeb4c6b03ad425b7fe5b19da216ef772'},
+        "code": [{'path': 'python/src/azoth/process/reference/mercury_removal_bed.py', 'sha256': 'c34d428ce5cbbdfe526bcb16046b8f2ac8dd2882745cde37365bb95f0c1f46bd'}, {'path': 'crates/azoth-process/src/models/mercury_removal_bed.rs', 'sha256': '620af92a5820227c367ccea912e19c3867bd298a53051d79eea97513854b2b6d'}],
+        "source": 'NeqSim process/equipment/adsorber/MercuryRemovalBed.java',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 7,
         "tests_skipped": 0,
     },
     'process.mixer': {

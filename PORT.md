@@ -9,7 +9,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 4 — batch 4.1 (1317 loc)
 
-- [ ] [M] Mercury — `MercuryFluidConverter`, `MercuryPhaseEquilibrium`, `MercuryRemovalBed`, `MercuryRemovalMechanicalDesign`, `MercuryRemovalCostEstimate`, `MercuryProcessAnalyzer`, `MercuryProcessReport`, `MercuryStreamResult`, `MercuryUnitResult`, `LNGHeatExchanger` (2/10 covered)
+- [ ] [M] Mercury — `MercuryFluidConverter`, `MercuryPhaseEquilibrium`, `MercuryRemovalBed`, `MercuryRemovalMechanicalDesign`, `MercuryRemovalCostEstimate`, `MercuryProcessAnalyzer`, `MercuryProcessReport`, `MercuryStreamResult`, `MercuryUnitResult`, `LNGHeatExchanger` (5/10 covered)
 - [ ] [M] Solids — `ComponentSolidHelmholtzEos`, `Density`, `PHsolidFlash`, `PhaseSolidComplex`, `SolidHelmholtzState`, `SystemSolidHelmholtzEos`
 
 ## Tier 4 — batch 4.2 (1140 loc)

@@ -295,6 +295,26 @@ def test_the_exchanger_tank_and_filter_match_the_capture() -> None:
     assert close(hours(result.equipment[2].installation_man_hours), 15.088227105658111)
 
 
+def test_the_mercury_bed_lifetime_sets_the_annual_sorbent_cost() -> None:
+    row = {
+        "equipment": "mercury_removal",
+        "shell_weight": quantity(11471.71136373612, "kg"),
+        "internals_weight": quantity(383.2632545290422, "kg"),
+        "nozzle_weight": quantity(573.585568186806, "kg"),
+        "sorbent_charge_weight": quantity(4665.265090580843, "kg"),
+        "mechanical_design_present": True,
+        "max_design_pressure": quantity(66.0, "bar"),
+        "weight_total": quantity(19082.152777418916, "kg"),
+        "operating_hours": quantity(8760.0, "h"),
+    }
+    five = equipment_cost_estimate([row]).equipment[0]
+    ten = equipment_cost_estimate([dict(row, bed_lifetime_years=10.0)]).equipment[0]
+    assert close(five.sorbent_replacement_cost, 145789.53408065136)
+    assert close(five.annual_sorbent_cost, 29157.90681613027)
+    assert close(ten.annual_sorbent_cost, 14578.953408065136)
+    assert close(five.annual_operating_cost, 60878.23153289061)
+
+
 def test_the_manifold_mercury_electrolyzer_psa_and_ejector_match_the_capture() -> None:
     result = equipment_cost_estimate(
         [

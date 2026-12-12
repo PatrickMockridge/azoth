@@ -1,0 +1,263 @@
+model = "process.mercury_removal_bed"
+[[cases]]
+id = "the_reference_bed_matches_the_capture"
+tolerance = 1e-8
+source = "`validation/neqsim/captures/mercury_removal_bed.tsv`'s `mercury_bed_reference`: `MercuryRemovalBedTest`'s 303.15 K / 60 bara SRK gas at 50000 kg/hr, with the bed's defaults. The removal is capped at 0.9999 and the outlet is flashed at the reduced pressure; the density is the Peneloux-translated one (`2681.2823032667816` mol/m3 against `P/(ZRT)`'s `2674.35`).\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "mercury"]
+eos = "srk"
+inlet_n = 756.1218297714505
+inlet_z = [
+    0.8585858577186002,
+    0.07070707063564943,
+    0.030303030272421184,
+    0.04040404036322825,
+    1.0101010090807062e-09,
+]
+inlet_p = 6000000.0
+inlet_t = 303.15
+[cases.expected]
+outlet_n = 756.121829009741
+outlet_z = [
+    0.858585858583531,
+    0.07070707070687902,
+    0.03030303030294815,
+    0.04040404040393088,
+    2.7110738414105253e-12,
+]
+outlet_p = 5978987.93413403
+outlet_t = 303.15
+efficiency = 0.9973160368969963
+removal_efficiency = 0.9973160368969963
+ntu = 5.920460806985192
+removed_moles = 7.617095211285443e-07
+pressure_drop = 21012.06586597024
+gas_density = 49.251364692212086
+gas_density_mol = 2681.2823032667816
+viscosity = 1.2925932631643724e-05
+superficial_velocity = 0.15957940275725038
+residence_time = 10.026356612161873
+rate_constant = 0.5904897497665035
+bed_volume = 7.0685834705770345
+sorbent_mass = 4665.265090580843
+inlet_mercury_moles = 7.637594232400921e-07
+bed_lifetime = 422939.229680222
+average_loading = 0.0
+bed_utilisation = 0.0
+mass_transfer_zone_length = 0.0
+breakthrough_occurred = false
+elapsed_time_hours = 0.0
+
+[[cases]]
+id = "a_degraded_bed_removes_less"
+tolerance = 1e-8
+source = "The same state with `setDegradationFactor(0.001)`, which puts `NTU` at `0.005920460806985192` so the exponential is exercised rather than capped. The lifetime's capacity scales with the same factor.\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "mercury"]
+eos = "srk"
+inlet_n = 756.1218297714505
+inlet_z = [
+    0.8585858577186002,
+    0.07070707063564943,
+    0.030303030272421184,
+    0.04040404036322825,
+    1.0101010090807062e-09,
+]
+inlet_p = 6000000.0
+inlet_t = 303.15
+degradation_factor = 0.001
+[cases.expected]
+outlet_n = 756.121829766942
+outlet_z = [
+    0.8585858577237196,
+    0.07070707063607103,
+    0.03030303027260187,
+    0.04040404036346917,
+    1.0041384137240707e-09,
+]
+outlet_p = 5978987.93413403
+efficiency = 0.005902969414959269
+removal_efficiency = 0.005902969414959158
+ntu = 0.005920460806985192
+removed_moles = 4.508448515773196e-09
+pressure_drop = 21012.06586597024
+bed_lifetime = 422.939229680222
+
+[[cases]]
+id = "a_fluid_without_mercury_has_no_efficiency_or_lifetime"
+tolerance = 1e-8
+source = "The same gas without the mercury component: `getRemovalEfficiency` and `estimateBedLifetime` return their `-1` sentinels, which this id publishes as absent. The Ergun drop and the outlet are still computed.\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen"]
+eos = "srk"
+inlet_n = 756.1218373485694
+inlet_z = [
+    0.8585858585858586,
+    0.07070707070707072,
+    0.030303030303030304,
+    0.0404040404040404,
+]
+inlet_p = 6000000.0
+inlet_t = 303.15
+[cases.expected]
+outlet_n = 756.1218373485694
+outlet_z = [
+    0.8585858585858586,
+    0.07070707070707072,
+    0.030303030303030304,
+    0.0404040404040404,
+]
+outlet_p = 5978987.93391548
+efficiency = 0.9973160367300682
+pressure_drop = 21012.066084519854
+average_loading = 0.0
+bed_utilisation = 0.0
+
+[[cases]]
+id = "the_setter_clamps_are_the_classes"
+tolerance = 1e-8
+source = "`setBypassFraction(2.0)`, `setDegradationFactor(-0.2)` and `setReplacementUtilisation(0.0)`: the setters clamp to 0.99, 0 and 0.01, so the efficiency and the lifetime are zero and the outlet is the inlet.\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "mercury"]
+eos = "srk"
+inlet_n = 756.1218297714505
+inlet_z = [
+    0.8585858577186002,
+    0.07070707063564943,
+    0.030303030272421184,
+    0.04040404036322825,
+    1.0101010090807062e-09,
+]
+inlet_p = 6000000.0
+inlet_t = 303.15
+degradation_factor = -0.2
+bypass_fraction = 2.0
+replacement_utilisation = 0.0
+[cases.expected]
+outlet_n = 756.1218297714505
+outlet_z = [
+    0.8585858577186002,
+    0.07070707063564943,
+    0.030303030272421184,
+    0.04040404036322825,
+    1.0101010090807062e-09,
+]
+outlet_p = 5978987.93413403
+efficiency = 0.0
+removal_efficiency = 0.0
+ntu = 0.0
+removed_moles = 0.0
+pressure_drop = 21012.06586597024
+bed_lifetime = 0.0
+
+[[cases]]
+id = "the_drop_can_be_switched_off"
+tolerance = 1e-8
+source = "`setCalculatePressureDrop(false)`: the class leaves the field at zero and the outlet at the inlet pressure; the removal is unchanged.\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "mercury"]
+eos = "srk"
+inlet_n = 756.1218297714505
+inlet_z = [
+    0.8585858577186002,
+    0.07070707063564943,
+    0.030303030272421184,
+    0.04040404036322825,
+    1.0101010090807062e-09,
+]
+inlet_p = 6000000.0
+inlet_t = 303.15
+calculate_pressure_drop = false
+[cases.expected]
+outlet_n = 756.121829009741
+outlet_p = 6000000.0
+efficiency = 0.9973160368969963
+removal_efficiency = 0.9973160368969963
+removed_moles = 7.617095211285443e-07
+pressure_drop = 0.0
+bed_lifetime = 422939.229680222
+
+[[cases]]
+id = "a_two_phase_inlet_reads_the_least_dense_phase"
+tolerance = 1e-8
+source = "A 250 K / 30 bara gas with 26 mol % n-hexane splits into a gas (phase 0, 28.633 kg/m3) and a liquid (643.32 kg/m3). `TPflash`'s `orderByDensity` leaves the gas first, and the removal reads the system-total mercury (`3.763738830743476e-7`), while the lifetime reads the phase-0 mole fraction. The class's two bases are both reproduced.\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "n-hexane", "mercury"]
+eos = "srk"
+inlet_n = 376.37388345072145
+inlet_z = [
+    0.5999999994,
+    0.06999999993,
+    0.049999999950000006,
+    0.019999999980000002,
+    0.25999999974000004,
+    9.999999990000001e-10,
+]
+inlet_p = 3000000.0
+inlet_t = 250.0
+[cases.expected]
+outlet_n = 376.373883231109
+outlet_z = [
+    0.5999999997500973,
+    0.06999999997084468,
+    0.04999999997917478,
+    0.01999999999166991,
+    0.25999999989170886,
+    4.1650449259968665e-10,
+]
+outlet_p = 2991658.5821279986
+outlet_t = 250.0
+efficiency = 0.5834955072268374
+removal_efficiency = 0.5834955072268373
+ntu = 0.8758580304630402
+removed_moles = 2.1961246981140084e-07
+pressure_drop = 8341.41787200119
+gas_density = 28.633256284344696
+gas_density_mol = 1626.6317753546737
+viscosity = 1.04171162473991e-05
+superficial_velocity = 0.13093562600423556
+residence_time = 12.219745296427135
+rate_constant = 0.07167563719344687
+inlet_mercury_moles = 3.763738830743476e-07
+bed_lifetime = 11322208.365962181
+
+[[cases]]
+id = "the_design_at_60_bara_matches_the_capture"
+tolerance = 1e-8
+source = "`setMaxOperationPressure(60.0)` and `calcDesign()`: the design pressure is 66 bara, the wall is `43.45345213536409` mm, and the four-row bill of materials is asserted in the Rust and Python tests.\n"
+[cases.inputs]
+components = ["methane", "ethane", "propane", "nitrogen", "mercury"]
+eos = "srk"
+inlet_n = 756.1218297714505
+inlet_z = [
+    0.8585858577186002,
+    0.07070707063564943,
+    0.030303030272421184,
+    0.04040404036322825,
+    1.0101010090807062e-09,
+]
+inlet_p = 6000000.0
+inlet_t = 303.15
+mechanical_design = true
+max_operation_pressure = 6000000.0
+[cases.expected]
+outlet_n = 756.121829009741
+outlet_p = 5978987.93413403
+efficiency = 0.9973160368969963
+pressure_drop = 21012.06586597024
+design_pressure = 6600000.0
+wall_thickness = 0.04345345213536409
+outer_diameter = 1.5869069042707282
+tantan_length = 5.5
+vessel_shell_weight = 11471.71136373612
+internals_weight = 383.2632545290422
+sorbent_charge_weight = 4665.265090580843
+nozzle_weight = 573.585568186806
+piping_weight = 4588.684545494448
+structural_weight = 1147.171136373612
+electrical_weight = 917.7369090988896
+dry_weight = 12428.560186451967
+total_skid_weight = 19082.152777418916
+module_width = 3.0
+module_length = 3.75
+module_height = 6.5

@@ -155,6 +155,12 @@ public final class MercuryRemovalBedProbe {
       print(prefix + ".inlet.mercury_x", phase.getComponent(mercury).getx());
       print(prefix + ".inlet.mercury_moles", phase.getComponent(mercury).getNumberOfmoles());
     }
+    for (int i = 0; i < phase.getNumberOfComponents(); i++) {
+      print(prefix + ".inlet.component." + i + ".volume_correction",
+          phase.getComponent(i).getVolumeCorrection());
+      print(prefix + ".inlet.component." + i + ".volume_correction_t",
+          phase.getComponent(i).getVolumeCorrectionT());
+    }
     for (int p = 0; p < system.getNumberOfPhases(); p++) {
       PhaseInterface other = system.getPhase(p);
       print(prefix + ".inlet.phase." + p + ".beta", system.getBeta(p));

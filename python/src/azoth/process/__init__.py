@@ -88,6 +88,7 @@ from azoth.core.result import (
     MapTurboExpanderResult,
     MassBalanceLeakDetectionResult,
     MdmtResult,
+    MercuryRemovalBedResult,
     MixerResult,
     MultiVesselBlowdownStudyResult,
     Nog070SilDeterminationResult,
@@ -246,6 +247,7 @@ __all__ = [
     "map_turbo_expander_compressor",
     "mass_balance_leak_detection",
     "mdmt",
+    "mercury_removal_bed",
     "mixer",
     "multi_vessel_blowdown_study",
     "nog070_sil_determination",
@@ -369,6 +371,7 @@ _PIPING_FIV_LIQUID = "process.piping_fiv_liquid"
 _VACUUM_COLLAPSE = "process.vacuum_collapse"
 _VCE = "process.vce"
 _FILTER = "process.filter"
+_MERCURY_REMOVAL_BED = "process.mercury_removal_bed"
 _FIRE_CASE_RELIEF = "process.fire_case_relief"
 _FLARE = "process.flare"
 _HEATER = "process.heater"
@@ -1512,6 +1515,75 @@ def filter(
         corrosion_allowance=corrosion_allowance,
         element_collapse_pressure=element_collapse_pressure,
         element_integrity_verified=element_integrity_verified,
+    )
+
+
+def mercury_removal_bed(
+    components: list[str],
+    eos: str,
+    inlet_n: Q,
+    inlet_z: list[float],
+    inlet_p: Q,
+    inlet_t: Q,
+    bed_diameter: Q | None = None,
+    bed_length: Q | None = None,
+    void_fraction: float | None = None,
+    sorbent_bulk_density: Q | None = None,
+    particle_diameter: Q | None = None,
+    max_mercury_capacity: float | None = None,
+    reaction_rate_constant: float | None = None,
+    activation_energy: Q | None = None,
+    reference_temperature: Q | None = None,
+    degradation_factor: float | None = None,
+    bypass_fraction: float | None = None,
+    replacement_utilisation: float | None = None,
+    calculate_pressure_drop: bool | None = None,
+    mechanical_design: bool | None = None,
+    sorbent_type: str | None = None,
+    max_operation_pressure: Q | None = None,
+    material_grade: str | None = None,
+    design_standard_code: str | None = None,
+) -> MercuryRemovalBedResult:
+    """The steady mercury guard bed: the Ergun drop, the NTU removal and the lifetime.
+
+    The fluid is built on the stated ``eos``, because the class reads the inlet stream's
+    system and a palette stream carries none. ``TPflash``'s ``orderByDensity`` leaves the
+    least dense phase first, and the density is the Peneloux-translated one; the removal
+    reads the system-total mercury moles.
+
+    ``mechanical_design`` runs ``MercuryRemovalMechanicalDesign.calcDesign`` and publishes
+    the vessel and the four-row bill of materials. The removal efficiency and the lifetime
+    are absent where the class returns ``-1`` (no mercury).
+
+    The transient grid is not part of this id.
+
+    See :func:`azoth.process.reference.mercury_removal_bed`.
+    """
+    return resolve(_MERCURY_REMOVAL_BED)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        inlet_n=inlet_n,
+        inlet_z=inlet_z,
+        inlet_p=inlet_p,
+        inlet_t=inlet_t,
+        bed_diameter=bed_diameter,
+        bed_length=bed_length,
+        void_fraction=void_fraction,
+        sorbent_bulk_density=sorbent_bulk_density,
+        particle_diameter=particle_diameter,
+        max_mercury_capacity=max_mercury_capacity,
+        reaction_rate_constant=reaction_rate_constant,
+        activation_energy=activation_energy,
+        reference_temperature=reference_temperature,
+        degradation_factor=degradation_factor,
+        bypass_fraction=bypass_fraction,
+        replacement_utilisation=replacement_utilisation,
+        calculate_pressure_drop=calculate_pressure_drop,
+        mechanical_design=mechanical_design,
+        sorbent_type=sorbent_type,
+        max_operation_pressure=max_operation_pressure,
+        material_grade=material_grade,
+        design_standard_code=design_standard_code,
     )
 
 

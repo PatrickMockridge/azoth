@@ -638,6 +638,8 @@ pub struct EquipmentCostSpec {
     #[pyo3(item)]
     pub sorbent_unit_price: Option<f64>,
     #[pyo3(item)]
+    pub bed_lifetime_years: Option<f64>,
+    #[pyo3(item)]
     pub steel_cost_per_kg: Option<f64>,
     #[pyo3(item)]
     pub technology: Option<String>,

@@ -86,6 +86,7 @@ from azoth.core.record_outputs_gen import (
     MahConsequence,
     MahThreat,
     MercuryFluidComponentRow,
+    MercuryRemovalBomRow,
     MineralEquilibriumRow,
     MinimalCutSet,
     MmpPoint,
@@ -13250,6 +13251,142 @@ class MdmtResult(_HasWarnings):
 
     #: whether the minimum operating temperature is at or above the MDMT.
     acceptable: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryRemovalBedResult(_HasWarnings):
+    """Result of ``process.mercury_removal_bed``."""
+
+    CALC_ID: ClassVar[str] = "process.mercury_removal_bed"
+
+    #: the outlet molar flow: `inlet_n` less the mercury removed.
+    outlet_n: Q
+
+    #: the outlet composition after the mercury removal.
+    outlet_z: tuple[float, ...]
+
+    #: `inlet_p` less the applied Ergun drop; the class leaves the pressure unchanged when the drop would reach zero.
+    outlet_p: Q
+
+    #: the inlet temperature, at which the outlet is flashed.
+    outlet_t: Q
+
+    #: the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.
+    efficiency: float
+
+    #: the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
+    removal_efficiency: float | None
+
+    #: the number of transfer units the efficiency exponent used.
+    ntu: float
+
+    #: the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
+    removed_moles: Q
+
+    #: the Ergun drop, or zero when `calculate_pressure_drop` is false.
+    pressure_drop: Q
+
+    #: the phase-0 mass density with the Peneloux translation, which the Ergun inertial term reads.
+    gas_density: Q
+
+    #: the phase-0 molar density with the Peneloux translation, which the superficial velocity divides by.
+    gas_density_mol: Q
+
+    #: the phase-0 dynamic viscosity: the gas/oil PFCT model, NeqSim's default for `SystemSrkEos`.
+    viscosity: Q
+
+    #: `inlet_n / (rho_mol * A)`.
+    superficial_velocity: Q
+
+    #: `void * V / max(u * A, 1e-12)`.
+    residence_time: Q
+
+    #: the Arrhenius rate constant at the inlet temperature.
+    rate_constant: Q
+
+    #: the bed's `pi/4 D^2 L`.
+    bed_volume: Q
+
+    #: `V (1 - void) bulk density`.
+    sorbent_mass: Q
+
+    #: the system-total mercury moles the removal reads, from the component getter.
+    inlet_mercury_moles: Q
+
+    #: `estimateBedLifetime`: capacity times utilisation over the phase-0 mercury feed, in hours. **Absent** where the class returns `-1` (no mercury or no feed).
+    bed_lifetime: Q | None
+
+    #: the mean cell loading as a mass fraction. The steady path never populates the grid, so this is zero.
+    average_loading: float
+
+    #: `average_loading / (capacity * degradation)`; zero in the steady path.
+    bed_utilisation: float
+
+    #: the transient grid's mass-transfer-zone length; zero in the steady path.
+    mass_transfer_zone_length: Q
+
+    #: whether the outlet crossed the breakthrough threshold; false in the steady path.
+    breakthrough_occurred: bool
+
+    #: the breakthrough time; absent in the steady path, where the class returns `-1`.
+    breakthrough_time_hours: Q | None
+
+    #: the transient elapsed time; zero in the steady path.
+    elapsed_time_hours: Q
+
+    #: the design pressure, `1.1 * max_operation_pressure`, in Pa.
+    design_pressure: Q | None
+
+    #: the shell thickness from `Pd_MPa D 1000 / (2*137.9*0.85 - Pd_MPa)` mm, floored at 6 mm, in metres.
+    wall_thickness: Q | None
+
+    #: the inside diameter plus twice the wall thickness.
+    outer_diameter: Q | None
+
+    #: the tangent-to-tangent length, `bed_length + bed_diameter` (two hemispherical ends of `D/2`).
+    tantan_length: Q | None
+
+    #: the empty vessel weight `0.032 t_mm D_mm L_tantan`.
+    vessel_shell_weight: Q | None
+
+    #: `0.05 * sorbent_mass + 150`.
+    internals_weight: Q | None
+
+    #: the sorbent mass the design charges.
+    sorbent_charge_weight: Q | None
+
+    #: 5 % of the empty vessel weight.
+    nozzle_weight: Q | None
+
+    #: 40 % of the empty vessel weight.
+    piping_weight: Q | None
+
+    #: 10 % of the empty vessel weight.
+    structural_weight: Q | None
+
+    #: 8 % of the empty vessel weight.
+    electrical_weight: Q | None
+
+    #: the shell, internals and nozzles.
+    dry_weight: Q | None
+
+    #: the dry weight plus piping, structural and electrical.
+    total_skid_weight: Q | None
+
+    #: `2 D`.
+    module_width: Q | None
+
+    #: `2.5 D`.
+    module_length: Q | None
+
+    #: `tantan_length + 1` m.
+    module_height: Q | None
+
+    #: the design's four rows in the class's order; empty when the design did not run.
+    bill_of_materials: tuple[MercuryRemovalBomRow, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

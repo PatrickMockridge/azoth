@@ -831,6 +831,7 @@ class EquipmentCostSpec(TypedDict):
     branch_allowance: float | None
     sorbent_charge_weight: float | None
     sorbent_unit_price: float | None
+    bed_lifetime_years: float | None
     steel_cost_per_kg: float | None
     technology: str | None
     include_balance_of_plant: bool | None
@@ -2040,6 +2041,7 @@ class EquipmentCostResultRow:
     specific_capex_per_kw: float
     annual_maintenance_cost: float
     sorbent_replacement_cost: float
+    annual_sorbent_cost: float
     annual_operating_cost: float
     calculated_weight: Qty
 
@@ -2344,6 +2346,14 @@ class MahBarrier:
     id: str
     description: str
     pfd: float
+
+@final
+class MercuryRemovalBomRow:
+    """the design's four rows in the class's order; empty when the design did not run."""
+
+    item: str
+    material: str
+    weight_kg: Qty
 
 @final
 class MultiVesselProfileRow:
@@ -7720,6 +7730,52 @@ class MassBalanceLeakDetectionResult:
 class MdmtResult:
     mdmt: Qty
     acceptable: bool
+    warnings: list[Warning]
+
+@final
+class MercuryRemovalBedResult:
+    outlet_n: Qty
+    outlet_z: list[float]
+    outlet_p: Qty
+    outlet_t: Qty
+    efficiency: float
+    removal_efficiency: float | None
+    ntu: float
+    removed_moles: Qty
+    pressure_drop: Qty
+    gas_density: Qty
+    gas_density_mol: Qty
+    viscosity: Qty
+    superficial_velocity: Qty
+    residence_time: Qty
+    rate_constant: Qty
+    bed_volume: Qty
+    sorbent_mass: Qty
+    inlet_mercury_moles: Qty
+    bed_lifetime: Qty | None
+    average_loading: float
+    bed_utilisation: float
+    mass_transfer_zone_length: Qty
+    breakthrough_occurred: bool
+    breakthrough_time_hours: Qty | None
+    elapsed_time_hours: Qty
+    design_pressure: Qty | None
+    wall_thickness: Qty | None
+    outer_diameter: Qty | None
+    tantan_length: Qty | None
+    vessel_shell_weight: Qty | None
+    internals_weight: Qty | None
+    sorbent_charge_weight: Qty | None
+    nozzle_weight: Qty | None
+    piping_weight: Qty | None
+    structural_weight: Qty | None
+    electrical_weight: Qty | None
+    dry_weight: Qty | None
+    total_skid_weight: Qty | None
+    module_width: Qty | None
+    module_length: Qty | None
+    module_height: Qty | None
+    bill_of_materials: list[MercuryRemovalBomRow]
     warnings: list[Warning]
 
 @final
@@ -13531,6 +13587,32 @@ def mdmt(
     min_operating_temperature: float,
     stress_ratio: float | None = None,
 ) -> MdmtResult: ...
+def mercury_removal_bed(
+    components: list[str],
+    eos: str,
+    inlet_n: float,
+    inlet_z: list[float],
+    inlet_p: float,
+    inlet_t: float,
+    bed_diameter: float | None = None,
+    bed_length: float | None = None,
+    void_fraction: float | None = None,
+    sorbent_bulk_density: float | None = None,
+    particle_diameter: float | None = None,
+    max_mercury_capacity: float | None = None,
+    reaction_rate_constant: float | None = None,
+    activation_energy: float | None = None,
+    reference_temperature: float | None = None,
+    degradation_factor: float | None = None,
+    bypass_fraction: float | None = None,
+    replacement_utilisation: float | None = None,
+    calculate_pressure_drop: bool | None = None,
+    mechanical_design: bool | None = None,
+    sorbent_type: str | None = None,
+    max_operation_pressure: float | None = None,
+    material_grade: str | None = None,
+    design_standard_code: str | None = None,
+) -> MercuryRemovalBedResult: ...
 def mixer(
     components: list[str],
     feed_n: list[float],

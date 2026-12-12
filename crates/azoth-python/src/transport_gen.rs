@@ -31,8 +31,8 @@ use crate::record_outputs_gen::{
     PyIdealGasFannoReleaseStation, PyIdealGasReleaseStation, PyIncrementalZoneRow, PyKComponent,
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
     PyLiteratureCaseRow, PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat,
-    PyMercuryFluidComponentRow, PyMineralEquilibriumRow, PyMinimalCutSet, PyMmpPoint,
-    PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
+    PyMercuryFluidComponentRow, PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet,
+    PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
     PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment,
     PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment,
     PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
@@ -33043,6 +33043,355 @@ impl From<&azoth_process::models::mdmt::MdmtResult> for PyMdmtResult {
                 unit: "K".to_string(),
             },
             acceptable: r.acceptable,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.mercury_removal_bed`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryRemovalBedResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryRemovalBedResult {
+    /// the outlet molar flow: `inlet_n` less the mercury removed.
+    #[pyo3(get)]
+    pub outlet_n: PyQty,
+    /// the outlet composition after the mercury removal.
+    #[pyo3(get)]
+    pub outlet_z: Vec<f64>,
+    /// `inlet_p` less the applied Ergun drop; the class leaves the pressure unchanged when the drop would reach zero.
+    #[pyo3(get)]
+    pub outlet_p: PyQty,
+    /// the inlet temperature, at which the outlet is flashed.
+    #[pyo3(get)]
+    pub outlet_t: PyQty,
+    /// the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.
+    #[pyo3(get)]
+    pub efficiency: f64,
+    /// the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
+    #[pyo3(get)]
+    pub removal_efficiency: Option<f64>,
+    /// the number of transfer units the efficiency exponent used.
+    #[pyo3(get)]
+    pub ntu: f64,
+    /// the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
+    #[pyo3(get)]
+    pub removed_moles: PyQty,
+    /// the Ergun drop, or zero when `calculate_pressure_drop` is false.
+    #[pyo3(get)]
+    pub pressure_drop: PyQty,
+    /// the phase-0 mass density with the Peneloux translation, which the Ergun inertial term reads.
+    #[pyo3(get)]
+    pub gas_density: PyQty,
+    /// the phase-0 molar density with the Peneloux translation, which the superficial velocity divides by.
+    #[pyo3(get)]
+    pub gas_density_mol: PyQty,
+    /// the phase-0 dynamic viscosity: the gas/oil PFCT model, NeqSim's default for `SystemSrkEos`.
+    #[pyo3(get)]
+    pub viscosity: PyQty,
+    /// `inlet_n / (rho_mol * A)`.
+    #[pyo3(get)]
+    pub superficial_velocity: PyQty,
+    /// `void * V / max(u * A, 1e-12)`.
+    #[pyo3(get)]
+    pub residence_time: PyQty,
+    /// the Arrhenius rate constant at the inlet temperature.
+    #[pyo3(get)]
+    pub rate_constant: PyQty,
+    /// the bed's `pi/4 D^2 L`.
+    #[pyo3(get)]
+    pub bed_volume: PyQty,
+    /// `V (1 - void) bulk density`.
+    #[pyo3(get)]
+    pub sorbent_mass: PyQty,
+    /// the system-total mercury moles the removal reads, from the component getter.
+    #[pyo3(get)]
+    pub inlet_mercury_moles: PyQty,
+    /// `estimateBedLifetime`: capacity times utilisation over the phase-0 mercury feed, in hours. **Absent** where the class returns `-1` (no mercury or no feed).
+    #[pyo3(get)]
+    pub bed_lifetime: Option<PyQty>,
+    /// the mean cell loading as a mass fraction. The steady path never populates the grid, so this is zero.
+    #[pyo3(get)]
+    pub average_loading: f64,
+    /// `average_loading / (capacity * degradation)`; zero in the steady path.
+    #[pyo3(get)]
+    pub bed_utilisation: f64,
+    /// the transient grid's mass-transfer-zone length; zero in the steady path.
+    #[pyo3(get)]
+    pub mass_transfer_zone_length: PyQty,
+    /// whether the outlet crossed the breakthrough threshold; false in the steady path.
+    #[pyo3(get)]
+    pub breakthrough_occurred: bool,
+    /// the breakthrough time; absent in the steady path, where the class returns `-1`.
+    #[pyo3(get)]
+    pub breakthrough_time_hours: Option<PyQty>,
+    /// the transient elapsed time; zero in the steady path.
+    #[pyo3(get)]
+    pub elapsed_time_hours: PyQty,
+    /// the design pressure, `1.1 * max_operation_pressure`, in Pa.
+    #[pyo3(get)]
+    pub design_pressure: Option<PyQty>,
+    /// the shell thickness from `Pd_MPa D 1000 / (2*137.9*0.85 - Pd_MPa)` mm, floored at 6 mm, in metres.
+    #[pyo3(get)]
+    pub wall_thickness: Option<PyQty>,
+    /// the inside diameter plus twice the wall thickness.
+    #[pyo3(get)]
+    pub outer_diameter: Option<PyQty>,
+    /// the tangent-to-tangent length, `bed_length + bed_diameter` (two hemispherical ends of `D/2`).
+    #[pyo3(get)]
+    pub tantan_length: Option<PyQty>,
+    /// the empty vessel weight `0.032 t_mm D_mm L_tantan`.
+    #[pyo3(get)]
+    pub vessel_shell_weight: Option<PyQty>,
+    /// `0.05 * sorbent_mass + 150`.
+    #[pyo3(get)]
+    pub internals_weight: Option<PyQty>,
+    /// the sorbent mass the design charges.
+    #[pyo3(get)]
+    pub sorbent_charge_weight: Option<PyQty>,
+    /// 5 % of the empty vessel weight.
+    #[pyo3(get)]
+    pub nozzle_weight: Option<PyQty>,
+    /// 40 % of the empty vessel weight.
+    #[pyo3(get)]
+    pub piping_weight: Option<PyQty>,
+    /// 10 % of the empty vessel weight.
+    #[pyo3(get)]
+    pub structural_weight: Option<PyQty>,
+    /// 8 % of the empty vessel weight.
+    #[pyo3(get)]
+    pub electrical_weight: Option<PyQty>,
+    /// the shell, internals and nozzles.
+    #[pyo3(get)]
+    pub dry_weight: Option<PyQty>,
+    /// the dry weight plus piping, structural and electrical.
+    #[pyo3(get)]
+    pub total_skid_weight: Option<PyQty>,
+    /// `2 D`.
+    #[pyo3(get)]
+    pub module_width: Option<PyQty>,
+    /// `2.5 D`.
+    #[pyo3(get)]
+    pub module_length: Option<PyQty>,
+    /// `tantan_length + 1` m.
+    #[pyo3(get)]
+    pub module_height: Option<PyQty>,
+    /// the design's four rows in the class's order; empty when the design did not run.
+    #[pyo3(get)]
+    pub bill_of_materials: Vec<PyMercuryRemovalBomRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryRemovalBedResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryRemovalBedResult(outlet_n={:?}, outlet_z={:?}, outlet_p={:?}, outlet_t={:?}, efficiency={:?}, removal_efficiency={:?}, ntu={:?}, removed_moles={:?}, pressure_drop={:?}, gas_density={:?}, gas_density_mol={:?}, viscosity={:?}, superficial_velocity={:?}, residence_time={:?}, rate_constant={:?}, bed_volume={:?}, sorbent_mass={:?}, inlet_mercury_moles={:?}, bed_lifetime={:?}, average_loading={:?}, bed_utilisation={:?}, mass_transfer_zone_length={:?}, breakthrough_occurred={:?}, breakthrough_time_hours={:?}, elapsed_time_hours={:?}, design_pressure={:?}, wall_thickness={:?}, outer_diameter={:?}, tantan_length={:?}, vessel_shell_weight={:?}, internals_weight={:?}, sorbent_charge_weight={:?}, nozzle_weight={:?}, piping_weight={:?}, structural_weight={:?}, electrical_weight={:?}, dry_weight={:?}, total_skid_weight={:?}, module_width={:?}, module_length={:?}, module_height={:?}, bill_of_materials={:?}, {} warning(s))",
+            self.outlet_n,
+            self.outlet_z,
+            self.outlet_p,
+            self.outlet_t,
+            self.efficiency,
+            self.removal_efficiency,
+            self.ntu,
+            self.removed_moles,
+            self.pressure_drop,
+            self.gas_density,
+            self.gas_density_mol,
+            self.viscosity,
+            self.superficial_velocity,
+            self.residence_time,
+            self.rate_constant,
+            self.bed_volume,
+            self.sorbent_mass,
+            self.inlet_mercury_moles,
+            self.bed_lifetime,
+            self.average_loading,
+            self.bed_utilisation,
+            self.mass_transfer_zone_length,
+            self.breakthrough_occurred,
+            self.breakthrough_time_hours,
+            self.elapsed_time_hours,
+            self.design_pressure,
+            self.wall_thickness,
+            self.outer_diameter,
+            self.tantan_length,
+            self.vessel_shell_weight,
+            self.internals_weight,
+            self.sorbent_charge_weight,
+            self.nozzle_weight,
+            self.piping_weight,
+            self.structural_weight,
+            self.electrical_weight,
+            self.dry_weight,
+            self.total_skid_weight,
+            self.module_width,
+            self.module_length,
+            self.module_height,
+            self.bill_of_materials,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_removal_bed::MercuryRemovalBedResult>
+    for PyMercuryRemovalBedResult
+{
+    fn from(r: &azoth_process::models::mercury_removal_bed::MercuryRemovalBedResult) -> Self {
+        Self {
+            outlet_n: PyQty {
+                magnitude_si: r.outlet_n,
+                unit: "mol/s".to_string(),
+            },
+            outlet_z: r.outlet_z.clone(),
+            outlet_p: PyQty {
+                magnitude_si: r.outlet_p.value,
+                unit: "Pa".to_string(),
+            },
+            outlet_t: PyQty {
+                magnitude_si: r.outlet_t.value,
+                unit: "K".to_string(),
+            },
+            efficiency: r.efficiency,
+            removal_efficiency: r.removal_efficiency,
+            ntu: r.ntu,
+            removed_moles: PyQty {
+                magnitude_si: r.removed_moles,
+                unit: "mol/s".to_string(),
+            },
+            pressure_drop: PyQty {
+                magnitude_si: r.pressure_drop.value,
+                unit: "Pa".to_string(),
+            },
+            gas_density: PyQty {
+                magnitude_si: r.gas_density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            gas_density_mol: PyQty {
+                magnitude_si: r.gas_density_mol,
+                unit: "mol/m**3".to_string(),
+            },
+            viscosity: PyQty {
+                magnitude_si: r.viscosity.value,
+                unit: "Pa*s".to_string(),
+            },
+            superficial_velocity: PyQty {
+                magnitude_si: r.superficial_velocity.value,
+                unit: "m/s".to_string(),
+            },
+            residence_time: PyQty {
+                magnitude_si: r.residence_time.value,
+                unit: "s".to_string(),
+            },
+            rate_constant: PyQty {
+                magnitude_si: r.rate_constant,
+                unit: "1/s".to_string(),
+            },
+            bed_volume: PyQty {
+                magnitude_si: r.bed_volume.value,
+                unit: "m**3".to_string(),
+            },
+            sorbent_mass: PyQty {
+                magnitude_si: r.sorbent_mass.value,
+                unit: "kg".to_string(),
+            },
+            inlet_mercury_moles: PyQty {
+                magnitude_si: r.inlet_mercury_moles,
+                unit: "mol/s".to_string(),
+            },
+            bed_lifetime: r.bed_lifetime.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "h".to_string(),
+            }),
+            average_loading: r.average_loading,
+            bed_utilisation: r.bed_utilisation,
+            mass_transfer_zone_length: PyQty {
+                magnitude_si: r.mass_transfer_zone_length.value,
+                unit: "m".to_string(),
+            },
+            breakthrough_occurred: r.breakthrough_occurred,
+            breakthrough_time_hours: r.breakthrough_time_hours.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "h".to_string(),
+            }),
+            elapsed_time_hours: PyQty {
+                magnitude_si: r.elapsed_time_hours.value,
+                unit: "h".to_string(),
+            },
+            design_pressure: r.design_pressure.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            wall_thickness: r.wall_thickness.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m".to_string(),
+            }),
+            outer_diameter: r.outer_diameter.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m".to_string(),
+            }),
+            tantan_length: r.tantan_length.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m".to_string(),
+            }),
+            vessel_shell_weight: r.vessel_shell_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            internals_weight: r.internals_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            sorbent_charge_weight: r.sorbent_charge_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            nozzle_weight: r.nozzle_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            piping_weight: r.piping_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            structural_weight: r.structural_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            electrical_weight: r.electrical_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            dry_weight: r.dry_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            total_skid_weight: r.total_skid_weight.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg".to_string(),
+            }),
+            module_width: r.module_width.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m".to_string(),
+            }),
+            module_length: r.module_length.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m".to_string(),
+            }),
+            module_height: r.module_height.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m".to_string(),
+            }),
+            bill_of_materials: r
+                .bill_of_materials
+                .iter()
+                .map(PyMercuryRemovalBomRow::from)
+                .collect(),
             warnings: transport(&r.warnings),
         }
     }

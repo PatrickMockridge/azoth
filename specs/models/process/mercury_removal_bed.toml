@@ -1,0 +1,364 @@
+id = "process.mercury_removal_bed"
+name = "Mercury removal bed"
+kind = "direct"
+assumptions = [
+    "**The class runs on the inlet stream's EOS, and a palette stream carries none.** This id therefore takes `eos` and builds its own mixture; the probe's cases are `srk`, as the class test's `SystemSrkEos` is.",
+    "**Phase 0 is the least dense phase.** `TPflash` ends with `SystemThermo.orderByDensity()`, which sorts by ascending mass density, so the port picks the phase with the smallest corrected mass density rather than the flash's stored order.",
+    "**The density is the Peneloux-translated one.** `kg/m3` is `M/(ZRT/P - sum_i x_i c_i)`; `mol/m3` divides by `M`. The class's `R` is `8.3144621`, so the port scales the databank's exact-`R` shift by that ratio. The captured reference is `2681.2823032667816` mol/m3 against `P/(ZRT)`'s `2674.35`.",
+    "**The mercury removed is the system-total mercury moles.** The phase component getter returns the total, not the phase amount: the two-phase capture prints `3.763738830743476e-7` where `x_Hg * beta0 * n` is `1.647e-8`. The removal cap and the efficiency getter use that total.",
+    "**The lifetime mixes a phase-0 mole fraction with the total molar rate**, as `estimateBedLifetime` does: `x_Hg(phase0) * totalMoles * 200.59e3` mg/s. That inconsistency is the class's and is reproduced.",
+    "**The `-1` sentinels are absent outputs.** `getRemovalEfficiency`, `estimateBedLifetime` and `getBreakthroughTimeHours` return `-1`; this id returns `null` for the first two and for the breakthrough time.",
+    "**The steady path never populates the transient grid.** Average loading, utilisation and the mass-transfer-zone length are zero; breakthrough is false and elapsed time is zero. The transient contract is a later tranche.",
+    "**The outlet is not flashed here.** The class's `TPflash` conserves the moles, composition, pressure and temperature this id publishes; the unit op's outlet stream is the process layer's and its enthalpy and vapour fraction are not class outputs.",
+    "**The design is caller-invoked and absent unless `mechanical_design`.** The wall thickness uses the literals `137.9` MPa and `0.85` with a 6 mm floor and no corrosion allowance; the weights and the four-row bill of materials follow `calcDesign`; the pressure is `max_operation_pressure * 1.1` bara.",
+    "**The cost extension states the lifetime it amortises over.** `bed_lifetime_years` defaults to the class's hardcoded 5; the published annual sorbent cost is the replacement over that lifetime. `annual_operating_cost` keeps its `operating_hours` gate and the class's hardcoded 5 in its sorbent term.",
+    "**`installation_factor` is stored and read by no formula.** It is reported, never applied.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/adsorber/MercuryRemovalBed.java` is the port source, through its steady `run`, `estimateBedLifetime` and the mechanical-design and cost classes' setters.",
+    "`validation/neqsim/captures/mercury_removal_bed.tsv` - the reference, density-convention, two-phase, degraded, no-mercury, bypass-clamp, pressure-drop-off, design, cost and refusal blocks.",
+    "`MercuryRemovalBedTest` and `MercuryRemovalDocumentationTest` are the scenario evidence: a 303.15 K / 60 bara SRK gas at 50000 kg/hr, efficiency in `(0.3, 1.0]`, a drop in `(0, 5e5)` Pa, positive design weights and `TMC > PEC`.",
+]
+[source]
+standard = "NeqSim process/equipment/adsorber/MercuryRemovalBed.java"
+edition = "Its steady `run` (the translated density, the Ergun drop, the NTU efficiency and the 0.9999 removal), `estimateBedLifetime`, `MercuryRemovalMechanicalDesign.calcDesign`, and `MercuryRemovalCostEstimate`'s sorbent replacement and annual cost."
+
+[source.neqsim]
+class = "MercuryRemovalBed"
+members = [
+    "MercuryRemovalBed.run",
+    "MercuryRemovalBed.estimateBedLifetime",
+    "MercuryRemovalMechanicalDesign.calcDesign",
+    "MercuryRemovalCostEstimate.getAnnualSorbentCost",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.components]
+type = "components"
+description = "the fluid's substances, by name, resolved against the component databank. The class's mercury index scan accepts `mercury` or `Hg`, case-insensitive; a fluid without either removes nothing.\n"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the fluid's cubic. The class reads the inlet stream's system; the probe's SRK cases are the captured ones.\n"
+[inputs.inlet_n]
+unit = "mol/s"
+description = "the inlet's molar flow, which the outlet's falls below by the mercury removed.\n"
+[inputs.inlet_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the inlet composition, summing to one.\n"
+[inputs.inlet_p]
+unit = "Pa"
+description = "the inlet pressure, which the Ergun drop reduces.\n"
+[inputs.inlet_t]
+unit = "K"
+description = "the inlet temperature, at which the outlet is flashed.\n"
+[inputs.bed_diameter]
+unit = "m"
+optional = true
+description = "the bed diameter. Absent is the class's 1.5 m; a non-positive value is an error.\n"
+[inputs.bed_length]
+unit = "m"
+optional = true
+description = "the bed length. Absent is the class's 4.0 m; a non-positive value is an error.\n"
+[inputs.void_fraction]
+unit = "dimensionless"
+optional = true
+description = "the bed void fraction in `(0, 1)`. Absent is 0.40; a boundary value is an error.\n"
+[inputs.sorbent_bulk_density]
+unit = "kg/m**3"
+optional = true
+description = "the sorbent's bulk density. Absent is 1100 kg/m3; a non-positive value is an error.\n"
+[inputs.particle_diameter]
+unit = "m"
+optional = true
+description = "the sorbent particle diameter. Absent is 0.004 m; the Ergun denominator divides by its square.\n"
+[inputs.max_mercury_capacity]
+unit = "dimensionless"
+optional = true
+description = "the sorbent capacity as a mass fraction: `0.1` is the class's 100000 mg/kg. Absent is 0.1; a non-positive value is an error.\n"
+[inputs.reaction_rate_constant]
+unit = "1/s"
+optional = true
+description = "the rate constant at the reference temperature. Absent is 0.5 1/s.\n"
+[inputs.activation_energy]
+unit = "J/mol"
+optional = true
+description = "the Arrhenius activation energy. Absent is 25000 J/mol; the class's gas constant is the literal `8.314`, not the EOS's `8.3144621`.\n"
+[inputs.reference_temperature]
+unit = "K"
+optional = true
+description = "the Arrhenius reference temperature. Absent is 298.15 K.\n"
+[inputs.degradation_factor]
+unit = "dimensionless"
+optional = true
+description = "the sorbent degradation factor. Absent is 1.0; the setter clamps it to `[0, 1]`.\n"
+[inputs.bypass_fraction]
+unit = "dimensionless"
+optional = true
+description = "the bypassed flow fraction. Absent is 0.0; the setter clamps it to `[0, 0.99]`.\n"
+[inputs.replacement_utilisation]
+unit = "dimensionless"
+optional = true
+description = "the utilisation at replacement. Absent is 0.50; the setter clamps it to `[0.01, 1]`.\n"
+[inputs.calculate_pressure_drop]
+type = "boolean"
+optional = true
+description = "whether to compute and apply the Ergun drop. Absent is true; false leaves the outlet at the inlet pressure.\n"
+[inputs.mechanical_design]
+type = "boolean"
+optional = true
+description = "whether to run `MercuryRemovalMechanicalDesign.calcDesign`. Absent is false; every design output is absent without it and every design input is refused without it.\n"
+[inputs.sorbent_type]
+type = "string"
+optional = true
+description = "the sorbent's name, which the design's bill of materials carries. Absent is `PuraSpec`.\n"
+[inputs.max_operation_pressure]
+unit = "Pa"
+optional = true
+description = "the design basis pressure. Absent is the class's 100 bara (`1e7` Pa); the design pressure is `1.1` times it.\n"
+[inputs.material_grade]
+type = "string"
+optional = true
+description = "the pressure-vessel material grade the shell and nozzle bill rows name. Absent is `SA-516-70`.\n"
+[inputs.design_standard_code]
+type = "string"
+optional = true
+description = "the design standard the result reports. Absent is `ASME-VIII-Div1`.\n"
+
+[outputs]
+[outputs.outlet_n]
+unit = "mol/s"
+description = "the outlet molar flow: `inlet_n` less the mercury removed.\n"
+[outputs.outlet_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the outlet composition after the mercury removal.\n"
+[outputs.outlet_p]
+unit = "Pa"
+description = "`inlet_p` less the applied Ergun drop; the class leaves the pressure unchanged when the drop would reach zero.\n"
+[outputs.outlet_t]
+unit = "K"
+description = "the inlet temperature, at which the outlet is flashed.\n"
+[outputs.efficiency]
+unit = "dimensionless"
+description = "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.\n"
+[outputs.removal_efficiency]
+unit = "dimensionless"
+optional = true
+description = "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n"
+[outputs.ntu]
+unit = "dimensionless"
+description = "the number of transfer units the efficiency exponent used.\n"
+[outputs.removed_moles]
+unit = "mol/s"
+description = "the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.\n"
+[outputs.pressure_drop]
+unit = "Pa"
+description = "the Ergun drop, or zero when `calculate_pressure_drop` is false.\n"
+[outputs.gas_density]
+unit = "kg/m**3"
+description = "the phase-0 mass density with the Peneloux translation, which the Ergun inertial term reads.\n"
+[outputs.gas_density_mol]
+unit = "mol/m**3"
+description = "the phase-0 molar density with the Peneloux translation, which the superficial velocity divides by.\n"
+[outputs.viscosity]
+unit = "Pa*s"
+description = "the phase-0 dynamic viscosity: the gas/oil PFCT model, NeqSim's default for `SystemSrkEos`.\n"
+[outputs.superficial_velocity]
+unit = "m/s"
+description = "`inlet_n / (rho_mol * A)`.\n"
+[outputs.residence_time]
+unit = "s"
+description = "`void * V / max(u * A, 1e-12)`.\n"
+[outputs.rate_constant]
+unit = "1/s"
+description = "the Arrhenius rate constant at the inlet temperature.\n"
+[outputs.bed_volume]
+unit = "m**3"
+description = "the bed's `pi/4 D^2 L`.\n"
+[outputs.sorbent_mass]
+unit = "kg"
+description = "`V (1 - void) bulk density`.\n"
+[outputs.inlet_mercury_moles]
+unit = "mol/s"
+description = "the system-total mercury moles the removal reads, from the component getter.\n"
+[outputs.bed_lifetime]
+unit = "h"
+optional = true
+description = "`estimateBedLifetime`: capacity times utilisation over the phase-0 mercury feed, in hours. **Absent** where the class returns `-1` (no mercury or no feed).\n"
+[outputs.average_loading]
+unit = "dimensionless"
+description = "the mean cell loading as a mass fraction. The steady path never populates the grid, so this is zero.\n"
+[outputs.bed_utilisation]
+unit = "dimensionless"
+description = "`average_loading / (capacity * degradation)`; zero in the steady path.\n"
+[outputs.mass_transfer_zone_length]
+unit = "m"
+description = "the transient grid's mass-transfer-zone length; zero in the steady path.\n"
+[outputs.breakthrough_occurred]
+type = "boolean"
+description = "whether the outlet crossed the breakthrough threshold; false in the steady path.\n"
+[outputs.breakthrough_time_hours]
+unit = "h"
+optional = true
+description = "the breakthrough time; absent in the steady path, where the class returns `-1`.\n"
+[outputs.elapsed_time_hours]
+unit = "h"
+description = "the transient elapsed time; zero in the steady path.\n"
+[outputs.design_pressure]
+unit = "Pa"
+optional = true
+description = "the design pressure, `1.1 * max_operation_pressure`, in Pa.\n"
+[outputs.wall_thickness]
+unit = "m"
+optional = true
+description = "the shell thickness from `Pd_MPa D 1000 / (2*137.9*0.85 - Pd_MPa)` mm, floored at 6 mm, in metres.\n"
+[outputs.outer_diameter]
+unit = "m"
+optional = true
+description = "the inside diameter plus twice the wall thickness.\n"
+[outputs.tantan_length]
+unit = "m"
+optional = true
+description = "the tangent-to-tangent length, `bed_length + bed_diameter` (two hemispherical ends of `D/2`).\n"
+[outputs.vessel_shell_weight]
+unit = "kg"
+optional = true
+description = "the empty vessel weight `0.032 t_mm D_mm L_tantan`.\n"
+[outputs.internals_weight]
+unit = "kg"
+optional = true
+description = "`0.05 * sorbent_mass + 150`.\n"
+[outputs.sorbent_charge_weight]
+unit = "kg"
+optional = true
+description = "the sorbent mass the design charges.\n"
+[outputs.nozzle_weight]
+unit = "kg"
+optional = true
+description = "5 % of the empty vessel weight.\n"
+[outputs.piping_weight]
+unit = "kg"
+optional = true
+description = "40 % of the empty vessel weight.\n"
+[outputs.structural_weight]
+unit = "kg"
+optional = true
+description = "10 % of the empty vessel weight.\n"
+[outputs.electrical_weight]
+unit = "kg"
+optional = true
+description = "8 % of the empty vessel weight.\n"
+[outputs.dry_weight]
+unit = "kg"
+optional = true
+description = "the shell, internals and nozzles.\n"
+[outputs.total_skid_weight]
+unit = "kg"
+optional = true
+description = "the dry weight plus piping, structural and electrical.\n"
+[outputs.module_width]
+unit = "m"
+optional = true
+description = "`2 D`.\n"
+[outputs.module_length]
+unit = "m"
+optional = true
+description = "`2.5 D`.\n"
+[outputs.module_height]
+unit = "m"
+optional = true
+description = "`tantan_length + 1` m.\n"
+[outputs.bill_of_materials]
+type = "record_list"
+description = "the design's four rows in the class's order; empty when the design did not run.\n"
+[outputs.bill_of_materials.fields.item]
+type = "string"
+description = "the line's name.\n"
+[outputs.bill_of_materials.fields.material]
+type = "string"
+description = "the line's material.\n"
+[outputs.bill_of_materials.fields.weight_kg]
+unit = "kg"
+description = "the line's weight.\n"
+[[valid_range]]
+quantity = "bed_diameter"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`validateSetup` reports a non-positive diameter"
+[[valid_range]]
+quantity = "bed_length"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`validateSetup` reports a non-positive length"
+[[valid_range]]
+quantity = "void_fraction"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = false
+severity = "error"
+rationale = "`validateSetup` reports a boundary void fraction"
+[[valid_range]]
+quantity = "max_mercury_capacity"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`validateSetup` reports a non-positive capacity"
+[[valid_range]]
+quantity = "degradation_factor"
+min = 0
+min_inclusive = true
+max = 1
+max_inclusive = true
+severity = "warning"
+rationale = "`setDegradationFactor` clamps to [0, 1]; the warning says the input was moved"
+[[valid_range]]
+quantity = "bypass_fraction"
+min = 0
+min_inclusive = true
+max = 0.99
+max_inclusive = true
+severity = "warning"
+rationale = "`setBypassFraction` clamps to [0, 0.99]; the warning says the input was moved"
+[[valid_range]]
+quantity = "replacement_utilisation"
+min = 0.01
+min_inclusive = true
+max = 1
+max_inclusive = true
+severity = "warning"
+rationale = "`setReplacementUtilisation` clamps to [0.01, 1]; the warning says the input was moved"
+[[valid_range]]
+quantity = "inlet_t"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature"
+[[valid_range]]
+quantity = "inlet_p"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure"
+[[valid_range]]
+quantity = "max_operation_pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the design divides the pressure into a wall thickness"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MercuryRemovalBed.run"
+
+[implementations]
+python = "azoth.process.mercury_removal_bed"
+rust = "azoth_process::mercury_removal_bed"

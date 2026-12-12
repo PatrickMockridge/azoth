@@ -11360,6 +11360,7 @@ pub fn equipment_cost_estimate(
                     branch_allowance: row.branch_allowance,
                     sorbent_charge_weight: row.sorbent_charge_weight.map(kilograms),
                     sorbent_unit_price: row.sorbent_unit_price,
+                    bed_lifetime_years: row.bed_lifetime_years,
                     steel_cost_per_kg: row.steel_cost_per_kg,
                     technology: row.technology,
                     include_balance_of_plant: row.include_balance_of_plant,
@@ -12639,6 +12640,72 @@ pub fn mdmt(
         stress_ratio,
     )
     .map(|r| crate::transport_gen::PyMdmtResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Mercury removal bed.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code))]
+#[pyo3(
+    text_signature = "(components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn mercury_removal_bed(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    inlet_n: f64,
+    inlet_z: Vec<f64>,
+    inlet_p: f64,
+    inlet_t: f64,
+    bed_diameter: Option<f64>,
+    bed_length: Option<f64>,
+    void_fraction: Option<f64>,
+    sorbent_bulk_density: Option<f64>,
+    particle_diameter: Option<f64>,
+    max_mercury_capacity: Option<f64>,
+    reaction_rate_constant: Option<f64>,
+    activation_energy: Option<f64>,
+    reference_temperature: Option<f64>,
+    degradation_factor: Option<f64>,
+    bypass_fraction: Option<f64>,
+    replacement_utilisation: Option<f64>,
+    calculate_pressure_drop: Option<bool>,
+    mechanical_design: Option<bool>,
+    sorbent_type: Option<&str>,
+    max_operation_pressure: Option<f64>,
+    material_grade: Option<&str>,
+    design_standard_code: Option<&str>,
+) -> PyResult<crate::transport_gen::PyMercuryRemovalBedResult> {
+    azoth_process::models::mercury_removal_bed::mercury_removal_bed(
+        &components,
+        eos,
+        inlet_n,
+        &inlet_z,
+        pascals(inlet_p),
+        kelvins(inlet_t),
+        bed_diameter.map(meters),
+        bed_length.map(meters),
+        void_fraction,
+        sorbent_bulk_density.map(kilograms_per_cubic_meter),
+        particle_diameter.map(meters),
+        max_mercury_capacity,
+        reaction_rate_constant,
+        activation_energy.map(joules_per_mole),
+        reference_temperature.map(kelvins),
+        degradation_factor,
+        bypass_fraction,
+        replacement_utilisation,
+        calculate_pressure_drop,
+        mechanical_design,
+        sorbent_type,
+        max_operation_pressure.map(pascals),
+        material_grade,
+        design_standard_code,
+    )
+    .map(|r| crate::transport_gen::PyMercuryRemovalBedResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

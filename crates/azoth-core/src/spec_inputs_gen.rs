@@ -463,6 +463,7 @@
 //!   - specs/models/process/map_turbo_expander_compressor.toml
 //!   - specs/models/process/mass_balance_leak_detection.toml
 //!   - specs/models/process/mdmt.toml
+//!   - specs/models/process/mercury_removal_bed.toml
 //!   - specs/models/process/mixer.toml
 //!   - specs/models/process/multi_vessel_blowdown_study.toml
 //!   - specs/models/process/nog070_sil_determination.toml
@@ -6753,6 +6754,67 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("process.mdmt", "stress_ratio", "dimensionless"),
+    ("process.mercury_removal_bed", "inlet_n", "molar_flow"),
+    ("process.mercury_removal_bed", "inlet_z", "dimensionless"),
+    ("process.mercury_removal_bed", "inlet_p", "pressure"),
+    (
+        "process.mercury_removal_bed",
+        "inlet_t",
+        "thermodynamic_temperature",
+    ),
+    ("process.mercury_removal_bed", "bed_diameter", "length"),
+    ("process.mercury_removal_bed", "bed_length", "length"),
+    (
+        "process.mercury_removal_bed",
+        "void_fraction",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "sorbent_bulk_density",
+        "mass_density",
+    ),
+    ("process.mercury_removal_bed", "particle_diameter", "length"),
+    (
+        "process.mercury_removal_bed",
+        "max_mercury_capacity",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "reaction_rate_constant",
+        "per_time",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "activation_energy",
+        "molar_energy",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "degradation_factor",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "bypass_fraction",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "replacement_utilisation",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "max_operation_pressure",
+        "pressure",
+    ),
     ("process.mixer", "feed_n", "molar_flow"),
     ("process.mixer", "feed_z", "dimensionless"),
     ("process.mixer", "feed_p", "pressure"),

@@ -26,6 +26,7 @@
 //!   - specs/unit_ops/two_port/expander.toml
 //!   - specs/unit_ops/two_port/filter.toml
 //!   - specs/unit_ops/two_port/heater.toml
+//!   - specs/unit_ops/two_port/mercury_removal_bed.toml
 //!   - specs/unit_ops/two_port/pipe.toml
 //!   - specs/unit_ops/two_port/pump.toml
 //!   - specs/unit_ops/two_port/throttling_valve.toml
@@ -142,6 +143,10 @@ pub static PALETTE: &[(&str, &str)] = &[
     (
         "two_port/heater.toml",
         include_str!("../../../specs/unit_ops/two_port/heater.toml"),
+    ),
+    (
+        "two_port/mercury_removal_bed.toml",
+        include_str!("../../../specs/unit_ops/two_port/mercury_removal_bed.toml"),
     ),
     (
         "two_port/pipe.toml",
