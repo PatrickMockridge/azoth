@@ -52762,11 +52762,11 @@
           "values": []
         },
         {
-          "description": "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.\n",
+          "description": "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.\n",
           "dimension": "dimensionless",
           "kind": "quantity",
           "name": "efficiency",
-          "optional": false,
+          "optional": true,
           "unit": "dimensionless",
           "values": []
         },
@@ -52780,11 +52780,11 @@
           "values": []
         },
         {
-          "description": "the number of transfer units the efficiency exponent used.\n",
+          "description": "the number of transfer units the efficiency exponent used. **Absent on a transient step.**\n",
           "dimension": "dimensionless",
           "kind": "quantity",
           "name": "ntu",
-          "optional": false,
+          "optional": true,
           "unit": "dimensionless",
           "values": []
         },
@@ -52843,11 +52843,11 @@
           "values": []
         },
         {
-          "description": "`void * V / max(u * A, 1e-12)`.\n",
+          "description": "`void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.\n",
           "dimension": "time",
           "kind": "quantity",
           "name": "residence_time",
-          "optional": false,
+          "optional": true,
           "unit": "s",
           "values": []
         },
@@ -52948,6 +52948,123 @@
           "name": "elapsed_time_hours",
           "optional": false,
           "unit": "h",
+          "values": []
+        },
+        {
+          "description": "the transient grid's loading as a sorbent mass fraction; empty in the steady path.\n",
+          "dimension": "dimensionless",
+          "kind": "vector",
+          "name": "cell_loading",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the transient grid's gas-phase mercury concentration; empty in the steady path.\n",
+          "dimension": "mass_density",
+          "kind": "vector",
+          "name": "cell_mercury_concentration",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "description": "the screened contaminant's name; absent when no screen ran.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "contaminant_component",
+          "optional": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "the contaminant's mole fraction in the flashed outlet's least-dense phase.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_mole_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the bulk saturation mole fraction the screen was given.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_saturation_mole_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`contaminant_mole_fraction / contaminant_saturation_mole_fraction`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_relative_saturation",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the Kelvin onset relative saturation; zero when the effective radius is not positive.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_kelvin_onset",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_max_allowable_mole_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_pore_filling_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`kelvin` or `micropore-filling`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "contaminant_mechanism",
+          "optional": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "whether the filling crosses the class's 5 % blocking fraction.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "contaminant_condensation_expected",
+          "optional": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "`contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_max_allowable_ppm",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_applied_degradation",
+          "optional": true,
+          "unit": "dimensionless",
           "values": []
         },
         {
@@ -53405,7 +53522,14 @@
       "unmodelled_ranges": [
         "inlet_t",
         "inlet_p",
-        "max_operation_pressure"
+        "max_operation_pressure",
+        "time_step",
+        "number_of_cells",
+        "preload_fraction",
+        "contaminant_saturation_mole_fraction",
+        "pore_radius",
+        "dubinin_energy",
+        "dubinin_affinity"
       ]
     },
     {

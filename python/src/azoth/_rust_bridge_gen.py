@@ -12111,7 +12111,7 @@ def mdmt(material_curve: str, governing_thickness: Q, min_operating_temperature:
     )
 
 
-def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: list[float], inlet_p: Q, inlet_t: Q, bed_diameter: Q | None=None, bed_length: Q | None=None, void_fraction: float | None=None, sorbent_bulk_density: Q | None=None, particle_diameter: Q | None=None, max_mercury_capacity: float | None=None, reaction_rate_constant: float | None=None, activation_energy: Q | None=None, reference_temperature: Q | None=None, degradation_factor: float | None=None, bypass_fraction: float | None=None, replacement_utilisation: float | None=None, calculate_pressure_drop: bool | None=None, mechanical_design: bool | None=None, sorbent_type: str | None=None, max_operation_pressure: Q | None=None, material_grade: str | None=None, design_standard_code: str | None=None) -> MercuryRemovalBedResult:
+def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: list[float], inlet_p: Q, inlet_t: Q, bed_diameter: Q | None=None, bed_length: Q | None=None, void_fraction: float | None=None, sorbent_bulk_density: Q | None=None, particle_diameter: Q | None=None, max_mercury_capacity: float | None=None, reaction_rate_constant: float | None=None, activation_energy: Q | None=None, reference_temperature: Q | None=None, degradation_factor: float | None=None, bypass_fraction: float | None=None, replacement_utilisation: float | None=None, calculate_pressure_drop: bool | None=None, mechanical_design: bool | None=None, sorbent_type: str | None=None, max_operation_pressure: Q | None=None, material_grade: str | None=None, design_standard_code: str | None=None, time_step: Q | None=None, number_of_cells: float | None=None, preload_fraction: float | None=None, cell_loading: list[float] | None=None, cell_mercury_concentration: list[Q] | None=None, elapsed_time_hours: Q | None=None, breakthrough_occurred: bool | None=None, breakthrough_time_hours: Q | None=None, contaminant: str | None=None, contaminant_saturation_mole_fraction: float | None=None, pore_radius: Q | None=None, pore_type: str | None=None, dubinin_energy: Q | None=None, dubinin_affinity: float | None=None) -> MercuryRemovalBedResult:
     """``process.mercury_removal_bed``, computed in Rust."""
     spec = _models_gen.model("process.mercury_removal_bed")
     result = _core.mercury_removal_bed(
@@ -12139,6 +12139,20 @@ def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: li
         None if max_operation_pressure is None else input_to_si(spec, "max_operation_pressure", max_operation_pressure),
         material_grade,
         design_standard_code,
+        None if time_step is None else input_to_si(spec, "time_step", time_step),
+        None if number_of_cells is None else number_of_cells,
+        None if preload_fraction is None else preload_fraction,
+        None if cell_loading is None else list(cell_loading),
+        None if cell_mercury_concentration is None else [input_to_si(spec, "cell_mercury_concentration", v) for v in cell_mercury_concentration],
+        None if elapsed_time_hours is None else input_to_si(spec, "elapsed_time_hours", elapsed_time_hours),
+        breakthrough_occurred,
+        None if breakthrough_time_hours is None else input_to_si(spec, "breakthrough_time_hours", breakthrough_time_hours),
+        contaminant,
+        None if contaminant_saturation_mole_fraction is None else contaminant_saturation_mole_fraction,
+        None if pore_radius is None else input_to_si(spec, "pore_radius", pore_radius),
+        pore_type,
+        None if dubinin_energy is None else input_to_si(spec, "dubinin_energy", dubinin_energy),
+        None if dubinin_affinity is None else dubinin_affinity,
     )
     return MercuryRemovalBedResult(
         outlet_n=from_si(result.outlet_n.magnitude_si, result.outlet_n.unit),
@@ -12154,7 +12168,7 @@ def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: li
         gas_density_mol=from_si(result.gas_density_mol.magnitude_si, result.gas_density_mol.unit),
         viscosity=from_si(result.viscosity.magnitude_si, result.viscosity.unit),
         superficial_velocity=from_si(result.superficial_velocity.magnitude_si, result.superficial_velocity.unit),
-        residence_time=from_si(result.residence_time.magnitude_si, result.residence_time.unit),
+        residence_time=None if result.residence_time is None else from_si(result.residence_time.magnitude_si, result.residence_time.unit),
         rate_constant=from_si(result.rate_constant.magnitude_si, result.rate_constant.unit),
         bed_volume=from_si(result.bed_volume.magnitude_si, result.bed_volume.unit),
         sorbent_mass=from_si(result.sorbent_mass.magnitude_si, result.sorbent_mass.unit),
@@ -12166,6 +12180,19 @@ def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: li
         breakthrough_occurred=result.breakthrough_occurred,
         breakthrough_time_hours=None if result.breakthrough_time_hours is None else from_si(result.breakthrough_time_hours.magnitude_si, result.breakthrough_time_hours.unit),
         elapsed_time_hours=from_si(result.elapsed_time_hours.magnitude_si, result.elapsed_time_hours.unit),
+        cell_loading=tuple(result.cell_loading),
+        cell_mercury_concentration=tuple(from_si(q.magnitude_si, q.unit) for q in result.cell_mercury_concentration),
+        contaminant_component=result.contaminant_component,
+        contaminant_mole_fraction=result.contaminant_mole_fraction,
+        contaminant_saturation_mole_fraction=result.contaminant_saturation_mole_fraction,
+        contaminant_relative_saturation=result.contaminant_relative_saturation,
+        contaminant_kelvin_onset=result.contaminant_kelvin_onset,
+        contaminant_max_allowable_mole_fraction=result.contaminant_max_allowable_mole_fraction,
+        contaminant_pore_filling_fraction=result.contaminant_pore_filling_fraction,
+        contaminant_mechanism=result.contaminant_mechanism,
+        contaminant_condensation_expected=result.contaminant_condensation_expected,
+        contaminant_max_allowable_ppm=result.contaminant_max_allowable_ppm,
+        contaminant_applied_degradation=result.contaminant_applied_degradation,
         design_pressure=None if result.design_pressure is None else from_si(result.design_pressure.magnitude_si, result.design_pressure.unit),
         wall_thickness=None if result.wall_thickness is None else from_si(result.wall_thickness.magnitude_si, result.wall_thickness.unit),
         outer_diameter=None if result.outer_diameter is None else from_si(result.outer_diameter.magnitude_si, result.outer_diameter.unit),

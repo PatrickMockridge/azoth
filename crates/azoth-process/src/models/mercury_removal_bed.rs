@@ -1,7 +1,9 @@
 //! `process.mercury_removal_bed` - the guard bed's kernel as a registered id.
 //!
 //! Spec: `specs/models/process/mercury_removal_bed.toml`. The arithmetic is
-//! [`crate::kernels::mercury_removal_bed`]; the mechanical design is
+//! [`crate::kernels::mercury_removal_bed`], the transient step is
+//! [`crate::kernels::mercury_removal_bed_transient`], the contaminant screen is
+//! [`crate::kernels::mercury_removal_bed_contaminant`], and the mechanical design is
 //! [`crate::kernels::mercury_removal_bed_design`].
 
 use azoth_core::units::{
@@ -13,8 +15,14 @@ use azoth_core::{AzothError, Result, Warning, apply_checks};
 use serde::Serialize;
 
 use crate::executor::json::{optional_scalar, scalar, warnings as wire_warnings};
-use crate::kernels::mercury_removal_bed::{self as kernel, BedEos, BedFeed, BedSettings};
+use crate::kernels::mercury_removal_bed::{
+    self as kernel, BedEos, BedFeed, BedSettings, MG_PER_KG_PER_FRACTION,
+};
+use crate::kernels::mercury_removal_bed_contaminant::{
+    self as contaminant_kernel, ContaminantRequest, PoreType,
+};
 use crate::kernels::mercury_removal_bed_design::{self as design_kernel, BedDesignRequest};
+use crate::kernels::mercury_removal_bed_transient::{self as transient_kernel, TransientRequest};
 use crate::model_gen;
 
 /// One bill-of-materials row.
@@ -42,12 +50,12 @@ pub struct MercuryRemovalBedResult {
     /// The outlet temperature.
     #[serde(serialize_with = "scalar")]
     pub outlet_t: ThermodynamicTemperature,
-    /// The NTU efficiency.
-    pub efficiency: f64,
+    /// The NTU efficiency; absent on a transient step.
+    pub efficiency: Option<f64>,
     /// The class's removal-efficiency getter; absent where it returns -1.
     pub removal_efficiency: Option<f64>,
-    /// The number of transfer units.
-    pub ntu: f64,
+    /// The number of transfer units; absent on a transient step.
+    pub ntu: Option<f64>,
     /// The mercury moles removed.
     pub removed_moles: f64,
     /// The Ergun drop.
@@ -64,9 +72,9 @@ pub struct MercuryRemovalBedResult {
     /// The superficial velocity.
     #[serde(serialize_with = "scalar")]
     pub superficial_velocity: Velocity,
-    /// The gas residence time.
-    #[serde(serialize_with = "scalar")]
-    pub residence_time: Time,
+    /// The gas residence time; absent on a transient step.
+    #[serde(serialize_with = "optional_scalar")]
+    pub residence_time: Option<Time>,
     /// The Arrhenius rate constant.
     pub rate_constant: f64,
     /// The bed volume.
@@ -80,7 +88,7 @@ pub struct MercuryRemovalBedResult {
     /// The class's lifetime; absent where it returns -1.
     #[serde(serialize_with = "optional_scalar")]
     pub bed_lifetime: Option<Time>,
-    /// The mean cell loading; zero in the steady path.
+    /// The mean cell loading as a mass fraction; zero in the steady path.
     pub average_loading: f64,
     /// The bed utilisation; zero in the steady path.
     pub bed_utilisation: f64,
@@ -95,6 +103,32 @@ pub struct MercuryRemovalBedResult {
     /// The transient elapsed time; zero in the steady path.
     #[serde(serialize_with = "scalar")]
     pub elapsed_time_hours: Time,
+    /// The transient grid's loading as a mass fraction; empty in the steady path.
+    pub cell_loading: Vec<f64>,
+    /// The transient grid's gas-phase concentration; empty in the steady path.
+    pub cell_mercury_concentration: Vec<f64>,
+    /// The screened contaminant's name.
+    pub contaminant_component: Option<String>,
+    /// Its mole fraction in the flashed outlet's least-dense phase.
+    pub contaminant_mole_fraction: Option<f64>,
+    /// The bulk saturation mole fraction the screen was given.
+    pub contaminant_saturation_mole_fraction: Option<f64>,
+    /// `contaminant_mole_fraction / contaminant_saturation_mole_fraction`.
+    pub contaminant_relative_saturation: Option<f64>,
+    /// The Kelvin onset relative saturation.
+    pub contaminant_kelvin_onset: Option<f64>,
+    /// The limit on the saturation-mole-fraction basis.
+    pub contaminant_max_allowable_mole_fraction: Option<f64>,
+    /// The pore volume fraction the contaminant fills.
+    pub contaminant_pore_filling_fraction: Option<f64>,
+    /// `kelvin` or `micropore-filling`.
+    pub contaminant_mechanism: Option<String>,
+    /// Whether the filling crosses the class's blocking fraction.
+    pub contaminant_condensation_expected: Option<bool>,
+    /// The limit in ppmv, the class's JSON `maxAllowablePpmv`.
+    pub contaminant_max_allowable_ppm: Option<f64>,
+    /// `1 - contaminant_pore_filling_fraction`.
+    pub contaminant_applied_degradation: Option<f64>,
     /// The design pressure.
     #[serde(serialize_with = "optional_scalar")]
     pub design_pressure: Option<Pressure>,
@@ -156,6 +190,7 @@ impl MercuryRemovalBedResult {
     pub fn of(
         outcome: &kernel::BedOutcome,
         design: Option<&design_kernel::BedDesign>,
+        assessment: Option<&contaminant_kernel::Assessment>,
         warnings: Vec<Warning>,
     ) -> Self {
         Self {
@@ -172,7 +207,7 @@ impl MercuryRemovalBedResult {
             gas_density_mol: outcome.gas_density_mol_m3,
             viscosity: pascal_seconds(outcome.viscosity_pa_s),
             superficial_velocity: meters_per_second(outcome.superficial_velocity_m_s),
-            residence_time: seconds(outcome.residence_time_s),
+            residence_time: outcome.residence_time_s.map(seconds),
             rate_constant: outcome.rate_constant_per_s,
             bed_volume: cubic_meters(outcome.bed_volume_m3),
             sorbent_mass: kilograms(outcome.sorbent_mass_kg),
@@ -184,6 +219,30 @@ impl MercuryRemovalBedResult {
             breakthrough_occurred: outcome.breakthrough_occurred,
             breakthrough_time_hours: outcome.breakthrough_time_hours.map(hours),
             elapsed_time_hours: hours(outcome.elapsed_time_hours),
+            cell_loading: outcome
+                .cell_loading_mg_per_kg
+                .iter()
+                .map(|value| value / MG_PER_KG_PER_FRACTION)
+                .collect(),
+            cell_mercury_concentration: outcome
+                .cell_concentration_ug_per_m3
+                .iter()
+                .map(|value| value * 1.0e-9)
+                .collect(),
+            contaminant_component: assessment.map(|value| value.component.clone()),
+            contaminant_mole_fraction: assessment.map(|value| value.mole_fraction),
+            contaminant_saturation_mole_fraction: assessment
+                .map(|value| value.saturation_mole_fraction),
+            contaminant_relative_saturation: assessment.map(|value| value.relative_saturation),
+            contaminant_kelvin_onset: assessment.map(|value| value.kelvin_onset),
+            contaminant_max_allowable_mole_fraction: assessment
+                .map(|value| value.max_allowable_mole_fraction),
+            contaminant_pore_filling_fraction: assessment.map(|value| value.pore_filling_fraction),
+            contaminant_mechanism: assessment.map(|value| value.mechanism.as_str().to_string()),
+            contaminant_condensation_expected: assessment.map(|value| value.condensation_expected),
+            contaminant_max_allowable_ppm: assessment
+                .map(|value| value.max_allowable_mole_fraction * 1.0e6),
+            contaminant_applied_degradation: assessment.map(|value| value.applied_degradation),
             design_pressure: design.map(|value| pascals(value.design_pressure_pa)),
             wall_thickness: design.map(|value| meters(value.wall_thickness_m)),
             outer_diameter: design.map(|value| meters(value.outer_diameter_m)),
@@ -216,13 +275,15 @@ impl MercuryRemovalBedResult {
     }
 }
 
-/// The steady bed at one feed.
+/// The guard bed at one feed: the steady `run`, or a transient step when `time_step` is
+/// stated, with an optional contaminant screen on the outlet.
 ///
 /// # Errors
 /// [`AzothError::InvalidInput`] for a non-positive geometry, a capacity, a rate constant, a
+/// transient input without `time_step`, a contaminant input without `contaminant`, a
 /// composition the databank cannot resolve, or a design input stated without
 /// `mechanical_design`; [`AzothError::OutOfRange`] for a hard range check; and whatever the
-/// flash, the viscosity model or the design raises.
+/// flash, the viscosity model, the screen or the design raises.
 #[allow(clippy::too_many_arguments)] // one parameter per declared input
 pub fn mercury_removal_bed(
     components: &[String],
@@ -249,6 +310,20 @@ pub fn mercury_removal_bed(
     max_operation_pressure: Option<Pressure>,
     material_grade: Option<&str>,
     design_standard_code: Option<&str>,
+    time_step: Option<Time>,
+    number_of_cells: Option<f64>,
+    preload_fraction: Option<f64>,
+    cell_loading: Option<&[f64]>,
+    cell_mercury_concentration: Option<&[f64]>,
+    elapsed_time_hours: Option<Time>,
+    breakthrough_occurred: Option<bool>,
+    breakthrough_time_hours: Option<Time>,
+    contaminant: Option<&str>,
+    contaminant_saturation_mole_fraction: Option<f64>,
+    pore_radius: Option<Length>,
+    pore_type: Option<&str>,
+    dubinin_energy: Option<MolarEnergy>,
+    dubinin_affinity: Option<f64>,
 ) -> Result<MercuryRemovalBedResult> {
     let spec = &model_gen::MERCURY_REMOVAL_BED_SPEC;
     let mut warnings = Vec::new();
@@ -266,6 +341,44 @@ pub fn mercury_removal_bed(
             ));
         }
     }
+    let transient_stated = number_of_cells.is_some()
+        || preload_fraction.is_some()
+        || cell_loading.is_some()
+        || cell_mercury_concentration.is_some()
+        || elapsed_time_hours.is_some()
+        || breakthrough_occurred.is_some()
+        || breakthrough_time_hours.is_some();
+    if transient_stated && time_step.is_none() {
+        return Err(AzothError::invalid_input(
+            "time_step",
+            "a transient input is stated without `time_step`",
+        ));
+    }
+    let contaminant_stated = contaminant_saturation_mole_fraction.is_some()
+        || pore_radius.is_some()
+        || pore_type.is_some()
+        || dubinin_energy.is_some()
+        || dubinin_affinity.is_some();
+    if contaminant_stated && contaminant.is_none() {
+        return Err(AzothError::invalid_input(
+            "contaminant",
+            "a pore or Dubinin input is stated without `contaminant`",
+        ));
+    }
+    if contaminant.is_some() && contaminant_saturation_mole_fraction.is_none() {
+        return Err(AzothError::invalid_input(
+            "contaminant_saturation_mole_fraction",
+            "a contaminant screen needs its bulk saturation mole fraction",
+        ));
+    }
+    if let Some(cells) = number_of_cells {
+        if !(cells.is_finite() && (cells - cells.round()).abs() <= 1.0e-9) {
+            return Err(AzothError::invalid_input(
+                "number_of_cells",
+                format!("a cell count is a whole number, and {cells} is not"),
+            ));
+        }
+    }
     apply_checks(
         spec.input_checks(),
         |quantity| match quantity {
@@ -279,6 +392,13 @@ pub fn mercury_removal_bed(
             "bypass_fraction" => bypass_fraction,
             "replacement_utilisation" => replacement_utilisation,
             "max_operation_pressure" => max_operation_pressure.map(|value| value.value),
+            "time_step" => time_step.map(|value| value.value),
+            "number_of_cells" => number_of_cells,
+            "preload_fraction" => preload_fraction,
+            "contaminant_saturation_mole_fraction" => contaminant_saturation_mole_fraction,
+            "pore_radius" => pore_radius.map(|value| value.value),
+            "dubinin_energy" => dubinin_energy.map(|value| value.value),
+            "dubinin_affinity" => dubinin_affinity,
             _ => None,
         },
         &mut warnings,
@@ -308,8 +428,50 @@ pub fn mercury_removal_bed(
         t: inlet_t,
         p: inlet_p,
     };
-    let outcome = kernel::mercury_removal_bed(&feed, &settings)?;
+    let outcome = if let Some(step) = time_step {
+        let cells = number_of_cells
+            .map_or(50, |value| value.round() as usize)
+            .max(2);
+        let request = TransientRequest {
+            time_step_s: step.value,
+            number_of_cells: cells,
+            preload_fraction,
+            cell_loading_fraction: cell_loading,
+            cell_concentration_kg_m3: cell_mercury_concentration,
+            elapsed_time_hours: elapsed_time_hours.map(|value| value.value / 3600.0),
+            breakthrough_occurred,
+            breakthrough_time_hours: breakthrough_time_hours.map(|value| value.value / 3600.0),
+        };
+        transient_kernel::mercury_removal_bed_transient(&feed, &settings, &request)?
+    } else {
+        kernel::mercury_removal_bed(&feed, &settings)?
+    };
     warnings.extend(outcome.warnings.iter().cloned());
+
+    let assessment = if let Some(name) = contaminant {
+        let saturation = contaminant_saturation_mole_fraction.ok_or_else(|| {
+            AzothError::invalid_input(
+                "contaminant_saturation_mole_fraction",
+                "a contaminant screen needs its bulk saturation mole fraction",
+            )
+        })?;
+        let pore = PoreType::parse(pore_type.unwrap_or("cylindrical"))?;
+        Some(contaminant_kernel::assess(&ContaminantRequest {
+            components,
+            eos: settings.eos,
+            outlet_z: &outcome.outlet_z,
+            outlet_t: outcome.outlet_t,
+            outlet_p: outcome.outlet_p,
+            contaminant: name,
+            saturation_mole_fraction: saturation,
+            pore_radius_m: pore_radius.map_or(6.0e-9, |value| value.value),
+            pore_type: pore,
+            dubinin_energy_j_mol: dubinin_energy.map_or(8000.0, |value| value.value),
+            dubinin_affinity: dubinin_affinity.unwrap_or(1.0),
+        })?)
+    } else {
+        None
+    };
 
     let design = if design_requested {
         let request = BedDesignRequest {
@@ -331,6 +493,7 @@ pub fn mercury_removal_bed(
     Ok(MercuryRemovalBedResult::of(
         &outcome,
         design.as_ref(),
+        assessment.as_ref(),
         warnings,
     ))
 }

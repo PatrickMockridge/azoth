@@ -1543,19 +1543,37 @@ def mercury_removal_bed(
     max_operation_pressure: Q | None = None,
     material_grade: str | None = None,
     design_standard_code: str | None = None,
+    time_step: Q | None = None,
+    number_of_cells: float | None = None,
+    preload_fraction: float | None = None,
+    cell_loading: list[float] | None = None,
+    cell_mercury_concentration: list[Q] | None = None,
+    elapsed_time_hours: Q | None = None,
+    breakthrough_occurred: bool | None = None,
+    breakthrough_time_hours: Q | None = None,
+    contaminant: str | None = None,
+    contaminant_saturation_mole_fraction: float | None = None,
+    pore_radius: Q | None = None,
+    pore_type: str | None = None,
+    dubinin_energy: Q | None = None,
+    dubinin_affinity: float | None = None,
 ) -> MercuryRemovalBedResult:
-    """The steady mercury guard bed: the Ergun drop, the NTU removal and the lifetime.
+    """The mercury guard bed: the steady run, or one transient step, plus the screen.
 
     The fluid is built on the stated ``eos``, because the class reads the inlet stream's
     system and a palette stream carries none. ``TPflash``'s ``orderByDensity`` leaves the
     least dense phase first, and the density is the Peneloux-translated one; the removal
     reads the system-total mercury moles.
 
-    ``mechanical_design`` runs ``MercuryRemovalMechanicalDesign.calcDesign`` and publishes
-    the vessel and the four-row bill of materials. The removal efficiency and the lifetime
-    are absent where the class returns ``-1`` (no mercury).
+    ``time_step`` selects ``runTransient``; the grid, elapsed clock and breakthrough state
+    are carried through ``cell_loading``, ``cell_mercury_concentration``,
+    ``elapsed_time_hours`` and ``breakthrough_occurred``, and ``preload_fraction`` is
+    ``preloadBed``. ``efficiency``, ``ntu`` and ``residence_time`` are absent on a transient
+    step. ``contaminant`` runs the condensable-contaminant screen on the outlet; its applied
+    degradation is reported and not re-applied.
 
-    The transient grid is not part of this id.
+    ``mechanical_design`` runs ``MercuryRemovalMechanicalDesign.calcDesign`` and publishes
+    the vessel and the four-row bill of materials.
 
     See :func:`azoth.process.reference.mercury_removal_bed`.
     """
@@ -1584,6 +1602,20 @@ def mercury_removal_bed(
         max_operation_pressure=max_operation_pressure,
         material_grade=material_grade,
         design_standard_code=design_standard_code,
+        time_step=time_step,
+        number_of_cells=number_of_cells,
+        preload_fraction=preload_fraction,
+        cell_loading=cell_loading,
+        cell_mercury_concentration=cell_mercury_concentration,
+        elapsed_time_hours=elapsed_time_hours,
+        breakthrough_occurred=breakthrough_occurred,
+        breakthrough_time_hours=breakthrough_time_hours,
+        contaminant=contaminant,
+        contaminant_saturation_mole_fraction=contaminant_saturation_mole_fraction,
+        pore_radius=pore_radius,
+        pore_type=pore_type,
+        dubinin_energy=dubinin_energy,
+        dubinin_affinity=dubinin_affinity,
     )
 
 

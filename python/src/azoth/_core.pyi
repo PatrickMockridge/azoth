@@ -7738,16 +7738,16 @@ class MercuryRemovalBedResult:
     outlet_z: list[float]
     outlet_p: Qty
     outlet_t: Qty
-    efficiency: float
+    efficiency: float | None
     removal_efficiency: float | None
-    ntu: float
+    ntu: float | None
     removed_moles: Qty
     pressure_drop: Qty
     gas_density: Qty
     gas_density_mol: Qty
     viscosity: Qty
     superficial_velocity: Qty
-    residence_time: Qty
+    residence_time: Qty | None
     rate_constant: Qty
     bed_volume: Qty
     sorbent_mass: Qty
@@ -7759,6 +7759,19 @@ class MercuryRemovalBedResult:
     breakthrough_occurred: bool
     breakthrough_time_hours: Qty | None
     elapsed_time_hours: Qty
+    cell_loading: list[float]
+    cell_mercury_concentration: list[Qty]
+    contaminant_component: str | None
+    contaminant_mole_fraction: float | None
+    contaminant_saturation_mole_fraction: float | None
+    contaminant_relative_saturation: float | None
+    contaminant_kelvin_onset: float | None
+    contaminant_max_allowable_mole_fraction: float | None
+    contaminant_pore_filling_fraction: float | None
+    contaminant_mechanism: str | None
+    contaminant_condensation_expected: bool | None
+    contaminant_max_allowable_ppm: float | None
+    contaminant_applied_degradation: float | None
     design_pressure: Qty | None
     wall_thickness: Qty | None
     outer_diameter: Qty | None
@@ -13612,6 +13625,20 @@ def mercury_removal_bed(
     max_operation_pressure: float | None = None,
     material_grade: str | None = None,
     design_standard_code: str | None = None,
+    time_step: float | None = None,
+    number_of_cells: float | None = None,
+    preload_fraction: float | None = None,
+    cell_loading: list[float] | None = None,
+    cell_mercury_concentration: list[float] | None = None,
+    elapsed_time_hours: float | None = None,
+    breakthrough_occurred: bool | None = None,
+    breakthrough_time_hours: float | None = None,
+    contaminant: str | None = None,
+    contaminant_saturation_mole_fraction: float | None = None,
+    pore_radius: float | None = None,
+    pore_type: str | None = None,
+    dubinin_energy: float | None = None,
+    dubinin_affinity: float | None = None,
 ) -> MercuryRemovalBedResult: ...
 def mixer(
     components: list[str],
