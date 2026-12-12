@@ -521,8 +521,10 @@ fn every_model_bound_lands_on_a_parameter_or_in_the_unmodelled_list() {
     // carried outlet - 199 + 11 = 210. **And the mercury bed's ten** - its feed temperature and
     // pressure, its bed diameter and length, its void fraction, its mercury capacity, its
     // degradation factor, its bypass fraction, its replacement utilisation and its maximum
-    // operating pressure - 210 + 10 = 220.
-    assert_eq!(checked, 220, "the bounds this test walked");
+    // operating pressure - 210 + 10 = 220. **And the mercury bed's Stage E seven** - the time
+    // step, the cell count, the preload fraction, the contaminant's saturation fraction, the
+    // pore radius, the Dubinin energy and the affinity - 220 + 7 = 227.
+    assert_eq!(checked, 227, "the bounds this test walked");
 }
 
 /// **The generated input table is the spec files' own, read a second time.**
@@ -738,8 +740,12 @@ fn the_generated_input_table_is_the_models_own() {
     // capacity, reaction rate constant, activation energy and reference temperature, its
     // degradation and bypass fractions, its replacement utilisation, its pressure-drop flag, its
     // mechanical-design flag and selection, its sorbent type, its maximum operating pressure and
-    // its material grade and design code - 757 + 24 = 781.
-    assert_eq!(walked, 781, "the inputs this test walked");
+    // its material grade and design code - 757 + 24 = 781. **And the mercury bed's Stage E
+    // fourteen** - the time step, the cell count, the preload fraction, the two carried
+    // vectors, the elapsed clock and the breakthrough flag and time, the contaminant, its
+    // saturation fraction, the pore radius and type, the Dubinin energy and the affinity -
+    // 781 + 14 = 795.
+    assert_eq!(walked, 795, "the inputs this test walked");
 }
 
 /// **The generated output table is the spec files' own, read a second time.**

@@ -12647,9 +12647,9 @@ pub fn mdmt(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code))]
+#[pyo3(signature = (components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code, time_step, number_of_cells, preload_fraction, cell_loading, cell_mercury_concentration, elapsed_time_hours, breakthrough_occurred, breakthrough_time_hours, contaminant, contaminant_saturation_mole_fraction, pore_radius, pore_type, dubinin_energy, dubinin_affinity))]
 #[pyo3(
-    text_signature = "(components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code)"
+    text_signature = "(components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code, time_step, number_of_cells, preload_fraction, cell_loading, cell_mercury_concentration, elapsed_time_hours, breakthrough_occurred, breakthrough_time_hours, contaminant, contaminant_saturation_mole_fraction, pore_radius, pore_type, dubinin_energy, dubinin_affinity)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn mercury_removal_bed(
@@ -12678,6 +12678,20 @@ pub fn mercury_removal_bed(
     max_operation_pressure: Option<f64>,
     material_grade: Option<&str>,
     design_standard_code: Option<&str>,
+    time_step: Option<f64>,
+    number_of_cells: Option<f64>,
+    preload_fraction: Option<f64>,
+    cell_loading: Option<Vec<f64>>,
+    cell_mercury_concentration: Option<Vec<f64>>,
+    elapsed_time_hours: Option<f64>,
+    breakthrough_occurred: Option<bool>,
+    breakthrough_time_hours: Option<f64>,
+    contaminant: Option<&str>,
+    contaminant_saturation_mole_fraction: Option<f64>,
+    pore_radius: Option<f64>,
+    pore_type: Option<&str>,
+    dubinin_energy: Option<f64>,
+    dubinin_affinity: Option<f64>,
 ) -> PyResult<crate::transport_gen::PyMercuryRemovalBedResult> {
     azoth_process::models::mercury_removal_bed::mercury_removal_bed(
         &components,
@@ -12704,6 +12718,20 @@ pub fn mercury_removal_bed(
         max_operation_pressure.map(pascals),
         material_grade,
         design_standard_code,
+        time_step.map(seconds),
+        number_of_cells,
+        preload_fraction,
+        cell_loading.as_deref(),
+        cell_mercury_concentration.as_deref(),
+        elapsed_time_hours.map(seconds),
+        breakthrough_occurred,
+        breakthrough_time_hours.map(seconds),
+        contaminant,
+        contaminant_saturation_mole_fraction,
+        pore_radius.map(meters),
+        pore_type,
+        dubinin_energy.map(joules_per_mole),
+        dubinin_affinity,
     )
     .map(|r| crate::transport_gen::PyMercuryRemovalBedResult::from(&r))
     .map_err(|e| to_pyerr(py, e))

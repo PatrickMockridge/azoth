@@ -700,6 +700,7 @@ class DatabankEntry:
             .c.to("m**3/mol")
             .magnitude,
             molar_mass=self.molar_mass,
+            critical_volume=self.critical_volume,
             alpha_params=params,
             wax_former=self.wax_former,
             component_class=self.component_type,
