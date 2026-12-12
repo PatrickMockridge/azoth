@@ -486,7 +486,9 @@ fn check_positive(name: &str, value: f64) -> Result<()> {
 fn check_settings(settings: &BedSettings) -> Result<()> {
     check_positive("bed_diameter", settings.bed_diameter_m)?;
     check_positive("bed_length", settings.bed_length_m)?;
-    if !(settings.void_fraction > 0.0 && settings.void_fraction < 1.0) {
+    if settings.void_fraction.partial_cmp(&0.0) != Some(std::cmp::Ordering::Greater)
+        || settings.void_fraction.partial_cmp(&1.0) != Some(std::cmp::Ordering::Less)
+    {
         return Err(AzothError::invalid_input(
             "void_fraction",
             format!(
