@@ -2329,6 +2329,9 @@ pub struct PyEquipmentCostResultRow {
     /// a published sorbent replacement cost, USD, zero where the kind publishes none.
     #[pyo3(get)]
     pub sorbent_replacement_cost: f64,
+    /// the annual sorbent cost at `bed_lifetime_years`, USD/year, zero where the kind publishes none.
+    #[pyo3(get)]
+    pub annual_sorbent_cost: f64,
     /// the class's annual operating cost at the stated operating basis, USD, zero where the kind does not override the base five per cent.
     #[pyo3(get)]
     pub annual_operating_cost: f64,
@@ -2341,7 +2344,7 @@ pub struct PyEquipmentCostResultRow {
 impl PyEquipmentCostResultRow {
     fn __repr__(&self) -> String {
         format!(
-            "EquipmentCostResultRow(name={}, equipment_type={}, purchased_equipment_cost={}, bare_module_cost={}, total_module_cost={}, grass_roots_cost={}, total_cost={}, installation_man_hours={:?}, material_factor={}, equipment_cost={}, installed_cost={}, specific_cost_per_m2={}, specific_capex_per_kw={}, annual_maintenance_cost={}, sorbent_replacement_cost={}, annual_operating_cost={}, calculated_weight={:?})",
+            "EquipmentCostResultRow(name={}, equipment_type={}, purchased_equipment_cost={}, bare_module_cost={}, total_module_cost={}, grass_roots_cost={}, total_cost={}, installation_man_hours={:?}, material_factor={}, equipment_cost={}, installed_cost={}, specific_cost_per_m2={}, specific_capex_per_kw={}, annual_maintenance_cost={}, sorbent_replacement_cost={}, annual_sorbent_cost={}, annual_operating_cost={}, calculated_weight={:?})",
             self.name,
             self.equipment_type,
             self.purchased_equipment_cost,
@@ -2357,6 +2360,7 @@ impl PyEquipmentCostResultRow {
             self.specific_capex_per_kw,
             self.annual_maintenance_cost,
             self.sorbent_replacement_cost,
+            self.annual_sorbent_cost,
             self.annual_operating_cost,
             self.calculated_weight
         )
@@ -2386,6 +2390,7 @@ impl From<&azoth_process::models::equipment_cost_estimate::EquipmentCostResultRo
             specific_capex_per_kw: row.specific_capex_per_kw,
             annual_maintenance_cost: row.annual_maintenance_cost,
             sorbent_replacement_cost: row.sorbent_replacement_cost,
+            annual_sorbent_cost: row.annual_sorbent_cost,
             annual_operating_cost: row.annual_operating_cost,
             calculated_weight: PyQty {
                 magnitude_si: row.calculated_weight,
@@ -4960,6 +4965,51 @@ impl From<&azoth_eos::mercury_fluid::MercuryFluidComponentRow> for PyMercuryFlui
             parachor: row.parachor,
             rackett_z: row.rackett_z,
             volume_correction: row.volume_correction,
+        }
+    }
+}
+
+/// the design's four rows in the class's order; empty when the design did not run.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryRemovalBomRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryRemovalBomRow {
+    /// the line's name.
+    #[pyo3(get)]
+    pub item: String,
+    /// the line's material.
+    #[pyo3(get)]
+    pub material: String,
+    /// the line's weight.
+    #[pyo3(get)]
+    pub weight_kg: PyQty,
+}
+
+#[pymethods]
+impl PyMercuryRemovalBomRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryRemovalBomRow(item={}, material={}, weight_kg={:?})",
+            self.item, self.material, self.weight_kg
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_removal_bed::MercuryRemovalBomRow>
+    for PyMercuryRemovalBomRow
+{
+    fn from(row: &azoth_process::models::mercury_removal_bed::MercuryRemovalBomRow) -> Self {
+        Self {
+            item: row.item.clone(),
+            material: row.material.clone(),
+            weight_kg: PyQty {
+                magnitude_si: row.weight_kg.value,
+                unit: "kg".to_string(),
+            },
         }
     }
 }

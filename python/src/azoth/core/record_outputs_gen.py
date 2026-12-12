@@ -907,6 +907,9 @@ class EquipmentCostResultRow:
     #: a published sorbent replacement cost, USD, zero where the kind publishes none.
     sorbent_replacement_cost: float
 
+    #: the annual sorbent cost at `bed_lifetime_years`, USD/year, zero where the kind publishes none.
+    annual_sorbent_cost: float
+
     #: the class's annual operating cost at the stated operating basis, USD, zero where the kind does not override the base five per cent.
     annual_operating_cost: float
 
@@ -1848,6 +1851,20 @@ class MercuryFluidComponentRow:
 
     #: the component's volume-correction constant.
     volume_correction: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryRemovalBomRow:
+    """the design's four rows in the class's order; empty when the design did not run."""
+
+    #: the line's name.
+    item: str
+
+    #: the line's material.
+    material: str
+
+    #: the line's weight.
+    weight_kg: Q
 
 
 @dataclass(frozen=True, slots=True, eq=False)

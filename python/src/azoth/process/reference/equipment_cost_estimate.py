@@ -281,7 +281,7 @@ def _machine_spec(index: int, row: dict[str, Any], kind: str) -> dict[str, Any]:
             "sorbent_charge_weight_kg": _number(row, "sorbent_charge_weight"),
             "sorbent_unit_price_usd_per_kg": _number(row, "sorbent_unit_price", 25.0),
             "steel_cost_per_kg": _number(row, "steel_cost_per_kg", 8.0),
-            "bed_lifetime_years": 5.0,
+            "bed_lifetime_years": _number(row, "bed_lifetime_years", 5.0),
         }
     if kind == "electrolyzer":
         return {
@@ -523,6 +523,7 @@ def equipment_cost_estimate(
                 specific_capex_per_kw=float(extras["specific_capex_per_kw"] or 0.0),
                 annual_maintenance_cost=float(extras["annual_maintenance_cost"] or 0.0),
                 sorbent_replacement_cost=float(extras["sorbent_replacement_cost"] or 0.0),
+                annual_sorbent_cost=float(extras["annual_sorbent_cost"] or 0.0),
                 annual_operating_cost=operating,
                 calculated_weight=quantity(float(extras["calculated_weight_kg"] or 0.0), "kg"),
             )

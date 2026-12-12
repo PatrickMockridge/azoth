@@ -218,6 +218,8 @@ pub struct Extras {
     pub annual_maintenance_cost: Option<f64>,
     /// A published sorbent replacement cost.
     pub sorbent_replacement_cost: Option<f64>,
+    /// The annual sorbent cost at the stated bed lifetime.
+    pub annual_sorbent_cost: Option<f64>,
     /// A published annual operating cost.
     pub annual_operating_cost: Option<f64>,
     /// A weight the class computes rather than carries.
@@ -1248,7 +1250,13 @@ fn mercury_pec(spec: &MercuryRemovalSpec, common: &Common, extras: &mut Extras) 
     let steel = spec.vessel_shell_weight_kg + spec.internals_weight_kg + spec.nozzle_weight_kg;
     let vessel = steel * spec.steel_cost_per_kg * common.material_factor;
     let sorbent = spec.sorbent_charge_weight_kg * spec.sorbent_unit_price_usd_per_kg;
-    extras.sorbent_replacement_cost = Some(sorbent * 1.25);
+    let replacement = sorbent * 1.25;
+    extras.sorbent_replacement_cost = Some(replacement);
+    extras.annual_sorbent_cost = Some(if spec.bed_lifetime_years > 0.0 {
+        replacement / spec.bed_lifetime_years
+    } else {
+        0.0
+    });
     vessel + sorbent
 }
 
@@ -1692,6 +1700,8 @@ pub fn annual_operating_cost(spec: &EquipmentSpec, stack: &ModuleStack, opex: &O
         }
         EquipmentSpec::MercuryRemoval(s) => {
             let replacement = s.sorbent_charge_weight_kg * s.sorbent_unit_price_usd_per_kg * 1.25;
+            // `calcAnnualOperatingCost` hardcodes five years; the stated lifetime is
+            // `getAnnualSorbentCost`'s argument and the published annual sorbent cost's.
             stack.total_module_cost * 0.03 + replacement / 5.0
         }
         _ => pec * 0.05,

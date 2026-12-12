@@ -630,6 +630,7 @@ def _empty_extras() -> dict[str, float | None]:
         "specific_capex_per_kw": None,
         "annual_maintenance_cost": None,
         "sorbent_replacement_cost": None,
+        "annual_sorbent_cost": None,
         "annual_operating_cost": None,
         "calculated_weight_kg": None,
     }
@@ -1123,7 +1124,10 @@ def _equipment_pec(
         sorbent = _f(spec, "sorbent_charge_weight_kg") * _f(
             spec, "sorbent_unit_price_usd_per_kg", 25.0
         )
-        extras["sorbent_replacement_cost"] = sorbent * 1.25
+        replacement = sorbent * 1.25
+        extras["sorbent_replacement_cost"] = replacement
+        lifetime = _f(spec, "bed_lifetime_years", 5.0)
+        extras["annual_sorbent_cost"] = replacement / lifetime if lifetime > 0.0 else 0.0
         return steel * _f(spec, "steel_cost_per_kg", 8.0) * fm + sorbent
 
     if kind == "electrolyzer":

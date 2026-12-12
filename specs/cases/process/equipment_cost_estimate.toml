@@ -11,7 +11,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "Depropaniser", equipment_type = "column", purchased_equipment_cost = 287336.5135071735, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "Depropaniser", equipment_type = "column", purchased_equipment_cost = 287336.5135071735, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "column_stainless"
@@ -25,7 +25,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "Depropaniser", equipment_type = "column", purchased_equipment_cost = 603406.6783650644, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 2.1, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "Depropaniser", equipment_type = "column", purchased_equipment_cost = 603406.6783650644, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 2.1, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "column_packed"
@@ -39,7 +39,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "column", purchased_equipment_cost = 193338.37828629988, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "column", purchased_equipment_cost = 193338.37828629988, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "column_zero"
@@ -53,7 +53,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "column", purchased_equipment_cost = 0.0, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "column", purchased_equipment_cost = 0.0, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 quality_flags = [
   { equipment_index = 0.0, message = "The purchased cost is zero; check the capacity basis." },
@@ -70,7 +70,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "absorber", purchased_equipment_cost = 174775.10389652016, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "absorber", purchased_equipment_cost = 174775.10389652016, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "absorber_trayed"
@@ -84,7 +84,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "absorber", purchased_equipment_cost = 107355.01498490153, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "absorber", purchased_equipment_cost = 107355.01498490153, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "separator_with_stack"
@@ -98,7 +98,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "InletSeparator", equipment_type = "vessel", purchased_equipment_cost = 7118.001699979527, bare_module_cost = 91148.18809099509, total_module_cost = 113935.23511374385, grass_roots_cost = 170902.85267061577, total_cost = 113935.23511374385, installation_man_hours = 99.47819038665551, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "InletSeparator", equipment_type = "vessel", purchased_equipment_cost = 7118.001699979527, bare_module_cost = 91148.18809099509, total_module_cost = 113935.23511374385, grass_roots_cost = 170902.85267061577, total_cost = 113935.23511374385, installation_man_hours = 99.47819038665551, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 material_take_off = [
   { equipment_index = 0.0, item = "Vessel Shell", material = "Carbon Steel", quantity = 0.0, has_quantity = false, unit = "kg", weight_kg = 2098.6959997184704, has_weight = true, cost_usd = 16789.567997747763, source = "" },
@@ -118,7 +118,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "reactor", purchased_equipment_cost = 35480.688428689864, bare_module_cost = 146091.7346051305, total_module_cost = 182614.66825641313, grass_roots_cost = 273922.0023846197, total_cost = 182614.66825641313, installation_man_hours = 29.370683275051004, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "reactor", purchased_equipment_cost = 35480.688428689864, bare_module_cost = 146091.7346051305, total_module_cost = 182614.66825641313, grass_roots_cost = 273922.0023846197, total_cost = 182614.66825641313, installation_man_hours = 29.370683275051004, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "compressor"
@@ -132,7 +132,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "compressor", purchased_equipment_cost = 940242.6286291826, bare_module_cost = 3871449.023380659, total_module_cost = 4839311.2792258235, grass_roots_cost = 7258966.918838736, total_cost = 4839311.2792258235, installation_man_hours = 4454.316328804066, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "compressor", purchased_equipment_cost = 940242.6286291826, bare_module_cost = 3871449.023380659, total_module_cost = 4839311.2792258235, grass_roots_cost = 7258966.918838736, total_cost = 4839311.2792258235, installation_man_hours = 4454.316328804066, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "pump"
@@ -146,7 +146,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "pump", purchased_equipment_cost = 65559.63184309719, bare_module_cost = 269941.78411395266, total_module_cost = 337427.2301424408, grass_roots_cost = 506140.8452136612, total_cost = 337427.2301424408, installation_man_hours = 37.68673553651408, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "pump", purchased_equipment_cost = 65559.63184309719, bare_module_cost = 269941.78411395266, total_module_cost = 337427.2301424408, grass_roots_cost = 506140.8452136612, total_cost = 337427.2301424408, installation_man_hours = 37.68673553651408, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "expander"
@@ -160,7 +160,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "expander", purchased_equipment_cost = 1411833.2623659396, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "expander", purchased_equipment_cost = 1411833.2623659396, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "heat_exchanger"
@@ -174,7 +174,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "exchanger", purchased_equipment_cost = 35932.90692415647, bare_module_cost = 147953.74426021427, total_module_cost = 184942.18032526784, grass_roots_cost = 277413.27048790175, total_cost = 184942.18032526784, installation_man_hours = 27.788962586266162, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "exchanger", purchased_equipment_cost = 35932.90692415647, bare_module_cost = 147953.74426021427, total_module_cost = 184942.18032526784, grass_roots_cost = 277413.27048790175, total_cost = 184942.18032526784, installation_man_hours = 27.788962586266162, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "tank"
@@ -188,7 +188,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "tank", purchased_equipment_cost = 173198.33840195803, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "tank", purchased_equipment_cost = 173198.33840195803, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "filter"
@@ -202,7 +202,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "filter", purchased_equipment_cost = 10857.640678499047, bare_module_cost = 42507.663256323765, total_module_cost = 53134.57907040471, grass_roots_cost = 79701.86860560707, total_cost = 53134.57907040471, installation_man_hours = 15.088227105658111, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "filter", purchased_equipment_cost = 10857.640678499047, bare_module_cost = 42507.663256323765, total_module_cost = 53134.57907040471, grass_roots_cost = 79701.86860560707, total_cost = 53134.57907040471, installation_man_hours = 15.088227105658111, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "manifold"
@@ -216,7 +216,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "manifold", purchased_equipment_cost = 298501.3068291901, bare_module_cost = 1229079.1308691902, total_module_cost = 1536348.9135864878, grass_roots_cost = 2304523.3703797315, total_cost = 1536348.9135864878, installation_man_hours = 92.88531906187158, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "manifold", purchased_equipment_cost = 298501.3068291901, bare_module_cost = 1229079.1308691902, total_module_cost = 1536348.9135864878, grass_roots_cost = 2304523.3703797315, total_cost = 1536348.9135864878, installation_man_hours = 92.88531906187158, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "mercury_removal"
@@ -230,7 +230,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "vessel", purchased_equipment_cost = 283464.4611349745, bare_module_cost = 1167164.9187232575, total_module_cost = 1458956.1484040718, grass_roots_cost = 2188434.2226061076, total_cost = 1458956.1484040718, installation_man_hours = 964.8542060993724, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 145789.53408065136, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "vessel", purchased_equipment_cost = 283464.4611349745, bare_module_cost = 1167164.9187232575, total_module_cost = 1458956.1484040718, grass_roots_cost = 2188434.2226061076, total_cost = 1458956.1484040718, installation_man_hours = 964.8542060993724, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 145789.53408065136, annual_sorbent_cost = 29157.90681613027, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "electrolyzer"
@@ -244,7 +244,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "electrolyzer", purchased_equipment_cost = 3465807.0840526572, bare_module_cost = 12632866.821371935, total_module_cost = 15791083.52671492, grass_roots_cost = 23686625.290072378, total_cost = 15791083.52671492, installation_man_hours = 973.1775375, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 1250.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "electrolyzer", purchased_equipment_cost = 3465807.0840526572, bare_module_cost = 12632866.821371935, total_module_cost = 15791083.52671492, grass_roots_cost = 23686625.290072378, total_cost = 15791083.52671492, installation_man_hours = 973.1775375, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 1250.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "psa"
@@ -258,7 +258,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "psa-cascade", purchased_equipment_cost = 1579500.0, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "psa-cascade", purchased_equipment_cost = 1579500.0, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "ejector"
@@ -272,7 +272,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "ejector", purchased_equipment_cost = 160066.84067313818, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "ejector", purchased_equipment_cost = 160066.84067313818, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "pipe"
@@ -286,7 +286,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "piping", purchased_equipment_cost = 767371.064602088, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 22690.43175690027 },
+  { name = "", equipment_type = "piping", purchased_equipment_cost = 767371.064602088, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 22690.43175690027 },
 ]
 [[cases]]
 id = "valve"
@@ -300,7 +300,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "valve", purchased_equipment_cost = 79395.35393096766, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "valve", purchased_equipment_cost = 79395.35393096766, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "mixer"
@@ -314,7 +314,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "mixer", purchased_equipment_cost = 12710.002988952368, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "mixer", purchased_equipment_cost = 12710.002988952368, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "splitter"
@@ -328,7 +328,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "splitter", purchased_equipment_cost = 3861.7434195257206, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "splitter", purchased_equipment_cost = 3861.7434195257206, bare_module_cost = 0.0, total_module_cost = 0.0, grass_roots_cost = 0.0, total_cost = 0.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "well"
@@ -342,7 +342,7 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "well", purchased_equipment_cost = 80000000.0, bare_module_cost = 80000000.0, total_module_cost = 80000000.0, grass_roots_cost = 80000000.0, total_cost = 80000000.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "well", purchased_equipment_cost = 80000000.0, bare_module_cost = 80000000.0, total_module_cost = 80000000.0, grass_roots_cost = 80000000.0, total_cost = 80000000.0, installation_man_hours = 0.0, material_factor = 1.0, equipment_cost = 0.0, installed_cost = 0.0, specific_cost_per_m2 = 0.0, specific_capex_per_kw = 0.0, annual_maintenance_cost = 0.0, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]
 [[cases]]
 id = "bahx"
@@ -356,5 +356,5 @@ equipment = [
 
 [cases.expected]
 equipment = [
-  { name = "", equipment_type = "BAHX", purchased_equipment_cost = 596625.9198089183, bare_module_cost = 2335790.476051915, total_module_cost = 2919738.095064894, grass_roots_cost = 4379607.142597341, total_cost = 2919738.095064894, installation_man_hours = 254.7164868136594, material_factor = 1.0, equipment_cost = 596625.9198089183, installed_cost = 2297009.7912643356, specific_cost_per_m2 = 284.01649117678284, specific_capex_per_kw = 0.0, annual_maintenance_cost = 11932.518396178366, sorbent_replacement_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
+  { name = "", equipment_type = "BAHX", purchased_equipment_cost = 596625.9198089183, bare_module_cost = 2335790.476051915, total_module_cost = 2919738.095064894, grass_roots_cost = 4379607.142597341, total_cost = 2919738.095064894, installation_man_hours = 254.7164868136594, material_factor = 1.0, equipment_cost = 596625.9198089183, installed_cost = 2297009.7912643356, specific_cost_per_m2 = 284.01649117678284, specific_capex_per_kw = 0.0, annual_maintenance_cost = 11932.518396178366, sorbent_replacement_cost = 0.0, annual_sorbent_cost = 0.0, annual_operating_cost = 0.0, calculated_weight = 0.0 },
 ]

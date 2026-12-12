@@ -82,6 +82,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.map_turbo_expander_compressor`](./map_turbo_expander_compressor.md) | `direct composition` | NeqSim process/equipment/expander/MapTurboExpanderCompressor.java |
 | [`process.mass_balance_leak_detection`](./mass_balance_leak_detection.md) | `mass_balance_leak_sensitivity` | NeqSim process/safety/leakdetection/MassBalanceLeakDetector.java |
 | [`process.mdmt`](./mdmt.md) | `ucs66_analytic_mdmt` | NeqSim process/safety/mdmt/MDMTCalculator.java |
+| [`process.mercury_removal_bed`](./mercury_removal_bed.md) | `direct composition` | NeqSim process/equipment/adsorber/MercuryRemovalBed.java |
 | [`process.mixer`](./mixer.md) | `direct composition` | NeqSim process/equipment/mixer/Mixer.java |
 | [`process.multi_vessel_blowdown_study`](./multi_vessel_blowdown_study.md) | `profile_superposition` | NeqSim process/safety/depressurization/MultiVesselBlowdownStudy.java |
 | [`process.nog070_sil_determination`](./nog070_sil_determination.md) | `closed_form_nog070_sil_determination` | NeqSim process/safety/risk/sis/nog070/Nog070SilDetermination.java |

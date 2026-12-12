@@ -5262,6 +5262,17 @@ NO_INTERIOR: dict[str, str] = {
         "which are `process.compressor`'s chart arithmetic on the same map - held by that id's "
         "dumper and its Khader cases"
     ),
+    "process.mercury_removal_bed": (
+        "the kernel forms the outlet state, the NTU efficiency and the removal getter, the "
+        "moles removed, the Ergun drop and the phase-0 densities, viscosity, velocity and "
+        "residence behind it, the rate constant, the bed volume and sorbent mass, the "
+        "lifetime, and the design block's vessel, sorbent and cost rows - and **every one of "
+        "them is on the model's own record** beside the outlet stream. The transfer-unit "
+        "integral is closed-form rather than marched, so there is no axial profile below it: "
+        "a dumper would compare numbers the case compares. The capture prints the reference, "
+        "density-convention, two-phase, degraded, no-mercury, bypass-clamp, pressure-drop-off, "
+        "design, cost and refusal blocks as that evidence"
+    ),
 }
 
 

@@ -82,6 +82,13 @@ reader_types = ["Filter"]
 note = "No native Plant class was reviewed for a filter in the writer this port follows."
 
 [[unit]]
+azoth_id = "unit_ops.mercury_removal_bed"
+write = "refused"
+plant_types = []
+reader_types = []
+note = "No native Plant class names a mercury removal bed."
+
+[[unit]]
 azoth_id = "unit_ops.flare"
 write = "refused"
 plant_types = []

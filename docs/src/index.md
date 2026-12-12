@@ -76,8 +76,8 @@ Five sections, and the difference between them is the point:
   quantities with units.
 - **Hydraulics** — a kernel of correlations over a geometry, through Darcy-Weisbach
   pressure drop.
-- **Unit operations** — the palette and the flowsheet: 31 unit operations declared on
-  typed channels, 30 of them with kernels, and the checker that holds a flowsheet to the
+- **Unit operations** — the palette and the flowsheet: 32 unit operations declared on
+  typed channels, 31 of them with kernels, and the checker that holds a flowsheet to the
   calculus's rules. **The executor that runs one is built** — it converges the shipped
   flowsheet's recycle, against a NeqSim `ProcessSystem` capture.
 - **Reactions** — chemical equilibrium, the reactive flashes, and the kinetics rate law
@@ -568,6 +568,7 @@ Five sections, and the difference between them is the point:
 - [`process.map_turbo_expander_compressor`](./process/map_turbo_expander_compressor.md) — Map turbo-expander compressor
 - [`process.mass_balance_leak_detection`](./process/mass_balance_leak_detection.md) — Mass-balance leak sensitivity
 - [`process.mdmt`](./process/mdmt.md) — Minimum design metal temperature
+- [`process.mercury_removal_bed`](./process/mercury_removal_bed.md) — Mercury removal bed
 - [`process.mixer`](./process/mixer.md) — Mixer
 - [`process.multi_vessel_blowdown_study`](./process/multi_vessel_blowdown_study.md) — Multi-vessel blowdown study
 - [`process.nog070_sil_determination`](./process/nog070_sil_determination.md) — NOG 070 SIL determination

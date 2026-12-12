@@ -106,6 +106,7 @@ fn row(equipment: &str) -> EquipmentCostSpec {
         branch_allowance: None,
         sorbent_charge_weight: None,
         sorbent_unit_price: None,
+        bed_lifetime_years: None,
         steel_cost_per_kg: None,
         technology: None,
         include_balance_of_plant: None,
@@ -627,4 +628,32 @@ fn the_bahx_matches_the_capture() {
     assert!(close(row.installed_cost, 2297009.7912643356));
     assert!(close(row.specific_cost_per_m2, 284.01649117678284));
     assert!(close(row.annual_maintenance_cost, 11932.518396178366));
+}
+
+#[test]
+fn the_mercury_bed_lifetime_sets_the_annual_sorbent_cost() {
+    let mut spec = row("mercury_removal");
+    spec.shell_weight = Some(Mass::new::<kilogram>(11471.71136373612));
+    spec.internals_weight = Some(Mass::new::<kilogram>(383.2632545290422));
+    spec.nozzle_weight = Some(Mass::new::<kilogram>(573.585568186806));
+    spec.sorbent_charge_weight = Some(Mass::new::<kilogram>(4665.265090580843));
+    spec.mechanical_design_present = Some(true);
+    spec.max_design_pressure = Some(Pressure::new::<bar>(66.0));
+    spec.weight_total = Some(Mass::new::<kilogram>(19082.152777418916));
+    spec.operating_hours = Some(azoth_core::units::hours(8760.0));
+
+    let five = run(vec![spec.clone()]);
+    let mut ten_spec = spec;
+    ten_spec.bed_lifetime_years = Some(10.0);
+    let ten = run(vec![ten_spec]);
+
+    let five = &five.equipment[0];
+    assert!(close(five.sorbent_replacement_cost, 145789.53408065136));
+    assert!(close(five.annual_sorbent_cost, 29157.90681613027));
+    assert!(close(
+        ten.equipment[0].annual_sorbent_cost,
+        14578.953408065136
+    ));
+    // `calcAnnualOperatingCost` keeps the class's hardcoded five years.
+    assert!(close(five.annual_operating_cost, 60878.23153289061));
 }
