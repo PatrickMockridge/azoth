@@ -418,6 +418,23 @@ class BrineAnalysis(TypedDict):
     sulphate: float
     bicarbonate: float
 
+class MercuryFluidComponent(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    name: str
+    pseudo_component: bool
+    moles: float
+    molar_mass: float
+    normal_liquid_density: float
+    critical_temperature: float
+    critical_pressure: float
+    acentric_factor: float
+    normal_boiling_point: float
+    critical_volume: float
+    parachor: float
+    rackett_z: float
+    volume_correction: float
+
 class NaphthenateScenarioRow(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -1704,6 +1721,24 @@ class HydrateRiskPoint:
     hydrate_temperature: Qty | None
     subcooling: Qty | None
     risk_level: str
+
+@final
+class MercuryFluidComponentRow:
+    """the converted components, in source order with an added mercury last, carrying the same fields as the input rows."""
+
+    name: str
+    pseudo_component: bool
+    moles: Qty
+    molar_mass: Qty
+    normal_liquid_density: Qty
+    critical_temperature: Qty
+    critical_pressure: Qty
+    acentric_factor: float
+    normal_boiling_point: Qty
+    critical_volume: Qty
+    parachor: float
+    rackett_z: float
+    volume_correction: float
 
 @final
 class MineralEquilibriumRow:
@@ -4748,6 +4783,18 @@ class MatcopPrumrAlphaResult:
 @final
 class MatcopPrumrNewAlphaResult:
     alpha: float
+    warnings: list[Warning]
+
+@final
+class MercuryFluidConverterResult:
+    source_component_count: int
+    converted_component_count: int
+    converted_moles: Qty
+    mercury_moles: Qty
+    mercury_mole_fraction: float
+    mercury_replaced: bool
+    mercury_removed: bool
+    converted: list[MercuryFluidComponentRow]
     warnings: list[Warning]
 
 @final
@@ -10958,6 +11005,11 @@ def matcop_prumr_new_alpha(
     mc5: float,
     Tr: float,
 ) -> MatcopPrumrNewAlphaResult: ...
+def mercury_fluid_converter(
+    component_records: list[MercuryFluidComponent],
+    mercury_content: float | None = None,
+    mercury_content_unit: str | None = None,
+) -> MercuryFluidConverterResult: ...
 def mercury_hydrocarbon_bip(
     normal_boiling_point: float,
     molar_mass: float,
@@ -12108,6 +12160,7 @@ def umr_pru_mc_flash(
     T: float,
     P: float,
     z: list[float],
+    component_records: list[MercuryFluidComponent] | None = None,
 ) -> UmrPruMcFlashResult: ...
 def umrpr_alpha(omega: float, Tr: float) -> UmrprAlphaResult: ...
 def unifac_activity_coefficients(

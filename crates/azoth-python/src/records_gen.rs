@@ -1139,6 +1139,37 @@ pub struct MeasurementDeviceRow {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct MercuryFluidComponent {
+    #[pyo3(item)]
+    pub name: String,
+    #[pyo3(item)]
+    pub pseudo_component: bool,
+    #[pyo3(item)]
+    pub moles: f64,
+    #[pyo3(item)]
+    pub molar_mass: f64,
+    #[pyo3(item)]
+    pub normal_liquid_density: f64,
+    #[pyo3(item)]
+    pub critical_temperature: f64,
+    #[pyo3(item)]
+    pub critical_pressure: f64,
+    #[pyo3(item)]
+    pub acentric_factor: f64,
+    #[pyo3(item)]
+    pub normal_boiling_point: f64,
+    #[pyo3(item)]
+    pub critical_volume: f64,
+    #[pyo3(item)]
+    pub parachor: f64,
+    #[pyo3(item)]
+    pub rackett_z: f64,
+    #[pyo3(item)]
+    pub volume_correction: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct MultiVesselSample {
     #[pyo3(item)]
     pub source: String,

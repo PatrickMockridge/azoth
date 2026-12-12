@@ -1807,6 +1807,50 @@ class MahThreat:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MercuryFluidComponentRow:
+    """the converted components, in source order with an added mercury last, carrying the same fields as the input rows."""
+
+    #: the converted name: a base row's source name, a pseudo row's `base_PC`, or `mercury`.
+    name: str
+
+    #: whether the row is a pseudo component.
+    pseudo_component: bool
+
+    #: the component's mole amount.
+    moles: Q
+
+    #: the component's molar mass.
+    molar_mass: Q
+
+    #: the component's normal liquid density.
+    normal_liquid_density: Q
+
+    #: the component's critical temperature.
+    critical_temperature: Q
+
+    #: the component's critical pressure.
+    critical_pressure: Q
+
+    #: the component's acentric factor.
+    acentric_factor: float
+
+    #: the component's normal boiling point.
+    normal_boiling_point: Q
+
+    #: the component's critical molar volume.
+    critical_volume: Q
+
+    #: the component's parachor on NeqSim's own scale.
+    parachor: float
+
+    #: the component's Rackett compressibility, taking NeqSim's fallback where the table states zero.
+    rackett_z: float
+
+    #: the component's volume-correction constant.
+    volume_correction: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MineralEquilibriumRow:
     """The registered minerals, in the class's order; a mineral whose ion is below the registration floor is absent rather than zero."""
 

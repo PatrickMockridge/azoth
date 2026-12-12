@@ -87,8 +87,8 @@ fn check(actual: &[f64], expected: &[f64]) {
 #[test]
 fn dry_condensate_matches_the_capture() {
     let (names, z) = feed(CONDENSATE_NAMES, CONDENSATE_MOLES, &[], &[], 2.0e-9);
-    let result =
-        umr_pru_mc_flash(&names, kelvins(243.15), pascals(2.1e6), &z).expect("the state flashes");
+    let result = umr_pru_mc_flash(&names, &[], kelvins(243.15), pascals(2.1e6), &z)
+        .expect("the state flashes");
     assert_eq!(result.phase_count, 2);
     check(
         &result.phase_fractions,
@@ -105,8 +105,8 @@ fn wet_condensate_matches_the_capture() {
         &[0.15],
         2.0e-9,
     );
-    let result =
-        umr_pru_mc_flash(&names, kelvins(278.15), pascals(7.0e6), &z).expect("the state flashes");
+    let result = umr_pru_mc_flash(&names, &[], kelvins(278.15), pascals(7.0e6), &z)
+        .expect("the state flashes");
     assert_eq!(result.phase_count, 3);
     check(
         &result.phase_fractions,
@@ -123,8 +123,8 @@ fn sour_wet_gas_matches_the_capture() {
         &[0.01, 0.02],
         5.0e-9,
     );
-    let result =
-        umr_pru_mc_flash(&names, kelvins(303.15), pascals(6.0e6), &z).expect("the state flashes");
+    let result = umr_pru_mc_flash(&names, &[], kelvins(303.15), pascals(6.0e6), &z)
+        .expect("the state flashes");
     assert_eq!(result.phase_count, 2);
     check(
         &result.phase_fractions,
@@ -141,8 +141,8 @@ fn liquid_mercury_feed_matches_the_capture() {
         &[0.15],
         0.01,
     );
-    let result =
-        umr_pru_mc_flash(&names, kelvins(293.15), pascals(2.1e6), &z).expect("the state flashes");
+    let result = umr_pru_mc_flash(&names, &[], kelvins(293.15), pascals(2.1e6), &z)
+        .expect("the state flashes");
     assert_eq!(result.phase_count, 3);
     check(
         &result.phase_fractions,
@@ -154,8 +154,8 @@ fn liquid_mercury_feed_matches_the_capture() {
 fn a_mercury_free_fluid_is_plain_umr_pru_mc() {
     let names = ["methane", "propane"];
     let z = [0.9, 0.1];
-    let result =
-        umr_pru_mc_flash(&names, kelvins(293.15), pascals(5.0e6), &z).expect("the state flashes");
+    let result = umr_pru_mc_flash(&names, &[], kelvins(293.15), pascals(5.0e6), &z)
+        .expect("the state flashes");
     assert!(result.phase_count >= 1);
     let sum: f64 = result.phase_fractions.iter().sum();
     assert!((sum - 1.0).abs() < 1.0e-9);

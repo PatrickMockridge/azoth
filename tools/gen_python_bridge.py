@@ -103,6 +103,10 @@ ARGUMENT_DEFAULTS: dict[tuple[str, str], str] = {
     # "Transfer none of the components" is the empty list rather than an absent argument: the
     # extension takes an owned `Vec<String>`, and it cannot tell a `None` from a list it never got.
     ("process.rate_based_packed_column", "transfer_components"): "[]",
+    # The fluid is stated by names or by a record slate, exactly one; an absent name list is
+    # the empty one, which the wrapper maps back to `None` so the alternative can be read.
+    ("eos.umr_pru_mc_flash", "components"): "[]",
+    ("eos.umr_pru_mc_flash", "component_records"): "[]",
 }
 
 #: The parameters whose boundary conversion is the site's own rather than the spec's.

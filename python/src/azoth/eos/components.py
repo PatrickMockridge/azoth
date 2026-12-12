@@ -485,6 +485,10 @@ class DatabankEntry:
     Tc: Q
     Pc: Q
     omega: float
+    #: The normal boiling point in K: NeqSim's ``NORMALBOILINGPOINT``. Read by
+    #: ``eos.mercury_fluid_converter``, which copies a pseudo-component's value into
+    #: the converted slate. Zero means the table states none.
+    normal_boiling_point: float
     #: NeqSim's ``RACKETZ`` column, dimensionless, and **zero means the table carries
     #: none** - which is how NeqSim reads it too. Read through
     #: :func:`azoth.eos.pr_peneloux_shift`, whose shift is a function of it and whose
@@ -793,6 +797,7 @@ def _table() -> dict[str, DatabankEntry]:
             Tc=ureg.Quantity(float(row["tc_k"]), "K"),
             Pc=ureg.Quantity(float(row["pc_pa"]), "Pa"),
             omega=float(row["acentric_factor"]),
+            normal_boiling_point=float(row["normal_boiling_point_k"]),
             rackett_z=float(row["racketz"]),
             lennard_jones_energy=float(row["ljeps"]),
             liquid_conductivity=(
@@ -1779,6 +1784,9 @@ def entry(name: str, *, card: keycard.Keycard | None = None) -> DatabankEntry:
             Tc=override["Tc"] if not ion else ureg.Quantity(0.0, "K"),
             Pc=override["Pc"] if not ion else ureg.Quantity(0.0, "Pa"),
             omega=0.0 if ion else _as_float(override["omega"], key),
+            # A card states no normal boiling point: it is not a parameter of the
+            # cubic the card is for, and zero is how this table spells absence.
+            normal_boiling_point=0.0,
             rackett_z=_card_number(override, "rackett_z", 0.0),
             # A model of zero is how the table spells an absent set: NeqSim's own default
             # branch, `0.7` cP rather than a number read from four zeros.
@@ -3637,6 +3645,163 @@ def umr_pru_mc_mixture_of(
             cp_d=tuple(e.cp[3] for e in entries),  # type: ignore[index]
             cp_e=tuple(e.cp[4] for e in entries),  # type: ignore[index]
         ),
+    )
+
+
+def unifac_umrpru_groups(name: str) -> list[tuple[int, int]]:
+    """One substance's UMR-PRU group decomposition, as ``UNIFACcompUMRPRU.csv`` states it.
+
+    Raises:
+        PropertyUnavailableError: if the name has no row.
+    """
+    key = name.strip().lower()
+    subs = _umrpru_members().get(key)
+    if subs is None:
+        raise PropertyUnavailableError(
+            key,
+            "UNIFAC-UMR-PRU group assignment",
+            "not in UNIFACcompUMRPRU.csv; a UNIFAC activity coefficient needs a group "
+            "decomposition for every component",
+        )
+    return list(subs)
+
+
+def unifac_umrpru_parameters_from_groups(
+    groups: Sequence[Sequence[tuple[int, int]]], parameters: str
+) -> UnifacUmrpruParameters:
+    """The UNIFAC-UMR-PRU inputs for group decompositions already resolved.
+
+    The arithmetic of :func:`unifac_umrpru_parameters` without the name lookup, for a
+    fluid that carries a pseudo-component: its groups are the class's ``(1, 2)`` and
+    ``(2, round(MW/0.014) - 2)``, not a table row.
+
+    Raises:
+        InvalidInputError: if ``parameters`` names no set or ``groups`` is empty.
+    """
+    try:
+        a_path, b_path, c_path = _UMRPRU_SETS[parameters]
+    except KeyError:
+        raise InvalidInputError(
+            "parameters",
+            f"unknown UMR-PRU parameter set {parameters!r}; expected one of {sorted(_UMRPRU_SETS)}",
+        ) from None
+    if not groups:
+        raise InvalidInputError("groups", "a mixture needs at least one component")
+
+    group = _unifac_group()
+    a_table = _unifac_interaction(a_path)
+    b_table = _unifac_interaction(b_path)
+    c_table = _unifac_interaction(c_path)
+
+    union: list[int] = []
+    for subs in groups:
+        for subgroup, _ in subs:
+            if subgroup not in union:
+                union.append(subgroup)
+    union.sort()
+    g = len(union)
+
+    group_r = [0.0] * g
+    group_q = [0.0] * g
+    aij = [0.0] * (g * g)
+    bij = [0.0] * (g * g)
+    cij = [0.0] * (g * g)
+    for k, subgroup in enumerate(union):
+        r, q, main = group[subgroup]
+        group_r[k] = r
+        group_q[k] = q
+        for m, other in enumerate(union):
+            _, _, other_main = group[other]
+            aij[k * g + m] = a_table.get((main, other_main), 0.0)
+            bij[k * g + m] = b_table.get((main, other_main), 0.0)
+            cij[k * g + m] = c_table.get((main, other_main), 0.0)
+
+    counts = [0.0] * (len(groups) * g)
+    for i, subs in enumerate(groups):
+        for subgroup, count in subs:
+            counts[i * g + union.index(subgroup)] = float(count)
+
+    return UnifacUmrpruParameters(
+        groups=tuple(counts),
+        group_r=tuple(group_r),
+        group_q=tuple(group_q),
+        aij=tuple(aij),
+        bij=tuple(bij),
+        cij=tuple(cij),
+    )
+
+
+def umr_pru_mc_mixture_of_records(records: Sequence[Mapping[str, Any]]) -> Mixture:
+    """A record slate as the UMR-PRU-MC fluid.
+
+    A pseudo row states its own critical constants and takes the class's cut
+    decomposition ``(1, 2)`` and ``(2, round(MW/0.014) - 2)``, and is labelled
+    ``hc``, which is what a TBP fraction is to the phase label. A base row resolves
+    from the databank, so its stated constants are ignored.
+
+    Args:
+        records: SI-valued mappings, one per component, exactly as
+            ``eos.mercury_fluid_converter`` publishes them.
+
+    Raises:
+        InvalidInputError: for an empty slate, a glycol base row, or a pseudo row
+            without a usable critical set.
+    """
+    if not records:
+        raise InvalidInputError("component_records", "a mixture needs at least one component")
+    components: list[Component] = []
+    names: list[str] = []
+    groups: list[list[tuple[int, int]]] = []
+    for index, record in enumerate(records):
+        name = str(record.get("name") or "").strip()
+        if not name:
+            raise InvalidInputError(f"component_records[{index}].name", "a component needs a name")
+        pseudo = bool(record.get("pseudo_component")) or name.endswith("_PC")
+        if pseudo:
+            mw = float(record["molar_mass"])
+            tc = float(record["critical_temperature"])
+            pc = float(record["critical_pressure"])
+            omega = float(record["acentric_factor"])
+            if not math.isfinite(mw) or mw <= 0.0:
+                raise InvalidInputError(
+                    f"component_records[{index}].molar_mass",
+                    "a pseudo-component's group decomposition reads a finite positive molar mass",
+                )
+            if not math.isfinite(omega):
+                raise InvalidInputError(
+                    f"component_records[{index}].acentric_factor",
+                    "a pseudo-component needs a finite acentric factor",
+                )
+            components.append(
+                Component(
+                    Tc=ureg.Quantity(tc, "K"),
+                    Pc=ureg.Quantity(pc, "Pa"),
+                    omega=omega,
+                    molar_mass=ureg.Quantity(mw, "kg/mol"),
+                    component_class="hc",
+                )
+            )
+            count = max(round(mw / 0.014) - 2, 0)
+            groups.append([(1, 2), (2, count)])
+        else:
+            if name.lower() in ("meg", "deg", "teg"):
+                raise InvalidInputError(
+                    "component_records",
+                    f"`{name}` is outside the sequence of the vendored UMR-PRU-MC "
+                    f"UNIFAC decomposition; the fluid does not support glycols",
+                )
+            resolved = entry(name)
+            components.append(resolved.component(alpha="matcop_pr"))
+            groups.append(unifac_umrpru_groups(name))
+        names.append(name)
+    return mixture(
+        tuple(components),
+        cubic=_cubic("pr"),
+        alpha="matcop_pr",
+        mixing_rule="umr",
+        umr=unifac_umrpru_parameters_from_groups(groups, "umrmc"),
+        umr_bmix_type=1,
+        names=names,
     )
 
 

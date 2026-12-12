@@ -1,0 +1,157 @@
+id = "eos.mercury_fluid_converter"
+name = "A characterized fluid converted to UMR-PRU-MC"
+kind = "direct"
+assumptions = [
+    "**the source is a characterized slate, not an E300 file**: one record per source component carrying the `ComponentInterface` getters the reader would have set. Reading `EclipseFluidReadWrite.write`/`read` is a separate port and is not claimed here.",
+    "**a base component is added by name** and takes the databank's critical constants, molar mass, boiling point, critical volume, parachor and Rackett compressibility; the databank replaces the source's values, and the UMR rule reads UNIFAC groups in place of `kij`.",
+    "**a pseudo component is renamed `base_PC`** and every stated constant is preserved. It carries no Mathias-Copeman set, so the Peng-Robinson alpha applies, and its UNIFAC decomposition is `(1, 2)` and `(2, round(MW/0.014) - 2)`, clamped at zero.",
+    "**a databank Rackett compressibility of zero is the class's absence marker**: the reported value is the fallback `0.29056 - 0.08775 omega`, which is what `getRacketZ()` returns after the volume-correction getter has run.",
+    "**a base component's volume-correction constant is zero**; only the E300 reader sets one, and the pseudo rows keep the source's. The converter copies the constant, not the derived Peneloux shift.",
+    "**the mercury content replaces the source's mercury**: absent keeps it, zero removes it, and a positive value adds one component at the end. Moles are `x/(1-x)` of the others'; `ug/kg` is a mass basis. The class adds at a provisional `0.2006` kg/mol, then the databank's, which is the same row.",
+    "**glycols are warned and passed through**: `MEG`, `DEG` and `TEG` are outside the range of the UMR-PRU-MC mercury parameters, exactly as the class logs. The converted slate carries them; the UMR-PRU-MC flash refuses them because the variant's UNIFAC assignment override is not vendored.",
+    "**the converter is arithmetic over the slate, not a flash**: temperature and pressure do not enter, and every output is a function of the records and the stated content.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mercury/MercuryFluidConverter.java` is the port source.",
+    "`validation/neqsim/MercuryFluidConverterProbe.java` and `captures/mercury_fluid_converter_probe.tsv` - the pinned `fluid1.e300` slate, the 12 pseudo components, the 100 ug/Sm3 conversion, the five content units and the keep/replace/remove cases.",
+    "`git -C /home/patrick/Neqsim show 588eeac:src/test/java/neqsim/thermo/util/readwrite/fluid1.e300` - the fixture, read by the probe; the E300 reader is a separate capability outside this id.",
+]
+[source]
+standard = "NeqSim master `MercuryFluidConverter`"
+edition = "`toUmrPruMc`'s two overloads through `convert`, `addPseudoComponent`, `addMercury` and `mercuryMoles`. The content units are `MercuryPhaseEquilibrium.convertMercuryConcentration`'s, cited here rather than claimed as a second class."
+
+[source.neqsim]
+class = "MercuryFluidConverter"
+members = [
+    "MercuryFluidConverter.toUmrPruMc",
+    "MercuryFluidConverter.convert",
+    "MercuryFluidConverter.addPseudoComponent",
+    "MercuryFluidConverter.addMercury",
+    "MercuryFluidConverter.mercuryMoles",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.component_records]
+type = "record_list"
+row_type = "MercuryFluidComponent"
+description = "the characterized fluid's components, one record per source row, in source order. A base row names a databank substance; a pseudo row states its own constants.\n"
+[inputs.component_records.fields.name]
+type = "string"
+description = "the component's name as the source spells it; a name ending `_PC` is a pseudo component.\n"
+[inputs.component_records.fields.pseudo_component]
+type = "boolean"
+description = "whether the row is a TBP or plus fraction.\n"
+[inputs.component_records.fields.moles]
+unit = "mol"
+description = "the component's mole amount.\n"
+[inputs.component_records.fields.molar_mass]
+unit = "kg/mol"
+description = "the component's molar mass; a pseudo row's UNIFAC decomposition reads it.\n"
+[inputs.component_records.fields.normal_liquid_density]
+unit = "kg/m**3"
+description = "the component's normal liquid density.\n"
+[inputs.component_records.fields.critical_temperature]
+unit = "K"
+description = "the component's critical temperature.\n"
+[inputs.component_records.fields.critical_pressure]
+unit = "Pa"
+description = "the component's critical pressure.\n"
+[inputs.component_records.fields.acentric_factor]
+unit = "dimensionless"
+description = "the component's acentric factor.\n"
+[inputs.component_records.fields.normal_boiling_point]
+unit = "K"
+description = "the component's normal boiling point.\n"
+[inputs.component_records.fields.critical_volume]
+unit = "m**3/mol"
+description = "the component's critical molar volume.\n"
+[inputs.component_records.fields.parachor]
+unit = "dimensionless"
+description = "the component's parachor on NeqSim's own scale.\n"
+[inputs.component_records.fields.rackett_z]
+unit = "dimensionless"
+description = "the component's Rackett compressibility.\n"
+[inputs.component_records.fields.volume_correction]
+unit = "dimensionless"
+description = "the component's volume-correction constant.\n"
+[inputs.mercury_content]
+unit = "dimensionless"
+optional = true
+description = "the mercury content of the whole fluid, in the unit `mercury_content_unit` states; **absent keeps the source's mercury** and zero removes it. A positive value replaces the source's mercury with one component at the end.\n"
+[inputs.mercury_content_unit]
+type = "string"
+optional = true
+description = "`mole fraction`, `ppb`, `ug/Sm3`, `ug/Nm3` or `ug/kg`; absent with a content is `mole fraction`. A unit without a content is refused.\n"
+[outputs.source_component_count]
+unit = "dimensionless"
+description = "components in the source slate.\n"
+[outputs.converted_component_count]
+unit = "dimensionless"
+description = "components in the converted slate: the kept source rows plus an added mercury.\n"
+[outputs.converted_moles]
+unit = "mol"
+description = "the converted slate's total moles.\n"
+[outputs.mercury_moles]
+unit = "mol"
+description = "mercury moles in the converted slate; zero when it carries none.\n"
+[outputs.mercury_mole_fraction]
+unit = "dimensionless"
+description = "mercury moles divided by the converted slate's total moles.\n"
+[outputs.mercury_replaced]
+type = "boolean"
+description = "whether a positive stated content replaced the source's mercury.\n"
+[outputs.mercury_removed]
+type = "boolean"
+description = "whether a zero content removed the source's mercury.\n"
+[outputs.converted]
+type = "record_list"
+description = "the converted components, in source order with an added mercury last, carrying the same fields as the input rows.\n"
+[outputs.converted.fields.name]
+type = "string"
+description = "the converted name: a base row's source name, a pseudo row's `base_PC`, or `mercury`.\n"
+[outputs.converted.fields.pseudo_component]
+type = "boolean"
+description = "whether the row is a pseudo component.\n"
+[outputs.converted.fields.moles]
+unit = "mol"
+description = "the component's mole amount.\n"
+[outputs.converted.fields.molar_mass]
+unit = "kg/mol"
+description = "the component's molar mass.\n"
+[outputs.converted.fields.normal_liquid_density]
+unit = "kg/m**3"
+description = "the component's normal liquid density.\n"
+[outputs.converted.fields.critical_temperature]
+unit = "K"
+description = "the component's critical temperature.\n"
+[outputs.converted.fields.critical_pressure]
+unit = "Pa"
+description = "the component's critical pressure.\n"
+[outputs.converted.fields.acentric_factor]
+unit = "dimensionless"
+description = "the component's acentric factor.\n"
+[outputs.converted.fields.normal_boiling_point]
+unit = "K"
+description = "the component's normal boiling point.\n"
+[outputs.converted.fields.critical_volume]
+unit = "m**3/mol"
+description = "the component's critical molar volume.\n"
+[outputs.converted.fields.parachor]
+unit = "dimensionless"
+description = "the component's parachor on NeqSim's own scale.\n"
+[outputs.converted.fields.rackett_z]
+unit = "dimensionless"
+description = "the component's Rackett compressibility, taking NeqSim's fallback where the table states zero.\n"
+[outputs.converted.fields.volume_correction]
+unit = "dimensionless"
+description = "the component's volume-correction constant.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim MercuryFluidConverter.toUmrPruMc's converted fluid"
+
+[implementations]
+python = "azoth.eos.mercury_fluid_converter"
+rust = "azoth_eos::mercury_fluid_converter"

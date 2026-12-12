@@ -28,7 +28,8 @@ not an equation, and both implementations read it from here.
 
 | Name | Unit | Description |
 |---|---|---|
-| `components` | - | the substances the mixture is made of, by name, resolved against the component databank with the keycard's overrides applied. Each name needs an `UNIFACcompUMRPRU` group decomposition and the `_umrmc` interaction tables. |
+| `components` | - | *Optional.* the substances the mixture is made of, by name, resolved against the component databank with the keycard's overrides applied. Each name needs an `UNIFACcompUMRPRU` group decomposition and the `_umrmc` interaction tables. **Exactly one of `components` and `component_records` is stated.** |
+| `component_records` | - | *Optional.* the fluid as a characterized slate, one record per component; a base row resolves from the databank, a pseudo row states its own and takes the class's cut decomposition. **Exactly one of `components` and `component_records` is stated.** |
 | `T` | K | absolute temperature |
 | `P` | Pa | absolute pressure |
 | `z` | dimensionless | overall mole fractions. Checked rather than renormalised. |
@@ -61,6 +62,7 @@ not an equation, and both implementations read it from here.
 - **the flash is `TPmultiflash`**, reached through `TPflash.runInternal()` under `system.doMultiPhaseCheck()`; a mercury test fluid splits gas/oil/aqueous, and the two-phase `eos.pt_flash` is not enough. Up to three phases, never four.
 - the UMR-MC fluid is not `SystemUMRPRUEos` (standard PR alpha on the `_umr` tables) and not `SystemUMRPRUMCEosNew` (term 19, five-parameter alpha). Both are separate fluids and neither is this model.
 - the phase order is the solve's own and **no order is promised**; `z_factor` identifies a phase physically, so a reader matches phases by composition or root rather than by index.
+- **a record slate is the converter's output shape**: a pseudo row carries its constants, the cut decomposition `(1, 2)` and `(2, round(MW/0.014) - 2)`, and the hydrocarbon label the split reads; a base row resolves from the databank. Glycols are refused: the variant's UNIFAC override is not vendored.
 - `z` is checked (non-negative, sums to one) rather than renormalised.
 
 ## Cases

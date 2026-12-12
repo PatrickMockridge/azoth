@@ -2193,6 +2193,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 3,
         "tests_skipped": 0,
     },
+    'eos.mercury_fluid_converter': {
+        "calc_id": 'eos.mercury_fluid_converter',
+        "name": 'A characterized fluid converted to UMR-PRU-MC',
+        "spec": {'path': 'specs/models/eos/mercury_fluid_converter.toml', 'sha256': '97715c1ff40e6c01ecbaf1a0be8072abd3a3a439f02e227e67d52dde4605b48b'},
+        "code": [{'path': 'python/src/azoth/eos/reference/mercury_fluid_converter.py', 'sha256': '4ac8a592e2d2b3105eb6a0e03ef43ce2620147e37d0fb90952a2c37257605805'}, {'path': 'crates/azoth-eos/src/mercury_fluid_converter.rs', 'sha256': 'cde413c37a1b09b70f12839547f82d69b871be1a92a39a938c2a301d28bf94b8'}],
+        "source": 'NeqSim master `MercuryFluidConverter`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 9,
+        "tests_skipped": 0,
+    },
     'eos.mercury_hydrocarbon_bip': {
         "calc_id": 'eos.mercury_hydrocarbon_bip',
         "name": 'Mercury-hydrocarbon binary interaction parameter',
@@ -3813,8 +3824,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_pru_mc_flash': {
         "calc_id": 'eos.umr_pru_mc_flash',
         "name": 'UMR-PRU-MC multiphase flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/umr_pru_mc_flash.toml', 'sha256': 'acad47a6e5c4f702282386fba296b827ed9d586d7dcbaf0d93798bb25c26e24a'},
-        "code": [{'path': 'python/src/azoth/eos/reference/umr_pru_mc_flash.py', 'sha256': 'c93a97b67cf8fc7fc51db310b5cff12b5d301485f7e40b954f6215228d64a7d5'}, {'path': 'crates/azoth-eos/src/umr_pru_mc_flash.rs', 'sha256': '478e35bfa0e2cd0a827ec3fa1bdc2a1e47edef8728bdc2185d3fa9ed9e3fdfac'}],
+        "spec": {'path': 'specs/models/eos/umr_pru_mc_flash.toml', 'sha256': '9b73d95ee2556781062c7507ab15b65e7b90f088d95883e56dc9aed087775ea0'},
+        "code": [{'path': 'python/src/azoth/eos/reference/umr_pru_mc_flash.py', 'sha256': '6774498716cd11847214e9f6cd2ed5b0066a768974ca83fca0b435d673e234b3'}, {'path': 'crates/azoth-eos/src/umr_pru_mc_flash.rs', 'sha256': 'ba836ac6e3b021992271e09c9ad8bfbb9a873cf9529ddf6501752c78e84d3e56'}],
         "source": 'NeqSim `SystemUMRPRUMCEos`; `TPmultiflash` for the split',
         "verification": 'partially_verified',
         "validation_cases": 0,
