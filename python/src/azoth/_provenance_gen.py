@@ -3055,7 +3055,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.reservoir_mercury_estimator',
         "name": 'Reservoir mercury limits from sulfide and liquid-mercury equilibrium',
         "spec": {'path': 'specs/models/eos/reservoir_mercury_estimator.toml', 'sha256': '57c6c52062197f901ffea9e1e23aef3fd188ef2293c68c4e0caa28fb61c35684'},
-        "code": [{'path': 'python/src/azoth/eos/reference/reservoir_mercury_estimator.py', 'sha256': '2ff9e8ef5290d44633b0ca37d9b4b200b127d66b83fe59a5db39b685893bab64'}, {'path': 'crates/azoth-eos/src/reservoir_mercury_estimator.rs', 'sha256': '86c2ccf8b38675f12308a0db42cf33edc55006127be7292a0f1f5fa21988120f'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/reservoir_mercury_estimator.py', 'sha256': '2ff9e8ef5290d44633b0ca37d9b4b200b127d66b83fe59a5db39b685893bab64'}, {'path': 'crates/azoth-eos/src/reservoir_mercury_estimator.rs', 'sha256': 'c74fb3445a87adf02dcaa497ce15fa6fac9c3547d3b014ffb594302df53d9e0b'}],
         "source": 'NeqSim master `ReservoirMercuryEstimator`',
         "verification": 'partially_verified',
         "validation_cases": 0,
