@@ -245,13 +245,7 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
         ));
     }
 
-    let phase = least_dense_phase(
-        &mixture,
-        &flash,
-        settings.eos,
-        feed.t.value,
-        feed.p.value,
-    )?;
+    let phase = least_dense_phase(&mixture, &flash, settings.eos, feed.t.value, feed.p.value)?;
     let x0 = &flash.x[phase];
     let z_factor = flash.z_factor[phase];
     let volume = z_factor * CLASS_GAS_CONSTANT * feed.t.value / feed.p.value;
@@ -280,8 +274,8 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
     let sorbent_mass =
         bed_volume * (1.0 - settings.void_fraction) * settings.sorbent_bulk_density_kg_m3;
     let superficial_velocity = feed.n / (gas_density_mol * area);
-    let residence_time = settings.void_fraction * bed_volume
-        / (superficial_velocity * area).max(RESIDENCE_FLOOR);
+    let residence_time =
+        settings.void_fraction * bed_volume / (superficial_velocity * area).max(RESIDENCE_FLOOR);
     let rate_constant = settings.reaction_rate_constant_per_s
         * (-settings.activation_energy_j_mol / ARRHENIUS_GAS_CONSTANT
             * (1.0 / feed.t.value - 1.0 / settings.reference_temperature_k))
@@ -294,8 +288,16 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
     let (removed, removal_efficiency, outlet_n, outlet_z) = match mercury {
         Some(index) if inlet_mercury > 0.0 => {
             let requested = (efficiency * inlet_mercury).min(REMOVAL_CAP * inlet_mercury);
-            let removed = if requested > REMOVAL_FLOOR { requested } else { 0.0 };
-            let output = if removed > 0.0 { feed.n - removed } else { feed.n };
+            let removed = if requested > REMOVAL_FLOOR {
+                requested
+            } else {
+                0.0
+            };
+            let output = if removed > 0.0 {
+                feed.n - removed
+            } else {
+                feed.n
+            };
             let mut composition = feed.z.to_vec();
             if removed > 0.0 {
                 for (value, overall) in composition.iter_mut().zip(feed.z) {

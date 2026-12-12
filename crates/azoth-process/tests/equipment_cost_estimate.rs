@@ -650,7 +650,10 @@ fn the_mercury_bed_lifetime_sets_the_annual_sorbent_cost() {
     let five = &five.equipment[0];
     assert!(close(five.sorbent_replacement_cost, 145789.53408065136));
     assert!(close(five.annual_sorbent_cost, 29157.90681613027));
-    assert!(close(ten.equipment[0].annual_sorbent_cost, 14578.953408065136));
+    assert!(close(
+        ten.equipment[0].annual_sorbent_cost,
+        14578.953408065136
+    ));
     // `calcAnnualOperatingCost` keeps the class's hardcoded five years.
     assert!(close(five.annual_operating_cost, 60878.23153289061));
 }
