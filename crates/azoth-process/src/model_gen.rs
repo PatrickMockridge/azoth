@@ -33697,6 +33697,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -33844,6 +33848,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -33987,6 +33995,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -34104,6 +34116,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "sorbent_replacement_cost",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "annual_sorbent_cost",
                         value: FieldValue::Number(0.0),
                     },
                     RecordField {
@@ -34246,6 +34262,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -34374,6 +34394,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -34522,6 +34546,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "sorbent_replacement_cost",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "annual_sorbent_cost",
                         value: FieldValue::Number(0.0),
                     },
                     RecordField {
@@ -34834,6 +34862,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -34946,6 +34978,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -35064,6 +35100,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -35172,6 +35212,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -35294,6 +35338,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -35410,6 +35458,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -35545,6 +35597,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -35691,6 +35747,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -35818,6 +35878,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(145789.53408065136),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(29157.90681613027),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -35941,6 +36005,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -36053,6 +36121,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -36172,6 +36244,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -36306,6 +36382,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -36429,6 +36509,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -36545,6 +36629,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -36675,6 +36763,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
+                    name: "annual_sorbent_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
                     name: "annual_operating_cost",
                     value: FieldValue::Number(0.0),
                 },
@@ -36775,6 +36867,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
@@ -36898,6 +36994,10 @@ static EQUIPMENT_COST_ESTIMATE_CASES: &[TestCase] = &[
                 },
                 RecordField {
                     name: "sorbent_replacement_cost",
+                    value: FieldValue::Number(0.0),
+                },
+                RecordField {
+                    name: "annual_sorbent_cost",
                     value: FieldValue::Number(0.0),
                 },
                 RecordField {
