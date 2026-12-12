@@ -133,7 +133,11 @@ pub(crate) fn estimate(
     }
     let mercury = input.index("mercury")?;
     if settings.basis == "fluid" {
-        if !input.has("H2S") || !(input.z[input.index("H2S")?] > 0.0) {
+        let h2s_positive = input
+            .index("H2S")
+            .map(|index| input.z[index] > 0.0)
+            .unwrap_or(false);
+        if !h2s_positive {
             return Err(AzothError::invalid_input(
                 "components",
                 "Fluid must contain H2S when the H2S basis is the fluid; use the \
@@ -346,8 +350,8 @@ pub(crate) fn estimate(
 }
 
 /// Seeds an absent or zero component at a trace amount, renormalising the rest.
-fn seed_component<'a>(
-    names: &mut Vec<&'a str>,
+fn seed_component(
+    names: &mut Vec<&str>,
     composition: &mut Vec<f64>,
     name: &'static str,
     amount: f64,

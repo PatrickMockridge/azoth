@@ -135,7 +135,7 @@ pub fn design(
         request.max_operation_pressure_pa / PASCALS_PER_BAR * PRESSURE_FACTOR;
     let design_pressure_mpa = design_pressure_bara * MPA_PER_BAR;
     let denominator = 2.0 * ALLOWABLE_STRESS_MPA * JOINT_EFFICIENCY - design_pressure_mpa;
-    if !(denominator > 0.0) {
+    if denominator.is_nan() || denominator <= 0.0 {
         return Err(AzothError::invalid_input(
             "max_operation_pressure",
             format!(
