@@ -12157,10 +12157,10 @@ def umr_pru_flash(
 ) -> UmrPruFlashResult: ...
 def umr_pru_mc_flash(
     components: list[str],
+    component_records: list[MercuryFluidComponent],
     T: float,
     P: float,
     z: list[float],
-    component_records: list[MercuryFluidComponent] | None = None,
 ) -> UmrPruMcFlashResult: ...
 def umrpr_alpha(omega: float, Tr: float) -> UmrprAlphaResult: ...
 def unifac_activity_coefficients(

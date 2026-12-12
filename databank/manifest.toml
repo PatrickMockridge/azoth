@@ -138,10 +138,9 @@ as = "acentric_factor"
 unit = "dimensionless"
 [[upstreams.files.columns]]
 name = "NORMBOIL"
-disposition = "vendored"
+disposition = "used"
 as = "normal_boiling_point_k"
 unit = "K"
-reason = "not-ported: the normal boiling point; NeqSim reads `NORMBOIL` in `thermo/component/`"
 [[upstreams.files.columns]]
 name = "MWAVG"
 disposition = "vendored"

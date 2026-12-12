@@ -2197,7 +2197,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'eos.mercury_fluid_converter',
         "name": 'A characterized fluid converted to UMR-PRU-MC',
         "spec": {'path': 'specs/models/eos/mercury_fluid_converter.toml', 'sha256': '97715c1ff40e6c01ecbaf1a0be8072abd3a3a439f02e227e67d52dde4605b48b'},
-        "code": [{'path': 'python/src/azoth/eos/reference/mercury_fluid_converter.py', 'sha256': '4ac8a592e2d2b3105eb6a0e03ef43ce2620147e37d0fb90952a2c37257605805'}, {'path': 'crates/azoth-eos/src/mercury_fluid_converter.rs', 'sha256': 'cde413c37a1b09b70f12839547f82d69b871be1a92a39a938c2a301d28bf94b8'}],
+        "code": [{'path': 'python/src/azoth/eos/reference/mercury_fluid_converter.py', 'sha256': '4ac8a592e2d2b3105eb6a0e03ef43ce2620147e37d0fb90952a2c37257605805'}, {'path': 'crates/azoth-eos/src/mercury_fluid_converter.rs', 'sha256': 'f4b0a5db6f657ede8bf988805acc40fb2103ca2efa0cda969e966826ef139805'}],
         "source": 'NeqSim master `MercuryFluidConverter`',
         "verification": 'partially_verified',
         "validation_cases": 0,

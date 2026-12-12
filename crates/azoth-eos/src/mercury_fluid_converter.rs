@@ -212,7 +212,7 @@ pub fn mercury_fluid_converter(
     }
 
     if let Some(unit) = unit {
-        if !(other_moles > 0.0) {
+        if !other_moles.is_finite() || other_moles <= 0.0 {
             return Err(AzothError::invalid_input(
                 "component_records",
                 "the fluid needs at least one component in addition to mercury",
