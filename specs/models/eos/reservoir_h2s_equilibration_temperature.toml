@@ -1,0 +1,167 @@
+id = "eos.reservoir_h2s_equilibration_temperature"
+name = "Temperature at which the buffered H2S equals a measured H2S"
+kind = "procedure"
+assumptions = [
+    "**the buffered H2S rises with temperature at fixed composition and pressure**, so a measured H2S inverts to the temperature at which the pyrite-siderite buffer had that H2S; the present temperature is not used.",
+    "**the search is the class's bisection**: 60 steps or until the bracket is 0.01 K wide, each step a full EOS buffer solution at that temperature.",
+    "**a measured value outside the buffered range between the bounds is an absent temperature**, not a clamped one; the bounds default to 293.15-523.15 K.",
+    "**the exchange is a thermodynamic limit**: kinetics, mineral availability and aqueous speciation are outside the model.",
+]
+references = [
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/ReservoirH2SEstimator.equilibrationTemperature` is the port source.",
+    "`validation/neqsim/ReservoirH2SEstimatorProbe.java` and `captures/reservoir_h2s_estimator_probe.tsv` - the inversions and the bounds this model is held to.",
+]
+[source]
+standard = "NeqSim master `ReservoirH2SEstimator`"
+edition = "the equilibration-temperature bisection, its default bounds and its outside-the-range answer, ported verbatim."
+
+[source.neqsim]
+class = "ReservoirH2SEstimator"
+members = [
+    "ReservoirH2SEstimator.equilibrationTemperature",
+    "ReservoirH2SEstimator.bufferedPpmAt",
+    "ReservoirH2SEstimator.estimate",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "buffered_h2s_temperature_bisection"
+initialisation = "temperature_bounds"
+convergence = "absolute"
+tolerance = 0.01
+max_iterations = 60
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the reservoir fluid is made of, by name, resolved against the component databank. The fluid must contain methane and CO2."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk", "umr_pru_mc", "srk_twucoon_statoil"]
+description = "the fluid model whose cubic, alpha and mixing rule the buffer solution uses."
+[inputs.T]
+unit = "K"
+description = "the present temperature; not used by the search, recorded so the fluid state is complete."
+[inputs.P]
+unit = "Pa"
+description = "the reservoir pressure the buffer is evaluated at."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions. Checked rather than renormalised."
+[inputs.measured_h2s_ppm]
+unit = "dimensionless"
+description = "the measured H2S of the reservoir fluid, in mole ppm."
+[inputs.fe_carbonate_activity]
+unit = "dimensionless"
+optional = true
+description = "the FeCO3 activity in the carbonate; absent takes the class's NCS-calibrated 0.38."
+[inputs.water_activity]
+unit = "dimensionless"
+optional = true
+description = "the formation-water activity; absent is 1."
+[inputs.sulfate_minerals_present]
+type = "boolean"
+optional = true
+description = "whether anhydrite or another sulfate mineral is present; absent is false, which is the class's default and does not change the inversion."
+[inputs.low_temperature]
+unit = "K"
+optional = true
+description = "the lower bound of the search; absent takes 293.15 K."
+[inputs.high_temperature]
+unit = "K"
+optional = true
+description = "the upper bound of the search; absent takes 523.15 K."
+[outputs.temperature]
+unit = "K"
+optional = true
+description = "The temperature at which the buffered H2S equals the measured value; absent when the measured value lies outside the buffered range between the bounds."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "measured_h2s_ppm"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the class refuses a non-positive measured H2S; ln of it has no answer"
+[[valid_range]]
+quantity = "fe_carbonate_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "water_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "low_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; the bounds must satisfy 0 < low < high"
+[[valid_range]]
+quantity = "high_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; the bounds must satisfy 0 < low < high"
+[[provenance.constants]]
+name = "DEFAULT_LOW_TEMPERATURE"
+value = 293.15
+source = "NeqSim `ReservoirH2SEstimator.equilibrationTemperature` (the one-argument overload's lower bound)"
+[[provenance.constants]]
+name = "DEFAULT_HIGH_TEMPERATURE"
+value = 523.15
+source = "NeqSim `ReservoirH2SEstimator.equilibrationTemperature` (the one-argument overload's upper bound)"
+[[provenance.constants]]
+name = "BISECTION_TOLERANCE"
+value = 0.01
+source = "NeqSim `ReservoirH2SEstimator.equilibrationTemperature` (`hi - lo > 0.01`)"
+[[provenance.constants]]
+name = "BISECTION_MAX_ITERATIONS"
+value = 60.0
+source = "NeqSim `ReservoirH2SEstimator.equilibrationTemperature`"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ReservoirH2SEstimator.equilibrationTemperature"
+
+[provenance.algorithm.convergence]
+source = "NeqSim ReservoirH2SEstimator.equilibrationTemperature"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReservoirH2SEstimator.equilibrationTemperature (the bound pair)"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim ReservoirH2SEstimator.equilibrationTemperature"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ReservoirH2SEstimator.equilibrationTemperature"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim ReservoirH2SEstimator.equilibrationTemperature"
+
+[implementations]
+python = "azoth.eos.reservoir_h2s_equilibration_temperature"
+rust = "azoth_eos::reservoir_h2s_equilibration_temperature"

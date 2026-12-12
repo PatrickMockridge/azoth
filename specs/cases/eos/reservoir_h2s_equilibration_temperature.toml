@@ -1,0 +1,44 @@
+model = "eos.reservoir_h2s_equilibration_temperature"
+[[cases]]
+id = "inverts_the_buffer_at_140_c_500_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`, from validation/neqsim/ReservoirH2SEstimatorProbe.java and captures/reservoir_h2s_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 413.15
+P = 50.0e6
+z = [0.0050000000000000001, 0.029999999999999999, 0.77000000000000002, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+measured_h2s_ppm = 6.4807136768613525
+[cases.expected]
+temperature = 413.15106811523435
+
+[[cases]]
+id = "doubling_the_h2s_is_about_twenty_kelvin_hotter"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`, from validation/neqsim/ReservoirH2SEstimatorProbe.java and captures/reservoir_h2s_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 413.15
+P = 50.0e6
+z = [0.0050000000000000001, 0.029999999999999999, 0.77000000000000002, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+measured_h2s_ppm = 12.961427353722705
+[cases.expected]
+temperature = 434.15204467773435
+
+[[cases]]
+id = "the_bounds_are_the_callers"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirH2SEstimator`, from validation/neqsim/ReservoirH2SEstimatorProbe.java and captures/reservoir_h2s_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 413.15
+P = 50.0e6
+z = [0.0050000000000000001, 0.029999999999999999, 0.77000000000000002, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+measured_h2s_ppm = 6.4807136768613525
+low_temperature = 350.0
+high_temperature = 450.0
+[cases.expected]
+temperature = 413.1500244140625

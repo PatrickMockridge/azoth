@@ -12786,15 +12786,15 @@ pub struct PyMineralH2sBufferResult {
     /// ln of the equilibrium gas fugacity quotient, including the pressure correction and the condensed activities.
     #[pyo3(get)]
     pub ln_fugacity_quotient: f64,
-    /// ln of the target H2S fugacity divided by 1 bar.
+    /// ln of the target H2S fugacity divided by 1 bar; absent for `siderite-magnetite`, whose reaction carries no H2S.
     #[pyo3(get)]
-    pub ln_fugacity: f64,
-    /// The H2S fugacity the buffer fixes.
+    pub ln_fugacity: Option<f64>,
+    /// The H2S fugacity the buffer fixes; absent for `siderite-magnetite`.
     #[pyo3(get)]
-    pub fugacity: PyQty,
-    /// The standard enthalpy of reaction per mole of H2S.
+    pub fugacity: Option<PyQty>,
+    /// The standard enthalpy of reaction per mole of H2S; absent for `siderite-magnetite`.
     #[pyo3(get)]
-    pub enthalpy_per_mole_h2s: PyQty,
+    pub enthalpy_per_mole_h2s: Option<PyQty>,
     /// The sum of the gas stoichiometric coefficients.
     #[pyo3(get)]
     pub gas_mole_change: f64,
@@ -12858,14 +12858,14 @@ impl From<&azoth_eos::results::MineralH2sBufferResult> for PyMineralH2sBufferRes
             condensed_pressure_correction: r.condensed_pressure_correction,
             ln_fugacity_quotient: r.ln_fugacity_quotient,
             ln_fugacity: r.ln_fugacity,
-            fugacity: PyQty {
-                magnitude_si: r.fugacity.value,
+            fugacity: r.fugacity.map(|v| PyQty {
+                magnitude_si: v.value,
                 unit: "bar".to_string(),
-            },
-            enthalpy_per_mole_h2s: PyQty {
-                magnitude_si: r.enthalpy_per_mole_h2s.value,
+            }),
+            enthalpy_per_mole_h2s: r.enthalpy_per_mole_h2s.map(|v| PyQty {
+                magnitude_si: v.value,
                 unit: "J/mol".to_string(),
-            },
+            }),
             gas_mole_change: r.gas_mole_change,
             within_data_range: r.within_data_range,
             metastable_liquid_reference: r.metastable_liquid_reference,
@@ -17359,6 +17359,329 @@ impl From<&azoth_eos::results::RefractiveIndexStabilityResult>
             stability: r.stability.as_str().to_string(),
             stability_description: r.stability_description.clone(),
             critical_dilution_ratio: r.critical_dilution_ratio,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.reservoir_h2s_equilibration_temperature`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ReservoirH2sEquilibrationTemperatureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyReservoirH2sEquilibrationTemperatureResult {
+    /// The temperature at which the buffered H2S equals the measured value; absent when the measured value lies outside the buffered range between the bounds.
+    #[pyo3(get)]
+    pub temperature: Option<PyQty>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyReservoirH2sEquilibrationTemperatureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ReservoirH2sEquilibrationTemperatureResult(temperature={:?}, {} warning(s))",
+            self.temperature,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ReservoirH2sEquilibrationTemperatureResult>
+    for PyReservoirH2sEquilibrationTemperatureResult
+{
+    fn from(r: &azoth_eos::results::ReservoirH2sEquilibrationTemperatureResult) -> Self {
+        Self {
+            temperature: r.temperature.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.reservoir_h2s_estimator`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ReservoirH2sEstimatorResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyReservoirH2sEstimatorResult {
+    /// The buffered H2S mole fraction of the whole fluid times 1e6.
+    #[pyo3(get)]
+    pub h2s_ppm: f64,
+    /// The H2S fugacity at the solution.
+    #[pyo3(get)]
+    pub h2s_fugacity: PyQty,
+    /// log10 of the CO2 fugacity over the siderite-magnetite boundary value; positive means siderite is stable.
+    #[pyo3(get)]
+    pub siderite_stability_margin: f64,
+    /// log10 of the buffered H2S fugacity over the pyrite-pyrrhotite boundary value; positive means pyrite is stable.
+    #[pyo3(get)]
+    pub pyrite_stability_margin: f64,
+    /// Whether both stability margins are positive.
+    #[pyo3(get)]
+    pub buffer_consistent: bool,
+    /// Whether the H2S solve met its tolerance; a false result is the last iterate and carries a warning.
+    #[pyo3(get)]
+    pub converged: bool,
+    /// The FeCO3 activity used.
+    #[pyo3(get)]
+    pub fe_carbonate_activity: f64,
+    /// The water activity used.
+    #[pyo3(get)]
+    pub water_activity: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyReservoirH2sEstimatorResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ReservoirH2sEstimatorResult(h2s_ppm={:?}, h2s_fugacity={:?}, siderite_stability_margin={:?}, pyrite_stability_margin={:?}, buffer_consistent={:?}, converged={:?}, fe_carbonate_activity={:?}, water_activity={:?}, {} warning(s))",
+            self.h2s_ppm,
+            self.h2s_fugacity,
+            self.siderite_stability_margin,
+            self.pyrite_stability_margin,
+            self.buffer_consistent,
+            self.converged,
+            self.fe_carbonate_activity,
+            self.water_activity,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ReservoirH2sEstimatorResult> for PyReservoirH2sEstimatorResult {
+    fn from(r: &azoth_eos::results::ReservoirH2sEstimatorResult) -> Self {
+        Self {
+            h2s_ppm: r.h2s_ppm,
+            h2s_fugacity: PyQty {
+                magnitude_si: r.h2s_fugacity.value,
+                unit: "Pa".to_string(),
+            },
+            siderite_stability_margin: r.siderite_stability_margin,
+            pyrite_stability_margin: r.pyrite_stability_margin,
+            buffer_consistent: r.buffer_consistent,
+            converged: r.converged,
+            fe_carbonate_activity: r.fe_carbonate_activity,
+            water_activity: r.water_activity,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.reservoir_mercury_estimator`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ReservoirMercuryEstimatorResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyReservoirMercuryEstimatorResult {
+    /// The whole-fluid mercury mole fraction at the sulfide limit.
+    #[pyo3(get)]
+    pub sulfide_limit: f64,
+    /// The whole-fluid mercury mole fraction at the liquid-mercury limit.
+    #[pyo3(get)]
+    pub liquid_limit: f64,
+    /// The lower of the sulfide and liquid limits; the class's `getLimitMoleFraction`, not capped.
+    #[pyo3(get)]
+    pub limit: f64,
+    /// The condensed phase that sets the lower limit; the class spells liquid mercury with a space.
+    #[pyo3(get)]
+    pub controlling_phase: String,
+    /// Whether the fluid was given a positive mercury content.
+    #[pyo3(get)]
+    pub has_measured: bool,
+    /// The given mercury mole fraction; absent when the fluid held no mercury.
+    #[pyo3(get)]
+    pub measured: Option<f64>,
+    /// log10(measured / sulfide limit); negative means supply-limited, positive supersaturation. Absent when no content was given.
+    #[pyo3(get)]
+    pub sulfide_saturation_index: Option<f64>,
+    /// log10(measured / liquid limit); positive means free liquid mercury. Absent when no content was given.
+    #[pyo3(get)]
+    pub liquid_saturation_index: Option<f64>,
+    /// The HgS activity at which the given content would be at equilibrium, `a_HgS * measured / sulfide limit`; absent when no content was given.
+    #[pyo3(get)]
+    pub apparent_hgs_activity: Option<f64>,
+    /// The mercury fugacity at the sulfide limit.
+    #[pyo3(get)]
+    pub sulfide_mercury_fugacity: PyQty,
+    /// The mercury fugacity at the liquid-mercury limit, the vapour pressure with the pressure correction.
+    #[pyo3(get)]
+    pub liquid_mercury_fugacity: PyQty,
+    /// The trace mercury fugacity coefficient in the reference phase.
+    #[pyo3(get)]
+    pub mercury_fugacity_coefficient: f64,
+    /// The standard uncertainty of log10 of the sulfide limit, divided by the mercury coefficient.
+    #[pyo3(get)]
+    pub sulfide_limit_log10_uncertainty: f64,
+    /// The H2S fugacity used in the sulfide limit.
+    #[pyo3(get)]
+    pub h2s_fugacity: PyQty,
+    /// The H2S content used in the sulfide limit, in mole ppm.
+    #[pyo3(get)]
+    pub h2s_ppm: f64,
+    /// The HgS activity used.
+    #[pyo3(get)]
+    pub mercury_sulfide_activity: f64,
+    /// The sulfide limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub sulfide_limit_ug_sm3: f64,
+    /// The sulfide limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub sulfide_limit_ug_nm3: f64,
+    /// The sulfide limit mole fraction times 1e9.
+    #[pyo3(get)]
+    pub sulfide_limit_ppb: f64,
+    /// The liquid limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub liquid_limit_ug_sm3: f64,
+    /// The liquid limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub liquid_limit_ug_nm3: f64,
+    /// The liquid limit mole fraction times 1e9.
+    #[pyo3(get)]
+    pub liquid_limit_ppb: f64,
+    /// The controlling limit as micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub limit_ug_sm3: f64,
+    /// The controlling limit as micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub limit_ug_nm3: f64,
+    /// The controlling limit mole fraction times 1e9.
+    #[pyo3(get)]
+    pub limit_ppb: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyReservoirMercuryEstimatorResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ReservoirMercuryEstimatorResult(sulfide_limit={:?}, liquid_limit={:?}, limit={:?}, controlling_phase={:?}, has_measured={:?}, measured={:?}, sulfide_saturation_index={:?}, liquid_saturation_index={:?}, apparent_hgs_activity={:?}, sulfide_mercury_fugacity={:?}, liquid_mercury_fugacity={:?}, mercury_fugacity_coefficient={:?}, sulfide_limit_log10_uncertainty={:?}, h2s_fugacity={:?}, h2s_ppm={:?}, mercury_sulfide_activity={:?}, sulfide_limit_ug_sm3={:?}, sulfide_limit_ug_nm3={:?}, sulfide_limit_ppb={:?}, liquid_limit_ug_sm3={:?}, liquid_limit_ug_nm3={:?}, liquid_limit_ppb={:?}, limit_ug_sm3={:?}, limit_ug_nm3={:?}, limit_ppb={:?}, {} warning(s))",
+            self.sulfide_limit,
+            self.liquid_limit,
+            self.limit,
+            self.controlling_phase,
+            self.has_measured,
+            self.measured,
+            self.sulfide_saturation_index,
+            self.liquid_saturation_index,
+            self.apparent_hgs_activity,
+            self.sulfide_mercury_fugacity,
+            self.liquid_mercury_fugacity,
+            self.mercury_fugacity_coefficient,
+            self.sulfide_limit_log10_uncertainty,
+            self.h2s_fugacity,
+            self.h2s_ppm,
+            self.mercury_sulfide_activity,
+            self.sulfide_limit_ug_sm3,
+            self.sulfide_limit_ug_nm3,
+            self.sulfide_limit_ppb,
+            self.liquid_limit_ug_sm3,
+            self.liquid_limit_ug_nm3,
+            self.liquid_limit_ppb,
+            self.limit_ug_sm3,
+            self.limit_ug_nm3,
+            self.limit_ppb,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ReservoirMercuryEstimatorResult>
+    for PyReservoirMercuryEstimatorResult
+{
+    fn from(r: &azoth_eos::results::ReservoirMercuryEstimatorResult) -> Self {
+        Self {
+            sulfide_limit: r.sulfide_limit,
+            liquid_limit: r.liquid_limit,
+            limit: r.limit,
+            controlling_phase: r.controlling_phase.clone(),
+            has_measured: r.has_measured,
+            measured: r.measured,
+            sulfide_saturation_index: r.sulfide_saturation_index,
+            liquid_saturation_index: r.liquid_saturation_index,
+            apparent_hgs_activity: r.apparent_hgs_activity,
+            sulfide_mercury_fugacity: PyQty {
+                magnitude_si: r.sulfide_mercury_fugacity.value,
+                unit: "Pa".to_string(),
+            },
+            liquid_mercury_fugacity: PyQty {
+                magnitude_si: r.liquid_mercury_fugacity.value,
+                unit: "Pa".to_string(),
+            },
+            mercury_fugacity_coefficient: r.mercury_fugacity_coefficient,
+            sulfide_limit_log10_uncertainty: r.sulfide_limit_log10_uncertainty,
+            h2s_fugacity: PyQty {
+                magnitude_si: r.h2s_fugacity.value,
+                unit: "Pa".to_string(),
+            },
+            h2s_ppm: r.h2s_ppm,
+            mercury_sulfide_activity: r.mercury_sulfide_activity,
+            sulfide_limit_ug_sm3: r.sulfide_limit_ug_sm3,
+            sulfide_limit_ug_nm3: r.sulfide_limit_ug_nm3,
+            sulfide_limit_ppb: r.sulfide_limit_ppb,
+            liquid_limit_ug_sm3: r.liquid_limit_ug_sm3,
+            liquid_limit_ug_nm3: r.liquid_limit_ug_nm3,
+            liquid_limit_ppb: r.liquid_limit_ppb,
+            limit_ug_sm3: r.limit_ug_sm3,
+            limit_ug_nm3: r.limit_ug_nm3,
+            limit_ppb: r.limit_ppb,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.reservoir_mercury_saturation_temperature`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ReservoirMercurySaturationTemperatureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyReservoirMercurySaturationTemperatureResult {
+    /// The temperature at which the sulfide limit equals the given mercury content; absent when the content lies outside the limits between the bounds.
+    #[pyo3(get)]
+    pub temperature: Option<PyQty>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyReservoirMercurySaturationTemperatureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ReservoirMercurySaturationTemperatureResult(temperature={:?}, {} warning(s))",
+            self.temperature,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ReservoirMercurySaturationTemperatureResult>
+    for PyReservoirMercurySaturationTemperatureResult
+{
+    fn from(r: &azoth_eos::results::ReservoirMercurySaturationTemperatureResult) -> Self {
+        Self {
+            temperature: r.temperature.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
             warnings: transport(&r.warnings),
         }
     }

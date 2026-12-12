@@ -955,22 +955,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier4.minerals.reservoir_estimators.port"
-tier = 4
-title = "Minerals — reservoir estimators"
-state = "port"
-loc = 1123
-deps = 8
-capture = ""
-new_solver = false
-size = "M"
-blocked_by = "both estimators clone the reservoir fluid and solve the buffered gas by repeated TPflash (SolidGasReactionEquilibrium.solveForGas and solveGasExchange), reading component fugacities from a SystemInterface; the mercury estimator also reads MercuryPhaseEquilibrium, and the H2S estimator needs MineralH2SBuffers.sideriteMagnetite, which is outside all() and so outside the buffer calc"
-classes = [
-    "ReservoirH2SEstimator",
-    "ReservoirMercuryEstimator",
-]
-
-[[package]]
 id = "tier4.reference_equations_of_state.port"
 tier = 4
 title = "Reference equations of state"

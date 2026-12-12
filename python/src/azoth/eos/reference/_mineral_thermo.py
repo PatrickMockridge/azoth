@@ -1,8 +1,9 @@
 """The standard-state species table and the mineral-buffer reaction catalogue.
 
 Data: ``StandardStateSpecies``'s fifteen factories and the ``all()`` catalogs of
-``MineralH2SBuffers`` and ``MineralMercuryBuffers`` at pin ``588eeac``. The functions
-reproduce the class arithmetic; the two calculators that float a fluid are not here.
+``MineralH2SBuffers`` and ``MineralMercuryBuffers`` at pin ``588eeac``, plus
+``MineralH2SBuffers.sideriteMagnetite``, which that catalogue excludes. The functions
+reproduce the class arithmetic; the calculators that float a fluid are not here.
 
 Specs: ``specs/calcs/eos/standard_state_species.toml``,
 ``specs/calcs/eos/mineral_h2s_buffer.toml``,
@@ -478,6 +479,17 @@ H2S_REACTIONS: tuple[Reaction, ...] = (
             ("calcite", 1.0),
             ("H2S", 1.0),
             ("water", 1.0),
+        ),
+    ),
+    Reaction(
+        "siderite-magnetite",
+        "12 FeCO3 + 2 H2O(l) = 4 Fe3O4 + 11 CO2 + CH4",
+        (
+            ("siderite", -12.0),
+            ("water", -2.0),
+            ("magnetite", 4.0),
+            ("CO2", 11.0),
+            ("methane", 1.0),
         ),
     ),
 )

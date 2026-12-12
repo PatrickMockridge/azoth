@@ -2136,15 +2136,21 @@ fn calc_68(inputs: &Value) -> Result<Outcome, Outcome> {
                     "ln_fugacity_quotient".to_string(),
                     json!(r.ln_fugacity_quotient),
                 );
-                outputs.insert("ln_fugacity".to_string(), json!(r.ln_fugacity));
-                outputs.insert(
-                    "fugacity".to_string(),
-                    json!({"magnitude_si": r.fugacity.value, "unit": "bar"}),
-                );
-                outputs.insert(
-                    "enthalpy_per_mole_h2s".to_string(),
-                    json!({"magnitude_si": r.enthalpy_per_mole_h2s.value, "unit": "J/mol"}),
-                );
+                if let Some(value) = r.ln_fugacity {
+                    outputs.insert("ln_fugacity".to_string(), json!(value));
+                }
+                if let Some(value) = r.fugacity {
+                    outputs.insert(
+                        "fugacity".to_string(),
+                        json!({"magnitude_si": value.value, "unit": "bar"}),
+                    );
+                }
+                if let Some(value) = r.enthalpy_per_mole_h2s {
+                    outputs.insert(
+                        "enthalpy_per_mole_h2s".to_string(),
+                        json!({"magnitude_si": value.value, "unit": "J/mol"}),
+                    );
+                }
                 outputs.insert("gas_mole_change".to_string(), json!(r.gas_mole_change));
                 outputs.insert("within_data_range".to_string(), json!(r.within_data_range));
                 outputs.insert(

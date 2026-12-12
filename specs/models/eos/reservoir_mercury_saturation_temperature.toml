@@ -1,0 +1,185 @@
+id = "eos.reservoir_mercury_saturation_temperature"
+name = "Temperature at which a mercury content equals the sulfide limit"
+kind = "procedure"
+assumptions = [
+    "**the sulfide limit rises with temperature at fixed composition and pressure**, so a mercury content inverts to the temperature at which the sulfide has that limit; above it the sulfide cannot hold the content back.",
+    "**the search is the class's bisection**: 60 steps or until the bracket is 0.01 K wide, each step a full EOS estimate at that temperature and the fluid's pressure.",
+    "**a content outside the limits between the bounds is an absent temperature**, not a clamped one; the bounds default to 293.15-523.15 K.",
+    "**the estimate at every step uses the given polymorph, basis and activities**, and the limit searched is the sulfide limit, not the lower of the two limits.",
+]
+references = [
+    "Robie, R. A.; Hemingway, B. S. (1995). \"Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar (10^5 Pascals) Pressure and at Higher Temperatures.\" USGS Bulletin 2131.",
+    "Chase, M. W. (1998). \"NIST-JANAF Thermochemical Tables, Fourth Edition.\" Journal of Physical and Chemical Reference Data, Monograph 9.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/util/mineral/ReservoirMercuryEstimator.sulfideSaturationTemperature` and `sulfideLimitAt` are the port sources.",
+    "`validation/neqsim/ReservoirMercuryEstimatorProbe.java` and `captures/reservoir_mercury_estimator_probe.tsv` - the inversions and the bounds this model is held to.",
+]
+[source]
+standard = "NeqSim master `ReservoirMercuryEstimator`"
+edition = "the sulfide saturation-temperature bisection, its default bounds and its outside-the-range answer, ported verbatim."
+
+[source.neqsim]
+class = "ReservoirMercuryEstimator"
+members = [
+    "ReservoirMercuryEstimator.sulfideSaturationTemperature",
+    "ReservoirMercuryEstimator.sulfideLimitAt",
+    "ReservoirMercuryEstimator.estimate",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "sulfide_limit_temperature_bisection"
+initialisation = "temperature_bounds"
+convergence = "absolute"
+tolerance = 0.01
+max_iterations = 60
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the reservoir fluid is made of, by name, resolved against the component databank. The fluid must contain methane and CO2."
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk", "umr_pru_mc", "srk_twucoon_statoil"]
+description = "the fluid model whose cubic, alpha and mixing rule the estimate uses."
+[inputs.T]
+unit = "K"
+description = "the present temperature; not used by the search, recorded so the fluid state is complete."
+[inputs.P]
+unit = "Pa"
+description = "the reservoir pressure the sulfide limit is evaluated at."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions. Checked rather than renormalised; any mercury entry is replaced by the trace reference inside the estimate."
+[inputs.mercury_mole_fraction]
+unit = "dimensionless"
+description = "the mercury content of the reservoir fluid whose saturation temperature is sought."
+[inputs.sulfide_phase]
+type = "enum"
+values = ["cinnabar", "metacinnabar"]
+optional = true
+description = "the mercury sulfide polymorph; absent is the class's cinnabar."
+[inputs.hydrogen_sulfide_basis]
+type = "enum"
+values = ["pyrite_siderite_buffer", "fluid"]
+optional = true
+description = "where the sulfide limit's H2S fugacity comes from; absent is the class's pyrite-siderite buffer. The fluid basis requires H2S in the fluid."
+[inputs.mercury_sulfide_activity]
+unit = "dimensionless"
+optional = true
+description = "the HgS activity in the sulfide; absent is 1."
+[inputs.fe_carbonate_activity]
+unit = "dimensionless"
+optional = true
+description = "the FeCO3 activity for the pyrite-siderite basis; absent takes the class's NCS-calibrated 0.38."
+[inputs.water_activity]
+unit = "dimensionless"
+optional = true
+description = "the formation-water activity; absent is 1."
+[inputs.low_temperature]
+unit = "K"
+optional = true
+description = "the lower bound of the search; absent takes 293.15 K."
+[inputs.high_temperature]
+unit = "K"
+optional = true
+description = "the upper bound of the search; absent takes 523.15 K."
+[outputs.temperature]
+unit = "K"
+optional = true
+description = "The temperature at which the sulfide limit equals the given mercury content; absent when the content lies outside the limits between the bounds."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "mercury_mole_fraction"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the class refuses a non-positive mercury content; ln of it has no answer"
+[[valid_range]]
+quantity = "mercury_sulfide_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "fe_carbonate_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "water_activity"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "an activity is in (0, 1]; the class throws outside it"
+[[valid_range]]
+quantity = "low_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; the bounds must satisfy 0 < low < high"
+[[valid_range]]
+quantity = "high_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; the bounds must satisfy 0 < low < high"
+[[provenance.constants]]
+name = "DEFAULT_LOW_TEMPERATURE"
+value = 293.15
+source = "NeqSim `ReservoirMercuryEstimator.sulfideSaturationTemperature` (the one-argument overload's lower bound)"
+[[provenance.constants]]
+name = "DEFAULT_HIGH_TEMPERATURE"
+value = 523.15
+source = "NeqSim `ReservoirMercuryEstimator.sulfideSaturationTemperature` (the one-argument overload's upper bound)"
+[[provenance.constants]]
+name = "BISECTION_TOLERANCE"
+value = 0.01
+source = "NeqSim `ReservoirMercuryEstimator.sulfideSaturationTemperature` (`hi - lo > 0.01`)"
+[[provenance.constants]]
+name = "BISECTION_MAX_ITERATIONS"
+value = 60.0
+source = "NeqSim `ReservoirMercuryEstimator.sulfideSaturationTemperature`"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ReservoirMercuryEstimator.sulfideSaturationTemperature"
+
+[provenance.algorithm.convergence]
+source = "NeqSim ReservoirMercuryEstimator.sulfideSaturationTemperature"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReservoirMercuryEstimator.sulfideSaturationTemperature (the bound pair)"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim ReservoirMercuryEstimator.sulfideSaturationTemperature"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ReservoirMercuryEstimator.sulfideSaturationTemperature"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim ReservoirMercuryEstimator.sulfideSaturationTemperature"
+
+[implementations]
+python = "azoth.eos.reservoir_mercury_saturation_temperature"
+rust = "azoth_eos::reservoir_mercury_saturation_temperature"

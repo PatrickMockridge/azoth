@@ -1,8 +1,9 @@
 //! The standard-state species table and the mineral-buffer reaction catalogue.
 //!
 //! Data: `StandardStateSpecies`'s fifteen factories and the `all()` catalogs of
-//! `MineralH2SBuffers` and `MineralMercuryBuffers` at pin `588eeac`. The functions
-//! reproduce the class arithmetic; the two calculators that float a fluid are not here.
+//! `MineralH2SBuffers` and `MineralMercuryBuffers` at pin `588eeac`, plus
+//! `MineralH2SBuffers.sideriteMagnetite`, which that catalogue excludes. The functions
+//! reproduce the class arithmetic; the calculators that float a fluid are not here.
 //!
 //! Specs: `specs/calcs/eos/standard_state_species.toml`,
 //! `specs/calcs/eos/mineral_h2s_buffer.toml`,
@@ -578,6 +579,29 @@ static PYRRHOTITE_SIDERITE_COMPONENTS: [ReactionComponent; 5] = [
     },
 ];
 
+static SIDERITE_MAGNETITE_COMPONENTS: [ReactionComponent; 5] = [
+    ReactionComponent {
+        species: "siderite",
+        coefficient: -12.0,
+    },
+    ReactionComponent {
+        species: "water",
+        coefficient: -2.0,
+    },
+    ReactionComponent {
+        species: "magnetite",
+        coefficient: 4.0,
+    },
+    ReactionComponent {
+        species: "CO2",
+        coefficient: 11.0,
+    },
+    ReactionComponent {
+        species: "methane",
+        coefficient: 1.0,
+    },
+];
+
 static ANHYDRITE_TSR_COMPONENTS: [ReactionComponent; 5] = [
     ReactionComponent {
         species: "anhydrite",
@@ -766,8 +790,9 @@ static METACINNABAR_PYRITE_SIDERITE_COMPONENTS: [ReactionComponent; 7] = [
     },
 ];
 
-/// The six `MineralH2SBuffers.all()` reactions.
-pub static H2S_REACTIONS: [Reaction; 6] = [
+/// The six `MineralH2SBuffers.all()` reactions, then the standalone
+/// `sideriteMagnetite()` factory the catalogue excludes because it carries no H2S.
+pub static H2S_REACTIONS: [Reaction; 7] = [
     Reaction {
         key: "pyrite-pyrrhotite",
         name: "4 FeS2 + CH4 + 2 H2O(l) = 4 FeS + 4 H2S + CO2",
@@ -797,6 +822,11 @@ pub static H2S_REACTIONS: [Reaction; 6] = [
         key: "anhydrite-TSR",
         name: "CaSO4 + CH4 = CaCO3 + H2S + H2O(l)",
         components: &ANHYDRITE_TSR_COMPONENTS,
+    },
+    Reaction {
+        key: "siderite-magnetite",
+        name: "12 FeCO3 + 2 H2O(l) = 4 Fe3O4 + 11 CO2 + CH4",
+        components: &SIDERITE_MAGNETITE_COMPONENTS,
     },
 ];
 
@@ -1300,10 +1330,10 @@ mod tests {
 
     #[test]
     fn the_catalogues_carry_their_keys() {
-        assert_eq!(H2S_REACTIONS.len(), 6);
+        assert_eq!(H2S_REACTIONS.len(), 7);
         assert_eq!(HG_REACTIONS.len(), 7);
         assert!(reaction(&H2S_REACTIONS, "anhydrite-TSR").is_some());
         assert!(reaction(&HG_REACTIONS, "metacinnabar-pyrite-siderite").is_some());
-        assert!(reaction(&H2S_REACTIONS, "siderite-magnetite").is_none());
+        assert!(reaction(&H2S_REACTIONS, "siderite-magnetite").is_some());
     }
 }

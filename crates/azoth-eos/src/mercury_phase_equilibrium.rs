@@ -91,7 +91,9 @@ impl WorkPhase {
 }
 
 /// The mixture a fluid model names; the pure reference's builder is separate.
-fn fluid_mixture(eos: &str, names: &[&str]) -> Result<Mixture> {
+///
+/// Shared with the reservoir estimators, whose mineral gas solve floats the same fluids.
+pub(crate) fn fluid_mixture(eos: &str, names: &[&str]) -> Result<Mixture> {
     match eos {
         "umr_pru_mc" => Ok(umr_pru_mc_mixture_of(names)?.0),
         "srk" => Ok(mixture_of(names, Cubic::Srk, None)?.0),

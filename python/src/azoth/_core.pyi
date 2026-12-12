@@ -4842,9 +4842,9 @@ class MineralH2sBufferResult:
     standard_entropy: Qty
     condensed_pressure_correction: float
     ln_fugacity_quotient: float
-    ln_fugacity: float
-    fugacity: Qty
-    enthalpy_per_mole_h2s: Qty
+    ln_fugacity: float | None
+    fugacity: Qty | None
+    enthalpy_per_mole_h2s: Qty | None
     gas_mole_change: float
     within_data_range: bool
     metastable_liquid_reference: bool
@@ -5481,6 +5481,57 @@ class RefractiveIndexStabilityResult:
     stability: RiStability
     stability_description: str
     critical_dilution_ratio: float | None
+    warnings: list[Warning]
+
+@final
+class ReservoirH2sEquilibrationTemperatureResult:
+    temperature: Qty | None
+    warnings: list[Warning]
+
+@final
+class ReservoirH2sEstimatorResult:
+    h2s_ppm: float
+    h2s_fugacity: Qty
+    siderite_stability_margin: float
+    pyrite_stability_margin: float
+    buffer_consistent: bool
+    converged: bool
+    fe_carbonate_activity: float
+    water_activity: float
+    warnings: list[Warning]
+
+@final
+class ReservoirMercuryEstimatorResult:
+    sulfide_limit: float
+    liquid_limit: float
+    limit: float
+    controlling_phase: str
+    has_measured: bool
+    measured: float | None
+    sulfide_saturation_index: float | None
+    liquid_saturation_index: float | None
+    apparent_hgs_activity: float | None
+    sulfide_mercury_fugacity: Qty
+    liquid_mercury_fugacity: Qty
+    mercury_fugacity_coefficient: float
+    sulfide_limit_log10_uncertainty: float
+    h2s_fugacity: Qty
+    h2s_ppm: float
+    mercury_sulfide_activity: float
+    sulfide_limit_ug_sm3: float
+    sulfide_limit_ug_nm3: float
+    sulfide_limit_ppb: float
+    liquid_limit_ug_sm3: float
+    liquid_limit_ug_nm3: float
+    liquid_limit_ppb: float
+    limit_ug_sm3: float
+    limit_ug_nm3: float
+    limit_ppb: float
+    warnings: list[Warning]
+
+@final
+class ReservoirMercurySaturationTemperatureResult:
+    temperature: Qty | None
     warnings: list[Warning]
 
 @final
@@ -11619,6 +11670,56 @@ def refractive_index_stability(
     onset_refractive_index: float | None = None,
     heptane_fraction_at_onset: float | None = None,
 ) -> RefractiveIndexStabilityResult: ...
+def reservoir_h2s_equilibration_temperature(
+    components: list[str],
+    eos: str,
+    T: float,
+    P: float,
+    z: list[float],
+    measured_h2s_ppm: float,
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+    sulfate_minerals_present: bool | None = None,
+    low_temperature: float | None = None,
+    high_temperature: float | None = None,
+) -> ReservoirH2sEquilibrationTemperatureResult: ...
+def reservoir_h2s_estimator(
+    components: list[str],
+    eos: str,
+    T: float,
+    P: float,
+    z: list[float],
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+    sulfate_minerals_present: bool | None = None,
+) -> ReservoirH2sEstimatorResult: ...
+def reservoir_mercury_estimator(
+    components: list[str],
+    eos: str,
+    T: float,
+    P: float,
+    z: list[float],
+    sulfide_phase: str | None = None,
+    hydrogen_sulfide_basis: str | None = None,
+    mercury_sulfide_activity: float | None = None,
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+) -> ReservoirMercuryEstimatorResult: ...
+def reservoir_mercury_saturation_temperature(
+    components: list[str],
+    eos: str,
+    T: float,
+    P: float,
+    z: list[float],
+    mercury_mole_fraction: float,
+    sulfide_phase: str | None = None,
+    hydrogen_sulfide_basis: str | None = None,
+    mercury_sulfide_activity: float | None = None,
+    fe_carbonate_activity: float | None = None,
+    water_activity: float | None = None,
+    low_temperature: float | None = None,
+    high_temperature: float | None = None,
+) -> ReservoirMercurySaturationTemperatureResult: ...
 def rk_alpha_ab(Tr: float, Pr: float) -> RkAlphaAbResult: ...
 def rk_departure(a_reduced: float, b_reduced: float, z: float) -> RkDepartureResult: ...
 def rk_phase(

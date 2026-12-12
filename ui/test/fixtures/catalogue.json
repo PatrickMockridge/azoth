@@ -9609,7 +9609,8 @@
             "pyrite-magnetite",
             "pyrrhotite-magnetite",
             "pyrrhotite-siderite",
-            "anhydrite-TSR"
+            "anhydrite-TSR",
+            "siderite-magnetite"
           ]
         },
         {
@@ -9918,29 +9919,29 @@
           "values": []
         },
         {
-          "description": "ln of the target H2S fugacity divided by 1 bar.\n",
+          "description": "ln of the target H2S fugacity divided by 1 bar; absent for `siderite-magnetite`, whose reaction carries no H2S.\n",
           "dimension": "dimensionless",
           "kind": "quantity",
           "name": "ln_fugacity",
-          "optional": false,
+          "optional": true,
           "unit": "dimensionless",
           "values": []
         },
         {
-          "description": "The H2S fugacity the buffer fixes.\n",
+          "description": "The H2S fugacity the buffer fixes; absent for `siderite-magnetite`.\n",
           "dimension": "pressure",
           "kind": "quantity",
           "name": "fugacity",
-          "optional": false,
+          "optional": true,
           "unit": "bar",
           "values": []
         },
         {
-          "description": "The standard enthalpy of reaction per mole of H2S.\n",
+          "description": "The standard enthalpy of reaction per mole of H2S; absent for `siderite-magnetite`.\n",
           "dimension": "molar_energy",
           "kind": "quantity",
           "name": "enthalpy_per_mole_h2s",
-          "optional": false,
+          "optional": true,
           "unit": "J/mol",
           "values": []
         },
@@ -9982,10 +9983,10 @@
         }
       ],
       "provenance": {
-        "python_sha256": "6d51c585dcfe68c28ed90086c1303b28752a8c112a99c4df03d35eabc14f64b2",
-        "rust_sha256": "162df9101782bd3cbfd71df64eacb6406887fadbd78640537819295bb8c89278",
-        "spec_sha256": "19bd0eb5a7efb441881d589d2d7a0b7a319ae960e3de749a49f2a9740e1a517a",
-        "tests_active": 9,
+        "python_sha256": "f2f4d4fc96ce1b996200b6017baf5212ba42a847411878bd189701e0a43c0438",
+        "rust_sha256": "fc80408898fa134ac43b2bff53eff4ef641e12d5beba8d2b49c27b0179cb8a89",
+        "spec_sha256": "c6f763d7c738c96bd43c6d6d4a5fec1cc6a796b389d1707394be9ba31b08b500",
+        "tests_active": 10,
         "tests_skipped": 0,
         "validation_cases": 0,
         "verification": "partially_verified"

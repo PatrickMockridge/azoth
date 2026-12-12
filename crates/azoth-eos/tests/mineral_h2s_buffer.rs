@@ -52,8 +52,13 @@ fn every_case_in_the_spec() {
                         result.condensed_pressure_correction,
                     ),
                     ("ln_fugacity_quotient", result.ln_fugacity_quotient),
-                    ("ln_fugacity", result.ln_fugacity),
-                    ("enthalpy_per_mole_h2s", result.enthalpy_per_mole_h2s.value),
+                    ("ln_fugacity", result.ln_fugacity.unwrap_or(f64::NAN)),
+                    (
+                        "enthalpy_per_mole_h2s",
+                        result
+                            .enthalpy_per_mole_h2s
+                            .map_or(f64::NAN, |value| value.value),
+                    ),
                     ("gas_mole_change", result.gas_mole_change),
                 ] {
                     if let Some(expected) = case.expected_value(field) {
@@ -67,7 +72,7 @@ fn every_case_in_the_spec() {
                 }
                 if let Some(expected) = case.expected_value("fugacity") {
                     common::assert_close(
-                        result.fugacity.value,
+                        result.fugacity.map_or(f64::NAN, |value| value.value),
                         expected * 1.0e5,
                         case.tolerance,
                         &format!("{context}::fugacity"),
@@ -108,6 +113,34 @@ fn every_case_in_the_spec() {
         executed >= 8,
         "expected several active cases, ran {executed}"
     );
+}
+
+#[test]
+fn the_siderite_magnetite_boundary_has_no_h2s_outputs() {
+    let result = mineral_h2s_buffer(
+        "siderite-magnetite",
+        kelvins(413.15),
+        bars(500.0),
+        Some(bars(419.1888035464011)),
+        Some(bars(12.02909130120789)),
+        None,
+        Some(0.38),
+        None,
+        None,
+        None,
+        None,
+        None,
+    )
+    .expect("the boundary quotient computes");
+    assert!(result.ln_fugacity.is_none());
+    assert!(result.fugacity.is_none());
+    assert!(result.enthalpy_per_mole_h2s.is_none());
+    assert!(
+        (result.ln_fugacity_quotient + 14.030149431915298).abs() < 1.0e-12,
+        "{}",
+        result.ln_fugacity_quotient
+    );
+    assert!((result.gas_mole_change - 12.0).abs() < 1.0e-12);
 }
 
 #[test]

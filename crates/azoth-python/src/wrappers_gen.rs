@@ -7240,6 +7240,170 @@ pub fn refractive_index_stability(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Temperature at which the buffered H2S equals a measured H2S.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, T, P, z, measured_h2s_ppm, fe_carbonate_activity, water_activity, sulfate_minerals_present, low_temperature, high_temperature))]
+#[pyo3(
+    text_signature = "(components, eos, T, P, z, measured_h2s_ppm, fe_carbonate_activity, water_activity, sulfate_minerals_present, low_temperature, high_temperature)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn reservoir_h2s_equilibration_temperature(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    measured_h2s_ppm: f64,
+    fe_carbonate_activity: Option<f64>,
+    water_activity: Option<f64>,
+    sulfate_minerals_present: Option<bool>,
+    low_temperature: Option<f64>,
+    high_temperature: Option<f64>,
+) -> PyResult<crate::transport_gen::PyReservoirH2sEquilibrationTemperatureResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    azoth_eos::reservoir_h2s_equilibration_temperature::reservoir_h2s_equilibration_temperature(
+        &components_refs,
+        eos,
+        kelvins(T),
+        pascals(P),
+        &z,
+        measured_h2s_ppm,
+        fe_carbonate_activity,
+        water_activity,
+        sulfate_minerals_present,
+        low_temperature,
+        high_temperature,
+    )
+    .map(|r| crate::transport_gen::PyReservoirH2sEquilibrationTemperatureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Reservoir H2S from the pyrite-siderite buffer.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, T, P, z, fe_carbonate_activity, water_activity, sulfate_minerals_present))]
+#[pyo3(
+    text_signature = "(components, eos, T, P, z, fe_carbonate_activity, water_activity, sulfate_minerals_present)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn reservoir_h2s_estimator(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    fe_carbonate_activity: Option<f64>,
+    water_activity: Option<f64>,
+    sulfate_minerals_present: Option<bool>,
+) -> PyResult<crate::transport_gen::PyReservoirH2sEstimatorResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    azoth_eos::reservoir_h2s_estimator::reservoir_h2s_estimator(
+        &components_refs,
+        eos,
+        kelvins(T),
+        pascals(P),
+        &z,
+        fe_carbonate_activity,
+        water_activity,
+        sulfate_minerals_present,
+    )
+    .map(|r| crate::transport_gen::PyReservoirH2sEstimatorResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Reservoir mercury limits from sulfide and liquid-mercury equilibrium.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, T, P, z, sulfide_phase, hydrogen_sulfide_basis, mercury_sulfide_activity, fe_carbonate_activity, water_activity))]
+#[pyo3(
+    text_signature = "(components, eos, T, P, z, sulfide_phase, hydrogen_sulfide_basis, mercury_sulfide_activity, fe_carbonate_activity, water_activity)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn reservoir_mercury_estimator(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    sulfide_phase: Option<&str>,
+    hydrogen_sulfide_basis: Option<&str>,
+    mercury_sulfide_activity: Option<f64>,
+    fe_carbonate_activity: Option<f64>,
+    water_activity: Option<f64>,
+) -> PyResult<crate::transport_gen::PyReservoirMercuryEstimatorResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    azoth_eos::reservoir_mercury_estimator::reservoir_mercury_estimator(
+        &components_refs,
+        eos,
+        kelvins(T),
+        pascals(P),
+        &z,
+        sulfide_phase,
+        hydrogen_sulfide_basis,
+        mercury_sulfide_activity,
+        fe_carbonate_activity,
+        water_activity,
+    )
+    .map(|r| crate::transport_gen::PyReservoirMercuryEstimatorResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Temperature at which a mercury content equals the sulfide limit.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, T, P, z, mercury_mole_fraction, sulfide_phase, hydrogen_sulfide_basis, mercury_sulfide_activity, fe_carbonate_activity, water_activity, low_temperature, high_temperature))]
+#[pyo3(
+    text_signature = "(components, eos, T, P, z, mercury_mole_fraction, sulfide_phase, hydrogen_sulfide_basis, mercury_sulfide_activity, fe_carbonate_activity, water_activity, low_temperature, high_temperature)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn reservoir_mercury_saturation_temperature(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    mercury_mole_fraction: f64,
+    sulfide_phase: Option<&str>,
+    hydrogen_sulfide_basis: Option<&str>,
+    mercury_sulfide_activity: Option<f64>,
+    fe_carbonate_activity: Option<f64>,
+    water_activity: Option<f64>,
+    low_temperature: Option<f64>,
+    high_temperature: Option<f64>,
+) -> PyResult<crate::transport_gen::PyReservoirMercurySaturationTemperatureResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    azoth_eos::reservoir_mercury_saturation_temperature::reservoir_mercury_saturation_temperature(
+        &components_refs,
+        eos,
+        kelvins(T),
+        pascals(P),
+        &z,
+        mercury_mole_fraction,
+        sulfide_phase,
+        hydrogen_sulfide_basis,
+        mercury_sulfide_activity,
+        fe_carbonate_activity,
+        water_activity,
+        low_temperature,
+        high_temperature,
+    )
+    .map(|r| crate::transport_gen::PyReservoirMercurySaturationTemperatureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Redlich-Kwong alpha function and reduced attraction parameters.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

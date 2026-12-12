@@ -1,0 +1,44 @@
+model = "eos.reservoir_mercury_saturation_temperature"
+[[cases]]
+id = "inverts_the_sulfide_limit_at_120_c_400_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`, from validation/neqsim/ReservoirMercuryEstimatorProbe.java and captures/reservoir_mercury_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 393.15
+P = 40.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+mercury_mole_fraction = 1.0168341233413823e-05
+[cases.expected]
+temperature = 393.14679565429685
+
+[[cases]]
+id = "a_hundredfold_less_mercury_is_about_sixty_kelvin_colder"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`, from validation/neqsim/ReservoirMercuryEstimatorProbe.java and captures/reservoir_mercury_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 393.15
+P = 40.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+mercury_mole_fraction = 1.0168341233413823e-07
+[cases.expected]
+temperature = 330.80365600585935
+
+[[cases]]
+id = "the_bounds_are_the_callers"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`, from validation/neqsim/ReservoirMercuryEstimatorProbe.java and captures/reservoir_mercury_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 393.15
+P = 40.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+mercury_mole_fraction = 1.0168341233413823e-05
+low_temperature = 350.0
+high_temperature = 450.0
+[cases.expected]
+temperature = 393.1488037109375

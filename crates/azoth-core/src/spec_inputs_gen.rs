@@ -275,6 +275,10 @@
 //!   - specs/models/eos/refractive_index_from_density.toml
 //!   - specs/models/eos/refractive_index_onset_from_sara.toml
 //!   - specs/models/eos/refractive_index_stability.toml
+//!   - specs/models/eos/reservoir_h2s_equilibration_temperature.toml
+//!   - specs/models/eos/reservoir_h2s_estimator.toml
+//!   - specs/models/eos/reservoir_mercury_estimator.toml
+//!   - specs/models/eos/reservoir_mercury_saturation_temperature.toml
 //!   - specs/calcs/eos/rk_alpha_ab.toml
 //!   - specs/calcs/eos/rk_departure.toml
 //!   - specs/models/eos/rk_phase.toml
@@ -3822,6 +3826,130 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "eos.refractive_index_stability",
         "heptane_fraction_at_onset",
         "dimensionless",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "P",
+        "pressure",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "z",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "measured_h2s_ppm",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "fe_carbonate_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "water_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "low_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.reservoir_h2s_equilibration_temperature",
+        "high_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.reservoir_h2s_estimator",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.reservoir_h2s_estimator", "P", "pressure"),
+    ("eos.reservoir_h2s_estimator", "z", "dimensionless"),
+    (
+        "eos.reservoir_h2s_estimator",
+        "fe_carbonate_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_h2s_estimator",
+        "water_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_estimator",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.reservoir_mercury_estimator", "P", "pressure"),
+    ("eos.reservoir_mercury_estimator", "z", "dimensionless"),
+    (
+        "eos.reservoir_mercury_estimator",
+        "mercury_sulfide_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_estimator",
+        "fe_carbonate_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_estimator",
+        "water_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "P",
+        "pressure",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "z",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "mercury_mole_fraction",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "mercury_sulfide_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "fe_carbonate_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "water_activity",
+        "dimensionless",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "low_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.reservoir_mercury_saturation_temperature",
+        "high_temperature",
+        "thermodynamic_temperature",
     ),
     ("eos.rk_alpha_ab", "Tr", "dimensionless"),
     ("eos.rk_alpha_ab", "Pr", "dimensionless"),

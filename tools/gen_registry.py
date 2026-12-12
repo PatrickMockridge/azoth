@@ -214,6 +214,12 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "asphaltene_liquid_split",
         "unstable_at_maximum_pressure",
         "onset_found",
+        # The reservoir estimators' flags: `buffer_consistent` says the pyrite-siderite
+        # buffer applies, and `has_measured` says the mercury case carried a content whose
+        # saturation indices are present. Their model tests read the cases and assert them,
+        # and `python/tests/models/test_model_cases.py` compares them on both backends.
+        "buffer_consistent",
+        "has_measured",
         # The asphaltene fitting's solved flag and the benchmark's pairwise agreement
         # flag; the models' own tests read the cases and assert them, and
         # `python/tests/models/test_model_cases.py` compares them on both backends.

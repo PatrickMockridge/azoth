@@ -1,0 +1,205 @@
+model = "eos.reservoir_mercury_estimator"
+[[cases]]
+id = "a_warm_reservoir_at_110_c_350_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`, from validation/neqsim/ReservoirMercuryEstimatorProbe.java and captures/reservoir_mercury_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 383.15
+P = 35.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+[cases.expected]
+sulfide_limit = 5.4081001784264433e-06
+liquid_limit = 1.0809889461828959e-05
+limit = 5.4081001784264433e-06
+controlling_phase = "cinnabar"
+has_measured = false
+sulfide_mercury_fugacity = 36.839544173641542
+liquid_mercury_fugacity = 73.636099037111535
+mercury_fugacity_coefficient = 0.19462627729419066
+sulfide_limit_log10_uncertainty = 0.49802867140767965
+h2s_fugacity = 32.519923754823097
+h2s_ppm = 1.8888190213467535
+mercury_sulfide_activity = 1.0
+sulfide_limit_ug_sm3 = 45879.424140835406
+sulfide_limit_ug_nm3 = 48398.867046205283
+sulfide_limit_ppb = 5408.1001784264436
+liquid_limit_ug_sm3 = 91705.310029797067
+liquid_limit_ug_nm3 = 96741.25581739191
+liquid_limit_ppb = 10809.88946182896
+limit_ug_sm3 = 45879.424140835406
+limit_ug_nm3 = 48398.867046205283
+limit_ppb = 5408.1001784264436
+
+[[cases]]
+id = "a_hot_reservoir_at_170_c_800_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`, from validation/neqsim/ReservoirMercuryEstimatorProbe.java and captures/reservoir_mercury_estimator_probe.tsv.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 443.15
+P = 80.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+[cases.expected]
+sulfide_limit = 0.00013456821033714422
+liquid_limit = 7.9802310304303702e-05
+limit = 7.9802310304303702e-05
+controlling_phase = "liquid_mercury"
+has_measured = false
+sulfide_mercury_fugacity = 1913.1158964164727
+liquid_mercury_fugacity = 1134.5255170699288
+mercury_fugacity_coefficient = 0.1777087519057616
+sulfide_limit_log10_uncertainty = 0.43412116810912338
+h2s_fugacity = 679.82924019508403
+h2s_ppm = 13.144160602824833
+mercury_sulfide_activity = 1.0
+sulfide_limit_ug_sm3 = 1141604.5920449961
+sulfide_limit_ug_nm3 = 1204295.16944493
+sulfide_limit_ppb = 134568.21033714421
+liquid_limit_ug_sm3 = 677000.04087849706
+liquid_limit_ug_nm3 = 714177.11931545835
+liquid_limit_ppb = 79802.310304303697
+limit_ug_sm3 = 677000.04087849706
+limit_ug_nm3 = 714177.11931545835
+limit_ppb = 79802.310304303697
+
+[[cases]]
+id = "a_trace_hgs_activity_at_90_c_280_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`: HgS activity 0.003; the sulfide limit is exactly 0.003 of the pure-cinnabar limit.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 363.15
+P = 28.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+mercury_sulfide_activity = 0.003
+[cases.expected]
+sulfide_limit = 4.0058715021010412e-09
+liquid_limit = 4.615293275998678e-06
+limit = 4.0058715021010412e-09
+controlling_phase = "cinnabar"
+has_measured = false
+sulfide_mercury_fugacity = 0.02175619538618255
+liquid_mercury_fugacity = 25.066011784076714
+mercury_fugacity_coefficient = 0.19396702507067823
+sulfide_limit_log10_uncertainty = 0.52415582715096454
+h2s_fugacity = 10.455099164104739
+h2s_ppm = 0.80672555961687709
+mercury_sulfide_activity = 0.0030000000000000001
+sulfide_limit_ug_sm3 = 33.983667394277873
+sulfide_limit_ug_nm3 = 35.849861474049604
+sulfide_limit_ppb = 4.0058715021010416
+liquid_limit_ug_sm3 = 39153.675183121253
+liquid_limit_ug_nm3 = 41303.777347796669
+liquid_limit_ppb = 4615.2932759986779
+limit_ug_sm3 = 33.983667394277873
+limit_ug_nm3 = 35.849861474049604
+limit_ppb = 4.0058715021010416
+
+[[cases]]
+id = "the_fluid_h2s_basis_at_120_c_400_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`: H2S 1e-6 as the sulfide limit basis; liquid mercury controls.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane", "H2S"]
+eos = "srk"
+T = 393.15
+P = 40.0e6
+z = [0.0049999950000049996, 0.019999980000019998, 0.77999922000077992, 0.079999920000079994, 0.039999960000039997, 0.024999975000024998, 0.049999950000049996, 9.9999900000099985e-07]
+hydrogen_sulfide_basis = "fluid"
+[cases.expected]
+sulfide_limit = 2.814552934564912e-05
+liquid_limit = 1.5963374983805423e-05
+limit = 1.5963374983805423e-05
+controlling_phase = "liquid_mercury"
+has_measured = false
+sulfide_mercury_fugacity = 214.84420049327417
+liquid_mercury_fugacity = 121.85375849398194
+mercury_fugacity_coefficient = 0.19083332725316632
+sulfide_limit_log10_uncertainty = 0.29983968578988146
+h2s_fugacity = 20.246016059175258
+h2s_ppm = 0.99999900000100006
+mercury_sulfide_activity = 1.0
+sulfide_limit_ug_sm3 = 238771.59000650875
+sulfide_limit_ug_nm3 = 251883.59826971512
+sulfide_limit_ppb = 28145.52934564912
+liquid_limit_ug_sm3 = 135424.71985315718
+liquid_limit_ug_nm3 = 142861.49256848986
+liquid_limit_ppb = 15963.374983805423
+limit_ug_sm3 = 135424.71985315718
+limit_ug_nm3 = 142861.49256848986
+limit_ppb = 15963.374983805423
+
+[[cases]]
+id = "metacinnabar_at_120_c_400_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`: the metacinnabar polymorph; its sulfide limit is higher than cinnabar at the same state.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane"]
+eos = "srk"
+T = 393.15
+P = 40.0e6
+z = [0.0050000000000000001, 0.02, 0.78000000000000003, 0.080000000000000002, 0.040000000000000001, 0.025000000000000001, 0.050000000000000003]
+sulfide_phase = "metacinnabar"
+[cases.expected]
+sulfide_limit = 2.0448283097394713e-05
+liquid_limit = 1.5963358078666903e-05
+limit = 1.5963358078666903e-05
+controlling_phase = "liquid_mercury"
+has_measured = false
+sulfide_mercury_fugacity = 156.08872130083734
+liquid_mercury_fugacity = 121.85375849398194
+mercury_fugacity_coefficient = 0.1908335293449703
+sulfide_limit_log10_uncertainty = 0.48389048180346772
+h2s_fugacity = 56.039949447412411
+h2s_ppm = 2.7679495261147142
+mercury_sulfide_activity = 1.0
+sulfide_limit_ug_sm3 = 173472.27718148817
+sulfide_limit_ug_nm3 = 182998.41021841648
+sulfide_limit_ppb = 20448.283097394713
+liquid_limit_ug_sm3 = 135424.57643902011
+liquid_limit_ug_nm3 = 142861.34127884571
+liquid_limit_ppb = 15963.358078666903
+limit_ug_sm3 = 135424.57643902011
+limit_ug_nm3 = 142861.34127884571
+limit_ppb = 15963.358078666903
+
+[[cases]]
+id = "the_documentation_example_at_110_c_350_bara"
+tolerance = 1e-8
+source = 'NeqSim `ReservoirMercuryEstimator`: the documentation example, a UMR-PRU-MC fluid carrying 1 ug/Sm3; the documented limits are 38,000 and 58,000 ug/Sm3.'
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "n-butane", "n-hexane", "mercury"]
+eos = "umr_pru_mc"
+T = 383.15
+P = 35.0e6
+z = [0.0049999999994106478, 0.019999999997642591, 0.77999999990806101, 0.079999999990570364, 0.039999999995285182, 0.024999999997053237, 0.049999999994106474, 1.1787049823480441e-10]
+[cases.expected]
+sulfide_limit = 4.4362203694926535e-06
+liquid_limit = 6.8598210621215402e-06
+limit = 4.4362203694926535e-06
+controlling_phase = "cinnabar"
+has_measured = true
+measured = 1.1787049823480441e-10
+sulfide_saturation_index = -4.5756079923312738
+liquid_saturation_index = -4.7649076680338576
+apparent_hgs_activity = 2.6570027730224012e-05
+sulfide_mercury_fugacity = 47.620187104032773
+liquid_mercury_fugacity = 73.636099037111535
+mercury_fugacity_coefficient = 0.30669729208166863
+sulfide_limit_log10_uncertainty = 0.49802867140767965
+h2s_fugacity = 27.374231499097476
+h2s_ppm = 1.890907509744211
+mercury_sulfide_activity = 1.0
+sulfide_limit_ug_sm3 = 37634.516595324436
+sulfide_limit_ug_nm3 = 39701.195016179365
+sulfide_limit_ppb = 4436.2203694926538
+liquid_limit_ug_sm3 = 58195.046255759888
+liquid_limit_ug_nm3 = 61390.794658500767
+liquid_limit_ppb = 6859.8210621215403
+limit_ug_sm3 = 37634.516595324436
+limit_ug_nm3 = 39701.195016179365
+limit_ppb = 4436.2203694926538

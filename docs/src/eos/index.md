@@ -299,6 +299,10 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.refractive_index_from_density`](./refractive_index_from_density.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
 | [`eos.refractive_index_onset_from_sara`](./refractive_index_onset_from_sara.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
 | [`eos.refractive_index_stability`](./refractive_index_stability.md) | `direct composition` | NeqSim `RefractiveIndexAsphalteneScreening` |
+| [`eos.reservoir_h2s_equilibration_temperature`](./reservoir_h2s_equilibration_temperature.md) | `buffered_h2s_temperature_bisection` | NeqSim master `ReservoirH2SEstimator` |
+| [`eos.reservoir_h2s_estimator`](./reservoir_h2s_estimator.md) | `mineral_gas_equilibrium_by_tp_flash` | NeqSim master `ReservoirH2SEstimator` |
+| [`eos.reservoir_mercury_estimator`](./reservoir_mercury_estimator.md) | `trace_mercury_dilute_solution` | NeqSim master `ReservoirMercuryEstimator` |
+| [`eos.reservoir_mercury_saturation_temperature`](./reservoir_mercury_saturation_temperature.md) | `sulfide_limit_temperature_bisection` | NeqSim master `ReservoirMercuryEstimator` |
 | [`eos.rk_phase`](./rk_phase.md) | `direct composition` | NeqSim master `SystemRKEos` |
 | [`eos.saft_vr_mie_phase`](./saft_vr_mie_phase.md) | `direct composition` | Lafitte, T. et al. (2013) |
 | [`eos.salt_precipitation`](./salt_precipitation.md) | `removal_extent_bisection` | NeqSim master `MultiSaltPrecipitation` |

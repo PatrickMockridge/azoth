@@ -31,7 +31,6 @@ Do not edit. A row is checked when every class it names is named by a spec.
 ## Blocked
 
 - [ ] GERG-2004 JNI wrappers — `ComponentGERG2004`, `PhaseGERG2004Eos`, `SystemGERG2004Eos` — the three classes are thin wrappers over the JNI `GERG2004EOS` (`System.loadLibrary("test2")` under a `TODO: does not work`, every method `native`) and only a Windows `gerg2004.dll` ships; there is no Java arithmetic to port and no Linux oracle
-- [ ] Minerals — reservoir estimators — `ReservoirH2SEstimator`, `ReservoirMercuryEstimator` — both estimators clone the reservoir fluid and solve the buffered gas by repeated TPflash (SolidGasReactionEquilibrium.solveForGas and solveGasExchange), reading component fugacities from a SystemInterface; the mercury estimator also reads MercuryPhaseEquilibrium, and the H2S estimator needs MineralH2SBuffers.sideriteMagnetite, which is outside all() and so outside the buffer calc
 
 ## Not work
 

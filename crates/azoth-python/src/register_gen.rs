@@ -293,6 +293,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyRefractiveIndexFromDensityResult>()?;
     m.add_class::<crate::transport_gen::PyRefractiveIndexOnsetFromSaraResult>()?;
     m.add_class::<crate::transport_gen::PyRefractiveIndexStabilityResult>()?;
+    m.add_class::<crate::transport_gen::PyReservoirH2sEquilibrationTemperatureResult>()?;
+    m.add_class::<crate::transport_gen::PyReservoirH2sEstimatorResult>()?;
+    m.add_class::<crate::transport_gen::PyReservoirMercuryEstimatorResult>()?;
+    m.add_class::<crate::transport_gen::PyReservoirMercurySaturationTemperatureResult>()?;
     m.add_class::<crate::transport_gen::PyRkAlphaAbResult>()?;
     m.add_class::<crate::transport_gen::PyRkDepartureResult>()?;
     m.add_class::<crate::transport_gen::PyRkPhaseResult>()?;
@@ -1519,6 +1523,22 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::refractive_index_stability,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::reservoir_h2s_equilibration_temperature,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::reservoir_h2s_estimator,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::reservoir_mercury_estimator,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::reservoir_mercury_saturation_temperature,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::rk_alpha_ab, m)?)?;
