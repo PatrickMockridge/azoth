@@ -4851,6 +4851,119 @@ impl From<&azoth_process::models::mah_bow_tie_skeleton::MahThreat> for PyMahThre
     }
 }
 
+/// the converted components, in source order with an added mercury last, carrying the same fields as the input rows.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryFluidComponentRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryFluidComponentRow {
+    /// the converted name: a base row's source name, a pseudo row's `base_PC`, or `mercury`.
+    #[pyo3(get)]
+    pub name: String,
+    /// whether the row is a pseudo component.
+    #[pyo3(get)]
+    pub pseudo_component: bool,
+    /// the component's mole amount.
+    #[pyo3(get)]
+    pub moles: PyQty,
+    /// the component's molar mass.
+    #[pyo3(get)]
+    pub molar_mass: PyQty,
+    /// the component's normal liquid density.
+    #[pyo3(get)]
+    pub normal_liquid_density: PyQty,
+    /// the component's critical temperature.
+    #[pyo3(get)]
+    pub critical_temperature: PyQty,
+    /// the component's critical pressure.
+    #[pyo3(get)]
+    pub critical_pressure: PyQty,
+    /// the component's acentric factor.
+    #[pyo3(get)]
+    pub acentric_factor: f64,
+    /// the component's normal boiling point.
+    #[pyo3(get)]
+    pub normal_boiling_point: PyQty,
+    /// the component's critical molar volume.
+    #[pyo3(get)]
+    pub critical_volume: PyQty,
+    /// the component's parachor on NeqSim's own scale.
+    #[pyo3(get)]
+    pub parachor: f64,
+    /// the component's Rackett compressibility, taking NeqSim's fallback where the table states zero.
+    #[pyo3(get)]
+    pub rackett_z: f64,
+    /// the component's volume-correction constant.
+    #[pyo3(get)]
+    pub volume_correction: f64,
+}
+
+#[pymethods]
+impl PyMercuryFluidComponentRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryFluidComponentRow(name={}, pseudo_component={:?}, moles={:?}, molar_mass={:?}, normal_liquid_density={:?}, critical_temperature={:?}, critical_pressure={:?}, acentric_factor={}, normal_boiling_point={:?}, critical_volume={:?}, parachor={}, rackett_z={}, volume_correction={})",
+            self.name,
+            self.pseudo_component,
+            self.moles,
+            self.molar_mass,
+            self.normal_liquid_density,
+            self.critical_temperature,
+            self.critical_pressure,
+            self.acentric_factor,
+            self.normal_boiling_point,
+            self.critical_volume,
+            self.parachor,
+            self.rackett_z,
+            self.volume_correction
+        )
+    }
+}
+
+impl From<&azoth_eos::mercury_fluid::MercuryFluidComponentRow> for PyMercuryFluidComponentRow {
+    fn from(row: &azoth_eos::mercury_fluid::MercuryFluidComponentRow) -> Self {
+        Self {
+            name: row.name.clone(),
+            pseudo_component: row.pseudo_component,
+            moles: PyQty {
+                magnitude_si: row.moles,
+                unit: "mol".to_string(),
+            },
+            molar_mass: PyQty {
+                magnitude_si: row.molar_mass,
+                unit: "kg/mol".to_string(),
+            },
+            normal_liquid_density: PyQty {
+                magnitude_si: row.normal_liquid_density,
+                unit: "kg/m**3".to_string(),
+            },
+            critical_temperature: PyQty {
+                magnitude_si: row.critical_temperature,
+                unit: "K".to_string(),
+            },
+            critical_pressure: PyQty {
+                magnitude_si: row.critical_pressure,
+                unit: "Pa".to_string(),
+            },
+            acentric_factor: row.acentric_factor,
+            normal_boiling_point: PyQty {
+                magnitude_si: row.normal_boiling_point,
+                unit: "K".to_string(),
+            },
+            critical_volume: PyQty {
+                magnitude_si: row.critical_volume,
+                unit: "m**3/mol".to_string(),
+            },
+            parachor: row.parachor,
+            rackett_z: row.rackett_z,
+            volume_correction: row.volume_correction,
+        }
+    }
+}
+
 /// The registered minerals, in the class's order; a mineral whose ion is below the registration floor is absent rather than zero.
 #[pyclass(
     frozen,

@@ -366,6 +366,7 @@ Five sections, and the difference between them is the point:
 - [`eos.lgt_surface_tension`](./eos/lgt_surface_tension.md) — Surface tension from the linear-gradient theory
 - [`eos.liquid_conductivity_polynom`](./eos/liquid_conductivity_polynom.md) — Liquid thermal conductivity from the LIQCOND polynomial
 - [`eos.mason_saxena_conductivity`](./eos/mason_saxena_conductivity.md) — Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities
+- [`eos.mercury_fluid_converter`](./eos/mercury_fluid_converter.md) — A characterized fluid converted to UMR-PRU-MC
 - [`eos.mercury_phase_equilibrium`](./eos/mercury_phase_equilibrium.md) — Mercury phase equilibrium with a separate condensed mercury phase
 - [`eos.molar_enthalpy_entropy`](./eos/molar_enthalpy_entropy.md) — Molar enthalpy and entropy of a mixture
 - [`eos.multi_mineral_scale_equilibrium`](./eos/multi_mineral_scale_equilibrium.md) — Coupled multi-mineral scale equilibrium of a water analysis

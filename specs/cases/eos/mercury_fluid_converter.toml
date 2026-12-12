@@ -1,0 +1,179 @@
+model = "eos.mercury_fluid_converter"
+
+[[cases]]
+id = "the_e300_slate_at_100_ug_sm3"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc(fluid1.e300, 100.0, \"ug/Sm3\")`, from validation/neqsim/MercuryFluidConverterProbe.java and captures/mercury_fluid_converter_probe.tsv. The 22 source rows, the 12 pseudo components and the added mercury; the record rows are held by the Rust and Python tests."
+[cases.inputs]
+component_records = [
+    { name = "nitrogen", pseudo_component = false, moles = 0.0035700000000000000, molar_mass = 0.028013500000000000, normal_liquid_density = 807.96486, critical_temperature = 126.20000000000000, critical_pressure = 3394390.0, acentric_factor = 0.040000000000000000, normal_boiling_point = 77.400000000000000, critical_volume = 8.98e-05, parachor = 41.000000000000000, rackett_z = 0.28704999999999997, volume_correction = -0.17588800000000000 },
+    { name = "CO2", pseudo_component = false, moles = 0.010280000000000000, molar_mass = 0.044009800000000000, normal_liquid_density = 1100.0, critical_temperature = 304.20000000000000, critical_pressure = 7376460.0, acentric_factor = 0.22500000000000000, normal_boiling_point = 194.65000000000000, critical_volume = 9.4e-05, parachor = 78.000000000000000, rackett_z = 0.27081625000000000, volume_correction = -0.061524000000000000 },
+    { name = "methane", pseudo_component = false, moles = 0.57165300000000000, molar_mass = 0.016042900000000000, normal_liquid_density = 422.182073, critical_temperature = 190.60000000000000, critical_pressure = 4600150.0, acentric_factor = 0.0080000000000000000, normal_boiling_point = 111.60000000000000, critical_volume = 9.9e-05, parachor = 77.300000000000000, rackett_z = 0.28985800000000000, volume_correction = -0.19402000000000000 },
+    { name = "ethane", pseudo_component = false, moles = 0.045892000000000000, molar_mass = 0.030069800000000000, normal_liquid_density = 544.459352, critical_temperature = 305.40000000000000, critical_pressure = 4883870.0, acentric_factor = 0.098000000000000000, normal_boiling_point = 184.60000000000000, critical_volume = 0.000148, parachor = 108.90000000000000, rackett_z = 0.28196050000000000, volume_correction = -0.14314200000000000 },
+    { name = "propane", pseudo_component = false, moles = 0.027131000000000000, molar_mass = 0.044096800000000000, normal_liquid_density = 590.6202551384941, critical_temperature = 369.80000000000000, critical_pressure = 4245520.0, acentric_factor = 0.15200000000000000, normal_boiling_point = 231.10000000000000, critical_volume = 0.000203, parachor = 151.90000000000000, rackett_z = 0.27722199999999997, volume_correction = -0.11270200000000000 },
+    { name = "i-butane", pseudo_component = false, moles = 0.0054200000000000000, molar_mass = 0.058123700000000000, normal_liquid_density = 593.4573838601443, critical_temperature = 408.10000000000000, critical_pressure = 3647699.9999999995, acentric_factor = 0.17600000000000000, normal_boiling_point = 261.40000000000000, critical_volume = 0.000263, parachor = 181.50000000000000, rackett_z = 0.27511599999999997, volume_correction = -0.099214000000000000 },
+    { name = "n-butane", pseudo_component = false, moles = 0.013881000000000000, molar_mass = 0.058123700000000000, normal_liquid_density = 612.9838790149475, critical_temperature = 425.20000000000000, critical_pressure = 3799689.9999999995, acentric_factor = 0.19300000000000000, normal_boiling_point = 272.70000000000000, critical_volume = 0.00025499999999999996, parachor = 191.70000000000000, rackett_z = 0.27362425000000000, volume_correction = -0.089659000000000000 },
+    { name = "i-pentane", pseudo_component = false, moles = 0.0057300000000000000, molar_mass = 0.072150600000000000, normal_liquid_density = 626.0, critical_temperature = 460.40000000000000, critical_pressure = 3384259.9999999995, acentric_factor = 0.22700000000000000, normal_boiling_point = 301.00000000000000, critical_volume = 0.000306, parachor = 225.00000000000000, rackett_z = 0.27064075000000000, volume_correction = -0.070455000000000000 },
+    { name = "n-pentane", pseudo_component = false, moles = 0.0080500000000000000, molar_mass = 0.072150600000000000, normal_liquid_density = 626.1999999999999, critical_temperature = 469.60000000000000, critical_pressure = 3374120.0, acentric_factor = 0.25100000000000000, normal_boiling_point = 309.20000000000000, critical_volume = 0.00030399999999999996, parachor = 233.90000000000000, rackett_z = 0.26853475000000000, volume_correction = -0.056872000000000000 },
+    { name = "n-hexane", pseudo_component = false, moles = 0.011760000000000000, molar_mass = 0.085100000000000000, normal_liquid_density = 664.0, critical_temperature = 507.40000000000000, critical_pressure = 2968820.0, acentric_factor = 0.29600000000000000, normal_boiling_point = 341.90000000000000, critical_volume = 0.00037, parachor = 271.00000000000000, rackett_z = 0.26458600000000000, volume_correction = 0.012573000000000000 },
+    { name = "C7", pseudo_component = true, moles = 0.022521000000000000, molar_mass = 0.091299999999999990, normal_liquid_density = 714.53798, critical_temperature = 527.66900000000000, critical_pressure = 3072500.0, acentric_factor = 0.32171000000000000, normal_boiling_point = 365.10000000000000, critical_volume = 0.00045436, parachor = 272.94200000000000, rackett_z = 0.26232994750000000, volume_correction = 0.056615000000000000 },
+    { name = "C8", pseudo_component = true, moles = 0.025721000000000000, molar_mass = 0.10470000000000000, normal_liquid_density = 721.2996199999999, critical_temperature = 553.94900000000000, critical_pressure = 2787860.0, acentric_factor = 0.36663000000000000, normal_boiling_point = 389.90000000000000, critical_volume = 0.00048018999999999997, parachor = 304.29800000000000, rackett_z = 0.25838821749999996, volume_correction = 0.079972000000000000 },
+    { name = "C9", pseudo_component = true, moles = 0.018431000000000000, molar_mass = 0.11980000000000000, normal_liquid_density = 728.9190799999999, critical_temperature = 579.63600000000000, critical_pressure = 2513980.0, acentric_factor = 0.41648000000000000, normal_boiling_point = 415.40000000000000, critical_volume = 0.00053302, parachor = 339.63200000000000, rackett_z = 0.25401387999999997, volume_correction = 0.090897000000000000 },
+    { name = "C10-C12", pseudo_component = true, moles = 0.045402000000000000, molar_mass = 0.14776310000000000, normal_liquid_density = 743.0292602599999, critical_temperature = 622.94200000000000, critical_pressure = 2166690.0, acentric_factor = 0.50584000000000000, normal_boiling_point = 462.29700000000000, critical_volume = 0.00063683, parachor = 407.06900000000000, rackett_z = 0.24617254000000000, volume_correction = 0.10431800000000000 },
+    { name = "C13-C14", pseudo_component = true, moles = 0.029981000000000000, molar_mass = 0.18075570000000000, normal_liquid_density = 759.6773262199999, critical_temperature = 666.83400000000000, critical_pressure = 1912440.0000000002, acentric_factor = 0.60076000000000000, normal_boiling_point = 508.14400000000000, critical_volume = 0.0007571099999999999, parachor = 482.95700000000000, rackett_z = 0.23784330999999997, volume_correction = 0.10803600000000000 },
+    { name = "C15-C16", pseudo_component = true, moles = 0.025641000000000000, molar_mass = 0.21327240000000000, normal_liquid_density = 776.08525304, critical_temperature = 706.24600000000000, critical_pressure = 1746310.0, acentric_factor = 0.69007000000000000, normal_boiling_point = 547.04300000000000, critical_volume = 0.00088963, parachor = 559.05400000000000, rackett_z = 0.23000635749999998, volume_correction = 0.10124000000000000 },
+    { name = "C17-C19", pseudo_component = true, moles = 0.033021000000000000, molar_mass = 0.24988890000000000, normal_liquid_density = 794.5619389399999, critical_temperature = 747.08100000000000, critical_pressure = 1615060.0, acentric_factor = 0.78285000000000000, normal_boiling_point = 585.66700000000000, critical_volume = 0.0010500499999999999, parachor = 645.09000000000000, rackett_z = 0.22186491249999998, volume_correction = 0.085802000000000000 },
+    { name = "C20-C22", pseudo_component = true, moles = 0.026731000000000000, molar_mass = 0.28825130000000000, normal_liquid_density = 813.91960598, critical_temperature = 786.84700000000000, critical_pressure = 1517820.0, acentric_factor = 0.87002000000000000, normal_boiling_point = 623.61600000000000, critical_volume = 0.0012238599999999998, parachor = 734.68200000000000, rackett_z = 0.21421574499999999, volume_correction = 0.065887000000000000 },
+    { name = "C23-C25", pseudo_component = true, moles = 0.021591000000000000, molar_mass = 0.32365679999999997, normal_liquid_density = 831.78522128, critical_temperature = 821.76300000000000, critical_pressure = 1452550.0, acentric_factor = 0.94131000000000000, normal_boiling_point = 658.68600000000000, critical_volume = 0.0013888599999999998, parachor = 817.40400000000000, rackett_z = 0.20796004750000000, volume_correction = 0.046875000000000000 },
+    { name = "C26-C28", pseudo_component = true, moles = 0.016941000000000000, molar_mass = 0.35958480000000000, normal_liquid_density = 849.91449008, critical_temperature = 855.61900000000000, critical_pressure = 1400130.0, acentric_factor = 1.0041900000000000, normal_boiling_point = 691.20400000000000, critical_volume = 0.0015609699999999998, parachor = 901.29900000000000, rackett_z = 0.20244232750000000, volume_correction = 0.026036000000000000 },
+    { name = "C29-C33", pseudo_component = true, moles = 0.018971000000000000, molar_mass = 0.40148290000000000, normal_liquid_density = 871.05627134, critical_temperature = 894.02700000000000, critical_pressure = 1353290.0, acentric_factor = 1.0649100000000000, normal_boiling_point = 725.96900000000000, critical_volume = 0.0017683199999999999, parachor = 1000.1220000000000, rackett_z = 0.19711414750000000, volume_correction = 0.0025930000000000000 },
+    { name = "C34-C80", pseudo_component = true, moles = 0.011680000000000000, molar_mass = 0.56560660000000000, normal_liquid_density = 953.87309036, critical_temperature = 1061.5560000000000, critical_pressure = 1259740.0, acentric_factor = 1.0450100000000000, normal_boiling_point = 817.97700000000000, critical_volume = 0.00286516, parachor = 1473.5470000000000, rackett_z = 0.19886037250000000, volume_correction = -0.045217000000000000 },
+]
+mercury_content = 100.0
+mercury_content_unit = "ug/Sm3"
+[cases.expected]
+source_component_count = 22
+converted_component_count = 23
+converted_moles = 0.99999901178703810
+mercury_moles = 1.1787038175365022e-08
+mercury_mole_fraction = 1.1787049823480439e-08
+
+
+[[cases]]
+id = "round_trip_50_ug_sm3"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc` on its methane/ethane gas at 50.0 ug/Sm3; the capture's round trip. The mercury mole fraction is the content's exact answer."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "ethane", pseudo_component = false, moles = 0.1, molar_mass = 0.03007, normal_liquid_density = 544.459352, critical_temperature = 305.32, critical_pressure = 4872000.0, acentric_factor = 0.0995, normal_boiling_point = 184.6, critical_volume = 0.000148, parachor = 108.9, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 50.0
+mercury_content_unit = "ug/Sm3"
+[cases.expected]
+source_component_count = 2
+converted_component_count = 3
+mercury_mole_fraction = 5.8935249117402196e-09
+
+
+[[cases]]
+id = "round_trip_50_ug_nm3"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc` on its methane/ethane gas at 50.0 ug/Nm3; the capture's round trip. The mercury mole fraction is the content's exact answer."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "ethane", pseudo_component = false, moles = 0.1, molar_mass = 0.03007, normal_liquid_density = 544.459352, critical_temperature = 305.32, critical_pressure = 4872000.0, acentric_factor = 0.0995, normal_boiling_point = 184.6, critical_volume = 0.000148, parachor = 108.9, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 50.0
+mercury_content_unit = "ug/Nm3"
+[cases.expected]
+source_component_count = 2
+converted_component_count = 3
+mercury_mole_fraction = 5.5867326161203840e-09
+
+
+[[cases]]
+id = "round_trip_20_ug_kg"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc` on its methane/ethane gas at 20.0 ug/kg; the capture's round trip. The mercury mole fraction is the content's exact answer."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "ethane", pseudo_component = false, moles = 0.1, molar_mass = 0.03007, normal_liquid_density = 544.459352, critical_temperature = 305.32, critical_pressure = 4872000.0, acentric_factor = 0.0995, normal_boiling_point = 184.6, critical_volume = 0.000148, parachor = 108.9, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 20.0
+mercury_content_unit = "ug/kg"
+[cases.expected]
+source_component_count = 2
+converted_component_count = 3
+mercury_mole_fraction = 1.7393519759291914e-09
+
+
+[[cases]]
+id = "round_trip_3_ppb"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc` on its methane/ethane gas at 3.0 ppb; the capture's round trip. The mercury mole fraction is the content's exact answer."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "ethane", pseudo_component = false, moles = 0.1, molar_mass = 0.03007, normal_liquid_density = 544.459352, critical_temperature = 305.32, critical_pressure = 4872000.0, acentric_factor = 0.0995, normal_boiling_point = 184.6, critical_volume = 0.000148, parachor = 108.9, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 3.0
+mercury_content_unit = "ppb"
+[cases.expected]
+source_component_count = 2
+converted_component_count = 3
+mercury_mole_fraction = 3.0000000000000000e-09
+
+
+[[cases]]
+id = "round_trip_mole_fraction"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc` on its methane/ethane gas at 2.0e-8 mole fraction; the capture's round trip. The mercury mole fraction is the content's exact answer."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "ethane", pseudo_component = false, moles = 0.1, molar_mass = 0.03007, normal_liquid_density = 544.459352, critical_temperature = 305.32, critical_pressure = 4872000.0, acentric_factor = 0.0995, normal_boiling_point = 184.6, critical_volume = 0.000148, parachor = 108.9, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 2.0e-8
+mercury_content_unit = "mole fraction"
+[cases.expected]
+source_component_count = 2
+converted_component_count = 3
+mercury_mole_fraction = 2.0000000000000000e-08
+
+
+[[cases]]
+id = "keep_the_source_mercury"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc(fluid)` with no content: the source's mercury is kept and takes the databank's constants."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "water", pseudo_component = false, moles = 0.1, molar_mass = 0.018015, normal_liquid_density = 999.0, critical_temperature = 647.3, critical_pressure = 22089000.0, acentric_factor = 0.344, normal_boiling_point = 373.15, critical_volume = 5.6e-05, parachor = 52.8786226, rackett_z = 0.235662374, volume_correction = 0.0 },
+    { name = "mercury", pseudo_component = false, moles = 1e-07, molar_mass = 0.2006, normal_liquid_density = 13500.0, critical_temperature = 1735.15, critical_pressure = 160800000.0, acentric_factor = -0.1645, normal_boiling_point = 629.75, critical_volume = 5.635e-05, parachor = 0.0, rackett_z = 0.0, volume_correction = 0.0 },
+]
+[cases.expected]
+source_component_count = 3
+converted_component_count = 3
+mercury_moles = 1e-07
+mercury_mole_fraction = 9.9999990000000990e-08
+
+
+[[cases]]
+id = "replace_the_source_mercury"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc(fluid, 5.0e-9, \"mole fraction\")`: the source's mercury is skipped and one is added at the stated content."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "water", pseudo_component = false, moles = 0.1, molar_mass = 0.018015, normal_liquid_density = 999.0, critical_temperature = 647.3, critical_pressure = 22089000.0, acentric_factor = 0.344, normal_boiling_point = 373.15, critical_volume = 5.6e-05, parachor = 52.8786226, rackett_z = 0.235662374, volume_correction = 0.0 },
+    { name = "mercury", pseudo_component = false, moles = 1e-07, molar_mass = 0.2006, normal_liquid_density = 13500.0, critical_temperature = 1735.15, critical_pressure = 160800000.0, acentric_factor = -0.1645, normal_boiling_point = 629.75, critical_volume = 5.635e-05, parachor = 0.0, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 5.0e-9
+mercury_content_unit = "mole fraction"
+[cases.expected]
+source_component_count = 3
+converted_component_count = 3
+mercury_mole_fraction = 5.0000000000000000e-09
+
+
+[[cases]]
+id = "remove_the_source_mercury"
+tolerance = 1e-08
+source = "NeqSim `MercuryFluidConverter.toUmrPruMc(fluid, 0.0, \"ug/Sm3\")`: zero content removes the source's mercury."
+[cases.inputs]
+component_records = [
+    { name = "methane", pseudo_component = false, moles = 0.9, molar_mass = 0.016043, normal_liquid_density = 422.182073, critical_temperature = 190.56, critical_pressure = 4599000.0, acentric_factor = 0.0115, normal_boiling_point = 111.6, critical_volume = 9.9e-05, parachor = 77.3, rackett_z = 0.0, volume_correction = 0.0 },
+    { name = "water", pseudo_component = false, moles = 0.1, molar_mass = 0.018015, normal_liquid_density = 999.0, critical_temperature = 647.3, critical_pressure = 22089000.0, acentric_factor = 0.344, normal_boiling_point = 373.15, critical_volume = 5.6e-05, parachor = 52.8786226, rackett_z = 0.235662374, volume_correction = 0.0 },
+    { name = "mercury", pseudo_component = false, moles = 1e-07, molar_mass = 0.2006, normal_liquid_density = 13500.0, critical_temperature = 1735.15, critical_pressure = 160800000.0, acentric_factor = -0.1645, normal_boiling_point = 629.75, critical_volume = 5.635e-05, parachor = 0.0, rackett_z = 0.0, volume_correction = 0.0 },
+]
+mercury_content = 0.0
+mercury_content_unit = "ug/Sm3"
+[cases.expected]
+source_component_count = 3
+converted_component_count = 2
+mercury_moles = 0.0
+mercury_mole_fraction = 0.0
+

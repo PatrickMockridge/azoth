@@ -199,6 +199,7 @@
 //!   - specs/calcs/eos/matcop_pr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_alpha.toml
 //!   - specs/calcs/eos/matcop_prumr_new_alpha.toml
+//!   - specs/models/eos/mercury_fluid_converter.toml
 //!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
 //!   - specs/models/eos/mercury_phase_equilibrium.toml
 //!   - specs/calcs/eos/methane_viscosity.toml
@@ -3031,6 +3032,11 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.matcop_prumr_new_alpha", "mc4", "dimensionless"),
     ("eos.matcop_prumr_new_alpha", "mc5", "dimensionless"),
     ("eos.matcop_prumr_new_alpha", "Tr", "dimensionless"),
+    (
+        "eos.mercury_fluid_converter",
+        "mercury_content",
+        "dimensionless",
+    ),
     (
         "eos.mercury_hydrocarbon_bip",
         "normal_boiling_point",

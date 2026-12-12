@@ -282,6 +282,7 @@
   - [Surface tension from the linear-gradient theory](./eos/lgt_surface_tension.md)
   - [Liquid thermal conductivity from the LIQCOND polynomial](./eos/liquid_conductivity_polynom.md)
   - [Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities](./eos/mason_saxena_conductivity.md)
+  - [A characterized fluid converted to UMR-PRU-MC](./eos/mercury_fluid_converter.md)
   - [Mercury phase equilibrium with a separate condensed mercury phase](./eos/mercury_phase_equilibrium.md)
   - [Molar enthalpy and entropy of a mixture](./eos/molar_enthalpy_entropy.md)
   - [Coupled multi-mineral scale equilibrium of a water analysis](./eos/multi_mineral_scale_equilibrium.md)

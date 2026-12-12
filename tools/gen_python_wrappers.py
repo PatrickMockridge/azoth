@@ -325,6 +325,16 @@ BUILDER_TYPES = {
 #: defines; which one is decided by the emitted arity matching the bridge's call, not guessed.
 BUILDERS = ("build_mixture", "build_mixture_with_mass")
 
+#: Optional inputs the kernel takes as a slice, where the empty slice is the absent value.
+#:
+#: A fluid stated by names *or* by a record slate is two such lists: the caller omits the one
+#: it does not use, the bridge sends `[]`, and the kernel reads the empty list as absent. This
+#: is the one optional kind whose default is not invented - it is the slice's own identity.
+OPTIONAL_SLICE_INPUTS: set[tuple[str, str]] = {
+    ("eos.umr_pru_mc_flash", "components"),
+    ("eos.umr_pru_mc_flash", "component_records"),
+}
+
 
 def builder_parameters(name: str = "build_mixture") -> list[tuple[str, str, str]]:
     """`build_mixture`'s parameters as `(name, declared type, call expression)`.
@@ -920,9 +930,16 @@ def body(
             declarations.append(f"{field}: {RECORD_FIELDS[found]}")
     for name, decl in declared_order:
         kind = next((kind for key, kind in kernel if pairs.get(key) == name), None)
-        if kind is not None and decl.get("optional") and not kind.startswith("Option<"):
-            # The spec lets the caller omit it and the kernel wants a value, so a default has to
-            # be chosen - which is a decision this file will not invent.
+        # The spec lets the caller omit it and the kernel wants a value, so a default has to
+        # be chosen - which is a decision this file will not invent. **A slice is the one
+        # kind whose absent value is not invented**: the empty slice is it, the bridge sends
+        # `[]` for an omitted list, and the kernel decides what empty means.
+        if (
+            kind is not None
+            and decl.get("optional")
+            and not kind.startswith("Option<")
+            and ((calc_id, name) not in OPTIONAL_SLICE_INPUTS or not kind.startswith("&["))
+        ):
             raise Refusal(f"{calc_id}: {name} is optional in the spec and the kernel takes {kind}")
         if kind is None:
             # An input the boundary carries structurally - the mixture's `components`, which the

@@ -85,6 +85,7 @@ from azoth.core.record_outputs_gen import (
     MahBarrier,
     MahConsequence,
     MahThreat,
+    MercuryFluidComponentRow,
     MineralEquilibriumRow,
     MinimalCutSet,
     MmpPoint,
@@ -4966,6 +4967,40 @@ class MatcopPrumrNewAlphaResult(_HasWarnings):
 
     #: the temperature-dependent alpha function
     alpha: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryFluidConverterResult(_HasWarnings):
+    """Result of ``eos.mercury_fluid_converter``."""
+
+    CALC_ID: ClassVar[str] = "eos.mercury_fluid_converter"
+
+    #: components in the source slate.
+    source_component_count: int
+
+    #: components in the converted slate: the kept source rows plus an added mercury.
+    converted_component_count: int
+
+    #: the converted slate's total moles.
+    converted_moles: Q
+
+    #: mercury moles in the converted slate; zero when it carries none.
+    mercury_moles: Q
+
+    #: mercury moles divided by the converted slate's total moles.
+    mercury_mole_fraction: float
+
+    #: whether a positive stated content replaced the source's mercury.
+    mercury_replaced: bool
+
+    #: whether a zero content removed the source's mercury.
+    mercury_removed: bool
+
+    #: the converted components, in source order with an added mercury last, carrying the same fields as the input rows.
+    converted: tuple[MercuryFluidComponentRow, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

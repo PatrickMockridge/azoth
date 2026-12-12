@@ -218,6 +218,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.matcop_pr_alpha" => azoth_eos::results::MatcopPrAlphaResult::FIELDS.to_vec(),
         "eos.matcop_prumr_alpha" => azoth_eos::results::MatcopPrumrAlphaResult::FIELDS.to_vec(),
         "eos.matcop_prumr_new_alpha" => azoth_eos::results::MatcopPrumrNewAlphaResult::FIELDS.to_vec(),
+        "eos.mercury_fluid_converter" => azoth_eos::results::MercuryFluidConverterResult::FIELDS.to_vec(),
         "eos.mercury_hydrocarbon_bip" => azoth_eos::results::MercuryHydrocarbonBipResult::FIELDS.to_vec(),
         "eos.mercury_phase_equilibrium" => azoth_eos::results::MercuryPhaseEquilibriumResult::FIELDS.to_vec(),
         "eos.methane_viscosity" => azoth_eos::results::MethaneViscosityResult::FIELDS.to_vec(),

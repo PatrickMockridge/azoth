@@ -944,6 +944,14 @@ size = "M"
 classes = [
     "MercuryFluidConverter",
     "MercuryPhaseEquilibrium",
+    "MercuryRemovalBed",
+    "MercuryRemovalMechanicalDesign",
+    "MercuryRemovalCostEstimate",
+    "MercuryProcessAnalyzer",
+    "MercuryProcessReport",
+    "MercuryStreamResult",
+    "MercuryUnitResult",
+    "LNGHeatExchanger",
 ]
 
 [[package]]

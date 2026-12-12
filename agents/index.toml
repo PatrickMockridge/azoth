@@ -2643,6 +2643,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.mercury_fluid_converter"
+name = "A characterized fluid converted to UMR-PRU-MC"
+kind = "model"
+namespace = "eos"
+summary = "A characterized fluid converted to UMR-PRU-MC"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `MercuryFluidConverter`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.mercury_hydrocarbon_bip"
 name = "Mercury-hydrocarbon binary interaction parameter"
 kind = "calc"

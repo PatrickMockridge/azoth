@@ -247,6 +247,8 @@ pub mod matcop_alpha;
 pub mod matcop_pr_alpha;
 pub mod matcop_prumr_alpha;
 pub mod matcop_prumr_new_alpha;
+pub mod mercury_fluid;
+pub mod mercury_fluid_converter;
 pub mod mercury_hydrocarbon_bip;
 pub mod mercury_phase_equilibrium;
 pub mod methane_viscosity;
@@ -643,6 +645,8 @@ pub use matcop_pr_alpha::matcop_pr_alpha;
 pub use matcop_prumr_alpha::matcop_prumr_alpha;
 pub use matcop_prumr_new_alpha::matcop_prumr_new_alpha;
 pub use matcop5_prumr_alpha::matcop5_prumr_alpha;
+pub use mercury_fluid::{MercuryFluidComponent, MercuryFluidComponentRow};
+pub use mercury_fluid_converter::mercury_fluid_converter;
 pub use mercury_hydrocarbon_bip::{CubicSet, HydrocarbonType, mercury_hydrocarbon_bip};
 pub use mercury_phase_equilibrium::mercury_phase_equilibrium;
 pub use methane_viscosity::methane_viscosity;
@@ -761,11 +765,12 @@ pub use results::{
     LetsouStielViscosityResult, LgtSurfaceTensionResult, LiquidConductivityPolynomResult,
     LiquidHeatCapacityResult, LiquidViscosityPureResult, MasonSaxenaConductivityResult,
     Matcop5PrumrAlphaResult, MatcopAlphaResult, MatcopPrAlphaResult, MatcopPrumrAlphaResult,
-    MatcopPrumrNewAlphaResult, MercuryHydrocarbonBipResult, MercuryPhaseEquilibriumResult,
-    MethaneViscosityResult, MineralH2sBufferResult, MineralMercuryBufferResult,
-    MolarEnthalpyEntropyResult, MollerupAlphaResult, MuznyModViscosityResult, MuznyViscosityResult,
-    NaphthenateFitParameterRow, NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult,
-    NaphthenateRisk, NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
+    MatcopPrumrNewAlphaResult, MercuryFluidConverterResult, MercuryHydrocarbonBipResult,
+    MercuryPhaseEquilibriumResult, MethaneViscosityResult, MineralH2sBufferResult,
+    MineralMercuryBufferResult, MolarEnthalpyEntropyResult, MollerupAlphaResult,
+    MuznyModViscosityResult, MuznyViscosityResult, NaphthenateFitParameterRow,
+    NaphthenateModelFittingResult, NaphthenatePrecipitationModelResult, NaphthenateRisk,
+    NitricSulfuricAcidVaporPressureResult, NrtlActivityCoefficientsResult,
     ParachorMixtureSurfaceTensionResult, ParachorSurfaceTensionResult,
     ParahydrogenConductivityFactorResult, ParahydrogenConversionHeatResult,
     ParahydrogenCpCorrectionResult, ParahydrogenEquilibrationTimeResult,
@@ -870,7 +875,7 @@ pub use twucoon_param_alpha::twucoon_param_alpha;
 pub use twucoon_statoil_alpha::twucoon_statoil_alpha;
 pub use tyn_calus_diffusivity::tyn_calus_diffusivity;
 pub use umr_cpa_phase::umr_cpa_phase;
-pub use umr_pru_mc_flash::umr_pru_mc_flash;
+pub use umr_pru_mc_flash::{umr_pru_mc_flash, umr_pru_mc_mixture_of_records};
 pub use umrpr_alpha::umrpr_alpha;
 pub use unifac_activity_coefficients::unifac_activity_coefficients;
 pub use unifac_psrk_activity_coefficients::unifac_psrk_activity_coefficients;

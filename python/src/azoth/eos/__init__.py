@@ -241,6 +241,7 @@ from azoth.core.result import (
     MatcopPrAlphaResult,
     MatcopPrumrAlphaResult,
     MatcopPrumrNewAlphaResult,
+    MercuryFluidConverterResult,
     MercuryHydrocarbonBipResult,
     MercuryPhaseEquilibriumResult,
     MethaneViscosityResult,
@@ -597,6 +598,7 @@ __all__ = [
     "liquid_heat_capacity",
     "liquid_viscosity_pure",
     "mason_saxena_conductivity",
+    "mercury_fluid_converter",
     "mercury_phase_equilibrium",
     "methane_viscosity",
     "mineral_h2s_buffer",
@@ -983,6 +985,7 @@ _TWUCOON_STATOIL_ALPHA = "eos.twucoon_statoil_alpha"
 _CHUEH_PRAUSNITZ_BIP = "eos.chueh_prausnitz_bip"
 _KATZ_FIROOZABADI_BIP = "eos.katz_firoozabadi_bip"
 _MERCURY_HYDROCARBON_BIP = "eos.mercury_hydrocarbon_bip"
+_MERCURY_FLUID_CONVERTER = "eos.mercury_fluid_converter"
 _MERCURY_PHASE_EQUILIBRIUM = "eos.mercury_phase_equilibrium"
 _RESERVOIR_H2S_ESTIMATOR = "eos.reservoir_h2s_estimator"
 _RESERVOIR_H2S_EQUILIBRATION_TEMPERATURE = "eos.reservoir_h2s_equilibration_temperature"
@@ -6369,21 +6372,24 @@ def umr_pru_flash(
 
 
 def umr_pru_mc_flash(
-    components: list[str],
     T: Q,
     P: Q,
     z: list[float],
+    components: list[str] | None = None,
+    component_records: Sequence[Mapping[str, Any]] | None = None,
 ) -> UmrPruMcFlashResult:
     """The UMR-PRU-MC multiphase flash: PR, the ``MCPR1..3`` alpha, the ``_umrmc`` tables.
 
     NeqSim's ``SystemUMRPRUMCEos``. The split is ``TPmultiflash``'s, because a mercury
     test fluid can split gas/oil/aqueous; the two-phase ``pt_flash`` is not enough. The
-    phase order is the solver's and is not promised.
+    phase order is the solver's and is not promised. The fluid is stated by databank
+    names or by the record slate ``eos.mercury_fluid_converter`` publishes, exactly one.
 
     See :func:`azoth.eos.reference.umr_pru_mc_flash.umr_pru_mc_flash`.
     """
     return resolve(_UMR_PRU_MC_FLASH)(  # type: ignore[no-any-return]
         components=components,
+        component_records=component_records,
         T=T,
         P=P,
         z=z,
@@ -6559,6 +6565,26 @@ def reservoir_mercury_saturation_temperature(
         water_activity=water_activity,
         low_temperature=low_temperature,
         high_temperature=high_temperature,
+    )
+
+
+def mercury_fluid_converter(
+    component_records: Sequence[Mapping[str, Any]],
+    mercury_content: float | None = None,
+    mercury_content_unit: str | None = None,
+) -> MercuryFluidConverterResult:
+    """A characterized fluid converted to UMR-PRU-MC.
+
+    Each base component is added by name and takes the databank's constants; each
+    pseudo component is renamed ``base_PC`` and keeps its own. A stated mercury content
+    replaces the source's mercury, zero removes it and absence keeps it.
+
+    See :func:`azoth.eos.reference.mercury_fluid_converter.mercury_fluid_converter`.
+    """
+    return resolve(_MERCURY_FLUID_CONVERTER)(  # type: ignore[no-any-return]
+        component_records=component_records,
+        mercury_content=mercury_content,
+        mercury_content_unit=mercury_content_unit,
     )
 
 

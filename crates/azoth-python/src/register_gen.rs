@@ -217,6 +217,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMatcopPrAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMatcopPrumrAlphaResult>()?;
     m.add_class::<crate::transport_gen::PyMatcopPrumrNewAlphaResult>()?;
+    m.add_class::<crate::transport_gen::PyMercuryFluidConverterResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryHydrocarbonBipResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryPhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyMethaneViscosityResult>()?;
@@ -655,6 +656,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyMahBarrier>()?;
     m.add_class::<crate::record_outputs_gen::PyMahConsequence>()?;
     m.add_class::<crate::record_outputs_gen::PyMahThreat>()?;
+    m.add_class::<crate::record_outputs_gen::PyMercuryFluidComponentRow>()?;
     m.add_class::<crate::record_outputs_gen::PyMineralEquilibriumRow>()?;
     m.add_class::<crate::record_outputs_gen::PyMinimalCutSet>()?;
     m.add_class::<crate::record_outputs_gen::PyMmpPoint>()?;
@@ -1319,6 +1321,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::matcop_prumr_new_alpha,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::mercury_fluid_converter,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

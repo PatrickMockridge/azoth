@@ -5098,6 +5098,46 @@ pub fn matcop_prumr_new_alpha(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// A characterized fluid converted to UMR-PRU-MC.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component_records, mercury_content, mercury_content_unit))]
+#[pyo3(text_signature = "(component_records, mercury_content, mercury_content_unit)")]
+pub fn mercury_fluid_converter(
+    py: Python<'_>,
+    component_records: Vec<crate::records_gen::MercuryFluidComponent>,
+    mercury_content: Option<f64>,
+    mercury_content_unit: Option<&str>,
+) -> PyResult<crate::transport_gen::PyMercuryFluidConverterResult> {
+    let component_records_records: Vec<azoth_eos::mercury_fluid::MercuryFluidComponent> =
+        component_records
+            .into_iter()
+            .map(|row| azoth_eos::mercury_fluid::MercuryFluidComponent {
+                name: row.name,
+                pseudo_component: row.pseudo_component,
+                moles: row.moles,
+                molar_mass: row.molar_mass,
+                normal_liquid_density: row.normal_liquid_density,
+                critical_temperature: row.critical_temperature,
+                critical_pressure: row.critical_pressure,
+                acentric_factor: row.acentric_factor,
+                normal_boiling_point: row.normal_boiling_point,
+                critical_volume: row.critical_volume,
+                parachor: row.parachor,
+                rackett_z: row.rackett_z,
+                volume_correction: row.volume_correction,
+            })
+            .collect();
+    azoth_eos::mercury_fluid_converter::mercury_fluid_converter(
+        &component_records_records,
+        mercury_content,
+        mercury_content_unit,
+    )
+    .map(|r| crate::transport_gen::PyMercuryFluidConverterResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Mercury-hydrocarbon binary interaction parameter.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -9235,20 +9275,46 @@ pub fn umr_pru_flash(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, T, P, z))]
-#[pyo3(text_signature = "(components, T, P, z)")]
+#[pyo3(signature = (components, component_records, T, P, z))]
+#[pyo3(text_signature = "(components, component_records, T, P, z)")]
 #[allow(non_snake_case)] // symbols from the published equation
 pub fn umr_pru_mc_flash(
     py: Python<'_>,
     components: Vec<String>,
+    component_records: Vec<crate::records_gen::MercuryFluidComponent>,
     T: f64,
     P: f64,
     z: Vec<f64>,
 ) -> PyResult<crate::transport_gen::PyUmrPruMcFlashResult> {
     let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
-    azoth_eos::umr_pru_mc_flash::umr_pru_mc_flash(&components_refs, kelvins(T), pascals(P), &z)
-        .map(|r| crate::transport_gen::PyUmrPruMcFlashResult::from(&r))
-        .map_err(|e| to_pyerr(py, e))
+    let component_records_records: Vec<azoth_eos::mercury_fluid::MercuryFluidComponent> =
+        component_records
+            .into_iter()
+            .map(|row| azoth_eos::mercury_fluid::MercuryFluidComponent {
+                name: row.name,
+                pseudo_component: row.pseudo_component,
+                moles: row.moles,
+                molar_mass: row.molar_mass,
+                normal_liquid_density: row.normal_liquid_density,
+                critical_temperature: row.critical_temperature,
+                critical_pressure: row.critical_pressure,
+                acentric_factor: row.acentric_factor,
+                normal_boiling_point: row.normal_boiling_point,
+                critical_volume: row.critical_volume,
+                parachor: row.parachor,
+                rackett_z: row.rackett_z,
+                volume_correction: row.volume_correction,
+            })
+            .collect();
+    azoth_eos::umr_pru_mc_flash::umr_pru_mc_flash(
+        &components_refs,
+        &component_records_records,
+        kelvins(T),
+        pascals(P),
+        &z,
+    )
+    .map(|r| crate::transport_gen::PyUmrPruMcFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// UMR-PR alpha function.

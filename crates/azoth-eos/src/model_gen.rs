@@ -107,6 +107,7 @@
 //!   - specs/models/eos/lgt_surface_tension.toml
 //!   - specs/models/eos/liquid_conductivity_polynom.toml
 //!   - specs/models/eos/mason_saxena_conductivity.toml
+//!   - specs/models/eos/mercury_fluid_converter.toml
 //!   - specs/models/eos/mercury_phase_equilibrium.toml
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
@@ -24374,6 +24375,2481 @@ pub static MASON_SAXENA_CONDUCTIVITY_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: MASON_SAXENA_CONDUCTIVITY_CHECKS,
     cases: MASON_SAXENA_CONDUCTIVITY_CASES,
+};
+
+static MERCURY_FLUID_CONVERTER_CHECKS: &[SpecCheck] = &[];
+
+static MERCURY_FLUID_CONVERTER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "the_e300_slate_at_100_ug_sm3",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 100.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "ug/Sm3")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 22.0),
+            ("converted_component_count", 23.0),
+            ("converted_moles", 0.9999990117870381),
+            ("mercury_moles", 1.1787038175365022e-08),
+            ("mercury_mole_fraction", 1.1787049823480439e-08),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("nitrogen"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.00357),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0280135),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(807.96486),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(126.2),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(3394390.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.04),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(77.4),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(8.98e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(41.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.28704999999999997),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.175888),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("CO2"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.01028),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0440098),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(1100.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(304.2),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(7376460.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.225),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(194.65),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.4e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(78.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.27081625),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.061524),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.571653),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0160429),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.6),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4600150.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.008),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.289858),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.19402),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.045892),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0300698),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(544.459352),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(305.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4883870.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.098),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(184.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000148),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(108.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.2819605),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.143142),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("propane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.027131),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0440968),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(590.6202551384941),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(369.8),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4245520.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.152),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(231.1),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000203),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(151.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.27722199999999997),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.112702),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("i-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.00542),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0581237),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(593.4573838601443),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(408.1),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(3647699.9999999995),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.176),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(261.4),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000263),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(181.5),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.27511599999999997),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.099214),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-butane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.013881),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0581237),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(612.9838790149475),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(425.2),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(3799689.9999999995),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.193),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(272.7),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00025499999999999996),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(191.7),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.27362425),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.089659),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("i-pentane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.00573),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0721506),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(626.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(460.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(3384259.9999999995),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.227),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(301.0),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000306),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(225.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.27064075),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.070455),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-pentane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.00805),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0721506),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(626.1999999999999),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(469.6),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(3374120.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.251),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(309.2),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00030399999999999996),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(233.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.26853475),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.056872),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("n-hexane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.01176),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.0851),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(664.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(507.4),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2968820.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.296),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(341.9),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00037),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(271.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.264586),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.012573),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C7"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.022521),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.09129999999999999),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(714.53798),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(527.669),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(3072500.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.32171),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(365.1),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00045436),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(272.942),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.2623299475),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.056615),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C8"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.025721),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.1047),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(721.2996199999999),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(553.949),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2787860.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.36663),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(389.9),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00048018999999999997),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(304.298),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.25838821749999996),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.079972),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C9"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.018431),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.1198),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(728.9190799999999),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(579.636),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2513980.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.41648),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(415.4),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00053302),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(339.632),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.25401387999999997),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.090897),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C10-C12"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.045402),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.1477631),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(743.0292602599999),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(622.942),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(2166690.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.50584),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(462.297),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00063683),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(407.069),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.24617254),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.104318),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C13-C14"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.029981),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.1807557),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(759.6773262199999),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(666.834),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1912440.0000000002),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.60076),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(508.144),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.0007571099999999999),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(482.957),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.23784330999999997),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.108036),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C15-C16"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.025641),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2132724),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(776.08525304),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(706.246),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1746310.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.69007),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(547.043),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00088963),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(559.054),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.23000635749999998),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.10124),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C17-C19"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.033021),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2498889),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(794.5619389399999),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(747.081),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1615060.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.78285),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(585.667),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.0010500499999999999),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(645.09),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.22186491249999998),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.085802),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C20-C22"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.026731),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2882513),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(813.91960598),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(786.847),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1517820.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.87002),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(623.616),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.0012238599999999998),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(734.682),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.21421574499999999),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.065887),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C23-C25"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.021591),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.32365679999999997),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(831.78522128),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(821.763),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1452550.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.94131),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(658.686),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.0013888599999999998),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(817.404),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.2079600475),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.046875),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C26-C28"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.016941),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.3595848),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(849.91449008),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(855.619),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1400130.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.00419),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(691.204),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.0015609699999999998),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(901.299),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.2024423275),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.026036),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C29-C33"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.018971),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.4014829),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(871.05627134),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(894.027),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1353290.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.06491),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(725.969),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.0017683199999999999),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(1000.122),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.1971141475),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.002593),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C34-C80"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.01168),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.5656066),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(953.87309036),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1061.556),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(1259740.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(1.04501),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(817.977),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.00286516),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(1473.547),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.1988603725),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(-0.045217),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_50_ug_sm3",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 50.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "ug/Sm3")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 2.0),
+            ("converted_component_count", 3.0),
+            ("mercury_mole_fraction", 5.8935249117402196e-09),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.03007),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(544.459352),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(305.32),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4872000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0995),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(184.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000148),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(108.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_50_ug_nm3",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 50.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "ug/Nm3")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 2.0),
+            ("converted_component_count", 3.0),
+            ("mercury_mole_fraction", 5.586732616120384e-09),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.03007),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(544.459352),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(305.32),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4872000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0995),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(184.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000148),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(108.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_20_ug_kg",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 20.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "ug/kg")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 2.0),
+            ("converted_component_count", 3.0),
+            ("mercury_mole_fraction", 1.7393519759291914e-09),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.03007),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(544.459352),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(305.32),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4872000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0995),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(184.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000148),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(108.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_3_ppb",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 3.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "ppb")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 2.0),
+            ("converted_component_count", 3.0),
+            ("mercury_mole_fraction", 3e-09),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.03007),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(544.459352),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(305.32),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4872000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0995),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(184.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000148),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(108.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "round_trip_mole_fraction",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 2e-08)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "mole fraction")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 2.0),
+            ("converted_component_count", 3.0),
+            ("mercury_mole_fraction", 2e-08),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("ethane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.03007),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(544.459352),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(305.32),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4872000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0995),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(184.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(0.000148),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(108.9),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "keep_the_source_mercury",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 3.0),
+            ("converted_component_count", 3.0),
+            ("mercury_moles", 1e-07),
+            ("mercury_mole_fraction", 9.999999000000099e-08),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("water"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.018015),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(999.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(647.3),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(22089000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.344),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(373.15),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(5.6e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(52.8786226),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.235662374),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("mercury"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1e-07),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2006),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(13500.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1735.15),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(160800000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(-0.1645),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(629.75),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(5.635e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "replace_the_source_mercury",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 5e-09)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "mole fraction")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 3.0),
+            ("converted_component_count", 3.0),
+            ("mercury_mole_fraction", 5e-09),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("water"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.018015),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(999.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(647.3),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(22089000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.344),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(373.15),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(5.6e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(52.8786226),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.235662374),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("mercury"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1e-07),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2006),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(13500.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1735.15),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(160800000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(-0.1645),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(629.75),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(5.635e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "remove_the_source_mercury",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("mercury_content", 0.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("mercury_content_unit", "ug/Sm3")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("source_component_count", 3.0),
+            ("converted_component_count", 2.0),
+            ("mercury_moles", 0.0),
+            ("mercury_mole_fraction", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[(
+            "component_records",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("methane"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.9),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.016043),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(422.182073),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(190.56),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(4599000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.0115),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(111.6),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(9.9e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(77.3),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("water"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(0.1),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.018015),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(999.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(647.3),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(22089000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(0.344),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(373.15),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(5.6e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(52.8786226),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.235662374),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("mercury"),
+                    },
+                    RecordField {
+                        name: "pseudo_component",
+                        value: FieldValue::Flag(false),
+                    },
+                    RecordField {
+                        name: "moles",
+                        value: FieldValue::Number(1e-07),
+                    },
+                    RecordField {
+                        name: "molar_mass",
+                        value: FieldValue::Number(0.2006),
+                    },
+                    RecordField {
+                        name: "normal_liquid_density",
+                        value: FieldValue::Number(13500.0),
+                    },
+                    RecordField {
+                        name: "critical_temperature",
+                        value: FieldValue::Number(1735.15),
+                    },
+                    RecordField {
+                        name: "critical_pressure",
+                        value: FieldValue::Number(160800000.0),
+                    },
+                    RecordField {
+                        name: "acentric_factor",
+                        value: FieldValue::Number(-0.1645),
+                    },
+                    RecordField {
+                        name: "normal_boiling_point",
+                        value: FieldValue::Number(629.75),
+                    },
+                    RecordField {
+                        name: "critical_volume",
+                        value: FieldValue::Number(5.635e-05),
+                    },
+                    RecordField {
+                        name: "parachor",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "rackett_z",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "volume_correction",
+                        value: FieldValue::Number(0.0),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.mercury_fluid_converter`.
+pub static MERCURY_FLUID_CONVERTER_SPEC: ModelSpec = ModelSpec {
+    id: "eos.mercury_fluid_converter",
+    kind: "direct",
+    algorithm: None,
+    checks: MERCURY_FLUID_CONVERTER_CHECKS,
+    cases: MERCURY_FLUID_CONVERTER_CASES,
 };
 
 static MERCURY_PHASE_EQUILIBRIUM_CHECKS: &[SpecCheck] = &[
@@ -51915,6 +54391,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &LGT_SURFACE_TENSION_SPEC,
     &LIQUID_CONDUCTIVITY_POLYNOM_SPEC,
     &MASON_SAXENA_CONDUCTIVITY_SPEC,
+    &MERCURY_FLUID_CONVERTER_SPEC,
     &MERCURY_PHASE_EQUILIBRIUM_SPEC,
     &MOLAR_ENTHALPY_ENTROPY_SPEC,
     &MULTI_MINERAL_SCALE_EQUILIBRIUM_SPEC,
