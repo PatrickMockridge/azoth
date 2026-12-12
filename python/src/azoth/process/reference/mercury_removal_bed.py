@@ -986,7 +986,12 @@ def mercury_removal_bed(
 
     assessment = None
     if contaminant is not None:
-        assert contaminant_saturation_mole_fraction is not None
+        saturation = contaminant_saturation_mole_fraction
+        if saturation is None:
+            raise InvalidInputError(
+                "contaminant_saturation_mole_fraction",
+                "a contaminant screen needs its bulk saturation mole fraction",
+            )
         assessment = _assess_contaminant(
             components,
             eos,
@@ -994,7 +999,7 @@ def mercury_removal_bed(
             t_si,
             outlet_p,
             contaminant,
-            float(contaminant_saturation_mole_fraction),
+            float(saturation),
             DEFAULT_PORE_RADIUS_M if pore_si is None else pore_si,
             "cylindrical" if pore_type is None else pore_type,
             DEFAULT_DUBININ_ENERGY_J_MOL if dubinin_energy_si is None else dubinin_energy_si,

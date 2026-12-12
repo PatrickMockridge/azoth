@@ -1170,9 +1170,7 @@ def table_problems() -> list[str]:
     return problems
 
 
-def kernel_model_ids(
-    namespace: str, stem: str, seen: frozenset[str] = frozenset()
-) -> list[str]:
+def kernel_model_ids(namespace: str, stem: str, seen: frozenset[str] = frozenset()) -> list[str]:
     """The model ids a kernel reaches, following a kernel-to-kernel consumer to its models.
 
     **A consumer that is a registered id is a model, even when a kernel file has the same
@@ -1188,9 +1186,7 @@ def kernel_model_ids(
         if qualified in registered_ids():
             found.append(qualified)
             continue
-        kernel_consumer = (
-            ROOT / "crates" / "azoth-process" / "src" / "kernels" / f"{consumer}.rs"
-        )
+        kernel_consumer = ROOT / "crates" / "azoth-process" / "src" / "kernels" / f"{consumer}.rs"
         if kernel_consumer.exists():
             found.extend(kernel_model_ids(namespace, consumer, seen))
         else:

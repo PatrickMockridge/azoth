@@ -248,3 +248,23 @@ def test_the_refusals_are_the_classes(backend: str) -> None:
             )
         with pytest.raises(InvalidInputError):
             mercury_removal_bed(NAMES, "nonsense", Q(N, "mol/s"), Z, Q(6.0e6, "Pa"), Q(303.15, "K"))
+        with pytest.raises(InvalidInputError):
+            mercury_removal_bed(
+                NAMES,
+                "srk",
+                Q(N, "mol/s"),
+                Z,
+                Q(6.0e6, "Pa"),
+                Q(303.15, "K"),
+                contaminant="methanol",
+            )
+        with pytest.raises(InvalidInputError):
+            mercury_removal_bed(
+                NAMES,
+                "srk",
+                Q(N, "mol/s"),
+                Z,
+                Q(6.0e6, "Pa"),
+                Q(303.15, "K"),
+                pore_radius=Q(6.0e-9, "m"),
+            )

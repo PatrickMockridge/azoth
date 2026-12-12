@@ -298,6 +298,8 @@ pub fn assess(request: &ContaminantRequest<'_>) -> Result<Assessment> {
         pore_filling_fraction,
         mechanism,
         condensation_expected,
+        // numerics-ok: `setDegradationFactor` clamps its argument to [0, 1], and the filling is
+        // already a fraction; the clamp reproduces the class's setter.
         applied_degradation: (1.0 - pore_filling_fraction).clamp(0.0, 1.0),
     })
 }
