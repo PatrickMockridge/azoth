@@ -2401,6 +2401,168 @@ impl From<&azoth_eos::results::AmineMolarityResult> for PyAmineMolarityResult {
         }
     }
 }
+/// Result of `eos.amine_system`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineSystemResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineSystemResult {
+    /// the built system's temperature: the input, or the constructor's 313.15 K.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the built system's pressure: the input, or the constructor's 1.01325 bara.
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the slate the class hands `SystemElectrolyteCPAstatoil`, including the reaction initialisation's 1e-10 traces at the end.
+    #[pyo3(get)]
+    pub components: Vec<String>,
+    /// each component's added amount, not a mole fraction: the setters' fractions enter as moles, and the reaction traces are 1e-10.
+    #[pyo3(get)]
+    pub component_moles: Vec<PyQty>,
+    /// the sum of `component_moles`, which is `SystemThermo`'s accumulated total.
+    #[pyo3(get)]
+    pub total_moles: PyQty,
+    /// the amine mole fraction the concentration setter stored, `(w/M)/(w/M + (1-w)/18.015)`.
+    #[pyo3(get)]
+    pub amine_mol_fraction: f64,
+    /// `1 - amine_mol_fraction`, the concentration setter's stored water fraction before the 0.7 fallback.
+    #[pyo3(get)]
+    pub water_mol_fraction: f64,
+    /// the water amount `createSystem` adds: `water_mol_fraction`, or 0.7 when it is not positive.
+    #[pyo3(get)]
+    pub effective_water_mol_fraction: f64,
+    /// the CO2 amount the loading setter computed, `co2_loading * amine_mol_fraction`.
+    #[pyo3(get)]
+    pub co2_mol_fraction: f64,
+    /// the H2S amount the loading setter computed, `h2s_loading * amine_mol_fraction`.
+    #[pyo3(get)]
+    pub h2s_mol_fraction: f64,
+    /// the piperazine mole fraction the concentration setter computed against water alone; nonzero for every amine type.
+    #[pyo3(get)]
+    pub piperazine_mol_fraction: f64,
+    /// the mass fraction the heat calculator holds: the input, or its own 0.30 default when absent.
+    #[pyo3(get)]
+    pub heat_amine_mass_fraction: f64,
+    /// the loading the heat calculator holds: the input, or 0.0.
+    #[pyo3(get)]
+    pub heat_co2_loading: f64,
+    /// the hardcoded amine molar mass: 61.08 g/mol for MEA, 105.14 for DEA, 119.16 for MDEA and for activated MDEA, whose primary amine is MDEA.
+    #[pyo3(get)]
+    pub amine_molar_mass: PyQty,
+    /// whether the H2S loading is positive, the flag the setter stores and the sulfide ions are added on.
+    #[pyo3(get)]
+    pub has_h2s: bool,
+    /// the amine type the Kent-Eisenberg call uses; activated MDEA maps to MDEA.
+    #[pyo3(get)]
+    pub ke_amine_type: String,
+    /// the equilibrium CO2 partial pressure from `getCO2PartialPressure`, absent where the class's Kent-Eisenberg call throws on a non-positive molarity.
+    #[pyo3(get)]
+    pub co2_partial_pressure: Option<PyQty>,
+    /// the differential CO2 heat of absorption from `getHeatOfAbsorptionCO2`, negative exothermic.
+    #[pyo3(get)]
+    pub heat_of_absorption_co2: PyQty,
+    /// the H2S heat of absorption from `getHeatOfAbsorptionH2S`, negative exothermic.
+    #[pyo3(get)]
+    pub heat_of_absorption_h2s: PyQty,
+    /// the integral heat released up to the loading, positive, per mole of amine.
+    #[pyo3(get)]
+    pub total_heat_released: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineSystemResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineSystemResult(temperature={:?}, pressure={:?}, components={:?}, component_moles={:?}, total_moles={:?}, amine_mol_fraction={:?}, water_mol_fraction={:?}, effective_water_mol_fraction={:?}, co2_mol_fraction={:?}, h2s_mol_fraction={:?}, piperazine_mol_fraction={:?}, heat_amine_mass_fraction={:?}, heat_co2_loading={:?}, amine_molar_mass={:?}, has_h2s={:?}, ke_amine_type={:?}, co2_partial_pressure={:?}, heat_of_absorption_co2={:?}, heat_of_absorption_h2s={:?}, total_heat_released={:?}, {} warning(s))",
+            self.temperature,
+            self.pressure,
+            self.components,
+            self.component_moles,
+            self.total_moles,
+            self.amine_mol_fraction,
+            self.water_mol_fraction,
+            self.effective_water_mol_fraction,
+            self.co2_mol_fraction,
+            self.h2s_mol_fraction,
+            self.piperazine_mol_fraction,
+            self.heat_amine_mass_fraction,
+            self.heat_co2_loading,
+            self.amine_molar_mass,
+            self.has_h2s,
+            self.ke_amine_type,
+            self.co2_partial_pressure,
+            self.heat_of_absorption_co2,
+            self.heat_of_absorption_h2s,
+            self.total_heat_released,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineSystemResult> for PyAmineSystemResult {
+    fn from(r: &azoth_eos::results::AmineSystemResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            components: r.components.clone(),
+            component_moles: r
+                .component_moles
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: v.value,
+                    unit: "mol".to_string(),
+                })
+                .collect(),
+            total_moles: PyQty {
+                magnitude_si: r.total_moles.value,
+                unit: "mol".to_string(),
+            },
+            amine_mol_fraction: r.amine_mol_fraction,
+            water_mol_fraction: r.water_mol_fraction,
+            effective_water_mol_fraction: r.effective_water_mol_fraction,
+            co2_mol_fraction: r.co2_mol_fraction,
+            h2s_mol_fraction: r.h2s_mol_fraction,
+            piperazine_mol_fraction: r.piperazine_mol_fraction,
+            heat_amine_mass_fraction: r.heat_amine_mass_fraction,
+            heat_co2_loading: r.heat_co2_loading,
+            amine_molar_mass: PyQty {
+                magnitude_si: r.amine_molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
+            has_h2s: r.has_h2s,
+            ke_amine_type: r.ke_amine_type.as_str().to_string(),
+            co2_partial_pressure: r.co2_partial_pressure.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            heat_of_absorption_co2: PyQty {
+                magnitude_si: r.heat_of_absorption_co2.value,
+                unit: "J/mol".to_string(),
+            },
+            heat_of_absorption_h2s: PyQty {
+                magnitude_si: r.heat_of_absorption_h2s.value,
+                unit: "J/mol".to_string(),
+            },
+            total_heat_released: PyQty {
+                magnitude_si: r.total_heat_released.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.amine_total_heat_released`, transported.
 #[pyclass(
     frozen,

@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, KentEisenbergAmineType, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -3393,6 +3393,30 @@ class AmineH2sHeatOfAbsorptionResult:
 @final
 class AmineMolarityResult:
     molarity: Qty
+    warnings: list[Warning]
+
+@final
+class AmineSystemResult:
+    temperature: Qty
+    pressure: Qty
+    components: list[str]
+    component_moles: list[Qty]
+    total_moles: Qty
+    amine_mol_fraction: float
+    water_mol_fraction: float
+    effective_water_mol_fraction: float
+    co2_mol_fraction: float
+    h2s_mol_fraction: float
+    piperazine_mol_fraction: float
+    heat_amine_mass_fraction: float
+    heat_co2_loading: float
+    amine_molar_mass: Qty
+    has_h2s: bool
+    ke_amine_type: KentEisenbergAmineType
+    co2_partial_pressure: Qty | None
+    heat_of_absorption_co2: Qty
+    heat_of_absorption_h2s: Qty
+    total_heat_released: Qty
     warnings: list[Warning]
 
 @final
@@ -9734,6 +9758,15 @@ def amine_diffusivity(
 ) -> AmineDiffusivityResult: ...
 def amine_h2s_heat_of_absorption(T: float) -> AmineH2sHeatOfAbsorptionResult: ...
 def amine_molarity(amine_mass_fraction: float, amine_molar_mass: float) -> AmineMolarityResult: ...
+def amine_system(
+    amine_type: str,
+    temperature: float | None = None,
+    pressure: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemResult: ...
 def amine_total_heat_released(
     amine_type: str,
     amine_mass_fraction: float,

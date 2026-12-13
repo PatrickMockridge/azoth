@@ -36,6 +36,7 @@
 //!   - specs/models/eos/amine_diffusivity.toml
 //!   - specs/calcs/eos/amine_h2s_heat_of_absorption.toml
 //!   - specs/calcs/eos/amine_molarity.toml
+//!   - specs/models/eos/amine_system.toml
 //!   - specs/calcs/eos/amine_total_heat_released.toml
 //!   - specs/models/eos/amine_viscosity.toml
 //!   - specs/models/eos/ammonia_phase.toml
@@ -1094,6 +1095,20 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.amine_molarity", "amine_mass_fraction", "dimensionless"),
     ("eos.amine_molarity", "amine_molar_mass", "molar_mass"),
+    (
+        "eos.amine_system",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("eos.amine_system", "pressure", "pressure"),
+    ("eos.amine_system", "amine_mass_fraction", "dimensionless"),
+    ("eos.amine_system", "co2_loading", "dimensionless"),
+    ("eos.amine_system", "h2s_loading", "dimensionless"),
+    (
+        "eos.amine_system",
+        "piperazine_mass_fraction",
+        "dimensionless",
+    ),
     (
         "eos.amine_total_heat_released",
         "amine_mass_fraction",

@@ -1,0 +1,520 @@
+model = "eos.amine_system"
+
+[[cases]]
+id = "default_mea"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, default_mea"
+[cases.inputs]
+amine_type = "mea"
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000001
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.061079999999999995
+heat_of_absorption_co2 = -84000.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "mea"
+
+[[cases]]
+id = "mea_30wt_l0_4"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mea_30wt_l0.4"
+[cases.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+co2_loading = 0.4
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0448874077304016
+amine_mol_fraction = 0.11221851932600369
+water_mol_fraction = 0.8877814806739963
+effective_water_mol_fraction = 0.8877814806739963
+co2_mol_fraction = 0.04488740773040148
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.4
+amine_molar_mass = 0.061079999999999995
+co2_partial_pressure = 2139.853036251501
+heat_of_absorption_co2 = -76000.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 32000.0
+has_h2s = false
+ke_amine_type = "mea"
+
+[[cases]]
+id = "mea_30wt_l0"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mea_30wt_l0"
+[cases.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+co2_loading = 0.0
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0000000001
+amine_mol_fraction = 0.11221851932600369
+water_mol_fraction = 0.8877814806739963
+effective_water_mol_fraction = 0.8877814806739963
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.061079999999999995
+co2_partial_pressure = 0.0
+heat_of_absorption_co2 = -84000.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "mea"
+
+[[cases]]
+id = "dea_40wt_l0_35"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, dea_40wt_l0.35"
+[cases.inputs]
+amine_type = "dea"
+amine_mass_fraction = 0.4
+co2_loading = 0.35
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.03588134869825
+amine_mol_fraction = 0.10251813913785746
+water_mol_fraction = 0.8974818608621425
+effective_water_mol_fraction = 0.8974818608621425
+co2_mol_fraction = 0.035881348698250104
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.4
+heat_co2_loading = 0.35
+amine_molar_mass = 0.10514
+co2_partial_pressure = 6604.385096076517
+heat_of_absorption_co2 = -67719.99999999999
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 24625.781249999993
+has_h2s = false
+ke_amine_type = "dea"
+
+[[cases]]
+id = "mdea_50wt_l0_4"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mdea_50wt_l0.4"
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.4
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0525314379442319
+amine_mol_fraction = 0.13132859486057957
+water_mol_fraction = 0.8686714051394204
+effective_water_mol_fraction = 0.8686714051394204
+co2_mol_fraction = 0.05253143794423183
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.5
+heat_co2_loading = 0.4
+amine_molar_mass = 0.11916
+co2_partial_pressure = 23344.784514045718
+heat_of_absorption_co2 = -46400.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 20160.0
+has_h2s = false
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "amdea_45wt_pz5wt_l0_3"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, amdea_45wt_pz5wt_l0.3"
+[cases.inputs]
+amine_type = "amdea"
+amine_mass_fraction = 0.45
+co2_loading = 0.3
+piperazine_mass_fraction = 0.05
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0439110733338604
+amine_mol_fraction = 0.11007912987687514
+water_mol_fraction = 0.8899208701231248
+effective_water_mol_fraction = 0.8899208701231248
+co2_mol_fraction = 0.03302373896306254
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.010887334370797893
+heat_amine_mass_fraction = 0.45
+heat_co2_loading = 0.3
+amine_molar_mass = 0.11916
+co2_partial_pressure = 10104.616712556792
+heat_of_absorption_co2 = -49594.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 15747.6
+has_h2s = false
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "amdea_45wt_nopz_l0_3"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, amdea_45wt_nopz_l0.3"
+[cases.inputs]
+amine_type = "amdea"
+amine_mass_fraction = 0.45
+co2_loading = 0.3
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0330237389630625
+amine_mol_fraction = 0.11007912987687514
+water_mol_fraction = 0.8899208701231248
+effective_water_mol_fraction = 0.8899208701231248
+co2_mol_fraction = 0.03302373896306254
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.45
+heat_co2_loading = 0.3
+amine_molar_mass = 0.11916
+co2_partial_pressure = 10104.616712556792
+heat_of_absorption_co2 = -49594.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 15747.6
+has_h2s = false
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "mea_30wt_h2s0_1"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mea_30wt_h2s0.1"
+[cases.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+h2s_loading = 0.1
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0112218520326004
+amine_mol_fraction = 0.11221851932600369
+water_mol_fraction = 0.8877814806739963
+effective_water_mol_fraction = 0.8877814806739963
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.01122185193260037
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.061079999999999995
+co2_partial_pressure = 0.0
+heat_of_absorption_co2 = -84000.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = true
+ke_amine_type = "mea"
+
+[[cases]]
+id = "mea_30wt_h2s0_1_noconc"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mea_30wt_h2s0.1_noconc"
+[cases.inputs]
+amine_type = "mea"
+h2s_loading = 0.1
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000002
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.061079999999999995
+heat_of_absorption_co2 = -84000.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = true
+ke_amine_type = "mea"
+
+[[cases]]
+id = "noconc_l0_4"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, noconc_l0.4"
+[cases.inputs]
+amine_type = "mdea"
+co2_loading = 0.4
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000002
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.4
+amine_molar_mass = 0.11916
+heat_of_absorption_co2 = -44519.99999999999
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 19343.999999999996
+has_h2s = false
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "zeroconc_l0_4"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, zeroconc_l0.4"
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.0
+co2_loading = 0.4
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0000000002
+amine_mol_fraction = 0.0
+water_mol_fraction = 1.0
+effective_water_mol_fraction = 1.0
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.0
+heat_co2_loading = 0.4
+amine_molar_mass = 0.11916
+heat_of_absorption_co2 = -41700.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 18120.000000000004
+has_h2s = false
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "mea_30wt_pz5wt"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mea_30wt_pz5wt"
+[cases.inputs]
+amine_type = "mea"
+amine_mass_fraction = 0.3
+co2_loading = 0.0
+piperazine_mass_fraction = 0.05
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0000000001
+amine_mol_fraction = 0.11221851932600369
+water_mol_fraction = 0.8877814806739963
+effective_water_mol_fraction = 0.8877814806739963
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.010887334370797893
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.061079999999999995
+co2_partial_pressure = 0.0
+heat_of_absorption_co2 = -84000.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "mea"
+
+[[cases]]
+id = "mea_30wt_l0_t353_p2"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mea_30wt_l0_T353_P2"
+[cases.inputs]
+amine_type = "mea"
+temperature = 353.15
+pressure = 200000.0
+amine_mass_fraction = 0.3
+co2_loading = 0.0
+[cases.expected]
+temperature = 353.15
+pressure = 200000.0
+total_moles = 1.0000000001
+amine_mol_fraction = 0.11221851932600369
+water_mol_fraction = 0.8877814806739963
+effective_water_mol_fraction = 0.8877814806739963
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.061079999999999995
+co2_partial_pressure = 0.0
+heat_of_absorption_co2 = -81600.0
+heat_of_absorption_h2s = -31200.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "mea"
+
+[[cases]]
+id = "dea_40wt_noconc"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, dea_40wt_noconc"
+[cases.inputs]
+amine_type = "dea"
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000002
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.10514
+heat_of_absorption_co2 = -71250.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "dea"
+
+[[cases]]
+id = "amdea_45wt_noconc"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, amdea_45wt_noconc"
+[cases.inputs]
+amine_type = "amdea"
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000002
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.11916
+heat_of_absorption_co2 = -53905.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "dea_40wt_l0"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, dea_40wt_l0"
+[cases.inputs]
+amine_type = "dea"
+amine_mass_fraction = 0.4
+co2_loading = 0.0
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.0000000001
+amine_mol_fraction = 0.10251813913785746
+water_mol_fraction = 0.8974818608621425
+effective_water_mol_fraction = 0.8974818608621425
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.4
+heat_co2_loading = 0.0
+amine_molar_mass = 0.10514
+co2_partial_pressure = 0.0
+heat_of_absorption_co2 = -73050.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = false
+ke_amine_type = "dea"
+
+[[cases]]
+id = "mdea_50wt_l0_h2s0_1"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mdea_50wt_l0_h2s0.1"
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.0
+h2s_loading = 0.1
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 1.013132859586058
+amine_mol_fraction = 0.13132859486057957
+water_mol_fraction = 0.8686714051394204
+effective_water_mol_fraction = 0.8686714051394204
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.013132859486057958
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.5
+heat_co2_loading = 0.0
+amine_molar_mass = 0.11916
+co2_partial_pressure = 0.0
+heat_of_absorption_co2 = -54400.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = true
+ke_amine_type = "mdea"
+
+[[cases]]
+id = "dea_40wt_h2s0_1_noconc"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, dea_40wt_h2s0.1_noconc"
+[cases.inputs]
+amine_type = "dea"
+h2s_loading = 0.1
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000003
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.10514
+heat_of_absorption_co2 = -71250.0
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = true
+ke_amine_type = "dea"
+
+[[cases]]
+id = "mdea_50wt_h2s0_1_noconc"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_system_probe.tsv, mdea_50wt_h2s0.1_noconc"
+[cases.inputs]
+amine_type = "mdea"
+h2s_loading = 0.1
+[cases.expected]
+temperature = 313.15
+pressure = 101325.0
+total_moles = 0.7000000003
+amine_mol_fraction = 0.0
+water_mol_fraction = 0.0
+effective_water_mol_fraction = 0.7
+co2_mol_fraction = 0.0
+h2s_mol_fraction = 0.0
+piperazine_mol_fraction = 0.0
+heat_amine_mass_fraction = 0.3
+heat_co2_loading = 0.0
+amine_molar_mass = 0.11916
+heat_of_absorption_co2 = -52199.99999999999
+heat_of_absorption_h2s = -29600.0
+total_heat_released = 0.0
+has_h2s = true
+ke_amine_type = "mdea"

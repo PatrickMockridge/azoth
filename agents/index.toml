@@ -524,6 +524,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.amine_system"
+name = "An amine solvent's system slate and screening accessors"
+kind = "model"
+namespace = "eos"
+summary = "The component slate and molar amounts AmineSystem builds for an MEA, DEA, MDEA or activated-MDEA solvent, and the Kent-Eisenberg partial pressure and absorption heats it delegates."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineSystem`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.amine_total_heat_released"
 name = "Total CO2 heat released in an aqueous amine solution"
 kind = "calc"

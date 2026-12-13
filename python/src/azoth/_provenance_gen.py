@@ -400,6 +400,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 5,
         "tests_skipped": 0,
     },
+    'eos.amine_system': {
+        "calc_id": 'eos.amine_system',
+        "name": "An amine solvent's system slate and screening accessors",
+        "spec": {'path': 'specs/models/eos/amine_system.toml', 'sha256': '7cde465a2c744b1cc4937807a0c930a620d566a18cf938d15d504478b3f3df33'},
+        "code": [{'path': 'python/src/azoth/eos/reference/amine_system.py', 'sha256': '2c1db366be189c6d6f64d80c11a9f2bfa6fd2cae258eb5faf19697577474ad7b'}, {'path': 'crates/azoth-eos/src/amine_system.rs', 'sha256': '8719281dd993d801f245ba77cd6b5076f6c1c997e047134eaa9a75709c1b99ab'}],
+        "source": 'NeqSim master `AmineSystem`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 19,
+        "tests_skipped": 0,
+    },
     'eos.amine_total_heat_released': {
         "calc_id": 'eos.amine_total_heat_released',
         "name": 'Total CO2 heat released in an aqueous amine solution',

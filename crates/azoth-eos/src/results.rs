@@ -6,14 +6,15 @@
 //! `crates/azoth-core/src/result.rs` for why the duplication is deliberate.
 
 use azoth_core::units::{
-    AvailableEnergy, DiffusionCoefficient, DynamicViscosity, HeatTransfer, Length, Mass,
-    MassDensity, MassRate, Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity, MolarMass,
-    MolarVolume, Pressure, PressurePerTemperature, SpecificHeatCapacity, SurfaceTension,
-    TemperatureInterval, TemperaturePerPressure, ThermalConductivity, ThermodynamicTemperature,
-    Time, Velocity,
+    AmountOfSubstance, AvailableEnergy, DiffusionCoefficient, DynamicViscosity, HeatTransfer,
+    Length, Mass, MassDensity, MassRate, Molality, MolarConcentration, MolarEnergy,
+    MolarHeatCapacity, MolarMass, MolarVolume, Pressure, PressurePerTemperature,
+    SpecificHeatCapacity, SurfaceTension, TemperatureInterval, TemperaturePerPressure,
+    ThermalConductivity, ThermodynamicTemperature, Time, Velocity,
 };
 use azoth_core::{CalcResult, Warning};
 
+use crate::amine_system::KentEisenbergAmineType;
 use crate::mercury_fluid::MercuryFluidComponentRow;
 use crate::mineral_thermo::{SpeciesPhase, SpeciesPressureModel};
 
@@ -5701,6 +5702,84 @@ pub struct AmineViscosityResult {
 impl CalcResult for AmineViscosityResult {
     const CALC_ID: &'static str = "eos.amine_viscosity";
     const FIELDS: &'static [&'static str] = &["mu", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_system`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineSystemResult {
+    /// The built system's temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// The built system's pressure.
+    pub pressure: Pressure,
+    /// The slate the class hands its electrolyte-CPA system, in `addComponent` order.
+    pub components: Vec<String>,
+    /// Each component's added amount, in moles.
+    pub component_moles: Vec<AmountOfSubstance>,
+    /// The sum of `component_moles`.
+    pub total_moles: AmountOfSubstance,
+    /// The amine mole fraction the concentration setter stored.
+    pub amine_mol_fraction: f64,
+    /// The water mole fraction the concentration setter stored.
+    pub water_mol_fraction: f64,
+    /// The water amount `createSystem` adds, with its 0.7 fallback.
+    pub effective_water_mol_fraction: f64,
+    /// The CO2 amount the loading setter computed.
+    pub co2_mol_fraction: f64,
+    /// The H2S amount the loading setter computed.
+    pub h2s_mol_fraction: f64,
+    /// The piperazine mole fraction the concentration setter computed.
+    pub piperazine_mol_fraction: f64,
+    /// The mass fraction the heat calculator holds.
+    pub heat_amine_mass_fraction: f64,
+    /// The loading the heat calculator holds.
+    pub heat_co2_loading: f64,
+    /// The hardcoded amine molar mass.
+    pub amine_molar_mass: MolarMass,
+    /// Whether the H2S loading is positive.
+    pub has_h2s: bool,
+    /// The amine type the Kent-Eisenberg call uses.
+    pub ke_amine_type: KentEisenbergAmineType,
+    /// The equilibrium CO2 partial pressure, absent where the class's call throws.
+    pub co2_partial_pressure: Option<Pressure>,
+    /// The differential CO2 heat of absorption.
+    pub heat_of_absorption_co2: MolarEnergy,
+    /// The H2S heat of absorption.
+    pub heat_of_absorption_h2s: MolarEnergy,
+    /// The integral heat released up to the loading.
+    pub total_heat_released: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineSystemResult {
+    const CALC_ID: &'static str = "eos.amine_system";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "pressure",
+        "components",
+        "component_moles",
+        "total_moles",
+        "amine_mol_fraction",
+        "water_mol_fraction",
+        "effective_water_mol_fraction",
+        "co2_mol_fraction",
+        "h2s_mol_fraction",
+        "piperazine_mol_fraction",
+        "heat_amine_mass_fraction",
+        "heat_co2_loading",
+        "amine_molar_mass",
+        "has_h2s",
+        "ke_amine_type",
+        "co2_partial_pressure",
+        "heat_of_absorption_co2",
+        "heat_of_absorption_h2s",
+        "total_heat_released",
+        "warnings",
+    ];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

@@ -153,6 +153,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.add_ion_to_scale_saturation`](./add_ion_to_scale_saturation.md) | `signed_ion_dose_bracket` | NeqSim master `AddIonToScaleSaturation` over the COMPSALT correlations |
 | [`eos.aga8_detail_phase`](./aga8_detail_phase.md) | `log_volume_newton` | AGA Report No. 8 (1992) |
 | [`eos.amine_diffusivity`](./amine_diffusivity.md) | `direct composition` | NeqSim master `AmineDiffusivity` |
+| [`eos.amine_system`](./amine_system.md) | `direct composition` | NeqSim master `AmineSystem` |
 | [`eos.amine_viscosity`](./amine_viscosity.md) | `direct composition` | NeqSim master `AmineViscosity` |
 | [`eos.ammonia_phase`](./ammonia_phase.md) | `newton_density_solve` | Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020) |
 | [`eos.aqueous_viscosity`](./aqueous_viscosity.md) | `direct composition` | NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java |

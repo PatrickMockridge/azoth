@@ -229,8 +229,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # UMR-PRU-MC mercury fluid and its phase equilibrium. 570: the mercury fluid
     # converter. 571-572: the reservoir H2S estimator and its equilibration
     # temperature. 573-574: the reservoir mercury estimator and its saturation
-    # temperature.
-    assert len(registered) == 574
+    # temperature. The base tree registers 575 and this count had read 574, so the
+    # number below is the generated table's own; 576: the amine system slate.
+    assert len(registered) == 576
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:
